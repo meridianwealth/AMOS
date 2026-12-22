@@ -171,3 +171,56 @@ the flips, which are the very case M1 measures.
 
 **What this does not do.** It does not reopen CL-1111 (T1 stays net), and it does not re-judge the library (N1 is
 dropped).
+
+
+**Four-step: step 4 of 4**
+
+## 5. Step 4: pre-registration (committed before the gate exists)
+
+**Simulation leg:** scripts/mc_cl1484_withholding_basis.py
+
+**The gate** is `scripts/mc_cl1484_withholding_basis.py`. It is committed ALONE after this section and is not edited
+before the results. It has two legs.
+
+**Store leg (deterministic, read-only on the live tree).** It covers every row of `data/tester/registry.jsonl` whose
+instrument is a `.US` symbol (29 of 49 on 2026-12-22). For each:
+* params come from the SHIPPED `averaged_position.forward_params`, and the gross series is the cached daily
+  `adjusted_close` (`market_data.get_daily`).
+* The net series is the SHIPPED `withholding.for_step`.
+* Signals come from the SHIPPED `t0_parity._rule_signals(family, params, series)`, run on gross and on net.
+* A leg that raises at any of these steps is counted UNMEASURED, with its reason, and is not dropped.
+
+This replays the RULE, not T1's whole path: baskets, the averaged position and delayed fills are not modelled. That
+limit is stated with the results.
+
+**Metrics:**
+* **M1** = (post-admission ex-dates, from `verified_on`, on which the gross and net signals differ) / (all
+  post-admission ex-dates), pooled over the measured legs. Also reported, deciding nothing: the share of ALL
+  post-admission bars whose signal differs.
+* **M2.** For each measured leg:
+  * drag = 1 − Π(net/gross ratio steps) over its post-admission bars. This is an upper bound, as if the leg were always
+    held.
+  * Its T1 observed drawdown is read from `data/tester/telemetry.jsonl`, and its bad-luck dial from the F28 profile
+    (`forward_intake.profiles_from_passes`, the decay monitor's reader).
+  * The leg is "near" when (dial − observed drawdown) ≤ drag. M2 = the count of near legs. A leg with no dial or no
+    drawdown is UNMEASURED.
+
+**Planted leg (seeded, fixed seeds 1484 and 20261222, plus one fresh `--seed`).** It runs the shipped functions on
+synthetic `.US` worlds of 500 bars:
+* **P-FLIP, plant, must be RED.** A breakout rule whose close sits just above its threshold on a planted ex-date, with
+  a 3% dividend. The gross and net signals MUST differ on that date, and M1 on the world must be above 0. This proves
+  the gate can see a flip.
+* **T-NODIV, twin, must be GREEN.** The same world with no dividend: M1 = 0 and drag = 0.
+
+**Bars, fixed in step 3 (section 4.3), restated here:**
+* **MATERIAL if M1 > 1%, or if M2 ≥ 1.** Then N2b is recommended.
+* **Otherwise not material,** and N0+ is recommended.
+
+**What follows each outcome, fixed now:**
+* **Not material.** R-CL1484-1 goes to Hussain with N0+ recommended and N2b as the alternative. Nothing is built before
+  he rules.
+* **Material.** It goes to him with N2b recommended and its cost stated (a second state store).
+* **Either way,** the UNMEASURED count is stated beside the result. If more than half the legs are UNMEASURED, the
+  verdict is "not measured", not either outcome.
+* **A plant reads GREEN, or the twin RED.** The gate is broken. It is repaired under a new pre-registration before any
+  result is read.
