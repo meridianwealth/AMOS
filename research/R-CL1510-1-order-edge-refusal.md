@@ -171,3 +171,54 @@ names that refuses 2 of 17,500 real moves and every wrong-unit quote), and on IB
 gives no data grade; with no age limit, because neither venue's clock can measure one today?"*
 **Default if unanswered:** no refusal (today's behaviour: the size is bounded and the grade
 recorded). Nothing is built on this ruling before he answers.
+
+## 4. Step 4: pre-registration of the R-CL1510-1 gate (before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration.** Written and committed before
+**scripts/mc_cl1510_1_band.py** exists. The gate is committed alone after this section and run
+once per seed.
+
+**The arms, each a pure function of (quote, decision price):**
+* O1' (recommended): refuse iff the decision price is absent or `abs(q/d - 1) > 0.20`.
+* O0: never refuse.
+* O1-10: the same rule at 0.10.
+* O1-50: the same rule at 0.50.
+
+**The store:** T2's roster as `data/tester/t2_status.json` names it at run time (35 instruments
+on 2026-12-22), and each instrument's `data/cache/<name>_daily.csv` in the live tree. The gate
+records the newest cached date per series.
+* **Window W (in-sample):** the last 500 one-session moves per series. This is the window step 1
+  measured, so the 0.20 was chosen having SEEN it.
+* **Window H (holdout):** the 500 moves before W, where the series has them. Step 1 did not read
+  it.
+
+**Hypotheses, on O1':**
+* **H1 (false refusal):** O1' refuses at most 0.05% of the real moves, in W and separately in H.
+  **Materiality, chosen a priori:** 0.05% is about one refused send in 2,000, below one refusal
+  a year on a 35-name daily roster sending at most one entry per name per signal.
+* **H2 (gross error):** O1' refuses 100% of the x100, /100 and 82%-low plants, in W.
+* **H3 (wrong instrument):** O1' refuses at least 85% of the wrong-instrument plants (a quote
+  drawn from another roster series on the same row), on EACH seed: 1510, 20261222, and one fresh
+  seed recorded at the run.
+* **H4 (fail closed):** O1' refuses a send with no decision price, and admits a quote equal to
+  the decision price.
+
+**Each competing arm must turn ITS hypothesis red:** O0 reds H2 (it refuses nothing); O1-10 reds
+H1 (step 1 read 0.38% in W); O1-50 reds H3 (step 1 read 74.7%).
+
+**Decision rule, fixed now:** GREEN iff O1' holds H1 (W and H), H2, H3 (every seed) and H4, AND
+each competing arm reds its named hypothesis. Then O1' with O4b is presented as recommended.
+* H1 failing in H alone means the band was fitted to W. The recommendation returns to step 3
+  with the H figure.
+* Any other failure: RED, and the recommendation returns to step 3.
+
+**Counted trials:** step 1's measurement (8 arms: 4 fixed bands, 4 sigma bands; one run, in W)
+was exploratory and is counted as those 8 trials. This gate's run is its counted run 1. H is the
+only leg step 1 did not see.
+
+**What the gate cannot test, stated now:** O4b (the NO_ANSWER grade refusal) needs no number
+and is not gated; its evidence is §1's 42 of 361 recorded samples. The proxy horizon (one
+session) is the step-1 proxy; no live send exists to measure the real decision-to-send gap
+(0 live T2 orders).
+
+**Record:** `artifacts/mc_cl1510_1_band.json`, through `gate_report.write_record`.
