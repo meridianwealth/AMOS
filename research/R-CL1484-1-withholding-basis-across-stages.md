@@ -9,7 +9,7 @@ the residual of CL-1111. It re-opens a STATED LIMIT of R-CL1111-1 (W15, built PR
 
 So the route is four steps and a ruling, not a build.
 
-**Four-step: step 1 of 4**
+**Four-step: step 4 of 4**
 
 ## 1. The question
 
@@ -224,3 +224,46 @@ synthetic `.US` worlds of 500 bars:
   verdict is "not measured", not either outcome.
 * **A plant reads GREEN, or the twin RED.** The gate is broken. It is repaired under a new pre-registration before any
   result is read.
+
+
+## 6. Step 4: results (against the pre-registration aa45eeb9; gate a8f0222c)
+
+**Run.** Seeds 1484, 20261222 and fresh seed 7731484, on the live tree, read-only, 2026-12-22. The record is
+`artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json` (sha256 01bab92f60ed94c1). **Verdict: NOT MEASURED.**
+
+**Plants.** P-FLIP is RED and T-NODIV is GREEN on all three seeds, so the gate can see a flip.
+
+**Two corrections made to the gate before it was committed and before any store run, found by reading the rule.** The
+breakout params are `N`/`M`, not `lookback`. And a close at 1.001x the prior high breaks out on both series, so the
+plant parks the raw close in [1 − y, 1 − 0.85y) of the high, with no position held the bar before. The
+pre-registration's declared deviation stands: the gross series is read through `withholding._ohlcv_rows` (cache only),
+not the API-first `get_daily`.
+
+**Store leg** (29 `.US` T1 strategies):
+* **M1.** Measured on all 29: **0 flips on 18 post-admission ex-dates**, and 0 differing signals on all 1,267
+  post-admission bars. But 22 of the 29 are buy-and-hold, whose signal is 1 on every bar and cannot flip, and 16 of the
+  18 ex-dates fall on them. **The 7 rule-driven legs hold only 2 ex-dates between them** (S-BG-11265 rsi_reversion,
+  S-BG-14325 stoch_rsi; 3 of the 7 are ADR exceptions credited gross). 0 of 2 cannot show a rate below the 1% bar: the
+  rule-of-three bound on 0 of 2 is about 100%. Under the pre-registration M1 reads 0 and "not material". In substance it
+  is NOT MEASURED, small N per cell (drill step 14).
+* **M2.** Measured on 5 legs, 0 near. The smallest margin, dial minus observed drawdown, is 0.32 (S-BG-10924), against a
+  largest drag of 0.0044 on any leg. **24 of 29 are UNMEASURED: they have no bad-luck dial**, and 22 of those are the
+  `HOLD-*` buy-and-hold legs, which carry no F28 block.
+* By the pre-registered rule (more than half UNMEASURED), the verdict is **NOT MEASURED**.
+
+### 6.1 What the results say, including what they say against the recommendation
+
+* **The harm cannot reach the envelope reader on 24 of 29 legs.** `forward_feedback` skips a leg with no dial by name
+  (*"dial never measured at creation"*). Where the dial exists, the gap is about 1/70 of the closest margin. This
+  supports N0+.
+* **Against N0+:** M1 is not measured where it matters. The rule-driven legs have too few ex-dates. A step-3 bar that
+  the stores cannot yet reach is a bar that has not cleared, not one that was passed.
+* **Latent (step 1, 2.1):** W15 is not in the running release, so no harm is live today.
+* **So the recommendation stays N0+, chosen a priori (R1), and is NOT strengthened by data.** N2b is the alternative. A
+  re-measure is owed once the rule-driven `.US` legs reach 30 post-admission ex-dates between them. At about 2 a year
+  per leg over 7 legs, that is roughly 2 years: a dated trigger for the decay record, not a reason to wait.
+
+**Agreement:** the three legs AGREE that no harm is live now. Code: W15 is not in the release, and the envelope reader
+skips legs with no dial. Ruled intent: CL-1111 keeps T1 net. Source: GIPS (B) asks only for disclosure. They DISAGREE
+on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests
+on a priori reasoning plus GIPS, not on data.

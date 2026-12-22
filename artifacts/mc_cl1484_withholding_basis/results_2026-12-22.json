@@ -1,0 +1,554 @@
+{
+ "R24": {
+  "green": [
+   "T-NODIV: M1 = 0 and drag = 0"
+  ],
+  "plants": [
+   "P-FLIP: a breakout close just above its threshold on a 3% ex-date"
+  ],
+  "red": [
+   "P-FLIP: the gross and net signals differ on the planted ex-date, M1 > 0"
+  ],
+  "same_path": "both arms run the shipped net_of_withholding and _rule_signals on one world",
+  "seeds": {
+   "fixed": [
+    1484,
+    20261222
+   ],
+   "fresh": "passed as --seed, distinct from both"
+  },
+  "twin": "T-NODIV: the same world with no dividend: M1 = 0 and drag = 0"
+ },
+ "gate_ok": true,
+ "planted": {
+  "1484": {
+   "P-FLIP": {
+    "drag": 0.004617752693689026,
+    "ex_dates": 1,
+    "gross_sig_k": 1,
+    "m1": 1.0,
+    "net_sig_k": 0
+   },
+   "P-FLIP_RED": true,
+   "T-NODIV": {
+    "drag": 0.0,
+    "ex_dates": 0,
+    "gross_sig_k": 0,
+    "m1": 0.0,
+    "net_sig_k": 0
+   },
+   "T-NODIV_GREEN": true
+  },
+  "20261222": {
+   "P-FLIP": {
+    "drag": 0.004617752693689137,
+    "ex_dates": 1,
+    "gross_sig_k": 1,
+    "m1": 1.0,
+    "net_sig_k": 0
+   },
+   "P-FLIP_RED": true,
+   "T-NODIV": {
+    "drag": 0.0,
+    "ex_dates": 0,
+    "gross_sig_k": 0,
+    "m1": 0.0,
+    "net_sig_k": 0
+   },
+   "T-NODIV_GREEN": true
+  },
+  "7731484": {
+   "P-FLIP": {
+    "drag": 0.004617752693689026,
+    "ex_dates": 1,
+    "gross_sig_k": 1,
+    "m1": 1.0,
+    "net_sig_k": 0
+   },
+   "P-FLIP_RED": true,
+   "T-NODIV": {
+    "drag": 0.0,
+    "ex_dates": 0,
+    "gross_sig_k": 0,
+    "m1": 0.0,
+    "net_sig_k": 0
+   },
+   "T-NODIV_GREEN": true
+  }
+ },
+ "store": {
+  "M1": 0.0,
+  "M2": 0,
+  "M2_measured": 5,
+  "bars": 1267,
+  "ex_dates": 18,
+  "flips_all": 0,
+  "flips_ex": 0,
+  "legs": [
+   {
+    "bars": 79,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "breakout",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AMD.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "S-BG-0238"
+   },
+   {
+    "bars": 79,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "ma_cross",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AMD.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "S-BG-0239"
+   },
+   {
+    "bars": 65,
+    "dial": 0.41966686427676303,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "divergence",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AIQUY.US",
+    "near": false,
+    "observed_dd": 0.02358220355360907,
+    "state": "EXCEPTION",
+    "strategy_id": "S-BG-10696"
+   },
+   {
+    "bars": 65,
+    "dial": 0.7392485147815483,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "macd",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "ATEYY.US",
+    "near": false,
+    "observed_dd": 0.42253120877880235,
+    "state": "EXCEPTION",
+    "strategy_id": "S-BG-10924"
+   },
+   {
+    "bars": 65,
+    "dial": 0.45926060701034316,
+    "drag": 0.0006521473309512027,
+    "ex_dates": 1,
+    "family": "rsi_reversion",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "CHRW.US",
+    "near": false,
+    "observed_dd": 0.13781115282992606,
+    "state": "NET",
+    "strategy_id": "S-BG-11265"
+   },
+   {
+    "bars": 62,
+    "dial": 0.7498254205989235,
+    "drag": 0.00013106025890441408,
+    "ex_dates": 1,
+    "family": "stoch_rsi",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "MCK.US",
+    "near": false,
+    "observed_dd": 0.04935402661355026,
+    "state": "NET",
+    "strategy_id": "S-BG-14325"
+   },
+   {
+    "bars": 60,
+    "dial": 0.6140060686815012,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "stretch_reversion",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "PSO.US",
+    "near": false,
+    "observed_dd": 0.019093078758949722,
+    "state": "EXCEPTION",
+    "strategy_id": "S-BG-15164"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0002392928533617722,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "LRCX.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-LRCX.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.00011395594547547461,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AAPL.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-AAPL.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0002896797167051268,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "MSFT.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-MSFT.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0002766124198977371,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AVGO.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-AVGO.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.004416876173171103,
+    "ex_dates": 2,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "COST.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-COST.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0005292872265348914,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "TJX.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-TJX.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.00045994633959367537,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "LIN.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-LIN.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "CAT.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-CAT.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "DE.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-DE.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0004725694891951626,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "ADI.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-ADI.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "AZO.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-AZO.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "CAH.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-CAH.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0002838148151335096,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "COR.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-COR.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.00034349430592128805,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "CTAS.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-CTAS.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.000612209420970844,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "EXPD.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-EXPD.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "FAST.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-FAST.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.00025963039336962535,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "GWW.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-GWW.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "ORLY.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-ORLY.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0,
+    "ex_dates": 0,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "RSG.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-RSG.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.001105605761396622,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "SCCO.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-SCCO.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0003640545272781681,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "TT.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-TT.US-1d"
+   },
+   {
+    "bars": 36,
+    "drag": 0.0005874022420738756,
+    "ex_dates": 1,
+    "family": "buy_and_hold",
+    "flips_all": 0,
+    "flips_ex": 0,
+    "instrument": "WM.US",
+    "near": null,
+    "state": "NET",
+    "strategy_id": "HOLD-WM.US-1d"
+   }
+  ],
+  "material": false,
+  "max_drag": 0.004416876173171103,
+  "measured_m1": 29,
+  "not_measured": true,
+  "share_all": 0.0,
+  "unmeasured_m1": [],
+  "unmeasured_m2": [
+   [
+    "S-BG-0238",
+    "no bad-luck dial"
+   ],
+   [
+    "S-BG-0239",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-LRCX.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-AAPL.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-MSFT.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-AVGO.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-COST.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-TJX.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-LIN.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-CAT.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-DE.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-ADI.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-AZO.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-CAH.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-COR.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-CTAS.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-EXPD.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-FAST.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-GWW.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-ORLY.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-RSG.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-SCCO.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-TT.US-1d",
+    "no bad-luck dial"
+   ],
+   [
+    "HOLD-WM.US-1d",
+    "no bad-luck dial"
+   ]
+  ],
+  "us_legs": 29
+ },
+ "verdict": "NOT MEASURED"
+}
