@@ -204,3 +204,47 @@ the estate is quiet and falls when its own heavy work runs (steps 1b and 3.1); n
 see that work, and a census can. O1 (keep RED) is the fallback if step 4 finds no window or finds J5 below 10x inside
 windows. The three bounds (heavy CPU, wait, unmeasured nights) are new numbers in a decision path; step 4 fixes the first
 two from a night's census before any scored run, and they go to Hussain with the ask.
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**Question.** Over a night, (a) does the estate's heavy work fall to a census window, and how long is the wait for one;
+(b) inside a window, does J5 hold its 10x bar; (c) does the census separate J5's level, in-window from out-of-window?
+
+**The gate:** `scripts/mc_rcl1468_2_census_window.py`, committed alone after this and run once as committed, starting the
+evening it is committed, for 10 hours. Record `artifacts/mc_rcl1468_2_census_window/run_2026-12-22.json`.
+
+**The census (fixed now):** `research/cl1468/estate_census_sampler.py`'s `census()` as committed at e406d02f, unchanged:
+the summed 1-second CPU percent of python processes whose command line names pytest, a `scripts/mc_` gate, a close or
+release build, or `run_specifications`, excluding the gate's own process tree.
+- **Heavy bound H = 100%** (one core's worth). Chosen a priori: the 2026-12-22 afternoon's minimum was 173%, so the bound
+  excludes every sample of a busy hour, and J5's own two arms use about one to two cores; no night-time census exists to
+  derive it from, which is why it is a priori.
+- **A window** opens after 5 consecutive census samples, one a minute, at or under H.
+
+**The J5 reading (unchanged from CL-469):** one pair of the shipped arms, 15 s each; J5 holds on a pair iff SHARED
+publishes at least 10 x max(1, build publishes) and nothing defers. A trial is 10 pairs in ABBA order.
+- **In-window trials:** each time a window opens, one trial; then the census restarts its count of 5 (so trials in
+  one long window are spaced at least 5 minutes apart). The census reading just after the trial is recorded, and a
+  trial whose after-reading is above H is reported as "window broken", still scored.
+- **Out-of-window controls:** at 1, 4 and 7 hours after the start, one trial whatever the census reads; its census
+  reading at its start is recorded.
+
+**Decision rule (fixed now).**
+- **VOID:** any pair with 0 build publishes, or the gate's own run crashes.
+- **NO WINDOW:** no window opens in the 10 hours. Then O3 FAILS for want of a window (the wait is longer than a night),
+  and the recommendation falls back to O1.
+- **O3 HOLDS:** at least 2 in-window trials, and pooled over every in-window pair, at least 90% of pairs hold J5 AND the
+  geometric-mean ratio is at least 12 (the quiet-day level, about 12.8, less its spread).
+- **O3 FAILS:** windows come but the in-window pairs miss either clause. Then the census does not find the quiet J5
+  needs; fall back to O1.
+- **Reported, deciding nothing:** the time to the first window from the start (the wait bound's evidence) and the share of
+  census minutes at or under H; each trial's pairs, geometric mean and census; the out-of-window controls' pooled share
+  and geometric mean beside the in-window ones (the separation, (c)).
+
+**Materiality.** Nothing about J5's bar or reading moves; the test is WHEN it is read. H and the wait bound are new
+numbers in a decision path; if O3 holds they go to Hussain with the ask, the wait bound set from this run's time to the
+first window.
+
+**Prediction, written now:** at least one window opens after midnight UTC, when the builders' sessions are quieter; the
+in-window pairs hold (90%+ at or above 10x, geometric mean near 13); the controls read lower when they land on heavy
+work. The risk, carried: the nightly promotion and the close queue run at night, so the estate may never fall under H.
