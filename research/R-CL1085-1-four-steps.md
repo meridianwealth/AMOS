@@ -1090,3 +1090,68 @@ are §12's, restated in the gate.
   planted sweep-and-reverse. T1 fails for crypto.
 * `--plant-no-gap-size`: I2 sizes with g = 0 in every class. I2's breach share reaches I1's, over 0.05 in US
   equities.
+
+## 16. Step 4c (per class, fresh) — results, against the pre-registration 1f99a51b (gate 8b48b0d8), 2026-12-22
+
+*Dated return.* **Four-step: step 4 of 4 (returned again).**
+* Record: `artifacts/mc_cl1085_crowd_levels.json`, **RED** (on T3 crypto; see the defect below).
+* Plants: `..._plant_sweep.json` RED (T1 crypto swing-low +0.439, interval 0.428 to 0.449, above 0) and
+  `..._plant_no_gap_size.json` RED (I2 equals I1 in every class). Each is RED on its own criterion.
+* Assets: crypto 5, US equities 7, EU/Asia equities 29, FX 8 (2010-2014).
+
+| class | T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low) | T1 | T2: reclaim BEYOND − AT round | provision kept |
+|---|---|---|---|---|
+| crypto | −0.023 (−0.042, −0.007) / −0.031 (−0.072, +0.007) / −0.049 (−0.077, −0.021) | holds | −0.016 (−0.057, +0.025) | no |
+| US equities | −0.055 (−0.116, +0.009) / −0.015 (−0.089, +0.057) / −0.019 (−0.069, +0.032) | holds | +0.004 (−0.067, +0.078) | no |
+| EU/Asia equities | −0.040 (−0.070, −0.009) / −0.044 (−0.075, −0.013) / −0.029 (−0.056, −0.002) | holds | −0.012 (−0.040, +0.017) | no |
+| FX 2010-2014 | −0.044 (−0.124, +0.031) / −0.016 (−0.080, +0.048) / −0.004 (−0.076, +0.069) | holds | +0.004 (−0.013, +0.023) | no |
+
+**T1 holds in every class, on non-overlapping entries and fresh data.**
+* No structural crowd level has its interval above 0. Every point estimate is BELOW its control.
+* The interval lies wholly below 0 for:
+  - crypto: swing low and prior-day low;
+  - EU/Asia equities: all three levels.
+* **Crowd levels are not swept and reversed. Price tends to break through them.** This is the §12 reading,
+  replicated per class.
+
+**T2: the "0.1% beyond a round number" provision is DROPPED in every class.** Beyond is not measurably better than at.
+
+**T3, sizing. A DEFECT in the gate, stated.** The breach test `loss < −1.0` counts a stop filled EXACTLY at its
+level, a loss of exactly the 1.0-unit budget, as a breach, through floating-point rounding (−1.0000001). That is why
+crypto's I2 (g = 0, so I2 = I1) reads 0.486 and fails, and it inflates every I1 and I3 breach share. **The record
+stays RED as run.**
+
+A post-hoc READING, not a criterion: `research/cl1085/t3_tolerance_reading.py`, output beside it. It recomputes the
+breach share with a 1e-9 tolerance on the gate's own entries and fills:
+
+| class (entries) | breach share I1 / I2 / I3 (tolerance) | as gated | mean P&L per unit of risk budget I1 / I2 / I3 | I3 − I1, 95% interval |
+|---|---|---|---|---|
+| crypto (7,144) | 0.000 / 0.000 / 0.000 | 0.486 / 0.486 / 0.250 | −0.018 / −0.018 / −0.019 | −0.001 (−0.042, +0.038) |
+| US equities (1,035) | **0.085** / **0.007** / 0.060 | 0.592 / 0.007 / 0.386 | 0.224 / 0.083 / 0.158 | −0.066 (−0.241, +0.103) |
+| EU/Asia equities (3,848) | **0.120** / **0.008** / 0.083 | 0.682 / 0.008 / 0.513 | 0.146 / 0.054 / 0.149 | +0.003 (−0.117, +0.116) |
+| FX 2010-2014 (503) | 0.002 / 0.000 / 0.002 | 0.356 / 0.000 / 0.107 | 0.048 / 0.009 / 0.050 | +0.002 (−0.135, +0.140) |
+
+**What it says.**
+* **The conventional sizing (I1) breaches its risk budget through GAPS on 8.5% of US-equity trades and 12.0% of
+  EU/Asia-equity trades**: the stop fills past its level at the open.
+* **Gap-aware sizing (I2) holds the budget, under 1% in every class.** It does so by holding a smaller position:
+  0.02/(0.02 + 0.0343), about 37% of I1's size in equities and 19% in FX. Its expected P&L per unit of budget falls
+  in proportion (US equities 0.224 to 0.083). **That is the trade.** A resting stop cannot stop a gap, and the only
+  bot-free protection against it is a smaller position.
+* **Crypto has no gaps**, so I2 equals I1 there.
+* **The wider stop at equal risk (I3)** is no better than I1 in any class, within wide intervals. It meets the
+  pre-registered floor only in crypto (lower bound −0.042 > −0.05), where it halves the stop-outs (0.289 against
+  0.560 of entries stopped at or past the budget) at the same expected return. **Recommended for crypto only; not
+  for equities or FX.**
+
+**What the results do to §14 (as written in §14.3).**
+* H1 stands in every class: the strategy's own distance, with no crowd heuristic.
+* The round-number provision is dropped.
+* I2 is recommended for equities and FX, with its cost stated.
+* I3 is recommended for crypto only.
+* J (sweep detector, close-beyond exit, cluster offset) stays not recommended.
+* The record's RED is the gate's float defect, shown by the tolerance reading. No criterion was changed after the
+  run.
+
+**The drill step skipped (drill step 23).** Step 14's break-test of the GATE itself: a plant at exactly the budget,
+a stop filled at its level, would have caught the equality case before the run.
