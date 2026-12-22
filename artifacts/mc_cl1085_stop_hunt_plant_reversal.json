@@ -1,0 +1,110 @@
+{
+  "G": {
+    "XBTUSD": {
+      "113bps": {
+        "not_pierced_on_binance": "18",
+        "pierced_on_kraken": 576,
+        "share": 0.03125
+      },
+      "75bps": {
+        "not_pierced_on_binance": "21",
+        "pierced_on_kraken": 609,
+        "share": 0.034482758620689655
+      },
+      "fetched_utc": "2026-12-22T17:32:40+00:00",
+      "hours_overlapping": 718,
+      "sha256": "4fa69373f333fdf1"
+    },
+    "XRPUSD": {
+      "113bps": {
+        "not_pierced_on_binance": "38",
+        "pierced_on_kraken": 532,
+        "share": 0.07142857142857142
+      },
+      "75bps": {
+        "not_pierced_on_binance": "21",
+        "pierced_on_kraken": 580,
+        "share": 0.03620689655172414
+      },
+      "fetched_utc": "2026-12-22T17:32:40+00:00",
+      "hours_overlapping": 718,
+      "sha256": "d30b8f595a40cf0c"
+    }
+  },
+  "R24": {
+    "green": [
+      "unplanted: on ETH and SOL, hunted below the shuffled null at both seeds (R1), in-band not above out-of-band + 0.05 (R2), >= 0.70 market-wide (R3); exit 0"
+    ],
+    "red": [
+      "--plant-reversal: every first pierce is made to trade back to the entry within 4 h, so hunted exceeds the null and R1 fails -> RED (exit 1)",
+      "--plant-round: every in-band pierce is made to reverse, so the in-band hunted rate exceeds out-of-band + 0.05 and R2 fails -> RED (exit 1)",
+      "--plant-local: each hunted pierce is paired with a random BTC bar, so the market-wide share falls under 0.70 and R3 fails -> RED (exit 1)"
+    ],
+    "same_path": "the step-1 measurement's definitions (research/cl1085/stop_hunt_step1.py), restated; no shipped module decides here",
+    "seeds": {
+      "fixed": [
+        20261222
+      ],
+      "fresh": [
+        20261223
+      ]
+    }
+  },
+  "assets": {
+    "ETH-USD": {
+      "R1": false,
+      "R2": true,
+      "R3": "False",
+      "entries": 1439,
+      "hunted_rate": 1.0,
+      "in_band": {
+        "pierced": 104,
+        "rate": 1.0
+      },
+      "market_wide": {
+        "hunted_paired": 1277,
+        "share": 0.46985121378230227
+      },
+      "null_hunted": {
+        "20261222": 0.7198529411764706,
+        "20261223": 0.7130242825607064
+      },
+      "out_band": {
+        "pierced": 1173,
+        "rate": 1.0
+      },
+      "pierced": 1277
+    },
+    "SOL-USD": {
+      "R1": false,
+      "R2": true,
+      "R3": "False",
+      "entries": 1422,
+      "hunted_rate": 1.0,
+      "in_band": {
+        "pierced": 38,
+        "rate": 1.0
+      },
+      "market_wide": {
+        "hunted_paired": 1296,
+        "share": 0.2986111111111111
+      },
+      "null_hunted": {
+        "20261222": 0.793205317577548,
+        "20261223": 0.7934863064396743
+      },
+      "out_band": {
+        "pierced": 1258,
+        "rate": 1.0
+      },
+      "pierced": 1296
+    }
+  },
+  "plants": {
+    "local": false,
+    "reversal": true,
+    "round": false
+  },
+  "prereg": "research/R-CL1085-1-four-steps.md section 10, ad6033fa",
+  "verdict": "RED"
+}

@@ -808,3 +808,44 @@ GREEN = R1, R2 and R3 hold on both assets (exit 0); any failing reads RED (exit 
 first pierce are reflected back to the entry within 4 h, so the hunted rate exceeds the null and R1 fails);
 `--plant-round` (the in-band pierces are all made to reverse, so R2 fails); `--plant-local` (ETH's hunted pierce
 bars are de-correlated from BTC by pairing each with a random BTC bar, so R3 fails).
+
+## 11. Step 4c (fresh) — results, against the pre-registration ad6033fa (2026-12-22, A9)
+
+*Dated return, 2026-12-22.* **Four-step: step 4 of 4 (returned).** Gate `scripts/mc_cl1085_stop_hunt.py`, committed
+alone at 3238e8c8. Record: `artifacts/mc_cl1085_stop_hunt.json` (**RED**); plants: `..._plant_reversal.json`,
+`..._plant_round.json`, `..._plant_local.json`, each RED on its own criterion. Kraken OHLC saved once at
+`research/cl1085/kraken_ohlc_60_XBTUSD.json` (sha256 4fa69373f333fdf1) and `..._XRPUSD.json` (d30b8f595a40cf0c),
+fetched 2026-12-22T17:32:40Z.
+
+**Disclosed, a look before the record.** The gate was first run once before its commit landed: the commit was
+refused for a raw `open()` write of the Kraken file, then landed with that write through `write_record`. That
+first run's numbers are identical to the record's (deterministic, same saved file). It is counted as a look,
+not hidden. The drill step it skipped is 13's order (gate committed alone, THEN run).
+
+| asset (2023 on, 113 bps) | pierced | hunted | null hunted (20261222 / 20261223) | R1 | in-band / out-of-band hunted (in-band N) | R2 | market-wide with BTC | R3 |
+|---|---|---|---|---|---|---|---|---|
+| ETH-USD | 1,277 | 0.415 | 0.720 / 0.713 | holds | 0.394 / 0.417 (104) | holds | 0.579 (530) | **fails** |
+| SOL-USD | 1,296 | 0.515 | 0.793 / 0.793 | holds | 0.553 / 0.514 (38) | holds | 0.382 (668) | **fails** |
+
+**G (descriptive):** of hourly entries pierced on Kraken within 24 h, the share NOT pierced on Binance in the
+same hours: XBTUSD 0.034 (21 of 609) at 75 bps, 0.031 (18 of 576) at 113 bps; XRPUSD 0.036 (21 of 580) at 75 bps,
+0.071 (38 of 532) at 113 bps. All at or below 0.20: venue-local pierces are rare on Kraken's own prices in this
+window (718 overlapping hours).
+
+### What the results do to the recommendation (§9.3, applied as written)
+
+* **R1 holds on fresh assets: the cascade reading stands.** A pierce continues more than chance, so the
+  confirmation (H5) and the wider level (H4) are not re-opened by this test.
+* **R2 holds: round-number avoidance (H2) stays closed.**
+* **R3 FAILS on both: the "mostly market-wide" reading does NOT generalise past BTC and XRP.** On ETH 42%, and on
+  SOL 62%, of the reversed pierces fall in bars where BTC did not drop. They are asset-specific moves. Per §9.3,
+  G2's "costs nothing measurable" is re-examined: an asset-specific move is still a move on every venue, so an
+  index trigger does not spare it either. What an index spares is a VENUE-LOCAL move, and arm G measures that
+  directly on Kraken's own prices: 3-7% of pierces. **G2 stands, restated: a small guard (3-7% of pierces in
+  this window), not a free one; its costs (index lag, fallback to last in an index outage) are unmeasured.**
+* **The plain-words finding is restated, not withdrawn.** Other traders cannot see the stop, and the
+  documented hunts were by parties who could. The stops that reverse are hit mostly by moves that also happen
+  on another venue (93-97% on Kraken vs Binance), whether market-wide (BTC, XRP) or asset-specific (ETH, SOL).
+  Nothing here measures the venue acting on stops it holds.
+* **A-F and H unchanged.** G2 (index, stop-loss market) recommended, with its gain measured at 3-7% and its
+  costs unmeasured.
