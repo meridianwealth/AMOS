@@ -219,3 +219,51 @@ measurement's verdict is right and its stated magnitude is wrong.
 diagnostic. E2 and E3 for section 3's reasons.
 
 **Four-step: step 3 of 4**
+
+
+## 5. Step 4a: pre-registration (fixed before the gate runs on its seeds)
+
+**Simulation leg:** scripts/mc_cl1522_exactness.py
+
+**Gate:** scripts/mc_cl1522_exactness.py (committed alone after this section)
+**Gate under test:** `scripts/mc_f70_data_acts.py` at blob `e519b48d3641437e1926a034ce700c529d68f70d`
+**Gate under test:** `adaptive_apex/series/split_adjust.py` at blob `9fb9621a33ae33849877884a68d16e9a10d30f4f`
+(the gate reads both pins from `research/cl1522/pins.json`, committed with this section, and refuses to
+run if either file differs)
+**Seeds:** 20270307 and 20270308, one run each, records artifacts/mc_cl1522/run1.json and run2.json.
+Neither seed was run before.
+**Seeds already seen (design only, never scored here):** 20261013, 71, 739972, 20270301 to 20270306.
+
+**Deciding inputs:** C1, C2, C3, C4
+
+**Arms**, each in its own process, over the F70 gate's own `part_s`/`judge_s` and `part_s9`/`judge_s9`:
+- `off_none`: step off, nothing planted;
+- `on_none`: LOCATED_STEP on in-process (the switch is parked), nothing planted;
+- `off_declared`: step off; every APPLIED result loses one real bar 10 bars after its applied bar and
+  declares it in `dropped`;
+- `off_silent`: the same bar lost, undeclared.
+
+Each arm is read three ways: E1 (the gate as it is), E4 (by date, no bar missing) and E3 (by date,
+missing equals declared), which differ only in the two exactness expressions.
+
+**Criteria (the claim under test is E0: the gate as it stands judges its worlds correctly):**
+- **C1:** `off_none`: E1 reads S1, S4, S6 and S9 True, and E4's exact equals E1's on every judged row.
+- **C2:** `off_declared`: E1 reads S1 False.
+- **C3:** `off_silent`: E1 reads S1 False.
+- **C4:** `on_none`: E4's exact equals E1's on every judged row, bars missing or not.
+
+**Outcome rule:** GREEN if C1 to C4 hold on both seeds: E0 stands and no check changes. RED otherwise: E0
+is not recommended, and E4 is reopened on the measured disagreement.
+
+**Materiality:** every criterion is a boolean or an exact count of zero; one row decides. No tolerance.
+
+**Feasibility, declared before scoring:** each deciding input is counted from its decision times, S1's seen
+raw rows that the shipped rule APPLIES with the step off and nothing planted (the gate's own
+`raw_seen_applied`), against the floor of 1 (`prereg_feasibility.require_inputs`).
+
+**Reported, deciding nothing, with predictions:**
+- E3 reads S1 True under `off_declared` (its blind spot) and False under `off_silent`;
+- `on_none` may read S4 (or S1, S6, S9) False wherever CL-1549 deletes a real bar, under E1 and E4 alike;
+  the count of its rows with a bar missing is reported;
+- the planted loss rarely reaches S9's young rows (they are mostly held and cut short), so S9 may stay True
+  under the plants.
