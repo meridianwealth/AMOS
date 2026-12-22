@@ -986,3 +986,61 @@ Barbon et al.'s published version.
   levels. Carlin et al. say predation is episodic, and its signature need not be an overshoot.
 * **Nothing found measures stop placement or sizing that avoids crowded levels** (searched). The sizing option
   stays a step 4 simulation.
+
+## 14. Step 3 RETURNED AGAIN — the recommendation restated for every class (2026-12-22, A9)
+
+*Dated return, 2026-12-22.* **Four-step: step 3 of 4 (returned again).** §9 and §11 stand except where this says
+otherwise.
+
+**FIRST, IN PLAIN WORDS.**
+* **Who can see our stop.** In every class we trade, the party that HOLDS our stop can see it: Kraken for crypto,
+  IBKR for most equity stops (it simulates them), the dealer for FX (§12.1). Other traders cannot.
+* **Where real predation happens.** The documented, measured predation is by parties who KNOW the forced flow
+  (§8; §13: Brunnermeier & Pedersen, Barbon et al.).
+* **Computed crowd levels.** A crowd's stop levels can be computed, and stops do cluster there (Osler). On our data,
+  in crypto, US equities and FX, the market goes THROUGH those levels rather than sweeping them and reversing
+  (§12.2, §13).
+* **What actually hurts a resting stop: the gap.** In US equities about one pierce in five opens past a 2% stop,
+  filling a median 50 bps and a p95 343 bps beyond it (§12.1).
+* **What "better than the bait" means on this evidence:**
+  - (1) a level from our own entry and the strategy's own rule, never a crowd heuristic;
+  - (2) never sit exactly AT a round number, where take-profit orders make price reverse (Osler), but at the strategy's own distance;
+  - (3) size each position for the class's measured GAP, not only for the stop distance, so a gap cannot breach the risk budget;
+  - (4) none of this needs the bot alive.
+
+### 14.1 Parts A-H, restated with the scope
+
+* **D (scope) — RE-OPENED and replaced:** the stop question is answered for EVERY live sender and every class we
+  trade or will trade: LiveBot (crypto, Kraken), T2 and the bar loop (equities and ETFs on IBKR, FX), each resting
+  its stop where its venue holds it (§12.1). The signal strategies with no stop level stay their own row (§3.2).
+* **A, B, C, E, F — unchanged** (§3.2), applied per sender: the switch per sender, OFF by default (A3+A1); halts
+  and the dead-man spare a resting stop (B2); a restart reads the stop's state from the venue or broker (C2); the
+  operator door (E1); `stop_bps` 0.0 means no stop rule (F1).
+* **G (trigger) — per class.** Crypto: Kraken `index` with a stop-loss market order (G2, §11). US equities: IBKR's
+  default `Last` on a simulated stop, market on trigger. Gap fills are the measured risk, and a stop-limit would go
+  unfilled on exactly those gaps (§7.2's reasoning, the same in equities). FX: IBKR's default single bid/ask.
+* **H (level) — H1, the strategy's own distance from OUR entry** (a percent or an ATR multiple), which measured no
+  different from a non-crowd level (§12.2). **NEW, provisional:** where that level falls within 0.1% of a round
+  number, it is moved to 0.1% BEYOND it (Osler's take-profit reversals sit AT round numbers). Step 4 tests "at" against
+  "beyond" before this is kept.
+
+### 14.2 Two new parts
+
+* **Part I — sizing.** I1: size by the stop distance only (the conventional retail rule). I2: size by the stop
+  distance PLUS the class's measured gap overshoot (the p95 of §12.1: equities 343 bps at a 2% stop, FX 832, crypto
+  0), so the loss at the stop, gap included, stays inside the risk budget. I3: a wider stop at a smaller size, at
+  equal risk (the one §12.3 option that survives without the bot). **Recommend I2 for every class**: it answers
+  the measured failure of a resting stop (the gap), needs no bot, and changes no venue order. **I3 is tested in
+  step 4** and recommended only if it does not lower expected return per unit risk.
+* **Part J — the sweep detector, close-beyond exit and cluster offset: NOT recommended.** Each either needs the bot
+  alive (the dead-bot gap E3 closed) or acts on a sweep-and-reverse our data does not show (§12.2, §12.3).
+
+### 14.3 What step 4 must be able to overturn, per class, on NON-OVERLAPPING entries
+
+* **T1** the §12.2 crowd-versus-control result, re-run with one entry per horizon (no overlap) and a block-bootstrap
+  interval: if any structural crowd level shows a wick rate ABOVE its control with the interval excluding zero, in
+  any class, H1's "no crowd effect" falls for that class.
+* **T2** round number AT versus 0.1% BEYOND: if "beyond" is not lower in reversal-after-stop than "at", H's new
+  provision is dropped.
+* **T3** sizing I1 / I2 / I3: the share of stop-outs whose loss, gap included, exceeds the risk budget (I2 must hold it
+  under 5% where I1 does not), and expected return per unit risk (I3 kept only if not lower than I1).
