@@ -127431,3 +127431,39 @@ RULINGS: none given. PROVISIONAL for Hussain through amos-assistant: R-CL1159-1 
 LEFTOVERS: CL-1253 still OPEN in this hand — `OPEN — waits on R-CL1253-1 (the §46.3 wording)`
 
 FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_f53_hand7_part2.py`, `adaptive_apex/governance/fold_notes/F53-MILESTONE-UNSCORED.json` (CL-1159 DONE), `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 1844 — F284 / CL-1135: R-CL1135-1 E3X-K BUILT as ruled (timing routes sized on the intercept over their own instrument held), and CL-1500 logged (2026-12-22)
+
+*Session A7, worktree wt-A7, cluster F284-EDGE-AGAINST-ZERO. Ruled by Hussain in addendum 1834 (4), verbatim "yes".*
+
+**The gap (R3).** The sizer and the scale test measured a strategy's edge against zero. A timing rule that was long its instrument part of the time was credited with that instrument's drift as if it were timing skill. KC1 (addendum 130) asks "better than buying and holding?" only at creation. Live on 2026-12-21: S-BG-0238 was SIZED on a mean of +0.0015 a bar, with beta 0.24 on AMD.US and an exposure-matched intercept that was not positive. Research note `research/R-CL1135-1-edge-against-zero.md`: steps 0bd0d70f, b2afe117, 11f1b9e9 and 85781c21; gates 74bb01ae, 07df03e4 and f62f150d; results d6b14d62; sources read raw 6bd85ba5.
+
+**What was built (f787926b).**
+- `adaptive_apex/testing/evidence_sizing.py`: the status `NO_TIMING_EDGE`; `evidence_sizing(..., benchmark_returns=, timing_route=)`; `_against_the_hold`; `benchmark_over_bars`. On a timing route, a SIZED record is re-read against its own instrument held, over the same steps. The intercept is mean(r) - exposure x instrument mean, with exposure = n_informative / n. If it is not positive, the record becomes NO_TIMING_EDGE with size 0. Otherwise the Kelly numerator is the intercept per informative step, capped at today's fraction, because Kelly against cash is the ceiling (Thorp 2006, sec. 7.1, read raw).
+- `adaptive_apex/testing/budget_estimator.py` `estimate_budget`: passes the benchmark through, and gives NO_TIMING_EDGE its own branch beside NON_POSITIVE (sizing 0.0, no range).
+- `scripts/t2_live_run.py` `_budget_for`: a timing route is any `family` but `buy_and_hold`. The benchmark is the equal-weight mean over legs of each leg's held-series cached daily closes (`t0_parity.held_series`, the file `_price_of` reads), on the path's own bar dates and over the same a > 0 steps. It is never read from `consumed_bars.jsonl` (CL-1500).
+- The scale test (`scheduler.pilot_eligibility_from_evidence`) already refuses any record that is not SIZED, so a NO_TIMING_EDGE timer never reaches G6-2.
+
+**What it does that the check does not require.** Every timing record's basis states the intercept and its parts (mean, exposure, instrument mean). A reader can see WHY a timer is or is not sized, and the HOLD route is named as the door the premium enters through.
+
+**Two design choices made while building, both narrower than the ruling and stated for review.**
+- **The record gains no field.** The intercept is in the basis text. `tests/test_f101_sizer_fixed_fee.py` pins the record field for field, and its key whitelist was not edited to fit this build.
+- **A timing route whose instrument series is not cached over every step KEEPS today's record**, with "timing edge UNMEASURED" in its basis. Zeroing it reddened `tests/test_evidence_sizing.py`'s planted runner, whose world has no cached series. Today's ruled sizing stands until the series exists.
+
+**Measured.**
+- Plants `tests/test_cl1135_edge_benchmark.py`: 10 tests, all RED on 6fd9a43a.
+- Live, read-only (`research/cl1135/measure_built.py`): S-BG-0238 SIZED 0.0073 to NO_TIMING_EDGE 0. Every HOLD leg and every other timer is unchanged. S-BG-14325 stays 0.738 because both of its fractions sit at the cap.
+- Tests: focused 859 collected, 859 passed; live lane 2 collected, 2 passed. The first focused run read 857 of 859; the two reds are the two design choices above, cured in the build, not in the tests.
+
+**Found while building.**
+- CL-1500 (logged through the door; vault c007f63c, lines 18bbabea): BTC-USD.CC's closed bars are consumed as trusted and restated by the vendor in the next publish.
+- MXNZAR.FOREX's held daily cache steps x1000 between 2025-05-01 (0.0009) and 2025-05-02 (0.9459). A benchmark read through it inherits the break. The damage is bounded because a benchmark can only lower a size, never raise it. To be logged through the door after this addendum.
+
+**R-CL1135-2** (whether §43 G6-2 should read the exposure-matched excess for timing routes, by §51) is raised, not recommended, and not built.
+
+RULINGS: R-CL1135-1 RULED in addendum 1834 (4), built here as ruled. R-CL1135-2 raised, not recommended (amos-assistant holds it). No PROVISIONAL.
+
+LEFTOVERS: MXNZAR held-series x1000 break — `OPEN — to be logged through the door`
+
+FILES. `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1135_edge_benchmark.py`, `research/cl1135/measure_built.py`, `MILESTONE_LEDGER.md` (this addendum).
