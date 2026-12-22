@@ -392,8 +392,17 @@ def _restated(root: str) -> Tuple[str, Optional[str]]:
     unread = sum(1 for g in got if g.get("cause") == "UNREAD")
     hits = len(got) - unread
     day = _newest(r.get("consumed_on") for r in rows)
+    # F43 / CL-1500 (R-CL1500-1, PROVISIONAL): which LEG drifted, and how far.
+    # A count of restated returns cannot tell 1 bp from 12%; the leg's drift
+    # (booked over the vendor's closes today, log) can. Decides nothing.
+    legs = hr.legs_drift(rows, _jsonl(root, T1_REL) or [],
+                         _jsonl(root, REGISTRY_REL) or [], series)
+    moved = [g for g in legs if g.get("drift")]
+    worst = (f"; {len(moved)} leg(s) booked off the vendor's closes, largest "
+             f"{moved[0]['strategy_id']} {moved[0]['drift'] * 100:+.1f}% (log)"
+             if moved else "; no leg booked off the vendor's closes")
     return (f"{hits} of {len(rows)} consumed returns restated by the vendor since T1 "
-            f"booked them, {unread} series unread; booked returns unchanged "
+            f"booked them, {unread} series unread{worst}; booked returns unchanged "
             "(re-marking waits on Q1)"), day
 
 

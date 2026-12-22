@@ -513,6 +513,105 @@ def restated_line(rows: Sequence[Mapping], consumed: int, run_on: str) -> str:
             "UNCHANGED (re-marking waits on Q1).")
 
 
+#: F43 / CL-1500, R-CL1500-1 (PROVISIONAL, switch OFF): when True, a consumer
+#: would read a leg's RE-MARKED equity (booked x exp(-drift)) in place of its
+#: booked equity. Judge question Q1 decides whether booked returns are restated;
+#: until it is ruled the re-marked figure is read and shown, and decides nothing.
+REMARK_BOOKED = False
+
+
+def leg_drift(consumed_rows: Sequence[Mapping], steps: Sequence[Mapping],
+              series: Sequence) -> dict:
+    """How far ONE T1 leg's booked equity stands from the vendor's closes as
+    they are today, over the bars it was exposed to: F43 / CL-1500.
+
+    A held step books `equity *= close / previous close` from the publish in
+    hand, and never revisits a bar (`t1_paper.step_paper`). When the vendor
+    restates a consumed close before the next step, the next step reads the
+    restated previous close, and the restatement is lost from the booked chain
+    (measured on HOLD-BTC-USD.CC-1d: its equity is the exact chain of the
+    consumed returns, 39 of 39 steps; research/R-CL1500-1-booked-on-restated-closes.md).
+
+    `drift` is the sum, over EXPOSED bars whose consumed return
+    `compare_consumed` says DIFFERS from today's, of (consumed log return -
+    today's log return). Returns, never levels, so a uniform back-adjustment
+    of history is drift only at its ex-date. `re-marked equity = booked x
+    exp(-drift)`.
+
+    A bar is EXPOSED when the leg was held at the end of the step before it
+    (an entry fills at the bar's close; an exit fills at it too, so the exit
+    bar is exposed). A step over more than one bar that traded cannot be
+    attributed bar by bar: its bars are UNATTRIBUTED and not charged. The
+    newest consumed bar is named `provisional`: today's close of it may still
+    move. A bar dated before the series' first `consumed_on` is
+    `before_record`, not charged: its consumed row was not what was booked.
+    It RECORDS; whether the re-mark is booked is Q1 (`REMARK_BOOKED`).
+    """
+    exposed: List[str] = []
+    unattributed: List[str] = []
+    prev_held = False
+    for s in steps:
+        bars = [str(b[0]) for b in (s.get("bar_equity") or [])]
+        if len(bars) > 1 and int(s.get("trades_this_step") or 0) > 0:
+            unattributed.extend(bars)
+        elif prev_held:
+            exposed.extend(bars)
+        prev_held = bool(s.get("held"))
+    first: Dict[str, Mapping] = {}
+    for r in consumed_rows:
+        first.setdefault(str(r.get("date")), r)
+    # A bar dated before the record's first consumption was booked before the
+    # record existed: a row written later is not what was booked (HOLD-BTC's
+    # pre-CL-482 bars, consumed_on 2026-11-11 for dates from 2026-10-30).
+    began = min((str(r.get("consumed_on")) for r in consumed_rows
+                 if r.get("consumed_on")), default=None)
+    before = sorted(d for d in exposed if began is not None and d < began)
+    on = set(exposed) - set(before)
+    mine = [first[d] for d in sorted(first) if d in on]
+    cmp = compare_consumed(mine, series)
+    now = {str(d): float(v) for d, v in series}
+    drift, restated = 0.0, []
+    for d in cmp["differs"]:
+        r = first[d["date"]]
+        then = math.log(float(r["value"]) / float(r["prev_value"]))
+        cur = math.log(now[r["date"]] / now[r["prev_date"]])
+        drift += then - cur
+        restated.append(r["date"])
+    return {"drift": drift, "exposed": sorted(on), "unattributed": unattributed,
+            "before_record": before,
+            "restated": restated, "compared": cmp["compared"],
+            "vanished": cmp["vanished"],
+            "provisional": max(first) if first else None}
+
+
+def legs_drift(consumed_rows: Sequence[Mapping], state_rows: Sequence[Mapping],
+               registry_rows: Sequence[Mapping],
+               series_by_key: Mapping[str, Sequence]) -> List[dict]:
+    """`leg_drift` for every registered single-instrument leg, largest
+    absolute drift first. A leg whose series the caller could not read is
+    UNREAD, never clean (CL-1266's rule), and sorts last."""
+    steps: Dict[str, List[Mapping]] = {}
+    for s in state_rows:
+        steps.setdefault(str(s.get("strategy_id")), []).append(s)
+    by_series: Dict[str, List[Mapping]] = {}
+    for r in consumed_rows:
+        by_series.setdefault(str(r.get("series")), []).append(r)
+    out: List[dict] = []
+    for reg in registry_rows:
+        sid, sym = str(reg.get("strategy_id")), reg.get("instrument")
+        if not sym or sid not in steps:
+            continue
+        key = f"{sym}|{reg.get('interval') or '1d'}"
+        series = series_by_key.get(key)
+        if series is None:
+            out.append({"strategy_id": sid, "series": key, "cause": "UNREAD"})
+            continue
+        got = leg_drift(by_series.get(key, []), steps[sid], series)
+        out.append({"strategy_id": sid, "series": key, **got})
+    out.sort(key=lambda g: (g.get("cause") == "UNREAD", -abs(g.get("drift") or 0.0)))
+    return out
+
+
 def measure(repo, run_on: str, *, write: bool = True) -> dict:
     """Every registered holder leg's reading on today's cache. Called by the
     tester cycle (`scripts/loop_tester.py`), guarded there; reads the stores
