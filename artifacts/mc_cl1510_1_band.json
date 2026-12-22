@@ -1,0 +1,333 @@
+{
+  "arms": {
+    "O0": {
+      "H1_H": {
+        "holds": true,
+        "n": 17500,
+        "rate": 0.0,
+        "refused": 0
+      },
+      "H1_W": {
+        "holds": true,
+        "n": 17500,
+        "rate": 0.0,
+        "refused": 0
+      },
+      "H2": {
+        "holds": false,
+        "n": 52500,
+        "refused": 0
+      },
+      "H3": {
+        "1510": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.0,
+          "refused": 0
+        },
+        "1762656369": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.0,
+          "refused": 0
+        },
+        "20261222": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.0,
+          "refused": 0
+        }
+      },
+      "H4": {
+        "absent_refused": false,
+        "equal_admitted": true,
+        "holds": false
+      },
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": false,
+        "H4": false
+      }
+    },
+    "O1'": {
+      "H1_H": {
+        "holds": true,
+        "n": 17500,
+        "rate": 5.714285714285714e-05,
+        "refused": 1
+      },
+      "H1_W": {
+        "holds": true,
+        "n": 17500,
+        "rate": 0.00011428571428571428,
+        "refused": 2
+      },
+      "H2": {
+        "holds": true,
+        "n": 52500,
+        "refused": 52500
+      },
+      "H3": {
+        "1510": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9032,
+          "refused": 15806
+        },
+        "1762656369": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9002285714285714,
+          "refused": 15754
+        },
+        "20261222": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9019428571428572,
+          "refused": 15784
+        }
+      },
+      "H4": {
+        "absent_refused": true,
+        "equal_admitted": true,
+        "holds": true
+      },
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      }
+    },
+    "O1-10": {
+      "H1_H": {
+        "holds": false,
+        "n": 17500,
+        "rate": 0.0017142857142857142,
+        "refused": 30
+      },
+      "H1_W": {
+        "holds": false,
+        "n": 17500,
+        "rate": 0.0037714285714285714,
+        "refused": 66
+      },
+      "H2": {
+        "holds": true,
+        "n": 52500,
+        "refused": 52500
+      },
+      "H3": {
+        "1510": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9497714285714286,
+          "refused": 16621
+        },
+        "1762656369": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9502857142857143,
+          "refused": 16630
+        },
+        "20261222": {
+          "holds": true,
+          "n": 17500,
+          "rate": 0.9506285714285714,
+          "refused": 16636
+        }
+      },
+      "H4": {
+        "absent_refused": true,
+        "equal_admitted": true,
+        "holds": true
+      },
+      "holds": {
+        "H1": false,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      }
+    },
+    "O1-50": {
+      "H1_H": {
+        "holds": true,
+        "n": 17500,
+        "rate": 0.0,
+        "refused": 0
+      },
+      "H1_W": {
+        "holds": true,
+        "n": 17500,
+        "rate": 0.0,
+        "refused": 0
+      },
+      "H2": {
+        "holds": true,
+        "n": 52500,
+        "refused": 52500
+      },
+      "H3": {
+        "1510": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.7490285714285714,
+          "refused": 13108
+        },
+        "1762656369": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.7466285714285714,
+          "refused": 13066
+        },
+        "20261222": {
+          "holds": false,
+          "n": 17500,
+          "rate": 0.7488,
+          "refused": 13104
+        }
+      },
+      "H4": {
+        "absent_refused": true,
+        "equal_admitted": true,
+        "holds": true
+      },
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": false,
+        "H4": true
+      }
+    }
+  },
+  "competing_arms_red": {
+    "O0 reds H2": true,
+    "O1-10 reds H1": true,
+    "O1-50 reds H3": true
+  },
+  "gate": "mc_cl1510_1_band",
+  "newest": {
+    "005930.KO": "2026-12-22",
+    "1308.HK": "2026-12-22",
+    "AAPL.US": "2026-12-22",
+    "ADI.US": "2026-12-22",
+    "AI.PA": "2026-12-22",
+    "ASML.AS": "2026-12-22",
+    "AVGO.US": "2026-12-22",
+    "AZO.US": "2026-12-22",
+    "BHP.AU": "2026-12-22",
+    "BTC-USD.CC": "2026-12-22",
+    "CAH.US": "2026-12-22",
+    "CAT.US": "2026-12-22",
+    "COR.US": "2026-12-22",
+    "COST.US": "2026-12-22",
+    "CTAS.US": "2026-12-22",
+    "DE.US": "2026-12-22",
+    "DOL.TO": "2026-12-21",
+    "DPLM.LSE": "2026-12-22",
+    "EXPD.US": "2026-12-22",
+    "FAST.US": "2026-12-22",
+    "GWW.US": "2026-12-22",
+    "IMO.TO": "2026-12-21",
+    "ISUS.LSE": "2026-12-07",
+    "LIN.US": "2026-12-22",
+    "LRCX.US": "2026-12-22",
+    "MSFT.US": "2026-12-22",
+    "ORLY.US": "2026-12-22",
+    "PME.AU": "2026-12-22",
+    "RSG.US": "2026-12-22",
+    "SCCO.US": "2026-12-22",
+    "STN.TO": "2026-12-21",
+    "TIH.TO": "2026-12-21",
+    "TJX.US": "2026-12-22",
+    "TT.US": "2026-12-22",
+    "WM.US": "2026-12-22"
+  },
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "roster": [
+    "005930.KO",
+    "1308.HK",
+    "AAPL.US",
+    "ADI.US",
+    "AI.PA",
+    "ASML.AS",
+    "AVGO.US",
+    "AZO.US",
+    "BHP.AU",
+    "BTC-USD.CC",
+    "CAH.US",
+    "CAT.US",
+    "COR.US",
+    "COST.US",
+    "CTAS.US",
+    "DE.US",
+    "DOL.TO",
+    "DPLM.LSE",
+    "EXPD.US",
+    "FAST.US",
+    "GWW.US",
+    "IMO.TO",
+    "ISUS.LSE",
+    "LIN.US",
+    "LRCX.US",
+    "MSFT.US",
+    "ORLY.US",
+    "PME.AU",
+    "RSG.US",
+    "SCCO.US",
+    "STN.TO",
+    "TIH.TO",
+    "TJX.US",
+    "TT.US",
+    "WM.US"
+  ],
+  "seeds": [
+    1510,
+    20261222,
+    1762656369
+  ],
+  "used": [
+    "005930.KO",
+    "1308.HK",
+    "AAPL.US",
+    "ADI.US",
+    "AI.PA",
+    "ASML.AS",
+    "AVGO.US",
+    "AZO.US",
+    "BHP.AU",
+    "BTC-USD.CC",
+    "CAH.US",
+    "CAT.US",
+    "COR.US",
+    "COST.US",
+    "CTAS.US",
+    "DE.US",
+    "DOL.TO",
+    "DPLM.LSE",
+    "EXPD.US",
+    "FAST.US",
+    "GWW.US",
+    "IMO.TO",
+    "ISUS.LSE",
+    "LIN.US",
+    "LRCX.US",
+    "MSFT.US",
+    "ORLY.US",
+    "PME.AU",
+    "RSG.US",
+    "SCCO.US",
+    "STN.TO",
+    "TIH.TO",
+    "TJX.US",
+    "TT.US",
+    "WM.US"
+  ],
+  "verdict": "GREEN"
+}

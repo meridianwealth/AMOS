@@ -222,3 +222,68 @@ session) is the step-1 proxy; no live send exists to measure the real decision-t
 (0 live T2 orders).
 
 **Record:** `artifacts/mc_cl1510_1_band.json`, through `gate_report.write_record`.
+
+## 5. Step 4: results of the R-CL1510-1 gate against the pre-registration at 9c1eb70f (gate ce45172d)
+
+**Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1510_1_band.py` (the gate's
+counted run 1), seeds 1510, 20261222 and the fresh 1762656369, on the live tree's store. Record
+`artifacts/mc_cl1510_1_band.json`; output `research/data/R-CL1510-1/gate_run_1.txt`. All 35 of
+35 roster series were used. **Verdict GREEN.**
+
+| arm | H1 in W (of 17,500) | H1 in H, the holdout (of 17,500) | H2 (of 52,500) | H3 by seed (1510 / 20261222 / fresh) |
+|---|---|---|---|---|
+| O1' (20%, recommended) | 2 (0.011%) holds | 1 (0.006%) holds | 52,500 holds | 90.3% / 90.2% / 90.0%, holds |
+| O0 | 0 | 0 | 0, **RED** as registered | 0% |
+| O1-10 | 66 (0.38%), **RED** as registered | 30 (0.17%) | 52,500 | 95.0% / 95.1% / 95.0% |
+| O1-50 | 0 | 0 | 52,500 | 74.9% / 74.9% / 74.7%, **RED** as registered |
+
+H4 holds: O1' refuses an absent decision price and admits q == d.
+
+**Decision, by the rule of §4:** O1' with O4b is presented as recommended. The holdout H, which
+step 1 never read, refused FEWER real moves than W (1 against 2). So the 20% band was not fitted
+to the window it was chosen on.
+
+**Break-test, the method's seven items (addendum 411):**
+* **Reused holdout:** W was seen before the band was chosen. That is why H was registered, and H
+  holds alone.
+* **Hindsight labels:** none. A move is two closes; nothing is labelled after the fact.
+* **Small N per cell:** 17,500 moves per window. The refusals themselves are rare (2 and 1), so
+  the RATE is uncertain in its digits, but the bar is 8 in 17,500 and both windows sit far below
+  it. One cell is thin and is named: no crypto series but BTC-USD is on the roster.
+* **Uncounted trials:** step 1's 8 exploratory arms are counted (§4). This is the gate's run 1.
+* **Cost differences:** a refused send costs no fee. The cost is the missed entry on a real move
+  above 20%. That is 3 in 35,000 here, and each was a session on which the decision was stale by
+  more than a fifth of the price.
+* **A settled ruling it re-opens:** none. R-CL286-1 (the realtime feed is Hussain's act) is left
+  alone: O4a was rejected for that reason. Envelope v1 (addendum 183) is unchanged; the band
+  refuses, it never sizes.
+* **An existing module it duplicates:** `runtime/data_integrity`'s outlier_sigma is ruled for
+  INGEST (CL-1510's own cell, R4 step 3, scope), not the order edge. Kraken's MPP bounds the
+  spread at the venue, a different object (§2). Nothing in the estate refuses on quote against
+  decision price today (the row, re-read at 9fe7f58b).
+
+**Does it miss a scenario the research covered?**
+* LULD's five-minute bands cover intraday crashes inside a session. O1' does not, because T2
+  decides daily. A flash move between the read and the fill is the venue's to bound (LULD on US
+  names; MPP on Kraken).
+* MPP's spread test covers a thin book. O1' does not, and does not claim to.
+* 15c3-5's "duplicative orders" is CL-680 / CL-1187's ground (one identity per decision, the
+  pilot book), not this row's.
+* Named, not built: O5 (a marketable limit) remains the only bound on a market-on-open fill
+  that gaps at the cross on IBKR. It is a LEFTOVER for its own row.
+
+**Simulation leg (planted run):** scripts/mc_cl1510_1_band.py. Plants x100, /100, 82%-low,
+wrong-instrument and absent-decision-price RED the arms they must; the healthy real moves of
+both windows GREEN on O1'.
+
+**Own measurement:** derived from data on the live tree's `data/cache/*_daily.csv` for the 35
+names `data/tester/t2_status.json` lists (§1, and this run), and the quote stores
+`data/health/kraken_kappa_samples.jsonl` and `data/health/ibkr_quote_spreads.jsonl` (§1 (b)).
+
+**Agreement:** the store (2 + 1 real moves refused in 35,000; every gross plant caught), the
+regulated practice (15c3-5's pre-send price check; LULD's fixed bands) and the code (the quote is
+read from the same venue symbol the order goes to, so a far quote is evidence about the ORDER)
+agree on O1'. **They disagree on the number.** LULD's 5-10% is set on a five-minute reference,
+and our horizon is a session; on our horizon 10% refuses 66 real moves. The store decides the
+horizon-scaled figure. Kraken's MPP argues the other way, for an order-type change, on Kraken
+only.
