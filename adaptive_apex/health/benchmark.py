@@ -4189,6 +4189,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1557": "K03",
     # identity reading admits source-less registry names (CL-1553 four steps)
     "CL-1558": "K07",
+    # IBKR market-on-open fill unbounded at the cross (no limit band)
+    "CL-1559": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
