@@ -1,8 +1,9 @@
 {
- "addendum": 1893,
+ "addendum": 1895,
  "cluster": "F252-HANDSOFF-LAUNCHER",
  "dispositions": {
-  "1553": "DONE"
+  "1553": "DONE",
+  "1558": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A15"
