@@ -195,6 +195,13 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         _dw.observe(root, now=now)
     except Exception as e:                                  # noqa: BLE001
         disk_err = f"disk free sample failed: {e!r}"[:200]
+    # F182 / CL-1467: sample commit, the commit limit and the process count by image
+    # (at most every 15 min), before the rules read the record
+    try:
+        from adaptive_apex.health import resource_watch as _rw
+        _rw.observe(root, now=now)
+    except Exception as e:                                  # noqa: BLE001
+        disk_err = ((disk_err + "; ") if disk_err else "") + f"machine resource sample failed: {e!r}"[:200]
     # F238 / CL-1222: compare the vault's governing text in both copies (at most every
     # 15 min) and write the record the governing_copies rule reads
     gov_err = None

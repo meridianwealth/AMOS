@@ -1279,6 +1279,29 @@ def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     return out, diags
 
 
+def machine_resources(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F182 / CL-1467: the machine's commit charge against its commit limit, as
+    `health/resource_watch.py` ASSESSED it from its own record (the alerts loop
+    writes the samples; this rule reads, and samples nothing). Only what
+    `resource_watch.page` releases pages: while `LEAK_SHADOW` holds, the two
+    commit floors alone; the leak rule and the commit trend are the digest's
+    (amos-assistant's word on R-CL1467-1, 2026-12-22, option (a)). Keyed on the
+    tier, so one episode is one alert and a P1 that worsens to P0 is a new page."""
+    try:
+        from adaptive_apex.health import resource_watch as RW
+        res = RW.assess(RW.read(root), now=now)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"machine resource record unreadable: {e!r}"[:200]]
+    diags = [res["diag"]] if res.get("diag") else []
+    tier, reason = RW.page(res)
+    if tier not in (P0, P1):
+        return [], diags
+    lines = (RW.describe(res), f"{tier} because {reason}",
+             "when commit reaches the limit, new processes and allocations fail (the 2026-12-17 unclean reboot)")
+    return [Candidate(tier, f"machine:commit:{tier}", "machine", "MACHINE COMMIT FILLING",
+                      lines, RW.STORE_REL, 50)], diags
+
+
 #: F172 / CL-692: how old a submit is before it is told to Hussain, so a burst of submits lands in one pass of the
 #: notifier. Chosen a priori (R1): two notifier polls; it delays a phone message by two minutes and decides nothing.
 SETTLE_S = 120
@@ -1524,6 +1547,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),
+                 machine_resources(root, now=now),  # F182 / CL-1467, R-CL1467-1 provisional
                  backup_copy(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
@@ -1685,6 +1709,15 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
             lines.append("disk: no free-space record yet")
     except Exception as e:                                  # noqa: BLE001
         lines.append(f"disk: UNREAD ({e!r})"[:200])
+    # F182 / CL-1467: the machine's processes and commit every day, paging or not; the leak rule's
+    # verdict is shown here marked shadow while resource_watch.LEAK_SHADOW holds
+    try:
+        from adaptive_apex.health import resource_watch as _RW
+        _rows = _RW.read(root)
+        _ats = [float(r["at"]) for r in _rows if isinstance(r.get("at"), (int, float))]
+        lines.append(_RW.describe(_RW.assess(_rows, now=max(_ats))) if _ats else "machine: no resource record yet")
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"machine: UNREAD ({e!r})"[:200])
     # F246 / CL-1326 (RULED, addendum 1693): a shadow-exit line its reader has left unanswered for
     # AMBER_PERSISTENCE_DAYS is one digest line, aged; never a page, and no new channel
     try:

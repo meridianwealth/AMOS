@@ -37,6 +37,12 @@ WHAT THIS DOES.
     the name on the page.
   * `alerts/rules.py` `machine_resources` turns a tier into a candidate; the
     daily digest carries `describe`'s line, paging or not.
+  * SHADOW (2026-12-22, amos-assistant's word on R-CL1467-1, option (a)): while
+    `LEAK_SHADOW` is True only the two commit FLOORS page (`page`). The leak rule
+    and the commit trend are computed, recorded and shown in the digest marked
+    "shadow, not paged", because neither passed its gate (trials 1 and 2 NOT
+    ADOPTED). `tier` stays the full rule's verdict, so the gate and a trial 3
+    read what they always read; only the page is narrowed.
 
 WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The row asks that a leak be told
 early with the leaking image named. This also: watches commit independently of
@@ -105,6 +111,10 @@ CONC_MIN = 0.7
 PROC_P0_MULT = 3.0
 BASELINE_S = 7 * 86400
 BASELINE_Q = 0.10
+
+#: CHOSEN A PRIORI (2026-12-22): the leak rule did not pass its gate, so it is
+#: shown and never paged until a trial 3 on this module's own recorded days.
+LEAK_SHADOW = True
 
 GB = 1e9
 
@@ -278,6 +288,7 @@ def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
         reasons.append(("P0", f"commit {pct:.1f}% of the limit >= {COMMIT_P0_PCT:g}%"))
     elif use_commit and pct >= COMMIT_P1_PCT:
         reasons.append(("P1", f"commit {pct:.1f}% of the limit >= {COMMIT_P1_PCT:g}%"))
+    floors = list(reasons)
     enough = len(win) >= MIN_SAMPLES and win[-1]["at"] - win[0]["at"] >= WINDOW_S * (parts - 1) / parts
     if not enough:
         res["diag"] = f"machine: {len(win)} sample(s) in the window; no trend yet (needs {MIN_SAMPLES} over {WINDOW_S * (PARTS - 1) / PARTS / 3600:.0f} h)"
@@ -328,7 +339,20 @@ def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
         tier = "P0" if any(t == "P0" for t, _ in reasons) else "P1"
         res["tier"] = tier
         res["reason"] = "; ".join(m for t, m in reasons if t == tier)
+    res["floor_tier"] = res["floor_reason"] = None
+    if floors:
+        ft = "P0" if any(t == "P0" for t, _ in floors) else "P1"
+        res["floor_tier"] = ft
+        res["floor_reason"] = "; ".join(m for t, m in floors if t == ft)
     return res
+
+
+def page(res: Mapping, *, shadow: Optional[bool] = None) -> tuple:
+    """(tier, reason) that PAGES: the commit floors alone while `shadow` (default
+    `LEAK_SHADOW`), the full rule's otherwise; (None, None) when nothing pages."""
+    if LEAK_SHADOW if shadow is None else shadow:
+        return res.get("floor_tier"), res.get("floor_reason")
+    return res.get("tier"), res.get("reason")
 
 
 def describe(res: Mapping) -> str:
@@ -338,11 +362,15 @@ def describe(res: Mapping) -> str:
     s = (f"machine: {res['processes']:,.0f} processes (baseline {res['baseline']:,.0f}), commit "
          f"{res['commit'] / GB:,.0f} of {res['commit_limit'] / GB:,.0f} GB ({res['commit_pct']:.1f}%)")
     if res.get("proc_rate_per_h") is not None:
-        s += f", processes {res['proc_rate_per_h']:+,.0f}/h ({res.get('proc_parts_rising')} parts rising)"
+        s += f", processes {res['proc_rate_per_h']:+,.0f}/h"
+        if res.get("leaking_image"):
+            s += f" (leak rule: {res['leaking_image']})"
     if res.get("commit_rate_per_h") is not None:
         s += f", commit {res['commit_rate_per_h'] / GB:+,.1f} GB/h"
     if res.get("commit_full_in_s") is not None:
         s += f", commit full in {res['commit_full_in_s'] / 86400:.1f} days at that rate"
     if res.get("grown"):
         s += ", grown: " + ", ".join(f"{n} +{g:,.0f}" for n, g in res["grown"])
+    if LEAK_SHADOW and res.get("tier") and res.get("tier") != res.get("floor_tier"):
+        s += f"; shadow, not paged: {res['tier']} because {res['reason']}"
     return s
