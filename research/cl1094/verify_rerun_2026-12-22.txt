@@ -1,0 +1,20 @@
+== R-CL1470-cl409-flip-localised
+LEAD         research/R-CL1470-cl409-flip-localised.m That is less of a coin toss than step 1b's eight-seed estimate (0.42) 
+LEAD         research/R-CL1470-cl409-flip-localised.m 8:211037: PMC8548785 full-text XML, 84,359 bytes, sha256 0680afd45877.
+UNVERIFIABLE research/R-CL1470-cl409-flip-localised.m Open Sci.
+wrote R-CL1470-cl409-flip-localised.verify.json: commit it with the note
+== R-CL1468-1-j5-on-a-shared-machine-four-steps
+UNVERIFIABLE git:7c44799d2                            Source 7, Chen & Revels (arXiv 1608.04295, sha256 bff7960511b9): the s
+LEAD         research/R-CL1468-1-j5-on-a-shared-machi ADOPT NEITHER stands on the three rounds' measurement (plant failed 3/  [the checker read VERIFIED on a note-only source]
+UNVERIFIABLE git:7c44799d2                            PARTLY: Duet runs the two workloads IN PARALLEL on two virtual cores a
+wrote R-CL1468-1-j5-on-a-shared-machine-four-steps.verify.json: commit it with the note
+== R-CL246-1-week-anchor-four-steps
+LEAD         research/R-CL246-1-week-anchor-four-step Python datetime docs (3.15.3): 430,217 bytes, sha256 a71cf5c0de3b.
+VERIFIED     adaptive_apex/research/breadth_admission "week_mark computes ISO's week" is a CODE claim: checked here against 
+LEAD         research/R-CL246-1-week-anchor-four-step The ISO Monday anchor stands on the docs and the code, both read; the 
+wrote R-CL246-1-week-anchor-four-steps.verify.json: commit it with the note
+== R-CL696-1-reversion-exits-four-steps
+VERIFIED     artifacts/mc_rcl696_1_reversion_exits/ru The prediction held.
+VERIFIED     artifacts/mc_rcl696_1_reversion_exits/ru Family: stoch_rsi; time_N: -0.091 / -0.061; time_2N: -0.006 / -0.006; 
+LEAD         research/R-CL696-1-reversion-exits-four- NOT SUPPORTED: ~~Leung & Li ... against~~ a stop (s.3 O4): the paper t
+wrote R-CL696-1-reversion-exits-four-steps.verify.json: commit it with the note

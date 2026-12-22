@@ -3,13 +3,22 @@
  "note": "research/R-CL1470-cl409-flip-localised.md",
  "claims": [
   {
+   "key": "06609c8821bfcfac",
+   "claim": "Each was re-read IN FULL today, downloaded raw into the session scratchpad, never committed:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Re-read record exists only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
    "key": "130c5ce431161096",
    "claim": "The prediction, checked. The plant held and O5 held, as predicted, and the k = 4 pooled margin (0.0663) fell inside the predicted 0.05-0.08.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Plant held, O5 held, k4 margin 0.0663",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Prediction text only in note; outcomes match the record",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "1b8a12c90865992f",
@@ -17,17 +26,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "Disclosure of hindsight form appears only in the note",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Break-test statement only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "1df79946e8c4bb76",
    "claim": "Wrong: I predicted the every-cell reading would fail on at least one of the five seeds; it failed on none, and the nearest seed cleared by 0.0021.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "every_cell_b1_failures is 0; 14704 by 0.0021",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Prediction only in note; record shows zero failures",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "21025ec0c3f9dd93",
@@ -35,8 +44,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "Recommendation text is note-only; its figures verified",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Recommendation text only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "22419b1ddfc20cac",
@@ -44,17 +53,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "Figures check out; OSF/Lakens source claims only in note",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Option table appears only in the research note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "279d3cead2f37173",
    "claim": "Gate scripts/mc_rcl1470_1_pooled_b1.py at ae6e257a, committed alone after the pre-registration and run once as committed; the gate under test scripts/mc_cl409_g4_intraday.py pinned at blob 8c3ce08a and checked by the run.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Blob 8c3ce08a recorded; commit ordering from git log shown",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_rcl1470_1_pooled_b1.py",
+   "why": "Blob pin matches; commit ae6e257a not checkable without git",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "3e8f308e15df2938",
+   "claim": "Both quotes exact. ~~a criterion that passes by luck has none~~ (s.3.1 O2) is NOT in s.13.5: it is this note's own reasoning, not Lakens's. s.13.5 also says some deviations INCREASE severity, so \"argues the other way on severity\" reads \"cut",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Source-reading claim only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "402966b2e346aa66",
@@ -62,17 +80,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "no ruling in ledger; statement only in note",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "why": "Statement only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "40539d66ecd82224",
    "claim": "Over all thirteen post-CL-966 seeds read (the gate's three, seeds 1-5 and these five), the every-cell reading fails on 2: about 0.15 a seed, so three seeds all pass about 0.6 of the time.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/cl1470/seeds1to5_head.jsonl",
-   "why": "2 of 13 seeds fail; 0.846^3 about 0.6",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Earlier eight-seed failure count only in note; arithmetic fine",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "40a5e16c34c0d127",
+   "claim": "The paraphrase \"admits an update only for events outside the registrant's control\" drops the rule's second ground, \"or include unexpected anomalies\"; and \"CL-966 is such an event\" is this note's judgment, not the source's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Source-reading claim only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "44d175ebd5625f79",
+   "claim": "Grade B unchanged (a free open textbook; nothing sold).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Grade assertion only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "48907a0d5fbd4839",
@@ -80,8 +116,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "B-PLANT counts equal B-END; reads not over",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "B-PLANT counts equal B-END; plant reads not over",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "4a27dc06a71e62b2",
@@ -89,8 +125,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "fallback O1 stated only in note",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "why": "Fallback O1 stated only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "5229ff3f521810f6",
+   "claim": "Dated note, 2026-12-22 (session A4;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Bare fragment, no checkable content",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "62317a50c92adc80",
+   "claim": "Hussain's standing rule, addendum 1833: a source counts only on its FULL text). The re-fetch record (17232239) read all three sources SUMMARY-ONLY.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Addendum 1833 not found in ledger by grep",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "644f6b6bd7118eb4",
+   "claim": "2021, R.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Bare citation fragment",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "65e065d428e43391",
@@ -98,17 +161,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "Fallback statement exists only in the note",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Fallback statement only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "6622a8e427b4f421",
+   "claim": "4) and a planned-versus-reported sensitivity analysis (Rec.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Bare fragment",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "689ae9fe76ed12d2",
+   "claim": "OSF Help article 145 (its title is \"Welcome to Registrations & Preregistrations!\", updated 2026-12-21): HTML 141,612 bytes, sha256 60740fc00586.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Hash and size only asserted in note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "6da1335632918fb0",
    "claim": "Where the legs agree: the gate's own record (every invariant and plant green; decision B red by one count), the exported runs (CL-966 moved seed 4090's k = 4 count 53 to 49) and the pooled test on fresh seeds (HOLD over END at 0.066 and 0.1",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "pooled margins 0.0663/0.177, plant 0; 53 to 49 in flip record",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Gate record figures only restated in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "6f0b1de8406bec6f",
@@ -116,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "0.013 margin plausible; Claesen/Lakens citations only in note",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Eight-seed pooled margin and source rows only in note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "76c488f9d59839b3",
@@ -125,26 +206,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Both record and console files exist",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Both named files exist with the described content",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "789950c100afdfa4",
    "claim": "Small N per cell: this is what O5 answers: about 240 B-HOLD draws a cell make the every-cell reading a lottery near the margin; pooling five fresh seeds gives about 1,200 a k.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/cl1470/seeds1to5_head.jsonl",
-   "why": "HOLD draws 223-256 per cell; pooled 1,240",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
+   "why": "HOLD draws 233-264 per seed, 1,240 pooled at k=4",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "8481d6e01fdacb0f",
+   "claim": "Grade: A as written is \"peer-reviewed and replicated\"; the full text shows no replication, so it reads A, peer-reviewed, NOT replicated (the note's caveat stands, now as the grade).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Grade statement only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "85ec04b42682d221",
    "claim": "Simulation leg: scripts/mc_rcl1470_1_pooled_b1.py",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "record names the gate script, which exists",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "file": "scripts/mc_rcl1470_1_pooled_b1.py",
+   "why": "Script file exists at the named path",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "86d2dc50a2cd270b",
@@ -152,8 +242,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Plant margin 0.0, p 0.5, not over",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Plant margin 0.0, p 0.5, not over at both k",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "8b9ffb76fcce37b2",
@@ -161,8 +251,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Zero failures; 14704 margin 0.0521",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Zero failures; 14704 margin 0.0521 clears by 0.0021",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "8c59d97d9a1171c6",
@@ -170,8 +260,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "R3 text does not explicitly address reverting a build",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Option judgement exists only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "9136d9b7e695cedc",
@@ -179,17 +269,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Per-seed margins match; k8 0.161-0.193",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Per-seed margins match; k=8 range 0.161-0.193",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "929c3f850ed87bc4",
+   "claim": "13, s.13.5: HTML 150,413 bytes, sha256 7c27158ab431 (source .qmd 6abb780e006e agrees).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Hash and size only asserted in note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "94bd47ca5f56393e",
    "claim": "Reused holdout: the gate's three seeds and seeds 1-5 are now seen;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Record states gate seeds and 1-5 seen, not scored",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Seen-seed list only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "996e51d97411b364",
@@ -197,8 +296,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "ask text only in note; no ledger entry found",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "why": "Ask text found only in research note, not ledger",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "9fe834b07b67cd57",
@@ -206,8 +305,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "Recommendation stated only in the note",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Recommendation to Hussain stated only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "a96c3fc3f1d9616e",
@@ -215,17 +314,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Seeds 14701-14705, worlds 200",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Seeds 14701-14705, worlds 200 recorded",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "af852a016a79a369",
    "claim": "Severity (Lakens), evaluated: O5 keeps the 0.05 margin and the p < 0.01 bar; it loses only the every-cell requirement.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Same 0.05 margin and p<0.01 in R24 green",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Severity evaluation is note prose; margin and p bar match the script",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "b32285acde895021",
@@ -233,8 +332,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Verdict field says O5 HOLDS",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "Verdict 'O5 HOLDS' with prereg b71f19d1 recorded",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "b99894f29e944654",
@@ -242,44 +341,62 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "OSF-policy reasoning appears only in the research note",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "why": "Judgment text only in research note",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "ba42f0965fa6b9a0",
    "claim": "Where they disagree: the door row's window (4f6d0408) disagrees with its own code (53).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "door-row window only in note; flip record shows 53 at aa0f2359",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger confirms window 4f6d0408; the code-reads-53 half is note-only",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "be4445394576ddd4",
    "claim": "A settled ruling it re-opens: the gate's pre-registration (prereg sha1 7bfc5571) is a ruled record;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger records pre-registration sha1 7bfc5571",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "file": "artifacts/mc_cl409_g4_intraday/prereg_sha1.txt",
+   "why": "Prereg sha1 7bfc5571 recorded; ruled status unchecked",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "c8139563c1545651",
    "claim": "That is less of a coin toss than step 1b's eight-seed estimate (0.42) but still a gate that turns red by the draw, which is the case for O5.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "0 of 5 fresh fail; seeds1-5 one fail; 2/13 plausible",
-   "run": "70ab81fc-521b-4057-8e67-2f5d1c28998d"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Text appears only in research note; no primary re-derivation",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "cbd2b076fa0dbd9e",
    "claim": "Uncounted trials: the readings so far (the gate's run, the two hash runs, seeds 1-5 on two commits) are listed in this note; none is scored by O5.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
-   "why": "Only fixed fresh seeds scored; seen seeds not scored",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Trial listing and non-scoring only stated in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
+  },
+  {
+   "key": "daf1ee7a23c8c002",
+   "claim": "8:211037: PMC8548785 full-text XML, 84,359 bytes, sha256 0680afd45877.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Hash and size only asserted in note; scratchpad not committed",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
+  },
+  {
+   "key": "df6ae3249ff84cdd",
+   "claim": "Open Sci.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1470-cl409-flip-localised.md",
+   "why": "Bare citation fragment",
+   "run": "c9d38917-3754-43ff-8149-033f34ce5ec6"
   },
   {
    "key": "f3248cd408702845",
@@ -287,8 +404,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1470-cl409-flip-localised.md",
-   "why": "2-of-8 fails confirmed in seed data; Lakens quote note-only",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "why": "2 of 8 seeds failing only in the note",
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   },
   {
    "key": "ff47ec93089de1aa",
@@ -297,7 +414,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1470_1_pooled_b1/run_2026-12-21.json",
    "why": "Counts, margins, p values match exactly",
-   "run": "02edfd26-9790-4eae-bee9-25778797012c"
+   "run": "ed8f2269-86c0-46c0-9aab-861c277e781b"
   }
  ],
  "runs": [
@@ -318,6 +435,24 @@
    ],
    "claims": 8,
    "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "ed8f2269-86c0-46c0-9aab-861c277e781b",
+   "cost_usd": 0.3393967,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "c9d38917-3754-43ff-8149-033f34ce5ec6",
+   "cost_usd": 0.2762011,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-22"
   }
  ]
 }
