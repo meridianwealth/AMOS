@@ -126972,3 +126972,49 @@ ask_readiness reads READY.
 RULINGS: R-CL1476-1 PROVISIONAL, self-resolved and routed to amos-assistant under addendum 718. The ask: warn at a third of each command's limit, which is addendum 984's 3x budget rule read backwards and extended from gate budgets to run-room limits. Recommendation: yes. Break-test: the gate's M2, above. No external source gives a fraction.
 
 FILES. `adaptive_apex/health/command_headroom.py`, `tests/test_cl1476_command_headroom.py`, `scripts/mc_rcl1476_headroom.py`, `adaptive_apex/governance/gate_report.py` (NON_RECORD_SITES), `scripts/run_health_watcher.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `amos_health_checker_v10.yaml`, `research/R-CL1476-command-headroom.md` (+ `.refetch.json`, `.verify.json`), `artifacts/mc_rcl1476_headroom/run_2026-12-21.json`, `research/R-CL796-scoped-stop-rulings-four-steps.refetch.json` and `.verify.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1825 — F20 / CL-1247 EWS BUILT PROVISIONAL (R-CL1247-2 round 2, trial 4): the liveness deadline now also judges a store's first spacings and lets a new cadence settle; the round-2 four steps read READY (session A12, worktree wt-A12, 2026-12-22)
+
+*Session A12, worktree wt-A12. amos-assistant routed R-CL1247-2's round 2 to F20's hand (2026-12-21) after F14's close was refused at pre-check A: addendum 1773 cites R-CL1247-2, and `research/R-CL1247-2-calendar-stores.md` read NOT READY (O1 three times, V1). That note is not edited. The routing said: a NEW note, trial 4 counted, no bar loosened for arm E's near-misses, the infeasible bizday cell redesigned honestly. R1/V1 under the standing spend (addendum 1809).*
+
+**The four steps, one commit each, in a NEW note** (`research/R-CL1247-2-round2-four-steps.md`):
+- Step 1 (10cdbfaa): breaks every option alone on the live `alive_baselines.json` (162 stages with a limit).
+- Step 2 (25325d8a): nine graded sources, full text except one Wheeler comment.
+- Step 3 (89aa9702): recommends EWS, with EW alone as the fallback. Predictions P1 to P3 are recorded there. The bizday detection cell is redesigned there and disclosed.
+- Pre-registration (789e20a0).
+- Gate `scripts/mc_cl1247_3_round2.py` (2e04963a), committed alone.
+- Results (ccb213a9), with the record `artifacts/mc_cl1247_alive_deadline/run4.json`.
+- R1 (2b8e8d4a): 8 rows checked, 6 SUMMARY-ONLY, 2 UNFETCHABLE.
+- V1 (9a83b0a4): the first run found 2 WRONG. Both were struck in place with a dated note. The rerun gave 57 VERIFIED, 12 LEAD, 2 UNVERIFIABLE, 0 WRONG.
+- `tools/ask_readiness.py`: **READY**.
+
+**What step 1 found on our stores.**
+- **Warm-up outages kept.** Arm E as shipped (82441c7a, addendum 1750) never judges a spacing that closed while no limit existed. 11 of 162 live stages carry a 6 to 41 day outage among their first six spacings, so their deadline stays at the plain rule's. Example: `bg_regime_proposals.jsonl`, 7.52 d, against 1.50 d with those spacings judged.
+- **New cadence judged against the old.** Run 3's weekly excess was at k = 0, with no outage at all. E holds a new cadence's spacings out against the old cadence's limit after a change is admitted.
+
+**Verdict by the rule fixed at 789e20a0: ADOPT EWS.**
+- EWS meets every bar in every cell on all four seeds (1247, 20261210, 91247, fresh 41221).
+- EW fails only the weekly change bar at k = 0. ES fails only daily k=2 detection. E fails both. A0 fails detection after outages.
+- The predictions held. **Disclosed:** with outages present, EWS ambers 0.008 to 0.022 of looks on a halved weekly cadence, 2.8 to 24 times A0's share. That is under the 0.05 bar.
+
+**The build (a4d9297f).** `alive.EscalationReplay` and `admitted`:
+- WARM-UP: a store's first spacings are judged once against the limit of the spacings judged after them, once six exist.
+- SETTLE: nothing is held out for six spacings after an admitted change.
+- No new number: ESCALATE, ADMIT_RUN and PROVISIONAL_FLOOR are E's own.
+- Live: 34 of 162 limits are tighter than the plain rule (23 under E) and none looser. The CL-780 panel stays green (q5 limit 4.287 d).
+
+**Proof.**
+- `tests/test_cl1247_3_ews.py`, 7 nodes: 3 plants and the gate-equality node RED on 9a83b0a4; 3 twins GREEN on both. With `tests/test_cl1247_2_escalation_exclusion.py`: 13/13.
+- Focused set test-select-4 (88 files): 1,078 collected, 1,078 passed. Live lane: 21 collected, 20 passed. The red, `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`, was red at the base 9a83b0a4 too. It is not mine.
+- The build commit changed only a docstring after the focused run (the record_writers census read the `artifacts/` path in it as a write). The two test files were rerun after it: 13/13.
+
+**Step skipped, for the record (drill step 23).** My first settle plant passed on HEAD, so it was no plant. It was caught by running the plants on HEAD's `alive.py` before landing, and replaced by a sequence shipped E fails.
+
+RULINGS: R-CL1247-2 PROVISIONAL, self-resolved on amos-assistant's routing. EWS replaces arm E, which was built over run 3's ADOPT NEITHER. Hussain confirms or reverts. Recommendation: confirm EWS. The four steps read READY and the pre-registered verdict is ADOPT EWS. Break-test: the note's step 3, seven items. The revert is `EscalationReplay` without `basis` and `_settling` (one class), or the plain XmR limit in `AliveBaselines.deadline` for A0.
+
+LEFTOVERS:
+- PROVISIONAL — R-CL1247-2 EWS built on trial 4's ADOPT EWS, Hussain confirms or reverts `CL-1247`
+- LIMIT — a halved weekly cadence after outages ambers 2.8 to 24 times the plain rule, under the bar `CL-1247`
+- LIMIT — bizday detection is scored inside the outage window, weaker than look 3, disclosed `CL-1247`
+
+FILES. `adaptive_apex/health/checkers/alive.py`, `tests/test_cl1247_3_ews.py` (new) (a4d9297f), `scripts/mc_cl1247_3_round2.py` (new, 2e04963a), `artifacts/mc_cl1247_alive_deadline/run4.json` (new), `research/R-CL1247-2-round2-four-steps.md` (new) with `.refetch.json` and `.verify.json`, `MILESTONE_LEDGER.md` (this addendum).
