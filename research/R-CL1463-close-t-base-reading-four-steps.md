@@ -157,3 +157,81 @@ Assume W was built and failed in a month. Why?
 FILES. `research/R-CL1463-close-t-base-reading-four-steps.md` (this note),
 `research/measure_cl1463_base_reading.py`, `research/cl1463/base_reading_since_2026-11-25.txt`,
 `research/cl1463/base_reading_since_2026-12-14.txt`.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+~~**Four-step: step 1 of 4**~~ *(struck 2026-12-22: step 2 landed)*
+**Four-step: step 2 of 4**
+
+The question put to the sources: when a gate runs a change's tests on a moving tip long after the change was submitted, how do large CI systems decide whether a red is the change's, already failing, or a later commit's; and what is known of the risk of excusing reds that were already failing. Fetched and read by a research-leg agent on 2026-12-22, full text only (addendum 1833). Quotes are verbatim; the fetch tool caps a quote at about 125 characters, so some are fragments and are marked so.
+
+| Grade | Source | Read | Bears on |
+|---|---|---|---|
+| A | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023 Industry Track (Google), https://hackthology.com/flake-aware-culprit-finding.html | full text, sections 1-7 | attribution as a search; flakes |
+| A | Habchi, Haben, Papadakis, Cordy, Le Traon, "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests", arXiv 2112.04919 (interviews) | full text | AGAINST: reruns and quarantine hide faults |
+| E | Haben, Habchi, Papadakis, Cordy, Le Traon, "The Importance of Discerning Flaky from Fault-triggering Test Failures: A Case Study on the Chromium CI", arXiv 2302.10594 | full text | AGAINST: excusing by history drops real regressions |
+| B | Machalica, Samylkin, Porth, Chandra, "Predictive Test Selection", arXiv 1810.05286 (Meta measuring its own CI; Meta sells no CI product, its interest is its own engineering cost) | full text | known-green base |
+| B | Machalica et al., "Probabilistic flakiness", Engineering at Meta, 2020-12-10 (self-published; same interest) | full text | a pass is evidence, a fail a hint |
+| C | Chromium `recipes/recipe_modules/chromium_tests/steps.py`, HEAD (the vendor's own tool specification; measures nothing) | first 100,000 of 120,152 characters | the closest real practice: with and without the patch at the same tip |
+| C | GitLab Docs, "Unit test reports" (GitLab sells the feature) | full text | baseline categories |
+| C | Maeda, GitLab blog, 2019-09-11 (marketing for a GitLab feature) | full text | stale-base failure mode |
+
+NOT USED: no full text could be read this run (abstract or metadata only, or the fetch failed). Memon et al. 2017 ICSE-SEIP (doi 10.1109/ICSE-SEIP.2017.16); Parry et al. TOSEM 31(1) (doi 10.1145/3476105); Luo et al. FSE 2014; Lam et al. ICSE 2020; Ananthanarayanan et al. EuroSys 2019 (doi 10.1145/3302424.3303970); Najafi, Rigby, Shang FSE 2019; Ziftci and Reardon ICSE-SEIP 2017; Lampel et al. FSE 2021; Micco 2016 (Google Testing Blog); the GitLab handbook's broken-master section. Each is abstract only — NOT USED. If any is wanted, it is asked of amos-assistant (addendum 1833).
+
+### Quotes, with what each does and does not establish
+
+**Henderson et al. 2023 (A).**
+> "Figuring out which version introduced the breakage is called culprit finding."
+
+> "Approximately 60% of the items had a culprit version and 40% did not (as these were caused by a flaky failure)."
+
+> "At Google we consider the passing status of a test to be 100% reliable."
+
+Establishes: Google attributes a red by SEARCHING between a last pass and a first fail, and treats a pass as reliable and a fail as noisy; 40% of its ~13,600 evaluated breakages had no culprit. Does not establish: anything about reds already red at a change's base; it does not discuss excusing them. Bears on B, W and O: a single extra run is not a reading of a flaky red (pre-mortem 2).
+
+**Habchi et al. (A, interviews), against.**
+> "with reruns, you do not understand the issue and you can ignore actual problems"
+
+> "developers lose trust in test suites, disregard their signals and integrate features containing real failures" (fragment)
+
+Establishes: practitioners report that reruns and quarantine let real failures through. Does not establish: a rate.
+
+**Haben et al. (E, Chromium data), against.**
+> "Flaky tests have a strong fault-triggering capability, i.e., more than 1/3 of all regression faults are triggered by a test that exhibits flaky behaviour at some point in time."
+
+> "Nonetheless, 1,768 (76.2%) out of the 2,320 fault-triggering failures are mislabeled as flaky."
+
+Establishes: on Chromium, excusing a red because of the test's history drops real regressions (over a third of regression faults come through such tests). The 76.2% is the error of flakiness CLASSIFIERS, not of a rerun-at-base rule, and is not read as one. Bears on every option that excuses: an excuse must rest on a reading at a stated commit, never on the test's past.
+
+**Machalica et al., Meta (B).**
+> "which guarantees reported test failures to indicate diff introducing a regression." (fragment; the patch is first rebased onto a master "known to pass all automated tests")
+
+> "Tickets are created for failing tests, which are then triaged either to their respective owners or authors of breaking changes."
+
+Establishes: Meta avoids the attribution question by testing on a known-green base, and routes the leaks of periodic full runs to owners by ticket. Does not cover: a base that moves for weeks. Bears on K: its ticket route is CL-1457's drafts; on a red base no change can be tested clean.
+
+**Meta blog (B).**
+> "A passing test indicates the absence of corresponding regression, while a failure is merely a hint to run the test again."
+
+**Chromium recipe (C, the vendor's own specification): the closest practice to this question.**
+> "Tests that fail in 'without patch' should be ignored, since they're failing without the CL patched in." (fragment)
+
+> "when a 'without patch' test fails with a different status, don't ignore it." (fragment)
+
+Establishes: Chromium excuses a red by re-running it at the SAME tip with the change REMOVED, and only when the without-patch run fails the same way. It never compares against the change's old base. Does not establish: a measured miss rate.
+
+**GitLab Docs (C).**
+> "Existing failures: Tests that failed on both branches."
+
+Establishes: a red on both the change's branch and the target's baseline is reported as an existing failure; whether it may merge is set elsewhere (not reached).
+
+### What the sources say against the step-1 options
+
+- **None of the practices read compares a change against a base weeks older than the tip** (B, W). Chromium reads with and without the patch at the same tip; GitLab reads a baseline on the target near merge; Meta tests on a known-green base; Google searches last-pass to first-fail. A base weeks old is exactly what option B reads, and what the step-1 measurement found fails.
+- **A new option the sources supply, not in step 1: X, the red at the tip without the fold.** Re-run each red at the tip with the fold's own commits reverted (code AND vault, F142), in a clean unlinked worktree; red there with the same failure is not the fold's and is named; green there blocks. It reads PRE and POST reds in one probe at the commit the close actually reads, which is what B and W approximate with older points. To be broken in step 3: a fold that does not revert cleanly on the tip, and the same-status condition.
+- **Against every excusing option** (Haben, Habchi): an excuse must rest on a reading at a stated commit, with the same failure, never on a test's history or on one green re-run. W's 10.7% flaky pass in the dev run (seeds 1-3, declared dev and not counted) is this warning measured on our own model.
+- **For K's route** (Meta): reds that leak are routed to owners by ticket. That is CL-1457's drafts. It does not make a close on a red tip closable.
+
+### Reconciliation (step 9 of the drill)
+
+Code (what runs): T reads the tip once and drops only a red green on one re-run at HEAD (CL-325). Vault (what was ruled): R-F91-7 RATIFIED; G's base reading RULED (937); CL-861 moved every run to the tip. Research (what is known): attribution is read at the commit under test, with and without the change (Chromium) or by a search (Google); no practice reads a weeks-old base. **Where they disagree, and why:** G's ruled base reading was designed when a close ran at the fold's own head (before CL-861). CL-861 moved the run to the tip without moving G's base, so "red at base" stopped meaning "older than the fold". That is a ruled design whose premise later work moved (an overturned assumption, addendum 411 cause 3). It is named here for the ask, and not changed here (R3: nothing about a ruled check is changed in the act of a build).
