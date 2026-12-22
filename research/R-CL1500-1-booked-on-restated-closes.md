@@ -160,3 +160,36 @@ one, and book it only when Q1 says so. Step 2 must find what is known about (i) 
 close in crypto daily data, and whether the first print is systematically stale, (ii) how real-time and vintage
 data are treated in performance records: restated or kept as booked. It must also find at least one source that
 argues for keeping booked returns as booked.
+
+## 2. Step 2 — the sources, fetched and graded (2026-12-22)
+
+**Four-step: step 2 of 4**
+
+Read by a research-leg agent for this session under addendum 1833 (full text only; a source not read in full is
+NOT USED and listed for Hussain to supply). Two sources were read only through a summarising fetch, so their
+quotes are not verified as verbatim; they are marked and nothing below rests on them.
+
+| # | Grade | Source | Read | Quote (location) | Scope | Bears on |
+|---|---|---|---|---|---|---|
+| S1 | A (J. Econometrics 105(1) 111-130, 2001; read in its working-paper form) | Croushore & Stark, "A Real-Time Data Set for Macroeconomists", FRB Philadelphia WP 99-4, June 1999, https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/1999/wp99-4.pdf | full text (WP) | p.1: *"the data that should be used in these studies are not the (final, revised) data available ... today, but rather the original, unrevised data available to economic agents who were around at the time."* p.34: *"Using a recent vintage of data to analyze what policymakers should have done in the past is problematic because it suggests that policymakers should have foreseen how data would be revised in the future."* | US quarterly macro aggregates, vintages 1965-1998; judging DECISIONS and forecasts. Silent on P&L records, market prices and crypto. | which vintage judges a decision |
+| S2 | A (same paper, the other way) | S1, p.30 | full text (WP) | *"the root-mean-square-forecast error is not very different when forecasts are based on real-time data as opposed to final revised data."* | as S1 | the vintage does not always change the answer |
+| S3 | B (CFA Institute owns GIPS and sells verification and education; a SAMPLE policy, not the Standards) | CFA Institute, "Sample Error Correction Policy for Firms", 2021, https://www.gipsstandards.org/wp-content/uploads/2021/03/sample_error_correction_policy_firms-1.pdf | full text | p.1: *"Provisions 1.A.20 and 1.A.21 require firms to correct material errors in GIPS Reports"*; *"An error (or item) is material if the magnitude of the omission or misstatement ... makes it probable that the judgment of a reasonable person relying on the information would have been changed"*. p.3, Level 1: *"Take no action."* | firm composite reports; its example thresholds are basis points of ANNUAL return. It does not say whether a vendor's later price revision is an "error". | correct a performance record when material; below that, keep it |
+| S4 | B (index administrator; sells benchmark licences) | CF Benchmarks, "CME CF Cryptocurrency Reference Rates Methodology Guide" v17.4, 2026-08-24, https://docs.cfbenchmarks.com/CME%20CF%20Reference%20Rates%20Methodology.pdf | full text | §6, p.17: restated only *"before 23:59:59 London time of any given Calculation Day due to errors made by the Calculation Agent"* and *"will not be subject to republishing after this time."* §6.1: the restated value is *"final and not subject to any further change"*. | BRR-type 4pm London TWAP fixes; not 00:00 UTC closes, not EODHD | the other way: a crypto reference price that is fixed once published |
+| S5 | B (EODHD sells the feed) | EODHD, EOD API page, "End-of-Day Historical Prices Update Time", https://eodhd.com/financial-apis/api-for-historical-data-and-volumes | summarising fetch only: NOT verified verbatim, NOT USED for any decision | (reported) the last row is *"a partial bar that is still being written, not a settled close."* | the in-progress bar only; silent on revising a CLOSED bar | — |
+| S6 | B (CFA Institute) | K. Harvey, CFA Institute RPC blog, 2023-08-24, https://rpc.cfainstitute.org/blogs/market-integrity-insights/2023/how-do-firms-treat-errors-in-investment-performance | summarising fetch only: NOT USED | — | — | — |
+| — | — | Alexander & Dakos 2020, Quantitative Finance 20(2):173-188, DOI 10.1080/14697688.2019.1641347; Makarov & Schoar 2020, JFE 135(2):293-319, DOI 10.1016/j.jfineco.2019.07.001; Croushore 2011, JEL 49(1):72-100, DOI 10.1257/jel.49.1.72; GIPS Standards for Firms 2020 (1.A.20, 1.A.21) | **NOT USED** (full text not obtained; DOIs checked on Crossref by the agent); asked for through amos-assistant | — | — | crypto first-print versus final; real-time analysis; the GIPS text itself |
+
+**What the sources say, reconciled.**
+- **They answer two different questions, and Q1 conflates them.** S1 says a DECISION is judged on the data
+  available at the time. S3 says a PERFORMANCE RECORD is corrected when its error is material. Our booked equity
+  is used for both: as the record of what the rule saw (S1's object) and as the return sizing and promotion
+  read (S3's object).
+- **S4 argues the other way for the record:** a published crypto reference price is fixed and never revised.
+  But that is a property of a benchmark administrator that chose a cutoff. EODHD's closed bars are revised
+  (our store, section 1.1), so S4's premise does not hold for the series T1 reads. It says why a fixed print
+  is valuable, not that ours is one.
+- **S2 is a fair counterweight and is scoped:** on macro forecasts the vintage barely mattered. On our store
+  it matters for one series (BTC, 0.228 log) and barely for the other 45 (section 1.1). The materiality is
+  per leg, not per system.
+- **Nobody measured crypto first-print versus final** in a source read in full. Our own measurement (section
+  1, D) is the only figure, and that is stated.
