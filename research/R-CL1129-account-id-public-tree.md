@@ -145,14 +145,14 @@ fetch, so each one used here was re-read byte for byte in those files before use
 
 | # | Source | Grade | Full text | Bears on |
 |---|---|---|---|---|
-| S1 | GitHub Docs, "Removing sensitive data from a repository" | B (GitHub sells Advanced Security / Secret Protection, which includes push protection) | yes, markdown source | O1, O4 |
-| S2 | gitleaks README (`gitleaks/gitleaks`) | B (open source; commercial ties not verified) | yes, raw README | O3 |
-| S3 | git-secrets README (`awslabs/git-secrets`) | B (AWS sells cloud services; the tool is free) | yes, raw README | O3 |
-| S4 | Alameda County, "Where can I find the routing number and the account number on my check?" | C | yes (via the leg) | O5, the other way |
-| S5 | Experian, "What can someone do with your bank account and routing numbers" | C (Experian sells identity-theft monitoring) | yes (via the leg) | O5, both ways |
-| S6 | IBKR security, phishing and privacy pages (.com, .ca and mirrors) | — | **no: every fetch answered HTTP 403. Search snippets only: abstract-only, NOT USED** | O5 |
-| S7 | IBKR UK privacy notice PDF (reseller-hosted) | — | **no: body not extractable, NOT USED** | O5 |
-| S8 | GH Archive and Software Heritage home pages | C (own descriptions, nothing measured) | yes (via the leg) | O1 |
+| S1 | GitHub Docs, "Removing sensitive data from a repository", https://github.com/github/docs/blob/main/content/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository.md | B (GitHub sells Advanced Security / Secret Protection, which includes push protection) | yes, markdown source | O1, O4 |
+| S2 | gitleaks README, https://github.com/gitleaks/gitleaks/blob/master/README.md | B (open source; commercial ties not verified) | yes, raw README | O3 |
+| S3 | git-secrets README, https://github.com/awslabs/git-secrets/blob/master/README.rst | B (AWS sells cloud services; the tool is free) | yes, raw README | O3 |
+| S4 | Alameda County, "Where can I find the routing number and the account number on my check?", https://acgov.org/account.htm | C | yes (via the leg) | O5, the other way |
+| S5 | Experian, "What can someone do with your bank account and routing numbers", https://www.experian.com/blogs/ask-experian/what-can-someone-do-with-your-bank-account-and-routing-numbers/ | C (Experian sells identity-theft monitoring) | yes (via the leg) | O5, both ways |
+| S6 | IBKR security, phishing and privacy pages (.com, .ca and mirrors), https://www.interactivebrokers.com/en/general/phishing-scams.php | — | **no: every fetch answered HTTP 403. Search snippets only: abstract-only, NOT USED** | O5 |
+| S7 | IBKR UK privacy notice PDF (reseller-hosted), https://www.lynxbroker.com/media/doc/IBUK/2192_IBUK_Interactive_Brokers_Group_Privacy_Notice_ENG.pdf | — | **no: body not extractable, NOT USED** | O5 |
+| S8 | GH Archive and Software Heritage home pages, https://www.gharchive.org/ and https://www.softwareheritage.org/mission/ | C (own descriptions, nothing measured) | yes (via the leg) | O1 |
 
 **At O4 (history rewrite) and O1 (what privacy can and cannot undo).** S1, verbatim:
 
@@ -308,7 +308,7 @@ full table and the quotes):
 
 | Grade | Source | Seller's interest | Leaned on for |
 |---|---|---|---|
-| B | GitHub Docs, "Removing sensitive data from a repository" (markdown source) | GitHub sells Secret Protection / push protection | O4 dropped; O1's bound |
+| B | GitHub Docs, "Removing sensitive data from a repository" (markdown source, S1) | GitHub sells Secret Protection / push protection | O4 dropped; O1's bound |
 | B | gitleaks README | open source, commercial ties not verified | custom rules are needed |
 | B | git-secrets README | AWS (cloud services); the tool is free | commit messages are scanned too |
 
