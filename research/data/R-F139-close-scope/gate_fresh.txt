@@ -1,0 +1,2 @@
+seed 77031: plants none counts {'worlds': 150, 'boot_checked': 376, 'lazy_checked': 303, 'hooks_checked': 378, 'outside_checked': 220, 'plain_checked': 590} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0} -> GREEN
+VERDICT GREEN

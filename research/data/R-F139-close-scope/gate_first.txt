@@ -1,0 +1,9 @@
+seed 139: plants none counts {'worlds': 60, 'boot_checked': 152, 'lazy_checked': 118, 'hooks_checked': 161, 'outside_checked': 95, 'plain_checked': 248} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0} -> GREEN
+seed 20261222: plants none counts {'worlds': 60, 'boot_checked': 152, 'lazy_checked': 120, 'hooks_checked': 145, 'outside_checked': 102, 'plain_checked': 249} breaches {'I1': 0, 'I2': 0, 'I3': 0, 'I4': 0} -> GREEN
+VERDICT GREEN
+seed 20261222: plants ['no-boot'] counts {'worlds': 60, 'boot_checked': 152, 'lazy_checked': 120, 'hooks_checked': 145, 'outside_checked': 102, 'plain_checked': 249} breaches {'I1': 152, 'I2': 0, 'I3': 0, 'I4': 0} -> RED
+VERDICT RED
+seed 20261222: plants ['no-below'] counts {'worlds': 60, 'boot_checked': 152, 'lazy_checked': 120, 'hooks_checked': 145, 'outside_checked': 102, 'plain_checked': 249} breaches {'I1': 0, 'I2': 91, 'I3': 0, 'I4': 0} -> RED
+VERDICT RED
+seed 20261222: plants ['declared-only'] counts {'worlds': 60, 'boot_checked': 152, 'lazy_checked': 120, 'hooks_checked': 145, 'outside_checked': 102, 'plain_checked': 249} breaches {'I1': 0, 'I2': 0, 'I3': 102, 'I4': 0} -> RED
+VERDICT RED

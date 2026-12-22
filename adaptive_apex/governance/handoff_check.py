@@ -2269,6 +2269,27 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     return (ok, why, {"range": rng, "selection": sel, **detail})
 
 
+def t_scope(declared: Iterable[str], changed: Iterable[str],
+            bookkeeping: Optional[Iterable[str]] = None) -> dict:
+    """F139 / CL-1329: the paths check T selects from. Pure.
+
+    T selected from the cluster's DECLARED write claim alone while G selected gates from the fold's own changed
+    paths, so a file the fold changed outside its claim (a shared library module, another cluster's commit kept in
+    the range) was certified CLOSED with its tests unrun: A13 measured 28 of 39 CLOSED closes so. T now reads both.
+    `closure`: the declared files and every other changed path, selected by the import closure as a declared file
+    is. `bookkeeping` (`role_cases.BOOKKEEPING`: id_registry, benchmark, fold_clusters): changed by every fold for
+    the door's own lines, selected ONE step out (`select_tests(closure=False)`), which holds the door's pins and
+    every direct importer, and not through their closure (~500 test files, the same for every close whatever it
+    built). A declared bookkeeping file stays in `closure`, as before."""
+    from adaptive_apex.governance import role_cases as RC
+    book_set = set(RC.BOOKKEEPING if bookkeeping is None else bookkeeping)
+    decl = sorted({str(f).replace("\\", "/") for f in declared})
+    ch = {str(f).replace("\\", "/") for f in changed} - set(decl)
+    fold_only = sorted(ch - book_set)
+    return {"declared": decl, "fold_only": fold_only, "bookkeeping": sorted(ch & book_set),
+            "closure": sorted(set(decl) | set(fold_only))}
+
+
 # ------------------------------------------------------------------ verify
 def verify(cluster: str, *, root=None, repo: Path = REPO,
            state=None, clusters: Optional[Dict[str, object]] = None,
@@ -2281,13 +2302,18 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
            gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None,
-           copies_f=None, orphans_f=None) -> dict:
+           copies_f=None, orphans_f=None, fold_f=None, book_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
 
     F237 / CL-891: `phase_f(word)` is told when check T and check G each start and finish, and the long
     parts inside them ("T rerun at head", "G head", "G base", "G attribution"), so a close's record says
-    which of them its hours went to. It only reports; no verdict reads it, and this module reads no clock."""
+    which of them its hours went to. It only reports; no verdict reads it, and this module reads no clock.
+
+    F139 / CL-1329: T selects from `t_scope` over the declared files and the fold's changed paths, read by
+    `fold_f()` (default: `close_range`, the reader G uses, whenever T runs or reads its static half and no
+    `select_f` is planted). `out["t_scope"]` records the scope; a fold that cannot be read FAILS T, because
+    narrowing to the claim is the defect. `book_f(paths)` selects the bookkeeping files' one-step tests."""
     state = state if state is not None else AS.load(root)
     a = AS.current(cluster, state=state)
     out = {"cluster": cluster, "passed": False, "missing": [], "checks": {},
@@ -2407,7 +2433,23 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
 
     files = list(getattr(c, "files", ()) or ())
     debt = debt_of(cluster, state)                  # E5: reds excused ONTO this cluster
-    sel = (select_f or select_tests)(files, extra=_files_line_tests(block) + declared)
+    # F139 / CL-1329: T reads what the fold CHANGED, through the reader G reads, not only what the cluster declared
+    if fold_f is None and select_f is None and (run_tests or static_tests):
+        fold_f = lambda: close_range(a, repo=repo, at=gates_at)["changed"]      # noqa: E731
+    scope, fold_unread = None, ""
+    if fold_f is not None:
+        try:
+            scope = t_scope(files, list(fold_f()))
+        except Exception as exc:                    # noqa: BLE001 - named in T, never read as "the claim only"
+            fold_unread = f"{type(exc).__name__}: {exc}"
+    book_tests: List[str] = []
+    if scope and scope["bookkeeping"]:
+        book_tests = list((book_f or (lambda fs: select_tests(fs, closure=False)))(scope["bookkeeping"]))
+    out["t_scope"] = (dict(scope, unread="") if scope else
+                      {"declared": files, "fold_only": [], "bookkeeping": [], "closure": files,
+                       "unread": fold_unread or "not read: T neither runs nor reads its static half"})
+    pick = scope["closure"] if scope else files
+    sel = (select_f or select_tests)(pick, extra=_files_line_tests(block) + declared + book_tests)
     sel = list(dict.fromkeys(list(sel) + [d.split("::")[0] for d in debt]))
     # F38 / CL-1052: a test file the record deleted on purpose is retired, not a wrong name; it is named in T
     sel, retired = retired_tests(sel, repo=repo, exists_f=exists_f)
@@ -2416,7 +2458,11 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     out["debt"] = debt
     excused: Dict[str, dict] = {}
     reds: Dict[str, str] = {}
-    if not sel:
+    if fold_unread:
+        checks["T"] = (False, f"the fold's changed paths could not be read ({fold_unread}): T would select from "
+                              "the cluster's declared files alone, which misses what the fold changed outside "
+                              "them (CL-1329); not run")
+    elif not sel:
         checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
     elif not run_tests and not static_tests:
         # F140 / CL-600: the cheap reading every board-wide reader relies on (the F91 gate verifies all ~95
@@ -2443,6 +2489,12 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                        work_text_f=work_text_f, head_run_f=head_run_f,
                                        state=state, clusters=clusters, excused_out=excused,
                                        reds_out=reds, phase_f=phase_f)
+    if scope and scope["fold_only"] and checks["T"][0] is not None:
+        ok_t, why_t = checks["T"]
+        shown = ", ".join(scope["fold_only"][:5]) + (f" and {len(scope['fold_only']) - 5} more"
+                                                     if len(scope["fold_only"]) > 5 else "")
+        checks["T"] = (ok_t, f"{why_t}; selected from the fold's changed paths too (CL-1329), "
+                             f"{len(scope['fold_only'])} outside the claim: {shown}")
     if retired and checks["T"][0] is not None:
         ok_t, why_t = checks["T"]
         checks["T"] = (ok_t, f"{why_t}; retired on purpose, not run (CL-1052): "

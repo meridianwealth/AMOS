@@ -1,0 +1,8 @@
+version test-select-4 tests 1430 harness 26
+boot []
+adaptive_apex/token_owner.py 14 whole [] unreached [] has691 False
+adaptive_apex/__init__.py 1430 whole ['adaptive_apex/__init__.py'] unreached [] has691 True
+tools/hooks/prompt_pointers.py 0 whole [] unreached ['tools/hooks/prompt_pointers.py'] has691 False
+tools/hooks/session_start.py 23 whole [] unreached [] has691 False
+deep files 92 stems 92 dup stems {} clash with top []
+clash with stdlib []

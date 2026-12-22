@@ -1,0 +1,20 @@
+    def test_t_scope_splits_without_reading_git():
+>       scope = HC.t_scope(DECLARED, [OUTSIDE, BOOK, "research/R-x.md", *DECLARED])
+                ^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.governance.handoff_check' has no attribute 't_scope'
+
+tests\test_cl1329_t_reads_the_fold.py:62: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1251_boot_reach.py::test_plant_a_module_the_root_package_runs_at_import_selects_the_whole_suite
+FAILED tests/test_cl1251_boot_reach.py::test_twin_a_module_imported_only_inside_a_function_body_is_not_boot
+FAILED tests/test_cl1251_boot_reach.py::test_plant_every_test_reaches_the_boot_set
+FAILED tests/test_cl1251_boot_reach.py::test_plant_token_owner_is_boot_on_this_tree
+FAILED tests/test_cl1252_bare_below_root.py::test_plant_a_bare_import_of_a_hook_selects_its_test
+FAILED tests/test_cl1252_bare_below_root.py::test_plant_from_bare_and_through_a_sibling_hook
+FAILED tests/test_cl1252_bare_below_root.py::test_plant_prompt_pointers_selects_the_routing_test_on_this_tree
+FAILED tests/test_cl1252_bare_below_root.py::test_twin_below_root_stems_are_unambiguous_on_this_tree
+FAILED tests/test_cl1329_t_reads_the_fold.py::test_plant_a_library_file_the_fold_changed_outside_the_claim_is_selected
+FAILED tests/test_cl1329_t_reads_the_fold.py::test_twin_a_fold_inside_its_claim_selects_what_it_did_before
+FAILED tests/test_cl1329_t_reads_the_fold.py::test_plant_an_unread_fold_fails_t_and_never_narrows_to_the_claim
+FAILED tests/test_cl1329_t_reads_the_fold.py::test_t_scope_splits_without_reading_git
+12 failed, 1 passed in 41.98s

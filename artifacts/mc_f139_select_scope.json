@@ -1,0 +1,52 @@
+{
+ "R24": {
+  "red": [
+   "--plant-no-boot: the boot set is the package markers alone (HEAD's reach). I1 RED - a module on the root package's import-time chain selects only the tests that name it.",
+   "--plant-no-below: no file below a root folder is a bare name (HEAD's bare()). I2 RED - a hook a test imports bare selects nothing.",
+   "--plant-declared-only: T selects from the declared claim alone (HEAD's T). I3 RED - a changed module outside the claim is never in T's input."
+  ],
+  "green": "the shipped selector and t_scope on every world: I1-I4 hold, at the fixed seeds and a fresh one",
+  "basis": "chosen a priori from the three rows' own wording (CL-1251, CL-1252, CL-1329) and test_select's LIMITS paragraph; the oracle is the rule's words, not the code"
+ },
+ "plants": [],
+ "worlds": 150,
+ "results": [
+  {
+   "seed": 139,
+   "counts": {
+    "worlds": 150,
+    "boot_checked": 370,
+    "lazy_checked": 298,
+    "hooks_checked": 399,
+    "outside_checked": 228,
+    "plain_checked": 605
+   },
+   "breaches": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0
+   },
+   "verdict": "GREEN"
+  },
+  {
+   "seed": 20261222,
+   "counts": {
+    "worlds": 150,
+    "boot_checked": 357,
+    "lazy_checked": 292,
+    "hooks_checked": 377,
+    "outside_checked": 226,
+    "plain_checked": 595
+   },
+   "breaches": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0
+   },
+   "verdict": "GREEN"
+  }
+ ],
+ "verdict": "GREEN"
+}

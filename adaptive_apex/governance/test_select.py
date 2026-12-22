@@ -38,7 +38,16 @@ rule against what a session really loads, in four configurations.
 BELOW THE ROOTS (CL-623). A module under a package below `tools/`, `scripts/` or
 `tests/` (`tools/hooks/pre_tool_use.py`) is resolved from a dotted import or a
 path string at any depth. Before this, only `tools/<stem>.py` was a name, so a hook
-selected no test.
+selected no test. CL-1252: and from a BARE name (`import prompt_pointers` after a sys.path
+insert into `tools/hooks`), which `deep_names` resolves to every file below a root folder
+holding that stem, the rule `bare()` already applies one level up.
+
+WHAT THE ROOT PACKAGE RUNS (CL-1251). The package markers in `WHOLE_SUITE_FILES` run in
+every process that imports the package, conftest included, and so does everything they
+import at import time (`adaptive_apex/token_owner.py`). `boot` is that import-time closure;
+a changed file in it selects the whole suite and is part of every test's `reach`. Before
+this, `import_graph._parents` left the root `__init__` out of every closure, so token_owner
+selected the 14 tests that name it, of 1,430.
 
 **LIMITS.** A dependency neither imported nor named in a string (a name built at
 run time) is not seen: the nightly is the backstop, and the recall replay in
@@ -55,7 +64,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from adaptive_apex.governance import import_graph as IG
 
-VERSION = "test-select-4"
+VERSION = "test-select-5"
 #: Which string edges count: `none`, `tests` (a test's own), `all`. Set by the
 #: pre-registered rule in `research/R-CL554-suite-time-build.md` §2, read in §3.
 ARMS = ("none", "tests", "all")
@@ -88,9 +97,26 @@ def _names(root: Path, sub: str) -> Set[str]:
     return {p.stem for p in d.glob("*.py")} if d.is_dir() else set()
 
 
+def deep_names(root: Path) -> Dict[str, Set[str]]:
+    """CL-1252: stem -> the `.py` files BELOW a root folder (`tools/hooks/x.py`) that a bare `import x` after a
+    sys.path insert can name. A package marker and a test file are never a target."""
+    out: Dict[str, Set[str]] = {}
+    for sub in ROOTS:
+        d = root / sub
+        if not d.is_dir():
+            continue
+        for p in d.glob("*/**/*.py"):
+            if p.name == "__init__.py" or p.name.startswith("test_") or "__pycache__" in p.parts:
+                continue
+            out.setdefault(p.stem, set()).add(p.relative_to(root).as_posix())
+    return out
+
+
 def direct_edges(root: Path, rel: str, src: str, tools: Set[str], scripts: Set[str],
-                 helpers: Set[str]) -> Tuple[Set[str], Set[str]]:
-    """(the repo files `rel` imports, the repo files it names in a string)."""
+                 helpers: Set[str], below: Optional[Dict[str, Set[str]]] = None) -> Tuple[Set[str], Set[str]]:
+    """(the repo files `rel` imports, the repo files it names in a string). `below` (CL-1252) is
+    `deep_names(root)`; None reads it here."""
+    below = deep_names(root) if below is None else below
     out = set(IG.gate_modules(root, src))
     strs: Set[str] = set()
     try:
@@ -124,6 +150,7 @@ def direct_edges(root: Path, rel: str, src: str, tools: Set[str], scripts: Set[s
         for top, names in (("tools", tools), ("scripts", scripts), ("tests", helpers)):
             if stem in names:
                 named(top, stem, into)
+        into |= below.get(stem, set())                  # CL-1252: below a root folder too
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -200,6 +227,7 @@ def scan(root, cache=None) -> dict:
     tools, scripts = _names(root, "tools"), _names(root, "scripts")
     tdir = root / "tests"
     helpers = {p.stem for p in tdir.glob("*.py") if not p.name.startswith("test_")} if tdir.is_dir() else set()
+    below = deep_names(root)
     files: List[str] = []
     for sub, pat in (("adaptive_apex", "**/*.py"), ("scripts", "*.py"), ("tools", "**/*.py"),
                      ("tests", "*.py")):
@@ -219,7 +247,7 @@ def scan(root, cache=None) -> dict:
         if got is not None:
             out["imports"][rel], out["strings"][rel] = set(got[0]), set(got[1])
             continue
-        out["imports"][rel], out["strings"][rel] = direct_edges(root, rel, src, tools, scripts, helpers)
+        out["imports"][rel], out["strings"][rel] = direct_edges(root, rel, src, tools, scripts, helpers, below)
         cache.put(rel, src, "edges", [sorted(out["imports"][rel]), sorted(out["strings"][rel])])
     cache.save()
     return out
@@ -240,7 +268,7 @@ class _StripBodies(ast.NodeTransformer):
         return ast.copy_location(ast.Constant(None), node)
 
 
-def import_time_edges(root: Path, rel: str, src: str) -> Set[str]:
+def import_time_edges(root: Path, rel: str, src: str, below: Optional[Dict[str, Set[str]]] = None) -> Set[str]:
     """The repo files `rel` imports when it is imported: imports inside a function
     body are dropped, since they run only when the function is called."""
     try:
@@ -250,11 +278,34 @@ def import_time_edges(root: Path, rel: str, src: str) -> Set[str]:
     stripped = ast.unparse(ast.fix_missing_locations(_StripBodies().visit(tree)))
     tdir = root / "tests"
     helpers = {p.stem for p in tdir.glob("*.py") if not p.name.startswith("test_")} if tdir.is_dir() else set()
-    return direct_edges(root, rel, stripped, _names(root, "tools"), _names(root, "scripts"), helpers)[0]
+    return direct_edges(root, rel, stripped, _names(root, "tools"), _names(root, "scripts"), helpers, below)[0]
+
+
+def boot(root: Path, text: Dict[str, str], below: Optional[Dict[str, Set[str]]] = None) -> Set[str]:
+    """CL-1251: what every process that imports the package runs: the package markers in `WHOLE_SUITE_FILES`
+    and, onward, every repo file they import AT IMPORT (`import_time_edges`, so an import inside a function body
+    is not followed). `import_graph._parents` leaves the root `__init__` out of every closure, so without this a
+    module the root package runs at import (`token_owner.py`) reached only the tests that name it."""
+    seeds = sorted(f for f in WHOLE_SUITE_FILES if f.endswith(".py") and f != "conftest.py"
+                   and f != "tests/conftest.py" and (f in text or (root / f).is_file()))
+    seen, stack = set(seeds), list(seeds)
+    while stack:
+        f = stack.pop()
+        src = text.get(f)
+        if src is None:
+            try:
+                src = (root / f).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+        for d in import_time_edges(root, f, src, below):
+            if d not in seen:
+                seen.add(d)
+                stack.append(d)
+    return seen
 
 
 def harness(root: Path, imports: Dict[str, Set[str]], text: Dict[str, str], rule: Optional[str] = None,
-            graph: Optional[Dict[str, Set[str]]] = None) -> Set[str]:
+            graph: Optional[Dict[str, Set[str]]] = None, below: Optional[Dict[str, Set[str]]] = None) -> Set[str]:
     """What the harness loads, by `HARNESS_RULE` (CL-574). "static": conftest's closure over
     every edge of `graph` (the Index's, as before CL-574), else of `imports`. "one-hop": conftest's every import, then every import of those modules
     (conftest calls their functions), then only import-time edges onward."""
@@ -273,7 +324,7 @@ def harness(root: Path, imports: Dict[str, Set[str]], text: Dict[str, str], rule
 
     def edges(f: str) -> Set[str]:
         if f not in eager:
-            eager[f] = import_time_edges(root, f, text[f]) if f in text else set()
+            eager[f] = import_time_edges(root, f, text[f], below) if f in text else set()
         return eager[f]
 
     seen, stack = set(seed), list(seed)
@@ -306,7 +357,10 @@ class Index:
                             if f.startswith("tests/") and Path(f).name.startswith("test_"))
         self.closures = {t: IG.closure([t], self.graph) for t in self.tests}
         self.imports: Dict[str, Set[str]] = {k: set(v) for k, v in sc["imports"].items()}
-        self.harness = harness(self.root, self.imports, self.text, graph=self.graph) if "conftest.py" in self.graph else set()
+        below = deep_names(self.root)
+        self.harness = (harness(self.root, self.imports, self.text, graph=self.graph, below=below)
+                        if "conftest.py" in self.graph else set())
+        self.boot = boot(self.root, self.text, below)     # CL-1251
 
     def reach(self, path: str) -> Set[str]:
         """The repo files one test or gate file reaches, by the closure that SELECTS it
@@ -315,7 +369,7 @@ class Index:
         the harness too, since the harness runs for every test."""
         p = _posix(path)
         if p in self.closures:
-            return self.closures[p] | self.harness
+            return self.closures[p] | self.harness | self.boot
         if p in self.graph:
             return IG.closure([p], self.graph)
         return {p}
@@ -366,7 +420,8 @@ def select(changed: Iterable[str], root=None, *, index: Optional[Index] = None) 
     idx = index or Index(root)
     changed = sorted({_posix(c) for c in changed})
     why: Dict[str, List[str]] = {}
-    whole = sorted(c for c in changed if c in WHOLE_SUITE_FILES or c in idx.harness)
+    boot_ = getattr(idx, "boot", set())
+    whole = sorted(c for c in changed if c in WHOLE_SUITE_FILES or c in idx.harness or c in boot_)
     reached: Set[str] = set()
 
     def hit(test: str, because: str) -> None:
@@ -390,7 +445,7 @@ def select(changed: Iterable[str], root=None, *, index: Optional[Index] = None) 
     # a file the harness itself reads reaches every test, like the harness
     for c in changed:
         if not c.endswith(".py") and c not in whole and not c.lower().endswith(DOC_SUFFIXES) \
-                and idx.mentions(c) & idx.harness:
+                and idx.mentions(c) & (idx.harness | boot_):
             whole.append(c)
     tests = list(idx.tests) if whole else sorted(why)
     return {"version": VERSION, "arm": idx.arm, "tests": tests, "why": {t: sorted(set(v)) for t, v in why.items()},

@@ -1,0 +1,8 @@
+version test-select-5 tests 1433 harness 26
+boot ['adaptive_apex/__init__.py', 'adaptive_apex/token_owner.py', 'scripts/__init__.py', 'tests/__init__.py']
+adaptive_apex/token_owner.py 1433 whole ['adaptive_apex/token_owner.py'] unreached [] has691 True
+adaptive_apex/__init__.py 1433 whole ['adaptive_apex/__init__.py'] unreached [] has691 True
+tools/hooks/prompt_pointers.py 3 whole [] unreached [] has691 True
+tools/hooks/session_start.py 28 whole [] unreached [] has691 True
+deep files 92 stems 92 dup stems {} clash with top []
+clash with stdlib []
