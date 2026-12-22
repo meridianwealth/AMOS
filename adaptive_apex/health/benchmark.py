@@ -4071,6 +4071,18 @@ FAULT_CLASS: Dict[str, str] = {
     # a standing loop reads a cache file with a plain open outside the pair
     # door (F284 benchmark read)
     "CL-1509": "K05",
+    # git file holds recur, cause never located (CL-550 residual)
+    "CL-1511": "K12",
+    # metal class from a code list, not the universe key (CL-301 residual)
+    "CL-1512": "K05",
+    # provisional ruled numbers with no carrier row (R-CL1086-2)
+    "CL-1513": "K09",
+    # settled-cell residual backlog, CL-1459 slice ASKED (first)
+    "CL-1514": "K07",
+    # settled-cell residual backlog, CL-1459 slice RU
+    "CL-1515": "K07",
+    # settled-cell residual backlog, CL-1459 slice RC
+    "CL-1516": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
