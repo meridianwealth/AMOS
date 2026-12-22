@@ -3107,6 +3107,7 @@ FOLDED_CL_IDS = frozenset({
     "1166",  # FOLDED_DONE - the venue is asked and sent in its own name, records keep the vendor name (F268, 58ae7f36, addendum 1831)
     "1330",  # FOLDED_DONE - T2 sizes from Kraken's price key and asks Kraken as BTC-USD (F268, 58ae7f36, addendum 1831)
     "1375",  # FOLDED_DONE - with no last trade T2 sizes from the uncrossed mid (F268, 58ae7f36, addendum 1831)
+    "1476",  # FOLDED_DONE - a run-room command's duration read against its own limit, PROVISIONAL R-CL1476-1 (F120, 936ab9b7, addendum 1824)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

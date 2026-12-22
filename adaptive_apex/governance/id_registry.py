@@ -3638,6 +3638,10 @@ CL_DISPOSITION: dict = {
     "1166": FOLDED_DONE,
     "1330": FOLDED_DONE,
     "1375": FOLDED_DONE,
+    # F120 / CL-1476 (session A6, 2026-12-22, ledger addendum 1824 at 46481f34; vault b90b2d21): a run-room
+    # command's duration is read against its own limit (health/command_headroom.py, HC.command.headroom in
+    # shadow), PROVISIONAL R-CL1476-1. Build 936ab9b7, wiring b5aff715 0176aae0 4c87c95c 0002d1c3
+    "1476": FOLDED_DONE,
 }
 
 
