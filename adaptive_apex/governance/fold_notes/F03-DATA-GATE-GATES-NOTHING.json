@@ -1,10 +1,11 @@
 {
- "addendum": 1883,
+ "addendum": 1896,
  "cluster": "F03-DATA-GATE-GATES-NOTHING",
  "dispositions": {
   "1171": "DONE",
   "1441": "DONE",
-  "1483": "DONE"
+  "1483": "DONE",
+  "1506": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A8"

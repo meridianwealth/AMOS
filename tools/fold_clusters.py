@@ -2724,7 +2724,7 @@ CLUSTERS = (
     Cluster(
         key="F284-EDGE-AGAINST-ZERO",
         mechanism="the evidence sizer and the G6-2 scale gate measure edge against zero, while the stage exit measures against a baseline; no benchmark, beta or excess term exists in testing, governance or runtime",
-        rows=("1135", "1509"),
+        rows=("1135", "1509", "1554"),
         founded_on=("1135",),
         files=("adaptive_apex/testing/evidence_sizing.py",),
         tier=3,

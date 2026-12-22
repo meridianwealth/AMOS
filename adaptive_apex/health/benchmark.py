@@ -4182,6 +4182,9 @@ FAULT_CLASS: Dict[str, str] = {
     # bg session name nameSource peer refused as undeclared; launcher sessions
     # stall at first commit
     "CL-1553": "K00:design",
+    # design: a comment on a decision path misstates its owner's ruled
+    # behaviour
+    "CL-1554": "K00:prose",
     # phase ledger nightly job built, not scheduled (R-CL77-2 W1b)
     "CL-1555": "K03",
     # the later-catch writer exists; the fault door, where later finds arrive,
