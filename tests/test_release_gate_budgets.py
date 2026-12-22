@@ -70,7 +70,9 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # ~~48~~ -> 49, dated 2026-12-18 (session A4, F118 / CL-1093): mc_cl730_one_hand budgeted under addendum 984's
     # rule on its solo run after its mutant repair (research/measure_cl1093_solo_2026-12-18_cl730.out.jsonl);
     # criterion unchanged
-    assert len(named) == 49
+    # ~~49~~ -> 57, dated 2026-12-22 (session A4, F118 / CL-1094 + CL-1148): the 8 gates that read GREEN alone in
+    # research/cl1094/solo_2026-12-21.out.jsonl budgeted under addendum 984's rule; criterion unchanged
+    assert len(named) == 57
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]

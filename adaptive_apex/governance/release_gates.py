@@ -279,6 +279,17 @@ GATE_BUDGETS_S = {
     # F118 / CL-1093 (session A4, 2026-12-18): RED alone on 2026-12-07 on a stale mutant, not time; repaired and
     # run alone to its end (research/measure_cl1093_solo_2026-12-18_cl730.out.jsonl, GREEN), 984 as written
     "scripts/mc_cl730_one_hand.py": 1768,              # measured 589.1 s, recorded 2026-12-18
+    # F118 / CL-1094 + CL-1148 (session A4, 2026-12-22): 984 applied as written to the 8 gates that read GREEN
+    # ALONE in research/cl1094/solo_2026-12-21.out.jsonl (gate_copy.run at 172322399, serially, cap 3600 s; the
+    # record committed at 779402845). cl880 read RED alone and meta_plants_fire and cl245 reached the cap: not budgeted here.
+    "scripts/mc_cl1035_parked_release.py": 8025,       # measured 2674.7 s, recorded 2026-12-21
+    "scripts/mc_cl22_fold_screen.py": 3574,            # measured 1191.1 s, recorded 2026-12-21
+    "scripts/mc_cl490_whole_window.py": 8982,          # measured 2993.7 s, recorded 2026-12-21
+    "scripts/mc_f12_station_four_step.py": 3342,       # measured 1114.0 s, recorded 2026-12-21
+    "scripts/mc_f12_station_refined.py": 3406,         # measured 1135.2 s, recorded 2026-12-21
+    "scripts/mc_f12_station_rejudge.py": 2095,         # measured 698.3 s, recorded 2026-12-21
+    "scripts/mc_r_cl881_1_lens_record.py": 8510,       # measured 2836.4 s, recorded 2026-12-21
+    "scripts/mc_rcl958_1_result_gate_detection.py": 4256,  # measured 1418.6 s, recorded 2026-12-21
     # R-CL958-2, RATIFIED in addendum 1542 (F120, session A6, 2026-12-03): 984's rule on one SOLO run each
     "scripts/mc_cl616_robust_szz.py": 20912,     # measured 6970.6 s, recorded 2026-12-01
     "scripts/mc_cl894_world_inputs.py": 18436,   # measured 6145.3 s, recorded 2026-12-01

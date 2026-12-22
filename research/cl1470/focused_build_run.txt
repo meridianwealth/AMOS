@@ -1,0 +1,190 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 13%]
+........................................................................ [ 26%]
+.........................................................F.............. [ 40%]
+........................................................................ [ 53%]
+........................................................................ [ 66%]
+........................................................................ [ 80%]
+.............F.......................................F.................. [ 93%]
+...................................                                      [100%]
+================================== FAILURES ===================================
+__ test_the_range_keeps_this_clusters_commits_and_moves_the_base_up_to_them ___
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = (WindowsPath('C:/Users/info/AppData/Local/Temp/as-w9xriihm/ptyfn3sluz/pytest-of-info/pytest-0/popen-gw4/test_the_range_keeps_this_clus0/r'), <function repo.<locals>.commit at 0x00000238FF26E8D0>)
+
+    def test_the_range_keeps_this_clusters_commits_and_moves_the_base_up_to_them(repo):
+        r, commit = repo
+        commit("seed.py", "seed", session="peer")
+        first = commit("other.py", "F2 / CL-20: another cluster's work")
+        parent = first
+>       mine = commit("mine.py", "F1 / CL-10: this cluster's work")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cl573_close_gate_cost.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl573_close_gate_cost.py:120: in commit
+    _git(r, "add", path)
+tests\test_cl573_close_gate_cost.py:106: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-w9xriihm\\ptyfn3sluz\\pytest-of-info\\pytest-0\\popen-gw4\\test_the_range_keeps_this_clus0\\r', 'add', 'mine.py'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = "error: unable to write file .git/objects/3c/4b9fe5ce725def3aa53637e84a68e104b25f8d: Permission denied\nerror: mine.py: failed to insert into database\nerror: unable to index file 'mine.py'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-w9xriihm\\ptyfn3sluz\\pytest-of-info\\pytest-0\\popen-gw4\\test_the_range_keeps_this_clus0\\r', 'add', 'mine.py']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+_ test_plant_the_gates_never_run_inside_the_candidate_whose_artifacts_are_live _
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-w9xriihm/ptyfn3sluz/pytest-of-info/pytest-0/popen-gw11/test_plant_the_gates_never_run0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020F7F8729E0>
+
+    def test_plant_the_gates_never_run_inside_the_candidate_whose_artifacts_are_live(tmp_path, monkeypatch):
+        """Inside a release `artifacts/` is a junction onto the live tree and many
+        gates rewrite their record in place: the gates must run in the hermetic
+        copy, never in the candidate."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("release_tool2", HERE / "tools" / "release.py")
+        rt = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rt)
+        monkeypatch.setattr(rt, "run_suite", lambda root, python: {"failed_names": [], "exit": 0})
+        # CL-370 (2026-10-23): with a previous release the suite runs through the
+        # one-run comparison; stubbed like `run_suite`, this test is about where
+        # the GATES run, not the suite
+        monkeypatch.setattr(rt, "_compared_suite", lambda live, root, base, python, on: {
+            "status": "PASS", "regressions": [], "collected": {"base": 0, "candidate": 0},
+            "runs": {"candidate": {"exit": 0}}, "candidate_outcomes": {}})
+        monkeypatch.setattr(rt.LR, "release_state", lambda live: {"current": "r-old"})
+        # F118 / CL-425's suite half (2026-10-28): the suite's twin is proven the
+        # release's bytes by manifest digest; the stub stamp records the digest of
+        # the (empty) twin so the twin reads proven and this test stays about GATES
+        monkeypatch.setattr(rt.LR, "stamp", lambda p: {"commit": "old" if "r-old" in str(p) else "new",
+                                                       "manifest_digest": rt.R.manifest_digest({})})
+        herm = tmp_path / "hermetic"
+        asked = {}
+        monkeypatch.setattr(rt, "_hermetic_release", lambda commit, on, with_artifacts=False:
+                            asked.update(commit=commit, with_artifacts=with_artifacts) or herm)
+        from adaptive_apex.governance import release_gates as RG
+        seen = {}
+        monkeypatch.setattr(RG, "gate_release", lambda live, where, **k: seen.update(where=where, **k) or {"status": "PASS"})
+        cand = tmp_path / "candidate"
+        g = rt.gate(tmp_path, cand, python="py", run_tests=True)
+>       assert seen["where"] == herm and seen["where"] != cand
+               ^^^^^^^^^^^^^
+E       KeyError: 'where'
+
+tests\test_release_gates.py:216: KeyError
+_ test_remove_of_a_tree_whose_folder_is_gone_keeps_an_unlanded_branch_and_clear_park_parks_it _
+[gw8] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+estate = {'base': WindowsPath('C:/Users/info/AppData/Local/Temp/as-w9xriihm/cl594_qsggiwd6'), 'board': WindowsPath('C:/Users/in...xriihm/cl594_qsggiwd6/board'), 'main': WindowsPath('C:/Users/info/AppData/Local/Temp/as-w9xriihm/cl594_qsggiwd6/main')}
+
+    def test_remove_of_a_tree_whose_folder_is_gone_keeps_an_unlanded_branch_and_clear_park_parks_it(estate):
+        p = _add(estate)
+>       sha = _own_commit(p)
+              ^^^^^^^^^^^^^^
+
+tests\test_cl594_cl605_tree_lifecycle.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl594_cl605_tree_lifecycle.py:65: in _own_commit
+    _g(tree, "commit", "-qam", "past the route")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-w9xriihm/cl594_qsggiwd6/wt-S-A')
+check = True, args = ('commit', '-qam', 'past the route')
+r = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-w9xriihm\\cl594_qsggiwd6\\wt-S-A', 'com...ain/.git/objects/43/99fc466919b5554c4618046f08e2860938fcea: Permission denied\nfatal: failed to write commit object\n')
+
+    def _g(repo, *args, check=True):
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                           env=git_env.scratch_env(repo))
+        if check and r.returncode:
+>           raise AssertionError(r.stderr)
+E           AssertionError: error: unable to write file C:/Users/info/AppData/Local/Temp/as-w9xriihm/cl594_qsggiwd6/main/.git/objects/43/99fc466919b5554c4618046f08e2860938fcea: Permission denied
+E           fatal: failed to write commit object
+
+tests\test_cl594_cl605_tree_lifecycle.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl573_close_gate_cost.py::test_the_range_keeps_this_clusters_commits_and_moves_the_base_up_to_them
+FAILED tests/test_release_gates.py::test_plant_the_gates_never_run_inside_the_candidate_whose_artifacts_are_live
+FAILED tests/test_cl594_cl605_tree_lifecycle.py::test_remove_of_a_tree_whose_folder_is_gone_keeps_an_unlanded_branch_and_clear_park_parks_it
+3 failed, 536 passed in 486.43s (0:08:06)
+focused (test-select-5 direct): 37 test file(s) for 4 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/release_gates.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+exit 1
