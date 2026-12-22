@@ -235,3 +235,64 @@ Establishes: a red on both the change's branch and the target's baseline is repo
 ### Reconciliation (step 9 of the drill)
 
 Code (what runs): T reads the tip once and drops only a red green on one re-run at HEAD (CL-325). Vault (what was ruled): R-F91-7 RATIFIED; G's base reading RULED (937); CL-861 moved every run to the tip. Research (what is known): attribution is read at the commit under test, with and without the change (Chromium) or by a search (Google); no practice reads a weeks-old base. **Where they disagree, and why:** G's ruled base reading was designed when a close ran at the fold's own head (before CL-861). CL-861 moved the run to the tip without moving G's base, so "red at base" stopped meaning "older than the fold". That is a ruled design whose premise later work moved (an overturned assumption, addendum 411 cause 3). It is named here for the ask, and not changed here (R3: nothing about a ruled check is changed in the act of a build).
+
+## 3. Step 3 — refine, and the recommendation
+
+~~**Four-step: step 2 of 4**~~ *(struck 2026-12-22: step 3 landed)*
+**Four-step: step 3 of 4**
+
+### X, the sources' option, broken on our stores
+
+Measured with `research/measure_cl1463_revert_on_tip.py` (read-only: `git merge-tree --write-tree` and dangling `commit-tree` objects, no ref, index or file touched), over the 28 T-only NOT_CLOSED closes since 2026-12-14. Output: `research/cl1463/revert_on_tip_since_2026-12-14.txt`. **0 of 28 folds revert cleanly on the tip their close read.** The first conflict comes after 0 to 13 of the fold's commits. By `handoff_check.fold_commits`' own rule (the session's `Commit-Session` commits since the hand), a fold is 29 to 375 commits, because one session builds many hands between a hand and its close. Chromium's practice assumes a patch that can be removed. Ours cannot, so X is **refused: it cannot be made honest here.**
+
+### The comparator corrected
+
+Step 1 named K (as ratified) as today's policy. Today's code is K plus CL-325: each red is re-run once at HEAD, and a red green there is dropped as LIVE_ONLY with no row. Call that **K325**. It already excuses a red on one green re-run, which Habchi et al. warn against. Every option below is compared with K325, not with a K that never runs.
+
+### W refined (W3)
+
+W3 refines W against the sources (Chromium's same-failure rule; Habchi and Haben against excusing on one re-run) and the pre-mortem:
+1. Each unexcused red (R-F91-7 is applied first and unchanged) is re-run at the **base**: the code at the fold's hand, with the vault at that commit (F142), in a clean UNLINKED worktree. If it is red there with the same failure reason, it is **named as older than the fold**, never blocking.
+2. Otherwise it is re-run at the **submitted head** (the `at_head` the session submitted, vault at the submit), clean and unlinked. Red there **blocks**.
+3. If it is green there, it is re-run there once more. Red on that re-run **blocks**. Green twice means it is **named as arrived after the submit**, never blocking.
+4. A close with more reds than red_cause's existing cap (`MAX_REDS = 4`, reused so that no new number enters) **blocks: it fails closed**, as today.
+5. Every named red is carried on the verdict and passed to CL-1457's draft route. Nothing is excused silently.
+
+What W3 does that the check does not require: it names WHEN each red began (before the hand, inside the fold, after the submit) on the close's verdict. That is the evidence an owner needs, and red_cause today records it only as a label that is barred from the verdict.
+
+### Dev run of the gate under construction
+
+Seeds 1-3, declared dev and not counted. Fresh seeds are pre-registered in step 4. The model is `scripts/mc_cl1463_t_three_point.py`, which is committed alone after the pre-registration. Rates are over seeded closes with a known origin per red:
+
+| Policy | false pass (a close with an own red that passes) | false block (a close with no own red that blocks) |
+|---|---|---|
+| K | 0.000 | 1.000 |
+| K325 (today) | 0.006 | 1.000 |
+| B (the row's own) | 0.020 | 0.787 |
+| W | 0.115 | 0.000 |
+| W3 | 0.045 | 0.277 |
+| O | 0.237 | 0.000 |
+
+The flaky own red is where W3's false passes come from: a red that fails a fraction q of runs and reads green twice at the submitted head, (1-q)^2 per red. The false blocks all come from the cap.
+
+### Break-test (step 14), on W3
+
+- **Reused holdout:** the 28 and 60 closes are the description; the gate is judged on fresh seeds, and its world shares are frozen from step 1's counts before any scored run.
+- **Hindsight labels:** a record red's origin is not known. The live record is used only for shares and upper bounds, and every rate is from seeded worlds with known truth.
+- **Small N per cell:** OWN reds are 3 of 93 closes in the record. The false-pass rate is a MODEL figure, and the model's flaky share (5%) is chosen a priori, not measured. Stated as such.
+- **Uncounted trials:** policies tried in development: K, K325, B, W, W2, W3, O, plus X on the stores. All seven model policies are counted in step 4.
+- **Cost differences:** two to three extra probes per red, measured at 156 s median per probe (p90 4,327 s; `research/cl1463/probe_cost_since_2026-11-25.txt`). With at most 4 reds (the cap), that is at most 12 probes, about 31 minutes at the median per close.
+- **A settled ruling it re-opens: YES.** It re-opens R-F91-7 (a red no row names still fails). It also bears on CL-706's terms, and on G's ruled base reading, whose premise CL-861 moved (step 2, Reconciliation). This is why it is an ask.
+- **An existing module it duplicates:** none. It reuses red_cause's probe (`HeadWorktree` at a code commit over a saved vault) and its cap; it adds a decision red_cause is barred from.
+
+### The recommendation
+
+**Recommend W3, as an ask of Hussain, not a build.** The trade it puts to him, on the model:
+- Today (K325) blocks every close that carries a red it did not cause: 0 of 40 CLOSED since 12-14.
+- W3 blocks 28% of such closes, all at the cap, and passes about 4.5% of closes that carry a flaky red of their own.
+
+No practice read reads a weeks-old base. W3 reads two points the close already has (the hand and the submitted head), with Chromium's same-failure rule and a second re-run where K325 does one.
+
+If he declines W3, the fallback is **K325 kept**, with CL-1457's drafts as the only route. That leaves today's yield unchanged, which is the finding.
+
+**A second question for him, apart from this one:** G's ruled base reading assumed a close runs at the fold's head. CL-861 moved runs to the tip. This note names the moved premise and builds nothing on it.

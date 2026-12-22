@@ -1,0 +1,4 @@
+source: live close_queue.jsonl, NOT_CLOSED finished since 2026-11-25, test causes carrying seconds and probes
+located test reds with timing n= 246 seconds/red median 386.0 p90 6143.2
+seconds/probe median 155.8 p90 4327.4
+test reds per NOT_CLOSED close n= 79 median 4 p90 14 max 40
