@@ -39,6 +39,15 @@
    "run": "e641868b-d366-4200-8750-84a80936a9c0"
   },
   {
+   "key": "0caeb878768c09df",
+   "claim": "What the build will add (proposed at this step, not yet built; to land in tools/r24_conformance.py plus one health reader):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Claim states no specifics; the file exists but nothing links it to this proposal",
+   "run": "98f06754-bf5b-4fdd-8ebf-5d07b2b4dd1a"
+  },
+  {
    "key": "0e2bc4fd2c80eda2",
    "claim": "Those that meet the leg only on unread rows (the 5 at §1.0) are LISTED BY NAME and pinned as a count that may only fall.",
    "verdict": "LEAD",
@@ -273,15 +282,6 @@
    "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
   },
   {
-   "key": "b6ca2ade35530cb8",
-   "claim": "What is built (in tools/r24_conformance.py, plus one health reader):",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "tools/r24_conformance.py",
-   "why": "no unread-row or declared_exceptions logic present in file",
-   "run": "e641868b-d366-4200-8750-84a80936a9c0"
-  },
-  {
    "key": "bcd6cca1c7ae35e3",
    "claim": "Criterion: C3; spec (O3′), seeds 1518, 1551 and fresh 165590486: owed on the build (--real); built, on HEAD before the build: owed on the build",
    "verdict": "VERIFIED",
@@ -371,6 +371,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 14,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "98f06754-bf5b-4fdd-8ebf-5d07b2b4dd1a",
+   "cost_usd": 0.19390639999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-22"
   }
  ]

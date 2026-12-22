@@ -89,7 +89,7 @@ All three PDFs were fetched by this session's research leg on 2026-12-22 and rea
 
 ### 3.1 R-CL1518-1: RECOMMEND O3′ with O4 inside it (PROVISIONAL, self-resolved under addendum 718)
 
-**What is built** (in `tools/r24_conformance.py`, plus one health reader):
+**What the build will add** (proposed at this step, not yet built; to land in `tools/r24_conformance.py` plus one health reader):
 
 1. **An unread row is not a leg.** The graded leg is met only by an A/B row whose text does not say the source went unread. The unread words come from `refetch_record`, which is ruled: NOT USED, UNFETCHABLE and SUMMARY-ONLY. To these are added the two forms §1.0 measured in use, "abstract only" and "paywalled". Where the note's `research/<stem>.refetch.json` gives a row an UNREAD verdict, that row is unread whatever its words say (this is O4).
 2. **An honest empty leg, declared beside what it awaits.** A note may carry the line `**Graded leg: none read in full**`. It is admitted at landing only when it also carries at least one unread A/B row, which names the source being waited for. A declaration with no such row is refused, and the refusal quotes the form.
