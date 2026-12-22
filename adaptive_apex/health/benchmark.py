@@ -4164,6 +4164,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1546": "K07",
     # residual of settled CL-979 carried by no row (CL-1459)
     "CL-1547": "K07",
+    # design gap: no reviewer team; review is one advisory single-model role
+    # (Hussain's direction 2026-12-22)
+    "CL-1548": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
