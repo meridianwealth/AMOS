@@ -29,6 +29,16 @@ INVARIANTS
      is never applied at a guess; the series comes back unchanged. (The rule
      reads an ESTIMATED sd, so near the line a split may be applied — S1
      holds every application exact.)
+     *Dated repair, 2026-12-22 (§46.3; RULED by Hussain, ledger addendum
+     1845, R-CL1114-1 and S4-B' "YES FOR 8"; session A7, F70; grounds
+     research/R-F70-S4-S5-check-wording.md section 3, predicate
+     scripts/mc_f70_s4s5_wording.py s4_judge "S4-B'"):* S4 reads S4-B'.
+     Where the noise rule alone decides, a raw split deep under the noise
+     line is never applied at a guess and the series comes back unchanged;
+     where a WITNESS reading decides a factor that small, it is applied
+     only EXACTLY (S1's standard). A series whose basis could carry a
+     dividend of that size (W3) is a stated limit, reported, deciding
+     nothing. The scope is unchanged.
   S6 with the vendor's ADJUSTED daily series as witness (a 2% dividend
      planted inside its window half the time), every intraday raw split of
      |log factor| >= WITNESS_MIN_LOG on the right day that the ruled match
@@ -262,6 +272,7 @@ def part_s(seed: int) -> dict:
                                      "state": state, "off": 5 if off >= 5 else off,
                                      "verdict": v, "exact": exact,
                                      "z_nominal": round(z, 2), "ruled": ruled,
+                                     "by": a.readings[0].by,
                                      "changed": a.series != list(zip(dates, px))})
     # masked: a real +-30% move ON the event bar of a RAW world
     masked = []
@@ -292,14 +303,23 @@ def judge_s(res: dict) -> dict:
     s2 = all(not r["changed"] for r in adj)
     off5 = [r for r in rows if r["off"] == 5]
     s3 = all(r["verdict"] != sa.APPLIED for r in off5)
-    # S4: where the NOISE RULE alone decides (daily, or a factor too small
-    # for the witness), a raw split under the noise line is never applied.
+    # S4 (S4-B', §46.3 repair under ledger addendum 1845): where the NOISE
+    # RULE alone decides (daily, or a factor too small for the witness), a
+    # raw split under the noise line is never applied and never changes the
+    # series; where a WITNESS reading decided it, an application must be
+    # exact (S1's standard) and a non-application leaves the series unchanged.
     small = [r for r in rows if r["state"] == "RAW" and r["off"] <= 3
              and r["z_nominal"] < 0.25 * SCOPE_NOISE_K
              and (r.get("shape") != "intraday"
                   or abs(math.log(r["ratio"])) < sa.WITNESS_MIN_LOG)]
-    s4 = len(small) > 0 and all(r["verdict"] != sa.APPLIED and not r["changed"]
-                                for r in small)
+
+    def s4_ok(r):
+        if not (r.get("by") or "").startswith("witness"):
+            return r["verdict"] != sa.APPLIED and not r["changed"]
+        if r["verdict"] == sa.APPLIED:
+            return r["exact"] is True
+        return not r["changed"]
+    s4 = len(small) > 0 and all(s4_ok(r) for r in small)
     ruled_false = sum(1 for r in adj if r["ruled"] and r["off"] <= 3)
     wit = [r for r in rows if r.get("shape") == "intraday" and r["state"] == "RAW"
            and r["off"] == 0 and abs(math.log(r["ratio"])) >= sa.WITNESS_MIN_LOG
