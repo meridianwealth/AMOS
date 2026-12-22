@@ -12,6 +12,24 @@
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
   },
   {
+   "key": "0dc75e615d6d191f",
+   "claim": "As BUILT by this recommendation (today it does not): t2_promotion_gate's condition (b) would take the count in a stated UNIT (fills, legs) and an expected rate with its source.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "t2_promotion_gate has no unit or rate-source parameter today",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
+   "key": "169a405e94681cd0",
+   "claim": "So session A8 fetched each source raw with curl on 2026-12-22, turned it to text with pdftotext, and searched every section-2 quote, normalised for case, punctuation and line-break hyphens, in the text of the source it cites.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "A8 curl/pdftotext procedure only described in the note itself",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
    "key": "19a864936f239cfc",
    "claim": "It is not passed silently either.",
    "verdict": "UNVERIFIABLE",
@@ -19,6 +37,24 @@
    "file": "adaptive_apex/testing/promotion_judge.py",
    "why": "no unchecked-handling code exists yet to judge",
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "2365f721412d36d8",
+   "claim": "Dated note, 2026-12-22 (session A8, under the standing rule of ledger addendum 1833: a source counts only on its FULL text). The R1 checker (R-CL1171-1-trade-range-four-steps.refetch.json) read S01-S03 as UNFETCHABLE and S04 as SUMMARY-ONLY",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.refetch.json",
+   "why": "Four UNFETCHABLE, one SUMMARY-ONLY; S-labels not in file",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
+   "key": "324f2a5424b9626a",
+   "claim": "Source: Wiecki et al. 2016 (SSRN mirror); Bytes: 538,589; sha256 (16): 360e75f16124ccfd; Words: 5,975; Quotes found: 2 of 2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "Hash and counts appear only in the note",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
   },
   {
    "key": "32b72811ba4d6595",
@@ -48,13 +84,13 @@
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
   },
   {
-   "key": "4835fc2aed74f506",
-   "claim": "t2_promotion_gate's condition (b) takes the count in a stated UNIT (fills, legs) and an expected rate with its source.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/testing/promotion_judge.py",
-   "why": "signature has only trade count and range; no unit or rate",
-   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+   "key": "42a261c67a73c864",
+   "claim": "Source: Krishnamoorthy & Thomson 2004; Bytes: 443,294; sha256 (16): 5acf87353503228d; Words: 4,815; Quotes found: 2 of 2. The p-value sentence runs across a page break, with a figure caption between \"The E-test\" and \"produced a p-value of 0",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "Hash and counts appear only in the note",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
   },
   {
    "key": "4a599b26a81b0b6b",
@@ -91,6 +127,15 @@
    "file": "git:dd3624d24",
    "why": "commit message states alone-after-prereg; git unrunnable",
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "641f02916e412b66",
+   "claim": "Source: McLean & Pontiff 2016 (mirror); Bytes: 527,718; sha256 (16): dda200d819c3091d; Words: 11,838; Quotes found: 2 of 2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "Hash and counts appear only in the note",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
   },
   {
    "key": "6ccc857ddb5418f1",
@@ -156,6 +201,15 @@
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
   },
   {
+   "key": "9cbc851a8701a295",
+   "claim": "Each hash equals the hash of the bytes the research leg read (section 2), so the leg and A8 read the same documents.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "Hash equality asserted only in the note; not re-derivable",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
    "key": "a4de8e9345f60ad5",
    "claim": "Worlds: Negative binomial, k = 1; Seed 1171: 10.1%; Seed 20261222: 8.7%; Seed 96412: 9.0%",
    "verdict": "VERIFIED",
@@ -201,6 +255,24 @@
    "run": "3407d142-d08d-4eda-924f-22294d69b0be"
   },
   {
+   "key": "e3d5b0d681b0435f",
+   "claim": "Source: Bacry, Mastromatteo & Muzy 2015; Bytes: 917,995; sha256 (16): a4dd4a8e65c4491c; Words: 20,864; Quotes found: 2 of 2",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.md",
+   "why": "Hash and counts appear only in the note",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
+   "key": "e895e6cc35a3d82c",
+   "claim": "Its UNVERIFIABLE lines are about code that O4r has not built yet (promotion_judge, t2_live_run).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1171-1-trade-range-four-steps.verify.json",
+   "why": "Verify record exists; its UNVERIFIABLE lines target the named modules",
+   "run": "c977d1cd-6744-4b23-867a-84460eb0183d"
+  },
+  {
    "key": "f6f9bcc89c021420",
    "claim": "Until now an unchecked (b) passed as MET, and that stops.",
    "verdict": "UNVERIFIABLE",
@@ -236,6 +308,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "c977d1cd-6744-4b23-867a-84460eb0183d",
+   "cost_usd": 0.3027252,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
    "as_of": "2026-12-22"
   }
  ]
