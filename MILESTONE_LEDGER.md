@@ -129442,3 +129442,40 @@ LEFTOVERS:
 - the extension of R-CL643-1 waits for Hussain's ruling `RULING CL-1553`
 
 FILES. `adaptive_apex/governance/session_identity.py`, `adaptive_apex/governance/launcher.py`, `tests/test_cl935_launcher.py`, `tests/test_cl1553_peer_name_one_tree.py` (new), `research/data/R-CL1553/plants_on_head.out`, `research/data/R-CL1553/focused_build.txt` at 00eaccbd; `research/R-CL643-1-peer-name-four-steps.md` with its refetch and verify records, `scripts/mc_cl1553_peer_name.py`, `scripts/mc_cl1553_one_tree.py`, `artifacts/mc_cl1553/` (the commits above); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1894 — F231-BREAKTEST-LENS-UNWRITTEN hand #3 (session A12, worktree wt-A12): CL-881 re-scored on the live lens record. Its skim half works (161 rows over 70 tests, against 19 over 3), but its misclassification half got 0 later catches in 20 days. That gap is CL-1557, logged and BUILT: the fault door now asks whether a performed break test missed the fault it logs. CL-1033 stands FIXED. R-CL881-1 choice (1) is RATIFIED at addendum 1542, so nothing here is provisional (2026-12-22)
+
+**The hand.** F231-BREAKTEST-LENS-UNWRITTEN #3, rows CL-881 and CL-1033, dispatched from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Hand #2's close F231-20261202T172849Z-408 was cancelled by amos-assistant in the 2026-12-22 stale-close sweep. CL-881 was built f1f527a8 (addendum 1506) PROVISIONAL on R-CL881-1. Hussain RATIFIED that ruling's choice (1) at addendum 1542 item 9: J is kept with X24's 20% limit. Its separate refuse switch was not ruled and is carried by CL-1542, which is not in this cluster. CL-1033 was built a7a26328 (a dated note under 1506).
+
+**The re-score (R3: a mechanism built in a stage is re-scored before the stage is done).** Derived from data, the live `data/research/break_tests.jsonl`, read by `research/cl881_h3/measure_later_finds.py`:
+- The record grew from 19 rows over 3 tests to **161 rows over 70 tests**. Since the build it took 67 PRESCRIBED, 66 PERFORMED and 9 CAUGHT.
+- `HC.governance.lens_record` reads **GREEN**: skim 11.6% (55 skipped of 473 prescribed). **The skim half of CL-881 closed.**
+- All 9 catches are `in_test`, and **0 are found `later`**. Misclassification reads UNMEASURED (13 of 30 needed).
+- In the same 20 days the door took 521 rows. 239 of them name a causing build, and 156 have an owner module listed in the files of a cluster that registered a break test (`research/cl881_h3/measure_candidates.py`).
+- **The build did not move that verdict, and that is the finding** (R3). The later half was left to "whoever finds a fault", and nothing on the path where finds arrive asks them to record it.
+
+**CL-1557, logged through the door and BUILT** (K03; vault row 0a78ccbb; door files 488cb860d; build 67eefe7ad; note `research/R-CL1557-door-asks-the-lens.md`):
+- `adaptive_apex/governance/fault_intake.py` gains `break_tests` on `FaultDraft`, `cluster_files`, `breaktest_candidates`, `breaktest_problems` and `breaktest_catches`.
+- `tools/log_fault.py` `run` reads the live lens record. For each cluster whose `files` hold the draft's owner module and that PERFORMED a break test, it names the tests, with their claims and items, and refuses BREAKTEST_UNANSWERED until the draft answers each one. An answer is either `{"test_id", "caught_by"}` (the test missed it) or `"unrelated: <why>"`.
+- After the row is issued, the door writes a CAUGHT row found `later`, naming the issued CL id, through `breaktest_register.caught`.
+- A planted estate reads no live lens. A lens write that fails leaves the row logged and prints the command that finishes it.
+- **What it does that the check does not require:** it picks the tests from the record (never guessed), links each catch to its row, and keeps every door test off live state.
+- Graded leg: Sari et al. 2007 (BMJ) and Westbrook et al. 2015 (IJQHC), both read in full. A finder-initiated route recorded 5% of harmful incidents, and 1.2 per 1,000 audited errors. Ancker 2017 argues the other way, on prompt fatigue.
+- A live dry run on a module of F101 asks about F101-SIZER-OMITS-DEPLOYED-FLAT#1 and refuses (`research/cl881_h3/live_dry_run_asks.txt`).
+- Break test F231-BREAKTEST-LENS-UNWRITTEN#1: PRESCRIBED, then PERFORMED, 7 evidenced and 0 skipped.
+
+**Tests.** `tests/test_cl1557_door_asks_the_lens.py` has 8 tests. On 8b7896ec0 (before the fix) 6 were RED, and the plant `test_plant_a_fault_on_a_break_tested_module_is_refused_until_the_test_is_answered` read *"assert 0 == 1"*. The twin `test_twin_a_planted_estate_with_no_lens_store_reads_no_live_record` passed on both. After the fix, 8 collected, 8 passed. The focused set (the door's and the lens's neighbours, 9 files) gave 167 collected, 167 passed (`research/cl881_h3/focused_after_fix.txt`). The closure set is the close's to run.
+
+**Peer door lines landed in this hand** (A12 holds benchmark.py and fold_clusters.py; amos-assistant's relay): CL-1558 for A15 at 678e5d58e, and CL-1559 for A3 at 8b7896ec0. Each diff was read first and re-anchored.
+
+RULINGS: none new. R-CL881-1 choice (1) RATIFIED, addendum 1542 item 9. CL-1557 is engineering, needs_ruling no.
+
+LEFTOVERS:
+* X24's lens record had no writer: built f1f527a8 (breaktest_record.py, FIX_DRILL.md), ratified at 1542, skim GREEN on the live record. `FIXED CL-881`
+* check A read a struck hex as a cited commit: built a7a26328 (handoff_check.py). `FIXED CL-1033`
+* later finds had no writer on the door's path: built 67eefe7ad (fault_intake.py, log_fault.py). `FIXED CL-1557`
+* the refuse switch R-CL881-1 left unruled is carried by its own row, outside this cluster. `CL-1542`
+* the door asks only where a cluster's `files` list holds the owner module, and those lists are founding files. F231's own list omits fault_intake.py, so a fault there is not asked about F231#1. `LIMIT — candidate coverage is the clusters' files lists`
+* whether the 156 asked rows hold real misses or are unrelated is measured only after the door ships. The contract asks for a later catch, or the unrelated share, within 30 days. `LIMIT — G1 vs G2 separable only post-ship`
+
+FILES. `adaptive_apex/governance/fault_intake.py`, `tools/log_fault.py`, `tests/test_cl1557_door_asks_the_lens.py` (new), `research/R-CL1557-door-asks-the-lens.md` (new), `research/cl881_h3/` (new: measure_later_finds.py/.txt, measure_candidates.py/.txt, fault_draft.json, plants_on_head_8b7896ec.txt, focused_after_fix.txt, live_dry_run_asks.txt), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1557, CL-1558, CL-1559 door lines), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (CL-1557 row 0a78ccbb; status cells). Live store: `data/research/break_tests.jsonl` (F231-BREAKTEST-LENS-UNWRITTEN#1, through the tool).
