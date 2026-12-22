@@ -6,7 +6,7 @@ Session A1, worktree wt-A1, 2026-12-22. Hand: F04-SHAPE-MAP-COVERAGE#5 (batch B-
 ISUS.LSE may be offered to `vrp_timing` alone). Each step below is its own commit (the four-step method;
 `tools/ask_readiness.py` reads the order from git).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Measurement script, read only on the live tree's stores: `research/data/R-F04-cs/step1_feasibility.py`;
 outputs `research/data/R-F04-cs/step1_2026-12-22.json` and `step1_2026-12-22_unbalanced.json`. It
@@ -100,3 +100,82 @@ bars, against a 30-trip floor (`MIN_TRADES = 30`, chosen a priori as the CLT rul
   (addendum 196: *"a longer formation ... as a NEW convention version with new trials, never an edit"*).
 
 RULINGS: none yet (step 1 records breaks; the recommendation is step 3).
+
+## 2. Step 2 — the sources, graded, quoted from full text
+
+Three research legs (`research-leg` agents, 2026-12-22), one per row. Grades: A peer-reviewed and
+replicated, B practitioner self-published (seller named), C marketing or anecdote, E worth
+pre-registering. **Text route, stated:** the momentum and VRP legs read the PDFs directly. The low-vol leg
+reached each PDF's full text only through a PDF-to-text reader and a summariser, so its quotes passed
+through a summariser (it flagged Novy-Marx as "paraphrased in part"). They are marked **(s)** below and no
+decision here rests on a single (s) figure; each is to be checked against the PDF before a ruling cites it.
+
+### 2.1 The unit of evidence for the low-volatility effect (CL-1176)
+
+| # | source | grade | what it measured | figure | scope |
+|---|---|---|---|---|---|
+| L1 | Baker, Bradley & Wurgler 2011, FAJ 67(1) (anderson.ucla.edu/document/77984) | A | quintiles on trailing 60-month vol, rebalanced monthly, all CRSP, 1968-2008, monthly returns | lowest quintile Sharpe 0.39 (Table 1) (s) | no costs; long-only vs cap-weighted |
+| L2 | Blitz & van Vliet 2007, JPM (ERIM ERS-2007-044) | B, Robeco sells low-volatility funds (peer-reviewed in JPM) | equal-weight deciles on 3-year weekly vol, monthly, ~2,000 developed stocks, 1986-2006 | lowest decile Sharpe 0.72, CAPM alpha +4.0% (Table 1) (s) | "transaction costs are ignored" (s) |
+| L3 | Ang, Hodrick, Xing & Zhang 2006, JF 61(1) | A | value-weight quintiles on 1-month idiosyncratic vol, 1963-2000 | 5-minus-1 raw -1.06%/month (p.284) (s) | idiosyncratic, very high turnover |
+| L4 | Frazzini & Pedersen 2014, JFE 111(1) | A (AQR sells BAB-style funds) | beta-ranked long/short, rebalanced monthly, CRSP 1926-2012 | BAB Sharpe 0.78 (s) | leveraged long/short |
+| L5 | Novy-Marx, "Understanding Defensive Equity" (2016 rev.), AGAINST | A-pending (working paper) | value-weight quintiles, monthly, 1968-2015 | ~57 of 68 bps alpha from the high-vol SHORT side (s) | bears on a long-only defensive rule |
+| L6 | Novy-Marx & Velikov, "Betting Against Betting Against Beta", AGAINST | A-pending | 1968-2017 | value-weighted 5-factor alpha "only 24 bps/month ... (t-statistic of 1.63)" (s) | micro-cap overweighting drives BAB |
+| L7 | Lo 2002, FAJ 58(4) | A (copy read is likely unauthorised; the formula is the paper's Eq. 9) | SE of a Sharpe ratio | SE(SR) = sqrt((1 + SR^2/2)/T), T in return periods | asymptotic; sets no minimum T |
+| — | Li, Sullivan & Garcia-Feijoo 2014, FAJ | abstract-only, **NOT USED** | | | |
+
+What every A source shares (L1, L3, L4, L5): the observation is **a sorted portfolio's return per
+rebalance period across a cross-section**, never one name's round trips. BBW, verbatim (s): *"the IR of a
+long-only strategy in low-volatility stocks is unappealing at 0.08 to 0.17."* No source measures
+single-name timing in and out of the bottom quintile; the per-instrument cell tests an object the
+literature never tested.
+
+### 2.2 Cross-sectional momentum's convention (CL-1178)
+
+| # | source | grade | measured | figure | scope |
+|---|---|---|---|---|---|
+| M1 | Jegadeesh & Titman 1993, JF 48 (bauer.uh.edu scan) | A | J, K in {3,6,9,12} months, one-week skip, deciles, NYSE/AMEX 1965-1989 | 12/3 with skip: 1.49%/month, t=4.28 (Table I B); largest third 0.75%, t=3.03 (Table III) | gross; thousands of names |
+| M2 | Asness, Moskowitz & Pedersen 2013, JF 68 | A (AQR sells value and momentum) | MOM2-12, top minus bottom third, value-weight, largest 90% of cap, 1972-2011 | US large 5.4%/yr, t=2.08, Sharpe 0.33 (Table I) | long-short; smallest universe ~76 names (UK) |
+| M3 | Fama & French 2012, JFE 105, AGAINST for large caps | A (DFA consultants) | t-11..t-1, 2x3 size sorts, 1990-2011 | North America BIG 0.44%/month, **t=1.23**; Japan t=0.25 (Table 1) | long-short, gross |
+| M1' | J&T 1993 internal, AGAINST | A | 1927-1940 | 6/6 cumulative -40.81% by month 36 (Table VIII A); largest third 1985-89 0.35%, t=0.73 (Table VI) | |
+| — | Daniel & Moskowitz 2016; Hong, Lim & Stein 2000; McLean & Pontiff 2016; Jegadeesh 1990; Lehmann 1990 | not read, **NOT USED** | | | |
+| — | Sharia-screened momentum (J. Investing doi 10.3905/joi.2015.24.2.090; an Emerald chapter) | abstract-only, **NOT USED** | | | |
+
+J&T on the skip, verbatim: *"By skipping a week, we avoid some of the bid-ask spread, price pressure, and
+lagged reaction effects that underlie the evidence documented in Jegadeesh (1990) and Lehmann (1990)."*
+AMP, verbatim: *"We skip the most recent month, which is standard in the momentum literature, to avoid the
+1-month reversal in stock returns."* F&F, verbatim: *"average WML returns for all regions except Japan are
+larger for small stocks."* J&T on the long side, verbatim: *"the abnormal performance of the zero-cost
+portfolio is due to the buy side"*. **Silent, not negative:** no source read tests a 12-DAY formation, a
+30-120-name cross-section, or a long-only top third against 1/N. Those are ours to measure, grade E.
+
+### 2.3 VRP timing and how trials are counted (CL-1177)
+
+| # | source | grade | measured | figure | scope |
+|---|---|---|---|---|---|
+| V1 | Bollerslev, Tauchen & Zhou 2009, RFS (CREATES RP 2008-48 draft read) | A | monthly S&P 500 excess returns on VRP = VIX^2 minus 5-min realized variance, 1990-2007 | 3-month horizon t=2.86, adj. R^2 6.82%; 1-month t=1.76; VIX LEVEL alone t=1.41 (Tables 2, 4) | in-sample regression, no rule, no costs |
+| V2 | Osterrieder, Ventosa-Santaularia & Vera-Valdes 2019, J. Fin. Econometrics 17(4) | A | daily S&P 500, 2000-2014, rolling OOS from 2009 | RMSE cut 1% to 8.5% vs historical mean, largest ~4 months (s 6.2) | one post-crisis regime; RMSE, not a rule's Sharpe |
+| V3 | Cederburg, O'Doherty, Wang & Yan 2020, JFE 138, AGAINST | A | real-time volatility-managed market factor | Sharpe 0.42 vs 0.46 unmanaged (Table 5); 72 of 103 underperform | signal is realized variance, not VRP |
+| T1 | Bailey, Borwein, Lopez de Prado & Zhu 2014, Notices AMS | A (a proof; Lopez de Prado then at Guggenheim) | MinBTL | N is "the number of trials N used to identify the selected configuration" | |
+| T2 | Bailey & Lopez de Prado 2014, JPM, "The Deflated Sharpe Ratio" | B (practitioner journal; asset-manager author) | effective trials | "the N ... corresponds to the number of independent trials", N^ = rho^ + (1 - rho^) M | |
+| — | Goyal & Welch 2008; Bekaert & Hoerova 2014; Drechsler & Yaron 2011; Harvey & Liu 2015; White 2000; Hansen 2005 | not read, **NOT USED** | | | |
+
+BTZ, verbatim: *"The magnitude of the predictability is particularly strong at the intermediate quarterly
+return horizon"*. Cederburg et al., verbatim: *"This poor out-of-sample performance ... stems primarily from
+structural instability in the underlying spanning regressions."* BBLZ, verbatim (p.11): *"If the trials
+performed were not independent, the number of independent trials N involved can be derived using a
+dimension-reduction procedure, such as Principal Component Analysis."* Trials count by DATA SET and
+selection process, not by bar size; correlated sub-day trials weigh less than full but are not free. That
+supports CL-41 (ii)'s cap scope (counting all bar sizes is the conservative end) and gives no ground to
+re-open it. How correlated the 49 sub-day SPUS trials are with a daily VIX rule is unsourced (grade E).
+
+### 2.4 What the sources change against step 1
+
+- CL-1176: confirms the per-instrument cell is not the literature's object (every A source sorts a
+  cross-section and reports portfolio returns per month); confirms O2 (lower the floor) answers the wrong
+  question; L5/L6 warn the long-only defensive leg is the WEAK half, so a long-only bottom-quintile sort
+  against 1/N may honestly read null.
+- CL-1178: 12-1 (skip one month) is the literature's form in every A source; F&F's big-stock t=1.23 and
+  J&T's 1985-89 large-firm t=0.73 say a large-cap, Sharia-screened, long-only cut may honestly read null.
+  The mixed-class ebkt-001 is no source's object.
+- CL-1177: no ground to exempt or re-scope the cap (T1, T2); BTZ's own predictor is VIX^2 minus realized
+  variance at a quarterly horizon, the VIX level alone t=1.41, so a daily VIX-level rule is the weak form.
