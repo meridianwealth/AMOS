@@ -45,3 +45,15 @@ Measured on our stores, 2026-12-22, derived from data: the 44 reads; `alerts/rul
     - **(b) the split rests on a classification** (provisional, act, unrecommended) **made by readers**, which can be wrong. Mitigation: each row's class is in the reads file, with its basis.
 
 Steps 2 to 4 (sources from full text, the refined recommendation, a pre-registration and a gate on the split's reach) follow in their own commits.
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in full in this session by a read-only research leg (2026-12-22; rule 1833: no abstracts). Each is graded under addendum 411, and the full table is in `research/R-CL1459-settled-residual-backlog.md`, Research (full text).
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| C | Google, *SRE Workbook*, "Postmortem Culture: Learning from Failure", https://sre.google/workbook/postmortem-culture/ (whole chapter; Google sells Google Cloud) | "Without a formal tracking process, action items from postmortems are often forgotten, resulting in outages." Each item has "both an owner and a tracking number." Unmeasured; Google's postmortems | O1, O5 (ii)/(iii): an owed item is carried by a TRACKED item with an owner, the form a door row is. Not leaned on (C) |
+| A | Tagra, Zhang, Rajbahadur, Hassan, "Revisiting reopened bugs in open source software systems", arXiv 2202.08701 (ar5iv HTML, sections 2, 3.2, 6) | "24% of the bugs are reopened to update the fields of the bug report"; 14% "due to an incorrect initial assessment". 47 JIRA projects | O5 (b): a reader's classification of a closed item is wrong often enough that each class needs its basis kept and re-read |
+| C | Singer, *Shape Up*, ch. 7 "Bets, Not Backlogs", https://basecamp.com/shapeup/2.1-chapter-07 (Basecamp sells project software). **ARGUES THE OTHER WAY** | "Really important ideas will come back to you." | Against O1's 42 rows: let unasked items lapse. Answered on our record: CL-1086's and CL-994's remaining work did not come back on its own (`research/R-CL1459-settled-residual-backlog.md`, Gap), and a provisional the list cannot see is never presented (step 1) |
+
+NOT USED: Herzig, Just & Zeller 2013, Aranda & Venolia 2009 and Bird et al. 2009, because their PDFs were fetched as binary with no text rendered. No source was found that measures a carrier for owed approvals in a tracker (grade E: worth pre-registering).
