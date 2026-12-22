@@ -43,7 +43,14 @@ def _policy():
 
 
 def _days(n=600):
-    return [(END - dt.timedelta(days=n - 1 - i)).isoformat() for i in range(n)]
+    # F03 / CL-1483 (2026-12-22): WEEKDAY dates. An FX venue trades no weekend,
+    # and creation now drops a weekend-dated daily bar as the forward path does.
+    days, d = [], END
+    while len(days) < n:
+        if d.weekday() < 5:
+            days.append(d)
+        d -= dt.timedelta(days=1)
+    return [day.isoformat() for day in reversed(days)]
 
 
 def _true(n=600):

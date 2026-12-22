@@ -160,7 +160,7 @@ def consumable(series: Sequence, symbol: str, interval: str = "1d", *,
                          off_session=dropped)
 
 
-def off_session(bars: Sequence, symbol: str, interval: str = "1d"):
+def off_session(bars: Sequence, symbol: str, interval: str = "1d", *, holidays: bool = True):
     """`(kept, dropped_dates)`: a DAILY series without the bars dated on a day
     its venue's session calendar says never traded.
 
@@ -180,7 +180,15 @@ def off_session(bars: Sequence, symbol: str, interval: str = "1d"):
     by design: a sub-day interval; an always-open venue (crypto); a symbol with
     no registered venue (`venue_for` None: inferring one is what that module
     refuses); a key that is not an ISO date. Never raises; no clock, no
-    randomness."""
+    randomness.
+
+    `holidays` (F03 / CL-1483, PROVISIONAL, ledger 0766b79b): False drops only
+    the days that are not one of the venue's trading WEEKDAYS. The creation
+    loop passes False because the calendar's holiday table answers past years
+    with later rules (CL-1517: Juneteenth before 2022, the UK's moved bank
+    holidays), which would delete 18,532 equity bars, all but 13 dated before 2022 and those 13 real sessions or weekend prints
+    (research/R-F03-11-bare-key-and-fx-session.md). For FX the two are equal:
+    every FX drop measured is a weekend bar. The forward path keeps True."""
     bars = list(bars)
     if interval != "1d" or not bars:
         return bars, ()
@@ -199,7 +207,7 @@ def off_session(bars: Sequence, symbol: str, interval: str = "1d"):
         for bar in bars:
             day = _dt.date.fromisoformat(str(bar[0])[:10])
             if (day.weekday() not in cal.trading_weekdays
-                    or day in cal.holidays(day.year)):
+                    or (holidays and day in cal.holidays(day.year))):
                 dropped.append(str(bar[0]))
             else:
                 kept.append(bar)

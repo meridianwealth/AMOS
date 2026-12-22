@@ -54,8 +54,15 @@ def _loop():
 
 
 def _clean(n=600):
-    return [((END - dt.timedelta(days=n - 1 - i)).isoformat(), 100.0 + i * 0.01)
-            for i in range(n)]
+    # F03 / CL-1483 (2026-12-22): WEEKDAY dates. An FX venue trades no weekend,
+    # and creation now drops a weekend-dated daily bar as the forward path does;
+    # a calendar-day fixture fell under the floor and tested nothing.
+    days, d = [], END
+    while len(days) < n:
+        if d.weekday() < 5:
+            days.append(d)
+        d -= dt.timedelta(days=1)
+    return [(day.isoformat(), 100.0 + i * 0.01) for i, day in enumerate(reversed(days))]
 
 
 def _prepare(mod, series):
@@ -143,7 +150,12 @@ def test_twin_a_clean_series_comes_through_untouched():
 def test_twin_a_gap_after_flat_prints_is_a_gap_not_a_block():
     """SU.PA's shape: four flat prints, a 585-day gap, then a 2.28x lower level."""
     s = _clean()
-    flat = [((END - dt.timedelta(days=600 + 585 + 3 - i)).isoformat(), s[0][1] * 2.28)
+    # F03 / CL-1483 (2026-12-22): four WEEKDAY prints, a 585-day gap before the
+    # clean series' first bar (creation drops an FX weekend bar)
+    first = dt.date.fromisoformat(s[0][0]) - dt.timedelta(days=585)
+    while first.weekday() != 4:                     # end the four prints on a Friday
+        first -= dt.timedelta(days=1)
+    flat = [((first - dt.timedelta(days=3 - i)).isoformat(), s[0][1] * 2.28)
             for i in range(4)]
     series = flat + s
     cell = _prepare(_loop(), series)

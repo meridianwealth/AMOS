@@ -1,0 +1,22 @@
+ M adaptive_apex/testing/forward_series.py
+ M scripts/loop_background.py
+ M tests/test_cell_cost.py
+ M tests/test_cl941_cl948_first_block.py
+ M tests/test_cl97_print_repair.py
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'commit', '-q', '-m', 'base']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+ERROR tests/test_wave_claims.py::test_a_moved_head_refuses_rather_than_reverts
+4131 passed, 1 skipped, 1 error in 1698.96s (0:28:18)
+
+CL-664: the suite's scratch root kept 1 path(s), e.g. C:\Users\info\AppData\Local\Temp\as-ig4zt48r\pt7dsroyhd\pytest-of-info\pytest-0\popen-gw0\test_plant_a_long_path_prefixe0\scratch\sub\spaced.txt ; the next session's sweep retries
+test-select-5: 275 of 1445 test file(s) for 6 changed path(s)
+live lane: 50 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 50 collected, 50 passed (sealed, read-only, snapshot ba99a83038e4, 302.4 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it
+
+[exited with code 0]

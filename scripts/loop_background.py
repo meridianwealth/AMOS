@@ -110,6 +110,7 @@ _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
 #: carries, like the four above; the slice itself happens at the loader and
 #: this is only its record, folded at sweep end into one line.
 _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
+_OFF_SESSION_READINGS = {}   # F03 / CL-1483: the off-session bars dropped from a daily series at creation, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _FIRST_BLOCK_READINGS = {}   # F03 / CL-941, CL-948: what `series/first_block` neutralised, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _PRINT_REPAIR_READINGS = {}  # F18 / CL-97 (R-CL97-1): what `series/print_repair` repaired or only watched, by (symbol, interval) (PROVISIONAL, ledger 0766b79b)
 _HOURLY_ROWS = {}            # F02 / CL-409: the 1h rows a 4h/8h series was resampled from, per (symbol, interval) — read by `prepare_instrument`, split into hourly P&L for g4 by `judge_survivor`
@@ -6096,6 +6097,25 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     _tr = tsx.trusted_reading(series, spec.get("symbol") or sym, hunt_iv)
     _TRUSTED_READINGS[iv_key] = _tr.as_dict()
     series = _tr.kept
+    # F03 / CL-1483 (session A8, 2026-12-22; BUILT PROVISIONALLY under ledger
+    # note 0766b79b): a daily bar dated on a day the venue never trades (FX
+    # weekend closes, CL-966) is DROPPED here as the forward path drops it
+    # (`forward_series.off_session`, CL-1113), so creation and paper judge one
+    # series. The WEEKDAY leg only: the calendar's holiday table is wrong for
+    # past years (CL-1517). Below the trusted-prefix cut on purpose: that cut
+    # counts from the start and dropping interior dates after it cannot move
+    # what it declared trusted. Research: research/R-F03-11-bare-key-and-fx-session.md.
+    _OFF_SESSION_READINGS.pop((sym, hunt_iv), None)
+    if hunt_iv == "1d":
+        from adaptive_apex.testing.forward_series import off_session as _off_session
+        series, _os_dropped = _off_session(series, spec.get("symbol") or sym, hunt_iv,
+                                           holidays=False)
+        _OFF_SESSION_READINGS[(sym, hunt_iv)] = {
+            "rule": "off_session", "holidays": False, "dropped": len(_os_dropped),
+            "last": list(_os_dropped[-3:])}
+        if _os_dropped:
+            log(f"  [{sym}|{hunt_iv}] off-session: {len(_os_dropped)} bar(s) dated on a "
+                f"day the venue never trades dropped (CL-1483)")
     # F03 / CL-941, CL-948 (session A2, 2026-11-20; BUILT PROVISIONALLY under
     # ledger note 0766b79b, Hussain reviews after): a junk LEADING BLOCK of a
     # daily series (CHRW's one print 15.8x the next session, MRVL's three bars on

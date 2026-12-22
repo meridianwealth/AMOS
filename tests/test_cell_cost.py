@@ -234,8 +234,13 @@ def test_open_needs_are_ONE_per_instrument_from_both_records(tmp_path):
 def _prepare(mod, symbol, cls, *, blocks=None):
     import datetime as dt
     end = dt.date.fromisoformat("2026-09-30")
-    series = [((end - dt.timedelta(days=599 - i)).isoformat(), 100.0 + i * 0.01)
-              for i in range(600)]
+    # F03 / CL-1483 (2026-12-22): WEEKDAY dates; creation drops an FX weekend bar.
+    days, d = [], end
+    while len(days) < 600:
+        if d.weekday() < 5:
+            days.append(d)
+        d -= dt.timedelta(days=1)
+    series = [(day.isoformat(), 100.0 + i * 0.01) for i, day in enumerate(reversed(days))]
     mod.mark = lambda *a, **k: None
     mod.get_bars = lambda spec, interval="1d", fetched_on=None, refresh=False: series
     mod.cost_blocks_for = lambda on: dict(blocks or {})
