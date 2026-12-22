@@ -490,7 +490,9 @@ def produce(root: str, now: datetime, *, adapter=None,
     out["roster"] = roster
     m = _membership(live)
     names = sorted(set(m._current) | set(m.departures_between(WINDOW_START, run_on)))
-    adapter = adapter if adapter is not None else AF._eodhd()
+    # F355 / CL-1482: every fetch passes the per-scope gate (`aux`), whoever supplied the handle
+    from adaptive_apex.data_vendors import verification_gate as _vg
+    adapter = _vg.scoped(adapter, _vg.AUX) if adapter is not None else AF._eodhd()
     # CL-917, R-CL917-1 (RATIFIED): a reused symbol is settled BEFORE any name is
     # asked, so its plain code is never asked again for a departed member.
     reused = reconcile_reused(root, names, last_removals(m), end, adapter, run_on=run_on)
@@ -538,6 +540,7 @@ def produce(root: str, now: datetime, *, adapter=None,
             if running * 2 >= alive:
                 reached = d
                 break
+    out["verification"] = adapter.verification()
     out.update(names=len(names), asked=counts["asked"], extended=counts["extended"],
                restated=counts["restated"], new=counts["new"], current=counts["current"],
                dead=counts["dead"], unserved_not_asked=counts["unserved_not_asked"],

@@ -27,7 +27,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 import scripts.run_specifications as rs                       # noqa: E402
-from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter  # noqa: E402
+from adaptive_apex.data_vendors.verification_gate import script_adapter  # noqa: E402
 
 OUTDIR = REPO / "data" / "panel_extended"
 
@@ -59,8 +59,8 @@ def main() -> None:
     args = ap.parse_args()
     OUTDIR.mkdir(parents=True, exist_ok=True)
 
-    adapter = EodhdAdapter(api_key=_env_key(),
-                           bypass_verification_gate=True)
+    # F355 / CL-1481: built on the logged record and scoped per symbol (us_eod), never the bypass.
+    adapter = script_adapter(_env_key())
     panel = rs.load_prices()
 
     for ticker, start in STARTS.items():
@@ -101,6 +101,9 @@ def main() -> None:
                          "survivorship-free; extends the 2006+ panel "
                          "backward to inception for the MinTRL remedy "
                          "(addendum 128, route 2)"),
+                # F355 / CL-1481: every ticker here is one scope (.US end-of-day), so the handle's record
+                # is this ticker's
+                "verification": adapter.verification(),
             }, indent=2), encoding="utf-8")
         print(f"{ticker}: {len(series)} bars {series[0][0]} .. "
               f"{series[-1][0]}; overlap worst {worst:.4%} on last 500 "

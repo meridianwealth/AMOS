@@ -65,8 +65,10 @@ def main() -> int:
         return 1
     print(f"credential loaded (length {len(key)}); {len(tickers)} tickers")
 
-    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
-    adapter = EodhdAdapter(api_key=key, bypass_verification_gate=True)
+    # F355 / CL-1481: built on the logged record, never the bypass, and scoped `aux`: this file is
+    # `aux_feeds.CONSTITUENT_SEED`, the series `produce_breadth` extends under the same scope.
+    from adaptive_apex.data_vendors.verification_gate import AUX, script_adapter
+    adapter = script_adapter(key, AUX)
 
     rows, failures, done = [], {}, 0
     for t in tickers:
@@ -92,6 +94,10 @@ def main() -> int:
         w.writerow(["symbol", "date", "volume", "adjusted_close"])
         w.writerows(rows)
     FAILED.write_text(json.dumps(failures, indent=1), encoding="utf-8")
+    # F355 / CL-1481: the verification state of what was fetched, beside it
+    from adaptive_apex.runtime import durable_replace as _dr
+    _dr.write_text(OUT.with_suffix(".verification.json"),
+               json.dumps(adapter.verification(), indent=2), encoding="utf-8")
 
     print()
     print(f"  {done}/{len(tickers)} tickers, {len(rows)} rows -> "

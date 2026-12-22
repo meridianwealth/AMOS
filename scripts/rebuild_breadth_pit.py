@@ -49,10 +49,7 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import adaptive_apex.data_vendors.index_membership as im  # noqa: E402
-from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter  # noqa: E402
-from adaptive_apex.data_vendors.verification_gate import (  # noqa: E402
-    VendorVerificationRegistry,
-)
+from adaptive_apex.data_vendors import verification_gate as vg  # noqa: E402
 
 CACHE = REPO_ROOT / "artifacts" / "breadth_pit_cache"
 WIKI_CACHE = REPO_ROOT / "artifacts" / "breadth_pit_cache" / "_wikitext"
@@ -106,12 +103,11 @@ def _env():
 
 
 def adapter():
+    """F355 / CL-1481: the logged record (`verification_gate.production_registry`), not a second copy of
+    it made here, and the per-scope gate: these are the aux breadth reads, scoped `aux` as
+    `aux_feeds._eodhd` and `breadth_pit_feed` scope them, so an ENFORCED aux refuses them too."""
     _env()
-    reg = VendorVerificationRegistry()
-    reg.register_verified(
-        "eodhd", dt.date(2026, 8, 21),
-        log_ref="artifacts/eodhd_sample_pull_verification_2026-08-21.md")
-    return EodhdAdapter(verification_registry=reg)
+    return vg.script_adapter(None, vg.AUX)
 
 
 def universe(m):
@@ -323,6 +319,8 @@ def emit():
             "or out on any given date."
         ),
         "trusted_bars": len(rows),
+        # F355 / CL-1481: the state of the scope the --fetch step read under (its handle is gated by it)
+        "verification": vg.summarise([vg.scope_reading(vg.AUX)]),
         "membership_count_min": min(counts),
         "membership_count_max": max(counts),
     }

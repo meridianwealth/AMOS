@@ -135,9 +135,11 @@ def main() -> int:
         return 1
     print(f"credential loaded (length {len(key)})")
 
-    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
+    # F355 / CL-1481: built on the logged record and scoped per symbol, never the bypass the adapter's
+    # contract reserves for the sample-pull script.
+    from adaptive_apex.data_vendors.verification_gate import script_adapter
 
-    adapter = EodhdAdapter(api_key=key, bypass_verification_gate=True)
+    adapter = script_adapter(key)
     rows, got, failed = [], {}, {}
     for sym in sorted(UNIVERSE):
         try:
@@ -167,6 +169,10 @@ def main() -> int:
             w.writerow([""] + tickers)
             for d in sorted(table):
                 w.writerow([d] + [table[d].get(t, "") for t in tickers])
+        # F355 / CL-1481: the verification state of what was fetched, beside it
+        from adaptive_apex.runtime import durable_replace as _dr
+        _dr.write_text(OUT.with_suffix(".verification.json"),
+                       json.dumps(adapter.verification(), indent=2), encoding="utf-8")
 
     print()
     print(f"{'ticker':<8}{'bars':>7}  {'verdict':<16}what it is")

@@ -23,10 +23,6 @@ FOUR = ("scripts/fetch_and_screen_named_instruments.py", "scripts/fetch_constitu
         "scripts/fetch_crypto_universe.py", "scripts/fetch_extended_panel.py")
 NOW = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
 
-# Dated 2026-12-21 (session A5, at amos-assistant's word): b6d71064 landed these plants before their fix,
-# which waits on the F355 claim (aux_feeds.py and breadth_pit_feed.py are held by A15/F47). Each node RED on
-# HEAD code is xfail(strict=True) until the fix lands; the fix commit removes these marks.
-_AWAITS = pytest.mark.xfail(strict=True, reason="fix awaits F355 claim (aux_feeds/breadth_pit_feed held by A15/F47)")
 
 
 class _Bar:
@@ -83,7 +79,6 @@ def _breadth_root(tmp_path):
 
 # -- CL-1481: the hand-run scripts -------------------------------------------------------------------
 
-@_AWAITS
 def test_plant_p1_no_script_but_the_sample_pull_passes_the_bypass():
     hits = []
     for p in sorted((ROOT / "scripts").glob("*.py")):
@@ -94,7 +89,6 @@ def test_plant_p1_no_script_but_the_sample_pull_passes_the_bypass():
     assert hits == [], hits
 
 
-@_AWAITS
 def test_plant_p2_every_adapter_is_built_on_the_logged_record():
     """Every `EodhdAdapter(` call outside the sample pull is the production builder's or the scoped
     script builder's; the four scripts and the breadth rebuild reach the vendor through `script_adapter`."""
@@ -124,7 +118,6 @@ def _load_script(rel, name):
     return mod
 
 
-@_AWAITS
 def test_plant_p5_the_extended_panel_sidecar_names_its_scope(fake_vendor, tmp_path, monkeypatch):
     mod = _load_script("scripts/fetch_extended_panel.py", "_f355_fetch_extended_panel")
     start = date(2024, 1, 1)
@@ -155,7 +148,6 @@ def test_plant_p5_the_extended_panel_sidecar_names_its_scope(fake_vendor, tmp_pa
 
 # -- CL-1482: the aux feeds ---------------------------------------------------------------------------
 
-@_AWAITS
 def test_plant_p3_a_breadth_refresh_records_the_aux_scope(fake_vendor, tmp_path, monkeypatch):
     from adaptive_apex.data_vendors import aux_feeds as AF
     root = _breadth_root(tmp_path)
@@ -173,7 +165,6 @@ def test_plant_p3_a_breadth_refresh_records_the_aux_scope(fake_vendor, tmp_path,
     assert rows and rows[-1]["verification"]["scopes"][0]["scope"] == "aux", rows[-1]
 
 
-@_AWAITS
 def test_plant_p4_an_enforced_aux_scope_refuses_the_breadth_fetch(fake_vendor, tmp_path, monkeypatch):
     from adaptive_apex.data_vendors import aux_feeds as AF
     from adaptive_apex.data_vendors import verification_gate as vg
@@ -185,7 +176,6 @@ def test_plant_p4_an_enforced_aux_scope_refuses_the_breadth_fetch(fake_vendor, t
     assert fake_vendor.asked == []                      # refused before the vendor is asked
 
 
-@_AWAITS
 def test_plant_p6_a_reader_gets_the_newest_vintage_state(tmp_path):
     from adaptive_apex.data_vendors import aux_feeds as AF
     p = tmp_path / AF.VINTAGES
@@ -203,7 +193,6 @@ def test_plant_p6_a_reader_gets_the_newest_vintage_state(tmp_path):
     assert AF.verification_of(str(tmp_path), "onchain")[0] is None
 
 
-@_AWAITS
 def test_plant_p7_etf_and_leaders_record_every_input_scope(tmp_path, monkeypatch):
     from adaptive_apex.data_vendors import aux_feeds as AF
     from adaptive_apex.data_vendors import market_data as md
@@ -236,7 +225,6 @@ def test_twin_t1_with_nothing_enforced_breadth_writes_its_rows(fake_vendor, tmp_
     assert newest == {"AAA": "2026-12-21", "BBB": "2026-12-21"}, newest
 
 
-@_AWAITS
 def test_twin_t2_an_unfixed_scope_reads_the_symbol_and_an_enforced_verified_scope_fetches(fake_vendor, monkeypatch):
     from adaptive_apex.data_vendors import verification_gate as vg
     monkeypatch.setattr(vg, "ENFORCED_SCOPES", frozenset({"us_eod"}))
@@ -247,7 +235,6 @@ def test_twin_t2_an_unfixed_scope_reads_the_symbol_and_an_enforced_verified_scop
     assert rec["state"] == "VERIFIED" and rec["scopes"][0]["scope"] == "us_eod", rec
 
 
-@_AWAITS
 def test_twin_t3_other_attributes_pass_through(fake_vendor):
     from adaptive_apex.data_vendors import verification_gate as vg
     ad = vg.script_adapter("test-key", scope="aux")

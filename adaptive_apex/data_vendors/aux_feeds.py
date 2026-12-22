@@ -218,14 +218,28 @@ def produce_onchain(root: str, now: datetime) -> dict:
             rows.setdefault(d, {})[name] = v
     text = _write_wide(os.path.join(root, FILES["onchain"][0]), cols, rows)
     return {"rows": len(rows), "failed": got.get("_failed", {}),
-            "digest": hashlib.sha256(text.encode()).hexdigest()[:16]}
+            "digest": hashlib.sha256(text.encode()).hexdigest()[:16],
+            # F355 / CL-1482: said, not left blank: no verification record exists for these vendors
+            "verification": {"vendor": "onchain_adapter (not EODHD)", "state": "UNVERIFIED", "scopes": [],
+                             "why": "no logged sample pull for these vendors; CL-1201's record is EODHD's"}}
 
 
 def _eodhd():
     # F14 / CL-1201 (O3, PROVISIONAL): built on the logged record, never the bypass. The aux scope is
-    # UNVERIFIED (no sample pull covers it); its sidecars do not yet carry the state (a stated LIMIT).
+    # UNVERIFIED (no sample pull covers it).
+    # ~~its sidecars do not yet carry the state (a stated LIMIT)~~ (struck 2026-12-21, F355 / CL-1482:)
+    # the handle is scoped `aux`, so each fetch passes `require_scope` (an ENFORCED aux refuses it), and
+    # the producer returns `.verification()`, which `refresh_due` writes on the feed's vintage row.
     from adaptive_apex.data_vendors.market_data import _production_adapter
-    return _production_adapter()
+    from adaptive_apex.data_vendors.verification_gate import AUX, ScopedAdapter
+    return ScopedAdapter(_production_adapter(), AUX)
+
+
+def _read_verification(symbols_and_intervals) -> dict:
+    """F355 / CL-1482: the record of reads made through `market_data` (which gates each by its own
+    scope and writes it on the cache sidecar), summarised for the aux file built from them."""
+    from adaptive_apex.data_vendors import verification_gate as vg
+    return vg.summarise(vg.scope_reading(vg.scope_of(sym, iv)) for sym, iv in symbols_and_intervals)
 
 
 def _ask_constituent(adapter, sym: str, start: date, end: date) -> List[tuple]:
@@ -296,7 +310,9 @@ def produce_breadth(root: str, now: datetime) -> dict:
              (date.fromisoformat(roster_newest) - date.fromisoformat(d)).days
              <= ALIVE_WITHIN_DAYS]
     basis = _read_json(os.path.join(root, CONSTITUENT_BASIS))
-    adapter = _eodhd()
+    # F355 / CL-1482: whatever handle `_eodhd` gives is gated by the aux scope (`scoped` keeps a scoped one)
+    from adaptive_apex.data_vendors import verification_gate as _vg
+    adapter = _vg.scoped(_eodhd(), _vg.AUX)
     end = now.astimezone(timezone.utc).date()
     run_on = end.isoformat()
     added, failed = [], {}
@@ -377,7 +393,7 @@ def produce_breadth(root: str, now: datetime) -> dict:
                              for w in sorted({why[s]["why"] for s in replaced})},
             "restated_sample": sorted(replaced)[:5],
             "failed": len(failed), "failed_sample": dict(list(failed.items())[:5]),
-            "builder_rc": rc}
+            "builder_rc": rc, "verification": adapter.verification()}
 
 
 def breadth_door(sym: str, dated: list) -> list:
@@ -420,7 +436,8 @@ def produce_etf_and_leaders(root: str, now: datetime) -> dict:
         except Exception as exc:                        # noqa: BLE001
             failed[col] = f"{type(exc).__name__}: {str(exc)[:80]}"
     _write_wide(os.path.join(root, FILES["leader_prices"][0]), pcols, prows)
-    return {"failed": failed}
+    return {"failed": failed, "verification": _read_verification(
+        [(f"{e}.US", "ohlcv") for e in ETFS] + [(sym, "1d") for sym in LEADERS.values()])}
 
 
 def produce_own_volume(root: str, now: datetime) -> dict:
@@ -448,7 +465,8 @@ def produce_own_volume(root: str, now: datetime) -> dict:
         except Exception as exc:                        # noqa: BLE001
             failed[sym] = f"{type(exc).__name__}: {str(exc)[:80]}"
     return {"refreshed": done, "already_fresh": fresh, "failed": len(failed),
-            "failed_sample": dict(list(failed.items())[:5])}
+            "failed_sample": dict(list(failed.items())[:5]),
+            "verification": "per series, on each cache sidecar (market_data, CL-1201)"}
 
 
 def produce_breadth_pit(root: str, now: datetime) -> dict:
@@ -549,6 +567,32 @@ def refresh_due(root: str, now: datetime, *, only=None) -> List[dict]:
                         "file": feed.marker,
                         "digest": hashlib.sha256(body).hexdigest()[:16],
                         "newest": newest_date(p),
-                        "newest_by_series": newest_by_column(p)})
+                        "newest_by_series": newest_by_column(p),
+                        # F355 / CL-1482: the verification state of what this vintage was built from.
+                        "verification": (row.get("result") or {}).get("verification")})
         out.append(row)
     return out
+
+
+def verification_of(root: str, feed: str):
+    """F355 / CL-1482: the verification state of `feed`'s newest vintage, and why. `(None, why)` where no
+    vintage exists or the newest was written before the state was recorded: an absent state is never read
+    as VERIFIED (R4 (c))."""
+    p = os.path.join(root, VINTAGES)
+    newest = None
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            for line in _jsonl_rows.lines(fh):
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if row.get("feed") == feed:
+                    newest = row
+    if newest is None:
+        return None, f"no vintage of {feed!r} on record"
+    v = newest.get("verification")
+    if not isinstance(v, dict):
+        return None, (f"the newest vintage of {feed!r} ({newest.get('t')}, digest {newest.get('digest')}) "
+                      "carries no verification state: written before F355 / CL-1482")
+    return v, f"the newest vintage of {feed!r} ({newest.get('t')}, digest {newest.get('digest')})"

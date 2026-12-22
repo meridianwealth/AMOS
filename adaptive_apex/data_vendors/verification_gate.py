@@ -152,3 +152,67 @@ def production_registry(vendor: str = "eodhd") -> VendorVerificationRegistry:
         if v == vendor:
             reg.register_verified(v, rec.verified_date, rec.log_ref, rec.notes)
     return reg
+
+
+# ---------------------------------------------------------------------------
+# F355 / CL-1481, CL-1482 (research/R-CL1481-CL1482-verification-gate-reach.md): the gate on the HANDLE.
+#
+# THE GAP (R3). `require_scope` had one caller, `market_data._verification_for`, so the per-scope gate
+# reached only the reads market_data makes. A caller holding an adapter (the aux producers, the breadth
+# point-in-time feed, the hand-run fetch scripts) passed the vendor-level check and nothing else: its
+# fetches were never scoped, `aux` in ENFORCED_SCOPES refused nothing, and what they wrote carried no state.
+#
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. Every `fetch_ohlcv` through a `ScopedAdapter` is scoped,
+# recorded and refusable by scope, for any caller now or later; `aux` becomes enforceable; the record keeps
+# every scope's reading and states the weakest, never one collapsed word for a mixed output.
+# ---------------------------------------------------------------------------
+
+#: The scope the aux producers read under, named by the caller (`scope_of` never infers it).
+AUX = "aux"
+
+
+def summarise(readings, vendor: str = "eodhd") -> dict:
+    """The record an output carries: every scope it read, each with its reading, and the weakest state.
+    UNVERIFIED if any input scope is; None (with why) when nothing was read."""
+    rs = sorted({r["scope"]: r for r in readings}.values(), key=lambda r: r["scope"])
+    if not rs:
+        return {"vendor": vendor, "state": None, "scopes": [], "why": "no fetch made through this handle"}
+    state = VERIFIED if all(r["state"] == VERIFIED for r in rs) else UNVERIFIED
+    return {"vendor": vendor, "state": state, "scopes": rs}
+
+
+class ScopedAdapter:
+    """An adapter handle whose every `fetch_ohlcv` passes `require_scope` first: the scope is `scope` when
+    the caller names one (`AUX`), otherwise `scope_of(symbol, interval)`. An ENFORCED unverified scope
+    raises `VendorVerificationAbsent` before the vendor is asked. Every other attribute is the wrapped
+    adapter's, unchanged."""
+
+    def __init__(self, adapter, scope: str = None, vendor: str = "eodhd"):
+        self._adapter, self._scope, self._vendor = adapter, scope, vendor
+        self._readings: dict = {}
+
+    def fetch_ohlcv(self, symbol, start, end, *args, **kwargs):
+        # the call is passed on exactly as made: an argument the caller did not give is not added
+        scope = self._scope or scope_of(symbol, kwargs.get("interval", args[0] if args else "d"))
+        self._readings[scope] = require_scope(scope, self._vendor)
+        return self._adapter.fetch_ohlcv(symbol, start, end, *args, **kwargs)
+
+    def verification(self) -> dict:
+        """What this handle's fetches stood on, for the output they wrote (`summarise`)."""
+        return summarise(self._readings.values(), self._vendor)
+
+    def __getattr__(self, name):
+        return getattr(self._adapter, name)
+
+
+def scoped(adapter, scope: str = None) -> ScopedAdapter:
+    """`adapter` behind the per-scope gate; an already scoped handle is returned as it is."""
+    return adapter if isinstance(adapter, ScopedAdapter) else ScopedAdapter(adapter, scope)
+
+
+def script_adapter(api_key, scope: str = None) -> ScopedAdapter:
+    """The adapter a hand-run fetch script uses: built on the logged record (`production_registry`), never
+    the bypass the adapter's contract reserves for `scripts/eodhd_sample_pull_verification.py`, and scoped.
+    The script writes `.verification()` beside what it fetched."""
+    from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
+    return ScopedAdapter(EodhdAdapter(api_key=api_key, verification_registry=production_registry()), scope)

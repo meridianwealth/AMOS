@@ -36,7 +36,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.compliance.crypto_screening import GROUP_A_SPOT_ROUTE  # noqa: E402
-from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter  # noqa: E402
+from adaptive_apex.data_vendors.verification_gate import script_adapter  # noqa: E402
 
 OUTDIR = REPO / "data" / "crypto_extended"
 START = date(2010, 1, 1)   # earlier than any of the ten existed; the
@@ -72,8 +72,8 @@ def main() -> None:
     ap.add_argument("--fetched-on", required=True)
     args = ap.parse_args()
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    adapter = EodhdAdapter(api_key=_env_key(),
-                           bypass_verification_gate=True)
+    # F355 / CL-1481: built on the logged record and scoped per symbol (crypto), never the bypass.
+    adapter = script_adapter(_env_key())
 
     for asset in GROUP_A_SPOT_ROUTE:
         symbol = f"{asset}-USD.CC"
@@ -117,6 +117,7 @@ def main() -> None:
                 "overlap_note": note or "no prior series to verify against",
                 "note": "single asset, survivorship-free; fetched under "
                         "the demand-driven data rule (addendum 131)",
+                "verification": adapter.verification(),     # F355 / CL-1481
             }, indent=2), encoding="utf-8")
         print(f"{asset:<5} {len(series):>5} bars  {series[0][0]} .. "
               f"{series[-1][0]}" + (f"  [{note}]" if note else ""))
