@@ -127920,7 +127920,7 @@ FILES. `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, 
 **Shared-tree note.** At 2ab99502, safe_commit could not re-sync the shared tree's index: `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock` existed, held by another process. It was not touched.
 
 LEFTOVERS:
-* S4-B' is the ruled S4 check, landed alone: built in 2ab99502. `FIXED CL-1114`
+* ~~S4-B' is the ruled S4 check, landed alone: built in 2ab99502. FIXED CL-1114~~ *(dated 2026-12-22, A7: wrong tag. S4-B' is a check repair. CL-1114's fix is the LOCATED_STEP switch, which is parked on CL-1520, so CL-1114 stays open)* — the located witness step is not on by default until CL-1520's re-plant is ruled. `OPEN CL-1114`
 * the LOCATED_STEP switch waits on a §46.3 re-plant of S9 (patch parked). `OPEN CL-1520`
 
 RULINGS: R-CL1520-1 (re-plant S9 so the gate keeps a RED plant with the step on) is OWED, at step 1 of 4; it will not be presented before READY. CL-1114's own ruling is already given (addendum 1845) and is not re-asked.
