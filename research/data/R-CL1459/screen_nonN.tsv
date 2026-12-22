@@ -1,0 +1,215 @@
+# CL-1459 screen, 2026-12-22, session A13: the 731 rows settled since 2026-11-01 outside A9's sample, today's Status cell, 8 blind labeller batches (research/data/R-CL1459/dump_cells.py, batch n of 8).
+# This file: every row the screen did NOT read N, with the labeller's quote. A SCREEN, not a verdict: each line is checked against code and record before any declaration.
+# row	label	batch	quote
+CL-37	RC	1	the other callers are CL-895
+CL-280	RU	1	Live once Hussain creates a Flex token and query, or imports a saved statement
+CL-331	RC	1	R-F94-1 option G, under ledger 0766b79b, for Hussain's review
+CL-401	RC	1	Limits: daily only (intraday CL-1057), one-share equity lot.
+CL-462	RU	1	Residual stated: a folder vanishing inside the repository itself still kills both forms.
+CL-479	RC	1	Market-on-close from a pre-close signal and the OTC session are RAISED for Hussain with CL-476, not built.
+CL-504	RU	1	T2 prices the five only once a release carrying this is adopted, its verdict not yet re-read
+CL-599	RU	1	The automatic re-run is a proposal, research/R-CL599-close-results-reach.md section 6
+CL-614	RC	1	Coverage still counting the paused family is CL-622
+CL-639	RC	1	CL-45's shape still blocks until recorded in the deferral grammar
+CL-697	RU	1	The basket lane judges no basket until a basket kill-criteria reading is designed, which takes its own route.
+CL-742	RC	1	adopting it is R-CL742-1, and the repair of I3 and the CLEANUP trigger is R-CL742-2, both to Hussain via amos-assistant
+CL-790	RC	1	R-CL790-2, §12's scope and instruments recorded as a §51.6 BLOCKED gap
+CL-812	RU	1	H38a.chain VOID while no order reaches REMEDIATION_APPLIED
+CL-837	RC	1	The close still records these tests as not run (CL-648), stated as a limit in the addendum
+CL-878	RU	1	A localisation time budget is proposed to Hussain, not built.
+CL-914	RC	1	R-CL914-2 (keep NOT_ELIGIBLE_FOR_RED) asked. ... awaits Hussain's confirm
+CL-970	RC	1	Whether a not-ready cell should be refused is F03's open ruling question.
+CL-1019	RC	1	Live only after a release (CL-244).
+CL-1049	RU	1	The 13,521 already made stay for the operator's elevated scratch_sweep --apply.
+CL-1104	RC	1	a recorded backlog of 89 sites that may only shrink ... the backlog logged as CL-1418
+CL-1150	RC	1	Their C3 is stale on addendum 1646's own dispositions: CL-1451.
+CL-1228	RC	1	Limit: a duplicate sharing no span, quote or id passes (CL-1338 / CL-1168).
+CL-1290	RU	1	Contract: CHFZAR vintage ledger shows no field alternation over 48 h after the next adoption. Limit: reach beyond FX and crypto UNMEASURED.
+CL-1423	RC	1	The backup's skip is CL-1429
+CL-24	RC	2	FOLDED ... onto L95 CR-HUNT-ALLOCATOR-LEARNER: ... its family form runs in shadow ... the label's coverage is not widened, unvalidated
+CL-114	RC	2	both barred from RED by authority.NOT_ELIGIBLE_FOR_RED until CL-914 is ruled.
+CL-381	RC	2	a shadow promotion is never applied (0 of 23 entered the next focus, fault CL-687)
+CL-554	RC	2	Leftover CL-560, for Hussain
+CL-559	RU	2	Re-read when the registry prices at least 8 instruments in a family (0 of 18 on 2026-11-16
+CL-576	RC	2	as R-CL576-1, provisional, awaiting presentation.
+CL-725	RU	2	It first acts on a bar dated 2026-11-16 or later in a release carrying 9d5b3577; the loop has taken no bar since 2026-11-12.
+CL-738	RC	2	Basket and bucket-screen labels: CL-758.
+CL-744	RC	2	Live effect at the next release adoption (CL-244)
+CL-748	RU	2	Its LIVE half (rejected cells have no matured outcome) is a new fault sent to the door.
+CL-768	RC	2	Provisional R-CL768-1 (wrapped forms refuse from landing) with amos-assistant.
+CL-845	RU	2	Live from the next adopted release. R6's band still needs a width (G-B's D2
+CL-859	RC	2	is NOT adopted; the point rule still decides, outside the digest; R-CL859-1 (P, I, I+) is with amos-assistant
+CL-899	RC	2	F161's close itself is re-run by the close queue
+CL-916	RU	2	Never live: the release current on 2026-11-20 predates the build.
+CL-918	RU	2	EVT-013's criterion stays PROPOSED
+CL-932	RC	2	The speed claim goes to F275-NIGHTLY-STEP-BUDGET (drafted).
+CL-935	RU	2	NOT WIRED: the tick and the move to background sessions are Hussain's acts
+CL-949	RC	2	the six run-start entries withheld while CL-965 holds their unit
+CL-951	RC	2	F2 ... is built and HELD OFF until R-CL951-1's four steps read READY.
+CL-989	RC	2	EX-FIGURE-CHECK-2 declared, its 7-day window PROVISIONAL
+CL-1162	RU	2	report only, nothing re-judges (an automatic re-judgement is a counted trial and a §19 act, routed)
+CL-1203	RC	2	data/cache/ is never walked: CL-1423
+CL-1262	RU	2	H02, L01, I04 PENDING. Owed: the dossier and master lists (the receiving session's act under the ruling).
+CL-1366	RU	2	Figures in data/trials/pit_companions.jsonl wait on a release carrying f13feac8 and one sweep.
+CL-48	RC	3	link 1 ... reading REFUSED at the UU floor until register row L22(b)'s lane runs; ... the universe class reads PENDING AN ADOPTION ENVIRONMENT
+CL-92	RC	3	The BEHAVIOUR part is split to its own row CL-920 (F246, A13)
+CL-96	RC	3	Enforcing the reservation is R-CL96-1, asked of Hussain.
+CL-524	RC	3	no real order has yet run through it; run_live_loop.py's lifecycle stays with CL-521, resolving an unknown order is CL-536
+CL-577	RC	3	register row L98 carries the standing work ... eight cells short and listed by tools/rule_programme.py owed
+CL-620	RU	3	LIMIT: the Write/Edit filter is not yet seen firing from a session started after 9904a536
+CL-679	RC	3	The unruled steps 2 and 4 to 8 are fault CL-691 (F171).
+CL-715	RC	3	The re-judge's now-dead seed is CL-724.
+CL-761	RU	3	Whether either reading pages Hussain stays his under the alert rules
+CL-783	RU	3	first run day is the loop's next restart onto the release carrying 2a3f3a9c
+CL-903	RU	3	The fix is not in release r20261119-784e31a and ships with the next build.
+CL-953	RU	3	A same-night retry is not built ...; a reused pid still reads as running (LIMIT, addendum 1475)
+CL-967	RC	3	no refresh scheduled, which belongs to the store's first reader (CL-962)
+CL-975	RU	3	The readout is about a year out; nothing here is adopted.
+CL-993	A	3	OWED by the next holder: (1) confirm with a K03 seed-1 replay copying the LIVE tree ... (2) build: stores from live_root
+CL-1004	RC	3	whether it should fail is Hussain's, R-24
+CL-1065	RC	3	R-3 is a stated LIMIT, owed only when the allocator's focus moves or the family prior reads ADOPTED
+CL-1175	RU	3	Next seed 20261213 at the Sunday nightly.
+CL-1346	RC	3	E3 of R-CL1346-1 ... the choice E3 against E1 waits on Hussain via amos-assistant
+CL-1351	RU	3	the 14 existing held rows keep no role (a venue read would be needed); scripts/postonly_probe_live.py find still sends maker None
+CL-1364	RU	3	LIMIT: grade-E codes (TSE, SEHK, ASX, KSE, SGX, TSEJ) unconfirmed until a live resolve; config symbol_to_conid still keyed by the bare ticker.
+CL-1370	RC	3	Wired to no sizing consumer ... A stands PROVISIONALLY (R-CL04-1 re-ask sent to Hussain via amos-assistant)
+CL-1380	RC	3	Why the arriving build missed it ... is drafted to amos-assistant through the door (provisional id CL-1390)
+CL-1387	RU	3	Limit: a credential under a name the rule does not read as one is not covered; the key rotation stays Hussain's act.
+CL-1403	RC	3	the cut fix alone does not table FX or commodity (the index's value: F324, R-CL729-1)
+CL-135	RC	4	Found beside it: CL-715, the class dial reads the holdout
+CL-361	RU	4	Limit: an unregistered cell's scalar is charged as a rate (S10 provisional with Hussain; the re-judge recommends the interim re-derived per order
+CL-385	RU	4	Not live for the loops until Hussain's next adoption of a release built after 113f9cf7
+CL-513	RU	4	the cause of the RED the row recorded is not located, so this is no FIX
+CL-517	RC	4	Left open in the cluster: CL-520, CL-521 (a ruling), and CL-518 in F14
+CL-530	RU	4	Live once a release carrying it is adopted
+CL-544	RU	4	LEFTOVERS: t2_live_run's three reads PENDING A6's release
+CL-606	RC	4	the remedy that works, no GREEN crossing a day, is CL-604's ruling
+CL-621	RU	4	Live once a release carrying it is adopted
+CL-648	RC	4	The node now runs in no gate: CL-653 (F157)
+CL-661	RC	4	the wider class (about 120,000 folders, 25 prefixes) is CL-664
+CL-664	RU	4	its --apply waits on Hussain's word
+CL-719	RC	4	Follow-ups CL-723, CL-724
+CL-758	RU	4	no production reader applies the rule today
+CL-796	RC	4	T2's edge is CL-885
+CL-798	RU	4	LEFTOVER: the live bot's order quote is memory-only
+CL-803	RU	4	the live arm stays unbuilt until R-CL803-1 is ruled
+CL-815	RC	4	The record it reads is refreshed by no loop: CL-869
+CL-820	RU	4	A8's 1291 lines, landed from an unsynced tree, still drifted 60 endings in the shared copy after 9d83837d
+CL-937	RC	4	Open, named: a per-bar-size prior (a new table); the near-constant cell reading is CL-949 (F258)
+CL-955	RC	4	The two entries whose own basis does not reproduce are CL-1067
+CL-992	RC	4	M14-E24 stays OPEN (its condition is a live fill, data not code); its carrier after this row is routed to amos-assistant
+CL-1114	RC	4	OFF until R-CL1114-1 and the S4 §46.3 repair are ruled ... CL-1437 and CL-1442 stay OPEN
+CL-1198	RU	4	The off-machine half is not built ... its re-opening is queued with amos-assistant
+CL-1265	RU	4	reads UNCONFIGURED, never GREEN, until Hussain puts DEADMAN_PING_URL in .env (his act)
+CL-1267	RU	4	the judge's duplicate clause raised as a question, recommendation (a); the repeats drafted as their own fault
+CL-1413	RU	4	LEFTOVER: whether P-R33's cut should exclude creation-refused instruments, for the 2027-Q1 boundary
+CL-04	RC	5	the re-ask is with amos-assistant, recommendation A
+CL-58	RC	5	the point-in-time companion (27151a7e, deferred on every live window until CL-858)
+CL-386	RC	5	The residue already in the log is CL-702
+CL-520	RC	5	The re-entrant's time limit is CL-666
+CL-540	RU	5	the cause of the ghost-kill bursts is NOT established
+CL-627	RU	5	The TIMEOUT half (mc_s28f_worktree_tool, and mc_f21 at its budget) is load under addendum 984's budgets, not claimed by this build; its carry stays.
+CL-672	RC	5	LEFTOVERS: market_data.read_vintages PENDING on A3's F96 (CL-483)
+CL-687	RU	5	The raw-yield comparator against the index's depletion (P-R5 against P-R24) is a finding, not built
+CL-718	RC	5	CL-729 (the index's own terms) split to F208 (0ba0a135)
+CL-728	RU	5	A true ceiling (headroom) is money: asked of Hussain, not built.
+CL-760	RC	5	It found CL-875 (F218: the GICS map is pre-2023)
+CL-762	RC	5	provisionals R-CL762-1..3 with amos-assistant. Making it a T2 gate stays Hussain's.
+CL-785	RC	5	CL-809 split to F268 (2ad82033)
+CL-805	RU	5	The stub is our reading of the venue and is confirmed at the next authenticated login.
+CL-810	RC	5	Not built, as the row states: (b) is L19 (c), (c) a second machine or key stays a limit
+CL-835	RU	5	whose R24 A5 still owes as a dict
+CL-856	RC	5	The read is HELD behind run_specifications.AUX_AVAILABILITY = False until his yes and the note's run 2 (~2026-12-31)
+CL-911	RU	5	Not live for F19 until amos-assistant records its pooled row, citing 60393503.
+CL-931	RU	5	The question still has no benchmark planter, stated as a limit
+CL-946	RC	5	Still OPEN: the throughput gap, on K1 CL-990 (F118) and K2 F74
+CL-1041	RU	5	Removing them is the operator's elevated act.
+CL-1404	RU	5	Leftover: the tick does not yet print seed_coverage (run_prospecting.py held by A3, F322)
+CL-1435	RU	5	Leftover: nothing reads slice_fraction or instruments ... owner to be named by amos-assistant.
+CL-100	RU	6	16 sites OWED to A3, A14 and A2's claims and declared
+CL-481	A	6	the 34 passes already in paper stay there, RAISED
+CL-484	RC	6	The 204 rows stay UNRECORDED by addendum 761's ruling; leftovers CL-501 (F16), CL-502 (F09)
+CL-495	RC	6	logged as CL-710 and not built here
+CL-587	RU	6	carries retire at the fold
+CL-591	RC	6	CL-560's thinning choice stays Hussain's
+CL-631	RU	6	the carry retires at the fold
+CL-653	RC	6	9 of 48 runs under load raised MemoryError, never a mismatch (logged as CL-659)
+CL-722	RU	6	Left: flipping the stop-out basis once the prior is fitted, a ruling (addendum 1260 LEFTOVERS)
+CL-767	RU	6	The reading of addendum 1147 is provisional, with Hussain
+CL-880	RC	6	PROVISIONAL R-CL880-1: the reading, and the record's schedule, which is Hussain's to start
+CL-891	RU	6	NOT YET READ: which of T and G dominates, because no stamped close has run G
+CL-909	RC	6	the 368 s base was 2026-11-16's fastest row, carried by CL-932 through the four steps
+CL-910	RU	6	the judge does not read the record (not ruled, routed to amos-assistant)
+CL-915	RU	6	Residual (the entries' maker) drafted for the door at research/cl915_residual_fault_draft.json, with amos-assistant to hand
+CL-950	RU	6	Which verdicts a worktree-sourced copy's history questions move was not measured run by run
+CL-979	RU	6	the 17:00 NY benchmark question is NOT ruled
+CL-998	RU	6	the sealed lane is read on the first promotion after master reaches 5a72378c
+CL-1007	RC	6	ADD-664 stays queued (R-F57-1 unruled)
+CL-1028	RU	6	launch_harness adds CREATE_BREAKAWAY_FROM_JOB as its sister launchers (probable cause, read by the 2026-12-06 tier)
+CL-1029	RC	6	The budget half is PROVISIONAL R-CL1029-1: no per-step budget until 7 stamped nights
+CL-1045	RU	6	Limit: the close does not yet refuse on an owed act (handoff_check)
+CL-1072	RC	6	The off-machine bundle backup is F104's
+CL-1076	RU	6	a band-only pre-registration is the next research act
+CL-1184	RU	6	the void stays Hussain's act
+CL-1263	RU	6	Still open by choice: the scheduled task has no redirect (O3 is Hussain's act); unrecorded print lines stay lost
+CL-1282	RU	6	LIMIT: no caller threads now yet (addendum LEFTOVERS)
+CL-1339	RU	6	The executor and bar loop are UNARMED BY DECISION (order path), asked of Hussain
+CL-1428	RU	6	The cause stays NOT located
+CL-22	RU	7	its peek-fold plant did not breach at n = 180 (owed re-run)
+CL-50	RC	7	nothing is applied until he rules on that one convention
+CL-61	RC	7	L06's own residues (the bar store's tmp-and-replace ... and ruling L06.c ...) stay on L06, not on this row
+CL-99	RC	7	NOT LIVE until a release carrying it is adopted. PROVISIONAL and with Hussain through amos-assistant: R-CL99-1
+CL-456	RC	7	live 2026-11-03: BTC RE-RUN DUE (rule re-run still P2), ETH and SOL in bracket; folded onto L67
+CL-483	RC	7	The residue already in the live ledgers is CL-686; the location rule is provisional R-CL483-1
+CL-503	RC	7	the 34 existing passes are not backfilled; folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS
+CL-619	RC	7	no model is set until R-CL619-1 is ruled, so a read records NOT RUN
+CL-755	RU	7	Which EOL form the ledger should carry is Hussain's, after a four-step note.
+CL-802	RU	7	LEFTOVER: the park is near-unreachable upstream (widths hairline, nothing measured since 2026-10-03)
+CL-809	RU	7	Wiring E3 and H3 into LiveBot is a later build, as ruled
+CL-855	RC	7	Routed: mc_cl742 -> RULING CL-742; test_register_schema_conformance reads RED today on two PEER cells
+CL-858	RC	7	The companion produces figures once a release carrying a20cfd60 is adopted and one sweep has run. The reused tickers it found are CL-917.
+CL-881	RC	7	the R-CL881-1 decision rule was not met and its fallback (X24's 20% limit UNMEASURED by design) is with Hussain
+CL-917	RU	7	Not handled, stated: a symbol reused inside one file (NFX, NVLS, WIN), a symbol reused more than twice.
+CL-940	RU	7	No daily dollar cap (asked, not ruled).
+CL-952	RU	7	Open, named: ~5.7 s more at session start (measured); a row folded into another register's row reads closed.
+CL-958	RC	7	both BUILT and held OFF until ruled (CLASS_RULING_ADDENDUM, R_CL958_2_ADDENDUM None). The other R-CL958-2 gates are routed to their owners
+CL-984	RU	7	(r2), the re-check of S-BG-8878, S-BG-10385 and S-BG-12567 on adjusted_close, is OWED on adoption of that release
+CL-997	RC	7	its RED is I2 refusing 005930.KO's unadjusted 2018 split, CL-984's alternation (a true detection, still RED)
+CL-1026	RU	7	Limits: ARB-USD.CC 2015-16 (9 bars, identity question) not built
+CL-1061	RC	7	the table's 24/7 count reaching the retry gate is CL-1063
+CL-1080	RC	7	R-CL1080-1 is UNRULED and the route is Hussain's (needs_ruling YES stands)
+CL-1142	RC	7	the horizon UNRULED ... awaits Hussain's confirm of the phase horizon
+CL-1155	RC	7	five cell kinds EXCLUDED as the pre-registration's fifth dated section (provisional, Hussain's phase re-ruling)
+CL-1439	RU	7	The 8 lapsed parks are not rewritten (append-only); the assistant re-parks.
+CL-76	RU	8	its peek-fold plant did not breach at n = 180 (owed re-run). SHAPE_STATISTIC still covers 7 of 11 shapes (CL-189)
+CL-399	RU	8	The live T2 status heals when a release carrying it is adopted
+CL-480	RC	8	T0's verdict window is CL-490 (a ruling); leftovers CL-482, CL-483, CL-484
+CL-482	RU	8	Live only once a release carrying it is adopted
+CL-491	RC	8	the five registrations are CL-504 (F128, a ruling)
+CL-514	RU	8	strategy figures stay the later separate build
+CL-556	RC	8	LEFTOVERS: FIXED CL-650; CL-544 (the loops' own readers)
+CL-558	RU	8	the frozen rows are not rewritten (R-CL558-1, provisional) and UUP still has no producer
+CL-584	RC	8	What it does not move, a one-point family never passing gate 1, is CL-614
+CL-612	RC	8	hold-route rows are excluded by name ... from F06's cluster keys and regime label until CL-738
+CL-691	RU	8	Step 4 (index files per folder) and the act-time shell pointers are experiments owed
+CL-701	RC	8	The dispatcher half is CL-670
+CL-723	RU	8	9e5049c7 pending until a release carrying it is adopted
+CL-729	RC	8	R-CL729-1 READY and unruled (research/R-CL729-fresh-four-steps.md), the live act waits on Hussain
+CL-764	RU	8	A dead importer still refuses nothing (CL-533's rule for a time-out); whether it should is a LIMIT leftover, four steps before the ask
+CL-801	RU	8	questions (a) and (b) of 1538 are not ruled
+CL-813	RU	8	Limits: off-path T1 readers (pending_carry, monitors, holder_restatement, forward_lane, watcher) not wired
+CL-814	RU	8	7 WAIT on a named door of their own legacy judgement, 5 hold
+CL-816	RC	8	PROVISIONAL R-CL816-1: buy no feed ... so the purchase is Hussain's to cost; ... split to F270-VENUE-ROUTE-CLEAN-SERIES
+CL-824	RC	8	provisional R-CL824-1: keyword reader false on 4-7 of 9 hand-read; a measured false-alarm rate is CL-812's
+CL-844	RC	8	A second interim at the head is owed once CL-860 lands. The Sharia quarantine is prepared and NOT applied
+CL-895	RC	8	The data gate's prior stays in position flips until R-CL895-1: split as CL-937 (F254)
+CL-902	RC	8	R-CL902-1 (--check reads 1 on a cycle) stays in force as built and owes the four steps
+CL-978	RC	8	PROVISIONAL R-CL978-1, with amos-assistant; turning the switch on is Hussain's act
+CL-1005	RC	8	its RED is CL-1006, parked for R-CL1006-1
+CL-1006	RC	8	F, the quote-sampling day, is his act; the release reads this gate FAIL until his ruling names the I5 STATE clause
+CL-1015	RC	8	R does not reach always-narrowing S on short or quiet windows; that trade is R-CL1015-1
+CL-1057	RC	8	RE-OPEN WHEN CL-1061 is fixed AND a basket KC is ruled
+CL-1194	RC	8	The self-agreement clause waits on Q8 and was not built; the lag dial has no writer ... logged as CL-1385
+CL-1367	RU	8	Whether a venue-delisted name leaves the hunt is asked of Hussain via amos-assistant (a universe act, not built)
+CL-1431	RC	8	Leftover: the base-cut namesake joins in three other readers are CL-1432
+CL-1433	RC	8	no factor, edge life unmeasured, remainder logged as CL-1440

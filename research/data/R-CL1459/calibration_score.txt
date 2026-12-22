@@ -1,0 +1,9 @@
+run1: n 80 exact 71/80
+  RU recall 3 / 5  residual(RC|RU) recall as non-N 12 / 12
+  N read as non-N 5
+  confusion (ref,run): {('N', 'N'): 61, ('A', 'RU'): 2, ('N', 'RC'): 4, ('RU', 'RU'): 3, ('RC', 'RC'): 7, ('RU', 'RC'): 2, ('N', 'RU'): 1}
+run2: n 80 exact 71/80
+  RU recall 3 / 5  residual(RC|RU) recall as non-N 12 / 12
+  N read as non-N 5
+  confusion (ref,run): {('N', 'N'): 61, ('A', 'RU'): 2, ('N', 'RC'): 4, ('RU', 'RU'): 3, ('RC', 'RC'): 7, ('RU', 'RC'): 2, ('N', 'RU'): 1}
+inter-run exact 80 / 80
