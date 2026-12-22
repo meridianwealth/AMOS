@@ -129212,3 +129212,31 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: R-CL1119-1 RULED by Hussain, 2026-12-22, *"ys"* (addendum 1886), built here. Nothing self-resolved.
 
 FILES. Build e9742667: `adaptive_apex/execution/live_kraken_adapter.py`, `tests/test_cl1119_kraken_cap_trigger.py`. Four steps: `research/R-CL1119-1-kraken-cap.md` (and its `.refetch.json`, `.verify.json`), `scripts/mc_cl1119_1_cap.py`, `artifacts/mc_cl1119_1_cap.json`, `research/data/R-CL1119-1/`. This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1888 — F213-PRICEABLE-SPAN hand #2 (session A12, worktree wt-A12): A13's PROVISIONAL build of CL-779 re-read on the live record. 95 of 95 creation judgements since the release that carries it state their priced span, and the break test is registered and performed, 7 of 7. Nothing is built, and R-CL779-1 stays with Hussain (2026-12-22)
+
+**The hand.** F213-PRICEABLE-SPAN #2, row CL-779 (G39 `CP-PRICEABLE-SPAN`), self-dispatched from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Hand #1 was A13's: four steps READY, build ba1df8c3 PROVISIONAL on R-CL779-1, addendum 1501. Its close F213-20261202T165459Z-400 sat QUEUED until amos-assistant cancelled it on 2026-12-22 in the stale-close sweep: *"the cluster has open rows, so this queued close is certain to fail R"*. Today `tools/handoff_check.py F213-PRICEABLE-SPAN --session A12 --no-tests` reads R ok (every row folded) and B ok (board DONE). This hand owes the addendum, the break test, the hand-off and the close. It changes no code.
+
+**The build, re-read** (research/R-CL779-priceable-span.md section 6; the note reads READY on `tools/ask_readiness.py`):
+- `tests/test_cl779_priced_span.py`: 6 collected, 6 passed on this tree's HEAD.
+- With the neighbour files that A12 did not write, `tests/test_cell_cost.py` and `tests/test_cost_dial.py`: 42 passed, 1 deselected.
+- Live (derived from data: the live tree's `data/loop_state/bg_failures.jsonl`, `bg_passes.jsonl` and `bg_pending.jsonl`, rows judged from 2026-12-03, read by `research/cl779/break_test_f213_1.py`; snapshot evidence@f9964e0c64cf): 95 of 95 rows judged from 2026-12-09 carry the span block, and 0 of 35 judged 2026-12-03..08 do.
+  - The split is the release. ba1df8c3 is an ancestor of 0ba5bb7e, and r20261207-0ba5bb7 was adopted on 2026-12-08 (addendum 1651).
+  - The largest live `priced_share` is 0.057. Step 1's finding stands: no judged series is materially priced.
+  - The 35 earlier rows stay as written, because the store is append-only.
+
+**Break test F213-PRICEABLE-SPAN#1** (`tools/breaktest_register.py`: PRESCRIBED, then PERFORMED, 7 evidenced and 0 skipped; note section 6):
+- An AST walk of `run_cell_pipeline` finds exactly one `priced_span` call, with `dates=` taken from a comprehension over `series` and `as_of=run_on`. It PASSES. Two mutated copies each FAIL by name: `other` in place of `series`, and `None` in place of `run_on`.
+- The gate `scripts/mc_cl779_priced_span.py`, run at 200 worlds instead of the pre-registered 2,000 and with a fresh seed 2026122221, reads GREEN 0 mismatches on all three seeds. The plants are caught on 99.5% to 100% of worlds, the structural check passes, and the verdict is ADOPT.
+- The parent of ba1df8c3 carries no `priced_span`, which reproduces the RED that addendum 1501 recorded. The obvious fix, O1 backward registration, is refused at note line 77.
+
+**Tests.** No code changed. The tests run are listed above. The closure set is the close's to run.
+
+RULINGS: none new. R-CL779-1, PROVISIONAL and built in ba1df8c3, waits for Hussain's confirm in the provisionals queue (amos-assistant, 2026-12-02). Its four items stand as written in addendum 1501.
+
+LEFTOVERS:
+* the creation loop stated no priced span: built in ba1df8c3 and running live since 2026-12-09 (95 of 95 rows). `FIXED CL-779`
+* R-CL779-1 (no backward registration; the decision date is the priced span research needs) is PROVISIONAL and waits for Hussain. `RULING CL-779`
+* the 35 judged rows of 2026-12-03..08 predate the release and carry no span block; the store is append-only. `LIMIT — pre-adoption rows are left as written`
+
+FILES. `research/R-CL779-priceable-span.md` (section 6), `research/cl779/break_test_f213_1.py`, `MILESTONE_LEDGER.md` (this addendum). Live store: `data/research/break_tests.jsonl` (F213-PRICEABLE-SPAN#1, through the tool). The build cited is ba1df8c3 (A13).

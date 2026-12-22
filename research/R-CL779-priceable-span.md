@@ -324,3 +324,20 @@ and `cost_record(span=...)`, called in `scripts/loop_background.py` `run_cell_pi
 honest era cost from our bars; the full-text sources put the deciding cost on the account's own forward
 figure; the gate shows the span rule exact and every planted mis-count caught. They disagree only on the
 era risk, which the sources raise and neither the stores nor the gate can answer; it is routed, not built.
+
+## 6. Hand #2 (session A12, 2026-12-22) — the build re-read on the live record, and its break test
+
+**Why a second hand.** A13's close F213-20261202T165459Z-400 was cancelled by amos-assistant on 2026-12-22 in the stale-close sweep (*"the cluster has open rows, so this queued close is certain to fail R"*); CL-779 now reads folded (`tools/handoff_check.py F213-PRICEABLE-SPAN --no-tests`: R ok, B ok). Nothing in the build is changed by this hand. R-CL779-1 stays PROVISIONAL with Hussain (provisionals queue since amos-assistant's word of 2026-12-02).
+
+**Measured on this tree, live store** (derived from data: `data/loop_state/bg_failures.jsonl`, `bg_passes.jsonl`, `bg_pending.jsonl` in the live tree, rows judged from 2026-12-03): 95 of 95 rows judged from 2026-12-09 carry the span block; 0 of 35 judged 2026-12-03..08 do. The split is the release: ba1df8c3 is an ancestor of 0ba5bb7e, and r20261207-0ba5bb7 was adopted 2026-12-08 (ledger addendum 1651). Largest live `priced_share` 0.057, so step 1's finding (no judged series is materially priced) still holds.
+
+### Break test F213-PRICEABLE-SPAN#1
+- attack the check's own claim :: `py -3.14 research/cl779/break_test_f213_1.py --live-root C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod` — the claim "every creation judgement states its span" holds only from adoption: 95/95 from 2026-12-09, 0/35 before; the earlier rows stay as written (append-only)
+- include files I did not write :: `data/loop_state/bg_failures.jsonl` (written by the standing creation loop, not by this build) read by the same script; `adaptive_apex/testing/cost_dial.py` `_candidates` (T2's matcher) exercised through `tests/test_cost_dial.py`
+- vary the world size :: `py -3.14 scripts/mc_cl779_priced_span.py --worlds 200 --fresh 2026122221` — GREEN 0 of 200 on seeds 779, 20261202 and 2026122221; plants 99.5%-100%; structural True; ADOPT (pre-registered size was 2,000)
+- try the obvious fix and show it is wrong :: research/R-CL779-priceable-span.md:77 — O1 (register backward) has no fill to verify against, changes no creation judgement and would loosen `price_window`
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_cell_cost.py tests/test_cost_dial.py tests/test_cl779_priced_span.py -q` — 42 passed, 1 deselected
+- reproduce on the unchanged code first :: `git show ba1df8c3^:adaptive_apex/research/cell_cost.py` carries 0 occurrences of `priced_span`, so every rule test raises AttributeError on the parent (A13's addendum 1501: 6 of 6 RED on HEAD's code); and the 35 pre-adoption live rows above are the unchanged code observed running
+- walk it on the AST, not on a string :: `research/cl779/break_test_f213_1.py` `ast_leg` — inside `run_cell_pipeline`, exactly one `priced_span` call, `dates=` a comprehension over `series`, `as_of=run_on`: PASS; mutated copies (`other` for `series`, `None` for `run_on`) each FAIL by name
+
+**Agreement:** the live store, the code's AST and the gate agree that the span block is built, wired over the judge's own series, and running since adoption; they disagree only on the 35 pre-adoption rows, which is the release boundary and not a defect.
