@@ -5,20 +5,20 @@
   {
    "key": "055b576d32221fd8",
    "claim": "(3) the loaded reading still gates nothing;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Ruling item (3) text found only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling line read does not state loaded-reading item",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "0aa671da1965377c",
    "claim": "Source 6, pyperf system.html (sha256 146b3595fd38): quote exact, Linux-scoped (isolcpus); ~~isolation over after-the-fact correction~~ is not on the page.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "pyperf page content not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External doc content; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "0b966d7e713be825",
@@ -26,8 +26,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "0.726, 0, 150 s, 2/720 match",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "0.15 row matches all figures",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "0bcbfefaaf3b4ae7",
@@ -35,53 +35,71 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "quantiles match exactly",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "quantiles match summary exactly",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "0e0a866bad44e034",
    "claim": "They disagree on the ceiling: the store has no J5 reading between 0.09 and 0.38, so the number is step 4's to measure, not this step's to choose.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Store-gap claim sourced only from research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18.json",
+   "why": "Runs show busy 0.199-0.804; store claim unchecked",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
+  },
+  {
+   "key": "1641a7bae6739046",
+   "claim": "Candidate 0.20, about twice 1015's solo median busy share (0.092). ~~Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only.~~ (superseded by step 4; dated note of 2026-12-22, later) ~~Step 4 sets the cei",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1468/gate_run_2026-12-18.txt",
+   "why": "only research notes; 0.092 and plant failures unchecked",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
+  },
+  {
+   "key": "185648316b561df0",
+   "claim": "(2) Two step-3 sentences are SUPERSEDED by step 4 and are read as history, not as the current state: ~~\"Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only.\"~~ The step-4 rounds measured J5 at busy 0.2",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Round results not found in any primary record read",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "19183b50ea163f67",
    "claim": "Sources 2 (Abedi & Brecht, ICPE 2017) and 3 (Laaber et al.): read only as Bulej reports them, never in their own text.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7c44799d2",
-   "why": "Commit message lists Abedi, Laaber as NOT USED",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Note's own reading claim; no primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "198d3686a8a5d23e",
    "claim": "Small N per cell: the quiet record is one evening (named above); step 4 is 3 runs per load level, which is 1015's own N.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_rcl1468_1_quiet_ceiling.py",
-   "why": "3 runs per level pre-registered; rest only in note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "step 4 N per level not found in ledger",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "19c403bf0d430414",
    "claim": "Hussain's standing rule, addendum 1833: a source counts only on its FULL text). The re-fetch record read six sources SUMMARY-ONLY.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1833 states full-text-only source rule",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "why": "Addendum 1833 rule referenced; six-source claim in research",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "1ae0f0e613c3cf56",
    "claim": "Gate bfce56c7, the same gate with only its prereg field naming c8de5d45, run once as committed (research/cl1468/gate_run_2026-12-18_r3.txt, record artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "prereg field names c8de5d45; gate hash unchecked",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Record exists, prereg names c8de5d45; bfce56c7 unchecked",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "289818b6cfe6261e",
@@ -89,17 +107,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 32 median 0.723, ratios match, pass false",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Level 32 0.723, 9.08 fails; pooled fails",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "2b537842c49bff6d",
    "claim": "Plant: FAILED in all three rounds (1, 0 and 1 of 3 below 10 at 32 burners).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18.json",
-   "why": "Level 32 below-10 counts are 1, 0 and 1",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r2.json",
+   "why": "Plant below-10 counts 1, 0, 1 across rounds",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "2be85e964a9345c0",
@@ -107,35 +125,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "720 samples, span and 10 s psutil method match",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
-  },
-  {
-   "key": "2dcbce664ff3131f",
-   "claim": "Candidate 0.20, about twice 1015's solo median busy share (0.092).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl351_cache_pair_journal/j5_interleaved_measurement_2026-10-30.json",
-   "why": "0.092 solo median; 0.20 is about 2.2x",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
-  },
-  {
-   "key": "358f594ce89d1b4c",
-   "claim": "That a night can stay loaded rests on OUR measurement alone (busy share 0.382, research/cl1468/busy_samples_2026-12-18.jsonl).",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "research/cl1468/busy_samples_2026-12-18.jsonl",
-   "why": "jsonl max is 0.269; 0.382 lives in cl351_alone.txt",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "why": "720 samples, window and psutil 10s method match script",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "35ac65d784e3acb9",
    "claim": "Source 8, Eck et al., ESEC/FSE '19 (arXiv 1907.01466, sha256 1eb761c061cd): both quotes exact.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Eck paper content not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper quotes; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "35bb43c96395bac1",
@@ -143,143 +143,134 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 8 median 0.373, ratios 15.0, 11.75, 12.5",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Level 8 median 0.373, ratios match",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "386caa70b290960b",
    "claim": "NOT USED until read in full (listed to amos-assistant); the interleaving and the \"less than 5%\" figure stand here only as Bulej's report of them, which source 1 carries.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7c44799d2",
-   "why": "Note marks sources 2 and 3 NOT USED as stated",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger record of the NOT USED listing",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "3b8060af9f9149e3",
    "claim": "(Dated note, 2026-12-21, session A4: true when step 3 was written;",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Dated note exists only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Dated note only in research; data supports staleness",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "3db7616cb554b32f",
    "claim": "Rule per round: ceilings of 0.213, 0.733 and 0.487 (adopted 0.20, 0.70 and 0.45).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r2.json",
-   "why": "Ceilings 0.213, 0.733, 0.487 across three round records",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Ceilings 0.213, 0.733, 0.487 in three records",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "45bc22a0dccbb0e3",
    "claim": "Source 5, Google Benchmark reducing_variance.md (sha256 73cb866a043c): both quotes exact but both from its ANDROID section. ~~Gives no ceiling~~: its example script waits for busy <= 10% over three 3 s windows (an example in code, no bound ",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Google Benchmark page content not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External vendor doc quotes; no primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "4974317420beb032",
    "claim": "O4 alone (no wait): on this record J5 would read UNMEASURED on about one sample in six at 0.20 for no reason a short wait would not cure.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "share under 0.20 is 0.836, so 16% unquiet",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "one-in-six consistent with 0.836 but option analysis unrecorded",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "4b5fc07daa6b2aaa",
    "claim": "Agreement: the quiet record, the sources (5: measure quiet and wait;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Agreement statement appears only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Agreement among notes not checkable in primary sources",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "514345decdbd2996",
    "claim": "Silence bound (R4 (c)): after 3 consecutive promotions with J5 UNMEASURED-LOAD, the gate reads RED, naming the count.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "proposal silence bound, not implemented",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex",
+   "why": "silence bound not found in code or ledger",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "5229ff3f521810f6",
    "claim": "Dated note, 2026-12-22 (session A4;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:7c44799d2",
-   "why": "Commit adds dated 2026-12-22 note by session A4",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Dated note lives in research note only",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "57321bb62e896316",
    "claim": "PARTLY: of the 65%, 45% fix the cause and 20% widen the range (Table 1);",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Eck Table 1 percentages not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper table; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "60537e3af1ccf3cd",
    "claim": "The gate's verdict is then GREEN-BUT-J5-UNMEASURED, carried by this row's owner key, and J1-J4, J6 and J7 still gate (CL-469 (4)).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "proposal verdict state, absent from code",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex",
+   "why": "GREEN-BUT-J5-UNMEASURED verdict absent from code",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "612ba66fe38bba88",
    "claim": "O5: wait up to 600 s for 30 s of machine quiet at or under the ceiling, then read J5 at 10x as ruled; if no quiet comes, J5 reads UNMEASURED-LOAD, counted, and the third consecutive one reads RED.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "O5 design proposal exists only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
-  },
-  {
-   "key": "66f16f086fd60861",
-   "claim": "Step 4 sets the ceiling by measurement: the highest injected load at which every pre-registered run reads at least 10x.",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "scripts/mc_rcl1468_1_quiet_ceiling.py",
-   "why": "step 4 ran; no ceiling adopted, O5 not built",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "file": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": "UNMEASURED-LOAD not in code; plan only in research",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "67e15892d7762ca7",
    "claim": "16% disable. ~~Practice widens the bound or disables the test~~ reads \"practice mostly fixes the cause; widening (20%) and disabling (16%) follow\".",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Eck paper wording not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper figure; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "6a8649f9f48b3df9",
    "claim": "Uncounted trials: the 1015 runs (6) and today's (1) are counted in section 1.2.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "trial counts only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "section 1.2 counts not found in ledger",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "6cdcda5fcfe42423",
    "claim": "Reused holdout / hindsight labels: the ceiling is set in step 4 on runs pre-registered before they happen, not fitted to the RED nights.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "limitation statement only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "risk statement; step 4 adopted no ceiling",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "6f3a8d39d9de1fee",
@@ -287,8 +278,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 0 median and ratios match; pass true",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Level 0 matches; pooled ratios all >=10",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "7295b9726a8e6c34",
@@ -296,26 +287,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "CL-469 ruling says the 10x bar kept",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "CL-469 ruling: 10x bar kept",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "72d8073e074c6c88",
    "claim": "Never GREEN.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "proposal fallback, never built per note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "fragment without referent; nothing found",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "738c3c73448062f4",
    "claim": "Pooled over 9 runs, 0.229 (adopted 0.20).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Pooled 0.229 not in any record; only the note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
+   "why": "Pooled level-0 median of nine busy shares is 0.229",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "77188b13e0e98a7f",
@@ -323,35 +314,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "0.985, 0, 0, 2/720 match",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "0.25 row matches all figures",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "7838188a4511e6b4",
    "claim": "Source 1, Bulej et al., ICPE '20 (arXiv 2001.05811, PDF sha256 0d444a081b0c): both quotes exact.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Bulej paper text not available to check quotes",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper quotes; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "798307605045a3db",
    "claim": "(2) \"read solo\" is kept and made true at the machine;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Ledger ruling is just 'yes' option 1; item (2) only in note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ruling line read does not state read-solo item",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "79aa5c02b821ef6e",
    "claim": "The 0.382 of section 1.2 came while heavy runs were going.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/cl1095/cl351_alone.txt",
-   "why": "0.382 real; heavy-runs context only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "0.382 confirmed; heavy-runs-going circumstance not recorded",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "83958b3906edc2aa",
@@ -359,26 +350,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 16 median 0.487, ratios match, pass true",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Level 16 median 0.487, ratios match",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "871406d4853e2c54",
    "claim": "7: quiet may not come) and the ruling (bar and \"solo\" kept) agree on O5's shape.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Agreement statement appears only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ruling content not located in ledger",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "872e2a36e97cb057",
    "claim": "Each was re-read IN FULL today (raw into the session scratchpad, never committed); every quote below the step-2 table is exact in the full text.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Commit says read in full; raw texts not committed",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Add. 1833 sets the rule; the re-read itself is unrecorded",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "89754193ef7c955a",
@@ -386,8 +377,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "wait-to-30s-quiet table present, 10 s arms",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "summary measures wait to 30 s quiet",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "8e50f42b7d9df0e8",
@@ -395,26 +386,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "18 runs, burners_left empty, deferred 0 throughout",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "18 runs, burners_left empty, deferred 0",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
+  },
+  {
+   "key": "8f294f02e3acafd2",
+   "claim": "That a night can stay loaded rests on OUR measurement alone (busy share 0.382, ~~research/cl1468/busy_samples_2026-12-18.jsonl~~ research/cl1095/cl351_alone.txt, the J5 run alone in its batch; the busy-sample record's maximum is 0.269).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1095/cl351_alone.txt",
+   "why": "busy_share 0.382 found there; only a research file",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "90260689bdefb2b4",
    "claim": "The case for option (i) gains a B source; option (ii) keeps its A-pending source 4.",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Judgement about option strength, not derivable from records",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Note's own judgement; no primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "947206693bb6354a",
    "claim": "With no fallback the gate either hangs or reads RED, which is O1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "design option assessment, only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design reasoning about unimplemented option O1",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "991de63c65f9a280",
@@ -422,8 +422,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 12 median 0.429, ratios match, pass true",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Level 12 median 0.429, ratios match",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "9a0fb5cdb8937d27",
@@ -431,8 +431,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl351_cache_pair_journal.py",
-   "why": "j5_reading takes a busy_share argument at line 156",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "j5_reading records busy share over shared arm",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "9c6f39857b8a2dcc",
@@ -440,35 +440,35 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "No git access; commit cae3f906 could not be checked",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "cae3f906 appears only in unrelated old ledger line",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "a4311e4005d3cc99",
    "claim": "Wait bound: 600 s, chosen a priori above the p90 wait at the tightest ceiling measured (430 s at 0.10).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "a priori proposal; 600 exceeds 430 only",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "a-priori choice; 430 s p90 at 0.10 matches",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "ae713943e9f40622",
    "claim": "It adds at most 10 minutes to a solo gate already budgeted.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "proposal consequence, only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposal arithmetic; nothing implemented or recorded",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "b061de13e99472ef",
    "claim": "Burners: 4; Median busy (round 3): 0.290; Round 3 ratios: 13.55, 11.0, 10.54; Round 3: pass; Pooled (9 runs): FAIL (8.21 in round 1)",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Level 4 matches; round 1 had 8.21 fail",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18.json",
+   "why": "Level 4 round 1 ratio 8.21; r3 matches",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "b0b7eb125f604e29",
@@ -476,17 +476,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Busy shares across rounds span 0.199 to 0.804",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Range 0.199-0.804 across rounds; 0.804 only in r3",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "b54bed544952f14d",
    "claim": "O3 alone (wait, no fallback): on this record quiet comes fast, but source 7 and the 0.382 reading show a night can stay loaded.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "design option assessment, only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design judgement; no primary source settles it",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "b9d873773e7a5314",
@@ -494,36 +494,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/cl1468/spend_estimate.py",
-   "why": "Spend figures not independently recomputed; research-side script",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Cost figures only in research script; not re-derived",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "bc11827f801df130",
    "claim": "Source 4, Kalibera & Jones (arXiv 2007.10899, sha256 5f3e5519a1bc): both quotes exact; option (ii)'s ratio interval is s.4.2's proposal (its model is multi-level random effects, not bare pairs).",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Kalibera paper text not available to check quotes",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper quotes; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "c09cfc628f0e9856",
    "claim": "No claim now rests on sources 2, 3 or source 7's misread.",
-   "verdict": "LEAD",
-   "said": "WRONG",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Lines 94, 98, 105, 132 still lean on sources 1-3, 7",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095",
-   "override": "the checker read WRONG on a note-only source"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Note's own judgement; no primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "c29644e391e30568",
    "claim": "Cost differences: at most 600 s added per promotion night.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "proposal cost bound, never built",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "follows from unadopted 600 s bound",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "d53e91ad779c8281",
@@ -531,54 +530,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "0.562, 10 s, 430 s, 2/720 match",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "0.10 row matches all figures",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "d6cac7528669228f",
    "claim": "3 is chosen a priori: one bad night is load, three in a row is a machine that no longer has a quiet window, which a person must see.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "a-priori rationale; no record found",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
+  },
+  {
+   "key": "db9883fd8c230356",
+   "claim": "Dated note, 2026-12-22, later (session A4; the V1 re-run at 05a6e0a8): (1) the 0.382 above is corrected in place by strike: it is recorded in research/cl1095/cl351_alone.txt, not in the busy-sample record (max 0.269).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "a priori rationale only in research note",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "file": "research/cl1095/cl351_alone.txt",
+   "why": "0.382 is in that file; the maximum 0.269 is unconfirmed",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "e3406d1791dabf42",
    "claim": "Source 7, Chen & Revels (arXiv 1608.04295, sha256 bff7960511b9): the s.I-B quote is exact and is about modifying the environment (custom kernels, compilers, GCs). ~~quiet may not come~~ (section 2.1, 3.2 and the Agreement line) is NOT in th",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Chen & Revels paper content not checkable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper content; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "e77fc83ba4a0251c",
    "claim": "ADOPT NEITHER stands on the three rounds' measurement (plant failed 3/3; pooled 51/54 >= 10x).",
-   "verdict": "LEAD",
-   "said": "VERIFIED",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Round tables show plant failed 3/3, pooled 51/54",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095",
-   "override": "the checker read VERIFIED on a note-only source"
-  },
-  {
-   "key": "f1856b9c036945b3",
-   "claim": "Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only.",
-   "verdict": "STALE",
-   "said": "STALE",
-   "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18.json",
-   "why": "step 4 later measured J5 at 0.20 and above",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No primary record of the three-round measurement found",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "f52ea98f49ed06a1",
    "claim": "(4) the safety invariants still gate in any condition.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Ruling item (4) text found only in research note",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No concrete checkable invariant stated",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "f673825af0613c14",
@@ -586,8 +584,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "0.836, 0, 60 s, 2/720 match",
-   "run": "05b32682-3edc-4b16-a92c-25424f6f3c11"
+   "why": "0.20 row matches all figures",
+   "run": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0"
   },
   {
    "key": "f6d51459f4676336",
@@ -595,17 +593,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_1_quiet_ceiling/run_2026-12-18_r3.json",
-   "why": "Three of 54 below 10; range 0.199-0.804",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Three readings below 10; busy range 0.199-0.804",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   },
   {
    "key": "f8757b02a0882c9a",
    "claim": "PARTLY: Duet runs the two workloads IN PARALLEL on two virtual cores at a barrier (s.3), not sequential ABBA, so ~~the ABBA interleaved J5 that sources 1-3 favour~~ reads \"the interleaving Abedi & Brecht propose, as Bulej reports it\"; and i",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "git:7c44799d2",
-   "why": "Note states Duet parallel; paper itself unreadable here",
-   "run": "d3167d3e-5146-4eed-9c5a-97ae176e2095"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "External paper content; no repository primary source",
+   "run": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f"
   },
   {
    "key": "f9aad94c6f534986",
@@ -613,8 +611,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1798 lists R-CL1468-1; quotes 'ys for both'",
-   "run": "390d03ed-69ef-4ea6-b8fc-1b1128fb04ea"
+   "why": "Addendum 1798 records 'ys for both' spend approval",
+   "run": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b"
   }
  ],
  "runs": [
@@ -693,6 +691,33 @@
   {
    "session_id": "d3167d3e-5146-4eed-9c5a-97ae176e2095",
    "cost_usd": 0.31528160000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "ec2d9c2d-822c-49d0-a627-ac84a3ae94e0",
+   "cost_usd": 0.27533850000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "c02f99fb-21c0-422c-bd0c-7b8b65c2588b",
+   "cost_usd": 0.35748789999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "13d3d1d2-1f44-49c5-ab75-bc3d5df7f73f",
+   "cost_usd": 0.2506648,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

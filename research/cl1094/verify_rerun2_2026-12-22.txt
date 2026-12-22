@@ -1,0 +1,7 @@
+== R-CL1468-1-j5-on-a-shared-machine-four-steps
+VERIFIED     artifacts/mc_rcl1468_1_quiet_ceiling/run V1 read it STALE because step 4's three rounds have since read J5 at b
+wrote R-CL1468-1-j5-on-a-shared-machine-four-steps.verify.json: commit it with the note
+== R-CL696-1-reversion-exits-four-steps
+WRONG        research/cl696/step1_breaks_2026-12-21.j Option: O2 time exit at N; Steps 1 and 1b (our stores): below zero in 
+WRONG        research/cl696/step1_breaks_2026-12-21.j On our stores that cap is below zero in all 24 step-1 cells and in eve
+wrote R-CL696-1-reversion-exits-four-steps.verify.json: commit it with the note
