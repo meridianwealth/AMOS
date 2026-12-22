@@ -127349,3 +127349,69 @@ LEFTOVERS:
 RULINGS: none yet. CL-1504 is engineering ("no" in Needs-a-ruling).
 
 FILES. `adaptive_apex/governance/release_gates.py`, `adaptive_apex/governance/test_select.py`, `tests/test_cl1504_gate_boot_reach.py`, `scripts/mc_f139_select_scope.py`, `research/R-F139-close-scope-and-reach.md`, `artifacts/mc_f139_select_scope_cl1504.json`, `artifacts/mc_f139_select_scope_cl1504_fresh88117.json` at 40172a34; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1504 (Status cell).
+
+## Addendum 1842 — F68 #2 BUILT at 59ef49d2: the capacity ceiling's ADV over the last 20 bars in GBP (R-CL1192-1), the account's own GBPUSD, Perold's parts on one notional, the edge check's true cause, and (d)'s units on the record (session A2, worktree wt-A2, 2026-12-22)
+
+Cluster F68-FORWARD-COST-BASIS #2, dispatched from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"). Rows: CL-1102, CL-1185, CL-1192, CL-1197, CL-1272, CL-1484. The drill note is `research/R-F68-2-forward-cost-basis.md` (e2d1462e, with dated additions d48d8207, e1b91d58 and c8aee0e8). The four steps of the ruled row are `research/R-CL1192-1-adv-window-and-currency.md`, and the ruling is addendum 1809.
+
+**Built at 59ef49d2:**
+* **CL-1192, FIXED, on R-CL1192-1 W20 x C1 (RULED, addendum 1809).**
+  * `budget_estimator.median_daily_notional` is the median of the last 20 bars on or before the cycle day (`ADV_WINDOW_BARS`).
+  * Each bar's raw close is put in post-split units by the vendor's split records (`split_records.records_for`), dated after the bar.
+  * Crypto is read through `impact_estimate.daily_notional`, which does not multiply by price a second time.
+  * The figure is converted to GBP at the cached cross on or before the day (`cached_gbp_rate`, an `FxRate` with its date). No cross cached means the ceiling is UNMEASURED, and the reason is stated.
+  * `t2_live_run._adv_gbp` feeds `_budget_for`, and its basis is written to `adv_basis`.
+* **CL-1185, FIXED.**
+  * `_gbp_usd(as_of)` reads the cached GBPUSD on or before the cycle day. It prices `resolve_book`, `deploy` and the registry floor, and is recorded dated on the status file as `gbp_usd`.
+  * The a-priori 1:1 stands in only where no cross is cached, and the record then says UNMEASURED.
+  * The live order path's own 1:1 (`qty = notional_gbp / price`) is a venue-order line and is NOT touched. That is a LEFTOVER.
+* **CL-1197, FIXED.** `t2_live_gate.shortfall_vs_twin` puts every Perold part on the order's paper notional, so the four sum to the shortfall on a partial fill. The row's example now reads 355.0 bps, against 460 before and Perold's 355.1. The per-filled-unit reading is kept, named `per_filled_unit`, and never summed.
+* **CL-1272, FIXED.** `forward_edge_check.edge_state(breakeven_why=)` and `check(cost_why=)`. The store caller names "no T2 deployment", never the registry.
+* **CL-1102, RECORD ONLY.** `PrecisionResult.units` names both units beside (d)'s unchanged decision. The unit itself is R-CL1102-1, which is four-step READY (320c8606) and asked of Hussain. D0 stays in force until he rules.
+
+**A defect of my own first build, found at R4 step 7.** As first built, the ADV multiplied split-adjusted volume by the RAW close, the same defect HEAD's reader had. EODHD's methodology says *"Multiply volume, which is split-adjusted, by a split-adjusted price ... Do not multiply it by raw close or by adjusted_close"*. Hussain supplied the text through amos-assistant: `C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_methodology_2026-12-22.txt`, with its companion page `...\Vendor\eodhd_adjusted_close_vs_close_2026-12-22.txt`. It is vendor grade B (EODHD sells the data). The drill note first cited a `PRICE HISTORY\Vendor` path; it is corrected by dated note (e1b91d58). The fix is inside the ruled build: the ruling sets the window and the currency, not this. On the stores, 0 of 451 caches have a split inside their 20-bar window today, so no figure moves; the fix guards the next split and every replay.
+
+**What the mechanism does that the check does not require.**
+* The window is cut at the as-of day, which removes a hindsight leak in a replay.
+* Every rate carries its date on the record.
+* A missing cross or split record is stated, never stood in for.
+* `check()` gives a cause even where the cost is known but the dev history has no trades.
+
+**Measured on the stores** (live tree, read-only, `research/measure_f68_2_ceiling.py`, 2026-12-22):
+* ISUS's ceiling is GBP 179.81 under HEAD's reader and GBP 4,432 under the build; its floor is 487.
+* PME.AU's ceiling is AUD 604 read as GBP, against GBP 252,218.
+* 17 caches read UNMEASURED: no KRW, HKD or DKK cross is cached, and their HEAD figures did not bind.
+* 66 of 66 registry-blaming T-R14 readings have no deployment as their true cause.
+
+**Simulation.** The leg for CL-1192 is R-CL1192-1's gate: `scripts/mc_cl1192_adv_window_r3.py`, GREEN on three seeds, results b903f97a. The other rows move no threshold, and their leg is the planted run.
+
+**Tests.**
+* `tests/test_f68_2_forward_cost_basis.py` has 16 nodes, all plants and twins. The plants fail on HEAD's code.
+* `tests/test_t2_live_gate.py::TestShortfall::test_the_four_parts_with_opportunity_at_the_close` was edited by function identity: 10 collected before and after.
+* With `tests/test_cl1343_held_series.py` alongside: 42 collected, 42 passed.
+* The focused set was `tools/suite_time.py select --paths` over the 7 changed paths (test-select-4, 406 files): 6,149 collected, 6,148 passed, 1 skipped, 0 failed.
+* Live lane: 72 collected, 71 passed, 1 failed. The failure was RED BEFORE this change too, at 320c8606: `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`. It names `adaptive_apex/governance/register_shape.py` index.jsonl, a file this build does not touch. It is named to amos-assistant.
+
+**Literature, under addendum 1833.**
+* The CL-1197 sources came through a summariser only, so they are marked NOT USED. Perold 1988 and Kissell 2006 were unread and are asked of Hussain. CL-1197 rests on the sum identity alone.
+* R-CL1102-1's two sources were downloaded raw and read in full, and every quote appears verbatim: Lakens (html sha256 e2f84165) and Markov arXiv 1904.01566 (pdf sha256 799d1528).
+
+**Learn (step 23).** The vendor's column semantics were never read before two of its columns were multiplied. R4's steps 1 to 6 could not catch it, because nothing in our cache carries units. A reader that multiplies two vendor columns reads the vendor's definition of each first.
+
+**Still open in the cluster:**
+* CL-1102 waits on Hussain's ruling of R-CL1102-1.
+* CL-1484 waits on its four steps (it re-opens R-CL1111-1's stated limit). It was started this session and is not committed.
+* The register row CL-1102's effect sentence measured the pre-framework rate dial. It is corrected by dated note in the vault with this addendum's cells.
+
+LEFTOVERS:
+* the capacity ceiling read the whole history in the quote currency on raw close: built in 59ef49d2. `FIXED CL-1192`
+* the deployed-size dial priced GBP as USD at 1:1: built in 59ef49d2. `FIXED CL-1185`
+* the Perold parts sat on two denominators: built in 59ef49d2. `FIXED CL-1197`
+* the edge check blamed the registry for a missing deployment: built in 59ef49d2. `FIXED CL-1272`
+* the live order path still sizes qty at GBP 1:1 per USD price: a venue-order line, not touched. `LIMIT CL-1185`
+* no KRW HKD or DKK cross is cached, so 17 ceilings read UNMEASURED: `LIMIT CL-1192`
+* the GBPUSD cross has no freshness bound (dated 2026-12-08 on 2026-12-22): `LIMIT CL-1185`
+
+RULINGS: R-CL1192-1 RULED (addendum 1809), built here. R-CL1102-1 asked (D1 recommended, D0 the alternative), not built. PROVISIONAL for his confirm: CL-1185 read as not a stop class (a measured, dated rate replaces an a-priori stand-in; the order path is untouched).
+
+FILES. `adaptive_apex/research/forward_edge_check.py`, `adaptive_apex/testing/budget_estimator.py`, `adaptive_apex/testing/promotion_judge.py`, `adaptive_apex/testing/t2_live_gate.py`, `scripts/t2_live_run.py`, `tests/test_t2_live_gate.py`, `tests/test_f68_2_forward_cost_basis.py` (59ef49d2); `research/R-F68-2-forward-cost-basis.md`, `research/measure_f68_2_ceiling.py`, `research/R-CL1102-1-d-limit-units.md`, `research/cl1102/`, `scripts/mc_cl1102_d_limit_units.py`, `artifacts/mc_cl1102_d_limit_units/`; `MILESTONE_LEDGER.md` (this addendum).
