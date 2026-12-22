@@ -1467,6 +1467,30 @@ CHANGES: Tuple[Registered, ...] = (
                                     "timeout breaches it"),
         can_shadow=True),
     Registered(
+        _c("CL-1551", "declared landing exception never ends",
+           "CL-1551 / CL-1518: R-24 (c) admits a research note missing a leg "
+           "when it declares an exception (CL-863 four-step line, CL-1518 "
+           "empty graded leg), and nothing aged or read the list: 24 of 56 "
+           "four-step notes missing a leg were over 14 days old, 2026-12-22",
+           "HC.research.declared_exceptions: every declared note still "
+           "lacking a leg, aged from its first commit; AMBER on any older "
+           "than DECLARED_MAX_AGE_DAYS (30, chosen a priori, PROVISIONAL)"),
+        ("HC.research.declared_exceptions",), (), 0,
+        (True, "on this tree 2026-12-22: AMBER, 76 declared notes lacking a "
+               "leg, 7 older than 30 days (R-CL814, R-CL777-1 first)"),
+        (True, "tests/test_cl1518_graded_leg.py: a 31-day declared note "
+               "reads AMBER and its 29-day twin GREEN; a conforming declared "
+               "note is not read"),
+        (True, "one receipt a night, in shadow until adopted; unreadable "
+               "notes or history ERROR"),
+        adjacent_by_hand=(True, "the empty-leg and four-step kinds, the "
+                                "conforming and undated notes, all through "
+                                "the shipped reader"),
+        prospective_by_hand=(False, "no unseen instance yet - shadow until a "
+                                    "declared note crosses the line after "
+                                    "this build"),
+        can_shadow=True),
+    Registered(
         _c("CL-989", "ruled experiment exit raised",
            "CL-989: the figure-check week ended 2026-11-20 and its keep-or-"
            "drop was never put to Hussain (17 presentations skipped as "

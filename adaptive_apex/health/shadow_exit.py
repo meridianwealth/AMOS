@@ -107,6 +107,8 @@ REGISTERED_ON: Dict[str, str] = {
     "H71": "2026-12-21",                             # CL-1210
     # F120 (session A6, 2026-12-21): registered in detector_changes by 0176aae0 that day, as F20 above
     "HC.command.headroom": "2026-12-21",             # CL-1476, 0176aae0
+    # F236 (session A6, 2026-12-22): registered in detector_changes by the CL-1551 build commit that day
+    "HC.research.declared_exceptions": "2026-12-22",  # CL-1551
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

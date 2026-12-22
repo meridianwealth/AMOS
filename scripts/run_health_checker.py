@@ -838,6 +838,21 @@ def main() -> int:
             outcome="ERROR", seed=None, inputs_note="gate_budgets raised",
             detail=f"could not run: {type(exc).__name__}: {exc}"))
 
+    # F236 / CL-1551 and CL-1518 (2026-12-22, PROVISIONAL R-CL1518-1): every
+    # declared landing exception on a research note (CL-863's four-step line,
+    # CL-1518's empty graded leg) still lacking a leg, aged from its first
+    # commit; AMBER past DECLARED_MAX_AGE_DAYS. Born in shadow (H68). Guarded.
+    try:
+        from adaptive_apex.health.declared_exceptions import declared_exceptions_receipt
+        receipts.append(declared_exceptions_receipt(
+            run_on, ".", shadow="HC.research.declared_exceptions" in in_shadow)[0])
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CAPABILITY", component_no=50,
+            component_label="Harness itself", question_id="HC.research.declared_exceptions",
+            outcome="ERROR", seed=None, inputs_note="declared_exceptions raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     _steps.mark("6y")
     # 6y. F66 / CL-205 (2026-10-12): the artifacts folder is append-only by
     # standing rule and nothing watched it - 27 committed records lost a word

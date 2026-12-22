@@ -322,8 +322,85 @@ def note_findings(name: str, text: str, read, before: Optional[frozenset]) -> tu
         return note_conforms(legs), None, False
     kind, why = declared_leg(text, read)
     legs["simulation"] = kind is not None
+    if name not in GRADED_LEG_BEFORE:                                       # F236 / CL-1518
+        legs["graded_source"] = bool(graded_rows(text)[0])
     out = [w if not w.startswith("no simulation leg") else _sim_why(why) for w in note_conforms(legs)]
     return out, kind, True
+
+
+# ---- F236 / CL-1518 and CL-1551: a graded leg is a source READ IN FULL, and a declared exception ENDS --------
+# PROVISIONAL (R-CL1518-1, self-resolved under addendum 718, routed to amos-assistant). Four steps:
+# research/R-CL1518-graded-leg-full-text.md (gate scripts/mc_cl1518_graded_leg.py).
+# THE GAP (R3): `_GRADE_ROW` admitted the graded leg on an A/B row's PRESENCE, so a row recording that its
+# source was NOT read (addendum 1833's NOT USED) certified research that did not happen -- 5 notes stood on
+# such rows alone. And a declared landing exception (CL-863's four-step line) had no end and no reader:
+# 24 of 56 declaring notes missing a leg were over 14 days old (CL-1551).
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE: an honestly empty leg lands only beside the source it awaits; the old notes are listed by name; and
+# every declared exception, four-step or empty-leg, is aged by `declared_exceptions`, which the nightly reads
+# (`adaptive_apex/health/declared_exceptions.py`, HC.research.declared_exceptions, SHADOW).
+
+#: refetch_record's ruled vocabulary (NOT USED; UNREAD = UNFETCHABLE, SUMMARY-ONLY) plus the two forms measured
+#: in use over 953 notes (derived from data: research/data/R-CL1518/measure_rows.json).
+UNREAD_WORDS = ("NOT USED", "UNFETCHABLE", "SUMMARY-ONLY", "abstract only", "paywalled")
+_UNREAD = re.compile("|".join(re.escape(w) for w in UNREAD_WORDS), re.I)
+_AB_ROW = re.compile(r"^\|\s*(A|B)\s*\|.*$", re.M)
+EMPTY_LEG_LINE = "**Graded leg: none read in full**"
+_EMPTY_LEG = re.compile(r"^\*\*Graded leg: none read in full\*\*", re.M)
+#: Chosen a priori, PROVISIONAL (R-CL1518-1 (c)): about four weekly sittings for a literature ask to be met.
+DECLARED_MAX_AGE_DAYS = 30
+
+
+def graded_rows(text: str, name: Optional[str] = None, read=None) -> tuple:
+    """(read_rows, unread_rows): the note's A/B table rows split by whether the row's own words say its source
+    went unread. The re-fetch record is NOT read here: its UNFETCHABLE / SUMMARY-ONLY mean the CHECKER could not
+    read a source (a PDF it cannot decode), not that the author did not, and refetch_record's ruled design lists
+    such rows and never holds on them. Measured: reading it would strip the leg from 55 notes
+    (research/R-CL1518-graded-leg-full-text.md section 7). `name` and `read` are accepted and unused."""
+    rows = [m.group(0) for m in _AB_ROW.finditer(text or "")]
+    return [r for r in rows if not _UNREAD.search(r)], [r for r in rows if _UNREAD.search(r)]
+
+
+#: The notes first committed BEFORE this build whose graded leg stands only on rows saying the source went
+#: unread (derived from data: research/data/R-CL1518/measure_rows.json, step 1). They keep the word reading,
+#: are LISTED BY NAME (`survey_notes` flag `old_unread_only`), and this list may only shrink
+#: (tests/test_cl1518_graded_leg.py). None is refused and none is retrofitted; a note leaves the list by a
+#: dated addition of a source read in full.
+GRADED_LEG_BEFORE = ("R-CL1007-1-negated-provisional-cue.md", "R-CL1044-1-e2-3-instrument-four-steps.md",
+                     "R-CL1179-weekly-monthly-arms.md", "R-CL1458-router-two-records.md",
+                     "R-CL616-7-deferred-ask-tracker.md")
+
+
+def unread_only(text: str) -> bool:
+    """The note has A/B rows and every one says its source went unread (the old notes listed by name)."""
+    got, unread = graded_rows(text)
+    return bool(unread) and not got
+
+
+def empty_leg(text: str) -> Optional[bool]:
+    """None when the note does not declare an empty graded leg; True when it does beside at least one unread
+    A/B row (admitted); False when it declares one with no unread row beside it (refused, form quoted)."""
+    if not _EMPTY_LEG.search(text or ""):          # a line of its own; the form quoted in prose is not one
+        return None
+    return bool(graded_rows(text)[1])
+
+
+def declared_exceptions(entries, read, before: Optional[frozenset], run_on, max_age_days: int =
+                        DECLARED_MAX_AGE_DAYS) -> List[dict]:
+    """CL-1551: every note that declares a landing exception (a four-step step 1-3, or an empty graded leg)
+    and still lacks a leg, with its age. `entries` is (name, text, first_commit_date); `run_on` is a parameter
+    (S8). `stale` is True past `max_age_days`."""
+    out = []
+    for name, text, first in entries:
+        k, e = four_step_step(text), empty_leg(text)
+        if k is None and not e:
+            continue
+        why, _, _ = note_findings(name, text, read, before)
+        if not why:
+            continue
+        age = (run_on - first).days if first else None
+        out.append({"note": name, "kind": f"four-step {k}" if k else "empty graded leg", "age_days": age,
+                    "stale": age is not None and age > max_age_days, "why_not": why})
+    return out
 
 
 def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[str]], read=None) -> List[str]:
@@ -345,13 +422,21 @@ def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[s
         why, _, after = note_findings(name.split("/", 1)[1], text, land, before)
         if heads.get(path) is not None and not after:
             continue
+        e = empty_leg(text) if after else None                               # F236 / CL-1518
+        if e:
+            why = [w for w in why if not w.startswith("no graded")]
+        elif e is False:
+            why = why + [f"its {EMPTY_LEG_LINE} line stands beside no unread A/B row: keep the row of the source "
+                         f"it awaits, marked NOT USED, with its citation (addendum 1833)"]
         if why and four_step_step(text) is None:
             what = ("a NEW research note" if heads.get(path) is None else
                     "a research note first committed after the CL-888 build, changed by this commit,")
             out.append(f"{path}: {what} that R-24 (c) does not admit ({'; '.join(why)}). Add the "
                        f"missing leg(s), or, if this is a four-step note before its step 4, declare it with a "
                        f"line reading exactly {FOUR_STEP_LINE} (k = 1, 2 or 3): it is then admitted and LISTED by "
-                       f"name until it conforms, which the four-step method requires by step 4 (CL-863)")
+                       f"name until it conforms, which the four-step method requires by step 4 (CL-863). A graded "
+                       f"leg whose sources could not be read in full is declared with {EMPTY_LEG_LINE} beside "
+                       f"their NOT USED rows (CL-1518)")
     return out
 
 
@@ -400,7 +485,11 @@ def survey_notes(repo: str = REPO) -> Dict[str, dict]:
                           and not any(read(g) is not None for g in set(_GATE_PATH.findall(text))))
             out[name] = {"legs": legs, "conforms": not why, "why_not": why,
                          "four_step": four_step_step(text) if why else None,
-                         "after_cutover": after, "leg_kind": kind, "word_leg": words_only}
+                         "after_cutover": after, "leg_kind": kind, "word_leg": words_only,
+                         # F236 / CL-1518: an old note standing on unread rows alone, listed by name, and an
+                         # admitted empty graded leg
+                         "old_unread_only": name in GRADED_LEG_BEFORE and unread_only(text),
+                         "empty_leg": bool(after and empty_leg(text))}
     return out
 
 
