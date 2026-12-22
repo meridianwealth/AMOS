@@ -568,3 +568,14 @@ simulation does: about a third of a high-exposure skilled timer's capital, about
 the ruling (a kept kind). R-CL1135-2 (G6-2 by §51) raised, not recommended.
 
 **Four-step: READY**
+
+*Dated note, 2026-12-22 (session A7; standing rule of addendum 1833, full text only): the checker's re-fetch read
+sources 1, 2, 3 and 5 as UNFETCHABLE and source 4 as summary-only. All five are open access, so each was fetched
+RAW from the URL in step 2 (curl, then pypdf or an HTML strip) and read in full. Not committed (copyrighted); cited
+by URL and the sha256 prefix of the bytes fetched: Thorp 2006, 44 pages, 73c6e1db75263c67; MacLean, Thorp & Ziemba
+2010, 11 pages, 19fdf106faf5074e; Jensen 1968, 29 pages, 8bfa169244fff2af (a text layer, read without OCR);
+Kothari & Warner 1998, 49 pages, 3e51fc24ef8a9098; Sharpe 1994, HTML, 51c9cc84bfc04b6e. **All sixteen quotes of step 2
+are verbatim in the full texts.** Kothari & Warner's equal-weighted-index scope is confirmed too: *"the average
+Jensen alpha and the Fama-French three-factor model alpha are one basis point or less in absolute magnitude and
+statistically indistinguishable from zero."* Nothing moves: the recommendation (E3X-K) and its price stand. Sources
+6 to 11 stay as graded (secondary or abstract-only, NOT USED to decide).*
