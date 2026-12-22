@@ -4103,6 +4103,9 @@ FAULT_CLASS: Dict[str, str] = {
     # F70 gate S9 plant trust_witness cannot red once LOCATED_STEP is on (two
     # defences)
     "CL-1520": "K01",
+    # a missing liveness field in an append-only ledger: no detector to plant
+    # against until one exists
+    "CL-1521": "K00:design",
     # leak paging held in shadow until a trial 3 on recorded days
     "CL-1519": "K04",
     # K09: addendum 1833's full-text rule is ruled and not enforced by the
