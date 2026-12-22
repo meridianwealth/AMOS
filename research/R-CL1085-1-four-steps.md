@@ -1155,3 +1155,22 @@ breach share with a 1e-9 tolerance on the gate's own entries and fills:
 
 **The drill step skipped (drill step 23).** Step 14's break-test of the GATE itself: a plant at exactly the budget,
 a stop filled at its level, would have caught the equality case before the run.
+
+*Dated note, 2026-12-23 (A9; the items §12.1 and §16 left owed, read from primary pages after the ask was READY;
+nothing above changes).* Sources fetched raw (`research/cl1085/owed_sources_build.py`, output beside it; sha256 per
+source):
+* **NYSE no longer takes a native stop order.** SEC Release 34-76649 (SR-NYSE-2015-60, 15 Dec 2015),
+  https://www.sec.gov/files/rules/sro/nyse/2015/34-76649.pdf (text via r.jina.ai, `45b6f58bccf5bdf0`): the Exchange
+  *"proposes to (1) amend Rule 13 to eliminate Good til Cancelled ("GTC") Orders and Stop Orders"*. NYSE MKT filed
+  the same (§13, SR-NYSEMKT-2015-103). Nasdaq's treatment was not found on a primary page this pass. So a US-equity
+  stop is held off-exchange by the broker: at IBKR, simulated (§12.1). This supports §12.1's reading that IBKR,
+  the holder, is the party that sees it.
+* **LULD:** Nasdaq's LULD FAQ, https://m.nasdaqtrader.com/content/MarketRegulation/LULD_FAQ.pdf (`d64b22852f8961dc`):
+  *"there would be a five-minute trading pause ... only if trading is unable to occur within the specified price band
+  after 15 seconds"*, and *"The Primary Listing Exchange then reopens the stock using its established procedures and
+  the pause ends when the Primary Listing Exchange reports a reopening price."* investor.gov's bulletin
+  (`90a04c2d56d010f3`): *"In general, these price bands are 5%, 10%, 20%"*. **How a broker-held stop is treated
+  during a pause or at the reopening: NO primary page read says (R4 (b): silence is not an answer).** IBKR's own
+  warning lists *"market halts and interruptions"* among the causes of a simulated order not executing (§12.1). The
+  build owes this from IBKR, in writing, before an equity stop is live. The SEC circuit-breaker bulletin refused
+  the fetch (403).
