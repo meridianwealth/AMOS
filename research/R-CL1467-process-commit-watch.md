@@ -5,7 +5,8 @@ B-2026-12-21 (Hussain, 2026-12-21: "okay approved"). The watch's numbers are new
 ALERTING path (none in a trading decision path), the same kind as R-CL717-1, so the reading is
 self-resolved as **R-CL1467-1, PROVISIONAL**, through the four steps, and routed to amos-assistant.
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered below; the marker moves with the results)
+
 
 Research on record read first (per the hand): `research/R-F182-live-disk-watch.md` (A5,
 2026-11-13) and `research/R-CL742-disk-watch-four-step.md` (A5, 2026-11-17). R-CL742-1 (adopt
@@ -214,3 +215,46 @@ Why each part, from the breaks:
 - **An existing module it duplicates**: `disk_watch` is the sibling, not the same thing (bytes per
   volume, an upper envelope); `runtime/process_identity` identifies processes and counts none.
   The 15-min cadence, the record-a-failed-read rule and the horizons are carried by reference.
+
+## 4. Step 4 — pre-registration, trial 1 (committed BEFORE the gate `scripts/mc_cl1467_resource_watch.py` exists, and before any of the module's code)
+
+**The gate.** `scripts/mc_cl1467_resource_watch.py` draws 7-day worlds sampled every 15 min in the
+row shape `resource_watch.observe` writes, and runs the SHIPPED `resource_watch.assess` every hour
+(the same path `alerts/rules.py` `machine_resources` reads). A world "pages" at the first hour
+`assess` gives P1 or P0. Seeds 1..40 (fixed) and 20261222 + 0..39 (fresh), each world class 40
+worlds per seed set. All world parameters are CHOSEN A PRIORI except where the step-1 figures are
+named (89 MB a process, 549/511 GB limits, the Processes = 1 outlier, the bursty post-exhaustion shape).
+
+**World classes.**
+- **H, healthy**: baseline U(450, 650) processes, ±3 % noise; session waves Poisson 2/day, each
+  U(100, 400) processes ramped in U(0.5, 3) h, held U(2, 10) h, removed within 1 h; commit
+  U(80, 140) GB plus jobs Poisson 1/day holding U(20, 60) GB for U(1, 24) h, ramped in U(0.5, 6) h;
+  an outlier row (processes = 1) with probability 0.002 per sample; the limit 549 GB, stepping to
+  511 GB on day 4 in half the worlds.
+- **HR, healthy ramp**: H plus one session ramp of U(150, 300) processes over 8 h, then held.
+- **L, the measured kind**: H plus a leak of one image starting U(day 1, day 3), U(35, 55) /h,
+  shape a third each steady / accelerating (×3 over its life) / bursty (4 h at 3×, 4 h at 0.2×),
+  89 MB of commit a process; exhaustion when commit reaches the limit.
+- **LL, commit-light**: as L at U(10, 50) /h and 2 MB a process; exhaustion at 9,000 processes
+  (a priori stand-in for desktop heap or handles; S6 gives no count).
+- **LF, fast**: as L at U(100, 300) /h.
+
+**Bars (R passes only if ALL hold on BOTH seed sets).**
+- **B1** H: worlds with any page ≤ 2 of 40.
+- **B2** HR: worlds with any page ≤ 4 of 40.
+- **B3** L: first page ≤ 24 h after the leak starts in ≥ 38 of 40, AND a page ≥ 24 h before
+  exhaustion in ≥ 38 of 40.
+- **B4** LL: a page before exhaustion in ≥ 38 of 40, AND first page ≤ 24 h after the start in ≥ 36 of 40.
+- **B5** LF: a page before exhaustion in 40 of 40, AND P0 before exhaustion in ≥ 36 of 40.
+- **B6** in every leak class, the leaking image is FIRST among the page's named images in ≥ 90 %
+  of the paged worlds.
+
+**Plants (each must be RED: fail at least one bar on the fixed seeds).**
+- **P-a** persistence off (the rise need show in one part, not three): predicted RED on B1/B2.
+- **P-b** commit rules only (no process rule): predicted RED on B4.
+- **P-c** floors only (75 % / 90 % commit, no slope): predicted RED on B3.
+
+**Decision rule.** ADOPT R as built if B1–B6 pass on both seed sets and P-a, P-b, P-c are each
+RED. If any bar fails, R is NOT adopted as is; a refinement is trial 2, pre-registered again,
+counted, and the near-miss is not re-read under a loosened bar. The options O1, O2 (disk form)
+and O3 alone are reported beside R for the record, not barred.
