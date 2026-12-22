@@ -124,3 +124,13 @@ No figure, threshold or policy moves, so no Monte Carlo gate is owed (drill step
 **Agreement:** all three legs agree. The ruling needs the block's data, the research says retention is built, and the
 store shows it already lost. They disagree on one point, whether the block can still be scored on what remains (the
 row reads S2 p75 338 min on the remainder, above the bar). That is not settled here; it is raised.
+
+### Dated note, 2026-12-22 (session A13): Nosek et al. 2018 read in FULL TEXT, supplied by Hussain (via amos-assistant), rule 1833
+
+The NOT USED row above (PNAS and Europe PMC 403, PMC reCAPTCHA) is lifted only for what follows. Hussain supplied the PDF, `C:\Users\info\OneDrive\READING LIST FOR EDGE\ALERTING\nosek-et-al-2018-the-preregistration-revolution.pdf` (sha256 6ead1981c9ecb746, NOT committed). A read-only leg of this session read it locally in full: 7 of 7 pages, PNAS 115(11):2600-2606. Nothing was fetched.
+
+| Grade | Source | Full text: what it says | Use |
+|---|---|---|---|
+| C | Nosek B.A., Ebersole C.R., DeHaven A.C. and Mellor D.T., *The preregistration revolution*, PNAS 115(11) 2018 | A peer-reviewed PERSPECTIVE with no measurement of its own. Its authors say there is "not yet sufficient experimental evidence establishing its superiority for reproducibility" (p2602). Three authors are employed by the Center for Open Science, which runs the OSF preregistration registry the paper promotes (pp2600, 2605). It does **NOT SUPPORT** the struck claim: it never says a pre-registered analysis must be reproducible from the data it was registered on, and says nothing about keeping raw data. What it says must be kept is the registration and its results: "preregistrations and the results of the analysis plans are permanently preserved and accessible for review" (p2603). On sealed data: "Sealing a dataset and preregistering the outcomes of the discovery process before unsealing converts postdictions... to predictions for the holdout dataset" (p2604). | None for the struck decision. It does not carry "keep the block's data before it is gone". |
+
+**What moves:** nothing. The struck row's decision already rests on the vendor row (the data is deleted, silently, after 30 days) and on the ruled forward block, as the correction above says. The full text confirms the struck citation was wrong, not merely unread: Nosek is about committing to the analysis before the outcomes are seen, not about retaining the data. The build and Agreement are unchanged.
