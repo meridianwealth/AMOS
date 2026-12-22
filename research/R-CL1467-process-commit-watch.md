@@ -5,7 +5,7 @@ B-2026-12-21 (Hussain, 2026-12-21: "okay approved"). The watch's numbers are new
 ALERTING path (none in a trading decision path), the same kind as R-CL717-1, so the reading is
 self-resolved as **R-CL1467-1, PROVISIONAL**, through the four steps, and routed to amos-assistant.
 
-**Four-step: step 3 of 4** (step 4 pre-registered below; the marker moves with the results)
+**Four-step: step 4 of 4**
 
 
 Research on record read first (per the hand): `research/R-F182-live-disk-watch.md` (A5,
@@ -114,21 +114,26 @@ AND names the image. Step 2 asks the sources at each break.
 Sources fetched from full text by a research leg (this session, 2026-12-22) and read here. Grades
 by addendum 411's scale; B names what the publisher sells.
 
-| # | Finding (verbatim quote) | Source | Grade | Scope |
+| Grade | Source | Depth | Quote (verbatim) | Bears on |
 |---|---|---|---|---|
-| S1 | "If the "\Memory\ Committed Bytes In use" performance counter is over 75%, then the system is close to running out of memory" | learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory | B (Microsoft sells Windows and Premier support; the page advertises its workshop) | no measurement behind 75 %, no duration, no rate |
-| S2 | CommitLimit "can change if memory is added or deleted, or if pagefiles have grown, shrunk, or been added. If the paging file can be extended, this is a soft limit." | learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information | B (vendor's spec of its own API) | a percentage of a soft limit moves under the watch |
-| S3 | "When the commit limit is reached, virtual allocations that commit memory fail"; "the commit limit will grow when the commit charge nears it" | Russinovich, "Pushing the Limits of Windows: Virtual Memory" (Microsoft archive blog) | B (Microsoft / Sysinternals) | gives no percentage; Vista/2008-era defaults |
-| S4 | "most resources in Windows have no fixed upper bound"; measured about 6,600 processes on 4 GB at the commit limit, about 1.2 MB of commit each | Russinovich, "Pushing the Limits of Windows: Processes and Threads" | B (Microsoft / Sysinternals) | trivial Testlimit children; no alert threshold |
-| S5 | RADAR "warns you when the system commit charge reaches a critical level"; Resolve: "This is a normal condition. No further action is required." Microsoft's own sample fired at charge 21,258,543,104 of limit 21,261,021,104 (99.99 %) | learn.microsoft.com previous-versions cc774731; archive blog mikelag "detecting-low-virtual-memory-conditions" | B (Microsoft) | trigger level undocumented; one instance |
-| S6 | 64-bit "SharedSection=1024, 20480,768"; Event 243 "logged only once per session" | learn.microsoft.com troubleshoot "desktop-heap-limitation-out-of-memory" | B (Microsoft) | gives no process count for heap exhaustion |
-| S7 | `memoryHighUtilizationThreshold: 90`, `for: '15m'` (MemAvailable, not commit) | prometheus/node_exporter docs/node-mixin config.libsonnet | C (open-source default with no rationale; sells nothing) | Linux, physical memory only |
-| S8 | windows_exporter exposes `windows_memory_committed_bytes` and `windows_memory_commit_limit_bytes`; its only alert example is physical memory "> 90" for 10m | prometheus-community/windows_exporter docs/collector.memory.md | C | NO commit alert exists in it |
-| S9 | Zabbix `{$MEMORY.UTIL.MAX}` = `90` over `min(...,5m)`; no committed-memory trigger | zabbix templates/os/windows_agent README | C (Zabbix sells support) | physical memory only |
-| S10 | Datadog: `system.mem.pagefile.total` = "Commit Limit"; "monitor both"; no threshold | docs.datadoghq.com windows-memory-metrics | C (sells SaaS monitoring) | no default monitor |
-| S11 | PELT: "computational cost which, under mild conditions, is linear in the number of observations" | Killick, Fearnhead & Eckley, arXiv 1101.1438 (JASA 2012) | A on peer review (abstract read; JASA page 403) — ABSTRACT ONLY, NOT USED for a figure | detects mean/variance shifts, not a slope |
-| S12 | Theil–Sen tolerates "arbitrary corruption of up to 29.3%" | Wikipedia (Theil 1950; Sen 1968 JASA 63:1379 not fetched) | C as read (secondary) | a slope, no alert rule |
-| S13 | **The other way:** "it's better to spend much more effort on catching symptoms than causes"; yet saturation counts, e.g. "your database will fill its hard drive in 4 hours" | sre.google/sre-book/monitoring-distributed-systems | B (Google sells cloud) | written for multi-user services with SLOs |
+| B (Microsoft sells Windows and Premier support; the page advertises its workshop) | S1, PerfGuide "Out of System Committed Memory", https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory | full text | "If the "\Memory\ Committed Bytes In use" performance counter is over 75%, then the system is close to running out of memory" | O1; no measurement, duration or rate behind 75 % |
+| B | S2 (the seller named: Microsoft's spec of its own API; Microsoft sells Windows), PERFORMANCE_INFORMATION, https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information | full text | "If the paging file can be extended, this is a soft limit." | O2; the limit moves |
+| B (Microsoft / Sysinternals) | S3, Russinovich, "Pushing the Limits of Windows: Virtual Memory", https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory | full text | "When the commit limit is reached, virtual allocations that commit memory fail" | O1/O2; gives no percentage |
+| B (Microsoft / Sysinternals) | S4, Russinovich, "Pushing the Limits of Windows: Processes and Threads", https://learn.microsoft.com/nl-nl/archive/blogs/markrussinovich/pushing-the-limits-of-windows-processes-and-threads | full text | "most resources in Windows have no fixed upper bound" | O3/O4; about 1.2 MB of commit a trivial process |
+| B (Microsoft) | S5, Resource Exhaustion Detection and Resolution, https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10) | full text | "This is a normal condition. No further action is required." | O5; RADAR fires at exhaustion (its own sample at 99.99 %) |
+| B (Microsoft) | S6, Desktop heap limitation, https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/desktop-heap-limitation-out-of-memory | full text | "SharedSection=1024, 20480,768" | the commit-light scenario; gives no process count |
+| C (open-source default with no rationale; sells nothing) | S7, node_exporter node-mixin config, https://raw.githubusercontent.com/prometheus/node_exporter/master/docs/node-mixin/config.libsonnet | full text | "memoryHighUtilizationThreshold: 90" | physical memory only |
+| C (no seller; a doc example) | S8, windows_exporter memory collector, https://raw.githubusercontent.com/prometheus-community/windows_exporter/master/docs/collector.memory.md | full text | "windows_memory_commit_limit_bytes" | exposes commit; has no commit alert |
+| C (Zabbix sells support and subscriptions) | S9, Zabbix Windows agent template, https://raw.githubusercontent.com/zabbix/zabbix/master/templates/os/windows_agent/README.md | full text | "{$MEMORY.UTIL.MAX}" (value 90) | physical memory only |
+| C (Datadog sells SaaS monitoring) | S10, Windows memory metrics in Datadog, https://docs.datadoghq.com/metrics/guide/windows-memory-metrics-in-datadog/ | full text | "Commit Limit" | no threshold |
+| A (peer-reviewed; abstract only) | S11, Killick, Fearnhead & Eckley 2012, PELT, https://arxiv.org/abs/1101.1438 | ABSTRACT ONLY, NOT USED | "computational cost which, under mild conditions, is linear in the number of observations" | not used for any figure |
+| C (secondary; primaries Theil 1950, Sen 1968 not fetched) | S12, Theil–Sen estimator, https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator | full text | "arbitrary corruption of up to 29.3%" | the median slope; the decision rests on our own outlier row |
+| B (Google sells cloud) | S13, the other way: SRE book, Monitoring Distributed Systems, https://sre.google/sre-book/monitoring-distributed-systems/ | full text | "it's better to spend much more effort on catching symptoms than causes" | the case against cause alerts |
+
+*(Dated note, 2026-12-22, same session: this table was re-laid in place after the trial-2 results,
+grade first and each source's URL in its row, because the commit route's R-24 reader and
+`tools/ask_readiness.py` R1 read that form. No source, grade or quote was added, removed or
+changed in meaning; the first layout is in this note's history at db6f8d7d.)*
 
 ### At each break
 
@@ -346,3 +351,42 @@ trial 3 would be pre-registered again. The bars are trial 1's, unchanged.
 read through R2 `assess` hour by hour, and the concentration of each real rise of 50 or more
 processes over the record is reported, so the mixed-wave assumption meets the machine's own
 data.
+
+## 8. Step 4 — results, trial 2, against the pre-registration at 92187a89
+
+Gate `scripts/mc_cl1467_round2.py` (645b970c, committed alone after the pre-registration and after
+R2's module at d35e81d5), run once, record `artifacts/mc_cl1467_resource_watch/round2_run1.json`.
+
+| run | B1 H | B2 HR | B3 L | B4 LL (paged, ≤24 h) | B5 LF | B6 | |
+|---|---|---|---|---|---|---|---|
+| R2 seeds 41..80 | 0 | 0 | 40, 40 | 40, **35** ✗ (bar ≥ 36) | 40, 39 | 120/120 | RED |
+| R2 seeds 20261223+ | 0 | 0 | 39, 40 | 40, 39 | 40, 38 | 120/120 | GREEN |
+| P-a | 0 | 0 | 0, 17 | 0, 0 | 40, 36 | 0/80 | RED (as predicted) |
+| P-b | 31 | 36 | 28, 30 | 21, 9 | 21, 39 | 68/72 | RED (as predicted) |
+| P-c | 0 | 0 | 0, 17 | 0, 0 | 40, 36 | 80/80 | RED (as predicted) |
+| P-d | 7 | 20 | 39, 39 | 37, 37 | 38, 39 | 114/114 | RED (as predicted) |
+
+**Verdict, by the decision rule as written: NOT ADOPTED.** R2 misses B4's first-day count for slow
+commit-light leaks by one world on seeds 41..80 (35 of 40 against 36); every other bar on both
+unseen sets is green, no healthy world paged, and every leak was paged before exhaustion with its
+image named first. The near-miss is recorded and NOT re-read under a loosened bar.
+
+**The measured leg reads AGAINST R2's named assumption.** The healthy sampler held 5 rows over
+0.33 h at the run (it is still recording). Its two real rises of 50 or more were CONCENTRATED, not
+mixed: python.exe +38..39 with msedge.exe +17, top-two share 0.757 and 0.965. A real healthy rise
+on this machine is dominated by python.exe (the loops, the suites, the gates), so the concentration
+test that P-d shows load-bearing in the simulation would not hold the real waves back; only the
+12 h persistence would. Two rises over 20 minutes decide nothing, but they are the only real
+data, and they point the wrong way.
+
+**Agreement:** the simulation and the measured leg DISAGREE on the one point R2 rests on — the
+simulation's waves are mixed by construction, the machine's first measured rises are not — and
+that disagreement is the finding. Both legs agree on the floors: commit at 75 % / 90 % never paged
+a healthy world in either trial (P-c: B1 0, B2 0 on every seed set) and paged every fast leak
+before exhaustion, but gives no first-day page.
+
+**Simulation leg:** scripts/mc_cl1467_round2.py (record artifacts/mc_cl1467_resource_watch/round2_run1.json; verdict NOT ADOPTED); trial 1 scripts/mc_cl1467_resource_watch.py (run1.json; NOT ADOPTED)
+
+Trials counted: 2. The finding under R3: neither a slope of the total nor a concentration test
+separates, on this machine's own data, a leak's first day from a python-heavy work wave; the
+missing input is a real record of healthy days, which nothing kept until this module.

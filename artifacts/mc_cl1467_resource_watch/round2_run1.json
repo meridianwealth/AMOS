@@ -1,0 +1,345 @@
+{
+ "gate_trial1": "658581a1",
+ "measured_leg": {
+  "max_top2_share": 0.965,
+  "pages": [],
+  "rises_ge_50": [
+   {
+    "from": 1797901671.1614764,
+    "rise": 59,
+    "to": 1797902871.549252,
+    "top2": [
+     [
+      "python.exe",
+      39
+     ],
+     [
+      "msedge.exe",
+      17
+     ]
+    ],
+    "top2_share": 0.757
+   },
+   {
+    "from": 1797901971.173021,
+    "rise": 52,
+    "to": 1797902871.549252,
+    "top2": [
+     [
+      "python.exe",
+      38
+     ],
+     [
+      "msedge.exe",
+      17
+     ]
+    ],
+    "top2_share": 0.965
+   }
+  ],
+  "rows": 5,
+  "span_h": 0.33
+ },
+ "prereg": "92187a89",
+ "r24": {
+  "green": [
+   "R2 as built: trial 1's bars B1-B6 on seeds 41..80 and 20261223+0..39, 40 worlds per class"
+  ],
+  "red": [
+   "P-a persistence off (parts=1)",
+   "P-b commit rules only, the trend paging alone (trial 1's form)",
+   "P-c floors only",
+   "P-d concentration off: predicted RED on B1/B2"
+  ],
+  "same_path": "the shipped health/resource_watch.assess, through trial 1's gate unchanged; each plant passes only assess's own keyword arguments",
+  "seeds": {
+   "fixed": "41..80",
+   "fresh": "20261223+0..39"
+  }
+ },
+ "runs": {
+  "P-a/unseen": {
+   "bars": {
+    "B1": [
+     0,
+     "<=2",
+     true
+    ],
+    "B2": [
+     0,
+     "<=4",
+     true
+    ],
+    "B3": [
+     [
+      0,
+      17
+     ],
+     ">=38 and >=38",
+     false
+    ],
+    "B4": [
+     [
+      0,
+      0
+     ],
+     ">=38 and >=36",
+     false
+    ],
+    "B5": [
+     [
+      40,
+      36
+     ],
+     "=40 and >=36",
+     true
+    ],
+    "B6": [
+     [
+      0,
+      80
+     ],
+     ">=90%",
+     false
+    ]
+   },
+   "green": false
+  },
+  "P-b/unseen": {
+   "bars": {
+    "B1": [
+     31,
+     "<=2",
+     false
+    ],
+    "B2": [
+     36,
+     "<=4",
+     false
+    ],
+    "B3": [
+     [
+      28,
+      30
+     ],
+     ">=38 and >=38",
+     false
+    ],
+    "B4": [
+     [
+      21,
+      9
+     ],
+     ">=38 and >=36",
+     false
+    ],
+    "B5": [
+     [
+      21,
+      39
+     ],
+     "=40 and >=36",
+     false
+    ],
+    "B6": [
+     [
+      68,
+      72
+     ],
+     ">=90%",
+     true
+    ]
+   },
+   "green": false
+  },
+  "P-c/unseen": {
+   "bars": {
+    "B1": [
+     0,
+     "<=2",
+     true
+    ],
+    "B2": [
+     0,
+     "<=4",
+     true
+    ],
+    "B3": [
+     [
+      0,
+      17
+     ],
+     ">=38 and >=38",
+     false
+    ],
+    "B4": [
+     [
+      0,
+      0
+     ],
+     ">=38 and >=36",
+     false
+    ],
+    "B5": [
+     [
+      40,
+      36
+     ],
+     "=40 and >=36",
+     true
+    ],
+    "B6": [
+     [
+      80,
+      80
+     ],
+     ">=90%",
+     true
+    ]
+   },
+   "green": false
+  },
+  "P-d/unseen": {
+   "bars": {
+    "B1": [
+     7,
+     "<=2",
+     false
+    ],
+    "B2": [
+     20,
+     "<=4",
+     false
+    ],
+    "B3": [
+     [
+      39,
+      39
+     ],
+     ">=38 and >=38",
+     true
+    ],
+    "B4": [
+     [
+      37,
+      37
+     ],
+     ">=38 and >=36",
+     false
+    ],
+    "B5": [
+     [
+      38,
+      39
+     ],
+     "=40 and >=36",
+     false
+    ],
+    "B6": [
+     [
+      114,
+      114
+     ],
+     ">=90%",
+     true
+    ]
+   },
+   "green": false
+  },
+  "R2/fresh2": {
+   "bars": {
+    "B1": [
+     0,
+     "<=2",
+     true
+    ],
+    "B2": [
+     0,
+     "<=4",
+     true
+    ],
+    "B3": [
+     [
+      39,
+      40
+     ],
+     ">=38 and >=38",
+     true
+    ],
+    "B4": [
+     [
+      40,
+      39
+     ],
+     ">=38 and >=36",
+     true
+    ],
+    "B5": [
+     [
+      40,
+      38
+     ],
+     "=40 and >=36",
+     true
+    ],
+    "B6": [
+     [
+      120,
+      120
+     ],
+     ">=90%",
+     true
+    ]
+   },
+   "green": true
+  },
+  "R2/unseen": {
+   "bars": {
+    "B1": [
+     0,
+     "<=2",
+     true
+    ],
+    "B2": [
+     0,
+     "<=4",
+     true
+    ],
+    "B3": [
+     [
+      40,
+      40
+     ],
+     ">=38 and >=38",
+     true
+    ],
+    "B4": [
+     [
+      40,
+      35
+     ],
+     ">=38 and >=36",
+     false
+    ],
+    "B5": [
+     [
+      40,
+      39
+     ],
+     "=40 and >=36",
+     true
+    ],
+    "B6": [
+     [
+      120,
+      120
+     ],
+     ">=90%",
+     true
+    ]
+   },
+   "green": false
+  }
+ },
+ "verdict": "NOT ADOPTED (decision rule)"
+}
