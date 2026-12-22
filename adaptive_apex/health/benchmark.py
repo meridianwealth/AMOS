@@ -4043,6 +4043,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1480 sibling: constituent-volume append mixes adjustment bases (no
     # overlap re-read)
     "CL-1499": "K04",
+    # the trial registry's writer drops the record V4 `registered_on` field at
+    # the file
+    "CL-1498": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
