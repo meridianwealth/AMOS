@@ -47,7 +47,10 @@ def _world(tmp_path, *, table_ready=1, inc_ready_off=1, b_table_hits=1,
                          rows=[(ON_TABLE, None)])
     _jl(repo / cc.CREATION_PROGRESS_REL, [
         {"cell": "x", "outcome": "y", "t": "2026-10-01T01:00:00Z"},
-        {"cell": "x", "outcome": "y", "t": "2026-11-15T01:00:00Z"}])
+        {"cell": "x", "outcome": "y", "t": "2026-11-15T01:00:00Z"},
+        # S1' (R-CL1416-3): the creation loop runs after the boundary
+        {"cell": "x", "outcome": "y", "t": "2027-01-01T03:00:00Z"},
+        {"cell": "x", "outcome": "y", "t": "2027-01-02T03:00:00Z"}])
     g = repo / cc.GATE_HISTORY_REL
     # AAA.US examined before it joined the table: incumbent only.
     cc.record_gate(g, on="2026-10-01", key=f"{ON_TABLE}@1d@eodhd", ready=False)
@@ -197,3 +200,15 @@ def test_twin_recorders_refuse_a_row_they_cannot_date(tmp_path):
     with pytest.raises(cc.CutoverMisuse):
         cc.record_gate(tmp_path / "g.jsonl", on="", key="A@1d", ready=True)
     assert cc.gate_history(tmp_path, "bad", "A@1d", True) is not None
+
+
+def test_plant_s1_prime_a_quiet_tick_never_settles_a_phase(tmp_path):
+    """R-CL1416-3 P2: two identical reads with the creation loop down between
+    them stay READ; the loop running between the next pair settles it."""
+    repo, tp = _world(tmp_path)
+    cc.tick(repo, on="2027-01-03", table_path=tp)
+    # no creation progress on 2027-01-03: the next identical read does not settle
+    assert cc.tick(repo, on="2027-01-04", table_path=tp)["act"] == "read"
+    _jl(repo / cc.CREATION_PROGRESS_REL,
+        [{"cell": "x", "outcome": "y", "t": "2027-01-04T03:00:00Z"}])
+    assert cc.tick(repo, on="2027-01-05", table_path=tp)["act"] == "final"

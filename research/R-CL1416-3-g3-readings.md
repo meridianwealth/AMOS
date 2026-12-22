@@ -105,8 +105,8 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
 - **P2: S1', a refinement of S1.** S1's break is a quiet tick. When the creation loop does not run between two
   reads, nothing new can arrive, so the reads agree and the phase settles while rows from the loop's earlier
   sweeps are still to be written. **S1':** a closed phase is FINAL once two consecutive reads agree to the count
-  AND the creation loop wrote at least one progress row (`data/loop_state/bg_progress.jsonl`, `t`) on a day after
-  the earlier read and on or before the later one. It adds no number: the condition is "the source of late rows
+  AND the creation loop wrote at least one progress row (`data/loop_state/bg_progress.jsonl`, `t`) ~~on a day after
+  the earlier read and on or before the later one.~~ *(Dated correction, 2026-12-22, same day, before the build: off by one day against the gate, whose condition is that the day of the earlier read was an up day. A fabric tick runs just after midnight, so the loop's run between two reads falls on the earlier read's own day. As built and as simulated: a progress day on or after the earlier read's day and before the later read's day.)* It adds no number: the condition is "the source of late rows
   ran in between". S2 is not recommended (the boundary read misses most of the last day). S3 and S4 are not
   recommended (each needs a new number in a decision path, and S4 also needs a change to a store outside this
   cluster). The REFINE rows stay, so a verdict a late row would change is recorded, never acted on.

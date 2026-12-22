@@ -79,9 +79,10 @@ CREATION_PROGRESS_REL = "data/loop_state/bg_progress.jsonl"
 POOL_REL = "data/trials/kc4_pool.jsonl"
 
 CUTOVER, HOLD, UNREAD = "CUTOVER", "HOLD", "UNREAD"
-SETTLE_BASIS = ("settled = two consecutive reads of the closed phase agree to "
-                "the count; chosen a priori, PROVISIONAL (the smallest rule "
-                "that can see a late arrival; research/R-CL1416-g3-comparison.md)")
+SETTLE_BASIS = ("S1': settled = two consecutive reads of the closed phase agree to "
+                "the count AND the creation loop ran between them; no number "
+                "(R-CL1416-3, research/R-CL1416-3-g3-readings.md, gate 8e4c41bd "
+                "PASS: P(final != complete) <= 0.001 at our lag and volume)")
 
 
 class CutoverMisuse(Exception):
@@ -369,7 +370,14 @@ def tick(repo, *, on: str, table_path) -> dict:
         return {"phase": phase, "act": "refine", "verdict": rec["verdict"],
                 "verdict_would_change": rec["verdict_would_change"]}
     reads = [r for r in mine if r.get("kind") == "READ"]
-    if not reads or reads[-1].get("signature") != rec["signature"]:
+    # S1' (R-CL1416-3 P2, gate 8e4c41bd PASS): two identical reads settle a
+    # phase only if the creation loop, the source of late rows, ran between
+    # them: a progress day on or after the earlier read's day and before this
+    # one. A quiet tick (the loop down) never settles a phase.
+    ran_between = bool(reads) and any(
+        str(reads[-1].get("on") or "") <= d < on for d in _creation_days(Path(repo)))
+    if (not reads or reads[-1].get("signature") != rec["signature"]
+            or not ran_between):
         rec.update(kind="READ", id=f"cutover-{phase}-read-{on}")
         append_line(store, json.dumps(rec, sort_keys=True))
         return {"phase": phase, "act": "read", "verdict": rec["verdict"],
