@@ -127464,7 +127464,7 @@ FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/mileston
 
 RULINGS: R-CL1135-1 RULED in addendum 1834 (4), built here as ruled. R-CL1135-2 raised, not recommended (amos-assistant holds it). No PROVISIONAL.
 
-LEFTOVERS: MXNZAR held-series x1000 break — `OPEN — to be logged through the door`
+LEFTOVERS: ~~MXNZAR held-series x1000 break — OPEN — to be logged through the door~~ *(dated 2026-12-22, A7: logged through the door as CL-1506, cluster F03-DATA-GATE-GATES-NOTHING, vault 8e64ab93, lines cc64d80f)* — `CL-1506`
 
 FILES. `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1135_edge_benchmark.py`, `research/cl1135/measure_built.py`, `MILESTONE_LEDGER.md` (this addendum).
 
