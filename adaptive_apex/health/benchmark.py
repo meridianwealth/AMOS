@@ -4114,6 +4114,56 @@ FAULT_CLASS: Dict[str, str] = {
     # F70 gate exactness paired by position; a drop reads inexact (step on,
     # seed 20270303)
     "CL-1522": "K05",
+    # the provisionals reader misses the ledger's current PROVISIONAL wording
+    "CL-1523": "K00:design",
+    # residual of settled CL-1004 carried by no row (CL-1459)
+    "CL-1524": "K07",
+    # residual of settled CL-1080 carried by no row (CL-1459)
+    "CL-1525": "K07",
+    # residual of settled CL-1265 carried by no row (CL-1459)
+    "CL-1526": "K07",
+    # residual of settled CL-1339 carried by no row (CL-1459)
+    "CL-1527": "K07",
+    # residual of settled CL-1367 carried by no row (CL-1459)
+    "CL-1528": "K07",
+    # residual of settled CL-1387 carried by no row (CL-1459)
+    "CL-1529": "K07",
+    # residual of settled CL-361 carried by no row (CL-1459)
+    "CL-1530": "K07",
+    # residual of settled CL-664 carried by no row (CL-1459)
+    "CL-1531": "K07",
+    # residual of settled CL-679 carried by no row (CL-1459)
+    "CL-1532": "K07",
+    # residual of settled CL-679 carried by no row (CL-1459)
+    "CL-1533": "K07",
+    # residual of settled CL-722 carried by no row (CL-1459)
+    "CL-1534": "K07",
+    # residual of settled CL-728 carried by no row (CL-1459)
+    "CL-1535": "K07",
+    # residual of settled CL-762 carried by no row (CL-1459)
+    "CL-1536": "K07",
+    # residual of settled CL-767 carried by no row (CL-1459)
+    "CL-1537": "K07",
+    # residual of settled CL-801 carried by no row (CL-1459)
+    "CL-1538": "K07",
+    # residual of settled CL-856 carried by no row (CL-1459)
+    "CL-1539": "K07",
+    # residual of settled CL-878 carried by no row (CL-1459)
+    "CL-1540": "K07",
+    # residual of settled CL-880 carried by no row (CL-1459)
+    "CL-1541": "K07",
+    # residual of settled CL-881 carried by no row (CL-1459)
+    "CL-1542": "K07",
+    # residual of settled CL-910 carried by no row (CL-1459)
+    "CL-1543": "K07",
+    # residual of settled CL-911 carried by no row (CL-1459)
+    "CL-1544": "K07",
+    # residual of settled CL-935 carried by no row (CL-1459)
+    "CL-1545": "K07",
+    # residual of settled CL-970 carried by no row (CL-1459)
+    "CL-1546": "K07",
+    # residual of settled CL-979 carried by no row (CL-1459)
+    "CL-1547": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
