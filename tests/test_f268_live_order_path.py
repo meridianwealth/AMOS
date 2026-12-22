@@ -167,8 +167,21 @@ def test_neither_planner_is_enabled_or_imported_by_any_order_path():
     assert ep.ENABLED_ON_LIVE_BOT is False and of.ENABLED_ON_LIVE_BOT is False
     # an IMPORT of either module; a mention in a comment or a surface record is not one
     pat = re.compile(r"^\s*(?:from|import)\s+[^\n]*\b(?:exit_plan|operator_flatten)\b", re.M)
+    # F28 / CL-1085 (2026-12-22, A9): a READ-ONLY simulation gate that scores a planner must import it, and
+    # is not an order path. Each one is DECLARED here by name with why, so the census fails closed: any
+    # other file importing a planner, a new gate included, is still caught and must be declared or fixed.
+    not_order_paths = {
+        "mc_cl1085_wiring.py": "R-CL1085-1's gate (pre-registered 3caa8926): reads plan_strategy_exit's "
+                               "sequence to score arm B; read-only over the caches, sends nothing",
+    }
     for p in list((REPO / "adaptive_apex").rglob("*.py")) + list((REPO / "scripts").glob("*.py")):
         if p.name in ("exit_plan.py", "operator_flatten.py"):
+            continue
+        if p.parent.name == "scripts" and p.name in not_order_paths:
+            # the declaration must stay true: the declared gate must not reach an order route
+            body = p.read_text(encoding="utf-8", errors="replace")
+            assert not re.search(r"\b(?:live_kraken_adapter|live_bot|run_live_loop|add_order|AddOrder)\b",
+                                 body), p
             continue
         assert not pat.search(p.read_text(encoding="utf-8", errors="replace")), p
 
