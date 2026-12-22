@@ -3665,6 +3665,9 @@ CL_DISPOSITION: dict = {
     # break-test lens: a performed test covering the owner module is answered (missed -> CAUGHT later, or unrelated).
     # Build 67eefe7ad
     "1557": FOLDED_DONE,
+    # F231 / CL-1560 (session A12, 2026-12-22, ledger addendum 1897): the lens record is read through
+    # jsonl_rows.lines, so a row appended onto a NUL run is kept; CL-544 census clean. Build 8dace7b1e
+    "1560": FOLDED_DONE,
 }
 
 
