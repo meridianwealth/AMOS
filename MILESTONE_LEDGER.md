@@ -128657,9 +128657,11 @@ FILES. Build afdd305c: `scripts/crypto_probe_run.py`, `tests/test_f268_probe_sen
 
 LEFTOVERS:
 * S1-1 read the window rule after O5h was ruled: built in 0bcf7b6b. `FIXED CL-1159`
-* section 46.3 cited the register size as the effective count's basis: repaired at vault 2c1188b6. `FIXED CL-1253`
-* S46 lines 19, 21, 27, 41, 136, 171, 175, 177 and 181 still state the original 176 and 44-family sizing; the ruling named only line 79's clause and line 179, so they are not touched and are named to amos-assistant. `LIMIT CL-1253`
+* section 46.3 cited the register size as the effective count's basis: repaired at vault 2c1188b6. ~~FIXED CL-1253~~ `CL-1253`
+* S46 lines 19, 21, 27, 41, 136, 171, 175, 177 and 181 still state the original 176 and 44-family sizing; the ruling named only line 79's clause and line 179, so they are not touched and are named to amos-assistant. ~~LIMIT CL-1253~~ `LIMIT — the other S46 176 lines are untouched`
 
 RULINGS: R-CL1159-1 and R-CL1253-1 RULED in addendum 1845 (items 15 and 9), both carried here. None new. The O5h null rate (5.4-5.7% against 5%) is reported for information, with no ask.
+
+*Dated correction, 2026-12-22 (session A10): two LEFTOVERS tags are struck above. `tools/handoff_check.py` check L read them. A LIMIT tag takes the form `LIMIT — text`. CL-1253 was repaired in the vault only, and the build's own diff is this repository's, so its tag is the bare id, not FIXED. Nothing else moves.*
 
 FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_f53_hand8_rulings.py`, `tests/test_f53_hand7_part2.py`, `tests/test_cl746_s42_instruments.py`, `tests/test_cl1217_single_witness.py`, `research/R-F53-8-rulings-switch-on.md`, `research/data/R-F53-8/` (4 files) at 0bcf7b6b; vault `01-architecture/S46-probability-and-stress-assessment.md` at 2c1188b6; vault `05-build/open-items.md` (CL-1159, CL-1253 Status cells) at e8044c88; `adaptive_apex/governance/fold_notes/F53-MILESTONE-UNSCORED.json` (CL-1253 DONE), `MILESTONE_LEDGER.md` (this addendum).
