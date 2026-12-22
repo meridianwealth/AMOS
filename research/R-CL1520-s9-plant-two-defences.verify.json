@@ -3,22 +3,22 @@
  "note": "research/R-CL1520-s9-plant-two-defences.md",
  "claims": [
   {
-   "key": "18a94b4fecb13046",
-   "claim": "Agreement: the store leg (both defences off reds S9 on six seeds: 20261013, 20270301 to 20270304), the planted runs and the reconciliation agree on O1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Six-seed store leg only partly in artifacts",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "key": "1bf78f2b682b0ae4",
+   "claim": "Records: artifacts/mc_cl1520_s9/prereg3_run1.json (seed",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1520_s9/prereg3_run1.json",
+   "why": "Record exists with seed 20270305",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "2c4f0777be525fc4",
-   "claim": "With LOCATED_STEP on and NOTHING planted, the whole F70 gate on 20270303 reads \"VERDICT RED (10 of 11 invariants; seed 20270303; plant none\", with S4 False.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Unplanted whole-gate run not in any committed record",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "key": "1cc59f34e9a06da7",
+   "claim": "and artifacts/mc_cl1520_s9/prereg3_run2.json (seed 20270306).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1520_s9/prereg3_run2.json",
+   "why": "Record exists with seed 20270306",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "362fd5fa08bfda9e",
@@ -26,35 +26,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1520_s9/run1.json",
-   "why": "Seed 20270301 both arm: S9 False, S7 False",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Both-off reds S9 and S7 on seeds 20270301 and 20270302",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
+  },
+  {
+   "key": "3dbdea8a95c19557",
+   "claim": "Criterion: C1 none S9 True; Seed 20270305: PASS (231 young rows, all held); Seed 20270306: PASS (238, all held)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1520_s9/prereg3_run1.json",
+   "why": "none arm S9 True; held 231 and 238 of young rows",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "43a8c37b50e252b3",
    "claim": "Outcome, by the pre-registered rule: GREEN.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run1.json",
+   "file": "artifacts/mc_cl1520_s9/prereg3_run1.json",
    "why": "outcome GREEN in both records",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "43b28eb4004e3f71",
-   "claim": "Criterion: C2 both S9 False, red by the fault; Seed 20270303: PASS (224 read ALREADY_ADJUSTED, 224 raw jumps served); Seed 20270304: PASS (231 and 231)",
+   "key": "4a5acfd0665de73a",
+   "claim": "Criterion: C2 both S9 False, red by the fault; Seed 20270305: PASS (231 read ALREADY_ADJUSTED, 231 raw jumps served); Seed 20270306: PASS (238 and 238)",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run1.json",
-   "why": "C2 true; both S9 False, 224/231 ALREADY_ADJUSTED and raw served",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "48168ace1f07f4cf",
-   "claim": "After a drop, every later bar is compared with the wrong one: 1,031 bars \"off\" by up to 0.343.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_f70_data_acts.py",
-   "why": "Code zips by position; 1,031/0.343 figures unconfirmed",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "file": "artifacts/mc_cl1520_s9/prereg3_run1.json",
+   "why": "both arm S9 False; 231/231 and 238/238 counts",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "4e48dadc60fa891a",
@@ -62,44 +62,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Four-step marker appears only in the research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Status label appears only in the note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "5763ee88f63b584a",
-   "claim": "One prediction MISSED: under both, S4 also reads False on 20270303.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run1.json",
-   "why": "S4 False under both on 20270303; True on 20270304",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "84dc981dc4733a7f",
-   "claim": "Criterion: C4 whole gate under both, S9 False; Seed 20270303: PASS; Seed 20270304: PASS",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run2.json",
-   "why": "C4 true on both seeds; whole gate S9 False",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "91c74a6c58795542",
-   "claim": "With the step off it reads GREEN 11/11.",
+   "key": "4fb2148627c16bb0",
+   "claim": "Agreement: the store leg (both defences off reds S9 on eight seeds: 20261013 and 20270301 to 20270306), the planted runs and the reconciliation agree on O1.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Step-off GREEN 11/11 only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Six seeds in artifacts; 20261013 and the count only in note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "9f5bb576904850e9",
-   "claim": "The one failing row is world k=377: intraday, ratio 1.1, sigma 0.02, nominal z 1.59, event 2000-03-06 13:30, APPLIED by witness_step at its own bar.",
+   "key": "59ebf039e848c027",
+   "claim": "Gate 156f5ff9 (the wrapper, committed alone).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/governance/repo_watch.jsonl",
+   "why": "Could not resolve commit 156f5ff9 without git",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
+  },
+  {
+   "key": "8ccc42fc5497a14b",
+   "claim": "The parked switch then waits on CL-1522 as well (section 9).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "World k=377 details only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Dependency stated only in note; CL-1522 absent from ledger",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
+  },
+  {
+   "key": "912b3fd49ff63cbd",
+   "claim": "Recommendation, unchanged: O1, as in section 7. trust_witness plants both defences off; its R24 line is reworded; the single-defence GREEN is reported.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1520-s9-plant-two-defences.md",
+   "why": "Recommendation exists only in the research note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "a1a5abd442960f88",
@@ -107,8 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Pre-registration text only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Pre-registration 2 content only in the note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "a4a0420d1ff56bfe",
@@ -116,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Recommended R24 wording appears only in the research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Proposed wording; gate's current R24 line is single-defence",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "a57d132a12663232",
@@ -126,25 +126,7 @@
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
    "why": "Only the research note states it; no primary source",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "a78e7ae9af552fb9",
-   "claim": "Gate 492d9414 (the wrapper, committed alone).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Commit 492d9414 named only in note; git unavailable",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "a7b761272753907d",
-   "claim": "Recommendation for R-CL1520-1, unchanged: O1, as in section 7.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Recommendation exists only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "ac3cf0ffd0799bc1",
@@ -152,53 +134,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Reasoning exists only in the research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "Reasoning appears only in the research note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "afbcdeff3bd7af8b",
-   "claim": "Criterion: C1 none S9 True; Seed 20270303: PASS (224 young rows, all held); Seed 20270304: PASS (231, all held)",
+   "key": "b9672f1d9949e45d",
+   "claim": "under both, S7 reads False on 20270306 (young-seam rows) and True on 20270305;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run1.json",
-   "why": "C1 true; none S9 True, 224/231 young rows held",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "file": "artifacts/mc_cl1520_s9/prereg3_run2.json",
+   "why": "S7 False on 20270306, True on 20270305",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "b3ed90bf10b8f2fc",
-   "claim": "Records: artifacts/mc_cl1520_s9/prereg2_run1.json (seed",
+   "key": "cccbdd22715281b9",
+   "claim": "Criterion: C4 whole gate under both, S9 False; Seed 20270305: PASS; Seed 20270306: PASS",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run1.json",
-   "why": "Record exists with seed 20270303 and both blobs",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "d6d83d387380afca",
-   "claim": "So S4-B' reads RED on a measuring defect in the gate.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_f70_data_acts.py",
-   "why": "Positional zip in gate supports it; no measurement record",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "dfda3d6f904c20a9",
-   "claim": "But the reading dropped two genuine bars (2000-03-07 18:30 and 19:30, a clean +8.7% move about the split's size, read as misplaced prints).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "Dropped bars claim only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
-  },
-  {
-   "key": "e06cda4bc043f9e2",
-   "claim": "Measured BY DATE, the application is exact (max |log diff| 2.2e-16).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "2.2e-16 figure only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "file": "artifacts/mc_cl1520_s9/prereg3_run1.json",
+   "why": "whole_gate S9 False under both on both seeds",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
    "key": "f0e5adbceb737c7e",
@@ -206,17 +161,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1520-s9-plant-two-defences.md",
-   "why": "READY marker only in research note",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "why": "READY label appears only in the note",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   },
   {
-   "key": "ffac30bf40b0d49b",
-   "claim": "and artifacts/mc_cl1520_s9/prereg2_run2.json (seed 20270304), each with both pinned blobs.",
+   "key": "f43d91e1473ebca7",
+   "claim": "Each carries both pinned blobs and a feasibility block declared before scoring: 231 and 238 decision times per input, against a floor of 1, feasible.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1520_s9/prereg2_run2.json",
-   "why": "Record exists with seed 20270304 and both blobs",
-   "run": "aeb7f947-44dc-454f-a09f-88d78310bce3"
+   "file": "artifacts/mc_cl1520_s9/prereg3_run2.json",
+   "why": "Blobs pinned; feasibility 231 and 238, floor 1, FEASIBLE",
+   "run": "8478c08f-162d-4c23-a076-913315147571"
   }
  ],
  "runs": [
@@ -227,6 +182,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "8478c08f-162d-4c23-a076-913315147571",
+   "cost_usd": 0.3753134,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 19,
    "as_of": "2026-12-22"
   }
  ]
