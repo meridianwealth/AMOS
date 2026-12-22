@@ -264,7 +264,7 @@ not the API-first `get_daily`.
   per leg over 7 legs, that is roughly 2 years~~ (withdrawn 2026-12-22, section 7): a dated trigger for the decay record, not a reason to wait.
 
 **Agreement:** the three legs AGREE that no harm is live now. Code: W15 is not in the release, and the envelope reader
-skips legs with no dial. Ruled intent: CL-1111 keeps T1 net. Source: GIPS (B) asks only for disclosure. They DISAGREE
+skips legs with no dial. ~~Ruled intent: CL-1111 keeps T1 net.~~ (struck 2026-12-22, section 8) Source: GIPS (B) asks only for disclosure. They DISAGREE
 on certainty: the stores cannot yet measure the flip rate the step-3 bar names, so the choice between N0+ and N2b rests
 on a priori reasoning plus GIPS, not on data.
 
@@ -289,3 +289,18 @@ WRONG and one UNVERIFIABLE. Both are corrected here from the results record's pe
   quoted provision (2.B.5, 4.C.25, 4.C.26, 8.C.4 and the sample-report disclosures) is kept verbatim, with its line
   number in the extracted text, in `research/cl1484/gips2020_excerpts.txt`. The rows are read in full, not from a
   summary (addendum 1833).
+
+
+## 8. Dated note, 2026-12-22 (A2): CL-1111's net booking is PROVISIONAL, not ruled
+
+The second `verify_claims` run read *"Ruled intent: CL-1111 keeps T1 net"* WRONG, and it is struck above. The ledger
+records R-CL1111-1 W15 as *"PROVISIONAL W15 (15% treaty rate, exception list, rounding floor) ... Hussain confirms or
+reverts"*, and as *"PROVISIONAL — R-CL1111-1 W15 built at 15 percent, Hussain confirms the W-8BEN-E or sets 30"*. Its
+addendum of 2026-12-14 lists R-CL1111-1 among the rulings that *"stay PROVISIONAL"*.
+
+**What this changes in the ask.** Every option here takes T1's net booking as given. That is a provisional of
+Hussain's, not a ruling. So R-CL1484-1 is put to him AFTER, or together with, R-CL1111-1. If he reverts W15, N3 holds
+by his act and CL-1484 closes with no build. **Agreement, corrected:** code (W15 is built but not in the release) and
+source (GIPS: net is a "should") agree. The vault does not yet rule the intent.
+
+The results record's full sha256 is 01bab92f60ed94c1af5401be9c19d7a45ccb11e6331024f2bc894cf0156eed89.
