@@ -70,7 +70,7 @@ half of its replayed equity, as the forward judge would on a forward record, and
 | Option | Broken by (measured above) | Standing |
 |---|---|---|
 | O1 close as studied, nothing built; the tail is carried per strategy | **Broken in part.** The stop-out is the strategy's bound, not the trade's: on MCK and PSO the limit is 57-74%, so a single trade losing a quarter to a third of its stake sits well inside it and is never caught. The claim "the row's tail concern is carried by the existing stop-out" (addendum 1217) is true only for the strategy's drawdown, not for the row's single trade. What still stands: every exit tried costs Sharpe (O2-O5) | stands, with its claim narrowed |
-| O2 time exit at N | Lower Sharpe in 22 of 24 family x class x half cells; the one gain (crypto rsi h1, +0.011, 52% better) is not repeated in h0 (-0.087) | refuted |
+| O2 time exit at N | Lower Sharpe in ~~22~~ 23 of 24 family x class x half cells; the one gain (crypto rsi h1, +0.011, 52% better) is not repeated in h0 (-0.087) | refuted |
 | O3 time exit at 2N | Never above zero; rarely binds (0.000 in the stretch and divergence cells) | refuted |
 | O4 2-sigma stop | Lower in 23 of 24; the one gain (equity stoch_rsi h1, +0.010, 55%) is not repeated in h0 (-0.036) | refuted |
 | O5 Chan's half-life cap, cross-fitted | The worst arm pooled in every class; the fitted half-life (about 7 bars) is shorter than the lookback, so it cuts trades earlier than O2. Its one gain (crypto rsi h1, +0.045, 53%) is not repeated in h0 (-0.157) | refuted |
@@ -143,7 +143,7 @@ against -0.063 / 0.024; crypto -0.072 / -0.172 against -0.154 / -0.220.
 | Option | Steps 1 and 1b (our stores) | Step 2 (sources read in full) | Standing |
 |---|---|---|---|
 | O1 close as studied, nothing built | every exit costs Sharpe; the stop-out bounds the strategy (14.8-73.8% on the live passes), never the single trade | Leung & Li: an imposed stop lowers a reversion trade's value | stands, with its tail claim narrowed |
-| O2 time exit at N | below zero in 22 of 24 cells; no gain in both halves | Chan argues for a time cap, asserted, not measured | refuted |
+| O2 time exit at N | below zero in ~~22~~ 23 of 24 cells; no gain in both halves | Chan argues for a time cap, asserted, not measured | refuted |
 | O3 time exit at 2N | never above zero | as O2 | refuted |
 | O4 2-sigma stop | below zero in 23 of 24 cells | Leung & Li and Chan (2016) both against | refuted |
 | O5 one half-life | worst arm pooled in every class | not Chan's rule | refuted |
@@ -246,7 +246,7 @@ entries are negative and 3 are zero (time_2N, where the cap rarely binds). The p
   +0.45 where trends make an exit worth having, so the real series simply do not carry that shape at these rules'
   entries.
 - **Where they disagree:** Chan (grade B) caps the hold at about three half-lives. On our stores that cap is below
-  zero in all 24 step-1 cells and in every held-out family. His cap guards a pairs spread against a broken
+  zero in all 24 ~~step-1~~ step-1b cells (`research/cl696/step1b_three_halflives_2026-12-21.json`) and in every held-out family. His cap guards a pairs spread against a broken
   relationship, which is a risk preference, and on single instruments here it costs return.
 - **Carried, not hidden:** the row's single trade can still lose a quarter to a third of its stake. Nothing in the
   estate bounds a single trade; the stop-out bounds the strategy (it did not fire on any live pass's second half), and
@@ -288,3 +288,6 @@ committed):
 zero (sections 1.3 and 3.1): `research/cl696/step1_breaks_2026-12-21.json` `table`, time_N, reads 23 cells with a negative
 median Sharpe change and one at +0.0109 (crypto rsi_reversion h1), the one gain both rows already name. The miscount was
 in O2's favour; correcting it strengthens the refutation. No verdict moves.
+
+*Dated note, 2026-12-22, latest (session A4):* the 23 of 24 is now struck in place in sections 1.3 and 3.1, and the O5'
+sentence in section 5 cites its own record (step 1b, all 24 cells below zero, checked today). No verdict moves.
