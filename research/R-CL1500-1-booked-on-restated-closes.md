@@ -325,3 +325,27 @@ draws fills only on one-bar steps, keeps two-bar steps (without a fill) and stal
 200 paths per seed to be scored and exact. The bar stays 1e-9. Nothing about C1 or C2 changes.
 
 **Recommendation unchanged:** O2+O3, one definition, `REMARK_BOOKED` off until Q1.
+
+## 7. Step 4 — pre-registration, trial 2 (2026-12-22)
+
+**Four-step: step 4 of 4 (pre-registration, trial 2)**
+
+Committed ALONE before the gate change, which is committed alone before the one run. The run is written to
+`artifacts/mc_cl1500_remark_t2.json`. Trial 1 (section 5, RED) stays on the record and is counted.
+
+**Deciding inputs:** c1_steps, c3_scored_paths
+
+- `c1_steps`: as section 4, minimum 20.
+- `c3_scored_paths`: paths with no UNATTRIBUTED bar, per seed, counted before any equity is compared. **Minimum 200
+  per seed, which is every path**, chosen a priori: the claim is exact on every path the definition handles, so
+  a path it cannot score is a failure of the generator, not something to sample around.
+
+**Criteria.** C1 and C2 exactly as section 4. **C3:** seeds 20261222 and 20261223, 200 paths each, 60 daily
+bars. Each close's first print is stale (as section 4). Steps are one bar (70%) or two bars (30%). A fill (a flip
+of the held state) is drawn at 20% only on a one-bar step. Every path must be scored, with re-marked equity
+equal to the final-close equity of the exposed bars to a relative 1e-9.
+
+**Verdict.** GREEN if C1, C2 and C3 hold. RED otherwise, and then the reading at 3039a8da is withdrawn from the
+activity line. INFEASIBLE if either deciding input falls short.
+
+**Deciding inputs:** c1_steps, c3_scored_paths
