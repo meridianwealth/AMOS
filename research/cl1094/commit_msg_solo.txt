@@ -1,0 +1,3 @@
+CL-1094 / CL-1148 solo timing record, complete (session A4, worktree wt-A4): 11 gates run alone and serially at 172322399, cap 3600 s, through gate_copy.run (the addendum 984 route). Results: 8 GREEN (cl1035 2674.7 s, cl22 1191.1, cl490 2993.7, f12_four_step 1114.0, f12_refined 1135.2, f12_rejudge 698.3, r_cl881_1 2836.4, rcl958_1 1418.6); cl880 RED in 1024.3 s; meta_plants_fire and cl245 reached the cap. Budgets are a later act. Tests: none run (a record).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
