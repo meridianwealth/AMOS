@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-22. F28-LIVE-PATH-RESIDUE, row CL-1085. Kind: a venue order
 (drill step 6): **ask only, never built provisionally.**
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Simulation leg:** scripts/mc_cl1085_wiring.py (pre-registered in section 4 before it exists)
 
@@ -181,3 +181,66 @@ dead-man rule would each remove a booked stop** (B1 is not neutral: it is the ru
 **(2) No T2 or bar-loop strategy carries a stop rule**, so extending E3 past LiveBot is a universe
 decision. Parts B and C move a policy and are measured in step 4; parts A, D, E and F are
 authority, scope and reading, broken here on the record.
+
+## 2. Step 2 — the sources, fetched, quoted from full text, and graded
+
+Two research legs ran on 2026-12-22 (a first, combined leg failed on an API error before
+returning anything and is not used). **How the quotes were taken:** each page was fetched in full
+this run; the fetch tool returns text through a summariser, so every quote below is as it
+returned it and is **not yet compared with the raw bytes**. Before a passage carries a ruling,
+check it against the original (the re-fetch record, R1, does this). Grades follow addendum 411:
+A peer-reviewed and replicated; B practitioner or vendor, self-published by someone selling
+something (the seller named); C marketing or anecdote; E worth pre-registering. A regulatory
+order carries no grade. **No source on this question reaches A.**
+
+### 2.1 Part A — when the wiring may send
+
+| # | Source | Grade | Quote (as fetched) | Bears on |
+|---|---|---|---|---|
+| G1 | SEC Release No. 34-70694, In re Knight Capital Americas LLC, 2013-10-16; read as Exhibit 10.1 to KCG Holdings' 8-K, https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm (the sec.gov PDF did not decode) | order, ungraded (settled; neither admitted nor denied) | ¶13: *"The new RLP code also repurposed a flag that was formerly used to activate the Power Peg code."*; ¶13: *"Despite the lack of use, the Power Peg functionality remained present and callable at the time of the RLP deployment."*; ¶15: *"one of Knight's technicians did not copy the new code to one of the eight SMARS computer servers."*; ¶15: *"Knight had no written procedures that required such a review."*; ¶27: *"This action worsened the problem, causing additional incoming parent orders to activate the Power Peg code"*; ¶9(D): controls not *"sufficient to ensure the orderly deployment of new code or to prevent the activation of code no longer intended for use"* | **Against A3 as a bare flag**: a re-used flag over old callable code, a partial deploy never verified, no written review, a rollback that exposed the old path. The order does NOT find shipping new code off and enabling it later to be the defect; its findings are about controls |
+| G2 | Mahdavi-Hezaveh, Dremann & Williams, "Software development with feature toggles: practices used by practitioners", Empirical Software Engineering 26(1), 2021, DOI 10.1007/s10664-020-09901-z; arXiv full text https://ar5iv.labs.arxiv.org/html/1907.06157 | peer-reviewed, not replicated (below A); sells nothing; its data are practitioners' own reports, not measured outcomes | §2.2: *"system operators can disable the feature quickly if it performs unexpectedly"*; §5.1 M5: *"permission to change values of feature toggles is granted to team members"*; §5.1 M3: *"the information of who changes which toggle and when is recorded"*; §5.1 C2: *"When a toggle is always on or always off, it should be removed."*; abstract: *"using feature toggles inappropriately may cause problems which can have a severe impact"* | **For A3, with conditions**: an owner, restricted permission, a change log, removal once settled. Names Knight as a toggle mis-managed (re-used, never removed) |
+| G3 | Google SRE book ch. 8 "Release Engineering" (McNutt), https://sre.google/sre-book/release-engineering/ | C (practitioner account, nothing measured; Google sells cloud services) | *"a change that implements a new feature can be released with a flag setting that configures that feature."*; *"binary releases and configuration changes are decoupled."*; *"configuration changes are a potential source of instability."* | For decoupling release from enablement; the enabling act is itself a change with its own risk |
+| G4 | Google SRE Workbook ch. 16 "Canarying Releases" (Warner, Davidović et al.), https://sre.google/workbook/canarying-releases/ | C (same seller) | feature flags allow you *"to separate feature launches from binary releases."*; *"you can selectively disable those features until the next build/release cycle can deploy a new binary."* | For A3: off is reachable without a rebuild. Canarying needs a population to split; one venue account has none (our reading) |
+| G5 | Hodgson, "Feature Toggles (aka Feature Flags)", martinfowler.com, 2016, rev. 2017, https://martinfowler.com/articles/feature-toggles.html | C (essay; author a consultant, site of Thoughtworks, which sells consulting) | *"It's most important to test the toggle configuration which you expect to become live in production"*; *"It's also wise to test the fall-back configuration where those toggles you intend to release are also flipped Off."*; *"Managing toggle configuration via source control and re-deployments is preferable"* | A3's switch must be tested ON and OFF, and its state kept under version control |
+| G6 | Prutchi, Campos Junior & Murta, "How the adoption of feature toggles correlates with branch merges and defects in open-source projects?", DOI 10.1002/spe.3034; https://ar5iv.labs.arxiv.org/html/2007.05760 (first 100k of 135k chars read: threats section NOT read) | peer-reviewed, not replicated; sells nothing | §4.3.1: the authors *"could not observe a statistically significant difference"* in normalised defects | **Argues against both sides' claims**: no measured defect effect of adopting toggles (open source, n = 79 against 97) |
+
+### 2.2 Part C — where a restart reads the stop's state; and the venue's order fields
+
+| # | Source | Grade | Quote (as fetched) | Bears on |
+|---|---|---|---|---|
+| V1 | Kraken REST AddOrder, https://docs.kraken.com/api/docs/rest-api/add-order | B (Kraken sells exchange services) | `price`: *"Trigger price for `stop-loss`, `stop-loss-limit`, `take-profit`, `take-profit-limit`"*; `trigger`: *"Price signal used to trigger `stop-loss` ..."* (index or last, default last); `cl_ord_id`: *"Adds an alphanumeric client order identifier which uniquely identifies an open order for each client."*; `validate`: *"If set to `true` the order will be validated only, it will not trade in the matching engine."* | A stop-loss is sendable with our own client id. **The page does not say whether `validate` checks funds** |
+| V2 | Kraken WebSocket v1 addOrder, https://docs.kraken.com/api/docs/websocket-v1/addorder | B (Kraken) | `validate`: *"Validate inputs only; do not submit order."* | On the WS surface, validation is inputs only. Not stated for REST: the two Kraken surfaces word it differently (R4 clause (a): named, not settled) |
+| V3 | Kraken REST OpenOrders, https://docs.kraken.com/api/docs/rest-api/get-open-orders; QueryOrders, https://docs.kraken.com/api/docs/rest-api/get-orders-info | B (Kraken) | `cl_ord_id`: *"Restrict results to given client order id"*; status values pending, open, closed, canceled, expired; `stopprice`: *"Stop price (quote currency)"*; `misc` flag *"`stopped` triggered by stop price"* | **C2 is possible on Kraken**: a stop can be asked for by our client id. Whether an untriggered stop reads `open` or `pending`, and how long a closed order stays findable by client id, are not stated (E) |
+| V4 | Freqtrade, `freqtrade/freqtradebot.py` (develop), https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py (100k of 123k chars read); docs https://www.freqtrade.io/en/stable/stoploss/ | B (open-source project's own code; sells nothing directly; code paths, not measurements) | `startup_update_open_orders`: *"Updates open orders based on order list kept in the database."*; calls `self.exchange.fetch_order_or_stoploss_order(` per order; docs: *"the stoploss is cancelled manually on the exchange, then the bot will create a new stoploss order."* | **For C2, as a hybrid**: the local record names WHICH orders to ask about, the venue decides their STATE; a stop the venue no longer holds is re-placed |
+| V5 | FIX Trading Community forum, "States of orders after system-failure", 2010, https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097 | C (forum posts) | *"If the system is back up, OrderMassStatusRequest would be available again."*; *"The issue is obviously the gap between the system being up and running again"* | The venue query is the recovery route, and is unavailable while the venue is down: C2's blocked state |
+| V6 | PostgreSQL documentation, "Write-Ahead Logging (WAL)", https://www.postgresql.org/docs/current/wal-intro.html | B (vendor's own spec; free software, sells nothing directly) | *"in the event of a crash we will be able to recover the database using the log"*; *"any changes that have not been applied to the data pages can be redone from the WAL records."* | **For C1, the other way**: the local log is the recovery authority, but only where one system owns both the log and the state. A venue changes a stop's state (trigger, fill) without writing our log |
+
+**NOT USED (full text not reached), with DOIs for the literature request (addendum 1833):**
+Mohan et al., "ARIES", ACM TODS 17(1) 1992, DOI 10.1145/128765.128770 (ACM 403; the Stanford
+copy is a scanned image; Berkeley 404); Rahman, Querel, Rigby & Adams, "Feature toggles:
+practitioner practices and a case study", MSR 2016, DOI 10.1145/2901739.2901745 (ACM 403); Rahman,
+Rigby & Shihab, "The modular and feature toggle architectures of Google Chrome", EMSE 2019, DOI
+10.1007/s10664-018-9639-0 (login). The OnixS FIX 4.4 dictionary (AF) and the 2008 FIX forum
+thread were read but carry nothing on which record governs; the SEC press release 2013-222 is
+superseded by G1. Already in our stores and not re-read: Kraken K1 (dead-man) and K7
+(insufficient funds), `research/R-F268-live-order-path-four-steps.md` §2.1.
+
+### What the full texts change against step 1
+
+* **A3's Knight break is narrower than step 1 said.** G1 does not find enabling-later to be the
+  defect. It finds a RE-USED flag over OLD callable code, an unverified partial deploy, no
+  written review, and no halt. A3 re-uses no flag and wakes no dead code; its switch is new and
+  named. What G1 does require of A3 is what G2 and G5 list: one owner of the switch (Hussain),
+  its state under version control with who and when recorded, the code tested with the switch
+  OFF and ON, and the switch removed once it is settled ON.
+* **A3's validate-only send proves less than step 1 hoped.** V1 and V2 say validation does not
+  trade, and V2 says inputs only; neither says funds are checked. A validate-only stop proves the
+  venue parses our fields (`price` as trigger, `trigger`, `cl_ord_id`), not that the stop holds
+  the balance, triggers or fills. Those stay E-grade, and testing them is a live order.
+* **C2 is buildable on Kraken (V3)**, and the practitioner precedent (V4) is C2's hybrid: ask
+  about the orders the journal names, take the state from the venue, re-place a stop the venue
+  no longer holds. The source arguing the other way (V6) holds only where one system owns the
+  state, which a venue stop is not.
+* **No source measures** deploy-off-enable-later against enable-at-deploy for a money path
+  (G6 finds no defect effect either way in open source). Part A is decided on controls and
+  authority, not on a measured rate.
