@@ -1554,7 +1554,7 @@ CLUSTERS = (
     Cluster(
         key="F120-NIGHTLY-OVER-ITS-LIMIT",
         mechanism="the nightly health run is longer than the time limit of the scheduled task that starts it, and nothing reads the task's own result",
-        rows=("434", "726", "1029", "1056", "1263", "1476"),
+        rows=("434", "726", "1029", "1056", "1263", "1476", "1490"),
         founded_on=("434",),
         files=("scripts/run_health_checker.py",),
         tier=2,
@@ -1896,7 +1896,7 @@ CLUSTERS = (
     Cluster(
         key="F160-LIVE-DISPATCHER",
         mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
-        rows=("658", "667", "668", "669", "670", "681", "751", "822", "897", "911", "952", "1025", "1035", "1046", "1439", "1448"),
+        rows=("658", "667", "668", "669", "670", "681", "751", "822", "897", "911", "952", "1025", "1035", "1046", "1439", "1448", "1491"),
         founded_on=("658",),
         files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
         tier=1,
@@ -2499,7 +2499,7 @@ CLUSTERS = (
     Cluster(
         key="F249-ASK-READINESS-UNREADABLE-NO-CURE",
         mechanism="the ask-readiness check dates a step heading by the commit that introduced it and says a rename cures an unreadable one, so a note whose steps are in order in git but whose headings it cannot read has no route to READY once its results have landed",
-        rows=("922", "923", "938", "1042", "1060", "1079", "1388"),
+        rows=("922", "923", "938", "1042", "1060", "1079", "1388", "1505"),
         founded_on=("922",),
         files=("adaptive_apex/governance/ask_readiness.py",),
         tier=2,

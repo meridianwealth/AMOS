@@ -4025,6 +4025,12 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-n: close_queue cancel records stale rows from the raw register, not
     # the fold-aware reading the runner skips by (CL-1019)
     "CL-1489": "K05",
+    # K10: concurrent writers of L.json and emit_seq.txt overlap once the
+    # build outgrows the lock's wait and stale limits
+    "CL-1490": "K10",
+    # K00:design: the dispatcher has no role or close-only distinction to
+    # plant against; no benchmark planter class
+    "CL-1491": "K00:design",
     # a governance route that does not exist: no store to plant in
     "CL-1492": "K00:design",
     # a spec question (H32 improving, allocator) no code grades
@@ -4099,6 +4105,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1520": "K01",
     # leak paging held in shadow until a trial 3 on recorded days
     "CL-1519": "K04",
+    # K09: addendum 1833's full-text rule is ruled and not enforced by the
+    # readiness check
+    "CL-1505": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
