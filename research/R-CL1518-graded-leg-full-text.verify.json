@@ -1,0 +1,377 @@
+{
+ "version": 1,
+ "note": "research/R-CL1518-graded-leg-full-text.md",
+ "claims": [
+  {
+   "key": "015cff2d23ac7b10",
+   "claim": "addendum 1833 is implemented, not altered;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "design claim; addendum 1833 text exists in ledger",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "01869fd0759b5852",
+   "claim": "CL-863's four-step admission is unchanged at landing and only gains an age reader.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "Only the research note states it; no primary source found",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "06abce7ebce62f0e",
+   "claim": "It makes the declaration point at a source that can arrive, and it costs an honest author nothing, because addendum 1833 already requires that row.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "a-priori rationale; 1833 requires NOT USED row, per ledger",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "0a7c47a7e5031b58",
+   "claim": "R-CL888-1 (ii) and -2 (f) are reused unchanged;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "design claim in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "0e2bc4fd2c80eda2",
+   "claim": "Those that meet the leg only on unread rows (the 5 at §1.0) are LISTED BY NAME and pinned as a count that may only fall.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "design proposal; five-note list only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "147513aee08b341f",
+   "claim": "Criterion: C1; spec (O3′), seeds 1518, 1551 and fresh 165590486: PASS, 0 misreads; built, on HEAD before the build: FAIL on K2, K3, K4, K6 and K7 (no build yet)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "Spec C1 PASS three seeds; built FAIL K2,K3,K4,K6,K7",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "20295aea68e81f81",
+   "claim": "The cutover, as CL-888 did it. Readings 1 and 2 apply to notes the cutover record artifacts/r24_sim_leg_cutover.json does not list, which are the notes first committed after CL-888.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "cutover file exists; the design reading is only in the note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "23ac35396e123faa",
+   "claim": "The numbers are identical to §5 on the fixed seeds, as a deterministic reader must give, and the fresh seed agrees.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "Fixed-seed numbers match first run file exactly",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "2ad4c04e0675a812",
+   "claim": "9b71e750 commits a gate change ALONE: C3 was pre-registered but only printed, and is now scored as a bar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1518_graded_leg.py",
+   "why": "C3 bar scored under --real; commit 9b71e7504 message matches",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "2b2c121837909892",
+   "claim": "CL-863 is A6's own self-resolved PROVISIONAL, and the age reader is reported to amos-assistant with this note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger shows F74/A6 owner, but a ruling was struck, not PROVISIONAL",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "2e32cd56e9ad2a78",
+   "claim": "The runs are in research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "File exists with the described runs",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "371059dbb678f4e7",
+   "claim": "It is AMBER when such a note's first commit is more than 30 days before run_on, and it names each note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "AMBER/30-day behaviour only described in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "3b5db34aea3d0f18",
+   "claim": "The provisional choices, each with its basis (R1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "provisional choices listed only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "43380730f8b60e0e",
+   "claim": "What it does that the check does not require (R3). The row's check is that A3's note can land honestly.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "R3 scoping statement only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "481d1e31e8e5702f",
+   "claim": "\"abstract only\" and \"paywalled\" are derived from data (§1.0's regex over 953 notes).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "regex over 953 notes only in note data",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "4e41ade9e781145a",
+   "claim": "It honours addendum 1833 (\"NOT USED until it arrives\") without stopping a build on an unreachable source, as \"never block a build on evidence\" requires.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1833 confirmed; build's non-blocking behaviour is design",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "657b0065a3cd2979",
+   "claim": "Hindsight labels. A row's unread label is its own text, or the checker's verdict, both fixed when written.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "limitation statement only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "65fc4595ae71c20d",
+   "claim": "It reuses the ruled vocabulary (§2.2) and the ruled cutover (CL-888, R-CL888-2 (f)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "reuse of vocabulary and cutover is design intent",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "676514a3b9f7cd98",
+   "claim": "The unread words come from refetch_record, which is ruled: NOT USED, UNFETCHABLE and SUMMARY-ONLY.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/refetch_record.py",
+   "why": "UNREAD tuple holds UNFETCHABLE, SUMMARY-ONLY; NOT USED rows skipped",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "693e2dc661124883",
+   "claim": "The residual. Logged through the door as its own fault: CL-863's four-step line has no end and no reader (§2.1), and it joins F236 by mechanism (a declared exception at R-24 (c) landing).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "Door logging not confirmed in ledger; note-only",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "6e909a368c7cf8e1",
+   "claim": "It is a new number in a decision path (FIX_DRILL step 6), so the build is PROVISIONAL and the number goes to Hussain with this note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "provisional status stated only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "7ac9e3cc1b9514c4",
+   "claim": "it stops crediting unread rows in every new note, not only A3's;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "intended behaviour, not built code",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "825d2193e41bd84b",
+   "claim": "Its runs were therefore scored before it had been committed alone, which ask_readiness G1 refuses because a gate could be tuned to its own result.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22.txt",
+   "why": "Follows from C05; no git access to confirm ordering",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "82d63912f2302820",
+   "claim": "it gives CL-863's four-step exception the end it never had (§2.1);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "intended behaviour, not built code",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "8890c6c0bb598dff",
+   "claim": "Criterion: C4; spec (O3′), seeds 1518, 1551 and fresh 165590486: PASS, 0 wrong worlds; built, on HEAD before the build: FAIL (no age reader yet)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "Spec C4 PASS 0 wrong; built C4 FAIL",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "95db1b2fa3d78f21",
+   "claim": "It is not duplicated: it reads only notes a closing row cites, and it has no age. §2.1's 24 stale notes stood beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "fix_judgement code not located; only note asserts it",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "95e3d672fb3671e2",
+   "claim": "Small N per cell. 5 unread-only notes and 24 stale declarations.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "counts 5 and 24 only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "9f199f431d182f92",
+   "claim": "It reads every note that declares an exception, either an empty graded leg or CL-863's four-step step 1-3, and still lacks a leg.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "HC.research.declared_exceptions appears only in note, not code",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "a262a7398a3e99c7",
+   "claim": "The verdict of §5 stands: O3′ is not refuted, and the build is owed to --reader built --real.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "Results unchanged; build with --real still owed",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "a29de24baffb56ac",
+   "claim": "Criterion: C2; spec (O3′), seeds 1518, 1551 and fresh 165590486: PASS: presence RED on K2, K3 and K6; no-anchor RED on K4; no-age RED on C4 (1,944 and 1,953 of 2,000); built, on HEAD before the build: old reading RED on K2, K4 and K6, as pr",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "Plant REDs and 1944/1953 match; plants not run on fresh seed",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "b6ca2ade35530cb8",
+   "claim": "What is built (in tools/r24_conformance.py, plus one health reader):",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "tools/r24_conformance.py",
+   "why": "no unread-row or declared_exceptions logic present in file",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "bcd6cca1c7ae35e3",
+   "claim": "Criterion: C3; spec (O3′), seeds 1518, 1551 and fresh 165590486: owed on the build (--real); built, on HEAD before the build: owed on the build",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt",
+   "why": "No --real run present; C3 owed",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "cc19c90cf90faad4",
+   "claim": "The gate (step 4) replays the 953 real notes, which confirms and is not out of sample.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "gate replay described only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "d5e22bf720aa2ebd",
+   "claim": "(c) 30 days. Chosen a priori.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "30-day figure chosen in note only",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "db0e8fc664e226f0",
+   "claim": "O5 re-opens R-24 (c).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "option O5 exists only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "dbcc2c9b9ea71c0f",
+   "claim": "A literature ask goes through amos-assistant to Hussain's sitting, and a source he supplies is read in the next session, so 30 days allows about four weekly sittings. §2.1 shows that a 14-day cut already catches 24 notes, so the figure is n",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "24-note 14-day count only in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "e35b02fab975c33c",
+   "claim": "The ordering breach, recorded. The gate first landed in the results commit b9b6bbc9 (§5).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1518/gate_runs_2026-12-22.txt",
+   "why": "Header says gate committed with results; hash b9b6bbc9 unresolved",
+   "run": "695b00e1-bcbf-4761-b87a-18f6863e2d1b"
+  },
+  {
+   "key": "e9b388c8adfe4951",
+   "claim": "It closes the measured gap: 5 notes stand on rows that say they were not read (§1.0).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "5-note measurement only in note and its data",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  },
+  {
+   "key": "f82a1704ee504a83",
+   "claim": "R-24 (c)'s three legs are kept, since an unread row was never a source under note_legs' own docstring;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1518-graded-leg-full-text.md",
+   "why": "design claim in note",
+   "run": "e641868b-d366-4200-8750-84a80936a9c0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e641868b-d366-4200-8750-84a80936a9c0",
+   "cost_usd": 0.306987,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "695b00e1-bcbf-4761-b87a-18f6863e2d1b",
+   "cost_usd": 0.31075850000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

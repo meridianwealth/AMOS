@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1518-graded-leg-full-text.md",
+ "rows": [
+  {
+   "key": "6199559b47f62b19",
+   "url": "https://jmde.com/index.php/jmde_1/article/download/297/292",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned binary; only secondary search snippets seen",
+   "run": "481ed5ec-9057-43dc-8b95-cfd958dff00b"
+  },
+  {
+   "key": "9bc89edc2a33c94e",
+   "url": "https://arxiv.org/pdf/cond-mat/0212043",
+   "verdict": "SUMMARY-ONLY",
+   "why": "20% line seen only via tool summary; PDF binary",
+   "run": "481ed5ec-9057-43dc-8b95-cfd958dff00b"
+  },
+  {
+   "key": "a5401d14edddc6a4",
+   "url": "https://pure.uva.nl/ws/files/266400974/Group_identity_and_peer_effects_in_rule_following.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned binary; DOI redirect gave no text",
+   "run": "481ed5ec-9057-43dc-8b95-cfd958dff00b"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "481ed5ec-9057-43dc-8b95-cfd958dff00b",
+   "cost_usd": 0.1506045,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

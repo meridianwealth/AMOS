@@ -211,3 +211,21 @@ They also agree that a declared exception needs an end: the own store measured 2
 | C4 | **PASS**, 0 wrong worlds | FAIL (no age reader yet) |
 
 The numbers are identical to §5 on the fixed seeds, as a deterministic reader must give, and the fresh seed agrees. The verdict of §5 stands: O3′ is not refuted, and the build is owed to `--reader built --real`.
+
+## 7. Step 4c, continued — the built reader against the same gate, and O4 refuted (against the pre-registration at 996149a8)
+
+The build was run, uncommitted, against `scripts/mc_cl1518_graded_leg.py --reader built --real` at gate 9b71e750. The run is recorded below; this section and the build land under the PROVISIONAL claim.
+
+**First run: C3 exposed two errors in step 3, and both are fixed in the build rather than in the gate.**
+- **(i) The wrong cutover.** Step 3 reused CL-888's cutover record. All 5 unread-only notes were first committed after that cutover, so the new reading reached them, and my premise that they were "old notes on the word reading" was wrong. The fix: the build names its own five (`GRADED_LEG_BEFORE`, derived from step 1's data). They keep the word reading, are listed by name, and the list may only shrink.
+- **(ii) O4 refuted.** With the refetch override, 60 notes lost the graded leg: 55 through the override and 5 through words. With the HEAD reader, the non-conforming count was 71 against the pin of 72; with the override it was 110. The re-fetch checker writes UNFETCHABLE or SUMMARY-ONLY when IT cannot read a source, for example a PDF it cannot decode. This note's own Bicchieri row is one: the research leg read that PDF in full, and the checker recorded UNFETCHABLE. `refetch_record`'s ruled design (R-CL616-4 D2) LISTS such rows and never holds on them. **O4 conflated what the checker could reach with what the author read, and it re-opened a settled ruling (break-test item 6). It is dropped.** The reader keeps the row's own words only.
+
+**Second run, on the built reader without O4 (seeds 1518 and 1551):**
+- **C1: FAIL on K6 only** (11,412 and 11,365 misreads). K6 planted O4's truth, so its failure is the recorded refutation above, not a defect of the build. Every other kind is read as its truth. The gate is NOT changed to fit the build (R3). K6 stays in it as the record of the dropped option.
+- **C3: PASS.** No note the ratchet records regresses. The list of old unread-only notes is exactly the five. 974 notes, 828 conforming.
+- **C4: PASS.** 0 wrong worlds.
+- The ratchet test `tests/test_r24_proposal_legs.py` passes (4/4); it failed at 110 with O4.
+
+**Verdict:** O3′ without O4 is what lands, PROVISIONAL. The ask R-CL1518-1 carries both the dropped O4 and the 30-day line.
+
+**A third error, caught by the build's own landing check on this note.** `empty_leg` first matched the declaration as a substring, so this note's step 3, which only *quotes* the form, read as declaring an empty leg with no unread row beside it, and was refused. The declaration is now read only as a line of its own (`_EMPTY_LEG`, anchored at line start). The gate's planted notes always put it on its own line, so the gate could not see this. Planted test K8 in `tests/test_cl1518_graded_leg.py` pins it.
