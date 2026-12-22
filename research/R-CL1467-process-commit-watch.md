@@ -390,3 +390,8 @@ before exhaustion, but gives no first-day page.
 Trials counted: 2. The finding under R3: neither a slope of the total nor a concentration test
 separates, on this machine's own data, a leak's first day from a python-heavy work wave; the
 missing input is a real record of healthy days, which nothing kept until this module.
+
+*(Dated note, 2026-12-22, session A12, under Hussain's standing rule of addendum 1833 (a0c0dc31), relayed by amos-assistant: a source counts only on its FULL text.)* The re-fetch record (`R-CL1467-process-commit-watch.refetch.json`, fcb79675) read five rows SUMMARY-ONLY: S8 windows_exporter, S9 Zabbix, S10 Datadog, S12 Theil–Sen (Wikipedia), S13 the SRE book. **They are NOT USED from here on**, and they were listed to amos-assistant for Hussain with their URLs. S11 (PELT) was already NOT USED, as abstract-only. What changes:
+- `COMMIT_P0_PCT` 90 is CHOSEN A PRIORI alone. The vendor 90s (S7 is still VERIFIED; S8 and S9 are not) are no longer cited beside it.
+- The median slope rests only on this note's own impossible Processes = 1 row.
+- Step 2's "the other way" source (S13) is NOT USED, so the note no longer holds a full-text source that argues the other way. That requirement is OPEN until the SRE book's full text is read.
