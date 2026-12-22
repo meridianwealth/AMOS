@@ -90,9 +90,9 @@ decision is the ruling.
 
 | Grade | # | Source | What it says, and its scope |
 |---|---|---|---|
-| A | S1 | Shapley, L. S. (1953), "A value for n-person games", Contributions to the Theory of Games II | **The source that argues the other way.** Efficiency: a fair attribution splits the total so the parts sum to it. That is the logic of C-L6's sum-to-1. Its scope is ONE total shared among players. S3-3 asks for two records of two different things (a stock's own result, a group's result across its members), not a share-out of one total. So it does not govern here. |
-| A | S2 | Gelman, A. & Hill, J. (2007), *Data Analysis Using Regression and Multilevel/Hierarchical Models*, Cambridge UP | Multilevel models keep unit-level and group-level data, and a unit can belong to several groups (non-nested and multiple-membership structures). The group-level estimate is fitted from its members' whole observations. That supports keeping both records and the member list. |
-| A | S3 | Browne, W. J., Goldstein, H. & Rasbash, J. (2001), "Multiple membership multiple classification (MMMC) models", Statistical Modelling 1(2) | In multiple-membership models each unit's membership weights enter the MODEL, and the data keep the unit whole. That is the reason the strength is recorded on the member list for a learner to use, rather than applied to the stored credit. |
+| A | S1 | Shapley, L. S. (1953), "A value for n-person games" **NOT USED (2026-12-22, addendum 1833: full text not read)**, Contributions to the Theory of Games II | **The source that argues the other way.** Efficiency: a fair attribution splits the total so the parts sum to it. That is the logic of C-L6's sum-to-1. Its scope is ONE total shared among players. S3-3 asks for two records of two different things (a stock's own result, a group's result across its members), not a share-out of one total. So it does not govern here. |
+| A | S2 | Gelman, A. & Hill, J. (2007), *Data Analysis Using Regression **NOT USED (2026-12-22, addendum 1833: full text not read)** and Multilevel/Hierarchical Models*, Cambridge UP | Multilevel models keep unit-level and group-level data, and a unit can belong to several groups (non-nested and multiple-membership structures). The group-level estimate is fitted from its members' whole observations. That supports keeping both records and the member list. |
+| A | S3 | Browne, W. J., Goldstein, H. & Rasbash, J. (2001), "Multiple membership **NOT USED (2026-12-22, addendum 1833: full text not read)** multiple classification (MMMC) models", Statistical Modelling 1(2) | In multiple-membership models each unit's membership weights enter the MODEL, and the data keep the unit whole. That is the reason the strength is recorded on the member list for a learner to use, rather than applied to the stored credit. |
 
 Decide on A: S2 and S3 support the record shape. S1 is the counter, read and placed out of scope
 (one total shared out vs two records).
@@ -158,3 +158,19 @@ figures are identical (the twin).
 - The one thing left open: whether a decayed (strength 0.0) member should still count in a group's
   record. The ruling does not say, so it is recorded and left to the reader that CL-1137 and CL-1443
   owe.
+
+## Dated note, 2026-12-22 — sources read in full (Hussain's rule, addendum 1833)
+
+S1, S2 and S3 were read at abstract depth, which this note stated. Under the rule they are **NOT
+USED**, and their citations, checked on Crossref 2026-12-22, are asked of amos-assistant:
+- S1 Shapley 1953, "A Value for n-Person Games", in Kuhn & Tucker (eds.), Contributions to the Theory
+  of Games II (Annals of Mathematics Studies 28), Princeton UP, pp. 307-317, doi
+  10.1515/9781400881970-018.
+- S2 Gelman & Hill 2007, Data Analysis Using Regression and Multilevel/Hierarchical Models, Cambridge
+  UP, doi 10.1017/CBO9780511790942.
+- S3 Browne, Goldstein & Rasbash 2001, "Multiple membership multiple classification (MMMC) models",
+  Statistical Modelling 1(2) 103-124, doi 10.1191/147108201128113 (also registered as
+  10.1177/1471082X0100100202).
+The line "Decide on A: S2 and S3 support the record shape" is withdrawn as a basis. As the note's
+first line already said, the build (5b803fce) was decided by the ruling (S3-3, CL-1458 RULED), not
+by these sources. What changes is only that no source is now cited in support.

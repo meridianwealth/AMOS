@@ -379,7 +379,7 @@ stated per row.
 |---|---|---|---|---|---|
 | A | S8 | Kool, van Hoof & Welling (2019), "Stochastic Beams and Where to Find Them: The Gumbel-Top-k Trick for Sampling Sequences Without Replacement", ICML 2019, https://ar5iv.labs.arxiv.org/html/1903.06059 | full text, section 1 | "yields a sample of size k from the categorical distribution without replacement" | O2p's mechanism: the top k of Gumbel-perturbed log-weights is a draw proportional to weight without replacement. Every cell keeps a nonzero chance. `queue_ab.pp_keys` is exactly this. It says nothing about whether the weights are sound. |
 | B | S9 | Efraimidis, P.S., "Weighted Random Sampling over Data Streams", arXiv:1012.0256 (the author's own preprint restating Efraimidis & Spirakis 2006, IPL 97(5)); self-published preprint, sells nothing, https://ar5iv.arxiv.org/html/1012.0256 | full text, section 3.2 (the 2006 original returned HTTP 403 and is **NOT USED**) | "The items that possess the m largest keys form a weighted random sample." | The same operation as S8 (keys u^(1/w)): weighted sampling without replacement is a standard one-pass form. |
-| B | S10 | Bastani, Bayati & Khosravi, "Mostly Exploration-Free Algorithms for Contextual Bandits", arXiv:1704.09011 v8 (preprint, venue not confirmed in this fetch; sells nothing), https://ar5iv.labs.arxiv.org/html/1704.09011 | abstract and section 1 | "the greedy algorithm may be undesirable since it may achieve linear regret some fraction of the time" | **Cuts both ways.** Sort-then-cut is a greedy choice on estimated weights and can lock onto a wrong class (for O2p). The same abstract says greedy "can be rate optimal" under enough randomness in the contexts (for O2r, where arrivals vary). |
+| B | S10 | Bastani, Bayati & Khosravi, "Mostly Exploration-Free Algorithms for Contextual Bandits" **NOT USED (2026-12-22, addendum 1833: full text not read)**, arXiv:1704.09011 v8 (preprint, venue not confirmed in this fetch; sells nothing), https://ar5iv.labs.arxiv.org/html/1704.09011 | abstract and section 1 | "the greedy algorithm may be undesirable since it may achieve linear regret some fraction of the time" | **Cuts both ways.** Sort-then-cut is a greedy choice on estimated weights and can lock onto a wrong class (for O2p). The same abstract says greedy "can be rate optimal" under enough randomness in the contexts (for O2r, where arrivals vary). |
 
 **What round 2's sources settle and what they do not.**
 - S8 and S9 settle that O2p's draw is a standard, exact proportional form, and the estate already ships it
@@ -542,3 +542,19 @@ O2p, worlds W15 and W16, seeds 1443, 20261218, 7; runs scripts/mc_r_cl1443_2_per
   returns, which is round 1's result.
 
 **Four-step: step 4 of 4 (round 2)**
+
+## Dated note, 2026-12-22 — sources read in full (Hussain's rule, addendum 1833)
+
+- **S7 Chapelle & Li 2011 is now READ IN FULL** (all 9 pages,
+  https://papers.nips.cc/paper_files/paper/2011/file/e53a0a2978c28872a4505bdb51db06dc-Paper.pdf, sha256
+  prefix 3dd07ef86920cc0b). Its abstract's "highly competitive" holds in the body (sections 3-5). The
+  body adds two points that bear on R-CL-30's prior: tweaking the posterior to reduce exploration
+  (alpha < 1) lowers mean regret at the price of variance (Figure 3); and randomized selection is
+  robust to delayed feedback where deterministic UCB is not (Table 1). It stays NOT USED as a basis
+  here: the note's row already took nothing from it, and it remains on record in R-F07.
+- **S10 Bastani, Bayati & Khosravi** was read at abstract and section 1 only, so it is now **NOT
+  USED**. The clause cited from it at the S10 reading and in the step-4 explanation ("greedy fails
+  unless the contexts carry enough randomness") is withdrawn as a basis. **O2r's adoption stands on
+  the gate's results (dee0d14d, both seeds), which are our own measurement**, not on S10. The full
+  text is open access (arXiv:1704.09011) and will be read in a fresh context; the row is listed to
+  amos-assistant.

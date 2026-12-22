@@ -372,3 +372,22 @@ CL-1026's built drop. That is the ruling R-CL1293-1 asks: O3 recommended, O4
 the alternative.
 
 **Simulation leg:** scripts/mc_r_cl1293_1_rep.py
+
+## Dated note, 2026-12-22 — sources read in full (Hussain's rule, addendum 1833)
+
+- **Breck et al. 2019, "Data Validation for Machine Learning", Proceedings of SysML 2019: now READ IN
+  FULL** (body, sections 1-7; appendices A and B not read;
+  https://mlsys.org/Conferences/2019/doc/2019/167.pdf, sha256 prefix 4c26718460681e3c). The quote holds
+  (abstract). The body supports the row's use. Section 4 detects feature skew between two data paths
+  "by a key-join between corresponding batches of training and serving data followed by a feature
+  wise comparison", and treats the mismatch as an anomaly to alert on, not to suppress (against O1).
+  Section 1: on-call engineers "tend to ignore alerts that are either spammy or not actionable",
+  which bears on O0. Its NOT USED mark is lifted. Grade stays A as cited, with this note's own
+  caveat: an industrial deployment report, not replicated.
+- **Sculley et al. 2015, "Hidden Technical Debt in Machine Learning Systems", NeurIPS 28: now READ IN
+  FULL** (all 9 pages,
+  https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf, sha256
+  prefix 1a67da09a8bd5ba9). Section 3 names data dependencies, and section 2 boundary erosion, as debt:
+  the row's "context only" use holds. Its NOT USED mark is lifted, and it stays context only.
+- Barr et al. 2015 and Vaughan 1996 stay **NOT USED** (abstract only; secondary only). Vaughan is
+  asked of amos-assistant.

@@ -59,7 +59,7 @@ and cached split records); declared as LIMIT and listed by `not_reached`.
 | Grade | Source | Used for |
 |---|---|---|
 | — | No external source is relied on: a census by static analysis over the loops' reach is the estate's own method (`cache_reader_census`, `store_write_census`) | the method |
-| B | (self-published by Coverity's founders, selling Coverity's static checker) Bessey et al. 2010, "A few billion lines of code later: using static analysis to find bugs in the real world", Communications of the ACM 53(2) 66-75, https://cacm.acm.org/research/a-few-billion-lines-of-code-later/ | shapes, not decides: a static checker is kept only while its false positives stay low, which is why a read is a FINDING only outside the door and every exemption is a DECLARED site with its reason, and a declaration that matches nothing is refused as STALE |
+| B | (self-published by Coverity's founders, selling Coverity's static checker) Bessey et al. 2010, "A few billion lines of code later **NOT USED (2026-12-22, addendum 1833: full text not read)**: using static analysis to find bugs in the real world", Communications of the ACM 53(2) 66-75, https://cacm.acm.org/research/a-few-billion-lines-of-code-later/ | shapes, not decides: a static checker is kept only while its false positives stay low, which is why a read is a FINDING only outside the door and every exemption is a DECLARED site with its reason, and a declaration that matches nothing is refused as STALE |
 | A | (against; carried from R-CL1442-1) Kothari, Sabino & Zach 2005, J. Accounting & Economics 39(1) 129-161 | argues against cutting on large returns; not re-opened, since this build adds no cut |
 | D | Own measurement, this note (loop reach x AST, f4e6f46f) | the 9 of 37, the 11 sites |
 
@@ -88,3 +88,15 @@ No figure, threshold or policy moves (drill step 13 applies where one does).
 
 **Agreement:** code, record and note agree that readers outside the door exist; they DISAGREE on how
 many (37 by grep, 11 reads in reach), and the census is now the count.
+
+## Dated note, 2026-12-22 — sources read in full (Hussain's rule, addendum 1833)
+
+Bessey et al. 2010, "A few billion lines of code later: using static analysis to find bugs in the
+real world", Communications of the ACM 53(2) 66-75, doi 10.1145/1646353.1646374 (Crossref,
+2026-12-22): its full text was not on record as read, so it is marked **NOT USED** and asked of
+amos-assistant. No claim of this note rests on it. The census's shape (findings only outside the
+door; each exemption declared with its reason; a stale declaration refused) is the estate's own
+method (`cache_reader_census`, `store_write_census`), and it stands on that. Kothari, Sabino & Zach
+2005 was carried from R-CL1442-1, and its full text is in Hussain's reading list
+(`C:/Users/info/OneDrive/READING LIST FOR EDGE/PRICE HISTORY/Implications-of-survival-and-data-trimming-for-t_2005_Journal-of-Accounting-.pdf`).
+It is used here only as already graded there, and that note owns its reading.
