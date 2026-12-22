@@ -12,6 +12,15 @@
    "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
+   "key": "10892ed5c8c531ea",
+   "claim": "So a US-equity stop is held off-exchange by the broker: at IBKR, simulated (§12.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "IBKR-simulated inference appears only in research note",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
+  },
+  {
    "key": "10ae4d0571784a21",
    "claim": "class: FX 2010-2014; T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low): −0.044 (−0.124, +0.031) / −0.016 (−0.080, +0.048) / −0.004 (−0.076, +0.069); T1: holds; T2: reclaim BEYOND − AT round: +0.004 ",
    "verdict": "VERIFIED",
@@ -66,6 +75,24 @@
    "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
+   "key": "2f78f26ae511e44c",
+   "claim": "The SEC circuit-breaker bulletin refused the fetch (403).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/owed_sources_build.out.txt",
+   "why": "sec_circuit_breakers FETCH FAIL HTTP 403 Forbidden recorded",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
+  },
+  {
+   "key": "31e6f167aba9a357",
+   "claim": "NYSE no longer takes a native stop order. SEC Release 34-76649 (SR-NYSE-2015-60, 15 Dec 2015), https://www.sec.gov/files/rules/sro/nyse/2015/34-76649.pdf (text via r.jina.ai, 45b6f58bccf5bdf0): the Exchange \"proposes to (1) amend Rule 13 to",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/owed_sources_build.out.txt",
+   "why": "Raw fetch contains quote and matching sha 45b6f58bccf5bdf0",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
+  },
+  {
    "key": "33e9a654937a3caa",
    "claim": "T2: the \"0.1% beyond a round number\" provision is DROPPED in every class. Beyond is not measurably better than at.",
    "verdict": "VERIFIED",
@@ -93,6 +120,15 @@
    "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
+   "key": "5b992ee0e06dbe9c",
+   "claim": "LULD: Nasdaq's LULD FAQ, https://m.nasdaqtrader.com/content/MarketRegulation/LULD_FAQ.pdf (d64b22852f8961dc): \"there would be a five-minute trading pause ... only if trading is unable to occur within the specified price band after 15 second",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/owed_sources_build.out.txt",
+   "why": "Both quotes and hashes d64b..., 90a0... present in raw output",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
+  },
+  {
    "key": "6ad798c4cdc1aa0b",
    "claim": "(4) none of this needs the bot alive.",
    "verdict": "LEAD",
@@ -109,6 +145,15 @@
    "file": "artifacts/mc_cl1085_crowd_levels_plant_sweep.json",
    "why": "swing +0.4386 (0.428,0.449); I2=I1 in no_gap file",
    "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "7346b11048f72da1",
+   "claim": "How a broker-held stop is treated during a pause or at the reopening: NO primary page read says (R4 (b): silence is not an answer). IBKR's own warning lists \"market halts and interruptions\" among the causes of a simulated order not executin",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "Silence claim and IBKR warning only in research note",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
   },
   {
    "key": "7aaa8580c68e01b6",
@@ -174,6 +219,15 @@
    "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
+   "key": "92847d8b53acac82",
+   "claim": "Dated note, 2026-12-23 (A9; the items §12.1 and §16 left owed, read from primary pages after the ask was READY; nothing above changes). Sources fetched raw (research/cl1085/owed_sources_build.py, output beside it; sha256 per source):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "Note exists only in research note; commit not readable",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
+  },
+  {
    "key": "968c5b2e95540501",
    "claim": "Gap-aware sizing (I2) holds the budget, under 1% in every class. It does so by holding a smaller position: 0.02/(0.02 + 0.0343), about 37% of I1's size in equities and 19% in FX.",
    "verdict": "VERIFIED",
@@ -217,6 +271,15 @@
    "file": "artifacts/mc_cl1085_crowd_levels.json",
    "why": "asset counts 5,7,29,8; years not in record",
    "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "b1e637beec38a55f",
+   "claim": "NYSE MKT filed the same (§13, SR-NYSEMKT-2015-103).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "Only research note asserts NYSE MKT filing; not in fetched output",
+   "run": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd"
   },
   {
    "key": "b4d750924cf2ff93",
@@ -479,6 +542,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 14,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "42bb6aa6-0fcf-4f6e-8880-7fe0daa227cd",
+   "cost_usd": 0.2509893,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
    "as_of": "2026-12-22"
   }
  ]
