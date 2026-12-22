@@ -127773,3 +127773,49 @@ RULINGS: none outstanding. CL-1201's PROVISIONAL O3 (addendum 1770) is kept as i
 LEFTOVERS: none
 
 FILES. 42efc530: `adaptive_apex/data_vendors/verification_gate.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/breadth_pit_feed.py`, `scripts/fetch_and_screen_named_instruments.py`, `scripts/fetch_constituent_volume.py`, `scripts/fetch_crypto_universe.py`, `scripts/fetch_extended_panel.py`, `scripts/rebuild_breadth_pit.py`, `tests/test_cl1481_cl1482_gate_reach.py`. b6d71064, 320f1540, c5ccd5d9: the plants and their marks. aaa04d27: the note. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1851 — F346 / CL-1462 FIXED: the Loop Manager's ghost sweep fails CLOSED on an ownership read it could not make, and a kill is recorded "killed" only when the process is read back gone (session A10, worktree wt-A10, 2026-12-22)
+
+**The row.** On 2026-12-14, under a machine short of virtual memory, `scripts/daemon_manager.py` killed 14 standing loops as ghosts, and the estate stayed dark until an unclean reboot on 12-17. `_descendants` swallowed a failed `psutil.Process(pid).children()` read (`except Exception: continue`), so a release loop's base-interpreter child, the F112 / CL-385 redirector pair, read as a LOOP that no pid file owns. `clear_unmanaged` then wrote `action: "killed"` whatever `taskkill` returned.
+
+**Measured, read-only, on the live `data/daemon/ghost_kills.jsonl`** (sha256 e04a015c9979; `research/R-CL1462-ghost-sweep-fails-closed.md`):
+- 26 of the 38 kill rows that carry CL-540's `pid_record` killed a loop's OWN child (a record pid created under 1 s earlier).
+- 6 processes are recorded "killed" more than once, across 17 rows. Cross_asset pid 16012 is recorded five times with one create time, so at least 11 rows say a kill took when it did not.
+- The differential separates the tree read failing open (H1) from the liveness read dropping the redirector (H2). H2 writes a `"the pid record names this process"` skip, and there is none on 12-14.
+- An exited process with its handle held is not listed on this machine (probe), so the re-killed processes were live.
+
+**What was built** (`scripts/daemon_manager.py`):
+- `_ownership` reads each candidate's OWN ancestry. A process is OWNED when it, or an ancestor that is the same process the record names (`_alive`'s 2 s tolerance), is a recorded pid. It is UNOWNED only when the whole ancestry was read. Any failure is OWNERSHIP_UNREAD and never a ghost, carrying CL-211's and CL-540's fail-closed rule to the third read of the same decision.
+- Only a candidate already gone at the ownership read passes on to the existing recheck. In psutil 7.2.2 on Windows, `parents()` and `children()` read the same system snapshot, so the two reads fail together.
+- `_kill` now returns what the OS said (return code and text).
+- `_gone_after_kill` reads the process back inside the existing 1.5 s reap wait, now named `REAP_WAIT_S`, so no new number is added. A kill that did not take is recorded `kill_unconfirmed` and is not reported cleared.
+- Every row now carries `ownership`, `tree_read_failed` (the exception the 12-14 sweep never kept), `kill_rc`, `kill_said` and `readback`.
+- `_cim_python_read` and `_parent_map_cim` keep "could not read" apart from "empty" on the psutil-less path.
+
+**Plants and twins.** `tests/test_cl1462_ghost_sweep_fails_closed.py`, on real processes in a temp tree:
+- 5 collected. On base 9fe7f58b the three plants are RED: a venv-launched loop's child killed when `children()` raises (the 12-14 incident reproduced); an unread ancestry killed; a no-op kill reported cleared and recorded "killed". The two twins are green there.
+- With the build, 5 of 5 pass. Beside them: `tests/test_f69_ghost_identity.py`, `tests/test_cl540_daemon_pages.py` and `tests/test_daemon_manager.py`, 34 collected, 34 passed, run twice.
+- **Gates re-run unchanged:**
+  - `scripts/mc_f69_ghost_identity.py`: GREEN, seeds 7, 11 and fresh 20261222, 120 worlds each, with I1-I4 ok.
+  - CL-540's walker arm: green.
+
+**Closure set:** `tools/suite_time.py select --paths scripts/daemon_manager.py tests/test_cl1462_ghost_sweep_fails_closed.py --run` (test-select-5, 515 of 1,442 files): 7,530 collected, 7,528 passed, 2 skipped, 0 failed.
+
+**Live lane:** 73 collected, 72 passed, and 1 labelled NEW, `tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`.
+- It does not reproduce: `live_lane_check.run` on the same uncommitted bytes three times gave 4 collected, 4 passed each time.
+- `adaptive_apex/reporting/l_emitter.py` imports nothing of the daemon manager.
+- Read as the lane's stated limit: *"the live lane reads stores the loops are writing, so two runs can differ"*.
+
+**Unmoved:**
+- `same_process` still runs before every kill.
+- The `"the pid record names this process"` skip is kept word for word, and CL-540's gate reads it.
+- No caller used `cleared` beyond printing it.
+
+RULINGS: none yet. CL-1462 is eng, needs_ruling no. No number in a decision path moves.
+
+FILES. `scripts/daemon_manager.py`, `tests/test_cl1462_ghost_sweep_fails_closed.py`, `research/R-CL1462-ghost-sweep-fails-closed.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- ownership from kernel membership (the release env's job object, as systemd's control group), which R4 and R5 of the note argue for over any parent-pid read. Not built: the two fail-closed rules close the defect on the record `LIMIT — the manager holds no job handle to query`
+- why taskkill /T /F left cross_asset 16012 and five others running is not measured: the return code was discarded until now, and the next failure is recorded with it `LIMIT — needs the next failed kill`
+- whether low virtual memory is what makes the process snapshot fail is an inference: no source and no record shows it, and the new tree_read_failed field measures it at the next failure `LIMIT — needs the next failed read`

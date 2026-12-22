@@ -487,15 +487,59 @@ def _alive(rec: dict) -> bool:
     return abs(ct - rec_ct) <= 2             # same process (2s tolerance)
 
 
-def _kill(pid: int) -> None:
+def _kill(pid: int) -> dict:
+    """Ask the OS to end `pid` (its tree on Windows). Returns what the OS SAID,
+    for the record: F346 / CL-1462, the return code used to be discarded, and a
+    kill row read "killed" whatever taskkill did. What the OS said is not proof
+    the process went; `_gone_after_kill` reads that back."""
     if os.name == "nt":
-        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
-                       capture_output=True)
-    else:
         try:
-            os.kill(pid, 9)
-        except OSError:
-            pass
+            r = subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+                               capture_output=True, text=True,
+                               encoding="utf-8", errors="replace")
+        except OSError as exc:
+            return {"rc": None, "said": f"taskkill not run: {type(exc).__name__}: {exc}"}
+        return {"rc": r.returncode,
+                "said": " ".join(((r.stdout or "") + " " + (r.stderr or "")).split())[:300]}
+    try:
+        os.kill(pid, 9)
+        return {"rc": 0, "said": "SIGKILL sent"}
+    except OSError as exc:
+        return {"rc": None, "said": f"{type(exc).__name__}: {exc}"}
+
+
+#: The wait `clear_unmanaged` and `restart` already gave the OS to reap a
+#: killed tree (1.5 s, in this file since before F69). F346 / CL-1462 reads the
+#: kill back inside that same wait rather than adding a number: a process still
+#: there after it is recorded "kill_unconfirmed", never "killed".
+REAP_WAIT_S = 1.5
+
+
+def _gone_after_kill(pr):
+    """(gone, why): has the process listed as `pr` ended? Read back after the
+    kill, through the same reader that listed it. An unreadable answer is NOT
+    gone: the record then says the kill is unconfirmed."""
+    if getattr(pr, "source", "psutil") == "cim":
+        time.sleep(REAP_WAIT_S)
+        now = _cim_python_read()
+        if now is None:
+            return False, "read-back unread: the CIM process list could not be read"
+        return (not any(p.pid == pr.pid for p in now),
+                "read-back: gone from the CIM process list" if not any(p.pid == pr.pid for p in now)
+                else "read-back: still in the CIM process list after the reap wait")
+    try:
+        import psutil
+        p = psutil.Process(int(pr.pid))
+        if pr.create_time is not None and abs(p.create_time() - pr.create_time) > 1e-3:
+            return True, "read-back: gone (the pid now names a newer process)"
+        p.wait(timeout=REAP_WAIT_S)
+        return True, "read-back: exited"
+    except psutil.NoSuchProcess:
+        return True, "read-back: gone"
+    except psutil.TimeoutExpired:
+        return False, "read-back: still running after the reap wait"
+    except Exception as exc:
+        return False, f"read-back unread: {type(exc).__name__}: {exc}"
 
 
 def _store_guard(name: str, action: str):
@@ -749,6 +793,13 @@ def _cim_python() -> list:
     a ghost and the 5-minute ensure killed it. Every candidate still goes
     through `process_identity.loop_of`; CIM gives no working directory, so a
     relative script reads UNRESOLVED and is never killed on this path."""
+    return _cim_python_read() or []
+
+
+def _cim_python_read():
+    """`_cim_python`'s read, with a failed read kept apart from an empty one:
+    None when CIM could not be read (F346 / CL-1462: a kill's read-back must not
+    take "no list" for "the process is gone")."""
     if os.name != "nt":
         return []
     from adaptive_apex.runtime import process_identity as PI
@@ -768,7 +819,9 @@ def _cim_python() -> list:
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:
-        return []
+        return None
+    if out.returncode != 0:
+        return None
     procs = []
     for line in out.stdout.splitlines():
         pid, _, cmd = line.partition("\t")
@@ -835,27 +888,52 @@ def _descendants(pids: set) -> set:
     for pid in pids:
         try:
             out |= {c.pid for c in psutil.Process(pid).children(recursive=True)}
-        except Exception:
+        except Exception as exc:
+            # F346 / CL-1462: a failed read here no longer decides a kill (the
+            # sweep reads each candidate's own ancestry, `_ownership`); it is
+            # kept so the kill record can say the tree read failed, and why.
+            _TREE_READ_FAILURES.append(f"pid {pid}: {type(exc).__name__}: {exc}"[:200])
             continue
     return out
 
 
-def _descendants_cim(pids: set) -> set:
-    """The psutil-less fallback: the parent map read through CIM."""
+#: F346 / CL-1462: what `_descendants` could not read in this process, for the
+#: kill record. On 2026-12-14 the sweep kept no exception, so WHY the read
+#: failed is not measured; every row written after a failed read now carries it.
+_TREE_READ_FAILURES: list = []
+
+
+def _parent_map_cim():
+    """{child pid: parent pid} read through CIM, or None when the read failed."""
     if os.name != "nt":
-        return set()
+        return None
     try:
         out = subprocess.run(
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId)`t$($_.ParentProcessId)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:
-        return set()
-    kids = {}
+        return None
+    if out.returncode != 0:
+        return None
+    parent = {}
     for line in out.stdout.splitlines():
         a, _, b2 = line.partition("\t")
         if a.strip().isdigit() and b2.strip().isdigit():
-            kids.setdefault(int(b2), set()).add(int(a))
+            parent[int(a)] = int(b2)
+    return parent or None
+
+
+def _descendants_cim(pids: set) -> set:
+    """The psutil-less fallback: the parent map read through CIM."""
+    parent = _parent_map_cim()
+    if parent is None:
+        if os.name == "nt":
+            _TREE_READ_FAILURES.append("CIM parent map unread")
+        return set()
+    kids = {}
+    for a, b2 in parent.items():
+        kids.setdefault(b2, set()).add(a)
     seen, todo = set(), list(pids)
     while todo:
         for k in kids.get(todo.pop(), ()):
@@ -865,13 +943,98 @@ def _descendants_cim(pids: set) -> set:
     return seen
 
 
-def _ghosts() -> list:
-    """(Proc, Identity) for each positively identified loop process that no
-    live PID file owns. UNRESOLVED processes are never ghosts."""
+OWNED, UNOWNED, OWNERSHIP_UNREAD = "owned", "unowned", "ownership unread"
+#: The process listed is no longer there to own: nothing to protect, and the
+#: re-read before the kill (`same_process`, F69 / CL-211) skips it as gone.
+GONE = "gone"
+
+
+def _pid_records() -> dict:
+    """{pid: (loop, create_time)} for every pid file of this root, whatever the
+    liveness read says of it: a record is what the manager LAUNCHED."""
+    out = {}
+    for nm in LOOPS:
+        r = _read_pid(nm)
+        if r and r.get("pid"):
+            out[int(r["pid"])] = (nm, r.get("create_time"))
+    return out
+
+
+def _ownership(pr, records: dict):
+    """(OWNED | UNOWNED | OWNERSHIP_UNREAD, why) for a loop process the managed
+    set does not hold, read from the process's OWN ancestry.
+
+    F346 / CL-1462: the managed set reaches a launcher's child only through a
+    read DOWN the tree from the recorded pid, and when that read failed the
+    child was killed as a ghost (14 standing loops on 2026-12-14). This reads UP
+    from the candidate instead. A process is OWNED when it, or an ancestor
+    that is the same process the record names (create time within `_alive`'s
+    2 s), is a pid this root launched. It is UNOWNED only when the whole
+    ancestry was read and none is. A read that failed is OWNERSHIP_UNREAD and
+    is never a ghost: UNRESOLVED is never a ghost, process_identity's own rule."""
+    if pr.pid in records:
+        return OWNED, f"the pid record of {records[pr.pid][0]} names this process"
+    try:
+        import psutil
+    except ImportError:
+        psutil = None
+    if psutil is None:
+        parent = _parent_map_cim()
+        if parent is None:
+            return OWNERSHIP_UNREAD, "ownership unread: the CIM parent map could not be read"
+        seen, at = set(), pr.pid
+        while at in parent and at not in seen:
+            seen.add(at)
+            at = parent[at]
+            if at in records:
+                return OWNED, f"a descendant of {records[at][0]}'s recorded pid {at}"
+        return UNOWNED, "no ancestor is a recorded pid (CIM parent map)"
+    try:
+        p = psutil.Process(int(pr.pid))
+        ct = p.create_time()
+    except psutil.NoSuchProcess:
+        return GONE, "gone at the ownership read; the recheck decides"
+    except Exception as exc:
+        return OWNERSHIP_UNREAD, f"ownership unread: {type(exc).__name__}: {exc}"[:200]
+    if pr.create_time is not None and abs(ct - pr.create_time) > 1e-3:
+        return GONE, "gone at the ownership read (the pid names another process); the recheck decides"
+    try:
+        # psutil 7.2.2 on Windows: parents() -> ppid() reads the same system-wide
+        # ppid_map that children() reads, so a failure of the tree read is a
+        # failure here too, and ANY exception, NoSuchProcess included, is unread
+        for a in p.parents():
+            rec = records.get(a.pid)
+            if rec is None:
+                continue
+            rec_ct = rec[1]
+            if rec_ct is None or abs(a.create_time() - rec_ct) <= 2:
+                return OWNED, f"a descendant of {rec[0]}'s recorded pid {a.pid}"
+        return UNOWNED, "no ancestor is a recorded pid"
+    except Exception as exc:
+        return OWNERSHIP_UNREAD, f"ownership unread: {type(exc).__name__}: {exc}"[:200]
+
+
+def _sweep() -> list:
+    """(Proc, Identity, ownership, why) for each positively identified loop
+    process the managed set does not hold."""
     from adaptive_apex.runtime import process_identity as PI
     managed = _managed_pids()
-    return [(pr, i) for pr, i in _candidates()
-            if i.verdict == PI.LOOP and pr.pid not in managed]
+    records = _pid_records()
+    out = []
+    for pr, i in _candidates():
+        if i.verdict != PI.LOOP or pr.pid in managed:
+            continue
+        own, why = _ownership(pr, records)
+        out.append((pr, i, own, why))
+    return out
+
+
+def _ghosts() -> list:
+    """(Proc, Identity) for each positively identified loop process that no
+    live PID file owns, its ancestry READ and no ancestor a recorded pid
+    (F346 / CL-1462). UNRESOLVED processes, and processes whose ownership
+    could not be read, are never ghosts."""
+    return [(pr, i) for pr, i, own, _why in _sweep() if own == UNOWNED]
 
 
 def _unmanaged() -> list:
@@ -934,33 +1097,52 @@ def clear_unmanaged() -> list:
     create time) — a pid is a number the OS reuses — and every decision is
     recorded."""
     from adaptive_apex.runtime import process_identity as PI
+    del _TREE_READ_FAILURES[:]
     try:
-        ghosts = _ghosts()
+        swept = _sweep()
     except Exception:
         return []
     cleared = []
-    for pr, ident in ghosts:
-        ok, why = PI.same_process(pr, _recheck(pr))
+    for pr, ident, own, own_why in swept:
         rec = _read_pid(ident.loop) or {}
         row = {"pid": pr.pid, "loop": ident.loop, "argv": list(pr.argv or ()),
-               "cwd": pr.cwd, "identity": ident.reason, "recheck": why,
+               "cwd": pr.cwd, "identity": ident.reason,
                # F129 / CL-540: why this process read as unowned, which the record
                # did not keep when the first 38 kills were written
                "pid_record": {"pid": rec.get("pid"), "create_time": rec.get("create_time")},
-               "proc_create_time": pr.create_time}
+               "proc_create_time": pr.create_time,
+               # F346 / CL-1462: the ownership read that decided, and any failure
+               # of the tree read the managed set rests on
+               "ownership": own_why}
+        if _TREE_READ_FAILURES:
+            row["tree_read_failed"] = list(_TREE_READ_FAILURES)
         if rec.get("pid") == pr.pid:
             # the record names this very process, and it runs this loop's script
             # under this root: it is the loop, whatever the create-time read said
             _record_kill(dict(row, action="skipped", recheck="the pid record names this process"))
             continue
+        if own not in (UNOWNED, GONE):
+            # F346 / CL-1462: owned by ancestry (the tree read missed it), or its
+            # ownership could not be read: never killed, and the row says which
+            _record_kill(dict(row, action="skipped", recheck=own_why))
+            continue
+        ok, why = PI.same_process(pr, _recheck(pr))
+        row["recheck"] = why
         if not ok:
             _record_kill(dict(row, action="skipped"))
             continue
-        _kill(pr.pid)
-        cleared.append(pr.pid)
-        _record_kill(dict(row, action="killed"))
+        said = _kill(pr.pid) or {"rc": None, "said": "the kill returned nothing"}
+        gone, back = _gone_after_kill(pr)
+        row.update(kill_rc=said.get("rc"), kill_said=said.get("said"), readback=back)
+        if gone:
+            cleared.append(pr.pid)
+            _record_kill(dict(row, action="killed"))
+        else:
+            # F346 / CL-1462: the OS was asked and the process is still there; the
+            # record must not say the estate was cleaned when it was not
+            _record_kill(dict(row, action="kill_unconfirmed"))
     if cleared:
-        time.sleep(1.5)                      # let the OS reap + release
+        time.sleep(REAP_WAIT_S)              # let the OS reap + release
     return sorted(cleared)
 
 
