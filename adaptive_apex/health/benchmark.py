@@ -4062,6 +4062,9 @@ FAULT_CLASS: Dict[str, str] = {
     # stage derivation cannot place runtime-dir and tuple store paths (A11
     # found)
     "CL-1507": "K05",
+    # CL-1499 residual: overlap re-read blind to a late event dated before the
+    # overlap
+    "CL-1508": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
