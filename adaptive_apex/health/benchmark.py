@@ -4056,6 +4056,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1502": "K00:design",
     # S1-1 comparator close carried forward with no age limit
     "CL-1503": "K00:design",
+    # a vendor daily that changes unit (x1000) with 4-decimal quantisation
+    # before the step, unmarked (MXNZAR.FOREX)
+    "CL-1506": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
