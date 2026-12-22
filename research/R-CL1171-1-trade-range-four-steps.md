@@ -108,3 +108,36 @@ family-plan ratio, read by no gate.**
 **Unit.** Fills count legs, so a round trip counts 2 and buy-and-hold counts 1. Any range must state
 which it means. The census uses fills against 2N, and the two agree once converted. The current gate
 mixes them: *"paper trade count"* in the docstring, `len(fills)` at the call.
+
+## 2. Step 2 — the sources, fetched and quoted from full text, graded (2026-12-22)
+
+*How these were read.* A research leg briefed for full text only fetched each PDF on 2026-12-22 and
+read the whole text. Session A8 then hashed the saved bytes (sha256, first 16 hex characters) and found
+one quote from each in the pdftotext output of those bytes. The mirrors are named as such.
+
+| Grade | Source (what it sells) | Fetched, sha256 | Quote (verbatim) | Bears on | Scope |
+|---|---|---|---|---|---|
+| A | Krishnamoorthy, K. & Thomson, J., "A more powerful test for comparing two Poisson means", J. Statistical Planning and Inference 119 (2004) 23-35 (sells nothing) | author page https://userweb.ucs.louisiana.edu/~kxk4695/JSPI-04.pdf, `5acf87353503228d` | *"The sizes of the C-test are always smaller than the nominal levels (for all the cases considered), which indicates that the C-test is too conservative."* and, of counts 0 against 3, *"Using the C-test, we computed the p-value as 0.2500. The E-test produced a p-value of 0.0884."* | O2's shape, a two-sample count test. Its power table gives n of about 12-14 per group for power 0.8 at a 3x rate ratio, and 89-95 at 0.8 against 0.5 | two-sample, pure Poisson, alpha 0.05; does not treat O1's one-sample shape (count against a fixed plan) |
+| A | McLean, R. D. & Pontiff, J., "Does Academic Research Destroy Stock Return Predictability?", J. Finance 71(1), 2016, 5-32 (sells nothing) | mirror of the published version https://www.gwern.net/doc/economics/2016-mclean.pdf, `dda200d819c3091d` | *"The average predictor's long-short return declines by 26% out-of-sample."* and *"We find some evidence that portfolio returns to more persistent predictors decay less following publication, but the effect is not statistically significant."* | expected out-of-sample decay: a forward stage differs from its backtest without the strategy being broken | 97 US equity anomalies, returns and not trade counts; turnover is no significant predictor of decay |
+| B | Wiecki, T., Campbell, A., Lent, J. & Stauth, J., "All that glitters is not gold", SSRN 2745220, 2016 (Quantopian sold a backtesting platform and allocated capital to the strategies it studied) | mirror carrying the SSRN footer (c.mql5.com), `360e75f16124ccfd` | *"A multilinear regression of the logarithm of monthly turnover and the logarithm of user backtest days onto Sharpe ratio shortfall failed to reject the null-hypothesis for turnover (p=0.074)."* and *"it is possible that the weak correlation between IS and OOS mean returns we observe is due to a shifting market regime"* | **argues the other way:** a backtest-forward gap may be the regime; trading frequency did not significantly predict shortfall | 888 US-equity algorithms; one OOS regime; requires 6 months OOS by its own practice, not derived |
+| A | Bacry, E., Mastromatteo, I. & Muzy, J.-F., "Hawkes processes in finance", arXiv:1502.04592v2, 2015, a review whose empirical claims are replicated across the studies it cites (sells nothing) | https://arxiv.org/pdf/1502.04592, `a4dd4a8e65c4491c` | *"The occurrence of correlated events implies an increase of the variance of NT with respect to its mean value (for a Poisson process, both quantities are equal so that one directly gets \|\|Φ\|\| = 0)."* and *"the trading activity (i.e., the market-order flow) seems to be long-range dependent"* | **argues the other way against a Poisson band:** clustered events are over-dispersed, so a Poisson band refuses correct processes too often | high-frequency market events; transfer to a daily rule's fills is untested |
+
+**NOT USED** (abstract only, or not retrieved):
+- Cameron & Trivedi 1990: abstract only.
+- Bailey, Borwein, López de Prado & Zhu 2014: HTTP 403.
+- Engle & Russell, ACD: HTTP 403.
+- Cox & Lewis: a book, with no open copy.
+- Harvey & Liu: not fetched.
+- Yu et al. arXiv 2609.34510: saved, not read.
+
+**What the full texts change against step 1.**
+- **O1** (a family-plan Poisson band) has no source for its one-sample shape. Krishnamoorthy & Thomson
+  bound its power: at our expected counts of 0.2 to 5 fills, only multi-fold departures can be detected.
+  Bacry et al. say a Poisson band is too narrow if fills cluster. So both of O1's refusals in step 1 are
+  as likely to be dispersion or a short span as a fault.
+- **O2** (the spec's own backtest rate) has the right test shape: two-sample, exact (E-test). But it needs
+  the in-sample count, which no store holds (step 1, G1).
+- McLean & Pontiff and Wiecki et al. both treat a forward-backtest gap as expected, and neither finds
+  trading frequency a significant predictor of shortfall.
+- **No source gives a threshold for a promotion gate on trade count.** Any band or span floor would be
+  a new number with no source basis.
