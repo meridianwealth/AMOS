@@ -148,7 +148,7 @@ def test_twelve_of_fourteen_are_still_unresolved_and_which_two_are_not():
     # 15 as of 2026-10-01: CHFSGD v2, the synthetic (G18, addendum 490).
     # Sixteen as of 2026-10-05: ISUS v3, the MEASURED schedule (`G37
     # CP-FEE-FLOOR`, addendum 573) - IBKR's own what-if arithmetic on
-    # account U24529019 put commission at max(1.00, 5.285 bps x notional),
+    # account U****9019 put commission at max(1.00, 5.285 bps x notional),
     # against v2's rate PLUS the minimum, which overstated it 1.50x-2.15x.
     # It is the first row on the third fee form `notional_bps_min_v1`.
     # v2 CLOSES 2026-10-05 where v3 opens and is retained, so a September

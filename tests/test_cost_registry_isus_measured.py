@@ -10,7 +10,7 @@ ISUS v2 registered IBKR's GBP 1.00 per-order minimum as
       commission = commission_bps + flat_bps
 
 Measured 2026-10-05 against IBKR's own what-if arithmetic on account
-U24529019 (ledger addendum 573, raw in `artifacts/ibkr_tier_2026-10-05/`),
+U****9019 (ledger addendum 573, raw in `artifacts/ibkr_tier_2026-10-05/`),
 the venue instead charges
 
       commission = max( minimum , rate x notional )

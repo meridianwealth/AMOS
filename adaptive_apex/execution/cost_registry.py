@@ -1816,7 +1816,7 @@ def isus_ibkr_tiered_interim() -> CostSchedule:
 
 
 # --------------------------------------------- `G37 CP-FEE-FLOOR`, ISUS v3
-#: **MEASURED, grade A: IBKR's own what-if arithmetic on account U24529019**,
+#: **MEASURED, grade A: IBKR's own what-if arithmetic on account U****9019**,
 #: 2026-10-05, ISUS conid 59731455 (ISHARES MSCI USA ISLAMIC [LSEETF]).
 #: Raw responses in `artifacts/ibkr_tier_2026-10-05/`; ledger addendum 573.
 #:

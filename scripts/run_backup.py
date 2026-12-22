@@ -152,6 +152,9 @@ def main(argv=None) -> int:
         if g is not None and g.acknowledged:
             # CL-727: the reviewed G4 findings this run skipped, by commit, path, line and kind (no value)
             entry["acknowledged"] = list(g.acknowledged)
+        if g is not None:
+            # F280 / CL-1129: how many private values armed G4's private_id rule (a count, never a value)
+            entry["private_ids_armed"] = g.private_ids_armed
         if err:
             entry.update(attempted=False, pushed=False, error=err)
         elif not g.ok:

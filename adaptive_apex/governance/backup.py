@@ -214,6 +214,9 @@ class GuardResult:
 
     #: CL-727: the G4 hits skipped by `ACKNOWLEDGED`, as {commit, path, line, kind}; never a value or hash.
     acknowledged: List[dict] = field(default_factory=list)
+    #: F280 / CL-1129: how many private values armed G4's `private_id` rule for this guard (0 = the rule guarded
+    #: nothing this night, which the record shows rather than hides). A count only, never a value.
+    private_ids_armed: int = 0
 
     @property
     def secret(self) -> bool:
@@ -279,9 +282,10 @@ def _refspec_findings(target: Target, repo: str, allowed: Sequence[Target]) -> L
     return out
 
 
-def scan_added_lines(text: str) -> List[Tuple[str, Optional[str]]]:
+def scan_added_lines(text: str, private: Sequence[str] = ()) -> List[Tuple[str, Optional[str]]]:
     """(kind, path) for each ADDED line of a patch that matches a secret rule,
-    and each `.env` path a patch adds. Never the value."""
+    and each `.env` path a patch adds. Never the value. F280 / CL-1129: an added line carrying
+    one of `private` (see `private_values`) is a `private_id` hit."""
     hits, path = [], None
     for line in text.splitlines():
         if line.startswith("+++ "):
@@ -299,6 +303,7 @@ def scan_added_lines(text: str) -> List[Tuple[str, Optional[str]]]:
             if kind == "assignment" and PLACEHOLDER.search(val):
                 continue
             hits.append((kind, path))
+        hits.extend((PRIVATE_ID_KIND, path) for v in private if v and v in line)
     return hits
 
 
@@ -373,9 +378,10 @@ def acknowledged_by(hit: Hit, entries: Sequence[Acknowledged]) -> Optional[Ackno
     return None
 
 
-def scan_patch_hits(text: str) -> List[Hit]:
+def scan_patch_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
     """Every G4 hit in `git log -p -U0 --format=<_COMMIT_MARK>%H` output, located by commit, path and
-    new-file line. The same rules and placeholder test as `scan_added_lines`; never the value."""
+    new-file line. The same rules and placeholder test as `scan_added_lines`; never the value.
+    F280 / CL-1129: an added line carrying one of `private` is a `private_id` hit, its value as sha256."""
     hits: List[Hit] = []
     commit, path, ln = "", None, 0
     for line in text.splitlines():
@@ -401,7 +407,71 @@ def scan_patch_hits(text: str) -> List[Hit]:
             if kind == "assignment" and PLACEHOLDER.search(val):
                 continue
             hits.append(Hit(commit, path, ln, kind, hashlib.sha256(val.encode("utf-8")).hexdigest()))
+        for v in private:
+            if v and v in line:
+                hits.append(Hit(commit, path, ln, PRIVATE_ID_KIND, hashlib.sha256(v.encode("utf-8")).hexdigest()))
         ln += 1
+    return hits
+
+
+# ------------------------------------------------------------------ G4 private values (F280 / CL-1129)
+#: The kinds of a private-value hit: on an added patch line, and in a commit message. Not in `SECRET_RULES`:
+#: those are SHAPE rules, which CL-727 ruled must not widen; these match one exact value each.
+PRIVATE_ID_KIND = "private_id"
+PRIVATE_ID_MESSAGE_KIND = "private_id_message"
+#: Where the live IBKR account id is held: the code repository's config key (where `live_factory` reads it
+#: today) and, once R-CL1129-1's O2 moves it out of the tracked config, this environment variable. Both are
+#: read, so the rule stays armed across that move.
+PRIVATE_ID_CONFIG = ("config/system.yaml", ("ibkr", "account_id"))
+PRIVATE_ID_ENV = "IBKR_ACCOUNT_ID"
+#: The shortest value that arms the rule. CHOSEN A PRIORI: a substring rule on a value shorter than this would
+#: match ordinary text; an IBKR account id is a letter and seven or eight digits (eight or nine characters).
+PRIVATE_ID_MIN_LEN = 6
+
+
+def private_values(repo: str, *, env: Optional[Dict[str, str]] = None) -> Tuple[str, ...]:
+    """F280 / CL-1129 (R-CL1129-1, O3, PROVISIONAL): the private values G4 refuses to publish, read from where
+    the live value is HELD: `repo`'s working `config/system.yaml` at `ibkr.account_id`, and the
+    `IBKR_ACCOUNT_ID` variable of `env` (default the process environment). Held in memory only; every caller
+    prints, records and compares their sha256 or their count, never the value. A value shorter than
+    `PRIVATE_ID_MIN_LEN`, a null, or an unreadable config arms nothing; the count is on `GuardResult` so an
+    unarmed night is visible. Never a shape: CL-727 ruled G4 must not widen to shape or entropy tests, and a
+    shape would refuse the synthetic fixtures the suite carries (research/R-CL1129-account-id-public-tree.md 1.1)."""
+    vals: List[str] = []
+    rel, keys = PRIVATE_ID_CONFIG
+    try:
+        import yaml
+        with open(os.path.join(repo, rel), encoding="utf-8") as fh:
+            node = yaml.safe_load(fh)
+        for k in keys:
+            node = node.get(k) if isinstance(node, dict) else None
+        if node is not None:
+            vals.append(str(node).strip())
+    except Exception:                                   # noqa: BLE001 - an unreadable config arms nothing
+        pass
+    e = (os.environ if env is None else env).get(PRIVATE_ID_ENV)
+    if e:
+        vals.append(str(e).strip())
+    out: List[str] = []
+    for v in vals:
+        if len(v) >= PRIVATE_ID_MIN_LEN and v not in out:
+            out.append(v)
+    return tuple(out)
+
+
+def scan_message_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
+    """F280 / CL-1129: a `private_id_message` hit for each commit whose message, in
+    `git log --format=<_COMMIT_MARK>%H%n%B` output, carries one of `private`. A message is published with its
+    commit, and a patch-only rule passed one real occurrence (241a36e0). Never the value."""
+    hits: List[Hit] = []
+    if not private:
+        return hits
+    for chunk in text.split(_COMMIT_MARK)[1:]:
+        commit, _, body = chunk.partition("\n")
+        for v in private:
+            if v and v in body:
+                hits.append(Hit(commit.strip(), None, None, PRIVATE_ID_MESSAGE_KIND,
+                                hashlib.sha256(v.encode("utf-8")).hexdigest()))
     return hits
 
 
@@ -435,11 +505,16 @@ def registered_by(hit: Hit, ids: FrozenSet[str]) -> bool:
     return hit.kind == "assignment" and hit.value_sha256 in ids
 
 
-def scan_range(repo: str, rng: Sequence[str]) -> List[Hit]:
-    """The G4 hits of the outgoing range `rng` (rev-list arguments), one per matching added line."""
+def scan_range(repo: str, rng: Sequence[str], private: Sequence[str] = ()) -> List[Hit]:
+    """The G4 hits of the outgoing range `rng` (rev-list arguments), one per matching added line; with
+    `private` (F280 / CL-1129), also one per commit message in the range carrying a private value."""
     patch = _git(repo, "log", "-p", "--no-color", "--no-textconv", "--no-ext-diff",
                  "--format=" + _COMMIT_MARK + "%H", "-U0", *rng, timeout=1800).stdout
-    return scan_patch_hits(patch)
+    hits = scan_patch_hits(patch, private)
+    if private:
+        msgs = _git(repo, "log", "--format=" + _COMMIT_MARK + "%H%n%B", *rng, timeout=1800).stdout
+        hits.extend(scan_message_hits(msgs, private))
+    return hits
 
 
 def _identities(repo: str, rev_args: Sequence[str]) -> List[Tuple[str, str]]:
@@ -466,19 +541,22 @@ def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], d
                     extra_identities: Iterable[str],
                     acknowledged: Sequence[Acknowledged] = (),
                     acked_out: Optional[List[dict]] = None,
-                    registered: FrozenSet[str] = frozenset()) -> List[Finding]:
+                    registered: FrozenSet[str] = frozenset(),
+                    private: Sequence[str] = ()) -> List[Finding]:
     """G4 and G5(a)-(c) over the outgoing range `rng` (rev-list arguments).
     `rh` is the remote head when this repository knows it, else None.
     CL-727: a G4 hit whose exact (commit, path, line, kind, value sha256) is in `acknowledged` is skipped
     and appended to `acked_out` as {commit, path, line, kind}; every other hit refuses, and the finding
     names its commits.
     CL-1073 (R-CL1073-2, PROVISIONAL): an `assignment` hit whose value hash is in `registered` (see
-    `registered_ids`) is skipped too, and appended as {commit, path, line, kind, by: "registered_id"}."""
+    `registered_ids`) is skipped too, and appended as {commit, path, line, kind, by: "registered_id"}.
+    F280 / CL-1129: `private` arms the `private_id` rule (patch lines and commit messages); its hits are never
+    acknowledged or registered away (`registered_by` skips `assignment` hits only)."""
     f: List[Finding] = []
     # G4
     validate_acknowledged(acknowledged)
     new_hits = []
-    for h in scan_range(repo, rng):
+    for h in scan_range(repo, rng, private):
         if acknowledged_by(h, acknowledged) is not None:
             if acked_out is not None:
                 acked_out.append({"commit": h.commit, "path": h.path, "line": h.line, "kind": h.kind})
@@ -522,25 +600,35 @@ def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], d
 
 def guard_range(repo: str, old: str, new: str, *, delete_fraction: float = DELETE_FRACTION,
                 extra_identities: Iterable[str] = (),
-                acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED) -> List[Finding]:
+                acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED,
+                private: Sequence[str] = ()) -> List[Finding]:
     """The content rules alone (G4, G5(a)-(c)) for the range `old..new`, as if
-    `old` were the remote head: what the replay over real history asks."""
+    `old` were the remote head: what the replay over real history asks.
+    F280 / CL-1129: `private` is OPT-IN here (default none), so the replays other rows' gates run measure what
+    they measured; `guard` arms it by default."""
     return _range_findings(repo, [new, "--not", old], new, old, delete_fraction, extra_identities,
-                           acknowledged, registered=registered_ids(repo, new))
+                           acknowledged, registered=registered_ids(repo, new), private=private)
 
 
 def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Target],
           extra_identities: Iterable[str] = (), delete_fraction: float = DELETE_FRACTION,
           fsck: bool = True, acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED,
-          registry: Optional[Tuple[str, str]] = None) -> GuardResult:
+          registry: Optional[Tuple[str, str]] = None, private: Optional[Sequence[str]] = None,
+          env: Optional[Dict[str, str]] = None) -> GuardResult:
     """Every finding that refuses a push of `target` from `repo` when the remote
     head is `rh` (read by `remote_head`). Empty findings = the push may run.
     `registry` is the (repository, rev) whose committed cluster table supplies G4's registered ids; None reads
     `repo`'s own head being pushed (CL-1073). F104 / CL-1105 (Hussain, 2026-12-08, option (a)): the vault has no
-    table, so the nightly names the CODE repo and the head it pushes for the repo; an unreadable one skips nothing."""
+    table, so the nightly names the CODE repo and the head it pushes for the repo; an unreadable one skips nothing.
+    F280 / CL-1129: `private` None (the default) arms the `private_id` rule from `private_values` of the code
+    repository (`registry`'s, else `repo`) and `env`; the count lands on `private_ids_armed`."""
+    if private is None:
+        private = private_values((registry or (repo,))[0], env=env)
+    private = tuple(private)
     lh_r = _git(repo, "rev-parse", "--verify", "-q", target.ref + "^{commit}")
     lh = lh_r.stdout.strip() or None
     res = GuardResult(target.name, lh, rh)
+    res.private_ids_armed = len(private)
     f = res.findings
     f.extend(_refspec_findings(target, repo, allowed))
     if lh is None:
@@ -569,7 +657,7 @@ def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Tar
         return res
     f.extend(_range_findings(repo, rng, lh, rh if rh_known else None, delete_fraction, extra_identities,
                              acknowledged, res.acknowledged,
-                             registered=registered_ids(*(registry or (repo, lh)))))
+                             registered=registered_ids(*(registry or (repo, lh))), private=private))
     # G5(d)
     cfg = _git(repo, "config", "--local", "--list").stdout
     if re.search(r"(?m)^core\.worktree=", cfg):

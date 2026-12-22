@@ -372,10 +372,12 @@ def arm_yaml():
     from adaptive_apex.governance.yaml_scalar_edit import EditRefused, set_scalars
     with open(REPO / "config" / "system.yaml", encoding="utf-8", newline="") as fh:
         real = fh.read()
+    # F280 / CL-1129: the live account id is read from the config, never written here as a literal
+    live_id = (yaml.safe_load(real).get("ibkr") or {}).get("account_id")
     edits = [{("ibkr", "account_id"): "U99999999"},
              {("ibkr", "symbol_to_conid", "SGLN"): "11111111"},
              {("ibkr", "symbol_to_conid", "NEWSYM"): "22222222"},
-             {("ibkr", "account_id"): "U24529019", ("ibkr", "symbol_to_conid", "ISUS"): "59731455"},
+             {("ibkr", "account_id"): live_id, ("ibkr", "symbol_to_conid", "ISUS"): "59731455"},
              {("ibkr", "account_id"): None},
              {("ibkr", "timeout_s"): 12}]
     kept = [_comments(set_scalars(real, e)) for e in edits]

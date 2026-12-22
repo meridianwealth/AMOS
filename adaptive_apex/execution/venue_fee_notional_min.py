@@ -9,7 +9,7 @@ rather than guessing. This is that form.
 
 WHY IT EXISTS — A MEASUREMENT, NOT A PREFERENCE
 ================================================
-IBKR's own what-if arithmetic on account U24529019, measured 2026-10-05 over
+IBKR's own what-if arithmetic on account U****9019, measured 2026-10-05 over
 ISUS (conid 59731455, ISHARES MSCI USA ISLAMIC [LSEETF]) at eight sizes:
 
       qty    notional GBP      commission
