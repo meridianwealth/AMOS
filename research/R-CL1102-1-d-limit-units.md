@@ -123,12 +123,12 @@ the content came through a search snippet only, and nothing is leaned on it.
 | grade | source | what it says | bearing on D0, D1, D2 |
 |---|---|---|---|
 | A | Lakens 2022, "Sample Size Justification", Collabra: Psychology (book chapter section 8.7, https://lakens.github.io/statistical_inferences/08-samplesizejustification.html; the journal page returned 403) | *"There is no literature that helps researchers to choose a desired width of the confidence interval."* *"one solution might be to rely on a generally accepted norm of precision"* | **No source decides between 25% and 50% of a fill's cost.** Whichever is ruled, the number is "chosen a priori" (R1). The ruled words are the "norm" here |
-| A, not read | Maxwell, Kelley & Rausch 2008, Annu. Rev. Psychol. 59:537-563 (AIPE) | plans n so the interval reaches a CHOSEN width (abstract only) | method only; says nothing on the choice |
-| A, not read | Julious 2004, Stat. Med.; Flight & Julious 2016, Pharm. Stat. | non-inferiority is a CI bound against the margin (snippet) | that is condition (c) (R-F68-1, margin 0.5). No source states (d)'s half-width as a fraction of the margin |
-| A, not read | Lindley 1997, The Statistician 46:129-138 | n from expected utility over coverage, length and sampling cost, not a fixed width (snippet) | the decision-consequence view: X should follow from the harm of a wrong promotion. It gives no number |
+| NOT USED (A, not read) | Maxwell, Kelley & Rausch 2008, Annu. Rev. Psychol. 59:537-563 (AIPE) | plans n so the interval reaches a CHOSEN width (abstract only) | method only; says nothing on the choice |
+| NOT USED (A, not read) | Julious 2004, Stat. Med.; Flight & Julious 2016, Pharm. Stat. | non-inferiority is a CI bound against the margin (snippet) | that is condition (c) (R-F68-1, margin 0.5). No source states (d)'s half-width as a fraction of the margin |
+| NOT USED (A, not read) | Lindley 1997, The Statistician 46:129-138 | n from expected utility over coverage, length and sampling cost, not a fixed width (snippet) | the decision-consequence view: X should follow from the harm of a wrong promotion. It gives no number |
 | B, AGAINST | Markov 2019, arXiv 1904.01566 (Bloomberg L.P., calibrated on Bloomberg EMSX data; **Bloomberg sells EMSX and TCA**), https://ar5iv.labs.arxiv.org/html/1904.01566 | *"the mean implementation shortfall is small relative to the variance."* *"Fat tails make the convergence of the sample mean to the true mean slow."* *"there are a number of inconsistent results even when a large number of trades are averaged."* | **argues against both readings working at n = 30 on live fills.** On fat-tailed shortfall, a relative-precision target on a MEAN may need far more fills, and the mean may be the wrong estimator. This shapes; it does not decide (B) |
-| C, not read | US patent 7110974 | SD of the estimation error 59 bps over 3,500 trades (snippet) | order of magnitude only |
-| B, not obtained | Frazzini, Israel & Moskowitz 2018 (AQR, the manager's own executions); Almgren et al. 2005 (Citigroup) | PDFs not decodable, as R-CL1192-1 section 3 found | nothing claimed |
+| NOT USED (C, not read) | US patent 7110974 | SD of the estimation error 59 bps over 3,500 trades (snippet) | order of magnitude only |
+| NOT USED (B, not obtained) | Frazzini, Israel & Moskowitz 2018 (AQR, the manager's own executions); Almgren et al. 2005 (Citigroup) | PDFs not decodable, as R-CL1192-1 section 3 found | nothing claimed |
 
 ### 3.1 What step 2 settles
 
