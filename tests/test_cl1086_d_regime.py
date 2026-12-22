@@ -24,7 +24,8 @@ def _sample(n, sd):
 def test_plant_a_dispersion_the_floor_cannot_absorb_reads_width():
     """RED plant: a sample whose width at the floor is outside the limit, but inside it at
     its own n, is decided by the WIDTH; the record must say so."""
-    dial, n = 8.0, 400                       # limit 2.0
+    # ~~dial 8.0~~ (F68 / CL-1102, 2026-12-22: R-CL1102-1 RULED D1 (addendum 1845), (d)'s limit is 25% of the PER-FILL dial, 0.125 x the dial): 16.0 keeps the limit at 2.0.
+    dial, n = 16.0, 400                      # limit 2.0
     sd = 2.0 / uniform_half_width(1.0, 200)  # inside at 200 and 400, outside at 30
     r = pj.shortfall_ci_gate(_sample(n, sd), cost_dial_bps=dial)
     assert r.met

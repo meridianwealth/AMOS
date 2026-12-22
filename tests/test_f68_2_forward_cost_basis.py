@@ -175,16 +175,27 @@ def test_twin_cl1197_a_full_fill_is_unchanged():
 
 # ------------------------------------------------------------------ CL-1102
 
-def test_plant_cl1102_condition_d_record_names_both_units():
+def test_plant_cl1102_condition_d_limit_is_25pct_of_the_per_fill_dial():
+    """RED on 79915398c: R-CL1102-1 RULED D1 (ledger addendum 1845, Hussain "yes"): (d)'s
+    limit is 25% of the PER-FILL dial, 0.125 x the round-trip cost_dial_bps. A sample whose
+    stopping width sits between 0.125 and 0.25 of the dial was MET under the round-trip reading
+    and is NOT met under the ruled one."""
+    from adaptive_apex.testing.containment import uniform_half_width
     from adaptive_apex.testing.promotion_judge import shortfall_ci_gate
-    r = shortfall_ci_gate([6.2, 29.45] * 20, cost_dial_bps=1.3522)
-    assert r.units and "ROUND TRIP" in r.units and "PER-FILL dial 0.676" in r.units
-    assert "section 51" in r.units and "CL-1102" in r.reason
+    xs = [2.0, 18.0] * 100
+    m = sum(xs) / len(xs)
+    var = sum((x - m) ** 2 for x in xs) / (len(xs) - 1)
+    stop = uniform_half_width(var, len(xs))
+    assert 0.125 * 10.0 < stop <= 0.25 * 10.0
+    r = shortfall_ci_gate(xs, cost_dial_bps=10.0)
+    assert r.limit == pytest.approx(1.25) and r.met is False
+    assert "PER-FILL" in r.units and "1845" in r.units and "CL-1102" in r.reason
 
-
-def test_twin_cl1102_the_decision_and_limit_do_not_move():
+def test_twin_cl1102_a_sample_inside_the_per_fill_limit_is_still_met():
+    """GREEN twin, same path: a tight sample is met under D1, and the 30 floor still refuses."""
     from adaptive_apex.testing.promotion_judge import shortfall_ci_gate
-    r = shortfall_ci_gate([6.2, 29.45] * 20, cost_dial_bps=1.3522)
-    assert r.limit == pytest.approx(0.25 * 1.3522) and r.met is False
+    r = shortfall_ci_gate([9.9, 10.1] * 100, cost_dial_bps=10.0)
+    assert r.met is True
     few = shortfall_ci_gate([1.0] * 10, cost_dial_bps=10.0)
     assert few.met is False and few.units is not None
+

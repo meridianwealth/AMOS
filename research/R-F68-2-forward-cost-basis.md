@@ -361,3 +361,55 @@ marked CL-1185 as "surfaced in the hand-off as a provisional for Hussain's confi
 * It chooses no number, and the live order path's own 1:1 (CL-1118, a venue-order line) is untouched.
 
 So CL-1185 is FIXED as engineering, and nothing about it waits on him.*
+
+
+## Dated note, 2026-12-22 (A2): CL-1102 BUILT as ruled, D1 (R-CL1102-1, ledger addendum 1845)
+
+**The ruling.** Hussain, 2026-12-22, at the amos-assistant terminal, ledger addendum 1845 (081c0b3f), item (14), verbatim:
+*"yes"*, to D1 of `research/R-CL1102-1-d-limit-units.md`: condition (d) reads "25% of the dial" in the per-fill unit,
+so the limit is 0.125 x the round-trip `cost_dial_bps`, and the ruled 4x ruler-to-line ratio holds. The spec's words are
+unchanged. The stated cost is about 1.6 to 2.6 times the fills to stop. Section "Build" above recorded CL-1102 as a
+units field only, deciding nothing. That was correct until this ruling, and it is superseded here.
+
+**The gap (R3).** (d) checked a per-fill sample against a round-trip limit. Its ruler was only 2x finer than condition
+(c)'s per-fill line, not the 4x that T-R3's basis states (`amos_testing_loop_v3.yaml:94`). What the mechanism does that
+no check requires: the `units` record now states the unit that DECIDES, and T-R8's `exchange_rate_from_measurement`
+reads the same gate, so the paper/live rate is replaced only at the same per-fill precision. Nothing else changes.
+
+**The change** (`adaptive_apex/testing/promotion_judge.py`, `shortfall_ci_gate`): ~~`limit = 0.25 * cost_dial_bps`~~ is
+struck in place, and the limit is now `0.25 * (cost_dial_bps / 2.0)`. The `units` text and the reason tag name D1 and
+addendum 1845. `PrecisionResult.units`'s comment and the docstring carry dated notes.
+
+**Plant and twin** (`tests/test_f68_2_forward_cost_basis.py`, edited by function identity; the two CL-1102 nodes of the
+first build are replaced):
+* `test_plant_cl1102_condition_d_limit_is_25pct_of_the_per_fill_dial`. The sample `[2.0, 18.0] x 100` at dial 10 has a
+  stopping width of 1.723 bps, which lies between 1.25 and 2.5. On HEAD 79915398c the gate reads met at limit 2.5, so
+  the plant is RED. With the fix it reads not met at 1.25. Both were run on 2026-12-22.
+* `test_twin_cl1102_a_sample_inside_the_per_fill_limit_is_still_met`. A tight sample is still met, and n = 10 is still
+  refused by the 30 floor. It is GREEN on both HEAD and the fix.
+
+**Four tests encoded the old unit through their dial arithmetic** (dial = 4 x the limit they meant). Each was edited by
+function identity. The dial was doubled so that each test checks the same limit and the same property as before, and
+each carries a struck old value and a dated reason:
+* `tests/test_cl1086_d_regime.py::test_plant_a_dispersion_the_floor_cannot_absorb_reads_width`: dial 8.0 to 16.0
+  (limit 2.0).
+* `tests/test_cl1086_eb_width.py::test_plant_regime_reads_the_eb_width_that_stops`: dials 71.524 and 404.904 to
+  143.048 and 809.808 (limits 17.881 and 101.226).
+* `tests/test_r_f23_1_switch.py::test_the_stopping_half_width_is_containments_uniform_half_width`: 4 x to 8 x the
+  bound.
+* `tests/test_f68_forward_cost_basis.py::test_condition_d_is_unchanged_as_ruled`: this test pinned the round-trip reading
+  as "unchanged as ruled". The ruling changed it, so it now asserts 1.25, and its docstring is struck with a dated note.
+
+None of the four is a scenario or a threshold check that is being moved to fit a build (R3). Each restates, in the
+ruled unit, the limit its own docstring names.
+
+**Counts.** On the 18 test files that import the gate, measured on this tree: 257 collected and 257 passed at
+79915398c before the edit, and 257 collected and 257 passed after it.
+
+**Measured effect** (step 1 of the four-step note, from the live stores, not re-measured here). The 30 floor still
+decides 7 of the 9 strategies. S-BG-7669 stops at 39 fills instead of 30, and S-BG-7685 at 43 instead of 30.
+
+**Break-test (drill step 14).** This build re-opens no settled ruling: it carries one out. It duplicates no module,
+because the limit is still computed in one place. Its cost difference is the fills-to-stop cost that was stated and
+ruled. Reused holdout, hindsight labels, small N per cell and uncounted trials do not apply, because no figure was
+chosen from data. 0.125 is the ruled reading of the spec's own 25%.

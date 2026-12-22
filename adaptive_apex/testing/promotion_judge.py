@@ -104,10 +104,13 @@ class PrecisionResult:
     #: (`testing/eb_width.py`). None below the floor.
     stop_basis: Optional[str] = None
     #: F68 / CL-1102 (session A2, 2026-12-21): the UNITS of `limit` against the sample, recorded and
-    #: never deciding. (d)'s limit is 25% of the dial read as the ROUND TRIP (the ruled words, spec v3
+    #: never deciding. ~~(d)'s limit is 25% of the dial read as the ROUND TRIP (the ruled words, spec v3
     #: T1_exit_up) while its sample is PER-FILL shortfalls and condition (c) halves the same dial
     #: (`containment.contain_cost`). Whether the words mean the per-fill dial is section 51's question
-    #: (R-CL1102-1), never this build's. None where no gate computed it.
+    #: (R-CL1102-1), never this build's.~~ *(struck 2026-12-22, R-CL1102-1 RULED D1 by Hussain, "yes",
+    #: ledger addendum 1845:)* (d)'s limit is 25% of the PER-FILL dial, the unit its sample is in and
+    #: the unit condition (c) reads (`containment.contain_cost`): 0.125 x the round-trip
+    #: `cost_dial_bps`. The spec's words are unchanged. None where no gate computed it.
     units: Optional[str] = None
 
 
@@ -116,6 +119,8 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
                       shortfall_range_bps: Optional[Tuple[float, float]] = None
                       ) -> PrecisionResult:
     """T-R3: 95% CI half-width of mean shortfall ≤ 25% of the cost dial,
+    read in the PER-FILL unit of its sample (R-CL1102-1 RULED D1, ledger addendum 1845: the limit
+    is 0.125 x the round-trip `cost_dial_bps`; the spec's words are unchanged),
 
     Named for what it measures (a CI half-width on shortfall), NOT
     "precision": §46.7's sentinel forbids detector precision/recall
@@ -132,18 +137,23 @@ def shortfall_ci_gate(shortfalls_bps: Sequence[float], *,
     empirical-Bernstein width over the sample scaled by that range, and a sample holding a value
     outside it is REFUSED by name. Without it, the plug-in stop below is unchanged."""
     n = len(shortfalls_bps)
-    limit = 0.25 * cost_dial_bps
+    # ~~`limit = 0.25 * cost_dial_bps`~~ (struck 2026-12-22, F68 / CL-1102, R-CL1102-1 RULED D1 by
+    # Hussain, "yes", ledger addendum 1845; research/R-CL1102-1-d-limit-units.md): 25% of the
+    # PER-FILL dial, half the round-trip `cost_dial_bps`, so T-R3's ruled 4x ruler-to-line ratio holds
+    # against condition (c)'s per-fill line. Stated cost: about 1.6 to 2.6 times the fills to stop.
+    # T-R8's `exchange_rate_from_measurement` reads this same gate and so the same limit.
+    limit = 0.25 * (cost_dial_bps / 2.0)
     if cost_dial_bps <= 0:
         raise JudgeMisuse("a non-positive cost dial cannot bound a ruler")
-    # F68 / CL-1102: both units on the record; the decision below is unchanged.
+    # F68 / CL-1102: both units on the record. ~~the decision below is unchanged~~ (struck
+    # 2026-12-22, addendum 1845: D1 moves the limit above, and so the decision).
     from dataclasses import replace as _replace
-    units = (f"limit {limit:.3f}bps = 25% of the cost dial {cost_dial_bps:.3f}bps read as the "
-             f"ROUND TRIP (the ruled words, testing spec v3 T1_exit_up) = 50% of the PER-FILL dial "
-             f"{cost_dial_bps / 2:.3f}bps; the sample is per-fill shortfalls, and condition (c) "
-             f"reads the same dial halved (containment.contain_cost). A per-fill reading of the "
-             f"words, 25% of {cost_dial_bps / 2:.3f}bps = {0.125 * cost_dial_bps:.3f}bps, is "
-             f"section 51's question R-CL1102-1 and is NOT applied (F68 / CL-1102)")
-    _tag = "; limit = 25% of the round-trip dial (CL-1102)"
+    units = (f"limit {limit:.3f}bps = 25% of the PER-FILL dial {cost_dial_bps / 2:.3f}bps "
+             f"(the round-trip cost dial {cost_dial_bps:.3f}bps halved); the sample is per-fill "
+             f"shortfalls, and condition (c) reads the same per-fill dial "
+             f"(containment.contain_cost). R-CL1102-1 RULED D1, ledger addendum 1845 "
+             f"(F68 / CL-1102)")
+    _tag = "; limit = 25% of the per-fill dial (CL-1102, D1)"
     if shortfall_range_bps is not None and not (
             float(shortfall_range_bps[1]) > float(shortfall_range_bps[0])):
         raise JudgeMisuse(f"declared shortfall range {tuple(shortfall_range_bps)} is empty")
@@ -451,7 +461,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
         # called with the two as if one unit, so a cost up to 2x the model
         # read contained. `contain_cost` names both units and the margin.
         # (d) below is unchanged: its "25% of the dial" with n counted in
-        # fills is the testing spec's own words (T1_exit_up).
+        # fills is the testing spec's own words (T1_exit_up). *(Dated note,
+        # 2026-12-22, F68 / CL-1102: (d) now reads those words in the per-fill
+        # unit, R-CL1102-1 RULED D1, addendum 1845; see `shortfall_ci_gate`.)*
         from adaptive_apex.testing.containment import contain_cost
         # CL-225 (2026-10-14): the flat split and the fills' source only
         # feed the record's two-sided `fidelity` reading; (c) never reads it.

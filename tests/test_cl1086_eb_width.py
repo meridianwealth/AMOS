@@ -70,9 +70,10 @@ def test_plant_the_shipped_width_is_the_gate_reference_on_the_live_pool():
 
 
 def test_plant_regime_reads_the_eb_width_that_stops():
-    # live pool's median (d) limit 17.881 = 0.25 x 71.524; max 101.226 = 0.25 x 404.904
-    w = shortfall_ci_gate(LIVE_POOL, cost_dial_bps=71.524, shortfall_range_bps=(0.0, RANGE_IBKR))
-    f = shortfall_ci_gate(LIVE_POOL, cost_dial_bps=404.904, shortfall_range_bps=(0.0, RANGE_IBKR))
+    # live pool's median (d) limit 17.881 = ~~0.25 x 71.524~~; max 101.226 = ~~0.25 x 404.904~~
+    # (F68 / CL-1102, 2026-12-22: R-CL1102-1 RULED D1 (addendum 1845), (d)'s limit is 25% of the PER-FILL dial: limit = 0.125 x dial, so the same two limits are 0.125 x 143.048 and 0.125 x 809.808)
+    w = shortfall_ci_gate(LIVE_POOL, cost_dial_bps=143.048, shortfall_range_bps=(0.0, RANGE_IBKR))
+    f = shortfall_ci_gate(LIVE_POOL, cost_dial_bps=809.808, shortfall_range_bps=(0.0, RANGE_IBKR))
     assert (w.met, w.regime) == (False, "width")
     assert (f.met, f.regime) == (True, "floor")
     assert w.stop_basis.startswith("PrPl-EB") and f.stop_basis.startswith("PrPl-EB")

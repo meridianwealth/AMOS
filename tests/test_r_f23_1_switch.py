@@ -50,9 +50,10 @@ def test_the_stopping_half_width_is_containments_uniform_half_width():
         xs = [rng.gauss(0.5, 3.0) for _ in range(n)]
         s2 = _sample_sd(xs) ** 2
         expect = uniform_half_width(s2, n)
-        r = shortfall_ci_gate(xs, cost_dial_bps=4 * expect * 1.000001)
+        # ~~4 x~~ the bound (F68 / CL-1102, 2026-12-22: R-CL1102-1 RULED D1 (addendum 1845), (d)'s limit is 25% of the PER-FILL dial: limit = 0.125 x dial, so the dial is 8 x the bound)
+        r = shortfall_ci_gate(xs, cost_dial_bps=8 * expect * 1.000001)
         assert r.met                              # exactly at the bound
-        r2 = shortfall_ci_gate(xs, cost_dial_bps=4 * expect * 0.999999)
+        r2 = shortfall_ci_gate(xs, cost_dial_bps=8 * expect * 0.999999)
         assert not r2.met
 
 

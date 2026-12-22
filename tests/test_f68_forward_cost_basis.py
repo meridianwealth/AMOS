@@ -75,11 +75,12 @@ def test_the_margin_is_the_one_the_pre_registered_rule_adopts():
 
 
 def test_condition_d_is_unchanged_as_ruled():
-    """(d)'s 25% of the round-trip dial with n in fills is the spec's own
-    words; F68 does not touch it."""
+    """~~(d)'s 25% of the round-trip dial with n in fills is the spec's own
+    words; F68 does not touch it.~~ *(F68 / CL-1102, 2026-12-22: R-CL1102-1 RULED D1 (addendum 1845), (d)'s limit is 25% of the PER-FILL dial: the spec's words are unchanged and
+    are read in the per-fill unit, so the limit is 0.125 x the round-trip dial.)*"""
     from adaptive_apex.testing.promotion_judge import shortfall_ci_gate
     r = shortfall_ci_gate([5.0 + 0.01 * i for i in range(40)], cost_dial_bps=10.0)
-    assert r.limit == pytest.approx(2.5)
+    assert r.limit == pytest.approx(1.25)   # ~~2.5~~ (D1, addendum 1845)
 
 
 # ------------------------------------------------------------ CL-208 T-R7
