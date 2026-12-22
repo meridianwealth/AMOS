@@ -220,3 +220,40 @@ judge mechanism, not outcome.
 predicts this, and scores S9 only.
 
 **Four-step: step 3 of 4**
+
+
+## 8. Step 4c: pre-registration 2 (fixed before the gate runs on its seeds)
+
+*Why a second one:* see section 6. No seed below has been run.
+
+**Gate:** scripts/mc_cl1520_s9_replant_2.py (the wrapper, committed alone after this section)
+**Gate under test:** scripts/mc_cl1520_s9_replant.py
+at blob b239255dfbc3798d2d6be625c2e89fd38e19df96
+**Gate under test:** scripts/mc_f70_data_acts.py
+at blob e519b48d3641437e1926a034ce700c529d68f70d
+**Seeds:** 20270303 and 20270304, one run each, records artifacts/mc_cl1520_s9/prereg2_run1.json and
+prereg2_run2.json. Neither seed was run before.
+**Seeds already seen (design only, never scored here):** 20261013, 20270301, 20270302.
+
+**Deciding inputs:** C1, C2, C4
+
+**Criteria, restated verbatim from pre-registration 1 (57793e8a), nothing moved:**
+- **C1:** `none` reads S9 True.
+- **C2:** `both` reads S9 False with `s9a_young_read_already_adjusted` > 0, so it is red by the fault,
+  not by starvation.
+- **C4:** the whole gate under `both` reads S9 False.
+
+**Outcome rule:** GREEN if C1, C2 and C4 hold on both seeds. Otherwise RED, and O1 is not recommended.
+
+**Reported, deciding nothing, with predictions:**
+- `single_cl261` and `single_hold` read S9 True.
+- Under `both`, S7 may also read False where the seed's worlds hold young-seam rows. The first round saw
+  this on 20270301 and 20270302.
+- Every other invariant reads True.
+
+**Feasibility:** each seed's S9 worlds held 217 to 238 young discernible rows in the first round. A
+seed with zero young rows would starve C1 and C2, and the wrapper reports the run RED if `none` has no
+young rows.
+
+The wrapper's one addition: it refuses to run unless both gates under test are at their pinned blobs,
+and the record carries both blobs.
