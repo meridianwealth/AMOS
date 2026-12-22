@@ -341,3 +341,41 @@ on the same worlds:
       wherever the reader holds nothing (the twin); and (d) at 16,000 days,
       D-HEAD's permissive rate on M-fxoff exceeds D-ALIGN's by at least 0.05.
   DP. Plant: D-ALIGN with M-unrel read aligned must measure it (I2 breaks).
+
+## Amendment 8 — 2026-12-22: B1 re-registered in the POOLED form (§46.3; RULED)
+
+Ruled by Hussain on 2026-12-22, ledger addendum 1845 item (10), R-CL1470-1,
+his answer verbatim "3" (option O5 of `research/R-CL1470-cl409-flip-localised.md`).
+Written before any code for it and before any run on the seeds it declares.
+
+Why. CL-966 (F14, a ruled build at 1e488098) folded weekend returns, and
+moved seed 4090's k = 4 B-END count from 53 to 49 of 999: one count short of
+B1's margin in one cell. Round 1, the gate as registered above, therefore
+reads decision B RED. Over the thirteen post-CL-966 seeds read in that note,
+B1's every-cell form fails on 2 while every per-seed margin is positive, and
+pooled over the fresh seeds 14701-14705 B-HOLD is over B-END at both k
+(k = 4 margin 0.0663, p 2.0e-20; k = 8 margin 0.1770, p 3.8e-30), the plant
+not over (note section 5).
+
+B1 is replaced, from this amendment on, by:
+
+  B1. B-HOLD is adopted over B-END iff, at each k, pooled over the FRESH
+      seeds 14706, 14707, 14708, 14709 and 14710 (200 worlds each, the same
+      worlds rule as experiment A), B-END's PERMISSIVE count over its scored
+      count exceeds B-HOLD's by at least 0.05 with the two-proportion z-test
+      (`two_prop_p`) at p < 0.01. A tie goes to B-END, the shipped rule.
+      Same margin, same bar; only the every-cell requirement is dropped.
+      The seeds are chosen a priori: the next five after the R-CL1470-1
+      test's, none of them run before this amendment.
+  B1-P. Plant (added, the severity check): pooled over the same fresh seeds,
+      B-PLANT (BP's arm, which reproduces B-END) must NOT read over B-END at
+      either k: a margin below 0.05, or p at least 0.01.
+  Reported, deciding nothing: each seed's per-k margin, fresh and gate
+      seeds; and ROUND 1, the every-cell B1 as registered above, read on the
+      gate's own seeds 20261027, 409 and 4090.
+
+Unchanged: experiment B still runs on the gate's own seeds as well, and B2,
+BI, BP, the twin and the account are read as registered on EVERY seed B runs
+(the gate's three and the five fresh), which can only make them harder to
+meet. Experiments A, C and D, their seeds and every other decision are
+unchanged.
