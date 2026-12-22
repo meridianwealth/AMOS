@@ -249,7 +249,7 @@ CLUSTERS = (
                   "mechanism proposer exists so a UU lead has no path to a "
                   "stated mechanism; and a screen's trial id is keyed on the "
                   "SHAPE so 10 of 16 effects inherit another rule's verdict",
-        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76", "975", "1064", "1394"),
+        rows=("21", "34", "77", "113", "189", "190", "219", "249", "269", "22", "76", "975", "1064", "1394", "1555"),
         founded_on=("21", "34", "77", "113"),
         files=("adaptive_apex/research/edge_screen.py",
                "adaptive_apex/research/screen_core.py"),
