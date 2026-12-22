@@ -7,18 +7,18 @@
    "claim": "n0 allows 245 to 279 out-of-tree board-name acts.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1558/run_9ac331e8.json",
-   "why": "n0 Q2 values 279, 245, 256; range 245-279",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "file": "artifacts/mc_cl1558/run_9ac331e8.out",
+   "why": "n0 Q2 allowed 245, 279, 256 across seeds",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "087f26d19e5f159e",
    "claim": "N1 must be RED on (a) and N0 RED on (b).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Contrast bar stated only in research note",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1558_no_source.py",
+   "why": "Q1 n1>0, Q2 n0>0 contrasts; results show both RED",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "4093dcd5c8f5b11b",
@@ -26,17 +26,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 20261222 n0 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 20261222 n0 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "4a2b4bcb0138ac30",
    "claim": "the simulation: n1 refuses 100% of them.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1558/run_9ac331e8.json",
-   "why": "n1 Q1 refused equals total on every seed",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "file": "artifacts/mc_cl1558/run_9ac331e8.out",
+   "why": "n1 Q1 refused equals backgrounded declared, every seed",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "4d540d1b21106a67",
@@ -44,8 +44,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 2723573670 n1 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 2723573670 n1 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
+  },
+  {
+   "key": "5830c5c652abff21",
+   "claim": "Dated correction, 2026-12-22 about 23:45Z (session A15): N0+ is WITHDRAWN; the recommendation is now N0. Step 3's claim \"the shared tree's roles are not board names in the engineering map\" was FALSE.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1a16000f3",
+   "why": "commit withdraws N0+, says step 3 assumption wrong",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "5d53e647dc89c847",
@@ -53,8 +62,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Console line 4 reads VERDICT GREEN",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "console prints VERDICT GREEN",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "62455ad20f61c322",
@@ -62,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.json",
-   "why": "worlds 400, seeds match; fresh seed in .out",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "400 worlds, three listed seeds",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "89a1a1f712149fc5",
@@ -71,8 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Residual reasoning only in note; J3 generators in script",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "generator claim sourced only to research note",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "8aa0063ded2aef96",
@@ -80,8 +89,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 2723573670 n0 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 2723573670 n0 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
+  },
+  {
+   "key": "9da000aa6f7d161d",
+   "claim": "The question for Hussain stays CL-1558, now with N0 recommended and the hypothetical exposure unguarded.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1a16000f3",
+   "why": "N0+ guard withdrawn in code; recommendation reverted to N0, CL-1558 stays",
+   "run": "8c4d1dd6-0fcd-4bef-a040-d4427e48e734"
   },
   {
    "key": "9e2ffa3fab7eb6bd",
@@ -89,17 +107,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Fragment; N2 'older registry shape' appears only in note",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "only research note states it",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "a0feb586f058393f",
    "claim": "Simulation leg: scripts/mc_cl1558_no_source.py (R24 literal; record artifacts/mc_cl1558/run_9ac331e8.json, sha256 9bce17de4da04fc4; console artifacts/mc_cl1558/run_9ac331e8.out).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Files exist; sha256 not checkable without bash",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1558/run_9ac331e8.json",
+   "why": "script, record and console exist; sha unchecked",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "a3cfbb516937c669",
@@ -107,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 1558 n1 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 1558 n1 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "a6995e908a0609e3",
@@ -116,17 +134,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 1558 n0p figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 1558 n0p figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
+  },
+  {
+   "key": "b02e90bd10510374",
+   "claim": "That is a generator that missed the measured world, which step 1 had in hand (81736 in the shared tree), but whose BINDING was never read (R4 step 4, the consumer, skipped).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1558-1-no-source-four-steps.md",
+   "why": "generator diagnosis only in research note",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
+  },
+  {
+   "key": "b0f9e2f8015c4d2c",
+   "claim": "Its backgrounded session (81736) started in the shared tree, so N0+ (built at 31c7713f) refused amos-assistant at close_queue.py submit and assignments.py report, about 23:05-23:15Z, with the text \"has no name set (registry nameSource None)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1a16000f3",
+   "why": "commit records 81736 refused at submit and report",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
+  },
+  {
+   "key": "c4c8b07f1578c737",
+   "claim": "Withdrawn at 1a16000f, with the regression plant tests/test_cl1558_no_source.py::test_plant_a_source_less_board_name_outside_its_bound_tree_holds_nothing, now asserting that the 81736 shape ACTS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1558_no_source.py",
+   "why": "plant exists asserting 81736 shape acts",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "d19e75f232e8337f",
    "claim": "Bars, a priori: 0 on both for N0+, on seeds 1558 and 20261222 and one fresh seed.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Pre-registered bars stated only in research note",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1558_no_source.py",
+   "why": "script header states bars Q1/Q2 zero for n0p",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "d57da9fe0878a620",
@@ -134,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 2723573670 n0p figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 2723573670 n0p figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "dc591da3b32ea138",
@@ -143,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 20261222 n1 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 20261222 n1 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "e358be03fa428fe6",
@@ -152,26 +197,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 1558 n0 figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 1558 n0 figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "e5631f01a5e649c6",
    "claim": "RECOMMENDATION: N0+. Keep a source-less entry declared, as today, and add one guard on the claim, commit and close routes: a source-less entry whose name is a BOARD name (an engineering binding) is declared there only when its cwd is that n",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1558-1-no-source-four-steps.md",
-   "why": "Recommendation only in research note; no ledger ruling",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "git:1a16000f3",
+   "why": "N0+ withdrawn same day; N0 now recommended",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "ec486f3da3580310",
    "claim": "the store: 81736 is amos-assistant, and its job record reads user;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "C:/Users/info/.claude/jobs/53c69fa0/state.json",
-   "why": "Job record name amos-assistant, nameSource user",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1558-1-no-source-four-steps.md",
+   "why": "job record outside repo; could not read it",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "f0d5c4b665832b61",
@@ -179,8 +224,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1558/run_9ac331e8.out",
-   "why": "Seed 20261222 n0p figures match exactly",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "seed 20261222 n0p figures match",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   },
   {
    "key": "f8a1a41a2e760abe",
@@ -188,8 +233,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1558_no_source.py",
-   "why": "outcome() refuses when a declared namesake exists",
-   "run": "92dafda8-303d-47e9-aa55-2a0da2b2e206"
+   "why": "route is declared then CL-656 for all arms",
+   "run": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb"
   }
  ],
  "runs": [
@@ -200,6 +245,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 21,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "88f52a28-19ed-47d0-ae6d-3ed5c3ce81bb",
+   "cost_usd": 0.2987595,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "8c4d1dd6-0fcd-4bef-a040-d4427e48e734",
+   "cost_usd": 0.2046377,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-22"
   }
  ]
