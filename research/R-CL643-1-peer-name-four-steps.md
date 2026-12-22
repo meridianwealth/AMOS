@@ -152,3 +152,24 @@ The miss is R-CL643's own older-shape rule (`session_identity.Entry.generated`: 
 - the simulation: o2 refuses 0 of 1,510 to 1,681 such acts and lets no shared-name act through.
 
 They DISAGREE on whether the identity reading is safe against generated names. The simulation shows that the no-source admission, which predates this ask, lets generated names through at the same rate under o0 and o2. The vendor documents generated titles as ordinary (S1, S2). The store holds one no-source spare today. O2 neither causes nor cures that, so the recommendation stands as O2, presented with the Q2 miss and with the no-source admission raised as a separate row.
+
+## 6. Step 1 (b) — Hussain's added condition, each reading broken alone on our stores
+
+**The condition** (Hussain, relayed by amos-assistant 2026-12-22, verbatim): *"can w atleast have it so there's one builder in one worktree at one time at the time of claim? i dont want a situation where our project gets jeopardized"*. The assistant's specification: when the claim, commit or close route accepts a background session's name by its bound worktree, it must ALSO refuse if more than one live Claude session (any name, any kind, spares excluded) has that worktree as its cwd at that moment. CL-656's namesake refusal stays.
+
+**Measured, 2026-12-22 about 22:05Z, live registry, read-only.** 16 distinct cwds among the live entries. Two hold more than one live entry:
+- `wt-A14`: `77816.json` A14 (bg, `"user"`, busy) and `76164.json` `ab7af9ff` (bg, no source, **`"spare": true`**, idle).
+- the shared tree: `amos-assistant` (interactive, `"user"`), `live-review` (interactive, `"user"`), `49112.json` `1e267e6a` (bg, no source, **`"spare": true`**), and `81736.json` named `amos-assistant` (bg, NO source, status `shell`, not a spare).
+
+A spare is a pre-started daemon process waiting to become the next background session (the daemon log calls them `(spare)`: *"bg spawned ab7af9ff (spare)"*). It runs no conversation and makes no act. The registry marks it with `"spare": true`. Every other entry read carries no `spare` field.
+
+**Readings of the condition, each broken alone:**
+- C0. **Count every live entry with that cwd.** BROKEN: wt-A14 reads 2 now (A14 and its spare), so A14 would be refused for a process that does nothing. The spare is exactly the false refusal the assistant named.
+- C1. **Count live non-spare entries with that cwd** (spare means `"spare": true`). wt-A14 reads 1 and A14 acts. A second builder, of any name or kind, started in wt-A14 makes 2 and both are refused. Breaks found:
+  - (a) a spare that becomes a session drops its `spare` flag and counts from then on. That is the right moment.
+  - (b) a parked interactive terminal viewing a bg job (CL-767's viewer) shares no cwd entry of its own unless it was started there. When it was, it counts. That is stricter than CL-767, and Hussain's words ask for strict.
+  - (c) the shared tree holds two or more non-spare sessions by design (amos-assistant, live-review). C1 must therefore apply only where the route accepts a name BY ITS BOUND WORKTREE (the vouching path), or every assistant act would be refused. Scoped that way, it does not reach the shared tree's `"user"`-named roles.
+- C2. **Apply C1 to every act, not only the vouched path.** BROKEN by (c): the shared tree's two roles would be refused on every commit. Hussain's words are scoped to a builder in a worktree.
+- C3. **Apply C1 to every act whose cwd is a WORKTREE bound to an engineering session, whatever the name's source.** This reaches the interactive builders too (15 of the 18 live sessions are interactive, all `"user"`). It matches the words *"one builder in one worktree at one time"* more fully than C1, which guards only the background path. No live case breaks it now: every worktree but wt-A14 holds one non-spare entry, and wt-A14's second entry is its spare.
+
+Left for step 3: C1 (as specified) and C3 (the wider reading of his words). C0 and C2 are broken.
