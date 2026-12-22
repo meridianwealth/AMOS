@@ -1,0 +1,4 @@
+FIX BLAST 18391c008 -> 36326c14d, run day 2026-12-22: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 3227.0s, after rc=0 2896.7s)
+  noise (flaps run to run): ARCH.append_only.bg_batch_control.jsonl, ARCH.append_only.bg_rejudge.jsonl, ARCH.append_only.emit_times.jsonl, ARCH.append_only.shadow_exit_answers.jsonl, HC.false_alarms
+  code differing from 18391c008: adaptive_apex/data_vendors/aux_feeds.py, tests/test_cl1480_breadth_break_reading.py
+written: research/data/R-CL1480/cl1499_fix_blast_36326c14.json

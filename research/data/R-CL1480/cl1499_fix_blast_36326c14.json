@@ -1,0 +1,42 @@
+{
+ "after": "36326c14",
+ "after_run": {
+  "rc": 0,
+  "seconds": 2896.7,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 2809.0,
+  "stderr_tail": ""
+ },
+ "after_sha": "36326c14d",
+ "appeared": [],
+ "base": "36326c14^",
+ "base_sha": "18391c008",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 36326c14d",
+ "before_run": {
+  "rc": 0,
+  "seconds": 3227.0,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/data_vendors/aux_feeds.py",
+  "tests/test_cl1480_breadth_break_reading.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.bg_batch_control.jsonl",
+  "ARCH.append_only.bg_rejudge.jsonl",
+  "ARCH.append_only.emit_times.jsonl",
+  "ARCH.append_only.shadow_exit_answers.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 753,
+ "questions_before": 753,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
