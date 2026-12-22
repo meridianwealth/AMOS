@@ -6,7 +6,7 @@ A5's lead (`research/R-F68-2026-12-21-station1-leads.md`): the limit is RULED sp
 section 51, and a build may only make (d)'s record name both units. That record is built, and changes no
 decision (`PrecisionResult.units`).
 
-**Four-step: step 3 of 4** (step 4 pre-registered below)
+**Four-step: step 4 of 4**
 
 ## 1. The question
 
@@ -263,3 +263,45 @@ D0's STOP, N50 and MISS are reported beside D1's, and decide nothing.
 * **K2 fails.** D1 is unreachable inside a year at a dispersion the worlds treat as ordinary. That goes to him as an open trade between
   the ruled ratio and the fill budget (T-R3 against T-R4/T-R6), with D0 as the named alternative. It is NOT a reason to choose D0 here.
 * **A plant comes back GREEN.** The gate is broken, and it is repaired under a new pre-registration before anything is read.
+
+## 6. Step 4: results (against the pre-registration 1f1fbfc7; gate 8e650e25)
+
+The gate ran on 2026-12-22 on seeds 1102, 20261222 and fresh 7731102, with 500 paths per world. The records are
+`artifacts/mc_cl1102_d_limit_units/seed_<n>.txt` (three). **Disclosed:** one 20-path smoke run on seed 1 was written to scratch before the
+gate was committed. It counted nothing, and its numbers match the shape below.
+
+**Verdict: GREEN on every seed.** K1 and K2 hold, P-D0 and P-OUT are RED, and the twin is GREEN.
+
+| world (R / d, s) | D0 N50 | D0 MISS | D1 N50 | D1 MISS | STOP (both) |
+|---|---|---|---|---|---|
+| 1.5, 0.25 | 30 | 0.000 | 48 | 0.000 | 1.000 |
+| 1.5, 0.5 | 30 | 0.002-0.004 | 61-62 | 0.000 | 1.000 |
+| 4.5, 0.25 | 68 | 0.000 | 137 | 0.000 | 1.000 |
+| 4.5, 0.5 | 70 | 0.000 | 147 | 0.000 | 1.000 |
+| 4.5, 1.0 | 81-82 | 0.014-0.030 | 211-213 | 0.000 | 1.000 |
+
+### 6.1 What the results say, including what they say against the recommendation
+
+* **D1 delivers the ruled ratio.** At its stop the mean lies within a quarter of the line on every path (MISS 0.000).
+* **D0 nearly delivers it too.** Its MISS is at most 0.030, so on bounded fills the empirical-Bernstein width's own conservatism keeps D0's
+  mean mostly within 0.25 d. D0 departs from the RULED RATIO in its limit, which is the defect P-D0 pins. Its realised error is small in
+  these worlds. **This weakens the case for D1 on outcome, and leaves it on the ruled basis alone.**
+* **The cost of D1 is about 1.6x to 2.6x the fills to stop.** Read against the stores' fill rates (step 1: 17 to 122 a year per strategy,
+  around 30 typical), the median strategy at R = 4.5 d stops at about 2.3 years under D0 and about 4.6 years under D1. That is before
+  pooling (T-R12, per family x venue), which multiplies n. **H = 480 was chosen a priori in R-F68-1 at 8 fills a week. The stores show
+  fewer per strategy, so K2's "inside a year" holds in fills, not in calendar time.** That is stated, and the bar is not moved.
+
+**Agreement:**
+* **The stores (step 1):** the floor decides all 9 today under D0, and D1 delays two.
+* **The sources (step 2):** none decides the number.
+* **The spec's own basis (step 3):** it asks for 4x, which only D1 gives.
+* **The simulation (step 4):** D1 does what the basis asks, at about twice the fills. D0 misses the ratio in its limit, but rarely in its
+  outcome.
+
+The three legs agree that D1 is the ruled ratio and D0 is not. They DISAGREE on whether the difference matters: on bounded fills D0's
+error is already small, and D1's price is years of fills per strategy. **That is a trade between the ruled basis and the fill budget, and
+it is his to make.**
+
+RULINGS: R-CL1102-1, recommendation D1 (the ruled 4x ratio, the per-fill dial), with D0 as the named alternative (the words as read since
+F68 #1: a smaller realised miss than its limit suggests, at half the fills). Asked of Hussain; D0 stays in force. A separate dated note
+corrects the CL-1102 register row's effect sentence (step 1, section 2.1).
