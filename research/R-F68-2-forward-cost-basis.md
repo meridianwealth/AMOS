@@ -351,3 +351,13 @@ access to literature you ask instead of reading abstracts". The five CL-1197 sou
 summariser, so they are marked NOT USED in place. Perold 1988 and Kissell 2006 were already unread. All seven citations
 were sent to amos-assistant to ask Hussain for the full texts. CL-1197's build never rested on them: it rests on the sum
 identity (executed cost in bps of the paper notional = f x bps of the filled notional), which needs no source.*
+
+*Dated note, 2026-12-22 (A2): CL-1185's classification is engineering, not a provisional for Hussain. Section "Classification" above
+marked CL-1185 as "surfaced in the hand-off as a provisional for Hussain's confirm". That was over-cautious, and is withdrawn here.
+* The register row (vault `05-build/open-items.md`, CL-1185) reads Owner `eng` and Needs a ruling `no`, the record's own
+  classification.
+* The build moves no threshold and no policy. It replaces an a-priori stand-in (`GBP_USD_A_PRIORI = 1.0`) with the
+  measured, dated cached cross, through the reader the ruled C1 of R-CL1192-1 already uses.
+* It chooses no number, and the live order path's own 1:1 (CL-1118, a venue-order line) is untouched.
+
+So CL-1185 is FIXED as engineering, and nothing about it waits on him.*
