@@ -349,3 +349,53 @@ equal to the final-close equity of the exposed bars to a relative 1e-9.
 activity line. INFEASIBLE if either deciding input falls short.
 
 **Deciding inputs:** c1_steps, c3_scored_paths
+
+## 8. Step 4 — results, trial 2, against pre-registration 04471621, gate eb634635 (2026-12-22): GREEN
+
+Run of record, `py -3.14 scripts/mc_cl1500_remark.py <live root> --out artifacts/mc_cl1500_remark_t2.json`, exit 0.
+Feasibility FEASIBLE, read before scoring: `c1_steps` 41, `c3_scored_paths` 200.
+
+- **C1 HOLDS:** 41 live steps, worst relative deviation 2.2e-16. HOLD-BTC is booked at 0.764987 and re-marked
+  at 0.607147, which equals the final closes.
+- **C2 HOLDS:** P1-P5.
+- **C3 HOLDS:** seed 20261222, 200 of 200 scored, worst 1.6e-15; seed 20261223, 200 of 200, worst 1.1e-15. Mean
+  booked drift (reported, not scored): +0.0088 and -0.0010 log. Under a symmetric random walk a stale first
+  print biases nothing on average. BTC's -0.228 is the drift of a falling market, which the paths do not
+  reproduce and need not.
+
+**Verdict: GREEN on trial 2. Trials counted: 2 (trial 1 RED, section 5).** The reading at 3039a8da stands on the
+activity line. Section 5's deviation is cured by this result on an unchanged bar.
+
+### Scenarios the research covered, checked against the gate
+- S1's real-time point (the decision saw the first print): the booked figure is kept; nothing rewrites it.
+- S3's material correction: the re-marked figure is the corrected one, exact (C1, C3).
+- S3's below-threshold "take no action", and S2's "the vintage barely mattered": the reading charges only pairs
+  `compare_consumed` calls DIFFERS beyond its rounding bound, and reports per leg. 34 of 46 series show no drift
+  on the live line.
+- S4's fixed print: the gate cannot test it. EODHD does not fix its prints. CL-1200's O4, WAITING on its run of
+  record on or after 2026-12-31, is where a fixed print would enter.
+
+### Break-test (addendum 411's seven)
+- **Reused holdout:** none. C1 is a reproduction identity on the live record, not a fit. C3's seeds were
+  fixed in the pre-registration before any run.
+- **Hindsight labels:** EXPOSED is read from the held state at the end of the step before the bar, which was
+  known before the bar.
+- **Small N per cell:** C1 has 41 steps on ONE leg. The claim is an identity, not a rate, so N bounds coverage,
+  not confidence. Other legs are covered by the plants and C3 only.
+- **Uncounted trials:** two trials, both on the record (sections 5 and 8).
+- **Cost differences:** entry and exit charges are not returns and are not re-marked. C3 runs at zero cost, so
+  a cost-bearing exit bar is covered by the live HOLD leg only if it ever exits (it has not).
+- **A settled ruling it re-opens:** none. Q1 is unruled, `REMARK_BOOKED` is off, and ruling 643 (1) (holder
+  restatement records and decides nothing) holds.
+- **An existing module it duplicates:** none. It reuses `compare_consumed` and `restated_returns`' consumer, the
+  activity line. `t0_parity` re-checks signals, not equity (S3 inventory, 2026-12-22).
+
+**Agreement:** code (booked equity is the exact chain of consumed returns, 39/39 and 41/41), research (S1 keep the
+decision record; S3 correct a material performance error) and the store (BTC +23.1% log off the final closes, 11
+other legs smaller) agree that the booked figure must be kept AND that the size must be named. They DISAGREE
+on which figure sizing and promotion should read: S1 points to booked, S3 to re-marked. That disagreement is Q1,
+and it is left to Hussain with the switch built and off.
+
+RULINGS: Q1 (judge R10 scope 3; restate booked T1 returns or keep as booked) answered PROVISIONALLY here:
+keep the decision record as booked, and read the re-marked figure as the performance record once Hussain says
+so. `REMARK_BOOKED` stays False until then.
