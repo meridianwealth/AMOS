@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1459-1-ask-carrier-four-steps.md",
+ "rows": [
+  {
+   "key": "4675deeb0b2f8caf",
+   "url": "https://arxiv.org/abs/2202.08701",
+   "verdict": "SUMMARY-ONLY",
+   "why": "24%, 14%, 47 projects returned only through extraction tool",
+   "run": "69944a5e-00dd-4dbe-8b89-294fcfd41cfe"
+  },
+  {
+   "key": "853e555775b91bfc",
+   "url": "https://sre.google/workbook/postmortem-culture/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes matched, but only via WebFetch's model extraction",
+   "run": "69944a5e-00dd-4dbe-8b89-294fcfd41cfe"
+  },
+  {
+   "key": "e56070715b3ffcaf",
+   "url": "https://basecamp.com/shapeup/2.1-chapter-07",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote returned bare by extraction tool, no verbatim context",
+   "run": "69944a5e-00dd-4dbe-8b89-294fcfd41cfe"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "69944a5e-00dd-4dbe-8b89-294fcfd41cfe",
+   "cost_usd": 0.1046275,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}

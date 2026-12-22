@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "research/R-CL1459-1-ask-carrier-four-steps.md",
+ "claims": [
+  {
+   "key": "15d6cccd0851d650",
+   "claim": "Today's list carries 12.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Today's list carries 12 of 44",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "22d18562a0db2eaa",
+   "claim": "Output: research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Output file exists at the stated path",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "288eeb4b76eeace9",
+   "claim": "Bootstrap share carried: 0.455, 95% interval 0.318 to 0.591 on every seed; it decides nothing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "0.455, [0.318,0.591] on all three seeds",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "39f4574cd47f669c",
+   "claim": "The recommendation and the provisional reading in refinement 1 go to amos-assistant.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Routing statement only in note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "3b9c4b7a6441ea62",
+   "claim": "READY state: to be read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "READY-state plan stated only in note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "4bc582de9488ff28",
+   "claim": "It stays PROVISIONAL here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Provisional status stated only in the note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "4fb671350bba16f0",
+   "claim": "py -3.14 scripts/mc_cl1459_ask_carrier.py --seed 22122026 gave VERDICT GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Seed 22122026 line and VERDICT GREEN present",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "55796110a78c927e",
+   "claim": "15 are asks raised outside any provisional, in LEFTOVERS, proposals or questions put to him: no reader would present them even with the fix.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "15 rows with no PROVISIONAL R-id in RULINGS",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "5a0e474df73b08b4",
+   "claim": "Presentation list: today 275 items (133 unsettled); with the candidate, 337 (193 unsettled), so 62 more provisionals are visible.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "275/133 versus 337/193 matches",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "5e7a32bf977f5812",
+   "claim": "That follows step 3; it is not a new option, and the recommendation stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Interpretive statement about step 3, note only",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "5f261c311c3c6bcd",
+   "claim": "Reason: it is the only option that gives every one of the 42 a carrier some reader ACTS on, without duplicating the presentation list (O1's break (a)), without a cross-repository read in a commit guard or a grammar change to a PROVISIONAL r",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Recommendation rationale appears only in research note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "6b80d6ffacf2755e",
+   "claim": "15 cite a RULINGS line with no PROVISIONAL R-id (CL-878, CL-970, CL-679, CL-1004, CL-361, CL-728, CL-762, CL-856, CL-911, CL-722, CL-880, CL-1339, CL-1080, CL-801, CL-1367);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Fifteen listed CL ids match exactly",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "7364d7ac71475528",
+   "claim": "K2 PASS: the 24 residue rows are all in named classes:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "K2 residue 24 classified, PASS",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "750a81d1b6c13c40",
+   "claim": "(iii) Unrecommended asks (CL-979, CL-881, CL-910, CL-767 and any the re-read finds).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Recommendation text in note only",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "7bd27fb6f5d5f567",
+   "claim": "What the results add that step 3 did not state. Fixing the reader carries 20 of 44, not most of them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Carried 20 of 44, under half",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "87faff2a56cd915d",
+   "claim": "4 are unrecommended asks (CL-767, CL-910, CL-979, CL-881).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Four unrecommended ids match exactly",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "8a006ecf4cfec127",
+   "claim": "5 are acts (CL-1049, CL-935, CL-664, CL-1265, CL-1041);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "Five act ids match exactly",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "9a20b63afd147794",
+   "claim": "P1 and P2 RED on today's reader, made by the candidate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "P1,P2 today=False candidate=True",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "a100ac2cdc65d461",
+   "claim": "That is the provisional reading in refinement 1, routed to amos-assistant with this note.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Routing statement found only in note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "a887b2780e6b8d1b",
+   "claim": "Under the recommendation's own refinement 3 (\"any the re-read finds\"), each takes a door row whose Needs-a-ruling cell reads YES, owned by amos-assistant, so the rulings sitting presents it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Recommendation refinement 3 stated only in note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "a97c9bf613103991",
+   "claim": "(i) Provisionals. The first step is the reader fix, not the declarations: the _MADE defect is logged through the door as its own row (draft d5), in F35-SITTING-RULING-ROUTE, which owns alerts/rulings.py.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Note-only; F35 fold note doesn't mention rulings.py",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "b359692ac003a999",
+   "claim": "Derived from data: the live ledger, the vault build order and the CL-1514 reads.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Provenance statement only in note; script reads a CL-1514 TSV",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "bb875369f08fcf8c",
+   "claim": "K1 PASS: 20 of the 44 rows cite an addendum the candidate reads as made, and all 20 are listed unsettled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt",
+   "why": "K1 20 of 44, 20 listed unsettled, PASS",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "bd07e3c776b133ae",
+   "claim": "That matches step 1's 62, over-count included.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Step 1's 62 figure only in a research note",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  },
+  {
+   "key": "ea0d29d13ea2ee61",
+   "claim": "(ii) Acts (6 distinct). One door row each, needs-ruling NO, owner amos-assistant, as CL-1350 is.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1459-1-ask-carrier-four-steps.md",
+   "why": "Recommendation text in note only",
+   "run": "88c2c065-ac04-4321-8816-aea21cd9ba56"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "88c2c065-ac04-4321-8816-aea21cd9ba56",
+   "cost_usd": 0.2852039,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
