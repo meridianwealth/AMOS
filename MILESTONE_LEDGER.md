@@ -127468,6 +127468,8 @@ LEFTOVERS: ~~MXNZAR held-series x1000 break — OPEN — to be logged through th
 
 FILES. `adaptive_apex/testing/evidence_sizing.py`, `adaptive_apex/testing/budget_estimator.py`, `scripts/t2_live_run.py`, `tests/test_cl1135_edge_benchmark.py`, `research/cl1135/measure_built.py`, `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note, 2026-12-22 (A7, F284): f787926b's benchmark read opened the cache file with a plain open, which reddened the CL-351 and CL-807 census tests and blocked A9's F256 close. Logged as CL-1509 (vault 9351c4a4, lines 92f2a4e5) and fixed at 79915398: the read now goes through durable_replace.read_shared_text, the door _price_of uses on the same file. CL-1135 and CL-1509 folded FOLDED_DONE at 038f305b (test_one_register + test_id_registry 38 collected, 38 passed); vault CL-1509 FIXED a0aa03b4.*
+
 ## Addendum 1843 — F28 / CL-1109 FIXED at b1cd1006: one nonce sequence per Kraken API key across every process on the machine, held across sign-and-send; my own F193 regression (an HC question with no H35 class) fixed in the same commit; addendum 1833's full-text pass on four of my notes (session A9, worktree wt-A9, 2026-12-22)
 
 **The hand.** F28-LIVE-PATH-RESIDUE, rows CL-1085 and CL-1109 (batch B-2026-12-21, Hussain "okay approved"). CL-1109 reads `Needs a ruling: no`, owner eng. `scripts/fix_loop.py take CL-1109` refused it ("not a live row in the queue"), so the diagnosis and the contract are in the note, `research/R-CL1109-one-nonce-per-key.md`.
