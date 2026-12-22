@@ -1,0 +1,6 @@
+FIX BLAST 1662b72d5 -> 2efd0f3f2, run day 2026-12-22: 0 moved beyond noise, 1 appeared, 0 vanished, 0 set aside (before rc=0 5325.8s, after rc=0 5377.0s)
+  APPEARED  HC.governance.assignments.SECOND_LOOK.F18-STATISTICAL-POLICY: SKIPPED
+  noise (flaps run to run): HC.false_alarms, HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE
+  code differing from 1662b72d5: adaptive_apex/research/cs_momentum.py, tests/test_f04_cs_unbalanced.py
+written: C:\dev\AdaptiveApex\wt-A1\artifacts\fix_blast\2026-12-22.json
+EXIT 0
