@@ -118,18 +118,45 @@ class EscalationReplay:
     any cell, the CL-780 panel green. Stated limits, measured there: a weekly store whose cadence
     halves ambers on 0.226-0.229 of looks against the shipped 0.222-0.224, and daily k=2 detection
     reads 0.003-0.03 below the shipped rule's on two seeds (the pre-registered verdict was ADOPT
-    NEITHER on those near-ties; this build is the PROVISIONAL recommendation over it)."""
+    NEITHER on those near-ties; this build is the PROVISIONAL recommendation over it).
+
+    F20 / CL-1247, R-CL1247-2 round 2 (trial 4, research/R-CL1247-2-round2-four-steps.md; its gate
+    and run 4's record are named there; verdict ADOPT EWS on four seeds). Two refinements, no new number, both PROVISIONAL with arm E:
+      * WARM-UP (EW): the spacings kept while no limit existed (a store's first ones) are judged once,
+        against the XmR limit of the spacings judged after them once those number PROVISIONAL_FLOOR;
+        one above that limit + ESCALATE is held out. Measured live 2026-12-21: 11 of 162 stages
+        carried a 6 to 41 day outage there, which arm E could never judge (bg_regime_proposals.jsonl
+        7.52 d, 1.50 d judged). One judgement, not repeated passes (Jones-Farmer et al. 2014).
+      * SETTLE (ES): after ADMIT_RUN held out in a row are admitted (a change of cadence), nothing is
+        held out until PROVISIONAL_FLOOR spacings have closed since, so the new cadence is not judged
+        against the old one's limit (run 3's weekly k=0 excess, with no outage at all).
+    Stated limit, measured in run 4: with outages present, a weekly store whose cadence halves ambers
+    on 0.008 to 0.022 of looks, 2.8 to 24 times the plain rule's share (under the 0.05 bar)."""
 
     def __init__(self) -> None:
         self.keep: List[float] = []
         self.run: List[float] = []
         self.excluded: List[float] = []
+        #: how many of keep's leading spacings were kept with no limit in force (the warm-up)
+        self.unjudged = 0
+        #: index in keep where the latest admitted change of cadence starts
+        self.change_at: Optional[int] = None
+
+    def _settling(self) -> bool:
+        return (self.change_at is not None
+                and len(self.keep) - (self.change_at + ADMIT_RUN) < PROVISIONAL_FLOOR)
 
     def feed(self, x: float) -> None:
-        d = xmr_limit(self.keep)
-        if d is not None and x > d + ESCALATE:
+        d = self.limit()
+        if d is None and not self.run:
+            if self.change_at is None and len(self.keep) == self.unjudged:
+                self.unjudged += 1
+            self.keep.append(x)
+            return
+        if d is not None and x > d + ESCALATE and not self._settling():
             self.run.append(x)
             if len(self.run) >= ADMIT_RUN:
+                self.change_at = len(self.keep)
                 self.keep.extend(self.run)
                 self.run = []
         else:
@@ -137,8 +164,19 @@ class EscalationReplay:
             self.run = []
             self.keep.append(x)
 
+    def basis(self) -> List[float]:
+        """The spacings that set the limit: keep, less any warm-up spacing judged an outage."""
+        ks = self.keep
+        if self.unjudged and self.change_at is None:
+            judged = ks[self.unjudged:]
+            if len(judged) >= PROVISIONAL_FLOOR:
+                lj = xmr_limit(judged)
+                if lj is not None:
+                    ks = [x for x in ks[:self.unjudged] if not x > lj + ESCALATE] + judged
+        return ks
+
     def limit(self) -> Optional[float]:
-        return xmr_limit(self.keep)
+        return xmr_limit(self.basis())
 
 
 def admitted(xs: Sequence[float]) -> List[float]:
@@ -146,7 +184,7 @@ def admitted(xs: Sequence[float]) -> List[float]:
     r = EscalationReplay()
     for x in xs:
         r.feed(x)
-    return r.keep
+    return r.basis()
 
 
 @dataclass(frozen=True)
