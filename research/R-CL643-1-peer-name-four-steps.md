@@ -116,3 +116,41 @@ Every entry acts once.
 - **Q5, the store leg**, read-only: the live registry (`~/.claude/sessions`) and the live board (`data/governance/assignments/assignments.jsonl` through `session_binding.bindings`), read by the gate's own arms. Reported: which live entries each arm vouches. Expected under O2: exactly the board-named `"peer"` background entries in their bound trees (A12, A8 and A5 at step 1). A vouched entry that is not board-named in its bound tree is a FAIL.
 
 **Seeds:** 1553, 20261222, and one fresh seed drawn from `secrets.randbits(32)` at run time and printed. **GREEN** for O2 means Q1, Q2 and Q3 all meet their bars on all three seeds and Q5 shows no FAIL. **Material** (the recommendation falls): any O2 bar missed on any seed. **Plant check:** O0 must be RED on Q1 and O1 RED on Q2 on every seed, or the gate cannot see the fault and is itself void.
+
+## 5. Results (gate 5ccb88bc, as pre-registered at e75f165d)
+
+**Simulation leg:** scripts/mc_cl1553_peer_name.py (R24 literal at its head; record `artifacts/mc_cl1553/run_5ccb88bc.json`, sha256 bb6c3f8b40c5dec0, console `artifacts/mc_cl1553/run_5ccb88bc.out`). Run 2026-12-22 about 21:56Z on seeds 1553, 20261222 and the fresh seed 1258585715, 400 worlds each.
+
+| seed | arm | Q1 refused / G1 acts | Q2 allowed / generated acts | Q3 allowed / shared-name acts | Q4 allowed / out-of-tree bg |
+|---|---|---|---|---|---|
+| 1553 | o0 | **778 / 1510** | 282 / 2277 | 0 / 365 | 0 / 602 |
+| 1553 | o1 | 0 / 1510 | **1094 / 2277** | 0 / 947 | 530 / 602 |
+| 1553 | o2 | **0** / 1510 | 282 / 2277 | **0** / 472 | 0 / 602 |
+| 20261222 | o0 | **823 / 1631** | 309 / 2218 | 0 / 415 | 0 / 608 |
+| 20261222 | o1 | 0 / 1631 | **1081 / 2218** | 0 / 1034 | 542 / 608 |
+| 20261222 | o2 | **0** / 1631 | 309 / 2218 | **0** / 592 | 0 / 608 |
+| 1258585715 | o0 | **866 / 1681** | 328 / 2220 | 0 / 301 | 0 / 700 |
+| 1258585715 | o1 | 0 / 1681 | **1080 / 2220** | 0 / 906 | 626 / 700 |
+| 1258585715 | o2 | **0** / 1681 | 328 / 2220 | **0** / 473 | 0 / 700 |
+
+**Verdict, read strictly against section 4: RED.** The plants hold on every seed: o0 is RED on Q1 and o1 is RED on Q2, so the gate is not void. o2 meets Q1 (0 refused) and Q3 (0 allowed) on all three seeds. **o2 MISSES Q2's bar of 0** on every seed (282, 309, 328). By section 4's own words the recommendation, as stated, FALLS.
+
+**What the miss is, from the gate's own by-source split** (reported, not a bar):
+- Every Q2 act o2 allows carries NO recorded source (`None`: 282, 309, 328).
+- o0, today's rule, allows exactly the same counts, with the same source, on every seed.
+- So the peer extension adds **0** allowed generated acts on any seed. o1 adds 773 to 812 (`peer`), which is what it was built to show.
+
+The miss is R-CL643's own older-shape rule (`session_identity.Entry.generated`: *"An entry recording no source at all is an older registry shape and reads as declared"*), which O2 does not touch. Section 4 set Q2's bar over all generated names when it should have set it over the change. That is a mis-set bar, and it is recorded here, not re-set (R3).
+
+**It is also a live finding.** The registry holds one such entry now: `76164.json`, a daemon "spare" named `ab7af9ff` with no `nameSource`, kind bg, cwd wt-A14. Today it reads declared. It holds no hand only because `ab7af9ff` is no board name. A generated name with no recorded source that equalled a board name would pass the identity reading under today's code, with or without O2. That is a defect in the existing rule, raised as its own row, not folded into this ask.
+
+**Q5, the store leg: uninformative at run time.** Between step 1 (about 21:50Z) and this run (about 21:56Z), A12, A8 and A5 were each renamed and now read `"user"`. So no live entry read `"peer"`, o2 vouched none, and none failed. Step 1's measurement stands as the store evidence (3 of 7 board-named bg sessions refused while they read `"peer"`).
+
+**A gate defect, recorded and not cured before these results (G1):** `store_leg` puts the live root first on `sys.path`, so `gate_report` was imported from the live tree and wrote the record under the LIVE tree's `artifacts/`. Both files were this run's own, untracked. They were moved to this tree byte-identical (cmp) and the live copies removed.
+
+**Agreement:** the three legs agree that a background session in its bound tree should not be stopped by a `"peer"` source:
+- the store: 3 of 7 such sessions were refused, each in its own bound tree;
+- the vendor: `--name` sets the display name, and `nameSource` is undocumented;
+- the simulation: o2 refuses 0 of 1,510 to 1,681 such acts and lets no shared-name act through.
+
+They DISAGREE on whether the identity reading is safe against generated names. The simulation shows that the no-source admission, which predates this ask, lets generated names through at the same rate under o0 and o2. The vendor documents generated titles as ordinary (S1, S2). The store holds one no-source spare today. O2 neither causes nor cures that, so the recommendation stands as O2, presented with the Q2 miss and with the no-source admission raised as a separate row.

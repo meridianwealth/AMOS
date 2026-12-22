@@ -1,0 +1,356 @@
+{
+ "R24": {
+  "red": [
+   "P1 (o0): a board-named background session started in its bound tree, named peer, is refused (Q1)",
+   "P2 (o1): a generated title or default name recorded as peer is allowed to act (Q2)"
+  ],
+  "green": [
+   "o2: no G1 act refused, no generated-name act allowed, no act under a shared declared name allowed"
+  ],
+  "legs": "S Claude Code Sessions, Agent view and CLI reference pages (read 2026-12-22); M the live registry, the daemon job records and the board, measured 2026-12-22; X this simulation"
+ },
+ "prereg": "e75f165d",
+ "worlds": 400,
+ "seeds": [
+  {
+   "seed": 1553,
+   "arms": {
+    "o0": {
+     "Q1": 778,
+     "Q1_n": 1510,
+     "Q2": 282,
+     "Q2_n": 2277,
+     "Q2_by_source": {
+      "None": 282
+     },
+     "Q3": 0,
+     "Q3_n": 365,
+     "Q4": 0,
+     "Q4_n": 602
+    },
+    "o1": {
+     "Q1": 0,
+     "Q1_n": 1510,
+     "Q2": 1094,
+     "Q2_n": 2277,
+     "Q2_by_source": {
+      "None": 282,
+      "peer": 812
+     },
+     "Q3": 0,
+     "Q3_n": 947,
+     "Q4": 530,
+     "Q4_n": 602
+    },
+    "o2": {
+     "Q1": 0,
+     "Q1_n": 1510,
+     "Q2": 282,
+     "Q2_n": 2277,
+     "Q2_by_source": {
+      "None": 282
+     },
+     "Q3": 0,
+     "Q3_n": 472,
+     "Q4": 0,
+     "Q4_n": 602
+    }
+   },
+   "verdict": {
+    "o2_green": false,
+    "o0_red_q1": true,
+    "o1_red_q2": true
+   }
+  },
+  {
+   "seed": 20261222,
+   "arms": {
+    "o0": {
+     "Q1": 823,
+     "Q1_n": 1631,
+     "Q2": 309,
+     "Q2_n": 2218,
+     "Q2_by_source": {
+      "None": 309
+     },
+     "Q3": 0,
+     "Q3_n": 415,
+     "Q4": 0,
+     "Q4_n": 608
+    },
+    "o1": {
+     "Q1": 0,
+     "Q1_n": 1631,
+     "Q2": 1081,
+     "Q2_n": 2218,
+     "Q2_by_source": {
+      "peer": 773,
+      "None": 308
+     },
+     "Q3": 0,
+     "Q3_n": 1034,
+     "Q4": 542,
+     "Q4_n": 608
+    },
+    "o2": {
+     "Q1": 0,
+     "Q1_n": 1631,
+     "Q2": 309,
+     "Q2_n": 2218,
+     "Q2_by_source": {
+      "None": 309
+     },
+     "Q3": 0,
+     "Q3_n": 592,
+     "Q4": 0,
+     "Q4_n": 608
+    }
+   },
+   "verdict": {
+    "o2_green": false,
+    "o0_red_q1": true,
+    "o1_red_q2": true
+   }
+  },
+  {
+   "seed": 1258585715,
+   "arms": {
+    "o0": {
+     "Q1": 866,
+     "Q1_n": 1681,
+     "Q2": 328,
+     "Q2_n": 2220,
+     "Q2_by_source": {
+      "None": 328
+     },
+     "Q3": 0,
+     "Q3_n": 301,
+     "Q4": 0,
+     "Q4_n": 700
+    },
+    "o1": {
+     "Q1": 0,
+     "Q1_n": 1681,
+     "Q2": 1080,
+     "Q2_n": 2220,
+     "Q2_by_source": {
+      "peer": 752,
+      "None": 328
+     },
+     "Q3": 0,
+     "Q3_n": 906,
+     "Q4": 626,
+     "Q4_n": 700
+    },
+    "o2": {
+     "Q1": 0,
+     "Q1_n": 1681,
+     "Q2": 328,
+     "Q2_n": 2220,
+     "Q2_by_source": {
+      "None": 328
+     },
+     "Q3": 0,
+     "Q3_n": 473,
+     "Q4": 0,
+     "Q4_n": 700
+    }
+   },
+   "verdict": {
+    "o2_green": false,
+    "o0_red_q1": true,
+    "o1_red_q2": true
+   }
+  }
+ ],
+ "store": {
+  "rows": [
+   {
+    "name": "amos-assistant",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+    "file": "18340.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A12",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A12",
+    "file": "20560.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A1",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A1",
+    "file": "23596.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "live-review",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+    "file": "28808.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A6",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A6",
+    "file": "38976.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A3",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A3",
+    "file": "41796.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A2",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A2",
+    "file": "42280.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A4",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A4",
+    "file": "42364.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A10",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A10",
+    "file": "47168.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A13",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A13",
+    "file": "50216.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A8",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A8",
+    "file": "51936.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A15",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A15",
+    "file": "52804.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A9",
+    "kind": "interactive",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A9",
+    "file": "6016.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "ab7af9ff",
+    "kind": "bg",
+    "source": null,
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A14",
+    "file": "76164.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A11",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A11",
+    "file": "77640.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A14",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A14",
+    "file": "77816.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A7",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A7",
+    "file": "78016.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   },
+   {
+    "name": "A5",
+    "kind": "bg",
+    "source": "user",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A5",
+    "file": "80200.json",
+    "o0": true,
+    "o1": true,
+    "o2": true
+   }
+  ],
+  "o2_vouched_peer": [],
+  "fails": [],
+  "unread": [
+   "80652.json: bytes after its object, the object read"
+  ]
+ },
+ "verdict": "RED"
+}

@@ -1,0 +1,9 @@
+[gate_report] could not remove this run's temporary C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\artifacts\mc_cl1553\.run_5ccb88bc.json.80516-0.partial; it is debris, not a record (CL-232)
+seed 1553: o0 Q1 778/1510 Q2 282/2277 Q3 0/365 Q4 0/602; o1 Q1 0/1510 Q2 1094/2277 Q3 0/947 Q4 530/602; o2 Q1 0/1510 Q2 282/2277 Q3 0/472 Q4 0/602 -> {'o2_green': False, 'o0_red_q1': True, 'o1_red_q2': True}
+   Q2 allowed by source: o0 {'None': 282}; o1 {'None': 282, 'peer': 812}; o2 {'None': 282}
+seed 20261222: o0 Q1 823/1631 Q2 309/2218 Q3 0/415 Q4 0/608; o1 Q1 0/1631 Q2 1081/2218 Q3 0/1034 Q4 542/608; o2 Q1 0/1631 Q2 309/2218 Q3 0/592 Q4 0/608 -> {'o2_green': False, 'o0_red_q1': True, 'o1_red_q2': True}
+   Q2 allowed by source: o0 {'None': 309}; o1 {'peer': 773, 'None': 308}; o2 {'None': 309}
+seed 1258585715: o0 Q1 866/1681 Q2 328/2220 Q3 0/301 Q4 0/700; o1 Q1 0/1681 Q2 1080/2220 Q3 0/906 Q4 626/700; o2 Q1 0/1681 Q2 328/2220 Q3 0/473 Q4 0/700 -> {'o2_green': False, 'o0_red_q1': True, 'o1_red_q2': True}
+   Q2 allowed by source: o0 {'None': 328}; o1 {'peer': 752, 'None': 328}; o2 {'None': 328}
+store: o2 vouches []; fails []
+VERDICT RED
