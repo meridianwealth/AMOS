@@ -246,3 +246,59 @@ measures the gate's power at our panel sizes; uncounted trials — KC4 counts ev
 differences — the same per-member side costs on |dw|, all three streams; a settled ruling it re-opens — none
 (floor, cap and v1 untouched; v2 is the addendum 196 "new convention version"); an existing module it
 duplicates — none: it extends `cs_momentum.py`, the only cross-sectional builder (inventory, step 1).
+
+## 4. Step 4 — pre-registration (committed before any code)
+
+**The build under test** (`adaptive_apex/research/cs_momentum.py`, added beside v1, v1's functions
+byte-identical): `CONVENTIONS`, a frozen map of convention records keyed `"<family>/v<k>"`
+(`cs_momentum/v2`: momentum, formation 252, skip 21, top 1/3, rebalance 21; `low_vol_bucket/v1`:
+volatility, formation 252, skip 0, bottom 0.2, rebalance 21), and
+`unbalanced_streams(prices, *, convention, side_cost_by_member, min_peers=MIN_PEERS)` returning the three
+R-CL-28 streams on the UNION calendar, each rebalance ranking only the members with a full formation
+window ending at that bar, refusing (holding the last weights) a rebalance with fewer than `min_peers`
+ranked. Single version: momentum, own trailing return (same skip) > 0 (v1's clause); volatility, own
+trailing-252 vol at or below the median of its own past readings (chosen a priori: the time-series
+analogue of v1's own-sign clause, no new tuned number).
+
+**The gate:** `scripts/mc_f04_cs_bucket.py`, committed ALONE after this section, never edited before the
+results. Synthetic worlds only (no store is read, no trial is registered, no held-out window of ours is
+touched). World: 60 members on a 9,000-bar calendar, listing bars drawn so that half list after bar
+4,000 (our PASS panel's shape, step 1), returns = beta x market + idiosyncratic noise, each member's vol
+drawn once.
+
+Invariants (each must hold on fixed seeds [20261222, 20261223] AND a fresh seed):
+- **I1 history kept:** the build's rebalances with >= 10 ranked members equal the gate's own independent
+  count on the same world exactly; the intersection panel (v1's `_aligned_closes` on the same members)
+  keeps fewer than half as many bars.
+- **I2 causal:** perturbing every price after bar t leaves every weight set at a rebalance <= t unchanged.
+- **I3 the planted premium is found:** with a planted premium on the bottom-vol members, the mean held-out
+  M-minus-BH(B) Sharpe difference over the replications is positive, and larger than the same statistic
+  on the null world (no premium).
+- **I4 the null is quiet:** on the null world the Ledoit-Wolf one-sided test at alpha 0.05 rejects in no
+  more than alpha + 2 binomial SE of the replications (the ruled test's own size).
+- **I5 the convention is the one ruled:** the build's v2 ranking on a hand-made 3-member panel equals
+  ln(P[t-21]/P[t-273]) ranking exactly.
+
+RED plants, each on the same world through the same path: `--plant-intersect` (streams built on the
+intersected panel) turns I1 RED; `--plant-lookahead` (formation ends at t+1) turns I2 RED;
+`--plant-shuffle` (rank by a random draw) turns I3 RED. Power at our sizes (the "small N per cell" item)
+is REPORTED, not gated: the planted-world rejection rate at 252 held-out bars.
+
+What would change the recommendation: I3 failing on the GREEN build (the gate cannot find a planted
+premium at our sizes: the spawn would be uninformative and the recommendation becomes "do not spend the
+trial"); I4 failing (the test is oversized on our shape).
+
+The sources this pre-registration stands on, by grade (the rows of section 2, re-keyed):
+
+| grade | sources (section 2 ids) |
+|---|---|
+| A | L1 BBW 2011, L3 AHXZ 2006, L4 F&P 2014, L7 Lo 2002, M1 J&T 1993, M2 AMP 2013, M3 F&F 2012, V1 BTZ 2009, V2 OVV 2019, V3 COWY 2020, T1 BBLZ 2014 |
+| B | L2 Blitz & van Vliet 2007 (Robeco sells low-volatility funds), T2 Bailey & Lopez de Prado 2014 (asset-manager author) |
+
+**Simulation leg:** scripts/mc_f04_cs_bucket.py
+
+**Agreement:** code, vault and research agree that CL-1177's family is reached and capped (the park
+store, CL-41 (ii), T1/T2) and DISAGREE with the row's text, whose "never reached" reading was taken from
+the progress store alone; on CL-1176 and CL-1178 the research (every A source sorts a cross-section) and
+the ruled route (R-CL-28's bucket gate, addendum 196's "new convention version") agree, and the code
+disagrees with both only in building its panel by intersection. Results to follow, citing this commit.
