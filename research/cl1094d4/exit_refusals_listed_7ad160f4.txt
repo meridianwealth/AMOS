@@ -1,0 +1,2 @@
+mc_cl1298_promotion_line.py ['a\\ recorded\\ run\\ never\\ skips\\ arm\\ D']
+mc_cl964_1_tif_fresh_window.py ["REFUSED:\\ \\-\\-sha256\\ \\(the\\ fetch's\\ digest\\)\\ is\\ required\\ to\\ score\\ \\(G6\\)"]

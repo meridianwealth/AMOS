@@ -549,6 +549,61 @@ def _arg_refusals(tree: ast.AST) -> List[str]:
     return out
 
 
+
+def _string_exit(stmt: ast.AST) -> Optional[ast.AST]:
+    """The message of `raise SystemExit(<msg>)` or `sys.exit(<msg>)` / `exit(<msg>)`, else None. Only a STRING
+    message counts (a literal or an f-string): Python writes it to stderr and exits 1. A number is an exit code."""
+    call = None
+    if isinstance(stmt, ast.Raise) and isinstance(stmt.exc, ast.Call) and getattr(stmt.exc.func, "id", "") == "SystemExit":
+        call = stmt.exc
+    elif (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call)
+          and ast.unparse(stmt.value.func) in ("sys.exit", "exit")):
+        call = stmt.value
+    if call is None or len(call.args) != 1 or call.keywords:
+        return None
+    arg = call.args[0]
+    if isinstance(arg, ast.JoinedStr) or (isinstance(arg, ast.Constant) and isinstance(arg.value, str)):
+        return arg
+    return None
+
+
+def _exit_refusals(tree: ast.AST) -> List[str]:
+    """F118 / CL-1094 D4: the messages `main` EXITS WITH (exit 1) when it refuses on its own arguments, as whole-line
+    regexes: the `raise SystemExit("<message>")` idiom `_arg_refusals` (print, then `return 2`) does not read.
+
+    The same two conditions as CL-956: the branch's condition reads nothing but the parsed arguments, argv-fixed
+    locals and module constants, and its body is print calls and then a string exit. A refusal on a value the run
+    computed stays a failing RED (CL-997); an exit with a number or no message is never listed. Only the first line
+    of each message is kept, and the list is read only on exit 1 (`refused_on_arguments`)."""
+    consts = _module_names(tree)
+    out: List[str] = []
+    for fn in ast.walk(tree):
+        if not (isinstance(fn, ast.FunctionDef) and fn.name == "main"):
+            continue
+        args = None
+        for node in ast.walk(fn):
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                    and isinstance(node.value, ast.Call) and getattr(node.value.func, "attr", "") == "parse_args"):
+                args = node.targets[0].id
+        if args is None:
+            continue
+        derived = _argv_locals(fn, args, consts)
+        for node in ast.walk(fn):
+            if not (isinstance(node, ast.If) and node.body
+                    and _reads_only_arguments(node.test, args, consts, derived)):
+                continue
+            *prints, last = node.body
+            msg = _string_exit(last)
+            if msg is None:
+                continue
+            if not all(isinstance(st, ast.Expr) and isinstance(st.value, ast.Call)
+                       and getattr(st.value.func, "id", "") == "print" for st in prints):
+                continue
+            pat = _message_pattern(msg)
+            if pat is not None:
+                out.append(pat.split(re.escape("\n"))[0])
+    return out
+
 def signal_of(src: str) -> dict:
     """Static: can this gate's exit code carry a verdict, and with what argv?"""
     try:
@@ -567,7 +622,8 @@ def signal_of(src: str) -> dict:
     # argparse error, which is not their verdict).
     declared = _declared_flags(tree)
     dates = [f for f in DATE_FLAGS if f in declared]
-    return {"kind": "RUN", "date_flags": dates, "arg_refusals": _arg_refusals(tree)}
+    return {"kind": "RUN", "date_flags": dates, "arg_refusals": _arg_refusals(tree),
+            "exit_refusals": _exit_refusals(tree)}
 
 
 # ------------------------------------------------------------ running
@@ -627,19 +683,22 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
             "tail": "TIMEOUT; " + tail[-500:] if rc is None else tail[-600:], "out": whole}
 
 
-def refused_on_arguments(r: dict, arg_refusals: Sequence[str] = ()) -> Optional[str]:
+def refused_on_arguments(r: dict, arg_refusals: Sequence[str] = (),
+                         exit_refusals: Sequence[str] = ()) -> Optional[str]:
     """F118 / CL-956: the line of an exit-2 tail that IS one of the gate's own argument refusals (`signal_of`'s
-    `arg_refusals`, whole-line match), else None."""
-    if r.get("rc") != 2 or not arg_refusals:
+    `arg_refusals`, whole-line match), else None. F118 / CL-1094 D4: likewise the line of an exit-1 tail that IS one
+    of its `exit_refusals` (`raise SystemExit("<message>")`); each list is read only on its own exit code."""
+    pats = arg_refusals if r.get("rc") == 2 else exit_refusals if r.get("rc") == 1 else ()
+    if not pats:
         return None
     for line in str(r.get("tail") or "").splitlines():
         s = line.strip()
-        if any(re.fullmatch(p, s) for p in arg_refusals):
+        if any(re.fullmatch(p, s) for p in pats):
             return s
     return None
 
 
-def read_run(r: dict, arg_refusals: Sequence[str] = ()) -> str:
+def read_run(r: dict, arg_refusals: Sequence[str] = (), exit_refusals: Sequence[str] = ()) -> str:
     if r.get("rc") is None:
         return TIMEOUT
     # F118 / CL-543: an argparse usage exit gave no verdict, so it is NEEDS_ARGS and never a RED. A gate
@@ -650,7 +709,8 @@ def read_run(r: dict, arg_refusals: Sequence[str] = ()) -> str:
     # F118 / CL-956: a gate that refuses on its OWN ARGUMENTS after parsing (a branch of main reading only the
     # parsed arguments, printing, then `return 2`) gave no verdict either. Only a line that IS one of those
     # messages counts; a refusal on anything the run computed has no such branch and stays RED (CL-997).
-    if refused_on_arguments(r, arg_refusals) is not None:
+    # F118 / CL-1094 D4: the same for an exit 1 whose tail line IS one of its `raise SystemExit("...")` refusals
+    if refused_on_arguments(r, arg_refusals, exit_refusals) is not None:
         return NEEDS_ARGS
     if r.get("rc") == "error" or r.get("rc") == HARNESS_ERROR_RC:
         return ERROR
@@ -716,7 +776,8 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             _col = _rs.collision_on(_rs.r24_of_source(src_path.read_text(encoding="utf-8", errors="replace")), on)
             if _col:
                 collapsed[g] = _col
-        refusals[g] = tuple(sig.get("arg_refusals") or ())     # F118 / CL-956
+        refusals[g] = (tuple(sig.get("arg_refusals") or ()),     # F118 / CL-956
+                       tuple(sig.get("exit_refusals") or ()))    # F118 / CL-1094 D4
         todo.append((g, argv, why))
 
     def one(item):
@@ -752,8 +813,8 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             r = run(argv, str(release_root), budget)
         r = dict(r)
         out = r.pop("out", None)
-        verdict = read_run(r, refusals.get(g, ()))
-        refused = refused_on_arguments(r, refusals.get(g, ()))
+        verdict = read_run(r, *refusals.get(g, ((), ())))
+        refused = refused_on_arguments(r, *refusals.get(g, ((), ())))
         if verdict == NEEDS_ARGS and refused is not None:
             extra["why"] = f"refused on its own arguments: {refused}"
         if g in AR.ACCEPTED and verdict == RED:

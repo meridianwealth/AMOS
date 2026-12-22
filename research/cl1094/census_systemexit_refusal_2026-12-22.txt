@@ -1,0 +1,15 @@
+mc_cl1298_promotion_line.py:193	raise SystemExit(str)	a.skip_d
+mc_cl134_salted_seeds.py:293	ap.error	not a.run_on
+mc_cl136_shuffle_plant.py:277	ap.error	not a.run_on
+mc_cl378_sealed_suite.py:394	ap.error	not a.copy
+mc_cl800_venue_identity.py:227	ap.error	not a.run_day
+mc_cl815_horizon_wait.py:144	ap.error	not a.run_day
+mc_cl869_delay_on_read.py:197	ap.error	not a.run_day
+mc_cl927_symbol_identity.py:194	ap.error	not a.run_day
+mc_cl941_first_bar.py:159	ap.error	args.seed in FIXED_SEEDS
+mc_cl948_leading_block.py:203	ap.error	args.seed in FIXED_SEEDS
+mc_cl964_1_tif_fresh_window.py:159	raise SystemExit(str)	not a.sha256
+mc_f16_holder_restatement.py:368	ap.error	not a.run_day
+mc_f54_opportunity_stage.py:291	ap.error	not a.run_on
+mc_rcl880_1_reading_and_walk.py:340	ap.error	not a.record_out
+mc_uu_finder.py:553	return 1	a.plant == 'leak'
