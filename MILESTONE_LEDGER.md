@@ -127604,3 +127604,5 @@ FILES. `adaptive_apex/governance/accepted_reds.py`, `tests/test_cl1094_class_ent
 
 RULINGS: none yet. None is needed for these five entries: R-CL958-1 is ratified for this class. Retiring any of the
 superseded gates is CL-1218's route, and each retirement that stands on a ruled pre-registration is Hussain's, per gate.
+
+*Dated note under addendum 1824, 2026-12-22 (session A6, worktree wt-A6, F120 / CL-1476):* `scripts/fix_blast.py --commit 0176aae0` (9e56be07 -> 0176aae0, the wiring commit that put HC.command.headroom into the nightly and detector_changes; run day 2026-12-21; before rc=0 5547.2 s, after rc=0 4875.9 s): **0 moved beyond noise, 0 appeared, 1 vanished.** The vanished receipt is `HC.governance.assignments.REOPENED.F34-LIVENESS-SCOPE`, which read SKIPPED: an assignment-board receipt, not on this change's path. Only `adaptive_apex/health/detector_changes.py` and `scripts/run_health_checker.py` differ. No receipt appeared for HC.command.headroom, because it is born in shadow and no emit sample was recorded in the run's copy. Record `artifacts/fix_blast/cl1476_2026-12-22.json`.

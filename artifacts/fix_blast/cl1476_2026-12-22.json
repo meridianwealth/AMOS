@@ -1,0 +1,44 @@
+{
+ "after": "0176aae0",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4875.9,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 3952.4,
+  "stderr_tail": ""
+ },
+ "after_sha": "0176aae0c",
+ "appeared": [],
+ "base": "0176aae0^",
+ "base_sha": "9e56be072",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 0176aae0c",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5547.2,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/health/detector_changes.py",
+  "scripts/run_health_checker.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.bg_batch_control.jsonl",
+  "ARCH.append_only.bg_rejudge.jsonl",
+  "ARCH.append_only.emit_times.jsonl",
+  "ARCH.append_only.shadow_exit_answers.jsonl",
+  "HC.false_alarms"
+ ],
+ "questions_after": 808,
+ "questions_before": 809,
+ "reading": "READING",
+ "run_on": "2026-12-21",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.REOPENED.F34-LIVENESS-SCOPE"
+ ]
+}
