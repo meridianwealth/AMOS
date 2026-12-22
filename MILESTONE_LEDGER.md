@@ -128588,3 +128588,39 @@ RULINGS: none outstanding. R-CL1436-1 was RULED yes by Hussain on 2026-12-21 (ad
 FILES. `adaptive_apex/prospecting/crowding.py`, `scripts/run_prospecting.py`,
 `tests/test_cl1465_crowding_switched_on.py`, `tests/test_cl1436_crowding_wired.py`,
 `research/R-CL1465-crowding-switch-on.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1868 — F268 / CL-1208, CL-1209 FIXED at afdd305c: the weekly probe re-sends a SELL only when the venue's answer proves it was not placed, retries only the READS of an accepted SELL, and its four guards raise explicitly, so -O cannot remove them (session A3, worktree wt-A3, 2026-12-22)
+
+**The hand.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). Both rows read `Needs a ruling: no`, owner eng. Addendum 1653 rules on CL-1208: *"yes. these faults should be logged atleast. they can stay disarmed no problem"*. Arming is unchanged, and the probe stays disarmed (`data/governance/probe_authorisation.json` absent in the live tree, re-checked 2026-12-22). The claim was taken with `--no-ruling-check`, because CL-1510, the cluster's open ruling, is not touched here.
+
+**The route (R4).** Step 4, who consumes. The venue consumes the SELL, and its own errors guide says a timed-out request *"may have been placed despite the timeout"*. `execution/venue_errors.refusal_of` already tells a refused submit from an unknown one, and every other sender (T2 under CL-536, the bar loop's `submit_resolution`) uses it. The probe did not. Clause (a) applies.
+
+**The gap (R3) and the build** (`scripts/crypto_probe_run.py` `_probe`).
+- **CL-1208.** The SELL is re-sent only on a TRANSIENT answer. On AMBIGUOUS or PERMANENT the probe records `SELL-UNKNOWN-NOT-RESENT` or `FAILED-OPEN-POSITION`, with the class and the action required, and stops. Once a SELL is accepted, only `_wait_closed` and `get_order_fills` are retried, and an unread outcome is recorded as `SELL-SENT-UNREAD`, never re-sent.
+- **CL-1209.** The kill-switch, sign-off, notional-bound and GBP-balance checks raise `ProbeHalt` through `_halt_unless`; no bare `assert` remains.
+
+No number moves: the 3 attempts and the 3 s pause are the existing ones.
+
+**What it does that the check does not require:** each stop names what is unknown and what the operator must do. The notional halt states its figures.
+
+**Classification.** It only stops or halts where the probe used to re-send or pass. No venue, instrument, universe, compliance, §51/§46.3 or append-only change.
+
+**Proof.**
+- `tests/test_f268_probe_sender.py`: 7 collected. On HEAD bbc2a72f, 4 plants RED and 3 GREEN (`research/data/R-F268-probe-sender/`). The plants reproduce the audit: BUY, SELL, SELL on a failed status read; under `-O` the HALTED switch sends, without the flag it halts. After the build, 7 passed.
+- With the probe's neighbours (`test_cl796_kill_scope_consumers`, `test_cl810_live_path_residue_def`, `test_f105_money_path_root`): 62 passed.
+- Closure set (selector, base bbc2a72f): 95 collected, 95 passed.
+
+**Simulation leg (planted run):** the test file. No figure moves, so no `scripts/mc_` gate is owed.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. No ruling re-opened: arming stays as ruled. No module duplicated: `venue_errors.refusal_of` is called, not restated.
+
+Research note: `research/R-F268-probe-sender.md`. B: Kraken's errors guide, read whole from its raw markdown, sha256 prefix `ac8a12125222`. The Python reference on `assert` is NOT USED; CL-1209 rests on the executed `-O` fixture.
+
+**Still OPEN in this cluster:**
+- CL-1372 and CL-1202: built and held uncommitted for the IBKR field-6509 page (route (a)).
+- CL-1510.
+- CL-1118, 1121, 1164, 1165, 1167, 1259, 1331, 1338, 1107, 1254, 1332, 1333, 1119, 1181, 1207, 1299, 1300, 1301, 1334 and 1344.
+
+RULINGS: none yet. Both rows are within the delegation interval, and nothing was self-resolved.
+
+FILES. Build afdd305c: `scripts/crypto_probe_run.py`, `tests/test_f268_probe_sender.py` (new), `research/R-F268-probe-sender.md` (new), `research/data/R-F268-probe-sender/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
