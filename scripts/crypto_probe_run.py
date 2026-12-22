@@ -99,6 +99,16 @@ def main() -> int:
             lock.release()
 
 
+class ProbeHalt(RuntimeError):
+    """F268 / CL-1209: a probe guard refused; nothing is sent. Raised
+    explicitly, so no interpreter flag can remove it."""
+
+
+def _halt_unless(ok: bool, why: str) -> None:
+    if not ok:
+        raise ProbeHalt(why)
+
+
 def _probe(args) -> int:
     # -- preflight, every check loud -------------------------------------
     # F105 (CL-369): the switch is the anchored GLOBAL file, read by the
@@ -111,12 +121,17 @@ def _probe(args) -> int:
         from adaptive_apex.runtime import kill_switch as _ks
         ks = _ks.order_reading(money_path.paths("live").kill_switch, venue="kraken",
                                instrument=SYMBOL, include_global=False)
-    assert ks["enabled"] is True and not ks["fail_closed"],         f"kill switch not enabled ({ks['status']}) — halt"
+    # F268 / CL-1209 (research/R-F268-probe-sender.md): every guard raises
+    # explicitly; a bare `assert` is removed under -O / PYTHONOPTIMIZE, which
+    # sent this probe with the kill switch HALTED.
+    _halt_unless(ks["enabled"] is True and not ks["fail_closed"],
+                 f"kill switch not enabled ({ks['status']}) — halt")
     signoff = json.loads((REPO / "data" / "compliance" /
                           "authority_signoff.json").read_text(encoding="utf-8"))
-    assert "spot_crypto" in signoff.get("classes_covered", []), \
-        "authority sign-off does not cover spot_crypto — halt"
-    assert NOTIONAL_GBP <= AUTHORISED_BOUND_GBP
+    _halt_unless("spot_crypto" in signoff.get("classes_covered", []),
+                 "authority sign-off does not cover spot_crypto — halt")
+    _halt_unless(NOTIONAL_GBP <= AUTHORISED_BOUND_GBP,
+                 f"notional GBP {NOTIONAL_GBP} exceeds the authorised GBP {AUTHORISED_BOUND_GBP} — halt")
 
     env = _env()
     adapter = LiveKrakenAdapter({"api_key": env["KRAKEN_API_KEY"],
@@ -124,7 +139,7 @@ def _probe(args) -> int:
     adapter.connect()
     bal = adapter.verify_credentials()
     gbp = float(bal.get("ZGBP", 0))
-    assert gbp >= NOTIONAL_GBP * 1.1, f"GBP balance {gbp} too thin — halt"
+    _halt_unless(gbp >= NOTIONAL_GBP * 1.1, f"GBP balance {gbp} too thin — halt")
 
     ev = adapter.get_latest_market_event(SYMBOL)
     ask, bid = float(ev["ask"]), float(ev["bid"])
@@ -157,18 +172,52 @@ def _probe(args) -> int:
     print(f"BUY closed: qty {filled_qty:.8f} status "
           f"{buy_status.get('status')}")
 
+    # F268 / CL-1208 (research/R-F268-probe-sender.md): the §32 stranding
+    # guard re-sends ONLY a SELL the venue's answer proves it did not place
+    # (`venue_errors.refusal_of`: TRANSIENT). An answer that leaves the SELL's
+    # existence unknown (AMBIGUOUS) or a PERMANENT refusal is recorded and
+    # never re-sent; once a SELL is accepted, only the READS are retried, so a
+    # failed status read can never become a second market SELL (as T2, CL-536,
+    # and the bar loop, `submit_resolution`, already do).
+    from adaptive_apex.execution.venue_errors import RejectionClass, refusal_of
     sell = sell_status = sell_fills = None
-    for attempt in range(3):                  # the §32 stranding guard
+    for attempt in range(3):
         try:
             sell = adapter.submit_order({"symbol": SYMBOL, "side": "SELL",
                                          "quantity": filled_qty,
                                          "order_type": "MKT"})
-            sell_status = _wait_closed(adapter, sell["order_id"])
-            sell_fills = adapter.get_order_fills(sell["order_id"])
             break
         except Exception as exc:
-            print(f"SELL attempt {attempt + 1} failed: {exc}")
+            ref = refusal_of(exc)
+            print(f"SELL attempt {attempt + 1} failed ({ref.rejection_class.value}): {exc}")
+            if ref.rejection_class is not RejectionClass.TRANSIENT:
+                unknown = ref.rejection_class is not RejectionClass.PERMANENT
+                _record({"as_of": args.as_of, "probe": "GBP10-roundtrip", "leg": "SELL",
+                         "status": ("SELL-UNKNOWN-NOT-RESENT" if unknown
+                                    else "FAILED-OPEN-POSITION"),
+                         "rejection_class": ref.rejection_class.value,
+                         "reason": str(exc)[:200], "open_qty": filled_qty,
+                         "action_required": ("check Kraken for the SELL before any close"
+                                             if unknown else "manual close on Kraken")})
+                print(f"!! SELL {'MAY EXIST' if unknown else 'REFUSED'} — not re-sent — "
+                      f"{filled_qty:.8f} BTC — check Kraken")
+                return 1
             time.sleep(3)
+    if sell is not None:
+        for attempt in range(3):              # the SELL exists: retry the reads only
+            try:
+                sell_status = _wait_closed(adapter, sell["order_id"])
+                sell_fills = adapter.get_order_fills(sell["order_id"])
+                break
+            except Exception as exc:
+                print(f"SELL read {attempt + 1} failed (the SELL is not re-sent): {exc}")
+                time.sleep(3)
+        if sell_status is None:
+            _record({"as_of": args.as_of, "probe": "GBP10-roundtrip", "leg": "SELL",
+                     "status": "SELL-SENT-UNREAD", "order": sell, "open_qty": filled_qty,
+                     "action_required": "read the SELL's outcome on Kraken"})
+            print(f"!! SELL {sell.get('order_id')} SENT, outcome unread — not re-sent")
+            return 1
     if sell is None:
         _record({"as_of": args.as_of, "probe": "GBP10-roundtrip",
                  "leg": "SELL", "status": "FAILED-OPEN-POSITION",

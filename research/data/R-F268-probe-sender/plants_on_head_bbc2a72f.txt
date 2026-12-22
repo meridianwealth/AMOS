@@ -1,0 +1,165 @@
+FF.F.F.                                                                  [100%]
+================================== FAILURES ===================================
+_ test_plant_cl1208_a_failed_status_read_after_an_accepted_sell_sends_no_second_sell _
+
+probe = <function probe.<locals>.run at 0x000001B08C3203B0>
+
+    def test_plant_cl1208_a_failed_status_read_after_an_accepted_sell_sends_no_second_sell(probe):
+        rc, a = probe(status_raises_for={"O2"})
+        sells = [o for o in a.orders if o[0] == "SELL"]
+>       assert len(sells) == 1, a.orders
+E       AssertionError: [('BUY', 0.00014286), ('SELL', 0.0001), ('SELL', 0.0001)]
+E       assert 2 == 1
+E        +  where 2 = len([('SELL', 0.0001), ('SELL', 0.0001)])
+
+tests\test_f268_probe_sender.py:104: AssertionError
+---------------------------- Captured stdout call -----------------------------
+preflight: GBP 1000.00 · BTC-GBP ask 70000.0 bid 69990.0 spread 1.4bps · qty 0.00014286 (~GBP10.00)
+validate-only: validated
+BUY closed: qty 0.00010000 status CLOSED
+SELL attempt 1 failed: status read timed out
+{
+  "as_of": "2026-12-22",
+  "probe": "GBP10-roundtrip",
+  "elapsed_s": 0.0,
+  "qty": 0.0001,
+  "decision_ask": 70000.0,
+  "buy_fill": 70000.0,
+  "sell_fill": 70000.0,
+  "fees_gbp": 0.0,
+  "buy_slippage_bps": 0.0,
+  "round_trip_cost_bps": 0.0,
+  "model_round_trip_bps": 160.0
+}
+_____________ test_plant_cl1208_an_ambiguous_submit_is_not_resent _____________
+
+probe = <function probe.<locals>.run at 0x000001B08C302400>
+
+    def test_plant_cl1208_an_ambiguous_submit_is_not_resent(probe):
+        rc, a = probe(submit_raises=TimeoutError("read timed out after send"))
+        assert rc != 0
+>       assert any("UNKNOWN" in str(r.get("status")) for r in _rows(probe.out)), _rows(probe.out)
+E       AssertionError: [{'as_of': '2026-12-22', 'decision_price': 70000.0, 'fills': [], 'leg': 'BUY', ...}, {'action_required': 'manual close on Kraken', 'as_of': '2026-12-22', 'leg': 'SELL', 'open_qty': 0.0001, ...}]
+E       assert False
+E        +  where False = any(<generator object test_plant_cl1208_an_ambiguous_submit_is_not_resent.<locals>.<genexpr> at 0x000001B08C2F25C0>)
+
+tests\test_f268_probe_sender.py:112: AssertionError
+---------------------------- Captured stdout call -----------------------------
+preflight: GBP 1000.00 · BTC-GBP ask 70000.0 bid 69990.0 spread 1.4bps · qty 0.00014286 (~GBP10.00)
+validate-only: validated
+BUY closed: qty 0.00010000 status CLOSED
+SELL attempt 1 failed: read timed out after send
+SELL attempt 2 failed: read timed out after send
+SELL attempt 3 failed: read timed out after send
+!! SELL FAILED — OPEN POSITION 0.00010000 BTC — manual close required
+_________________ test_plant_cl1209_no_guard_is_a_bare_assert _________________
+
+    def test_plant_cl1209_no_guard_is_a_bare_assert():
+        import ast
+        tree = ast.parse((REPO / "scripts" / "crypto_probe_run.py").read_text(encoding="utf-8"))
+        asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+>       assert asserts == [], f"bare asserts at lines {asserts}: removed under -O"
+E       AssertionError: bare asserts at lines [114, 117, 119, 127]: removed under -O
+E       assert [114, 117, 119, 127] == []
+E         
+E         Left contains 4 more items, first extra item: 114
+E         Use -v to get more diff
+
+tests\test_f268_probe_sender.py:126: AssertionError
+______ test_plant_cl1209_a_halted_switch_halts_with_and_without_O[flag1] ______
+
+flag = ['-O']
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-bwv79foq/ptbjimqkwg/pytest-of-info/pytest-0/test_plant_cl1209_a_halted_swi1')
+
+    @pytest.mark.parametrize("flag", [[], ["-O"]])
+    def test_plant_cl1209_a_halted_switch_halts_with_and_without_O(flag, tmp_path):
+        """The audit's fixture, in a child interpreter: the switch reads HALTED;
+        the probe must send nothing whether or not -O strips asserts."""
+        code = "\n".join([
+            "import sys, types, json, pathlib",
+            "sys.path.insert(0, r'%s')" % str(REPO),
+            "sys.path.insert(0, r'%s')" % str(REPO / "scripts"),
+            "import crypto_probe_run as c",
+            "c.money_path.paths = lambda *a, **k: types.SimpleNamespace(kill_switch=pathlib.Path('x'))",
+            "c.KillSwitch = lambda p: types.SimpleNamespace(check_settled=lambda: "
+            "{'enabled': False, 'fail_closed': True, 'status': 'HALTED'})",
+            "sent = []",
+            "class K:",
+            "    def __init__(s, cfg): pass",
+            "    def connect(s): pass",
+            "    def verify_credentials(s): return {'ZGBP': 1000}",
+            "    def get_latest_market_event(s, x): return {'ask': 1.0, 'bid': 1.0}",
+            "    def submit_order(s, r):",
+            "        sent.append(r)",
+            "        return {'order_id': 'O', 'status': 'validated'}",
+            "c.LiveKrakenAdapter = K",
+            "c._env = lambda: {'KRAKEN_API_KEY': 'k', 'KRAKEN_API_SECRET': 's'}",
+            "try:",
+            "    c._probe(types.SimpleNamespace(live=False, as_of='2026-12-22'))",
+            "except BaseException as e:",
+            "    print('HALT', type(e).__name__)",
+            "print('SENT', len(sent))",
+        ])
+        (tmp_path / "data" / "compliance").mkdir(parents=True)
+        (tmp_path / "data" / "compliance" / "authority_signoff.json").write_text(
+            json.dumps({"classes_covered": ["spot_crypto"]}), encoding="utf-8")
+        code = code.replace("c.LiveKrakenAdapter = K",
+                            "c.LiveKrakenAdapter = K\nc.REPO = pathlib.Path('.').resolve()")
+        out = subprocess.run([sys.executable, *flag, "-c", code], capture_output=True, text=True,
+                             cwd=str(tmp_path), timeout=120)
+>       assert "SENT 0" in out.stdout, (out.stdout, out.stderr[-800:])
+E       AssertionError: ('preflight: GBP 1000.00 · BTC-GBP ask 1.0 bid 1.0 spread 0.0bps · qty 10.00000000 (~GBP10.00)
+E         validate-only: validated
+E         dry run complete — rerun with --live to trade
+E         SENT 1
+E         ', '')
+E       assert 'SENT 0' in 'preflight: GBP 1000.00 · BTC-GBP ask 1.0 bid 1.0 spread 0.0bps · qty 10.00000000 (~GBP10.00)\nvalidate-only: validated\ndry run complete — rerun with --live to trade\nSENT 1\n'
+E        +  where 'preflight: GBP 1000.00 · BTC-GBP ask 1.0 bid 1.0 spread 0.0bps · qty 10.00000000 (~GBP10.00)\nvalidate-only: validated\ndry run complete — rerun with --live to trade\nSENT 1\n' = CompletedProcess(args=['C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', '-O', '-c', "import ...10.00000000 (~GBP10.00)\nvalidate-only: validated\ndry run complete — rerun with --live to trade\nSENT 1\n', stderr='').stdout
+
+tests\test_f268_probe_sender.py:165: AssertionError
+=================================== PASSES ====================================
+_____________ test_twin_cl1208_a_clean_round_trip_sends_one_sell ______________
+---------------------------- Captured stdout call -----------------------------
+preflight: GBP 1000.00 · BTC-GBP ask 70000.0 bid 69990.0 spread 1.4bps · qty 0.00014286 (~GBP10.00)
+validate-only: validated
+BUY closed: qty 0.00010000 status CLOSED
+{
+  "as_of": "2026-12-22",
+  "probe": "GBP10-roundtrip",
+  "elapsed_s": 0.0,
+  "qty": 0.0001,
+  "decision_ask": 70000.0,
+  "buy_fill": 70000.0,
+  "sell_fill": 70000.0,
+  "fees_gbp": 0.0,
+  "buy_slippage_bps": 0.0,
+  "round_trip_cost_bps": 0.0,
+  "model_round_trip_bps": 160.0
+}
+_____________ test_twin_cl1209_an_armed_switch_passes_the_guards ______________
+---------------------------- Captured stdout call -----------------------------
+preflight: GBP 1000.00 · BTC-GBP ask 70000.0 bid 69990.0 spread 1.4bps · qty 0.00014286 (~GBP10.00)
+validate-only: validated
+BUY closed: qty 0.00010000 status CLOSED
+{
+  "as_of": "2026-12-22",
+  "probe": "GBP10-roundtrip",
+  "elapsed_s": 0.0,
+  "qty": 0.0001,
+  "decision_ask": 70000.0,
+  "buy_fill": 70000.0,
+  "sell_fill": 70000.0,
+  "fees_gbp": 0.0,
+  "buy_slippage_bps": 0.0,
+  "round_trip_cost_bps": 0.0,
+  "model_round_trip_bps": 160.0
+}
+=========================== short test summary info ===========================
+PASSED tests/test_f268_probe_sender.py::test_twin_cl1208_a_clean_round_trip_sends_one_sell
+PASSED tests/test_f268_probe_sender.py::test_plant_cl1209_a_halted_switch_halts_with_and_without_O[flag0]
+PASSED tests/test_f268_probe_sender.py::test_twin_cl1209_an_armed_switch_passes_the_guards
+FAILED tests/test_f268_probe_sender.py::test_plant_cl1208_a_failed_status_read_after_an_accepted_sell_sends_no_second_sell
+FAILED tests/test_f268_probe_sender.py::test_plant_cl1208_an_ambiguous_submit_is_not_resent
+FAILED tests/test_f268_probe_sender.py::test_plant_cl1209_no_guard_is_a_bare_assert
+FAILED tests/test_f268_probe_sender.py::test_plant_cl1209_a_halted_switch_halts_with_and_without_O[flag1]
+4 failed, 3 passed in 5.95s
