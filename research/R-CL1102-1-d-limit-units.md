@@ -6,7 +6,7 @@ A5's lead (`research/R-F68-2026-12-21-station1-leads.md`): the limit is RULED sp
 section 51, and a build may only make (d)'s record name both units. That record is built, and changes no
 decision (`PrecisionResult.units`).
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered below)
 
 ## 1. The question
 
@@ -211,3 +211,55 @@ record (built in F68 #2) states the 2x ratio.
 * **An existing module it duplicates:** none.
 
 RULINGS: R-CL1102-1 (D1, the per-fill reading of "25% of the dial"), asked of Hussain after step 4; D0 stays in force until then.
+
+## 5. Step 4: pre-registration (committed before the gate exists)
+
+**Simulation leg:** scripts/mc_cl1102_d_limit_units.py
+
+**The gate** is `scripts/mc_cl1102_d_limit_units.py`. It is committed ALONE after this section and not edited before the results. It
+runs on fixed seeds 1102 and 20261222, and on one fresh seed passed as `--seed`, with 500 paths per world.
+
+**Arms.** These are the SHIPPED `promotion_judge.shortfall_ci_gate`, unchanged, with the shipped empirical-Bernstein width on a declared
+range (R-CL1086-2):
+* **D0** is passed the round-trip dial 2d, so its limit is 0.5 d.
+* **D1** is passed the per-fill dial d, so its limit is 0.25 d.
+
+d is the per-fill all-in model, set to 1 without loss of generality. The gate is re-asked after every fill from n = 30, and the arm stops
+at the first `met`, up to the horizon H = 480 fills. H is R-F68-1's year at 8 fills a week, rounded up, chosen a priori there.
+
+**Worlds (chosen a priori, grade E: no live dispersion exists).** Per-fill shortfalls are a scaled Beta on the declared range [0, R], with
+true mean mu = d (the cost is modelled correctly) and relative sd s:
+* **R = 1.5 d.** The strategy is its venue's widest model, as `eb_width.declared_ranges` builds the range. Here s takes 0.25 and 0.5;
+  s = 0.707 is the Beta's ceiling at this range.
+* **R = 4.5 d.** The strategy's model is a third of its venue's widest. Here s takes 0.25, 0.5 and 1.0.
+
+That makes five worlds. Step 1's stores have restated sd up to 0.22 d, 2 to 9 fills each.
+
+**Metrics, per arm and world:**
+* STOP = P(stopped by H).
+* N50 = the median stop n among the paths that stopped.
+* MISS = P(|sample mean at stop − mu| > 0.25 d) among the paths that stopped: the ruled ratio's own test, the mean to a quarter of the line.
+
+**Bars for D1, the recommendation, decided now:**
+* **K1 (D1 does what T-R3's basis rules).** In every world, MISS(D1) ≤ 0.05.
+* **K2 (D1 is attainable inside a year).** In every world with s ≤ 0.5, STOP(D1) ≥ 0.95. The s = 1.0 world is reported and does not decide.
+
+D0's STOP, N50 and MISS are reported beside D1's, and decide nothing.
+
+**Plants. Each must be RED on its invariant on every seed, or the gate is broken:**
+* **P-D0, the defect.** The shipped gate passed the round-trip dial gives limit / d = 0.5, not the ruled 0.25. This is checked on the
+  gate's own `limit` field, so it is deterministic.
+* **P-OUT.** A sample with one fill above R is refused (`met` False at every n), never clipped (R-CL1086-2, X1). That shows the arms run
+  the shipped range check.
+
+**Twin, which must be GREEN:** the shipped gate passed the per-fill dial gives limit / d = 0.25.
+
+**What follows each outcome, fixed now:**
+* **K1 and K2 hold on all three seeds, the plants are RED and the twin is GREEN.** R-CL1102-1 goes to Hussain with D1 recommended. Nothing
+  is built until he rules, because this is a decision-path number.
+* **K1 fails.** D1's ruler does not hold the mean to a quarter of the line, so the shipped width does not deliver the ruled ratio. That is
+  recorded as a finding against R-CL1086-2's width (owner A11, F277), and D1 still goes to him as the reading of the words, with the miss
+  stated.
+* **K2 fails.** D1 is unreachable inside a year at a dispersion the worlds treat as ordinary. That goes to him as an open trade between
+  the ruled ratio and the fill budget (T-R3 against T-R4/T-R6), with D0 as the named alternative. It is NOT a reason to choose D0 here.
+* **A plant comes back GREEN.** The gate is broken, and it is repaired under a new pre-registration before anything is read.
