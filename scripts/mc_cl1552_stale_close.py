@@ -39,7 +39,14 @@ import random
 import sys
 from pathlib import Path
 
-R24 = "CL-1552 gate: round 5d's stale-close identity narrowed to the session before's last print"
+R24 = {
+    "red": ["wide: round 5d's identity as built at HEAD (any price of the session before) must read G1 RED",
+            "no_skip: round 5d's stale-close skip removed must read G2 RED"],
+    "green": ["narrow / built: the identity matching only the session before's last print must read "
+              "G1-G5 GREEN"],
+    "same_path": "split_adjust.witness_step from its own source; each arm substitutes only the identity line",
+    "seeds": {"fixed": [1], "fresh": "pre-registered: 20270501, 20270502"},
+}
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
