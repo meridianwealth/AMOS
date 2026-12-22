@@ -1,0 +1,47 @@
+# R-CL1459-1 — what carries a settled row's remaining work when that work is an ask of Hussain or his act (F345 / CL-1459, session A13, 2026-12-22)
+
+**Four-step: step 1 of 4**
+
+The question. The CL-1514 slice read 75 settled fault-log rows and found 44 whose remaining work is an ask or an act of Hussain's that no OPEN row carries (`research/data/R-CL1459/slice_cl1514_reads.tsv`; `research/R-CL1459-settled-residual-backlog.md`, "Slice CL-1514 read"). R-CL1223-1's grammar (PROVISIONAL, addendum 1782) lets a settled row declare only `Residual: none` or `Residual: CL-n`, where every CL-n reads OPEN. So for these 44 rows, what is the carrier?
+
+## 1. Step 1 — each option broken ALONE on our stores
+
+Measured on our stores, 2026-12-22, derived from data: the 44 reads; `alerts/rulings.py` `provisionals` run on the live ledger and build order (`run_on` 2026-12-22: 275 provisionals, 133 unsettled); the live vault register.
+
+- **What the 44 are.** They reduce to **42 distinct asks or acts**; only the elevated temp sweep is shared, by CL-664, CL-1041 and CL-1049.
+  - **12** cite an addendum the presentation list holds UNSETTLED, so a reader already carries them (ADD-1566, 1718, 1709, 1662, 1278, 1665, 1357, 1706, 1497, 1696, 1265, 1343).
+  - **24** cite only addenda the list does NOT hold. Cause read in code: `health/governance_interval.py:90` `_MADE` reads only "self-ruled", "self-resolved", "provisionally applied" and "RESOLVED-PROVISIONAL", while the ledger now writes "PROVISIONAL R-CLn-k ... for Hussain's review". 62 addenda from 500 are missed that way (`research/data/R-CL1459/provisionals_missed_2026-12-22.txt`; a door draft is parked at `research/data/R-CL1459/door_drafts/d5_provisionals_wording.json` while the door lines are claimed elsewhere).
+  - **8** are Hussain's ACTS, not rulings: an `.env` key (CL-1265), the elevated `tools/scratch_sweep.py --apply` (CL-664, CL-1041, CL-1049), a key rotation (CL-1387), the launcher tick (CL-935), and two whose cited addendum the list does not hold (CL-1346, CL-895). The presentation list carries provisionals only; no list carries an act.
+  - Several asks have **no recommendation yet** (CL-979's 17:00 NY benchmark, CL-881's refuse switch, CL-910's registration record, CL-767's parked viewer): engineering owes the four steps before they can be asked.
+
+- **O1, a door row per distinct ask or act (about 42), each settled row then declaring `Residual: CL-n`.**
+  - The readers already count an OPEN row. The rulings sitting (`alerts/rulings.py` `queue`) presents an OPEN row whose Needs-a-ruling cell reads YES, and the dispatcher hands an `eng` row.
+  - Precedent on the register: CL-1350 carries Hussain's Flex act, kept open by his word (addendum 1654).
+  - BREAKS:
+    - **(a) it duplicates an existing module for 12 of the 42**: the presentation list already carries them, so each would be asked twice, once as a provisional and once as a row (the two most expensive failure modes, addendum 411: a re-asked ruling and a duplicated module);
+    - **(b) about 42 new rows** land in a register already at 1,516 CL rows;
+    - **(c) an act row is not a ruling**, so its Needs-a-ruling cell is NO and the sitting never shows it to him. Only the assistant's reading reaches it, which is today's state with one more row.
+  - (a) is fixable by excluding the 12. (b) and (c) are not fixed by this option alone.
+
+- **O2, extend the grammar: `Residual: ADD-n`, carried by an UNSETTLED presentation-list item.**
+  - BREAKS:
+    - **(a) only 12 of 42 could use it today**; the other 24 are invisible to the list (the `_MADE` defect), and the 8 acts are never provisionals;
+    - **(b) the guard runs on the VAULT commit route** (`register_schema.settling_breaches` inside `safe_commit --repo`) and would have to read the repository's ledger and build order to check ADD-n is unsettled. That is a cross-repository read in a commit guard, and nothing does it today;
+    - **(c) it amends R-CL1223-1**, a PROVISIONAL grammar, so it is his to ratify, not this build's.
+  - (a) shrinks once the `_MADE` defect is fixed; (b) and (c) stand.
+
+- **O3, one aggregate row per kind** ("Hussain's outstanding acts", "provisionals unconfirmed"), each settled row declaring it.
+  - BREAKS: one first word for 42 asks. Settling it when one ask is answered settles the rest under it, which is the CL-1223 defect itself. Settling it only when all are answered keeps the answered ones looking owed. **Not fixable; dropped.**
+
+- **O4, leave the 44 undeclared, the census as their record.**
+  - BREAKS: `undeclared_settled` is read by no dispatcher, sitting or nightly, so the 44 stay invisible to every reader that acts. That is the Gap (`research/R-CL1459-settled-residual-backlog.md`, Gap), restated. **Dropped.**
+
+- **O5, split by kind (built from O1's and O2's breaks).**
+  - **(i) Provisionals** (most of the 36 non-act asks; the unrecommended ones go to (iii)): the carrier is the presentation list, which is the one enumeration CL-105 built for exactly this, once the `_MADE` defect is fixed so it sees them. The settled row declares the OPEN fix row (CL-n of the door draft d5) until the fix lands, then each row is re-read. No grammar change.
+  - **(ii) Acts** (6 distinct): one door row each, needs-ruling NO, owner amos-assistant, as CL-1350.
+  - **(iii) Unrecommended asks**: one door row each, owner eng, for the four steps.
+  - BREAKS:
+    - **(a) a residual declared to the `_MADE` fix row is carried by a row about a READER, not about the ask**. When that row settles, 36 asks must each be re-read, or they are carried by nothing again. Mitigation: the fix row's own settling is a transition, and the guard forces its residual, which must then name the presentation list's reading. That is checkable only by reading, not by the guard.
+    - **(b) the split rests on a classification** (provisional, act, unrecommended) **made by readers**, which can be wrong. Mitigation: each row's class is in the reads file, with its basis.
+
+Steps 2 to 4 (sources from full text, the refined recommendation, a pre-registration and a gate on the split's reach) follow in their own commits.
