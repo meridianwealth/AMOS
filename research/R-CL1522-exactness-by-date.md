@@ -110,3 +110,28 @@ gate (`part_s` for S1, S4, S6; `part_s9` for S9; and `part_s9`'s positional `cha
 declared deletions reported. Scope, thresholds and plants do not move.
 
 **Four-step: step 1 of 4**
+
+
+## 2. Step 2: sources, fetched and quoted
+
+Each source below was read in full by this session (addendum 1833), and every quote was found verbatim
+in the text extracted from the bytes named (pypdf; whitespace normalised, because the VOLARE PDF drops
+spaces between words). A research-leg agent proposed the sources; one of its quotes (Holý & Tomanová)
+was not verbatim and is given here as the text reads. **One caution applies to all of them:** none
+studies a rule that deletes a bar because it EQUALS an earlier price, and none checks deletions against
+a known truth. The literature reports deletion SHARES; it does not measure genuine prints lost. That
+measurement is the one a world with nothing stale planted makes (E4).
+
+| Grade | Source | Read | Says | Bearing |
+|---|---|---|---|---|
+| A | Harris, L. (1991), "Stock Price Clustering and Discreteness", RFS 4(3): 389-415, doi 10.1093/rfs/4.3.389 | the journal scan from the reading list (`Execution costs/040389.pdf`, sha256 4cfae49638a77a75, 1,281,308 bytes, 27 pp.; image-only, read as page images). Quoted from p. 389, the article's opening body text | *"Stock prices cluster on round fractions. Integers are more common than halves; halves are more common than odd quarters; odd quarters are more common than odd eighths; other fractions are rarely observed. The phenomenon is remarkably persistent through time and across stocks."* | Prices sit on a coarse, clustered grid, so a later print equal to an earlier one is ordinary. An identity with an earlier price is weak evidence of staleness when the post-split level sits near the pre-split one (a small factor). Scope: NYSE trades on eighths, not 15m/1h vendor bars. |
+| A | Holý, V. & Tomanová, P. (2022), "Modeling price clustering in high-frequency prices", Quantitative Finance 22(9): 1649-1663, doi 10.1080/14697688.2022.2050285 | full text, arXiv preprint https://arxiv.org/pdf/2102.12112v1, sha256 e8d415d17b01dee1, 649,192 bytes, 23 pp. (the preprint, not the journal layout) | s.1: *"the probability of 0 and 5 is actually higher than 0.1."* s.4.1: *"Price clustering in terms of the excess occurrence of multiples of five cents and ten cents in prices ranges from 1.45 % (KO) to 11.52 % (BA)."* | Clustering persists in decimal-tick prices: an equal-price coincidence is common at high frequency. Measures no cleaning rule. |
+| E | Cipollini, Cruciani, Gallo et al. (2026), "VOLatility Archive for Realized Estimates (VOLARE)", arXiv:2602.19732v1, no DOI; an unrefereed preprint | full text, https://arxiv.org/pdf/2602.19732v1, sha256 b736cd1cbb1e35c2, 5,765,413 bytes, 48 pp. | *"excessive filtering may remove small but informative price movements ("over-cleaning")"*; *"The parameter γ is a granularity constant that prevents false detections when prices remain constant for several ticks"*; *"The procedure removes a modest proportion of observations"*. | ARGUES THE OTHER WAY in part: deletion is a tolerated, reported share (E3's stance). Yet the rule adds γ precisely so that equal prices are NOT flagged: false positives from repeated prices are engineered out, not accepted. |
+| E | Chen, Peters, Gerlach & Sisson, "Dynamic Quantile Function Models", arXiv:1707.02587; an unrefereed preprint as read, venue not checked | full text, https://arxiv.org/pdf/1707.02587, sha256 61fe1ee1231ce2fe, 4,724,097 bytes, 52 pp. | *"Rules III and IV are responsible for removing static prices at the beginning and the end of a day, which usually indicate events such as late starts and trading halts."* | ARGUES THE OTHER WAY: an identical-price rule deletes data and reports a share. But it acts only on runs at a day's edges and static gaps, never on one interior print that equals an earlier one. |
+| B | Databento (2024-03-04), "Working with high-frequency market data: Data integrity and cleaning", blog, no named author. Databento sells market data | full page, https://databento.com/blog/data-cleaning, sha256 7e89268794d853be, 152,937 bytes | *"What these adaptive trading filters often consider to be "outliers" are false positives—examples of actual trading activity"*; *"the cleaning process almost always degrades the data quality."* | Supports E4's premise that deleting genuine prints is an error. No measurement. The seller's interest: "do not clean, buy clean data". |
+| NOT USED | Barndorff-Nielsen, Hansen, Lunde & Shephard (2009), "Realized kernels in practice: trades and quotes", Econometrics Journal 12(3): C1-C32, doi 10.1111/j.1368-423X.2008.00275.x | no full text reachable this session (publisher paywalled; open copies refused or not extractable) | none | Its cleaning rules and deletion shares would be the primary A source for the other side. To be requested through amos-assistant. |
+| NOT USED | Brownlees, C. T. & Gallo, G. M. (2006), "Financial econometric analysis at ultra-high frequency: data handling concerns", CSDA 51(4): 2232-2245, doi 10.1016/j.csda.2006.09.030 | no full text reachable this session | none (its γ is reached only through VOLARE above) | To be requested through amos-assistant. |
+| NOT USED | Bandi, Kolokolov, Pirino & Renò (2020), "Zeros", Management Science, doi 10.1287/mnsc.2019.3527 | not fetched | none | A search snippet suggests zero returns are not mainly due to discreteness, which would argue against the tick-grid reading. Unread, so it carries nothing. To be requested. |
+
+Our stores' measurement for step 2 is step 1's: on 738 live series the step-only deletions are prints
+equal to earlier prints on the grid (CNQ.TO, 068270.KO).
