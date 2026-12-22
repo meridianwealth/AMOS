@@ -113,13 +113,13 @@ decision here rests on a single (s) figure; each is to be checked against the PD
 
 | # | source | grade | what it measured | figure | scope |
 |---|---|---|---|---|---|
-| L1 | Baker, Bradley & Wurgler 2011, FAJ 67(1) (anderson.ucla.edu/document/77984) | A | quintiles on trailing 60-month vol, rebalanced monthly, all CRSP, 1968-2008, monthly returns | lowest quintile Sharpe 0.39 (Table 1) (s) | no costs; long-only vs cap-weighted |
-| L2 | Blitz & van Vliet 2007, JPM (ERIM ERS-2007-044) | B, Robeco sells low-volatility funds (peer-reviewed in JPM) | equal-weight deciles on 3-year weekly vol, monthly, ~2,000 developed stocks, 1986-2006 | lowest decile Sharpe 0.72, CAPM alpha +4.0% (Table 1) (s) | "transaction costs are ignored" (s) |
-| L3 | Ang, Hodrick, Xing & Zhang 2006, JF 61(1) | A | value-weight quintiles on 1-month idiosyncratic vol, 1963-2000 | 5-minus-1 raw -1.06%/month (p.284) (s) | idiosyncratic, very high turnover |
-| L4 | Frazzini & Pedersen 2014, JFE 111(1) | A (AQR sells BAB-style funds) | beta-ranked long/short, rebalanced monthly, CRSP 1926-2012 | BAB Sharpe 0.78 (s) | leveraged long/short |
-| L5 | Novy-Marx, "Understanding Defensive Equity" (2016 rev.), AGAINST | A-pending (working paper) | value-weight quintiles, monthly, 1968-2015 | ~57 of 68 bps alpha from the high-vol SHORT side (s) | bears on a long-only defensive rule |
-| L6 | Novy-Marx & Velikov, "Betting Against Betting Against Beta", AGAINST | A-pending | 1968-2017 | value-weighted 5-factor alpha "only 24 bps/month ... (t-statistic of 1.63)" (s) | micro-cap overweighting drives BAB |
-| L7 | Lo 2002, FAJ 58(4) | A (copy read is likely unauthorised; the formula is the paper's Eq. 9) | SE of a Sharpe ratio | SE(SR) = sqrt((1 + SR^2/2)/T), T in return periods | asymptotic; sets no minimum T |
+| L1 | Baker, Bradley & Wurgler 2011, FAJ 67(1), https://anderson.ucla.edu/document/77984 | A | quintiles on trailing 60-month vol, rebalanced monthly, all CRSP, 1968-2008, monthly returns | lowest quintile Sharpe 0.39 (Table 1) (s) | no costs; long-only vs cap-weighted |
+| L2 | Blitz & van Vliet 2007, JPM, https://repub.eur.nl/pub/10460/ERS-2007-044-F&A.pdf | B, Robeco sells low-volatility funds (peer-reviewed in JPM) | equal-weight deciles on 3-year weekly vol, monthly, ~2,000 developed stocks, 1986-2006 | lowest decile Sharpe 0.72, CAPM alpha +4.0% (Table 1) (s) | "transaction costs are ignored" (s) |
+| L3 | Ang, Hodrick, Xing & Zhang 2006, JF 61(1), https://www.pbcsf.tsinghua.edu.cn/__local/5/46/C5/9F59EAAB349CC16CBB7059581A2_F019B2D0_53807.pdf | A | value-weight quintiles on 1-month idiosyncratic vol, 1963-2000 | 5-minus-1 raw -1.06%/month (p.284) (s) | idiosyncratic, very high turnover |
+| L4 | Frazzini & Pedersen 2014, JFE 111(1), https://research-api.cbs.dk/ws/portalfiles/portal/60082899/lasse_heje_pedersen_et_al_betting_against_beta_publishersversion.pdf | A (AQR sells BAB-style funds) | beta-ranked long/short, rebalanced monthly, CRSP 1926-2012 | BAB Sharpe 0.78 (s) | leveraged long/short |
+| L5 | Novy-Marx, "Understanding Defensive Equity" (2016 rev.), AGAINST, https://mysimon.rochester.edu/novy-marx/research/UDE.pdf | A-pending (working paper) | value-weight quintiles, monthly, 1968-2015 | ~57 of 68 bps alpha from the high-vol SHORT side (s) | bears on a long-only defensive rule |
+| L6 | Novy-Marx & Velikov, "Betting Against Betting Against Beta", AGAINST, https://mysimon.rochester.edu/novy-marx/research/BABAB.pdf | A-pending | 1968-2017 | value-weighted 5-factor alpha "only 24 bps/month ... (t-statistic of 1.63)" (s) | micro-cap overweighting drives BAB |
+| L7 | Lo 2002, FAJ 58(4), https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf | A (copy read is likely unauthorised; the formula is the paper's Eq. 9) | SE of a Sharpe ratio | SE(SR) = sqrt((1 + SR^2/2)/T), T in return periods | asymptotic; sets no minimum T |
 | — | Li, Sullivan & Garcia-Feijoo 2014, FAJ | abstract-only, **NOT USED** | | | |
 
 What every A source shares (L1, L3, L4, L5): the observation is **a sorted portfolio's return per
@@ -132,10 +132,10 @@ literature never tested.
 
 | # | source | grade | measured | figure | scope |
 |---|---|---|---|---|---|
-| M1 | Jegadeesh & Titman 1993, JF 48 (bauer.uh.edu scan) | A | J, K in {3,6,9,12} months, one-week skip, deciles, NYSE/AMEX 1965-1989 | 12/3 with skip: 1.49%/month, t=4.28 (Table I B); largest third 0.75%, t=3.03 (Table III) | gross; thousands of names |
-| M2 | Asness, Moskowitz & Pedersen 2013, JF 68 | A (AQR sells value and momentum) | MOM2-12, top minus bottom third, value-weight, largest 90% of cap, 1972-2011 | US large 5.4%/yr, t=2.08, Sharpe 0.33 (Table I) | long-short; smallest universe ~76 names (UK) |
-| M3 | Fama & French 2012, JFE 105, AGAINST for large caps | A (DFA consultants) | t-11..t-1, 2x3 size sorts, 1990-2011 | North America BIG 0.44%/month, **t=1.23**; Japan t=0.25 (Table 1) | long-short, gross |
-| M1' | J&T 1993 internal, AGAINST | A | 1927-1940 | 6/6 cumulative -40.81% by month 36 (Table VIII A); largest third 1985-89 0.35%, t=0.73 (Table VI) | |
+| M1 | Jegadeesh & Titman 1993, JF 48, https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf | A | J, K in {3,6,9,12} months, one-week skip, deciles, NYSE/AMEX 1965-1989 | 12/3 with skip: 1.49%/month, t=4.28 (Table I B); largest third 0.75%, t=3.03 (Table III) | gross; thousands of names |
+| M2 | Asness, Moskowitz & Pedersen 2013, JF 68, https://w4.stern.nyu.edu/facdir/lpederse/papers/ValMomEverywhere.pdf | A (AQR sells value and momentum) | MOM2-12, top minus bottom third, value-weight, largest 90% of cap, 1972-2011 | US large 5.4%/yr, t=2.08, Sharpe 0.33 (Table I) | long-short; smallest universe ~76 names (UK) |
+| M3 | Fama & French 2012, JFE 105, AGAINST for large caps, https://static1.squarespace.com/static/5e6033a4ea02d801f37e15bb/t/5f5aa60971907a7a732c83e7/1599776266330/Fama_French_size_value_momentum_JFE.pdf | A (DFA consultants) | t-11..t-1, 2x3 size sorts, 1990-2011 | North America BIG 0.44%/month, **t=1.23**; Japan t=0.25 (Table 1) | long-short, gross |
+| M1' | J&T 1993 internal, AGAINST, https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf | A | 1927-1940 | 6/6 cumulative -40.81% by month 36 (Table VIII A); largest third 1985-89 0.35%, t=0.73 (Table VI) | |
 | — | Daniel & Moskowitz 2016; Hong, Lim & Stein 2000; McLean & Pontiff 2016; Jegadeesh 1990; Lehmann 1990 | not read, **NOT USED** | | | |
 | — | Sharia-screened momentum (J. Investing doi 10.3905/joi.2015.24.2.090; an Emerald chapter) | abstract-only, **NOT USED** | | | |
 
@@ -151,11 +151,11 @@ portfolio is due to the buy side"*. **Silent, not negative:** no source read tes
 
 | # | source | grade | measured | figure | scope |
 |---|---|---|---|---|---|
-| V1 | Bollerslev, Tauchen & Zhou 2009, RFS (CREATES RP 2008-48 draft read) | A | monthly S&P 500 excess returns on VRP = VIX^2 minus 5-min realized variance, 1990-2007 | 3-month horizon t=2.86, adj. R^2 6.82%; 1-month t=1.76; VIX LEVEL alone t=1.41 (Tables 2, 4) | in-sample regression, no rule, no costs |
-| V2 | Osterrieder, Ventosa-Santaularia & Vera-Valdes 2019, J. Fin. Econometrics 17(4) | A | daily S&P 500, 2000-2014, rolling OOS from 2009 | RMSE cut 1% to 8.5% vs historical mean, largest ~4 months (s 6.2) | one post-crisis regime; RMSE, not a rule's Sharpe |
-| V3 | Cederburg, O'Doherty, Wang & Yan 2020, JFE 138, AGAINST | A | real-time volatility-managed market factor | Sharpe 0.42 vs 0.46 unmanaged (Table 5); 72 of 103 underperform | signal is realized variance, not VRP |
-| T1 | Bailey, Borwein, Lopez de Prado & Zhu 2014, Notices AMS | A (a proof; Lopez de Prado then at Guggenheim) | MinBTL | N is "the number of trials N used to identify the selected configuration" | |
-| T2 | Bailey & Lopez de Prado 2014, JPM, "The Deflated Sharpe Ratio" | B (practitioner journal; asset-manager author) | effective trials | "the N ... corresponds to the number of independent trials", N^ = rho^ + (1 - rho^) M | |
+| V1 | Bollerslev, Tauchen & Zhou 2009, RFS (CREATES RP 2008-48 draft read), https://repec.econ.au.dk/repec/creates/rp/08/rp08_48.pdf | A | monthly S&P 500 excess returns on VRP = VIX^2 minus 5-min realized variance, 1990-2007 | 3-month horizon t=2.86, adj. R^2 6.82%; 1-month t=1.76; VIX LEVEL alone t=1.41 (Tables 2, 4) | in-sample regression, no rule, no costs |
+| V2 | Osterrieder, Ventosa-Santaularia & Vera-Valdes 2019, J. Fin. Econometrics 17(4), https://vbn.aau.dk/ws/files/312273869/VIX_VP_Predictability.pdf | A | daily S&P 500, 2000-2014, rolling OOS from 2009 | RMSE cut 1% to 8.5% vs historical mean, largest ~4 months (s 6.2) | one post-crisis regime; RMSE, not a rule's Sharpe |
+| V3 | Cederburg, O'Doherty, Wang & Yan 2020, JFE 138, AGAINST, https://www.lehigh.edu/~xuy219/research/COWY.pdf | A | real-time volatility-managed market factor | Sharpe 0.42 vs 0.46 unmanaged (Table 5); 72 of 103 underperform | signal is realized variance, not VRP |
+| T1 | Bailey, Borwein, Lopez de Prado & Zhu 2014, Notices AMS, https://carmamaths.org/jon/backtest.pdf | A (a proof; Lopez de Prado then at Guggenheim) | MinBTL | N is "the number of trials N used to identify the selected configuration" | |
+| T2 | Bailey & Lopez de Prado 2014, JPM, "The Deflated Sharpe Ratio", https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf | B (practitioner journal; asset-manager author) | effective trials | "the N ... corresponds to the number of independent trials", N^ = rho^ + (1 - rho^) M | |
 | — | Goyal & Welch 2008; Bekaert & Hoerova 2014; Drechsler & Yaron 2011; Harvey & Liu 2015; White 2000; Hansen 2005 | not read, **NOT USED** | | | |
 
 BTZ, verbatim: *"The magnitude of the predictability is particularly strong at the intermediate quarterly
