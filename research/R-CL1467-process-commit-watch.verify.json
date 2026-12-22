@@ -9,7 +9,16 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
    "why": "R2/unseen bars match: B4 40,35 fails",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "0c060ffdf376950b",
+   "claim": "(Dated note, 2026-12-22, session A12: the healthy sampler finished.) research/data/R-CL1467/healthy_samples_2026-12-22.jsonl holds 48 rows over 3.92 h, measured while about 15 builder sessions ran:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1467/healthy_samples_2026-12-22.jsonl",
+   "why": "48 rows spanning 14104 s equals 3.92 h",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "0c2a85877c6bd3e9",
@@ -17,8 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "16-of-20 diagnosis appears only in the note",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "16 of 20 figure only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "0f3728bee9b8edb2",
@@ -26,8 +35,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "Only two trial records exist: run1.json and round2_run1.json.",
-   "run": "0b941aa0-1d12-43e9-9aec-1226b2ffc7c0"
+   "why": "Exactly two trial records exist, run1 and round2_run1",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "131e67542586e688",
+   "claim": "Until this commit, the module's docstring still cited the vendor 90s beside COMMIT_P0_PCT.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "Main docstring still cites vendors; commit not confirmed",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "136e86f3ed775ee0",
+   "claim": "That requirement is OPEN until the SRE book's full text is read.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Only the research note states it",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "1c77d51ad456f407",
@@ -35,8 +62,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "P-c B1/B2 0, B5 40, B3 first-day 0; trial 1 unread",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "P-c B1 and B2 are 0; fast-leak part from note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "23d0608cd9044d5a",
+   "claim": "(Dated note, 2026-12-22, session A12, under Hussain's standing rule of addendum 1833 (a0c0dc31), relayed by amos-assistant: a source counts only on its FULL text.) The re-fetch record (R-CL1467-process-commit-watch.refetch.json, fcb79675) r",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/R-CL1467-process-commit-watch.refetch.json",
+   "why": "Exactly five SUMMARY-ONLY rows matching named sources",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "24fc5510e35ca20f",
@@ -44,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "P-b bars match, RED",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "P-b bars match, not green",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "258c295642257f8f",
@@ -54,7 +90,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
    "why": "python 38-39, msedge 17, shares 0.757 and 0.965",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "2638543b3c7db93f",
@@ -62,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "Only B4 fixed-seed 35<36 fails; rest green",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "verdict NOT ADOPTED; only B4 35 vs 36 missed on unseen",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "277175f2b4a61a2c",
@@ -71,8 +107,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Inference from two rises; only note states it",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "interpretation stated only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "3341891fb26a52e2",
+   "claim": "Their top-two share was 0.57, 0.59, 0.70, 0.71, 0.76, 0.80, 0.87, 0.91, 0.96 and 0.96, so 8 of 10 meet R2's CONC_MIN 0.7.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Shares only in note; 8 of 10 arithmetic correct",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "46a0112aff818fc7",
@@ -80,17 +125,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/resource_watch.py",
-   "why": "Commit trend pages only when leak present; horizons 24h, 7d",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "docstring: commit trend pages only beside leak, 24h/7d horizons",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "47d301aa83d14709",
    "claim": "Gate scripts/mc_cl1467_round2.py (645b970c, committed alone after the pre-registration and after R2's module at d35e81d5), run once, record artifacts/mc_cl1467_resource_watch/round2_run1.json.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "Script and record exist; gate hash not confirmable without git",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "record exists, prereg 92187a89, verdict NOT ADOPTED; commits unchecked",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "5d02c5108616aff6",
@@ -98,8 +143,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "P-d bars match, RED",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "P-d bars match, not green",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "63e8b6671e586bd1",
+   "claim": "S5's row no longer carries the 99.99 % sample from a second page: it cites this note's own 99.986 %.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Note only; 99.986 appears at line 123 in wt-A12",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "6b5f90373884dda0",
+   "claim": "Ten real rises of 50 or more processes appeared.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Rise count not recomputed; only the note states it",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "799518278e1be964",
+   "claim": "COMMIT_P0_PCT stays CHOSEN A PRIORI.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Note only, in wt-A12 copy",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "7afb0460526b2849",
+   "claim": "Only the 12 h persistence would, and four hours of record cannot test that.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/resource_watch.py",
+   "why": "WINDOW_S is 12 h; sample span is 3.92 h",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "7ff849308520cba6",
@@ -107,8 +188,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Dev-look result appears only in the note",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "dev-seed look counts only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "802883fd9693eda9",
@@ -116,8 +197,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "Both scripts exist; record verdict reads NOT ADOPTED.",
-   "run": "0b941aa0-1d12-43e9-9aec-1226b2ffc7c0"
+   "why": "Script exists; both run records say NOT ADOPTED",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "83ff3d56baa268e2",
+   "claim": "(Dated correction, 2026-12-22, same session.) \"S7 is still VERIFIED\" in the first addendum-1833 note was true of the first re-fetch record and is NOT true of the second: the second checker run read S7 SUMMARY-ONLY (and S3 UNFETCHABLE, a cut",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Correction exists only in wt-A12 note",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "8608ffc6fd56d174",
@@ -125,8 +215,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "P-c bars match, RED",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "P-c bars match, not green",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "869454ad892fc25e",
@@ -134,17 +224,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "P-a bars match, RED",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "P-a bars match, not green",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "8dc828be96da4663",
+   "claim": "Processes ranged 519 to 709.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1467/healthy_samples_2026-12-22.jsonl",
+   "why": "Min 519, max 709 processes in data",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "971c189f5fe2ed32",
    "claim": "Two rises over 20 minutes decide nothing, but they are the only real data, and they point the wrong way.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "Two rises over 0.33 h (about 20 min) recorded",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "interpretation stated only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "979863c8109421d6",
@@ -152,8 +251,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
-   "why": "R2/fresh2 bars match, green",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "R2/fresh2 bars match, green true",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "9f8e4d659ebb5f2c",
@@ -161,8 +260,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/resource_watch.py",
-   "why": "COMMIT_P1_PCT=75 floor applies alone",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "COMMIT_P1_PCT=75 floor constant",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "a2fe1f70528080f3",
@@ -170,8 +269,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Break-test text appears only in the note",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "break-test items only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "a5708c0bdff356f1",
@@ -179,8 +278,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Only the research note carries the trial-1 refinements",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "design narrative appears only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "ab42aee233d76708",
+   "claim": "Each is cited by URL and sha256 prefix; no copy is committed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Only the research note states it, in wt-A12",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "b297d943309db526",
@@ -188,8 +296,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Healthy sampler file is not in the tree",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "sampler plan stated only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "bf198ec0ea455adf",
@@ -197,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/resource_watch.py",
-   "why": "COMMIT_P0_PCT=90 floor",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "COMMIT_P0_PCT=90 floor constant",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "c2473ac4308aa9dd",
@@ -206,8 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/resource_watch.py",
-   "why": "CONC_TOP 2, CONC_MIN 0.7, 5/h, IMG_MIN_RISE 50 match",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "CONC_TOP 2, CONC_MIN 0.7, 5/h, IMG_MIN_RISE 50, 3 parts",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "c49bd8eaef7b6f3e",
@@ -216,7 +324,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1467_resource_watch/round2_run1.json",
    "why": "measured_leg rows 5, span_h 0.33",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "c9a7c622ce74be1e",
@@ -224,8 +332,54 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/health/resource_watch.py",
-   "why": "P0 when procs >= 3x baseline beside leak",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "PROC_P0_MULT 3 times baseline beside a leak",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "ccc56630d32ef4e9",
+   "claim": "The median slope rests only on this note's own impossible Processes = 1 row.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Only the research note states it",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "d2f97174f47314ce",
+   "claim": "(Dated note, 2026-12-22, same session, under addendum 1833.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Note exists only in wt-A12 worktree copy",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "dc9d7362fd42a791",
+   "claim": "S9's macro table reads {$MEMORY.UTIL.MAX} ... 90.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Raw Zabbix page not re-read; note only",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
+  },
+  {
+   "key": "dfa8e327288ca337",
+   "claim": "The vendor 90s (S7 is still VERIFIED;",
+   "verdict": "LEAD",
+   "said": "STALE",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "S7 true in first record; later correction says not",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d",
+   "override": "the checker read STALE on a note-only source"
+  },
+  {
+   "key": "e4b798e30fdef818",
+   "claim": "Commit ranged 88.5 to 146.4 GB, a 58 GB swing within four hours.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1467/healthy_samples_2026-12-22.jsonl",
+   "why": "Commit 88.5 to 146.4 GB, 58 GB swing",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   },
   {
    "key": "ebe98662a195a073",
@@ -233,17 +387,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1467-process-commit-watch.md",
-   "why": "Development-look counts appear only in the note",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "why": "dev-seed look counts only in research note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
   },
   {
    "key": "fe9460aedbf28d6c",
    "claim": "The cost, stated: a leak of FEW heavy processes (one process leaking memory) is paged at 75 % of the limit, not by trend; its time to fill is the share of the limit still free, which on today's machine is about 3/4 of 549 GB.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/health/resource_watch.py",
-   "why": "Alone, commit pages only at the floors; 549 GB is from note",
-   "run": "fd02a8d1-23fb-4280-83b9-fd01280214c8"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "cost statement and 3/4 of 549 GB only in note",
+   "run": "35387610-08c7-41e5-9fe8-80b7a94ff2c4"
+  },
+  {
+   "key": "ff209e853965e4a2",
+   "claim": "COMMIT_P0_PCT 90 is CHOSEN A PRIORI alone.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1467-process-commit-watch.md",
+   "why": "Only the research note states it",
+   "run": "aec467fd-b828-4db9-ac49-bb89b790fe2d"
   }
  ],
  "runs": [
@@ -263,6 +426,42 @@
     "claude-sonnet-5-5"
    ],
    "claims": 2,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "532f4c0a-ddb8-452a-a7e3-4f305be4d818",
+   "cost_usd": 0.3703149,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "93050369-d75d-403e-bd94-f218ea4cc4ba",
+   "cost_usd": 0.40118950000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "35387610-08c7-41e5-9fe8-80b7a94ff2c4",
+   "cost_usd": 0.3329369,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "aec467fd-b828-4db9-ac49-bb89b790fe2d",
+   "cost_usd": 0.41662999999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 20,
    "as_of": "2026-12-22"
   }
  ]

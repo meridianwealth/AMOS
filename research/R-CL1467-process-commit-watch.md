@@ -120,15 +120,15 @@ by addendum 411's scale; B names what the publisher sells.
 | B | S2 (the seller named: Microsoft's spec of its own API; Microsoft sells Windows), PERFORMANCE_INFORMATION, https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information | full text | "If the paging file can be extended, this is a soft limit." | O2; the limit moves |
 | B (Microsoft / Sysinternals) | S3, Russinovich, "Pushing the Limits of Windows: Virtual Memory", https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory | full text | "When the commit limit is reached, virtual allocations that commit memory fail" | O1/O2; gives no percentage |
 | B (Microsoft / Sysinternals) | S4, Russinovich, "Pushing the Limits of Windows: Processes and Threads", https://learn.microsoft.com/nl-nl/archive/blogs/markrussinovich/pushing-the-limits-of-windows-processes-and-threads | full text | "most resources in Windows have no fixed upper bound" | O3/O4; about 1.2 MB of commit a trivial process |
-| B (Microsoft) | S5, Resource Exhaustion Detection and Resolution, https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10) | full text | "This is a normal condition. No further action is required." | O5; RADAR fires at exhaustion (its own sample at 99.99 %) |
+| B (Microsoft) | S5, Resource Exhaustion Detection and Resolution, https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10) | full text | "This is a normal condition. No further action is required." | O5; RADAR fires at exhaustion (this note's own TSV: the first event came at 99.986 % of the limit) |
 | B (Microsoft) | S6, Desktop heap limitation, https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/desktop-heap-limitation-out-of-memory | full text | "SharedSection=1024, 20480,768" | the commit-light scenario; gives no process count |
 | C (open-source default with no rationale; sells nothing) | S7, node_exporter node-mixin config, https://raw.githubusercontent.com/prometheus/node_exporter/master/docs/node-mixin/config.libsonnet | full text | "memoryHighUtilizationThreshold: 90" | physical memory only |
-| C (no seller; a doc example) | S8, windows_exporter memory collector, https://raw.githubusercontent.com/prometheus-community/windows_exporter/master/docs/collector.memory.md | full text | "windows_memory_commit_limit_bytes" | exposes commit; has no commit alert |
-| C (Zabbix sells support and subscriptions) | S9, Zabbix Windows agent template, https://raw.githubusercontent.com/zabbix/zabbix/master/templates/os/windows_agent/README.md | full text | "{$MEMORY.UTIL.MAX}" (value 90) | physical memory only |
-| C (Datadog sells SaaS monitoring) | S10, Windows memory metrics in Datadog, https://docs.datadoghq.com/metrics/guide/windows-memory-metrics-in-datadog/ | full text | "Commit Limit" | no threshold |
+| C (no seller; a doc example) | S8, windows_exporter memory collector, https://raw.githubusercontent.com/prometheus-community/windows_exporter/master/docs/collector.memory.md | full text, read raw 2026-12-22, sha256 cd2492f6a7b6 | "windows_memory_commit_limit_bytes" | exposes commit; has no commit alert |
+| C (Zabbix sells support and subscriptions) | S9, Zabbix Windows agent template, https://raw.githubusercontent.com/zabbix/zabbix/master/templates/os/windows_agent/README.md | full text, read raw 2026-12-22, sha256 28a17e58dc63 (value `90` in the macro table) | "{$MEMORY.UTIL.MAX}" (value 90) | physical memory only |
+| C (Datadog sells SaaS monitoring) | S10, Windows memory metrics in Datadog, https://docs.datadoghq.com/metrics/guide/windows-memory-metrics-in-datadog/ | NOT USED: the raw page (sha256 26d10de38b77) does not hold the quote's text, which renders client-side | "Commit Limit" | no threshold |
 | A (peer-reviewed; abstract only) | S11, Killick, Fearnhead & Eckley 2012, PELT, https://arxiv.org/abs/1101.1438 | ABSTRACT ONLY, NOT USED | "computational cost which, under mild conditions, is linear in the number of observations" | not used for any figure |
-| C (secondary; primaries Theil 1950, Sen 1968 not fetched) | S12, Theil–Sen estimator, https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator | full text | "arbitrary corruption of up to 29.3%" | the median slope; the decision rests on our own outlier row |
-| B (Google sells cloud) | S13, the other way: SRE book, Monitoring Distributed Systems, https://sre.google/sre-book/monitoring-distributed-systems/ | full text | "it's better to spend much more effort on catching symptoms than causes" | the case against cause alerts |
+| C (secondary; primaries Theil 1950, Sen 1968 not fetched) | S12, Theil–Sen estimator, https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator | NOT USED: secondary; Sen 1968 asked for through amos-assistant | "arbitrary corruption of up to 29.3%" | the median slope; the decision rests on our own outlier row |
+| B (Google sells cloud) | S13, the other way: SRE book, Monitoring Distributed Systems, https://sre.google/sre-book/monitoring-distributed-systems/ | full text, read raw 2026-12-22, sha256 3117d94aca6d (the page renders the apostrophe as U+2019) | "it's better to spend much more effort on catching symptoms than causes" | the case against cause alerts |
 
 *(Dated note, 2026-12-22, same session: this table was re-laid in place after the trial-2 results,
 grade first and each source's URL in its row, because the commit route's R-24 reader and
@@ -402,3 +402,14 @@ missing input is a real record of healthy days, which nothing kept until this mo
 - Ten real rises of 50 or more processes appeared. Their top-two share was 0.57, 0.59, 0.70, 0.71, 0.76, 0.80, 0.87, 0.91, 0.96 and 0.96, so **8 of 10 meet R2's `CONC_MIN` 0.7**.
 
 On this machine's own data the concentration test does not separate a work burst from a leak. Only the 12 h persistence would, and four hours of record cannot test that. This supports section 8's finding. It does not move either verdict: both trials stand NOT ADOPTED.
+
+*(Dated note, 2026-12-22, same session, under addendum 1833. This supersedes the NOT USED list two notes above for S8, S9 and S13.)* S8, S9 and S13 were read in FULL from the raw pages. Each is cited by URL and sha256 prefix; no copy is committed.
+- S8 holds `windows_memory_commit_limit_bytes`.
+- S9's macro table reads `{$MEMORY.UTIL.MAX}` ... `90`.
+- S13 holds "it’s better to spend much more effort on catching symptoms than causes".
+- So the "other way" requirement is met again on full text.
+- S10 (the raw page lacks the text) and S12 (secondary) stay NOT USED, and their rows say so.
+- S5's row no longer carries the 99.99 % sample from a second page: it cites this note's own 99.986 %.
+- `COMMIT_P0_PCT` stays CHOSEN A PRIORI. S7 to S9 are physical-memory figures, so they are context, not provenance.
+
+*(Dated correction, 2026-12-22, same session.)* "S7 is still VERIFIED" in the first addendum-1833 note was true of the first re-fetch record and is NOT true of the second: the second checker run read S7 SUMMARY-ONLY (and S3 UNFETCHABLE, a cut-off read). Nothing rests on S7. Until this commit, the module's docstring still cited the vendor 90s beside `COMMIT_P0_PCT`. It now says CHOSEN A PRIORI alone, matching this note.

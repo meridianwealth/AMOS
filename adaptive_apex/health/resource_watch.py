@@ -52,9 +52,10 @@ step 2 carries the sources, sections 5-8 the two trials). PROVISIONAL R-CL1467-1
     System Committed Memory" ("over 75%, then the system is close to running out
     of memory"); no measurement behind it. Healthy peak measured 31.6 % (derived
     from data, 2026-12-17..22).
-  * `COMMIT_P0_PCT` 90 — CHOSEN A PRIORI: the 90 of the node_exporter mixin,
-    windows_exporter and Zabbix (graded C, physical memory, not commit) taken as
-    a round second line; the vendor's own detector waits for 99.99 %.
+  * `COMMIT_P0_PCT` 90 — CHOSEN A PRIORI, alone: a round second line well
+    under the vendor's own detector, which waits for 99.99 %. The monitoring
+    products' 90s are physical-memory figures, so they are context and not
+    provenance (research note, addendum-1833 notes).
   * `P1_HORIZON_S` 7 days, `P0_HORIZON_S` 24 h — the disk watch's horizons, for
     its reasons (one responder by Telegram).
   * `WINDOW_S` 12 h, `PARTS` 3 — CHOSEN A PRIORI; persistence is CL-742's B3 fix

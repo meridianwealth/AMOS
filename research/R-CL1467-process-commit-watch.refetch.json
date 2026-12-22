@@ -3,88 +3,74 @@
  "note": "research/R-CL1467-process-commit-watch.md",
  "rows": [
   {
-   "key": "102dc2ff8929d1eb",
-   "url": "https://docs.datadoghq.com/metrics/guide/windows-memory-metrics-in-datadog/",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Commit Limit text seen only via tool summary.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "key": "08df176acf83ba7f",
+   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10",
+   "verdict": "VERIFIED",
+   "why": "Quote verbatim on Event 2004 Resource Exhaustion Detector page",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
-   "key": "1cc4ef1c13322a51",
-   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Symptoms-versus-causes quote seen only via tool summary.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
-  },
-  {
-   "key": "3c721174a4fa2a7d",
-   "url": "https://raw.githubusercontent.com/zabbix/zabbix/master/templates/os/windows_agent/README.md",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Macro and default 90 seen only via tool summary.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
-  },
-  {
-   "key": "58f124b2291ed6ed",
-   "url": "https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator",
-   "verdict": "SUMMARY-ONLY",
-   "why": "29.3% breakdown quote seen only via tool summary.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
-  },
-  {
-   "key": "7ac9dc389d18e976",
+   "key": "0bea9c1e9a001c30",
    "url": "https://raw.githubusercontent.com/prometheus-community/windows_exporter/master/docs/collector.memory.md",
    "verdict": "SUMMARY-ONLY",
-   "why": "Metric and description seen only via tool summary.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "Metric description seen only via tool summary",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
+  },
+  {
+   "key": "8bfae9767afbc9a0",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Clause seen only via tool summary, not raw text",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "99209250cb177e56",
    "url": "https://learn.microsoft.com/nl-nl/archive/blogs/markrussinovich/pushing-the-limits-of-windows-processes-and-threads",
    "verdict": "VERIFIED",
-   "why": "Quote verbatim; 8GB/6,600 gives roughly 1.2MB per process.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "Quote verbatim; 1.2MB per process figure present",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "99adb4352bb9fb58",
    "url": "https://learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory",
    "verdict": "VERIFIED",
-   "why": "Quote verbatim in Troubleshooting section; no duration or rate given.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "Quote verbatim; page gives no measurement behind 75%",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
+  },
+  {
+   "key": "addcc43fbe6af99b",
+   "url": "https://raw.githubusercontent.com/zabbix/zabbix/master/templates/os/windows_agent/README.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Macro row seen only via tool summary",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "bb9ce5ead2dfcf29",
    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/desktop-heap-limitation-out-of-memory",
    "verdict": "VERIFIED",
-   "why": "SharedSection=1024, 20480,768 verbatim for 64-bit Windows 7/2008 R2.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "SharedSection=1024, 20480,768 verbatim for 64-bit; no process count",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "ca0678c8c5caab91",
    "url": "https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information",
    "verdict": "VERIFIED",
-   "why": "CommitLimit entry holds the exact sentence; limit can change.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "Sentence verbatim in CommitLimit member description",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "db1551bc6ed6ef54",
    "url": "https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-virtual-memory",
    "verdict": "VERIFIED",
-   "why": "Verbatim in Committed Memory section; no percentage given.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
-  },
-  {
-   "key": "e39a680c790ce534",
-   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc774731(v=ws.10",
-   "verdict": "PARTIAL",
-   "why": "Quote present on Event 2004 page; no 99.99% sample there.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "why": "Sentence verbatim in Committed Memory section, no percentage",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   },
   {
    "key": "eb261f053f74d60b",
    "url": "https://raw.githubusercontent.com/prometheus/node_exporter/master/docs/node-mixin/config.libsonnet",
-   "verdict": "VERIFIED",
-   "why": "memoryHighUtilizationThreshold: 90 seen verbatim; comment names the memory alert.",
-   "run": "d003f63c-e258-4ca0-9323-f5b7f6bf42f4"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Line seen only via fetch tool summary",
+   "run": "618d96db-21ef-488e-b4cb-3d119020e307"
   }
  ],
  "runs": [
@@ -96,6 +82,24 @@
     "claude-sonnet-5-5"
    ],
    "rows": 12
+  },
+  {
+   "session_id": "6a293621-507b-4ecc-9f16-f86c07fe3fa3",
+   "cost_usd": 0.23956699999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 10
+  },
+  {
+   "session_id": "618d96db-21ef-488e-b4cb-3d119020e307",
+   "cost_usd": 0.22919029999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 10
   }
  ]
 }
