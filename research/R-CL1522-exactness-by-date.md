@@ -183,3 +183,39 @@ switch now waits on three acts, in order: R-CL1520-1's re-plant, this repair, an
 two real bars are gone, which loosens S1 to let the switch land (R3).
 
 **Four-step: step 3 of 4**
+
+
+## 4. Step 3, restated: the recommendation changes to E0
+
+*Why restated:* designing step 4's gate (`scripts/mc_cl1522_exactness.py`, not yet committed) showed
+that section 3's E4 moves no verdict. The gate loads the F70 gate three times — as it is (E1), with the
+two positional `exact` expressions replaced by E4, and by E3 — over the same worlds. Run on the seen
+seeds only (design evidence, never scored):
+- seed 20270303, all four arms (off_none, on_none, off_declared, off_silent): E4's exact equals E1's on
+  every judged row (1,397 to 1,764 rows per arm), and every invariant reads the same under both;
+- the on_none arm on 20261013, 71, 739972 and 20270301 to 20270306: the same, on every row. On 739972,
+  11 S9 rows have a bar missing; both readings agree on each.
+
+So in these worlds the positional pairing gives the right VERDICT. It gives the wrong REASON: it reports
+k=377 as 1,031 bars off, where by date the truth is two real bars missing. It is right because these
+worlds plant no print from the other side, so any missing bar is a real bar lost, and a lost bar
+misaligns every bar after it.
+
+**This re-diagnoses CL-1522 (R3: a build that moves no verdict means the gap was misidentified).** The
+20270303 RED with the step on is TRUE: it is CL-1549 (real bars deleted), seen through a measurement that
+names the wrong cause. CL-1522's claim that the gate reds *"on a measuring defect"* is withdrawn: the
+measurement's verdict is right and its stated magnitude is wrong.
+
+**Recommendation: E0 — change no check.**
+- S1, S4-B', S6 and S9 keep their exactness reading as it is. No §46.3 act.
+- CL-1522 is closed as re-diagnosed: the gate's RED is CL-1549's, and CL-1522's cells are corrected by
+  dated note.
+- The positional pairing's one weakness is stated as a limit: in a world that plants a true stale print
+  inside `part_s` or `part_s9`, it would red a correct deletion (a false alarm, failing safe). No such
+  world exists. If one is ever added, E3's form is needed for that bar alone, as `part_s7` already does.
+- The switch waits on R-CL1520-1's re-plant and on CL-1549's fix, not on this row.
+
+**Rejected:** E4. It is right, but it changes a check and moves no verdict, so it would buy only a
+diagnostic. E2 and E3 for section 3's reasons.
+
+**Four-step: step 3 of 4**
