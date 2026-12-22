@@ -21,17 +21,20 @@ WHAT THIS DOES.
     an impossible reading (Processes = 1 between 6,978 and 7,239). A rise counts
     only when EVERY part rises (persistence: a session wave or a held job rises
     in one part and stops).
-      COMMIT: P0 when commit >= `COMMIT_P0_PCT` of the limit or the sustained
-              rise reaches the limit within `P0_HORIZON_S`; P1 at
-              `COMMIT_P1_PCT` or within `P1_HORIZON_S`.
-      PROCESSES: P1 when every part rises faster than `PROC_MIN_RISE_PER_H` and
-              the window rose by max(`PROC_MIN_RISE`, `PROC_RISE_FRAC` x the
-              baseline); P0 when the level is >= `PROC_P0_MULT` x the baseline
-              and still rising. The baseline is the `BASELINE_Q` quantile of
-              the last `BASELINE_S` of counts.
+      PROCESSES (R2, trial 2): a LEAK is one of the top `CONC_TOP` grown images
+              rising ON ITS OWN in every part faster than `PROC_MIN_RISE_PER_H`, by
+              at least `IMG_MIN_RISE`, while the top `CONC_TOP` images hold at
+              least `CONC_MIN` of the window's growth (a session wave grows a mix
+              of images; trial 1 found a total-count slope pages on waves). P1 on
+              a leak; P0 when the total is also >= `PROC_P0_MULT` x the baseline
+              (the `BASELINE_Q` quantile of the last `BASELINE_S`).
+      COMMIT: P0 at `COMMIT_P0_PCT` of the limit, P1 at `COMMIT_P1_PCT`; its
+              sustained rise pages ONLY beside a process leak (P0 when it
+              reaches the limit within `P0_HORIZON_S`, P1 within `P1_HORIZON_S`):
+              alone, trial 1 found it pages on overlapping held jobs.
     Every assessment names the images whose count grew most over the window
-    (the median of the first part against the last): the naming never
-    triggers, it makes the page actionable.
+    (the median of the first part against the last); the leaking image found is
+    the name on the page.
   * `alerts/rules.py` `machine_resources` turns a tier into a candidate; the
     daily digest carries `describe`'s line, paging or not.
 
@@ -44,7 +47,7 @@ each sample rather than assuming one; and refuses a trend from too few samples,
 which is a diagnostic, never "nothing is wrong".
 
 THRESHOLDS, WITH THEIR PROVENANCE (R1; research/R-CL1467-process-commit-watch.md
-step 2 carries the sources).
+step 2 carries the sources, sections 5-8 the two trials). PROVISIONAL R-CL1467-1.
   * `COMMIT_P1_PCT` 75 — PRIMARY SOURCE, graded B: Microsoft's PerfGuide "Out of
     System Committed Memory" ("over 75%, then the system is close to running out
     of memory"); no measurement behind it. Healthy peak measured 31.6 % (derived
@@ -56,10 +59,12 @@ step 2 carries the sources).
     its reasons (one responder by Telegram).
   * `WINDOW_S` 12 h, `PARTS` 3 — CHOSEN A PRIORI; persistence is CL-742's B3 fix
     carried over, because healthy commit swung 61 GB in five days (measured).
-  * `PROC_MIN_RISE_PER_H` 10, `PROC_MIN_RISE` 150, `PROC_RISE_FRAC` 0.25,
-    `PROC_P0_MULT` 3 — CHOSEN A PRIORI: no source gives a process threshold
-    (Russinovich: "most resources in Windows have no fixed upper bound"). The
-    measured leak averaged 51 /h; healthy is about 560.
+  * `PROC_MIN_RISE_PER_H` 5, `IMG_MIN_RISE` 50, `CONC_TOP` 2, `CONC_MIN` 0.7,
+    `PROC_P0_MULT` 3 — CHOSEN A PRIORI on the gate's development seeds (trial 2,
+    research note section 6): no source gives a process threshold (Russinovich:
+    "most resources in Windows have no fixed upper bound"). The measured leak
+    averaged 51 /h; healthy is about 560. The mixed-wave assumption behind
+    `CONC_MIN` is a model, checked against this module's own record.
   * `COMMIT_MIN_RISE_PER_H` 0.5 GB — CHOSEN A PRIORI, a rise a held job's
     plateau does not reach; the measured leak rose about 4.6 GB/h.
   * `BASELINE_S` 7 days, `BASELINE_Q` 0.10 — CHOSEN A PRIORI: a week's rhythm,
@@ -91,9 +96,11 @@ P1_HORIZON_S = 7 * 86400
 P0_HORIZON_S = 24 * 3600
 COMMIT_MIN_RISE_PER_H = 0.5e9
 
-PROC_MIN_RISE_PER_H = 10.0
-PROC_MIN_RISE = 150.0
-PROC_RISE_FRAC = 0.25
+PROC_MIN_RISE_PER_H = 5.0
+IMG_MIN_RISE = 50.0
+# R2 (trial 2): a leak grows one or two images, a session wave grows a mix
+CONC_TOP = 2
+CONC_MIN = 0.7
 PROC_P0_MULT = 3.0
 BASELINE_S = 7 * 86400
 BASELINE_Q = 0.10
@@ -233,7 +240,8 @@ def grown_images(rows: Sequence[Mapping], *, now: float, parts: int = PARTS) -> 
 
 
 def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
-           use_commit: bool = True, use_processes: bool = True, use_slopes: bool = True) -> dict:
+           use_commit: bool = True, use_processes: bool = True, use_slopes: bool = True,
+           use_concentration: bool = True) -> dict:
     """The machine's state: levels, slopes, the tier (or None), the reason and the grown
     images. `parts`, `use_*` exist for the gate's plants; the shipped path passes none."""
     good = sorted((r for r in rows if isinstance(r.get("at"), (int, float)) and r["at"] <= now
@@ -259,7 +267,10 @@ def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
                commit_pct=100.0 * commit / limit, baseline=baseline,
                threads=newest.get("threads"), handles=newest.get("handles"),
                proc_rate_per_h=None, commit_rate_per_h=None, commit_full_in_s=None)
-    res["grown"] = grown_images(win, now=now, parts=parts)[:NAME_IMAGES]
+    grown = grown_images(win, now=now, parts=parts)
+    res["grown"] = grown[:NAME_IMAGES]
+    total = sum(g for _, g in grown)
+    res["concentration"] = (sum(g for _, g in grown[:CONC_TOP]) / total) if total > 0 else None
     reasons: List[tuple] = []
     pct = res["commit_pct"]
     if use_commit and pct >= COMMIT_P0_PCT:
@@ -270,6 +281,35 @@ def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
     if not enough:
         res["diag"] = f"machine: {len(win)} sample(s) in the window; no trend yet (needs {MIN_SAMPLES} over {WINDOW_S * (PARTS - 1) / PARTS / 3600:.0f} h)"
     elif use_slopes:
+        ppts = [(float(r["at"]), float(r["processes"])) for r in win]
+        res["proc_rate_per_h"] = (theil_sen(ppts) or 0.0) * 3600.0
+        first = _parts(ppts, now=now, parts=parts)[0]
+        res["proc_rise"] = procs - (_median([f for _, f in first]) if first else procs)
+        # R2 (trial 2): a LEAK is one of the top grown images rising on its own in every part,
+        # with the top images holding most of the window's growth (a session wave grows a mix)
+        conc = res["concentration"]
+        concentrated = (not use_concentration) or (conc is not None and conc >= CONC_MIN)
+        leaking = None
+        if concentrated:
+            for nm, g in grown[:CONC_TOP]:
+                ipts = [(float(r["at"]), float((r.get("images") or {}).get(nm, 0))) for r in win
+                        if isinstance(r.get("images"), dict)]
+                n_i, k_i, b_i = sustained_rise(ipts, now=now, min_per_s=PROC_MIN_RISE_PER_H / 3600.0, parts=parts)
+                if n_i == k_i and g >= IMG_MIN_RISE:
+                    leaking = (nm, g, b_i * 3600.0)
+                    break
+        leak = leaking is not None
+        res["process_leak"] = leak
+        res["leaking_image"] = leaking[0] if leaking else None
+        if use_processes and leak:
+            nm, g, rate = leaking
+            share = f", {100 * conc:.0f}% of the window's growth in its top {CONC_TOP} images" if conc is not None else ""
+            if procs >= PROC_P0_MULT * baseline:
+                reasons.append(("P0", f"processes {procs:,.0f} >= {PROC_P0_MULT:g} x the baseline {baseline:,.0f}; "
+                                      f"{nm} rising {rate:,.0f}/h in every part of {WINDOW_S // 3600} h{share}"))
+            else:
+                reasons.append(("P1", f"{nm} rising {rate:,.0f}/h in every part of {WINDOW_S // 3600} h, "
+                                      f"up {g:,.0f}{share}"))
         cpts = [(float(r["at"]), float(r["commit"])) for r in win]
         cn, ck, cb = sustained_rise(cpts, now=now, min_per_s=COMMIT_MIN_RISE_PER_H / 3600.0, parts=parts)
         res["commit_rate_per_h"] = cb * 3600.0
@@ -277,23 +317,12 @@ def assess(rows: Sequence[Mapping], *, now: float, parts: int = PARTS,
         if cn == ck and cb > 0:
             eta = max(0.0, (limit - commit) / cb)
             res["commit_full_in_s"] = eta
-            if use_commit and eta <= P0_HORIZON_S:
-                reasons.append(("P0", f"commit reaches the limit in {eta / 3600:.1f} h at its sustained rise"))
-            elif use_commit and eta <= P1_HORIZON_S:
-                reasons.append(("P1", f"commit reaches the limit in {eta / 86400:.1f} days at its sustained rise"))
-        ppts = [(float(r["at"]), float(r["processes"])) for r in win]
-        pn, pk, pb = sustained_rise(ppts, now=now, min_per_s=PROC_MIN_RISE_PER_H / 3600.0, parts=parts)
-        res["proc_rate_per_h"] = pb * 3600.0
-        res["proc_parts_rising"] = f"{pn}/{pk}"
-        first = _parts(ppts, now=now, parts=parts)[0]
-        rise = procs - (_median([f for _, f in first]) if first else procs)
-        res["proc_rise"] = rise
-        need = max(PROC_MIN_RISE, PROC_RISE_FRAC * baseline)
-        if use_processes and pn == pk and rise >= need:
-            if procs >= PROC_P0_MULT * baseline:
-                reasons.append(("P0", f"processes {procs:,.0f} >= {PROC_P0_MULT:g} x the baseline {baseline:,.0f} and still rising {pb * 3600:,.0f}/h"))
-            else:
-                reasons.append(("P1", f"processes rising {pb * 3600:,.0f}/h in every part of {WINDOW_S // 3600} h, up {rise:,.0f} (>= {need:,.0f})"))
+            # R2: the commit trend pages only beside a process leak; alone it is a held job (trial 1)
+            if use_commit and (leak or not use_processes):
+                if eta <= P0_HORIZON_S:
+                    reasons.append(("P0", f"commit reaches the limit in {eta / 3600:.1f} h at its sustained rise"))
+                elif eta <= P1_HORIZON_S:
+                    reasons.append(("P1", f"commit reaches the limit in {eta / 86400:.1f} days at its sustained rise"))
     if reasons:
         tier = "P0" if any(t == "P0" for t, _ in reasons) else "P1"
         res["tier"] = tier
