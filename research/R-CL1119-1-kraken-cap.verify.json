@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "note": "research/R-CL1119-1-kraken-cap.md",
+ "claims": [
+  {
+   "key": "27e3e495e1d59a6c",
+   "claim": "Four-step: step 4 of 4, results, gate. One run of scripts/mc_cl1119_1_cap.py --seed 1119 (the gate's counted run 1), record artifacts/mc_cl1119_1_cap.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1119_1_cap.json",
+   "why": "Record shows seed 1119, gate mc_cl1119_1_cap, committed 30ded1c71",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "41ec32cb4a512e5e",
+   "claim": "That bound is real (the venue's and CL-1501's), but it bounds what the account CAN pay, not what a pilot SHOULD be.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Argument in note only; funds bound unconfirmed elsewhere",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Only research note carries step 3 heading; no ledger entry",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "6ad9929b12854dd9",
+   "claim": "What O4' does that the row's check does not require: it names WHEN the cap must change (the envelope's next version, a ruled deployment size) instead of picking a size now, and it makes a refusal self-explaining.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "R3 statement exists only in research note",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "867dda35d293975f",
+   "claim": "Verdict GREEN:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1119_1_cap.json",
+   "why": "verdict field is GREEN",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "86c8ae474d995e21",
+   "claim": "Simulation leg: scripts/mc_cl1119_1_cap.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1119_1_cap.py",
+   "why": "Script exists and docstring names this gate",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "9e8c60b631c9aad4",
+   "claim": "Recommendation: O4, refined as O4'. Keep MAX_QUANTITY_BTC = 0.001 as it stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Recommendation only in note; code cap is 0.001 though",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "c80fa88e3576d3db",
+   "claim": "(i) the cap is re-ruled in the same act that rules any Kraken order size above envelope v1's pilot;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Clause (i) appears only in research note",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "e7e722e5a5af5d87",
+   "claim": "The ask for Hussain (one question): \"Kraken's defensive cap of 0.001 BTC per order (43-97 USD over the last year) refuses no order the ruled envelope sends (the GBP 25 pilot is at most 0.00058 BTC).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Ask text only in note; 0.00058 BTC figure unconfirmed elsewhere",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "ed492f25b067960b",
+   "claim": "P-H1 reds H1 only, P-H2 reds H2 only, and P-H3 reds H3 only, so each plant turns exactly its own hypothesis RED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1119_1_cap.json",
+   "why": "Each plant falsifies only its own hypothesis",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  },
+  {
+   "key": "fcb8bd994f2217c6",
+   "claim": "Nothing is built on this ruling before he answers.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1119-1-kraken-cap.md",
+   "why": "Statement only in note; no ledger ruling record found",
+   "run": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fedb8684-68d8-437e-8d99-1f1b2e1dea7f",
+   "cost_usd": 0.2502206,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

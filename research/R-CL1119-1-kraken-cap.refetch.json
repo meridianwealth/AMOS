@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1119-1-kraken-cap.md",
+ "rows": [
+  {
+   "key": "9b2c868e1587f546",
+   "url": "https://docs.kraken.com/api-reference/market-data/get-tradable-asset-pairs.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via WebFetch's model summary; matches row.",
+   "run": "b27d09ec-4666-4dfb-8064-3b68d9f2ee6c"
+  },
+  {
+   "key": "9cc9f01280a6ef65",
+   "url": "https://docs.kraken.com/exchange/guides/general/errors.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via WebFetch's model summary; matches row.",
+   "run": "b27d09ec-4666-4dfb-8064-3b68d9f2ee6c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b27d09ec-4666-4dfb-8064-3b68d9f2ee6c",
+   "cost_usd": 0.08706349999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
