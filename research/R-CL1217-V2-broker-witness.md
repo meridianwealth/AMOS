@@ -286,3 +286,53 @@ Hussain's. It goes to him as a candidate with this caveat, alongside V2b's E gra
 
 **Agreement (round 2):** the gate agrees with step 2 that a fixed bound breaks under stress. It disagrees
 with step 3's claim that no bound separates faults on calm days.
+
+## 8. Dated note, 2026-12-22 (A10): section 2's sources under addendum 1833 (full text only)
+
+Section 2 says its peer-reviewed rows were read *"at ABSTRACT depth"*, and the re-fetch record lists all six
+rows as UNFETCHABLE or SUMMARY-ONLY. Under Hussain's rule of 2026-12-22 (ledger addendum 1833) a source counts
+only on its full text. **What was done:** A10 downloaded each open source raw and read it in full (HTML stripped
+of tags, PDFs extracted with pypdf 6.16.1). It checked every quote in section 2 as a substring of that text,
+after normalising whitespace and curly quotes. The files stay in the session scratchpad and are not committed.
+They are cited by sha256 prefix.
+
+| Row | Read in full | sha256 prefix | Quote check |
+|---|---|---|---|
+| NYSE (B) | the page, https://nyse.com/data-insights/product-innovation-nyse-arca-official-closing-price-calculation, and the methodology PDF, https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/NYSE_Arca_Official_Closing_Price_Calculation.pdf (3 pages) | page 9be163893e22, PDF 8e61a2ed3e9a | *"the consolidated last sale value will not reflect current market pricing"*: verbatim in both. **The second quote is corrected below** |
+| CF Benchmarks (B) | the blog page is now 404 at its URL. Read in full from the Internet Archive capture https://web.archive.org/web/20221128092257/https://blog.cfbenchmarks.com/implementation-change-to-the-potentially-erroneous-data-parameter-for-all-cme-cf-real-time-indices/ (dated "Sep 7, 2020") | 01d74d70a423 | both quotes verbatim |
+| CoinAPI (C, contrary) | https://www.coinapi.io/learn/academy/tutorials/why-coinapi-ohlcv-data-looks-different-from-exchanges | 8e81f25a0810 | verbatim in context: *"this leads to slight differences in ohlcv values, especially for fast-moving or low-liquidity markets."* |
+| Rossi 2011 (working paper, section 2's "Unsourced" paragraph) | MPRA 38303, https://mpra.ub.uni-muenchen.de/38303/1/MPRA_paper_38303.pdf (40 pages) | 0ce1dc6f486c | *"We show the benefits and need for a supplementary data source"*: verbatim. Still not peer-reviewed, so still not graded A |
+
+**Correction, NYSE.** Section 2 has the close-to-NAV gap as *"from 60 basis points to 10.6"* and reads it as
+the official close and the last trade differing by design. The full text reads: "For ETPs trading under 10,000
+shares per day, the median difference between the AOCP and NAV decreased from 60 basis points previously to
+10.6 basis points using the new logic."
+- So the figure is an official-close-versus-NAV improvement from NYSE's new closing logic. It is not a gap
+  between the close and the last trade.
+- The design point rests on the first quote alone: without closing trades, the consolidated last sale does not
+  reflect current pricing.
+- The second quote is struck as a basis for "differ by design", and is kept only as context on thin ETPs.
+
+**NOT USED until read in full.** Each DOI below was checked on Crossref on 2026-12-22, and none was taken from
+memory:
+- **Makarov and Schoar**, "Trading and arbitrage in cryptocurrency markets", Journal of Financial Economics
+  135(2):293-319, 2020, DOI 10.1016/j.jfineco.2019.07.001. Not reachable here: dspace.mit.edu/handle/1721.1/130495
+  serves a human-verification wall, and the NBER working-paper PDF (w24567) returns 403. **Asked of
+  amos-assistant.**
+- **Schwenkler, Shah and Yang**, "Aggregate Confusion in Crypto Market Data", Management Science, published
+  online 2026-08-06, DOI 10.1287/mnsc.2025.00611. Publisher-paywalled, and no open copy was found. **Asked of
+  amos-assistant.**
+- **Ince and Porter**, "Individual Equity Return Data from Thomson Datastream: Handle with Care!", Journal of
+  Financial Research 29(4):463-479, 2006, DOI 10.1111/j.1475-6803.2006.00189.x. Already on Hussain's request
+  list (amos-assistant).
+
+**Does anything move? No.**
+- Step 3's recommendation V2c (record only) rests on step 1's measurement on our stores and on the round-2 gate
+  (sections 6-7). Section 2 itself says V2c *"is the one option no source argues against"*.
+- With the three peer-reviewed rows NOT USED, the case against V2a (a flat tolerance) rests on three things:
+  - step 1's own measurement (the LTC 2025-10-10 stress day);
+  - round 2's gate: A25's 9 false flags, and A50 and A100 missing small faults;
+  - NYSE's first quote (B).
+  It no longer rests on Makarov and Schoar or Schwenkler et al. That is weaker literature support, and the
+  verdict is unchanged, because the gate's own results carry it.
+- V2b's grade E (pre-register before fitting) is unchanged.
