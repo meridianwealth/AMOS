@@ -4049,6 +4049,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a closed 24/7 bar consumed as trusted and restated by the vendor next
     # publish (BTC-USD.CC, up to ~13%)
     "CL-1500": "K15",
+    # the gate selector drops the root package's import-time closure; CL-1251
+    # fixed the test selector only
+    "CL-1504": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
