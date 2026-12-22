@@ -128902,3 +128902,56 @@ FILES. `adaptive_apex/governance/release_gates.py`; `tests/test_cl1094_exit_refu
 `research/R-CL1094-D4-exit-refusal.md`; `research/cl1094/census_systemexit_refusal.py`,
 `research/cl1094/census_systemexit_refusal_2026-12-22.txt`; `research/cl1094d4/` (plants on head and after, the listing,
 the NO_SIGNAL census, the focused run, the commit message and its landing); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1875 — F247 / CL-1521 BUILT at 9754ad4d: the claims board reads when each holder and waiter last ACTED, from the heartbeat and turn-end records the estate already kept, and every claims row now carries its time of day (session A14, worktree wt-A14, 2026-12-22)
+
+**The row.** CL-1521 (F247-CLAIM-RULING-CHECK-NEW-CLUSTER, eng, needs ruling no, K00:design), logged through the door on 2026-12-22 (vault row 530aba6, door lines 920599e9). The claims ledger could not tell a live holder or waiter from a dead one. `fold_claims.claim` wrote `"on": on`, a date, and `tools/fold_claim.py status` printed HELD and WAITING with no reading of when either had last acted.
+
+**The route corrected the row (R4 step 1).** The row says "nothing records ... when its session last acted". Two existing stores do record it; nothing read them for claims:
+- `data/governance/hook_heartbeat.jsonl` (`hook_liveness.py`, F151 / CL-633): one row per Claude Code window per UTC hour.
+- `data/governance/session_states.jsonl` (`session_state.py`, F250 / CL-926): one row per named turn end.
+
+So the gap is the reader, plus the row's own missing time. `scripts/fix_loop.py dead-holders` (F148 / CL-615) was found at the break test. It is not duplicated: it asks the OS whether a HOLDER's process still runs, reads a live-but-silent process LIVE, and reads no waiter. The inventory did not surface it; that is this build's step-3 miss.
+
+**Measured** (derived from data; live stores read-only, 2026-12-22 19:15Z; evidence@9ea306475d98):
+- The claims ledger has 6,054 rows (sha256 prefix c41b9f8d388466e5). None carries a time of day; 2,363 carry `context`.
+- Heartbeat: 5,446 rows from 2026-11-11. Declarations: 7,185 rows from 2026-11-20.
+- Read through the build: 8 held, 0 waiting, all 8 ACTING.
+- 3 holders (A10, A11, A14) carried a declaration made in an EARLIER window than their newest heartbeat. The first draft showed A14 as WAITING-CLEAR while it was building. That is fixed and pinned.
+
+**Built (9754ad4d).**
+- `adaptive_apex/governance/claim_liveness.py`, new and pure; `now` is an argument (S8). For each held or waiting key it takes the newest of three times:
+  - the key's own timed claims row;
+  - the newest heartbeat of any window the record ties to the session, by claim `context` and declaration `session_id`, so across clears;
+  - the session's newest turn end.
+- It reads them as ACTING, SILENT with the hours, or UNMEASURED (no evidence; never read as live or dead). It also gives the newest window's declared state.
+- ACTING means "in `now`'s UTC hour or the one before". That is derived from the heartbeat's own resolution, not chosen; `hook_liveness.judge_session` covers a call the same way.
+- `fold_claims`: `State.acted` holds the newest row's `at`, `on` and `context` per live key. `claim` and `release` take `at` from the CLI edge.
+- `tools/fold_claim.py`: one clock read gives `now`, which is written as `at`. `status` prints a LAST ACTED block and a pointer to `dead-holders`.
+- `decide` is unchanged. Nothing is released on silence.
+
+**What the mechanism does that the check does not require (R3).** The row asked for a recorded time. A building holder writes no claims rows between its claim and its release. A row time alone would therefore say when it claimed, not when it last acted. The reader uses the session's own activity, so a holder that is building reads ACTING. It also handles clears by name and says UNMEASURED rather than guessing.
+
+**Research** (`research/R-CL1521-claim-liveness.md`; full text, read by the research leg under addendum 1833):
+- Burrows 2006, Chubby, OSDI §2.8 and §2.4 (A): liveness is the session's, not the lock record's.
+- PostgreSQL docs (B; the project sells nothing): the lock row times only a wait, and a holder's liveness is read from its session's activity. Every timeout is off by default.
+- Kleppmann 2016 (B; sells a book; argues the other way on expiry): "timeouts are just a guess".
+- NOT USED, full text not reached: Gray & Cheriton 1989 and Chandra & Toueg 1996, DOIs in the note.
+
+**Agreement:** code, vault and research agree that the board should read the session's own activity and decide nothing on it. They disagree only with the logged row's "nothing records", which the store read corrects.
+
+**Proof.**
+- `tests/test_cl1521_claim_liveness.py`: 7 tests. At 3d00e78cd, 5 of the first 6 were RED and the fold twin green; the seventh was added after the live read. 7/7 after the build.
+- Simulation leg (planted run): the plant file. No figure moves.
+- Neighbours (23 test files that read the claims ledger): 493 collected, 491 passed, 2 ERROR. Both errors were git `Permission denied` writing objects in scratch repos, the same class as addendum 1855's (ENV). Re-run alone, both passed.
+- Focused (`tools/suite_time.py focused --run -n 4`, test-select-5, 29 files for 4 paths): 585 collected, 585 passed.
+- CL-1521 is a door row, not a checker row. `fix_loop.py take` refuses it ("not a live row in the queue"), so its drill record is this addendum and the note, as CL-1466's was.
+
+**Learn (step 23).** The find was relayed by amos-assistant: a holder idle for 10 hours. The plant class is "a silent holder or a dead waiter read as live". The correction of my own names step 3: the inventory check of "liveness" and "heartbeat" missed `dead-holders`, whose docstring says neither.
+
+RULINGS: none yet. CL-1521 is eng, needs ruling no. No number in a decision path moves: the reader decides nothing, and its one boundary is the record's own resolution. A rule that RELEASES a claim on silence would need a bound and is a ruling. It is not built and not asked here.
+
+FILES. `adaptive_apex/governance/claim_liveness.py`, `adaptive_apex/governance/fold_claims.py`, `tools/fold_claim.py`, `tests/test_cl1521_claim_liveness.py`, `research/R-CL1521-claim-liveness.md`, `adaptive_apex/governance/fold_notes/F247-CLAIM-RULING-CHECK-NEW-CLUSTER.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- nothing releases a claim whose session reads SILENT or whose process is gone; amos-assistant still releases by hand, now with the reading on the board `LIMIT — a release on silence needs a bound, a new number in a decision path, which is a ruling not asked by this eng row`
