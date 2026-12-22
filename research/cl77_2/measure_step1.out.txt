@@ -1,0 +1,20 @@
+events {'REGISTERED': 22201, 'RESOLVED': 22200}
+2022Q1: looks 25, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 5.24e-04, draws needed 1,907
+2022Q2: looks 18, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 7.95e-04, draws needed 1,258
+2022Q3: looks 10, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.71e-03, draws needed 585
+2022Q4: looks 12, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.34e-03, draws needed 744
+2023Q1: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2023Q2: looks 10, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.71e-03, draws needed 585
+2023Q3: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2023Q4: looks 3, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 9.09e-03, draws needed 109
+2024Q1: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2024Q3: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2024Q4: looks 17, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 8.55e-04, draws needed 1,169
+2025Q1: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2025Q2: looks 15, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.00e-03, draws needed 995
+2025Q3: looks 2, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.67e-02, draws needed 59
+2025Q4: looks 15, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.00e-03, draws needed 995
+2026Q1: looks 1, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 5.00e-02, draws needed 19
+2026Q2: looks 15, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 1.00e-03, draws needed 995
+2026Q3: looks 8724, with p 0, p<=0.05 0, at the 999-draw floor 0; BHY discoveries 0, BH 0; lone-discovery bar 5.94e-07, draws needed 1,683,924
+2026Q4: looks 13324, with p 1863, p<=0.05 421, at the 999-draw floor 73; BHY discoveries 0, BH 0; lone-discovery bar 3.72e-07, draws needed 2,684,672

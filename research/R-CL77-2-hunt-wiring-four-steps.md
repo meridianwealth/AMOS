@@ -59,3 +59,63 @@ for a claim on the final set; the two-stage designs control at the end and tune 
 controlling only the end is valid when the confirmatory data are independent of the screen, or the
 selection is built into the final procedure. Whether the judge reads the screen's own data is a question
 about OUR code, owed in step 1.
+
+## 1. Step 1 — each option broken alone, on our stores (2026-12-22)
+
+**Measurement:** `research/cl77_2/measure_step1.py`, output `measure_step1.out.txt`, derived from data:
+`data/trials/kc4_pool.jsonl` streamed by line (22,201 SCREEN registrations, 22,200 resolutions), each look's
+phase by its registration date in calendar quarters (`prospecting/phase_calendar.PHASE_BASIS`, *"chosen a
+priori, UNRULED"*), its p by `look_ledger.p_from_summary`.
+
+| phase | looks (m) | with a calibrated p | per-look p ≤ 0.05 | at the 999-draw floor | BHY discoveries | lone-discovery bar | draws needed |
+|---|---|---|---|---|---|---|---|
+| 2026Q3 | 8,724 | 0 | 0 | 0 | 0 | 5.94e-07 | 1,683,924 |
+| 2026Q4 (to 2026-12-22) | 13,324 | 1,863 | 421 | 73 | 0 | 3.72e-07 | 2,684,672 |
+
+(Earlier "phases" hold 1-25 looks each: continuous mode dates a look by its DATA date, so a 2026 look on an old
+bar lands in an old quarter. Recorded, not corrected here; it moves m by about 0.7%.)
+
+What it says. (1) The calibrated screen (F08 / CL-22, 2026-12-03) passes 421 of 1,863 = 22.6% at a ruled 5%
+false-pass level, so the screen is reading something; it is not the coin's 52-74%. (2) **At 999 draws the
+ruled phase-end BHY can discover nothing at this m, and does not:** 73 looks at the floor against the ~2,700
+a lone floor-p would need beside it (R-CL77-1's arithmetic, reproduced by the research leg). (3) The
+11,461 Q4 looks resolved before the calibrated screen carry no p and enter m at p = 1: the first full
+calibrated quarter is 2027Q1.
+
+**The judge's data is NOT independent of the screen.** `run_cell_pipeline` -> the door
+(`scripts/loop_background.py` ~3166-3178): `door_p` is computed on `_wr`, the walk-forward refit's returns
+(`fold_refit.refit_reading`, folds over the DEV window the screen selected on, each fold re-asking the screen)
+plus the holdout, or on the holdout alone. So the end-only control the research leg calls valid (independent
+confirmatory data, or selection built into the procedure) holds here only as far as the walk-forward does not
+leak the screen's selection. That is exactly R-CL22-1's held question (peek-fold leak 0.017 -> 0.072 under a
+0.094 band; replication GREEN, results 7fc20e56). **This is why the wiring sat behind R-CL22-1, now stated.**
+
+### The options, each broken alone
+
+* **W0 — record-only phase-end control at the sweep's 999 draws.** At each quarter boundary, BHY over the
+  closed phase's screen vector, recorded beside what the per-look 5% spawned; spawns unchanged. **Breaks as a
+  control:** at m ≈ 13-20k it cannot discover (table), so its record is a constant zero that tells nothing a
+  `reversal_reading` does not already say. It still records the reversal condition every phase at no compute.
+* **W1 — W0 plus R-CL77-1 O2c's continuation in the sweep's look** (each look's seeded stream continued past
+  999 draws to `continuation_cap(1.5 × m̂)`, topped up at phase end; the 999-draw p and its 5% verdict
+  unchanged). Spawns unchanged; the phase-end record can now discover, so it carries the before-and-after the
+  docstring asks for (what BHY would keep against what the 5% spawned). **Breaks on compute and on storage:**
+  R-CL77-1's upper bound is about 34 min a day (52 CPU-hours a quarter) inside the standing creation loop, an
+  UPPER bound from its E1; and every continuing look's frame must be snapshot for the top-up (~17 MB a quarter,
+  R-CL77-1 step 3). Breaks on the phase key: m is counted by DATA date in continuous mode (above), so the
+  quarter key must be the RUN date for the vector to be one phase.
+* **W2 — phase-end BHY gates spawns.** A screen pass waits for its quarter's end before it may spawn. **Breaks
+  on three:** it delays every spawn by up to a quarter; it is a second FDR control over the same final set
+  that the weekly judge BHY (f5c169cc) already controls, which the two-stage literature does not do (Zehetmayer
+  et al. tune the screen for power and control at the end); and it changes what spawns, which the shape_hunt
+  docstring names as its own ruled act.
+* **W3 — replace the sweep with `shape_hunt.plan_phase` / `run_phase`.** **Breaks on duplication:** the
+  sweep already carries the toll gate, CL-113's per-rule ids, the relooks, the regime join, R-CL22-1's one
+  calibration copy and CL-975's queue A/B; a second runner would hold two copies of each, the estate's own
+  most expensive failure mode (`tools/capability_inventory.py` exists for it).
+
+**Seven pre-adoption checks, step 1's first pass (W1 the only survivor):** reused holdout — none read; hindsight
+labels — none; small N per cell — the first calibrated quarter is 2027Q1, so one phase of evidence per
+quarter; uncounted trials — none added (continuation is the same trial's stream, not a new look); cost
+differences — compute only, bounded above; a settled ruling it re-opens — none (5% verdict, weekly judge BHY
+and spawns untouched); an existing module it duplicates — none (it CALLS `look_ledger`, `screen_core`).
