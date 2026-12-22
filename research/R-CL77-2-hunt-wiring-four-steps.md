@@ -318,3 +318,23 @@ spawns and the weekly judge BHY's promotions. No spawn and no promotion changes.
 section 5, power 0.000) without putting 1-3 CPU-hours a day on the loop that decides spawns (section 3), and it
 moves nothing ruled or held. **What overturns it in the replication (section 8):** any mismatch between W1b and O2c
 (C1, C2), or W1b not out-discovering W0 at the stated level (C3), at a seed this note has not yet run.
+
+## 8. Step 4a (replication) — pre-registration, committed before its own gate (2026-12-22, A9)
+
+**Why a replication.** The first pre-registration (a9c5ab1a) did not pin the module its gate imports, so a change
+to that module could have moved its results unseen; and steps 2 and 3 first landed together (2338b1f3). Steps 2
+and 3 have since landed each in its own commit (f67f2c3d, 6861cc2d). This replication runs the SAME test, fixed
+before this section, at seeds no run of this note has used.
+
+**Gates under test, each pinned by its git blob (one per line):**
+- `scripts/mc_cl77_2_snapshot_job.py` at blob a91cb5f2e37fcf78c266831df378a89c3f47ab22
+- `scripts/mc_cl77_bhy_reach.py` at blob 19e983dfbea0cf2afa6a4c4560bdc07afc9aa699
+
+**This test's own gate:** `scripts/mc_cl77_2_replicate.py`, committed ALONE after this section. It runs the gate under
+test, unchanged, at **seed 20261224 and seed 20261225** (fresh: never run by this note), and its three plants at
+seed 20261224, and refuses to run if either pinned blob differs from the file on disk. A `--quick` run is never of
+record.
+
+**Criteria: section 4's C1-C4, unchanged, at each seed separately (never pooled).** GREEN = C1-C4 hold at both seeds
+and each plant reads RED on its own criterion (no-job: C3; late-snapshot: C2; data-date: C2). Anything else is RED,
+and section 7 says what it overturns.
