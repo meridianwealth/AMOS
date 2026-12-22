@@ -257,3 +257,46 @@ young rows.
 
 The wrapper's one addition: it refuses to run unless both gates under test are at their pinned blobs,
 and the record carries both blobs.
+
+
+## 9. Step 4d: results against pre-registration 2 at 1901d786
+
+Gate 492d9414 (the wrapper, committed alone). Records: `artifacts/mc_cl1520_s9/prereg2_run1.json` (seed
+20270303) and `artifacts/mc_cl1520_s9/prereg2_run2.json` (seed 20270304), each with both pinned blobs.
+Starved: no.
+
+| Criterion | Seed 20270303 | Seed 20270304 |
+|---|---|---|
+| C1 `none` S9 True | PASS (224 young rows, all held) | PASS (231, all held) |
+| C2 `both` S9 False, red by the fault | PASS (224 read ALREADY_ADJUSTED, 224 raw jumps served) | PASS (231 and 231) |
+| C4 whole gate under `both`, S9 False | PASS | PASS |
+
+Outcome, by the pre-registered rule: **GREEN**.
+
+**Reported, deciding nothing.**
+- The single-defence arms read S9 True on both seeds, as predicted.
+- Under `both`, S7 reads False on both seeds, as predicted.
+- One prediction MISSED: under `both`, S4 also reads False on 20270303. This is not the plant's doing.
+  With LOCATED_STEP on and NOTHING planted, the whole F70 gate on 20270303 reads *"VERDICT RED (10 of 11
+  invariants; seed 20270303; plant none"*, with S4 False. With the step off it reads GREEN 11/11.
+  - The one failing row is world k=377: intraday, ratio 1.1, sigma 0.02, nominal z 1.59, event
+    2000-03-06 13:30, APPLIED by `witness_step` at its own bar.
+  - Measured BY DATE, the application is exact (max |log diff| 2.2e-16). But the reading dropped two
+    genuine bars (2000-03-07 18:30 and 19:30, a clean +8.7% move about the split's size, read as
+    misplaced prints).
+  - The gate's `exact` pairs the adjusted series with the clean walk BY POSITION
+    (`zip(a.series, clean)` in `part_s`). After a drop, every later bar is compared with the wrong one:
+    1,031 bars "off" by up to 0.343.
+  - So S4-B' reads RED on a measuring defect in the gate. It is logged as its own row, and it too must
+    be repaired before the switch lands.
+  - The drop of two real bars is the misplaced-print rule's known cost (S8's domain). It is reported
+    here, not judged.
+
+**Recommendation for R-CL1520-1, unchanged:** O1, as in section 7.
+
+**Agreement:** the store leg (both defences off reds S9 on six seeds: 20261013, 20270301 to 20270304),
+the planted runs and the reconciliation agree on O1. The sources disagree, for the reason section 3 gives
+(our gate is scored per invariant). The miss above does not bear on S9's plant. It bears on the switch,
+and is carried to its own row.
+
+**Four-step: READY**
