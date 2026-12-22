@@ -1,0 +1,142 @@
+{
+ "seed": 20270305,
+ "gate_blob": "e519b48d3641437e1926a034ce700c529d68f70d",
+ "split_adjust_blob": "9fb9621a33ae33849877884a68d16e9a10d30f4f",
+ "located_step": "on, in-process",
+ "C1": true,
+ "C2": true,
+ "C4": true,
+ "outcome": "GREEN",
+ "arms": {
+  "none": {
+   "arm": "none",
+   "S9": true,
+   "counts": {
+    "s9_rows": 3456,
+    "s9a_raw_unrescaled_rows": 330,
+    "s9_limit_indiscernible_rows": 390,
+    "s9_limit_indiscernible_read_already_adjusted": 117,
+    "s9a_young_rows": 231,
+    "s9a_young_read_already_adjusted": 0,
+    "s9_after_hold_read_already_adjusted_reported": 99,
+    "s9a_young_raw_jump_served": 0,
+    "s9a_applied_by_noise": 0,
+    "s9a_held": 231,
+    "s9a_left_raw_after_hold": 99,
+    "s9b_adj_applied_or_changed": 0,
+    "s9c_twin_rows": 864,
+    "s9c_twin_refused": 0
+   }
+  },
+  "both": {
+   "arm": "both",
+   "S9": false,
+   "counts": {
+    "s9_rows": 3456,
+    "s9a_raw_unrescaled_rows": 330,
+    "s9_limit_indiscernible_rows": 390,
+    "s9_limit_indiscernible_read_already_adjusted": 373,
+    "s9a_young_rows": 231,
+    "s9a_young_read_already_adjusted": 231,
+    "s9_after_hold_read_already_adjusted_reported": 99,
+    "s9a_young_raw_jump_served": 231,
+    "s9a_applied_by_noise": 0,
+    "s9a_held": 0,
+    "s9a_left_raw_after_hold": 99,
+    "s9b_adj_applied_or_changed": 0,
+    "s9c_twin_rows": 864,
+    "s9c_twin_refused": 0
+   },
+   "whole_gate": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S6": true,
+    "S7": true,
+    "S8": true,
+    "S9": false,
+    "S5": true,
+    "P1": true,
+    "P2": true
+   }
+  },
+  "single_cl261": {
+   "arm": "single_cl261",
+   "S9": true,
+   "counts": {
+    "s9_rows": 3456,
+    "s9a_raw_unrescaled_rows": 330,
+    "s9_limit_indiscernible_rows": 390,
+    "s9_limit_indiscernible_read_already_adjusted": 117,
+    "s9a_young_rows": 231,
+    "s9a_young_read_already_adjusted": 0,
+    "s9_after_hold_read_already_adjusted_reported": 99,
+    "s9a_young_raw_jump_served": 0,
+    "s9a_applied_by_noise": 0,
+    "s9a_held": 231,
+    "s9a_left_raw_after_hold": 99,
+    "s9b_adj_applied_or_changed": 0,
+    "s9c_twin_rows": 864,
+    "s9c_twin_refused": 0
+   }
+  },
+  "single_hold": {
+   "arm": "single_hold",
+   "S9": true,
+   "counts": {
+    "s9_rows": 3456,
+    "s9a_raw_unrescaled_rows": 330,
+    "s9_limit_indiscernible_rows": 390,
+    "s9_limit_indiscernible_read_already_adjusted": 275,
+    "s9a_young_rows": 231,
+    "s9a_young_read_already_adjusted": 0,
+    "s9_after_hold_read_already_adjusted_reported": 99,
+    "s9a_young_raw_jump_served": 0,
+    "s9a_applied_by_noise": 0,
+    "s9a_held": 231,
+    "s9a_left_raw_after_hold": 99,
+    "s9b_adj_applied_or_changed": 0,
+    "s9c_twin_rows": 864,
+    "s9c_twin_refused": 0
+   }
+  }
+ },
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "C1": 231,
+   "C2": 231,
+   "C4": 231
+  },
+  "minimum": {
+   "C1": 1,
+   "C2": 1,
+   "C4": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "C1": {
+    "count_from": "decision_times",
+    "count": 231,
+    "minimum": 1
+   },
+   "C2": {
+    "count_from": "decision_times",
+    "count": 231,
+    "minimum": 1
+   },
+   "C4": {
+    "count_from": "decision_times",
+    "count": 231,
+    "minimum": 1
+   }
+  }
+ },
+ "blobs": {
+  "scripts/mc_cl1520_s9_replant.py": "b239255dfbc3798d2d6be625c2e89fd38e19df96",
+  "scripts/mc_f70_data_acts.py": "e519b48d3641437e1926a034ce700c529d68f70d"
+ },
+ "prereg": "research/R-CL1520-s9-plant-two-defences.md section 10"
+}

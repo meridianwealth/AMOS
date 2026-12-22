@@ -337,3 +337,36 @@ gate's `ref` and `n` decide which worlds qualify, not the code under test. The f
 - under `both`, S4 may read False where a step application drops bars (CL-1522, the gate's positional
   exactness);
 - every other invariant reads True.
+
+
+## 11. Step 4f: results against pre-registration 3 at b7b066d3
+
+Gate 156f5ff9 (the wrapper, committed alone). Records: `artifacts/mc_cl1520_s9/prereg3_run1.json` (seed
+20270305) and `artifacts/mc_cl1520_s9/prereg3_run2.json` (seed 20270306). Each carries both pinned blobs and
+a feasibility block declared before scoring: 231 and 238 decision times per input, against a floor of 1,
+feasible.
+
+| Criterion | Seed 20270305 | Seed 20270306 |
+|---|---|---|
+| C1 `none` S9 True | PASS (231 young rows, all held) | PASS (238, all held) |
+| C2 `both` S9 False, red by the fault | PASS (231 read ALREADY_ADJUSTED, 231 raw jumps served) | PASS (238 and 238) |
+| C4 whole gate under `both`, S9 False | PASS | PASS |
+
+Outcome, by the pre-registered rule: **GREEN**.
+
+**Reported, deciding nothing, all as predicted:**
+- the single-defence arms read S9 True on both seeds;
+- under `both`, S7 reads False on 20270306 (young-seam rows) and True on 20270305;
+- S4 reads True on both seeds (no dropping application on these worlds);
+- every other invariant reads True.
+
+**Recommendation, unchanged:** O1, as in section 7. `trust_witness` plants both defences off; its R24 line
+is reworded; the single-defence GREEN is reported. It lands as its own §46.3 commit. The parked switch then
+waits on CL-1522 as well (section 9).
+
+**Agreement:** the store leg (both defences off reds S9 on eight seeds: 20261013 and 20270301 to 20270306),
+the planted runs and the reconciliation agree on O1. The sources disagree (section 3): their exclusion
+rule assumes a suite scored by a ratio, and our gate is scored per invariant. The hiding concern is
+answered by each defence's own unit plants.
+
+**Four-step: READY**
