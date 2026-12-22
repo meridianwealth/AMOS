@@ -1,0 +1,46 @@
+{
+ "after": "e20efb1e",
+ "after_run": {
+  "rc": 0,
+  "seconds": 6043.1,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5869.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "e20efb1e9",
+ "appeared": [
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1854",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1855",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1857",
+  "HC.governance.assignments.REOPENED.F145-ALERT-TESTS-LIVE-PLANTS",
+  "HC.governance.assignments.SECOND_LOOK.F18-STATISTICAL-POLICY",
+  "HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE"
+ ],
+ "base": "e20efb1e^",
+ "base_sha": "1200b31d4",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision e20efb1e9",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5056.3,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/data_vendors/aux_feeds.py",
+  "adaptive_apex/data_vendors/breadth_pit_feed.py",
+  "tests/test_cl1480_breadth_break_reading.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms"
+ ],
+ "questions_after": 767,
+ "questions_before": 761,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

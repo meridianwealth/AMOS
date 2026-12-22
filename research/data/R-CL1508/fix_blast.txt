@@ -1,0 +1,10 @@
+FIX BLAST 1200b31d4 -> e20efb1e9, run day 2026-12-22: 0 moved beyond noise, 6 appeared, 0 vanished, 0 set aside (before rc=0 5056.3s, after rc=0 6043.1s)
+  APPEARED  HC.governance.assignments.LEFTOVER_LOST.addendum-1854: SKIPPED
+  APPEARED  HC.governance.assignments.LEFTOVER_LOST.addendum-1855: SKIPPED
+  APPEARED  HC.governance.assignments.LEFTOVER_LOST.addendum-1857: SKIPPED
+  APPEARED  HC.governance.assignments.REOPENED.F145-ALERT-TESTS-LIVE-PLANTS: SKIPPED
+  APPEARED  HC.governance.assignments.SECOND_LOOK.F18-STATISTICAL-POLICY: SKIPPED
+  APPEARED  HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE: SKIPPED
+  noise (flaps run to run): HC.false_alarms
+  code differing from 1200b31d4: adaptive_apex/data_vendors/aux_feeds.py, adaptive_apex/data_vendors/breadth_pit_feed.py, tests/test_cl1480_breadth_break_reading.py
+written: research/data/R-CL1508/cl1508_fix_blast_e20efb1e.json
