@@ -1,0 +1,8 @@
+osler_sr125 7cce3aa88f39353d 94103 OK:stop-loss sell orders tend to cluster  | OK:Trends gain momentum once support and  | OK:it is not possible to prove that these
+osler_sr150 f578d96e57ef18b8 93655 OK:The response to stop-loss orders is la | OK:Most results are statistically signifi | OK:silent about the existence of any caus
+chung_bellotti a20a18af072fda32 255131 OK:Our simple approach discovers SR level
+brunnermeier_pedersen e47d1fb5105c30e3 111346 MISS:This leads to price overshooting and a | OK:predation is most fierce if there are 
+barbon_et_al 683d92691f32e9a5 123839 OK:generate at least 50 basis points over
+carlin_lobo_viswanathan 6f4533fcb02398cc 103225 OK:Cooperation breaks down when the stake | OK:predicts price-overshooting, whereas o
+sec_aug24_2015 3966e82df320fc69 117941 OK:1,278 LULD halts were triggered in 471
+nysemkt_stop_filing bbd6c79c15cfcabd 29948 OK:Because Stop Orders, when elected, can

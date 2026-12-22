@@ -948,3 +948,41 @@ Kavajecz & Odders-White (2004) on technical levels, plus any evidence on stops i
 12.2's "break through, not reverse" against them. **Owed in step 4, per class:** non-overlapping entries;
 EU/Asia equities' daily OHLC; IBKR's native-versus-simulated stop list per exchange; LULD and halt handling from a
 primary page.
+
+## 13. Step 2 RETURNED AGAIN — technical-level stops and predatory trading, full text, quotes checked raw (2026-12-22, A9)
+
+*Dated return, 2026-12-22.* **Four-step: step 2 of 4 (returned again).** The PDFs do not decode here, so each was
+read as plain text through the r.jina.ai reader. Each quote was then compared with the bytes of that text
+(`research/cl1085/check_quotes_step2b.py`, output beside it; sha256 per source): **14 of 15 verbatim; the 15th is
+verbatim except a line-break hyphen ("liqui-dation"), stated.**
+
+| Grade | Source, locator (sha256 of the text read) | Verbatim quote | Bears on §12 | Scope |
+|---|---|---|---|---|
+| A (journal J. Finance 58(5) 2003; read: NY Fed Staff Report 125, 2001) | Osler, "Currency Orders and Exchange-Rate Dynamics", https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf (`7cce3aa88f39353d`) | *"stop-loss sell orders tend to cluster at rates just below 00 and 50"*; *"Trends gain momentum once support and resistance levels are crossed"*; *"it is not possible to prove that these patterns are truly representative"* | SUPPORTS: stops cluster at computable levels, and a crossed level CONTINUES. Her other half: take-profit orders cluster AT round numbers and make price reverse there, which §12 does not separate | 9,667 orders at one dealing bank, Sep 1999 to Apr 2000, 3 FX pairs |
+| A (journal JIMF 24(2) 2005; read: Staff Report 150, 2002) | Osler, "Stop-Loss Orders and Price Cascades in Currency Markets", https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf (`f578d96e57ef18b8`) | *"The response to stop-loss orders is larger than the response to take-profit orders"*; *"Most results are statistically significant for hours, although not for days"*; *"silent about the existence of any causal connection"* | SUPPORTS "continues"; ARGUES THE OTHER WAY on deliberate hunting (she calls it market lore) | FX minute quotes, 1996-1998 |
+| E (unreviewed preprint) | Chung & Bellotti, arXiv 2101.07410v1, https://arxiv.org/html/2101.07410v1 (`a20a18af072fda32`) | *"Our simple approach discovers SR levels which are able to reverse price trends statistically significantly"* | CONTRADICTS: levels found from price history reverse price more often than a shuffled series does. But its event is "entered the band and left on the same side", not a pierce and close-back | EURUSD, LLOY, BRENT minute data, 2018 |
+| A (journal J. Finance 60(4) 2005, 10.1111/j.1540-6261.2005.00781.x; read: authors' web version, Oct 2004) | Brunnermeier & Pedersen, "Predatory Trading", https://www.princeton.edu/~markus/research/papers/predatory_trading_own_webversion.pdf (`e47d1fb5105c30e3`) | *"This leads to price overshooting and a reduced liqui-dation value for the distressed trader."*; *"predation is most fierce if there are few predators"* | CONTRADICTS "no reversal" WHERE forced selling is KNOWN and large: the predicted signature is overshoot, then reversal | a model of large, known distressed positions (counterparties privy to the book) |
+| A-pending (draft; the published version not read) | Barbon, Di Maggio, Franzoni & Landier, "Brokers and Order Flow Leakage", https://finance.unibocconi.eu/sites/default/files/files/media/attachments/fire_sales_draft_11_20_FF20171122122733.pdf (`683d92691f32e9a5`) | the predatory trades *"generate at least 50 basis points over ten days"* | Empirical overshoot and reversal, by predators who SAW the order flow through their broker | 385 US equity-fund fire sales, 1999-2014; a scale of days |
+| A (journal J. Finance 62(5) 2007, 10.1111/j.1540-6261.2007.01274.x; read: Duke version) | Carlin, Lobo & Viswanathan, "Episodic Liquidity Crisis", https://people.duke.edu/~viswanat/liquiditydec.pdf (`6f4533fcb02398cc`) | *"Cooperation breaks down when the stakes are high, leading to predatory trading and episodic illiquidity"*; Brunnermeier and Pedersen's model *"predicts price-overshooting, whereas our model does not"* | ARGUES THE OTHER WAY: predation is episodic, and overshoot is not a necessary signature | theory, complete information |
+| regulatory, ungraded | SEC DTM, "Equity Market Volatility on August 24, 2015", https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf (`3966e82df320fc69`) | *"1,278 LULD halts were triggered in 471 securities"* | LULD halts are common on a stress day; the note contains no sentence on stop orders | one day |
+| the venue's own filing, ungraded | NYSE MKT, SR-NYSEMKT-2015-103, Federal Register 80(244), https://www.govinfo.gov/content/pkg/FR-2015-12-21/pdf/2015-31926.pdf (`bbd6c79c15cfcabd`) | *"Because Stop Orders, when elected, can exacerbate market volatility"* | SUPPORTS break-through in equities, and is why an exchange stopped taking native stops (§12.1's open question, in part) | the exchange's stated reason, no data |
+
+**NOT USED, to request by DOI (amos-assistant):** Kavajecz & Odders-White 2004, RFS 17(4), 10.1093/rfs/hhg057 (no
+working version found); the journal versions of Osler 2003 and 2005, Brunnermeier & Pedersen 2005, and Carlin et
+al. 2007 (above; their working versions were read); Kaminski & Lo 2014, *J. Financial Markets* 18 (blocked);
+Barbon et al.'s published version.
+
+### What the full texts change against step 1
+
+* **"Break through, not sweep-and-reverse" at crowd levels has its primary source** (Osler: stops cluster below
+  round numbers, and a crossed level gains momentum for hours). §12's crypto result is that same effect.
+* **What it does NOT cover is take-profit clustering.** Osler finds take-profit orders AT round numbers make price
+  reverse there. A stop that sits exactly AT a round number, rather than beyond it, may be hit by a move that
+  reverses on take-profits. §12's round level is the round number itself. Step 4 tests "at" against "beyond".
+* **Predation with an overshoot and reversal is real, but where the predator KNOWS the forced flow.**
+  Brunnermeier & Pedersen model counterparties privy to the book; Barbon et al. measure brokers' best clients
+  trading on liquidations they saw, over days. That is the party that HOLDS our stop (§12.1: venue, broker or
+  dealer), not a crowd computing our level. No source found measures a predator sweeping retail stops at computed
+  levels. Carlin et al. say predation is episodic, and its signature need not be an overshoot.
+* **Nothing found measures stop placement or sizing that avoids crowded levels** (searched). The sizing option
+  stays a step 4 simulation.
