@@ -155,3 +155,9 @@ The focused run (110 files) found two of mine, each a world, not a criterion:
 The rest of that run's reds are not this build's: 10 in `tests/test_cl1481_cl1482_gate_reach.py`
 and 1 in `tests/test_decline_staleness.py` fail identically on HEAD without it (PEER), and
 `tests/test_f91_session_accountability.py`'s one red passed on re-run (ENV).
+
+## Dated note, 2026-12-22: sources NOT USED under Hussain's full-text rule (addendum 1833)
+
+Hussain's standing rule of 2026-12-22 (addendum 1833) is that a source counts only on its full text. None of section 6's rows was read in full in this session, and none is in the reading list (`C:/Users/info/OneDrive/READING LIST FOR EDGE/`, listed 2026-12-22). All four rows are therefore **NOT USED**: FINRA Rule 15c3-5 (17 CFR 240.15c3-5); ESMA RTS 6, Commission Delegated Regulation (EU) 2017/589, Art. 15; FIA, *Best Practices for Automated Trading Risk Controls and System Safeguards*; and the venue funds-check counter-source. Their citations have been sent to amos-assistant to request from Hussain.
+
+What the build stands on without them: the ruled envelope v1 (ledger addendum 183) and addendum 1653's ruling, which are the estate's own record. The fix enforces ruled figures and adds none. No claim, option or recommendation rests on the struck rows. The section 6 sentence *"Decide on A: a pre-trade aggregate cap in the sender"* is withdrawn as a basis.

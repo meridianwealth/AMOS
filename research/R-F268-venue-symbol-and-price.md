@@ -98,3 +98,9 @@ record keeps the vendor name, and that is the reason for submitting a copy.
 
 **Agreement:** the code's adapters, the rows and the venue schemas agree. Only the senders'
 code disagreed.
+
+## Dated note, 2026-12-22: sources NOT USED under Hussain's full-text rule (addendum 1833)
+
+Hussain's standing rule of 2026-12-22 (addendum 1833) is that a source counts only on its full text. Section 6's rows were not read in full in this session, and both are **NOT USED**: the Kraken REST API documentation (AddOrder `pair`, Ticker `c`; https://docs.kraken.com/api/), the IBKR Client Portal Web API market-data snapshot fields 31, 84 and 86 (https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/), and the C counter-row. Both citations have been sent to amos-assistant.
+
+The build stands on the adapters' own code in this repository: `live_kraken_adapter._ALLOWED_SYMBOLS` and its event's `price` key, and `live_ibkr_adapter.get_latest_market_event`'s `close` = field 31 with top-level bid and ask. These were read in full, and no claim rests on the struck rows.

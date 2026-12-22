@@ -102,3 +102,9 @@ owners the live bot uses.
 
 **Agreement:** code (three builders), vault (the row and the ruling) and research agree; only
 the five sender sites disagreed.
+
+## Dated note, 2026-12-22: sources NOT USED under Hussain's full-text rule (addendum 1833)
+
+Hussain's standing rule of 2026-12-22 (addendum 1833) is that a source counts only on its full text. Section 6's rows were not read in full in this session: The Twelve-Factor App, III "Config" (https://12factor.net/config), and the dependency-injection practice row. Both are **NOT USED**, and the citation has been sent to amos-assistant.
+
+The build stands on the estate's own code: three existing builders (`run_live_bot`, `run_live_loop`, `scripts/run_execution_probe.py`) already pass `load_config()[venue]`, and addendum 1653's sequencing ruling is followed. No claim rests on the struck rows.
