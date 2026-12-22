@@ -217,6 +217,58 @@ def windows(series: Sequence[Tuple[str, float, float]], *, size: int = WINDOW) -
     return out
 
 
+#: R-CL1159-1 (BUILT PROVISIONAL 2026-12-22, F53 hand #7 part 2, session A1; research/R-F53-7-stage1-asks.md
+#: §3.3 and round 2, §7). OFF by default: S1-1's ruled rule (any complete window's lower 95% bound > 0) stays the
+#: verdict until Hussain rules. ON, S1-1 reads the recommended O5h instead: a cumulative test at each of
+#: `GS_LOOKS` looks (one per complete window), the t of the mean excess on ALL data so far with a Newey-West
+#: long-run sd, MET at the first look whose t exceeds `GS_CRITICAL`, NOT_MET only at the last look.
+S11_GROUP_SEQUENTIAL = False
+#: chosen a priori with the recommendation (A10's O5, K = 12 windows of 63 periods: about three years).
+GS_LOOKS = 12
+#: derived from data: c_O5h, the 95th percentile of the max over 12 looks of the HAC t under the null, calibrated
+#: by `scripts/mc_f53_7_round2.py` (artifacts/gate/mc_f53_7_round2_seed20261221.json and _seed7731.json, both
+#: 2.3863155126879425); a Pocock-type constant boundary.
+GS_CRITICAL = 2.3863155126879425
+
+
+def nw_sd(xs: Sequence[float]) -> float:
+    """The Newey-West long-run sd of `xs` (Bartlett kernel, lag floor(4 (n/100)^(2/9))), exactly the round-2
+    gate's `nw_sd` (`scripts/mc_f53_7_round2.py`), so the shipped rule is the simulated one."""
+    n = len(xs)
+    m = statistics.fmean(xs)
+    d = [v - m for v in xs]
+    lag = int(math.floor(4 * (n / 100.0) ** (2.0 / 9.0)))
+    s = sum(v * v for v in d) / n
+    for j in range(1, lag + 1):
+        gj = sum(d[i] * d[i - j] for i in range(j, n)) / n
+        s += 2 * (1 - j / (lag + 1)) * gj
+    return math.sqrt(max(s, 1e-30))
+
+
+def group_sequential(series: Sequence[Tuple[str, float, float]], *, size: int = WINDOW, looks: int = GS_LOOKS,
+                     critical: float = GS_CRITICAL) -> Tuple[str, str]:
+    """(state, detail) under R-CL1159-1's O5h over the book series (date, book, buy-and-hold). At look k the data
+    are the first k x `size` periods; the excess is over the better of cash and buy-and-hold on THOSE data (the
+    window rule's choice, made cumulatively). MET at the first look whose HAC t exceeds `critical`; NOT_MET when
+    look `looks` is reached without; otherwise UNMEASURED with the look and t named."""
+    k_avail = min(len(series) // size, looks)
+    if k_avail == 0:
+        return UNMEASURED, f"O5h: {len(series)} of {size} book dates for its first look"
+    t = 0.0
+    for k in range(1, k_avail + 1):
+        blk = series[:k * size]
+        hold = [h for _, _, h in blk]
+        comp = hold if statistics.fmean(hold) > 0.0 else [0.0] * len(blk)
+        ex = [b - c for (_, b, _), c in zip(blk, comp)]
+        t = statistics.fmean(ex) / (nw_sd(ex) / math.sqrt(len(ex)))
+        if t > critical:
+            return MET, (f"O5h (R-CL1159-1, PROVISIONAL): look {k} of {looks} ({blk[0][0]}..{blk[-1][0]}), "
+                         f"HAC t {t:.3f} > {critical:.4f}")
+    st = NOT_MET if k_avail >= looks else UNMEASURED
+    return st, (f"O5h (R-CL1159-1, PROVISIONAL): look {k_avail} of {looks}, HAC t {t:.3f} not above "
+                f"{critical:.4f}" + ("" if st == NOT_MET else "; the next look comes with the next window"))
+
+
 # ------------------------------------------------------------------ S1-5 --
 
 @dataclass(frozen=True)

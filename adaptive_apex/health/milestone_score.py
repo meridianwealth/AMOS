@@ -446,7 +446,7 @@ def _scored_symbol(instrument: str) -> str:
 def s1_1_windows(root: str, run_on: str):
     """(complete windows, book dates counted, legs left out with why). Points
     dated after `run_on` are not seen."""
-    ws, n, out, _ = s1_1_book(root, run_on)
+    ws, n, out, _, _ = s1_1_book(root, run_on)
     return ws, n, out
 
 
@@ -509,7 +509,7 @@ def s1_1_book(root: str, run_on: str):
         legs[sid] = rets
         comps[sid] = comp
     ser = S.book_series(legs, comps)
-    return S.windows(ser), len(ser), out, S.book_gaps(legs, comps)
+    return S.windows(ser), len(ser), out, S.book_gaps(legs, comps), ser
 
 
 def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
@@ -521,12 +521,24 @@ def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
 
 
 def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
-    ws, n, left, gaps = s1_1_book(root, run_on)
+    ws, n, left, gaps, ser = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S11, "")
     w = ws[-1]
     if _window_gaps(gaps, w):
         return _partial(measure, w, _window_gaps(gaps, w), _S11, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
+    from adaptive_apex.health import s42_instruments as S
+    if S.S11_GROUP_SEQUENTIAL:
+        # R-CL1159-1 (PROVISIONAL, OFF by default): the recommended cumulative rule replaces the ruled one only
+        # when switched on; a gap anywhere in the looked-at data refuses it as it refuses a window (CL-1337).
+        span = ser[:min(len(ser) // S.WINDOW, S.GS_LOOKS) * S.WINDOW]
+        miss = [f"{sid} {d}" for d, sids in gaps.items() if span and span[0][0] <= d <= span[-1][0] for sid in sids]
+        if miss:
+            return _partial(measure, w, miss, _S11, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
+        st, det = S.group_sequential(ser)
+        return Reading(measure, st, MET if st == MET else ("FAILED" if st == NOT_MET else "AWAITING_HORIZON"),
+                       "PAPER" if st != UNMEASURED else None, w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
+                       _S11, f"{det}; {_witness_note(root)}")
     note = f"; left out: {', '.join(left)}" if left else ""
     detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
               f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
@@ -570,7 +582,7 @@ def s42_decisions(root: str, run_on: str):
 
 def read_reliance(root: str, run_on: str, measure: str) -> Reading:
     from adaptive_apex.health import s42_instruments as S
-    ws, n, _, gaps = s1_1_book(root, run_on)
+    ws, n, _, gaps, _ = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S15, "activates once S1-1 has one window: ")
     if _window_gaps(gaps, ws[-1]):
@@ -583,7 +595,7 @@ def read_reliance(root: str, run_on: str, measure: str) -> Reading:
 
 def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     from adaptive_apex.health import s42_instruments as S
-    ws, n, _, gaps = s1_1_book(root, run_on)
+    ws, n, _, gaps, _ = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S16, "")
     w = ws[-1]

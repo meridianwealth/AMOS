@@ -228,3 +228,44 @@ def test_cl1127_twin_a_decided_or_lapsed_proposal_is_not(tmp_path):
         {"kind": "decided", "proposal_id": "P-1", "disposition": "applied_by_hand", "on": "2026-12-22"},
         {"kind": "raised", "proposal_id": "P-2", "horizon_on": "2026-12-01"}])
     assert L._proposals_task(str(tmp_path), "2026-12-22") is None
+
+
+# --- R-CL1159-1 (PROVISIONAL, OFF by default): O5h, the cumulative HAC rule over 12 looks --------------------
+
+def test_rcl1159_plant_switched_on_s1_1_reads_the_cumulative_rule(tmp_path, monkeypatch):
+    from adaptive_apex.health import s42_instruments as S
+    ds = _estate(tmp_path, book_extra=0.002)
+    monkeypatch.setattr(S, "S11_GROUP_SEQUENTIAL", True)
+    r = M.read_value_proposition(str(tmp_path), ds[-1], V)
+    assert r.state == M.MET and "O5h" in r.detail and "look 1 of 12" in r.detail, r
+
+
+def test_rcl1159_twin_off_by_default_the_ruled_window_rule_stands(tmp_path):
+    from adaptive_apex.health import s42_instruments as S
+    assert S.S11_GROUP_SEQUENTIAL is False
+    ds = _estate(tmp_path, book_extra=0.002)
+    r = M.read_value_proposition(str(tmp_path), ds[-1], V)
+    assert r.state == M.MET and "O5h" not in r.detail and "lower 95%" in r.detail, r
+
+
+def test_rcl1159_not_met_only_at_the_last_look():
+    from adaptive_apex.health import s42_instruments as S
+    d0 = date(2026, 11, 17)
+    flat = [((d0 + timedelta(days=i)).isoformat(), 0.001 * (1 if i % 2 else -1), 0.0)
+            for i in range(S.WINDOW * S.GS_LOOKS)]
+    assert S.group_sequential(flat[:S.WINDOW * 2])[0] == S.UNMEASURED
+    assert S.group_sequential(flat)[0] == S.NOT_MET
+
+
+def test_rcl1159_the_shipped_rule_is_the_simulated_one():
+    import random
+    from pathlib import Path
+    from adaptive_apex.health import s42_instruments as S
+    from scripts import mc_f53_7_round2 as G
+    rng = random.Random(1159)
+    xs = [rng.gauss(0.0, 0.01) for _ in range(S.WINDOW * 3)]
+    assert S.nw_sd(xs) == G.nw_sd(xs)
+    root = Path(__file__).resolve().parents[1]
+    for seed in ("20261221", "7731"):
+        rec = json.loads((root / "artifacts" / "gate" / f"mc_f53_7_round2_seed{seed}.json").read_text(encoding="utf-8"))
+        assert rec["c_O5h"] == S.GS_CRITICAL and G.K == S.GS_LOOKS
