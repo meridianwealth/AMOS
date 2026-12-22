@@ -128178,3 +128178,81 @@ LEFTOVERS:
 - RULING CL-1500 — Q1, R-CL1500-1 PROVISIONAL: should the re-marked figure become the performance record (`REMARK_BOOKED` on)? Waiting on Hussain's confirm.
 - CL-1200 — OWED: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 (addendum 1774), unchanged.
 - LIMIT — `leg_drift` charges nothing on a multi-bar step that traded (UNATTRIBUTED, counted), and C1 covers one live leg (HOLD-BTC); the timing legs are covered by plants and simulation only.
+
+## Addendum 1862 — F280 / CL-1129 BUILT PROVISIONAL at 0ef6e9b9, R-CL1129-1 option O3: the push path now refuses a range that ADDS the live IBKR account id, in a patch line or a commit message, and never prints it; the mirror's visibility (O1) and where the id is held (O2, a kept kind) wait for Hussain (session A11, worktree wt-A11, 2026-12-22)
+
+**The row (R4, with file and quote).** CL-1129 (vault `05-build/open-items.md`, audit V-105): the live
+account id (written here U****9019) sits in clear text in tracked files of the repository whose GitHub
+mirror is public. `config/system.yaml` line 263 holds it (`account_id: "U****9019"`), and
+`adaptive_apex/governance/backup.py` already said *"The evidence branch is NEVER pushed — it holds strings
+shaped like IBKR account numbers"* while G4's four rules matched none. That contradiction between two owners
+is the finding (R4 clause (a)). Measured at bd22c8c6: 23 occurrences in 14 tracked files, the audit's figure;
+13 trunk commits touched the value and 1 commit message carries it (241a36e0). The GitLab origin refused an
+anonymous read, so the public copy is the GitHub mirror (the audit's reading of 2026-12-09, not re-measured).
+Dispatched RULING-HELD from batch B-2026-12-21 (Hussain, 2026-12-21: *"okay approved"*); built under his
+direction of 2026-11-20 (ledger note 0766b79b) after the four steps read READY.
+
+**The four steps.** `research/R-CL1129-account-id-public-tree.md`: step 1 e881b4fa, step 2 e5d14845,
+step 3 8c5fb47d, pre-registration 4a120973, gate committed alone bac26eca, results 3aad76d6 (PASS), verify
+and re-fetch records baf97224; `tools/ask_readiness.py` READY. Five options were broken alone: O1 the
+mirror made private, O2 the live value moved out of the tracked config, O3 the push path taught the value,
+O4 a history rewrite (dropped: S6, CL-167, and GitHub's own text, *"If the commit that introduced the
+sensitive data exists in any forks, it will continue to be accessible there"*), O5 accept (unsourced:
+IBKR's own pages answered HTTP 403, NOT USED).
+
+**What was built (O3).**
+* `backup.private_values` reads the value from where it is HELD: the code repository's
+  `config/system.yaml` `ibkr.account_id`, and `IBKR_ACCOUNT_ID` when set, so the rule stays armed if
+  O2 moves it. Held in memory only, carried on a hit as a sha256.
+* G4 gains `private_id` (an added patch line) and `private_id_message` (a commit message) hits.
+  `scan_patch_hits`, `scan_added_lines`, `scan_range` and `_range_findings` take the values;
+  `guard` arms them by default and records `private_ids_armed`; `scripts/run_backup.py` writes that
+  count into each push entry, so an unarmed night shows as 0, never as silence. `guard_range` is
+  opt-in, so other rows' replay gates measure what they measured.
+* An exact value, never a shape: CL-727 forbids widening G4 to shape tests, and the shape
+  `\b(D?U)\d{6,9}\b` would refuse 14 synthetic fixtures in 7 files.
+* The 8 text-only occurrences in code, scripts and tests are respelled masked; the F22 harness reads
+  the value from the config instead of carrying it as a literal. 0 occurrences remain under
+  `adaptive_apex/`, `scripts/`, `tests/` and `tools/`.
+
+**What it does that the check does not require.** It reads commit messages (one real occurrence a
+patch rule passes); it refuses none of the suite's fixtures; it stays armed across O2; it records
+its own arming.
+
+**The gate (`scripts/mc_cl1129_private_id_guard.py`, PASS on seeds 1129, 7 and 20261222).** Over the
+trunk's 7,687 commits: 10 of 10 commits that raised the count flagged, the 3 other flags are moved
+lines (criterion (b)), the message rule finds exactly 241a36e0. 900 of 900 plants flagged, 0 false
+flags; 60 throwaway repositories refused or passed as pre-registered. The disarmed control missed
+every plant. 0 leaks. Record `artifacts/cl1129_private_id_guard/run_20261222.json`.
+
+**Break test F280-ACCOUNT-ID-IN-PUBLIC-TREE#1**: 6 evidenced, 1 skipped (AST: a substring rule by
+design). Run where I did not write the tests: the armed guard over tonight's REAL outgoing range
+(ef0e478c..0ef6e9b9, 193 commits) gives no G4 finding, so the build refuses nothing the next nightly
+publishes. One limit found: a value inside a binary diff is not read, as for every G4 rule.
+
+**Tests.**
+* `tests/test_cl1129_private_id_guard.py`: 13 collected, 13 passed; on a `git archive` export of
+  0ef6e9b9^, 13 failed.
+* Focused set (`tools/suite_time.py focused --scanners`): 2,533 collected; 2,531 passed, 1 skipped,
+  1 failed. The failure is ENV: `test_f91_session_accountability.py::test_q2_a_test_file_off_head_is_read_at_heads_version`
+  hit *"unable to write file .git/objects/...: Permission denied"* in its own scratch repository and
+  passes alone; it touches no file of this build.
+* Live lane: 43 collected, 43 passed.
+
+LEFTOVERS:
+* the 14 record occurrences (MILESTONE_LEDGER.md 3, STRATEGY_HISTORY.md 1, artifacts/ibkr_tier_2026-10-05/ 10) and every historical commit keep the value, which nothing may rewrite (S6, CL-167): `LIMIT — published history and append-only records keep the account id, CL-1129`
+* the dated handover HANDOVER_2026-09-26_cost_chain.md keeps one occurrence, left as a dated record: `LIMIT — the 2026-09-26 handover keeps the account id, CL-1129`
+* a manual git push and a binary diff pass no G4 rule, this one included: `LIMIT — G4 reads the nightly push and text diffs only, CL-1129`
+* the live value still sits in config/system.yaml, and moving it (O2) changes the live order path's input, a kept kind: `RULING CL-1129`
+* the GitHub mirror's visibility (O1) is his act on his account: `RULING CL-1129`
+* IBKR's own text on whether an account number is confidential could not be read (HTTP 403), asked through amos-assistant: `LIMIT — IBKR literature not read, CL-1129`
+
+RULINGS: R-CL1129-1, PROVISIONAL, four-step note READY. O3 is built PROVISIONAL and awaits his confirm. O1 (make the GitHub mirror private, or remove it) and O2 (move `ibkr.account_id` to `IBKR_ACCOUNT_ID`, a kept kind) are asked through amos-assistant and are not built.
+
+FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/mc_cl1129_private_id_guard.py`,
+`scripts/mc_f22_harness_hygiene.py`, `adaptive_apex/execution/cost_registry.py`,
+`adaptive_apex/execution/venue_fee_notional_min.py`, `tests/test_cl1129_private_id_guard.py`,
+`tests/test_cost_band_registration.py`, `tests/test_cost_registry_conformance.py`,
+`tests/test_cost_registry_isus_measured.py`, `tests/test_cost_surface.py`,
+`research/R-CL1129-account-id-public-tree.md` (+ `.verify.json`, `.refetch.json`),
+`artifacts/cl1129_private_id_guard/run_20261222.json`, `MILESTONE_LEDGER.md` (this addendum).
