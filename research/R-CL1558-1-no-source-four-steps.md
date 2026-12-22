@@ -1,6 +1,6 @@
 # R-CL1558-1 — is a session registry entry that records no nameSource a declared name? The four steps
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1558 (logged this hand from R-CL643-1 section 5). amos-assistant, 2026-12-22: four-step it and build the step-3 recommendation PROVISIONAL; a ruling never parks a build.
 
@@ -36,3 +36,21 @@ All re-fetched raw with curl on 2026-12-22. HTML was stripped and each quote che
 | — | S3 | any document of `nameSource` | **none found**: not on S1, S2 or the CLI reference (R-CL643-1 step 2). The registry field and the reason it is sometimes absent are undocumented. |
 
 **What they settle.** S2 confirms the measured case: a named session moved to the background keeps its name, and the registry entry 81736 shows that entry recording no source. S1 keeps the opposite open: a generated title is a normal thing, and nothing documented says it always carries a source. Neither settles whether the registry ever writes a GENERATED name with no source. That stays UNMEASURED. The job record would settle it for background sessions (it says `user` for 81736), but S2 says it is *"not a stable interface"*.
+
+## 3. Step 3 — refined, and the recommendation
+
+**RECOMMENDATION: N0+.** Keep a source-less entry declared, as today, and add one guard on the claim, commit and close routes: **a source-less entry whose name is a BOARD name (an engineering binding) is declared there only when its cwd is that name's bound worktree.** It is the same vouching rule as R-CL643-1's O2, applied to the no-source case. Correct the docstring's reason: the measured source-less entries are daemon spares and NAMED sessions moved to the background (S2; 81736), not "an older registry shape".
+
+**Why:**
+- N1 and N2 refuse amos-assistant in the background (measured), so the cure would be worse than a hole that has never been seen.
+- The guard closes the claim's exposure where a hand exists. A board name can hold a hand only in its bound tree, and a generated name equal to a board name would also have to start in that worktree, where C3 refuses it beside the real builder.
+- It does not touch the hooks (N3's breakage): the start hooks keep reading the registry as they do today.
+- The shared tree's roles are not board names in the engineering map, so the backgrounded assistant is unaffected.
+
+**What could make it wrong (step 4):**
+- (a) a declared, backgrounded, source-less session (a board name in its bound tree, or a role in the shared tree) is REFUSED;
+- (b) a source-less generated name equal to a board name, outside that name's bound tree, is ALLOWED.
+
+Bars, a priori: **0** on both for N0+, on seeds 1558 and 20261222 and one fresh seed. N1 must be RED on (a) and N0 RED on (b).
+
+**Residual, stated:** a source-less generated name equal to a board name that starts INSIDE that name's bound tree while no other session is there passes. That needs a generated name to equal `A<k>` exactly, and the documented generators (S1: a summary title or `<dir>-<2 chars>`) do not produce one.
