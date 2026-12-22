@@ -772,3 +772,39 @@ chance, which is the cascade Osler measured, not a planted reversal (§8).
   hourly entries whose stop at 75 and 113 bps is pierced on Kraken, the share NOT pierced on Binance in the same
   hour (what an index of several venues would likely have spared). Descriptive, with its N stated; a share
   above 20% makes G2 material; at or below, G2 stands as a free guard.
+
+## 10. Step 4a (fresh) — pre-registration, committed before the gate script (2026-12-22, A9)
+
+**Simulation leg:** scripts/mc_cl1085_stop_hunt.py
+
+**Gate:** `scripts/mc_cl1085_stop_hunt.py`, committed ALONE after this section, then run once for the record
+(`py -3.14 scripts/mc_cl1085_stop_hunt.py`); its plants once each and seen RED. Read-only over the live tree's
+caches, plus ONE fetch of Kraken's public OHLC (`api.kraken.com/0/public/OHLC`, pair XBTUSD and XRPUSD,
+interval 60, the latest 720 bars), saved under `research/cl1085/kraken_ohlc_60_<pair>.json` with its sha256 and
+fetch date, and committed with the results; a re-run reads the saved file, never the network. Seeds: the
+shuffled-bar null at 20261222 (fixed) and 20261223 (fresh). Deterministic otherwise.
+
+**Fresh data (no reuse of step 1's assets or readings):** `data/cache/binance_ohlcv/ETH-USD_CC_15m.csv` and
+`SOL-USD_CC_15m.csv`, from 2023-01-01; BTC's 15m file only as the market-wide reference in R3.
+
+**Parameters, each with its basis (R1):** entries, horizon, the "hunted" definition, the 113 bps level and the
+null are §7's (step 1's a priori values), kept so the readings compare. Round levels: ETH multiples of 100, SOL
+multiples of 10, band 0.30% (chosen a priori: the coarse level at about 2-4% of price, as BTC's 1,000 and XRP's
+0.10 were). Market-wide: BTC's same-bar low at or below half the stop distance from its previous close (§7's
+rule). G: hourly entries at every Kraken bar close in the saved window, stops at 75 and 113 bps, a 24-bar
+horizon (chosen a priori: a day, short enough that 720 bars give hundreds of entries).
+
+**Criteria (each per asset, per seed; never pooled):**
+* **R1** hunted rate < the shuffled-bar null's hunted rate, on ETH and on SOL, at both seeds.
+* **R2** the in-band hunted rate ≤ the out-of-band hunted rate + 0.05 (a priori tolerance for small in-band N;
+  the in-band N is printed), on ETH and on SOL.
+* **R3** ≥ 0.70 of hunted pierces coincide with BTC's same-bar drop, on ETH and on SOL.
+* **G (descriptive, with N):** of entries pierced on Kraken within 24 h, the share not pierced on Binance in the
+  same hours, per pair and level. Above 0.20 makes G2 material; at or below, G2 stands as a free guard. G does
+  not decide GREEN/RED.
+GREEN = R1, R2 and R3 hold on both assets (exit 0); any failing reads RED (exit 1) and §9.3 says what it overturns.
+
+**Plants, each must read RED:** `--plant-reversal` (a reversal planted after every pierce: the bars following each
+first pierce are reflected back to the entry within 4 h, so the hunted rate exceeds the null and R1 fails);
+`--plant-round` (the in-band pierces are all made to reverse, so R2 fails); `--plant-local` (ETH's hunted pierce
+bars are de-correlated from BTC by pairing each with a random BTC bar, so R3 fails).
