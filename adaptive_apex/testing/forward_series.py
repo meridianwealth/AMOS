@@ -188,7 +188,12 @@ def off_session(bars: Sequence, symbol: str, interval: str = "1d", *, holidays: 
     with later rules (CL-1517: Juneteenth before 2022, the UK's moved bank
     holidays), which would delete 18,532 equity bars, all but 13 dated before 2022 and those 13 real sessions or weekend prints
     (research/R-F03-11-bare-key-and-fx-session.md). For FX the two are equal:
-    every FX drop measured is a weekend bar. The forward path keeps True."""
+    every FX drop measured is a weekend bar. The forward path keeps True.
+
+    F14 / CL-1517 (session A5, 2026-12-22): the calendar is now DATED (each
+    holiday rule in force from its first year, the UK's proclaimed days), and
+    the creation loop passes True as well (research/R-CL1517-dated-holidays.md).
+    False stays for a reader that wants the weekday leg alone."""
     bars = list(bars)
     if interval != "1d" or not bars:
         return bars, ()

@@ -1,0 +1,83 @@
+{
+ "TO": {
+  "dropped": 66,
+  "flat_close": 61,
+  "zero_volume": 0,
+  "priced": [
+   "CCO.TO 1993-12-28",
+   "CNQ.TO 1993-12-28",
+   "IMO.TO 1993-12-28",
+   "K.TO 1993-12-28",
+   "SU.TO 1993-12-28"
+  ]
+ },
+ "LSE": {
+  "dropped": 277,
+  "flat_close": 227,
+  "zero_volume": 0,
+  "priced": [
+   "ANTO.LSE 1990-01-01",
+   "AZN.LSE 1995-05-08",
+   "AZN.LSE 1995-05-29",
+   "AZN.LSE 1995-08-28",
+   "AZN.LSE 1995-12-25",
+   "AZN.LSE 1996-01-01",
+   "AZN.LSE 1996-05-06",
+   "AZN.LSE 1996-05-27",
+   "AZN.LSE 1996-08-26",
+   "AZN.LSE 1996-12-25",
+   "AZN.LSE 1997-01-01",
+   "AZN.LSE 1997-05-05",
+   "AZN.LSE 1997-05-26",
+   "AZN.LSE 1997-08-25",
+   "AZN.LSE 1997-12-25",
+   "AZN.LSE 1998-01-01",
+   "AZN.LSE 1998-05-04",
+   "AZN.LSE 1998-05-25",
+   "AZN.LSE 1998-08-31",
+   "AZN.LSE 1998-12-25",
+   "AZN.LSE 1999-01-01",
+   "AZN.LSE 1999-05-03",
+   "AZN.LSE 1999-05-31",
+   "AZN.LSE 1999-08-30",
+   "AZN.LSE 1999-12-27",
+   "AZN.LSE 1999-12-31",
+   "AZN.LSE 2000-05-01",
+   "AZN.LSE 2000-05-29",
+   "AZN.LSE 2000-08-28",
+   "AZN.LSE 2001-05-07",
+   "AZN.LSE 2001-12-25",
+   "DPLM.LSE 1990-01-01",
+   "DPLM.LSE 2001-05-07",
+   "DPLM.LSE 2001-05-28",
+   "DPLM.LSE 2001-08-27",
+   "DPLM.LSE 2001-12-25",
+   "DPLM.LSE 2002-05-06",
+   "DPLM.LSE 2002-06-03",
+   "DPLM.LSE 2002-08-26",
+   "DPLM.LSE 2002-12-25",
+   "DPLM.LSE 2003-05-05",
+   "DPLM.LSE 2003-05-26",
+   "DPLM.LSE 2003-08-25",
+   "DPLM.LSE 2003-12-25",
+   "DPLM.LSE 2004-01-01",
+   "DPLM.LSE 2004-05-31",
+   "DPLM.LSE 2004-08-30",
+   "DPLM.LSE 2005-01-03",
+   "DPLM.LSE 2005-05-02",
+   "DPLM.LSE 2005-05-30"
+  ]
+ },
+ "AU": {
+  "dropped": 62,
+  "flat_close": 62,
+  "zero_volume": 0,
+  "priced": []
+ },
+ "US": {
+  "dropped": 1,
+  "flat_close": 1,
+  "zero_volume": 0,
+  "priced": []
+ }
+}

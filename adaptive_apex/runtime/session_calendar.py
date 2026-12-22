@@ -94,6 +94,13 @@ KNOWN_GAPS = (
     "Ad-hoc closures (weather, national mourning, outages) are not modelled. "
     "They are announced, not derivable.",
     "Pre- and post-market sessions are not modelled; only the regular session.",
+    "F14 / CL-1517: holiday rules are DATED only where the first year falls in "
+    "the estate's history (MLK Day from 1998, Juneteenth from 2022; "
+    "HOLIDAY_RULE_YEARS). Earlier forms are not modelled: Washington's "
+    "Birthday and Memorial Day on fixed dates before 1971, and any year before "
+    "1971 generally. Past one-off closures (11-14 September 2001, 29-30 "
+    "October 2012, days of mourning) are not modelled either: no bar is dated "
+    "on them, so no reader deletes a session for their absence.",
 )
 
 
@@ -119,42 +126,103 @@ def _observed(day: _dt.date) -> _dt.date:
     return day
 
 
+#: F14 / CL-1517 (session A5, 2026-12-22): EACH HOLIDAY RULE IS IN FORCE FROM
+#: A YEAR. Before this table the calendar answered every past year with today's
+#: rules, so `forward_series.off_session` read 17,806 real US sessions (every
+#: pre-2022 Juneteenth, every pre-1998 MLK Day), 40 pre-2008 TSX Family Days
+#: and five moved UK bank holidays as closed (research/R-CL1517-dated-holidays.md,
+#: census research/data/R-CL1517/). key -> (first year, last year or None,
+#: source). A year BEFORE a rule's first year does not get the rule: the
+#: calendar then reads the day OPEN, which can never delete a traded session.
+#: Only rules whose first year falls inside the estate's history (daily caches
+#: from 1990) are dated; the rest are stated in KNOWN_GAPS as undated.
+HOLIDAY_RULE_YEARS = {
+    "us.mlk": (1998, None, "FINRA Notice 97-93: exchanges 'will be closed on Monday, January 19, 1998'; 96-90: open 20 January 1997 (https://www.finra.org/rules-guidance/notices/97-93)"),
+    "us.juneteenth": (2022, None, "NYSE Rule 7.2 amended to add Juneteenth, SR-NYSE-2021-54, operative on filing 2021-09-30 (https://www.govinfo.gov/content/pkg/FR-2021-10-05/html/2021-21742.htm)"),
+    "uk.early_may": (1978, None, "Hansard written answer 28 July 1977: 'will be taken on Monday 1st May in 1978' (https://api.parliament.uk/historic-hansard/written-answers/1977/jul/28/may-day)"),
+    "tsx.family_day": (2008, None, "TSX Group release 30 October 2007: TSX 'will be closed for Family Day on Monday February 18, 2008' (reprint, https://mondovisione.com/news/tsx-group-closing-for-new-ontario-family-day-holiday-in-2008-2011124/)"),
+}
+
+
+def _in_force(key: str, year: int) -> bool:
+    first, last, _source = HOLIDAY_RULE_YEARS[key]
+    return year >= first and (last is None or year <= last)
+
+
+#: The UK's proclaimed departures from the Banking and Financial Dealings Act
+#: 1971 schedule, as dates the LSE was CLOSED: a moved bank holiday's new day,
+#: and the one-off bank holidays. day -> (why, source).
+UK_PROCLAIMED = {
+    _dt.date(1995, 5, 8): ("Early May bank holiday moved from 1 May (VE Day 50th)", "https://api.parliament.uk/historic-hansard/written-answers/1994/jul/12/may-day-bank-holiday"),
+    _dt.date(1999, 12, 31): ("Millennium bank holiday", "https://api.parliament.uk/historic-hansard/written_answers/1998/jun/03/millennium-bank-holiday"),
+    _dt.date(2002, 6, 3): ("Golden Jubilee bank holiday", "https://www.thegazette.co.uk/notice/L-56043-1001"),
+    _dt.date(2002, 6, 4): ("Spring bank holiday moved from 27 May", "https://www.thegazette.co.uk/notice/L-56043-1001"),
+    _dt.date(2011, 4, 29): ("Royal Wedding bank holiday", "https://www.thegazette.co.uk/notice/L-59637-1268656"),
+    _dt.date(2012, 6, 4): ("Spring bank holiday moved from 28 May", "https://www.thegazette.co.uk/notice/L-59806-1377705"),
+    _dt.date(2012, 6, 5): ("Diamond Jubilee bank holiday", "https://www.thegazette.co.uk/notice/L-59806-1377705"),
+    _dt.date(2020, 5, 8): ("Early May bank holiday moved from 4 May (VE Day 75th)", "https://www.gov.uk/government/news/2020-may-bank-holiday-will-be-moved-to-mark-75th-anniversary-of-ve-day"),
+    _dt.date(2022, 6, 2): ("Spring bank holiday moved from 30 May", "https://www.gov.uk/bank-holidays.json"),
+    _dt.date(2022, 6, 3): ("Platinum Jubilee bank holiday", "https://www.gov.uk/bank-holidays.json"),
+    _dt.date(2022, 9, 19): ("State Funeral of Queen Elizabeth II", "https://www.gov.uk/bank-holidays.json"),
+    _dt.date(2023, 5, 8): ("Coronation of King Charles III", "https://www.gov.uk/bank-holidays.json"),
+}
+
+#: The schedule days those proclamations DISPLACED: (year, rule) -> the day
+#: the rule would have given, which the LSE traded.
+UK_DISPLACED = {
+    (1995, "early_may"): _dt.date(1995, 5, 1),
+    (2002, "spring"): _dt.date(2002, 5, 27),
+    (2012, "spring"): _dt.date(2012, 5, 28),
+    (2020, "early_may"): _dt.date(2020, 5, 4),
+    (2022, "spring"): _dt.date(2022, 5, 30),
+}
+
+
 def us_market_holidays(year: int) -> set:
-    """Published US equity-market holidays for one year, minus `KNOWN_GAPS`."""
-    return {
-        _observed(_dt.date(year, 1, 1)),                       # New Year's Day
-        _nth_weekday(year, 1, 0, 3),                           # MLK Day
+    """Published US equity-market holidays for one year, minus `KNOWN_GAPS`.
+
+    F14 / CL-1517: each rule as IN FORCE THAT YEAR (`HOLIDAY_RULE_YEARS`).
+    New Year's Day on a Saturday closes no Friday: NYSE Rule 7.2's exception
+    for a Friday that ends a yearly accounting period."""
+    days = {
         _nth_weekday(year, 2, 0, 3),                           # Presidents' Day
         _nth_weekday(year, 5, 0, -1),                          # Memorial Day
-        _observed(_dt.date(year, 6, 19)),                      # Juneteenth
         _observed(_dt.date(year, 7, 4)),                       # Independence Day
         _nth_weekday(year, 9, 0, 1),                           # Labor Day
         _nth_weekday(year, 11, 3, 4),                          # Thanksgiving
         _observed(_dt.date(year, 12, 25)),                     # Christmas Day
     }
+    if _dt.date(year, 1, 1).weekday() != 5:
+        days.add(_observed(_dt.date(year, 1, 1)))              # New Year's Day
+    if _in_force("us.mlk", year):
+        days.add(_nth_weekday(year, 1, 0, 3))                  # MLK Day
+    if _in_force("us.juneteenth", year):
+        days.add(_observed(_dt.date(year, 6, 19)))             # Juneteenth
+    return days
 
 
 def uk_market_holidays(year: int) -> set:
     """Published London Stock Exchange closures for one year, minus the
-    movable ones named in KNOWN_GAPS_UK (Good Friday, Easter Monday)."""
-    def _boxing(y):
-        # Boxing Day's substitute day follows Christmas's: Xmas Fri -> Boxing
-        # Sat -> Mon 28; Xmas Sat -> Mon 27 and Tue 28; Xmas Sun -> Mon 26
-        # and Tue 27; otherwise 26 December itself.
-        wd = _dt.date(y, 12, 25).weekday()
-        if wd in (4, 5):
-            return _dt.date(y, 12, 28)
-        if wd == 6:
-            return _dt.date(y, 12, 27)
-        return _dt.date(y, 12, 26)
-    return {
-        _observed(_dt.date(year, 1, 1)),                       # New Year's Day
-        _nth_weekday(year, 5, 0, 1),                           # Early May bank holiday
-        _nth_weekday(year, 5, 0, -1),                          # Spring bank holiday
+    movable ones named in KNOWN_GAPS_UK (Good Friday, Easter Monday).
+
+    F14 / CL-1517: a weekend New Year's Day, Christmas or Boxing Day is
+    substituted FORWARD to the next weekday (the 1971 Act's rule), never back
+    to Friday as the US convention `_observed` does; the Early May bank holiday
+    exists from `HOLIDAY_RULE_YEARS`' first year; a proclaimed move or one-off
+    day (`UK_PROCLAIMED`) is a closure and the day it displaced
+    (`UK_DISPLACED`) is not."""
+    days = {
+        _sub_monday(_dt.date(year, 1, 1)),                     # New Year's Day
         _nth_weekday(year, 8, 0, -1),                          # Summer bank holiday
-        _observed(_dt.date(year, 12, 25)),                     # Christmas Day
-        _boxing(year),                                         # Boxing Day
+        _xmas_substitute(year),                                # Christmas Day
+        _boxing_substitute(year),                              # Boxing Day
     }
+    if _in_force("uk.early_may", year) and (year, "early_may") not in UK_DISPLACED:
+        days.add(_nth_weekday(year, 5, 0, 1))                  # Early May bank holiday
+    if (year, "spring") not in UK_DISPLACED:
+        days.add(_nth_weekday(year, 5, 0, -1))                 # Spring bank holiday
+    days |= {d for d in UK_PROCLAIMED if d.year == year}
+    return days
 
 
 def uk_market_half_days(year: int) -> set:
@@ -173,6 +241,11 @@ KNOWN_GAPS_UK = (
     "*12:35 (crossing to ~12:40), but the daily bar's close reads "
     "closing_print_end (16:50) on every day, so a half-day bar is withheld "
     "until 16:50: late, never early.",
+    "F14 / CL-1517: the Early May bank holiday is dated from 1978 "
+    "(HOLIDAY_RULE_YEARS); moved and one-off bank holidays are the proclaimed "
+    "ones in UK_PROCLAIMED / UK_DISPLACED from 1995. Earlier proclamations "
+    "(1977, 1981) and years before 1974 (no New Year's Day bank holiday) are "
+    "not modelled.",
 )
 
 
@@ -226,9 +299,8 @@ def tsx_holidays(year: int) -> set:
     3 Aug, 7 Sep, 12 Oct, 25 Dec, 28 Dec (3 Apr, Good Friday, omitted)."""
     may25 = _dt.date(year, 5, 25)
     victoria = may25 - _dt.timedelta(days=(may25.weekday() % 7) or 7)
-    return {
+    days = {
         _sub_monday(_dt.date(year, 1, 1)),                     # New Year's Day
-        _nth_weekday(year, 2, 0, 3),                           # Family Day
         victoria,                                              # Victoria Day
         _sub_monday(_dt.date(year, 7, 1)),                     # Canada Day
         _nth_weekday(year, 8, 0, 1),                           # Civic Holiday
@@ -237,6 +309,9 @@ def tsx_holidays(year: int) -> set:
         _xmas_substitute(year),                                # Christmas Day
         _boxing_substitute(year),                              # Boxing Day
     }
+    if _in_force("tsx.family_day", year):                 # F14 / CL-1517
+        days.add(_nth_weekday(year, 2, 0, 3))                  # Family Day
+    return days
 
 
 def tsx_half_days(year: int) -> set:
@@ -287,10 +362,14 @@ KNOWN_GAPS_HKEX = (
 KNOWN_GAPS_ASX = (
     "Good Friday and Easter Monday are not implemented (movable). ASX IS "
     "closed both days and this calendar will report OPEN.",
+    "F14 / CL-1517: no rule is dated; the rules are applied to every year as "
+    "stated for 2026 (the 1999-2015 census found no traded day they close).",
 )
 KNOWN_GAPS_TSX = (
     "Good Friday is not implemented (movable). TSX IS closed and this "
     "calendar will report OPEN.",
+    "F14 / CL-1517: only Family Day is dated (from 2008, HOLIDAY_RULE_YEARS). "
+    "The other rules are applied to every year as stated for 2026.",
 )
 KNOWN_GAPS_KRX = (
     "Public holidays are NOT implemented (several are lunar). This calendar "

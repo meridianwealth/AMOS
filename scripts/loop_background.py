@@ -6125,17 +6125,21 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # note 0766b79b): a daily bar dated on a day the venue never trades (FX
     # weekend closes, CL-966) is DROPPED here as the forward path drops it
     # (`forward_series.off_session`, CL-1113), so creation and paper judge one
-    # series. The WEEKDAY leg only: the calendar's holiday table is wrong for
-    # past years (CL-1517). Below the trusted-prefix cut on purpose: that cut
+    # series. ~~The WEEKDAY leg only: the calendar's holiday table is wrong for
+    # past years (CL-1517).~~ F14 / CL-1517 (session A5, 2026-12-22): the
+    # calendar now answers a past year with the rule in force that year, so the
+    # HOLIDAY leg is applied too (research/R-CL1517-dated-holidays.md: on the
+    # live caches the dated calendar's remaining non-FX drops are 406 bars, 351
+    # of them a repeated close). Below the trusted-prefix cut on purpose: that cut
     # counts from the start and dropping interior dates after it cannot move
     # what it declared trusted. Research: research/R-F03-11-bare-key-and-fx-session.md.
     _OFF_SESSION_READINGS.pop((sym, hunt_iv), None)
     if hunt_iv == "1d":
         from adaptive_apex.testing.forward_series import off_session as _off_session
         series, _os_dropped = _off_session(series, spec.get("symbol") or sym, hunt_iv,
-                                           holidays=False)
+                                           holidays=True)
         _OFF_SESSION_READINGS[(sym, hunt_iv)] = {
-            "rule": "off_session", "holidays": False, "dropped": len(_os_dropped),
+            "rule": "off_session", "holidays": True, "dropped": len(_os_dropped),
             "last": list(_os_dropped[-3:])}
         if _os_dropped:
             log(f"  [{sym}|{hunt_iv}] off-session: {len(_os_dropped)} bar(s) dated on a "

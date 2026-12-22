@@ -85,7 +85,10 @@ def test_plant_creation_records_what_it_dropped_by_name():
     _prepare(mod, "CHFZAR.FOREX", _calendar_days())
     rd = mod._OFF_SESSION_READINGS[("CHFZAR.FOREX", "1d")]
     assert rd["dropped"] == len(_weekend([d for d, _ in _calendar_days()]))
-    assert rd["holidays"] is False
+    # F14 / CL-1517 (session A5, 2026-12-22): the holiday leg is applied at
+    # creation now that the calendar is dated; the weekend count above is unchanged
+    # (an FX venue has no holiday table).
+    assert rd["holidays"] is True
 
 
 def test_plant_the_weekday_leg_keeps_a_pre_2022_juneteenth_session():
