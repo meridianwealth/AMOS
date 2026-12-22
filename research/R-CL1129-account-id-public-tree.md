@@ -10,8 +10,6 @@ them and does not pick them"*. Dispatched RULING-HELD from batch B-2026-12-21.
 written here as U****9019 (the live-review masking rule) and measured by scripts that
 read it from `config/system.yaml` and print only counts and hashes.
 
-**Four-step: step 3 of 4**
-
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
 ### 1.0 Route (R4)
@@ -373,3 +371,33 @@ any; INCONCLUSIVE otherwise. The record goes to
 
 **What a PASS does not show:** that the number is sensitive (2, unsourced), that a
 manual push is guarded (it is not), or that anything already published is recalled.
+
+## 5. Step 4c — results, against the pre-registration at 4a120973 (gate committed alone at bac26eca)
+
+Run 2026-12-22 on this tree (live head 2b69dca1 plus the uncommitted build of 3.1, which lands
+after these results under the provisional claim). Record:
+`artifacts/cl1129_private_id_guard/run_20261222.json` (written through `gate_report.write_record`;
+it carries the value's sha256 prefix only, and a byte search of the record for the value finds 0).
+Seeds 1129, 7 and 20261222; 300 plant worlds and 20 repositories per seed.
+
+**Outcome: PASS.**
+
+| Criterion | Healthy arm (the build) | Planted arm (rule disarmed) |
+|---|---|---|
+| (a) replay recall | 10 of 10 commits whose count ROSE are flagged; `rose_missed` = [] | not run (the replay is the healthy arm's) |
+| (b) replay precision | 13 commits flagged: 10 in the `-S` set, 3 outside it (393c3618, 660b60e5, 6fc9e308), each of which also REMOVES the value in its own patch (a moved line): all admitted by (b) | — |
+| (c) messages | rule {241a36e0} = independent count {241a36e0}, over 7,687 commits | — |
+| (d) plants | 900 of 900 added-line plants flagged with the right sha256; 0 removed-only, 0 masked, 0 other-value flags | 0 of 900 flagged (every plant missed) |
+| (e) guard end to end | per seed: file 4/4, message 4/4, env-only 4/4 refused; clean 4/4 and unarmed 4/4 passed; armed counts 1, 1, 1 and 0 as pre-registered | per seed: 0 refused of 20 |
+| (f) never printed | 0 leaks in hits, findings, output or record | 0 |
+| (g) other gates unmoved | `guard_range` and the scans without the argument: 0 `private_id` hits over the replay | — |
+
+**Deviation, stated.** The trunk moved between the pre-registration and the run (7,644
+commits counted at step 2, 7,687 at the run); the criteria are relative to the trunk at
+the run and none of them depends on the count.
+
+**What the PASS shows, and what it does not.** It shows the rule refuses exactly the
+pushes that would ADD the value, in a file or a message, passes everything else on the
+real history, survives O2 by reading the environment, and never prints the value. It
+does not show the number is sensitive (2, unsourced), does not guard a manual push, and
+recalls nothing already published: those are O1, O2 and the literature ask.
