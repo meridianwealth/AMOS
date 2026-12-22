@@ -235,3 +235,15 @@ On HEAD 392e9afe, `tests/test_cl1460_range_shape_census.py` had 15 collected,
 15 failed (the census did not exist). With the build: 15 passed.
 - **Plant:** `test_an_EXCURSION_world_with_interior_medians_is_still_REFUTED`.
 - **Twin:** `test_a_UNIFORM_world_reads_NOT_REFUTED_so_the_tripwire_can_still_fire`.
+
+## Dated note, 2026-12-22: sources re-read under Hussain's full-text rule (addendum 1833)
+
+Hussain, 2026-12-22, verbatim: *"can we make sure if you need access to literature you ask instead of reading abstracts"*. Under that rule:
+
+- ~~S5 Harris 1991 (abstract)~~ is **NOT USED**: abstract only. The reading list holds Harris, *Trading and Exchanges* (2002 draft, `C:\Users\info\OneDrive\READING LIST FOR EDGE\Microsoft Word - 00 Book Master.doc.pdf`, sha256 aeef40f273f2). A text search of its 113 pages found no passage on spreads at the minimum tick, so it does not replace S5.
+- ~~S6 Brauneis, Mestel, Riordan & Theissen 2021 (abstract)~~ is **NOT USED**: abstract only. Its full text is asked of Hussain through amos-assistant.
+- **No other-way source therefore stands in this note.** The verdict does not rest on S6: it rests on our own store and on S2-S4.
+- S1 (Cook's page, fetched whole, but a blog) is re-graded **C** as a source. The arithmetic it states is not leaned on from it: `tests/test_band_bound_is_declared.py` part (a) re-derives (n-1)/(n+1) by simulation, and `uniform_tie_probability` is checked against enumeration in `tests/test_cl1460_range_shape_census.py`.
+- S2, S3 and S4 stand: read in full text (arXiv versions).
+
+No claim, option or recommendation in this note changes. The Agreement line's source leg is S2-S4 only.
