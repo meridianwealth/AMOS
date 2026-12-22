@@ -1,0 +1,39 @@
+== M1. Exposure on the live stores ==
+order journal C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\data\live\order_events.jsonl: ABSENT (no live order ever journaled)
+LiveBot state: saved 2026-05-01, lifecycle FLAT, quantity 0.0, stop_price None, symbol BTC-USD
+T2 status as_of 2026-12-22: {'HOLDING_AT_T1': 46, 'DEMOTED': 1, 'VOID': 2} (n=49)
+kill_switch.json: {'enabled': True}
+
+== M2. The live code today ==
+live_bot.py:1915 on_entry_filled keywords ['entry_price', 'entry_ts', 'quantity'] -> stop_bps passed: False
+importers of runtime/exit_plan.py in adaptive_apex/scripts/tools: NONE
+importers of runtime/operator_flatten.py in adaptive_apex/scripts/tools: NONE
+Kraken adapter order type 'MKT' -> 'market'
+Kraken adapter order type 'LIMIT' -> 'limit'
+Kraken adapter order type 'STOP_LOSS' -> REFUSED (Kraken order type 'STOP_LOSS' is not sent by this adapter (MKT and LIM...)
+Kraken adapter order type 'stop-loss' -> REFUSED (Kraken order type 'stop-loss' is not sent by this adapter (MKT and LIM...)
+bar_orders.Intent fields: ['strategy_id', 'symbol', 'venue', 'kind', 'decided', 'bar_close'] (no stop level field)
+t2_live_run.py: build_exit_order calls 0, 'stop_bps' mentions 0
+
+== M3. Which live alphas carry a stop rule (0.0 is the NO-TRADE branch in trend_breakout and mean_reversion, and ema_regime_v3 says stops are 'not meaningful') ==
+config strategy.active = trend_breakout_v1; available = ['trend_breakout_v1', 'mean_reversion_v2', 'ema_regime_v3']
+  trend_breakout_v1: trend_breakout_v1.py: 'stop_bps=0.0' x1, 'stop_bps=self.stop_bps' x0, 'min_stop_bps' x5
+  mean_reversion_v2: mean_reversion_v2.py: 'stop_bps=0.0' x1, 'stop_bps=self.stop_bps' x1, 'min_stop_bps' x0
+  ema_regime_v3: ema_regime_v3.py: 'stop_bps=0.0' x1, 'stop_bps=self.stop_bps' x0, 'min_stop_bps' x0
+exit_plan.entry_permitted(None) = False; (0.0) = False
+live_lifecycle: stop_bps=0.0 at entry 100.0 gives stop_price 100.0 (= the entry price, a positive level that entry_permitted would accept)
+
+== M4. The cancel-everything paths, run on a booked protective stop ==
+tradeability.orders_to_cancel (used by halt_and_cancel and the suspension response): cancels ['STOP-1', 'ENT-1']
+venue_guard.DeadMan.plan(entry_resting=True) = 60 (LiveBot.venue_heartbeat passes resting = any open order in the book, so a BOOKED stop arms it)
+exit_plan.deadman_timeout(entry_resting=False, stop_resting=True, armed=False) = None
+venue_heartbeat reads 'resting = bool(self.order_book.open_orders())': True
+run_live_loop: halt_and_cancel on every non-RUN verdict: True
+operator_flatten needs kill_engaged=True: ok=True; with False: ['the bot is not halted: engage the kill switch first']
+=> on today's code, the H3 door's precondition (kill engaged) is the state in which halt_and_cancel has already pulled the protective stop
+
+== M5. What a restart carries ==
+live_bot.py mentions 'stop_price': 4
+live_bot.py mentions 'exit_order_id': 5
+live_bot.py mentions '_mark_non_terminal_orders_unknown': 4
+snapshot_state carries lifecycle.stop_price (a level) and the order book; no stop ORDER state (RESTING/CANCEL_SENT) exists to carry, since no stop is ever sent
