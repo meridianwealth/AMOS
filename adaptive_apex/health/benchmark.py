@@ -4038,6 +4038,11 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1469's historical rows: a dated correction event labels the 89
     # unlabelled -NESTED trials
     "CL-1479": "K12",
+    # a build added an unexplained salted hash() the CL-134 census refuses
+    "CL-1495": "K05",
+    # CL-1480 sibling: constituent-volume append mixes adjustment bases (no
+    # overlap re-read)
+    "CL-1499": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

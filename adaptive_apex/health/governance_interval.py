@@ -282,7 +282,7 @@ def _sentence_hits(text: str, ledger: bool) -> List[Set[str]]:
     return out
 
 
-_HITS_CACHE: Dict[Tuple[int, bool], object] = {}
+_HITS_CACHE: Dict[Tuple[str, bool], object] = {}
 
 
 def _confirm_hits(ledger_text: str, ledger: bool):
@@ -291,7 +291,10 @@ def _confirm_hits(ledger_text: str, ledger: bool):
     ledger, measured 2026-12-21), which put CMD-006's emit past its 120 s limit once L.json read the presentation
     list. For a ledger provisional the hits are kept per addendum: every body but the first begins after the
     newline before its `## Addendum` header, so splitting each body alone gives the sentences of their join."""
-    key = (hash(ledger_text), ledger)
+    # CL-1495 (F35, session A2, 2026-12-21): keyed on the text itself, not on the salted builtin hash() of it,
+    # which the CL-134 census refuses and which two different ledgers could share. A str caches its own hash,
+    # and a hit on the same object is an identity check, so this costs no re-read of the ledger.
+    key = (ledger_text, ledger)
     if key not in _HITS_CACHE:
         if len(_HITS_CACHE) >= 4:
             _HITS_CACHE.clear()
