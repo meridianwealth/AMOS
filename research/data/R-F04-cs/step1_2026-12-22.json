@@ -1,0 +1,128 @@
+{
+ "low_vol_panel": {
+  "pass_peers": 58,
+  "with_daily_cache_600": 58,
+  "no_cache_or_short": [],
+  "shared_from": "2024-03-27",
+  "shared_to": "2026-12-07",
+  "panel_bars": 633,
+  "first_rebalance_bar": 253,
+  "dev_bars": 376,
+  "dev_rebalances": 6,
+  "heldout_rebalances": 12,
+  "bottom_quintile_size_median": 11,
+  "turnover_per_rebalance_median": 0.09090909090909091,
+  "rebalances_measured": 18
+ },
+ "cs_momentum_panel": {
+  "bucket_members": 184,
+  "with_daily_cache_600": 180,
+  "shared_bars": 0,
+  "v1_12bar_skip1": {
+   "panel_bars": 0,
+   "first_rebalance_bar": 13,
+   "dev_bars": -257,
+   "dev_rebalances": 0,
+   "heldout_rebalances": 12
+  },
+  "v2_12_1_month": {
+   "panel_bars": 0,
+   "first_rebalance_bar": 273,
+   "dev_bars": -257,
+   "dev_rebalances": 0,
+   "heldout_rebalances": 12
+  }
+ },
+ "vrp_budget": {
+  "SPUS.US": {
+   "trial_keys": 58,
+   "trial_keys_by_interval": {
+    "15m": 15,
+    "1d": 9,
+    "8h": 7,
+    "4h": 12,
+    "1h": 15
+   },
+   "rows_by_interval": {
+    "1d": 48,
+    "8h": 27,
+    "4h": 47,
+    "1h": 173,
+    "15m": 488
+   },
+   "vrp_parks": 7,
+   "vrp_latest_park": [
+    "2026-12-07",
+    "VARIANT_CAP",
+    "58 variants spent on this instrument; MinBTL cap 24 on 1.74 holdout years"
+   ],
+   "daily_from": "2019-12-18",
+   "daily_to": "2026-12-07",
+   "daily_bars": 1751
+  },
+  "HLAL.US": {
+   "trial_keys": 55,
+   "trial_keys_by_interval": {
+    "15m": 14,
+    "1d": 9,
+    "8h": 6,
+    "4h": 12,
+    "1h": 14
+   },
+   "rows_by_interval": {
+    "1d": 53,
+    "8h": 21,
+    "4h": 36,
+    "1h": 114,
+    "15m": 241
+   },
+   "vrp_parks": 6,
+   "vrp_latest_park": [
+    "2026-12-02",
+    "VARIANT_CAP",
+    "55 variants spent on this instrument; MinBTL cap 27 on 1.85 holdout years"
+   ],
+   "daily_from": "2019-07-16",
+   "daily_to": "2026-12-07",
+   "daily_bars": 1860
+  },
+  "ISUS.LSE": {
+   "trial_keys": 0,
+   "trial_keys_by_interval": {},
+   "rows_by_interval": {},
+   "vrp_parks": 0,
+   "vrp_latest_park": null,
+   "daily_from": "2008-01-22",
+   "daily_to": "2026-12-07",
+   "daily_bars": 3763
+  },
+  "SPY.US": {
+   "trial_keys": 64,
+   "trial_keys_by_interval": {
+    "15m": 15,
+    "1d": 15,
+    "8h": 8,
+    "4h": 12,
+    "1h": 14
+   },
+   "rows_by_interval": {
+    "1d": 44,
+    "8h": 16,
+    "4h": 16,
+    "1h": 52,
+    "15m": 117
+   },
+   "vrp_parks": 0,
+   "vrp_latest_park": null,
+   "daily_from": "1993-01-29",
+   "daily_to": "2026-12-21",
+   "daily_bars": 8532
+  }
+ },
+ "cs_momentum": {
+  "strategy_id": "CSMOM-EBKT001-2026-09-04",
+  "members_frozen": 88,
+  "retired_reason": "no incremental edge over 1/N (R-CL-28)",
+  "streams_basis": "cs_momentum as ratified: 12-bar formation skip 1, top 29/88 equal weight, 21-bar rebalance; costs charged on |dw| per member per rebalance, same panel and costs for M, S(B), BH(B)"
+ }
+}

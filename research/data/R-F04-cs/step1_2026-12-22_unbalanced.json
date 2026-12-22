@@ -1,0 +1,35 @@
+{
+ "low_vol_unbalanced_252": {
+  "members_with_history": 58,
+  "union_from": "1990-01-02",
+  "rebalances_total": 444,
+  "rebalances_with_min_peers": 432,
+  "first_rankable": "1990-12-31",
+  "peers_at_first_rankable": 32,
+  "peers_median": 51
+ },
+ "ebkt001_members_by_suffix": {
+  "US": 80,
+  "CC": 84,
+  "FOREX": 18,
+  "LSE": 2
+ },
+ "ebkt001_unbalanced_12bar": {
+  "members_with_history": 182,
+  "union_from": "1990-01-02",
+  "rebalances_total": 563,
+  "rebalances_with_min_peers": 562,
+  "first_rankable": "1990-01-31",
+  "peers_at_first_rankable": 50,
+  "peers_median": 89
+ },
+ "ebkt001_unbalanced_12_1": {
+  "members_with_history": 182,
+  "union_from": "1990-01-02",
+  "rebalances_total": 563,
+  "rebalances_with_min_peers": 550,
+  "first_rankable": "1991-01-21",
+  "peers_at_first_rankable": 15,
+  "peers_median": 81
+ }
+}
