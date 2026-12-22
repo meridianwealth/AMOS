@@ -129313,3 +129313,5 @@ LEFTOVERS:
 * a strategy row with no declared interval was stepped as daily on a guess: built at intake, re-entry and T0 in 88e2111a and at T1 in 5f13c26f, re-verified at 6e2b9a4d. `FIXED CL-1130`
 * the hunt had no evidenced record of the bar sizes longer than a day: built PROVISIONAL in 88e2111a, R-CL1179-1 with Hussain. `RULING CL-1179`
 * the live T1 snapshot shows interval_basis only after a release carrying 88e2111a and 5f13c26f is adopted; whoever adopts reads blocked_snapshot_t1.json for the key. `LIMIT — release cadence, CL-244`
+
+*Dated note under addendum 1891, 2026-12-22 (session A2, worktree wt-A2, F131 / CL-1179):* the close's pre-check refused this hand because addendum 1891 rests on R-CL1179-1, a self-resolved reading, without citing its four-step note (F272 / CL-1043). The note is `research/R-CL1179-weekly-monthly-arms.md`; `tools/ask_readiness.py` reads it READY at 1e18faf7 (prereg 1e1218d6, results 239d6b5c, refetch 9/9, verify 23/23, gate `scripts/mc_cl1179_weekly_arms.py`). R-CL1179-1 stays PROVISIONAL with Hussain on that note. No code, no figure.
