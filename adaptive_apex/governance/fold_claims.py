@@ -221,6 +221,10 @@ class State:
     active: Dict[Tuple[str, str], Holding] = field(default_factory=dict)
     #: (session, cluster) -> {"want": [...], "holders": [[s, c], ...]}
     waiting: Dict[Tuple[str, str], dict] = field(default_factory=dict)
+    #: F247 / CL-1521: (session, cluster) -> {"at", "on", "context"} of the NEWEST row of each held or waiting
+    #: key: when its own session last wrote to this ledger, and from which Claude Code window. `at` is "" on a
+    #: row written before CL-1521 (a date only). `claim_liveness` reads it beside the heartbeat and turn ends.
+    acted: Dict[Tuple[str, str], dict] = field(default_factory=dict)
 
     def holdings_on(self, path: str) -> List[Tuple[Holding, Optional[str]]]:
         path = norm_path(path)
@@ -245,6 +249,12 @@ def fold(rows: List[dict]) -> State:
     for i, r in enumerate(rows):
         k = (r["session"], r["cluster"])
         v = r["verb"]
+        if v in ("claim", "wait"):
+            # F247 / CL-1521: the newest row of a live key, kept so a reader can say when it last acted; a
+            # wait row without `context` keeps the window an earlier row of the key named
+            prev_a = st.acted.get(k, {})
+            st.acted[k] = {"at": r.get("at", ""), "on": r.get("on", ""),
+                           "context": r.get("context") or prev_a.get("context", "")}
         if v == "claim":
             prev = st.active.get(k)
             st.active[k] = Holding(
@@ -271,6 +281,7 @@ def fold(rows: List[dict]) -> State:
         elif v in ("release", "yield"):
             st.active.pop(k, None)
             st.waiting.pop(k, None)
+            st.acted.pop(k, None)
             # F247 / CL-930: a wait is RE-READ when one it waits on goes: the released key leaves every
             # waiter's holders, so the board never names a holder that holds nothing. An empty list is a
             # waiter whose way is clear (`tools/fold_claim.py status` says to re-claim); it keeps its place.
@@ -405,8 +416,12 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
           on: str, head: str = "", researched_at: str = "",
           alone: bool = False, deferred: Optional[Dict[str, str]] = None,
           context: Optional[str] = None, ruling_check: Optional[str] = None,
-          provisional: Optional[dict] = None) -> Decision:
+          provisional: Optional[dict] = None, at: str = "") -> Decision:
     """Read-decide-append under one lock. Returns what was recorded.
+
+    `at` (F247 / CL-1521): the UTC time of day the act was made, ISO-8601, passed in from the CLI edge (S8: no
+    clock is read here) and written on the row beside the date `on`, so the record says WHEN within a day a
+    holder or waiter last acted. Empty writes no `at`, as before.
 
     `ruling_check` (F247 / CL-930): how the claim passed the rulings check when it did not read it plainly —
     "overridden" (`--no-ruling-check`, Hussain's to type) — written on the claim OR wait row, so the record
@@ -430,6 +445,8 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
         k = (session, cluster)
         row = {"verb": d.verb, "session": session, "cluster": cluster,
                "units": d.units, "on": on}
+        if at:
+            row["at"] = at                    # F247 / CL-1521
         if context:
             row["context"] = context
         if d.verb in ("claim", "wait"):
@@ -467,12 +484,12 @@ def live_of_ledger(ledger: str) -> Optional[str]:
 
 
 def release(ledger: str, session: str, cluster: str, *, on: str,
-            notices_live: Optional[str] = None) -> bool:
+            notices_live: Optional[str] = None, at: str = "") -> bool:
     """Release a holding (or a wait). F250 / CL-926 part (4), ruled (R), ledger 199f1283: a release of an ACTIVE
     holding TELLS every session the fold records as waiting on it (`session_state.notify_release`), and the release
     row names them in `told`. The notices go to the live root the ledger sits in (`live_of_ledger`) or to
     `notices_live`; a ledger elsewhere tells nobody. Telling never blocks the release: a failure to post is
-    recorded on the row as `told_error` and the release stands."""
+    recorded on the row as `told_error` and the release stands. `at` (F247 / CL-1521): as in `claim`."""
     with pair_lock(ledger):
         st = fold(load(ledger))
         k = (session, cluster)
@@ -481,6 +498,8 @@ def release(ledger: str, session: str, cluster: str, *, on: str,
         row = {"verb": "release", "session": session, "cluster": cluster,
                "units": sorted(st.active[k].units) if k in st.active else [],
                "on": on}
+        if at:
+            row["at"] = at                    # F247 / CL-1521
         live = notices_live if notices_live is not None else live_of_ledger(ledger)
         if k in st.active and live:
             try:

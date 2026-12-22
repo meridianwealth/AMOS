@@ -234,8 +234,10 @@ def _print_reverify(repo: str, units, since: str) -> None:
 
 
 def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None,
-         clears_path: str = None) -> int:
-    """`clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
+         clears_path: str = None, now: str = None) -> int:
+    """`now` (F247 / CL-1521): the UTC time, ISO-8601, written as `at` on a claim or release row and read by
+    `status` against each key's last act; read from the clock here, at the edge, when None.
+    `clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
     when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off.
     `clears_path` (F272 / CL-1083): the kept-kind clears store; the LIVE root's when None."""
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
@@ -278,6 +280,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     live_ledger = ledger is None
     ledger = ledger or os.path.join(str(_LR.live_root(repo)), FCL.LEDGER_REL)
     today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
+    # F247 / CL-1521: the time of day, read at the same edge (S8), for the row's `at` and the status reading
+    now = now or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     from adaptive_apex.governance import provisional_build as _PB
     clears_path = clears_path or os.path.join(str(_LR.live_root(repo)), _PB.CLEARS_REL)
 
@@ -299,6 +303,17 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                      "re-run its claim")
                   + (f" [ruling check {w['ruling_check']}]" if w.get("ruling_check") else "")
                   + (" [PROVISIONAL]" if w.get("provisional") else ""))
+        # F247 / CL-1521: when each holder and waiter last ACTED, read from the heartbeat, the turn ends and the
+        # timed claims rows of the live root the ledger sits in; it decides nothing (claim_liveness docstring)
+        live = FCL.live_of_ledger(ledger)
+        if live and (st.active or st.waiting):
+            from adaptive_apex.governance import claim_liveness as CLV
+            print(f"LAST ACTED, read at {now} (ACTING = this UTC hour or the one before; the heartbeat's own "
+                  "resolution):")
+            for r in CLV.read_live(live, st, now=now):
+                print(f"  {r.role:8s} {r.session:16s} {r.cluster:32s} {CLV.words(r)}")
+            print("  (whether a holder's PROCESS still runs: py -3.14 scripts/fix_loop.py dead-holders, F148 / "
+                  "CL-615; nothing here releases a claim)")
         return 0
 
     if not a.session:
@@ -346,7 +361,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             return 1
 
     if a.cmd == "release":
-        ok = FCL.release(ledger, a.session, a.cluster, on=today)
+        ok = FCL.release(ledger, a.session, a.cluster, on=today, at=now)
         print("RELEASED" if ok else f"nothing held or waiting for "
               f"{a.session}/{a.cluster}")
         return 0 if ok else 1
@@ -566,7 +581,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             print(f"  NOTE {v.why} ({row['id']})")
     head = SC.rev(repo, "HEAD")
     try:
-        d = FCL.claim(ledger, a.session, key, want, on=today, head=head,
+        d = FCL.claim(ledger, a.session, key, want, on=today, at=now, head=head,
                       researched_at=a.researched_at or "", alone=alone,
                       deferred=deferred, context=context, ruling_check=ruling_check,
                       provisional=provisional)
