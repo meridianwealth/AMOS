@@ -331,3 +331,61 @@ Read against what was pre-registered:
 
 RULINGS: R-CL1176-1, R-CL1178-1, R-CL1177-1 asked (none ruled). Built provisional: the unbalanced sort and
 the two convention records; the spawns wait on the rulings; R-CL1177-1 is not built.
+
+## 6. The drill record (FIX_DRILL steps 2-15) for the provisional build
+
+### Route
+Defect claims, each with its file and quote. CL-1176: `scripts/loop_background.py` refuses the cell
+"infeasible window ex ante" (the row's lines 4910-4928) for `low_vol_rank`. CL-1178:
+`adaptive_apex/research/cs_momentum.py` *"the 12-BAR formation is far shorter than the literature's
+12-month"*. The step that answered: **step 5, the store** (bg_parked.jsonl, bg_progress.jsonl, the
+spawn record) for all three, and for CL-1177 it CONTRADICTED the row (R4 (a), section 1.1). The build's
+own claim: `cs_momentum._aligned_closes` *"Intersect members on shared dates"*: answered at step 2 (its
+own docstring) and measured at step 5 (section 1.2: 633 of the PASS peers' bars).
+
+### Differential
+- G1 the trade-count floor is wrong for this family (lower it): broken, section 1.2 O2; re-opens an
+  a-priori number.
+- G2 the hunt has no route for a cross-sectional effect except a bucket gate whose panel intersects its
+  members: supported by section 1.2 O4 (633 vs 432 sorts) and 1.3 O2 (0 shared bars).
+- G3 the family is unreached (CL-1177's text): contradicted by the park store.
+Separating evidence: the unbalanced count against the intersection count on the same members (step 1),
+and the gate's I1 (section 5).
+
+### Gap
+Missing: a cross-sectional sort over the members alive at each rebalance. Today: the bucket route
+intersects dates and cannot build a panel for today's buckets (0 bars on ebkt-001), and low-vol is forced
+into a per-instrument cell the floor refuses.
+
+### Classification
+No money, venue order, universe, compliance, §51/§46.3 amendment, append-only rewrite or external send.
+No NEW NUMBER in a decision path: every figure is an existing ruled one (n 252, q 0.2 from CL-23's
+low_vol_rank; 21-bar rebalance and top third from the 2026-09-04 ratification; MIN_PEERS from
+family_scope); the 21-bar skip is chosen a priori from M2's "skip the most recent month". The decision
+acts (the two spawns) are NOT taken: they wait on R-CL1176-1 and R-CL1178-1. R-CL1177-1 is
+compliance-class (ISUS's own reservation) and is NOT built.
+
+### Pre-mortem
+Assume this failed in a month: (1) a spawn ran on the unbalanced sort and a member's missing bars read as
+zero returns that flattered BH(B) (mitigation: membership frozen at spawn to members alive through the
+held-out window, so BH legs carry no listing zeros there); (2) the held-out power (7-33%) made a null
+read as a refutation (mitigation: the power is carried in each ask); (3) someone edited v1 instead of
+adding a version (mitigation: the twin test pins v1's figures and its intersection refusal).
+
+### Reconciliation
+Code intersects; the vault's ruling (addendum 196) asked for a NEW convention version and the bucket
+gate (R-CL-28) for cross-sectional families; the research sorts the alive cross-section. Why they
+disagree: an unbuilt intent (v1 was built for one fixed, fully-listed bucket on 2026-09-04, and the
+bucket cut has since grown across classes and listing dates).
+
+### Own measurement
+Measured on this tree, read only on the live stores (step1_feasibility.py, section 1): 58 PASS peers,
+633 intersected bars from 2024-03-27, 432 unbalanced monthly sorts (median 51 peers); ebkt-001 184
+members, 0 intersected bars.
+
+**Simulation leg:** scripts/mc_f04_cs_bucket.py (results, section 5).
+
+**Agreement:** the three legs agree that the per-instrument cell is not the literature's object and that
+an alive-set sort is (store, sources, gate I1); they disagree on what a spawn can show: the sources
+report t-statistics over hundreds of months, our gate shows 7-33% power at a 252-bar held-out window, so
+a null from our spawn is weak evidence, and the asks say so.

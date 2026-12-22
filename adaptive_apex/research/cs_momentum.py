@@ -116,3 +116,144 @@ def bucket_streams(prices: Mapping[str, Sequence[Tuple[str, float]]], *,
                       f"weight, {REBALANCE_BARS}-bar rebalance; costs "
                       "charged on |dw| per member per rebalance, same "
                       "panel and costs for M, S(B), BH(B)")}
+
+
+# ---------------------------------------------------------------------------
+# F04 / CL-1176, CL-1178 (session A1, 2026-12-22; research note
+# research/R-F04-cross-sectional-and-scoped-families.md, PROVISIONAL on R-CL1176-1 and R-CL1178-1).
+#
+# THE GAP (R3): v1 above INTERSECTS its members' dates, so a bucket is held to its youngest member's
+# history (58 Sharia-PASS peers: 633 shared bars from 2024-03-27; today's ebkt-001: 0), and nothing in
+# the hunt sorts a cross-section any other way. Every grade-A source the note reads (BBW 2011, AHXZ 2006,
+# F&P 2014, J&T 1993, AMP 2013, F&F 2012) sorts the members ALIVE at each rebalance.
+#
+# WHAT THIS DOES THAT THE ROWS' CHECKS DO NOT REQUIRE: one unbalanced-panel sort for any ranking signal
+# (trailing return with a skip, trailing volatility), the three R-CL-28 streams on the same alive-set,
+# a peer floor per rebalance (the estate's MIN_PEERS), and versioned convention records, so a later
+# version is ADDED, never an edit. v1 above is untouched and stays the record of the 2026-09-04 verdict.
+#
+# NOT RUN HERE: a spawn spends KC4 trials and reads a held-out window once; it is the ruling's act.
+# ---------------------------------------------------------------------------
+
+from dataclasses import dataclass  # noqa: E402
+
+from adaptive_apex.research.family_scope import MIN_PEERS  # noqa: E402,F401
+
+
+@dataclass(frozen=True)
+class Convention:
+    """One frozen convention version. `signal` is "momentum" (ln P[i-skip]/P[i-skip-formation]) or
+    "volatility" (std of the trailing `formation` log returns ending at i); `select` "top" or
+    "bottom" takes max(1, round(n_ranked x fraction)) members equal weight."""
+    key: str
+    signal: str
+    formation: int
+    skip: int
+    select: str
+    fraction: float
+    rebalance: int
+    basis: str
+
+
+CONVENTIONS = {
+    "cs_momentum/v2": Convention(
+        "cs_momentum/v2", "momentum", 252, 21, "top", 1 / 3, 21,
+        "12-1: formation 252 bars skipping the most recent 21 (AMP 2013, F&F 2012, grade A: 'skip the "
+        "most recent month'); top third and 21-bar rebalance as v1 (ratified 2026-09-04)"),
+    "low_vol_bucket/v1": Convention(
+        "low_vol_bucket/v1", "volatility", 252, 0, "bottom", 0.2, 21,
+        "bottom quintile by 252-bar trailing volatility: n 252, q 0.2 are low_vol_rank's own ruled "
+        "convention (CL-23); 21-bar rebalance as cs_momentum v1"),
+}
+
+
+def _signal(conv: Convention, own: np.ndarray) -> float:
+    """The ranking signal from one member's own closes up to and including the rebalance bar."""
+    if conv.signal == "momentum":
+        return float(np.log(own[-1 - conv.skip] / own[-1 - conv.skip - conv.formation]))
+    if conv.signal == "volatility":
+        r = np.diff(np.log(own[-1 - conv.formation:]))
+        return float(r.std())
+    raise CsMomentumMisuse(f"unknown signal {conv.signal!r}")
+
+
+def unbalanced_streams(prices: Mapping[str, Sequence[Tuple[str, float]]], *,
+                       convention: Convention,
+                       side_cost_by_member: Mapping[str, float],
+                       min_peers: int = MIN_PEERS) -> Mapping[str, object]:
+    """The three R-CL-28 streams on the UNION calendar of the members' dates.
+
+    At union index i (i >= 1, i % rebalance == 0) a member is RANKED when it has a close at i and at
+    least formation + skip + 1 closes of its own up to and including i; fewer than `min_peers` ranked
+    holds the previous weights (recorded with no new weights). Weights set at i earn the return from
+    i to i + 1; a member with no close on a bar earns 0 on it. Costs: |dw| x the member's side cost,
+    charged on the bar the new weights start to earn, as v1. Single leg: momentum, long when its own
+    signal > 0 (v1's clause); volatility, long when its own signal is at or below the median of its
+    own earlier readings (none earlier: flat). BH leg: the member's own return where it has one."""
+    members = sorted(prices)
+    cal = sorted({d for s in prices.values() for d, _ in s})
+    idx = {d: k for k, d in enumerate(cal)}
+    T, N = len(cal), len(members)
+    if T < 2 or N == 0:
+        raise CsMomentumMisuse("an empty panel")
+    X = np.full((T, N), np.nan)
+    for j, m in enumerate(members):
+        for d, v in prices[m]:
+            X[idx[d], j] = v
+    count = np.cumsum(~np.isnan(X), axis=0)
+    need = convention.formation + convention.skip + 1
+    costs = np.array([side_cost_by_member[m] for m in members])
+    rets = np.zeros((T - 1, N))
+    last = np.full(N, np.nan)
+    for t in range(T):
+        have = ~np.isnan(X[t])
+        if t:
+            ok = have & ~np.isnan(last)
+            rets[t - 1, ok] = np.log(X[t, ok] / last[ok])
+        last[have] = X[t, have]
+    w_m, w_s = np.zeros(N), np.zeros(N)
+    pend_m = pend_s = None
+    past = {m: [] for m in members}
+    weights, ranked_n = [], 0
+    M, single_legs, bh_legs = [], {m: [] for m in members}, {m: [] for m in members}
+    for t in range(T - 1):
+        if t >= 1 and t % convention.rebalance == 0:
+            sig = {}
+            for j, m in enumerate(members):
+                if not np.isnan(X[t, j]) and count[t, j] >= need:
+                    own = X[: t + 1, j]
+                    sig[j] = _signal(convention, own[~np.isnan(own)])
+            if len(sig) >= min_peers:
+                ranked_n += 1
+                order = sorted(sig, key=lambda j: (sig[j], members[j]))
+                k = max(1, int(round(len(order) * convention.fraction)))
+                pick = order[-k:] if convention.select == "top" else order[:k]
+                pend_m = np.zeros(N)
+                pend_m[pick] = 1.0 / k
+                pend_s = np.zeros(N)
+                for j, v in sig.items():
+                    if convention.signal == "momentum":
+                        pend_s[j] = 1.0 if v > 0 else 0.0
+                    else:
+                        hist = past[members[j]]
+                        pend_s[j] = 1.0 if hist and v <= float(np.median(hist)) else 0.0
+                        hist.append(v)
+                weights.append((t, {members[j]: float(pend_m[j]) for j in pick}))
+            else:
+                weights.append((t, {}))
+        cm = cs = np.zeros(N)
+        if pend_m is not None:
+            cm = np.abs(pend_m - w_m) * costs
+            cs = np.abs(pend_s - w_s) * costs
+            w_m, w_s = pend_m, pend_s
+            pend_m = pend_s = None
+        M.append(float(w_m @ rets[t]) - float(cm.sum()))
+        for j, m in enumerate(members):
+            single_legs[m].append(float(w_s[j] * rets[t, j] - cs[j]))
+            bh_legs[m].append(float(rets[t, j]))
+    return {"calendar": cal, "dates": cal[1:], "members": members, "M": np.array(M),
+            "single_legs": single_legs, "bh_legs": bh_legs, "weights": weights,
+            "ranked_rebalances": ranked_n,
+            "basis": (f"{convention.key} on an unbalanced panel: {convention.basis}; ranked among "
+                      f"members alive at each rebalance, >= {min_peers} ranked or weights held; "
+                      "costs on |dw| per member, same panel and costs for M, S(B), BH(B)")}
