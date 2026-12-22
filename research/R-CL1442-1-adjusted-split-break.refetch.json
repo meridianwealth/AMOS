@@ -3,6 +3,13 @@
  "note": "research/R-CL1442-1-adjusted-split-break.md",
  "rows": [
   {
+   "key": "13b7a7e5b689a005",
+   "url": "https://eodhd.com/financial-academy/financial-faq/adjusted-close-and-close-whats-the-difference",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Close quote worded differently in summary; rest summary-confirmed only",
+   "run": "14092df3-042a-4d65-bca3-f2ea50a66ed0"
+  },
+  {
    "key": "3a0166e6e643d070",
    "url": "https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839",
    "verdict": "SUMMARY-ONLY",
@@ -15,6 +22,13 @@
    "verdict": "SUMMARY-ONLY",
    "why": "Chicago Booth, four decimals reported present via summary only",
    "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "a045621c7d812c81",
+   "url": "https://databento.com/docs/datasets/adjustment-factors",
+   "verdict": "SUMMARY-ONLY",
+   "why": "'DEFAULT placeholder' not found in summary; others summary-only",
+   "run": "14092df3-042a-4d65-bca3-f2ea50a66ed0"
   },
   {
    "key": "a12dfd34149226a9",
@@ -36,6 +50,13 @@
    "verdict": "SUMMARY-ONLY",
    "why": "quote fragment reported in Findings, seen via summary only",
    "run": "9e76cb70-1f91-4d6a-bd80-4501bae59e50"
+  },
+  {
+   "key": "e56453bbc77b5df0",
+   "url": "https://eodhd.com/help/methodology",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All quotes reported present, but only via fetch-tool summary",
+   "run": "14092df3-042a-4d65-bca3-f2ea50a66ed0"
   },
   {
    "key": "ec329d21fde77c4e",
@@ -63,6 +84,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 1
+  },
+  {
+   "session_id": "14092df3-042a-4d65-bca3-f2ea50a66ed0",
+   "cost_usd": 0.10443429999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
   }
  ]
 }

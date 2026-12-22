@@ -688,3 +688,12 @@ the S5 §46.3 ruling). O-R is not adopted. O2''(a)+R is named as a follow-up gat
 row.
 
 **Four-step: step 3 of 4 (restated after O-R)**
+
+*Dated note, 2026-12-22 (session A7; standing rule of addendum 1833, full text only): the Alpaca forum thread
+https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 was fetched RAW
+(https://forum.alpaca.markets/raw/17839, 8,408 bytes, sha256 16f5d4e7a8f95969) and read in full. The quotes this
+note carries from it are verbatim. Its scope is narrower than "18 symbols wrong": 18 symbols were REPORTED (22
+lines), and Alpaca's staff reply of 2025-09-24 fixed 14 of them (APD, CAG, DHR, DXC, FMC, HLT, HPE, HSIC, JCI, MET,
+VAR, VFC, VNO, XRX) and explained 4 as not errors (DD traded as DWDP, DELL had no earlier data, GE's split was
+already held, IR's split adjusts a merger). The source still shows that a vendor's split record can be wrong and is
+then overwritten (the spin-off-as-split bug, confirmed by the vendor), so no decision moves.*

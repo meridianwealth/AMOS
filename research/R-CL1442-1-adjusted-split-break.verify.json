@@ -5,11 +5,56 @@
   {
    "key": "00ff78fb25b4842d",
    "claim": "O2''(a) is adopted as R-CL1442-1's recommendation and built PROVISIONAL. The prediction held except on M: 1 of 200 misdated worlds was cut on seed 20261221 where 0 was predicted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1442_4/run2.json",
+   "why": "M cut 1/200 on seed 20261221; adoption matches ledger",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "068d8b334f3e1eab",
+   "claim": "Each was read IN FULL from a local copy, which is copyrighted and cited by path and sha256 prefix, never committed.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "M 1/200 matches record; adoption and build only in note",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Read-in-full claim cannot be checked from primary source",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "0969319d18731474",
+   "claim": "O-R alone is not adopted. On our store it cures 2 of the 34 breaks and inherits 15 (section 18), and the premise it rests on is contradicted by the vendor's own other page and by 4.3% of our split records (section 19).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Only the research note carries 2/34, 15 and 4.3%",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "0a9beb012ea3f766",
+   "claim": "Kothari, Sabino & Zach (2005), JAE 39(1) 129-161: C:\\Users\\info\\OneDrive\\READING LIST FOR EDGE\\PRICE HISTORY\\Implications-of-survival-and-data-trimming-for-t_2005_Journal-of-Accounting-.pdf, sha256 f2e9b6cf6de4e70f, 33 pages.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "PDF exists; sha256 and page count not computable",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "20c9dc6351d1702e",
+   "claim": "Dated note, 2026-12-22 (session A7, at amos-assistant's request).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Dated note exists only in research note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "22e8864e2ce4eb8e",
+   "claim": "It re-opens nothing settled. S5-C (R-F70-S4-S5) would read a rebuilt series as \"a ratio applied\", which is a further §46.3 question of its own.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "S5-C reading argued only in research note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "24b0a475137779f3",
@@ -17,62 +62,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run1.json",
-   "why": "Both run records exist at the named paths",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Both run1.json and run2.json exist",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "51c9b906f46c3efe",
-   "claim": "Its mechanism criteria held on both seeds.",
+   "key": "3e95ef4b061bd100",
+   "claim": "That is the reason O2''(a) keys a cut on a SECOND reference (the intraday series, a kept vintage), never on the vendor's own record list alone, and it is the vendor-side mechanism behind CL-1500 (BTC restated next day).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Section 19 reasoning and CL-1500 link only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "558f7f766365f6e0",
-   "claim": "It does state a limit of K3, measured: a kept vintage cannot confirm a break on a session that genuinely moved 8 robust sd or more. The correct print of that session is itself beyond the line, so the vintage does not read quiet.",
+   "key": "40e8703d0dd95cd1",
+   "claim": "Four-step: step 3 of 4 (restated after O-R)",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Step status line exists only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "64dde44418ff67d5",
-   "claim": "Trials counted: O2' (pre-registration 1, RED);",
+   "key": "4199289ecfd71bcb",
+   "claim": "The JAE 2005 issue's other articles in that folder are not cited and were not used.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Other JAE PDFs exist; non-use claim only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "656593e83aecc549",
-   "claim": "Four-step: step 4 of 4, again",
+   "key": "481c5f917d36bcb3",
+   "claim": "It reaches 2 of 34 breaks (6%) on this store, and the case it cannot reach is the one that matters.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "2 of 34 (6%) only in research note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "6c3dbea8909cc241",
-   "claim": "O2''(a) unchanged (pre-registration 3).",
+   "key": "5867238feedc1ff7",
+   "claim": "Akey, Robertson & Simutin, \"Noisy Factors?\" (ECGI WP 920/2023, rev.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
-  },
-  {
-   "key": "6d73f96f0e384ad9",
-   "claim": "The recommendation is unchanged: R-CL1442-1 (a), O2''(a).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Citation fragment; only the note carries it",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "75f2086124c7dfd4",
@@ -80,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Cause of the one cut explained only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "7cce2a55a766b2bd",
@@ -89,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run2.json",
-   "why": "Seed and every count match, including M 1/200",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Seed 20261221: 1/200, 1057, 176/200, GREEN match",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "87516c8218efec96",
@@ -98,8 +134,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Section 15 agreement line only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "8a97d06d8ba5442f",
+   "claim": "Recommendation, restated, unchanged: adopt O2''(a) as built PROVISIONAL (c02ff031, CUT_SERVED off until the S5 §46.3 ruling).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1794: c02ff031, CUT_SERVED off, S5 §46.3 pending",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "9a43ec9da04406a8",
@@ -107,8 +152,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run2.json",
-   "why": "Both records show overall GREEN",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Both runs overall GREEN",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "a33f4555a0cb7355",
@@ -116,17 +161,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run1.json",
-   "why": "Seed and every count match the record",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
-  },
-  {
-   "key": "b36e11c0bcc1857e",
-   "claim": "Dated return to step 3, 2026-12-18 (session A7), by section 11's outcome rule after section 12's RED.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this dated return",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Seed 20261220 counts, 1060, 178/200, GREEN match",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "c57f58e85712ac61",
@@ -134,26 +170,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Gate blob and 200 worlds match; wrapper blob and commit unchecked",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "Gate blob matches artifact; wrapper blob and commit unchecked",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "cb136195e2d167c0",
-   "claim": "O2''(a) (pre-registration 2, RED on C6 only);",
+   "key": "db39ad9f8b5e8a60",
+   "claim": "On TECH, the case this cluster exists for, the rebuilt series still steps x15.4 across 2022-11-30.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "x15.4 TECH figure appears only in research note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
-   "key": "d6230c1644ba5156",
-   "claim": "Pre-registration 3 states the property on every kind.",
+   "key": "e474f419fa4f9bce",
+   "claim": "July 2024): C:\\Users\\info\\OneDrive\\READING LIST FOR EDGE\\PRICE HISTORY\\ssrn-3930228.pdf, sha256 e343fccf23c7eeaa, 82 pages.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "ssrn-3930228.pdf exists; hash and pages unchecked",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+  },
+  {
+   "key": "eef61fc36b8b3fd4",
+   "claim": "Francis, Mubako & Olsen (2018), ARJ 31(3): C:\\Users\\info\\OneDrive\\READING LIST FOR EDGE\\PRICE HISTORY\\crsp data.pdf, sha256 bcb55ad734271a61, 11 pages.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "crsp data.pdf exists; hash and pages unchecked",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   },
   {
    "key": "f0e5adbceb737c7e",
@@ -161,17 +206,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
-  },
-  {
-   "key": "f1189b915fe0b4d5",
-   "claim": "What C6 is for, restated before the next pre-registration: a break is never CONFIRMED by a reference the world does not carry.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note states this",
-   "run": "8437c008-2262-412c-abaa-92afc9bbc652"
+   "why": "READY at 0a002ec7 is earlier; this restated status only in note",
+   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
   }
  ],
  "runs": [
@@ -183,6 +219,15 @@
    ],
    "claims": 19,
    "as_of": "2026-12-18"
+  },
+  {
+   "session_id": "2a2392fa-6820-42ca-bb91-e4324349337f",
+   "cost_usd": 0.3053075,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
+   "as_of": "2026-12-22"
   }
  ]
 }
