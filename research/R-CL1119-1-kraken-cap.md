@@ -163,3 +163,23 @@ in the counted run).
 
 **Agreement:** unchanged from §4. The store, the venue's page and the code agree on keeping the
 cap, and the funds bound argues the other way on a different object.
+
+## 7. Step 4: pre-registration restated, naming its gate (2026-12-22, A3; before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration, gate named.** amos-assistant (2026-12-22) confirmed
+that the pre-registration owes a `scripts/mc_` gate (ask_readiness G1). Section 5's hypotheses
+and decision rule stand unchanged, and are run by **scripts/mc_cl1119_1_cap.py**, committed alone
+after this section and run once.
+
+* **The gate:** H1, H2 and H3 on the real `LiveKrakenAdapter.submit_order` up to its cap, with no
+  connection.
+* **Plants, each shifting ONE input so its own hypothesis must read RED:**
+  * P-H1: a GBP 50 pilot;
+  * P-H2: a GBP 50 probe;
+  * P-H3: a price of 26,000.
+* **GREEN iff** H1, H2 and H3 hold on the ruled inputs AND each plant reds its hypothesis. Any
+  other outcome is RED, and the decision rule of §5 applies.
+* **Counted trials:** section 6's run of the test file stands as counted run 1 of the test. This
+  gate's single run is the gate's counted run 1. Nothing is fitted, so there is no draw and no
+  seed can move the verdict. Seeds 1119 and 21119 are recorded for form.
+* **Record:** `artifacts/mc_cl1119_1_cap.json`, through `gate_report.write_record`.
