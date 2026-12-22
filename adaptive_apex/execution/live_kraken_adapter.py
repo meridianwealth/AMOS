@@ -402,12 +402,17 @@ class LiveKrakenAdapter(LiveAdapterBase):
         # tiny because this codebase has never sent a real order before; we
         # are validating execution paths, not running production volume.
         # Raise this cap deliberately once execution is validated.
+        # RULED 2026-12-22, R-CL1119-1 (Hussain, "ys", ledger addendum 1886;
+        # research/R-CL1119-1-kraken-cap.md): KEPT at 0.001 BTC, which refuses
+        # no order envelope v1 sends (the GBP 25 pilot is at most 0.00058 BTC
+        # at the year's low); it is re-ruled in the same act as any larger
+        # Kraken order size, never raised by hand.
         MAX_QUANTITY_BTC = 0.001
         if quantity > MAX_QUANTITY_BTC:
             raise ValueError(
-                f"Quantity {quantity} exceeds defensive cap {MAX_QUANTITY_BTC}. "
-                f"If you are deliberately running larger size, raise this "
-                f"constant in live_kraken_adapter.py."
+                f"Quantity {quantity} exceeds defensive cap {MAX_QUANTITY_BTC} "
+                f"(kept by ruling R-CL1119-1, ledger addendum 1886): a Kraken order "
+                f"above it needs a ruled order size, and the cap is re-ruled in that act."
             )
 
         validate_only = bool(order_request.get("validate", False))

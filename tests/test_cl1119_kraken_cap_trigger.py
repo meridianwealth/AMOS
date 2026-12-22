@@ -40,3 +40,12 @@ def test_plant_the_pilot_is_refused_below_25000_the_named_trigger():
 
 def test_twin_the_weekly_probe_passes_the_cap():
     assert not _cap_refuses(10.0 / YEAR_LOW)
+
+
+def test_ruled_the_refusal_names_its_ruling():
+    """R-CL1119-1 RULED (addendum 1886): a refused order says why and who decides."""
+    a = object.__new__(LiveKrakenAdapter)
+    with pytest.raises(ValueError) as exc:
+        a.submit_order({"symbol": "BTC-USD", "side": "BUY", "quantity": PILOT_GBP / 24000.0,
+                        "order_type": "MKT", "validate": True})
+    assert "R-CL1119-1" in str(exc.value) and "addendum 1886" in str(exc.value)
