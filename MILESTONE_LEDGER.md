@@ -125124,6 +125124,13 @@ LEFTOVERS:
 - OWED — F14's break test, not registered in the lens record, to be registered at the close `CL-1217`
 - PARKED — CL-1156 waits on the kept-row move question to Hussain `CL-1156`
 
+
+*Dated note under addendum 1773, 2026-12-22 (session A12, worktree wt-A12; F20 / CL-1247, R-CL1247-2 round 2 as routed by amos-assistant):*
+- **R-CL1247-2's four steps now read READY**, in the new note `research/R-CL1247-2-round2-four-steps.md`: steps 10cdbfaa, 25325d8a and 89aa9702, pre-registration 789e20a0, gate 2e04963a alone, results ccb213a9, R1 2b8e8d4a, V1 9a83b0a4. `research/R-CL1247-2-calendar-stores.md` is not edited and stays NOT READY as run 3's record. This addendum's citation of R-CL1247-2 now rests on the READY note.
+- **Trial 4's verdict, ADOPT EWS, is built PROVISIONAL at a4d9297f** (addendum 1825). It replaces arm E, which addendum 1750 built.
+- **F14's close-only submit is amos-assistant's.** This note is what pre-check A asked for.
+
+RULINGS: none new. R-CL1247-2 stays PROVISIONAL for Hussain (addendum 1825).
 ## Addendum 1775 — F283 / CL-1458 BUILT as RULED (S3-3): the return router keeps the group's record whole, with its members; CL-1137's dropped reader recorded as the finding (session A15, worktree wt-A15, 2026-12-18)
 
 *Session A15, worktree wt-A15, F283-ROUTER-MATURATION-UNREACHABLE#3 (CL-1458 assigned by amos-assistant; door line 909ada6c). Note research/R-CL1458-router-two-records.md.*
