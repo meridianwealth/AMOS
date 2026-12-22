@@ -146,3 +146,20 @@ The pre-registration follows, and the result is the run against it (§6).
 * **Counted trials:** this is the FIRST counted run; there are no earlier counted runs.
 * **Materiality:** any single failure decides. There is no tolerance, because each hypothesis is
   arithmetic on a fixed constant.
+
+## 6. Step 4: results of the R-CL1119-1 check against the pre-registration at 141a2e45
+
+**Four-step: step 4 of 4, results.** Counted run 1 of 1, `tests/test_cl1119_kraken_cap_trigger.py`
+unchanged since 247589d1 (`research/data/R-CL1119-1/counted_run_1.txt`):
+* H1 holds: `test_twin_the_ruled_pilot_passes_the_cap_at_the_years_low` PASSED.
+* H2 holds: `test_twin_the_weekly_probe_passes_the_cap` PASSED.
+* H3 holds: `test_plant_the_pilot_is_refused_below_25000_the_named_trigger` PASSED.
+
+**Decision, by the pre-registered rule:** O4' is presented as recommended. The ask (§3) goes to
+Hussain through amos-assistant, with the default of keeping the cap.
+
+**Simulation leg (planted run):** tests/test_cl1119_kraken_cap_trigger.py (3 collected, 3 passed
+in the counted run).
+
+**Agreement:** unchanged from §4. The store, the venue's page and the code agree on keeping the
+cap, and the funds bound argues the other way on a different object.

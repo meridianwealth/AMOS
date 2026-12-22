@@ -1,0 +1,7 @@
+...                                                                      [100%]
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_cl1119_kraken_cap_trigger.py::test_twin_the_ruled_pilot_passes_the_cap_at_the_years_low
+PASSED tests/test_cl1119_kraken_cap_trigger.py::test_plant_the_pilot_is_refused_below_25000_the_named_trigger
+PASSED tests/test_cl1119_kraken_cap_trigger.py::test_twin_the_weekly_probe_passes_the_cap
+3 passed in 2.61s
