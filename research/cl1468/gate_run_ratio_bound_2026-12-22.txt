@@ -1,0 +1,30 @@
+{"kind": "twin", "lower_bound": 10.181, "geomean": 12.055, "single_pairs_below_10": 1, "deferred": 0, "busy_share": 0.437, "disk_busy_share": 0.0, "seconds": 302.6}
+{"kind": "plant", "lower_bound": 3.193, "geomean": 3.831, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.49, "disk_busy_share": 0.0, "seconds": 304.8}
+{"kind": "plant", "lower_bound": 1.32, "geomean": 1.522, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.689, "disk_busy_share": 0.0, "seconds": 314.1}
+{"kind": "twin", "lower_bound": 5.925, "geomean": 6.87, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.506, "disk_busy_share": 0.0, "seconds": 304.6}
+{"kind": "twin", "lower_bound": 7.022, "geomean": 7.387, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.461, "disk_busy_share": 0.0, "seconds": 305.3}
+{"kind": "plant", "lower_bound": 1.764, "geomean": 2.286, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.66, "disk_busy_share": 0.0, "seconds": 307.7}
+{"kind": "plant", "lower_bound": 1.717, "geomean": 2.166, "single_pairs_below_10": 10, "deferred": 0, "busy_share": 0.542, "disk_busy_share": 0.0, "seconds": 309.4}
+{"kind": "twin", "lower_bound": 7.39, "geomean": 8.477, "single_pairs_below_10": 8, "deferred": 0, "busy_share": 0.448, "disk_busy_share": 0.0, "seconds": 304.5}
+record C:\dev\AdaptiveApex\wt-A4\artifacts\mc_rcl1468_1_ratio_bound\run_2026-12-22.json
+{
+ "twin_bounds": [
+  10.181,
+  5.925,
+  7.022,
+  7.39
+ ],
+ "plant_bounds": [
+  3.193,
+  1.32,
+  1.764,
+  1.717
+ ],
+ "single_pairs_below_10_twin": 29,
+ "void": false,
+ "plant_red": true,
+ "twin_green": false,
+ "verdict": "(ii) FAILS: the level moves on this machine as found; not built, back to Hussain"
+}
+RED: (ii) FAILS: the level moves on this machine as found; not built, back to Hussain
+exit 1

@@ -1,0 +1,616 @@
+{
+ "gate": "mc_rcl1468_1_ratio_bound",
+ "R24": {
+  "red": [
+   "plant: the SHARED writer slowed to about half its rate (a sleep of each publish's own duration after it); all 4 plant trials must read the lower bound below 10"
+  ],
+  "green": [
+   "twin: all 4 trials on the machine as found read the lower bound at least 10 with nothing deferred"
+  ],
+  "same_path": "every trial runs the SAME two shipped arms (kill_trial.arm_contend_journal 'defer' and mc_cl351_cache_pair_journal.arm_shared), 15 s each, 10 pairs in ABBA order; plant and twin differ only by the writer's sleep",
+  "seeds": {
+   "fixed": [
+    1468
+   ],
+   "fresh": "none: timed arms with no randomness; the order is fixed (ABBA pairs, trials twin, plant, plant, twin, twin, plant, plant, twin)"
+  }
+ },
+ "prereg": "8ac17dba (research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md section 7)",
+ "n_pairs": 10,
+ "secs": 15.0,
+ "trials": [
+  {
+   "kind": "twin",
+   "pairs": [
+    {
+     "shared": 133,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 11.083
+    },
+    {
+     "shared": 131,
+     "build": 7,
+     "deferred": 0,
+     "ratio": 18.714
+    },
+    {
+     "shared": 122,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 11.091
+    },
+    {
+     "shared": 135,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 13.5
+    },
+    {
+     "shared": 136,
+     "build": 9,
+     "deferred": 0,
+     "ratio": 15.111
+    },
+    {
+     "shared": 140,
+     "build": 9,
+     "deferred": 0,
+     "ratio": 15.556
+    },
+    {
+     "shared": 110,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 10.0
+    },
+    {
+     "shared": 86,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 6.615
+    },
+    {
+     "shared": 123,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 10.25
+    },
+    {
+     "shared": 131,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 13.1
+    }
+   ],
+   "lower_bound": 10.181,
+   "geomean": 12.055,
+   "single_pairs_below_10": 1,
+   "deferred": 0,
+   "busy_share": 0.437,
+   "disk_busy_share": 0.0,
+   "seconds": 302.6
+  },
+  {
+   "kind": "plant",
+   "pairs": [
+    {
+     "shared": 45,
+     "build": 9,
+     "deferred": 0,
+     "ratio": 5.0
+    },
+    {
+     "shared": 30,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 2.143
+    },
+    {
+     "shared": 43,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 3.909
+    },
+    {
+     "shared": 51,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 5.1
+    },
+    {
+     "shared": 52,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 4.727
+    },
+    {
+     "shared": 43,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 4.3
+    },
+    {
+     "shared": 46,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 3.833
+    },
+    {
+     "shared": 45,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 4.091
+    },
+    {
+     "shared": 50,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 4.545
+    },
+    {
+     "shared": 22,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 2.2
+    }
+   ],
+   "lower_bound": 3.193,
+   "geomean": 3.831,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.49,
+   "disk_busy_share": 0.0,
+   "seconds": 304.8
+  },
+  {
+   "kind": "plant",
+   "pairs": [
+    {
+     "shared": 14,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 1.167
+    },
+    {
+     "shared": 19,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 1.727
+    },
+    {
+     "shared": 18,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.385
+    },
+    {
+     "shared": 18,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.385
+    },
+    {
+     "shared": 19,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.462
+    },
+    {
+     "shared": 17,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 1.214
+    },
+    {
+     "shared": 16,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 1.143
+    },
+    {
+     "shared": 26,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 2.0
+    },
+    {
+     "shared": 24,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 2.4
+    },
+    {
+     "shared": 23,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.769
+    }
+   ],
+   "lower_bound": 1.32,
+   "geomean": 1.522,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.689,
+   "disk_busy_share": 0.0,
+   "seconds": 314.1
+  },
+  {
+   "kind": "twin",
+   "pairs": [
+    {
+     "shared": 59,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 5.364
+    },
+    {
+     "shared": 60,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 5.0
+    },
+    {
+     "shared": 63,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 4.5
+    },
+    {
+     "shared": 70,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 6.364
+    },
+    {
+     "shared": 76,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 7.6
+    },
+    {
+     "shared": 100,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 8.333
+    },
+    {
+     "shared": 95,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 9.5
+    },
+    {
+     "shared": 78,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 7.091
+    },
+    {
+     "shared": 93,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 8.455
+    },
+    {
+     "shared": 93,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 8.455
+    }
+   ],
+   "lower_bound": 5.925,
+   "geomean": 6.87,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.506,
+   "disk_busy_share": 0.0,
+   "seconds": 304.6
+  },
+  {
+   "kind": "twin",
+   "pairs": [
+    {
+     "shared": 95,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 7.917
+    },
+    {
+     "shared": 89,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 8.091
+    },
+    {
+     "shared": 91,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 8.273
+    },
+    {
+     "shared": 83,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 6.917
+    },
+    {
+     "shared": 73,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 6.636
+    },
+    {
+     "shared": 76,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 6.909
+    },
+    {
+     "shared": 99,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 8.25
+    },
+    {
+     "shared": 87,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 7.25
+    },
+    {
+     "shared": 74,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 6.727
+    },
+    {
+     "shared": 93,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 7.154
+    }
+   ],
+   "lower_bound": 7.022,
+   "geomean": 7.387,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.461,
+   "disk_busy_share": 0.0,
+   "seconds": 305.3
+  },
+  {
+   "kind": "plant",
+   "pairs": [
+    {
+     "shared": 41,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 3.154
+    },
+    {
+     "shared": 51,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 5.1
+    },
+    {
+     "shared": 43,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 3.583
+    },
+    {
+     "shared": 32,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 2.909
+    },
+    {
+     "shared": 29,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 2.231
+    },
+    {
+     "shared": 23,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.769
+    },
+    {
+     "shared": 16,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.231
+    },
+    {
+     "shared": 20,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 1.538
+    },
+    {
+     "shared": 21,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 1.5
+    },
+    {
+     "shared": 27,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 2.077
+    }
+   ],
+   "lower_bound": 1.764,
+   "geomean": 2.286,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.66,
+   "disk_busy_share": 0.0,
+   "seconds": 307.7
+  },
+  {
+   "kind": "plant",
+   "pairs": [
+    {
+     "shared": 22,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 1.833
+    },
+    {
+     "shared": 23,
+     "build": 16,
+     "deferred": 0,
+     "ratio": 1.438
+    },
+    {
+     "shared": 25,
+     "build": 16,
+     "deferred": 0,
+     "ratio": 1.562
+    },
+    {
+     "shared": 20,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 1.429
+    },
+    {
+     "shared": 24,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 1.714
+    },
+    {
+     "shared": 32,
+     "build": 19,
+     "deferred": 0,
+     "ratio": 1.684
+    },
+    {
+     "shared": 42,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 3.0
+    },
+    {
+     "shared": 35,
+     "build": 10,
+     "deferred": 0,
+     "ratio": 3.5
+    },
+    {
+     "shared": 51,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 3.923
+    },
+    {
+     "shared": 39,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 3.25
+    }
+   ],
+   "lower_bound": 1.717,
+   "geomean": 2.166,
+   "single_pairs_below_10": 10,
+   "deferred": 0,
+   "busy_share": 0.542,
+   "disk_busy_share": 0.0,
+   "seconds": 309.4
+  },
+  {
+   "kind": "twin",
+   "pairs": [
+    {
+     "shared": 111,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 10.091
+    },
+    {
+     "shared": 97,
+     "build": 11,
+     "deferred": 0,
+     "ratio": 8.818
+    },
+    {
+     "shared": 94,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 6.714
+    },
+    {
+     "shared": 96,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 7.385
+    },
+    {
+     "shared": 116,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 8.923
+    },
+    {
+     "shared": 129,
+     "build": 9,
+     "deferred": 0,
+     "ratio": 14.333
+    },
+    {
+     "shared": 90,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 7.5
+    },
+    {
+     "shared": 86,
+     "build": 14,
+     "deferred": 0,
+     "ratio": 6.143
+    },
+    {
+     "shared": 115,
+     "build": 13,
+     "deferred": 0,
+     "ratio": 8.846
+    },
+    {
+     "shared": 100,
+     "build": 12,
+     "deferred": 0,
+     "ratio": 8.333
+    }
+   ],
+   "lower_bound": 7.39,
+   "geomean": 8.477,
+   "single_pairs_below_10": 8,
+   "deferred": 0,
+   "busy_share": 0.448,
+   "disk_busy_share": 0.0,
+   "seconds": 304.5
+  }
+ ],
+ "void": false,
+ "plant_red": true,
+ "twin_green": false,
+ "verdict": "(ii) FAILS: the level moves on this machine as found; not built, back to Hussain",
+ "twin_bounds": [
+  10.181,
+  5.925,
+  7.022,
+  7.39
+ ],
+ "plant_bounds": [
+  3.193,
+  1.32,
+  1.764,
+  1.717
+ ],
+ "single_pairs_below_10_twin": 29
+}

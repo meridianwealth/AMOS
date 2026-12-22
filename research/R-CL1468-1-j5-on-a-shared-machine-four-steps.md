@@ -403,3 +403,55 @@ bound of ten. The gate's run grows from one pair (about 30 s) to ten (about 5 mi
 **Prediction, written now:** the plant holds (every plant trial below 10). The twin holds in at least 3 of 4 trials;
 whether it holds in all 4 depends on the estate's disk load during the run, which this round records but does not
 control. Section 1.2's 6.71 came while other sessions ran; if a twin trial lands in such a window, (ii) FAILS.
+
+## 8. Option (ii) results against the pre-registration at 8ac17dba (dated addition, 2026-12-22, session A4)
+
+Gate `scripts/mc_rcl1468_1_ratio_bound.py` at 885151bd, committed alone after the pre-registration and run once as
+committed (`research/cl1468/gate_run_ratio_bound_2026-12-22.txt`, record
+`artifacts/mc_rcl1468_1_ratio_bound/run_2026-12-22.json`). 8 trials of 10 ABBA pairs, about 305 s each; nothing deferred;
+every CONTEND arm published.
+
+| Trial | Kind | Lower bound | Geometric mean | Single pairs below 10 | CPU busy |
+|---|---|---|---|---|---|
+| 1 | twin | **10.18** | 12.06 | 1 of 10 | 0.437 |
+| 2 | plant | 3.19 | 3.83 | 10 | 0.490 |
+| 3 | plant | 1.32 | 1.52 | 10 | 0.689 |
+| 4 | twin | **5.93** | 6.87 | 10 | 0.506 |
+| 5 | twin | **7.02** | 7.39 | 10 | 0.461 |
+| 6 | plant | 1.76 | 2.29 | 10 | 0.660 |
+| 7 | plant | 1.72 | 2.17 | 10 | 0.542 |
+| 8 | twin | **7.39** | 8.48 | 8 of 10 | 0.448 |
+
+**Verdict, by the rule fixed at 8ac17dba: (ii) FAILS.** Not VOID, and the plant held (4 of 4 below 10), but only 1 of 4
+twin trials read a bound of at least 10. **Option (ii) is not built.**
+
+**The finding.** The twin's LEVEL moved within the hour: geometric mean 12.1 in trial 1, then 6.9, 7.4 and 8.5, with 10
+of 10 single pairs below 10 in two trials. An interval over ten pairs cures scatter around a level (the bootstrap of
+section 7 holds for that), but it cannot cure a level that moves from trial to trial; it reads a moved level as faithfully
+as one pair does. CPU busy share sat between 0.44 and 0.51 in every twin trial, the high and the low alike, so CPU does not
+separate them, as rounds 1-3 found. Section 1.2's 6.71 and these 5.9-7.4 bounds are the same phenomenon. On the machine
+as found today, J5 at 10x reads RED in either form.
+
+**What the run could not measure (R4 clause (c): a missing measurement, not a bound).** The pre-registered disk busy
+reading read 0.0 in every trial: on this machine psutil's `disk_io_counters` read and write times barely move (1 ms over
+3 s of activity, checked by hand before the run), so the counter is dead and the disk hypothesis of section 5 is neither
+supported nor refuted by this round. What else ran: this session's own `mc_cl409_g4_intraday.py` run (CL-1470's proof)
+for the whole of the gate's run, and other sessions' work; neither is a controlled load.
+
+**The prediction, checked.** The plant held, as predicted. **Wrong:** I predicted the twin would hold in at least 3 of 4;
+it held in 1. **Also not as designed:** the plant was meant to halve the SHARED arm's rate and so read about 6x; it read
+1.5-3.8x, because each slowed publish also holds the pair lock while it sleeps, which stalls the readers' contention as
+well. The plant is stronger than registered, so it shows the form can see a large shift; it does not show it sees one of
+0.5.
+
+**What goes back to Hussain (a finding, no option recommended here):** neither the CPU-quiet forms nor the ratio
+interval can make J5's 10x read green on this machine as it runs, because the level moves with load that CPU does not
+measure and the disk counter here cannot. The routes left are the ones already named: (i) disk-quiet, which needs a
+working disk-load reading first (the Windows performance counter `PhysicalDisk % Disk Time`, not psutil, is the
+candidate; untested), or keeping J5 RED with its record, as now (CL-469's bar stands). CL-1468 stays OPEN.
+
+**Simulation leg:** scripts/mc_rcl1468_1_ratio_bound.py
+
+**Agreement:** the bootstrap (section 7) and the plant agree that ten pairs see a large shift every time. The twin and
+the bootstrap DISAGREE: the bootstrap drew from rounds 1-3, whose level sat near 12.8; today's twin level moved to 6.9-8.5
+within an hour. The disagreement is the finding: the noise J5 suffers on this machine is a moving level, not scatter.
