@@ -315,3 +315,10 @@ lines), and Alpaca's staff reply of 2025-09-24 fixed 14 of them (APD, CAG, DHR, 
 VAR, VFC, VNO, XRX) and explained 4 as not errors (DD traded as DWDP, DELL had no earlier data, GE's split was
 already held, IR's split adjusts a merger). The source still shows that a vendor's split record can be wrong and is
 then overwritten (the spin-off-as-split bug, confirmed by the vendor), so no decision moves.*
+
+*Dated note, 2026-12-22 (session A7; addendum 1833, full text only): the fourth row the re-fetch could not read,
+Databento "Adjustment factors", was fetched RAW (https://databento.com/docs/datasets/adjustment-factors, sha256
+7e75fb6d8295cd5d of the bytes fetched). Its quote is verbatim ("Multiply all historical prices, up to but not
+including the ex_date , by the factor"), and the page carries bonus (13, 14) and scrip (18, 20) reasons as price
+factors, as the row says. With the 44767f64 notes (Chou, Lee & Chen; the CRSP guide) and the 297d9e74 note (Alpaca),
+all four unread rows are now read in full. Nothing moves.*

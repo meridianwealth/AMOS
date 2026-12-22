@@ -5,20 +5,20 @@
   {
    "key": "0e2026c4d232151c",
    "claim": "Both were read IN FULL from local copies, which are copyrighted and are cited by path and sha256 prefix, never committed:",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "full-read claim; PDFs not readable here",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "local copies outside repo; no ledger record found",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "23c089ddb9532ffd",
    "claim": "Criterion: C1 S4-B′ GREEN on s4_on, s4_off; Seed 20270201: PASS; Seed 20270202: PASS",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S4-B' true on s4_on and s4_off, C1 true",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "file": "artifacts/mc_f70_s4s5/run2.json",
+   "why": "S4-B' true on s4_on and s4_off, both seeds",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "23f16f493219aa98",
@@ -27,7 +27,16 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
    "why": "S5-A false on s5_on, true on s5_off",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
+  },
+  {
+   "key": "2c1c58fd05653874",
+   "claim": "Its quote is verbatim (\"Multiply all historical prices, up to but not including the ex_date , by the factor\"), and the page carries bonus (13, 14) and scrip (18, 20) reasons as price factors, as the row says.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "Databento quote and reason codes not found in any file",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "2cacc83dfb6cf6bb",
@@ -35,17 +44,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/series/adjusted_breaks.py",
-   "why": "CUT_SERVED exists, off; tied to R-CL1442-1 in id_registry",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "CUT_SERVED off pending ruling; ledger 1794 links R-CL1442-1",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "2f8fa6accabd5aa2",
    "claim": "Recommendation, unchanged from step 3: adopt S4-B′ and S5-C as §46.3 repairs, each landing with the build ruling it rides on (S4-B′ with R-CL1114-1, S5-C with R-CL1442-1).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "recommendation text only in note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 1751/1794 confirm the rulings each repair rides on",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "313542e6f22d5456",
@@ -53,8 +62,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "store figures 29 and 26 only in note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "29 and 26 live-store counts only in research note",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "32bccab087fe8715",
@@ -62,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run2.json",
-   "why": "147/63 and 140/68 plus 54/54 match; S4-B' false",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "guess 147/140 and 63/68; inexact 54/54 exact match",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "3be15385e420f763",
@@ -71,8 +80,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "vendor quote and empty cache only in note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "vendor quote and CL-1114 sections only in research notes",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "3f7e875d06967436",
@@ -80,26 +89,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "PDF exists but hash and pages unverifiable; note only",
-   "run": "e1a34339-0f5a-40c9-a03a-332ab5dfabe3"
+   "why": "Note cites the path, hash and page count; PDF unread",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "414e308ee4597853",
    "claim": "Its scope is narrower than \"18 symbols wrong\": 18 symbols were REPORTED (22 lines), and Alpaca's staff reply of 2025-09-24 fixed 14 of them (APD, CAG, DHR, DXC, FMC, HLT, HPE, HSIC, JCI, MET, VAR, VFC, VNO, XRX) and explained 4 as not error",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Thread contents not in any primary source readable",
-   "run": "e1a34339-0f5a-40c9-a03a-332ab5dfabe3"
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "Symbol breakdown appears only in the research note",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "4e48dadc60fa891a",
    "claim": "Four-step: step 3 of 4",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "step marker exists only in the note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no primary record of step-3 status found",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "52ff81241eb1554c",
@@ -107,17 +116,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S5-B true on offrecord and undeclared",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "S5-B true on s5_offrecord and s5_undeclared",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "5577c1d1e30f99f7",
    "claim": "Dated note, 2026-12-22 (session A7, at amos-assistant's request;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "dated note exists only in research note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "dated note not found in ledger",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "5e49577efbbbf22f",
@@ -125,17 +134,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "FEASIBLE, 150/54/100, starved empty",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "FEASIBLE; 150 small, 54 witness, 100 cuts",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
+  },
+  {
+   "key": "69ef72a48fbb8d92",
+   "claim": "Dated note, 2026-12-22 (session A7; addendum 1833, full text only): the fourth row the re-fetch could not read, Databento \"Adjustment factors\", was fetched RAW (https://databento.com/docs/datasets/adjustment-factors, sha256 7e75fb6d8295cd5d",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "Databento hash found in no readable file",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "7c7d3547672b60c1",
    "claim": "Recommendation. Adopt S4-B′ and S5-C, each as its own §46.3 repair, each landing only with the build ruling it rides on (S4-B′ with R-CL1114-1, which turns LOCATED_STEP on;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/id_registry.py",
-   "why": "LOCATED_STEP/R-CL1114-1 and CUT_SERVED/R-CL1442-1 pairing; both flags False",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 1751/1794 tie switches to R-CL1114-1 and R-CL1442-1",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
+  },
+  {
+   "key": "93cb49a82c603fea",
+   "claim": "With the 44767f64 notes (Chou, Lee & Chen; the CRSP guide) and the 297d9e74 note (Alpaca), all four unread rows are now read in full.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "Commits unresolvable without git; ledger lacks them",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "93f43b1b1b95fecf",
@@ -143,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S4-C true on s4_inexact",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "S4-C true on s4_inexact, misses the plant",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "975385ffdeb0a6e8",
@@ -152,17 +179,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "29 of 34 only in research note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "29-of-34 figure appears only in research note",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "9a43ec9da04406a8",
    "claim": "Outcome (by the pre-registered rule): GREEN.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_f70_s4s5/run2.json",
-   "why": "overall GREEN on both seeds",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "overall GREEN on both runs",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "baf13d1d9742f6af",
@@ -170,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "quote verbatim claim unchecked against PDF",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "quote and 724-split sample only in research note",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "c6f764af042f1d55",
@@ -179,26 +206,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "Only a research note states it; paper unreadable here",
-   "run": "e1a34339-0f5a-40c9-a03a-332ab5dfabe3"
+   "why": "Only the research note records it; PDF unreadable here",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "cb73cf15fa15c83c",
    "claim": "Criterion: C4 S5-C RED on s5_rescale, s5_offrecord, s5_undeclared; Seed 20270201: PASS; Seed 20270202: PASS",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S5-C false on rescale, offrecord, undeclared",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "file": "artifacts/mc_f70_s4s5/run2.json",
+   "why": "S5-C false on rescale, offrecord, undeclared both seeds",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "cc1a4b7e63313651",
    "claim": "Wrapper scripts/mc_f70_s4s5_wording_2.py (commit 9c3f065d) over the wording gate at blob d233e984, with mc_f70_data_acts.py read at blob 347cf28c on both runs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "blobs match records; commit 9c3f065d unchecked",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "blobs match; commit 9c3f065d not resolvable without git",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "ccc5227fc44e048d",
@@ -206,8 +233,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "both record files exist",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "both run files exist in artifacts/mc_f70_s4s5",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "d2b7d777b7da847d",
@@ -215,8 +242,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "path and sha unchecked; PDF unrenderable",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "path and sha256 only in research note; file outside repo",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "e9e0ed86cc26a7bc",
@@ -224,17 +251,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S4-A false on s4_on, true on s4_off",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "S4-A false on s4_on, true on s4_off; 54 applies",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "f0e5adbceb737c7e",
    "claim": "Four-step: READY",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "READY marker only in note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no primary record of READY status found",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "f62090ce99171f67",
@@ -242,26 +269,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_f70_s4s5/run1.json",
-   "why": "S5-C true on s5_on, s5_off; 100 cuts",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "why": "S5-C true on s5_on and s5_off; 100 cuts",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   },
   {
    "key": "f9555d56245b23b0",
    "claim": "Dated note, 2026-12-22 (session A7; standing rule of addendum 1833, full text only): the Alpaca forum thread https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 was fetched RAW (https://forum.alpaca.markets/",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Fetch hash recorded only in research note",
-   "run": "e1a34339-0f5a-40c9-a03a-332ab5dfabe3"
+   "file": "research/R-F70-S4-S5-check-wording.md",
+   "why": "Note carries the Alpaca fetch hash; no primary copy found",
+   "run": "d9fd1990-a463-4cda-9568-256247f15aab"
   },
   {
    "key": "fe7e03499a3bd9ed",
    "claim": "Seed 739539's plant (a rescale) stays RED under it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-F70-S4-S5-check-wording.md",
-   "why": "seed 739539 RED under S5-C stated only in note",
-   "run": "19fd7bfe-f6bd-4eb9-93bf-784dd986bc57"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f70_s4s5/run1.json",
+   "why": "s5_rescale S5-C false (RED); script labels it seed 739539 shape",
+   "run": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6"
   }
  ],
  "runs": [
@@ -317,6 +344,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 4,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "f6f2369e-6be8-4d08-a2ad-cfd2ef2709f6",
+   "cost_usd": 0.3138293,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "d9fd1990-a463-4cda-9568-256247f15aab",
+   "cost_usd": 0.2344421,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 7,
    "as_of": "2026-12-22"
   }
  ]

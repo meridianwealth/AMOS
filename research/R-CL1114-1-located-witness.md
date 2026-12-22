@@ -163,7 +163,7 @@ and is consistent with them; it is cited as our own earlier reading, not as a so
 | B (EODHD sells the data) | EODHD, EOD API documentation | https://eodhd.com/financial-apis/api-for-historical-data-and-volumes | full page | *"adjusted for both splits and dividends"*; *"Adjusted closes are recomputed, not stored"*; *"Every new dividend re-scales the whole history behind it"*. Scope: silent on spin-offs. |
 | B (EODHD sells the data) | EODHD, Methodology | https://eodhd.com/help/methodology | full page | *"Adjusted values are calculated with the CRSP methodology"*; *"adjusted_close is recalculated across the whole history every time a new split or dividend is added"*. Scope: daily only. |
 | B (Yahoo sells data products and advertising) | Yahoo Help, "What is the adjusted close?" | https://help.yahoo.com/kb/SLN28256.html | full page | *"the pre-dividend data is multiplied by (1-0.08/24.96) = 0.9968"*; *"In a 2 for 1 split, the pre-split data is multiplied by 0.5"*. Scope: Yahoo's data; a second-hand statement of the CRSP method. |
-| B (Databento sells the data) | Databento, "Adjustment factors" | https://databento.com/docs/datasets/adjustment-factors | full page | bonus issues carry their own code (*"13 \| Bonus (same class)"*); prices multiplied *"for all dates before the ex-date"*; *"Be prepared for corrections to come through, at a later date, in the form of rescinded adjustment records"*, which *"can happen years after the `ex_date`"*. Scope: Databento's file, not EODHD's. |
+| B (Databento sells the data) | Databento, "Adjustment factors" | https://databento.com/docs/datasets/adjustment-factors | full page | bonus issues carry their own code (*"13 \| Bonus (same class)"*); prices multiplied ~~*"for all dates before the ex-date"*~~ *(dated 2026-12-22, raw read: a paraphrase; the page says "Multiply all historical prices, up to but not including the ex_date , by the factor", the same rule)*; *"Be prepared for corrections to come through, at a later date, in the form of rescinded adjustment records"*, which *"can happen years after the `ex_date`"*. Scope: Databento's file, not EODHD's. |
 | B (Daloopa sells the data) | Daloopa, "Adjustment Factors" | https://docs.daloopa.com/docs/adjustment-factors | full page | a spin-off is its own factor type, *"Spinoff or distribution of another entity's shares"*, scaling the parent's history by the value that left; the factor *"never applies on the ex-date itself"*. Scope: this vendor only. |
 | B (measured against CRSP; the author sells nothing - the scale has no slot for that, flagged) | Gow, I.D. (2025), "Stock returns on Yahoo Finance" | https://iangow.github.io/notes/published/yahoo-returns.html | full text | Yahoo's adjusted series implies r_t = c_t/(c_{t-1} - d_t) - 1, *"unorthodox rather than simply wrong"*, against CRSP's (c_t + d_t)/c_{t-1} - 1. Scope: one stock, dividends only. |
 | C (QuantConnect sells a platform; one forum thread) | QuantConnect forum (2022), "GOOG split problem" | https://www.quantconnect.com/forum/discussion/14008/goog-split-problem/ | full thread | staff: *"we found the underlying issue in the integration to one of our data providers"*. Scope: one wrong split record, cause unconfirmed. |
@@ -1078,3 +1078,15 @@ back-adjusted, so the one-session step at the record's date is the split (source
 carried: the store's TECH.US daily file is not back-adjusted at its 2022 split although every source
 says the adjusted close is (CL-1442, a stale vendor file or our writer); and S4's ruled scope reads a
 small intraday split as noise-decided where the step now reads it (the §46.3 item).
+
+*Dated note, 2026-12-22 (session A7; standing rule of addendum 1833, full text only; CL-1505's hand check). The
+re-fetch read all nine step-2 rows SUMMARY-ONLY while section 6 calls each "full page" or "full text". Each was
+fetched RAW from the URL in its row (curl, HTML stripped), and every quote was checked against the fetched text.
+Cited by URL and the sha256 prefix of the bytes fetched: Yahoo SLN28256 ae1309676ff5929c; EODHD Methodology
+acb5e3c297a16d18; Daloopa adjustment factors 54544974fa3a942a; EODHD Intraday API d31ada4264e9f1af; Norton arXiv
+1105.2956 (ar5iv) 5438426e70544206; QuantConnect thread 14008 cb2dd6b21cf54da0; EODHD EOD API 9cbd70ee459dbd1e;
+Databento adjustment factors 7e75fb6d8295cd5d; Gow, "Stock returns on Yahoo Finance" 982d207f2ea99a7e.
+**18 of the 19 quotes are verbatim.** The one that is not, Databento's "for all dates before the ex-date", is a
+paraphrase of "Multiply all historical prices, up to but not including the ex_date , by the factor" (struck in
+step 2 with the page's words). It states the same rule, so nothing moves: the recommendation and every claim that
+rests on these rows stand.*

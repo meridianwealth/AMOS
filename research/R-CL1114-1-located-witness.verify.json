@@ -8,44 +8,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "c6 both seeds only S4 false",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "c6 all true except S4 false on both seeds",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "08833e40f08a6814",
    "claim": "Why this section exists: sections 17 and 23 carried step 3 and a pre-registration in ONE commit, which tools/ask_readiness.py cannot read as two steps (O3), so neither pre-registration counts and pre-registration 4's runs (section 24, GREEN",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Only the research note states it; git not runnable",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: runs 7-10 unreadable by reader; step 3 restated alone",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "1252afb68bc97245",
    "claim": "Criterion: C3 raw (W1a); Prediction: PASS; Run 11: PASS: no failing cell (4,946 of 5,600 applied); Run 12: PASS: none (4,932 of 5,600)",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "No failing cells confirmed; totals not recomputed",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/R-CL1114-1-located-witness.md",
+   "why": "4,946/4,932 of 5,600 not re-derived",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "12c730ade66d4498",
    "claim": "Runs 7-10 (sections 24, 27), on pre-registrations the readiness reader could not read, agree in every figure and are kept as history.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Runs 7-10 history only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: runs 7-10 unreadable, agree in every figure",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "29c2d9f1e323c4fc",
    "claim": "Criterion: C4 guard (W3g); Prediction: PASS; Run 11: PASS; Run 12: PASS",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "W3g zero shown; full guard not checked",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/R-CL1114-1-located-witness.md",
+   "why": "C4 guard result not re-derived",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "2b9030491307c0bb",
@@ -53,17 +53,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Alternative statement only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "37 raw live records only in research note",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "3d400d1ff3923a10",
    "claim": "Verdict: GREEN. The ruled step 4 for R-CL1114-1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Verdict wording only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger records GREEN on fresh seeds, verify record",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "50b95de125a3f4d9",
@@ -71,62 +71,62 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Round history only in research note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "Option-breaking summary only in research note",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "5424cce2158dd1e9",
    "claim": "Criterion: C2 adjusted (W2); Prediction: PASS; Run 11: PASS: 0 step-applies; Run 12: PASS: 0",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "W2 step-applied 0 in first cell only",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/R-CL1114-1-located-witness.md",
+   "why": "W2 zero step-applies not re-derived from json",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "5cb1aa1985c20095",
    "claim": "Recommendation: round 5d with L1 and L2 (research/cl1114/o5d_candidate_split_adjust.py;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Recommendation text only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger names round 5d with L1,L2 at 1374c784",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "6814d991069940a9",
    "claim": "L1, L2 landed 1374c784).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Commit 1374c784 unchecked; git denied",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1374c784 appears in ledger as L1,L2 landing",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "8220808ccb144ba6",
    "claim": "Criterion: C5′ served bytes; Prediction: PASS: 0 wrong; Run 11: PASS: W1b 1,118 step-applies, W5 22, W4 0; 0 wrong, 0 gaps; Run 12: PASS: W1b 1,151, W5 22, W4 0; 0 wrong, 0 gaps",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "wrong 0 seen; step-apply totals not summed",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/R-CL1114-1-located-witness.md",
+   "why": "Served-byte counts not re-derived from json",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "93f2f826d529b482",
    "claim": "Its costs, carried to the ruling: S4's ruled scope is breached by design (54 exact applications per mc_f70 seed: the §46.3 item);",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Costs stated only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/cl1114/read_s4_exact_run1112.out.txt",
+   "why": "54 exact applications only in research output",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "962e6d0d36742377",
    "claim": "W3: up to 100 (run 11) and 109 (run 12) of 200 step-applied at 1.02-1.1, up to 5 and 3 at 1.2 and above: within the prediction (about half; under 5%).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "W3 maxima not recomputed",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1114_1/run12.json",
+   "why": "step_applied 100 run11 and 109 run12 found",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "9bc0139a3f3fe2ad",
@@ -134,17 +134,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/cl1114/read_s4_exact_run1112.out.txt",
-   "why": "Output shows 54 of 150 split exactly",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "54 of 150 breakdown in research output; S4 false confirmed",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "ae8b6eadcfbacf63",
    "claim": "Records artifacts/mc_r_cl1114_1/run11.json, run12.json (each carries prereg cb39358b).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "Both records exist with prereg cb39358b",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "artifacts/mc_r_cl1114_1/run12.json",
+   "why": "Both records carry prereg cb39358b",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "b23ed5c2eec7a6b8",
@@ -152,17 +152,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Landing condition only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "Landing condition stated only in research note",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "b4f8fece523c1c27",
    "claim": "Runs 11 (seed 20261229) and 12 (seed 20261230), C6 on 20261231 and 20270101, each run once; the wrapper unchanged since f2b6abb9 and both gates under test at their pinned blobs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "Seed and prereg match; wrapper blobs unchecked",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Seeds, wrapper f2b6abb9, blobs match ledger addendum",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "bf637dfb99eacff9",
@@ -170,17 +170,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Recommendation only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "Landing condition only in research note",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "e268d29b65d2c5b7",
    "claim": "C5 (bar label): FAIL as predicted, only on W5 at 1.02 (run 11: 4, 5, 8 worlds at s_q 0, 0.0003, 0.0012; run 12: 6, 3, 11), each a placement at the bit-identical post-split print, scored exact by C5′.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "c5 label FAIL confirmed; world counts unsummed",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "file": "research/R-CL1114-1-located-witness.md",
+   "why": "W5 world counts not re-derived",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "e55c7fda4df442ae",
@@ -188,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1114_1/run11.json",
-   "why": "34 applied, 738 series, moved/seam empty",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "live: 34 applied, 738 series, moved/seam empty",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "e72d99599fff7bd9",
@@ -197,26 +197,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1114-1-located-witness.md",
-   "why": "W3 limit stated only in note",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "why": "W3 limit statement only in research note",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "e8fa8548b6845de2",
    "claim": "Reason: it is the only reading that applies the live records HEAD serves raw (34 on the live cache, 0 moved, 0 seams left, no as-of corruption HEAD does not already have), keeps the small splits the row exists for (C3), never serves a wrong",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Reasoning only in note; C1 figure matches run11",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1114_1/run11.json",
+   "why": "live step_applied 34, moved empty, seam_left empty",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   },
   {
    "key": "ed6484583c09b57c",
    "claim": "Step 3 is restated here alone; a pre-registration 5 follows in its own commit, then its gate, then fresh runs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1114-1-located-witness.md",
-   "why": "Section 25 text; no primary source readable",
-   "run": "15db5699-ce0d-4c68-996c-84aae9a35717"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step 3 alone, then prereg 6, gate, fresh runs",
+   "run": "adc884f2-4abd-4e11-814f-f51c85065205"
   }
  ],
  "runs": [
@@ -232,6 +232,15 @@
   {
    "session_id": "15db5699-ce0d-4c68-996c-84aae9a35717",
    "cost_usd": 0.3224533,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-11"
+  },
+  {
+   "session_id": "adc884f2-4abd-4e11-814f-f51c85065205",
+   "cost_usd": 0.3839713,
    "model_ids": [
     "claude-sonnet-5-5"
    ],

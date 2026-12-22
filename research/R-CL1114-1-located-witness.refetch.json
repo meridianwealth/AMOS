@@ -10,6 +10,13 @@
    "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
   },
   {
+   "key": "2264ca8d715a8dd5",
+   "url": "https://databento.com/docs/datasets/adjustment-factors",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via WebFetch summary; matched row, no verbatim read",
+   "run": "f22a8075-d249-44cd-a3ba-d654184302b0"
+  },
+  {
    "key": "4a27fed96ad3e723",
    "url": "https://eodhd.com/help/methodology",
    "verdict": "SUMMARY-ONLY",
@@ -52,13 +59,6 @@
    "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
   },
   {
-   "key": "78ba97edf9a2a507",
-   "url": "https://databento.com/docs/datasets/adjustment-factors",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Most quotes reported present; 'for all dates before' not found, likely paraphrase",
-   "run": "c05b96a4-e844-46dd-9bd9-480d27e14525"
-  },
-  {
    "key": "f9502eb180f6fa95",
    "url": "https://iangow.github.io/notes/published/yahoo-returns.html",
    "verdict": "SUMMARY-ONLY",
@@ -75,6 +75,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 9
+  },
+  {
+   "session_id": "f22a8075-d249-44cd-a3ba-d654184302b0",
+   "cost_usd": 0.08930110000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
   }
  ]
 }
