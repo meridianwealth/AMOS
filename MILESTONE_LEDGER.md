@@ -129290,3 +129290,5 @@ LEFTOVERS:
 * the shared live tree's index was not re-synced after f8b6a69e because a peer held `.git/index.lock` — `LIMIT — not this session's lock; reported to amos-assistant`
 
 FILES. `adaptive_apex/research/phase_ledger.py` (new), `scripts/run_phase_ledger.py` (new), `adaptive_apex/research/fold_refit.py`, `scripts/loop_background.py`, `tests/test_cl77_2_phase_ledger.py` (new), `research/data/R-CL77-2/` (new) (f8b6a69e). `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (64b31a46). Vault `05-build/open-items.md`: the CL-1555 row (99a354f2) and CL-77's status cell (610cbbf5). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-22 (A9):* the commit that landed this addendum, 25ff2b78, says "Addendum 1889" in its message. The addendum is **1890**: 1889 was issued to A7 (CL-1069), and the number was retaken through `tools/addendum_number.py`. The CL-77 status cell first cited 1889 (vault 610cbbf5), and that citation is struck and corrected at vault 1e84018a. Skipped step: the number was not taken before the text was written (close-out act 1).
