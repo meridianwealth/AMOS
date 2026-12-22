@@ -128319,3 +128319,43 @@ LEFTOVERS:
 - a one-bar correction that is not a re-base moves neither the head nor the overlap; it is not an adjustment event `CL-1508`
 
 FILES. `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/breadth_pit_feed.py`, `tests/test_cl1480_breadth_break_reading.py`, `research/data/R-CL1508/focused_build.txt`, `research/data/R-CL1508/plants_after_build.out` at e20efb1e; `research/R-CL1508-late-event-head.md` (new), `tests/test_cl1508_late_event_head.py` (new), `research/data/R-CL1508/` measurement and plants at 4e8247f0; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1864 — F68 / CL-1102 BUILT as ruled: condition (d)'s limit is 25% of the PER-FILL dial, 0.125 x the round-trip cost dial (R-CL1102-1 D1, addendum 1845) (session A2, worktree wt-A2, 2026-12-22)
+
+Cluster F68-FORWARD-COST-BASIS #2, dispatched from batch B-2026-12-18 (Hussain, 2026-12-18: "approved"). The row is CL-1102. The ruling is R-CL1102-1, RULED D1 by Hussain in ledger addendum 1845, item (14), verbatim *"yes"*. The four steps are `research/R-CL1102-1-d-limit-units.md` (READY 320c8606). The drill note is `research/R-F68-2-forward-cost-basis.md`, and this build is its dated note of 2026-12-22, "CL-1102 BUILT as ruled". Addendum 1842 recorded CL-1102 as a units field only, deciding nothing, and said D0 stays in force until he rules. That stood until addendum 1845 and is superseded here.
+
+**Built at e2fbe9d1:**
+* **CL-1102, FIXED.** In `promotion_judge.shortfall_ci_gate`, ~~`limit = 0.25 * cost_dial_bps`~~ is struck in place. The limit is now `0.25 * (cost_dial_bps / 2.0)`: 25% of the per-fill dial, the unit of (d)'s own sample and the unit condition (c) reads (`containment.contain_cost`). The spec's words are unchanged, as ruled.
+  * The `units` record and the reason tag now name the unit that decides, and cite D1 and addendum 1845.
+  * The comment on `PrecisionResult.units`, the docstring, and the (c) comment in `promotion_gate` each carry a dated note.
+  * T-R8's `exchange_rate_from_measurement` reads the same gate, so the provisional 0.5 paper/live rate is replaced only at the same per-fill precision.
+
+**The gap (R3).** (d) checked a per-fill sample against a round-trip limit. Its ruler was only 2x finer than (c)'s per-fill line, against the 4x that T-R3's basis states (`amos_testing_loop_v3.yaml:94`). What the mechanism does that no check requires: the record names the deciding unit, and T-R8 inherits the same precision without a second copy of the limit.
+
+**Measured effect** (step 1 of the four-step note, from the live stores). The 30 floor still decides 7 of 9 strategies. S-BG-7669 now stops at 39 fills instead of 30, and S-BG-7685 at 43 instead of 30. The stated cost, ruled with D1, is about 1.6 to 2.6 times the fills to stop.
+
+**Tests.**
+* Plant: `tests/test_f68_2_forward_cost_basis.py::test_plant_cl1102_condition_d_limit_is_25pct_of_the_per_fill_dial`. Its sample `[2.0, 18.0] x 100` at dial 10 stops at 1.723 bps. HEAD 79915398c reads it met at limit 2.5, so the plant is RED there. The fix reads it not met at 1.25.
+* Twin: `test_twin_cl1102_a_sample_inside_the_per_fill_limit_is_still_met`, GREEN on both HEAD and the fix. The two nodes replace the first build's two CL-1102 nodes, edited by function identity. The file has 16 nodes before and after.
+* Four tests encoded the old unit through their dial arithmetic (a dial of 4x the limit they meant). Each was edited by function identity to double its dial, so it checks the same limit and the same property as before. Each keeps its old value struck, with a dated reason:
+  * `tests/test_cl1086_d_regime.py::test_plant_a_dispersion_the_floor_cannot_absorb_reads_width`
+  * `tests/test_cl1086_eb_width.py::test_plant_regime_reads_the_eb_width_that_stops`
+  * `tests/test_r_f23_1_switch.py::test_the_stopping_half_width_is_containments_uniform_half_width`
+  * `tests/test_f68_forward_cost_basis.py::test_condition_d_is_unchanged_as_ruled`. This one pinned the round-trip reading "as ruled", and now asserts 1.25.
+* On the 18 test files that import the gate: 257 collected and 257 passed before, at 79915398c, and 257 collected and 257 passed after.
+* Focused (`tools/suite_time.py focused --paths`, 6 changed paths, test-select-5, 23 files): 369 collected, 369 passed.
+* `fix_loop.py prove CL-1102` REFUSED: *"CL-1102 is not a live row in the queue (state absent); only the checker opens rows"*. The plant and twin were therefore run by hand as above.
+* fix_blast PENDING. The run against HEAD (`scripts/fix_blast.py --base HEAD --run-on 2026-12-22`) printed nothing in over 3 hours and was stopped at 19:08Z. It is re-run in the background on the landed commit (`--commit e2fbe9d1`), and its result is appended as a dated line under this addendum when it returns.
+
+**Break-test (drill step 14).** The build carries out a settled ruling and re-opens none. It duplicates no module: the limit is still computed in one place. The cost difference is the ruled fills-to-stop cost. No figure was chosen from data: 0.125 is the ruled per-fill reading of the spec's 25%.
+
+**Learn (step 23).** The four tests that moved never named the dial's unit. Each wrote "dial = 4 x limit" as arithmetic, so a ruling on the unit had to touch tests that never set out to test the unit. A test that needs a limit should state it in the unit it means.
+
+**Still open in the cluster:** CL-1484 waits on its four steps. Step 1 is committed (`research/R-CL1484-1-withholding-basis-across-stages.md`); steps 2 to 4 are owed. No close is submitted for F68 until CL-1484 settles.
+
+LEFTOVERS:
+* condition (d) checked a per-fill sample against a round-trip limit: built as ruled (D1) in e2fbe9d1. `FIXED CL-1102`
+
+RULINGS: R-CL1102-1 RULED by Hussain in addendum 1845 (*"yes"*, D1), built here as ruled. No PROVISIONAL.
+
+FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_f68_2_forward_cost_basis.py`, `tests/test_cl1086_d_regime.py`, `tests/test_cl1086_eb_width.py`, `tests/test_f68_forward_cost_basis.py`, `tests/test_r_f23_1_switch.py`, `research/R-F68-2-forward-cost-basis.md` (e2fbe9d1); `MILESTONE_LEDGER.md` (this addendum).
