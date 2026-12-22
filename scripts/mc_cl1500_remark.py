@@ -2,7 +2,8 @@
 
 Pre-registered in `research/R-CL1500-1-booked-on-restated-closes.md` section 4
 (commit 16da5fa9), and committed ALONE after the function it scores, before any
-run. It imports the SHIPPED `holder_restatement.leg_drift`; nothing is copied.
+run. TRIAL 2 (section 7, commit 04471621): C3 draws a fill only on a one-bar
+step and must score every path (`c3_scored_paths`, minimum 200 per seed). It imports the SHIPPED `holder_restatement.leg_drift`; nothing is copied.
 
     py -3.14 scripts/mc_cl1500_remark.py <live root> [--out artifacts/mc_cl1500_remark.json]
 
@@ -29,7 +30,7 @@ sys.path.insert(0, str(REPO))
 from adaptive_apex.governance import prereg_feasibility as PF  # noqa: E402
 from adaptive_apex.testing import holder_restatement as hr  # noqa: E402
 
-R24 = "R-CL1500-1, pre-registration 16da5fa9"
+R24 = "R-CL1500-1 trial 2, pre-registration 04471621 (trial 1: 16da5fa9, gate fa8d4c1c, RED)"
 SID = "HOLD-BTC-USD.CC-1d"
 SER = "BTC-USD.CC|1d"
 CACHE = "data/cache/BTC-USD_CC_daily.csv"
@@ -170,7 +171,7 @@ def one_path(rng: random.Random, k: int):
             if held:
                 equity *= v / pv
                 exposed_final *= final[d] / pv
-            if rng.random() < 0.2:                 # a fill at this bar's close
+            if n == 1 and rng.random() < 0.2:      # trial 2: fills on one-bar steps only
                 held, trades = not held, trades + 1
             bar_eq.append([d, equity])
         steps.append({"held": held, "last_date": bars[-1], "trades_this_step": trades,
@@ -180,15 +181,22 @@ def one_path(rng: random.Random, k: int):
     return g, equity, exposed_final
 
 
-def c3():
+def c3_paths():
+    """Every path per seed, generated before any equity is compared."""
+    out = {}
+    for seed in SEEDS:
+        rng = random.Random(seed)
+        out[seed] = [one_path(rng, k) for k in range(C3_PATHS)]
+    return out
+
+
+def c3(paths):
     out = {}
     ok = True
     for seed in SEEDS:
-        rng = random.Random(seed)
         scored = skipped = 0
         worst, drifts = 0.0, []
-        for k in range(C3_PATHS):
-            g, booked, want = one_path(rng, k)
+        for g, booked, want in paths[seed]:
             if g["unattributed"]:
                 skipped += 1
                 continue
@@ -196,7 +204,7 @@ def c3():
             dev = abs(booked * math.exp(-g["drift"]) / want - 1.0)
             worst = max(worst, dev)
             drifts.append(g["drift"])
-        holds = scored > 0 and worst <= TOL
+        holds = scored == C3_PATHS and worst <= TOL
         ok = ok and holds
         out[str(seed)] = {"paths": C3_PATHS, "scored": scored, "unattributed_paths": skipped,
                           "worst_rel_dev": worst, "holds": holds,
@@ -208,15 +216,17 @@ def run(root: pathlib.Path) -> dict:
     cons, state, series = live(root)
     base_eq, after, booked, dates, now = c1(cons, state, series)
     rec = {"R24": R24, "base": BASE}
+    paths = c3_paths()
+    scorable = min(sum(1 for g, _b, _w in paths[s] if not g["unattributed"]) for s in SEEDS)
     rec[PF.BLOCK] = PF.require_inputs({
         "c1_steps": PF.times_entry(len(dates), MIN_C1_STEPS),
-        "c3_paths": PF.times_entry(C3_PATHS, C3_PATHS)})
+        "c3_scored_paths": PF.times_entry(scorable, C3_PATHS)})
     ok1, worst1, rows = c1_score(cons, after, booked, dates, now, base_eq)
     rec["C1"] = {"holds": ok1, "worst_rel_dev": worst1, "steps": len(dates),
                  "first": rows[0] if rows else None, "last": rows[-1] if rows else None}
     ok2, plants = c2()
     rec["C2"] = {"holds": ok2, "plants": plants}
-    ok3, sims = c3()
+    ok3, sims = c3(paths)
     rec["C3"] = {"holds": ok3, "seeds": sims}
     rec["verdict"] = "GREEN" if (ok1 and ok2 and ok3) else "RED"
     return rec
