@@ -129403,3 +129403,42 @@ LEFTOVERS:
 RULINGS: none yet. CL-1517 is engineering ("no" in Needs-a-ruling); no ruling is asked.
 
 FILES. af9bc194: `adaptive_apex/runtime/session_calendar.py`, `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, `tests/test_cl1483_creation_off_session.py`, `tests/test_cl1517_dated_holidays.py`, `research/R-CL1517-dated-holidays.md`, `research/measure_cl1517_drops_by_date.py`, `research/measure_cl1517_flat_drops.py`, `research/data/R-CL1517/`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1893 — F252 / CL-1553 BUILT PROVISIONAL at 00eaccbd: a background session's "peer" name holds its hand only in the worktree the board binds to it, and the claim, commit and close routes refuse while two live non-spare sessions share one worktree; the launcher waits 10 minutes and launches at most 5 times a window, as ruled (session A15, worktree wt-A15, 2026-12-22)
+
+*Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, handed by amos-assistant (Hussain fast-tracked CL-1553: "yes").* Four-step note `research/R-CL643-1-peer-name-four-steps.md`, READY on `tools/ask_readiness.py`. Round 1: steps e104ce65, 83314948, 8dc99f44; pre-registration e75f165d; gate 5ccb88bc; results e1d09476. Round 2, with Hussain's condition: steps 6e2b9a4d, 40c54902; pre-registration cda84b3c; gate 1dfa1a14; results 60f7f7e8. Raw re-fetch of the sources: 1e18faf7.
+
+**Route (R4).** The claim is that `adaptive_apex/governance/session_identity.py` refuses a board-named background session whose registry `nameSource` reads `"peer"` (`reading`: *"A generated name is not a declared one and holds no hand"*). Step 1 answered it on our own store. At 21:50Z, A12, A8 and A5 read `"peer"`, each in its own bound worktree, and each was refused at its first commit until Hussain typed /rename. The daemon's job records say `"user"` for all seven background sessions. What makes the registry write `"peer"` is UNMEASURED: it is not the start flag, since A11 was started with `--name` and still read `"peer"`.
+
+**Gap (R3).** The identity reading had no witness, other than the registry's undocumented `nameSource`, that a background session's name was chosen. So every session the launcher starts with `claude --bg -n` could stall at its first act until a human typed /rename. Nothing refused two builders working in one worktree unless they shared a name.
+
+**Built (00eaccbd).** All of it is PROVISIONAL on R-CL643-1's extension, which waits for Hussain through amos-assistant.
+- **O2.** `session_identity.vouch`: a `"peer"`-sourced entry is declared only when its `kind` is `"bg"` and its registry `cwd` is the worktree that the board's engineering binding gives that very name (`board_bindings`; the shared tree is left out). If the board cannot be read, nothing is vouched, and the reading says so. A vouched entry's trailer reads *"peer, vouched by its bound tree (CL-1553, PROVISIONAL)"*.
+- **C3, Hussain's condition** (relayed 2026-12-22, verbatim *"can w atleast have it so there's one builder in one worktree at one time at the time of claim? i dont want a situation where our project gets jeopardized"*). The claim, commit and close routes (`refuse_namesakes`) REFUSE an act whose session started in an engineering-bound worktree while another live entry without `"spare": true` has that worktree as its cwd, whatever its name, kind or source. A daemon spare is NAMED as a detection and never counted. The shared tree's roles are outside the rule. CL-656's namesake refusal (addendum 1147) is unchanged.
+- **The launcher, RULED, built plainly.** `launcher.IDLE_S = 10 * 60` (addendum 1870, *"10 minutes"*). `NIGHT_CAP = DAY_CAP = 5` (addendum 1881, *"lets jump restarts to 5 per session"*). The old values are struck in place with dated notes, and the three reason strings now read the constants.
+
+**What the mechanism does that the check does not require.** It names every counted session (pid, name, kind, file) and every spare it skipped, so a collision can be found and closed. It fails closed, and named, when the board is unread. It vouches only a name the board binds, so a generated title, a default name or a `name (2)` is never vouched.
+
+**Simulation.** `scripts/mc_cl1553_one_tree.py` was GREEN on seeds 1553, 20261222 and 2246469439 (record `artifacts/mc_cl1553/one_tree_1dfa1a147.json`):
+- O2 + C3 lets 0 two-in-a-tree acts through, refuses 0 lone builders that sit beside a spare, lets 0 namesake acts through, and refuses 0 shared-tree roles;
+- O2 alone lets 544 to 599 two-in-a-tree acts through;
+- counting spares refuses every lone builder that sits beside a spare.
+
+The first gate (`scripts/mc_cl1553_peer_name.py`, 5ccb88bc) is RED by its own pre-registration on Q2. Every generated act it allowed had NO recorded source, and today's rule allows exactly the same acts, so O2 adds 0. That older admission is logged as CL-1558.
+
+**Tests.**
+- `tests/test_cl1553_peer_name_one_tree.py` (new, 9). All 9 are RED on 1e18faf7, because `Entry.cwd` and `reading(bound=, one_tree=)` do not exist there (`research/data/R-CL1553/plants_on_head.out`). All 9 pass after.
+- `tests/test_cl935_launcher.py`: `test_p2_at_59_minutes_nothing`, `test_p3_night_two_launches_already_tonight_nothing` and `test_p9_day_two_launches_already_today_third_refused` were edited by function identity to the ruled values, each keeping its old value struck. 16 collected before and after, 16 passed.
+- Focused (test-select-5, 4 paths, 11 files): 190 collected, 190 passed (`research/data/R-CL1553/focused_build.txt`).
+
+**Logged in this hand.** CL-1558 (K07, F252, owner A15, ruling-held): the identity reading treats an entry that records no `nameSource` as declared. Vault d3590e3; door lines landed by A12 at 678e5d58.
+
+**Learn (step 23).** Section 5's gate imported estate modules from the live tree for its store leg, so its record was written under the live tree's `artifacts/` and had to be moved. The second gate imports no estate module.
+
+RULINGS: R-CL643-1, extended for CL-1553 (O2 + C3): self-resolved, PROVISIONAL, READY, and in amos-assistant's queue for Hussain. The narrower alternative, C1 (the one-tree rule only on the background `"peer"` path), is stated in the note's section 7. R-CL935-1's IDLE_S and caps: RULED, addenda 1870 and 1881, built as ruled.
+
+LEFTOVERS:
+- whether an entry with no recorded nameSource is declared waits for Hussain's ruling `RULING CL-1558`
+- the extension of R-CL643-1 waits for Hussain's ruling `RULING CL-1553`
+
+FILES. `adaptive_apex/governance/session_identity.py`, `adaptive_apex/governance/launcher.py`, `tests/test_cl935_launcher.py`, `tests/test_cl1553_peer_name_one_tree.py` (new), `research/data/R-CL1553/plants_on_head.out`, `research/data/R-CL1553/focused_build.txt` at 00eaccbd; `research/R-CL643-1-peer-name-four-steps.md` with its refetch and verify records, `scripts/mc_cl1553_peer_name.py`, `scripts/mc_cl1553_one_tree.py`, `artifacts/mc_cl1553/` (the commits above); `MILESTONE_LEDGER.md` (this addendum).
