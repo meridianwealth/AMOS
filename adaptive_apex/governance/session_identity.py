@@ -92,6 +92,9 @@ class Entry:
     cwd: Optional[str] = None
     spare: bool = False
     vouched: bool = False
+    #: F252 / CL-1558 (N0+, PROVISIONAL on R-CL1558-1): set by `vouch` on a source-less entry that bears a BOARD
+    #: name but did not start in that name's bound worktree; it reads generated.
+    unbound: bool = False
 
     @property
     def parked(self) -> bool:
@@ -106,10 +109,17 @@ class Entry:
     @property
     def generated(self) -> bool:
         """The registry SAYS the name was generated: a recorded source other
-        than "user" (measured: "derived"). An entry recording no source at
+        than "user" (measured: "derived"). ~~An entry recording no source at
         all is an older registry shape and reads as declared, named by
-        `source_word` (R-CL643-1)."""
-        return bool(self.name_source) and self.name_source != USER and not self.vouched
+        `source_word` (R-CL643-1).~~ *Dated note, 2026-12-22 (F252 / CL-1558,
+        PROVISIONAL on R-CL1558-1, research/R-CL1558-1-no-source-four-steps.md):
+        the source-less entries measured are daemon spares and NAMED sessions
+        moved to the background (amos-assistant's own, 81736, whose job record
+        reads "user"), not an older shape. They stay declared and named
+        "source unrecorded", except on the routes, where a source-less BOARD
+        name outside its bound worktree reads generated (`unbound`, set by
+        `vouch`).*"""
+        return (bool(self.name_source) and self.name_source != USER and not self.vouched) or self.unbound
 
     @property
     def declared(self) -> bool:
@@ -119,6 +129,7 @@ class Entry:
     def source_word(self) -> str:
         return ("declared" if self.name_source == USER else
                 f"{self.name_source}, vouched by its bound tree (CL-1553, PROVISIONAL)" if self.vouched else
+                "source unrecorded, a board name outside its bound tree (CL-1558, PROVISIONAL)" if self.unbound else
                 f"generated ({self.name_source})" if self.generated else "source unrecorded")
 
 
@@ -284,6 +295,8 @@ def vouch(entries: Sequence[Entry], bound: Optional[Mapping[str, str]]) -> List[
         if (e.name_source == PEER and e.kind == "bg" and b and e.cwd
                 and canon(e.cwd) == canon(b)):
             e = replace(e, vouched=True)
+        elif not e.name_source and b and not (e.cwd and canon(e.cwd) == canon(b)):
+            e = replace(e, unbound=True)            # CL-1558 (N0+): a source-less board name, outside its tree
         out.append(e)
     return out
 

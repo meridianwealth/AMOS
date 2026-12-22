@@ -1,0 +1,3 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1558_no_source.py::test_plant_a_source_less_board_name_outside_its_bound_tree_holds_nothing
+1 failed, 3 passed in 1.71s
