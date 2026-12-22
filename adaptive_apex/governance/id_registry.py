@@ -3661,6 +3661,10 @@ CL_DISPOSITION: dict = {
     # F268 / CL-1119 (session A3, 2026-12-22): Kraken's 0.001 BTC cap KEPT as RULED (R-CL1119-1, addendum 1886),
     # its refusal names the ruling. Build e9742667, ledger addendum 1887
     "1119": FOLDED_DONE,
+    # F231 / CL-1557 (session A12, 2026-12-22, ledger addendum 1894; vault 5c24b775): the fault door asks the
+    # break-test lens: a performed test covering the owner module is answered (missed -> CAUGHT later, or unrelated).
+    # Build 67eefe7ad
+    "1557": FOLDED_DONE,
 }
 
 

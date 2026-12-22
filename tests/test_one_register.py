@@ -3115,6 +3115,7 @@ FOLDED_CL_IDS = frozenset({
     "1208",  # FOLDED_DONE - the probe re-sends a SELL only on a TRANSIENT answer, retries reads only once accepted (F268, afdd305c, addendum 1868)
     "1209",  # FOLDED_DONE - the probe guards raise ProbeHalt, no bare assert (F268, afdd305c, addendum 1868)
     "1119",  # FOLDED_DONE - Kraken 0.001 BTC cap kept as RULED R-CL1119-1, refusal names it (F268, e9742667, addendum 1887)
+    "1557",  # FOLDED_DONE - the fault door asks the break-test lens whether a covering test missed the fault (F231, 67eefe7ad, addendum 1894)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
