@@ -131,6 +131,11 @@ UNSIZED_BELOW_FLOOR = "UNSIZED_BELOW_FLOOR"
 NO_EVIDENCE = "NO_EVIDENCE"
 NON_POSITIVE = "NON_POSITIVE"
 SIZED = "SIZED"
+#: F284 / CL-1135 (R-CL1135-1, RULED by Hussain, ledger addendum 1834, "yes"): a TIMING route whose
+#: exposure-matched intercept over its own instrument held is not positive, or cannot be measured, is sized
+#: ZERO. Its mean may be positive: that is the instrument's drift at the timer's exposure, which the HOLD
+#: route carries (addendum 533 R4), not timing.
+NO_TIMING_EDGE = "NO_TIMING_EDGE"
 
 PROVENANCE = ("shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist "
               "out-of-sample growth; derived form in evidence_sizing.py); "
@@ -284,7 +289,9 @@ def evidence_sizing(returns: Sequence[float], *,
                     floor: int = MIN_FORWARD_OBS,
                     exposure_now: Optional[str] = None,
                     fixed_fees: Optional[Sequence[float]] = None,
-                    fees_in_path: bool = False
+                    fees_in_path: bool = False,
+                    benchmark_returns: Optional[Sequence[float]] = None,
+                    timing_route: bool = False
                     ) -> EvidenceSizing:
     """The sizing record for one forward series. Never raises on data
     (a partial or flat series is a STATUS, not a crash); raises only on
@@ -311,11 +318,30 @@ def evidence_sizing(returns: Sequence[float], *,
     replayed into each fill's charge (`paper_rate.restated_bar_path`'s
     `flat_per_side`), which is exact where subtracting it is first order
     only. The fee series is then checked and RECORDED, never subtracted a
-    second time; every statistic is the returns' own."""
+    second time; every statistic is the returns' own.
+
+    `benchmark_returns` and `timing_route` (F284 / CL-1135, R-CL1135-1, RULED by Hussain, ledger addendum
+    1834): `benchmark_returns` is the strategy's own instrument HELD, one return per step of `returns` (the
+    equal-weight mean over legs for a multi-leg strategy, R-CL-26), on the series the strategy is priced on.
+    On a TIMING route (`timing_route=True`, any route but the HOLD route) a SIZED record is re-read against it
+    (`_against_the_hold`): sized ZERO as NO_TIMING_EDGE when the exposure-matched intercept is not positive,
+    otherwise the Kelly numerator is the
+    intercept per informative step, never above today's fraction (Kelly against cash, the unbet capital's
+    return here, is the ceiling: Thorp 2006 sec. 7.1). Not on a timing route, the benchmark is RECORDED and
+    sizes nothing: the HOLD route's edge is its premium (addendum 533 R4). A timing route with NO benchmark
+    (the instrument's series is not cached over every step) keeps today's record and says in its basis that the
+    timing edge is UNMEASURED: the decision the ruling asks for cannot be taken without the series, and today's
+    ruled sizing is what stands until it can. Neither given: today's record, field for field. The intercept is
+    stated in the basis; the record gains no field (the pre-build field-for-field pins stand)."""
     from dataclasses import replace
     if fees_in_path and fixed_fees is None:
         raise EnvelopeMisuse("fees_in_path names a fee series the path carries: "
                              "pass that series as fixed_fees, to be recorded")
+    if benchmark_returns is not None and len(list(benchmark_returns)) != len(list(returns)):
+        raise EnvelopeMisuse(
+            f"benchmark_returns has {len(list(benchmark_returns))} steps against {len(list(returns))} returns: "
+            "the benchmark must be the instrument held over the SAME steps")
+    sized_on = [float(x) for x in returns]
     if fixed_fees is None:
         out = _evidence_sizing(returns, floor=floor)
     elif fees_in_path:
@@ -330,13 +356,15 @@ def evidence_sizing(returns: Sequence[float], *,
                       netted_basis=note, basis=note + "; " + out.basis)
     else:
         fees = [float(f) for f in fixed_fees]
-        out = _evidence_sizing(net_of_fixed_fees(returns, fees), floor=floor)
+        sized_on = net_of_fixed_fees(returns, fees)
+        out = _evidence_sizing(sized_on, floor=floor)
         total, steps = sum(fees), sum(1 for f in fees if f > 0.0)
         note = (f"NET of the deployed size's fixed fee: {total * 1e4:.4f} bps "
                 f"netted over {steps} fill step(s) before sizing (F101 / "
                 "CL-346, RULED addendum 837)")
         out = replace(out, netted_total=total, netted_steps=steps,
                       netted_basis=note, basis=note + "; " + out.basis)
+    out = _against_the_hold(out, sized_on, benchmark_returns, timing_route)
     if exposure_now is None:
         return out
     from adaptive_apex.testing.forward_exposure import (
@@ -350,6 +378,63 @@ def evidence_sizing(returns: Sequence[float], *,
                               "not evidence still arriving (CL-63); "
                               + out.basis))
     return replace(out, accrual="ACCRUING")
+
+
+def _against_the_hold(out: EvidenceSizing, rets: Sequence[float],
+                      benchmark: Optional[Sequence[float]], timing_route: bool) -> EvidenceSizing:
+    """R-CL1135-1's E3X-K on one record (F284 / CL-1135, RULED addendum 1834; research
+    research/R-CL1135-1-edge-against-zero.md sections 6 and 10, gate scripts/mc_cl1135_edge_benchmark_3.py)."""
+    from dataclasses import replace
+    if not timing_route or out.status != SIZED:
+        return out
+    if benchmark is None:
+        return replace(out, basis=(
+            "timing edge UNMEASURED: no instrument-held series over these steps, so the record stands as "
+            "sized against cash (R-CL1135-1, addendum 1834); " + out.basis))
+    b = [float(x) for x in benchmark]
+    n = len(rets)
+    xbar = out.n_informative / out.n if out.n else 0.0
+    mb = sum(b) / n
+    ax = sum(rets) / n - xbar * mb
+    word = (f"exposure-matched intercept {ax:.6f} a step = mean {sum(rets) / n:.6f} - exposure {xbar:.3f} x "
+            f"instrument mean {mb:.6f}")
+    if ax <= 0.0:
+        return replace(out, status=NO_TIMING_EDGE, sized_fraction=0.0, kelly_multiple=0.0,
+                       edge_at_two_kelly=0.0,
+                       basis=(f"NO TIMING EDGE: {word}, not positive: the mean is the instrument's drift at "
+                              "this exposure, which the HOLD route carries; sized ZERO (R-CL1135-1, addendum "
+                              "1834); " + out.basis))
+    full_ax = min((ax / xbar) / out.variance, FULL_KELLY_CAP)
+    sized = min(out.sized_fraction, min(1.0, KELLY_FRACTION * out.shrink * full_ax))
+    capped = sized >= out.sized_fraction
+    multiple = sized / out.full_kelly if out.full_kelly > 0 else 0.0
+    return replace(out, sized_fraction=sized, kelly_multiple=multiple,
+                   edge_at_two_kelly=sized * out.variance / TWO_KELLY_MULTIPLE,
+                   basis=(f"sized {sized:.4f} on the timing intercept: {KELLY_FRACTION} x shrink "
+                          f"{out.shrink:.3f} x min({ax / xbar:.6f} / {out.variance:.6f}, cap)"
+                          + (" [at today's fraction: Kelly against cash is the ceiling]" if capped else "")
+                          + f"; {word} (R-CL1135-1, addendum 1834); " + out.basis))
+
+
+def benchmark_over_bars(bar_dates: Sequence[str], closes_by_leg) -> Optional[list]:
+    """One instrument-held return per step of a bar path (F284 / CL-1135): step i is bar i -> i+1, the
+    equal-weight mean over legs (R-CL-26) of each leg's close ratio. `closes_by_leg` maps a leg to {date:
+    close} read from the series the strategy is priced on. None when any leg lacks a close on any bar: a
+    benchmark with a hole is UNMEASURED, never filled."""
+    dates = [str(d)[:10] for d in bar_dates]
+    legs = list(closes_by_leg.values())
+    if not legs or len(dates) < 2:
+        return None
+    out = []
+    for d0, d1 in zip(dates, dates[1:]):
+        rs = []
+        for cl in legs:
+            c0, c1 = cl.get(d0), cl.get(d1)
+            if c0 is None or c1 is None or not c0 > 0 or not math.isfinite(c1):
+                return None
+            rs.append(float(c1) / float(c0) - 1.0)
+        out.append(sum(rs) / len(rs))
+    return out
 
 
 def _evidence_sizing(returns: Sequence[float], *,

@@ -1385,6 +1385,34 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
                 "basis": ("cost floor UNMEASURED from the registry: "
                           + str(floor.get("why"))[:200]
                           + " — no flat-fee constant stands in (CL-209)")}
+    # F284 / CL-1135 (R-CL1135-1, RULED by Hussain, ledger addendum 1834): a TIMING route (every family but
+    # buy_and_hold, the HOLD route of addendum 533 R4) is sized on its exposure-matched intercept over its own
+    # instruments HELD, read from the series the leg is priced on (`t0_parity.held_series`, the cache file
+    # `_price_of` reads) on the path's own bar dates and over the SAME steps as `rets` (the a > 0 filter). Never
+    # `consumed_bars.jsonl`, whose closed bars the vendor restates (CL-1500). A hole in any leg's closes leaves the
+    # benchmark UNMEASURED, which `evidence_sizing` sizes zero on a timing route: no number stands in.
+    _timing = str(s.get("family") or "") != "buy_and_hold"
+    _bench = None
+    if _timing:
+        import csv as _csv
+        from adaptive_apex.testing.evidence_sizing import benchmark_over_bars
+        from adaptive_apex.testing.t0_parity import held_series
+        _closes = {}
+        for _leg in legs_of(s):
+            _sym, _ = held_series(_leg)
+            _f = REPO / "data" / "cache" / f"{_sym.replace('/', '-').replace('.', '_')}_daily.csv"
+            _cl = {}
+            if _f.exists():
+                with open(_f, encoding="utf-8", newline="") as _h:
+                    for _r in _csv.DictReader(_h):
+                        try:
+                            _cl[str(_r.get("date"))[:10]] = float(_r.get("value") or _r.get("close"))
+                        except (TypeError, ValueError):
+                            pass
+            _closes[_leg] = _cl
+        _all = benchmark_over_bars([d for d, _ in path], _closes)
+        if _all is not None:
+            _bench = [bv for (a, _b), bv in zip(zip(eq, eq[1:]), _all) if a > 0]
     est = estimate_budget(
         strategy_id=sid, venue=venue, floor=floor,
         declared_side_cost_bps=dial_bps / 2,  # dial is round-trip
@@ -1403,6 +1431,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         # that no tail clamp applies, never claiming one.
         book_es_fraction=(book_es or (None, None))[0],
         book_es_basis=(book_es or (None, None))[1],
+        benchmark_returns=_bench, timing_route=_timing,
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
         # in, declared provisional. This is addendum 151's LAYER-2 melt,

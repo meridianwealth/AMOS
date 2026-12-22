@@ -224,8 +224,13 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     fixed_fees: Optional[Sequence[float]] = None,
                     fees_in_path: bool = False,
                     book_es_fraction: Optional[float] = None,
-                    book_es_basis: Optional[str] = None
+                    book_es_basis: Optional[str] = None,
+                    benchmark_returns: Optional[Sequence[float]] = None,
+                    timing_route: bool = False
                     ) -> BudgetEstimate:
+    # F284 / CL-1135 (R-CL1135-1, RULED addendum 1834): `benchmark_returns` (the strategy's own instrument held,
+    # one return per forward step) and `timing_route` go to `evidence_sizing` unchanged; a timing route with no
+    # timing edge, or no benchmark, is NO_TIMING_EDGE and sized ZERO below, beside NON_POSITIVE.
     # `book_es_fraction` (F101 / CL-1183, R-CL1183-1 PROVISIONAL, research/R-CL1183-book-es-budget.md):
     # dynamic_envelope's layer-1 book ES budget, `es_budget_fraction` of the book the caller measured,
     # with `book_es_basis` saying which book and how long. It CAPS the point. 0.0 (a book below its floors,
@@ -264,7 +269,8 @@ def estimate_budget(*, strategy_id: str, venue: str,
     # so a NOT VIABLE or below-floor row still shows what has been
     # measured — evidence accumulates on the record before a size exists.
     es = evidence_sizing(list(forward_returns), exposure_now=exposure_now,
-                         fixed_fees=fixed_fees, fees_in_path=fees_in_path)
+                         fixed_fees=fixed_fees, fees_in_path=fees_in_path,
+                         benchmark_returns=benchmark_returns, timing_route=timing_route)
     ev, bound = es.as_record(), es.bound_statement
 
     if floor > ceiling:
@@ -285,6 +291,17 @@ def estimate_budget(*, strategy_id: str, venue: str,
             recommended_gbp=None, sizing_fraction=0.0,
             basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
                    f"viable but the evidence is AGAINST: {es.basis}"
+                   + ("; " + "; ".join(gaps) if gaps else "")),
+            evidence=ev, bound=bound)
+
+    from adaptive_apex.testing.evidence_sizing import NO_TIMING_EDGE
+    if es.status == NO_TIMING_EDGE:
+        return BudgetEstimate(
+            strategy_id=strategy_id, viable=True,
+            floor_gbp=round(floor, 2), ceiling_gbp=round(ceiling, 2),
+            recommended_gbp=None, sizing_fraction=0.0,
+            basis=(f"range [GBP{floor:,.0f}, GBP{ceiling:,.0f}] is "
+                   f"viable but there is NO TIMING EDGE over holding the instrument: {es.basis}"
                    + ("; " + "; ".join(gaps) if gaps else "")),
             evidence=ev, bound=bound)
 
