@@ -1,0 +1,494 @@
+{
+ "version": 1,
+ "note": "research/R-CL1102-1-d-limit-units.md",
+ "claims": [
+  {
+   "key": "0663232c39634ca6",
+   "claim": "Markov (B) is carried as a risk to the floor, not to the unit. On fat-tailed live fills any relative width can be met at n = 30 by luck.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Risk assessment stated only in the research note",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "0dc4911a8452581b",
+   "claim": "H = 480 was chosen a priori in R-F68-1 at 8 fills a week.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F68-forward-cost-basis.md",
+   "why": "HORIZON=480 in script; a-priori rationale only in note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "115ee70de02742b6",
+   "claim": "That is a trade between the ruled basis and the fill budget, and it is his to make.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Judgement statement only in the note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "1362103d6f85a9e4",
+   "claim": "Why not D2. D2 keeps a ruler 2x finer, and amends the spec to say so.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Recommendation rationale; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "1887e2313cc369b2",
+   "claim": "The three legs agree that D1 is the ruled ratio and D0 is not.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Synthesis of the legs appears only in the note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "1bcea19fa21a17dd",
+   "claim": "world (R / d, s): 1.5, 0.25; D0 N50: 30; D0 MISS: 0.000; D1 N50: 48; D1 MISS: 0.000; STOP (both): 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "30/0.000/48/0.000/1.000 in all three seeds",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "201af26fb09387c4",
+   "claim": "That changes the ruled basis to fit the code: R3's \"nothing about the check may be changed to accommodate the build\", in reverse.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Argument invoking R3; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "211baa6081972ccc",
+   "claim": "Why they disagree (FIX_DRILL step 9: a stale reading, not an overturned assumption). When T-R3 was written, (c) and (d) read the dial in the same unit, so \"25% of the dial\" WAS 4x finer than (c)'s line.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Reading of history; only the research note states it",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "22164ed72a152d35",
+   "claim": "RULINGS: R-CL1102-1 (D1, the per-fill reading of \"25% of the dial\"), asked of Hussain after step 4;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "No ledger addendum for R-CL1102-1 found; note only",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "2a1c6a2d8f896e37",
+   "claim": "The records are artifacts/mc_cl1102_d_limit_units/seed_<n>.txt (three).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "Exactly three seed_<n>.txt files exist",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "2bd3a50555e53571",
+   "claim": "world (R / d, s): 1.5, 0.5; D0 N50: 30; D0 MISS: 0.002-0.004; D1 N50: 61-62; D1 MISS: 0.000; STOP (both): 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "N50 30, MISS .002-.004, D1 61-62 across seeds",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "310afc533e3609ae",
+   "claim": "Why D1. It is the only option that keeps T-R3's ruled basis (the 4x ratio) true since F68 #1 corrected (c).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Recommendation rationale; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "34af686a25bef1b9",
+   "claim": "world (R / d, s): 4.5, 1.0; D0 N50: 81-82; D0 MISS: 0.014-0.030; D1 N50: 211-213; D1 MISS: 0.000; STOP (both): 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_20261222.txt",
+   "why": "D0 81-82, MISS .014-.030; D1 211-213",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "3e4b8f7b99cf9279",
+   "claim": "Small N per cell: yes, 2 to 9 fills.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "2-9 fills stated only in the research note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "42b545a110329a62",
+   "claim": "value: \"a stage gate needs the 95% CI half-width of mean shortfall to be at most 25% of the F28 cost dial, with an n>=30 floor\"",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "amos_testing_loop_v3.yaml",
+   "why": "Value string matches verbatim",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "42c8892ebf79821a",
+   "claim": "when: before F68 #1 (the CL-208 slip); (c)'s line, in the sample's unit (per fill): the round-trip dial, read per fill; (d)'s ruler (today, D0): 0.25 x round trip; ruler : line: 4x, as ruled",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "Comment: pre-fix per-fill sample compared to round-trip dial",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "44bc5b427066123a",
+   "claim": "world (R / d, s): 4.5, 0.25; D0 N50: 68; D0 MISS: 0.000; D1 N50: 137; D1 MISS: 0.000; STOP (both): 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "68, 0.000, 137, 0.000 on all seeds",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "458e57215a243377",
+   "claim": "Classification. This is a decision-path number (the (d) limit halves) and a reading of ruled text.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Classification judgement; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "573ea7d053dcb84e",
+   "claim": "If he reverts, D0 stands, and the units record (built in F68 #2) states the 2x ratio.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Conditional plan appears only in the research note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "5a453b213aea6af6",
+   "claim": "The stores (step 1): the floor decides all 9 today under D0, and D1 delays two.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Store findings stated only in the research note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "62610449f516a4ed",
+   "claim": "D0 nearly delivers it too. Its MISS is at most 0.030, so on bounded fills the empirical-Bernstein width's own conservatism keeps D0's mean mostly within 0.25 d.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_7731102.txt",
+   "why": "Max D0 MISS is 0.0300",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "69974257d9219b2b",
+   "claim": "A settled ruling it re-opens: addendum 691's \"(d) is the ruled text\", which was an engineering pre-commitment in F68 #1's note (R-F68-1), not a ruling by Hussain.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Ledger 691 says (d) is yaml-ruled; characterization is note-only",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "7057015d20b3b3c4",
+   "claim": "D0 departs from the RULED RATIO in its limit, which is the defect P-D0 pins.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "P-D0 limit/d 0.5 against ruled 0.25, RED",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "706e48d52bd25b9a",
+   "claim": "when: since F68 #1 (addendum 691); (c)'s line, in the sample's unit (per fill): the PER-FILL dial (round trip / 2); the margin 0.5 widens the BAND, not the dial; (d)'s ruler (today, D0): 0.25 x round trip = 0.5 x per-fill dial; ruler : line",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "d_fill = round trip/2; margin 0.5 widens band; 0.25RT=0.5 d_fill",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "74a6f275666d09e2",
+   "claim": "RULINGS: R-CL1102-1, recommendation D1 (the ruled 4x ratio, the per-fill dial), with D0 as the named alternative (the words as read since F68 #1: a smaller realised miss than its limit suggests, at half the fills).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Recommendation text only in the note; no ledger addendum",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "779683c829fe972e",
+   "claim": "F68 #1 fixed (c)'s unit, and left (d)'s words read as before.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "Comment says F68 fixed (c) units; (d) unchanged",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "79661eba8dcfdbbd",
+   "claim": "The spec's own basis (step 3): it asks for 4x, which only D1 gives.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Spec-basis finding stated only in the note",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "7f4592e849bce34c",
+   "claim": "Reading it against the band, 1.5 x the per-fill dial, would give 0.375 per-fill dials.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "COST_MARGIN 0.5 gives 1.5 d_fill; times 0.25 is 0.375",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "814d729389ec6347",
+   "claim": "The basis is the ruled intent, and D0 departs from it, so D0 is broken by the spec itself. D2 writes that departure into the spec, so it is broken the same way.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Argument and recommendation, no primary source settles it",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "880fd810bd5b3855",
+   "claim": "That is R-CL1086-2's ground (the EB width), unchanged here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "R-CL1086-2 EB width real in code; framing only in note",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "8a8874af5f8a1c25",
+   "claim": "(d)'s limit is 25% of the PER-FILL dial: the dial (c) reads, halved from the round trip t2_promotion_gate holds, so that the ruler is 4x finer than the line, as T-R3's basis rules.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Proposed D1 definition; only the research note states it",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "9186a22d9e56ef7d",
+   "claim": "Addendum 691 recorded \"Condition (d) is the ruled text, not a slip\", which was right about the words.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 691 contains 'Condition (d) is the ruled text, not a slip'",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "92f5d20f898c38fc",
+   "claim": "That is a new number with no ruled basis, and it is not an option.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Judgement that number lacks ruled basis; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "a01af81b34bd0169",
+   "claim": "world (R / d, s): 4.5, 0.5; D0 N50: 70; D0 MISS: 0.000; D1 N50: 147; D1 MISS: 0.000; STOP (both): 1.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "70, 0.000, 147, 0.000 on all seeds",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "a64e736e5f8c9126",
+   "claim": "So it goes to Hussain (section 51 / drill step 6), and is NOT built on this note alone.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Routing recommendation; research note only",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "a7fc6cd879690653",
+   "claim": "On his ruling, the build is one line in promotion_judge.shortfall_ci_gate (limit = 0.125 * cost_dial_bps, with the round-trip dial still passed), plus the units record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Proposal text only; code still has limit = 0.25*dial",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "aa3ac27877644047",
+   "claim": "A separate dated note corrects the CL-1102 register row's effect sentence (step 1, section 2.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Only the research note says it; no ledger/store note found",
+   "run": "caf02ada-4e4c-4665-9499-eaf141af0662"
+  },
+  {
+   "key": "ab92af76339c82d1",
+   "claim": "This weakens the case for D1 on outcome, and leaves it on the ruled basis alone.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Interpretive recommendation text, note only",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "ad146981b50c0728",
+   "claim": "The cost of the change is step 1's census: two of 9 strategies stop later (S-BG-7669 from 30 to 39 fills, S-BG-7685 from 30 to 43), on the plug-in width with 2 to 9 fills each.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Census figures appear only in research note; no gate record",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "bbab011026faabe7",
+   "claim": "Verdict: GREEN on every seed. K1 and K2 hold, P-D0 and P-OUT are RED, and the twin is GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_20261222.txt",
+   "why": "All seeds: K1, K2 hold, plants RED, GREEN",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "c2999961e0fe95e5",
+   "claim": "D1 delivers the ruled ratio. At its stop the mean lies within a quarter of the line on every path (MISS 0.000).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "D1 MISS 0.0000 and STOP 1.000 in every world",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "c7f6a6ef122abf64",
+   "claim": "basis: \"chosen a priori — the ruler must be 4x finer than the line it checks; n>=30 is the standard CLT floor\"",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "amos_testing_loop_v3.yaml",
+   "why": "Basis string matches verbatim",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "cbafa08ecb8310af",
+   "claim": "The cost of D1 is about 1.6x to 2.6x the fills to stop. Read against the stores' fill rates (step 1: 17 to 122 a year per strategy, around 30 typical), the median strategy at R = 4.5 d stops at about 2.3 years under D0 and about 4.6 years u",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Ratio fits records; years and fill rates are note-only",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "d1ca3fd744d4256b",
+   "claim": "amos_testing_loop_v3.yaml, T-R3_measurement_precision:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "amos_testing_loop_v3.yaml",
+   "why": "Key T-R3_measurement_precision exists at line 92",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "d32f61f767fcabaf",
+   "claim": "Step 4 measures it on the shipped empirical-Bernstein width on the pooled sample (R-CL1086-2) and in the CL-1086 worlds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Planned step 4; EB width exists but plan unrecorded",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "db23074cbf7668b6",
+   "claim": "The gate ran on 2026-12-22 on seeds 1102, 20261222 and fresh 7731102, with 500 paths per world.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "Three seeds, paths=500 in headers; run date unchecked",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "de4450a02af225c1",
+   "claim": "R-F68-1's margin is a containment tolerance on that line (EMA 2005: a margin is not a precision target), so the ruler stays dial / 4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1102-1-d-limit-units.md",
+   "why": "Interpretation citing external EMA 2005; only research note",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "e7fbbfb23dcb263e",
+   "claim": "But the words now produce a ruler only 2x finer than the corrected line, which the spec's own basis does not allow.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "Arithmetic: 0.25 RT / (RT/2) gives 0.5, ruler 2x finer",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "f9172606e5e2cffe",
+   "claim": "The ruled thing is the RATIO, 4x, between the ruler and the line.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "amos_testing_loop_v3.yaml",
+   "why": "Basis states ruler must be 4x finer than the line",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  },
+  {
+   "key": "fbd981e28956eb22",
+   "claim": "Disclosed: one 20-path smoke run on seed 1 was written to scratch before the gate was committed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1102_d_limit_units/seed_1102.txt",
+   "why": "Scratch smoke run leaves no readable record",
+   "run": "9bdd5a3e-b311-4153-906b-42a52a691fdb"
+  },
+  {
+   "key": "ffdf2b12a84799b3",
+   "claim": "\"25%\" is that ratio written against \"the dial\". The line (d)'s ruler checks is condition (c)'s line, \"paper shortfall inside the F28 cost dial\" (T1_exit_up), which the code reads as follows:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "limit = 0.25 * cost_dial_bps; comment cites T1_exit_up",
+   "run": "07bf1544-42af-4e40-8603-43e0269cc257"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "07bf1544-42af-4e40-8603-43e0269cc257",
+   "cost_usd": 0.4240575,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "9bdd5a3e-b311-4153-906b-42a52a691fdb",
+   "cost_usd": 0.3608949,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "caf02ada-4e4c-4665-9499-eaf141af0662",
+   "cost_usd": 0.2438079,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1102-1-d-limit-units.md",
+ "rows": [
+  {
+   "key": "2363d91a845b527f",
+   "url": "https://ar5iv.labs.arxiv.org/html/1904.01566",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Phrases confirmed only through tool paraphrase, never verbatim text",
+   "run": "d9961f7a-b3dd-46ce-b0f4-14ecfb1de611"
+  },
+  {
+   "key": "e51f0037e4ada8c3",
+   "url": "https://lakens.github.io/statistical_inferences/08-samplesizejustification.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via WebFetch summarizer, not verbatim page text",
+   "run": "d9961f7a-b3dd-46ce-b0f4-14ecfb1de611"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "d9961f7a-b3dd-46ce-b0f4-14ecfb1de611",
+   "cost_usd": 0.13218280000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}
