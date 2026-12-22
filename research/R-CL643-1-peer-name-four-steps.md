@@ -136,7 +136,7 @@ Every entry acts once.
 **What the miss is, from the gate's own by-source split** (reported, not a bar):
 - Every Q2 act o2 allows carries NO recorded source (`None`: 282, 309, 328).
 - o0, today's rule, allows exactly the same counts, with the same source, on every seed.
-- So the peer extension adds **0** allowed generated acts on any seed. o1 adds 773 to 812 (`peer`), which is what it was built to show.
+- So the peer extension adds **0** allowed generated acts on any seed. o1 adds ~~773 to 812~~ 752 to 812 (`peer`; corrected 2026-12-22, `tools/verify_claims.py` read WRONG: the fresh seed gave 752), which is what it was built to show.
 
 The miss is R-CL643's own older-shape rule (`session_identity.Entry.generated`: *"An entry recording no source at all is an older registry shape and reads as declared"*), which O2 does not touch. Section 4 set Q2's bar over all generated names when it should have set it over the change. That is a mis-set bar, and it is recorded here, not re-set (R3).
 

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL643-1-peer-name-four-steps.md",
+ "rows": [
+  {
+   "key": "2b239c503a43bf3d",
+   "url": "https://code.claude.com/docs/en/agent-view",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes returned only via extraction tool; no raw text.",
+   "run": "3f592a96-1a30-4e80-8f54-b650d81b3622"
+  },
+  {
+   "key": "5b08c56a29683c63",
+   "url": "https://code.claude.com/docs/en/sessions",
+   "verdict": "VERIFIED",
+   "why": "All three quotes in raw page text; claims match.",
+   "run": "3f592a96-1a30-4e80-8f54-b650d81b3622"
+  },
+  {
+   "key": "8673be442c4785b3",
+   "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool refused verbatim, returned summary and extracted quotes.",
+   "run": "3f592a96-1a30-4e80-8f54-b650d81b3622"
+  },
+  {
+   "key": "df9609473e6ddbd2",
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Raw page saved to file I couldn't open; no verbatim.",
+   "run": "3f592a96-1a30-4e80-8f54-b650d81b3622"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "3f592a96-1a30-4e80-8f54-b650d81b3622",
+   "cost_usd": 0.1747693,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
