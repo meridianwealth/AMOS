@@ -296,3 +296,28 @@ No practice read reads a weeks-old base. W3 reads two points the close already h
 If he declines W3, the fallback is **K325 kept**, with CL-1457's drafts as the only route. That leaves today's yield unchanged, which is the finding.
 
 **A second question for him, apart from this one:** G's ruled base reading assumed a close runs at the fold's head. CL-861 moved runs to the tip. This note names the moved premise and builds nothing on it.
+
+## 4. Step 4 — pre-registration (committed alone, before the gate is committed)
+
+**Four-step: step 4 of 4, pre-registration.**
+
+**The gate:** `scripts/mc_cl1463_t_three_point.py`, R24 literal `"R-CL1463-1"`. It is committed alone, in its own commit after this one, and is not edited before the results. It holds the seven policies of step 3 (K, K325, B, W, W2, W3, O) exactly as described there, and the world model of its docstring. World shares are frozen from step 1's counts: OWN_CODE 0.03, OWN_VAULT 0.01, PRE 0.20, POST 0.38, ENV 0.33, FLAKY_OWN 0.05, jittered ×U(0.5, 1.5) per world. Reds per close are drawn from (1, 2, 3, 4, 4, 5, 8, 14), shaped a priori on the measured median of 4 and p90 of 14. q ~ U(0.2, 0.9). The cap is MAX_REDS = 4.
+
+**Runs:** `--plants`, then `--seeds 101-140 --worlds 50 --closes 40` (the fixed seed range), then `--seeds 201-240 --worlds 50 --closes 40` (the fresh range). Seeds 1-3 were dev and are not counted.
+
+**Plants, each RED for the policy named and GREEN for its twin (all must hold, or the gate is RED):**
+- P1 a close with one OWN_VAULT red (F142): B passes it (wrong), W3 blocks it.
+- P2 a close with one POST red: B blocks it, W3 passes it.
+- P3 a close with one PRE red: K325 blocks it, W3 passes it.
+- P4 a close with one OWN_CODE red: every policy blocks it (W3 included).
+- P5 a close with six PRE reds (over the cap): W3 blocks it (fails closed).
+- P6 a close with one ENV red: K325 blocks it, W3 passes it.
+
+**Criteria for "the recommendation holds"** (chosen a priori in this section, after the dev run of seeds 1-3; that order is stated, not hidden). Each must hold on BOTH seed ranges:
+- H1: W3's false-block rate is ≤ 0.40 and at least 0.50 below K325's.
+- H2: W3's false-pass rate is ≤ 0.08.
+- H3: W3's false-pass rate is ≤ W's (the refinement is no worse than what it refines).
+
+**Verdict:** GREEN if every plant and H1-H3 hold on both ranges, else RED with each failing clause named. A GREEN does not adopt anything. It states that step 3's recommendation holds on the model, for the ask. The decision is Hussain's (R-F91-7 RATIFIED).
+
+**Results** go in their own section, citing this pre-registration's commit.
