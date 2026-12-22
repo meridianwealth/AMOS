@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL77-2-hunt-wiring-four-steps.md",
+ "rows": [
+  {
+   "key": "4d030f32c4dfcf65",
+   "url": "https://arxiv.org/html/1209.3963v8",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Phrase seen only in tool summary, Section 4.3",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  },
+  {
+   "key": "4ed0618c895e7e66",
+   "url": "https://arxiv.org/html/1106.3670v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  },
+  {
+   "key": "5f506e4b35a8f200",
+   "url": "https://arxiv.org/html/1207.0187v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only summary; tail 'at level q1' unconfirmed",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  },
+  {
+   "key": "91fa7525fb2d6c6f",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3496575/fullTextXML",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both phrases only via summary; read covered 100k of 125k",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  },
+  {
+   "key": "c02d7a50e962b3aa",
+   "url": "https://arxiv.org/html/1402.3019",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only in summarizer output, Introduction",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  },
+  {
+   "key": "e430f2ee779f3b0e",
+   "url": "https://arxiv.org/html/1603.05766v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary split sentence, normalised symbols; no verbatim text",
+   "run": "acc892c4-fdf0-40f9-bb84-8974e1a194e0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "acc892c4-fdf0-40f9-bb84-8974e1a194e0",
+   "cost_usd": 0.1307757,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}

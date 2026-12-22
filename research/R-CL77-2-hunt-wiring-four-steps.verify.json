@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "note": "research/R-CL77-2-hunt-wiring-four-steps.md",
+ "claims": [
+  {
+   "key": "0d26c3383736810f",
+   "claim": "seed (fresh): 20261225; C1 sweep untouched (mismatches; snapshots): 0; 554; C2 W1b = O2c (p / set): 0 / 0; C3 power W1b vs W0 (W1b-only discordant; FDR ± 99%): 0.488 vs 0.000 (293; 0.006 ± 0.012); C4 FDR at 10% / 50% lost: 0.007 / 0.006",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "All seed 20261225 figures match artifact",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "317a53e660323813",
+   "claim": "The recommendation (section 7) stands.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-2-hunt-wiring-four-steps.md",
+   "why": "Artifact GREEN supports it; recommendation itself only in note",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "40fafde397e2cb42",
+   "claim": "At each calendar-quarter boundary, keyed by RUN date, the job tops every capped look up to draws_needed(m) and writes the phase-end BHY record beside the per-look 5% spawns and the weekly judge BHY's promotions.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-2-hunt-wiring-four-steps.md",
+   "why": "Quarter-boundary job design only in research note",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "498f1765f2386c2c",
+   "claim": "the 999-draw record discovers nothing;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "power_w0 0.0 at both seeds",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "59c3267d298db364",
+   "claim": "The recommendation does not change: W1b, record-only. The sweep's look snapshots its stream and frame when its 999-draw p ≤ 0.010, and its 5% verdict is unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-2-hunt-wiring-four-steps.md",
+   "why": "Recommendation text only in research note; gate simulates it",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "609d9ef9cb61689c",
+   "claim": "60 worlds a seed, m = 100.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "worlds 60; M=100 in mc_cl77_bhy_reach.py",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "6c9c06a8a4bd3c66",
+   "claim": "W1b recovers about half the planted edges at an FDR near 0.006;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "power_w1b about 0.5, FDR 0.0067 and 0.00625",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "82fe4a6c99125570",
+   "claim": "Plants, at seed 20261224, each RED on its own criterion:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "All three plants red_on_it true on own criterion",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "9202e6d44fd4a794",
+   "claim": "late-snapshot: C2 fails (191 phase p-values differ);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "late_snapshot C2 fails, p_mismatches 191",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "a80db8722625e206",
+   "claim": "The gate under test was the blob pinned in section 8 (mc_cl77_2_snapshot_job.py a91cb5f2, mc_cl77_bhy_reach.py 19e983df), checked on disk before scoring.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "Pins a91cb5f2 and 19e983df recorded in artifact",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "dcfb6eb7d08ec95a",
+   "claim": "seed (fresh): 20261224; C1 sweep untouched (mismatches; snapshots): 0; 539; C2 W1b = O2c (p / set): 0 / 0; C3 power W1b vs W0 (W1b-only discordant; FDR ± 99%): 0.508 vs 0.000 (305; 0.007 ± 0.010); C4 FDR at 10% / 50% lost: 0.005 / 0.000",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "All seed 20261224 figures match artifact",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "f870345a2d029afb",
+   "claim": "Record: artifacts/mc_cl77_2_replicate.json, GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "Artifact exists with verdict GREEN",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "ff9b74dcf884b95c",
+   "claim": "data-date: C2 fails (31 discoveries differ).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl77_2_replicate.json",
+   "why": "data_date C2 fails, set_mismatches 31",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  },
+  {
+   "key": "fffb3fcbc45eb18a",
+   "claim": "Reason in one line: it is the only option that lets the ruled control discover at the real m (W0 cannot: section 5, power 0.000) without putting 1-3 CPU-hours a day on the loop that decides spawns (section 3), and it moves nothing ruled or ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL77-2-hunt-wiring-four-steps.md",
+   "why": "Rationale and CPU-hour figures only in research note",
+   "run": "8e81056d-0ede-460a-b1e5-2977e8d77ed8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ff5510cd-e166-45f5-afff-a8c2cf6a1c81",
+   "cost_usd": 0.29063880000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "8eb4ee74-0db6-4c6e-ad1b-fe5696ff6d42",
+   "cost_usd": 0.2845153,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "8e81056d-0ede-460a-b1e5-2977e8d77ed8",
+   "cost_usd": 0.311099,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
