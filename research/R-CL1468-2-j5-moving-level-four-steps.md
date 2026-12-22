@@ -7,7 +7,9 @@ it is built. Option (ii) was tested and FAILS by its own pre-registered rule
 the finding into an ask; building a disk-load reading is engineering and is step 1's own measurement. Research only:
 nothing is built and nothing about the gate is changed (R3).
 
-**Four-step: step 1 of 4**
+~~Four-step: step 1 of 4~~ (struck 2026-12-22 at step 2)
+
+**Four-step: step 2 of 4**
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -111,3 +113,39 @@ jobs (suites, gates, numpy worlds) can. O1 stays the fallback. O4 still re-opens
 **Agreement (step 1b):** the CPU rounds of R-CL1468-1, today's cpu pairs and the mem pairs agree that CPU busy share
 cannot see what moves J5; the mem pairs add that memory bandwidth does move it, through SHARED. Disk load moves the
 OTHER arm (step 1.2). The two loads disagree on which arm they move, which is Bulej s.4.5's different-bottleneck case.
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Found by a research-leg agent (its return kept as `research/cl1468/sources_leg_r2_2026-12-22.md`), then **each re-read
+from its raw bytes** in the session scratchpad on 2026-12-22 (addendum 1833), never committed. Every quote below was
+found exactly in the raw text with tags stripped; the one exception is noted. Grades: A peer-reviewed and replicated;
+B practitioner-measured, self-published (seller named); C marketing or anecdote; E worth pre-registering.
+
+| # | Grade | Source | Raw read (bytes, sha256) | Quote, exact | Bears on |
+|---|---|---|---|---|---|
+| 1 | A (peer-reviewed, NOT replicated) | Bulej et al., "Duet Benchmarking", ICPE '20, https://ar5iv.labs.arxiv.org/html/2001.05811 | 247,816, 910b004acca2 | s.4.5: "may not improve accuracy when comparing workloads with very different bottleneck resources"; "no reason to expect any resource sharing interference to impact most different resources equally" | J5's two arms answer different loads (step 1.2 and 1b measured it): pairing them does not cancel the load |
+| 2 | A (peer-reviewed, NOT replicated) | Daly et al., change-point detection in CI, ICPE '20, https://ar5iv.labs.arxiv.org/html/2003.00584 | 135,492, ed6d9b43593a | "Using a static threshold (e.g., 10%) led to a lot of alerts for changes on noisy tests" (exact but for the page's maths rendering of "10%"); canaries "tell us nothing about the software we are testing, but a lot about the test system"; false positives "between 40% and 80%" | **argues the other way** on one-shot static bars; its canary is a reading of the test system's own state, the shape of O3's census |
+| 3 | A (peer-reviewed, NOT replicated) | Leitner & Cito, "Patterns in the Chaos", TOIT 2016, https://ar5iv.labs.arxiv.org/html/1411.2429 | 340,276, 888fe07d2673 | "performance in EC2, as well as IO in Azure, seems almost chaotic"; "not able to observe any strong indication that would support an impact of the time of the day" | **argues the other way** on a scheduled window, in a cloud whose load is other tenants'; ours is our own sessions' |
+| 4 | B (a self-published preprint as read; sells nothing; venue not shown on the page) | Duplyakin, Uta, Maricq & Ricci, "In Datacenter Performance, The Only Constant Is Change", https://ar5iv.labs.arxiv.org/html/2003.04824 | 154,897, 02709a35ba1f | "performance change is the norm rather than the exception"; "checking stationarity across the sampled states or time intervals" | **argues the other way** on any quiet window restoring a level: I/O levels shift with nothing co-located |
+| 5 | C (the vendor's own description of its counters; no threshold) | Microsoft, "Windows Performance Monitor Disk Counters Explained", https://learn.microsoft.com/en-us/archive/blogs/askcore/windows-performance-monitor-disk-counters-explained | 57,927, 31cde8eb0c0b | % Idle Time ranges "(meaning always Idle) to 0 (meaning always busy)"; Avg. Disk Queue Length "is a derived value and not a direct measurement" | the reading step 1.2 used, and why queue length is read beside it, never alone |
+| 6 | C (one practitioner's single run) | bheisler, "Are Benchmarks From Cloud CI Services Reliable?", https://bheisler.github.io/post/benchmarking-in-the-cloud | 31,171, 0606fdea0ff1 | "differences of as much as 50% are fairly common with no change in the code at all" | against wall-clock gates on shared machines; not leaned on |
+| 7 | B (sells performance training and a paid newsletter) | Turner-Trauring, pythonspeed, https://pythonspeed.com/articles/consistent-benchmarking-in-ci | 31,200, 0d7f269940fc | "in the end you're sharing resources with other users" | against timing gates; its remedy (instruction counts) excludes I/O-bound code such as J5 |
+
+Carried from R-CL1468-1 (read in full there, 2026-12-22): Google Benchmark's reducing_variance.md, B, that a nice'd job
+"does not yield memory bandwidth or cache" (now measured on our store, step 1b); Kalibera & Jones, the ratio interval
+(option (ii), tested and failed).
+
+**NOT USED** (full text not reached as text): Laaber, Scheuner & Leitner, EMSE 2019 (PDF only; the leg saw a search
+snippet on randomized multiple interleaved trials, secondary); Maricq et al., "Taming Performance Variability", OSDI '18
+(PDF only).
+
+### 2.1 What the sources add to step 1
+
+- Source 1 explains step 1's two loads moving different arms: the ratio of two different-bottleneck arms is not
+  protected by being read in one run.
+- Sources 3 and 4 argue AGAINST O3: in clouds, time of day did not predict performance, and I/O levels shift with
+  nothing co-located. Neither measured a machine whose load is its owner's own scheduled jobs; that is our case, and
+  it is unmeasured whether the level returns to 13-15x when our heavy jobs stop.
+- Source 2 argues against any one-shot static bar on a noisy measurement, which is O1's state and CL-469's bar; its
+  remedy (a series with triage) is not a gate.
+- No source gives a threshold for an idle reading; any census or counter bound is ours to derive from data.
