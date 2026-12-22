@@ -1,0 +1,36 @@
+{
+ "R24": {
+  "basis": "pre-registered in research/R-CL1171-1-trade-range-four-steps.md section 4; NB k = 1 chosen a priori (Bacry et al. 2015: clustered events are over-dispersed)",
+  "green": "O4r as step 3 states it: I1-I3 hold on W-live and on W-sim at the fixed seeds and a fresh one",
+  "red": [
+   "--plant-head-range: (b) is lo <= count <= hi on (1, 10 ** 6), today's t2_live_run call. I1 RED: (b) reads MET with no in-sample rate.",
+   "--plant-refuse-unchecked: an unchecked (b) refuses. I2 RED: promote differs from (b)-removed.",
+   "--plant-o1-band: (b) is a family-plan 99% Poisson band counted toward promote. I2 RED."
+  ],
+  "same_path": "Healthy and planted runs score the same worlds through one function, b_condition(mode); a plant changes the mode, never the world.",
+  "seeds": {
+   "fixed": [
+    1171,
+    20261222
+   ],
+   "fresh": "--seed, any value; figures reproduce exactly"
+  }
+ },
+ "live": null,
+ "mode": "o4r",
+ "seeds": [
+  96412
+ ],
+ "sim": {
+  "96412": {
+   "I1_violations": 0,
+   "I2_violations": 0,
+   "I4_o1_refusal_share": {
+    "nb": 0.0896,
+    "poisson": 0.001,
+    "short": 0.0092
+   }
+  }
+ },
+ "verdict": "GREEN"
+}

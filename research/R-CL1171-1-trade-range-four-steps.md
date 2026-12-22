@@ -225,3 +225,44 @@ pre-registration's commit.
 **Scenario check after results:** the sources' scenarios are short spans (Wiecki: 6 months), clustering
 (Bacry) and small-count power (Krishnamoorthy & Thomson). Each one maps to a W-sim axis above, and the
 results say whether any is missed.
+
+## 5. Step 4 — results, against the pre-registration 52c449aa, gate dd3624d2 (2026-12-22)
+
+The gate was committed alone at dd3624d2, after the pre-registration 52c449aa, and run ONCE as committed.
+There was no development run. Records are in `artifacts/mc_cl1171_b_not_checked/`.
+
+| Run | Verdict | I1 violations | I2 violations | I3 (W-live) |
+|---|---|---|---|---|
+| O4r, seeds 1171 and 20261222, with W-live (`o4r_seeds_1171_20261222.json`) | **GREEN** | 0, 0 | 0, 0 | **True**: 10 of 49 measurable, S-BG-0239 ratio 4.23 and P(X >= 9) = 0.00037, S-BG-15164 ratio 17.88 |
+| O4r, fresh seed 96412 (`o4r_seeds_96412.json`) | **GREEN** | 0 | 0 | not run |
+| plant head-range | **RED** | 683, 686 | 298, 296 | not run |
+| plant refuse-unchecked | **RED** | 0, 0 | 491, 501 | not run |
+| plant o1-band | **RED** | 942, 931 | 56, 41 | not run |
+
+**I4, reported (not pass/fail):** the share of CORRECT strategies a family-plan 99% Poisson band (O1)
+would refuse. The counts are drawn from the plan itself, so every refusal is false.
+
+| Worlds | Seed 1171 | Seed 20261222 | Seed 96412 |
+|---|---|---|---|
+| Poisson | 0.0% | 0.3% | 0.1% |
+| Negative binomial, k = 1 | 10.1% | 8.7% | 9.0% |
+| Spans under 30 days | 0.6% | 0.9% | 0.9% |
+
+Under clustered fills, O1 refuses about ten times its nominal 1% of strategies that are working as
+planned. That measures Bacry et al.'s caution, and it is why O1 stays dropped.
+
+**Scenario check** (against the sources' scenarios, as pre-registered):
+- **Short spans (Wiecki):** covered by W-sim's 3-180 days. Under 30 days the band rarely refuses at
+  all, because it has no power (Krishnamoorthy & Thomson).
+- **Clustering (Bacry):** covered by the negative binomial half.
+- **Small-count power:** covered, with expected counts from 0.002 to 11.8.
+- **Missed:** regime shift as a cause (McLean & Pontiff, Wiecki). No world models it, and O4r refuses
+  nothing, so it cannot be refused wrongly. It is stated, not measured.
+
+**Agreement:**
+- **The legs agree:** code (`(1, 10 ** 6)` reads MET on every filled strategy, as the head-range plant
+  shows), sources (no threshold has a basis; small counts have no power; clustering widens dispersion)
+  and our simulation (O1 refuses about 10% falsely under clustering).
+- **They disagree on one point:** the census shows 2 of 10 departures that may be real. O4r keeps them
+  visible as information, and does not let a gate decide on a test the sources and the simulation say
+  cannot be trusted at these counts.
