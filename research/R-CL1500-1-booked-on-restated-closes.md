@@ -172,7 +172,7 @@ quotes are not verified as verbatim; they are marked and nothing below rests on 
 | # | Grade | Source | Read | Quote (location) | Scope | Bears on |
 |---|---|---|---|---|---|---|
 | S1 | A (J. Econometrics 105(1) 111-130, 2001; read in its working-paper form) | Croushore & Stark, "A Real-Time Data Set for Macroeconomists", FRB Philadelphia WP 99-4, June 1999, https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/1999/wp99-4.pdf | full text (WP) | p.1: *"the data that should be used in these studies are not the (final, revised) data available ... today, but rather the original, unrevised data available to economic agents who were around at the time."* p.34: *"Using a recent vintage of data to analyze what policymakers should have done in the past is problematic because it suggests that policymakers should have foreseen how data would be revised in the future."* | US quarterly macro aggregates, vintages 1965-1998; judging DECISIONS and forecasts. Silent on P&L records, market prices and crypto. | which vintage judges a decision |
-| S2 | A (same paper, the other way) | S1, p.30 | full text (WP) | *"the root-mean-square-forecast error is not very different when forecasts are based on real-time data as opposed to final revised data."* | as S1 | the vintage does not always change the answer |
+| S2 | A (same paper, the other way) | S1, p.30, https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/1999/wp99-4.pdf | full text (WP) | *"the root-mean-square-forecast error is not very different when forecasts are based on real-time data as opposed to final revised data."* | as S1 | the vintage does not always change the answer |
 | S3 | B (CFA Institute owns GIPS and sells verification and education; a SAMPLE policy, not the Standards) | CFA Institute, "Sample Error Correction Policy for Firms", 2021, https://www.gipsstandards.org/wp-content/uploads/2021/03/sample_error_correction_policy_firms-1.pdf | full text | p.1: *"Provisions 1.A.20 and 1.A.21 require firms to correct material errors in GIPS Reports"*; *"An error (or item) is material if the magnitude of the omission or misstatement ... makes it probable that the judgment of a reasonable person relying on the information would have been changed"*. p.3, Level 1: *"Take no action."* | firm composite reports; its example thresholds are basis points of ANNUAL return. It does not say whether a vendor's later price revision is an "error". | correct a performance record when material; below that, keep it |
 | S4 | B (index administrator; sells benchmark licences) | CF Benchmarks, "CME CF Cryptocurrency Reference Rates Methodology Guide" v17.4, 2026-08-24, https://docs.cfbenchmarks.com/CME%20CF%20Reference%20Rates%20Methodology.pdf | full text | §6, p.17: restated only *"before 23:59:59 London time of any given Calculation Day due to errors made by the Calculation Agent"* and *"will not be subject to republishing after this time."* §6.1: the restated value is *"final and not subject to any further change"*. | BRR-type 4pm London TWAP fixes; not 00:00 UTC closes, not EODHD | the other way: a crypto reference price that is fixed once published |
 | S5 | B (EODHD sells the feed) | EODHD, EOD API page, "End-of-Day Historical Prices Update Time", https://eodhd.com/financial-apis/api-for-historical-data-and-volumes | summarising fetch only: NOT verified verbatim, NOT USED for any decision | (reported) the last row is *"a partial bar that is still being written, not a settled close."* | the in-progress bar only; silent on revising a CLOSED bar | — |
@@ -399,3 +399,15 @@ and it is left to Hussain with the switch built and off.
 RULINGS: Q1 (judge R10 scope 3; restate booked T1 returns or keep as booked) answered PROVISIONALLY here:
 keep the decision record as booked, and read the re-marked figure as the performance record once Hussain says
 so. `REMARK_BOOKED` stays False until then.
+
+## 9. Step 4 — pre-registration, trial 3 (2026-12-22)
+
+**Four-step: step 4 of 4 (pre-registration, trial 3)**
+
+Trial 2's pre-registration (04471621) did not name its gate script, which ask_readiness G1 requires. This trial
+changes nothing but that: the gate is `scripts/mc_cl1500_remark.py`, committed after this section with only its
+R24 label changed, then run once to `artifacts/mc_cl1500_remark_t3.json`. The gate is a deterministic replay with
+fixed seeds, so trial 3 is expected to reproduce trial 2. It is counted all the same (three trials). Criteria,
+deciding inputs, minima and bar are those of section 7.
+
+**Deciding inputs:** c1_steps, c3_scored_paths
