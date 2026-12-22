@@ -1,0 +1,127 @@
+{
+ "R24": {
+  "red": [
+   "n1: amos-assistant or a builder moved to the background (no recorded source) is refused (Q1)",
+   "n0: a source-less name equal to a board name outside its bound tree is allowed (Q2)"
+  ],
+  "green": [
+   "n0p: Q1 and Q2 both 0 on every seed"
+  ],
+  "same_path": "one route outcome for every arm (declared, then CL-656); the arms differ only in how an entry with no recorded source is read",
+  "seeds": {
+   "fixed": [
+    1558,
+    20261222
+   ],
+   "fresh": "secrets.randbits(32) at run time, printed"
+  },
+  "legs": "S Claude Code Sessions and Agent view pages (raw, 2026-12-22); M the live registry and job records, 2026-12-22 23:00Z; X this simulation"
+ },
+ "prereg": "12fdd9ff",
+ "worlds": 400,
+ "seeds": [
+  {
+   "seed": 1558,
+   "arms": {
+    "n0": {
+     "Q1": 0,
+     "Q1_n": 1562,
+     "Q2": 279,
+     "Q2_n": 417,
+     "Q3": 431,
+     "Q3_n": 612
+    },
+    "n1": {
+     "Q1": 1562,
+     "Q1_n": 1562,
+     "Q2": 0,
+     "Q2_n": 417,
+     "Q3": 0,
+     "Q3_n": 612
+    },
+    "n0p": {
+     "Q1": 0,
+     "Q1_n": 1562,
+     "Q2": 0,
+     "Q2_n": 417,
+     "Q3": 431,
+     "Q3_n": 612
+    }
+   },
+   "verdict": {
+    "n0p_green": true,
+    "n1_red_q1": true,
+    "n0_red_q2": true
+   }
+  },
+  {
+   "seed": 20261222,
+   "arms": {
+    "n0": {
+     "Q1": 0,
+     "Q1_n": 1636,
+     "Q2": 245,
+     "Q2_n": 395,
+     "Q3": 418,
+     "Q3_n": 594
+    },
+    "n1": {
+     "Q1": 1636,
+     "Q1_n": 1636,
+     "Q2": 0,
+     "Q2_n": 395,
+     "Q3": 0,
+     "Q3_n": 594
+    },
+    "n0p": {
+     "Q1": 0,
+     "Q1_n": 1636,
+     "Q2": 0,
+     "Q2_n": 395,
+     "Q3": 418,
+     "Q3_n": 594
+    }
+   },
+   "verdict": {
+    "n0p_green": true,
+    "n1_red_q1": true,
+    "n0_red_q2": true
+   }
+  },
+  {
+   "seed": 2723573670,
+   "arms": {
+    "n0": {
+     "Q1": 0,
+     "Q1_n": 1593,
+     "Q2": 256,
+     "Q2_n": 431,
+     "Q3": 438,
+     "Q3_n": 592
+    },
+    "n1": {
+     "Q1": 1593,
+     "Q1_n": 1593,
+     "Q2": 0,
+     "Q2_n": 431,
+     "Q3": 0,
+     "Q3_n": 592
+    },
+    "n0p": {
+     "Q1": 0,
+     "Q1_n": 1593,
+     "Q2": 0,
+     "Q2_n": 431,
+     "Q3": 438,
+     "Q3_n": 592
+    }
+   },
+   "verdict": {
+    "n0p_green": true,
+    "n1_red_q1": true,
+    "n0_red_q2": true
+   }
+  }
+ ],
+ "verdict": "GREEN"
+}

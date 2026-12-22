@@ -1,0 +1,4 @@
+seed 1558: n0 Q1 0/1562 Q2 279/417 Q3 431/612; n1 Q1 1562/1562 Q2 0/417 Q3 0/612; n0p Q1 0/1562 Q2 0/417 Q3 431/612 -> {'n0p_green': True, 'n1_red_q1': True, 'n0_red_q2': True}
+seed 20261222: n0 Q1 0/1636 Q2 245/395 Q3 418/594; n1 Q1 1636/1636 Q2 0/395 Q3 0/594; n0p Q1 0/1636 Q2 0/395 Q3 418/594 -> {'n0p_green': True, 'n1_red_q1': True, 'n0_red_q2': True}
+seed 2723573670: n0 Q1 0/1593 Q2 256/431 Q3 438/592; n1 Q1 1593/1593 Q2 0/431 Q3 0/592; n0p Q1 0/1593 Q2 0/431 Q3 438/592 -> {'n0p_green': True, 'n1_red_q1': True, 'n0_red_q2': True}
+VERDICT GREEN

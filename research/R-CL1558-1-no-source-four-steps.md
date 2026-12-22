@@ -1,7 +1,5 @@
 # R-CL1558-1 — is a session registry entry that records no nameSource a declared name? The four steps
 
-**Four-step: step 3 of 4**
-
 Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1558 (logged this hand from R-CL643-1 section 5). amos-assistant, 2026-12-22: four-step it and build the step-3 recommendation PROVISIONAL; a ruling never parks a build.
 
 The question. `adaptive_apex/governance/session_identity.py` `Entry.generated`: *"An entry recording no source at all is an older registry shape and reads as declared"*. CL-1558 claims this lets a generated name with no recorded source pass the identity reading.
@@ -75,3 +73,33 @@ Bars, a priori: **0** on both for N0+, on seeds 1558 and 20261222 and one fresh 
 - **Q3** J3 acts ALLOWED: reported only. Such a name holds no hand, and the tree check refuses it.
 
 **Seeds:** 1558 and 20261222 fixed, plus one fresh seed from `secrets.randbits(32)`, printed. **GREEN** means n0p meets Q1 and Q2 on all three seeds and both contrasts are RED on every seed; otherwise VOID. **Material:** any n0p bar missed means the recommendation falls.
+
+## 5. Results (gate 9ac331e8, as pre-registered at 12fdd9ff)
+
+**Simulation leg:** scripts/mc_cl1558_no_source.py (R24 literal; record `artifacts/mc_cl1558/run_9ac331e8.json`, sha256 9bce17de4da04fc4; console `artifacts/mc_cl1558/run_9ac331e8.out`). Seeds 1558, 20261222 and the fresh seed 2723573670, 400 worlds each.
+
+| seed | arm | Q1 refused / backgrounded declared | Q2 allowed / out-of-tree source-less board names | Q3 allowed / source-less titles |
+|---|---|---|---|---|
+| 1558 | n0 | 0 / 1562 | **279 / 417** | 431 / 612 |
+| 1558 | n1 | **1562 / 1562** | 0 / 417 | 0 / 612 |
+| 1558 | n0p | **0** / 1562 | **0** / 417 | 431 / 612 |
+| 20261222 | n0 | 0 / 1636 | **245 / 395** | 418 / 594 |
+| 20261222 | n1 | **1636 / 1636** | 0 / 395 | 0 / 594 |
+| 20261222 | n0p | **0** / 1636 | **0** / 395 | 418 / 594 |
+| 2723573670 | n0 | 0 / 1593 | **256 / 431** | 438 / 592 |
+| 2723573670 | n1 | **1593 / 1593** | 0 / 431 | 0 / 592 |
+| 2723573670 | n0p | **0** / 1593 | **0** / 431 | 438 / 592 |
+
+**Verdict: GREEN, read against section 4.**
+- N0+ refuses no backgrounded declared session and allows no out-of-tree source-less board name, on every seed.
+- n1 refuses every backgrounded declared session. That is the measured amos-assistant case, at scale.
+- n0 allows 245 to 279 out-of-tree board-name acts. The n0 J2 acts not counted there were refused by CL-656, because a live namesake held the name.
+
+Q3 (source-less titles, which no binding holds) is allowed identically under n0 and n0p. Such a name holds no hand, and the tree check refuses its acts.
+
+**Agreement:** the three legs agree on refusing neither the spares (they never act) nor the backgrounded named sessions:
+- the store: 81736 is amos-assistant, and its job record reads `user`;
+- the vendor: a named session moved to the background keeps its name (S2);
+- the simulation: n1 refuses 100% of them.
+
+The legs DISAGREE on whether a source-less generated name exists at all. The store has none, the vendor is silent, and the simulation assumes it does. N0+ is chosen because it costs nothing on the measured cases and closes the assumed case where a hand exists.
