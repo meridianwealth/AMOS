@@ -164,7 +164,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1205", "1206", "1255", "1441", "1483", "1506"),
+        rows=("39", "40", "41", "54", "308", "415", "814", "846", "847", "850", "854", "903", "941", "948", "962", "970", "997", "1026", "1171", "1483", "1506"),
         founded_on=("39", "40", "41", "54"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
@@ -356,7 +356,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "984", "1111", "1113", "1201", "1217", "1374"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552", "558", "787", "811", "856", "858", "917", "963", "966", "967", "984", "1111", "1113", "1201", "1217", "1374", "1517"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -3386,6 +3386,15 @@ CLUSTERS = (
         files=("scripts/t2_live_run.py", "adaptive_apex/health/s42_instruments.py"),
         tier=3,
         note="residuals of F53 hand #7 part 2 (CL-1173, CL-1337), logged by A1 2026-12-22 DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this is the venue equity snapshot being overwritten with no history; F03-DATA-GATE-GATES-NOTHING: F03 is a data gate that refuses nothing; this is no dated record of equity for the S1-6 reader; F168-TRADING-FIRST: F168 allocates build capacity and reports a weekly headline; this is a missing dated store a Stage-1 reader needs.",
+    ),
+    Cluster(
+        key="F358-SCREENING-KEPT-KINDS",
+        mechanism="the four screening and Sharia-eligibility rows of F03-DATA-GATE-GATES-NOTHING, kept kinds Hussain kept (ledger 0766b79b): section 29's 120-day validity of a cached Sharia answer enforced nowhere (CL-1205), no ethical and sanctions status for any instrument (CL-1206), two live Sharia eligibility sources with no rule for which governs (CL-1255), and screening_stage.resolve reading a bare register key for every listing sharing its base (CL-1441); split out so F03's other rows (CL-1171, CL-1483, CL-1506) can build apart from them",
+        rows=("1205", "1206", "1255", "1441"),
+        founded_on=("1205", "1206", "1255", "1441"),
+        files=("adaptive_apex/research/screening_stage.py", "adaptive_apex/compliance/eligibility_registry.py", "adaptive_apex/testing/forward_holds.py"),
+        tier=2,
+        note="moved on 2026-12-22 by session A8 out of F03-DATA-GATE-GATES-NOTHING under the standing rule of ledger addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling); amos-assistant's word to A8 the same day; CL-1205, CL-1206 and CL-1255 carry the [COMPLIANCE] tag and need his ruling; CL-1441 carries the [COMPLIANCE] tag (a structural keep under provisional_build.KEPT_TAGS) and needs no ruling, its fix put to him as 'may it be built' (research/R-F03-11-bare-key-and-fx-session.md, plants tests/test_cl1441_bare_key.py at eb2c668d); re-cluster only, no row, cell or ruling changes",
     ),
 )
 
