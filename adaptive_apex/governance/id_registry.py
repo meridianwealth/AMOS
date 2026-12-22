@@ -3651,6 +3651,9 @@ CL_DISPOSITION: dict = {
     # build's benchmark read goes through the shared-read door, not a plain open (79915398); vault 3b60f2c7, 9351c4a4
     "1135": FOLDED_DONE,
     "1509": FOLDED_DONE,
+    # F268 / CL-1501 (session A3, 2026-12-22): T-R9 applied on the book before every entry at both live senders
+    # (runtime/account_cash.py over t2_live_gate.net_book_check). Build 93347e49, ledger addendum 1867
+    "1501": FOLDED_DONE,
 }
 
 
