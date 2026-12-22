@@ -255,3 +255,22 @@ draw, which is the case for O5.
 `scripts/mc_cl409_g4_intraday.py` decision B's B1 in the pooled form, per k over fresh seeds, the same 0.05 margin and
 p < 0.01, each seed's margin reported, round 1 reported beside it.** Recommendation: **yes**. Fallback: O1, the gate
 stays as registered and reads RED on every release build. Nothing is built until he rules.
+
+*Dated note, 2026-12-22 (session A4; Hussain's standing rule, addendum 1833: a source counts only on its FULL text).* The
+re-fetch record (17232239) read all three sources SUMMARY-ONLY. Each was re-read IN FULL today, downloaded raw into the
+session scratchpad, never committed:
+- Claesen et al. 2021, R. Soc. Open Sci. 8:211037: PMC8548785 full-text XML, 84,359 bytes, sha256 0680afd45877. Both quotes
+  exact (Abstract; Results agree). Grade: A as written is "peer-reviewed and replicated"; the full text shows no
+  replication, so it reads **A, peer-reviewed, NOT replicated** (the note's caveat stands, now as the grade).
+  "A re-registration must name the old result beside the new" is PARTLY: the paper asks for disclosure (Rec. 4) and a
+  planned-versus-reported sensitivity analysis (Rec. 5); "must" and "re-registration" are this note's reading.
+- Lakens, *Improving Your Statistical Inferences* ch. 13, s.13.5: HTML 150,413 bytes, sha256 7c27158ab431 (source .qmd
+  6abb780e006e agrees). Both quotes exact. ~~a criterion that passes by luck has none~~ (s.3.1 O2) is NOT in s.13.5: it is
+  this note's own reasoning, not Lakens's. s.13.5 also says some deviations INCREASE severity, so "argues the other way on
+  severity" reads "cuts both ways". Grade B unchanged (a free open textbook; nothing sold).
+- OSF Help article 145 (its title is "Welcome to Registrations & Preregistrations!", updated 2026-12-21): HTML 141,612
+  bytes, sha256 60740fc00586. The quote is exact. The paraphrase "admits an update only for events outside the
+  registrant's control" drops the rule's second ground, "or include unexpected anomalies"; and "CL-966 is such an event" is
+  this note's judgment, not the source's. Grade C unchanged (the operator's own rule, not marketing).
+- **What moves:** no option, break or recommendation. O5's case rests on the measurement (section 5) and on Claesen's and
+  Lakens's exact quotes, all read in full; the two over-attributions above are struck or re-labelled as this note's own.

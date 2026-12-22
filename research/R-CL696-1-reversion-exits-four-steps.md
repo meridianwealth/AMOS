@@ -259,3 +259,27 @@ reversion families is admitted.** Recommendation: confirm. Narrowed from addendu
 evidence sizing bound the strategy and its stake, not the single trade. **What reopens it:** a pre-registered exit arm
 that raises the median Sharpe in both halves on a universe like these, or a forward stop-out on a reversion pass
 whose loss came from one held trade.
+
+*Dated note, 2026-12-22 (session A4; Hussain's standing rule, addendum 1833: a source counts only on its FULL text).* The
+re-fetch record read both sources SUMMARY-ONLY. Each was re-read IN FULL today (raw into the session scratchpad, never
+committed):
+- Chan 2007, "What is your stop loss strategy?": 319,534 bytes, sha256 c8cd2ce38cbf, post and all 147 comments (the
+  half-life table is an image). Both quotes are on the page, but the second in full reads "If we **arbitrarily** decide
+  that we will exit a spread once we have held it for 3 times the half-life ...". The same page also says "3 or 4
+  half-life's later", in his comments "some small multiple (<10) of this half life can be used to set the max holding
+  period", and "The estimated half-life can be used to determine your maximum holding period". So ~~Chan's own cap of three
+  half-lives~~, ~~Chan's published multiple~~ and ~~Step 1's arm was therefore not his rule~~ are wrong: three is his
+  ARBITRARY worked example; one half-life (step 1's O5) is also endorsed there. "Against price stops" holds for mean
+  reversion only (he is "a big fan of setting stop loss" elsewhere). Grade: B at most; the time cap itself is ASSERTED,
+  never tested, so that claim reads C. Courses and fund management are not on this page; the page sells subscriptions and
+  his book.
+- Leung & Li, arXiv 1411.5062v3 (IJTAF): HTML sha256 be8c3f9a811d and PDF 97372fc36beb, whole paper. Both quotes exact
+  (quote 1 is the abstract's sentence, also s.1, s.5.1 and Prop. 5.3). PARTLY: "a stop lowers the value of a reversion
+  trade" is implied by the model (V_L is a supremum over the stopped time) but never stated, so it is not a quote; "the
+  falling mean trade" is this note's mapping. NOT SUPPORTED: ~~Leung & Li ... against~~ a stop (s.3 O4): the paper takes no
+  side, it solves under a stop. Grade A for its model result only (peer-reviewed, theoretical, not replicated, no
+  empirical weight), as s.2.1 already says.
+- **What moves:** no verdict. CONFIRM O1 stands on the measurement (section 5: no arm above zero in both halves for any
+  family), which tested both one and three half-lives and refuted both. **A limit added:** cap multiples between 4 and 10
+  half-lives (Chan's "3 or 4" and "<10") were not tested; O5' was milder than O5, so a longer cap converges on no cap. The
+  hindsight-labels break (s.3.2) now reads: O5' is Chan's arbitrary worked example, fixed before its read.

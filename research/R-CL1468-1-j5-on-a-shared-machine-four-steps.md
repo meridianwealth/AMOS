@@ -309,3 +309,34 @@ Gate bfce56c7, the same gate with only its `prereg` field naming c8de5d45, run o
   amos-assistant.~~ *(struck 2026-12-21, session A4: the verifier read this STALE. Hussain approved the spend on
   2026-12-21, "ys for both", in `MILESTONE_LEDGER.md` addendum 1798 (1c5c10c1). The R1 and V1 records were committed at
   cae3f906.)*
+
+*Dated note, 2026-12-22 (session A4; Hussain's standing rule, addendum 1833: a source counts only on its FULL text).* The
+re-fetch record read six sources SUMMARY-ONLY. Each was re-read IN FULL today (raw into the session scratchpad, never
+committed); every quote below the step-2 table is exact in the full text. What the full texts change:
+- Source 1, Bulej et al., ICPE '20 (arXiv 2001.05811, PDF sha256 0d444a081b0c): both quotes exact. PARTLY: Duet runs the
+  two workloads IN PARALLEL on two virtual cores at a barrier (s.3), not sequential ABBA, so ~~the ABBA interleaved J5 that
+  sources 1-3 favour~~ reads "the interleaving Abedi & Brecht propose, as Bulej reports it"; and its s.4.5 caveat is about
+  two compared workloads with different bottleneck resources: applying it to "a CPU ceiling waits for the wrong quiet" is
+  this note's extension.
+- Sources 2 (Abedi & Brecht, ICPE 2017) and 3 (Laaber et al.): read only as Bulej reports them, never in their own text.
+  **NOT USED** until read in full (listed to amos-assistant); the interleaving and the "less than 5%" figure stand here
+  only as Bulej's report of them, which source 1 carries.
+- Source 4, Kalibera & Jones (arXiv 2007.10899, sha256 5f3e5519a1bc): both quotes exact; option (ii)'s ratio interval is
+  s.4.2's proposal (its model is multi-level random effects, not bare pairs). No venue in the text; grade unchanged.
+- Source 5, Google Benchmark reducing_variance.md (sha256 73cb866a043c): both quotes exact but both from its ANDROID
+  section. ~~Gives no ceiling~~: its example script waits for busy <= 10% over three 3 s windows (an example in code, no
+  bound on the wait). It also says a nice'd compiler job "looks harmless, but a nice'd process does not yield memory
+  bandwidth or cache": practitioner support (B) for this note's finding that CPU-quiet is the wrong quiet, and so for
+  next-round option (i), disk/memory quiet.
+- Source 6, pyperf system.html (sha256 146b3595fd38): quote exact, Linux-scoped (isolcpus); ~~isolation over after-the-fact
+  correction~~ is not on the page.
+- Source 7, Chen & Revels (arXiv 1608.04295, sha256 bff7960511b9): the s.I-B quote is exact and is about modifying the
+  environment (custom kernels, compilers, GCs). ~~quiet may not come~~ (section 2.1, 3.2 and the Agreement line) is NOT in
+  the paper: its remedy is the minimum estimator. That a night can stay loaded rests on OUR measurement alone (busy share
+  0.382, research/cl1468/busy_samples_2026-12-18.jsonl).
+- Source 8, Eck et al., ESEC/FSE '19 (arXiv 1907.01466, sha256 1eb761c061cd): both quotes exact. PARTLY: of the 65%, 45%
+  fix the cause and 20% widen the range (Table 1); 16% disable. ~~Practice widens the bound or disables the test~~ reads
+  "practice mostly fixes the cause; widening (20%) and disabling (16%) follow".
+- **What moves:** no verdict. ADOPT NEITHER stands on the three rounds' measurement (plant failed 3/3; pooled 51/54 >= 10x).
+  The case for option (i) gains a B source; option (ii) keeps its A-pending source 4. No claim now rests on sources 2, 3
+  or source 7's misread.

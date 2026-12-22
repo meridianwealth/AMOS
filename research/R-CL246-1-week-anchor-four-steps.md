@@ -257,3 +257,26 @@ carry a p-value. It is routed to amos-assistant as a candidate fault, and this n
 **R-CL246-1 (self-resolved, PROVISIONAL, addendum 718): the weekly mark falls on the ISO 8601 Monday, as shipped at
 ed6aa38e.** Recommendation: confirm. **What reopens it:** a schedule in which the anchor moves the false-admission rate
 by more than 0.02, or a p-value that is always-valid, which would make daily reading admissible.
+
+*Dated note, 2026-12-22 (session A4; Hussain's standing rule, addendum 1833: a source counts only on its FULL text).* The
+re-fetch record read all three sources SUMMARY-ONLY. Each was re-read IN FULL today (raw into the session scratchpad, never
+committed):
+- Johari, Pekelis, Walsh, arXiv 1512.04922v3: PDF 1,728,428 bytes, sha256 5c2d29ac4846 (52 pp.), and ar5iv HTML
+  19c109ff6b43, whole paper. All three quotes exact; "large-scale" is "large scale" in the abstract. Two corrections:
+  (1) ~~Interest: Koomen was at Optimizely~~: the v3 footnotes tie ALL THREE authors to Optimizely, Inc. (RJ technical
+  advisor, LP and DJW employed); Koomen is only in the references. The interest stands, stronger, correctly named.
+  (2) ~~valid only with mSPRT p-values on independent processes~~: s.7.3 says "Bonferroni and BH-G commute with always
+  validity on all p-value processes"; only BH-I is limited to independent processes, and mSPRT is the family recommended,
+  not required. So s.3.1's independence break on O6 knocks out BH-I only. O6 stays out on its other two breaks (it needs a
+  different p-value, CL-76 / L09; and R2: the ruled weekly reading is not re-asked). **Grade:** the journal version
+  (Operations Research 70(3), 2022) was NOT read, so peer review is not shown by any text read, and replication is not
+  checked: the row reads **A-pending, NOT USED as A** until the journal text is read (a paywalled source, listed to
+  amos-assistant); the quotes it carries are read in full from the preprint.
+- RFC 3339: plain text 35,064 bytes, sha256 9ab2b8864a85. Both quotes exact. ~~the documented convention of RFC 3339~~:
+  Appendix A is informational ("ISO 8601 remains the authoritative reference") and transcribes ISO's 1 = Monday; RFC 3339
+  itself states no week start. Grade unchanged (standards track; the appendix is informational).
+- Python datetime docs (3.15.3): 430,217 bytes, sha256 a71cf5c0de3b. Both quotes exact. "`week_mark` computes ISO's
+  week" is a CODE claim: checked here against `adaptive_apex/research/breadth_admission.py:370-379`, which returns
+  `d - timedelta(days=d.weekday())`, the Monday of `as_of`'s week. Supported by the code, not by the docs alone.
+- **What moves:** no recommendation. The ISO Monday anchor stands on the docs and the code, both read; the
+  fixed-horizon inflation stands on Johari's s.1, read in full. Only the O6 break narrows, and O6 stays excluded.
