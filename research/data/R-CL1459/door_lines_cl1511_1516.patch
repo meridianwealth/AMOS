@@ -1,0 +1,63 @@
+diff --git a/adaptive_apex/health/benchmark.py b/adaptive_apex/health/benchmark.py
+index 531e4a506..751a9ef27 100644
+--- a/adaptive_apex/health/benchmark.py
++++ b/adaptive_apex/health/benchmark.py
+@@ -4065,6 +4065,18 @@ FAULT_CLASS: Dict[str, str] = {
+     # CL-1499 residual: overlap re-read blind to a late event dated before the
+     # overlap
+     "CL-1508": "K04",
++    # git file holds recur, cause never located (CL-550 residual)
++    "CL-1511": "K12",
++    # metal class from a code list, not the universe key (CL-301 residual)
++    "CL-1512": "K05",
++    # provisional ruled numbers with no carrier row (R-CL1086-2)
++    "CL-1513": "K09",
++    # settled-cell residual backlog, CL-1459 slice ASKED (first)
++    "CL-1514": "K07",
++    # settled-cell residual backlog, CL-1459 slice RU
++    "CL-1515": "K07",
++    # settled-cell residual backlog, CL-1459 slice RC
++    "CL-1516": "K07",
+ }
+ 
+ #: What the LOGGED instances touched, per class. A planter must stay off
+diff --git a/tools/fold_clusters.py b/tools/fold_clusters.py
+index 1e075219a..919a4e087 100644
+--- a/tools/fold_clusters.py
++++ b/tools/fold_clusters.py
+@@ -130,7 +130,7 @@ CLUSTERS = (
+     Cluster(
+         key="F90-METAL-CLASS-BY-SUFFIX",
+         mechanism="`testing/asset_access.py` `class_from_suffix` — the vendor spelling `.FOREX` is read as the asset class, so the universe's spot metals are priced and screened as currencies wherever no schedule overrides the parse",
+-        rows=("301", "352", "1364"),
++        rows=("301", "352", "1364", "1512"),
+         founded_on=("301",),
+         files=("adaptive_apex/testing/asset_access.py", "config/instrument_universe.yaml"),
+         tier=3,
+@@ -1536,7 +1536,7 @@ CLUSTERS = (
+     Cluster(
+         key="F118-RELEASE-GATE-CLEARING",
+         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
+-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1218", "1261", "1446", "1452", "1468", "1470", "1471"),
++        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1218", "1261", "1446", "1452", "1468", "1470", "1471", "1511"),
+         founded_on=("421", "422", "423", "424", "425"),
+         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
+         tier=2,
+@@ -2697,7 +2697,7 @@ CLUSTERS = (
+     Cluster(
+         key="F277-D-GATE-CALIBRATION",
+         mechanism="the coverage of promotion_judge condition (d)'s sequential stopping interval on our own shortfall distributions at the station's look counts",
+-        rows=("1086",),
++        rows=("1086", "1513"),
+         founded_on=("1086",),
+         files=("adaptive_apex/testing/promotion_judge.py", "adaptive_apex/testing/containment.py"),
+         tier=3,
+@@ -3273,7 +3273,7 @@ CLUSTERS = (
+     Cluster(
+         key="F345-SETTLED-RESIDUAL-BACKLOG",
+         mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
+-        rows=("1459",),
++        rows=("1459", "1514", "1515", "1516"),
+         founded_on=("1459",),
+         files=("adaptive_apex/governance/register_schema.py",),
+         tier=3,
