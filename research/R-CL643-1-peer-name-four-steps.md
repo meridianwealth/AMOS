@@ -239,3 +239,11 @@ Record `artifacts/mc_cl1553/one_tree_1dfa1a147.json` (sha256 99c83f76a6341b68), 
 **Verdict: GREEN, read against section 8.** o2c3 meets all four bars on all three seeds. The plant holds: o2 alone lets 544 to 599 second-session acts through (Q6). The twin's contrast holds: counting spares refuses every lone builder that sits beside a spare (Q7, c0). So the restated recommendation **O2 + C3** stands.
 
 **Agreement:** the store (wt-A14: one builder plus one spare), the vendor (spares are daemon processes, not sessions) and the simulation agree that C3 must skip spares and must not reach the shared tree's roles. They do NOT settle C3 against C1: the simulation scores C3, and C1 differs only on interactive builders, which Hussain's words cover. Section 5's disagreement on the no-source admission stands, and goes as its own row.
+
+*Dated note, 2026-12-22 about 22:25Z (session A15; amos-assistant's addendum-1833 hand check): step 2's four USED sources were re-fetched RAW, with curl, the HTML stripped of tags, scripts and styles, and every quote checked as a verbatim substring.*
+- *S1, `https://code.claude.com/docs/en/sessions`, sha256 061131efb02dc854 (425,020 bytes): 3 of 3 quotes found verbatim.*
+- *S2, `https://code.claude.com/docs/en/agent-view`, sha256 61f38512669b7cb2 (864,568 bytes): 5 of 5 found. Two differ only by a space that tag-stripping leaves before punctuation (`Ctrl+R .`, `my-session (2) ,`). **Scope, read from the raw context:** the `(2)` numbering rule is stated for a conversation moved to the background (*"the same way /background does"*), and the "named automatically from the prompt" sentence for a session dispatched from agent view. Neither is stated for `claude --bg -n`. So step 2's use of the numbering rule as a guard against two `--bg -n A12` starts is an EXTRAPOLATION. C3 and CL-656 refuse that pair whatever Claude Code names it, so no recommendation rests on it.*
+- *S3, `https://code.claude.com/docs/en/cli-reference`, sha256 d29b789498e3c278 (435,984 bytes): 3 of 3 found.*
+- *S4, `https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html`, sha256 8cf7f237e65cdbba (42,424 bytes): 2 of 2 found.*
+
+*S5 and S6 stay NOT USED. The pages are kept in the session scratchpad and are not committed (addendum 1833: cite by sha256).*
