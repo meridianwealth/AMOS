@@ -1,0 +1,84 @@
+# R-CL1468-2 — J5 on a machine whose level moves: what moves it, and what J5 should do (F118, session A4, 2026-12-22)
+
+F118-RELEASE-GATE-CLEARING, row CL-1468. The second ask on this row. R-CL1468-1 was RULED in `MILESTONE_LEDGER.md`
+addendum 1845 item (11), "yes": neither CPU-quiet form; option (ii), the lower bound over N pairs, to be tested before
+it is built. Option (ii) was tested and FAILS by its own pre-registered rule
+(`research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md` section 8, b6f9642f). amos-assistant, 2026-12-22: four-step
+the finding into an ask; building a disk-load reading is engineering and is step 1's own measurement. Research only:
+nothing is built and nothing about the gate is changed (R3).
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
+
+### 1.1 The claim, with its file and its quote (R4)
+
+`scripts/mc_cl351_cache_pair_journal.py:200`: `inv["J5"] = res["shared"]["deferred"] == 0 and res["shared"]["publishes"] >= 10 * max(1, b["publishes"])`.
+CL-469's ruling (ledger note ab0249f8 under addendum 1258, "yes for 469"): *"(1) J5's bar of 10x stays exactly as fixed
+before the first run ... (2) It is READ SOLO"*. The claim: on this machine as it runs, J5 reads RED in every form tried,
+and no form tried can tell a CL-351 regression from the machine's level.
+
+Routing: step 5, the store that records what happened, answers it. The three CPU rounds (R-CL1468-1 sections 5 and 6),
+the ratio-bound round (section 8) and this note's sampler agree that the level moves and CPU busy share does not explain
+it. Clause (b): the steps do not explain what does, so the claim survives.
+
+### 1.2 Measured: a disk-load reading that works, and what it shows (derived from data)
+
+**The reading.** psutil's `disk_io_counters` read and write times barely move on this machine (1 ms over 3 s of
+activity; R-CL1468-1 section 8). The Windows counters `\PhysicalDisk(_Total)\% Idle Time` and `Avg. Disk Queue Length`,
+read with `typeperf` once a second, DO move: 2.9 to 14.3 % disk time over six idle-machine seconds (checked by hand,
+2026-12-22).
+
+**The sampler** `research/cl1468/disk_j5_sampler.py`, record `research/cl1468/disk_j5_samples_2026-12-22.jsonl`: 12
+cycles, each one J5 pair of the shipped arms (15 s each, ABBA) on the machine as found (NATURAL) and one with an
+injected disk load (DISK: two processes rewriting 64 MB with fsync and reading it back). Disk busy = 1 - mean % Idle Time
+over each arm. 24 pairs, nothing deferred, no burner left. This session's own `mc_cl409_g4_intraday.py` run and other
+sessions' work ran throughout.
+
+| Pairs | Geometric-mean ratio | Median disk busy | Median SHARED publishes | Median CONTEND build publishes |
+|---|---|---|---|---|
+| NATURAL (12) | 8.29 (range 5.79-11.36) | 0.062 | 92.5 | 11.0 |
+| DISK (12) | 5.42 (range 3.78-9.60) | 0.147 | 93.0 | 16.5 |
+
+Three things are measured, not argued:
+- **The disk reading moves** with disk load: median 0.062 natural, 0.147 injected.
+- **Injected disk load lowers the ratio, but through the DENOMINATOR.** SHARED's publishes do not change (92.5 against
+  93.0); the contended build arm publishes MORE (11.0 to 16.5), plausibly because slower I/O shifts the contention's
+  timing. The two arms answer the same load differently: the different-bottleneck case Bulej et al. s.4.5 name.
+- **The natural level is NOT explained by disk busy.** Across the 12 natural pairs the ratio rises with disk busy
+  (correlation of log ratio with disk busy +0.44, the wrong sign for the hypothesis). And the arm that moved from the
+  quiet-day readings is SHARED: 73-126 publishes today against 150-225 in the 2026-10-22 record and addendum 1015's solo
+  runs, while the build arm sits at 10-13 as it did then.
+
+So R-CL1468-1 section 5's grade-E hypothesis (disk is the mover) is **refuted for the natural level** on this store: a
+disk-quiet wait would wait for a quiet that does not bring the level back. Neither CPU busy nor disk busy names the
+load that slows SHARED. **New hypothesis, grade E, unmeasured:** memory bandwidth or cache contention. SHARED rewrites a
+120,000-line file under three readers, and CPU busy share cannot see a neighbour that eats memory bandwidth. This
+session's own cl409 run (numpy worlds) is such a neighbour, and the CPU burners of rounds 1-3 (`while True: pass`) were
+not. Google Benchmark's practitioner note (R-CL1468-1 source 5) says the same of a nice'd process.
+
+### 1.3 The options, each broken alone
+
+- **O1 — keep J5 RED on its record, CL-469's bar standing.** True to two rulings. Breaks on what J5 is for: a gate that is
+  red on every promotion cannot tell a CL-351 regression from the machine. It is also what happens today, so it costs no
+  build.
+- **O2 — disk-quiet:** a bounded wait for low disk busy, then J5 as ruled; else UNMEASURED-LOAD. **Broken by 1.2:** disk
+  busy does not predict the natural level, and injected disk load moves the denominator, not SHARED. It would wait for
+  the wrong quiet, exactly as the CPU forms did.
+- **O3 — a scheduled idle window:** read J5 only when the estate is idle (no other session running suites, gates or
+  copies), checked by a census of the estate's own processes, not by a load counter; else UNMEASURED-LOAD with a count
+  that pages after a bound. The quiet-day readings (13-15x) came from exactly such windows. Unmeasured: whether such a
+  window exists on a typical night, and how often. Leitner & Cito (source 3 of the leg) found no time-of-day effect, but
+  their load was other tenants'; ours is our own sessions', whose schedule is knowable.
+- **O4 — a timescale that matches the moving level:** read J5's pairs interleaved with a REFERENCE arm that suffers the
+  same load as SHARED (for example, SHARED's own writer with no readers), and gate on SHARED relative to that reference.
+  It changes what "10x" is measured against. **Breaks on a settled ruling:** CL-469 (1) fixes the 10x bar against the
+  CONTEND build arm; this is a 46.3 route of its own, and it is a new measurement design that would need its own
+  validation that the reference moves with the level.
+- **O5 — measure the mover first (memory bandwidth), then choose:** a step that adds a memory-bandwidth neighbour
+  (a numpy copy loop) to the sampler, as the disk load was added, and reads whether SHARED falls. Engineering, no
+  ruling; it decides between O3 (if the mover is our own heavy jobs) and O1.
+
+**Agreement (step 1):** the store and the three earlier rounds agree that the level moves and CPU does not explain it;
+this round adds that disk does not either. They disagree with R-CL1468-1's grade-E hypothesis (disk), which this store
+refutes for the natural level.
