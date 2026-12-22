@@ -1,0 +1,1 @@
+VERDICT GREEN (seed 20270402; plant none) {'C1': True, 'C2': True, 'C3': True} {'C1_tested': 13, 'C1_old': 120, 'C2_tested': 76, 'C2_old': 76, 'C3_lost': 0}

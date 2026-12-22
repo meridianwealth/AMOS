@@ -1,0 +1,1 @@
+VERDICT RED (seed 20270402; plant round_trip_after) {'C1': True, 'C2': True, 'C3': False} {'C1_tested': 14, 'C1_old': 120, 'C2_tested': 76, 'C2_old': 76, 'C3_lost': 1671}

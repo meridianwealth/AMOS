@@ -514,7 +514,19 @@ def misplaced_prints(dates: Sequence[str], px: Sequence[float], bj: int,
       planted seed 20261535 at 4% hourly noise). The
       identity is the evidence, so it needs no step back and holds at the
       series' end - where a tolerance alone deleted a real overnight gap
-      (design 1, planted seed 20261540).
+      (design 1, planted seed 20261540). *(Dated note, 2026-12-22, CL-1549,
+      session A7, superseding "a pre-split raw price from the
+      `MISPLACED_SESSIONS` sessions before `bj`" above: the identity now
+      matches ONLY the raw price of the last pre-split bar, `bj - 1` - the
+      last trade, which is what the text above says a stale print is. Matching
+      any pre-split price deleted real bars: on a tick grid an equal price is
+      ordinary (Harris 1991; Brownlees & Gallo 2006, "sequences of equal
+      prices"), and where a 2-4% factor leaves the two levels side by side,
+      prints that revisit a MID-session pre-split price were deleted - live,
+      with the step on, 068270.KO 1h 3 bars and 15m 11, CNQ.TO 15m 4, all
+      mid-session matches. Narrowed, those 18 stay and VWDRY.US's real stale
+      print is still deleted; the pre-split LEVEL is still the median of
+      those sessions (`research/R-CL1549-misplaced-prints-real-bars.md`).)*
     * **a closed round trip** (either side): a run stepping off the bar
       before it by the split's size (within `MISPLACED_TOL`) in the direction
       its side implies - stale after `bj` (-e), a post-split print the
@@ -525,6 +537,16 @@ def misplaced_prints(dates: Sequence[str], px: Sequence[float], bj: int,
       deleted real round trips at 4% hourly noise - planted seed 20261013,
       14 rows - and was reverted; where the guard refuses, the print stays.)
       Never at the series' end: an unclosed step may be the market.
+      *(Dated note, 2026-12-22, CL-1549, session A7, superseding "(either
+      side)" and "stale after `bj` (-e)" above: the round trip is looked for
+      BEFORE `bj` only. After `bj` a stale print is the last trade reported
+      again, bit-identical, and the identity takes it; the round trip there
+      added no catch in the F70 gate's stale worlds (S7, S8: stale bars
+      deleted identical on seeds 20261013, 71, 739972, 20270303) and its only
+      measured effect was real bars lost where its guard's robust deviation
+      ran low on fat tails - 2 on seed 20270303 (part S, estimated 0.0117
+      against a true 0.02, the split 0.095 clearing 8 x 0.0117 by 0.001) and
+      24 on seed 739972 (part S9). `research/R-CL1549-misplaced-prints-real-bars.md`.)*
 
     Deleted, never repaired (CRSP; Barndorff-Nielsen et al. 2009). Either bar
     choice leaves such a print, so re-choosing the bar cannot fix it."""
@@ -545,13 +567,14 @@ def misplaced_prints(dates: Sequence[str], px: Sequence[float], bj: int,
     lo_pre = next((k for k in range(bj) if dates[k][:10] in pre_days), bj)
     raw_pre = sorted(math.log(px[k]) - e for k in range(lo_pre, bj) if px[k] > 0)
     level_pre = statistics.median(raw_pre) if raw_pre else None
+    # CL-1549: the stale print is the LAST trade reported again - bar bj-1's raw price
+    last_raw = math.log(px[bj - 1]) - e if px[bj - 1] > 0 else None
     kept_post = [math.log(px[bj])] if px[bj] > 0 else []
     for j in range(bj + 1, hi + 1):
         if not px[j] > 0:
             continue
         lj = math.log(px[j])
-        k = bisect.bisect_left(raw_pre, lj - 1e-9)
-        stale = k < len(raw_pre) and abs(raw_pre[k] - lj) <= 1e-9
+        stale = last_raw is not None and abs(last_raw - lj) <= 1e-9
         if (stale and kept_post and abs(lj - level_pre)
                 < abs(lj - statistics.median(kept_post))):
             out.append(j)
@@ -560,7 +583,8 @@ def misplaced_prints(dates: Sequence[str], px: Sequence[float], bj: int,
     tol = MISPLACED_TOL * abs(e)
     gone = set(out)
     j = max(1, bj - MATCH_WIN)
-    while j <= hi:
+    # CL-1549: before bj only - after it the identity alone deletes (the docstring's dated note)
+    while j < bj:
         s = e if j < bj else -e
         if (j == bj or j in gone or not (px[j] > 0 and px[j - 1] > 0)
                 or abs(math.log(px[j] / px[j - 1]) - s) > tol):

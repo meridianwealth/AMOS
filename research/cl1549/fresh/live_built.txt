@@ -1,0 +1,1 @@
+{"series": 738, "deleted": {"head": {"VWDRY.US 1h": 1, "VWDRY.US 15m": 1}, "A": {"VWDRY.US 1h": 1, "VWDRY.US 15m": 1}}, "witness_step_skip": {"any": 15, "narrow": 2, "records": 252}}

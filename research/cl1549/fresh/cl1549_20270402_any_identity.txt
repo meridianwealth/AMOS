@@ -1,0 +1,1 @@
+VERDICT RED (seed 20270402; plant any_identity) {'C1': False, 'C2': True, 'C3': True} {'C1_tested': 119, 'C1_old': 120, 'C2_tested': 77, 'C2_old': 76, 'C3_lost': 0}
