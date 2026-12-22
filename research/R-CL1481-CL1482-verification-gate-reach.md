@@ -139,8 +139,20 @@ live so that a consumer reads it with the data?**
 | A | W3C PROV-DM (2013), W3C Recommendation (a standard, many implementations; no seller) | an entity is `wasGeneratedBy` an activity that `used` other entities; attributes attach to the entity record | the vintage row is the entity record for one refresh of an aux file; the state is an attribute of that record, not of the code |
 | A | **Contrary.** Simmhan, Plale and Gannon (2005), "A Survey of Data Provenance in e-Science", SIGMOD Record 34(3) | coarse-grained (file or workflow level) provenance is cheap but cannot say which part of a derived file came from which input; fine-grained provenance costs storage | argues a per-file state over a mixed file can mislead. Shapes the design: per-scope readings are kept, not one word |
 
-Decide on A: carry the state with the output record (Buneman, PROV). Let the contrary shape: keep each
-scope's reading, never only a summary. Nothing leans on C. **E:** whether a future sample pull for `aux`
+~~Decide on A: carry the state with the output record (Buneman, PROV). Let the contrary shape: keep each
+scope's reading, never only a summary.~~ (struck 2026-12-22 under addendum 1833's standing rule, below.)
+Nothing leans on C.
+
+*Dated note, 2026-12-22 (session A5; Hussain's standing rule of 2026-12-22, addendum 1833 a0c0dc31: "can
+we make sure if you need access to literature you ask instead of reading abstracts"):* **all three rows
+above are NOT USED.** They were written from memory, with no full text read, which is weaker than an
+abstract. None is in the reading list (`C:/Users/info/OneDrive/READING LIST FOR EDGE/`, searched by name
+2026-12-22). Their exact citations went to amos-assistant to ask for. Until a full text arrives, no claim,
+option or recommendation here rests on them. The design rests on the code reading (Route step 4: one
+caller of `require_scope`), the store measurement, and the planted run. Keeping every scope's reading
+rather than one word is decided a priori: `etf_and_leaders` reads two scopes (Pre-mortem). CL-1201's
+graded rows cited in the paragraph above are that note's (A10), several of them abstract only. This note
+rests nothing on them; the per-scope reading it reuses is code (`verification_gate.SCOPES`, `scope_of`). **E:** whether a future sample pull for `aux`
 should be pre-registered is for whoever logs one; not this row.
 
 ## Reconciliation
@@ -206,7 +218,8 @@ temporary root; nothing is fetched.
 ## Triangulation
 
 **Agreement:** the code reading (one caller of `require_scope`), the store measurement (0 of 768 aux
-vintage rows carry a state) and the research (the state belongs with the output, per input scope) agree
+vintage rows carry a state) ~~and the research (the state belongs with the output, per input scope)~~
+(struck 2026-12-22: the research rows are NOT USED, see the dated note under Research) agree
 that the gap is one of reach, not of a flag or a field. They disagree with the rows' own framing, which
 treats them as two separate leftovers; the plants P3 and P4 show both close only when the gate is a
 property of the adapter handle.
