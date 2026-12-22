@@ -1,0 +1,101 @@
+stores present: {'membership': (False, None), 'gate_history': (False, None), 'comparisons': (False, None)}
+{
+ "a": {
+  "incumbent": [
+   0,
+   0
+  ],
+  "passes": null,
+  "table": [
+   0,
+   0
+  ],
+  "why": "REFUSED: no data-gate examination in the window"
+ },
+ "b": {
+  "incumbent": {
+   "calibrated": [
+    0,
+    0
+   ],
+   "sign": [
+    6613,
+    8723
+   ]
+  },
+  "passes": null,
+  "passes_pooled": null,
+  "pool_unreadable": 0,
+  "table": {
+   "calibrated": [
+    0,
+    0
+   ],
+   "sign": [
+    0,
+    0
+   ]
+  },
+  "unclassified": 0,
+  "why": "REFUSED: the table ran no episode under sign, which the incumbent ran; a standardised rate needs every stratum, and an absent rate is never 0"
+ },
+ "coverage": {
+  "ok": false,
+  "why": "27 of 27 fabric tick(s) in the phase have no membership row (first 2026-09-04)"
+ },
+ "end": "2026-09-30",
+ "phase": "2026-Q3",
+ "start": "2026-07-01",
+ "verdict": "UNREAD"
+}
+{
+ "a": {
+  "incumbent": [
+   0,
+   0
+  ],
+  "passes": null,
+  "table": [
+   0,
+   0
+  ],
+  "why": "REFUSED: no data-gate examination in the window"
+ },
+ "b": {
+  "incumbent": {
+   "calibrated": [
+    421,
+    1865
+   ],
+   "sign": [
+    8643,
+    11461
+   ]
+  },
+  "passes": null,
+  "passes_pooled": null,
+  "pool_unreadable": 0,
+  "table": {
+   "calibrated": [
+    0,
+    0
+   ],
+   "sign": [
+    0,
+    0
+   ]
+  },
+  "unclassified": 0,
+  "why": "REFUSED: the table ran no episode under sign, calibrated, which the incumbent ran; a standardised rate needs every stratum, and an absent rate is never 0"
+ },
+ "coverage": {
+  "ok": false,
+  "why": "81 of 81 fabric tick(s) in the phase have no membership row (first 2026-10-01)"
+ },
+ "end": "2026-12-31",
+ "phase": "2026-Q4",
+ "start": "2026-10-01",
+ "verdict": "UNREAD"
+}
+spelling check 2026-12-22: table symbols 120; in today's gate keys 109; in screen episodes 97
+table classes: ['crypto', 'equity'] sample unmatched: ['3750.HK', 'AVNT-USD.CC', 'BLESS-USD.CC', 'ENSO-USD.CC', 'OOB-USD.CC', 'RIVER-USD.CC', 'SAPIEN-USD.CC', 'SOMI-USD.CC']

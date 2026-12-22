@@ -470,6 +470,17 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
         rep["odds"] = {"error": f"{type(exc).__name__}: {exc}"[:200]}
         records, cut = (), None
 
+    # ---- every tick: the cutover comparison of the last CLOSED phase (F336 /
+    # CL-1416 G3). It reads until the phase settles, so it runs on the ticks
+    # after a boundary too; it writes the table's flip only on a FINAL CUTOVER
+    # (the pre-registration's own act), once, and never undoes a rollback.
+    try:
+        from adaptive_apex.prospecting import cutover_comparison as _cc
+        rep["cutover"] = _cc.tick(repo, on=on,
+                                  table_path=out_dir / "targeting_table.json")
+    except Exception as exc:                                # noqa: BLE001
+        rep["cutover"] = {"error": f"{type(exc).__name__}: {exc}"[:200]}
+
     if not rep["boundary"]:
         rep["boundary_acts"] = "none: not a phase boundary (recorded only)"
         return rep

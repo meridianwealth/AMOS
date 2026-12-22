@@ -5938,6 +5938,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     vendor — and never a decision input; every trial below is dated by the
     DATA's own last bar.
     """
+    from adaptive_apex.prospecting import cutover_comparison as _cutover_cc  # F336 / CL-1416 G3
     sym = spec["symbol"]
     hunt_iv = spec.get("_iv", "1d")
     _record().set_context(data_as_of=None)   # F09: no carry-over between
@@ -6234,6 +6235,9 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                 return None
     elif _f03.refusal:
         _GATE_RECORDS[iv_key] = {"ready": False, **_f03.record()}
+        _gh = _cutover_cc.gate_history(STATE, run_on, iv_key, False)   # F336 / CL-1416 G3
+        if _gh:
+            log(f"data-gate history row NOT recorded for {iv_key}: {_gh}")
         mark(iv_key, _f03.refusal)
         _cg.refresh_gaps(run_on)
         return None
@@ -6315,6 +6319,10 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # visibility requirement silently unmet by the one edit that claimed to
     # meet it. An own key also cannot perturb the data gate's verdict.
     _GATE_RECORDS[iv_key]["trusted_prefix"] = _tr.note()
+    _gh = _cutover_cc.gate_history(STATE, run_on, iv_key,          # F336 / CL-1416 G3
+                                   _GATE_RECORDS[iv_key].get("ready"))
+    if _gh:
+        log(f"data-gate history row NOT recorded for {iv_key}: {_gh}")
     try:      # written per instrument: the fabric's hand_off rows
         STATE.mkdir(parents=True, exist_ok=True)   # read it mid-sweep
         from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe

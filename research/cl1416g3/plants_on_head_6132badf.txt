@@ -1,0 +1,17 @@
+E   ImportError: cannot import name 'cutover_comparison' from 'adaptive_apex.prospecting' (C:\Users\info\AppData\Local\Temp\claude\b636669fa04c22eb\6f47e348-252d-4526-85e8-e4c15de9d575\scratchpad\headrun\adaptive_apex\prospecting\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_cl1416_g3_comparison.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.52s
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_a_phase_with_a_tick_missing_its_membership_is_unread
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_criterion_a_attributes_by_the_table_in_force_that_day
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_criterion_b_attributes_by_the_table_in_force_that_day
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_a_passing_phase_is_final_only_once_two_reads_agree
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_a_rollback_is_never_undone_and_late_data_never_reflips
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_an_unread_phase_is_not_a_miss
+FAILED tests/test_cl1416_g3_comparison.py::test_plant_the_recorders_are_wired_into_the_tick_and_the_loop
+FAILED tests/test_cl1416_g3_comparison.py::test_twin_a_table_below_the_incumbent_holds_and_flips_nothing
+FAILED tests/test_cl1416_g3_comparison.py::test_twin_a_second_consecutive_hold_is_recorded_as_a_finding
+FAILED tests/test_cl1416_g3_comparison.py::test_twin_an_unreadable_history_row_refuses_coverage
+FAILED tests/test_cl1416_g3_comparison.py::test_twin_a_settled_final_with_no_late_movement_writes_nothing
+11 failed, 3 passed in 2.54s

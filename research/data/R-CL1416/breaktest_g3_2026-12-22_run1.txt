@@ -1,0 +1,11 @@
+item 1: PASS :: string 'yes' not counted ready, out-of-window and undated rows excluded: ReadyRead(inc_n=2, inc_ready=1, tab_n=2, tab_ready=1, a_passes=True, why='(a) PASSES: table 1/2 >= incumbent 1/2')
+item 1: PASS :: an empty table refuses (absent rate never 0): REFUSED: no examination of a table candidate in the window; an absent rate is never 0
+item 2: PASS :: ASML.AS is not credited to an ASML.US table
+item 3: PASS :: 1,000,000 gate rows in 0.55s
+item 3: PASS :: 0 rows refuses
+item 4: PASS :: per-tick: (a) PASSES: table 1/1 >= incumbent 2/3 | today's-table proxy: (a) FAILS: table 1/2 < incumbent 2/3
+item 5: PASS :: 1 of 3 fabric tick(s) in the phase have no membership row (first 2026-11-01)
+item 5: PASS :: 1 of 2 creation day(s) in the phase have no data-gate row (first 2026-10-09)
+item 7: PASS :: clock attrs []; imports ['Dict', 'FrozenSet', 'Iterable', 'List', 'Mapping', 'Optional', 'Path', 'Sequence', 'Tuple', 'annotations', 'append_line', 'dataclasses', 'date', 'json', 'phase_of', 'phase_started_on', 'read_rows', 'read_yield', 'row_symbols', 'targeting_table', 'timedelta']
+item 7: PASS :: _write_flip called from exactly one site (1), inside _apply
+FAIL count: 0

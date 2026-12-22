@@ -940,7 +940,19 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
          r.stamps["timeframe_labels"]["1d"]["raw"],
          r.stamps["timeframe_labels"]["1d"]["basis"])
         for r in table_rows))
+    # F336 / CL-1416 G3: the tick's membership, so a phase can be read by the
+    # pre-registration's "rows at each tick" (cutover_comparison). Recorded,
+    # never a stopped tick.
+    try:
+        from adaptive_apex.prospecting import cutover_comparison as _cc
+        _members = _cc.record_membership(
+            _cc.membership_store(table_path), on=on, mode=table.mode,
+            cutover_ref=table.cutover_ref,
+            rows=((r.instrument, r.venue) for r in table_rows))
+    except Exception as exc:                                # noqa: BLE001
+        _members = f"FAILED {type(exc).__name__}: {exc}"[:200]
     return {
+        "table_membership_recorded": _members,
         "universe": len(snapshot.all_nodes),
         "buckets": {k: len(v) for k, v in sorted(buckets_seen.items())},
         "sentinel_readings": len(readings),

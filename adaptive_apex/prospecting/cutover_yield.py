@@ -135,10 +135,15 @@ def _pooled(cells: Mapping[str, Cell]) -> Optional[float]:
 
 def read_yield(pool_rows: Iterable[Mapping], *, start: str, end: str,
                on_table: Callable[[str], bool],
-               on_incumbent: Optional[Callable[[str], bool]] = None
+               on_incumbent: Optional[Callable[[str], bool]] = None,
+               table_by_day: Optional[Callable[[str, str], bool]] = None
                ) -> YieldRead:
     """Criterion (b) over the window [start, end] (ISO dates, inclusive,
-    compared on the row's `date`), per version, pooled and standardised."""
+    compared on the row's `date`), per version, pooled and standardised.
+
+    `table_by_day(instrument, day)`, when given, replaces `on_table`: the
+    table in force on the episode's day, the pre-registration's "rows at each
+    tick" (F336 / CL-1416 G3, `cutover_comparison`), in place of L2's proxy."""
     last: Dict[str, Mapping] = {}
     for r in pool_rows:
         if r.get("event") != "RESOLVED":
@@ -167,7 +172,7 @@ def read_yield(pool_rows: Iterable[Mapping], *, start: str, end: str,
         if on_incumbent is None or on_incumbent(inst):
             inc[version][0] += 1
             inc[version][1] += hit
-        if on_table(inst):
+        if (table_by_day(inst, d) if table_by_day is not None else on_table(inst)):
             tab[version][0] += 1
             tab[version][1] += hit
     inc_c = {v: Cell(*inc[v]) for v in VERSIONS}

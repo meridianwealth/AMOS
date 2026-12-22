@@ -221,6 +221,7 @@ data/governance/backup/
 /data/live_state.json
 /data/loop_state/bg_data_gap_state.json
 /data/loop_state/bg_data_gate.json
+/data/loop_state/data_gate_history.jsonl
 /data/loop_state/bg_failures.jsonl
 /data/loop_state/bg_hunt_allocation.jsonl
 /data/loop_state/bg_parked.jsonl
@@ -257,6 +258,8 @@ data/governance/backup/
 /data/prospecting/taxonomy_history.jsonl
 /data/prospecting/timeframe_label_history.jsonl
 /data/prospecting/targeting_table.json
+/data/prospecting/table_membership.jsonl
+/data/prospecting/cutover_comparisons.jsonl
 /data/receipts/chain.jsonl
 /data/runs/command_map.json
 /data/runs/executor_heartbeat.json
