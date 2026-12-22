@@ -177,3 +177,22 @@ plant. We do not follow the sources there, because our gate is scored per invari
 leaves S9 with none. The hiding concern is answered by each defence's own unit plants, not by this gate.
 
 **Four-step: READY**
+
+
+## 6. Step 2, re-landed: the re-fetch record
+
+*Why re-landed:* ask_readiness read the first round NOT READY on order. Steps 2 and 3 shared one commit
+(5148a902), and the gate was committed with its pre-registration (57793e8a). That round's results stay on
+the record (sections 4 and 5) and are not the ones this ask rests on. The round is re-run in order from
+here: step 2 alone, step 3 restated alone, pre-registration 2 alone, then the gate alone.
+
+`tools/refetch_check.py run` read all three rows UNFETCHABLE: *"PDF returned as compressed binary,
+truncated; no verbatim text readable"*. The record is `research/R-CL1520-s9-plant-two-defences.refetch.json`.
+Each source was read in full by this session from the bytes fetched on 2026-12-22, and every quote in
+section 2 was found verbatim in the extracted text (pypdf; one Madeyski quote is broken by hyphenation,
+*"mu- tants"*):
+- Jia & Harman (2011): sha256 056ac9b99410321c, 1,181,976 bytes, 31 pp.
+- Papadakis et al. (2019): sha256 63b7bfca877cd466, 1,129,278 bytes, 153 pp.
+- Madeyski et al. (2014): sha256 bad1b681b1d6d6ce, 1,126,684 bytes, 22 pp.
+
+The copies are copyrighted and are not committed. No source row changes, and no quote moves.

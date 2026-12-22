@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1520-s9-plant-two-defences.md",
+ "rows": [
+  {
+   "key": "7e2a84730dd3261f",
+   "url": "https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, truncated; no verbatim text readable",
+   "run": "69144432-0605-4d60-a1a5-bd97d9cbe4bd"
+  },
+  {
+   "key": "b569a707559cc95b",
+   "url": "https://mutationtesting.uni.lu/survey.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, truncated; no verbatim text readable",
+   "run": "69144432-0605-4d60-a1a5-bd97d9cbe4bd"
+  },
+  {
+   "key": "b64b5b10cce49bae",
+   "url": "https://madeyski.e-informatyka.pl/download/Madeyski14TSE.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary, truncated; no verbatim text readable",
+   "run": "69144432-0605-4d60-a1a5-bd97d9cbe4bd"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "69144432-0605-4d60-a1a5-bd97d9cbe4bd",
+   "cost_usd": 0.12064550000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
