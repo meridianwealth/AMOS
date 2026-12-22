@@ -1,0 +1,5 @@
+sre_workbook 340f148f65a7a925 88545 OK:Precision is 100% if every alert corresponds  | OK:Recall is 100% if every significant event res | OK:Generate artificial traffic to compensate for
+sre_book_ch6 3117d94aca6d7422 73467 OK:Every page should be actionable.
+watchdog 7422a6f6de0ead2f 32486 OK:This alert is always firing | OK:If not firing then it should alert external s
+healthchecks c29c52c01c765426 14933 OK:works as a dead man's switch for processes th
+prom_functions 6cf2106b059ff0d6 427928 OK:useful for alerting on when no time series ex | OK:for a certain amount of time

@@ -390,3 +390,16 @@ recommendation goes back to step 3.
 rule fires (about 2,100 times per seed), so C2's 0 is not vacuous. The 4 unseen stops are n3's stated limit: no
 nightly ran in the window, which is `HC.nightly.task_result`'s question. **R-CL1296-1 is READY to present:**
 recommendation O5 (step 3), as built at 8a404c8c.
+
+*Dated note, 2026-12-22 (A9; the raw read addendum 1833's hand check asks for, relayed by amos-assistant):* every
+web source of R-CL1296-1's step 2 was fetched RAW, its tags stripped, and each quote compared verbatim
+(`research/cl1296/check_quotes_raw.py`, output `check_quotes_raw.out.txt`). **9 of 9 quotes verbatim.** The sha256
+prefix of the bytes read, per source:
+* SRE Workbook, "Alerting on SLOs", https://sre.google/workbook/alerting-on-slos/ — `340f148f65a7a925` (3 quotes: precision, recall, artificial traffic)
+* SRE book ch. 6, https://sre.google/sre-book/monitoring-distributed-systems/ — `3117d94aca6d7422` ("Every page should be actionable.")
+* prometheus-operator Watchdog runbook, https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/ — `7422a6f6de0ead2f` (both halves either side of the note's ellipsis)
+* Healthchecks.io docs, https://healthchecks.io/docs/ — `c29c52c01c765426` ("works as a dead man's switch ...")
+* Prometheus query functions, https://prometheus.io/docs/prometheus/latest/querying/functions/ — `6cf2106b059ff0d6` (both fragments of the `absent_over_time` quote)
+
+The SUMMARY-ONLY marks on these rows are lifted: each quote stands on the source's own bytes. No reading, option or
+recommendation changes. Cvach 2012 stays NOT USED (abstract only).
