@@ -39,9 +39,27 @@ which Order cells it would rewrite; a Seq drifted in the commit and not at
 HEAD is refused as `order-derived`. The route REFUSES rather than
 regenerates: it lands only bytes the committer reviewed (the pin rule).
 
-**WHAT IT DOES NOT DO, stated.** It reads only the table the test reads;
+**WHAT IT DOES NOT DO, stated.** ~~It reads only the table the test reads;
 the legacy and superseded tables and `retired-items.md` are not the test's
-and are not read here. It keys a breach on (check, row id), so a row that
+and are not read here.~~ *(Corrected 2026-12-22, F46 / CL-1496, session A11:
+the schema checks read only the table the test reads, but ROW SHAPE is now
+read on every table site of the register, below.)* `retired-items.md` is not
+read here.
+
+**ROW SHAPE ON EVERY TABLE SITE OF THE REGISTER (F46 / CL-1496, 2026-12-22).**
+The gap: `row-shape` was read only on `ISSUANCE_SITES[0]`, so on 2026-12-21
+vault ae042223 landed CL-1131 and CL-1133 in the FAULT LOG with 11 cells
+under a 10-cell header (a bare pipe inside `level|cross_up`); the route named
+nothing, and the hand-off check, the claim's ruling check and the dispatcher
+then raised `RowShapeUnknown` on them until 3afb0aae. `violations` now reads
+every table site declared on the register (`shape_sites`: the legacy and
+superseded tables and the fault log) for shape, through the readers' own
+parser, keyed on the row id as the live table's rows are. A site whose header
+reads at HEAD and not in the commit is `site-absent`, keyed on the site's key,
+so the shape read never passes a table by finding nothing; a site already
+absent at HEAD is inherited, by the census rule. What it does that the check
+need not (R3): the refusal names the cause (a literal pipe) and the cure
+(`\\|`), and the census rule lets an inherited mis-shaped row be edited. It keys a breach on (check, row id), so a row that
 already breaks a check at HEAD may be edited and still break it, and that is
 not refused (inherited, by the census rule). A register missing its declared
 header raises `RegisterShapeChanged` at HEAD or in the commit, and that is
@@ -104,7 +122,11 @@ VERDICT_WORDS = ("BUILT-AND-VERIFIED", "CLAIMED-NOT-VERIFIED")
 
 #: The checks, by the name a refusal prints, each with the test node it mirrors.
 CHECKS = {
-    "row-shape": "id_registry.Issuance.cell (CL-107): a row at the header's width",
+    "row-shape": ("id_registry.Issuance.cell (CL-107): a row at the header's width, in the "
+                  "live table, the fault log and every other table site of the register "
+                  "(CL-1496); a literal pipe inside a cell is written \\|"),
+    "site-absent": ("CL-1496: a table site the register declares (id_registry.ISSUANCE_SITES) "
+                    "is present at HEAD and absent from the commit"),
     "status-vocabulary": "test_the_status_column_is_a_claim_from_a_declared_vocabulary",
     "built-item-one-line": "test_every_row_built_today_is_one_line",
     "built-names-verifier": "test_a_built_claim_names_what_verified_it",
@@ -127,10 +149,30 @@ _RESIDUAL_DECL = re.compile(
 Breach = Tuple[str, str]
 
 
+def shape_sites() -> Tuple[object, ...]:
+    """Every TABLE site declared on the register file after the live table:
+    the legacy and superseded tables and the fault log (F46 / CL-1496). Their
+    rows are read for SHAPE only; the schema checks stay the live table's."""
+    from adaptive_apex.governance.id_registry import ISSUANCE_SITES
+    return tuple(s for s in ISSUANCE_SITES[1:]
+                 if s.register == REGISTER_PATH.rsplit("/", 1)[-1] and s.kind == "table")
+
+
 def violations(text: str) -> Set[Breach]:
-    """Every (check, row id) breach of the live register table in `text`."""
-    from adaptive_apex.governance.id_registry import ISSUANCE_SITES, _parse_table_site
+    """Every (check, row id) breach of the live register table in `text`, plus
+    a row of any other table site on the register whose cell count is not its
+    header's (`row-shape`, F46 / CL-1496), and such a site whose header is
+    absent (`site-absent`, keyed on the site's key)."""
+    from adaptive_apex.governance.id_registry import (
+        ISSUANCE_SITES, RegisterShapeChanged, _parse_table_site)
     out: Set[Breach] = set()
+    for site in shape_sites():
+        try:
+            rows = _parse_table_site(text, site)
+        except RegisterShapeChanged:
+            out.add(("site-absent", site.key))
+            continue
+        out |= {("row-shape", i.qualified) for i in rows if not i.shape_ok}
     for i in _parse_table_site(text, ISSUANCE_SITES[0]):
         if not i.shape_ok:
             out.add(("row-shape", i.qualified))
@@ -263,9 +305,20 @@ def regressions(head_txt: Optional[str], new_txt: Optional[str],
                 f"register schema ({RESIDUAL_CHECK}: {why}). {CHECKS[RESIDUAL_CHECK]}; "
                 f"a deliberate exception is --allow-register-schema {rid}"
                 for rid, why in sorted(settled.items()) if rid not in allowed]
-    return [f"{REGISTER_PATH}: row {rid} breaks the register schema ({check}: "
+    return [_refusal(check, rid) for check, rid in added] + residual
+
+
+def _refusal(check: str, rid: str) -> str:
+    if check == "site-absent":
+        return (f"{REGISTER_PATH}: the table site {rid!r} reads at HEAD and not in this "
+                f"commit ({check}: {CHECKS[check]}); its header must stay as declared")
+    if check == "row-shape":
+        return (f"{REGISTER_PATH}: row {rid} breaks the register schema ({check}: "
+                f"{CHECKS[check]}); HEAD's row did not. Its cell count is not its "
+                f"header's, so every reader of the row raises RowShapeUnknown: escape "
+                f"each literal pipe in its cells as \\| (or write the word 'or')")
+    return (f"{REGISTER_PATH}: row {rid} breaks the register schema ({check}: "
             f"{CHECKS[check]}); HEAD's row did not. Write the cell in the "
             f"declared form (Status opens with one of {', '.join(STATUS_VOCABULARY)}; "
             f"a BUILT row keeps its Item to {ITEM_MAX_CHARS} characters and fills "
-            f"Verified by)"
-            for check, rid in added] + residual
+            f"Verified by)")

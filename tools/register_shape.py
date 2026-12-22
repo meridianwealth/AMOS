@@ -81,6 +81,13 @@ def repair(vault: Path, register: str, write: bool, also: tuple = ()) -> int:
     if rep.verdict == RS.UNPARSEABLE:
         print(f"  {rep.cause}\n  no re-render fingerprint: this tool does not guess; {rep.route}")
         return 2
+    if rep.verdict == RS.MISSHAPED:
+        # F46 / CL-1496: a row with a cell too many has no proof of which pipe
+        # was the cell's own, so this tool cannot restore it; it names the rows.
+        for m in rep.misshaped:
+            print(f"  MIS-SHAPED {m}")
+        print(f"  NOT WRITTEN: {rep.route}")
+        return 2
     baselines = RS.snapshots(str(REPO), register)
     head = _head(vault, register)
     if head:

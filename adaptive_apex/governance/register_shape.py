@@ -46,6 +46,19 @@ recovery"*), and the repair is an explicit act (`tools/register_shape.py`).
 It does not escape a row's pipes — that is the fold's one-time apply, under
 ruling R-F46-2, recorded in its addendum.
 
+MIS-SHAPED ROWS (F46 / CL-1496, 2026-12-22). A table can be SOUND by every
+fingerprint above and still hold a row its readers refuse: one with a cell
+count unlike its header's (a bare pipe written inside a cell). On 2026-12-21
+vault ae042223's register read SOUND here while `Issuance.cell` raised
+`RowShapeUnknown` on CL-1131 and CL-1133. `misshaped_rows` asks the readers'
+own parser (`shape_ok`, CL-107) on every declared table site of the register,
+and a register that is otherwise SOUND reads MISSHAPED, naming each row by
+line and id; the other verdicts carry the rows in `ShapeReport.misshaped`.
+No repair is offered: which pipe was meant as a boundary is unprovable. The
+rows `id_registry.MISSHAPED_ROWS` declares (retired-items.md's five, kept
+declared by CL-161's ruling) are not reported; on the live vault the day it
+was built every register reads SOUND. The alert rule pages MISSHAPED at P2.
+
 Constants with their provenance:
   ALIGNED_MIN_LINES = 3 — chosen a priori: a header, its rule and one row is
     the smallest table a writer can align; below it "every line one width" is
@@ -94,8 +107,8 @@ RESIDUE_SHARE = 0.5
 SNAPSHOT_KEEP = 50
 _PAD = re.compile(r"\S  +\|")
 
-SOUND, RERENDERED, MALFORMED, UNPARSEABLE = (
-    "SOUND", "RERENDERED", "MALFORMED", "UNPARSEABLE")
+SOUND, RERENDERED, MALFORMED, UNPARSEABLE, MISSHAPED = (
+    "SOUND", "RERENDERED", "MALFORMED", "UNPARSEABLE", "MISSHAPED")
 RESTORED, REBUILT, KEPT, REFUSED = "RESTORED", "REBUILT", "KEPT", "REFUSED"
 
 #: The likely writer, in words, for the message a reader and the alarm carry.
@@ -254,6 +267,10 @@ class ShapeReport:
     sha256: str
     cause: str
     route: str
+    #: F46 / CL-1496: every row of a declared table site whose cell count is
+    #: not its header's, as "line N (ID): k cells, header m". Read under any
+    #: verdict; it alone decides MISSHAPED.
+    misshaped: Tuple[str, ...] = ()
 
     @property
     def rerendered(self) -> Tuple[TableFinding, ...]:
@@ -274,9 +291,49 @@ def _parse_error(text: str, register: str) -> Optional[str]:
     return None
 
 
+def misshaped_rows(text: str, register: str) -> Tuple[str, ...]:
+    """Every row of a declared TABLE site of `register` that `Issuance.cell`
+    would refuse (`shape_ok` False, CL-107), in file order (F46 / CL-1496).
+
+    The readers' own parser decides it, so this names exactly the rows on which
+    the hand-off check, the claim's ruling check and the dispatcher raise
+    `RowShapeUnknown`. A site whose header is absent is `_parse_error`'s.
+
+    A row DECLARED in `id_registry.MISSHAPED_ROWS` is not reported: the
+    retired-items rows stay declared by F46's own ruling (CL-161, addendum
+    669), and `tests/test_register_row_shape.py` holds that list equal to the
+    files in both directions, so a declared row is a known reading, not new
+    damage."""
+    from adaptive_apex.governance.id_registry import MISSHAPED_ROWS
+    out = []
+    for site in ISSUANCE_SITES:
+        if site.register != register or site.kind != "table":
+            continue
+        try:
+            rows = _parse_table_site(text, site)
+        except RegisterShapeChanged:
+            continue
+        out += [(i.line, f"line {i.line} ({i.qualified}): {len(i.cells)} cells, "
+                         f"header {len(site.header)}") for i in rows
+                if not i.shape_ok and i.qualified not in MISSHAPED_ROWS]
+    return tuple(w for _, w in sorted(out))
+
+
+#: The route for a mis-shaped row: by hand, because nothing can locate its cells.
+MISSHAPED_ROUTE = ("by hand in the working copy: where a literal pipe was written inside "
+                   "a cell, escape it as `\\|` (or write the word 'or'); where the row "
+                   "carries ANOTHER table's schema under this header, it is a register "
+                   "edit (which table the row belongs in), routed like one. Commit "
+                   "through `tools/safe_commit.py --repo` on the vault, which refuses a "
+                   "NEW mis-shaped row in open-items.md (CL-1496). "
+                   "`tools/register_shape.py --repair` cannot do it: no reader can say "
+                   "which pipe was meant as a cell boundary")
+
+
 def diagnose(text: str, register: str = "open-items.md") -> ShapeReport:
     findings = tuple(inspect_table(t) for t in tables(text))
     err = _parse_error(text, register)
+    mis = misshaped_rows(text, register)
     bad = [f for f in findings if f.rerendered]
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     if bad:
@@ -296,7 +353,7 @@ def diagnose(text: str, register: str = "open-items.md") -> ShapeReport:
                                         " The sites still parse, so no reader "
                                         "would have said so."))
         return ShapeReport(register, RERENDERED, findings, err, len(text), sha,
-                           cause, SAFE_ROUTE)
+                           cause, SAFE_ROUTE, mis)
     mal = [f for f in findings if f.malformed]
     if mal:
         where = "; ".join(f"line {f.first + 2}: a delimiter row of {f.rule_cells} "
@@ -310,7 +367,8 @@ def diagnose(text: str, register: str = "open-items.md") -> ShapeReport:
             f"say so. The residue a re-render repair leaves when it restores the "
             f"rows and not the delimiter row (2026-10-08).",
             "`py -3.14 tools/register_shape.py --repair` restores the delimiter "
-            "row from its baseline and touches nothing else; " + SAFE_ROUTE.split(";")[0])
+            "row from its baseline and touches nothing else; " + SAFE_ROUTE.split(";")[0],
+            mis)
     if err:
         # R4 clause (b): no fingerprint is not an explanation
         return ShapeReport(register, UNPARSEABLE, findings, err, len(text), sha,
@@ -318,7 +376,16 @@ def diagnose(text: str, register: str = "open-items.md") -> ShapeReport:
                            f"table carries a re-render fingerprint — the cause is "
                            f"NOT located: {err}",
                            "read the file against its last commit by hand; "
-                           + SAFE_ROUTE.split(";")[0])
+                           + SAFE_ROUTE.split(";")[0], mis)
+    if mis:
+        shown = "; ".join(mis[:5]) + (f"; and {len(mis) - 5} more" if len(mis) > 5 else "")
+        return ShapeReport(
+            register, MISSHAPED, findings, None, len(text), sha,
+            f"{register}: {len(mis)} row(s) MIS-SHAPED, each with a cell count unlike "
+            f"its header's ({shown}). Every reader of such a row raises "
+            f"RowShapeUnknown and cannot say which cell is which; one cause is "
+            f"a literal pipe written inside a cell (CL-1496, vault ae042223).",
+            MISSHAPED_ROUTE, mis)
     return ShapeReport(register, SOUND, findings, None, len(text), sha, "", "")
 
 

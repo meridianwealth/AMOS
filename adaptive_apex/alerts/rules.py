@@ -883,7 +883,14 @@ def register_shape(root: str, *, vault=None,
     keyed on the copy before it — so one loss paged twice. With the shared-file watcher ALIVE in
     `daemon_alive` (the liveness `daemons_down` reads), a register that is EMPTY or carries an open
     `shared_watch` loss event yields no shape page: the loss page stands alone (inhibition, keyed on the
-    same register only). With the watcher dead, unknown, or its events unreadable, nothing is inhibited."""
+    same register only). With the watcher dead, unknown, or its events unreadable, nothing is inhibited.
+
+    F46 / CL-1496: a MISSHAPED register (a row whose cell count is not its header's, which every reader
+    of that row refuses) is P2, not P1. Its remedy is a session's (it must escape the pipe by hand),
+    not the operator's Ctrl+Z, and since CL-1496 the commit route refuses a NEW one in open-items.md.
+    So what reaches this rule is a working-copy write not yet committed, or a row of another register.
+    The rows `id_registry.MISSHAPED_ROWS` declares are not reported. Keyed like the others, on the
+    register and its content hash."""
     try:
         from adaptive_apex.governance import register_shape as RS
         reps, diags = RS.watch(vault)
@@ -903,11 +910,14 @@ def register_shape(root: str, *, vault=None,
         if lost is not None and (r.chars == 0 or f"register-{os.path.splitext(r.register)[0]}" in lost):
             continue
         out.append(Candidate(
-            P1, f"register_shape:{r.register}:{r.sha256[:12]}", r.register,
+            P2 if r.verdict == RS.MISSHAPED else P1,
+            f"register_shape:{r.register}:{r.sha256[:12]}", r.register,
             f"REGISTER {r.verdict}",
             (r.cause[:400], r.route[:400],
-             f"{r.register} is {r.chars:,} chars; `py -3.14 tools/register_shape.py "
-             f"--repair` shows what it would restore before anything is written"),
+             (f"{r.register}: the rows, by line: {'; '.join(r.misshaped)}"[:400]
+              if r.verdict == RS.MISSHAPED else
+              f"{r.register} is {r.chars:,} chars; `py -3.14 tools/register_shape.py "
+              f"--repair` shows what it would restore before anything is written")),
             f"vault 05-build/{r.register}", 50))
     return out, diags
 
