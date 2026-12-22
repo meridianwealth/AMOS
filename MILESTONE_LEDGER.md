@@ -129175,3 +129175,19 @@ RULINGS: none yet; none needed (no code, no figure).
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: CL-1070 live-ledger confirmation waits on the next release adoption (owner: whoever adopts, read pit_replays.jsonl timing on rows after adoption)
+
+## Addendum 1886 — R-CL1119-1 RULED by Hussain at session A3's terminal: Kraken's defensive cap of 0.001 BTC per order is KEPT as it stands, and is re-ruled in the same act as any larger Kraken order size (F268 / CL-1119, 2026-12-22)
+
+**What was presented** (session A3's terminal, in plain words, after the four steps read READY on `tools/ask_readiness.py`; note `research/R-CL1119-1-kraken-cap.md`, gate `scripts/mc_cl1119_1_cap.py` GREEN at 30ded1c7): *"Kraken has a safety limit in our code that stops any single order bigger than 0.001 bitcoin (about $43-97 depending on the price). Our current orders are all smaller than that (the £25 test trades and the £10 weekly check), so the limit isn't blocking anything today. It would only get in the way if bitcoin dropped below 25,000, or if we decide to trade bigger amounts. My suggestion: leave the limit as it is, and change it only when you approve bigger Kraken trades. Keep it for now? (yes/no)"*
+
+**His ruling, verbatim:** *"ys"*.
+
+**Reading.** R-CL1119-1 is RULED, option O4' (yes):
+- (i) `MAX_QUANTITY_BTC = 0.001` in `adaptive_apex/execution/live_kraken_adapter.py` stays.
+- (ii) It is re-ruled in the same act that rules any Kraken order size above envelope v1's pilot.
+
+CL-1119's defect, that the cap refuses sizes and pairs nothing is ruled to send, is answered by keeping the cap with its trigger named. The note's step 3 also proposed a refusal message that names its ruling; that is wording only, and it is built under this ruling as part of closing the row.
+
+RULINGS: R-CL1119-1 (CL-1119) RULED by Hussain, 2026-12-22, *"ys"* (O4': keep the 0.001 BTC cap; re-rule it with any larger Kraken order size). Nothing self-resolved.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
