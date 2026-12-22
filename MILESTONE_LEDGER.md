@@ -127904,3 +127904,25 @@ LEFTOVERS:
 RULINGS: none yet. CL-1483 is engineering ("no" in Needs-a-ruling). It was built under the F03 PROVISIONAL claim taken on R-CL1171-1 (ledger 0766b79b), which is CL-1171's and is recorded with its own build.
 
 FILES. `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, `tests/test_cl1483_creation_off_session.py`, `tests/test_cl941_cl948_first_block.py`, `tests/test_cl97_print_repair.py`, `tests/test_cell_cost.py`, `research/R-F03-11-bare-key-and-fx-session.md`, `research/measure_cl1483_weekend_bars.py`, `research/measure_cl1483_non_fx_drops.py`, `research/data/R-CL1483/` (measure, blast, door draft, closure output), `tools/fold_clusters.py` and `adaptive_apex/health/benchmark.py` (caaef502), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1857 — F70 ruling 8 (R-CL1114-1 and S4-B', addendum 1845): S4-B' LANDED as its own §46.3 repair at 2ab99502; the LOCATED_STEP switch is NOT landed, because with it on the gate's S9 plant can no longer red (CL-1520, logged); the switch is parked as a patch (session A7, worktree wt-A7, 2026-12-22)
+
+*Session A7, worktree wt-A7. Cluster F70-DATA-GAP-OPEN-ITEMS. Ruling: addendum 1845, R-CL1114-1 and the S4-B' repair, "YES FOR 8". Four-step note for S4-B': `research/R-F70-S4-S5-check-wording.md` (READY).*
+
+**Landed.**
+1. **S4-B' (§46.3 repair, alone), 2ab99502.** `scripts/mc_f70_data_acts.py` S4 reads S4-B' as ruled: where the noise rule alone decides, a raw split deep under the noise line is never applied and the series comes back unchanged; where a witness reading decided a factor that small, an application must be exact (S1's standard). Each row carries the deciding reading (`by`). The scope and every threshold are unchanged. The predicate is the pre-registered one (`scripts/mc_f70_s4s5_wording.py` `s4_judge`, "S4-B'"). Gate on seed 20261013 with the step off: VERDICT GREEN 11/11; plant `guess_small`: S4 False.
+2. **S4 re-scored with the switch on** (R3's stage re-score), records in `artifacts/f70_located_step_2026-12-22/` (946e93fc): VERDICT GREEN 11/11 on seeds 20261013, 71 and fresh 739972 (the run day's ordinal); `guess_small` RED (S4 False) at 739972.
+
+**Not landed: the switch.** `LOCATED_STEP = True` and `DECIDED_BY += BY_WITNESS_STEP` were built with four tests edited by function identity (none removed: 48 collected before and after; `test_no_hold_off_the_witness_path` now reads the step off explicitly and pins the ruled young hold when on: research/R-CL1114-1-located-witness.md, the young hold, *"the size limit was dropped"*). One test stayed RED: `tests/test_cl243_split_window.py` `test_the_other_side_and_witness_parts_are_green_and_their_plants_red`, because `--plant trust_witness` reads *"VERDICT GREEN (11 of 11 invariants; seed 20261013; plant trust_witness"*. The step's young hold is a second defence for the young-seam read that CL-261's `witness_unrescaled` guards. Removing one defence leaves S9 True (231 young rows held by `witness_step`). Only removing both reds it (seed 20261013: 224 read ALREADY_ADJUSTED; seed 71: 231). The invariant holds, but the gate no longer keeps a RED plant for S9. Re-planting is a §46.3 act and cannot ride in the switch's build (R3), and S1 forbids landing a red test. So the switch is saved unlanded at `research/data/R-CL1520/switch_unlanded.patch`, which applies on HEAD, and **CL-1520** is logged (K01, F70; vault ddbe925, door lines 1779a640). Step 1 of the four steps for R-CL1520-1 is in `research/R-CL1520-s9-plant-two-defences.md`. Leaning O1: `trust_witness` removes both defences. Steps 2 to 4 are owed.
+
+**Learn (step 23).** The ruled note re-scored S7 and S9 with the step on, but never re-ran the gate's own plants with it on. That is R24's "plants RED" leg of drill step 13. The S4-B' wording gate ran S4's plants only.
+
+**Shared-tree note.** At 2ab99502, safe_commit could not re-sync the shared tree's index: `C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock` existed, held by another process. It was not touched.
+
+LEFTOVERS:
+* S4-B' is the ruled S4 check, landed alone: built in 2ab99502. `FIXED CL-1114`
+* the LOCATED_STEP switch waits on a §46.3 re-plant of S9 (patch parked). `OPEN CL-1520`
+
+RULINGS: R-CL1520-1 (re-plant S9 so the gate keeps a RED plant with the step on) is OWED, at step 1 of 4; it will not be presented before READY. CL-1114's own ruling is already given (addendum 1845) and is not re-asked.
+
+FILES. `scripts/mc_f70_data_acts.py` (2ab99502), `research/R-CL1520-s9-plant-two-defences.md`, `research/data/R-CL1520/switch_unlanded.patch`, `artifacts/f70_located_step_2026-12-22/` (946e93fc), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (1779a640), vault `05-build/open-items.md` (ddbe925), `MILESTONE_LEDGER.md` (this addendum).
