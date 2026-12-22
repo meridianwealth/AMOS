@@ -3,328 +3,355 @@
  "note": "research/R-CL1085-1-four-steps.md",
  "claims": [
   {
-   "key": "067c4d8446969431",
-   "claim": "R3 FAILS on both: the \"mostly market-wide\" reading does NOT generalise past BTC and XRP. On ETH 42%, and on SOL 62%, of the reversed pierces fall in bars where BTC did not drop.",
+   "key": "01641ec59298bcac",
+   "claim": "Dated return, 2026-12-22. Four-step: step 3 of 4 (returned again). §9 and §11 stand except where this says otherwise.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "10ae4d0571784a21",
+   "claim": "class: FX 2010-2014; T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low): −0.044 (−0.124, +0.031) / −0.016 (−0.080, +0.048) / −0.004 (−0.076, +0.069); T1: holds; T2: reclaim BEYOND − AT round: +0.004 ",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "R3 false; market_wide share 0.579 and 0.382 give 42%, 62%",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "FX figures match record",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "0aa7c974266124e1",
-   "claim": "What an index spares is a VENUE-LOCAL move, and arm G measures that directly on Kraken's own prices: 3-7% of pierces.",
+   "key": "177efb6c8ce8b248",
+   "claim": "(1) a level from our own entry and the strategy's own rule, never a crowd heuristic;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "design principle only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "17e99f3d0876a9f9",
+   "claim": "Each is RED on its own criterion.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "G shares 0.031-0.071",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels_plant_no_gap_size.json",
+   "why": "both plant records verdict RED on own criterion",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "0ad6d9ded3401b2d",
-   "claim": "Disclosed, a look before the record. The gate was first run once before its commit landed: the commit was refused for a raw open() write of the Kraken file, then landed with that write through write_record.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Refused-commit disclosure not checkable without git",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "1f90e87ed7132906",
-   "claim": "B — B2, unchanged (§3.2; step 4's arm B GREEN, §5.1): a halt, a suspension and the dead-man spare the resting stop.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Recommendation text only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "3fb62045c778920f",
-   "claim": "Only a wider level (H4) does, and it trades frequency for size (818 bps per hunted stop at 500 bps, BTC).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "818 bps figure only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "436b6d9a0985e0f8",
-   "claim": "A-F and H unchanged. G2 (index, stop-loss market) recommended, with its gain measured at 3-7% and its costs unmeasured.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "A-F/H unchanged and G2 recommendation not in gate record",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
-  },
-  {
-   "key": "47bb5634861291e2",
-   "claim": "Dated return, 2026-12-22. Four-step: step 3 of 4 (returned). Sections 3.1-3.3 stand except where this section says otherwise.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Return header exists only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "4db74ecf4b4518fc",
-   "claim": "G, venue-local pierces, measured on Kraken's own prices. Over the last 720 Kraken hourly bars (Kraken's public OHLC, about 30 days, fetched once and saved) against Binance's 1h bars for the same hours: of the hourly entries whose stop at 75",
+   "key": "1ec23d0e22bdd183",
+   "claim": "H1 stands in every class: the strategy's own distance, with no crowd heuristic.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1085_stop_hunt.py",
-   "why": "Docstring: 720 Kraken hourly bars, fetched once, saved",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "T1_holds true in all four classes",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "51ec82174708600a",
-   "claim": "asset (2023 on, 113 bps): ETH-USD; pierced: 1,277; hunted: 0.415; null hunted (20261222 / 20261223): 0.720 / 0.713; R1: holds; in-band / out-of-band hunted (in-band N): 0.394 / 0.417 (104); R2: holds; market-wide with BTC: 0.579 (530); R3: ",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "All ETH figures match the record",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "627a2bc1daaaf026",
-   "claim": "Part G — the trigger signal. G1 last (Kraken's default): the stop triggers on a Kraken-only move, including a venue-local cascade like GDAX's 2017 ETH crash (§8, grade C).",
+   "key": "2861450c0ddade29",
+   "claim": "(3) size each position for the class's measured GAP, not only for the stop distance, so a gap cannot breach the risk budget;",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Part G text only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "design principle only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "62a0f515beb426a4",
-   "claim": "H5 a bot-held confirmation (close beyond the level) in place of, or behind, a wider resting stop.",
+   "key": "2c891bde4e857408",
+   "claim": "Part J — the sweep detector, close-beyond exit and cluster offset: NOT recommended. Each either needs the bot alive (the dead-bot gap E3 closed) or acts on a sweep-and-reverse our data does not show (§12.2, §12.3).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Option H5 only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "recommendation only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "64fa1e7f337abf0b",
-   "claim": "Stop-limit is NOT recommended: a limit tight enough to cap the fill goes unfilled in the fast moves the stop exists for (§7.2: 1h overshoot p95 157-208 bps at 113 bps;",
+   "key": "33e9a654937a3caa",
+   "claim": "T2: the \"0.1% beyond a round number\" provision is DROPPED in every class. Beyond is not measurably better than at.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "provision_kept false in all four classes",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "3ccf616cf57ff4e4",
+   "claim": "No structural crowd level has its interval above 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "no interval lower bound above 0",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "435572c6be6d97db",
+   "claim": "(2) never sit exactly AT a round number, where take-profit orders make price reverse (Osler), but at the strategy's own distance;",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Overshoot figures only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "design principle only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "6bfb54e6cf2da027",
-   "claim": "G2 stands, restated: a small guard (3-7% of pierces in this window), not a free one; its costs (index lag, fallback to last in an index outage) are unmeasured.",
+   "key": "6ad798c4cdc1aa0b",
+   "claim": "(4) none of this needs the bot alive.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "3-7% confirmed; guard framing and unmeasured costs not in record",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "why": "design principle only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "6c1a16f2a2610902",
-   "claim": "G (descriptive): of hourly entries pierced on Kraken within 24 h, the share NOT pierced on Binance in the same hours: XBTUSD 0.034 (21 of 609) at 75 bps, 0.031 (18 of 576) at 113 bps;",
+   "key": "6fea9e10a3fd373d",
+   "claim": "Plants: ..._plant_sweep.json RED (T1 crypto swing-low +0.439, interval 0.428 to 0.449, above 0) and ..._plant_no_gap_size.json RED (I2 equals I1 in every class).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "XBTUSD 21/609 and 18/576 match G block",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels_plant_sweep.json",
+   "why": "swing +0.4386 (0.428,0.449); I2=I1 in no_gap file",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "6fa16f4bc29a06b7",
-   "claim": "The stops that reverse are hit mostly by moves that also happen on another venue (93-97% on Kraken vs Binance), whether market-wide (BTC, XRP) or asset-specific (ETH, SOL).",
+   "key": "7aaa8580c68e01b6",
+   "claim": "I2: size by the stop distance PLUS the class's measured gap overshoot (the p95 of §12.1: equities 343 bps at a 2% stop, FX 832, crypto 0), so the loss at the stop, gap included, stays inside the risk budget.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "1 minus G shares is 93-97%; R3 false on ETH, SOL",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "gap_g 0.0343, 0.0832, 0 match; I2 holds except crypto",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "7161df310c4dbca6",
-   "claim": "R3, market-wide. Of ETH's and SOL's hunted pierces, at least 70% fall in a 15m bar where BTC also dropped at least half the stop distance.",
+   "key": "7be606929b32bf41",
+   "claim": "The record stays RED as run.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1085_stop_hunt.py",
-   "why": "R3 threshold 0.70 market-wide is in the gate",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "record unchanged, crypto I2_holds false",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "7a6f44e58645a4b4",
-   "claim": "R1 holds on fresh assets: the cascade reading stands. A pierce continues more than chance, so the confirmation (H5) and the wider level (H4) are not re-opened by this test.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "R1 true both assets; hunted below null; H4/H5 not checked",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
-  },
-  {
-   "key": "8814c67503b9b1c4",
-   "claim": "Kraken OHLC saved once at research/cl1085/kraken_ohlc_60_XBTUSD.json (sha256 4fa69373f333fdf1) and ..._XRPUSD.json (d30b8f595a40cf0c), fetched 2026-12-22T17:32:40Z.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "Hashes and fetch time match G block",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "8c3f7e937d47058b",
-   "claim": "All at or below 0.20: venue-local pierces are rare on Kraken's own prices in this window (718 overlapping hours).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "max share 0.071; hours_overlapping 718",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
-  },
-  {
-   "key": "8ccf50f638f8dcb8",
-   "claim": "If under 70% on either, G2's \"costs nothing measurable\" is re-examined.",
+   "key": "7e2878d2b5e76550",
+   "claim": "A, B, C, E, F — unchanged (§3.2), applied per sender: the switch per sender, OFF by default (A3+A1); halts and the dead-man spare a resting stop (B2); a restart reads the stop's state from the venue or broker (C2); the operator door (E1); s",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Conditional follow-up only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "design text only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "9096af2eadd62f07",
-   "claim": "The plain-words finding is restated, not withdrawn. Other traders cannot see the stop, and the documented hunts were by parties who could.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "interpretive restatement; no primary source settles it",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
-  },
-  {
-   "key": "91a3fd3943c92d46",
-   "claim": "Record: artifacts/mc_cl1085_stop_hunt.json (RED); plants: ..._plant_reversal.json, ..._plant_round.json, ..._plant_local.json, each RED on its own criterion.",
+   "key": "843e6ac5b8b6e07d",
+   "claim": "It meets the pre-registered floor only in crypto (lower bound −0.042 > −0.05), where it halves the stop-outs (0.289 against 0.560 of entries stopped at or past the budget) at the same expected return.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "Main RED; three plants RED on own criteria",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "crypto lo -0.0417 > -0.05 floor; others below",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "9365c90b8f0a1e10",
-   "claim": "R2 holds: round-number avoidance (H2) stays closed.",
+   "key": "8566170af5f7e43e",
+   "claim": "Record: artifacts/mc_cl1085_crowd_levels.json, RED (on T3 crypto; see the defect below).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "R2 true on ETH and SOL",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "verdict RED; crypto I2_holds false",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "97fdd63d311e8e46",
-   "claim": "R1, the cascade reading. On assets step 1 never looked at (ETH-USD and SOL-USD, Binance 15m OHLC, 2023 on, the same entries, level and null as §7), the hunted rate must be BELOW the shuffled-bar null's on both.",
+   "key": "8f4cbd570bc4d5f8",
+   "claim": "class: US equities; T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low): −0.055 (−0.116, +0.009) / −0.015 (−0.089, +0.057) / −0.019 (−0.069, +0.032); T1: holds; T2: reclaim BEYOND − AT round: +0.004 (",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1085_stop_hunt.py",
-   "why": "Gate encodes R1 below null on ETH and SOL",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "US equities figures match record",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "a640008e0060c8e2",
-   "claim": "A — A3 + A1, unchanged (§3.2): the switch OFF refuses every live entry;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Recommendation text only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "a6d2c87d41c14627",
-   "claim": "F — F1, unchanged.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Recommendation text only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "a7040143fe63fe93",
-   "claim": "The drill step it skipped is 13's order (gate committed alone, THEN run).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Drill step claim only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "ab02cee2cd45a346",
-   "claim": "Dated return, 2026-12-22. Four-step: step 4 of 4 (returned). Gate scripts/mc_cl1085_stop_hunt.py, committed alone at 3238e8c8.",
+   "key": "90ff9cf4d2d8b813",
+   "claim": "That is why crypto's I2 (g = 0, so I2 = I1) reads 0.486 and fails, and it inflates every I1 and I3 breach share.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:3238e8c8",
-   "why": "Gate-alone commit exists for the script",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "crypto g=0, I1=I2=0.486, I2_holds false",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "b254d94a1d2b957e",
-   "claim": "F268 §6.1 minute p95 247-352).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "F268 figures only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "c6567bce2ac10e40",
-   "claim": "XRPUSD 0.036 (21 of 580) at 75 bps, 0.071 (38 of 532) at 113 bps.",
+   "key": "968c5b2e95540501",
+   "claim": "Gap-aware sizing (I2) holds the budget, under 1% in every class. It does so by holding a smaller position: 0.02/(0.02 + 0.0343), about 37% of I1's size in equities and 19% in FX.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "XRPUSD 21/580 and 38/532 match G block",
-   "run": "a372bd7b-7486-4045-a7bb-bacb291db18c"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "I2 under 1%; g 0.0343/0.0832 give 37%/19%",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "d71a63a20694d0ca",
-   "claim": "Every documented case of stop hunting was done by someone who COULD see the stops: dealers holding their clients' orders (§8, NYDFS 2017, FCA 2014).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Literature claim; only research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "d73d3f2e1a2398fb",
-   "claim": "R2, round numbers. On ETH (round 100) and SOL (round 10), the in-band hunted rate is not above the out-of-band rate.",
+   "key": "99621e0bb1c494fa",
+   "claim": "A post-hoc READING, not a criterion: research/cl1085/t3_tolerance_reading.py, output beside it.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1085_stop_hunt.py",
-   "why": "Gate encodes R2 in-band not above out-of-band",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "research/cl1085/t3_tolerance_reading.py",
+   "why": "script and .out.txt both exist",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "e3dddf105e53eb51",
-   "claim": "Descriptive, with its N stated; a share above 20% makes G2 material; at or below, G2 stands as a free guard.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "20% threshold not encoded in script",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
-  },
-  {
-   "key": "e8eb136db39aa94e",
-   "claim": "asset (2023 on, 113 bps): SOL-USD; pierced: 1,296; hunted: 0.515; null hunted (20261222 / 20261223): 0.793 / 0.793; R1: holds; in-band / out-of-band hunted (in-band N): 0.553 / 0.514 (38); R2: holds; market-wide with BTC: 0.382 (668); R3: f",
+   "key": "9991255fb2988add",
+   "claim": "Its expected P&L per unit of budget falls in proportion (US equities 0.224 to 0.083).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_stop_hunt.json",
-   "why": "All SOL figures match the record",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "US I1 0.224 to I2 0.083",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
   },
   {
-   "key": "eca1161bb2bda5fd",
-   "claim": "The only way to hide the stop from the venue is not to rest it there (a bot-held stop), and that removes the protection exactly when the bot is down, which is the gap E3 was ruled to close.",
+   "key": "a9ff1fac8ef56140",
+   "claim": "T3 sizing I1 / I2 / I3: the share of stop-outs whose loss, gap included, exceeds the risk budget (I2 must hold it under 5% where I1 does not), and expected return per unit risk (I3 kept only if not lower than I1).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Design argument in research note only",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "criterion only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   },
   {
-   "key": "fd9b61d3bb4dd859",
-   "claim": "Logged as its own row, not decided here: the live strategies' declared levels (75-113 bps) are pierced on 85-95% of entries within 240 h on the proxy (§7.2), which their owners should see.",
+   "key": "aa0fcca11188acdb",
+   "claim": "Assets: crypto 5, US equities 7, EU/Asia equities 29, FX 8 (2010-2014).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "asset counts 5,7,29,8; years not in record",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "b4d750924cf2ff93",
+   "claim": "A DEFECT in the gate, stated. The breach test loss < −1.0 counts a stop filled EXACTLY at its level, a loss of exactly the 1.0-unit budget, as a breach, through floating-point rounding (−1.0000001).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1085_crowd_levels.py",
+   "why": "line 175 uses < -1.0; float cause not reproduced",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "b563c5d7e57f60cf",
+   "claim": "Dated return. Four-step: step 4 of 4 (returned again).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Pierce rates only in research note",
-   "run": "11c7b893-dc82-42fe-aa3d-047ac5ab7a9d"
+   "why": "return header only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "c5b9c4ce324f33f0",
+   "claim": "class (entries): FX 2010-2014 (503); breach share I1 / I2 / I3 (tolerance): 0.002 / 0.000 / 0.002; as gated: 0.356 / 0.000 / 0.107; mean P&L per unit of risk budget I1 / I2 / I3: 0.048 / 0.009 / 0.050; I3 − I1, 95% interval: +0.002 (−0.135,",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "all FX figures match",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "c819ad3bd198b3d9",
+   "claim": "class: crypto; T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low): −0.023 (−0.042, −0.007) / −0.031 (−0.072, +0.007) / −0.049 (−0.077, −0.021); T1: holds; T2: reclaim BEYOND − AT round: −0.016 (−0.05",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "crypto figures match record",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "c90cf04fb9d24554",
+   "claim": "The record's RED is the gate's float defect, shown by the tolerance reading.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/t3_tolerance_reading.out.txt",
+   "why": "only unplanted red, crypto 0.486, becomes 0.000",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "c9ea8d9a0fc68fea",
+   "claim": "class (entries): EU/Asia equities (3,848); breach share I1 / I2 / I3 (tolerance): 0.120 / 0.008 / 0.083; as gated: 0.682 / 0.008 / 0.513; mean P&L per unit of risk budget I1 / I2 / I3: 0.146 / 0.054 / 0.149; I3 − I1, 95% interval: +0.003 (−",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "all EU/Asia figures match",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "d1ad49a2ab067e70",
+   "claim": "class (entries): crypto (7,144); breach share I1 / I2 / I3 (tolerance): 0.000 / 0.000 / 0.000; as gated: 0.486 / 0.486 / 0.250; mean P&L per unit of risk budget I1 / I2 / I3: −0.018 / −0.018 / −0.019; I3 − I1, 95% interval: −0.001 (−0.042, ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "all crypto figures match record and output",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "de8b7be2fe22889c",
+   "claim": "The interval lies wholly below 0 for:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "EU all three, crypto two wholly below 0",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "de8f4d00df5d3850",
+   "claim": "T2 round number AT versus 0.1% BEYOND: if \"beyond\" is not lower in reversal-after-stop than \"at\", H's new provision is dropped.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "criterion only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "e24ff7a9f6b65890",
+   "claim": "class: EU/Asia equities; T1: wick at crowd level − matched control, 95% interval (swing low / round / prior-day low): −0.040 (−0.070, −0.009) / −0.044 (−0.075, −0.013) / −0.029 (−0.056, −0.002); T1: holds; T2: reclaim BEYOND − AT round: −0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "EU/Asia figures match record",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "eb2b5f4166902fa9",
+   "claim": "class (entries): US equities (1,035); breach share I1 / I2 / I3 (tolerance): 0.085 / 0.007 / 0.060; as gated: 0.592 / 0.007 / 0.386; mean P&L per unit of risk budget I1 / I2 / I3: 0.224 / 0.083 / 0.158; I3 − I1, 95% interval: −0.066 (−0.241",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1085_crowd_levels.json",
+   "why": "all US equity figures match",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "eed007b24f65735b",
+   "claim": "The conventional sizing (I1) breaches its risk budget through GAPS on 8.5% of US-equity trades and 12.0% of EU/Asia-equity trades: the stop fills past its level at the open.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/t3_tolerance_reading.out.txt",
+   "why": "0.085 and 0.120 tolerance I1 breach; gap fill rule",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "f24d552126c4de5d",
+   "claim": "What actually hurts a resting stop: the gap. In US equities about one pierce in five opens past a 2% stop, filling a median 50 bps and a p95 343 bps beyond it (§12.1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "gap stats only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
+  },
+  {
+   "key": "f47e4eb0f5d98601",
+   "claim": "It recomputes the breach share with a 1e-9 tolerance on the gate's own entries and fills:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1085/t3_tolerance_reading.py",
+   "why": "TOL=1e-9 on gate's own entries and fills",
+   "run": "d6874d69-087f-4853-887f-50f652c5d599"
+  },
+  {
+   "key": "f6c885addd9e78d7",
+   "claim": "NEW, provisional: where that level falls within 0.1% of a round number, it is moved to 0.1% BEYOND it (Osler's take-profit reversals sit AT round numbers).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "provision only in research note",
+   "run": "2fad4ba9-f486-483f-b63e-fe8c16952dac"
   }
  ],
  "runs": [
@@ -434,6 +461,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 11,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "2fad4ba9-f486-483f-b63e-fe8c16952dac",
+   "cost_usd": 0.3453688,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "d6874d69-087f-4853-887f-50f652c5d599",
+   "cost_usd": 0.2803112,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
    "as_of": "2026-12-22"
   }
  ]

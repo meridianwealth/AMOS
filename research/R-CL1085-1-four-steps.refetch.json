@@ -5,261 +5,317 @@
   {
    "key": "0415f1a2503c3581",
    "url": "https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm",
-   "verdict": "SUMMARY-ONLY",
-   "why": "sec.gov quotes seen only via tool summary; archive blocked",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "archive.org blocked; SEC order text not read",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "04d8a4cbe085b391",
    "url": "https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097",
-   "verdict": "SUMMARY-ONLY",
-   "why": "second quote returned; first paraphrased, summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "0c597f7400ad7a0d",
    "url": "https://docs.kraken.com/api-reference/trading/add-order.md",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "0e216524e2d5dcd1",
    "url": "https://icmaif.soc.uoc.gr/Year/8conf/docs/Osler-Price%20Cascades-03-03.doc",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "165864410ee4eef6",
    "url": "https://icmaif.soc.uoc.gr/Year/8conf/docs/Osler-Price%20Cascades-03-03.doc",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "1da902f31c237653",
    "url": "https://sre.google/sre-book/release-engineering/",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S03, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "2242de9acb6dca64",
    "url": "https://docs.kraken.com/api/docs/rest-api/add-order",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S07, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "22b567ad06f27361",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-orders-info",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "237d703d6600128c",
    "url": "https://sre.google/workbook/canarying-releases/",
    "verdict": "SUMMARY-ONLY",
-   "why": "both phrases confirmed only via tool summary",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "both quotes seen only via extract, elided",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "2818c73ce2b2e2c3",
    "url": "https://arxiv.org/html/2610.34787",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "30199d0c6c789623",
+   "url": "https://finance.unibocconi.eu/sites/default/files/files/media/attachments/fire_sales_draft_11_20_FF20171122122733.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "3377f5228284e946",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-open-orders",
-   "verdict": "SUMMARY-ONLY",
-   "why": "OpenOrders fields via summary; QueryOrders not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "45ba13585c12c83c",
    "url": "https://arxiv.org/html/2607.27070",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "469c422f8874c3ac",
    "url": "https://sre.google/sre-book/release-engineering/",
    "verdict": "SUMMARY-ONLY",
-   "why": "three phrases confirmed only via tool summary",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "three quotes seen only via fetch tool extract",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "474fd7f921cb807f",
    "url": "https://docs.kraken.com/api/docs/websocket-v1/addorder",
    "verdict": "SUMMARY-ONLY",
-   "why": "validate text returned via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "validate quote seen only via extract",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "4b7e13c02413c885",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "5ad73d44e7d441ca",
    "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr1711131",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "63f16579dfa4ccc2",
    "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py",
-   "verdict": "SUMMARY-ONLY",
-   "why": "docstring and call via summary; tail 23k unread",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "77b70668e16e0ade",
    "url": "https://ar5iv.labs.arxiv.org/html/2007.05760",
    "verdict": "SUMMARY-ONLY",
-   "why": "quote and 400% rise via summary; threats section unread",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "defects quote plus 400%+ rise via extract; 35k chars unread",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "79b243984f89901a",
    "url": "https://web.archive.org/web/2022id_/https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "archive.org blocked in this environment",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "web.archive.org blocked for fetch tool",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "7aa253c8e40cef74",
+   "url": "https://arxiv.org/html/2101.07410v1",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "8015b51a46b5e6f7",
    "url": "https://docs.kraken.com/api/docs/rest-api/add-order",
    "verdict": "SUMMARY-ONLY",
-   "why": "field texts returned via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "field quotes via extract; price and trigger quotes truncated",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "83059e6e36ee6616",
    "url": "https://martinfowler.com/articles/feature-toggles.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "three quotes returned by summarizer only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "three quotes seen only via extract, two trimmed",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "8602161cee3a7cef",
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "8d5f21097b8b679e",
    "url": "https://ar5iv.labs.arxiv.org/html/1907.06157",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S02, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "8da442f03a4b0ad3",
    "url": "https://web.archive.org/web/2022id_/https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm",
    "verdict": "UNFETCHABLE",
-   "why": "archive.org blocked in this environment",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "web.archive.org blocked for fetch tool",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "a5c6e0ac064e8ccb",
+   "url": "https://people.duke.edu/~viswanat/liquiditydec.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "abaabeb414a3e4d2",
    "url": "https://arxiv.org/html/2608.03616",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "b13f3358a2eee0bc",
    "url": "https://www.freqtrade.io/en/stable/stoploss/",
-   "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "b7780794fe272cdc",
    "url": "https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097",
-   "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "b906ed9fe36e1588",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-open-orders",
-   "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "c511edca432aed18",
    "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py",
-   "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "c7cceabeb7e34e27",
    "url": "https://ar5iv.labs.arxiv.org/html/1907.06157",
    "verdict": "SUMMARY-ONLY",
-   "why": "all five quotes reported by summarizer, not verbatim",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "all five quotes seen only via extract; last 2,779 chars unread",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "cc1af938ef18213f",
    "url": "https://support.kraken.com/articles/7987518770708-Other-order-options",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "d00b17091a441c0e",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2015-12-21/pdf/2015-31926.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "d89ab800656c801d",
    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
-   "verdict": "SUMMARY-ONLY",
-   "why": "quotes returned via summary as one sentence",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "d8d9f739f24efdf9",
    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
-   "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "e053f21c990c0133",
    "url": "https://techcrunch.com/2017/06/24/coinbase-is-reimbursing-losses-caused-by-the-ethereum-flash-crash",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "e46cfc8409cf7fb7",
    "url": "https://ar5iv.labs.arxiv.org/html/2007.05760",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S06, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "e61a1fc033e33184",
+   "url": "https://www.princeton.edu/~markus/research/papers/predatory_trading_own_webversion.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "eb6e5b5dbe2acebc",
    "url": "https://martinfowler.com/articles/feature-toggles.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S05, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "f2ec242041bf9ef0",
    "url": "https://sre.google/workbook/canarying-releases/",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S04, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "f304c6df61de017b",
    "url": "https://docs.kraken.com/api/docs/websocket-v1/addorder",
    "verdict": "SUMMARY-ONLY",
-   "why": "no quote in row; page loaded via summary only",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "same page as S08, extract only",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
+  },
+  {
+   "key": "f71870b9d82ea594",
+   "url": "https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   },
   {
    "key": "fc53782b82d24f6a",
    "url": "https://www.fca.org.uk/news/press-releases/fca-fines-five-banks-%C2%A311-billion-fx-failings-and-announces-industry-wide",
    "verdict": "UNFETCHABLE",
-   "why": "not fetched",
-   "run": "091958eb-b537-4c3a-b3b5-8f3d92920841"
+   "why": "not read this pass",
+   "run": "de7be988-ab26-4be9-9c11-4cc8f02075a4"
   }
  ],
  "runs": [
@@ -307,6 +363,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 37
+  },
+  {
+   "session_id": "de7be988-ab26-4be9-9c11-4cc8f02075a4",
+   "cost_usd": 0.17665040000000004,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 45
   }
  ]
 }
