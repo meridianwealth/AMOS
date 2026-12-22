@@ -54,3 +54,24 @@ All re-fetched raw with curl on 2026-12-22. HTML was stripped and each quote che
 Bars, a priori: **0** on both for N0+, on seeds 1558 and 20261222 and one fresh seed. N1 must be RED on (a) and N0 RED on (b).
 
 **Residual, stated:** a source-less generated name equal to a board name that starts INSIDE that name's bound tree while no other session is there passes. That needs a generated name to equal `A<k>` exactly, and the documented generators (S1: a summary title or `<dir>-<2 chars>`) do not produce one.
+
+## 4. Step 4 — pre-registration (committed before its gate exists)
+
+**Gate:** `scripts/mc_cl1558_no_source.py`, committed ALONE after this section. It has an R24 literal (`same_path`, `seeds`) and imports no estate module. Its arms are pure functions over one route outcome (declared, then CL-656):
+- `n0`: today's rule; source-less is declared;
+- `n1`: source-less is generated;
+- `n0p`: n0, but a source-less entry bearing a board name is declared only when its cwd is that name's bound tree.
+
+**Worlds.** 400 per seed. Board names `A1..A15`, each bound to `wt-A<k>`; the roles `amos-assistant` and `live-review` are in the shared tree. Generators, each a priori:
+- J1, a backgrounded named session with no source: a board name in its bound tree, or a role in the shared tree;
+- J2, a source-less generated name equal to a board name, in the shared tree or another worktree;
+- J3, a source-less generated title or default name in any tree;
+- J4, `"user"`-named builders, one per occupied worktree;
+- J5, spares, which never act.
+
+**Questions and bars:**
+- **Q1 (a)** J1 acts REFUSED: n0p **0**, n1 **> 0**.
+- **Q2 (b)** J2 acts ALLOWED: n0p **0**, n0 **> 0**.
+- **Q3** J3 acts ALLOWED: reported only. Such a name holds no hand, and the tree check refuses it.
+
+**Seeds:** 1558 and 20261222 fixed, plus one fresh seed from `secrets.randbits(32)`, printed. **GREEN** means n0p meets Q1 and Q2 on all three seeds and both contrasts are RED on every seed; otherwise VOID. **Material:** any n0p bar missed means the recommendation falls.
