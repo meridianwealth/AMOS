@@ -1,0 +1,17 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 95%]
+.................                                                        [100%]
+377 passed in 745.07s (0:12:25)
+focused (test-select-5 direct): 39 test file(s) for 4 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/prospecting/emission.py, adaptive_apex/prospecting/fabric_ledger.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/prospecting/emission.py, adaptive_apex/prospecting/fabric_ledger.py, tools/manual_lane.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 2 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 2 collected, 2 passed (sealed, read-only, snapshot d77a7ba70fad, 4.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

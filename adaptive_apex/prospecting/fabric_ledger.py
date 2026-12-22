@@ -82,6 +82,10 @@ class FabricEvent(str, Enum):
     BUDGET_REALLOCATION = "BUDGET_REALLOCATION"
     PIN = "PIN"
     PARK = "PARK"
+    #: F327 / CL-1409, R-CL1409-1 (PROVISIONAL): returns a patch to neutral on
+    #: the manual lane. Before it, the last PIN or PARK governed for ever, so a
+    #: PARK could only be undone by a PIN, which ranks the patch FIRST.
+    LIFT = "LIFT"
     ACQUISITION_PROPOSAL = "ACQUISITION_PROPOSAL"
     #: A proposal EXECUTED: a governed data fetch under envelope Q1
     #: (ruled 2026-09-02 addendum 166, ratified 2026-09-07 addendum 209).
@@ -221,7 +225,8 @@ class FabricEntry:
                     f"{self.entry_id}: an ACQUISITION_PROPOSAL cost_vector "
                     "must carry exactly the seven ruled budget types")
             _check_values(self.entry_id, self.cost_vector)
-        if self.event in (FabricEvent.PIN, FabricEvent.PARK) and not (self.reason or "").strip():
+        if (self.event in (FabricEvent.PIN, FabricEvent.PARK, FabricEvent.LIFT)
+                and not (self.reason or "").strip()):
             raise FabricLedgerMisuse(
                 f"{self.entry_id}: {self.event.value} without a reason — P-R29 "
                 "requires the one-line reason at decision time"

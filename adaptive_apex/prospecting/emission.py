@@ -584,11 +584,16 @@ def cache_only_dollar_volume_provider(cache_dir):
 def manual_lane_state(ledger_path) -> Mapping[str, FabricEntry]:
     """The last PIN or PARK per patch governs (P-R29). Reads the ledger —
     the lane has no store of its own, deliberately: a second store of pin
-    state beside the ledger would be R-002's shape."""
+    state beside the ledger would be R-002's shape. A LIFT (F327 / CL-1409,
+    R-CL1409-1, PROVISIONAL) returns its patch to neutral: it leaves the lane."""
     state: dict = {}
     for e in FabricLedger.read_all(ledger_path):
-        if e.event in (FabricEvent.PIN, FabricEvent.PARK) and e.patch_id:
+        if not e.patch_id:
+            continue
+        if e.event in (FabricEvent.PIN, FabricEvent.PARK):
             state[e.patch_id] = e
+        elif e.event is FabricEvent.LIFT:
+            state.pop(e.patch_id, None)
     return state
 
 
@@ -932,6 +937,9 @@ def run_tick(*, snapshot: UniverseSnapshot, gate: ScreenOnTouchGate,
         manual_lane=tuple(
             {"patch_id": pid, "event": e.event.value, "reason": e.reason,
              "recorded_on": e.recorded_on, "entry_id": e.entry_id,
+             # R-CL1409-1 (PROVISIONAL): on whose word the row stands, as
+             # tools/manual_lane.py wrote it; None for a row written before.
+             "authority": e.findings,
              "instruments_held_out": held_out.get(pid, 0)}
             for pid, e in sorted(lane.items())))
     save_table(table, table_path)

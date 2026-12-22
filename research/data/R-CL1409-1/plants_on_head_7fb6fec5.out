@@ -1,0 +1,15 @@
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\dev\\AdaptiveApex\\wt-A14\\tools\\manual_lane.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1409_lane_writer.py::test_twin_a_ruling_naming_patch_and_act_writes_one_row
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p1_free_text_by_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p2_a_ruling_about_another_patch_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p3_a_ruling_for_another_act_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p4_a_second_use_of_one_authority_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p5_a_lift_returns_the_patch_to_neutral
+FAILED tests/test_cl1409_lane_writer.py::test_twin_a_lift_with_nothing_in_force_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_twin_a_blank_reason_writes_nothing
+FAILED tests/test_cl1409_lane_writer.py::test_plant_p6_the_table_lane_block_names_the_authority
+FAILED tests/test_cl1409_lane_writer.py::test_twin_an_uncommitted_ledger_is_refused_by_the_cli
+10 failed in 3.99s
