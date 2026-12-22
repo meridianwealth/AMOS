@@ -120,13 +120,13 @@
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
   },
   {
-   "key": "4812f2b71307909d",
-   "claim": "Small, so the gate is not a rate: it demands every adder flagged and no other commit flagged, over all 7,644 commits, plus seeded synthetic plants (many per seed) for the placement of the value (line start, middle, inside quotes, in a messa",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
-   "why": "Record says 7687 commits, not 7,644",
-   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+   "key": "48411f10e79555c0",
+   "claim": "(Dated correction, 2026-12-22, A11, after tools/verify_claims.py read this sentence WRONG against the gate's record: the struck words said more than the pre-registration fixed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1129-account-id-public-tree.md",
+   "why": "Record supports the figures; pre-registration text only in research note",
+   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
   },
   {
    "key": "52545f5419aafcc4",
@@ -172,6 +172,15 @@
    "file": "",
    "why": "Build absent from tree; fixture count unchecked",
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "90f2d27095dd0252",
+   "claim": "Criterion (b) of section 4 admits a flagged commit outside the -S set when its own patch also removes the value (a moved line), and the run flagged three such commits; and the trunk counted 7,687 commits at the run, not the 7,644 of step 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "flagged_outside_s has three entries, b true, commits 7687",
+   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
   },
   {
    "key": "968496c674a6b6c4",
@@ -237,6 +246,15 @@
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
   },
   {
+   "key": "e360aa92ce4a7b9d",
+   "claim": "Small, so the gate is not a rate: it demands every adder flagged and ~~no other commit flagged, over all 7,644 commits~~, plus seeded synthetic plants (many per seed) for the placement of the value (line start, middle, inside quotes, in a m",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "Run flagged 3 commits outside -S set; 7687 commits, not 7644",
+   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
+  },
+  {
    "key": "e58c7f4c3cfbc01e",
    "claim": "The evidence branch never being pushed (F104) is unchanged.",
    "verdict": "UNVERIFIABLE",
@@ -299,6 +317,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 6,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "b390dfde-6f47-4972-99b4-a43bee2f1d65",
+   "cost_usd": 0.25243530000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
    "as_of": "2026-12-22"
   }
  ]

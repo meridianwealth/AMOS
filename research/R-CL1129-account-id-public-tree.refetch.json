@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1129-account-id-public-tree.md",
+ "rows": [
+  {
+   "key": "09b929de16242957",
+   "url": "https://github.com/awslabs/git-secrets/blob/master/README.rst",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; README seen only via summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  },
+  {
+   "key": "1c50e89910eb4fcb",
+   "url": "https://github.com/gitleaks/gitleaks/blob/master/README.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; README seen only via summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  },
+  {
+   "key": "21c45cee8eda5d5a",
+   "url": "https://acgov.org/account.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; page seen only via summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  },
+  {
+   "key": "55df12d8c9480380",
+   "url": "https://www.experian.com/blogs/ask-experian/what-can-someone-do-with-your-bank-account-and-routing-numbers/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; article seen only via summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  },
+  {
+   "key": "783b4f2015b25f43",
+   "url": "https://github.com/github/docs/blob/main/content/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; page seen only via fetch summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  },
+  {
+   "key": "af7c6c6c7e5848b1",
+   "url": "https://www.gharchive.org/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "No quote in row; both pages seen only via summary",
+   "run": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "bf887807-9b5b-4ced-ac92-3b1ad0615ecd",
+   "cost_usd": 0.11259720000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
