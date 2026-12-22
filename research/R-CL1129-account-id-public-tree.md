@@ -296,3 +296,80 @@ across a line break, or re-encoded, passes.
    `account_id`, `secret_scan`, `mask`, `redact`, `backup`: the push-time secret scan
    is `backup.py` G4 and O3 extends it in place; `fill_backfill.account_hash` hashes
    the id for a store key and is not a guard. Nothing duplicated.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_cl1129_private_id_guard.py`, committed ALONE after this section and
+before the build. The build (O3 of 3.1) lands after the gate; the results cite this
+section's commit.
+
+**Simulation leg:** scripts/mc_cl1129_private_id_guard.py
+
+The graded sources that the recommendation leans on, in the drill's form (2 carries the
+full table and the quotes):
+
+| Grade | Source | Seller's interest | Leaned on for |
+|---|---|---|---|
+| B | GitHub Docs, "Removing sensitive data from a repository" (markdown source) | GitHub sells Secret Protection / push protection | O4 dropped; O1's bound |
+| B | gitleaks README | open source, commercial ties not verified | custom rules are needed |
+| B | git-secrets README | AWS (cloud services); the tool is free | commit messages are scanned too |
+
+**Agreement:** the three legs agree that the value is not for publication and that
+nothing on the trunk's push path knew it: the code (`backup.py` already refuses to
+push the evidence branch for holding account-number-shaped strings, yet G4 has no
+rule for them), the vault (the row is OPEN and marks where the id is held as the
+owner's decision), and the research (S1: a rewrite does not recall it; S2, S3: a
+custom rule is how push-time scanners learn an identifier they do not ship). They
+DISAGREE on one thing, and it is left open: whether the number is sensitive at all
+is unsourced (IBKR's text unreadable; S4, S5 argue a bare account number is routinely
+exposed). O3 does not rest on that answer; O1 and O2 are his.
+
+**What is tested.** `backup.scan_patch_hits` / `scan_range` / `guard_range` / `guard`
+with the `private_id` rule of 3.1, against (I) the real trunk and (II) seeded synthetic
+worlds. The live value is read from `config/system.yaml` by the gate and passed
+explicitly; it is never printed: the gate prints counts, short commit ids and
+sha256 prefixes only.
+
+**Criteria, fixed now. The healthy arm (the build) must meet every one:**
+
+- **(a) Replay, recall.** Over the trunk at the results commit, every commit in
+  `git log --no-textconv -S <value>` whose tree count of the value ROSE against its
+  first parent is flagged by a `private_id` patch hit.
+- **(b) Replay, precision.** Every commit flagged by a `private_id` patch hit is
+  either in that `-S` set or carries, in its own `-U0` patch, a removed line with
+  the value as well (a moved line, which republishes it). Any other flagged commit
+  FAILS (b). In particular no commit whose only account-shaped strings are the six
+  synthetic fixtures of 1.1 is flagged.
+- **(c) Replay, messages.** The message scan flags 241a36e0 and no other commit
+  (the figure of 2.1, 1 of 7,644, re-counted by the gate independently of the rule).
+- **(d) Plants.** Per seed, 300 synthetic `-U0` patches, each carrying a random
+  synthetic value (`U` + 7 or 8 random digits) at a random place in an ADDED line
+  (start, middle, end, inside quotes, beside other text) of a random path: every
+  one is flagged as `private_id` with the value's sha256, and none is flagged when
+  the same value appears only on REMOVED lines, only masked (first two and last
+  four kept, `*` between), or when a DIFFERENT synthetic value is armed.
+- **(e) Guard, end to end.** Per seed, 20 throwaway repositories with a remote:
+  a range adding the armed value in a file is refused with a `G4` finding naming
+  `private_id`; a range carrying it only in a commit message is refused; a range
+  without it is not refused by G4; `guard()` with the value in the throwaway's
+  `config/system.yaml` reports `private_ids_armed` 1, with the value only in
+  `IBKR_ACCOUNT_ID` reports 1, with neither reports 0 and refuses nothing for it.
+- **(f) Never printed.** No `Finding.why`, no hit field, no line of the gate's own
+  output or record contains any armed value (checked over every world and the
+  replay).
+- **(g) Other rows' gates unmoved.** `guard_range` called WITHOUT the new argument
+  over the replay returns no `private_id` hit (the opt-in of 3.1).
+
+**The planted control (RED), same path:** the build with the rule DISARMED
+(`private=()` passed everywhere, the mechanism before the build). It must miss
+every plant of (d) and every refusal of (e) that rests on the value. A planted arm
+that flags anything makes the run INCONCLUSIVE, never PASS.
+
+**Seeds:** fixed 1129 and 7, and a fresh seed, the run day as YYYYMMDD.
+**Outcome:** PASS when the healthy arm meets (a)-(g) on every seed and the planted
+arm misses every value-resting check on every seed; FAIL if the healthy arm misses
+any; INCONCLUSIVE otherwise. The record goes to
+`artifacts/cl1129_private_id_guard/` in the results commit.
+
+**What a PASS does not show:** that the number is sensitive (2, unsourced), that a
+manual push is guarded (it is not), or that anything already published is recalled.
