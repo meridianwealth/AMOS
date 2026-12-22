@@ -129133,3 +129133,28 @@ RULINGS: R-CL1171-1 (CL-1171) RULED by Hussain, 2026-12-22, *"ys for ruling 3"* 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl1171_b_not_checked.py`, `tests/test_t2_promotion.py`, `research/R-CL1171-1-trade-range-four-steps.md`, `research/data/R-CL1171/` (census, plants on head, focused output), `scripts/mc_cl1171_b_not_checked.py`, `artifacts/mc_cl1171_b_not_checked/`, `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-22 (session A8):* the LEFTOVERS LIMIT line above read `LIMIT CL-n`, which is not one of addendum 700's tags (`LIMIT — reason`), so `tools/handoff_check.py` read it untagged (L). The old tag is struck on the same line and the `LIMIT — reason (CL-n)` form follows it; the line's words and its row are unchanged.
+
+## Addendum 1884 — F217 / TIMING-LEAK-AND-ROLLING-HOLDOUT RE-HANDED for its close: nothing to build, CL-774, CL-1030, CL-1063 and CL-1065 re-verified at HEAD, and the stale-sweep cancel of A5's close found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-22)
+
+**The hand.** F217-TIMING-LEAK-AND-ROLLING-HOLDOUT#6, rows CL-774, CL-1030, CL-1063 and CL-1065. It was dispatched to A11 on 2026-12-22 at A11's close submit F337-20261222T210916Z-616, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). All four rows were built by A10: CL-774 and CL-1030 under addenda 1509 and 1559 (4b018cf7, 907e1dab), CL-1063 under addendum 1621 (07a53f4a), and CL-1065 under addendum 1625 (e4000067). They were folded by A5 under addendum 1761. The fold note `adaptive_apex/governance/fold_notes/F217-TIMING-LEAK-AND-ROLLING-HOLDOUT.json` disposes all four DONE.
+
+**Why the cluster came back.** At 2026-12-22T19:21:11Z amos-assistant's stale-close sweep cancelled A5's close F217-20261214T203615Z-523. The close queue's `canceled` event for that id (`data/governance/close_queue.jsonl`, held at evidence@b22d8a3868bb) gives the reason: *"the cluster has open rows, so this queued close is certain to fail R"*. **For F217 that reading does not hold on the record.** Today `tools/handoff_check.py F217-TIMING-LEAK-AND-ROLLING-HOLDOUT --no-tests` reads `ok R every row folded` and `ok B board DONE`. Addenda 1873 (F10) and 1880 (F337) found the same thing. Nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- **The builds are in this tree.** `git merge-base --is-ancestor` holds for 907e1dab and 07a53f4a at d45a3deb. Each of the four test files has its build commit in `git log` at d45a3deb (4b018cf7, 907e1dab, 07a53f4a, e4000067).
+- **The tests, at d45a3deb in wt-A11.** The run covered these files:
+  - `tests/test_cl774_retry_window.py`
+  - `tests/test_cl1063_bars_per_year.py`
+  - `tests/test_cl1065_readback_census.py`
+  - `tests/test_cl140_holdout_discipline.py`, whose pin of addendum 643's bar was changed by 907e1dab.
+
+  Of 61 tests collected, the hermetic lane ran 60 and all 60 passed. The other one is the live-lane test `test_the_discipline_module_does_not_gate_through_selection_overfit`. Run with AMOS_SUITE_LANE=live, it SKIPS in a worktree (*"no creation-loop stores in this tree"*), so this hand does not prove it.
+- **The rulings stand as recorded.** R-CL774-1 (d) was RATIFIED (addendum 1542 item 10) and built at 907e1dab. R-CL1065-2 was ruled *"yes"* as built (addendum 1625's dated note). R-CL1065-d was RULED by Hussain's *"yes. thats okay"* (Q2 under addendum 1743, bound at 744b3a32): keep §46.9's cut.
+- **The break test.** handoff_check advises that F217 registered no break test in the lens record. Its earlier hands built before that check existed. This hand builds nothing, so no new break test is owed by it. This is recorded, not resolved.
+
+RULINGS: none yet; none taken and none asked. R-CL774-1, R-CL1065-2 and R-CL1065-d are ruled, as cited above.
+
+LEFTOVERS:
+- R-3, a per-arm pooled held-out wear reading, carried from addendum 1761. It is owed only when hunt_allocation's focus moves or spawn_priors' family prior reads ADOPTED. A3's replay of 2026-12-11 found neither — `LIMIT — trigger-gated, not replayed in this hand`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
