@@ -55,6 +55,9 @@ from adaptive_apex.execution.venue_errors import (
     CANCEL, READ, SUBMIT, TRANSPORT_CONNECTION, TRANSPORT_HTTP_429,
     TRANSPORT_HTTP_5XX, TRANSPORT_TIMEOUT, kraken_error, shared_nonce,
 )
+from adaptive_apex.execution.venue_errors import VenueError
+from adaptive_apex.execution.key_turn import KEY_TURN_BUSY, KeyTurn, KeyTurnBusy
+from adaptive_apex.runtime.order_rejection import RejectionClass
 
 #: Kraken asset codes for the bases and quotes of the allowlisted symbols, as
 #: the `Balance` endpoint names them.
@@ -131,6 +134,8 @@ class LiveKrakenAdapter(LiveAdapterBase):
         self.last_error = None
         self.symbols = tuple(symbols or ("BTC-USD",))
         self._nonce = shared_nonce()
+        # F28 / CL-1109: the key's machine-wide turn, built on first use.
+        self._key_turn = None
         # CL-226 (2026-10-14, F28-LIVE-PATH-RESIDUE): the model of Kraken's
         # per-API-key call counter (`execution/venue_call_counter.py`),
         # charged below at the ONE private-call choke point. None until the
@@ -189,7 +194,34 @@ class LiveKrakenAdapter(LiveAdapterBase):
         url = f"{self.base_url}{url_path}"
         operation = _OPERATION.get(path, READ)
 
-        nonce = str(self._nonce.next())
+        # F28 / CL-1109 (2026-12-22): the nonce is the KEY's, across every
+        # process on the machine that signs with it, and the turn is held
+        # across sign-and-send so arrival order is issue order
+        # (`execution/key_turn.py`). A turn not had in time was never signed
+        # or sent: a certain not-placed, TRANSIENT on every operation.
+        if self._key_turn is None:
+            self._key_turn = KeyTurn(self.api_key)
+        try:
+            with self._key_turn.turn() as n:
+                body = self._sign_and_send(n, url, url_path, path, operation, data)
+        except KeyTurnBusy as exc:
+            raise VenueError(venue="kraken", operation=operation,
+                             codes=(KEY_TURN_BUSY,),
+                             rejection_class=RejectionClass.TRANSIENT,
+                             detail=str(exc)[:200]) from exc
+
+        if body.get("error"):
+            err = kraken_error(body["error"], operation, path)
+            if self.call_counter is not None and is_rate_limited(err):
+                self.call_counter.saturate()
+            raise err
+
+        return body.get("result", {})
+
+    def _sign_and_send(self, n: int, url: str, url_path: str, path: str,
+                       operation: str, data: dict) -> dict:
+        """Sign with nonce `n` and send; called only inside the key's turn."""
+        nonce = str(n)
         data["nonce"] = nonce
 
         postdata = urllib.parse.urlencode(data)
@@ -218,14 +250,7 @@ class LiveKrakenAdapter(LiveAdapterBase):
             if self.call_counter is not None and is_rate_limited(exc):
                 self.call_counter.saturate()
             raise
-
-        if body.get("error"):
-            err = kraken_error(body["error"], operation, path)
-            if self.call_counter is not None and is_rate_limited(err):
-                self.call_counter.saturate()
-            raise err
-
-        return body.get("result", {})
+        return body
 
     # =========================
     # SYMBOL / TYPE MAPPING

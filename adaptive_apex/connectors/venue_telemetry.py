@@ -142,7 +142,7 @@ def _kraken_post(path: str, payload: dict, *, api_key: str, api_secret: str) -> 
 def fetch_kraken_fills(*, api_key: str, api_secret: str,
                        nonce: Optional[int] = None,
                        start: Optional[float] = None,
-                       post=None) -> tuple:
+                       post=None, turn=None) -> tuple:
     """Kraken TradesHistory — a QUERY; cannot place or cancel anything.
 
     PAGED (F72, CL-227): the venue's documented cursor pagination
@@ -156,19 +156,32 @@ def fetch_kraken_fills(*, api_key: str, api_secret: str,
     `nonce` and `post` are injectable for tests; live callers omit them and
     the wall clock is read HERE, at the I/O boundary, which the determinism
     rule permits — a nonce is transport, not a decision input.
+
+    F28 / CL-1109 (2026-12-22): a live caller (no `nonce`) takes the KEY's
+    machine-wide turn for each page (`execution/key_turn.py`), held across
+    sign-and-send, so the capture cannot push the live adapter's or the fee
+    measure's nonce below the key's last. `turn` is injectable for tests.
     """
     path = "/0/private/TradesHistory"
     send = post or (lambda p: _kraken_post(path, p, api_key=api_key, api_secret=api_secret))
     trades: dict = {}
     cursor = None
     for page in range(KRAKEN_MAX_PAGES):
-        n = (nonce + page) if nonce is not None else int(time.time() * 1000) + page
-        payload = {"nonce": str(n), "with_cursor": "true", "limit": str(KRAKEN_PAGE)}
+        payload = {"with_cursor": "true", "limit": str(KRAKEN_PAGE)}
         if start is not None:
             payload["start"] = str(start)
         if cursor:
             payload["cursor"] = str(cursor)
-        data = send(payload)
+        if nonce is not None:
+            payload = {"nonce": str(nonce + page), **payload}
+            data = send(payload)
+        else:
+            if turn is None:
+                from adaptive_apex.execution.key_turn import KeyTurn
+                turn = KeyTurn(api_key)
+            with turn.turn() as n:
+                payload = {"nonce": str(n), **payload}
+                data = send(payload)
         if data.get("error"):
             raise VenueTelemetryMisuse(
                 f"Kraken TradesHistory error: {data['error']}. Credentials are "

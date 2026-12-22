@@ -107,7 +107,7 @@ def _kraken_sign(path: str, payload: Dict[str, str], api_secret: str) -> str:
 
 def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[str],
                         run_on: str, nonce: Optional[int] = None,
-                        post: Optional[Callable] = None) -> List[dict]:
+                        post: Optional[Callable] = None, turn=None) -> List[dict]:
     """Kraken `TradeVolume` — a QUERY of the account's fee schedule per
     pair; cannot trade. Returns one measured row per instrument: taker
     and maker fee in bps, 30-day volume, the next tier. Credentials are
@@ -125,13 +125,27 @@ def kraken_trade_volume(*, api_key: str, api_secret: str, instruments: Sequence[
     # account's Assets-on-Platform value the tier is assessed on. `fee-info` is
     # kept, so the fields every reader already parses are asked for exactly as
     # before.
-    payload = {"nonce": str(nonce if nonce is not None else int(time.time() * 1000)),
-               "pair": ",".join(pairs), "fee-info": "true", "fee_schedule": "true"}
-    headers = {"API-Key": api_key, "API-Sign": _kraken_sign(path, payload, api_secret)}
     if post is None:
         import requests
         post = lambda url, data, headers: requests.post(url, data=data, headers=headers, timeout=20).json()  # noqa: E731
-    data = post(KRAKEN_BASE + path, payload, headers)
+
+    def _signed(n: int) -> dict:
+        payload = {"nonce": str(n), "pair": ",".join(pairs), "fee-info": "true",
+                   "fee_schedule": "true"}
+        headers = {"API-Key": api_key, "API-Sign": _kraken_sign(path, payload, api_secret)}
+        return post(KRAKEN_BASE + path, payload, headers)
+
+    # F28 / CL-1109 (2026-12-22): a live call (no `nonce`) takes the KEY's
+    # machine-wide turn, held across sign-and-send (`execution/key_turn.py`),
+    # never a bare clock read that another process's counter can outrun.
+    if nonce is not None:
+        data = _signed(nonce)
+    else:
+        if turn is None:
+            from adaptive_apex.execution.key_turn import KeyTurn
+            turn = KeyTurn(api_key)
+        with turn.turn() as n:
+            data = _signed(n)
     if data.get("error"):
         raise VenueFeeMisuse(f"Kraken TradeVolume error: {data['error']} (credentials not printed)")
     res = data.get("result") or {}

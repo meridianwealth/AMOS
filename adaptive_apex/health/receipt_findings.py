@@ -127,6 +127,10 @@ HC_CAPABILITY_CLASSES: Tuple[Tuple[str, str, str, str], ...] = (
     ("HC.gates.*", "G11", "fix", "a gate's run budget (gate_budgets.py)"),
     ("HC.authority", "G11", "fix", "the authority gate's own pass (authority_gate.py)"),
     ("HC.section.*", "G11", "fix", "a full-assurance section that ran (full_assurance.py)"),
+    # F28 hand, 2026-12-22 (session A9): registered for the question F193 / CL-1139 added (4fef6345) without
+    # one; P2 (tests/test_cl1382_capability_inlet.py) caught it in the closure set.
+    ("HC.creation.f08_2_reopen", "G11", "escalate", "a ruled decision's re-open condition read every night "
+                                                   "(f08_reopen.py): MET means a person re-decides R-F08-2"),
 )
 
 #: The class an HC question with no entry above files under: the finding is

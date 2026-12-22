@@ -1,0 +1,5 @@
+FAILED tests/test_cl1109_key_turn.py::test_plant_capture_never_undercuts_the_keys_last_nonce
+FAILED tests/test_cl1109_key_turn.py::test_plant_fee_measure_never_undercuts_the_keys_last_nonce
+FAILED tests/test_cl1109_key_turn.py::test_plant_live_adapter_never_undercuts_the_keys_last_nonce
+FAILED tests/test_cl1109_key_turn.py::test_plant_a_refused_turn_is_a_certain_not_placed
+4 failed, 5 passed in 4.56s

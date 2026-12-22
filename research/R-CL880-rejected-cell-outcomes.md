@@ -357,3 +357,19 @@ measurement (976f85a5), the gate (C1 RED, C2 and C4 hold; NOT GREEN on C3) and t
 **Not built here, named:** a schedule for `forward_follow_record.py` (a new standing task is Hussain's
 to start; until it runs, H45's live half reads one SKIPPED receipt saying so); hourly and other
 intraday cells (daily only); the open cause of the store's `sample_sufficiency:PASSED +230 bps a bar`.
+*Dated note, 2026-12-22 (addendum 1833, Hussain: "can we make sure if you need access to literature you ask instead of reading abstracts"; FIX_DRILL 33009f51; session A9, hand F28):* every external source below was re-read against FULL TEXT, downloaded raw and extracted locally (pypdf / HTML strip), cited by URL and sha256 prefix. A source counts only on its full text. Now read in full, so their ABSTRACT/SECONDARY marks are lifted:
+* Lakkaraju et al. KDD'17 (`ccc62a45799c`): the quote is FOUND p.1.
+* Kleinberg et al. 2018, read as NBER w23180, a working paper that differs from the QJE article (`7246f61d266c`): supported in paraphrase, p.2.
+* Barras, Scaillet & Wermers 2010, published JF version (`17a1354458bb`): supported p.1.
+* Efron 2010 JASA, PMC2967047 (`ecf10f77d468`): RMS correlation governs accuracy, FOUND. **"Not by N" overstates it:** the variance is a binomial term over N plus a correlation penalty that does not shrink with N.
+* Petersen 2009 RFS, published version on a third-party course page (`757bed3f4fae`): FOUND p.1.
+* Bailey & Lopez de Prado 2012, SSRN working version (`7a756315dc64`): FOUND p.3.
+
+**NOT USED until read in full.** No claim, option or recommendation rests on these:
+* Andrikogiannopoulou & Papakonstantinou 2019 (the 65% figure) and the BSW 2019 reply (the 32%): open copies refused automated download; requested of Hussain.
+* Wiecki et al. 2016: SSRN refused automated download; requested.
+* Lo 2002 FAJ, Hand & Henley 1993 and Rogan & Gladen 1978: paywalled; requested.
+
+This note is not READY (F230 stopped at step 15). Its step 3 must be re-read on these marks before any ask.
+
+*Same day, grading per amos-assistant's step-2 answer:* Petersen 2009 is graded as a THIRD-PARTY copy of the complete published paper. Kleinberg is graded as NBER w23180, the working paper, and Bailey & Lopez de Prado as the SSRN working version; neither is graded as its published article. Each claim this note takes from them is the framing of the paper itself: outcomes are observed only for released defendants, and MinTRL tests "skill beyond a given threshold". No claim rests on a figure or wording that could differ in the published text.
