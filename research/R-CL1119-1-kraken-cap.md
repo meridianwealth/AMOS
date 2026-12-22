@@ -91,7 +91,7 @@ BTC). Keep it as it is, and re-rule it in the same act as any larger Kraken orde
 Default if unanswered: keep it (today's behaviour). Nothing is built on this ruling before he
 answers. The message change in (ii) is wording only, and it waits with the ruling.
 
-## 4. Step 4: the recommendation broken before it is asked
+## 4. Step 4: results, the recommendation broken before it is asked
 
 **Four-step: step 4 of 4**
 
