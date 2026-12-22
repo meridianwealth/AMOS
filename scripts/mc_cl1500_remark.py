@@ -30,7 +30,7 @@ sys.path.insert(0, str(REPO))
 from adaptive_apex.governance import prereg_feasibility as PF  # noqa: E402
 from adaptive_apex.testing import holder_restatement as hr  # noqa: E402
 
-R24 = "R-CL1500-1 trial 2, pre-registration 04471621 (trial 1: 16da5fa9, gate fa8d4c1c, RED)"
+R24 = "R-CL1500-1 trial 3, pre-registration e9e72fc7 (trial 2: 04471621, GREEN; trial 1: 16da5fa9, RED)"
 SID = "HOLD-BTC-USD.CC-1d"
 SER = "BTC-USD.CC|1d"
 CACHE = "data/cache/BTC-USD_CC_daily.csv"
