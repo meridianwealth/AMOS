@@ -66,14 +66,15 @@ class Bar:
 class Vendor:
     """Serves each code's CURRENT history inside the asked window."""
 
-    def __init__(self, book):
-        self.book, self.calls = book, []
+    def __init__(self, book, vol_factor=None):
+        self.book, self.calls, self.vol_factor = book, [], vol_factor or {}
 
     def fetch_ohlcv(self, code, start, end, expect_delisting=False):
         self.calls.append((code, start.isoformat(), end.isoformat()))
         if code not in self.book:
             raise ValueError("Ticker Not Found.")
-        return [Bar(d, v, 1000.0 + i) for i, (d, v) in enumerate(sorted(self.book[code].items()))
+        f = self.vol_factor.get(code, lambda d: 1.0)
+        return [Bar(d, v, (1000.0 + i) * f(d)) for i, (d, v) in enumerate(sorted(self.book[code].items()))
                 if start.isoformat() <= d <= end.isoformat()]
 
 
@@ -177,6 +178,31 @@ def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch
     AF.produce_breadth(root, later)
     starts = {c[1] for c in v.calls if c[0] == "SPL"}
     assert starts == {(date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat()}
+
+
+def _store_volume(root, sym):
+    out = {}
+    with open(os.path.join(root, AF.CONSTITUENT_VOLUME), encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            s, d, v, _c = line.rstrip(chr(10)).split(",")
+            if s == sym:
+                out[d] = float(v)
+    return out
+
+
+def test_plant_a_volume_only_rebase_is_a_restatement(tmp_path, monkeypatch):
+    """RED on HEAD. EODHD re-bases every past VOLUME at a split ("Historical volume
+    is expressed in post-split share units": its methodology FAQ, read 2026-12-22).
+    A certified symbol whose overlap closes are unchanged but whose overlap volume
+    was re-based is re-read whole, so its volume sits on one basis."""
+    root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
+    _run(monkeypatch, root, book)                      # first pass: certifies
+    v = Vendor(book, vol_factor={"SPL": lambda d: 2.0 if d < "2026-06-22" else 1.0})
+    monkeypatch.setattr(AF, "_eodhd", lambda: v)
+    AF.produce_breadth(root, datetime(2026, 6, 23, 22, 0, tzinfo=timezone.utc))
+    held = _store_volume(root, "SPL")
+    assert held["2026-01-02"] == 2000.0, "past volume re-based by the vendor is held re-based"
 
 
 # -- CL-1480: the break reading reaches both stores' readers ------------------

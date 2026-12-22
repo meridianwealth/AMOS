@@ -113,3 +113,25 @@ No figure, threshold or policy moves (the overlap, the policy and the door are e
 enough history to read; they DISAGREE on where the reading belongs (the row: at the writers; the
 code: nowhere for breadth), and on the size (the row: a window around a split; the store: 22 of 82
 days, mostly dividend seams the row did not name).
+
+## Dated addition, 2026-12-22 — the vendor's own methodology, and the volume half of the guard
+
+amos-assistant relayed EODHD's methodology FAQ, which Hussain supplied. It is kept at
+`C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_methodology_2026-12-22.txt` (sha256
+prefix f00775687d934053; source page https://eodhd.com/help/methodology).
+
+| Grade | Source | Used for |
+|---|---|---|
+| B | (self-published by the vendor, which sells the data this store holds) EODHD, "How our end-of-day data is built", methodology FAQ, read 2026-12-22 | decides nothing alone, and confirms the mechanism measured above: *"adjusted_close is recalculated across the whole history every time a new split or dividend is added"*; *"volume is adjusted for splits only ... Historical volume is expressed in post-split share units"*; *"A correction overwrites the existing record, and change timestamps are not stored"* |
+
+What it changed in the build: the guard compared closes only, so it leaned on a split also moving
+the overlap's closes. At the assistant's request it now compares **volume as well as close** on the
+overlap, so a re-base of past volume, or a volume-only correction, is a restatement in its own
+right. Plant `test_plant_a_volume_only_rebase_is_a_restatement`: RED on HEAD 392e9afe and on the
+first build 19d83335, GREEN after
+(`research/data/R-CL1480/volume_plant_on_392e9afe_and_19d83335.out`).
+
+What it says that this build does not use: OHLC are raw and never rewritten for corporate actions,
+so an as-of adjusted series could be rebuilt from raw closes and the split and dividend records.
+That would give point-in-time breadth without keeping copies. Not built here: it is a different
+store, and the split records cover 385 of 807 names.

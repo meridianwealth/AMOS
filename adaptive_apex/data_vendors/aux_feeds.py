@@ -43,7 +43,9 @@ WHAT THIS DOES THAT NO CHECK REQUIRES
   the live store: APH and CTVA 2026-08-25, SNDK 2026-11-18, OGN 2026-12-07 to
   11; `research/R-CL1480-breadth-break-reading.md`). Now each ask re-reads
   `breadth_pit_feed.OVERLAP_DAYS` already held; only if every re-read close
-  equals the held one are the new bars appended. Otherwise, and once for any
+  equals the held one, VOLUME INCLUDED (the vendor re-bases
+  past volume at every split: its methodology FAQ, read 2026-12-22), are the
+  new bars appended. Otherwise, and once for any
   symbol this producer has never read whole (a seam written before the guard
   is invisible to an overlap that lies wholly after it), the symbol's whole
   history is fetched again from the seed fetcher's start, its rows replaced,
@@ -272,7 +274,13 @@ def produce_breadth(root: str, now: datetime) -> dict:
         lines = fh.read().splitlines()
     header, body = (lines[0], lines[1:]) if lines else ("symbol,date,volume,adjusted_close", [])
     last: Dict[str, str] = {}
-    held: Dict[str, Dict[str, float]] = {}
+    #: {symbol: {date: (volume, adjusted close)}}. BOTH are compared on the
+    #: overlap: the vendor re-bases every past adjusted close at each split and
+    #: dividend, and every past VOLUME at each split ("Historical volume is
+    #: expressed in post-split share units"; corrections overwrite, unversioned:
+    #: EODHD methodology FAQ, https://eodhd.com/help/methodology, read
+    #: 2026-12-22). A re-base of either column is a restatement.
+    held: Dict[str, Dict[str, tuple]] = {}
     for line in body:
         row = line.split(",")
         if len(row) < 2:
@@ -280,7 +288,7 @@ def produce_breadth(root: str, now: datetime) -> dict:
         if row[1] > last.get(row[0], ""):
             last[row[0]] = row[1]
         try:
-            held.setdefault(row[0], {})[row[1]] = float(row[3])
+            held.setdefault(row[0], {})[row[1]] = (float(row[2]), float(row[3]))
         except (IndexError, ValueError):
             continue
     roster_newest = max(last.values()) if last else ""
@@ -306,7 +314,7 @@ def produce_breadth(root: str, now: datetime) -> dict:
                 continue
             h = held.get(sym, {})
             both = [d for d, _v, _p in served if d in h]
-            differs = [d for d, _v, px in served if d in h and px != h[d]]
+            differs = [d for d, v, px in served if d in h and (v, px) != h[d]]
             if both and not differs:
                 added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
                 continue
