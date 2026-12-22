@@ -1,0 +1,1 @@
+live lens record read-only (CL-1560, A12): old _read 164 rows, new _read 164 rows, identical True; NUL bytes in store 0

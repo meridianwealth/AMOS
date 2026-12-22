@@ -232,8 +232,11 @@ def _read(path) -> List[dict]:
         text = io.open(path, encoding="utf-8").read()
     except FileNotFoundError:
         return []
+    # F231 / CL-1560: through `jsonl_rows.lines`, so a row a restarted writer appended onto a hard stop's NUL run
+    # is read, not dropped with the residue (CL-672), and the CL-544 census reads this standing-loop read GUARDED
+    from adaptive_apex.governance.jsonl_rows import lines
     out = []
-    for line in text.splitlines():
+    for line in lines(text.splitlines(), path=str(path)):
         line = line.strip()
         if not line:
             continue

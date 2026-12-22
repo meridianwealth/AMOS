@@ -1,0 +1,8 @@
+NUL run      1, torn fragment no : rows 2, kept the appended row True
+NUL run      1, torn fragment yes: rows 2, kept the appended row True
+NUL run      7, torn fragment no : rows 2, kept the appended row True
+NUL run      7, torn fragment yes: rows 2, kept the appended row True
+NUL run    512, torn fragment no : rows 2, kept the appended row True
+NUL run    512, torn fragment yes: rows 2, kept the appended row True
+NUL run  65536, torn fragment no : rows 2, kept the appended row True
+NUL run  65536, torn fragment yes: rows 2, kept the appended row True

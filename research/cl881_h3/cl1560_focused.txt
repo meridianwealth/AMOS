@@ -1,0 +1,1 @@
+py -3.14 -m pytest tests/test_cl1560_breaktest_read_nul_tail.py tests/test_cl544_nul_tail_readers.py tests/test_breaktest_record.py tests/test_cl881_lens_registration.py tests/test_cl781_lens_record.py tests/test_cl1557_door_asks_the_lens.py -q (A12, fix over 7c125cf03): 68 collected, 68 passed

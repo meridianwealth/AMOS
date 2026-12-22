@@ -1,0 +1,3 @@
+PASSED tests/test_cl1560_breaktest_read_nul_tail.py::test_twin_an_undamaged_store_and_a_non_nul_garbage_line_read_as_before
+FAILED tests/test_cl1560_breaktest_read_nul_tail.py::test_plant_a_row_appended_onto_a_nul_run_is_read_not_dropped
+1 failed, 1 passed in 3.10s

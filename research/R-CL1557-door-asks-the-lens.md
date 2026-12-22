@@ -120,3 +120,24 @@ the door's question over 521 real rows above.
 measures a few percent, the store shows 0 of 239 candidate rows, and the replay shows that asking would have
 reached 156 rows. They disagree on one point that only the shipped door can settle: whether those 156 hold real
 misses (G1) or are unrelated (G2). The contract measures it.
+
+## CL-1560, found by this door's first real catch (F231 hand #3, A12, 2026-12-22)
+
+A15 logged CL-1560 (K07) through the door and answered F231's question: F231's break test #1 MISSED it, *"run it where I did not write the tests"* would have caught it. That is the first later catch in the lens record, the mechanism above working on its own author.
+
+**Route.** `tests/test_cl544_nul_tail_readers.py` `test_no_standing_loop_reads_a_row_store_unguarded` reads `breaktest_record.py` `_read` as a finding: *"guarded True, declared None"*. CL-881's build (f1f527a8) put `_read` on a standing loop's reach, the nightly's `HC.governance.lens_record`. The per-line `json.loads` sat in a `try` but not over `jsonl_rows.lines`, so a row a restarted writer appended onto a hard stop's NUL run was dropped with the residue (CL-672). Step 2 answered: the census's own docstring requires *"inside a loop over `jsonl_rows.lines(...)`"*.
+
+**Differential.** G1: a real row-store read without the NUL-tail reader. G2: a site that is not a row store, owed a `DECLARED_SITES` entry. `_read` parses `data/research/break_tests.jsonl` line by line, so G1 holds. Declaring it would be the obvious fix, and it is wrong, because a declaration is reserved for *"the items parsed are not lines of a store"*.
+
+**Gap.** The lens record's reader did not survive crash residue. **Fix:** `_read` loops over `jsonl_rows.lines(text.splitlines(), path=...)`. **What it does that the check does not require:** it keeps the appended row, and the census only asks for the form.
+
+Measured on the live store, read-only: the old and new `_read` give 164 rows each, identical, and the store holds 0 NUL bytes (`research/cl881_h3/cl1560_live_unmoved.txt`).
+
+### Break test F231-BREAKTEST-LENS-UNWRITTEN#2
+- attack the check's own claim :: `research/cl881_h3/cl1560_vary_nul_run.txt` (the census checks the form; this checks the row survives, with and without a torn fragment before the run)
+- include files I did not write :: `tests/test_cl544_nul_tail_readers.py` (the census and its plants, not mine) in `research/cl881_h3/cl1560_focused.txt`
+- vary the world size :: `research/cl881_h3/cl1560_vary_nul_run.txt` (NUL runs of 1, 7, 512 and 65,536 bytes; 8 of 8 kept the appended row)
+- try the obvious fix and show it is wrong :: `adaptive_apex/governance/store_read_census.py` DECLARED_SITES is for *"the items parsed are not lines of a store"*; `_read` parses a store, so a declaration would hide the dropped row
+- run it where I did not write the tests :: `research/cl881_h3/cl1560_focused.txt` (test_cl544, test_breaktest_record, test_cl781: 68 collected, 68 passed)
+- reproduce on the unchanged code first :: `research/cl881_h3/cl1560_plants_on_head.txt` (the plant is RED at 7c125cf03, the twin passes)
+- walk it on the AST, not on a string :: `research/cl881_h3/cl1560_census.txt` (`store_read_census.census`, an AST walk over every loop's reach: 0 findings, 0 stale)
