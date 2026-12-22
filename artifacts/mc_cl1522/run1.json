@@ -1,0 +1,164 @@
+{
+ "seed": 20270307,
+ "arms": {
+  "off_none": {
+   "arm": "off_none",
+   "E1": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "s1_scope_applied": 553,
+   "E4": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "E3": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "rows_judged": 1323,
+   "rows_with_bar_missing": 0,
+   "e4_ne_e1_rows": 0,
+   "e4_ne_e1_rows_no_bar_missing": 0,
+   "e4_ne_e3_rows": 0
+  },
+  "on_none": {
+   "arm": "on_none",
+   "E1": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "s1_scope_applied": 554,
+   "E4": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "E3": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "rows_judged": 1736,
+   "rows_with_bar_missing": 0,
+   "e4_ne_e1_rows": 0,
+   "e4_ne_e1_rows_no_bar_missing": 0,
+   "e4_ne_e3_rows": 0
+  },
+  "off_declared": {
+   "arm": "off_declared",
+   "E1": {
+    "S1": false,
+    "S4": true,
+    "S6": false,
+    "S9": true
+   },
+   "s1_scope_applied": 553,
+   "E4": {
+    "S1": false,
+    "S4": true,
+    "S6": false,
+    "S9": true
+   },
+   "E3": {
+    "S1": true,
+    "S4": true,
+    "S6": true,
+    "S9": true
+   },
+   "rows_judged": 1323,
+   "rows_with_bar_missing": 1273,
+   "e4_ne_e1_rows": 0,
+   "e4_ne_e1_rows_no_bar_missing": 0,
+   "e4_ne_e3_rows": 1273
+  },
+  "off_silent": {
+   "arm": "off_silent",
+   "E1": {
+    "S1": false,
+    "S4": true,
+    "S6": false,
+    "S9": true
+   },
+   "s1_scope_applied": 553,
+   "E4": {
+    "S1": false,
+    "S4": true,
+    "S6": false,
+    "S9": true
+   },
+   "E3": {
+    "S1": false,
+    "S4": true,
+    "S6": false,
+    "S9": true
+   },
+   "rows_judged": 1323,
+   "rows_with_bar_missing": 1273,
+   "e4_ne_e1_rows": 0,
+   "e4_ne_e1_rows_no_bar_missing": 0,
+   "e4_ne_e3_rows": 0
+  }
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true
+ },
+ "feasibility": {
+  "read_before_scoring": true,
+  "deciding": {
+   "C1": 553,
+   "C2": 553,
+   "C3": 553,
+   "C4": 553
+  },
+  "minimum": {
+   "C1": 1,
+   "C2": 1,
+   "C3": 1,
+   "C4": 1
+  },
+  "infeasible": [],
+  "verdict": "FEASIBLE",
+  "inputs": {
+   "C1": {
+    "count_from": "decision_times",
+    "count": 553,
+    "minimum": 1
+   },
+   "C2": {
+    "count_from": "decision_times",
+    "count": 553,
+    "minimum": 1
+   },
+   "C3": {
+    "count_from": "decision_times",
+    "count": 553,
+    "minimum": 1
+   },
+   "C4": {
+    "count_from": "decision_times",
+    "count": 553,
+    "minimum": 1
+   }
+  }
+ },
+ "blobs": {
+  "scripts/mc_f70_data_acts.py": "e519b48d3641437e1926a034ce700c529d68f70d",
+  "adaptive_apex/series/split_adjust.py": "9fb9621a33ae33849877884a68d16e9a10d30f4f"
+ },
+ "outcome": "GREEN",
+ "prereg": "research/R-CL1522-exactness-by-date.md section 5"
+}

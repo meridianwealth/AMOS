@@ -267,3 +267,47 @@ raw rows that the shipped rule APPLIES with the step off and nothing planted (th
   the count of its rows with a bar missing is reported;
 - the planted loss rarely reaches S9's young rows (they are mostly held and cut short), so S9 may stay True
   under the plants.
+
+
+## 6. Step 4b: results against the pre-registration at 32cbb0b5
+
+Gate 282956a1 (committed alone). Records: `artifacts/mc_cl1522/run1.json` (seed 20270307) and
+`artifacts/mc_cl1522/run2.json` (seed 20270308). Each carries both pinned blobs and a feasibility block
+declared before scoring: 553 and 610 decision times per input (S1's applied seen rows), against a floor
+of 1. Both are feasible.
+
+| Criterion | Seed 20270307 | Seed 20270308 |
+|---|---|---|
+| C1 off_none: E1 GREEN on S1, S4, S6, S9; E4 equals E1 on every row | PASS (1,323 rows, 0 differ) | PASS (1,396 rows, 0 differ) |
+| C2 off_declared: E1 reads S1 False | PASS (1,273 rows with the planted bar missing) | PASS (1,345) |
+| C3 off_silent: E1 reads S1 False | PASS (1,273) | PASS (1,345) |
+| C4 on_none: E4 equals E1 on every row | PASS (1,736 rows, 0 differ) | PASS (1,792 rows, 0 differ) |
+
+Outcome, by the pre-registered rule: **GREEN**. E0 stands.
+
+**Reported, deciding nothing.**
+- E3 reads S1 True under `off_declared` on both seeds, and False under `off_silent`, as predicted. That
+  is E3's blind spot measured: it blesses a declared loss of a real bar.
+- `on_none` deleted no bar on either fresh seed, so the gate read GREEN with the step on. CL-1549's
+  exposure in the gate's worlds is seed-dependent: 20270303 and 739972 of the seen seeds, none of the
+  fresh two. Its live exposure (three series) stands as measured in step 1.
+- Under both plants, S6 reads False alongside S1 (both read `part_s`'s exact), and S9 stays True (the
+  planted loss falls beyond the young rows' cut), as predicted.
+
+**Recommendation, unchanged from section 4: E0.**
+- Change no check. The gate as it stands judges its worlds correctly: it reds a lost real bar, declared
+  or not, and E4 would not move one verdict.
+- CL-1522 closes as re-diagnosed. The 20270303 RED with the step on is TRUE, and it is CL-1549's. Its
+  cells are corrected by dated note.
+- The limit is stated: a world that plants a true stale print inside `part_s` or `part_s9` would need
+  `part_s7`'s form for that bar.
+- No ruling is needed: nothing in a check, a threshold or a decision path moves.
+
+**Agreement:** the store leg (step 1: the step deletes real prints on three live series, and declared
+always equals missing), the planted runs (E1 reds every planted loss; E4 equals E1 on every row of eleven
+seeds) and the reconciliation agree. The positional reading is right in verdict and wrong only in the
+magnitude it reports. The sources disagree in part: the cleaning literature tolerates a deletion share
+(VOLARE, Chen et al.). We do not follow it, because our worlds hold the truth it lacks, and its own
+over-cleaning warning names the harm.
+
+**Four-step: READY**
