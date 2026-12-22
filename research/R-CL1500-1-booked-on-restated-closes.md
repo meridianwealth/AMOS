@@ -443,3 +443,17 @@ bars to a relative 1e-9.
 below either minimum.
 
 **Deciding inputs:** c1_steps, c3_scored_paths
+
+## 12. Step 4 — results, trial 4, against pre-registration a5710f3a, gate 97d95794 (2026-12-22): GREEN
+
+Run of record, `py -3.14 scripts/mc_cl1500_remark.py <live root> --out artifacts/mc_cl1500_remark_t4.json`, exit 0.
+Feasibility FEASIBLE, read before scoring: `c1_steps` 41, `c3_scored_paths` 200. C1 holds (41 steps, worst
+2.2e-16), C2 holds (P1-P5), and C3 holds (200 of 200 per seed, worst 1.6e-15 and 1.1e-15). **Verdict GREEN;
+trials counted: 4 (RED, GREEN, GREEN, GREEN).** Trials 3 and 4 differ from trial 2 only in their pre-registration
+wording (ask_readiness G1 and F2), never in a criterion or a bar.
+
+**Agreement:** unchanged from section 8. Code, research and store agree that the booked figure is kept and its
+drift is named; they disagree on which figure sizing reads, which is Q1, left to Hussain with the switch off.
+
+RULINGS: Q1 answered PROVISIONALLY (section 8): keep the decision record as booked; read the re-marked figure as
+the performance record once ruled; `REMARK_BOOKED` False until then.

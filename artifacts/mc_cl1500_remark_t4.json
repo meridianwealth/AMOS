@@ -1,0 +1,80 @@
+{
+  "C1": {
+    "first": {
+      "booked": 0.9982878457312129,
+      "date": "2026-11-11",
+      "final": 0.9982878700877358,
+      "rel_dev": 2.220446049250313e-16,
+      "remarked": 0.9982878700877359
+    },
+    "holds": true,
+    "last": {
+      "booked": 0.7649871407385899,
+      "date": "2026-12-21",
+      "final": 0.6071469548463907,
+      "rel_dev": 0.0,
+      "remarked": 0.6071469548463907
+    },
+    "steps": 41,
+    "worst_rel_dev": 2.220446049250313e-16
+  },
+  "C2": {
+    "holds": true,
+    "plants": {
+      "P1": true,
+      "P2": true,
+      "P3": true,
+      "P4": true,
+      "P5": true
+    }
+  },
+  "C3": {
+    "holds": true,
+    "seeds": {
+      "20261222": {
+        "booked_drift_mean": 0.00881284473964449,
+        "holds": true,
+        "paths": 200,
+        "scored": 200,
+        "unattributed_paths": 0,
+        "worst_rel_dev": 1.5543122344752192e-15
+      },
+      "20261223": {
+        "booked_drift_mean": -0.000987117696159637,
+        "holds": true,
+        "paths": 200,
+        "scored": 200,
+        "unattributed_paths": 0,
+        "worst_rel_dev": 1.1102230246251565e-15
+      }
+    }
+  },
+  "R24": "R-CL1500-1 trial 4, pre-registration a5710f3a (trial 3: e9e72fc7 GREEN; trial 2: 04471621 GREEN; trial 1: 16da5fa9 RED)",
+  "base": "2026-11-10",
+  "feasibility": {
+    "deciding": {
+      "c1_steps": 41,
+      "c3_scored_paths": 200
+    },
+    "infeasible": [],
+    "inputs": {
+      "c1_steps": {
+        "count": 41,
+        "count_from": "decision_times",
+        "minimum": 20
+      },
+      "c3_scored_paths": {
+        "count": 200,
+        "count_from": "decision_times",
+        "minimum": 200
+      }
+    },
+    "minimum": {
+      "c1_steps": 20,
+      "c3_scored_paths": 200
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "verdict": "GREEN"
+}
