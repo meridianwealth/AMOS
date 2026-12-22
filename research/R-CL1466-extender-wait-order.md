@@ -159,3 +159,61 @@ and one fresh `--seed`.
   The shipped run is the GREEN twin.
 
 No clock is read. A world is determined by (seed, index). Exit 0 when every gated clause holds.
+
+## Results — trial 1 (the design above), gate run at the tree of 070f30e9f plus the uncommitted build
+
+Run 2026-12-22, `py -3.14 scripts/mc_cl1466_extender_wait.py` (seeds 1466, 1467; 400 worlds each) and `--seed
+873882981` (fresh, drawn with `secrets`). Verbatim:
+
+    seeds [1466, 1467]: SHIPPED: stalled 0, G2 overtakes 0, G4 overtakes 2, unsafe 0, yields 3233,
+      non-alone wait 6.387 (se 0.056, n 9832), extender wait 0.558 (se 0.024, n 5268), per-world max extender
+      wait 2.788 (se 0.116, n 800)
+    PLANT (decide at 79915398c): stalled 0, G2 overtakes 420, G4 overtakes 0, unsafe 0, yields 2062,
+      non-alone wait 6.405 (se 0.056, n 9776), extender wait 0.336 (se 0.015, n 5324), per-world max extender
+      wait 1.762 (se 0.077, n 800)
+    paired per-world max extender wait, PLANT - SHIPPED: -1.025 (se 0.092, n 800)
+    FAIL: G4 2 new-claimant overtake(s) shipped; G5 per-world max extender wait not lower by 2 se
+    fresh 873882981: SHIPPED G2 0, G4 0, stalled 0, unsafe 0, yields 1621; PLANT G2 214, yields 946;
+      paired max extender wait -1.005 (se 0.134, n 399); FAIL: G5
+
+**Verdict: trial 1 FAILS its pre-registration and is NOT ADOPTED.** G1, G2, G3 hold on every seed (the gap
+closes: 420 and 214 overtakes to 0, no stall, no unsafe pair). G5 fails the other way: a queued extender
+waits about one tick longer at the per-world maximum, which is the queue's price, and the clause was
+registered in the wrong direction for a fairness change (it measured the extenders who used to barge, not the
+waiters they passed). **The material cost is one the pre-mortem named (item 2) and the gate only reported:
+yields rose 57% (2,062 to 3,233; 946 to 1,621 fresh).** A yield releases a session's holdings for the
+cluster, so this is worse than the fault it fixes. Cause: an extender now waiting on a reservation is "a holder
+in the way that is itself waiting", and `decide` yields on ANY such holder.
+
+**G4's two overtakes, traced** (scratchpad `cl1466/g4.py`; seed 1466 world 180, seed 1467 world 397): in both,
+a new claimant was granted past an earlier ALONE waiter that REACHES it through recorded waits (s0 -> s3 ->
+s6; s4 -> s5 -> s2). Honouring the reservation would have closed a cycle, so the skip is the deadlock
+exception doing its job, not lost fairness. In the first, the cycle had already been closed by an ALONE
+claimant holding nothing waiting on a waiting holder (the CL-701 exemption from yielding), and the skip broke
+it. G4 as registered did not allow for the exception; it reads FAIL and is recorded as such.
+
+## Trial 2 — pre-registered before `scripts/mc_cl1466_exact_yield.py` is written (a NEW trial; counted)
+
+**Trials counted: 2.** Trial 2 was designed AFTER reading trial 1's results; that is disclosed here and is why
+its clauses differ.
+
+**Design E2.** Trial 1's queue, plus the yield rule made exact the same way: a claimant YIELDS only when a
+waiting holder in its way REACHES it through recorded waits (waiting would close a cycle); a waiting holder
+that does not reach it is waited on. This is the yield rule's own stated purpose: `research/R-WAVE-CLAIMS.md`
+grounds it in Coffman, Elphick & Shoshani 1971 as breaking hold-and-wait "at the moment a cycle would close".
+The code approximated that by yielding on any waiting holder. The approximation is what trial 1 paid for.
+PostgreSQL's README (above) cancels a request only when a cycle is found. Coffman et al. was NOT read by this
+session and is NOT USED here; it is cited only as the record of the rule's intent.
+
+Worlds, seeds (1466, 1467; one fresh), plant (`decide` at 79915398c) as trial 1.
+- **G1** no stall (0), shipped. **G3** safety (0), shipped.
+- **G2** as trial 1 (0 overtakes shipped), and the plant RED on it.
+- **G4'** no NEW claimant is granted past an earlier waiter that holds nothing, whether alone or wanting an
+  overlapping unit, UNLESS that waiter reaches it through recorded waits (0), shipped.
+- **G5'** cost bound, yields: mean over worlds of (shipped yields - plant yields) per world is NOT above 0 by
+  more than 2 standard errors of the paired difference.
+- **G6'** cost bound, waits: mean over worlds of (shipped - plant) per-world MAXIMUM wait over every non-alone NEW
+  claim and every extension (as trial 1's gate records them), is NOT above 0 by more than 2 standard errors.
+- REPORTED: trial 1's numbers beside trial 2's for the same seeds (trial 1's arm re-run in the same script).
+
+Trial 2's gate: scripts/mc_cl1466_exact_yield.py (committed with this section, before any run).
