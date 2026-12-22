@@ -127207,3 +127207,13 @@ FILES. `adaptive_apex/execution/per_instrument_cost.py`, `tests/test_band_bound_
 
 LEFTOVERS:
 - whether Kraken's excursion reads (ETH 104 ticks, BTC 274 ticks inside 2.4 s) are real touches or depleted or stale depth snapshots is not separable from our stores. If they are artefacts, those rows' half-ranges widen CL-439's `second_read` agreement band and the creation cost door's NOT SURE band. Not built here `LIMIT — no second-source quote at the read instants`
+
+## Addendum 1833 — standing rule: a source that cannot be read in full is asked of Hussain, never stood on by its abstract or a summary (2026-12-22)
+
+*Session amos-assistant, live tree. Hussain's words taken at this terminal on 2026-12-22, after he supplied the full texts behind R-CL1442-1's and R-F70-S4-S5's sources (papers saved under his reading list's PRICE HISTORY folder; vendor pages under its Vendor folder) and the full EODHD methodology page surfaced an option step 1 had never broken (rebuild the adjusted series from raw closes plus the split and dividend records instead of cutting history). His words, verbatim: "can we make sure if you need access to literature you ask instead of reading abstracts".*
+
+**The rule.** In step 2 of the four steps (and anywhere else a source is cited as evidence), a source is used only on its FULL TEXT. Where the full text cannot be fetched (paywall, a PDF the reader cannot decode, a page that returns only a summary), the session does not stand on the abstract or the summary: it sends amos-assistant the exact citation and URL of every such source, amos-assistant puts the list to Hussain, and he supplies the full text (his reading list lives under C:\Users\info\OneDrive\READING LIST FOR EDGE\, papers by topic folder and vendor documentation under Vendor\). Until the full text arrives the source is marked NOT USED in the note, and no claim, option or recommendation rests on it. This tightens the 2026-11-19 rule ("a source read only at abstract depth must be read in full text or marked NOT USED") by naming the route: ask, do not settle. Copyrighted texts are read locally and cited by path and sha256 prefix, never committed.
+
+RULINGS: none (a standing working rule given by Hussain, 2026-12-22: *"can we make sure if you need access to literature you ask instead of reading abstracts"*).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
