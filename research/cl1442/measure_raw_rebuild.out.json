@@ -1,0 +1,5714 @@
+{
+ "counts": {
+  "UNTOUCHED": 682,
+  "REWRITTEN": 6,
+  "MISMATCH": 25,
+  "AMBIGUOUS": 0
+ },
+ "records": [
+  {
+   "stem": "000270_KO",
+   "date": "1999-03-05",
+   "ratio": 0.1,
+   "raw_step": 0.1176,
+   "class": "MISMATCH",
+   "margin": 1.979
+  },
+  {
+   "stem": "000660_KO",
+   "date": "2003-04-14",
+   "ratio": 0.047619047619047616,
+   "raw_step": 0.0443,
+   "class": "UNTOUCHED",
+   "margin": 3.045
+  },
+  {
+   "stem": "009540_KO",
+   "date": "2017-05-10",
+   "ratio": 0.745598,
+   "raw_step": 0.6485,
+   "class": "MISMATCH",
+   "margin": 0.294
+  },
+  {
+   "stem": "068270_KO",
+   "date": "2012-05-24",
+   "ratio": 1.5,
+   "raw_step": 1.4857,
+   "class": "UNTOUCHED",
+   "margin": 0.386
+  },
+  {
+   "stem": "1093_HK",
+   "date": "2020-10-15",
+   "ratio": 1.6,
+   "raw_step": 1.6264,
+   "class": "UNTOUCHED",
+   "margin": 0.47
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "raw_step": 2.1762,
+   "class": "MISMATCH",
+   "margin": 0.405
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "raw_step": 1.753,
+   "class": "MISMATCH",
+   "margin": 0.288
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "raw_step": 2.0345,
+   "class": "MISMATCH",
+   "margin": 0.405
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "raw_step": 2.2588,
+   "class": "MISMATCH",
+   "margin": 0.405
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "raw_step": 2.2158,
+   "class": "MISMATCH",
+   "margin": 0.405
+  },
+  {
+   "stem": "1177_HK",
+   "date": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "raw_step": 2.2575,
+   "class": "MISMATCH",
+   "margin": 0.405
+  },
+  {
+   "stem": "267260_KO",
+   "date": "2017-11-17",
+   "ratio": 2.0,
+   "raw_step": 1.9532,
+   "class": "UNTOUCHED",
+   "margin": 0.646
+  },
+  {
+   "stem": "267260_KO",
+   "date": "2018-11-23",
+   "ratio": 2.0,
+   "raw_step": 2.0158,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "3993_HK",
+   "date": "2015-11-03",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9145,
+   "class": "UNTOUCHED",
+   "margin": 1.041
+  },
+  {
+   "stem": "A_US",
+   "date": "2014-11-03",
+   "ratio": 1.398,
+   "raw_step": 1.3536,
+   "class": "UNTOUCHED",
+   "margin": 0.27
+  },
+  {
+   "stem": "AAPL_US",
+   "date": "2000-06-21",
+   "ratio": 2.0,
+   "raw_step": 1.8202,
+   "class": "UNTOUCHED",
+   "margin": 0.505
+  },
+  {
+   "stem": "AAPL_US",
+   "date": "2005-02-28",
+   "ratio": 2.0,
+   "raw_step": 1.9838,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "AAPL_US",
+   "date": "2014-06-09",
+   "ratio": 7.0,
+   "raw_step": 6.8898,
+   "class": "UNTOUCHED",
+   "margin": 1.914
+  },
+  {
+   "stem": "AAPL_US",
+   "date": "2020-08-31",
+   "ratio": 4.0,
+   "raw_step": 3.8688,
+   "class": "UNTOUCHED",
+   "margin": 1.32
+  },
+  {
+   "stem": "ABT_US",
+   "date": "1990-06-01",
+   "ratio": 2.0,
+   "raw_step": 1.9704,
+   "class": "UNTOUCHED",
+   "margin": 0.663
+  },
+  {
+   "stem": "ABT_US",
+   "date": "1992-06-01",
+   "ratio": 2.0,
+   "raw_step": 1.9741,
+   "class": "UNTOUCHED",
+   "margin": 0.667
+  },
+  {
+   "stem": "ABT_US",
+   "date": "1998-06-01",
+   "ratio": 2.0,
+   "raw_step": 2.0256,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ABT_US",
+   "date": "2013-01-02",
+   "ratio": 2.084201750729471,
+   "raw_step": 2.0437,
+   "class": "UNTOUCHED",
+   "margin": 0.695
+  },
+  {
+   "stem": "ADBE_US",
+   "date": "1993-08-11",
+   "ratio": 2.0,
+   "raw_step": 1.8739,
+   "class": "UNTOUCHED",
+   "margin": 0.563
+  },
+  {
+   "stem": "ADBE_US",
+   "date": "1999-10-27",
+   "ratio": 2.0,
+   "raw_step": 2.007,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ADBE_US",
+   "date": "2000-10-25",
+   "ratio": 2.0,
+   "raw_step": 2.0028,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ADBE_US",
+   "date": "2005-05-24",
+   "ratio": 2.0,
+   "raw_step": 1.9346,
+   "class": "UNTOUCHED",
+   "margin": 0.627
+  },
+  {
+   "stem": "ADDYY_US",
+   "date": "2006-06-13",
+   "ratio": 4.0,
+   "raw_step": 4.2759,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "ADI_US",
+   "date": "1995-01-05",
+   "ratio": 1.5,
+   "raw_step": 1.4857,
+   "class": "UNTOUCHED",
+   "margin": 0.386
+  },
+  {
+   "stem": "ADI_US",
+   "date": "1996-01-04",
+   "ratio": 1.5,
+   "raw_step": 1.45,
+   "class": "UNTOUCHED",
+   "margin": 0.338
+  },
+  {
+   "stem": "ADI_US",
+   "date": "1997-01-07",
+   "ratio": 1.3333333333333333,
+   "raw_step": 1.2883,
+   "class": "UNTOUCHED",
+   "margin": 0.219
+  },
+  {
+   "stem": "ADI_US",
+   "date": "2000-03-16",
+   "ratio": 2.0,
+   "raw_step": 1.6962,
+   "class": "MISMATCH",
+   "margin": 0.364
+  },
+  {
+   "stem": "ADM_US",
+   "date": "1994-12-06",
+   "ratio": 1.5,
+   "raw_step": 1.4744,
+   "class": "UNTOUCHED",
+   "margin": 0.371
+  },
+  {
+   "stem": "ADSK_US",
+   "date": "1994-10-31",
+   "ratio": 2.0,
+   "raw_step": 1.9928,
+   "class": "UNTOUCHED",
+   "margin": 0.686
+  },
+  {
+   "stem": "ADSK_US",
+   "date": "2002-04-19",
+   "ratio": 2.0,
+   "raw_step": 1.9633,
+   "class": "UNTOUCHED",
+   "margin": 0.656
+  },
+  {
+   "stem": "ADSK_US",
+   "date": "2004-12-21",
+   "ratio": 2.0,
+   "raw_step": 1.8846,
+   "class": "UNTOUCHED",
+   "margin": 0.574
+  },
+  {
+   "stem": "AIQUY_US",
+   "date": "2007-06-22",
+   "ratio": 2.0,
+   "raw_step": 2.002,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ALB_US",
+   "date": "2007-03-02",
+   "ratio": 2.0,
+   "raw_step": 2.0032,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "1992-04-07",
+   "ratio": 2.0,
+   "raw_step": 2.1645,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "1993-10-06",
+   "ratio": 2.0,
+   "raw_step": 2.0804,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "1995-10-13",
+   "ratio": 2.0,
+   "raw_step": 2.0737,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "1997-10-14",
+   "ratio": 2.0,
+   "raw_step": 2.0737,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "2000-03-16",
+   "ratio": 2.0,
+   "raw_step": 1.9467,
+   "class": "UNTOUCHED",
+   "margin": 0.639
+  },
+  {
+   "stem": "AMAT_US",
+   "date": "2002-04-17",
+   "ratio": 2.0,
+   "raw_step": 1.9839,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "AMD_US",
+   "date": "2000-08-22",
+   "ratio": 2.0,
+   "raw_step": 1.9605,
+   "class": "UNTOUCHED",
+   "margin": 0.653
+  },
+  {
+   "stem": "AMGN_US",
+   "date": "1990-08-13",
+   "ratio": 2.0,
+   "raw_step": 1.8723,
+   "class": "UNTOUCHED",
+   "margin": 0.561
+  },
+  {
+   "stem": "AMGN_US",
+   "date": "1991-09-11",
+   "ratio": 3.0,
+   "raw_step": 2.8832,
+   "class": "UNTOUCHED",
+   "margin": 1.019
+  },
+  {
+   "stem": "AMGN_US",
+   "date": "1995-08-16",
+   "ratio": 2.0,
+   "raw_step": 1.9764,
+   "class": "UNTOUCHED",
+   "margin": 0.669
+  },
+  {
+   "stem": "AMGN_US",
+   "date": "1999-03-01",
+   "ratio": 2.0,
+   "raw_step": 1.9436,
+   "class": "UNTOUCHED",
+   "margin": 0.636
+  },
+  {
+   "stem": "AMGN_US",
+   "date": "1999-11-22",
+   "ratio": 2.0,
+   "raw_step": 1.965,
+   "class": "UNTOUCHED",
+   "margin": 0.658
+  },
+  {
+   "stem": "ANET_US",
+   "date": "2021-11-18",
+   "ratio": 4.0,
+   "raw_step": 3.9858,
+   "class": "UNTOUCHED",
+   "margin": 1.379
+  },
+  {
+   "stem": "ANET_US",
+   "date": "2024-12-04",
+   "ratio": 4.0,
+   "raw_step": 3.9311,
+   "class": "UNTOUCHED",
+   "margin": 1.352
+  },
+  {
+   "stem": "AOS_US",
+   "date": "1993-08-17",
+   "ratio": 2.0,
+   "raw_step": 2.0092,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AOS_US",
+   "date": "1998-08-18",
+   "ratio": 1.5,
+   "raw_step": 1.4902,
+   "class": "UNTOUCHED",
+   "margin": 0.392
+  },
+  {
+   "stem": "AOS_US",
+   "date": "2010-11-16",
+   "ratio": 1.5,
+   "raw_step": 1.528,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "AOS_US",
+   "date": "2013-05-16",
+   "ratio": 2.0,
+   "raw_step": 2.0167,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AOS_US",
+   "date": "2016-10-06",
+   "ratio": 2.0,
+   "raw_step": 1.9788,
+   "class": "UNTOUCHED",
+   "margin": 0.672
+  },
+  {
+   "stem": "APD_US",
+   "date": "1992-03-10",
+   "ratio": 2.0,
+   "raw_step": 2.0117,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "APD_US",
+   "date": "1998-06-16",
+   "ratio": 2.0,
+   "raw_step": 1.9464,
+   "class": "UNTOUCHED",
+   "margin": 0.639
+  },
+  {
+   "stem": "ASAZY_US",
+   "date": "2015-06-22",
+   "ratio": 3.0,
+   "raw_step": 2.9796,
+   "class": "UNTOUCHED",
+   "margin": 1.085
+  },
+  {
+   "stem": "ASCCY_US",
+   "date": "2024-07-09",
+   "ratio": 4.0,
+   "raw_step": 4.0385,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "ASML_AS",
+   "date": "1997-05-12",
+   "ratio": 2.0,
+   "raw_step": 1.9001,
+   "class": "UNTOUCHED",
+   "margin": 0.591
+  },
+  {
+   "stem": "ASML_AS",
+   "date": "2000-04-17",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9444,
+   "class": "UNTOUCHED",
+   "margin": 1.061
+  },
+  {
+   "stem": "ASML_AS",
+   "date": "2012-11-26",
+   "ratio": 0.77,
+   "raw_step": 0.9722,
+   "class": "REWRITTEN",
+   "margin": 0.205
+  },
+  {
+   "stem": "ASML_US",
+   "date": "1997-05-12",
+   "ratio": 2.0,
+   "raw_step": 1.8675,
+   "class": "UNTOUCHED",
+   "margin": 0.556
+  },
+  {
+   "stem": "ASML_US",
+   "date": "1998-05-08",
+   "ratio": 2.0,
+   "raw_step": 2.0101,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ASML_US",
+   "date": "2000-04-17",
+   "ratio": 3.0,
+   "raw_step": 2.7696,
+   "class": "UNTOUCHED",
+   "margin": 0.939
+  },
+  {
+   "stem": "ATEYY_US",
+   "date": "2006-10-02",
+   "ratio": 0.5,
+   "raw_step": 0.5042,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "ATEYY_US",
+   "date": "2023-10-11",
+   "ratio": 4.0,
+   "raw_step": 3.8882,
+   "class": "UNTOUCHED",
+   "margin": 1.33
+  },
+  {
+   "stem": "ATLCY_US",
+   "date": "2022-05-23",
+   "ratio": 4.0,
+   "raw_step": 3.7932,
+   "class": "UNTOUCHED",
+   "margin": 1.28
+  },
+  {
+   "stem": "AVGO_US",
+   "date": "2024-07-15",
+   "ratio": 10.0,
+   "raw_step": 9.9211,
+   "class": "UNTOUCHED",
+   "margin": 2.287
+  },
+  {
+   "stem": "AVY_US",
+   "date": "1996-12-23",
+   "ratio": 2.0,
+   "raw_step": 2.0468,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AZN_US",
+   "date": "2026-02-02",
+   "ratio": 0.5,
+   "raw_step": 0.4965,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "AZO_US",
+   "date": "1992-02-03",
+   "ratio": 2.0,
+   "raw_step": 1.9158,
+   "class": "UNTOUCHED",
+   "margin": 0.607
+  },
+  {
+   "stem": "AZO_US",
+   "date": "1994-04-21",
+   "ratio": 2.0,
+   "raw_step": 1.9355,
+   "class": "UNTOUCHED",
+   "margin": 0.628
+  },
+  {
+   "stem": "BA_US",
+   "date": "1990-06-11",
+   "ratio": 1.5,
+   "raw_step": 1.4103,
+   "class": "UNTOUCHED",
+   "margin": 0.282
+  },
+  {
+   "stem": "BA_US",
+   "date": "1997-06-09",
+   "ratio": 2.0,
+   "raw_step": 1.9621,
+   "class": "UNTOUCHED",
+   "margin": 0.655
+  },
+  {
+   "stem": "BAC_US",
+   "date": "1997-02-28",
+   "ratio": 2.0,
+   "raw_step": 2.0417,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "BAC_US",
+   "date": "2004-08-30",
+   "ratio": 2.0,
+   "raw_step": 1.9971,
+   "class": "UNTOUCHED",
+   "margin": 0.69
+  },
+  {
+   "stem": "BAR_US",
+   "date": "2019-03-11",
+   "ratio": 10.0,
+   "raw_step": 10.0508,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "BDX_US",
+   "date": "1993-03-01",
+   "ratio": 2.0,
+   "raw_step": 2.007,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "BDX_US",
+   "date": "1996-08-16",
+   "ratio": 2.0,
+   "raw_step": 1.994,
+   "class": "UNTOUCHED",
+   "margin": 0.687
+  },
+  {
+   "stem": "BDX_US",
+   "date": "1998-08-21",
+   "ratio": 2.0,
+   "raw_step": 1.9824,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "BDX_US",
+   "date": "2026-02-10",
+   "ratio": 1.272,
+   "raw_step": 1.208,
+   "class": "UNTOUCHED",
+   "margin": 0.137
+  },
+  {
+   "stem": "BHP_US",
+   "date": "1996-06-25",
+   "ratio": 2.0,
+   "raw_step": 2.0219,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "BHP_US",
+   "date": "2001-07-13",
+   "ratio": 2.065099457504521,
+   "raw_step": 2.0602,
+   "class": "UNTOUCHED",
+   "margin": 0.72
+  },
+  {
+   "stem": "BIIB_US",
+   "date": "1999-12-21",
+   "ratio": 2.0,
+   "raw_step": 1.7524,
+   "class": "MISMATCH",
+   "margin": 0.429
+  },
+  {
+   "stem": "BIIB_US",
+   "date": "2001-01-18",
+   "ratio": 3.0,
+   "raw_step": 2.8714,
+   "class": "UNTOUCHED",
+   "margin": 1.011
+  },
+  {
+   "stem": "BKNG_US",
+   "date": "2003-06-16",
+   "ratio": 0.16666666666666666,
+   "raw_step": 0.1681,
+   "class": "UNTOUCHED",
+   "margin": 1.774
+  },
+  {
+   "stem": "BKNG_US",
+   "date": "2026-04-06",
+   "ratio": 25.0,
+   "raw_step": 23.8056,
+   "class": "UNTOUCHED",
+   "margin": 3.121
+  },
+  {
+   "stem": "BSL_AU",
+   "date": "2009-05-07",
+   "ratio": 1.25,
+   "raw_step": 1.2748,
+   "class": "UNTOUCHED",
+   "margin": 0.223
+  },
+  {
+   "stem": "BSL_AU",
+   "date": "2012-12-06",
+   "ratio": 0.16666666666666666,
+   "raw_step": 0.1667,
+   "class": "UNTOUCHED",
+   "margin": 1.792
+  },
+  {
+   "stem": "BSX_US",
+   "date": "1998-12-01",
+   "ratio": 2.0,
+   "raw_step": 1.8291,
+   "class": "UNTOUCHED",
+   "margin": 0.514
+  },
+  {
+   "stem": "BSX_US",
+   "date": "2003-11-06",
+   "ratio": 2.0,
+   "raw_step": 1.9524,
+   "class": "UNTOUCHED",
+   "margin": 0.645
+  },
+  {
+   "stem": "CAH_US",
+   "date": "1990-10-01",
+   "ratio": 1.25,
+   "raw_step": 1.2195,
+   "class": "UNTOUCHED",
+   "margin": 0.174
+  },
+  {
+   "stem": "CAH_US",
+   "date": "1991-10-01",
+   "ratio": 1.25,
+   "raw_step": 1.2273,
+   "class": "UNTOUCHED",
+   "margin": 0.186
+  },
+  {
+   "stem": "CAH_US",
+   "date": "1994-07-01",
+   "ratio": 1.25,
+   "raw_step": 1.281,
+   "class": "UNTOUCHED",
+   "margin": 0.223
+  },
+  {
+   "stem": "CAH_US",
+   "date": "1996-12-17",
+   "ratio": 1.5,
+   "raw_step": 1.5346,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "CAH_US",
+   "date": "1998-11-02",
+   "ratio": 1.5,
+   "raw_step": 1.4699,
+   "class": "UNTOUCHED",
+   "margin": 0.365
+  },
+  {
+   "stem": "CAH_US",
+   "date": "2001-04-23",
+   "ratio": 1.5,
+   "raw_step": 1.4771,
+   "class": "UNTOUCHED",
+   "margin": 0.375
+  },
+  {
+   "stem": "CAJPY_US",
+   "date": "1998-03-16",
+   "ratio": 5.0,
+   "raw_step": 5.0712,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "CAJPY_US",
+   "date": "2006-08-28",
+   "ratio": 1.5,
+   "raw_step": 1.5145,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "CAT_US",
+   "date": "1994-09-06",
+   "ratio": 2.0,
+   "raw_step": 2.0223,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CAT_US",
+   "date": "1997-07-14",
+   "ratio": 2.0,
+   "raw_step": 2.0468,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CAT_US",
+   "date": "2005-07-14",
+   "ratio": 2.0,
+   "raw_step": 1.9576,
+   "class": "UNTOUCHED",
+   "margin": 0.65
+  },
+  {
+   "stem": "CCO_TO",
+   "date": "2004-12-29",
+   "ratio": 3.0,
+   "raw_step": 2.9753,
+   "class": "UNTOUCHED",
+   "margin": 1.082
+  },
+  {
+   "stem": "CCO_TO",
+   "date": "2006-02-15",
+   "ratio": 2.0,
+   "raw_step": 1.9251,
+   "class": "UNTOUCHED",
+   "margin": 0.617
+  },
+  {
+   "stem": "CDNS_US",
+   "date": "1995-10-31",
+   "ratio": 1.5,
+   "raw_step": 1.5271,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "CDNS_US",
+   "date": "1996-06-03",
+   "ratio": 1.5,
+   "raw_step": 1.5083,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "CDNS_US",
+   "date": "1997-11-17",
+   "ratio": 2.0,
+   "raw_step": 1.993,
+   "class": "UNTOUCHED",
+   "margin": 0.686
+  },
+  {
+   "stem": "CF_US",
+   "date": "2015-06-18",
+   "ratio": 5.0,
+   "raw_step": 4.9289,
+   "class": "UNTOUCHED",
+   "margin": 1.581
+  },
+  {
+   "stem": "CFR_SW",
+   "date": "2001-11-12",
+   "ratio": 100.0,
+   "raw_step": 105.1095,
+   "class": "UNTOUCHED",
+   "margin": 4.605
+  },
+  {
+   "stem": "CHD_US",
+   "date": "1999-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.9767,
+   "class": "UNTOUCHED",
+   "margin": 0.67
+  },
+  {
+   "stem": "CHD_US",
+   "date": "2004-09-02",
+   "ratio": 1.5,
+   "raw_step": 1.4874,
+   "class": "UNTOUCHED",
+   "margin": 0.389
+  },
+  {
+   "stem": "CHD_US",
+   "date": "2011-06-02",
+   "ratio": 2.0,
+   "raw_step": 2.0123,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CHD_US",
+   "date": "2016-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.9962,
+   "class": "UNTOUCHED",
+   "margin": 0.689
+  },
+  {
+   "stem": "CHRW_US",
+   "date": "2000-12-04",
+   "ratio": 2.0,
+   "raw_step": 1.9296,
+   "class": "UNTOUCHED",
+   "margin": 0.621
+  },
+  {
+   "stem": "CHRW_US",
+   "date": "2005-10-17",
+   "ratio": 2.0,
+   "raw_step": 1.9632,
+   "class": "UNTOUCHED",
+   "margin": 0.656
+  },
+  {
+   "stem": "CIEN_US",
+   "date": "2000-09-19",
+   "ratio": 2.0,
+   "raw_step": 1.8691,
+   "class": "UNTOUCHED",
+   "margin": 0.558
+  },
+  {
+   "stem": "CIEN_US",
+   "date": "2006-09-25",
+   "ratio": 0.14285714285714285,
+   "raw_step": 0.1445,
+   "class": "UNTOUCHED",
+   "margin": 1.922
+  },
+  {
+   "stem": "CL_US",
+   "date": "1991-05-16",
+   "ratio": 2.0,
+   "raw_step": 2.0298,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CL_US",
+   "date": "1997-05-16",
+   "ratio": 2.0,
+   "raw_step": 2.067,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CL_US",
+   "date": "1999-07-01",
+   "ratio": 2.0,
+   "raw_step": 2.0231,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CL_US",
+   "date": "2013-05-16",
+   "ratio": 2.0,
+   "raw_step": 1.9966,
+   "class": "UNTOUCHED",
+   "margin": 0.69
+  },
+  {
+   "stem": "CLS_TO",
+   "date": "1999-12-15",
+   "ratio": 2.0,
+   "raw_step": 2.0322,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CLX_US",
+   "date": "1997-09-03",
+   "ratio": 2.0,
+   "raw_step": 2.0341,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CLX_US",
+   "date": "1999-08-24",
+   "ratio": 2.0,
+   "raw_step": 1.9403,
+   "class": "UNTOUCHED",
+   "margin": 0.633
+  },
+  {
+   "stem": "COO_US",
+   "date": "1995-09-22",
+   "ratio": 0.3333333333333333,
+   "raw_step": 0.3231,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "COO_US",
+   "date": "2002-11-25",
+   "ratio": 2.0,
+   "raw_step": 2.031,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "COO_US",
+   "date": "2024-02-20",
+   "ratio": 4.0,
+   "raw_step": 3.8873,
+   "class": "UNTOUCHED",
+   "margin": 1.329
+  },
+  {
+   "stem": "COP_US",
+   "date": "2005-06-02",
+   "ratio": 2.0,
+   "raw_step": 2.0053,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "COR_US",
+   "date": "1999-03-25",
+   "ratio": 2.0,
+   "raw_step": 1.9572,
+   "class": "UNTOUCHED",
+   "margin": 0.65
+  },
+  {
+   "stem": "COR_US",
+   "date": "2005-12-29",
+   "ratio": 2.0,
+   "raw_step": 2.0195,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "COR_US",
+   "date": "2009-06-16",
+   "ratio": 2.0,
+   "raw_step": 2.0135,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "COST_US",
+   "date": "1993-10-22",
+   "ratio": 2.0,
+   "raw_step": 1.0132,
+   "class": "REWRITTEN",
+   "margin": 0.667
+  },
+  {
+   "stem": "COST_US",
+   "date": "2000-01-14",
+   "ratio": 2.0,
+   "raw_step": 1.935,
+   "class": "UNTOUCHED",
+   "margin": 0.627
+  },
+  {
+   "stem": "CP_TO",
+   "date": "2021-05-14",
+   "ratio": 5.0,
+   "raw_step": 5.0229,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "CRH_US",
+   "date": "1998-08-24",
+   "ratio": 5.0,
+   "raw_step": 4.9901,
+   "class": "UNTOUCHED",
+   "margin": 1.605
+  },
+  {
+   "stem": "CRM_US",
+   "date": "2013-04-18",
+   "ratio": 4.0,
+   "raw_step": 4.0787,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1991-03-18",
+   "ratio": 2.0,
+   "raw_step": 1.8826,
+   "class": "UNTOUCHED",
+   "margin": 0.572
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1992-03-23",
+   "ratio": 2.0,
+   "raw_step": 2.0462,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1993-03-22",
+   "ratio": 2.0,
+   "raw_step": 2.0785,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1994-03-21",
+   "ratio": 2.0,
+   "raw_step": 2.0386,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1996-02-20",
+   "ratio": 2.0,
+   "raw_step": 1.9507,
+   "class": "UNTOUCHED",
+   "margin": 0.643
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1997-12-17",
+   "ratio": 1.5,
+   "raw_step": 1.4787,
+   "class": "UNTOUCHED",
+   "margin": 0.377
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1998-09-16",
+   "ratio": 1.5,
+   "raw_step": 1.4952,
+   "class": "UNTOUCHED",
+   "margin": 0.399
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "1999-06-22",
+   "ratio": 2.0,
+   "raw_step": 2.0693,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CSCO_US",
+   "date": "2000-03-23",
+   "ratio": 2.0,
+   "raw_step": 1.8554,
+   "class": "UNTOUCHED",
+   "margin": 0.543
+  },
+  {
+   "stem": "CSLLY_US",
+   "date": "2026-03-02",
+   "ratio": 2.0,
+   "raw_step": 2.0135,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CSX_US",
+   "date": "1995-12-22",
+   "ratio": 2.0,
+   "raw_step": 1.9943,
+   "class": "UNTOUCHED",
+   "margin": 0.687
+  },
+  {
+   "stem": "CSX_US",
+   "date": "2006-08-16",
+   "ratio": 2.0,
+   "raw_step": 1.957,
+   "class": "UNTOUCHED",
+   "margin": 0.65
+  },
+  {
+   "stem": "CSX_US",
+   "date": "2011-06-16",
+   "ratio": 3.0000031260061832,
+   "raw_step": 3.0033,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "CSX_US",
+   "date": "2021-06-29",
+   "ratio": 3.0000031260061832,
+   "raw_step": 3.0203,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "CTAS_US",
+   "date": "1991-04-03",
+   "ratio": 1.5,
+   "raw_step": 1.4392,
+   "class": "UNTOUCHED",
+   "margin": 0.323
+  },
+  {
+   "stem": "CTAS_US",
+   "date": "1992-04-03",
+   "ratio": 2.0,
+   "raw_step": 2.0371,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CTAS_US",
+   "date": "1997-11-19",
+   "ratio": 2.0,
+   "raw_step": 2.023,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CTAS_US",
+   "date": "2000-03-08",
+   "ratio": 1.5,
+   "raw_step": 1.4988,
+   "class": "UNTOUCHED",
+   "margin": 0.404
+  },
+  {
+   "stem": "CTAS_US",
+   "date": "2024-09-12",
+   "ratio": 4.0,
+   "raw_step": 3.9794,
+   "class": "UNTOUCHED",
+   "margin": 1.376
+  },
+  {
+   "stem": "CTSH_US",
+   "date": "2000-03-17",
+   "ratio": 2.0,
+   "raw_step": 1.7422,
+   "class": "MISMATCH",
+   "margin": 0.417
+  },
+  {
+   "stem": "CTSH_US",
+   "date": "2003-04-02",
+   "ratio": 3.0,
+   "raw_step": 2.9983,
+   "class": "UNTOUCHED",
+   "margin": 1.097
+  },
+  {
+   "stem": "CTSH_US",
+   "date": "2004-06-18",
+   "ratio": 2.0,
+   "raw_step": 2.0118,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CTSH_US",
+   "date": "2007-10-17",
+   "ratio": 2.0,
+   "raw_step": 1.9185,
+   "class": "UNTOUCHED",
+   "margin": 0.61
+  },
+  {
+   "stem": "CTSH_US",
+   "date": "2014-03-10",
+   "ratio": 2.0,
+   "raw_step": 2.0268,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CTVA_US",
+   "date": "2026-10-01",
+   "ratio": 6.665,
+   "raw_step": 6.1774,
+   "class": "UNTOUCHED",
+   "margin": 1.745
+  },
+  {
+   "stem": "CVX_US",
+   "date": "1994-06-13",
+   "ratio": 2.0,
+   "raw_step": 2.0223,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "CVX_US",
+   "date": "2004-09-13",
+   "ratio": 2.0,
+   "raw_step": 1.9641,
+   "class": "UNTOUCHED",
+   "margin": 0.657
+  },
+  {
+   "stem": "DE_US",
+   "date": "1995-11-29",
+   "ratio": 3.0,
+   "raw_step": 2.9637,
+   "class": "UNTOUCHED",
+   "margin": 1.074
+  },
+  {
+   "stem": "DE_US",
+   "date": "2007-12-04",
+   "ratio": 2.0,
+   "raw_step": 2.0189,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "DHI_US",
+   "date": "1995-09-18",
+   "ratio": 1.4,
+   "raw_step": 1.4642,
+   "class": "UNTOUCHED",
+   "margin": 0.336
+  },
+  {
+   "stem": "DHI_US",
+   "date": "2002-04-10",
+   "ratio": 1.5,
+   "raw_step": 1.5273,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "DHI_US",
+   "date": "2004-01-13",
+   "ratio": 1.5,
+   "raw_step": 1.514,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "DHI_US",
+   "date": "2005-03-17",
+   "ratio": 1.3333333333333333,
+   "raw_step": 1.3395,
+   "class": "UNTOUCHED",
+   "margin": 0.288
+  },
+  {
+   "stem": "DHR_US",
+   "date": "1995-01-23",
+   "ratio": 2.0,
+   "raw_step": 1.9818,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "DHR_US",
+   "date": "1998-06-01",
+   "ratio": 2.0,
+   "raw_step": 1.9643,
+   "class": "UNTOUCHED",
+   "margin": 0.657
+  },
+  {
+   "stem": "DHR_US",
+   "date": "2004-05-21",
+   "ratio": 2.0,
+   "raw_step": 1.9825,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "DHR_US",
+   "date": "2010-06-14",
+   "ratio": 2.0,
+   "raw_step": 1.9836,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "DHR_US",
+   "date": "2016-07-05",
+   "ratio": 1.319,
+   "raw_step": 1.2722,
+   "class": "UNTOUCHED",
+   "margin": 0.205
+  },
+  {
+   "stem": "DIS_US",
+   "date": "1992-05-18",
+   "ratio": 4.0,
+   "raw_step": 3.8581,
+   "class": "UNTOUCHED",
+   "margin": 1.314
+  },
+  {
+   "stem": "DIS_US",
+   "date": "1998-07-10",
+   "ratio": 3.0,
+   "raw_step": 2.9115,
+   "class": "UNTOUCHED",
+   "margin": 1.039
+  },
+  {
+   "stem": "DNPLY_US",
+   "date": "2002-07-16",
+   "ratio": 5.0,
+   "raw_step": 5.0377,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "DNPLY_US",
+   "date": "2007-12-26",
+   "ratio": 2.0,
+   "raw_step": 1.9799,
+   "class": "UNTOUCHED",
+   "margin": 0.673
+  },
+  {
+   "stem": "DNPLY_US",
+   "date": "2024-10-02",
+   "ratio": 2.0,
+   "raw_step": 1.9842,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "DOV_US",
+   "date": "1995-09-18",
+   "ratio": 2.0,
+   "raw_step": 1.9695,
+   "class": "UNTOUCHED",
+   "margin": 0.662
+  },
+  {
+   "stem": "DOV_US",
+   "date": "1997-12-16",
+   "ratio": 2.0,
+   "raw_step": 2.0256,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "DSCSY_US",
+   "date": "2023-04-04",
+   "ratio": 6.0,
+   "raw_step": 6.0563,
+   "class": "UNTOUCHED",
+   "margin": 1.792
+  },
+  {
+   "stem": "DSNKY_US",
+   "date": "2020-10-09",
+   "ratio": 3.0,
+   "raw_step": 3.0618,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "DXCM_US",
+   "date": "2022-06-13",
+   "ratio": 4.0,
+   "raw_step": 4.3175,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "EBAY_US",
+   "date": "1999-03-02",
+   "ratio": 3.0,
+   "raw_step": 2.7592,
+   "class": "UNTOUCHED",
+   "margin": 0.931
+  },
+  {
+   "stem": "EBAY_US",
+   "date": "2000-05-25",
+   "ratio": 2.0,
+   "raw_step": 2.1477,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EBAY_US",
+   "date": "2003-08-29",
+   "ratio": 2.0,
+   "raw_step": 1.9765,
+   "class": "UNTOUCHED",
+   "margin": 0.67
+  },
+  {
+   "stem": "EBAY_US",
+   "date": "2005-02-17",
+   "ratio": 2.0,
+   "raw_step": 2.0152,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EBAY_US",
+   "date": "2015-07-20",
+   "ratio": 2.376,
+   "raw_step": 2.3203,
+   "class": "UNTOUCHED",
+   "margin": 0.818
+  },
+  {
+   "stem": "ECL_US",
+   "date": "1994-01-19",
+   "ratio": 2.0,
+   "raw_step": 1.9891,
+   "class": "UNTOUCHED",
+   "margin": 0.682
+  },
+  {
+   "stem": "ECL_US",
+   "date": "1998-01-16",
+   "ratio": 2.0,
+   "raw_step": 1.9303,
+   "class": "UNTOUCHED",
+   "margin": 0.622
+  },
+  {
+   "stem": "ECL_US",
+   "date": "2003-06-09",
+   "ratio": 2.0,
+   "raw_step": 2.04,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EDU_US",
+   "date": "2011-08-19",
+   "ratio": 4.0,
+   "raw_step": 4.0691,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "EDU_US",
+   "date": "2021-03-12",
+   "ratio": 10.0,
+   "raw_step": 9.5646,
+   "class": "UNTOUCHED",
+   "margin": 2.214
+  },
+  {
+   "stem": "EDU_US",
+   "date": "2022-04-08",
+   "ratio": 0.1,
+   "raw_step": 0.0989,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "EFA_US",
+   "date": "2005-06-09",
+   "ratio": 3.0,
+   "raw_step": 2.9882,
+   "class": "UNTOUCHED",
+   "margin": 1.091
+  },
+  {
+   "stem": "EFX_US",
+   "date": "1995-12-18",
+   "ratio": 2.0,
+   "raw_step": 2.0125,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EL_US",
+   "date": "1999-06-03",
+   "ratio": 2.0,
+   "raw_step": 1.9892,
+   "class": "UNTOUCHED",
+   "margin": 0.682
+  },
+  {
+   "stem": "EL_US",
+   "date": "2012-01-23",
+   "ratio": 2.0,
+   "raw_step": 2.0186,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EMR_US",
+   "date": "1997-03-11",
+   "ratio": 2.0,
+   "raw_step": 2.0296,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EMR_US",
+   "date": "2006-12-12",
+   "ratio": 2.0,
+   "raw_step": 1.9949,
+   "class": "UNTOUCHED",
+   "margin": 0.688
+  },
+  {
+   "stem": "EOG_US",
+   "date": "1994-06-16",
+   "ratio": 2.0,
+   "raw_step": 1.9838,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "EOG_US",
+   "date": "2005-03-02",
+   "ratio": 2.0,
+   "raw_step": 1.9553,
+   "class": "UNTOUCHED",
+   "margin": 0.648
+  },
+  {
+   "stem": "EOG_US",
+   "date": "2014-04-01",
+   "ratio": 2.0,
+   "raw_step": 1.9819,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "EQIX_US",
+   "date": "2002-12-31",
+   "ratio": 0.03125,
+   "raw_step": 0.0368,
+   "class": "MISMATCH",
+   "margin": 3.137
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "1990-09-20",
+   "ratio": 5.0,
+   "raw_step": 5.2517,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "1995-06-16",
+   "ratio": 4.0,
+   "raw_step": 3.828,
+   "class": "UNTOUCHED",
+   "margin": 1.298
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "1998-05-22",
+   "ratio": 2.0,
+   "raw_step": 1.9411,
+   "class": "UNTOUCHED",
+   "margin": 0.633
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "2000-05-08",
+   "ratio": 4.0,
+   "raw_step": 4.2567,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "2002-10-23",
+   "ratio": 0.1,
+   "raw_step": 0.1082,
+   "class": "UNTOUCHED",
+   "margin": 2.146
+  },
+  {
+   "stem": "ERIC_US",
+   "date": "2008-06-10",
+   "ratio": 2.0,
+   "raw_step": 2.0538,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ESLOY_US",
+   "date": "2007-07-24",
+   "ratio": 2.0,
+   "raw_step": 2.0802,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EW_US",
+   "date": "2010-05-28",
+   "ratio": 2.0,
+   "raw_step": 2.0552,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EW_US",
+   "date": "2015-12-14",
+   "ratio": 2.0,
+   "raw_step": 1.9832,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "EW_US",
+   "date": "2020-06-01",
+   "ratio": 3.0,
+   "raw_step": 3.0257,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "EXPD_US",
+   "date": "1993-11-12",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EXPD_US",
+   "date": "1996-12-12",
+   "ratio": 2.0,
+   "raw_step": 2.028,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EXPD_US",
+   "date": "1999-06-01",
+   "ratio": 2.0,
+   "raw_step": 1.9017,
+   "class": "UNTOUCHED",
+   "margin": 0.592
+  },
+  {
+   "stem": "EXPD_US",
+   "date": "2002-06-25",
+   "ratio": 2.0,
+   "raw_step": 2.038,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EXPD_US",
+   "date": "2006-06-26",
+   "ratio": 2.0,
+   "raw_step": 2.0226,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "EXPE_US",
+   "date": "2011-12-21",
+   "ratio": 0.5,
+   "raw_step": 1.0237,
+   "class": "REWRITTEN",
+   "margin": 0.693
+  },
+  {
+   "stem": "FANUY_US",
+   "date": "2010-12-06",
+   "ratio": 3.0,
+   "raw_step": 2.9909,
+   "class": "UNTOUCHED",
+   "margin": 1.093
+  },
+  {
+   "stem": "FANUY_US",
+   "date": "2016-11-08",
+   "ratio": 1.6666666666666667,
+   "raw_step": 1.6639,
+   "class": "UNTOUCHED",
+   "margin": 0.508
+  },
+  {
+   "stem": "FAST_US",
+   "date": "1990-02-26",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FAST_US",
+   "date": "1992-03-31",
+   "ratio": 2.0,
+   "raw_step": 2.1309,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FAST_US",
+   "date": "1995-03-30",
+   "ratio": 2.0,
+   "raw_step": 1.9849,
+   "class": "UNTOUCHED",
+   "margin": 0.678
+  },
+  {
+   "stem": "FAST_US",
+   "date": "2002-05-13",
+   "ratio": 2.0,
+   "raw_step": 2.0166,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FAST_US",
+   "date": "2005-11-14",
+   "ratio": 2.0,
+   "raw_step": 1.9897,
+   "class": "UNTOUCHED",
+   "margin": 0.683
+  },
+  {
+   "stem": "FAST_US",
+   "date": "2011-05-23",
+   "ratio": 2.0,
+   "raw_step": 2.0281,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FAST_US",
+   "date": "2019-05-23",
+   "ratio": 2.0,
+   "raw_step": 2.0511,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FAST_US",
+   "date": "2025-05-22",
+   "ratio": 2.0,
+   "raw_step": 2.0005,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FCX_US",
+   "date": "2011-02-02",
+   "ratio": 2.0,
+   "raw_step": 2.0276,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FFIV_US",
+   "date": "2007-08-21",
+   "ratio": 2.0,
+   "raw_step": 2.0543,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FICO_US",
+   "date": "1995-06-27",
+   "ratio": 2.0,
+   "raw_step": 2.0546,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FICO_US",
+   "date": "2001-06-05",
+   "ratio": 1.5,
+   "raw_step": 1.5057,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "FICO_US",
+   "date": "2002-06-06",
+   "ratio": 1.5,
+   "raw_step": 1.5513,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "FICO_US",
+   "date": "2004-03-11",
+   "ratio": 1.5,
+   "raw_step": 1.4999,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "FJTSY_US",
+   "date": "2018-10-04",
+   "ratio": 2.499,
+   "raw_step": 2.6497,
+   "class": "UNTOUCHED",
+   "margin": 0.916
+  },
+  {
+   "stem": "FJTSY_US",
+   "date": "2024-04-02",
+   "ratio": 2.0,
+   "raw_step": 2.0012,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FLEX_US",
+   "date": "1999-01-12",
+   "ratio": 2.0,
+   "raw_step": 1.9384,
+   "class": "UNTOUCHED",
+   "margin": 0.631
+  },
+  {
+   "stem": "FLEX_US",
+   "date": "1999-12-23",
+   "ratio": 2.0,
+   "raw_step": 2.0352,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FLEX_US",
+   "date": "2000-10-17",
+   "ratio": 2.0,
+   "raw_step": 1.9181,
+   "class": "UNTOUCHED",
+   "margin": 0.61
+  },
+  {
+   "stem": "FLEX_US",
+   "date": "2024-01-03",
+   "ratio": 1.327,
+   "raw_step": 1.2763,
+   "class": "UNTOUCHED",
+   "margin": 0.205
+  },
+  {
+   "stem": "FSV_TO",
+   "date": "2015-06-02",
+   "ratio": 1.709,
+   "raw_step": 0.8356,
+   "class": "MISMATCH",
+   "margin": 0.536
+  },
+  {
+   "stem": "FTNT_US",
+   "date": "2011-06-02",
+   "ratio": 2.0,
+   "raw_step": 2.114,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "FTNT_US",
+   "date": "2022-06-23",
+   "ratio": 5.0,
+   "raw_step": 4.9021,
+   "class": "UNTOUCHED",
+   "margin": 1.57
+  },
+  {
+   "stem": "FUJHY_US",
+   "date": "2011-12-16",
+   "ratio": 5.0,
+   "raw_step": 5.0774,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "FUJHY_US",
+   "date": "2016-10-28",
+   "ratio": 4.0,
+   "raw_step": 3.9571,
+   "class": "UNTOUCHED",
+   "margin": 1.365
+  },
+  {
+   "stem": "FUJIY_US",
+   "date": "1996-06-04",
+   "ratio": 2.0,
+   "raw_step": 1.9634,
+   "class": "UNTOUCHED",
+   "margin": 0.656
+  },
+  {
+   "stem": "FUJIY_US",
+   "date": "2024-04-02",
+   "ratio": 6.0,
+   "raw_step": 6.2236,
+   "class": "UNTOUCHED",
+   "margin": 1.792
+  },
+  {
+   "stem": "GILD_US",
+   "date": "2001-02-22",
+   "ratio": 2.0,
+   "raw_step": 2.0867,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GILD_US",
+   "date": "2002-03-08",
+   "ratio": 2.0,
+   "raw_step": 1.9856,
+   "class": "UNTOUCHED",
+   "margin": 0.679
+  },
+  {
+   "stem": "GILD_US",
+   "date": "2004-09-07",
+   "ratio": 2.0,
+   "raw_step": 2.0335,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GILD_US",
+   "date": "2007-06-25",
+   "ratio": 2.0,
+   "raw_step": 2.0269,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GILD_US",
+   "date": "2013-01-28",
+   "ratio": 2.0,
+   "raw_step": 2.0122,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GLW_US",
+   "date": "1992-02-11",
+   "ratio": 2.0,
+   "raw_step": 2.042,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GLW_US",
+   "date": "2000-10-04",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9782,
+   "class": "UNTOUCHED",
+   "margin": 1.084
+  },
+  {
+   "stem": "GMG_AU",
+   "date": "2012-04-04",
+   "ratio": 0.2,
+   "raw_step": 0.2003,
+   "class": "UNTOUCHED",
+   "margin": 1.607
+  },
+  {
+   "stem": "GOOG_US",
+   "date": "2014-03-27",
+   "ratio": 2.002,
+   "raw_step": 2.027,
+   "class": "UNTOUCHED",
+   "margin": 0.694
+  },
+  {
+   "stem": "GOOG_US",
+   "date": "2022-07-18",
+   "ratio": 20.0,
+   "raw_step": 20.5199,
+   "class": "UNTOUCHED",
+   "margin": 2.996
+  },
+  {
+   "stem": "GOOGL_US",
+   "date": "2014-04-03",
+   "ratio": 1.998065764023211,
+   "raw_step": 1.9862,
+   "class": "UNTOUCHED",
+   "margin": 0.68
+  },
+  {
+   "stem": "GOOGL_US",
+   "date": "2022-07-18",
+   "ratio": 20.0,
+   "raw_step": 20.504,
+   "class": "UNTOUCHED",
+   "margin": 2.996
+  },
+  {
+   "stem": "GPC_US",
+   "date": "1992-04-20",
+   "ratio": 1.5,
+   "raw_step": 1.4961,
+   "class": "UNTOUCHED",
+   "margin": 0.4
+  },
+  {
+   "stem": "GPC_US",
+   "date": "1997-04-15",
+   "ratio": 1.5,
+   "raw_step": 1.4715,
+   "class": "UNTOUCHED",
+   "margin": 0.367
+  },
+  {
+   "stem": "GRMN_US",
+   "date": "2006-08-16",
+   "ratio": 2.0,
+   "raw_step": 1.9301,
+   "class": "UNTOUCHED",
+   "margin": 0.622
+  },
+  {
+   "stem": "GSK_US",
+   "date": "1991-11-12",
+   "ratio": 2.0,
+   "raw_step": 1.916,
+   "class": "UNTOUCHED",
+   "margin": 0.607
+  },
+  {
+   "stem": "GWW_US",
+   "date": "1991-06-10",
+   "ratio": 2.0,
+   "raw_step": 2.0057,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "GWW_US",
+   "date": "1998-06-15",
+   "ratio": 2.0,
+   "raw_step": 1.9769,
+   "class": "UNTOUCHED",
+   "margin": 0.67
+  },
+  {
+   "stem": "HAL_US",
+   "date": "1997-07-22",
+   "ratio": 2.0,
+   "raw_step": 1.9351,
+   "class": "UNTOUCHED",
+   "margin": 0.627
+  },
+  {
+   "stem": "HAL_US",
+   "date": "2006-07-17",
+   "ratio": 2.0,
+   "raw_step": 2.0965,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "HD_US",
+   "date": "1990-07-06",
+   "ratio": 1.5,
+   "raw_step": 1.4681,
+   "class": "UNTOUCHED",
+   "margin": 0.362
+  },
+  {
+   "stem": "HD_US",
+   "date": "1991-06-26",
+   "ratio": 1.5,
+   "raw_step": 1.4986,
+   "class": "UNTOUCHED",
+   "margin": 0.404
+  },
+  {
+   "stem": "HD_US",
+   "date": "1992-07-02",
+   "ratio": 1.5,
+   "raw_step": 1.4905,
+   "class": "UNTOUCHED",
+   "margin": 0.393
+  },
+  {
+   "stem": "HD_US",
+   "date": "1993-04-14",
+   "ratio": 1.3333333333333333,
+   "raw_step": 1.3918,
+   "class": "UNTOUCHED",
+   "margin": 0.288
+  },
+  {
+   "stem": "HD_US",
+   "date": "1997-07-07",
+   "ratio": 1.5,
+   "raw_step": 1.4946,
+   "class": "UNTOUCHED",
+   "margin": 0.398
+  },
+  {
+   "stem": "HD_US",
+   "date": "1998-07-06",
+   "ratio": 2.0,
+   "raw_step": 1.8593,
+   "class": "UNTOUCHED",
+   "margin": 0.547
+  },
+  {
+   "stem": "HD_US",
+   "date": "1999-12-31",
+   "ratio": 1.5,
+   "raw_step": 1.4573,
+   "class": "UNTOUCHED",
+   "margin": 0.348
+  },
+  {
+   "stem": "HENKY_US",
+   "date": "2007-06-20",
+   "ratio": 3.0,
+   "raw_step": 3.0157,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "HENKY_US",
+   "date": "2019-01-16",
+   "ratio": 4.0,
+   "raw_step": 4.0995,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "HOCPY_US",
+   "date": "2005-11-23",
+   "ratio": 4.0,
+   "raw_step": 3.8764,
+   "class": "UNTOUCHED",
+   "margin": 1.324
+  },
+  {
+   "stem": "HON_US",
+   "date": "1994-03-15",
+   "ratio": 2.0,
+   "raw_step": 1.9904,
+   "class": "UNTOUCHED",
+   "margin": 0.683
+  },
+  {
+   "stem": "HON_US",
+   "date": "1997-09-16",
+   "ratio": 2.0,
+   "raw_step": 1.9656,
+   "class": "UNTOUCHED",
+   "margin": 0.658
+  },
+  {
+   "stem": "HSY_US",
+   "date": "1996-09-16",
+   "ratio": 2.0,
+   "raw_step": 1.9864,
+   "class": "UNTOUCHED",
+   "margin": 0.679
+  },
+  {
+   "stem": "HSY_US",
+   "date": "2004-06-16",
+   "ratio": 2.0,
+   "raw_step": 2.012,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "HTHIY_US",
+   "date": "2024-07-10",
+   "ratio": 5.0,
+   "raw_step": 4.9392,
+   "class": "UNTOUCHED",
+   "margin": 1.585
+  },
+  {
+   "stem": "HTHIY_US",
+   "date": "2025-02-19",
+   "ratio": 2.0,
+   "raw_step": 3.96,
+   "class": "MISMATCH",
+   "margin": 0.693
+  },
+  {
+   "stem": "HTHT_US",
+   "date": "2018-05-25",
+   "ratio": 4.0,
+   "raw_step": 4.0381,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "IAU_US",
+   "date": "2010-06-24",
+   "ratio": 10.0,
+   "raw_step": 9.972,
+   "class": "UNTOUCHED",
+   "margin": 2.297
+  },
+  {
+   "stem": "IAU_US",
+   "date": "2021-05-24",
+   "ratio": 0.5,
+   "raw_step": 0.4994,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "IBM_US",
+   "date": "1997-05-28",
+   "ratio": 2.0,
+   "raw_step": 1.9889,
+   "class": "UNTOUCHED",
+   "margin": 0.682
+  },
+  {
+   "stem": "IBM_US",
+   "date": "1999-05-27",
+   "ratio": 2.0,
+   "raw_step": 2.0366,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ICLR_US",
+   "date": "2006-10-24",
+   "ratio": 2.0,
+   "raw_step": 1.9627,
+   "class": "UNTOUCHED",
+   "margin": 0.656
+  },
+  {
+   "stem": "ICLR_US",
+   "date": "2008-08-13",
+   "ratio": 2.0,
+   "raw_step": 1.9124,
+   "class": "UNTOUCHED",
+   "margin": 0.604
+  },
+  {
+   "stem": "IDEXY_US",
+   "date": "2014-07-30",
+   "ratio": 2.0,
+   "raw_step": 1.9997,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "IDEXY_US",
+   "date": "2025-06-25",
+   "ratio": 2.0,
+   "raw_step": 2.0299,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "IDXX_US",
+   "date": "1993-10-04",
+   "ratio": 2.0,
+   "raw_step": 1.965,
+   "class": "UNTOUCHED",
+   "margin": 0.658
+  },
+  {
+   "stem": "IDXX_US",
+   "date": "1995-06-06",
+   "ratio": 2.0,
+   "raw_step": 1.9833,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "IDXX_US",
+   "date": "2007-11-27",
+   "ratio": 2.0,
+   "raw_step": 2.0268,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "IDXX_US",
+   "date": "2015-06-16",
+   "ratio": 2.0,
+   "raw_step": 1.9934,
+   "class": "UNTOUCHED",
+   "margin": 0.687
+  },
+  {
+   "stem": "IEX_US",
+   "date": "1995-02-01",
+   "ratio": 1.5,
+   "raw_step": 1.4956,
+   "class": "UNTOUCHED",
+   "margin": 0.4
+  },
+  {
+   "stem": "IEX_US",
+   "date": "1997-02-03",
+   "ratio": 1.5,
+   "raw_step": 1.4778,
+   "class": "UNTOUCHED",
+   "margin": 0.376
+  },
+  {
+   "stem": "IEX_US",
+   "date": "2004-06-01",
+   "ratio": 1.5,
+   "raw_step": 1.4864,
+   "class": "UNTOUCHED",
+   "margin": 0.387
+  },
+  {
+   "stem": "IEX_US",
+   "date": "2007-05-22",
+   "ratio": 1.5,
+   "raw_step": 1.4902,
+   "class": "UNTOUCHED",
+   "margin": 0.392
+  },
+  {
+   "stem": "IMPUY_US",
+   "date": "2004-02-10",
+   "ratio": 2.0,
+   "raw_step": 1.9813,
+   "class": "UNTOUCHED",
+   "margin": 0.674
+  },
+  {
+   "stem": "IMPUY_US",
+   "date": "2006-11-15",
+   "ratio": 2.0,
+   "raw_step": 2.0124,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INCY_US",
+   "date": "1997-11-10",
+   "ratio": 2.0,
+   "raw_step": 2.0549,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INCY_US",
+   "date": "2000-09-01",
+   "ratio": 2.0,
+   "raw_step": 2.0606,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2000-02-15",
+   "ratio": 2.0,
+   "raw_step": 2.1984,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2004-07-07",
+   "ratio": 2.0,
+   "raw_step": 2.0934,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2006-07-18",
+   "ratio": 2.0,
+   "raw_step": 1.9478,
+   "class": "UNTOUCHED",
+   "margin": 0.64
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2014-12-08",
+   "ratio": 2.0,
+   "raw_step": 2.0839,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2015-06-25",
+   "ratio": 2.0,
+   "raw_step": 1.9541,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "INFY_US",
+   "date": "2018-09-12",
+   "ratio": 2.0,
+   "raw_step": 1.9877,
+   "class": "UNTOUCHED",
+   "margin": 0.681
+  },
+  {
+   "stem": "INTC_US",
+   "date": "1993-06-07",
+   "ratio": 2.0,
+   "raw_step": 1.9398,
+   "class": "UNTOUCHED",
+   "margin": 0.632
+  },
+  {
+   "stem": "INTC_US",
+   "date": "1995-06-19",
+   "ratio": 2.0,
+   "raw_step": 1.8806,
+   "class": "UNTOUCHED",
+   "margin": 0.57
+  },
+  {
+   "stem": "INTC_US",
+   "date": "1997-07-14",
+   "ratio": 2.0,
+   "raw_step": 1.9532,
+   "class": "UNTOUCHED",
+   "margin": 0.646
+  },
+  {
+   "stem": "INTC_US",
+   "date": "1999-04-12",
+   "ratio": 2.0,
+   "raw_step": 2.1357,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "INTC_US",
+   "date": "2000-07-31",
+   "ratio": 2.0,
+   "raw_step": 1.9345,
+   "class": "UNTOUCHED",
+   "margin": 0.627
+  },
+  {
+   "stem": "ISRG_US",
+   "date": "2003-07-01",
+   "ratio": 0.5,
+   "raw_step": 0.5116,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "ISRG_US",
+   "date": "2017-10-06",
+   "ratio": 3.0,
+   "raw_step": 3.0146,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "ISRG_US",
+   "date": "2021-10-05",
+   "ratio": 3.0,
+   "raw_step": 2.9403,
+   "class": "UNTOUCHED",
+   "margin": 1.058
+  },
+  {
+   "stem": "IT_US",
+   "date": "1994-08-29",
+   "ratio": 2.0,
+   "raw_step": 1.9208,
+   "class": "UNTOUCHED",
+   "margin": 0.612
+  },
+  {
+   "stem": "IT_US",
+   "date": "1995-06-29",
+   "ratio": 2.0,
+   "raw_step": 1.9189,
+   "class": "UNTOUCHED",
+   "margin": 0.61
+  },
+  {
+   "stem": "IT_US",
+   "date": "1996-04-01",
+   "ratio": 2.0,
+   "raw_step": 1.9213,
+   "class": "UNTOUCHED",
+   "margin": 0.613
+  },
+  {
+   "stem": "ITW_US",
+   "date": "1993-06-21",
+   "ratio": 2.0,
+   "raw_step": 1.9834,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "ITW_US",
+   "date": "1997-05-28",
+   "ratio": 2.0,
+   "raw_step": 1.9924,
+   "class": "UNTOUCHED",
+   "margin": 0.686
+  },
+  {
+   "stem": "ITW_US",
+   "date": "2006-05-26",
+   "ratio": 2.0,
+   "raw_step": 2.0046,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JBHT_US",
+   "date": "1992-03-16",
+   "ratio": 1.5,
+   "raw_step": 1.4699,
+   "class": "UNTOUCHED",
+   "margin": 0.365
+  },
+  {
+   "stem": "JBHT_US",
+   "date": "2003-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.9241,
+   "class": "UNTOUCHED",
+   "margin": 0.616
+  },
+  {
+   "stem": "JBHT_US",
+   "date": "2005-05-24",
+   "ratio": 2.0,
+   "raw_step": 1.9782,
+   "class": "UNTOUCHED",
+   "margin": 0.671
+  },
+  {
+   "stem": "JBL_US",
+   "date": "1997-07-23",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JBL_US",
+   "date": "1999-02-18",
+   "ratio": 2.0,
+   "raw_step": 1.9316,
+   "class": "UNTOUCHED",
+   "margin": 0.624
+  },
+  {
+   "stem": "JBL_US",
+   "date": "2000-03-31",
+   "ratio": 2.0,
+   "raw_step": 1.8584,
+   "class": "UNTOUCHED",
+   "margin": 0.546
+  },
+  {
+   "stem": "JCI_US",
+   "date": "1995-11-15",
+   "ratio": 2.0,
+   "raw_step": 1.9502,
+   "class": "UNTOUCHED",
+   "margin": 0.643
+  },
+  {
+   "stem": "JCI_US",
+   "date": "1997-10-23",
+   "ratio": 2.0,
+   "raw_step": 2.0105,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JCI_US",
+   "date": "1999-10-22",
+   "ratio": 2.0,
+   "raw_step": 1.8913,
+   "class": "UNTOUCHED",
+   "margin": 0.581
+  },
+  {
+   "stem": "JCI_US",
+   "date": "2007-07-02",
+   "ratio": 0.25,
+   "raw_step": 0.6332,
+   "class": "MISMATCH",
+   "margin": 0.473
+  },
+  {
+   "stem": "JNJ_US",
+   "date": "1992-06-10",
+   "ratio": 2.0,
+   "raw_step": 2.0511,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JNJ_US",
+   "date": "1996-06-12",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JNJ_US",
+   "date": "2001-06-13",
+   "ratio": 2.0,
+   "raw_step": 2.0075,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JPM_US",
+   "date": "1998-06-15",
+   "ratio": 2.0,
+   "raw_step": 2.0367,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "JPM_US",
+   "date": "2000-06-12",
+   "ratio": 1.5,
+   "raw_step": 1.5087,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "K_TO",
+   "date": "2003-02-03",
+   "ratio": 0.3333333333333333,
+   "raw_step": 0.3492,
+   "class": "UNTOUCHED",
+   "margin": 1.006
+  },
+  {
+   "stem": "KLAC_US",
+   "date": "1995-10-02",
+   "ratio": 2.0,
+   "raw_step": 2.098,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "KLAC_US",
+   "date": "2000-01-19",
+   "ratio": 2.0,
+   "raw_step": 2.0311,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "KLAC_US",
+   "date": "2026-06-12",
+   "ratio": 10.0,
+   "raw_step": 9.4745,
+   "class": "UNTOUCHED",
+   "margin": 2.195
+  },
+  {
+   "stem": "KMB_US",
+   "date": "1992-01-03",
+   "ratio": 2.0,
+   "raw_step": 2.0319,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "KMB_US",
+   "date": "1997-04-03",
+   "ratio": 2.0,
+   "raw_step": 2.0274,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "KNYJY_US",
+   "date": "2013-12-16",
+   "ratio": 2.0,
+   "raw_step": 1.9819,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "KO_US",
+   "date": "1990-05-14",
+   "ratio": 2.0,
+   "raw_step": 1.9821,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "KO_US",
+   "date": "1992-05-12",
+   "ratio": 2.0,
+   "raw_step": 1.9912,
+   "class": "UNTOUCHED",
+   "margin": 0.684
+  },
+  {
+   "stem": "KO_US",
+   "date": "1996-05-13",
+   "ratio": 2.0,
+   "raw_step": 1.9506,
+   "class": "UNTOUCHED",
+   "margin": 0.643
+  },
+  {
+   "stem": "KO_US",
+   "date": "2012-08-13",
+   "ratio": 2.0,
+   "raw_step": 2.0048,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "KOF_US",
+   "date": "1998-01-28",
+   "ratio": 3.0,
+   "raw_step": 2.9115,
+   "class": "UNTOUCHED",
+   "margin": 1.039
+  },
+  {
+   "stem": "LH_US",
+   "date": "2000-05-04",
+   "ratio": 0.1,
+   "raw_step": 0.1003,
+   "class": "UNTOUCHED",
+   "margin": 2.297
+  },
+  {
+   "stem": "LH_US",
+   "date": "2001-06-12",
+   "ratio": 2.0,
+   "raw_step": 2.0678,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LH_US",
+   "date": "2002-05-13",
+   "ratio": 2.0,
+   "raw_step": 2.0751,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LIN_US",
+   "date": "2003-12-16",
+   "ratio": 2.0,
+   "raw_step": 1.9832,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "LLY_US",
+   "date": "1995-12-21",
+   "ratio": 2.0,
+   "raw_step": 1.8552,
+   "class": "UNTOUCHED",
+   "margin": 0.543
+  },
+  {
+   "stem": "LLY_US",
+   "date": "1997-10-16",
+   "ratio": 2.0,
+   "raw_step": 2.0128,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LMT_US",
+   "date": "1995-03-16",
+   "ratio": 1.63,
+   "raw_step": 1.5787,
+   "class": "UNTOUCHED",
+   "margin": 0.425
+  },
+  {
+   "stem": "LMT_US",
+   "date": "1999-01-04",
+   "ratio": 2.0,
+   "raw_step": 2.0926,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LOGN_SW",
+   "date": "2000-07-05",
+   "ratio": 2.0,
+   "raw_step": 1.9632,
+   "class": "UNTOUCHED",
+   "margin": 0.656
+  },
+  {
+   "stem": "LOGN_SW",
+   "date": "2001-08-02",
+   "ratio": 10.0,
+   "raw_step": 9.7798,
+   "class": "UNTOUCHED",
+   "margin": 2.258
+  },
+  {
+   "stem": "LOGN_SW",
+   "date": "2005-06-30",
+   "ratio": 2.0,
+   "raw_step": 2.051,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LOGN_SW",
+   "date": "2006-07-14",
+   "ratio": 2.0,
+   "raw_step": 2.0249,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LOW_US",
+   "date": "1992-06-29",
+   "ratio": 2.0,
+   "raw_step": 1.9626,
+   "class": "UNTOUCHED",
+   "margin": 0.655
+  },
+  {
+   "stem": "LOW_US",
+   "date": "1994-04-04",
+   "ratio": 2.0,
+   "raw_step": 2.0315,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LOW_US",
+   "date": "1998-06-29",
+   "ratio": 2.0,
+   "raw_step": 2.0015,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "LOW_US",
+   "date": "2001-07-02",
+   "ratio": 2.0,
+   "raw_step": 1.9571,
+   "class": "UNTOUCHED",
+   "margin": 0.65
+  },
+  {
+   "stem": "LOW_US",
+   "date": "2006-07-03",
+   "ratio": 2.0,
+   "raw_step": 1.9944,
+   "class": "UNTOUCHED",
+   "margin": 0.688
+  },
+  {
+   "stem": "LRCX_US",
+   "date": "1993-09-16",
+   "ratio": 1.5,
+   "raw_step": 1.5621,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "LRCX_US",
+   "date": "2000-03-17",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.7372,
+   "class": "UNTOUCHED",
+   "margin": 0.915
+  },
+  {
+   "stem": "LRCX_US",
+   "date": "2024-10-03",
+   "ratio": 10.0,
+   "raw_step": 10.0369,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "LULU_US",
+   "date": "2011-07-12",
+   "ratio": 2.0,
+   "raw_step": 1.9656,
+   "class": "UNTOUCHED",
+   "margin": 0.658
+  },
+  {
+   "stem": "MA_US",
+   "date": "2014-01-22",
+   "ratio": 10.0,
+   "raw_step": 9.8257,
+   "class": "UNTOUCHED",
+   "margin": 2.267
+  },
+  {
+   "stem": "MAS_US",
+   "date": "1998-07-13",
+   "ratio": 2.0,
+   "raw_step": 1.9747,
+   "class": "UNTOUCHED",
+   "margin": 0.668
+  },
+  {
+   "stem": "MCD_US",
+   "date": "1994-06-27",
+   "ratio": 2.0,
+   "raw_step": 1.9749,
+   "class": "UNTOUCHED",
+   "margin": 0.668
+  },
+  {
+   "stem": "MCD_US",
+   "date": "1999-03-08",
+   "ratio": 2.0,
+   "raw_step": 2.0843,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MCK_US",
+   "date": "1998-01-05",
+   "ratio": 2.0,
+   "raw_step": 2.019,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MDLZ_US",
+   "date": "2012-10-01",
+   "ratio": 3.0,
+   "raw_step": 0.9725,
+   "class": "REWRITTEN",
+   "margin": 1.099
+  },
+  {
+   "stem": "MDT_US",
+   "date": "1991-08-30",
+   "ratio": 2.0,
+   "raw_step": 1.9701,
+   "class": "UNTOUCHED",
+   "margin": 0.663
+  },
+  {
+   "stem": "MDT_US",
+   "date": "1994-09-30",
+   "ratio": 2.0,
+   "raw_step": 1.948,
+   "class": "UNTOUCHED",
+   "margin": 0.64
+  },
+  {
+   "stem": "MDT_US",
+   "date": "1995-09-29",
+   "ratio": 2.0,
+   "raw_step": 1.9444,
+   "class": "UNTOUCHED",
+   "margin": 0.637
+  },
+  {
+   "stem": "MDT_US",
+   "date": "1997-09-15",
+   "ratio": 2.0,
+   "raw_step": 1.9757,
+   "class": "UNTOUCHED",
+   "margin": 0.669
+  },
+  {
+   "stem": "MDT_US",
+   "date": "1999-09-27",
+   "ratio": 2.0,
+   "raw_step": 1.9852,
+   "class": "UNTOUCHED",
+   "margin": 0.678
+  },
+  {
+   "stem": "MKC_US",
+   "date": "1990-01-22",
+   "ratio": 2.0,
+   "raw_step": 2.0444,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MKC_US",
+   "date": "1992-01-21",
+   "ratio": 2.0,
+   "raw_step": 2.0392,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MKC_US",
+   "date": "2002-04-09",
+   "ratio": 2.0,
+   "raw_step": 2.0216,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MKC_US",
+   "date": "2020-12-01",
+   "ratio": 2.0,
+   "raw_step": 1.9968,
+   "class": "UNTOUCHED",
+   "margin": 0.69
+  },
+  {
+   "stem": "MKTAY_US",
+   "date": "2017-04-05",
+   "ratio": 2.0,
+   "raw_step": 1.9994,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MMM_US",
+   "date": "1994-04-11",
+   "ratio": 2.0,
+   "raw_step": 1.9831,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "MMM_US",
+   "date": "2003-09-30",
+   "ratio": 2.0,
+   "raw_step": 2.0347,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2005-08-09",
+   "ratio": 2.0,
+   "raw_step": 2.0721,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2006-07-10",
+   "ratio": 4.0,
+   "raw_step": 4.4082,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2012-02-16",
+   "ratio": 2.0,
+   "raw_step": 2.01,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2016-11-10",
+   "ratio": 3.0,
+   "raw_step": 3.1323,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2023-03-28",
+   "ratio": 2.0,
+   "raw_step": 2.0285,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MNST_US",
+   "date": "2026-08-11",
+   "ratio": 2.0,
+   "raw_step": 2.0081,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MO_US",
+   "date": "1997-04-11",
+   "ratio": 3.0,
+   "raw_step": 2.9547,
+   "class": "UNTOUCHED",
+   "margin": 1.068
+  },
+  {
+   "stem": "MRAAY_US",
+   "date": "2010-10-27",
+   "ratio": 4.0,
+   "raw_step": 3.7458,
+   "class": "UNTOUCHED",
+   "margin": 1.255
+  },
+  {
+   "stem": "MRAAY_US",
+   "date": "2019-04-16",
+   "ratio": 3.0,
+   "raw_step": 2.989,
+   "class": "UNTOUCHED",
+   "margin": 1.091
+  },
+  {
+   "stem": "MRAAY_US",
+   "date": "2023-10-03",
+   "ratio": 1.5,
+   "raw_step": 1.5369,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "MRK_US",
+   "date": "1992-05-26",
+   "ratio": 3.0,
+   "raw_step": 3.0756,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "MRK_US",
+   "date": "1999-02-17",
+   "ratio": 2.0,
+   "raw_step": 2.0205,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "MRVL_US",
+   "date": "2004-06-29",
+   "ratio": 2.0,
+   "raw_step": 1.9527,
+   "class": "UNTOUCHED",
+   "margin": 0.645
+  },
+  {
+   "stem": "MRVL_US",
+   "date": "2006-07-25",
+   "ratio": 2.0,
+   "raw_step": 1.9752,
+   "class": "UNTOUCHED",
+   "margin": 0.668
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1990-04-16",
+   "ratio": 2.0,
+   "raw_step": 1.9862,
+   "class": "UNTOUCHED",
+   "margin": 0.679
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1991-06-27",
+   "ratio": 1.5,
+   "raw_step": 1.482,
+   "class": "UNTOUCHED",
+   "margin": 0.381
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1992-06-15",
+   "ratio": 1.5,
+   "raw_step": 1.4849,
+   "class": "UNTOUCHED",
+   "margin": 0.385
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1994-05-23",
+   "ratio": 2.0,
+   "raw_step": 1.9332,
+   "class": "UNTOUCHED",
+   "margin": 0.625
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1996-12-09",
+   "ratio": 2.0,
+   "raw_step": 1.87,
+   "class": "UNTOUCHED",
+   "margin": 0.559
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1998-02-23",
+   "ratio": 2.0,
+   "raw_step": 1.9005,
+   "class": "UNTOUCHED",
+   "margin": 0.591
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "1999-03-29",
+   "ratio": 2.0,
+   "raw_step": 1.9283,
+   "class": "UNTOUCHED",
+   "margin": 0.62
+  },
+  {
+   "stem": "MSFT_US",
+   "date": "2003-02-18",
+   "ratio": 2.0,
+   "raw_step": 1.9351,
+   "class": "UNTOUCHED",
+   "margin": 0.627
+  },
+  {
+   "stem": "MU_US",
+   "date": "1994-04-19",
+   "ratio": 2.5,
+   "raw_step": 2.6236,
+   "class": "UNTOUCHED",
+   "margin": 0.916
+  },
+  {
+   "stem": "MU_US",
+   "date": "1995-05-23",
+   "ratio": 2.0,
+   "raw_step": 1.9548,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "MU_US",
+   "date": "2000-05-02",
+   "ratio": 2.0,
+   "raw_step": 2.1036,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NDEKY_US",
+   "date": "2010-12-15",
+   "ratio": 10.0,
+   "raw_step": 10.0891,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "NDEKY_US",
+   "date": "2012-08-21",
+   "ratio": 2.0,
+   "raw_step": 2.0071,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NDEKY_US",
+   "date": "2024-10-02",
+   "ratio": 2.499,
+   "raw_step": 2.5644,
+   "class": "UNTOUCHED",
+   "margin": 0.916
+  },
+  {
+   "stem": "NDSN_US",
+   "date": "1991-09-25",
+   "ratio": 2.0,
+   "raw_step": 1.9848,
+   "class": "UNTOUCHED",
+   "margin": 0.678
+  },
+  {
+   "stem": "NDSN_US",
+   "date": "2000-09-13",
+   "ratio": 2.0,
+   "raw_step": 2.056,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NDSN_US",
+   "date": "2011-04-13",
+   "ratio": 2.0,
+   "raw_step": 2.0056,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NEM_US",
+   "date": "1994-04-22",
+   "ratio": 1.25,
+   "raw_step": 1.2585,
+   "class": "UNTOUCHED",
+   "margin": 0.223
+  },
+  {
+   "stem": "NESN_SW",
+   "date": "2001-06-11",
+   "ratio": 10.0,
+   "raw_step": 10.0669,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "NESN_SW",
+   "date": "2008-06-30",
+   "ratio": 10.0,
+   "raw_step": 9.792,
+   "class": "UNTOUCHED",
+   "margin": 2.261
+  },
+  {
+   "stem": "NFLX_US",
+   "date": "2004-02-12",
+   "ratio": 2.0,
+   "raw_step": 1.9292,
+   "class": "UNTOUCHED",
+   "margin": 0.621
+  },
+  {
+   "stem": "NFLX_US",
+   "date": "2015-07-15",
+   "ratio": 7.0,
+   "raw_step": 7.1599,
+   "class": "UNTOUCHED",
+   "margin": 1.946
+  },
+  {
+   "stem": "NFLX_US",
+   "date": "2025-11-17",
+   "ratio": 10.0,
+   "raw_step": 10.0841,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "NKE_US",
+   "date": "1990-10-08",
+   "ratio": 2.0,
+   "raw_step": 2.0497,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NKE_US",
+   "date": "1995-10-31",
+   "ratio": 2.0,
+   "raw_step": 2.0132,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NKE_US",
+   "date": "1996-10-24",
+   "ratio": 2.0,
+   "raw_step": 1.9497,
+   "class": "UNTOUCHED",
+   "margin": 0.642
+  },
+  {
+   "stem": "NKE_US",
+   "date": "2007-04-03",
+   "ratio": 2.0,
+   "raw_step": 2.0006,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NKE_US",
+   "date": "2012-12-26",
+   "ratio": 2.0,
+   "raw_step": 2.0573,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NKE_US",
+   "date": "2015-12-24",
+   "ratio": 2.0,
+   "raw_step": 2.0372,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NOK_US",
+   "date": "1995-04-25",
+   "ratio": 2.0,
+   "raw_step": 1.8841,
+   "class": "UNTOUCHED",
+   "margin": 0.574
+  },
+  {
+   "stem": "NOK_US",
+   "date": "1998-04-16",
+   "ratio": 2.0,
+   "raw_step": 2.0616,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NOK_US",
+   "date": "1999-04-12",
+   "ratio": 2.0,
+   "raw_step": 2.0285,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NOK_US",
+   "date": "2000-04-11",
+   "ratio": 4.0,
+   "raw_step": 3.9444,
+   "class": "UNTOUCHED",
+   "margin": 1.358
+  },
+  {
+   "stem": "NOVO-B_CO",
+   "date": "2007-12-03",
+   "ratio": 2.0,
+   "raw_step": 1.9256,
+   "class": "UNTOUCHED",
+   "margin": 0.617
+  },
+  {
+   "stem": "NOVO-B_CO",
+   "date": "2014-01-02",
+   "ratio": 5.0,
+   "raw_step": 4.9477,
+   "class": "UNTOUCHED",
+   "margin": 1.588
+  },
+  {
+   "stem": "NOVO-B_CO",
+   "date": "2023-09-13",
+   "ratio": 2.0,
+   "raw_step": 2.0232,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NOW_US",
+   "date": "2025-12-18",
+   "ratio": 5.0,
+   "raw_step": 5.101,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "NRILY_US",
+   "date": "2015-10-14",
+   "ratio": 8.8,
+   "raw_step": 7.9641,
+   "class": "UNTOUCHED",
+   "margin": 1.975
+  },
+  {
+   "stem": "NRILY_US",
+   "date": "2019-07-01",
+   "ratio": 0.75,
+   "raw_step": 0.75,
+   "class": "UNTOUCHED",
+   "margin": 0.288
+  },
+  {
+   "stem": "NSC_US",
+   "date": "1997-10-10",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9963,
+   "class": "UNTOUCHED",
+   "margin": 1.096
+  },
+  {
+   "stem": "NSRGY_US",
+   "date": "2001-06-11",
+   "ratio": 2.0,
+   "raw_step": 2.0033,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NSRGY_US",
+   "date": "2008-07-03",
+   "ratio": 2.5,
+   "raw_step": 2.53,
+   "class": "UNTOUCHED",
+   "margin": 0.916
+  },
+  {
+   "stem": "NTAP_US",
+   "date": "1997-12-19",
+   "ratio": 2.0,
+   "raw_step": 2.0614,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NTAP_US",
+   "date": "1998-12-22",
+   "ratio": 2.0,
+   "raw_step": 2.0669,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NTAP_US",
+   "date": "1999-12-21",
+   "ratio": 2.0,
+   "raw_step": 1.8752,
+   "class": "UNTOUCHED",
+   "margin": 0.564
+  },
+  {
+   "stem": "NTAP_US",
+   "date": "2000-03-23",
+   "ratio": 2.0,
+   "raw_step": 1.9561,
+   "class": "UNTOUCHED",
+   "margin": 0.649
+  },
+  {
+   "stem": "NTDOY_US",
+   "date": "2022-10-04",
+   "ratio": 5.0,
+   "raw_step": 4.6648,
+   "class": "UNTOUCHED",
+   "margin": 1.471
+  },
+  {
+   "stem": "NTOIY_US",
+   "date": "2019-04-16",
+   "ratio": 3.0,
+   "raw_step": 3.3931,
+   "class": "MISMATCH",
+   "margin": 1.099
+  },
+  {
+   "stem": "NUE_US",
+   "date": "1992-06-22",
+   "ratio": 2.0,
+   "raw_step": 1.9879,
+   "class": "UNTOUCHED",
+   "margin": 0.681
+  },
+  {
+   "stem": "NUE_US",
+   "date": "1993-09-20",
+   "ratio": 2.0,
+   "raw_step": 2.0053,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NUE_US",
+   "date": "2004-10-18",
+   "ratio": 2.0,
+   "raw_step": 2.0228,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NUE_US",
+   "date": "2006-06-01",
+   "ratio": 2.0,
+   "raw_step": 1.9721,
+   "class": "UNTOUCHED",
+   "margin": 0.665
+  },
+  {
+   "stem": "NVDA_US",
+   "date": "2000-06-27",
+   "ratio": 2.0,
+   "raw_step": 2.3287,
+   "class": "MISMATCH",
+   "margin": 0.693
+  },
+  {
+   "stem": "NVDA_US",
+   "date": "2006-04-07",
+   "ratio": 2.0,
+   "raw_step": 2.0055,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NVDA_US",
+   "date": "2007-09-11",
+   "ratio": 1.5,
+   "raw_step": 1.4688,
+   "class": "UNTOUCHED",
+   "margin": 0.363
+  },
+  {
+   "stem": "NVDA_US",
+   "date": "2021-07-20",
+   "ratio": 4.0,
+   "raw_step": 4.0361,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "NVDA_US",
+   "date": "2024-06-10",
+   "ratio": 10.0,
+   "raw_step": 9.9259,
+   "class": "UNTOUCHED",
+   "margin": 2.288
+  },
+  {
+   "stem": "NVO_US",
+   "date": "1994-04-18",
+   "ratio": 4.0,
+   "raw_step": 3.9806,
+   "class": "UNTOUCHED",
+   "margin": 1.377
+  },
+  {
+   "stem": "NVO_US",
+   "date": "2001-04-11",
+   "ratio": 2.5,
+   "raw_step": 2.5308,
+   "class": "UNTOUCHED",
+   "margin": 0.916
+  },
+  {
+   "stem": "NVO_US",
+   "date": "2007-12-17",
+   "ratio": 2.0,
+   "raw_step": 2.0301,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "NVO_US",
+   "date": "2014-01-09",
+   "ratio": 5.0,
+   "raw_step": 4.9452,
+   "class": "UNTOUCHED",
+   "margin": 1.587
+  },
+  {
+   "stem": "NVO_US",
+   "date": "2023-09-20",
+   "ratio": 2.0,
+   "raw_step": 1.9746,
+   "class": "UNTOUCHED",
+   "margin": 0.668
+  },
+  {
+   "stem": "NVS_US",
+   "date": "2000-05-11",
+   "ratio": 2.0,
+   "raw_step": 1.9592,
+   "class": "UNTOUCHED",
+   "margin": 0.652
+  },
+  {
+   "stem": "NVZMY_US",
+   "date": "2011-12-09",
+   "ratio": 5.0,
+   "raw_step": 4.9204,
+   "class": "UNTOUCHED",
+   "margin": 1.577
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2003-06-17",
+   "ratio": 1.5,
+   "raw_step": 1.4763,
+   "class": "UNTOUCHED",
+   "margin": 0.374
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2004-05-21",
+   "ratio": 1.5,
+   "raw_step": 1.5161,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2005-12-01",
+   "ratio": 1.5,
+   "raw_step": 1.519,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2010-08-24",
+   "ratio": 1.5,
+   "raw_step": 1.5492,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2012-09-10",
+   "ratio": 1.5,
+   "raw_step": 1.4843,
+   "class": "UNTOUCHED",
+   "margin": 0.384
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2020-03-25",
+   "ratio": 1.5,
+   "raw_step": 1.3862,
+   "class": "UNTOUCHED",
+   "margin": 0.248
+  },
+  {
+   "stem": "ODFL_US",
+   "date": "2024-03-28",
+   "ratio": 2.0,
+   "raw_step": 1.9513,
+   "class": "UNTOUCHED",
+   "margin": 0.644
+  },
+  {
+   "stem": "ON_US",
+   "date": "2014-03-11",
+   "ratio": 10.0,
+   "raw_step": 1.0138,
+   "class": "REWRITTEN",
+   "margin": 2.275
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "1993-11-09",
+   "ratio": 2.0,
+   "raw_step": 2.004,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "1995-02-23",
+   "ratio": 1.5,
+   "raw_step": 1.502,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "1996-04-17",
+   "ratio": 1.5,
+   "raw_step": 1.4719,
+   "class": "UNTOUCHED",
+   "margin": 0.368
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "1997-08-18",
+   "ratio": 1.5,
+   "raw_step": 1.4481,
+   "class": "UNTOUCHED",
+   "margin": 0.335
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "1999-03-01",
+   "ratio": 1.5,
+   "raw_step": 1.5256,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "2000-01-19",
+   "ratio": 2.0,
+   "raw_step": 1.9475,
+   "class": "UNTOUCHED",
+   "margin": 0.64
+  },
+  {
+   "stem": "ORCL_US",
+   "date": "2000-10-13",
+   "ratio": 2.0,
+   "raw_step": 1.7684,
+   "class": "MISMATCH",
+   "margin": 0.447
+  },
+  {
+   "stem": "ORLY_US",
+   "date": "1997-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.9721,
+   "class": "UNTOUCHED",
+   "margin": 0.665
+  },
+  {
+   "stem": "ORLY_US",
+   "date": "1999-12-01",
+   "ratio": 2.0,
+   "raw_step": 1.9218,
+   "class": "UNTOUCHED",
+   "margin": 0.613
+  },
+  {
+   "stem": "ORLY_US",
+   "date": "2005-06-16",
+   "ratio": 2.0,
+   "raw_step": 1.9809,
+   "class": "UNTOUCHED",
+   "margin": 0.674
+  },
+  {
+   "stem": "ORLY_US",
+   "date": "2025-06-10",
+   "ratio": 15.0,
+   "raw_step": 14.6996,
+   "class": "UNTOUCHED",
+   "margin": 2.668
+  },
+  {
+   "stem": "OXY_US",
+   "date": "2006-08-16",
+   "ratio": 2.0,
+   "raw_step": 2.02,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PEP_US",
+   "date": "1990-09-05",
+   "ratio": 3.0,
+   "raw_step": 2.9505,
+   "class": "UNTOUCHED",
+   "margin": 1.065
+  },
+  {
+   "stem": "PEP_US",
+   "date": "1996-05-29",
+   "ratio": 2.0,
+   "raw_step": 1.9962,
+   "class": "UNTOUCHED",
+   "margin": 0.689
+  },
+  {
+   "stem": "PG_US",
+   "date": "1992-06-15",
+   "ratio": 2.0,
+   "raw_step": 2.0151,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PG_US",
+   "date": "1997-09-22",
+   "ratio": 2.0,
+   "raw_step": 2.0106,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PG_US",
+   "date": "2004-06-21",
+   "ratio": 2.0,
+   "raw_step": 1.9854,
+   "class": "UNTOUCHED",
+   "margin": 0.678
+  },
+  {
+   "stem": "PHM_US",
+   "date": "1998-06-02",
+   "ratio": 2.0,
+   "raw_step": 2.0529,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PHM_US",
+   "date": "2004-01-05",
+   "ratio": 2.0,
+   "raw_step": 2.0457,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PHM_US",
+   "date": "2005-09-02",
+   "ratio": 2.0,
+   "raw_step": 2.0124,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PNR_US",
+   "date": "1993-06-14",
+   "ratio": 1.5,
+   "raw_step": 1.4982,
+   "class": "UNTOUCHED",
+   "margin": 0.403
+  },
+  {
+   "stem": "PNR_US",
+   "date": "1996-02-20",
+   "ratio": 2.0,
+   "raw_step": 2.0551,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PNR_US",
+   "date": "2004-06-09",
+   "ratio": 2.0,
+   "raw_step": 2.0466,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PNR_US",
+   "date": "2018-05-01",
+   "ratio": 1.489,
+   "raw_step": 1.5011,
+   "class": "UNTOUCHED",
+   "margin": 0.398
+  },
+  {
+   "stem": "PPG_US",
+   "date": "1994-06-13",
+   "ratio": 2.0,
+   "raw_step": 1.9581,
+   "class": "UNTOUCHED",
+   "margin": 0.651
+  },
+  {
+   "stem": "PPG_US",
+   "date": "2015-06-15",
+   "ratio": 2.0,
+   "raw_step": 2.0207,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PTC_US",
+   "date": "1991-06-28",
+   "ratio": 1.5,
+   "raw_step": 1.5895,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "PTC_US",
+   "date": "1992-02-26",
+   "ratio": 2.0,
+   "raw_step": 1.9316,
+   "class": "UNTOUCHED",
+   "margin": 0.624
+  },
+  {
+   "stem": "PTC_US",
+   "date": "1993-02-26",
+   "ratio": 2.0,
+   "raw_step": 1.9831,
+   "class": "UNTOUCHED",
+   "margin": 0.676
+  },
+  {
+   "stem": "PTC_US",
+   "date": "1996-03-01",
+   "ratio": 2.0,
+   "raw_step": 2.125,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PTC_US",
+   "date": "1998-03-09",
+   "ratio": 2.0,
+   "raw_step": 2.0628,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "PTC_US",
+   "date": "2006-02-28",
+   "ratio": 0.4,
+   "raw_step": 0.408,
+   "class": "UNTOUCHED",
+   "margin": 0.877
+  },
+  {
+   "stem": "PWR_US",
+   "date": "2000-04-10",
+   "ratio": 1.5,
+   "raw_step": 1.459,
+   "class": "UNTOUCHED",
+   "margin": 0.35
+  },
+  {
+   "stem": "QCOM_US",
+   "date": "1994-02-24",
+   "ratio": 2.0,
+   "raw_step": 2.0359,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "QCOM_US",
+   "date": "1999-05-11",
+   "ratio": 2.0,
+   "raw_step": 1.9361,
+   "class": "UNTOUCHED",
+   "margin": 0.628
+  },
+  {
+   "stem": "QCOM_US",
+   "date": "1999-12-31",
+   "ratio": 4.0,
+   "raw_step": 3.6735,
+   "class": "UNTOUCHED",
+   "margin": 1.216
+  },
+  {
+   "stem": "QCOM_US",
+   "date": "2004-08-16",
+   "ratio": 2.0,
+   "raw_step": 1.9808,
+   "class": "UNTOUCHED",
+   "margin": 0.674
+  },
+  {
+   "stem": "QQQ_US",
+   "date": "2000-03-20",
+   "ratio": 2.0,
+   "raw_step": 2.058,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RDY_US",
+   "date": "2006-09-07",
+   "ratio": 2.0,
+   "raw_step": 2.0026,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RDY_US",
+   "date": "2024-11-05",
+   "ratio": 5.0,
+   "raw_step": 5.0643,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "RELX_US",
+   "date": "2015-07-01",
+   "ratio": 4.0,
+   "raw_step": 3.9133,
+   "class": "UNTOUCHED",
+   "margin": 1.342
+  },
+  {
+   "stem": "RIO_US",
+   "date": "2010-04-30",
+   "ratio": 4.0,
+   "raw_step": 4.245,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "RMD_US",
+   "date": "1998-11-17",
+   "ratio": 2.0,
+   "raw_step": 2.0321,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RMD_US",
+   "date": "2000-04-03",
+   "ratio": 2.0,
+   "raw_step": 1.9356,
+   "class": "UNTOUCHED",
+   "margin": 0.628
+  },
+  {
+   "stem": "RMD_US",
+   "date": "2005-10-03",
+   "ratio": 2.0,
+   "raw_step": 1.9769,
+   "class": "UNTOUCHED",
+   "margin": 0.67
+  },
+  {
+   "stem": "RMD_US",
+   "date": "2010-08-31",
+   "ratio": 2.0,
+   "raw_step": 2.0033,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RO_SW",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "raw_step": 98.7826,
+   "class": "UNTOUCHED",
+   "margin": 4.581
+  },
+  {
+   "stem": "ROL_US",
+   "date": "1992-12-11",
+   "ratio": 1.5,
+   "raw_step": 1.5134,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2003-03-11",
+   "ratio": 1.5,
+   "raw_step": 1.4976,
+   "class": "UNTOUCHED",
+   "margin": 0.402
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2005-03-11",
+   "ratio": 1.5,
+   "raw_step": 1.4842,
+   "class": "UNTOUCHED",
+   "margin": 0.384
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2007-12-11",
+   "ratio": 1.5,
+   "raw_step": 1.5721,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2010-12-13",
+   "ratio": 1.5,
+   "raw_step": 1.4925,
+   "class": "UNTOUCHED",
+   "margin": 0.395
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2015-03-11",
+   "ratio": 1.5,
+   "raw_step": 1.4773,
+   "class": "UNTOUCHED",
+   "margin": 0.375
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2018-12-11",
+   "ratio": 1.5,
+   "raw_step": 1.5007,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ROL_US",
+   "date": "2020-12-11",
+   "ratio": 1.5,
+   "raw_step": 1.4764,
+   "class": "UNTOUCHED",
+   "margin": 0.374
+  },
+  {
+   "stem": "ROP_SW",
+   "date": "2001-05-04",
+   "ratio": 100.0,
+   "raw_step": 96.6038,
+   "class": "UNTOUCHED",
+   "margin": 4.536
+  },
+  {
+   "stem": "ROP_US",
+   "date": "1993-09-21",
+   "ratio": 2.0,
+   "raw_step": 2.1616,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ROP_US",
+   "date": "1997-08-04",
+   "ratio": 2.0,
+   "raw_step": 1.9203,
+   "class": "UNTOUCHED",
+   "margin": 0.612
+  },
+  {
+   "stem": "ROP_US",
+   "date": "2005-08-29",
+   "ratio": 2.0,
+   "raw_step": 2.0116,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ROST_US",
+   "date": "1997-03-06",
+   "ratio": 2.0,
+   "raw_step": 1.8356,
+   "class": "UNTOUCHED",
+   "margin": 0.522
+  },
+  {
+   "stem": "ROST_US",
+   "date": "1999-09-23",
+   "ratio": 2.0,
+   "raw_step": 2.0364,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ROST_US",
+   "date": "2003-12-19",
+   "ratio": 2.0,
+   "raw_step": 2.042,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ROST_US",
+   "date": "2011-12-16",
+   "ratio": 2.0,
+   "raw_step": 1.9749,
+   "class": "UNTOUCHED",
+   "margin": 0.668
+  },
+  {
+   "stem": "ROST_US",
+   "date": "2015-06-12",
+   "ratio": 2.0,
+   "raw_step": 2.0165,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RSG_US",
+   "date": "2007-03-19",
+   "ratio": 1.5,
+   "raw_step": 1.4774,
+   "class": "UNTOUCHED",
+   "margin": 0.375
+  },
+  {
+   "stem": "RTX_US",
+   "date": "1996-12-11",
+   "ratio": 2.0,
+   "raw_step": 2.0248,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RTX_US",
+   "date": "1999-05-18",
+   "ratio": 2.0,
+   "raw_step": 2.0753,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RTX_US",
+   "date": "2005-06-13",
+   "ratio": 2.0,
+   "raw_step": 1.9903,
+   "class": "UNTOUCHED",
+   "margin": 0.683
+  },
+  {
+   "stem": "RTX_US",
+   "date": "2020-04-03",
+   "ratio": 1.589,
+   "raw_step": 1.6145,
+   "class": "UNTOUCHED",
+   "margin": 0.463
+  },
+  {
+   "stem": "RVTY_US",
+   "date": "1992-05-11",
+   "ratio": 2.0,
+   "raw_step": 2.0161,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RVTY_US",
+   "date": "2001-06-04",
+   "ratio": 2.0,
+   "raw_step": 2.0069,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "RYAAY_US",
+   "date": "2000-02-28",
+   "ratio": 2.0,
+   "raw_step": 1.9962,
+   "class": "UNTOUCHED",
+   "margin": 0.689
+  },
+  {
+   "stem": "RYAAY_US",
+   "date": "2001-12-07",
+   "ratio": 2.0,
+   "raw_step": 1.9387,
+   "class": "UNTOUCHED",
+   "margin": 0.631
+  },
+  {
+   "stem": "RYAAY_US",
+   "date": "2007-02-28",
+   "ratio": 2.0,
+   "raw_step": 1.998,
+   "class": "UNTOUCHED",
+   "margin": 0.691
+  },
+  {
+   "stem": "RYAAY_US",
+   "date": "2024-09-30",
+   "ratio": 2.5,
+   "raw_step": 2.494,
+   "class": "UNTOUCHED",
+   "margin": 0.912
+  },
+  {
+   "stem": "SAP_US",
+   "date": "1998-07-28",
+   "ratio": 4.0,
+   "raw_step": 3.9564,
+   "class": "UNTOUCHED",
+   "margin": 1.364
+  },
+  {
+   "stem": "SAP_XETRA",
+   "date": "1995-08-01",
+   "ratio": 10.0,
+   "raw_step": 10.0673,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "SAP_XETRA",
+   "date": "2000-06-26",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9336,
+   "class": "UNTOUCHED",
+   "margin": 1.054
+  },
+  {
+   "stem": "SAP_XETRA",
+   "date": "2006-12-21",
+   "ratio": 4.0,
+   "raw_step": 3.9354,
+   "class": "UNTOUCHED",
+   "margin": 1.354
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "1993-09-30",
+   "ratio": 2.0,
+   "raw_step": 1.9542,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "1995-12-04",
+   "ratio": 2.0,
+   "raw_step": 1.936,
+   "class": "UNTOUCHED",
+   "margin": 0.628
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "1999-03-22",
+   "ratio": 2.0,
+   "raw_step": 1.8884,
+   "class": "UNTOUCHED",
+   "margin": 0.578
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "2001-04-30",
+   "ratio": 2.0,
+   "raw_step": 1.9204,
+   "class": "UNTOUCHED",
+   "margin": 0.612
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "2005-10-24",
+   "ratio": 2.0,
+   "raw_step": 1.9724,
+   "class": "UNTOUCHED",
+   "margin": 0.665
+  },
+  {
+   "stem": "SBUX_US",
+   "date": "2015-04-09",
+   "ratio": 2.0,
+   "raw_step": 1.9856,
+   "class": "UNTOUCHED",
+   "margin": 0.679
+  },
+  {
+   "stem": "SCCO_US",
+   "date": "2006-10-03",
+   "ratio": 2.0,
+   "raw_step": 2.0813,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SCCO_US",
+   "date": "2008-07-10",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9614,
+   "class": "UNTOUCHED",
+   "margin": 1.073
+  },
+  {
+   "stem": "SCHP_SW",
+   "date": "2002-06-14",
+   "ratio": 10.0,
+   "raw_step": 10.5724,
+   "class": "UNTOUCHED",
+   "margin": 2.303
+  },
+  {
+   "stem": "SCHP_SW",
+   "date": "2006-03-27",
+   "ratio": 10.0,
+   "raw_step": 9.9851,
+   "class": "UNTOUCHED",
+   "margin": 2.3
+  },
+  {
+   "stem": "SDVKY_US",
+   "date": "2006-08-08",
+   "ratio": 0.2,
+   "raw_step": 0.197,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "SHEL_US",
+   "date": "1997-06-30",
+   "ratio": 4.0,
+   "raw_step": 3.956,
+   "class": "UNTOUCHED",
+   "margin": 1.364
+  },
+  {
+   "stem": "SHW_US",
+   "date": "1991-04-01",
+   "ratio": 2.0,
+   "raw_step": 2.0412,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SHW_US",
+   "date": "1997-03-31",
+   "ratio": 2.0,
+   "raw_step": 2.0556,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SHW_US",
+   "date": "2021-04-01",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.955,
+   "class": "UNTOUCHED",
+   "margin": 1.068
+  },
+  {
+   "stem": "SIEGY_US",
+   "date": "2001-05-07",
+   "ratio": 1.5,
+   "raw_step": 1.5066,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "SIEGY_US",
+   "date": "2017-03-14",
+   "ratio": 2.0,
+   "raw_step": 2.0057,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SKFRY_US",
+   "date": "2005-05-17",
+   "ratio": 4.0,
+   "raw_step": 4.0253,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "SLB_US",
+   "date": "1997-07-14",
+   "ratio": 2.0,
+   "raw_step": 1.979,
+   "class": "UNTOUCHED",
+   "margin": 0.672
+  },
+  {
+   "stem": "SLB_US",
+   "date": "2006-04-10",
+   "ratio": 2.0,
+   "raw_step": 1.9958,
+   "class": "UNTOUCHED",
+   "margin": 0.689
+  },
+  {
+   "stem": "SLV_US",
+   "date": "2008-07-24",
+   "ratio": 10.0,
+   "raw_step": 9.9594,
+   "class": "UNTOUCHED",
+   "margin": 2.294
+  },
+  {
+   "stem": "SMCAY_US",
+   "date": "2014-03-10",
+   "ratio": 2.0,
+   "raw_step": 1.9375,
+   "class": "UNTOUCHED",
+   "margin": 0.63
+  },
+  {
+   "stem": "SMERY_US",
+   "date": "2026-06-23",
+   "ratio": 5.0,
+   "raw_step": 1.0666,
+   "class": "REWRITTEN",
+   "margin": 1.48
+  },
+  {
+   "stem": "SNPS_US",
+   "date": "1995-09-11",
+   "ratio": 2.0,
+   "raw_step": 1.9542,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "SNPS_US",
+   "date": "2003-09-24",
+   "ratio": 2.0,
+   "raw_step": 2.0706,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SNY_US",
+   "date": "2010-11-17",
+   "ratio": 10.0,
+   "raw_step": 9.889,
+   "class": "UNTOUCHED",
+   "margin": 2.28
+  },
+  {
+   "stem": "SNY_US",
+   "date": "2013-09-30",
+   "ratio": 5.0,
+   "raw_step": 5.0109,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "SONY_US",
+   "date": "2000-05-25",
+   "ratio": 2.0,
+   "raw_step": 1.9837,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "SONY_US",
+   "date": "2024-10-09",
+   "ratio": 5.0,
+   "raw_step": 4.9942,
+   "class": "UNTOUCHED",
+   "margin": 1.607
+  },
+  {
+   "stem": "STE_US",
+   "date": "1995-08-25",
+   "ratio": 2.0,
+   "raw_step": 1.9667,
+   "class": "UNTOUCHED",
+   "margin": 0.66
+  },
+  {
+   "stem": "STE_US",
+   "date": "1998-08-25",
+   "ratio": 2.0,
+   "raw_step": 1.7917,
+   "class": "UNTOUCHED",
+   "margin": 0.473
+  },
+  {
+   "stem": "STLD_US",
+   "date": "2006-11-21",
+   "ratio": 2.0,
+   "raw_step": 1.9232,
+   "class": "UNTOUCHED",
+   "margin": 0.615
+  },
+  {
+   "stem": "STLD_US",
+   "date": "2008-03-31",
+   "ratio": 2.0,
+   "raw_step": 2.0412,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "STN_TO",
+   "date": "2002-05-15",
+   "ratio": 2.0,
+   "raw_step": 2.0474,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "STN_TO",
+   "date": "2006-05-17",
+   "ratio": 2.0,
+   "raw_step": 2.0126,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "STN_TO",
+   "date": "2014-11-17",
+   "ratio": 2.0,
+   "raw_step": 1.9823,
+   "class": "UNTOUCHED",
+   "margin": 0.675
+  },
+  {
+   "stem": "SU_PA",
+   "date": "2011-09-02",
+   "ratio": 2.0,
+   "raw_step": 2.1207,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SWKS_US",
+   "date": "1999-02-19",
+   "ratio": 1.5,
+   "raw_step": 1.4609,
+   "class": "UNTOUCHED",
+   "margin": 0.353
+  },
+  {
+   "stem": "SWKS_US",
+   "date": "2000-04-20",
+   "ratio": 2.0,
+   "raw_step": 2.1414,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SYK_US",
+   "date": "1991-06-14",
+   "ratio": 2.0,
+   "raw_step": 1.9447,
+   "class": "UNTOUCHED",
+   "margin": 0.637
+  },
+  {
+   "stem": "SYK_US",
+   "date": "1996-06-11",
+   "ratio": 2.0,
+   "raw_step": 2.0591,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SYK_US",
+   "date": "2000-05-15",
+   "ratio": 2.0,
+   "raw_step": 1.9401,
+   "class": "UNTOUCHED",
+   "margin": 0.632
+  },
+  {
+   "stem": "SYK_US",
+   "date": "2004-05-17",
+   "ratio": 2.0,
+   "raw_step": 2.0137,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "SZKMY_US",
+   "date": "2024-04-02",
+   "ratio": 4.0,
+   "raw_step": 3.9441,
+   "class": "UNTOUCHED",
+   "margin": 1.358
+  },
+  {
+   "stem": "TCEHY_US",
+   "date": "2014-05-20",
+   "ratio": 5.0,
+   "raw_step": 4.8393,
+   "class": "UNTOUCHED",
+   "margin": 1.544
+  },
+  {
+   "stem": "TECH_US",
+   "date": "1997-11-18",
+   "ratio": 2.0,
+   "raw_step": 4.0563,
+   "class": "MISMATCH",
+   "margin": 0.693
+  },
+  {
+   "stem": "TECH_US",
+   "date": "2000-12-04",
+   "ratio": 2.0,
+   "raw_step": 3.8519,
+   "class": "MISMATCH",
+   "margin": 0.693
+  },
+  {
+   "stem": "TECH_US",
+   "date": "2022-11-30",
+   "ratio": 4.0,
+   "raw_step": 61.5734,
+   "class": "MISMATCH",
+   "margin": 1.386
+  },
+  {
+   "stem": "TELWY_US",
+   "date": "2012-08-27",
+   "ratio": 8.0,
+   "raw_step": 7.6177,
+   "class": "UNTOUCHED",
+   "margin": 1.982
+  },
+  {
+   "stem": "TELWY_US",
+   "date": "2023-04-04",
+   "ratio": 1.5,
+   "raw_step": 1.4871,
+   "class": "UNTOUCHED",
+   "margin": 0.388
+  },
+  {
+   "stem": "TELWY_US",
+   "date": "2026-10-07",
+   "ratio": 5.0,
+   "raw_step": 5.1415,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "TER_US",
+   "date": "1995-08-30",
+   "ratio": 2.0,
+   "raw_step": 1.9701,
+   "class": "UNTOUCHED",
+   "margin": 0.663
+  },
+  {
+   "stem": "TER_US",
+   "date": "1999-09-01",
+   "ratio": 2.0,
+   "raw_step": 1.8211,
+   "class": "UNTOUCHED",
+   "margin": 0.506
+  },
+  {
+   "stem": "TGT_US",
+   "date": "1996-07-18",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9721,
+   "class": "UNTOUCHED",
+   "margin": 1.08
+  },
+  {
+   "stem": "TGT_US",
+   "date": "1998-05-01",
+   "ratio": 2.0,
+   "raw_step": 1.9566,
+   "class": "UNTOUCHED",
+   "margin": 0.649
+  },
+  {
+   "stem": "TGT_US",
+   "date": "2000-07-20",
+   "ratio": 2.0,
+   "raw_step": 1.9365,
+   "class": "UNTOUCHED",
+   "margin": 0.629
+  },
+  {
+   "stem": "TIH_TO",
+   "date": "1998-04-29",
+   "ratio": 2.0,
+   "raw_step": 1.9507,
+   "class": "UNTOUCHED",
+   "margin": 0.643
+  },
+  {
+   "stem": "TIH_TO",
+   "date": "2004-04-01",
+   "ratio": 2.0,
+   "raw_step": 1.9615,
+   "class": "UNTOUCHED",
+   "margin": 0.654
+  },
+  {
+   "stem": "TJX_US",
+   "date": "1997-06-27",
+   "ratio": 2.0,
+   "raw_step": 1.9076,
+   "class": "UNTOUCHED",
+   "margin": 0.599
+  },
+  {
+   "stem": "TJX_US",
+   "date": "1998-06-26",
+   "ratio": 2.0,
+   "raw_step": 2.0125,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TJX_US",
+   "date": "2002-05-09",
+   "ratio": 2.0,
+   "raw_step": 2.0009,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TJX_US",
+   "date": "2012-02-03",
+   "ratio": 2.0,
+   "raw_step": 1.9728,
+   "class": "UNTOUCHED",
+   "margin": 0.666
+  },
+  {
+   "stem": "TJX_US",
+   "date": "2018-11-07",
+   "ratio": 2.0,
+   "raw_step": 1.9767,
+   "class": "UNTOUCHED",
+   "margin": 0.67
+  },
+  {
+   "stem": "TMICY_US",
+   "date": "1999-09-27",
+   "ratio": 3.0,
+   "raw_step": 2.4375,
+   "class": "MISMATCH",
+   "margin": 0.683
+  },
+  {
+   "stem": "TMICY_US",
+   "date": "2001-03-28",
+   "ratio": 2.0,
+   "raw_step": 1.9866,
+   "class": "UNTOUCHED",
+   "margin": 0.68
+  },
+  {
+   "stem": "TMICY_US",
+   "date": "2001-07-02",
+   "ratio": 0.1,
+   "raw_step": 0.1056,
+   "class": "UNTOUCHED",
+   "margin": 2.194
+  },
+  {
+   "stem": "TMO_US",
+   "date": "1993-10-29",
+   "ratio": 1.5,
+   "raw_step": 1.5031,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "TMO_US",
+   "date": "1995-05-25",
+   "ratio": 1.5,
+   "raw_step": 1.4737,
+   "class": "UNTOUCHED",
+   "margin": 0.37
+  },
+  {
+   "stem": "TMO_US",
+   "date": "1996-06-06",
+   "ratio": 1.5,
+   "raw_step": 1.5014,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "TPL_US",
+   "date": "2007-07-13",
+   "ratio": 5.0,
+   "raw_step": 4.7273,
+   "class": "UNTOUCHED",
+   "margin": 1.497
+  },
+  {
+   "stem": "TPL_US",
+   "date": "2024-03-27",
+   "ratio": 3.0,
+   "raw_step": 2.9136,
+   "class": "UNTOUCHED",
+   "margin": 1.04
+  },
+  {
+   "stem": "TPL_US",
+   "date": "2025-12-23",
+   "ratio": 3.0,
+   "raw_step": 3.0552,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "TPR_US",
+   "date": "2002-07-05",
+   "ratio": 2.0,
+   "raw_step": 1.9539,
+   "class": "UNTOUCHED",
+   "margin": 0.647
+  },
+  {
+   "stem": "TPR_US",
+   "date": "2003-10-02",
+   "ratio": 2.0,
+   "raw_step": 1.9996,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TPR_US",
+   "date": "2005-04-05",
+   "ratio": 2.0,
+   "raw_step": 1.9566,
+   "class": "UNTOUCHED",
+   "margin": 0.649
+  },
+  {
+   "stem": "TRMB_US",
+   "date": "2004-03-05",
+   "ratio": 1.5,
+   "raw_step": 1.4945,
+   "class": "UNTOUCHED",
+   "margin": 0.398
+  },
+  {
+   "stem": "TRMB_US",
+   "date": "2007-02-23",
+   "ratio": 2.0,
+   "raw_step": 2.0176,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TRMB_US",
+   "date": "2013-03-21",
+   "ratio": 2.0,
+   "raw_step": 2.0476,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TRUMY_US",
+   "date": "2014-04-02",
+   "ratio": 4.0,
+   "raw_step": 4.1237,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "TRUMY_US",
+   "date": "2024-04-09",
+   "ratio": 2.0,
+   "raw_step": 2.0317,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TS_US",
+   "date": "2006-04-27",
+   "ratio": 5.0,
+   "raw_step": 5.2582,
+   "class": "UNTOUCHED",
+   "margin": 1.609
+  },
+  {
+   "stem": "TSCO_US",
+   "date": "2002-08-20",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TSCO_US",
+   "date": "2003-08-22",
+   "ratio": 2.0,
+   "raw_step": 1.9978,
+   "class": "UNTOUCHED",
+   "margin": 0.691
+  },
+  {
+   "stem": "TSCO_US",
+   "date": "2010-09-03",
+   "ratio": 2.0,
+   "raw_step": 1.9667,
+   "class": "UNTOUCHED",
+   "margin": 0.66
+  },
+  {
+   "stem": "TSCO_US",
+   "date": "2013-09-27",
+   "ratio": 2.0,
+   "raw_step": 1.9929,
+   "class": "UNTOUCHED",
+   "margin": 0.686
+  },
+  {
+   "stem": "TSCO_US",
+   "date": "2024-12-20",
+   "ratio": 5.0,
+   "raw_step": 4.8967,
+   "class": "UNTOUCHED",
+   "margin": 1.568
+  },
+  {
+   "stem": "TSLA_US",
+   "date": "2020-08-31",
+   "ratio": 5.0,
+   "raw_step": 4.4417,
+   "class": "MISMATCH",
+   "margin": 1.373
+  },
+  {
+   "stem": "TSLA_US",
+   "date": "2022-08-25",
+   "ratio": 3.0,
+   "raw_step": 3.0104,
+   "class": "UNTOUCHED",
+   "margin": 1.099
+  },
+  {
+   "stem": "TSM_US",
+   "date": "1998-08-26",
+   "ratio": 1.45,
+   "raw_step": 1.5217,
+   "class": "UNTOUCHED",
+   "margin": 0.372
+  },
+  {
+   "stem": "TSM_US",
+   "date": "2000-05-15",
+   "ratio": 1.28,
+   "raw_step": 1.2188,
+   "class": "UNTOUCHED",
+   "margin": 0.149
+  },
+  {
+   "stem": "TSM_US",
+   "date": "2001-06-26",
+   "ratio": 1.4,
+   "raw_step": 1.4263,
+   "class": "UNTOUCHED",
+   "margin": 0.336
+  },
+  {
+   "stem": "TT_US",
+   "date": "1992-06-02",
+   "ratio": 2.0,
+   "raw_step": 1.9715,
+   "class": "UNTOUCHED",
+   "margin": 0.664
+  },
+  {
+   "stem": "TT_US",
+   "date": "1997-09-03",
+   "ratio": 1.5,
+   "raw_step": 1.4421,
+   "class": "UNTOUCHED",
+   "margin": 0.327
+  },
+  {
+   "stem": "TT_US",
+   "date": "2005-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.9973,
+   "class": "UNTOUCHED",
+   "margin": 0.69
+  },
+  {
+   "stem": "TT_US",
+   "date": "2013-12-02",
+   "ratio": 1.252,
+   "raw_step": 1.2855,
+   "class": "UNTOUCHED",
+   "margin": 0.225
+  },
+  {
+   "stem": "TT_US",
+   "date": "2020-03-02",
+   "ratio": 1.289,
+   "raw_step": 1.2833,
+   "class": "UNTOUCHED",
+   "margin": 0.245
+  },
+  {
+   "stem": "TTE_US",
+   "date": "2006-05-22",
+   "ratio": 4.0,
+   "raw_step": 4.0862,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "TTNDY_US",
+   "date": "2003-08-28",
+   "ratio": 4.0,
+   "raw_step": 3.8263,
+   "class": "UNTOUCHED",
+   "margin": 1.297
+  },
+  {
+   "stem": "TTNDY_US",
+   "date": "2004-06-03",
+   "ratio": 2.0,
+   "raw_step": 2.0709,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TXN_US",
+   "date": "1995-08-21",
+   "ratio": 2.0,
+   "raw_step": 2.1508,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TXN_US",
+   "date": "1997-11-24",
+   "ratio": 2.0,
+   "raw_step": 2.0955,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TXN_US",
+   "date": "1999-08-17",
+   "ratio": 2.0,
+   "raw_step": 2.0108,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TXN_US",
+   "date": "2000-05-23",
+   "ratio": 2.0,
+   "raw_step": 2.0898,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "TYL_US",
+   "date": "1990-05-15",
+   "ratio": 3.0,
+   "raw_step": 7.7143,
+   "class": "MISMATCH",
+   "margin": 1.099
+  },
+  {
+   "stem": "UL_US",
+   "date": "1997-10-21",
+   "ratio": 4.0,
+   "raw_step": 3.861,
+   "class": "UNTOUCHED",
+   "margin": 1.316
+  },
+  {
+   "stem": "UL_US",
+   "date": "2006-05-25",
+   "ratio": 1.8,
+   "raw_step": 1.7904,
+   "class": "UNTOUCHED",
+   "margin": 0.577
+  },
+  {
+   "stem": "ULVR_LSE",
+   "date": "1997-10-13",
+   "ratio": 4.0,
+   "raw_step": 3.9199,
+   "class": "UNTOUCHED",
+   "margin": 1.346
+  },
+  {
+   "stem": "ULVR_LSE",
+   "date": "2006-05-22",
+   "ratio": 0.45,
+   "raw_step": 0.4491,
+   "class": "UNTOUCHED",
+   "margin": 0.799
+  },
+  {
+   "stem": "UMC_US",
+   "date": "2007-10-09",
+   "ratio": 0.69716,
+   "raw_step": 0.8103,
+   "class": "MISMATCH",
+   "margin": 0.06
+  },
+  {
+   "stem": "UNH_US",
+   "date": "1992-09-16",
+   "ratio": 2.0,
+   "raw_step": 1.9581,
+   "class": "UNTOUCHED",
+   "margin": 0.651
+  },
+  {
+   "stem": "UNH_US",
+   "date": "1994-03-11",
+   "ratio": 2.0,
+   "raw_step": 2.0116,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "UNH_US",
+   "date": "2000-12-26",
+   "ratio": 2.0,
+   "raw_step": 1.951,
+   "class": "UNTOUCHED",
+   "margin": 0.644
+  },
+  {
+   "stem": "UNH_US",
+   "date": "2003-06-19",
+   "ratio": 2.0,
+   "raw_step": 2.0885,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "UNH_US",
+   "date": "2005-05-31",
+   "ratio": 2.0,
+   "raw_step": 2.0126,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "UNP_US",
+   "date": "1991-10-02",
+   "ratio": 2.0,
+   "raw_step": 1.9689,
+   "class": "UNTOUCHED",
+   "margin": 0.662
+  },
+  {
+   "stem": "UNP_US",
+   "date": "2008-05-29",
+   "ratio": 2.0,
+   "raw_step": 1.9612,
+   "class": "UNTOUCHED",
+   "margin": 0.654
+  },
+  {
+   "stem": "UNP_US",
+   "date": "2014-06-09",
+   "ratio": 2.0,
+   "raw_step": 1.9763,
+   "class": "UNTOUCHED",
+   "margin": 0.669
+  },
+  {
+   "stem": "USO_US",
+   "date": "2020-04-29",
+   "ratio": 0.125,
+   "raw_step": 0.1183,
+   "class": "UNTOUCHED",
+   "margin": 2.079
+  },
+  {
+   "stem": "V_US",
+   "date": "2015-03-19",
+   "ratio": 4.0,
+   "raw_step": 4.0064,
+   "class": "UNTOUCHED",
+   "margin": 1.386
+  },
+  {
+   "stem": "VALE_US",
+   "date": "2004-09-07",
+   "ratio": 3.0,
+   "raw_step": 2.9114,
+   "class": "UNTOUCHED",
+   "margin": 1.039
+  },
+  {
+   "stem": "VALE_US",
+   "date": "2006-06-07",
+   "ratio": 2.0,
+   "raw_step": 2.1061,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "VALE_US",
+   "date": "2007-09-13",
+   "ratio": 2.0,
+   "raw_step": 1.9291,
+   "class": "UNTOUCHED",
+   "margin": 0.621
+  },
+  {
+   "stem": "VIPS_US",
+   "date": "2014-11-04",
+   "ratio": 10.0,
+   "raw_step": 9.6578,
+   "class": "UNTOUCHED",
+   "margin": 2.233
+  },
+  {
+   "stem": "VRSN_US",
+   "date": "1999-06-01",
+   "ratio": 2.0,
+   "raw_step": 2.1161,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "VRSN_US",
+   "date": "1999-12-07",
+   "ratio": 2.0,
+   "raw_step": 1.8042,
+   "class": "UNTOUCHED",
+   "margin": 0.487
+  },
+  {
+   "stem": "VRTX_US",
+   "date": "2000-08-24",
+   "ratio": 2.0,
+   "raw_step": 1.8509,
+   "class": "UNTOUCHED",
+   "margin": 0.538
+  },
+  {
+   "stem": "VWDRY_US",
+   "date": "2021-05-07",
+   "ratio": 5.0,
+   "raw_step": 4.6785,
+   "class": "UNTOUCHED",
+   "margin": 1.477
+  },
+  {
+   "stem": "WAB_US",
+   "date": "2013-06-12",
+   "ratio": 2.0,
+   "raw_step": 2.0575,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WAT_US",
+   "date": "1999-06-11",
+   "ratio": 2.0,
+   "raw_step": 2.0398,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WAT_US",
+   "date": "2000-08-28",
+   "ratio": 2.0,
+   "raw_step": 1.8731,
+   "class": "UNTOUCHED",
+   "margin": 0.562
+  },
+  {
+   "stem": "WCN_TO",
+   "date": "2016-06-01",
+   "ratio": 0.4815,
+   "raw_step": 0.4702,
+   "class": "UNTOUCHED",
+   "margin": 0.731
+  },
+  {
+   "stem": "WCN_TO",
+   "date": "2017-06-19",
+   "ratio": 1.5,
+   "raw_step": 1.5071,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2004-07-02",
+   "ratio": 3.0000031260061832,
+   "raw_step": 2.9901,
+   "class": "UNTOUCHED",
+   "margin": 1.092
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2005-09-02",
+   "ratio": 2.0,
+   "raw_step": 1.953,
+   "class": "UNTOUCHED",
+   "margin": 0.646
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2010-06-23",
+   "ratio": 1.6666666666666667,
+   "raw_step": 1.6783,
+   "class": "UNTOUCHED",
+   "margin": 0.511
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2017-06-22",
+   "ratio": 2.0,
+   "raw_step": 1.9665,
+   "class": "UNTOUCHED",
+   "margin": 0.659
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2019-03-15",
+   "ratio": 1.3333333333333333,
+   "raw_step": 1.3102,
+   "class": "UNTOUCHED",
+   "margin": 0.253
+  },
+  {
+   "stem": "WIT_US",
+   "date": "2024-12-11",
+   "ratio": 2.0,
+   "raw_step": 2.0,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WPM_TO",
+   "date": "2004-12-21",
+   "ratio": 0.2,
+   "raw_step": 0.2063,
+   "class": "UNTOUCHED",
+   "margin": 1.548
+  },
+  {
+   "stem": "WSM_US",
+   "date": "1990-07-02",
+   "ratio": 1.5,
+   "raw_step": 1.4129,
+   "class": "UNTOUCHED",
+   "margin": 0.286
+  },
+  {
+   "stem": "WSM_US",
+   "date": "1994-02-22",
+   "ratio": 1.5,
+   "raw_step": 1.4423,
+   "class": "UNTOUCHED",
+   "margin": 0.327
+  },
+  {
+   "stem": "WSM_US",
+   "date": "1994-09-27",
+   "ratio": 1.5,
+   "raw_step": 1.3889,
+   "class": "UNTOUCHED",
+   "margin": 0.252
+  },
+  {
+   "stem": "WSM_US",
+   "date": "1998-05-18",
+   "ratio": 2.0,
+   "raw_step": 2.0325,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WSM_US",
+   "date": "2002-05-10",
+   "ratio": 2.0,
+   "raw_step": 2.0307,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WSM_US",
+   "date": "2024-07-09",
+   "ratio": 2.0,
+   "raw_step": 2.0052,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "WST_US",
+   "date": "2004-09-29",
+   "ratio": 2.0,
+   "raw_step": 1.9625,
+   "class": "UNTOUCHED",
+   "margin": 0.655
+  },
+  {
+   "stem": "WST_US",
+   "date": "2013-09-27",
+   "ratio": 2.0,
+   "raw_step": 1.9839,
+   "class": "UNTOUCHED",
+   "margin": 0.677
+  },
+  {
+   "stem": "XOM_US",
+   "date": "1997-04-14",
+   "ratio": 2.0,
+   "raw_step": 1.9565,
+   "class": "UNTOUCHED",
+   "margin": 0.649
+  },
+  {
+   "stem": "XOM_US",
+   "date": "2001-07-19",
+   "ratio": 2.0,
+   "raw_step": 1.9557,
+   "class": "UNTOUCHED",
+   "margin": 0.648
+  },
+  {
+   "stem": "ZBRA_US",
+   "date": "1995-12-29",
+   "ratio": 2.0,
+   "raw_step": 2.0368,
+   "class": "UNTOUCHED",
+   "margin": 0.693
+  },
+  {
+   "stem": "ZBRA_US",
+   "date": "2003-08-22",
+   "ratio": 1.5,
+   "raw_step": 1.531,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  },
+  {
+   "stem": "ZBRA_US",
+   "date": "2004-08-26",
+   "ratio": 1.5,
+   "raw_step": 1.5026,
+   "class": "UNTOUCHED",
+   "margin": 0.405
+  }
+ ]
+}

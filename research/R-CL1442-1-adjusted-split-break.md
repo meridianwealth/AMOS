@@ -572,3 +572,60 @@ cited by path and sha256 prefix, never committed. Each row's depth in step 2 is 
   presence of property dividend, spin-off and rights offering events".*
 *Nothing read moves step 3 or the recommendation O2''(a). The JAE 2005 issue's other articles in that folder are
 not cited and were not used.*
+
+## 18. Step 1 again: a new option, O-R (rebuild from the raw close and the records), broken alone on our stores
+
+**Why a return.** Hussain saved EODHD's full methodology text (2026-12-22, read in section 19). It offers a fourth
+route the earlier steps did not break as an option: *"Because raw OHLC is not rewritten for corporate actions, you can
+also rebuild an as-of adjusted series yourself by applying only the splits and dividends with ex-dates on or before
+each date."* Step 2 named it once, as a detector, and said it fails "because the vendor rewrote the raw close too",
+without a measurement in its own step-1 commit. This section is that measurement. **O-R:** serve the adjusted
+series rebuilt from the cached raw close and the cached split (and dividend) records, in place of the vendor's
+adjusted_close, so no history is withheld. If it cures the breaks, the cut is unnecessary.
+
+**Scripts and stores** (read-only, live main tree, 2026-12-22): `research/cl1442/measure_raw_rebuild.py` over every
+`data/cache/*_ohlcv.csv` (raw close beside adjusted_close, 451 files) with its `data/cache/splits/*_splits.csv` (826
+files); `research/cl1442/measure_rebuild_breaks.py` over the break list of section 10
+(`research/cl1442/measure_second_reference.out.json`). Outputs beside each. Tolerance log 1.25 / 2 on the log step,
+chosen a priori (half of Chou, Lee & Chen's 25% split rule of thumb, so a day's genuine move does not pass for a
+split). **No dividend record is cached anywhere in `data/cache`**, so the dividend half of O-R cannot be measured on
+this store at all; at a split record bar the dividend factor is about 1, so the split-only reading below is not
+moved by that gap.
+
+**1. Does the raw close carry each split as the methodology says?** 713 cached split records of 25% or more with
+both bars in the raw series: **682 UNTOUCHED** (the raw close steps by the record's ratio), **6 REWRITTEN** (no step:
+the raw close was rewritten across the split, so O-R would apply it twice: COST 1993, EXPE 2011, MDLZ 2012, ON 2014,
+SMERY 2026, ASML 2012), **25 MISMATCH** (a step that is neither the ratio nor none: TECH 1997 x4.06 and 2000 x3.85 on
+2:1 records, 2022 **x61.57 on a 4:1 record**; 1177_HK six records at about the ratio squared; TYL 1990 x7.71 on 3:1;
+EQIX 2002, JCI 2007, FSV 2015 and others). **31 of 713 records (4.3%) contradict the vendor's own sentence on its
+own data**, which is R4 (a): two owners disagree, and the disagreement is the finding.
+
+**2. Does O-R cure the breaks this note exists for?** The 34 unique breaks of section 10 (23 stems):
+
+| class | breaks | what it means |
+|---|---|---|
+| CURES | 2 | SCHP_SW 2002 (10:1, rebuilt step 1.057), BHP_US 1995 (1.1, rebuilt 1.102): the raw close agrees with the record, so the break was in adjusted_close only |
+| INHERITS | 15 | the raw close carries the break: TECH 2022-11-30 rebuilt step **x15.39** (the x16, untouched by a rebuild), TECH 1997 and 2000 x2.03 and x1.93, 1177_HK seven bars x1.31 to x3.83, TYL x2.57, EXPE x2.05 (rewritten raw, rebuild doubles it), NTOIY, ORG, 009540_KO |
+| NO_RAW | 17 | no raw close is cached for the stem (AES, AHCHY, AJG, APH, CSUAY, DD, DIFTY, DPLM, ETN, PSKY, SIVB, TMUS, VTR, WFAFY): nothing to rebuild from without a new fetch |
+
+Of the four breaks a second reference CONFIRMED with a raw close cached (1177_HK x4 by K1, TECH 2022 by K2 and K3),
+**O-R inherits all four**.
+
+**What breaks O-R, alone.**
+- **On the store it cures 2 of 34 breaks and inherits 15.** On TECH, the case this cluster was opened for, the
+  rebuilt series still carries x15.4 across 2022-11-30. A rebuild is only as good as the raw close and the record it
+  multiplies, and on our store the raw close is where most of the breaks live.
+- **It needs data we do not hold.** No dividend record is cached, and 17 of the 34 breaks have no raw close at all.
+  EODHD's own recipe needs every event from the start date to today (section 19); our splits cache cannot show it is
+  complete, and the vendor keeps no history of a corrected record (*"A correction overwrites the existing record"*).
+- **It inherits a wrong RECORD exactly as a wrong raw close.** The MISMATCH class cannot say which of the two is
+  wrong (TECH x61.57 against 4:1 is either a x16 raw close or a 64:1 event recorded as 4:1). Databento's
+  adjustment-factor page (section 19; not our vendor, read as evidence of how factor errors arise) names the
+  mechanisms: a factor RESCINDED years after its ex-date, a factor of 1 that is a placeholder, and several options
+  on one event of which only one applies. A rebuild applies whatever the list says on the day it is read.
+- **Where it does cure (2 of 34), it is the better answer**: nothing is withheld, and the adjusted series is the
+  vendor's own method on the vendor's own raw close. So O-R does not replace the cut, but it is a candidate
+  COMPLEMENT: rebuild where the raw close agrees with the record, cut where it does not. That refinement belongs
+  to step 3, after the sources.
+
+**Four-step: step 1 of 4 (again, for O-R)**

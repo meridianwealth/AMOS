@@ -1,0 +1,296 @@
+{
+ "counts": {
+  "INHERITS": 15,
+  "NO_RAW": 17,
+  "CURES": 2
+ },
+ "breaks": [
+  {
+   "stem": "009540_KO",
+   "bar": "2017-05-10",
+   "ratio": 0.745598,
+   "confirmed_by": [],
+   "raw_step": 0.6485,
+   "rebuilt_step": 0.8698,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2004-04-30",
+   "ratio": 4.0,
+   "confirmed_by": [],
+   "raw_step": 15.3398,
+   "rebuilt_step": 3.8349,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2005-05-06",
+   "ratio": 1.5000015652538685,
+   "confirmed_by": [
+    "K1"
+   ],
+   "raw_step": 2.1762,
+   "rebuilt_step": 1.4508,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2009-06-03",
+   "ratio": 1.3333333333333333,
+   "confirmed_by": [],
+   "raw_step": 1.753,
+   "rebuilt_step": 1.3147,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2009-12-04",
+   "ratio": 1.5000015652538685,
+   "confirmed_by": [],
+   "raw_step": 2.0345,
+   "rebuilt_step": 1.3563,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2015-11-13",
+   "ratio": 1.5000015652538685,
+   "confirmed_by": [
+    "K1"
+   ],
+   "raw_step": 2.2588,
+   "rebuilt_step": 1.5059,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2018-06-04",
+   "ratio": 1.5000015652538685,
+   "confirmed_by": [
+    "K1"
+   ],
+   "raw_step": 2.2158,
+   "rebuilt_step": 1.4772,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "1177_HK",
+   "bar": "2020-07-20",
+   "ratio": 1.5000015652538685,
+   "confirmed_by": [
+    "K1"
+   ],
+   "raw_step": 2.2575,
+   "rebuilt_step": 1.505,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "AES_US",
+   "bar": "1994-02-01",
+   "ratio": 1.5,
+   "confirmed_by": [
+    "K1"
+   ],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "AES_US",
+   "bar": "1997-08-29",
+   "ratio": 2.0,
+   "confirmed_by": [
+    "K1"
+   ],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "AES_US",
+   "bar": "2000-06-02",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "AHCHY_US",
+   "bar": "2011-06-28",
+   "ratio": 1.5,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "AJG_US",
+   "bar": "2000-03-16",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "APH_US",
+   "bar": "2014-10-10",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "BHP_US",
+   "bar": "1995-05-12",
+   "ratio": 1.1,
+   "confirmed_by": [],
+   "raw_step": 1.2123,
+   "rebuilt_step": 1.1021,
+   "class": "CURES"
+  },
+  {
+   "stem": "CSUAY_US",
+   "bar": "2012-08-24",
+   "ratio": 2.5,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "DD_US",
+   "bar": "2019-06-03",
+   "ratio": 0.4725,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "DIFTY_US",
+   "bar": "2025-10-02",
+   "ratio": 5.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "DPLM_LSE",
+   "bar": "2000-04-18",
+   "ratio": 0.5,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "ETN_US",
+   "bar": "2001-01-02",
+   "ratio": 1.1524720525527257,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "EXPE_US",
+   "bar": "2011-12-21",
+   "ratio": 0.5,
+   "confirmed_by": [],
+   "raw_step": 1.0237,
+   "rebuilt_step": 2.0473,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "NTOIY_US",
+   "bar": "2019-04-16",
+   "ratio": 3.0,
+   "confirmed_by": [],
+   "raw_step": 3.3931,
+   "rebuilt_step": 1.131,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "ORG_AU",
+   "bar": "2000-02-21",
+   "ratio": 1.6667,
+   "confirmed_by": [],
+   "raw_step": 1.3182,
+   "rebuilt_step": 0.7909,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "PSKY_US",
+   "bar": "2006-01-03",
+   "ratio": 0.5,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "SCHP_SW",
+   "bar": "2002-06-14",
+   "ratio": 10.0,
+   "confirmed_by": [],
+   "raw_step": 10.5724,
+   "rebuilt_step": 1.0572,
+   "class": "CURES"
+  },
+  {
+   "stem": "SIVB_US",
+   "bar": "1998-05-04",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "SIVB_US",
+   "bar": "2000-05-16",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "TECH_US",
+   "bar": "1997-11-18",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "raw_step": 4.0563,
+   "rebuilt_step": 2.0282,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "TECH_US",
+   "bar": "2000-12-04",
+   "ratio": 2.0,
+   "confirmed_by": [],
+   "raw_step": 3.8519,
+   "rebuilt_step": 1.9259,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "TECH_US",
+   "bar": "2022-11-30",
+   "ratio": 4.0,
+   "confirmed_by": [
+    "K2",
+    "K3"
+   ],
+   "raw_step": 61.5734,
+   "rebuilt_step": 15.3933,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "TMUS_US",
+   "bar": "2013-05-01",
+   "ratio": 0.5,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "TYL_US",
+   "bar": "1990-05-15",
+   "ratio": 3.0,
+   "confirmed_by": [],
+   "raw_step": 7.7143,
+   "rebuilt_step": 2.5714,
+   "class": "INHERITS"
+  },
+  {
+   "stem": "VTR_US",
+   "bar": "2015-08-18",
+   "ratio": 0.8757,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  },
+  {
+   "stem": "WFAFY_US",
+   "bar": "2013-12-05",
+   "ratio": 0.9876,
+   "confirmed_by": [],
+   "class": "NO_RAW"
+  }
+ ]
+}
