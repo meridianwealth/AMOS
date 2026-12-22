@@ -128811,8 +128811,8 @@ RULINGS: CL-1416 — G3 BUILT PROVISIONAL (ledger 0766b79b) on three self-resolv
 FILES. `adaptive_apex/prospecting/cutover_comparison.py` (new), `adaptive_apex/prospecting/cutover_yield.py`, `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/boundary_learning.py`, `scripts/loop_background.py`, `.gitignore`, `tests/test_cl1416_g3_comparison.py` (new), `research/R-CL1416-g3-comparison.md` (new), `research/data/R-CL1416/g3_live_measure.py`, `research/data/R-CL1416/g3_live_measure_2026-12-22.txt`, `research/data/R-CL1416/breaktest_g3.py`, `research/data/R-CL1416/breaktest_g3_2026-12-22_run1.txt`, `research/cl1416g3/focused_6132badf.txt`, `research/cl1416g3/done_index_alone.txt`, `research/cl1416g3/plants_on_head_6132badf.txt` (new), all at 303ea795; `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS:
-* the boundary comparison that writes the flip: built in 303ea795. `PROVISIONAL CL-1416`
-* release adoption before the 2027-01-01 first tick, so 2027-Q1 is readable: Hussain's act. `ACT CL-1416`
+* ~~the boundary comparison that writes the flip: built in 303ea795. PROVISIONAL CL-1416~~ *(retagged 2026-12-22, handoff_check L: PROVISIONAL is not a tag kind)* the boundary comparison that writes the flip, built PROVISIONAL in 303ea795. `FIXED CL-1416`
+* ~~release adoption before the 2027-01-01 first tick, so 2027-Q1 is readable: Hussain's act. ACT CL-1416~~ *(retagged 2026-12-22, handoff_check L: ACT is not a tag kind)* release adoption before the 2027-01-01 first tick, Hussain's act. `CL-1416`
 * P1, P2 and P3 confirmed or re-ruled. `RULING CL-1416`
 
 
