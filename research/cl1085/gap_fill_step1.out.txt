@@ -1,0 +1,6 @@
+US equities/ETFs   stop 2%: pierces  15531; opened beyond the level 0.185; overshoot past the level median 50 bps, p95 343 bps (of gapped pierces)
+US equities/ETFs   stop 5%: pierces   8511; opened beyond the level 0.193; overshoot past the level median 62 bps, p95 387 bps (of gapped pierces)
+FX                 stop 2%: pierces  10435; opened beyond the level 0.021; overshoot past the level median 65 bps, p95 832 bps (of gapped pierces)
+FX                 stop 5%: pierces   2638; opened beyond the level 0.033; overshoot past the level median 252 bps, p95 745 bps (of gapped pierces)
+crypto (UTC days)  stop 2%: pierces   3640; opened beyond the level 0.000; overshoot past the level median 0 bps, p95 0 bps (of gapped pierces)
+crypto (UTC days)  stop 5%: pierces   2829; opened beyond the level 0.000; overshoot past the level median 0 bps, p95 0 bps (of gapped pierces)

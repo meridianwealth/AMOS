@@ -849,3 +849,102 @@ window (718 overlapping hours).
   Nothing here measures the venue acting on stops it holds.
 * **A-F and H unchanged.** G2 (index, stop-loss market) recommended, with its gain measured at 3-7% and its
   costs unmeasured.
+
+## 12. Step 1 RETURNED AGAIN — every asset class, and the levels a crowd can COMPUTE (2026-12-22, A9)
+
+*Dated return, 2026-12-22. Sections 7-11 stand; this adds the two gaps Hussain named.* **Four-step: step 1 of 4
+(returned again; steps 2-4 to follow, each its own dated return).**
+
+**Why it is back.** R-CL1085-1 was NOT ruled. Hussain, verbatim, relayed by amos-assistant: *"this isnt just about
+kraken but for all asset classes right? secondly, maybe the institutions cannot se our stops but they can calculate
+it ... a lot of retail traders combined make up a relatively substantial number and all they need to do is
+calculate stop losses of majority of retail and catch it. im not against using stop losses but i need to know we
+are taking the necessary steps address te concer raised. we have to be better than a conventional retail trader
+used as a bait."* Two gaps: (1) SCOPE: Part D held the note to LiveBot on Kraken. (2) HIDDEN IS NOT UNPREDICTABLE:
+§7 asked whether OUR stop can be seen, never whether the CROWD's stop levels can be computed and swept.
+
+### 12.1 Scope: where a stop rests, who can see it, how a gap fills it, per class
+
+Sources fetched raw (`research/cl1085/scope_sources_step1.py`, output beside it; sha256 per page). Gap fills
+measured on our daily stores (`research/cl1085/gap_fill_step1.py`, output beside it).
+
+| class | where a stop rests | who can see it before it triggers | how a gap fills it (our stores, 2015 on; crypto 2023 on) |
+|---|---|---|---|
+| crypto, Kraken spot | at the venue, as a trigger order (§7.1) | not other traders: *"not placed into the visible book until their trigger conditions are met"* (§7.1); the venue holds it | 24/7, no session gap: 0 of 3,640 daily pierces at 2% opened past the level; the fill risk is the intrabar overshoot (§7.2) |
+| US equities and ETFs, IBKR | by exchange: native where the exchange offers the type, else SIMULATED by IBKR. IBKR's stop page (interactivebrokers.com.au/en/trading/orders/stop.php, `f1667b657d5c574f`): *"The broker simulates certain order types (for example, stop or conditional orders) ... simulated order types may be used in cases where an exchange does not offer an order type."* Which US venues accept a native stop: NOT verified (the exchange-listing pages were not read) | a simulated stop sits in IBKR's own system, not on the exchange; IBKR sees it; nothing read says any other party does. Its default trigger for stocks is *"the "Last" method"* (IBKR FAQ, `30a938486f4c42da`), and the trigger method *"only apply to stop orders simulated by IB. If a stop-variant is handled natively, the trigger method specified is ignored"* (TWS API docs, `a793f050602aa05e`). IBKR's own warning on simulated orders lists *"market halts and interruptions"* among the causes of non-execution | **18.5% of pierces at a 2% stop open past the level (19.3% at 5%)**: overnight gaps; a stop-market then fills near the open, a median 50 bps (62 at 5%) and a p95 343 bps (387) beyond the level. LULD bands, trading halts and the opening/closing auctions' treatment of stops: NOT verified from a primary page this step (investor.gov, SEC and FINRA pages refused or moved) |
+| EU and Asia equities, IBKR | as above: native or IBKR-simulated per exchange | as above | NOT measured: our EU/Asia stores hold no daily OHLC with opens for the names we trade (only intraday closes); owed in step 4 |
+| FX | IBKR: default trigger for *"Forex cash pairs ... is single "bid/ask""* (IBKR FAQ); a retail FX stop rests with the dealer or broker, who sees it (the NYDFS and FCA cases in §8 were dealers trading against client stops they held) | the dealer or broker | **2.1% of pierces at 2% open past the level (3.3% at 5%)**, weekend gaps; when they do, the overshoot is large: median 65 bps (252), p95 832 bps (745) |
+
+**What the scope says.** In crypto the venue holds the stop. In equities a stop is usually IBKR-simulated: IBKR
+holds it, and it triggers on IBKR's reading of the last price. In FX the dealer holds it. **In every class the
+party that holds the stop can see it,** and in no class does a resting stop protect against a gap: equities gap
+past a 2% stop on about one pierce in five.
+
+### 12.2 Are sweeps concentrated at the levels a crowd can compute? Measured, per class
+
+`research/cl1085/crowd_levels_step1.py`, output `crowd_levels_step1.out.txt`. For a long stop at each entry: CROWD
+levels (the 20-bar swing low; the round number below; 1%, 2% and 5% from entry; 1, 1.5, 2 and 3 ATR; the prior day's
+low; the opening-range low, crypto only). Each is compared with a MATCHED CONTROL: the same statistic at 0.75× and
+1.25× the crowd level's distance from the same entry, so a smooth distance effect cancels. Given a pierce, **WICK** =
+the pierce bar closes back above the level (the sweep signature); **RECLAIM** = the price regains half the way
+back to entry soon after. Classes: crypto (BTC, ETH, SOL, 15m, 2023 on), US equities and ETFs (SPY, QQQ, IWM,
+AAPL, MSFT, NVDA, JPM, XOM; daily, 2015 on), FX (8 pairs with daily OHLC, 2015 on).
+
+| level | crypto: wick crowd vs control (z) | US equities | FX |
+|---|---|---|---|
+| 20-bar swing low | **0.517 vs 0.557 (−8.7)** | 0.484 vs 0.495 (−1.8) | 0.581 vs 0.590 (−1.6) |
+| round number | **0.485 vs 0.532 (−8.5)** | 0.474 vs 0.481 (−1.3) | 0.533 vs 0.537 (−1.0) |
+| prior day's low | **0.511 vs 0.559 (−7.2)** | 0.488 vs 0.486 (+0.4) | 0.561 vs 0.558 (+0.5) |
+| opening-range low | 0.537 vs 0.550 (−2.0) | not measured (daily) | not measured (daily) |
+| 1% / 2% / 5% from entry | 0.564/0.567/0.616 vs 0.563/0.565/0.612 (all within ±0.4) | within ±0.4 | −0.3 / −0.4 / **+2.3** |
+| 1 / 1.5 / 2 / 3 ATR | all within ±0.5 | all within ±1.1 | −2.1 / +0.5 / +0.4 / −0.5 |
+
+**What it says.** **No crowd level, in any class, shows sweep-and-reverse concentrated ABOVE its matched control,
+with one exception: FX at 5% from entry, z +2.3, 1 of 33 comparisons, its reclaim rate LOWER than control.** The
+levels a crowd computes from STRUCTURE (the swing low, the round number, yesterday's low) show the OPPOSITE in
+crypto: a pierce there closes back above the level LESS often than at a nearby non-crowd level (z −7 to −9), and
+reclaims less. When price takes out a structural level it tends to CLOSE through it: stops triggering there add to
+the move (§8, Osler's cascade). Retail stops ARE computable and DO cluster, but on our data the market goes through
+them; it does not dip and reverse. Equities and FX show the same sign at the structural levels, weaker, at a daily
+grain that cannot see an intraday sweep. Levels set by distance (a percent or an ATR multiple from the entry) behave
+exactly like their controls: a crowd that enters at different times has no common level there.
+
+**Caveats stated with it.** (a) Entries overlap (every 4 h in crypto, every day in equities and FX), so pierces are
+not independent and the z values overstate their significance; 33 comparisons carry no multiplicity correction.
+Step 4 must use non-overlapping or block-bootstrapped entries. (b) Crypto is a Binance proxy. (c) Equities and FX are
+daily: an intraday sweep that reverses inside the day reads as a wick but cannot be timed, and the opening range is
+unmeasured there. (d) The "crowd" is assumed to use these heuristics; nothing measures where real retail stops sit.
+
+### 12.3 The "better than the bait" options, each broken alone, and against the dead-bot gap
+
+* **Offset the stop beyond the nearest crowd cluster by a measured buffer.** It moves the stop away from a level
+  where, on our data, sweeps are NOT concentrated. Price that pierces a crowd level tends to continue through it,
+  so a buffer beyond it is pierced too, a little later and at a worse price. **Broken on 12.2.** Its only real
+  effect is a wider stop, which is the frequency-for-size trade of §7.2.
+* **Levels from the strategy's own logic, not crowd heuristics.** A distance-defined level (a percent or an ATR
+  multiple from OUR entry) is not shared by a crowd that enters at other times, and it measured indistinguishable
+  from its control. It stands: it is H1 (§9.2), the strategy's declared `stop_bps`.
+* **Exit on a close beyond the level, venue-held where possible.** No venue read offers a close-conditioned stop:
+  Kraken's trigger types are last and index (§7.1), and IBKR's triggers are last and bid/ask variants (12.1). So it
+  is bot-held, and it re-opens the dead-bot gap. Its measured gain is small: none on BTC, 14 bps on XRP (§7.2). And
+  12.2 shows fewer wicks at crowd levels, so it has LESS to filter there, not more.
+* **A volatility-and-cluster-aware level.** Volatility scaling measured no better (§7.2). There is no cluster to be
+  aware of in the reversal sense (12.2).
+* **Size so the stop sits outside the sweep zone at the same risk.** A wider stop at a smaller size keeps the dollar
+  loss at the stop equal. The pierce rate falls with distance (crypto 2023 on: 67% of entries pierced at 1%, 13% at
+  5%). This one is honest, and it needs no bot. **Its break:** a smaller position earns proportionally less of the
+  edge, and an equity gap still fills past any level (12.1). Its net is a strategy simulation for step 4, per
+  class. It is a strategy-and-sizing choice, not a wiring one.
+* **A sweep detector that does not exit, or re-enter, into a reversal.** It needs the bot alive at the moment of the
+  sweep: the dead-bot gap. On 12.2 it would act at levels where reversal is LESS common than at their controls.
+
+**Step 1's reading, in one line.** Our stops cannot be seen by other traders, but the venue, broker or dealer that
+holds them can see them in every class. The crowd's levels can be computed, but on our data the market breaks
+through them rather than sweeping and reversing. Gaps, not hunts, are what a resting stop cannot handle, mostly in
+equities. Of the "better than the bait" options, only sizing to sit wider at equal risk survives without the bot.
+
+**Handed to step 2:** read in full Osler (2003, 2005), Brunnermeier & Pedersen (2005) "Predatory Trading", and
+Kavajecz & Odders-White (2004) on technical levels, plus any evidence on stops in equities auctions, and check
+12.2's "break through, not reverse" against them. **Owed in step 4, per class:** non-overlapping entries;
+EU/Asia equities' daily OHLC; IBKR's native-versus-simulated stop list per exchange; LULD and halt handling from a
+primary page.

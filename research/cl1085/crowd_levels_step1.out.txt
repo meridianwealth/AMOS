@@ -1,0 +1,38 @@
+== crypto (15m, Binance proxy) ==
+  pooled over 3 assets (horizon 96 bars, reclaim within 16):
+  atr1     entries  25975 pierced  22714  WICK crowd 0.533 vs control 0.534 (z -0.3)  RECLAIM crowd 0.968 vs control 0.967
+  atr1.5   entries  25975 pierced  21151  WICK crowd 0.551 vs control 0.549 (z +0.5)  RECLAIM crowd 0.928 vs control 0.926
+  atr2     entries  25975 pierced  19618  WICK crowd 0.559 vs control 0.560 (z -0.2)  RECLAIM crowd 0.875 vs control 0.880
+  atr3     entries  25975 pierced  16859  WICK crowd 0.576 vs control 0.575 (z +0.3)  RECLAIM crowd 0.780 vs control 0.789
+  orange   entries  16633 pierced  10255  WICK crowd 0.537 vs control 0.550 (z -2.0)  RECLAIM crowd 0.798 vs control 0.813
+  pct1     entries  25975 pierced  17353  WICK crowd 0.564 vs control 0.563 (z +0.3)  RECLAIM crowd 0.821 vs control 0.831
+  pct2     entries  25975 pierced  11427  WICK crowd 0.567 vs control 0.565 (z +0.3)  RECLAIM crowd 0.605 vs control 0.636
+  pct5     entries  25975 pierced   3362  WICK crowd 0.616 vs control 0.612 (z +0.4)  RECLAIM crowd 0.318 vs control 0.358
+  prevday  entries  22455 pierced   8021  WICK crowd 0.511 vs control 0.559 (z -7.2)  RECLAIM crowd 0.651 vs control 0.687
+  round    entries  25355 pierced  12219  WICK crowd 0.485 vs control 0.532 (z -8.5)  RECLAIM crowd 0.768 vs control 0.788
+  swing20  entries  25862 pierced  18109  WICK crowd 0.517 vs control 0.557 (z -8.7)  RECLAIM crowd 0.841 vs control 0.861
+== US equities and ETFs (daily, EODHD raw) ==
+  AMZN: no file, skipped
+  pooled over 9 assets (horizon 20 bars, reclaim within 5):
+  atr1     entries  23792 pierced  16111  WICK crowd 0.499 vs control 0.498 (z +0.2)  RECLAIM crowd 0.891 vs control 0.887
+  atr1.5   entries  23790 pierced  13233  WICK crowd 0.504 vs control 0.498 (z +1.1)  RECLAIM crowd 0.801 vs control 0.810
+  atr2     entries  23789 pierced  10822  WICK crowd 0.497 vs control 0.497 (z +0.1)  RECLAIM crowd 0.707 vs control 0.727
+  atr3     entries  23690 pierced   7241  WICK crowd 0.492 vs control 0.491 (z +0.1)  RECLAIM crowd 0.540 vs control 0.585
+  pct1     entries  23832 pierced  19010  WICK crowd 0.488 vs control 0.487 (z +0.3)  RECLAIM crowd 0.929 vs control 0.928
+  pct2     entries  23832 pierced  15531  WICK crowd 0.484 vs control 0.486 (z -0.4)  RECLAIM crowd 0.872 vs control 0.873
+  pct5     entries  23832 pierced   8511  WICK crowd 0.491 vs control 0.492 (z -0.1)  RECLAIM crowd 0.618 vs control 0.650
+  prevday  entries  18042 pierced  13188  WICK crowd 0.488 vs control 0.486 (z +0.4)  RECLAIM crowd 0.894 vs control 0.896
+  round    entries  23677 pierced  13198  WICK crowd 0.474 vs control 0.481 (z -1.3)  RECLAIM crowd 0.849 vs control 0.850
+  swing20  entries  23635 pierced   8843  WICK crowd 0.484 vs control 0.495 (z -1.8)  RECLAIM crowd 0.713 vs control 0.734
+== FX (daily, built from minutes) ==
+  pooled over 8 assets (horizon 20 bars, reclaim within 5):
+  atr1     entries  23456 pierced  17080  WICK crowd 0.570 vs control 0.580 (z -2.1)  RECLAIM crowd 0.936 vs control 0.932
+  atr1.5   entries  23453 pierced  13761  WICK crowd 0.592 vs control 0.590 (z +0.5)  RECLAIM crowd 0.824 vs control 0.836
+  atr2     entries  23443 pierced  10544  WICK crowd 0.599 vs control 0.597 (z +0.4)  RECLAIM crowd 0.696 vs control 0.736
+  atr3     entries  23422 pierced   5636  WICK crowd 0.597 vs control 0.602 (z -0.5)  RECLAIM crowd 0.491 vs control 0.583
+  pct1     entries  23582 pierced  16455  WICK crowd 0.574 vs control 0.576 (z -0.3)  RECLAIM crowd 0.907 vs control 0.913
+  pct2     entries  23582 pierced  10435  WICK crowd 0.601 vs control 0.604 (z -0.4)  RECLAIM crowd 0.739 vs control 0.768
+  pct5     entries  23582 pierced   2638  WICK crowd 0.703 vs control 0.679 (z +2.3)  RECLAIM crowd 0.598 vs control 0.628
+  prevday  entries  18154 pierced  14745  WICK crowd 0.561 vs control 0.558 (z +0.5)  RECLAIM crowd 0.957 vs control 0.960
+  round    entries  21225 pierced  19230  WICK crowd 0.533 vs control 0.537 (z -1.0)  RECLAIM crowd 0.984 vs control 0.985
+  swing20  entries  23381 pierced  11500  WICK crowd 0.581 vs control 0.590 (z -1.6)  RECLAIM crowd 0.839 vs control 0.848
