@@ -1,0 +1,158 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+............................................................F........... [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+.F...................................................................... [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+............................                                             [100%]
+================================== FAILURES ===================================
+_____ test_d6_each_gate_is_rerun_only_on_the_fold_commits_that_select_it ______
+[gw8] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-p9dyu91y/pt7ud980mm/pytest-of-info/pytest-0/popen-gw8/test_d6_each_gate_is_rerun_onl0')
+
+    def test_d6_each_gate_is_rerun_only_on_the_fold_commits_that_select_it(tmp_path):
+        repo = tmp_path / "r"
+        repo.mkdir()
+        _git(repo, "init", "-q")
+        _git(repo, "config", "user.email", "t@t")
+        _git(repo, "config", "user.name", "t")
+        (repo / "adaptive_apex").mkdir()
+        for who, path in [("other", "adaptive_apex/x.py"), ("s1", "adaptive_apex/x.py"),
+                          ("other", "adaptive_apex/y.py"), ("s1", "adaptive_apex/y.py")]:
+            with open(repo / path, "a", encoding="utf-8") as fh:
+                fh.write(f"# {who}\n")
+            _git(repo, "add", path)
+>           _git(repo, "commit", "-q", "-m", f"c\n\nCommit-Session: {who}")
+
+tests\test_fold_close_gates.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_fold_close_gates.py:91: in _git
+    return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', 'commit', '-q', '-m', 'c\n\nCommit-Session: other'],)
+kwargs = {'cwd': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-p9dyu91y\\pt7ud980mm\\pytest-of-info\\pytest-0\\popen-gw8\\test_d6_...331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, ...}
+process = <Popen: returncode: 128 args: ['git', 'commit', '-q', '-m', 'c\n\nCommit-Ses...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/71/79d570da92d2cdc7050b4e742939b327fa21f9: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'commit', '-q', '-m', 'c\n\nCommit-Session: other']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+________ test_neither_planner_is_enabled_or_imported_by_any_order_path ________
+[gw6] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_neither_planner_is_enabled_or_imported_by_any_order_path():
+        assert ep.ENABLED_ON_LIVE_BOT is False and of.ENABLED_ON_LIVE_BOT is False
+        # an IMPORT of either module; a mention in a comment or a surface record is not one
+        pat = re.compile(r"^\s*(?:from|import)\s+[^\n]*\b(?:exit_plan|operator_flatten)\b", re.M)
+        for p in list((REPO / "adaptive_apex").rglob("*.py")) + list((REPO / "scripts").glob("*.py")):
+            if p.name in ("exit_plan.py", "operator_flatten.py"):
+                continue
+>           assert not pat.search(p.read_text(encoding="utf-8", errors="replace")), p
+E           AssertionError: WindowsPath('C:/dev/AdaptiveApex/wt-A6/scripts/mc_cl1085_wiring.py')
+E           assert not <re.Match object; span=(1174, 1217), match='from adaptive_apex.runtime import exit_plan'>
+E            +  where <re.Match object; span=(1174, 1217), match='from adaptive_apex.runtime import exit_plan'> = <built-in method search of re.Pattern object at 0x0000026D6699E9E0>('"""MC gate for R-CL1085-1 (F28 / CL-1085, session A9): parts B and C of\nresearch/R-CL1085-1-four-steps.md, as pre-re...ck else "")\n    return 0 if verdict == "GREEN" else 1\n\n\nif __name__ == "__main__":\n    raise SystemExit(main())\n')
+E            +    where <built-in method search of re.Pattern object at 0x0000026D6699E9E0> = re.compile('^\\s*(?:from|import)\\s+[^\\n]*\\b(?:exit_plan|operator_flatten)\\b', re.MULTILINE).search
+E            +    and   '"""MC gate for R-CL1085-1 (F28 / CL-1085, session A9): parts B and C of\nresearch/R-CL1085-1-four-steps.md, as pre-re...ck else "")\n    return 0 if verdict == "GREEN" else 1\n\n\nif __name__ == "__main__":\n    raise SystemExit(main())\n' = read_text(encoding='utf-8', errors='replace')
+E            +      where read_text = WindowsPath('C:/dev/AdaptiveApex/wt-A6/scripts/mc_cl1085_wiring.py').read_text
+
+tests\test_f268_live_order_path.py:173: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_fold_close_gates.py::test_d6_each_gate_is_rerun_only_on_the_fold_commits_that_select_it
+FAILED tests/test_f268_live_order_path.py::test_neither_planner_is_enabled_or_imported_by_any_order_path
+2 failed, 1466 passed in 855.41s (0:14:15)
+focused (test-select-5 direct, with scanners): 108 test file(s) for 2 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/reporting/l_emitter.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/reporting/l_emitter.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 63 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 63 collected, 63 passed (sealed, read-only, snapshot ceefa2c51431, 494.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

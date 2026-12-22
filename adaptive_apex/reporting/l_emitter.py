@@ -3547,18 +3547,32 @@ def _emit_lock_acquire(state_dir: str, wait_s: float = 3.0,
     EQUAL seqs, which the page reads as 'unchanged' and the checker as a
     stuck emitter. Exclusive-create lock, bounded wait, stale recovery;
     on timeout the emit proceeds WITHOUT the lock (a loop is never
-    blocked on reporting)."""
+    blocked on reporting).
+
+    CL-1490 (F120, 2026-12-22, session A6): the lock is now held only around
+    the seq mint and the write (`render_l`), which take milliseconds, so the
+    3 s wait and the 30 s age are again far longer than any holder needs.
+    Two further changes, each a plant in tests/test_cl1490_emit_lock_scope.py:
+    the lock records `"<pid> <token>"`, and a lock whose holder process is
+    GONE is taken at once (promotion's `_pid_alive`, which reads a process it
+    may not open as running, and a reused pid created after the lock was
+    written as gone); a holder that cannot be read keeps the old age rule.
+    Research: research/R-CL1490-emit-lock-scope.md."""
+    import uuid
     lock = os.path.join(state_dir, "emit.lock")
     deadline = time.time() + wait_s
     while True:
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, str(os.getpid()).encode("ascii"))
+            token = f"{os.getpid()} {uuid.uuid4().hex}"
+            os.write(fd, token.encode("ascii"))
             os.close(fd)
+            _EMIT_LOCK_TOKENS[lock] = token
             return lock
         except FileExistsError:
             try:
-                if time.time() - os.path.getmtime(lock) > stale_s:
+                if (_emit_lock_holder_gone(lock)
+                        or time.time() - os.path.getmtime(lock) > stale_s):
                     os.remove(lock)
                     continue
             except OSError:
@@ -3570,26 +3584,86 @@ def _emit_lock_acquire(state_dir: str, wait_s: float = 3.0,
             return None
 
 
+#: CL-1490: the token this process wrote into each lock it holds, so a
+#: release removes only its own lock (Kleppmann 2016: "atomic
+#: delete-if-value-matches to release a lock").
+_EMIT_LOCK_TOKENS: dict = {}
+
+
+def _emit_lock_holder_gone(lock: str) -> bool:
+    """CL-1490: True only when the lock names a holder pid that is NOT
+    running (or is a reused pid created after the lock was written). An
+    unreadable lock, a lock with no pid, or a liveness that cannot be read
+    is never 'gone': the age rule decides those, as before."""
+    try:
+        with open(lock, encoding="ascii") as fh:
+            pid = int(fh.read().split()[0])
+        written_at = os.path.getmtime(lock)
+    except (OSError, ValueError, IndexError):
+        return False
+    try:
+        from adaptive_apex.governance import promotion as _P
+        return not _P._pid_alive(pid, written_at=written_at)
+    except Exception:                    # noqa: BLE001 - unread is not gone
+        return False
+
+
 def _emit_lock_release(lock: Optional[str]) -> None:
-    if lock:
-        try:
-            os.remove(lock)
-        except OSError:
-            pass
+    """CL-1490: remove the lock only while it still carries this process's
+    token. A lock another writer took over (after judging ours stale) is
+    left to that writer. The read and the remove are two steps, not one:
+    a takeover between them is possible only for a holder already past the
+    stale age or judged gone, which the fence in `render_l` covers."""
+    if not lock:
+        return
+    token = _EMIT_LOCK_TOKENS.pop(lock, None)
+    try:
+        with open(lock, encoding="ascii") as fh:
+            held = fh.read()
+    except OSError:
+        return
+    if token is None or held != token:
+        return
+    try:
+        os.remove(lock)
+    except OSError:
+        pass
+
+
+def _disk_emitted_at(state_dir: str) -> Optional[str]:
+    """CL-1490: the `meta.emitted_at` of the L.json on disk, or None when
+    there is none or it cannot be read (a fence that cannot read lets the
+    write through, as the emit did before)."""
+    try:
+        with open(os.path.join(state_dir, "L.json"), encoding="utf-8") as fh:
+            v = json.load(fh).get("meta", {}).get("emitted_at")
+        return v if isinstance(v, str) else None
+    except (OSError, ValueError, AttributeError):
+        return None
 
 
 def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
     """Build and atomically write state/L.json. Returns True on a write.
     Never raises into the caller — the loop must not break on reporting.
     Seq allocation, the gate and the write happen under the emit lock
-    (C1) so concurrent writers serialise; a missing charter is no emit."""
+    (C1) so concurrent writers serialise; a missing charter is no emit.
+
+    CL-1490 (F120, 2026-12-22): ~~Seq allocation, the gate and the write
+    happen under the emit lock~~ the BUILD and the identity gate run before
+    the lock is taken, and only the fence, the seq mint and the write run
+    under it. The build is pure of the counter (CL-112) and took 16 to
+    141 s on the live stores, against a 3 s wait and a 30 s stale age.
+    Because builds now overlap freely, the write is FENCED: a build whose
+    `emitted_at` (its own start) is older than the L.json on disk is not
+    written and mints no seq, so a slow older build never replaces a newer
+    emit (Kleppmann 2016's fencing token, with the build's start time as
+    the token; a tie in the same second is written)."""
     lock = None
     try:
         if not _contract_version():
             return False
         state_dir = os.path.join(CHARTER_ROOT, "state")
         os.makedirs(state_dir, exist_ok=True)
-        lock = _emit_lock_acquire(state_dir)
         # CL-112 / CL-201: the ONE place a seq is minted, under the lock —
         # and only once the emit is certain to be attempted (below, after
         # the build and the identity gate). Minting first, as the first
@@ -3613,6 +3687,17 @@ def render_l(root: str = REPO, now: Optional[float] = None) -> bool:
             except OSError:
                 pass
             return False                # the emit is BLOCKED, not repaired
+        lock = _emit_lock_acquire(state_dir)
+        # CL-1490: the fence. ISO-8601 strings of one format order as text.
+        # A stamp on disk LATER than the clock reads now was written before
+        # the clock stepped back: it fences nothing, or every emit would be
+        # skipped until the clock caught up (the note's pre-mortem 1).
+        on_disk = _disk_emitted_at(state_dir)
+        ours = obj.get("meta", {}).get("emitted_at")
+        wall = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime())
+        if (on_disk and isinstance(ours, str)
+                and ours < on_disk <= wall):
+            return False                # a newer emit landed: ours is stale
         obj["meta"]["seq"] = _next_seq()
         # A temp file PRIVATE to this process, renamed with the estate's
         # Windows-safe replace (F52 / CL-153: two writers sharing one `.tmp`,

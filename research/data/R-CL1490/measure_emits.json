@@ -1,0 +1,21 @@
+{
+ "store": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod\\data\\health\\command_headroom\\emit_times.jsonl",
+ "emits": 21,
+ "seq_first": 32339,
+ "seq_last": 32359,
+ "seq_gaps": [],
+ "releases": [
+  "r20261207-0ba5bb7"
+ ],
+ "wall_min": 15.614,
+ "wall_median": 18.972,
+ "wall_max": 141.072,
+ "over_wait_s": 21,
+ "over_stale_s": 3,
+ "over_stale_seqs": [
+  32339,
+  32340,
+  32343
+ ],
+ "adjacent_overlaps": []
+}
