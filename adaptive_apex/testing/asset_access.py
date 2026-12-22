@@ -206,8 +206,114 @@ def class_from_suffix(instrument: str) -> Optional[str]:
     return None  # unresolvable — the caller blocks, never guesses
 
 
-def asset_class_of(instrument: str, *, registry=None) -> Optional[str]:
-    """The instrument's class: **its SCHEDULE first, then the suffix parse.**
+#: F90 / CL-1512 (2026-12-22): the suffixes on which the universe's `commodity:`
+#: key DECLARES a class. `.FOREX` (and an unsuffixed symbol, and `.COMM`) are
+#: spot spellings: the vendor spells a spot metal as a currency pair, so the
+#: suffix cannot tell a metal from a currency and the universe can. An
+#: exchange-suffixed row (`USO.US commodity: wti_crude`) or a `.CC` row is a
+#: venue-traded SECURITY or token whose key names its EXPOSURE; it pays its
+#: venue's fee, and the key does not reclass it. Measured on the hand file
+#: 2026-12-22: 4 `.FOREX` rows and 7 `.US` fund rows carry the key.
+_SPOT_SPELLINGS = frozenset({"fx", "commodity", None})
+
+_HAND_COMMODITIES: dict = {}
+
+
+def universe_commodities(*, root=None) -> Tuple[dict, Optional[str]]:
+    """`({symbol: commodity}, error)` — every row of the HAND universe file
+    (`config/instrument_universe.yaml`, located by `universe_files.hand_path`)
+    that carries a `commodity:` key, and None, or `({}, reason)` when the file
+    cannot be read.
+
+    The hand file alone, and that is exact: the two machine-written universe
+    files are built from fixed row literals that carry no `commodity:` key
+    (`creation_universe_sync.build_synced_universe`, `catalogue_discovery`;
+    pinned by `tests/test_cl1512_metal_class_from_universe.py`), and a hand
+    entry wins any collision in `universe_files.load_universe`. `root` defaults
+    to the tree THIS code runs from (`live_root.root_of`): a release reads the
+    hand file its own commit froze, which is what the release model says the
+    hand file is. Cached per root and re-read when the file's mtime changes —
+    a hand edit is a commit, and a long-lived loop sees it without a restart.
+    """
+    from adaptive_apex.prospecting.universe_files import hand_path
+    try:
+        if root is None:
+            from adaptive_apex.governance.live_root import root_of
+            root = root_of(__file__)
+        path = hand_path(root)
+        stamp = path.stat().st_mtime_ns
+    except (OSError, LookupError) as exc:
+        return {}, f"hand universe unread ({exc})"
+    key = str(path)
+    hit = _HAND_COMMODITIES.get(key)
+    if hit is not None and hit[0] == stamp:
+        return hit[1], None
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as fh:
+            hand = yaml.safe_load(fh) or {}
+    except Exception as exc:                       # a torn or invalid file
+        return {}, f"hand universe unread ({path}: {exc})"
+    decl = _commodity_rows(hand)
+    _HAND_COMMODITIES[key] = (stamp, decl)
+    return decl, None
+
+
+def _commodity_rows(universe) -> dict:
+    out: dict = {}
+    for rows in (universe or {}).values():
+        if not isinstance(rows, list):
+            continue
+        for r in rows:
+            if isinstance(r, dict) and r.get("symbol") and r.get("commodity"):
+                out.setdefault(str(r["symbol"]).strip(), str(r["commodity"]))
+    return out
+
+
+def class_basis(instrument: str, *, registry=None, universe=None,
+                root=None) -> Tuple[Optional[str], Optional[str]]:
+    """`(class, basis)` — the class and WHICH OWNER decided it, in order:
+
+      * `"schedule"` — the instrument's registered cost schedule declares it;
+      * `"universe"` — the universe's `commodity:` key on a SPOT spelling
+        (`_SPOT_SPELLINGS`) declares it a commodity (F90 / CL-1512);
+      * `"iso4217"` — the base is an ISO 4217 precious-metal code
+        (`SPOT_METAL_ISO_CODES`), the fallback for a metal the universe does
+        not list;
+      * `"suffix"` — the vendor-suffix parse;
+      * `(None, None)` — none can say; the caller blocks.
+
+    `universe` injects a parsed universe (class -> rows, the shape of
+    `config/instrument_universe.yaml`); otherwise the hand file under `root`
+    (default: this code's own tree) is read through `universe_commodities`. An
+    unreadable hand file leaves the code list and the parse to answer, which is
+    exactly the answer before CL-1512; it never blocks a class the parse can
+    give.
+    """
+    inst = (instrument or "").strip()
+    declared = registered_classes(registry=registry).get(inst)
+    if declared:
+        return declared, "schedule"
+    by_suffix = class_from_suffix(inst)
+    if by_suffix in _SPOT_SPELLINGS:
+        decl = (_commodity_rows(universe) if universe is not None
+                else universe_commodities(root=root)[0])
+        if inst in decl:
+            return "commodity", "universe"
+    if by_suffix is None:
+        return None, None
+    up = inst.upper()
+    if (by_suffix == "commodity" and up.endswith(".FOREX")
+            and up[:3] in SPOT_METAL_ISO_CODES):
+        return by_suffix, "iso4217"
+    return by_suffix, "suffix"
+
+
+def asset_class_of(instrument: str, *, registry=None, universe=None,
+                   root=None) -> Optional[str]:
+    """The instrument's class: **its SCHEDULE first, then the universe's
+    declared commodity (F90 / CL-1512), then the suffix parse** —
+    `class_basis` names which one answered.
 
     `G13 CP-ASSET-CLASS` (2026-09-26, ledger addendum 438). Measured before the
     change: the estate held two classifiers of different arity and they disagree
@@ -227,12 +333,15 @@ def asset_class_of(instrument: str, *, registry=None) -> Optional[str]:
     is the authority and the suffix is the fallback. An instrument that is
     neither registered nor suffixed still returns None and the caller still
     blocks — *"a guessed class is a guessed fee"*, unchanged.
+
+    F90 / CL-1512 (2026-12-22): ISO 4217 codes four metals and no other
+    commodity (List One, published 2026-09-17), so a spot commodity the
+    universe declares off that list classed `fx`. The universe's own
+    `commodity:` key now decides on a spot spelling, and the code list stays
+    as the fallback for a metal the universe does not list.
     """
-    declared = registered_classes(registry=registry).get(
-        (instrument or "").strip())
-    if declared:
-        return declared
-    return class_from_suffix(instrument)
+    return class_basis(instrument, registry=registry, universe=universe,
+                       root=root)[0]
 
 
 #: F90 / CL-301, RULED by Hussain (ledger addendum 831,
