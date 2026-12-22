@@ -4167,6 +4167,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design gap: no reviewer team; review is one advisory single-model role
     # (Hussain's direction 2026-12-22)
     "CL-1548": "K00:design",
+    # misplaced_prints deletes real bars after a step application of a small
+    # factor (coincidental tick-grid repeats)
+    "CL-1549": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
