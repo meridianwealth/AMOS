@@ -8,17 +8,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "03d013ef4386ef6d",
    "claim": "The ability to cancel ALL (RTS 6 Art 12(1), \"any or all\") stays: the door can cancel the stop.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Design statement only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal wording; no ruling recorded",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "0749eb078d300bdd",
@@ -26,17 +26,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "all arm_c figures match",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "All arm_c figures match",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "0ab3232140984746",
    "claim": "The dead-man follows exit_plan.deadman_timeout, not DeadMan.plan(entry_resting=any open order): armed while an ENTRY rests, never while a stop rests.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "deadman_timeout exists but unwired; follow-claim proposed only",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/exit_plan.py",
+   "why": "deadman_timeout docstring: never armed while a stop rests",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "0c621ab224c2da3e",
@@ -44,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "zero bare, B2 p95 lower everywhere, door 0",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "Zero bare, p95 lower, door never refused",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "106ae550e63f0bc4",
@@ -53,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "Seeds, prereg, 4000 worlds match; commit sha unchecked",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Seeds, prereg, quick false match; gate commit unchecked",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "11826d65d2a41d35",
@@ -62,26 +62,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "d=0.05,k=4,L=6 values match all three seeds",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "All figures match, including 26.3 B3 p95",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
+  },
+  {
+   "key": "1473aab8a1fae06a",
+   "claim": "G2-G5 for a managed switch; ~~G6 finds no measured effect~~ G6 a non-significant 400%+ rise in defects, §6) and no leg measures it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1085-1-four-steps.md",
+   "why": "G6 400% reading only in research note",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "1a7e15607d0b7a5f",
    "claim": "This is the ruled rule; today's heartbeat contradicts it (§1.0).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/runtime/exit_plan.py",
-   "why": "Docstring rule; live_bot still uses DeadMan.plan(resting)",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "file": "adaptive_apex/runtime/live_bot.py",
+   "why": "Line 1619 still uses DeadMan.plan(entry_resting=resting)",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "2584a38ccef7f982",
    "claim": "A3 joined to A1: OFF means no live entry, never an entry without a stop. A3's switch, while off, must not leave LiveBot entering as today (that is A0, the gap).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Proposed refinement text found only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design proposal; no ledger ruling found for R-CL1085-1",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "2594714c00e73208",
@@ -89,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "281d206d42ce29b4",
@@ -98,8 +107,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "bare share min 1.34%, max 12.69%",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "B1 bare share computes to 1.3-12.7%",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "2c7ddc3f1516ec01",
@@ -107,8 +116,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "max 5.37 outside; inside 15.4-49.3",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "Max gap 5.37; inside 15.4-49.3",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "2cc9533a26ac2ba0",
@@ -116,53 +125,53 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "435e809799ea7723",
    "claim": "A1's break (a blocked path) costs nothing measurable today: exposure is 0 and LiveBot has not saved state since 2026-05-01 (§1.0).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Exposure and last-save date only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Exposure and state-save date not checked in a primary store",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "49951db3106115db",
    "claim": "CB1 held (strictly less) in every cell, but at ~~0-2~~ 0-5.4 bps it would not survive a materiality bar, and none was pre-registered.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "CB1 true, 0-5.4 holds; prereg materiality unchecked",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "CB1 true all cells; gaps 0-5.4; no bar found",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "4a323aa4204d7c95",
    "claim": "Read honestly. C1's refused sells are the stop that filled while we were down (3-7% of restarts): each is one refusal, and three in a row halt the bot.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "refused/restarts 2.7-7.1%; three-in-row unchecked",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "file": "adaptive_apex/runtime/live_bot.py",
+   "why": "REFUSAL_HALT_AFTER=3; refused/restarts 2.7-7.1%",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "508b056133e6eb68",
    "claim": "Dated note, 2026-12-22 (session A9; found by tools/verify_claims.py, record research/R-CL1085-1-four-steps.verify.json): three figures in §5.1 were wrong and are struck above.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "dated note and verify.json absent in this tree",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:a11787e30",
+   "why": "Commit records the struck corrections and verify record",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "52dfe23f85fade86",
    "claim": "Pooling, fixed here before any prediction: each criterion is judged per cell and per seed, never pooled.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1085_wiring.py",
-   "why": "Script header: judged per seed and cell, never pooled",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
+   "why": "Artifact is per-cell per-seed; pre-reg wording not read",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "56afd78bf514770e",
@@ -170,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "69d3bd9f0aa304e3",
@@ -179,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "all arm_c figures match",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "All arm_c figures match",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "6e06ef327ac82406",
@@ -188,35 +197,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "door_seq 0 everywhere; unseq range 90-550",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "door_seq 0 everywhere; unseq 90-550",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "6fc3c469bdd80554",
    "claim": "A2 ties a new venue order type to an adopt made for other reasons;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Reasoning text only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning text, not a checkable fact",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "74856488944a9895",
    "claim": "C2 as V4's hybrid. The journal names which orders to ask about; the venue, asked by cl_ord_id, decides their state; while it cannot answer, the bot is blocked as for any unknown order (F23 / CL-67, no new state); a held position whose stop ",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "C2 hybrid is proposal text in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal; no ruling on hybrid C2 found",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "78b54960e660a1e7",
    "claim": "Reason: F2 invents a level (the entry price) nobody chose.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Reasoning text only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning text; no primary source found",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "78e340dba2cb2439",
@@ -224,17 +233,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "p95 gaps 0.0-5.4 outside; 1.3-4.9% bare",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "p95 47-75 vs 24-32; gap 0-5.4; share 1.3-4.9%",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "790e3013adda51b9",
    "claim": "Part A — A3 joined to A1. One new switch, exit_plan reads it, default OFF, value in a version-controlled config line citing the ruling.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Part A recommendation only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal; ledger shows wiring ask not yet ruled",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "818d2b551cfbd715",
@@ -242,26 +251,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "84da725b3ed809ec",
    "claim": "Recomputed from the record by reading every arm_b cell's p95_beyond_stop_bps.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "recomputation act itself not observable",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "Recomputing from arm_b p95 reproduces the ranges",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "89804109c43c8f97",
    "claim": "A3's switch, held to G1, G2 and G5. One NEW switch, never a re-used flag (G1 ¶13); read in ONE place (exit_plan), so it cannot be half on; its value in a version-controlled config line citing the ruling, so who turned it on and when is in g",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Switch design proposal only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal wording; no ruling recorded",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "8d8ca15e55322df9",
@@ -269,8 +278,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "all arm_c figures match",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "All arm_c figures match",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "9da2a67819badc77",
@@ -278,8 +287,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1085_wiring.py",
-   "why": "U_VENUE=0.02; blocked hours 1.3-2.6% of restarts",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "U_VENUE=0.02 drives C2 blocked hours",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "a2dab5172669c6aa",
@@ -287,8 +296,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "CB1 true all cells; gap up to 5.37",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "CB1 true everywhere; gap max 5.4",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "a7d1370324a98ced",
@@ -297,34 +306,34 @@
    "said": "VERIFIED",
    "file": "data/live_state.json",
    "why": "saved_ts 1777650694 equals 2026-05-01",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "a7fa422673eea39a",
    "claim": "The T2 and bar-loop positions' lack of a venue-held stop is named as its own row through the fault door when this is built, beside CL-1181 (their exit held by the T2 gate).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Planned fault-door row, only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Future-tense plan; no fault row found",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "ac405e9318474f22",
    "claim": "Part F — F1: stop_bps of 0.0 or None is no stop rule, so no live entry.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Part F recommendation only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal text; no ruling found",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "b47edcc4a73db46d",
    "claim": "A1 alone never closes the row.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Reasoning text only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning text, not a checkable fact",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "b6bcac8ad7a70a6c",
@@ -332,17 +341,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "B3 p95 26.3379 at d=0.05,k=4,L=6",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "B3 p95 is 26.34 at that cell",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "c0852ac6eed0eb3b",
    "claim": "Reason: A0 is the ruled gap;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Reasoning text only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning text, not a checkable fact",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "c325cdc3d674630b",
@@ -351,7 +360,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
    "why": "B2_fills_during_halt ranges 18 to 324",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "c6bb23a46d28f727",
@@ -359,8 +368,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "k=4,L=24 values match; fills 243-266",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "Crossings, p95 and fills 243-266 match",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "cc514e4f6d1c616e",
@@ -368,17 +377,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "shares 1.3-4.9 outside, 10.5-12.7 inside",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "Shares 1.3-4.9% outside, 10.5-12.7% inside",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "e8d52c7e26442825",
    "claim": "Part C — C2. Reason: the stop is never covered by the dead-man (ruled), so it lives through our downtime and can fill or be removed while we are down; only the venue knows (V3, V4);",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Code confirms dead-man spares stops; ruling and rest research-only",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning text; no primary source found",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "ea9f227221834023",
@@ -386,8 +395,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "all arm_c figures match",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "All arm_c figures match",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "ee52fc4560788584",
@@ -395,8 +404,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "All crossings, p95, fills match for cell",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Crossings, p95, halt fills all match",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "f1d8fe219a26c41b",
@@ -404,8 +413,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "verdict GREEN; all CB/CC flags true on all seeds",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "why": "Verdict GREEN; all CB/CC flags true every cell",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "f30b0f4ccb8e2c07",
@@ -413,26 +422,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-F268-live-order-path-four-steps.md",
-   "why": "FIA §1.5 risk-reducing sell only in research note",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "FIA 1.5 risk-reducing reading only in research note",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "f516b90b574b92af",
    "claim": "A stop's level is fixed at entry and does not read the stale data a suspension guards against.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "Reasoning text only in research note",
-   "run": "9380cb3f-4af9-4063-8d6a-bc3de154fa5b"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design assertion; not checked against code",
+   "run": "4ea6b667-4ba3-436e-a69f-d4a9430a050a"
   },
   {
    "key": "fbb902c698b556e2",
    "claim": "(3) The LiveBot last-run claim now cites its store.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL1085-1-four-steps.md",
-   "why": "note's citation change not found in tree",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:a11787e30",
+   "why": "Commit says LiveBot claim now cites live_state.json",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   },
   {
    "key": "fc07cc43e3fad41a",
@@ -440,8 +449,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1085_wiring/run_20261222.json",
-   "why": "CC2 true all cells, C2 refused and bare 0",
-   "run": "cf41e1b4-f8d7-45aa-a994-95fab1c126b6"
+   "why": "C2 refused and bare zero in all cells",
+   "run": "92107f4f-36e2-4902-9688-79f4780f659f"
   }
  ],
  "runs": [
@@ -497,6 +506,42 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "95b56bb4-1ddf-4001-8682-e92ca99ac258",
+   "cost_usd": 0.37786419999999993,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "52695f35-c6dd-4cb9-b4a3-58609f2386e1",
+   "cost_usd": 0.3189147,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "4ea6b667-4ba3-436e-a69f-d4a9430a050a",
+   "cost_usd": 0.17368609999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "92107f4f-36e2-4902-9688-79f4780f659f",
+   "cost_usd": 0.4223193,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
    "as_of": "2026-12-22"
   }
  ]

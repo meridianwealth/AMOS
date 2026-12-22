@@ -200,7 +200,7 @@ order carries no grade. **No source on this question reaches A.**
 | G3 | Google SRE book ch. 8 "Release Engineering" (McNutt), https://sre.google/sre-book/release-engineering/ | C (practitioner account, nothing measured; Google sells cloud services) | *"a change that implements a new feature can be released with a flag setting that configures that feature."*; *"binary releases and configuration changes are decoupled."*; *"configuration changes are a potential source of instability."* | For decoupling release from enablement; the enabling act is itself a change with its own risk |
 | G4 | Google SRE Workbook ch. 16 "Canarying Releases" (Warner, Davidović et al.), https://sre.google/workbook/canarying-releases/ | C (same seller) | feature flags allow you *"to separate feature launches from binary releases."*; *"you can selectively disable those features until the next build/release cycle can deploy a new binary."* | For A3: off is reachable without a rebuild. Canarying needs a population to split; one venue account has none (our reading) |
 | G5 | Hodgson, "Feature Toggles (aka Feature Flags)", martinfowler.com, 2016, rev. 2017, https://martinfowler.com/articles/feature-toggles.html | C (essay; author a consultant, site of Thoughtworks, which sells consulting) | *"It's most important to test the toggle configuration which you expect to become live in production"*; *"It's also wise to test the fall-back configuration where those toggles you intend to release are also flipped Off."*; *"Managing toggle configuration via source control and re-deployments is preferable"* | A3's switch must be tested ON and OFF, and its state kept under version control |
-| G6 | Prutchi, Campos Junior & Murta, "How the adoption of feature toggles correlates with branch merges and defects in open-source projects?", DOI 10.1002/spe.3034; https://ar5iv.labs.arxiv.org/html/2007.05760 (first 100k of 135k chars read: threats section NOT read) | peer-reviewed, not replicated; sells nothing | ~~§4.3.1: the authors *"could not observe a statistically significant difference"* in normalised defects~~ (struck 2026-12-22: verbatim, but in the paper it is about branch-merge frequency; see §6) | ~~**Argues against both sides' claims**: no measured defect effect of adopting toggles (open source, n = 79 against 97)~~ (struck 2026-12-22, see §6: it leans AGAINST toggles) |
+| G6 | Prutchi, Campos Junior & Murta, "How the adoption of feature toggles correlates with branch merges and defects in open-source projects?", DOI 10.1002/spe.3034; https://ar5iv.labs.arxiv.org/html/2007.05760 (first 100k of 135k chars read: threats section NOT read) | peer-reviewed, not replicated; sells nothing | ~~§4.3.1: the authors *"could not observe a statistically significant difference"* in normalised defects~~ (struck 2026-12-22: verbatim, but in the paper it is about branch-merge frequency; see §6) (that strike's REASON retracted the same day, §6's last note: the quote is a defects finding, Finding 5, but incomplete: it omits the 400%+ rise) | ~~**Argues against both sides' claims**: no measured defect effect of adopting toggles (open source, n = 79 against 97)~~ (struck 2026-12-22, see §6: it leans AGAINST toggles) |
 
 ### 2.2 Part C — where a restart reads the stop's state; and the venue's order fields
 
@@ -505,9 +505,9 @@ checked in the PDF's text: each quote follows its paragraph number.
 | V5 | https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097 | 36,923 | 66a6553d3e6e178d |
 | V6 | https://www.postgresql.org/docs/current/wal-intro.html | 16,633 | f2d0e356a5b6e2f0 |
 
-**One quote was verbatim but MISATTRIBUTED, and is struck in §2.1 and §2's last list (G6).** In
+~~**One quote was verbatim but MISATTRIBUTED, and is struck in §2.1 and §2's last list (G6).** In
 the paper, *"could not observe a statistically significant difference"* is said of the
-**frequency of branch merges**, not of defects. What G6 says of defects, read in full this pass
+**frequency of branch merges**, not of defects.~~ (retracted the same day: see the dated note at the end of this section) What G6 says of defects, read in full this pass
 (the threats section included, which §2 had not read):
 * Finding 5: *"We could not observe a statistically significant difference in the normalized
   number of defects after adopting feature toggles. However, the mean and median normalized
@@ -537,3 +537,20 @@ immediately`. The V4 docs quote holds only when its condition holds: the full se
 **Still NOT USED** (full text not reached; DOIs on Hussain's request file per amos-assistant):
 ARIES (10.1145/128765.128770), Rahman et al. MSR 2016 (10.1145/2901739.2901745), Rahman et al.
 EMSE 2019 (10.1007/s10664-018-9639-0).
+
+*Dated note, 2026-12-22, same day (session A9; raised by the R1 re-run, `tools/refetch_check.py`,
+which read the G6 quote as a defects passage and flagged the strike as conflicting):* **the
+"misattributed" finding above is RETRACTED.** The fragment *"could not observe a statistically
+significant difference"* occurs in G6 more than once: in the introduction it is said of the
+frequency of branch merges, and it also opens Finding 5, *"We could not observe a statistically
+significant difference in the normalized number of defects after adopting feature toggles."* My
+raw-text search found the introduction's occurrence first and stopped there. §2.1's quote was
+correctly placed as a defects finding (its locator "§4.3.1" is the R1 extractor's and is not
+re-checked here; Finding 5 is the locator checked in the bytes). **What stands from the raw pass
+is the omission, not a misattribution:** §2.1 quoted Finding 5's first sentence without its
+second, *"However, the mean and median normalized number of defects have increased by more than
+400%"*, and without the threats section's 68% precision and 53% recall. So §2.1's "Bears on" cell
+stays struck: G6 leans against toggles as a large, non-significant point estimate on a weak
+classifier, and the reading in "What this changes" above is unchanged. The step-of-the-drill
+skipped (drill step 23): R4 step 2-3, reading a source's provenance AND ITS SCOPE, applied to my
+own correction: one substring hit was taken as the passage.
