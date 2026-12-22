@@ -667,3 +667,46 @@ International Money and Finance*) on stop clustering and cascades, and the liter
 liquidity sweeps, stop runs, and venue-side order visibility. Then check two things against it:
 the cascade reading in 7.2 and the "hunted less at round numbers" result. The paywalled ones go to
 amos-assistant by DOI.
+
+## 8. Step 2 RETURNED — the stop-hunting literature, full text, graded, quotes checked raw (2026-12-22, A9)
+
+*Dated return, 2026-12-22.* **Four-step: step 2 of 4 (returned).** Every quote below was compared with its
+source's own bytes on 2026-12-22 (`research/cl1085/check_quotes_step2.py` for the HTML sources, fetched raw,
+tags stripped, compared verbatim; the Osler .doc's raw bytes compared directly): **21 of 21 verbatim**. The sha256
+prefix of the bytes read is given per source.
+
+| Grade | Source (version read; sha256 of bytes) | Verbatim quote | Bears on §7 | Scope |
+|---|---|---|---|---|
+| A (published JIMF 24(2) 2005; the version read is the March 2003 working paper, not checked against the journal text) | Osler, "Stop-Loss Orders and Price Cascades in Currency Markets", Brandeis working version, icmaif.soc.uoc.gr .doc (72a19ecedf1ff53e) | §I.A: *"executed stop-loss sell orders tend to cluster at rates just below round numbers"*; Conclusions: *"the response of exchange rates to stop-loss orders is larger, and lasts longer, than the response to take-profit orders"*; §IV.B: *"the average exchange-rate movement upon crossing a round number remains statistically significant for at least two hours"* | SUPPORTS (i): a crossing CONTINUES (a cascade), it does not reverse | USD-DEM, USD-JPY, USD-GBP minute quotes, NY hours, 1996-1998; RBS order book Aug 1999-Apr 2000 (9,655 orders); within 0.01% of round numbers |
+| same | same | §I: it does *"not intend to suggest that these orders are the only cause, or even the primary cause, of large, rapid exchange rate moves"* and *"statistical analysis cannot prove that the connection is causal"*; endnote: *"participants sometimes intentionally trigger a series of stop-loss orders"* (market lore, no evidence given) | ARGUES THE OTHER WAY on its own cause: hunting is reported as lore | as above |
+| regulatory, ungraded (settled, neither admitted nor denied) | NYDFS press release, Credit Suisse consent order, 2017-11-13 (145386a7f9653242) | *"approximately 31,000 limit orders and 41,000 stop-loss orders that may have been a source of profit through front running"*; an algorithm *"designed to front-run clients"* | the documented hunting was by the party HOLDING the stops (§7.1's venue-side case) | FX eFX platform, 2010-2013 |
+| regulatory, ungraded | FCA press release, five banks fined, 2014-11-12 (06b260ba2558a901) | traders *"attempted to manipulate fix rates and trigger client "stop loss" orders"* | same: dealers who could see client stops | G10 spot FX, 2008-2013 |
+| E (unreviewed preprint; sells nothing) | Garcia Seuma, arXiv 2608.03616 (9de0c616062ca50b) | *"ran deeply subcritical"*; *"not a slow chain reaction but an exogenous front-loaded sweep"* | SUPPORTS (iii): crypto cascades are market-wide, exogenously triggered sweeps | Hyperliquid + Binance perpetual liquidations, 7 events, 2022-2025 |
+| E (unreviewed preprint) | Garcia Seuma, arXiv 2607.27070 (2c4fee385064c8a7) | *"The proximate trigger was exogenous"* | SUPPORTS (iii) | Binance BTCUSDT perpetuals, 1m klines |
+| E (unreviewed preprint) | Jung & Lee, arXiv 2610.34787 (b78656cbb28745d3) | round levels *"attract more liquidity but do not exhibit longer depth-adjusted durations"* | ARGUES THE OTHER WAY on round-number lore: round-level effects are mechanical depth | five Nasdaq stocks, 2025, top of book; no stops |
+| C (secondary, reproducing GDAX's statement) | TechCrunch, 2017-06-24, GDAX ETH flash crash (119295e6e3e3cbc1) | one sell order *"caused 800 stop loss orders and margin liquidations"*; *"no indication of wrongdoing"* | a VENUE-LOCAL cascade does happen in crypto (the one an index trigger would ignore) | one venue, one event |
+| venue's own docs | Kraken support "Other order options" (0e39f31ecab062db); L3 guide (419f55d8f8001315); AddOrder (3a87bd7c7d59577d) | as quoted in §7.1, each re-checked raw | visibility and trigger choice | Kraken spot, read 2026-12-22 |
+
+**NOT USED (full text not reached; DOIs to amos-assistant for request, Crossref-checked before the ask):** Osler
+2003, *Journal of Finance* 58(5), 10.1111/1540-6261.00588; Osler 2005, *JIMF* 24(2), 10.1016/j.jimonfin.2004.12.002;
+Cong, Li, Tang & Yang, "Crypto wash trading", *Management Science*, 10.1287/mnsc.2021.02709; Griffin & Shams 2020,
+*Journal of Finance*, 10.1111/jofi.12903; Urquhart 2017, "Price clustering in Bitcoin", *Economics Letters* 159;
+the FCA final notices and the NYDFS consent order (PDFs did not decode).
+
+### What the full texts change against step 1
+
+* **(i) the cascade reading stands, and now has its primary source.** Osler measures continuation after a level
+  is crossed, larger and longer for stops than for take-profits, over hours. §7's null (more reversal when
+  sequencing is destroyed) is the same finding on our data.
+* **(ii) "hunted less at round numbers" is not contradicted.** Osler puts stop-sell clusters just below round
+  numbers and predicts CONTINUATION through them, not a reversal back to entry, which is what §7 counted as
+  "hunted". Her grain (0.01%, FX) is far finer than ours (0.30% band, BTC 1,000s). No crypto source tests it.
+* **(iii) market-wide is supported** by the crypto cascade papers (exogenous, front-loaded sweeps).
+* **The one documented form of stop hunting is by a party that SEES the stops** (NYDFS, FCA: dealers holding
+  client orders). Kraken does not show an untriggered stop to other traders (§7.1); the venue holds it. So
+  the material threat to us is venue-side, not other traders, and no option in §7 changes what the venue
+  sees: only NOT resting a stop at the venue does (the confirmation rule, a bot-held stop), which re-opens the
+  dead-bot gap E3 closed.
+* **Nothing measured compares stop-market with stop-limit, or last with index triggers**, peer-reviewed or
+  practitioner (searched; vendor mark-price pages refused fetch). Index vs last is grade E: worth
+  pre-registering once a Kraken index series is cached.
