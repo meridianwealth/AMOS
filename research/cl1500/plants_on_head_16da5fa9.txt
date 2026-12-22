@@ -1,0 +1,139 @@
+FFFFFFFFF                                                                [100%]
+================================== FAILURES ===================================
+____ test_p1_a_close_restated_between_two_steps_is_named_as_the_legs_drift ____
+
+    def test_p1_a_close_restated_between_two_steps_is_named_as_the_legs_drift():
+        # 2026-01-02 was consumed at 104.0 (a stale first print); the vendor now
+        # says 101.0, and the next step read 101.0 as its previous close.
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+>       got = hr.leg_drift(rows, _held_steps(), NOW)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:54: AttributeError
+______________ test_p2_twin_no_restatement_is_exactly_zero_drift ______________
+
+    def test_p2_twin_no_restatement_is_exactly_zero_drift():
+>       got = hr.leg_drift(_healthy(), _held_steps(), NOW)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:61: AttributeError
+__ test_p3_a_uniform_back_adjustment_of_history_is_drift_only_at_the_ex_date __
+
+    def test_p3_a_uniform_back_adjustment_of_history_is_drift_only_at_the_ex_date():
+        # The vendor back-adjusts every close before 2026-01-04 by 0.97 (a
+        # dividend); the 2026-01-04 step had consumed the unadjusted previous close.
+        now = [(d, v * 0.97 if d < "2026-01-04" else v) for d, v in NOW]
+>       got = hr.leg_drift(_healthy(), _held_steps(), now)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:70: AttributeError
+___________ test_p4_a_leg_flat_over_the_restated_bar_is_not_charged ___________
+
+    def test_p4_a_leg_flat_over_the_restated_bar_is_not_charged():
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+        steps = [_step("2026-01-01", False, ["2026-01-01"]),
+                 _step("2026-01-02", False, ["2026-01-02"]),     # flat into 01-02
+                 _step("2026-01-03", True, ["2026-01-03"], trades=1),
+                 _step("2026-01-04", True, ["2026-01-04"])]
+>       got = hr.leg_drift(rows, steps, NOW)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:84: AttributeError
+____ test_p5_a_multi_bar_step_that_traded_is_unattributed_and_not_charged _____
+
+    def test_p5_a_multi_bar_step_that_traded_is_unattributed_and_not_charged():
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+        steps = [_step("2026-01-01", True, ["2026-01-01"]),
+                 _step("2026-01-03", False, ["2026-01-02", "2026-01-03"], trades=1),
+                 _step("2026-01-04", False, ["2026-01-04"])]
+>       got = hr.leg_drift(rows, steps, NOW)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:96: AttributeError
+___ test_a_multi_bar_step_with_no_trade_keeps_the_held_state_and_is_charged ___
+
+    def test_a_multi_bar_step_with_no_trade_keeps_the_held_state_and_is_charged():
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+        steps = [_step("2026-01-01", True, ["2026-01-01"]),
+                 _step("2026-01-03", True, ["2026-01-02", "2026-01-03"]),
+                 _step("2026-01-04", True, ["2026-01-04"])]
+>       got = hr.leg_drift(rows, steps, NOW)
+              ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'leg_drift'
+
+tests\test_cl1500_leg_drift.py:108: AttributeError
+_________ test_the_switch_that_would_book_the_re_mark_is_off_until_q1 _________
+
+    def test_the_switch_that_would_book_the_re_mark_is_off_until_q1():
+>       assert hr.REMARK_BOOKED is False
+               ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'REMARK_BOOKED'
+
+tests\test_cl1500_leg_drift.py:114: AttributeError
+________ test_legs_drift_ranks_legs_by_size_and_names_an_unread_series ________
+
+    def test_legs_drift_ranks_legs_by_size_and_names_an_unread_series():
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+        state = [dict(s, strategy_id="BIG") for s in _held_steps()]
+        state += [dict(s, strategy_id="NOREAD") for s in _held_steps()]
+        reg = [{"strategy_id": "BIG", "instrument": "X", "interval": "1d"},
+               {"strategy_id": "NOREAD", "instrument": "Y", "interval": "1d"}]
+>       got = hr.legs_drift(rows, state, reg, {SER: NOW})
+              ^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.testing.holder_restatement' has no attribute 'legs_drift'
+
+tests\test_cl1500_leg_drift.py:125: AttributeError
+_____________ test_the_activity_line_names_the_largest_leg_drift ______________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kt3epyio/ptlx8nqjjj/pytest-of-info/pytest-0/test_the_activity_line_names_t0')
+
+    def test_the_activity_line_names_the_largest_leg_drift(tmp_path):
+        import json
+        from adaptive_apex.alerts import activity
+        root = tmp_path
+        (root / "data" / "tester").mkdir(parents=True)
+        (root / "data" / "cache").mkdir(parents=True)
+        rows = _consumed([("2026-01-02", "2026-01-01", 100.0, 104.0),
+                          ("2026-01-03", "2026-01-02", 101.0, 99.0),
+                          ("2026-01-04", "2026-01-03", 99.0, 102.0)])
+        (root / "data" / "tester" / "consumed_bars.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        (root / "data" / "tester" / "t1_state.jsonl").write_text(
+            "".join(json.dumps(dict(s, strategy_id="LEG-X")) + "\n" for s in _held_steps()),
+            encoding="utf-8")
+        (root / "data" / "tester" / "registry.jsonl").write_text(
+            json.dumps({"strategy_id": "LEG-X", "instrument": "X", "interval": "1d"}) + "\n",
+            encoding="utf-8")
+        (root / "data" / "cache" / "X_daily.csv").write_text(
+            "date,value\n" + "".join(f"{d},{v}\n" for d, v in NOW), encoding="utf-8")
+        text, _day = activity._restated(str(root))
+>       assert "LEG-X" in text and "+2.9%" in text
+E       AssertionError: assert ('LEG-X' in '1 of 3 consumed returns restated by the vendor since T1 booked them, 0 series unread; booked returns unchanged (re-marking waits on Q1)')
+
+tests\test_cl1500_leg_drift.py:151: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1500_leg_drift.py::test_p1_a_close_restated_between_two_steps_is_named_as_the_legs_drift
+FAILED tests/test_cl1500_leg_drift.py::test_p2_twin_no_restatement_is_exactly_zero_drift
+FAILED tests/test_cl1500_leg_drift.py::test_p3_a_uniform_back_adjustment_of_history_is_drift_only_at_the_ex_date
+FAILED tests/test_cl1500_leg_drift.py::test_p4_a_leg_flat_over_the_restated_bar_is_not_charged
+FAILED tests/test_cl1500_leg_drift.py::test_p5_a_multi_bar_step_that_traded_is_unattributed_and_not_charged
+FAILED tests/test_cl1500_leg_drift.py::test_a_multi_bar_step_with_no_trade_keeps_the_held_state_and_is_charged
+FAILED tests/test_cl1500_leg_drift.py::test_the_switch_that_would_book_the_re_mark_is_off_until_q1
+FAILED tests/test_cl1500_leg_drift.py::test_legs_drift_ranks_legs_by_size_and_names_an_unread_series
+FAILED tests/test_cl1500_leg_drift.py::test_the_activity_line_names_the_largest_leg_drift
+9 failed in 3.01s
