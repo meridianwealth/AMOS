@@ -658,3 +658,33 @@ verbatim, and are graded and used as such.
   remove it.
 
 **Four-step: step 2 of 4 (again, for O-R)**
+
+## 20. Step 3 again: O-R refined against the store, and the recommendation restated
+
+**O-R alone is not adopted.** On our store it cures 2 of the 34 breaks and inherits 15 (section 18), and the
+premise it rests on is contradicted by the vendor's own other page and by 4.3% of our split records (section 19).
+On TECH, the case this cluster exists for, the rebuilt series still steps x15.4 across 2022-11-30.
+
+**Refined: O-R as a COMPLEMENT to O2''(a) (named O2''(a)+R).** Where a break's raw close agrees with its record
+(the CURES class), serve the rebuilt series instead of the cut, so nothing is withheld. Everywhere else, the cut as
+before. Broken here on its own terms:
+- **It changes the served field.** With no dividend record cached, the rebuild is split-only, while the leg declares
+  `adjusted_close` (splits AND dividends). Serving a split-only series under that name mixes two methods in one
+  series, which the vendor itself warns against (section 19: *"check the method before you combine data from two
+  sources"*). Making it honest needs every dividend for the stem fetched to today: a new vendor data dependency,
+  with its own row and ruling, not a refinement of this one.
+- **It reaches 2 of 34 breaks (6%)** on this store, and the case it cannot reach is the one that matters.
+- **It re-opens nothing settled.** S5-C (R-F70-S4-S5) would read a rebuilt series as "a ratio applied", which is
+  a further §46.3 question of its own.
+So O2''(a)+R is NAMED for the ruling as a follow-up that becomes possible once dividend records are fetched, and is
+**not recommended now.**
+
+**What section 19 adds to O2''(a) without changing it:** the vendor confirms that corrections overwrite with no
+trace. That is the reason O2''(a) keys a cut on a SECOND reference (the intraday series, a kept vintage), never on
+the vendor's own record list alone, and it is the vendor-side mechanism behind CL-1500 (BTC restated next day).
+
+**Recommendation, restated, unchanged:** adopt **O2''(a)** as built PROVISIONAL (c02ff031, `CUT_SERVED` off until
+the S5 §46.3 ruling). O-R is not adopted. O2''(a)+R is named as a follow-up gated on a dividend fetch, with its own
+row.
+
+**Four-step: step 3 of 4 (restated after O-R)**
