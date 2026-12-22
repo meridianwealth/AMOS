@@ -128540,3 +128540,51 @@ Research note: `research/R-F268-account-cash.md`. B: Kraken's `BalanceEx` page, 
 RULINGS: none yet. CL-1501 is within the delegation interval, and nothing was self-resolved.
 
 FILES. Build 93347e49: `adaptive_apex/runtime/account_cash.py` (new), `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `tests/test_f268_account_cash.py` (new), `tests/test_cl536_t2_unknown_order.py`, `tests/test_f268_pilot_book.py`, `tests/test_f268_venue_symbol_and_price.py`, `research/R-F268-account-cash.md` (new), `research/data/R-F268-account-cash/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1866 — F348 / CL-1465 FIXED at 05e789ba: crowding v2 is switched into the attention index by R-CL1436-1, RULED yes (addendum 1834); an applied phase record names its ruling, and a phase recorded held off stays held off (session A11, worktree wt-A11, 2026-12-22)
+
+**The row (R4, with file and quote).** CL-1465 (vault `05-build/open-items.md`), the residual of F341 /
+CL-1436: `adaptive_apex/prospecting/crowding.py` read `#: R-CL1436-1, UNRULED: the pre-registered RED
+branch holds the term off.` and `APPLY_TO_INDEX = False`, so every phase record said applied False and
+`phase_crowding` handed every patch None (C-O13 unmet). The ledger step answered: addendum 1834 item (1)
+rules R-CL1436-1 yes, Hussain's words *"yes for ruling 1"*. Dispatched from batch B-2026-12-22 (Hussain,
+*"batch approved"*). Note `research/R-CL1465-crowding-switch-on.md`; the research behind the switch is
+`research/R-CL1436-1-crowding-measure.md` (A1, READY at 6c5dffec).
+
+**What was built.**
+* `APPLY_TO_INDEX = True`, under a dated note citing addendum 1834; the struck-by-note UNRULED line is kept.
+* `APPLIED_REASON`: an applied phase record's `reason` names R-CL1436-1, the date and addendum 1834, so a
+  reader of the phase-record store (`crowding.boundary_rows`) sees on whose authority a phase was applied.
+* Dated notes on the two comments that still said the term was held off (`crowding.py`'s caller block and
+  `scripts/run_prospecting.py`'s F341 block).
+
+**What it does that the check does not require.** It records its authority in the store, and it pins the
+ratified frozen-phase rule: a phase recorded held off stays held off for that phase, so the switch is never
+a retroactive rewrite of a recorded phase.
+
+**Measured on our stores** (2026-12-22, live tree): the prospecting store directory holds no phase record of
+crowding (the store `scripts/run_prospecting.py` writes through `crowding.record_boundary` is absent;
+`research/R-CL1465-crowding-switch-on.md` section 4); the loops run `releases/current` at 0ba5bb7e (2026-12-07), which carries neither
+F341's caller (6d2e8af0) nor this switch. So no phase is recorded held off, and the first record written
+after an adopt carrying this commit is applied (2026-Q4 if adopted before 2027-01-01, else 2027-Q1).
+
+**Break test (note section 7):** seven items, all held on first reading; caught in test: none. No
+simulation leg is owed: no figure moves beyond the ruled flag.
+
+**Tests.**
+* `tests/test_cl1465_crowding_switched_on.py`: 5 collected, 5 passed; on 28488de9, 3 plants failed and 2
+  twins passed.
+* `tests/test_cl1436_crowding_wired.py`: 6 collected, 6 passed before and after. One twin,
+  `test_twin_held_off_record_leaves_the_index_unchanged`, edited by function identity: it asserted the
+  flag's old value and now asks for the held-off branch by `apply=False`.
+* Focused (`tools/suite_time.py focused --run`): focused: 246 collected, 246 passed.
+
+LEFTOVERS:
+* the live loops run release 0ba5bb7e, which has neither F341's caller nor this switch; the term reaches the live index only after an adopt carrying both, which is Hussain's act: `LIMIT — the switch waits on the next adopt, CL-1465`
+* about 39 to 48% of null patches take a term below 0.5, and steady crowding is invisible to the time-series reading (R-CL1436-1 sections 5 and 7), ruled with the limit stated: `LIMIT — crowding v2 null-patch spread and steady crowding, CL-1465`
+
+RULINGS: none outstanding. R-CL1436-1 was RULED yes by Hussain on 2026-12-21 (addendum 1834) and is applied here.
+
+FILES. `adaptive_apex/prospecting/crowding.py`, `scripts/run_prospecting.py`,
+`tests/test_cl1465_crowding_switched_on.py`, `tests/test_cl1436_crowding_wired.py`,
+`research/R-CL1465-crowding-switch-on.md`, `MILESTONE_LEDGER.md` (this addendum).
