@@ -129,3 +129,45 @@ the amendment text) was not read, and nothing rests on it.
 * They give no reason to revive O3. Kraken's `deadline` is a send-latency bound at the venue, not
   a quote-age bound.
 
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: O1' with O4b.** In `_live_order_held`, after `_bounded_sizing` and
+`_quote_read`, refuse the send (state REFUSED, why named, journalled as every other refusal) when:
+* (i) **divergence:** `abs(quote_px / decision_px - 1) > 0.20`, where `quote_px` is the same
+  venue-symbol quote `_sizing_price` read. **Provenance of 0.20:** chosen a priori, informed by
+  data. On T2's 35-name roster over the last 500 bars, it refuses 2 of 17,500 real one-session
+  moves (0.011%), and it refuses every x100, /100 and 82%-low quote and 90.1% of wrong-instrument
+  quotes (§1). It equals LULD's widest band for a stock above $0.75 (B, §2), applied here to a
+  horizon of up to a session where LULD's is five minutes;
+* (ii) **no decision price:** `decision_px` is absent. The band cannot be checked, and the
+  decision itself is not on the record, so the send fails closed. This follows the estate's rule
+  that an unreadable input refuses (CL-1501's cash check);
+* (iii) **IBKR, no grade:** `reference_grade == "NO_ANSWER"` on an IBKR event, once CL-1332/1333
+  request `6509`. This needs no number (`verdict_of`'s own rule). It lands with that build and not
+  before (§1, O4b);
+* **no age bound** (O3 is blind on both venues' present clocks), and **no realtime-only rule**
+  (O4a re-rules R-CL286-1's settled ground).
+
+**Why not the others, after step 2:**
+* 10% refuses 33 times as many real moves (66) to catch 4.7 points more wrong-instrument quotes,
+  and the size of what it misses is already bounded by CL-1372.
+* The sigma band (O2) needs two numbers and refuses more at equal catch.
+* O5 is a venue order-type change. Kraken already collars the fill (MPP); IBKR's side is NOT
+  USED. It is named as a follow-on, not taken in this ruling.
+
+**What O1' does that the row's check does not require:**
+* It catches the wrong-INSTRUMENT and wrong-unit ORDER, not just a wrong quote, because the quote
+  is read from the very venue symbol the order goes to.
+* It names the decision price's absence as a refusal, so a send with no decision on record no
+  longer goes out sized by the quote alone.
+* Each refusal states the two prices and the band, so a refused order says why and who decides.
+
+**The ask for Hussain (one question):** *"T2's live order edge sends a market order however far
+the venue's quote lies from the decision price. Refuse the send when the quote is more than 20%
+from the decision price, or when there is no decision price (on the last 500 days of T2's 35
+names that refuses 2 of 17,500 real moves and every wrong-unit quote), and on IBKR when the venue
+gives no data grade; with no age limit, because neither venue's clock can measure one today?"*
+**Default if unanswered:** no refusal (today's behaviour: the size is bounded and the grade
+recorded). Nothing is built on this ruling before he answers.
