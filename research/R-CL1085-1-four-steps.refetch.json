@@ -6,197 +6,218 @@
    "key": "0415f1a2503c3581",
    "url": "https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm",
    "verdict": "SUMMARY-ONLY",
-   "why": "WebFetch confirmed all six quotes and paragraphs; no verbatim text",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "sec.gov exhibit quotes returned only via summarizer; archive blocked",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "04d8a4cbe085b391",
    "url": "https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097",
    "verdict": "SUMMARY-ONLY",
-   "why": "Second quote reported; first only paraphrased by tool",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "both quotes via summarizer only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "0c597f7400ad7a0d",
    "url": "https://docs.kraken.com/api-reference/trading/add-order.md",
    "verdict": "UNFETCHABLE",
-   "why": "Not fetched; ledger row, no quote",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "markdown variant not fetched",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "1da902f31c237653",
    "url": "https://sre.google/sre-book/release-engineering/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "2242de9acb6dca64",
    "url": "https://docs.kraken.com/api/docs/rest-api/add-order",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "22b567ad06f27361",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-orders-info",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "237d703d6600128c",
    "url": "https://sre.google/workbook/canarying-releases/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Both quotes reported via tool; no verbatim read",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "both quotes via summarizer paraphrase, no verbatim text",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "3377f5228284e946",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-open-orders",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quotes and status values reported via tool only",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "quotes via summarizer; cl_ord_id wording differs across pages",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "469c422f8874c3ac",
    "url": "https://sre.google/sre-book/release-engineering/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Three quotes reported present via tool summary only",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "three quotes seen only through summarizer output",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "474fd7f921cb807f",
    "url": "https://docs.kraken.com/api/docs/websocket-v1/addorder",
    "verdict": "SUMMARY-ONLY",
-   "why": "validate text reported via tool; no verbatim",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "validate quote via summarizer only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
+  },
+  {
+   "key": "500d3ebc8ec676fd",
+   "url": "https://arxiv.org/abs/2607.27070",
+   "verdict": "UNFETCHABLE",
+   "why": "only abstract page summarized; absence claim not evidence",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "63f16579dfa4ccc2",
    "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py",
    "verdict": "SUMMARY-ONLY",
-   "why": "Docstring, call and docs note reported via tool only",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "docstring via summarizer; last 23k chars unread",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "77b70668e16e0ade",
    "url": "https://ar5iv.labs.arxiv.org/html/2007.05760",
    "verdict": "SUMMARY-ONLY",
-   "why": "Finding 5 quote and 400% reported via tool only",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer says quote is defects finding; 35k chars unread",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "79b243984f89901a",
    "url": "https://web.archive.org/web/2022id_/https://www.sec.gov/litigation/admin/2013/34-70694.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "Archive URL not fetched; ledger row, no quote",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "web.archive.org blocked by fetch tool",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "8015b51a46b5e6f7",
    "url": "https://docs.kraken.com/api/docs/rest-api/add-order",
    "verdict": "SUMMARY-ONLY",
-   "why": "Four quotes reported; validate-funds absence per tool only",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "Kraken quotes via summarizer only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "83059e6e36ee6616",
    "url": "https://martinfowler.com/articles/feature-toggles.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "Three quotes reported via tool; no verbatim read",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "quotes returned by summarizer only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "8d5f21097b8b679e",
    "url": "https://ar5iv.labs.arxiv.org/html/1907.06157",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only; 102.8k page, offset not read",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "8da442f03a4b0ad3",
    "url": "https://web.archive.org/web/2022id_/https://www.sec.gov/Archives/edgar/data/1569391/000119312513401173/d613486dex101.htm",
    "verdict": "UNFETCHABLE",
-   "why": "Archive URL not fetched; ledger row, no quote",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "web.archive.org blocked by fetch tool",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "b13f3358a2eee0bc",
    "url": "https://www.freqtrade.io/en/stable/stoploss/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "b7780794fe272cdc",
    "url": "https://forum.fixtrading.org/t/states-of-orders-after-system-failure/5097",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "b906ed9fe36e1588",
    "url": "https://docs.kraken.com/api/docs/rest-api/get-open-orders",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "c511edca432aed18",
    "url": "https://raw.githubusercontent.com/freqtrade/freqtrade/develop/freqtrade/freqtradebot.py",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; 123,399 chars matches reported length",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only; final 23k chars unread",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "c7cceabeb7e34e27",
    "url": "https://ar5iv.labs.arxiv.org/html/1907.06157",
    "verdict": "SUMMARY-ONLY",
-   "why": "All five quotes reported with sections via tool; Knight mentioned",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "all five quotes via summarizer; last 2.8k chars unread",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
+  },
+  {
+   "key": "c8067ab5a333f08e",
+   "url": "https://arxiv.org/abs/2610.34787",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote via summarizer of abstract page only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "d89ab800656c801d",
    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "Both quotes reported as one sentence via tool",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "both quotes via summarizer only",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "d8d9f739f24efdf9",
    "url": "https://www.postgresql.org/docs/current/wal-intro.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "e46cfc8409cf7fb7",
    "url": "https://ar5iv.labs.arxiv.org/html/2007.05760",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size reported 135k, not 337k chars",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only; 35k chars unread",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "eb6e5b5dbe2acebc",
    "url": "https://martinfowler.com/articles/feature-toggles.html",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "f2ec242041bf9ef0",
    "url": "https://sre.google/workbook/canarying-releases/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   },
   {
    "key": "f304c6df61de017b",
    "url": "https://docs.kraken.com/api/docs/websocket-v1/addorder",
    "verdict": "SUMMARY-ONLY",
-   "why": "Fetched via tool; size/hash unverifiable",
-   "run": "3f58c7e0-a653-40be-abba-4d3071c202fe"
+   "why": "summarizer-only reading",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
+  },
+  {
+   "key": "fc7c44345c85d5c9",
+   "url": "https://arxiv.org/abs/2608.03616",
+   "verdict": "SUMMARY-ONLY",
+   "why": "first quote via summarizer; second reported absent, unchecked",
+   "run": "3fdca117-3f49-435b-838d-2a167cb2838e"
   }
  ],
  "runs": [
@@ -226,6 +247,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 28
+  },
+  {
+   "session_id": "3fdca117-3f49-435b-838d-2a167cb2838e",
+   "cost_usd": 0.21326420000000007,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 31
   }
  ]
 }
