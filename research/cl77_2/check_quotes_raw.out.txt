@@ -1,0 +1,7 @@
+benjamini_bogomolov 1bd11029e6ccdf7d 362987 OK:when the error measure is averaged over 
+bogomolov_heller 29ce5a096590d858 791879 OK:A natural choice for a selection rule is
+zehetmayer_2005 FETCH FAIL HTTPError HTTP Error 403: Forbidden
+gandy_hahn_2014 83a0743a121b6abf 432167 OK:the decision reported is mainly determin
+gandy_hahn_2016 d44c22d803b9e48d 532992 OK:merely increasing the number of samples 
+phipson_smyth 007e46646e74b078 153392 MISS:the only penalty for choosing m small is
+zehetmayer_posch_2012 ccd89477331754fe 125736 OK:designs where the selection in the inter | OK:the testing procedures based on the pool

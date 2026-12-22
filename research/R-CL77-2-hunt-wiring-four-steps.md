@@ -280,3 +280,28 @@ No spawn and no promotion changes.
 
 **Provisional defaults inside it:** the continuation is ON in the nightly job (R-CL77-1's default, decided here at
 the wiring act). The quarter is RUN-date keyed. The job's CPU budget is reported, not enforced.
+
+## 6. Step 2 (raw-byte pass) — every quote compared with its source's own bytes (2026-12-22, A9)
+
+*Dated, 2026-12-22, after the results of section 5.* ask_readiness read section 2's quotes as outside any step 2
+(its heading does not open "Step 2"), and section 2's quotes came through a fetch tool's reader. This step reads
+each source RAW (`research/cl77_2/check_quotes_raw.py`, output beside it), strips tags and compares verbatim.
+
+| Grade | Source, locator (sha256 of the bytes read) | Verbatim quote | Bears on |
+|---|---|---|---|
+| A | Benjamini & Bogomolov, arXiv 1106.3670v1, https://arxiv.org/html/1106.3670v1 (`1bd11029e6ccdf7d`) | *"when the error measure is averaged over the selected families, the expectation is not controlled"* | control after a selection needs the selection built in |
+| A | Bogomolov & Heller, JASA 2013, arXiv 1207.0187v3, https://arxiv.org/html/1207.0187v3 (`29ce5a096590d858`) | *"A natural choice for a selection rule is the set of rejected hypotheses by the BH procedure at level"* q1 | a BH screen is a recognised selection (replicability target) |
+| A | Gandy & Hahn 2014, Scand J Stat, arXiv 1209.3963v8, https://arxiv.org/html/1209.3963v8 (`83a0743a121b6abf`) | *"the decision reported is mainly determined by the Monte Carlo simulation"* | W0's fixed-draw record near the bar is Monte Carlo noise |
+| A | Gandy & Hahn 2016, Scand J Stat, arXiv 1402.3019, https://arxiv.org/html/1402.3019 (`d44c22d803b9e48d`) | *"merely increasing the number of samples does not provide a guarantee on the decision of each hypothesis"* | sequential stopping (W1b's continuation), not a bigger fixed B |
+| A | Phipson & Smyth 2010, SAGMB, arXiv 1603.05766v1, https://arxiv.org/html/1603.05766v1 (`007e46646e74b078`) | *"When exact p-values are used, the only penalty for choosing m small is a loss of statistical power to reject the null hypothesis."* (the raw text renders the symbol twice, "m m", from its MathML; the words are verbatim) | a floor costs power, not validity |
+| A | Zehetmayer & Posch 2012, BMC Bioinformatics 13:81, doi 10.1186/1471-2105-13-81, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3496575/fullTextXML (`ccd89477331754fe`) | *"designs where the selection in the interim analysis is based on an FDR threshold"*; *"the testing procedures based on the pooled data from both stages can give a considerable improvement in power compared to tests based on the second-stage data only"* | screen selection by FDR is a controlled design; W2's literature is not empty |
+
+**NOT USED:** Zehetmayer, Bauer & Posch 2005, *Bioinformatics* 21(19), doi 10.1093/bioinformatics/bti604. The
+publisher's page refused a raw fetch (HTTP 403), so section 2's quote from it is not verified against bytes, and
+no reading rests on it now. Zehetmayer & Posch 2012 (above, read raw) carries the same two-stage point. Also NOT
+USED, requested by DOI through amos-assistant: Benjamini & Yekutieli 2005 (10.1198/016214504000001907), Harvey &
+Liu 2015 (10.3905/jpm.2015.42.1.013), Heller, Bogomolov & Benjamini 2014 (PNAS 111(46)).
+
+**What this changes against step 1:** nothing in step 1's breaks moves. W2's literature is not empty (section 5's
+correction, now raw-verified); W2 still breaks on the quarter's delay and on double control of the set the weekly
+judge BHY already controls.
