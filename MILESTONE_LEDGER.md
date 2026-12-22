@@ -129091,3 +129091,39 @@ LEFTOVERS:
 RULINGS: none yet. CL-1507 needs no ruling (its cell reads no). No PROVISIONAL.
 
 FILES. `adaptive_apex/health/loop_stages.py`, `adaptive_apex/health/decision_quality.py`, `tests/test_cl1507_loop_stages_store_shapes.py`, `research/R-CL1507-loop-stages-store-shapes.md`, `research/cl1507/measure_cl1507_live_derive.py` (d5e36dc9); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1883 — F03 / CL-1171 FIXED at b2f6af90: T2 condition (b) reads NOT CHECKED, never MET, and gates nothing until a spec's own in-sample fill rate is stored, with the family plan's departure carried as information (R-CL1171-1 option O4r, RULED by Hussain in addendum 1863) (session A8, worktree wt-A8, 2026-12-22)
+
+**The row.** CL-1171: `t2_live_run` passed `expected_trade_range=(1, 10 ** 6)` against a count of per-leg fills. So (b) read MET for every strategy with one fill, and the gate's record said it had been checked.
+
+**The ruling.** R-CL1171-1 O4r, Hussain, 2026-12-22, *"ys for ruling 3"* (addendum 1863). Four steps: `research/R-CL1171-1-trade-range-four-steps.md`, with pre-registration 52c449aa, gate dd3624d2 and results da04ad34. On the live census, 10 of 49 strategies can be measured and 2 depart from their family plan. Under clustered fills a family-plan 99% band refused 8.7-10.1% of strategies trading as planned.
+
+**Built (b2f6af90).**
+- `promotion_judge.trade_count_reading` (new) returns reading NOT CHECKED, the unit (fills: a round trip is 2), the count and `gates: False`. Where the caller has the family plan, it adds the expected fills (2 x N x years), the ratio and the exact one-sample Poisson tails.
+- `t2_promotion_gate` puts (b) in no condition. It carries the reading as `T2GateResult.b_trade_count` and says "(b) NOT CHECKED" in its reason. `expected_trade_range` is accepted and not read, so the 14 other callers (tests and gates) are unchanged.
+- `t2_live_run` passes the family plan (`sesoi.N`, over `verified_on` to the judge day), no range, and records `b_trade_count` on the holding status.
+
+**What the mechanism does that the check does not require.** It makes the gate's record truthful about a condition it did not check, it states the unit, and it puts the two measured departures (S-BG-0239, S-BG-15164) where the owner reads the status.
+
+**The one test line moved, by function identity.** `test_t2_promotion.test_each_condition_fails_the_gate_alone` asserted that 0 fills fails, which it did through the old (b). The ruling removes (b)'s refusal, so the line now passes no shortfall mean, as a zero-fill strategy has none, and (c) refuses it. The intent, that a zero-fill strategy never promotes, holds, and `test_twin_zero_fills_with_no_shortfall_mean_never_promotes` pins it. Collected: 6 before and after.
+
+**Proof.**
+- `tests/test_cl1171_b_not_checked.py`: run against HEAD 75137b80's `promotion_judge` and `t2_live_run` (loaded from `git show`), 6 plants FAIL and 3 twins PASS (`research/data/R-CL1171/plants_on_head_75137b80.txt`). With the build: 9/9. Committed WITH the fix, not ahead of it (addendum 1877's lesson).
+- The 61 test files that touch the gate or the runner: 952 passed.
+- Focused (test-select-5 direct, 58 files): 895 collected, 895 passed. Live lane: 1 collected, 1 passed (`research/data/R-CL1171/focused_paths.txt`).
+- Simulation leg: `scripts/mc_cl1171_b_not_checked.py`, GREEN at da04ad34.
+
+**Break-test, the seven items** (the note's step 4 and section 5). No holdout or labels. The live census is n = all. No uncounted trials: one gate run, recorded. No cost. A settled ruling it re-opens: none; it carries out 1863. A duplicate module: none; O3, a replay, would have duplicated T0 parity and was dropped.
+
+**F03's state.**
+- CL-1483 FIXED (addendum 1855) and CL-1171 FIXED (this addendum).
+- CL-1441 is in F358, FIXED (addendum 1877).
+- CL-1506 (MXNZAR's unit step) joined F03 after the hand and is not built here.
+
+LEFTOVERS:
+* T2 condition (b) gated nothing and read MET: built in b2f6af90. `FIXED CL-1171`
+* (b) gains a test only when a spec's in-sample fill rate is stored, then O2's two-sample exact Poisson test, by its own row and ruling. `LIMIT CL-1171`
+
+RULINGS: R-CL1171-1 (CL-1171) RULED by Hussain, 2026-12-22, *"ys for ruling 3"* (O4r), recorded in addendum 1863. No new ruling asked.
+
+FILES. `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl1171_b_not_checked.py`, `tests/test_t2_promotion.py`, `research/R-CL1171-1-trade-range-four-steps.md`, `research/data/R-CL1171/` (census, plants on head, focused output), `scripts/mc_cl1171_b_not_checked.py`, `artifacts/mc_cl1171_b_not_checked/`, `MILESTONE_LEDGER.md` (this addendum).
