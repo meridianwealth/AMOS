@@ -110,3 +110,32 @@ The alternative is O2: keep the plant and turn the step off inside it. It is rej
 a configuration the live code no longer runs.
 
 **Four-step: step 3 of 4**
+
+
+## 4. Step 4a: pre-registration (fixed before the gate runs on its seeds)
+
+**Simulation leg:** scripts/mc_cl1520_s9_replant.py
+
+- *Gate:* `scripts/mc_cl1520_s9_replant.py` (committed with this section). It loads
+  `scripts/mc_f70_data_acts.py` as it is in this tree (blob recorded) and applies the gate's own `main()`
+  pin (`NON_US_ADJUSTED_DEFAULT` False). It turns `LOCATED_STEP` on in-process, because the switch is
+  parked. Each arm runs in its own process.
+- *Arms:* `none`; `both` (O1: `witness_unrescaled` False AND `split_adjust._young_seam` False);
+  `single_cl261` (today's `trust_witness`); `single_hold` (the young-seam consult off only).
+- *Seeds:* fresh, chosen a priori: 20270301 and 20270302. Neither has been run before this commit.
+  Seed 20261013 was used in step 1 and for one smoke run of this script. That smoke run first showed
+  S5 False on every arm, because the harness lacked the gate's `main()` pin; it was fixed before this
+  section, and is disclosed here.
+- *Criteria, each on both seeds:*
+  - **C1:** `none` reads S9 True.
+  - **C2:** `both` reads S9 False with `s9a_young_read_already_adjusted` > 0, so it is red by the fault,
+    not by starvation.
+  - **C4:** the whole gate under `both` reads S9 False.
+- *Reported, deciding nothing:*
+  - the single-defence arms (predicted S9 True: the series is doubly defended);
+  - the other invariants under `both` (predicted all True).
+- *Outcome rule:* GREEN if C1, C2 and C4 hold on both seeds. Otherwise RED, and O1 is not recommended.
+- *Materiality:* any arm that misses its criterion on either seed decides the outcome. There is no
+  tolerance, because every criterion is a boolean.
+
+**Four-step: step 4 of 4 (pre-registered; results to follow)**
