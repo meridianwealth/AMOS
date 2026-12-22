@@ -129191,3 +129191,24 @@ CL-1119's defect, that the cap refuses sizes and pairs nothing is ruled to send,
 RULINGS: R-CL1119-1 (CL-1119) RULED by Hussain, 2026-12-22, *"ys"* (O4': keep the 0.001 BTC cap; re-rule it with any larger Kraken order size). Nothing self-resolved.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1887 — F268 / CL-1119 FIXED as RULED at e9742667: Kraken's 0.001 BTC defensive cap is kept (R-CL1119-1, addendum 1886), and its refusal names the ruling (session A3, worktree wt-A3, 2026-12-22)
+
+**The ruling built.** R-CL1119-1, RULED by Hussain at A3's terminal, *"ys"* (addendum 1886): keep `MAX_QUANTITY_BTC = 0.001`, and re-rule it in the same act as any larger Kraken order size.
+
+**What was built.** `adaptive_apex/execution/live_kraken_adapter.py` `submit_order`: the cap's comment records the ruling. A refused order now reads *"(kept by ruling R-CL1119-1, ledger addendum 1886): a Kraken order above it needs a ruled order size"*. Before, it told the reader to *"raise this constant"* by hand. No number moved.
+
+**CL-1119's defect answered.** The row named that the cap refuses sizes and pairs. The four steps (`research/R-CL1119-1-kraken-cap.md`) measured that it refuses no ruled order: the GBP 25 pilot is at most 0.00058 BTC at the year's low of 43,020, and the cap is 43-97 USD per order. Its one trigger (BTC below 25,000, or a larger ruled size) is named in the ruling and pinned by a test.
+
+**Proof.**
+- `tests/test_cl1119_kraken_cap_trigger.py`: 3 collected before the edit and 4 after (one added: the refusal names its ruling); 4 passed.
+- The 301 tests touching the Kraken adapter passed.
+- Gate `scripts/mc_cl1119_1_cap.py`, re-run to scratch: GREEN. Its record `artifacts/mc_cl1119_1_cap.json` is unchanged.
+
+**Simulation leg:** scripts/mc_cl1119_1_cap.py (four steps: gate 23336854, run GREEN 30ded1c7).
+
+**Break-test.** Step 4 of the note ran the seven items before the ask. The build changes words, not the bound.
+
+RULINGS: R-CL1119-1 RULED by Hussain, 2026-12-22, *"ys"* (addendum 1886), built here. Nothing self-resolved.
+
+FILES. Build e9742667: `adaptive_apex/execution/live_kraken_adapter.py`, `tests/test_cl1119_kraken_cap_trigger.py`. Four steps: `research/R-CL1119-1-kraken-cap.md` (and its `.refetch.json`, `.verify.json`), `scripts/mc_cl1119_1_cap.py`, `artifacts/mc_cl1119_1_cap.json`, `research/data/R-CL1119-1/`. This commit: `MILESTONE_LEDGER.md` (this addendum).
