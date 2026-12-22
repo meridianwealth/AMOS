@@ -84,3 +84,19 @@ It tests the recommendation's load-bearing claim: that O5 (i) becomes a carrier 
 - **K2 (residue):** the rows not carried by the candidate list are counted and named. Each must be one of: an act (O5 (ii)), an unrecommended ask (O5 (iii)), or a ruling whose RULINGS line carries no R-id PROVISIONAL. Any other is a miss and FAILS the gate.
 - **Seeds:** the census is deterministic. A bootstrap over the 44 rows reports K1's share with a 95% interval on the fixed seeds 1459 and 14591 and one fresh `--seed`. It decides nothing.
 - **Materiality:** K1 or K2 failing on any one row sends the recommendation back to step 3.
+
+## 5. Results (gate e790e6dc, pre-registration c37e8b2d)
+
+`py -3.14 scripts/mc_cl1459_ask_carrier.py --seed 22122026` gave **VERDICT GREEN**. Output: `research/data/R-CL1459/gate_ask_carrier_e790e6dc.txt`. Derived from data: the live ledger, the vault build order and the CL-1514 reads.
+
+- **P1 and P2 RED on today's reader, made by the candidate. T1 not made by either. T2 over-counted, as pre-registered.** This confirms the defect: today's `made_provisional` cannot read the ledger's current wording.
+- **Presentation list:** today 275 items (133 unsettled); with the candidate, 337 (193 unsettled), so **62 more provisionals are visible**. That matches step 1's 62, over-count included.
+- **K1 PASS:** 20 of the 44 rows cite an addendum the candidate reads as made, and all 20 are listed unsettled. Today's list carries 12. Bootstrap share carried: 0.455, 95% interval 0.318 to 0.591 on every seed; it decides nothing.
+- **K2 PASS:** the 24 residue rows are all in named classes:
+  - **15** cite a RULINGS line with no PROVISIONAL R-id (CL-878, CL-970, CL-679, CL-1004, CL-361, CL-728, CL-762, CL-856, CL-911, CL-722, CL-880, CL-1339, CL-1080, CL-801, CL-1367);
+  - **5** are acts (CL-1049, CL-935, CL-664, CL-1265, CL-1041);
+  - **4** are unrecommended asks (CL-767, CL-910, CL-979, CL-881).
+
+**What the results add that step 3 did not state.** Fixing the reader carries 20 of 44, not most of them. **15 are asks raised outside any provisional**, in LEFTOVERS, proposals or questions put to him: no reader would present them even with the fix. Under the recommendation's own refinement 3 ("any the re-read finds"), each takes a door row whose Needs-a-ruling cell reads YES, owned by amos-assistant, so the rulings sitting presents it. That follows step 3; it is not a new option, and the recommendation stands.
+
+**READY state:** to be read by `tools/ask_readiness.py` on this note at its results commit. The recommendation and the provisional reading in refinement 1 go to amos-assistant.
