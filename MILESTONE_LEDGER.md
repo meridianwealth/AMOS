@@ -128754,3 +128754,63 @@ RULINGS: none yet; none needed (a record of re-verification, no code, no figure)
 FILES. `MILESTONE_LEDGER.md` (this addendum).
 
 LEFTOVERS: none
+
+## Addendum 1876 — F336 / CL-1416 G3 BUILT PROVISIONAL at 303ea795: the boundary comparison that writes or withholds the targeting table's cutover, and the per-tick records it needs; by the pre-registration's words 2026-Q4 cannot be read, because no tick's table was ever kept (session A5, worktree wt-A5, 2026-12-22)
+
+Session A5, worktree wt-A5. Cluster F336-CREATION-OFF-TABLE-SOURCE, dispatched from batch B-2026-12-22 (Hussain, 2026-12-22: "batch approved"). CL-1431 and CL-1432 are A11's, DONE (addenda 1726, 1736). CL-1416's readers are A11's (1780, 1807). R-CL1416-1 Q1 was RULED B (1757), and Q2 was RULED in 1834 (*"yes for ruling 2"*). This builds G3, the open BUILD in 1807's LEFTOVERS. Note `research/R-CL1416-g3-comparison.md`.
+
+**The gap, with its file and quote.** `data/prospecting/cutover_preregistration.md` (2026-09-01) cuts over only on criteria *"each computed over the FULL phase, no partial reads"*, and says *"the table's candidates are its rows at each tick"*. Nothing kept either side per tick:
+- `targeting_table.json` and `data/loop_state/bg_data_gate.json` are rewritten whole.
+- No fabric-ledger event lists a tick's rows.
+- Backups begin on 2026-12-13.
+Nothing read a closed phase, and nothing wrote a flip. The table read `shadow` by default, not by a recorded verdict.
+
+**Built (303ea795), PROVISIONAL (ledger 0766b79b).**
+- `adaptive_apex/prospecting/cutover_comparison.py` (new) has two append-only recorders, both guarded so they never stop a tick or a sweep:
+  - `record_membership`, called by `emission.run_tick` after the table is saved, writes `data/prospecting/table_membership.jsonl`: the mode, the reference and the members, spelled by CL-1432's `row_symbols`.
+  - `gate_history`, called twice in `loop_background.prepare_instrument`, writes `data/loop_state/data_gate_history.jsonl`: each data-gate examination's key and `ready`. A failed append is logged.
+- `read_ready` reads criterion (a). `cutover_yield.read_yield` gains `table_by_day` for (b). Both attribute an examination or episode to the table in force on its day.
+- `coverage` refuses a phase with any fabric tick lacking a membership row, no table in force on its first day, or a creation day with no gate row.
+- `tick` is called on every fabric tick by `boundary_learning.run`:
+  - it reads the last CLOSED phase until two consecutive reads agree to the count;
+  - it then appends FINAL (`CUTOVER`, `HOLD` or `UNREAD`) to `data/prospecting/cutover_comparisons.jsonl`;
+  - on `CUTOVER` it writes the flip once, AFTER the FINAL row, with cutover_ref `data/prospecting/cutover_preregistration.md#cutover-<phase>-final`, as the pre-registration words it, and appends APPLIED;
+  - later movement is a REFINE row that never acts, and a hand rollback is never undone;
+  - a second consecutive HOLD records the pre-registration's finding.
+- The three stores are gitignored.
+
+**What it does that the check does not require (R3).** It keeps the per-tick records, so every later phase is readable. It refuses with the first unrecorded tick named. It settles before acting. It writes the record before the flip and retries a failed flip from it. It keeps UNREAD apart from a miss.
+
+**Evidence.**
+- `tests/test_cl1416_g3_comparison.py`, 14 collected:
+  - on HEAD 6132badf the file errors at collection;
+  - with the module dropped onto HEAD's code, 11 fail and 3 pass (`research/cl1416g3/plants_on_head_6132badf.txt`);
+  - on the build 14 of 14 pass, and 40 of 40 with the O-B and (b) reader tests.
+- Focused (`tools/suite_time.py focused --paths ... --run`): 3,027 collected, 3,025 passed, 1 skipped, 1 failed (`research/cl1416g3/focused_6132badf.txt`). The failure is ENV: `tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named` read `scripts/mc_cost_block_symbol_ns.py` as held by no commit under xdist, while 948fce99 holds it. It passes alone (`research/cl1416g3/done_index_alone.txt`).
+- Live lane: 45 collected, 45 passed.
+- Break test F336#5 (`research/data/R-CL1416/breaktest_g3.py`, run 1): 0 FAIL. Item 4 shows today's table as a proxy FAILING (a) on a world where the per-tick read PASSES.
+- Live, read-only (`research/data/R-CL1416/g3_live_measure_2026-12-22.txt`, derived from data, evidence@555c44f93508, which records both new stores ABSENT on 2026-12-22):
+  - 2026-Q3 and 2026-Q4 read UNREAD (*"27 of 27 fabric tick(s) in the phase have no membership row"* for Q3, and the same for Q4);
+  - the (b) incumbent reads sign 8,643/11,461, matching 1807's measure to the episode;
+  - 109 of today's 120 table symbols appear in today's gate keys.
+  Nothing changes today.
+- Research, graded: Akidau et al., "The Dataflow Model", PVLDB 2015 (A, full text extracted, sections 1.3, 2.3, 3.2 and 3.3.3-3.3.4 read): *"Never rely on any notion of completeness."* The other way is the same paper's *"too slow"*. Nosek et al. 2018 is NOT USED (the fetch met a browser check; addendum 1833).
+- Simulation leg (planted run): no figure, threshold or policy moves.
+
+**FOR HUSSAIN, an act and not a ruling.** The recorders reach the loops only in an adopted release, and the current release is r20261207-0ba5bb7. If a release carrying 303ea795 is not adopted before the fabric's first tick on 2027-01-01, then 2027-Q1 is also UNREAD, and the earliest cutover read moves from 2027-04-01 to 2027-07-01.
+
+**LIMITS.**
+- L-G3-1: one lost gate row among a day's others is not detected (it is logged).
+- L-G3-2: the table in force on a day is the newest emitted on or before it, at date granularity.
+- L1 (carried): the settle rule answers late rows heuristically, and refinement is recorded.
+
+**LEARN (drill step 23).** 1807 named G3 as a runner on two readers. Routing step 1, our own stores, found it is first a recording gap. The readers had been written against a proxy (L2) because their input was never kept. A gate that reads a phase should route to the store before the reader.
+
+RULINGS: CL-1416 — G3 BUILT PROVISIONAL (ledger 0766b79b) on three self-resolved readings, routed to amos-assistant with this report: R-CL1416-3 P1 (an UNREAD phase is not a "miss"), P2 (settled = two consecutive identical reads), P3 (the fabric-ledger log of the comparison needs an eighth FabricEvent kind, a governance act; logged beside the pre-registration only). Recommendation: P1 and P2 as built; P3 is his to rule. Not ruled.
+
+FILES. `adaptive_apex/prospecting/cutover_comparison.py` (new), `adaptive_apex/prospecting/cutover_yield.py`, `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/boundary_learning.py`, `scripts/loop_background.py`, `.gitignore`, `tests/test_cl1416_g3_comparison.py` (new), `research/R-CL1416-g3-comparison.md` (new), `research/data/R-CL1416/g3_live_measure.py`, `research/data/R-CL1416/g3_live_measure_2026-12-22.txt`, `research/data/R-CL1416/breaktest_g3.py`, `research/data/R-CL1416/breaktest_g3_2026-12-22_run1.txt`, `research/cl1416g3/focused_6132badf.txt`, `research/cl1416g3/done_index_alone.txt`, `research/cl1416g3/plants_on_head_6132badf.txt` (new), all at 303ea795; `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* the boundary comparison that writes the flip: built in 303ea795. `PROVISIONAL CL-1416`
+* release adoption before the 2027-01-01 first tick, so 2027-Q1 is readable: Hussain's act. `ACT CL-1416`
+* P1, P2 and P3 confirmed or re-ruled. `RULING CL-1416`
