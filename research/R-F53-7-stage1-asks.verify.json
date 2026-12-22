@@ -3,6 +3,15 @@
  "note": "research/R-F53-7-stage1-asks.md",
  "claims": [
   {
+   "key": "01f2ef2100e9e902",
+   "claim": "K and the final date remain his to rule ~~(G2, abstract only: \"the total number of decision times be specified in advance\")~~ (citation struck 2026-12-22, addendum 1833: see §9).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger: no ruling given; R-CL1159-1 K=12 only PROVISIONAL",
+   "run": "c16190ad-0bc9-4a48-85e9-fa86c34afe13"
+  },
+  {
    "key": "1290e0cafda07245",
    "claim": "Reason: R4 clause (a): two owners disagree; the ruled one governs until he says otherwise, and par is the more favourable reading with no ruling behind it.",
    "verdict": "LEAD",
@@ -525,6 +534,15 @@
    ],
    "claims": 19,
    "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "c16190ad-0bc9-4a48-85e9-fa86c34afe13",
+   "cost_usd": 0.2287135,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-22"
   }
  ]
 }
