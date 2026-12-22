@@ -127054,3 +127054,40 @@ Focused (`tools/suite_time.py focused --scanners --run`, 110 files, before the t
 RULINGS: none. Two rows within the delegation interval, `Needs a ruling: no`; nothing provisional, nothing self-resolved. Addendum 1653's Ruling 1 is followed, not re-opened: with this landing, CL-1117's hold condition is met.
 
 FILES. Build 6c25a946: `adaptive_apex/runtime/pilot_book.py` (new), `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `tests/test_f268_pilot_book.py` (new), `tests/test_cl536_t2_unknown_order.py`, `tests/test_cl796_kill_scope_consumers.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `research/R-F268-pilot-book.md` (new), `research/data/R-F268-pilot-book/plants_on_head_b5efecca.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum). Vault cells and the fold land in their own commits.
+
+## Addendum 1828 — F35 / CL-1495 FIXED at 892e20b9: the confirm-hits cache in governance_interval.py is keyed on the ledger text itself, not on its salted builtin hash() (session A2, worktree wt-A2, 2026-12-22)
+
+Cluster F35-SITTING-RULING-ROUTE, row CL-1495. This was my own regression: b4b4d6ee (the CL-1342 follow-up under addendum 1755) added the cache, and session A11 reported the red. The note is `research/R-CL1495-salted-cache-key.md`.
+
+**The gap.**
+* `adaptive_apex/health/governance_interval.py` `_confirm_hits` keyed its cache `key = (hash(ledger_text), ledger)`.
+* `tests/test_cl134_salted_hash_seeds.py::test_the_real_tree_has_no_unexplained_hash_call_and_no_stale_allowance` refused it: "Site(path='adaptive_apex/health/governance_interval.py', line=294, source='hash(ledger_text)', reason=None)".
+* The refusal was right, not too strict. Two different ledger texts that shared a 64-bit hash would be served each other's hits. An allowance would have put that on the record as accepted.
+
+**Built (892e20b9).**
+* The key is now `(ledger_text, ledger)`. It is exact, because equality decides a hit. It costs no re-read: a str caches its own hash, and a hit on the same object is an identity check.
+* The cache annotation now reads `Dict[Tuple[str, bool], object]`.
+* Door lines: FAULT_CLASS "CL-1495": "K05" and F35 rows += "1495".
+* At amos-assistant's word, the same commit carries CL-1499's door lines: FAULT_CLASS "CL-1499": "K04" and F47 rows += "1499". Its vault row is 068d975f.
+
+**What the mechanism does that the check does not require.** The census asks only that no unexplained `hash()` call stands. The key now also cannot serve one ledger's hits for another ledger, which an allowance with a reason would still have done.
+
+**Simulation:** none owed, because no figure, threshold or policy moves. The leg is the planted run, `tests/test_cl134_salted_hash_seeds.py`.
+
+**Tests.**
+* The plant was RED on 392e9afe (15 collected, 14 passed) and is 15/15 with the fix. With `tests/test_governance_interval.py` and `tests/test_cl1342_l_tasks_rulings.py` alongside: 27 collected, 27 passed.
+* Focused, `tools/suite_time.py select --paths` over the 3 changed paths (test-select-4, 491 files): 2 failed, 7209 passed, 2 skipped, 2 errors.
+  * Neither failure is mine; both stand in files this build does not touch.
+    * `tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print` names `tools/record_ask.py` (A1, 8cb67103).
+    * `tests/test_health_spec_true_up.py::test_every_claimed_hc_question_is_named_in_the_master` names `HC.command.headroom` (A6, F120 / CL-1476, 0176aae0).
+  * Both errors are ENV: git "Permission denied" writing objects in a pytest temp repo (`tests/test_cl878_close_localisation_cost.py`, `tests/test_cl1223_settling_residual.py`).
+* Live lane: 73 collected, 73 passed.
+
+**Learn (step 23).** The step skipped was step 3, CHECK WHAT EXISTS. CL-134's census already forbade unexplained `hash()` calls tree-wide, and I keyed a cache on one without running that census. The b4b4d6ee build's focused set selected on its changed paths and did not reach the census file. It reached it here only because `benchmark.py` widened the selection. Recorded so a build that adds a `hash(` call runs `tests/test_cl134_salted_hash_seeds.py` by name.
+
+LEFTOVERS:
+* the confirm-hits cache was keyed on the salted builtin hash() of the ledger: built in 892e20b9. `FIXED CL-1495`
+
+RULINGS: none. An own-regression fix in a health reader, not a parked class.
+
+FILES. `adaptive_apex/health/governance_interval.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/R-CL1495-salted-cache-key.md`, `MILESTONE_LEDGER.md` (this addendum).
