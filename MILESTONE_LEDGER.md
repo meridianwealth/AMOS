@@ -127852,3 +127852,55 @@ FILES. `adaptive_apex/governance/fold_claims.py`, `tests/test_cl1466_extender_wa
 LEFTOVERS:
 - a stale WAITING claim (a session that died while waiting) now delays extending claimants as well as new ones, until amos-assistant releases it; the remedy is unchanged (fold_claim.py status shows it) `LIMIT — no liveness reading for a waiter exists in the claims ledger`
 - the gate's worlds poll every tick, but live sessions poll on notices and minutes, so the size of the live improvement is unmeasured until the claims ledger has run under the build `LIMIT — needs a month of the live claims ledger`
+
+
+## Addendum 1855 — F03 / CL-1483 FIXED at 58db875e: the creation loop drops a daily bar dated on a day the venue never trades, as the forward path does; the weekday leg only, because the session calendar's holiday table is wrong for past years (CL-1517, logged); CL-1205, CL-1206, CL-1255 and CL-1441 moved to F358-SCREENING-KEPT-KINDS under addendum 1798 (session A8, worktree wt-A8, 2026-12-22)
+
+**The row.** CL-1483: CL-1113 drops an off-session close on the forward path only (`forward_series.off_session`), so creation judged FX strategies on a series with weekend closes that T0 and T1 never step. That is addendum 1767's LIMIT.
+
+**Measured on this tree** (derived from data, live caches read-only through the shared-read door; `research/R-F03-11-bare-key-and-fx-session.md`):
+- 155 of 157 FX daily caches carry weekend-dated bars: 34,943 in all, 27,883 of them with a move (`research/data/R-CL1483/measure_20261222.json`).
+- Blast leg: the same rule on non-FX caches would drop 18,532 equity bars (US 17,955, LSE 307, TSX 208, ASX 62), all but 13 of them before 2022. Examples: AAPL.US 2019-06-19, 2020-06-19 and 2021-06-18, which were trading days because NYSE first closed for Juneteenth in 2022 (`research/data/R-CL1483/non_fx_drops_20261222.json`).
+- The calendar applies today's holiday rules to every past year, and moves a UK Saturday holiday back to the Friday. That defect is logged through the door as **CL-1517** (K11, F14-VENDOR-FETCH-AND-TIME; vault 6fab7bcc, repo caaef502).
+
+**Built (58db875e).**
+- `forward_series.off_session` gains `holidays` (default True: the forward path is unchanged).
+- `loop_background.prepare_instrument` cuts a 1d series with `holidays=False`, after the trusted-prefix cut, which counts from the start, so interior drops cannot move what it declared trusted. It records `_OFF_SESSION_READINGS` and logs the count.
+- For FX the weekday leg equals the whole rule: every FX drop measured is a weekend bar.
+
+**What the mechanism does that the check does not require.** It names the dropped bars per (symbol, interval) on the loop's own record, and it leaves the forward path's holiday leg as it was. The calendar defect it found is routed to its own row, not absorbed here.
+
+**Fixtures moved, by function identity.**
+- `test_cl941_cl948_first_block._clean` and its gap twin, `test_cl97_print_repair._days` and `test_cell_cost._prepare` fed `CHFZAR.FOREX` CALENDAR-day series, which an FX venue never trades.
+- With weekends dropped, the series fell under the 504-bar floor, so `prepare_instrument` returned None and the tests tested nothing. 10 went red, for that reason only.
+- They now use weekday dates: 46 collected before and after, and all pass. No assertion was changed.
+
+**Proof.**
+- `tests/test_cl1483_creation_off_session.py`: 3 plants RED on 79915398 (eb2c668d), twins green; 7/7 with the build.
+- Closure `tools/suite_time.py` test-select-5, 275 of 1,445 files, by `--paths` from base caaef502: 4,131 passed, 1 skipped, 1 error. The error is `test_wave_claims::test_a_moved_head_refuses_rather_than_reverts`, a git index error under load that passes alone.
+- Live lane: 50 collected, 50 passed.
+- Simulation leg (planted run): the plant file. No figure moves; the census stands in for a Monte Carlo.
+
+**Break-test, the seven items.**
+- **Reused holdout:** count-based holdout boundaries move for FX cells, because the series is shorter. A re-judged cell is a new trial on a new series fingerprint (`series/fingerprint.py`), recorded, never silently reused.
+- **Hindsight labels:** none.
+- **Small N:** the figures are censuses.
+- **Uncounted trials:** none.
+- **Cost:** none.
+- **A settled ruling it re-opens:** none. It carries CL-1113's ruled rule to the creation side.
+- **An existing module it duplicates:** none. It calls `off_session`.
+
+**The cluster's other rows.**
+- CL-1205, CL-1206, CL-1255 (Sharia) and CL-1441 (a [COMPLIANCE] structural keep) moved to **F358-SCREENING-KEPT-KINDS** under the standing rule of addendum 1798, on amos-assistant's word.
+- Hussain said "yes" to building CL-1441 (relayed by amos-assistant). It is built under its own addendum.
+- CL-1171's four steps read READY (`research/R-CL1171-1-trade-range-four-steps.md`, prereg 52c449aa, gate dd3624d2, results da04ad34). Its PROVISIONAL build waits on A2/F68's hold of `promotion_judge.py`.
+
+**Learn (step 23).** The row named the forward rule as the fix. Measuring that rule on the creation side's whole store (the blast leg, R4 step 1) found that it deletes real sessions. Reading only the FX caches the row cited would have shipped that.
+
+LEFTOVERS:
+* creation backtest still reads weekend FX bars the forward stage drops: built in 58db875e. `FIXED CL-1483`
+* the holiday leg is not applied at creation until the calendar is dated. `LIMIT CL-1517`
+
+RULINGS: none yet. CL-1483 is engineering ("no" in Needs-a-ruling). It was built under the F03 PROVISIONAL claim taken on R-CL1171-1 (ledger 0766b79b), which is CL-1171's and is recorded with its own build.
+
+FILES. `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, `tests/test_cl1483_creation_off_session.py`, `tests/test_cl941_cl948_first_block.py`, `tests/test_cl97_print_repair.py`, `tests/test_cell_cost.py`, `research/R-F03-11-bare-key-and-fx-session.md`, `research/measure_cl1483_weekend_bars.py`, `research/measure_cl1483_non_fx_drops.py`, `research/data/R-CL1483/` (measure, blast, door draft, closure output), `tools/fold_clusters.py` and `adaptive_apex/health/benchmark.py` (caaef502), `MILESTONE_LEDGER.md` (this addendum).
