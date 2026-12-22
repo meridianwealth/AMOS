@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1500-1-booked-on-restated-closes.md",
+ "rows": [
+  {
+   "key": "15543c1181651b65",
+   "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/1999/wp99-4.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text read",
+   "run": "b3c3bb1a-4c07-4210-9706-cbdd2b040bae"
+  },
+  {
+   "key": "3e6d462f2fce5cb9",
+   "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/working-papers/1999/wp99-4.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Same PDF, binary streams; p.30 text never read",
+   "run": "b3c3bb1a-4c07-4210-9706-cbdd2b040bae"
+  },
+  {
+   "key": "6d6e639dd149763a",
+   "url": "https://docs.cfbenchmarks.com/CME%20CF%20Reference%20Rates%20Methodology.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as binary dump, truncated; no readable text",
+   "run": "b3c3bb1a-4c07-4210-9706-cbdd2b040bae"
+  },
+  {
+   "key": "d88420b3d09bc3c0",
+   "url": "https://www.gipsstandards.org/wp-content/uploads/2021/03/sample_error_correction_policy_firms-1.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; quotes not checkable",
+   "run": "b3c3bb1a-4c07-4210-9706-cbdd2b040bae"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b3c3bb1a-4c07-4210-9706-cbdd2b040bae",
+   "cost_usd": 0.12034039999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
