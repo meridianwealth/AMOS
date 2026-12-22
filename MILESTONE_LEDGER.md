@@ -127110,3 +127110,32 @@ LEFTOVERS:
 * the loops write unlabelled `-NESTED` trials until a release carries 77d75999; amos-assistant holds the idempotent re-run of `scripts/correct_nested_regime_labels.py --write` for that adoption. `LIMIT — release cadence, CL-244`
 
 FILES. `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (2144535e); `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 1830 — F268 / CL-1117 FIXED at 4bf588ab: every real-order sender builds its venue adapter from the venue's section of the system config, as the live bot does; released from addendum 1653's hold by CL-1187 and CL-1168 landing at 6c25a946 (session A3, worktree wt-A3, 2026-12-22)
+
+**The hand and the ruling followed.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). CL-1117 reads `Needs a ruling: no`, and carries a sequencing ruling: addendum 1653, Ruling 1, Hussain *"yes"*. Under it, the fix waited until CL-1187 and CL-1168 were fixed. They were fixed at 6c25a946 (addendum 1827), so the condition is met and this build follows the ruling, re-opening nothing.
+
+**The route (R4).** Step 4, who consumes the value. Five sender sites called `build_live_adapter(venue, {})`: T2's `_resolve_queued`, `_live_order` and `_settle_queued`, and the bar loop's `_live_sender` and `_live_reconciler`. The factory refuses that empty config (*"Kraken live adapter requires api_key and api_secret"*; *"IBKR live adapter requires gateway_url"*). The other three builders of a live adapter pass `load_config()[venue]`: `run_live_bot`, `run_live_loop` and `scripts/run_execution_probe.py` (*"Built through the same factory and the same config the live bot uses"*). This is clause (a): two owners of one act disagree, and that is the finding.
+
+**The gap (R3) and the build.** No sender read the system config, so no T2 order, lookup or settlement, and no bar-loop `--live` send or reconcile, could build an adapter. Each failure read as an ordinary REFUSED. `adaptive_apex/execution/live_factory.py` `build_configured_adapter` builds from the venue's section of `config/system.yaml` when the caller gives no config. `CONFIG_PATH` is anchored to the code's own tree, so a release builds from its own copy. A missing or unreadable section raises `AdapterUnconfigured`, which names CL-1117 and the venue and never a value (S11). A non-empty config is used as given. The five sites import it in place of the bare factory. **What it does that the check does not require:** the failure now has its own class, so a config gap no longer reads like a venue's refusal, and a release reads its own config whatever its working directory.
+
+**Classification.** This lets the senders reach a venue. That is the step addendum 1653 held, and its condition is met. Every gate before a send still runs first: the preflights, the kill switch, the money-path root, the account lock, CL-536's hold and the pilot book. `--live` stays the operator's act; the registered loops run in shadow. No new number, no money figure, no universe, compliance, §51/§46.3 or append-only change. Credentials stay in the environment variables the config names. **Stated limit:** T2 still hands the adapter the vendor instrument name (`BTC-USD.CC`), which the Kraken adapter refuses (CL-1166, CL-1330, OPEN in this cluster). Until those land, T2 orders are refused at the adapter, not mis-sent.
+
+**Proof.** `tests/test_cl1117_adapter_config.py`: 8 collected. On HEAD, 6 RED and 1 GREEN (`research/data/R-CL1117/`); the eighth node is a parametrised AST check, one per sender file. After the build, 8 passed. With the F268 and neighbouring T2/bar-loop files: 136 collected, 136 passed.
+
+Focused (`tools/suite_time.py focused --scanners --run`, 112 files): 1735 collected, 1721 passed, 9 xfailed, 5 failed, 2 errors.
+- 4 files are ENV: `tests/test_f21_ninth_fold.py` x2, `tests/test_artifact_records.py`, `tests/test_cl907_import_check_blind_spot.py` and `tests/test_f48_cited_evidence_unstaged.py` all pass alone.
+- 1 was OWN and owed by batch 3a: `tests/test_decline_staleness.py`. The arrival of `runtime/pilot_book.py` was re-read and recorded with a NIL harvest in `adaptive_apex/scenarios/decline_staleness.py`, with the word search and every hit read in context: all 40 declines are order-gated (#54) or about the order book. 8 passed.
+- 1 is PEER: `tests/test_cl1481_cl1482_gate_reach.py::test_twin_t1_with_nothing_enforced_breadth_writes_its_rows` is red with HEAD's files swapped back in.
+
+Live lane: 5 collected, 5 passed. **Simulation leg (planted run):** the test file. No figure moves, so no `scripts/mc_` gate is owed.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. The settled ruling is followed, not re-opened. No module is duplicated: the build routes to `config_loader.load_config` and `build_live_adapter`. Research note: `research/R-CL1117-adapter-config.md`.
+
+**Correction to addendum 1827, dated 2026-12-22 (checked by re-running the test with this tree's files and reading its message).** Addendum 1827's Proof called the red in `tests/test_decline_staleness.py` PEER, because it *"fail[s] identically with HEAD's senders swapped back in"*. That was wrong. The test's message names the arrival `runtime/pilot_book.py`, which batch 3a itself added. My swap-back restored only the two sender files and left the new module in place, so the red followed it. The red was OWN. It is cured in this commit by the re-read above, and amos-assistant was told.
+
+**Learn (drill step 23).** The step skipped was R4 clause (a)'s companion rule, kept in memory as "compare failure reasons, not names". A red was attributed by its name and by a swap that did not remove what it tested, without reading its message. The message named my own module.
+
+RULINGS: none. One row within the delegation interval; addendum 1653's sequencing ruling is followed.
+
+FILES. Build 4bf588ab: `adaptive_apex/execution/live_factory.py`, `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `tests/test_cl1117_adapter_config.py` (new), `research/R-CL1117-adapter-config.md` (new), `research/data/R-CL1117/` (new), `adaptive_apex/scenarios/decline_staleness.py`. This commit: `MILESTONE_LEDGER.md` (this addendum).
