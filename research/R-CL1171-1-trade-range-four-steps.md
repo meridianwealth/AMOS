@@ -147,7 +147,7 @@ one quote from each in the pdftotext output of those bytes. The mirrors are name
 **Recommendation: O4r. (b) stops reading MET and is recorded honestly. It gates nothing until the spec's
 own in-sample rate is stored. The ruling asked is whether that holds.**
 
-1. `t2_promotion_gate`'s condition (b) takes the count in a stated UNIT (`fills`, legs) and an
+1. As BUILT by this recommendation (today it does not): `t2_promotion_gate`'s condition (b) would take the count in a stated UNIT (`fills`, legs) and an
    expected rate with its source. Where no expected rate exists, (b) reads **NOT CHECKED**, never MET,
    and it does not count toward `promote`. Until now an unchecked (b) passed as MET, and that stops.
    - A strategy is not refused for an unchecked (b). Refusing would be a new criterion with no source
