@@ -290,6 +290,26 @@ class Decision:
     reason: str = ""
 
 
+def _reaches(st: State, start: Tuple[str, str], target: Tuple[str, str]) -> bool:
+    """F247 / CL-1466: does the waiting claim `start` wait on `target`, directly or through other waits?
+
+    Read from the recorded waits-for edges: each waiting claim's `holders` list (its holders and the
+    reservations it waits behind, pruned by `fold` when one of them releases). An edge that is not recorded
+    yet is made only when its waiter polls again, and that poll meets the same rules, so a reservation this
+    walk lets bind cannot close a cycle. A key that is not waiting has no edges."""
+    seen: Set[Tuple[str, str]] = set()
+    stack = [tuple(start)]
+    while stack:
+        n = stack.pop()
+        if n == target:
+            return True
+        if n in seen:
+            continue
+        seen.add(n)
+        stack.extend(tuple(h) for h in st.waiting.get(n, {}).get("holders", []))
+    return False
+
+
 def decide(st: State, session: str, cluster: str, want: Iterable[str],
            alone: bool = False) -> Decision:
     """Pure. The union of what the session holds for `cluster` and `want` is
@@ -308,11 +328,23 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
     claimant whose request overlaps them waits behind it (a FIFO lock queue, Gray & Reuter 1993 ch. 7-8;
     gate `scripts/mc_f247_wait_reserves.py`). A new claimant on other units passes it, as before.
 
-    No cycle can pass through a reservation: only a
+    ~~No cycle can pass through a reservation: only a
     claimant holding nothing waits on one, and nothing waits on a key that
-    holds nothing. For the same reason an ALONE claimant holding nothing WAITS
+    holds nothing.~~ *(struck 2026-12-22, F247 / CL-1466: an extending claim now
+    meets reservations too; see below.)* An ALONE claimant holding nothing WAITS
     where the deadlock rule would make it yield, since a yield records no place
-    and so reserves nothing (live claims ledger rows 2370-2376)."""
+    and so reserves nothing (live claims ledger rows 2370-2376).
+
+    F247 / CL-1466 (2026-12-22): the reservation binds EVERY claimant, new or extending, and a waiter that
+    also holds reserves the units it wants like any other. Until then both were exempt (`if mine is None`,
+    `wk in st.active`), a blanket deadlock guard, so between two extending holders there was no queue: the
+    one that polled first after a release took the unit (live claims ledger rows 5577-5592; 98 of 1,745
+    extending grants passed an earlier waiter). The guard is kept, made exact: a reservation is SKIPPED
+    when its waiter reaches this claimant through the recorded waits (`_reaches`), directly (it waits on
+    what this claimant holds) or through others, because waiting on it would close a cycle. That is
+    PostgreSQL's lock manager (`src/backend/storage/lmgr/README`: conflicting requests are "granted in order
+    of arrival", and a holder is put "just ahead of the first such waiter" whose request conflicts with what
+    it holds); research/R-CL1466-extender-wait-order.md, gate `scripts/mc_cl1466_extender_wait.py`."""
     k = (session, cluster)
     mine = st.active.get(k)
     union = sorted(set(mine.units if mine else ()) | set(want))
@@ -323,20 +355,27 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
         if alone or h.alone or overlap(union, h.units):
             holders.append(list(hk))
     reserved = []
-    if mine is None:
-        my_seq = st.waiting.get(k, {}).get("seq")
-        for wk, w in st.waiting.items():
-            if wk == k or wk in st.active:
-                continue
-            if my_seq is not None and w.get("seq", -1) >= my_seq:
-                continue                       # it queued after this claimant
-            # F247 / CL-930: an ORDINARY wait reserves the units it wants (a FIFO lock queue, Gray & Reuter
-            # 1993 ch. 7-8); an ALONE wait reserves everything (CL-701)
-            if w.get("alone") or overlap(union, w.get("want", [])):
-                reserved.append(list(wk))
+    # F247 / CL-1466: every claimant meets the queue, and a waiter that also holds keeps its place in it
+    my_seq = st.waiting.get(k, {}).get("seq")
+    for wk, w in st.waiting.items():
+        if wk == k:
+            continue
+        if my_seq is not None and w.get("seq", -1) >= my_seq:
+            continue                       # it queued after this claimant
+        # F247 / CL-930: an ORDINARY wait reserves the units it wants (a FIFO lock queue); an ALONE wait
+        # reserves everything (CL-701)
+        if not (w.get("alone") or overlap(union, w.get("want", []))):
+            continue
+        if _reaches(st, wk, k):
+            continue                       # CL-1466: it waits, through the record, on this claimant
+        reserved.append(list(wk))
     if not holders and not reserved:
         return Decision("claim", union, [], "granted")
-    stuck = [h for h in holders if tuple(h) in st.waiting]
+    # F247 / CL-1466 trial 2: YIELD only when waiting would close a cycle, i.e. a waiting holder in the way
+    # REACHES this claimant through recorded waits. Until then any waiting holder made it yield, the
+    # approximation of the rule's recorded purpose (research/R-WAVE-CLAIMS.md: break hold-and-wait "at the
+    # moment a cycle would close"); with extenders queued, that approximation raised yields 57% (trial 1).
+    stuck = [h for h in holders if tuple(h) in st.waiting and _reaches(st, tuple(h), k)]
     if stuck and not (alone and mine is None):
         return Decision(
             "yield", union, holders,
@@ -357,7 +396,8 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
         if od:
             why.append("reserved by the earlier waiting claim of "
                        + ", ".join("/".join(h) for h in od)
-                       + " on units this claim wants (CL-930: it is granted first once its holders release)")
+                       + " on units this claim wants (CL-930, CL-1466: it is granted first once its holders "
+                       "release)")
     return Decision("wait", union, holders + reserved, "; ".join(why))
 
 
@@ -555,7 +595,9 @@ def reserved_by_waiting(st: State, session: Optional[str], path: str,
     wanted units by `overlap` (so a proven append-only record collides with
     nothing, CL-437). As in `decide`, a wait that queued AFTER the committer's
     own earliest wait does not bind it, a waiting session is never bound by
-    its own wait, and a wait whose key also holds is a holder, not a waiter.
+    its own wait, and ~~a wait whose key also holds is a holder, not a waiter.~~ *(struck
+    2026-12-22, F247 / CL-1466:)* a wait whose key also holds reserves the units it wants and does not
+    hold yet, as `decide` now has it.
     An ALONE wait reserves here only the units it wants: `decide`'s wider
     reach (an ALONE wait binds every new claim) orders CLAIMS, and refusing
     every unclaimed commit while one waits would stop the estate, which no
@@ -571,11 +613,14 @@ def reserved_by_waiting(st: State, session: Optional[str], path: str,
     my_seq = min(mine) if mine else None
     out = []
     for wk, w in sorted(st.waiting.items(), key=lambda kv: kv[1].get("seq", 0)):
-        if wk[0] == session or wk in st.active:
+        if wk[0] == session:
             continue
         if my_seq is not None and w.get("seq", -1) >= my_seq:
             continue
-        hit = overlap(units, w.get("want", []))
+        # F247 / CL-1466: a waiter that also holds reserves the units it wants and does not yet hold (its
+        # held units are refused by the holding check, with the holder named)
+        held = st.active[wk].units if wk in st.active else set()
+        hit = overlap(units, [u for u in w.get("want", []) if u not in held])
         if hit:
             kind = "ALONE " if w.get("alone") else ""
             out.append(f"{', '.join(sorted(hit))} is reserved by the waiting {kind}claim of "

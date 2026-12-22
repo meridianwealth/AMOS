@@ -217,3 +217,53 @@ Worlds, seeds (1466, 1467; one fresh), plant (`decide` at 79915398c) as trial 1.
 - REPORTED: trial 1's numbers beside trial 2's for the same seeds (trial 1's arm re-run in the same script).
 
 Trial 2's gate: scripts/mc_cl1466_exact_yield.py (committed with this section, before any run).
+
+## Results — trial 2, gate run on the build (070f30e9f's tree plus E2, uncommitted at the run)
+
+Run 2026-12-22, `py -3.14 scripts/mc_cl1466_exact_yield.py` (seeds 1466, 1467; 400 worlds each) and `--seed
+1524139713` (fresh, drawn with `secrets`). Verbatim:
+
+    seeds [1466, 1467]: SHIPPED (E2): stalled 0, unsafe 0, G2 0, G4' 0, yields 155
+      PLANT (79915398c): stalled 0, unsafe 0, G2 420, G4' 0, yields 2062
+      TRIAL 1 (reported): stalled 0, unsafe 0, G2 0, G4' 0, yields 3233
+      G5' yields per world, SHIPPED - PLANT: -2.384 (se 0.180, n 800)
+      G6' max wait per world, SHIPPED - PLANT: -0.784 (se 0.103, n 800)
+      PASS
+    fresh 1524139713: SHIPPED G2 0, G4' 0, yields 68; PLANT G2 203, yields 878; TRIAL 1 yields 1522;
+      G5' -2.025 (se 0.232, n 400); G6' -0.615 (se 0.120, n 400); PASS
+
+**Verdict: trial 2 PASSES on both fixed seeds and the fresh seed. ADOPTED.** The gap closes (420 and 203 to 0),
+yields fall 92% against the code before (2,062 to 155), and the per-world maximum wait falls (0.78 ticks, more
+than 7 se), against trial 1, where yields rose. The yield rule's blanket approximation was the larger cost all
+along. The queue only exposed it.
+
+## Break-test before adopting (drill step 14)
+
+- **Reused holdout:** trial 2 reran trial 1's fixed seeds. The fresh seed 1524139713 was drawn after trial 2
+  was pre-registered, and it agrees.
+- **Hindsight labels:** trial 2 was designed after trial 1's result, which is disclosed and counted. Its
+  clauses are cost bounds against the plant, not tuned to a number seen.
+- **Small N per cell:** 800 and 400 worlds. The effects are more than 5 se.
+- **Uncounted trials:** two, both recorded. No other design was run.
+- **Cost differences:** none (no money path).
+- **A settled ruling it re-opens:** none found. The ledger carries no ruling on the yield rule. It came with
+  the wave-claims build (b35997a38, research/R-WAVE-CLAIMS.md), and the change makes it do what that note says
+  it is for.
+- **An existing module it duplicates:** `_reaches` is new. `tools/capability_inventory.py --check deadlock`
+  names governance/fold_claims.py, tools/fold_claim.py and four modules outside claims (research/uu_finder.py,
+  research/design_sims/remediation_authority_sim.py, testing/dynamic_envelope.py, scripts/mc_cache_pair_write.py).
+  `--check waits-for` names only this row's own gate. None of them walks a waits-for graph over claims.
+- **Scenario coverage against the research:** PostgreSQL's README covers holders in arrival order (G2), the
+  holder ahead of a conflicting waiter (twin test, direct), cycle-only cancellation (trial 2, plant test), and
+  queue rearrangement around a soft cycle (the chain test and G4's two traced cases). It also covers a timed
+  deadlock check, which we do not need: `decide` is evaluated on every poll under `pair_lock`. Linux's
+  optimistic spinning (the other way) is a throughput policy for microsecond holds and is not modelled.
+
+*Dated note, 2026-12-22, the Agreement line above was marked PENDING; it is now:*
+
+**Agreement:** the record (98 of 1,745 extending grants passed an earlier waiter; rows 5577-5592), the research
+(PostgreSQL: holders queue in arrival order, and a request is cancelled only on a real cycle) and both trials
+agree that the exemption was too wide and the queue closes the gap. They DISAGREED on cost: trial 1 showed that
+the queue alone raises yields 57%, which the research did not predict because PostgreSQL never had our
+blanket yield. Trial 2 resolves it by making the yield exact, as the research has it. The other-way source
+(Linux optimistic spinning) does not transfer and is not contradicted.
