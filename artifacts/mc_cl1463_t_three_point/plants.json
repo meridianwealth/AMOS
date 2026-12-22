@@ -1,0 +1,30 @@
+{
+ "R24": "R-CL1463-1",
+ "plants": [
+  {
+   "plant": "P1 OWN_VAULT (F142)",
+   "holds": true
+  },
+  {
+   "plant": "P2 POST",
+   "holds": true
+  },
+  {
+   "plant": "P3 PRE",
+   "holds": true
+  },
+  {
+   "plant": "P4 OWN_CODE",
+   "holds": true
+  },
+  {
+   "plant": "P5 six PRE over the cap",
+   "holds": true
+  },
+  {
+   "plant": "P6 ENV",
+   "holds": true
+  }
+ ],
+ "verdict": "GREEN"
+}

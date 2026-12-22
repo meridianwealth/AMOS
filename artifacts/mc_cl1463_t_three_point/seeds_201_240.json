@@ -1,0 +1,70 @@
+{
+ "R24": "R-CL1463-1",
+ "seeds": "201-240",
+ "worlds": 50,
+ "closes": 40,
+ "result": {
+  "K": {
+   "false_pass": 0,
+   "false_block": 52123,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.0,
+   "false_block_rate": 1.0
+  },
+  "K325": {
+   "false_pass": 252,
+   "false_block": 52123,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.009,
+   "false_block_rate": 1.0
+  },
+  "B": {
+   "false_pass": 516,
+   "false_block": 39761,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.0185,
+   "false_block_rate": 0.7628
+  },
+  "W": {
+   "false_pass": 2837,
+   "false_block": 0,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.1018,
+   "false_block_rate": 0.0
+  },
+  "W2": {
+   "false_pass": 3729,
+   "false_block": 0,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.1338,
+   "false_block_rate": 0.0
+  },
+  "W3": {
+   "false_pass": 1440,
+   "false_block": 13557,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.0517,
+   "false_block_rate": 0.2601
+  },
+  "O": {
+   "false_pass": 6817,
+   "false_block": 0,
+   "own_closes": 27877,
+   "clean_closes": 52123,
+   "false_pass_rate": 0.2445,
+   "false_block_rate": 0.0
+  }
+ },
+ "criteria": {
+  "H1": true,
+  "H2": true,
+  "H3": true
+ },
+ "verdict": "GREEN"
+}

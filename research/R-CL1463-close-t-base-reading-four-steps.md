@@ -321,3 +321,27 @@ If he declines W3, the fallback is **K325 kept**, with CL-1457's drafts as the o
 **Verdict:** GREEN if every plant and H1-H3 hold on both ranges, else RED with each failing clause named. A GREEN does not adopt anything. It states that step 3's recommendation holds on the model, for the ask. The decision is Hussain's (R-F91-7 RATIFIED).
 
 **Results** go in their own section, citing this pre-registration's commit.
+
+## 5. Step 4 — results, against the pre-registration 28d8d348
+
+~~**Four-step: step 3 of 4**~~ *(struck 2026-12-22: step 4 results landed)*
+
+The gate is `scripts/mc_cl1463_t_three_point.py` at be78e56d, committed alone after the pre-registration 28d8d348 and not edited since. Its records are in `artifacts/mc_cl1463_t_three_point/`: `plants.json`, `seeds_101_140.json`, `seeds_201_240.json`.
+
+**Plants:** P1 to P6 all hold. That is GREEN. B passes F142's vault-turned red and W3 blocks it. B blocks a post-submit red and W3 names it. K325 blocks a pre-existing red and an ENV red, and W3 names both. Every policy blocks an own code red. W3 blocks six reds over the cap.
+
+| Policy | false pass, 101-140 | false block, 101-140 | false pass, 201-240 | false block, 201-240 |
+|---|---|---|---|---|
+| K | 0.000 | 1.000 | 0.000 | 1.000 |
+| K325 (today) | 0.008 | 1.000 | 0.009 | 1.000 |
+| B (the row's own) | 0.018 | 0.764 | 0.019 | 0.763 |
+| W | 0.103 | 0.000 | 0.102 | 0.000 |
+| W2 | 0.133 | 0.000 | 0.134 | 0.000 |
+| **W3** | **0.049** | **0.260** | **0.052** | **0.260** |
+| O | 0.244 | 0.000 | 0.245 | 0.000 |
+
+**Criteria:** H1 holds on both ranges (0.260 ≤ 0.40, and 0.74 below K325). H2 holds (0.049 and 0.052 ≤ 0.08). H3 holds (≤ W's 0.103 and 0.102). **VERDICT GREEN on both ranges.** Trials counted: seven policies, two seed ranges and the plants. The dev seeds 1-3 were not counted.
+
+**What this establishes, and what it does not.** On the model, W3 frees about three in four of the closes that today block on reds they did not cause. It costs about one close in twenty, among those carrying a flaky red of their own, passing that red. The flaky share (5%) and q's range are chosen a priori and are not measured. The record has 3 OWN reds in 93 closes, too few to measure them. The pass rate is therefore a model figure, and that limit goes to Hussain with it.
+
+**The ask, READY for amos-assistant (R-CL1463-1):** adopt W3 for the close's T check, or keep K325. W3 re-opens R-F91-7 (RATIFIED, addendum 785) and bears on CL-706's terms. Nothing is built until he rules.
