@@ -623,7 +623,9 @@ def cmd_submit(a) -> int:
           "amos-assistant reads the result from `tools/close_queue.py report`.")
     if row.get("place_of"):                             # F265 / CL-1001 R3
         print(f"  it keeps the queue place of {row['place_of']}, cancelled while stale (R-CL1001-1 R3, PROVISIONAL)")
-    for ln in submit_hand(a.session, owner=cur.session if cur else None, job_id=row["id"], live=live):
+    for ln in submit_hand(a.session, owner=cur.session if cur else None, job_id=row["id"], live=live,
+                          close_only=bool(getattr(cur, "close_only", False)),   # F160 / CL-1491
+                          built_by=getattr(cur, "built_by", None)):
         print(ln)
     for ln in told_wait(live / CQ.RECORD_REL, row["id"], _now()):      # F257 / CL-946: the wait, told (O6),
         print(ln)                                     # after the hand, which follows QUEUED (CL-667 H2)
@@ -639,10 +641,12 @@ def told_wait(path: Path, job_id: str | None, now: str) -> list:
         return [f"WAIT: not read - {type(exc).__name__}: {exc}"]
 
 
-def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
+def submit_hand(session: str, *, owner, job_id: str, live: Path, close_only: bool = False,
+                built_by=None) -> list:
     """CL-667: the dispatcher's hand at an ACCEPTED submit, reached only after the queue row is written. It
     never fails the submit: `dispatcher.hand_on_submit` turns every failure into one NEXT line, and an import
-    failure here is caught the same way."""
+    failure here is caught the same way. `close_only` and `built_by` are the submitted hand's (F160 / CL-1491):
+    the dispatcher hands nothing at a close-only submit."""
     try:
         from adaptive_apex.governance import dispatcher as DSP
         try:
@@ -667,7 +671,8 @@ def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
         except Exception:                                   # noqa: BLE001 - the reading of before
             noted = None
         return DSP.hand_on_submit(session, owner=owner, job_id=job_id, on=_now()[:10], main=live, live=live,
-                                  line=line, notes=notes, provisional=provisional, noted=noted)
+                                  line=line, notes=notes, provisional=provisional, noted=noted,
+                                  close_only=close_only, built_by=built_by)
     except Exception as exc:                                # noqa: BLE001 - H7: the submit stands
         return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands"]
 

@@ -222,7 +222,9 @@ def test_h2_an_accepted_submit_hands_once_after_the_queued_line(monkeypatch, cap
     assert cmd(SimpleNamespace(cluster="F1-DONE", session="A1", at=None)) == 0
     out = capsys.readouterr().out.splitlines()
     assert out[0].startswith("QUEUED F1-J1") and out[1] == "NEXT: stub", out
-    assert calls == [("A1", {"owner": "A1", "job_id": "F1-J1", "live": REPO})]
+    # F160 / CL-1491: the hand now carries the submitted hand's close-only flag and builder
+    assert calls == [("A1", {"owner": "A1", "job_id": "F1-J1", "live": REPO, "close_only": False,
+                             "built_by": None})]
 
 
 # ------------------------------------------------------------------ H3 a session holding two hands

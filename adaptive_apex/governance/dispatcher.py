@@ -1304,6 +1304,17 @@ def hand_why(batch: Batch, pick: Pick) -> str:
             + (f"; {hold_words(pick)}" if pick.research_only else ""))
 
 
+def not_a_builder(session: str) -> Optional[str]:
+    """F160 / CL-1491: why the dispatcher never hands `session` a build, or None for a builder. The coordinator
+    (`BATCH_WRITER`) writes the batches and the governance record and builds nothing (R-F119-1, RATIFIED,
+    addendum 960). It is read from the NAME, never the board binding: the board reads amos-assistant
+    `engineering` (its 2026-11-03 bind, and the tree this dispatcher added it at F175's submit, 2026-12-21)."""
+    if session == BATCH_WRITER:
+        return (f"{session} builds nothing (R-F119-1, addendum 960): the dispatcher hands builds to building "
+                "sessions only (CL-1491); a cluster it holds for a pool or a close is no build")
+    return None
+
+
 def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=None,
              line: Optional[dict] = None, reading: Optional[Reading] = None) -> dict:
     """THE ONE ACT: the session's own worktree (added, or the bound one
@@ -1313,6 +1324,9 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import session_binding as SB
     from adaptive_apex.governance import worktrees as WT
+    why_not = not_a_builder(session)              # F160 / CL-1491: before any reading, tree or hand
+    if why_not:
+        raise DispatchRefused(why_not)
     r = reading or read_world(session, live=live, assign_root=assign_root)
     if not r.free:
         raise DispatchRefused(f"not free: {r.free_why}")
@@ -1433,17 +1447,28 @@ def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -
 def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, main, live=None,
                    assign_root=None, line: Optional[dict] = None, read=None, act=None,
                    timeout: float = HAND_LOCK_TIMEOUT_S, notes=None, provisional=None,
-                   noted=None) -> List[str]:
+                   noted=None, close_only: bool = False, built_by: Optional[str] = None) -> List[str]:
     """CL-667: the hand at the moment the owner's close is ACCEPTED into the queue. Called by
     `tools/close_queue.py submit` only after the queue row is written, so a refused submit never reaches it (H2).
     It hands only when the reading, taken under the hand lock, says the session is FREE (`freedom`: every open
     hand has an active or closed close, H3), and only the current batch's next cluster (`pick_next`, R-CL658-1, H8).
     It never raises: whatever goes wrong is one `NEXT: nothing handed` line, and the submit stands (H7).
     `read` and `act` default to `read_world` and `dispatch`; tests pass their own. `notes` (CL-751) is the
-    research record `read_world` takes, passed to the default reader only."""
+    research record `read_world` takes, passed to the default reader only. `close_only` and `built_by`
+    (F160 / CL-1491) are the submitted hand's own: a close-only submit, and any submit by the coordinator
+    (`not_a_builder`), hand nothing."""
     if owner != session:
         return [f"NEXT: nothing handed - {session} submitted a close owned by {owner or 'nobody'}; the dispatcher "
                 "hands only to the owner, at the owner's own submit"]
+    # F160 / CL-1491: owning the close is not building it. A close-only hand (addendum 7) closes a build another
+    # session finished, and the coordinator builds nothing (R-F119-1); before this, both read as a free builder.
+    if close_only:
+        return [f"NEXT: nothing handed - {session} submitted a close-only hand; the build was "
+                f"{built_by or 'another session'}'s, and the dispatcher hands at a builder's own submit (CL-1491). "
+                "A builder with nothing open takes its next cluster with `tools/dispatch.py hand`"]
+    why_not = not_a_builder(session)
+    if why_not:
+        return [f"NEXT: nothing handed - {why_not}"]
     try:
         with hand_lock(live, timeout):
             r = (read(session, live=live, assign_root=assign_root) if read is not None else
