@@ -127,7 +127,12 @@ sources decide nothing and are marked NOT USED.
 **What the sources say for S4.** A small stock distribution is a price factor exactly as a split is (CRSP,
 Databento): applying a 1.02-1.10 record is the correct target, not a guess to bar on principle. But the
 ex-date step equals the factor only on average, and only measured for factors of 1.25 or more
-(Chou et al.: mean residual +0.25% to +0.84%); at a 2-5% factor that residual is a large share of the
+(Chou et al.: ~~mean residual +0.25% to +0.84%~~ *(dated 2026-12-22, read in full from Hussain's saved copy,
+sha256 3cee9f162e634c8a: the paper's own words are "the ex-day mean raw returns are 0.84% in the 1/8th era and
+0.52% in the 1/16th era, respectively, and both are significant", and in the decimal era "0.25%, which is smaller
+and insignificant"; its raw return is P_t(1 + f)/P_{t-1} - 1, the return after the split factor, so "residual"
+was our word for it, not theirs, and the decimal-era figure is not significant. The point it carried stands: the
+ex-date step equals the factor only on average, measured on distributions of 25% or more)*); at a 2-5% factor that residual is a large share of the
 step, and a cash dividend is a downward step of the same size that CRSP sets to factor zero. So **a
 price step alone cannot separate a small split from a dividend**: S4's premise ("no data separate it from
 noise") stands wherever the only data is the step, and a WITNESS that is itself dividend-adjusted (the
@@ -289,3 +294,15 @@ ambiguous; the store holds no series where that ambiguity reaches the witness. I
 limit, not settled.
 
 **Four-step: READY**
+
+*Dated note, 2026-12-22 (session A7, at amos-assistant's request; Hussain saved the two papers this note's
+re-fetch could not read). Both were read IN FULL from local copies, which are copyrighted and are cited by path
+and sha256 prefix, never committed:*
+- *Chou, Lee & Chen (2005): `C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\19.pdf`, sha256 3cee9f162e634c8a, 16 pages. Both quotes in step 2 are verbatim
+  (*"the ex-day abnormal returns are closer to zero"*; *"have adopted a rule of thumb classifying all distributions
+  of 25% or more as stock splits"*), as is the 724-split sample. One correction, struck in step 2: the +0.84 / +0.52
+  / +0.25% figures are the paper's split-adjusted "raw returns", and the decimal-era one is insignificant.*
+- *CRSP Data Description Guide, ch. 4 "Factor to Adjust Price": `C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\crsp_factor_adjustment.pdf`, sha256
+  74cf4d6ffc823f93, 2 pages. Both quotes in step 2 are verbatim.*
+*Nothing read moves step 3: S4-B′ and S5-C stand as recommended. The re-fetch rows keep their URLs, which a
+web-only checker still cannot read; this note is the full-text record of both.*

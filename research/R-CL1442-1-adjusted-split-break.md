@@ -554,3 +554,21 @@ record's date is still a stated miss (section 7), and the one cut is the record'
 sd by its genuine move. The agreement line of section 15 stands with its dated correction.
 
 **Four-step: READY**
+
+*Dated note, 2026-12-22 (session A7, at amos-assistant's request). Hussain saved three of this note's sources that
+the re-fetch read only in summary or not at all. Each was read IN FULL from a local copy, which is copyrighted and
+cited by path and sha256 prefix, never committed. Each row's depth in step 2 is superseded as stated here:*
+- *Kothari, Sabino & Zach (2005), JAE 39(1) 129-161: `C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\Implications-of-survival-and-data-trimming-for-t_2005_Journal-of-Accounting-.pdf`,
+  sha256 f2e9b6cf6de4e70f, 33 pages. Was "snippet only"; read in full. Verbatim: "Active deletion arises when
+  extreme observations are truncated by the researcher. Simulations demonstrate that data deletion induces a
+  negative relation between future returns and ex ante information variables." and "deleting a small number of
+  extreme observations creates an appearance of significant mispricing". The row's paraphrase holds, and so does
+  its use (against a cut keyed on a return alone).*
+- *Akey, Robertson & Simutin, "Noisy Factors?" (ECGI WP 920/2023, rev. July 2024): `C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\ssrn-3930228.pdf`, sha256
+  e343fccf23c7eeaa, 82 pages. Was "first pages read"; read in full. Both quotes are verbatim ("factor returns differ
+  substantially depending on when the data were downloaded"; "more recent vintages do not perform better").*
+- *Francis, Mubako & Olsen (2018), ARJ 31(3): `C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\crsp data.pdf`, sha256 bcb55ad734271a61, 11 pages. Was
+  "abstract"; read in full. The quote is verbatim, and its scope is wider than the row says: "inaccurate in the
+  presence of property dividend, spin-off and rights offering events".*
+*Nothing read moves step 3 or the recommendation O2''(a). The JAE 2005 issue's other articles in that folder are
+not cited and were not used.*
