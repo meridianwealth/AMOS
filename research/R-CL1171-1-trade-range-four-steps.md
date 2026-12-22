@@ -266,3 +266,14 @@ planned. That measures Bacry et al.'s caution, and it is why O1 stays dropped.
 - **They disagree on one point:** the census shows 2 of 10 departures that may be real. O4r keeps them
   visible as information, and does not let a gate decide on a test the sources and the simulation say
   cannot be trusted at these counts.
+
+**Dated note, 2026-12-22 (session A8, under the standing rule of ledger addendum 1833: a source counts only on its FULL text).** The R1 checker (`R-CL1171-1-trade-range-four-steps.refetch.json`) read S01-S03 as UNFETCHABLE and S04 as SUMMARY-ONLY. Its web tool returned the PDFs as binary or as a summary. So session A8 fetched each source raw with curl on 2026-12-22, turned it to text with pdftotext, and searched every section-2 quote, normalised for case, punctuation and line-break hyphens, in the text of the source it cites.
+
+| Source | Bytes | sha256 (16) | Words | Quotes found |
+|---|---|---|---|---|
+| Krishnamoorthy & Thomson 2004 | 443,294 | `5acf87353503228d` | 4,815 | 2 of 2. The p-value sentence runs across a page break, with a figure caption between *"The E-test"* and *"produced a p-value of 0.0884."* |
+| McLean & Pontiff 2016 (mirror) | 527,718 | `dda200d819c3091d` | 11,838 | 2 of 2 |
+| Wiecki et al. 2016 (SSRN mirror) | 538,589 | `360e75f16124ccfd` | 5,975 | 2 of 2 |
+| Bacry, Mastromatteo & Muzy 2015 | 917,995 | `a4dd4a8e65c4491c` | 20,864 | 2 of 2 |
+
+Each hash equals the hash of the bytes the research leg read (section 2), so the leg and A8 read the same documents. The V1 record (`.verify.json`) verifies every figure claim of the results against the artifacts. Its UNVERIFIABLE lines are about code that O4r has not built yet (promotion_judge, t2_live_run). Those are what this note recommends, not claims about the present code.

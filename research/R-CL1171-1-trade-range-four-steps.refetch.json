@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1171-1-trade-range-four-steps.md",
+ "rows": [
+  {
+   "key": "10cd180540b8179e",
+   "url": "https://arxiv.org/abs/2609.34510",
+   "verdict": "UNFETCHABLE",
+   "why": "Row has no URL or quote; marked saved, not read",
+   "run": "4b10e574-99ce-4ad9-9da1-3610760d4c38"
+  },
+  {
+   "key": "49981e76c75f3562",
+   "url": "https://userweb.ucs.louisiana.edu/~kxk4695/JSPI-04.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable compressed binary; no verbatim text seen",
+   "run": "4b10e574-99ce-4ad9-9da1-3610760d4c38"
+  },
+  {
+   "key": "8866ae7adb977efe",
+   "url": "https://arxiv.org/pdf/1502.04592",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Fragments seen only via ar5iv tool summary; Poisson clause unconfirmed",
+   "run": "4b10e574-99ce-4ad9-9da1-3610760d4c38"
+  },
+  {
+   "key": "a14162099d5ed447",
+   "url": "https://ssrn.com/abstract=2745220",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as binary and truncated; quotes unread",
+   "run": "4b10e574-99ce-4ad9-9da1-3610760d4c38"
+  },
+  {
+   "key": "d8758fa9aa4d7b38",
+   "url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as binary and truncated; quotes unread",
+   "run": "4b10e574-99ce-4ad9-9da1-3610760d4c38"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4b10e574-99ce-4ad9-9da1-3610760d4c38",
+   "cost_usd": 0.1468994,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

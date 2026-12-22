@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "research/R-CL1171-1-trade-range-four-steps.md",
+ "claims": [
+  {
+   "key": "09d85272d82aaa9d",
+   "claim": "Run: O4r, seeds 1171 and 20261222, with W-live (o4r_seeds_1171_20261222.json); Verdict: GREEN; I1 violations: 0, 0; I2 violations: 0, 0; I3 (W-live): True: 10 of 49 measurable, S-BG-0239 ratio 4.23 and P(X >= 9) = 0.00037, S-BG-15164 ratio ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "GREEN, 0/0 violations, ratios 4.23, 17.88, p 0.00037",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "19a864936f239cfc",
+   "claim": "It is not passed silently either.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "no unchecked-handling code exists yet to judge",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "32b72811ba4d6595",
+   "claim": "I4, reported (not pass/fail): the share of CORRECT strategies a family-plan 99% Poisson band (O1) would refuse.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "I4_o1_refusal_share field present, not pass/fail",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "39b3a24da74258e3",
+   "claim": "Run: plant o1-band; Verdict: RED; I1 violations: 942, 931; I2 violations: 56, 41; I3 (W-live): not run",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o1-band_seeds_1171_20261222.json",
+   "why": "RED; I1 942/931, I2 56/41",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "3d73904c57c0ca11",
+   "claim": "Run: O4r, fresh seed 96412 (o4r_seeds_96412.json); Verdict: GREEN; I1 violations: 0; I2 violations: 0; I3 (W-live): not run",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_96412.json",
+   "why": "GREEN, 0 violations, live null",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "4835fc2aed74f506",
+   "claim": "t2_promotion_gate's condition (b) takes the count in a stated UNIT (fills, legs) and an expected rate with its source.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "signature has only trade count and range; no unit or rate",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "4a599b26a81b0b6b",
+   "claim": "They disagree on one point: the census shows 2 of 10 departures that may be real.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "10 measured, 2 outside 99%: S-BG-0239, S-BG-15164",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "4b0bcacc1064c33e",
+   "claim": "At 0.2-5 expected fills a Poisson test detects only multi-fold departures (Krishnamoorthy & Thomson).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "literature claim; no primary source readable",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "5e8005beb6477976",
+   "claim": "Worlds: Spans under 30 days; Seed 1171: 0.6%; Seed 20261222: 0.9%; Seed 96412: 0.9%",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_96412.json",
+   "why": "short 0.6/0.9/0.9 percent",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "633f21da1a272f00",
+   "claim": "The gate was committed alone at dd3624d2, after the pre-registration 52c449aa, and run ONCE as committed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:dd3624d24",
+   "why": "commit message states alone-after-prereg; git unrunnable",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "6ccc857ddb5418f1",
+   "claim": "Short spans (Wiecki): covered by W-sim's 3-180 days.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1171_b_not_checked.py",
+   "why": "W-sim span range not checked",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "6ce698d47019e511",
+   "claim": "t2_live_run stops passing (1, 10 6).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/t2_live_run.py",
+   "why": "still passes (1, 10**6) today; stopping is future",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "6e1ba014ddadbb70",
+   "claim": "Run: plant refuse-unchecked; Verdict: RED; I1 violations: 0, 0; I2 violations: 491, 501; I3 (W-live): not run",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/refuse-unchecked_seeds_1171_20261222.json",
+   "why": "RED; I1 0/0, I2 491/501",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "765431065d23b339",
+   "claim": "Under 30 days the band rarely refuses at all, because it has no power (Krishnamoorthy & Thomson).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "short-span 0.6-0.9% matches; citation unreadable",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "7ec7a06e119edc64",
+   "claim": "Small-count power: covered, with expected counts from 0.002 to 11.8.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1171_b_not_checked.py",
+   "why": "expected-count range 0.002-11.8 not checked",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "989ccfd96480e5d7",
+   "claim": "The 2 of 10 departures (S-BG-0239, S-BG-15164) then show in the status, not in a scratch census.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "census shows 2 departures; no status surface found",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "99de9302129741bf",
+   "claim": "Run: plant head-range; Verdict: RED; I1 violations: 683, 686; I2 violations: 298, 296; I3 (W-live): not run",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/head-range_seeds_1171_20261222.json",
+   "why": "RED; I1 683/686, I2 298/296",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "a4de8e9345f60ad5",
+   "claim": "Worlds: Negative binomial, k = 1; Seed 1171: 10.1%; Seed 20261222: 8.7%; Seed 96412: 9.0%",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_96412.json",
+   "why": "nb 10.1/8.7/9.0 percent",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "a91b259472ccedeb",
+   "claim": "the family plan's expected fills (2 x N x years, sesoi.N, its provenance named);",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/testing/promotion_judge.py",
+   "why": "planned expected-fills formula; no implementation found",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "ac7608816fba6553",
+   "claim": "One of its two refusals rests on a 6-day span.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "S-BG-15164 years 0.016, about 6 days",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "af4ab9afd71108e9",
+   "claim": "Worlds: Poisson; Seed 1171: 0.0%; Seed 20261222: 0.3%; Seed 96412: 0.1%",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_96412.json",
+   "why": "poisson 0.0/0.3/0.1 percent across seeds",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "af71446c99b49362",
+   "claim": "Records are in artifacts/mc_cl1171_b_not_checked/.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_96412.json",
+   "why": "directory holds the five records",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "f6f9bcc89c021420",
+   "claim": "Until now an unchecked (b) passed as MET, and that stops.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/t2_live_run.py",
+   "why": "first half true (1,10**6); 'stops' is a future change",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "fba022cc73a6f53b",
+   "claim": "Under clustered fills, O1 refuses about ten times its nominal 1% of strategies that are working as planned.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1171_b_not_checked/o4r_seeds_1171_20261222.json",
+   "why": "NB refusal about 9-10% versus 1% nominal",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  },
+  {
+   "key": "fe0cb80c650af1d4",
+   "claim": "The legs agree: code ((1, 10 6) reads MET on every filled strategy, as the head-range plant shows), sources (no threshold has a basis; small counts have no power; clustering widens dispersion) and our simulation (O1 refuses about 10% falsel",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/t2_live_run.py",
+   "why": "code and sim legs hold; sources leg unreadable",
+   "run": "3407d142-d08d-4eda-924f-22294d69b0be"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "3407d142-d08d-4eda-924f-22294d69b0be",
+   "cost_usd": 0.34124160000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
