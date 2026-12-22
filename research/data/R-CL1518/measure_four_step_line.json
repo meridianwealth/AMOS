@@ -1,0 +1,797 @@
+{
+ "declaring": 106,
+ "declaring_and_missing_a_leg": 56,
+ "declaring_missing_older_than_14d": [
+  "R-CL1015-1-hint-four-steps.md",
+  "R-CL1021-1-f12-s1-four-steps.md",
+  "R-CL1057-intraday-baskets.md",
+  "R-CL1073-g4-refusal-silent.md",
+  "R-CL1086-d-gate-calibration.md",
+  "R-CL1087-machine-speed-baseline.md",
+  "R-CL1099-1-memoryerror-reading-four-steps.md",
+  "R-CL616-7-stop-hook-exit-four-steps.md",
+  "R-CL695-3-pit-capture.md",
+  "R-CL768-1-wrapped-form-four-steps.md",
+  "R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+  "R-CL777-1-cell-closure-ask.md",
+  "R-CL780-2-panel-alarm-four-steps.md",
+  "R-CL780-regime-stall-ungraded.md",
+  "R-CL801-1-paper-sig-condition-3.md",
+  "R-CL810-order-race-residue.md",
+  "R-CL814-first-tradable.md",
+  "R-CL875-1-gics-2023-keys.md",
+  "R-CL880-1-forward-reading-ask.md",
+  "R-CL895-1-gate-turnover-prior.md",
+  "R-CL949-gate-cell-planning-value.md",
+  "R-CL955-turnover-table-four-steps.md",
+  "R-CL973-1-cross2-floor-four-steps.md",
+  "R-F85-four-steps-CL286-3-CL797-1.md"
+ ],
+ "rows": [
+  {
+   "note": "R-CL1001-1-stale-close-authority.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1005-1006-f10-knowledge-gate.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1006-1-calibration-bytes-ask.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1015-1-hint-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1017-waiting-carrier.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1021-1-f12-s1-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1044-1-e2-3-instrument-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1057-intraday-baskets.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1073-g4-refusal-silent.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1086-2-eb-width-build.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1086-d-gate-calibration.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-05",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1087-machine-speed-baseline.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-07",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1099-1-memoryerror-reading-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-05",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1108-ibkr-crypto-route.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1112-1128-forward-print-guard.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1114-1-located-witness.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1114-reach-measured.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1134-router-maturation-legs.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1135-1-edge-against-zero.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1142-1-dual-price-four-steps.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1154-data-venue.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-09",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1155-presence-vocabulary.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-10",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1156-catalogue-refresh.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1162-fee-change-rejudge.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1171-1-trade-range-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-22",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1183-book-es-budget.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1192-1-adv-window-and-currency.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-21",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1198-rpo-rto-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1200-1-finalisation-lag-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1204-credential-reads-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1214-1-benchmark-cadence-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1248-loop-recorded-error.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-18",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1263-manager-acts-unrecorded.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1269-split-reliability-and-holdout-design.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1293-1-j8-recorded-drops.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1298-promotion-shadow-line.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1302-1-staged-adoption.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1350-1-flex-unit.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1366-1-companion-scope.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1405-lapsed-approvals.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1407-1-attention-ladder.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1408-1-fabric-learners.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1409-1-lane-writer.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1411-1435-shadow-slice.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1412-vindication-inputs.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1416-2-cutover-power.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-18",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1416-creation-sole-source.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-11",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1436-1-crowding-measure.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-18",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1442-1-adjusted-split-break.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL1443-1-stamp-weight-reader.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-18",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1455-1-e2-3-oracle-direction-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1457-standing-reds-drafted.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-14",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL1468-2-j5-moving-level-four-steps.md",
+   "declares_step": 2,
+   "first_commit": "2026-12-22",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1484-1-withholding-basis-across-stages.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-22",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL1518-graded-leg-full-text.md",
+   "declares_step": 1,
+   "first_commit": null,
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL22-1-fold-refit-screen-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL588-1-j1-noise.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL616-7-deferred-ask-tracker.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL616-7-stop-hook-exit-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL695-3-pit-capture.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL767-parked-viewer.md",
+   "declares_step": 3,
+   "first_commit": "2026-11-18",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL768-1-wrapped-form-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL77-1-phase-end-bhy-reach-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-04",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL774-timing-leak-and-rolling-holdout-four-steps.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-02",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL777-1-cell-closure-ask.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL779-priceable-span.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL780-2-panel-alarm-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL780-regime-stall-ungraded.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL788-register-shape-confirm.md",
+   "declares_step": 3,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL796-scoped-stop-rulings-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL801-1-paper-sig-condition-3.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL810-order-race-residue.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL814-2-attributable-pair.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL814-first-tradable.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-19",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL859-1-timing-rule-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no simulation leg (an mc_ script or worlds)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL875-1-gics-2023-keys.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL880-1-forward-reading-ask.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL895-1-gate-turnover-prior.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-CL911-CL897-four-step-redo.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL914-authority-ladder-boundary-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL926-3-midbuild-check.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL932-nightly-smoke-budget-options.md",
+   "declares_step": 2,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL941-junk-first-bar.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL948-leading-block.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL949-gate-cell-planning-value.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL951-1-feasibility-obligation.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL955-turnover-table-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL96-1-revisit-boundary-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL962-basket-calendar.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL964-1-kraken-tif-fresh-window.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL97-1-bad-print-alter.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL973-1-cross2-floor-four-steps.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-CL979-fx-decision-stamp.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-29",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL984-daily-field-alternation.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-20",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL994-1-nested-trial-count-ask.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-CL995-1-misshaped-at-pin.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-04",
+   "legs_missing": []
+  },
+  {
+   "note": "R-F02-1-rulings-1163-1271.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-F174-2-excess-measure.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": []
+  },
+  {
+   "note": "R-F174-swing-overlay-sizing.md",
+   "declares_step": 1,
+   "first_commit": "2026-11-30",
+   "legs_missing": []
+  },
+  {
+   "note": "R-F349-1-rulings-1169-1170.md",
+   "declares_step": 3,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-F53-7-stage1-asks.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row"
+   ]
+  },
+  {
+   "note": "R-F53-CL825-CL828-rule-a-reader-and-gate.md",
+   "declares_step": 2,
+   "first_commit": "2026-12-02",
+   "legs_missing": []
+  },
+  {
+   "note": "R-F68-2026-12-21-station1-leads.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no measurement on our own stores (measured / derived from data)",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-F70-S4-S5-check-wording.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-21",
+   "legs_missing": []
+  },
+  {
+   "note": "R-F85-four-steps-CL286-3-CL797-1.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-03",
+   "legs_missing": [
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  },
+  {
+   "note": "R-FABRIC-CONTRACT-2026-12-10.md",
+   "declares_step": 1,
+   "first_commit": "2026-12-10",
+   "legs_missing": [
+    "no graded (A/B) source row",
+    "no Agreement: line saying where the legs agree or disagree"
+   ]
+  }
+ ]
+}
