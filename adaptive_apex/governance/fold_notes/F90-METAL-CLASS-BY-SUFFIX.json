@@ -1,8 +1,9 @@
 {
- "addendum": 1738,
+ "addendum": 1859,
  "cluster": "F90-METAL-CLASS-BY-SUFFIX",
  "dispositions": {
-  "1364": "DONE"
+  "1364": "DONE",
+  "1512": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A12"
