@@ -1,0 +1,97 @@
+diff --git a/adaptive_apex/series/split_adjust.py b/adaptive_apex/series/split_adjust.py
+index 9fb9621a3..8b50840b9 100644
+--- a/adaptive_apex/series/split_adjust.py
++++ b/adaptive_apex/series/split_adjust.py
+@@ -252,10 +252,13 @@ BY_WITNESS_STEP = "witness_step"
+ #: split under the noise line from being applied, and the located step applies exactly those, every
+ #: one exact (research/R-CL1114-1-located-witness.md sections 22-29; results 9c84b49b). Turning it on
+ #: is that ruling's act, never a build's (R3). A caller may pass `located_step=True` to read it.
+-LOCATED_STEP = False
+-#: the readings that decide by default. `BY_WITNESS_STEP` joins them with the ruling that turns
+-#: `LOCATED_STEP` on (while it is off the step decides nothing unless a caller asks for it).
+-DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED)
++#: *Dated note, 2026-12-22 (session A7, F70): RULED by Hussain, ledger addendum 1845 (R-CL1114-1 and
++#: the S4-B' §46.3 repair, "YES FOR 8"); S4-B' landed alone at 2ab99502. The step is ON by default.
++#: A caller may still pass `located_step=False` to read the series as before.*
++LOCATED_STEP = True
++#: the readings that decide by default. `BY_WITNESS_STEP` joined them with the ruling that turned
++#: `LOCATED_STEP` on (ledger addendum 1845).
++DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED, BY_WITNESS_STEP)
+ 
+ BASIS = ("F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the "
+          "likeliest bar in its own noise, then the adjusted-daily witness "
+diff --git a/tests/test_cl1114_located_step.py b/tests/test_cl1114_located_step.py
+index 60c061939..70e750e7a 100644
+--- a/tests/test_cl1114_located_step.py
++++ b/tests/test_cl1114_located_step.py
+@@ -84,14 +84,16 @@ def _exact(a, true, skip=()):
+ 
+ # ---------------------------------------------------------------- the switch
+ def test_the_located_step_is_off_by_default_and_named_provisional():
+-    assert SA.LOCATED_STEP is False
+-    # joins the default deciders only with the ruling that turns the step on
+-    assert SA.BY_WITNESS_STEP == "witness_step" and SA.BY_WITNESS_STEP not in SA.DECIDED_BY
++    # 2026-12-22 (session A7): R-CL1114-1 RULED (ledger addendum 1845); the step is ON by default
++    # and joins the default deciders with that ruling. The name is kept so no test is lost (S2).
++    assert SA.LOCATED_STEP is True
++    assert SA.BY_WITNESS_STEP == "witness_step" and SA.BY_WITNESS_STEP in SA.DECIDED_BY
+ 
+ 
+ def test_default_serves_the_raw_split_as_before():
++    # 2026-12-22: the default is ON (addendum 1845); the step switched off still serves as before.
+     bars, wit, recs, _ = _world(11, 1.05)
+-    r = _reading(SA.adjust("PLANT.XX", bars, recs, witness=wit))
++    r = _reading(SA.adjust("PLANT.XX", bars, recs, witness=wit, located_step=False))
+     assert r.verdict != SA.APPLIED and r.by != SA.BY_WITNESS_STEP
+ 
+ 
+diff --git a/tests/test_cl1437_young_seam.py b/tests/test_cl1437_young_seam.py
+index d1ef401d8..d1b5922e9 100644
+--- a/tests/test_cl1437_young_seam.py
++++ b/tests/test_cl1437_young_seam.py
+@@ -42,7 +42,8 @@ def test_plant_with_the_located_step_no_young_raw_split_reads_already_adjusted(m
+ 
+ def test_twin_while_the_step_is_off_the_young_seam_still_decides(monkeypatch):
+     """Off (the live default until R-CL1114-1 is ruled): the defect is served.
+-    When the switch is turned on this twin is retired with it, deliberately."""
+-    assert sa.LOCATED_STEP is False
++    When the switch is turned on this twin is retired with it, deliberately.
++    2026-12-22 (session A7): the switch is ON (ledger addendum 1845). Kept, not retired, so no test
++    is lost (S2): it now reads the step switched off explicitly, which the monkeypatch below does."""
+     hit = _young_raw_already_adjusted(monkeypatch, False)
+     assert hit and {(r["ratio"], r.get("by")) for r in hit} == {(1.128, "witness_seam")}
+diff --git a/tests/test_cl243_split_window.py b/tests/test_cl243_split_window.py
+index 4c442b7e3..79ff43fe4 100644
+--- a/tests/test_cl243_split_window.py
++++ b/tests/test_cl243_split_window.py
+@@ -207,12 +207,17 @@ def test_an_adjusted_series_is_never_applied_or_changed_and_held_only_while_the_
+ 
+ def test_no_hold_off_the_witness_path():
+     """No witness (non-US daily), or a factor under the witness floor: the
+-    noise rule decides as on HEAD and nothing is held."""
++    noise rule decides as on HEAD and nothing is held.
++    2026-12-22 (session A7): with LOCATED_STEP on (R-CL1114-1 RULED, ledger addendum 1845) a young
++    record under the floor is HELD by the step, by design (research/R-CL1114-1-located-witness.md,
++    the young hold: "the size limit was dropped"); the step switched off still holds nothing."""
+     dates, clean, wit = _world()
+     raw = _raw(clean, E, 1.05)                         # |log| < WITNESS_MIN_LOG
+     s, w = _asof(dates, raw, wit, E, 1, lag=2)
+     assert sa.adjust("PLANT.US", s, [_rec(dates, E, 1.05)],
+-                     witness=w).readings[0].verdict != sa.PENDING
++                     witness=w, located_step=False).readings[0].verdict != sa.PENDING
++    on = sa.adjust("PLANT.US", s, [_rec(dates, E, 1.05)], witness=w).readings[0]
++    assert (on.verdict, on.by) == (sa.PENDING, sa.BY_WITNESS_STEP)
+     s, _ = _asof(dates, _raw(clean, E, 5.0), wit, E, 1)
+     assert sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)],
+                      witness=None).readings[0].verdict != sa.PENDING
+@@ -230,8 +235,9 @@ def test_a_hold_must_end_by_itself():
+ 
+ def test_the_verdict_and_reading_names_are_declared():
+     assert sa.PENDING in sa.RECORD_VERDICTS
++    # 2026-12-22: BY_WITNESS_STEP joined with R-CL1114-1's ruling (ledger addendum 1845)
+     assert sa.DECIDED_BY == (sa.BY_NOISE, sa.BY_WITNESS, sa.BY_WITNESS_SEAM,
+-                             sa.BY_WITNESS_UNRESCALED)
++                             sa.BY_WITNESS_UNRESCALED, sa.BY_WITNESS_STEP)
+ 
+ 
+ # ------------------------------------- the print from the other side (F70)
