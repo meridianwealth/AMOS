@@ -3,6 +3,13 @@
  "note": "research/R-CL964-1-kraken-tif-fresh-window.md",
  "rows": [
   {
+   "key": "1a3e9fd54cceea48",
+   "url": "https://arxiv.org/abs/2407.16527v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only a paraphrased abstract seen; no verbatim text, no quote",
+   "run": "a97d684d-e08b-439f-993a-fbdfa5d7eb6e"
+  },
+  {
    "key": "39c3496bc8a98840",
    "url": "https://docs.kraken.com/api/docs/guides/spot-ratelimits/",
    "verdict": "SUMMARY-ONLY",
@@ -10,11 +17,25 @@
    "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
   },
   {
+   "key": "3db3b19dde27a06d",
+   "url": "https://arxiv.org/abs/2506.08718",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Kraken absence stated by tool summary, not verbatim text",
+   "run": "a97d684d-e08b-439f-993a-fbdfa5d7eb6e"
+  },
+  {
    "key": "53bdd11e4bd4957e",
    "url": "https://www.kraken.com/pro/fees",
    "verdict": "UNFETCHABLE",
    "why": "Fetch truncated before fee tables; only summary seen",
    "run": "efe6e085-8de8-4936-b9fd-2bc2b761fd35"
+  },
+  {
+   "key": "71a00ef8c0ebac1f",
+   "url": "https://arxiv.org/abs/2502.18625v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract paraphrase only; HTML body not read verbatim",
+   "run": "a97d684d-e08b-439f-993a-fbdfa5d7eb6e"
   },
   {
    "key": "9130eb49e3297766",
@@ -68,6 +89,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 8
+  },
+  {
+   "session_id": "a97d684d-e08b-439f-993a-fbdfa5d7eb6e",
+   "cost_usd": 0.12980460000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
   }
  ]
 }
