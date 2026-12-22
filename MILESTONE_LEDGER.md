@@ -128491,3 +128491,52 @@ FILES. `adaptive_apex/research/cs_momentum.py`, `tests/test_f04_cs_unbalanced.py
 `scripts/mc_f04_cs_bucket.py`, `research/R-F04-cross-sectional-and-scoped-families.md` (and its
 `.refetch.json`, `.verify.json`), `research/data/R-F04-cs/`, `artifacts/mc_f04_cs_bucket/`,
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1867 — F268 / CL-1501 FIXED at 93347e49: T-R9 applied on the BOOK before every entry; both live senders read the account's available cash and holdings from the venue, and an entry the account cannot pay for, or an account that cannot be read, is refused by name (session A3, worktree wt-A3, 2026-12-22)
+
+**The hand.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). CL-1501 reads `Needs a ruling: no`, owner eng; it is CL-1168's residual (addendum 1827). amos-assistant directed it next on 2026-12-22 while CL-1372 and CL-1202 wait, built and uncommitted, for a source Hussain supplies (route (a)). The claim was taken with `--no-ruling-check`. The cluster's open ruling is CL-1510 (a refusal threshold for quote divergence or age, logged in this hand), and this build does not touch it.
+
+**The route (R4).** Step 3, provenance and its scope. `testing/t2_live_gate.net_book_check` (*"T-R9: the mandate gates see the BOOK, not the strategy"*) had no caller outside tests. The ruled envelope's own basis, `data/tester/t2_envelope_v1.json` (addendum 183), reads *"netted per instrument (T-R9)"*. This was an unbuilt intent.
+
+**The gap (R3) and the build.** Missing: any read of what the account can pay for before an entry. Today the venue's funds refusal is the only bound.
+- `adaptive_apex/runtime/account_cash.py` (new): `entry_refusals` reads the account once per batch and runs each entry through `net_book_check` in send order, drawing the cash down.
+  - Kraken: `BalanceEx` balance less `hold_trade` of the pair's quote asset. Credit is not counted, so the figure is never above the venue's.
+  - IBKR: `portfolio/summary` `totalcashvalue`.
+  - An unreadable account refuses every entry by name.
+- `scripts/t2_live_run.py` `_live_order_held` asks it after the order is built, before anything is journalled or sent.
+- `scripts/loop_bars.py` `_live_sender` asks it for each venue's ENTRIES. An exit is never held by cash.
+
+No new number.
+
+**What it does that the check does not require:** one module serves both senders. A batch cannot together spend what one entry sees. Held cash is not available. An unreadable account refuses, never sends unbounded.
+
+**Classification.** It only refuses, and adds no number, venue, instrument, universe, compliance, §51/§46.3 or append-only change. It is the same class as CL-1187 and CL-1168.
+
+**Limits, stated.**
+- IBKR's `totalcashvalue` does not net open orders; CL-1168's pilot book bounds those.
+- The cash is compared under the senders' existing GBP~quote 1:1 a priori, which CL-1118's conversion changes on both sides together.
+- Kraken's held amounts *"only include spot non margin orders"* (its own page). AMOS sends spot orders only.
+
+**Proof.**
+- `tests/test_f268_account_cash.py`: 9 collected. With the new module removed (base 90405cca plus the held CL-1372/1202 edits), 7 plants RED and 2 twins GREEN (`research/data/R-F268-account-cash/`). After the build, 9 passed.
+- On the exact landing bytes (`t2_live_run.py` and `mc_f132` as HEAD-plus-mine blobs on d022ad9c, the held build removed for the run), the sender tests: 120 passed.
+- Closure set (selector, base 90405cca): 802 passed, 0 failed. Live lane: 1 collected, 1 passed.
+
+**Worlds amended by dated note, criteria unchanged.** The fake venues in `tests/test_cl536_t2_unknown_order.py` (20 collected before and after), `tests/test_f268_pilot_book.py` (13), `tests/test_f268_venue_symbol_and_price.py` (7) and `scripts/mc_f132_t2_reads_and_journal.py` FakeVenue (`tests/test_f132_t2_reads_and_journal.py`, 45) are given an account that covers every order.
+
+**Simulation leg (planted run):** the test file. No figure moves, so no `scripts/mc_` gate is owed.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. No ruling re-opened: envelope v1 stands, and T-R9 is its basis. No module duplicated: `net_book_check` is called, not restated. `cash_ledger` is the reconciler's own-bookkeeping leg, a different object.
+
+Research note: `research/R-F268-account-cash.md`. B: Kraken's `BalanceEx` page, read whole from its raw markdown, sha256 prefix `07d7fccd110a`. IBKR's field definitions are NOT USED (HTTP 403).
+
+**Also landed in this hand, recorded here.** Door lines 90405cca: CL-1497, CL-1501, CL-1510 (F268) and CL-1518 (F236, owned by A6). CL-1518 is the R-24 (c) vs addendum 1833 tooling fault, which amos-assistant named. Vault rows: CL-1510 at 5d65d99, CL-1518 at ed2d8e7b.
+
+**Still OPEN in this cluster:**
+- CL-1372 and CL-1202: BUILT and held uncommitted in wt-A3 until the IBKR field-6509 page arrives (route (a)); their note cannot land under R-24 (c) without it.
+- CL-1510 (Needs a ruling YES; four steps owed).
+- CL-1118, 1121, 1164, 1165, 1167, 1259, 1331, 1338, 1107, 1254, 1332, 1333, 1119, 1181, 1207, 1208, 1209, 1299, 1300, 1301, 1334 and 1344.
+
+RULINGS: none yet. CL-1501 is within the delegation interval, and nothing was self-resolved.
+
+FILES. Build 93347e49: `adaptive_apex/runtime/account_cash.py` (new), `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `tests/test_f268_account_cash.py` (new), `tests/test_cl536_t2_unknown_order.py`, `tests/test_f268_pilot_book.py`, `tests/test_f268_venue_symbol_and_price.py`, `research/R-F268-account-cash.md` (new), `research/data/R-F268-account-cash/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
