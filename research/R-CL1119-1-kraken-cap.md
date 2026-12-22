@@ -125,3 +125,24 @@ keeps.
 exists, so the cap is ours) and the code (the cap is the only single-order bound outside the two
 senders) agree on keeping it. The one leg that argues the other way, the venue's funds bound, is
 a different bound and does not replace this one.
+
+*Dated note, 2026-12-22 (A3):* section 4 above was written and run BEFORE any pre-registration,
+which the four steps require. It stands as a record of that run, but it is not the step-4 result.
+The pre-registration follows, and the result is the run against it (§6).
+
+## 5. Step 4: pre-registration of the R-CL1119-1 check (before the counted run)
+
+**Four-step: step 4 of 4, pre-registration.** Written and committed before the counted run of
+`tests/test_cl1119_kraken_cap_trigger.py`, which is unchanged since 247589d1.
+
+* **Hypothesis H1 (O4' holds):** the ruled GBP 25 pilot passes the cap at the lowest cached BTC
+  close of the last 365 days (43,020).
+* **Hypothesis H2:** the GBP 10 probe passes the cap at the same close.
+* **Hypothesis H3 (the trigger):** the pilot is refused at 24,000.
+* **Decision rule, fixed now:** O4' is presented as recommended iff H1, H2 and H3 all hold on the
+  real adapter's `submit_order`. If H1 or H2 fails, the cap binds a ruled order, O4' is
+  withdrawn, and the note returns to step 3. If H3 fails, the named trigger is wrong and is
+  restated before any ask.
+* **Counted trials:** this is the FIRST counted run; there are no earlier counted runs.
+* **Materiality:** any single failure decides. There is no tolerance, because each hypothesis is
+  arithmetic on a fixed constant.
