@@ -128030,3 +128030,42 @@ RULINGS: none outstanding. R-CL1223-1's grammar (PROVISIONAL, addendum 1782) is 
 LEFTOVERS: CL-1514 (slice ASKED, 75 rows), CL-1515 (RU other), CL-1516 (RC other): the per-row reading of the screened backlog, each row read against code and record before `declare --write`; all three are OPEN in F345 and owned by A13. The about 405 undeclared settled rows from before 2026-11-01 are not yet screened.
 
 FILES. 05ecb155: `adaptive_apex/governance/register_schema.py`, `tools/residual_backlog.py`, `tests/test_cl1459_residual_backlog.py`, `research/R-CL1459-settled-residual-backlog.md`, `research/data/R-CL1459/plants_on_head_4e8247f0.txt`, `research/data/R-CL1459/focused_build.txt`. c9d77817: `research/R-CL1479-nested-label-correction.md`, `research/R-CL1341-coord-events-kept.md`. This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1858 — F120 / CL-1490 FIXED: the emit lock covers the fence, the seq mint and the write, not the build; a release removes only its own lock, and a dead holder's lock is taken at once (session A6, worktree wt-A6, 2026-12-22)
+
+**Build 3fd05a99** (`adaptive_apex/reporting/l_emitter.py`, `tests/test_cl1490_emit_lock_scope.py`, note `research/R-CL1490-emit-lock-scope.md`). Eng, no ruling.
+
+**The gap (R3).** The emit lock (C1, 2026-09-19) was held across `build_l`. The build now runs 16 to 141 s on the live stores, against a 3 s wait and a 30 s stale age. So every concurrent `render_l` caller emitted unlocked after 3 s, a caller after 30 s deleted the live holder's lock, and a release removed whatever lock was there.
+
+**What it does now.**
+- `render_l` builds L and runs the identity gate first. Only the fence, the seq mint and the write run under the lock. The build is pure of the counter (CL-112).
+- **The fence:** a build whose `meta.emitted_at` (its own start) is older than the L.json on disk is not written, and mints no seq. A tie in the same second is written. A stamp on disk later than the clock now reads, from a clock step back, fences nothing. This is Kleppmann 2016's token check, with the build's start time as the token.
+- The lock records `<pid> <token>`. `_emit_lock_release` removes only a lock that carries this process's token. A lock whose holder process is gone is taken at once (`promotion._pid_alive`, which reads every unreadable case as running). The age rule stays for the rest.
+- **No number changes:** 3 s and 30 s stay, and now bound a critical section of milliseconds.
+
+**What it does that the check does not require.** The row names the two bounds. The build changes neither of them. Instead every caller (the tester loop, the executor, the watcher and the CMD-006 button) waits milliseconds at most, and no caller builds unlocked because it timed out. Overlapping builds cannot replace a newer L.json with an older one. A crashed holder's lock clears at once. All of this holds whatever the build's length becomes.
+
+**Measured** (derived from data: `data/health/command_headroom/emit_times.jsonl` at evidence@1388b53b5f46, live, read-only; `research/data/R-CL1490/measure_emits.json`): 21 emits, seq 32339 to 32359 with no gap. Wall time 15.6 s minimum, 19.0 s median, 141.1 s maximum. All 21 exceed the 3 s wait, and 3 exceed the 30 s stale age. **No overlap was seen: the fault was latent, and no harm is claimed.**
+
+**Sources** (read in full under addendum 1833, cited by URL and sha256 prefix in the note):
+- B: Kleppmann 2016, *How to do distributed locking*. It shapes the fence and the owner-checked release.
+- B, argues the other way: antirez 2016, *Is Redlock safe?*. A random token with check-and-set is taken from it, and its ordering objection is why the fence orders by build start, not by lock order.
+- B: git `lockfile.h`. Hold the lock for the write, not the computation.
+- No A source applies.
+
+**Tests.** `tests/test_cl1490_emit_lock_scope.py`: 8 collected, 8 passed. On HEAD 4e8247f0, the 4 plants were RED and the 4 twins green (`research/data/R-CL1490/plants_on_head_4e8247f0.txt`).
+- Focused (`suite_time.py focused --paths l_emitter.py, the test --scanners --run`): 1,468 collected, 1,466 passed, 2 failed, neither mine. `tests/test_fold_close_gates.py::test_d6_each_gate_is_rerun_only_on_the_fold_commits_that_select_it` is ENV (git object write Permission denied in a temp repo). `tests/test_f268_live_order_path.py::test_neither_planner_is_enabled_or_imported_by_any_order_path` is red alone on HEAD, from `scripts/mc_cl1085_wiring.py` importing `exit_plan` (PEER, F268).
+- Live lane: 63 collected, 63 passed.
+- fix_blast `--commit 3fd05a99` is RUNNING (out `artifacts/fix_blast/cl1490_2026-12-22.json`) and is cited in a dated note under this addendum when it finishes.
+
+**Also this window.**
+- **3038c4c2:** my own CL-1476 build's regression is fixed. `HC.command.headroom` had no H35 class, and `tests/test_cl1382_capability_inlet.py` P2 was red, blocking A8's F98 close. It is now registered in `receipt_findings.HC_CAPABILITY_CLASSES` (G11, fix, as `HC.gates.*`). No new row.
+- **CL-1518** (F236) step 1 is drafted and not landed: the one-cluster-per-window refusal CR-20261222T172144Z-56. It waits for this session's clear.
+
+**Corrections of my own (R-LEARN).** The H35 miss above is the second time an HC question I added lacked a registration (after 0176aae0 and 4c87c95c). The checklist for a new HC question now has four items: `detector_changes` CHANGES, `shadow_exit.REGISTERED_ON`, the master yaml's closure section, and `receipt_findings.HC_CAPABILITY_CLASSES`. The step skipped was again FIX_DRILL step 18's focused set, which had to include `tests/test_cl1382_capability_inlet.py`.
+
+RULINGS: none yet. CL-1490 is engineering and changes no number.
+
+LEFTOVERS: none in F120 once CL-1490 folds. The door lines for CL-1490, CL-1491 and CL-1505 (`benchmark.FAULT_CLASS`, `fold_clusters.CLUSTERS`) wait for the units' claim (queued behind A12/F182) and land in their own commit.
+
+FILES. 3fd05a99: `adaptive_apex/reporting/l_emitter.py`, `tests/test_cl1490_emit_lock_scope.py`, `research/R-CL1490-emit-lock-scope.md`, `research/data/R-CL1490/measure_emits.py`, `research/data/R-CL1490/measure_emits.json`, `research/data/R-CL1490/plants_on_head_4e8247f0.txt`, `research/data/R-CL1490/focused_4e8247f0_plus_build.txt`. 3038c4c2: `adaptive_apex/health/receipt_findings.py`. This addendum: `MILESTONE_LEDGER.md`.
