@@ -6,7 +6,7 @@ A5's lead (`research/R-F68-2026-12-21-station1-leads.md`): the limit is RULED sp
 section 51, and a build may only make (d)'s record name both units. That record is built, and changes no
 decision (`PrecisionResult.units`).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -147,3 +147,67 @@ the content came through a search snippet only, and nothing is leaned on it.
 * **Pre-registration candidate (E).** On the first real live dispersion, bootstrap (d)'s shipped width on
   the pooled fills under D0 and D1, and record the stop-n each reading needs. Step 4 runs this on the
   stores' paper fills and on the CL-1086 worlds.
+
+## 4. Step 3: refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+### 4.1 Reconciliation with the vault: the spec states its own reason
+
+`amos_testing_loop_v3.yaml`, T-R3_measurement_precision:
+* value: *"a stage gate needs the 95% CI half-width of mean shortfall to be at most 25% of the F28 cost dial, with an n>=30 floor"*
+* basis: *"chosen a priori — **the ruler must be 4x finer than the line it checks**; n>=30 is the standard CLT floor"*
+
+**The ruled thing is the RATIO, 4x, between the ruler and the line. "25%" is that ratio written against "the dial".** The line (d)'s
+ruler checks is condition (c)'s line, "paper shortfall inside the F28 cost dial" (T1_exit_up), which the code reads as follows:
+
+| when | (c)'s line, in the sample's unit (per fill) | (d)'s ruler (today, D0) | ruler : line |
+|---|---|---|---|
+| before F68 #1 (the CL-208 slip) | the round-trip dial, read per fill | 0.25 x round trip | **4x**, as ruled |
+| since F68 #1 (addendum 691) | the PER-FILL dial (round trip / 2); the margin 0.5 widens the BAND, not the dial | 0.25 x round trip = 0.5 x per-fill dial | **2x**, half the ruled ratio |
+
+**Why they disagree (FIX_DRILL step 9: a stale reading, not an overturned assumption).** When T-R3 was written, (c) and (d) read the
+dial in the same unit, so "25% of the dial" WAS 4x finer than (c)'s line. F68 #1 fixed (c)'s unit, and left (d)'s words read as before.
+Addendum 691 recorded *"Condition (d) is the ruled text, not a slip"*, which was right about the words. But the words now produce a
+ruler only 2x finer than the corrected line, which the spec's own basis does not allow. **The basis is the ruled intent, and D0
+departs from it, so D0 is broken by the spec itself.** D2 writes that departure into the spec, so it is broken the same way.
+
+### 4.2 Refinements the breaks forced
+
+1. **The ruler is measured against (c)'s DIAL, not against (c)'s widened band.** The basis says "the line it checks", and the line is
+   the dial. R-F68-1's margin is a containment tolerance on that line (EMA 2005: a margin is not a precision target), so the ruler
+   stays dial / 4. Reading it against the band, 1.5 x the per-fill dial, would give 0.375 per-fill dials. That is a new number with no
+   ruled basis, and it is not an option.
+2. **The cost of the change is step 1's census:** two of 9 strategies stop later (S-BG-7669 from 30 to 39 fills, S-BG-7685 from 30 to
+   43), on the plug-in width with 2 to 9 fills each. Step 4 measures it on the shipped empirical-Bernstein width on the pooled
+   sample (R-CL1086-2) and in the CL-1086 worlds.
+3. **Markov (B) is carried as a risk to the floor, not to the unit.** On fat-tailed live fills any relative width can be met at n = 30
+   by luck. That is R-CL1086-2's ground (the EB width), unchanged here.
+
+### 4.3 THE RECOMMENDATION: D1
+
+**(d)'s limit is 25% of the PER-FILL dial**: the dial (c) reads, halved from the round trip `t2_promotion_gate` holds, so that the ruler
+is 4x finer than the line, as T-R3's basis rules. **The words of the spec are unchanged.** What changes is the unit "the dial" is read
+in, made the same for (c) and (d).
+
+**Why D1.** It is the only option that keeps T-R3's ruled basis (the 4x ratio) true since F68 #1 corrected (c). It removes the clause (a)
+contradiction (one value, one unit, in both conditions of one gate). No source decides the number (step 2), so the number comes from
+the ruling's own ratio, not from engineering.
+
+**Why not D2.** D2 keeps a ruler 2x finer, and amends the spec to say so. That changes the ruled basis to fit the code: R3's "nothing about
+the check may be changed to accommodate the build", in reverse.
+
+**Classification.** This is a decision-path number (the (d) limit halves) and a reading of ruled text. So it goes to Hussain (section 51 / drill
+step 6), and is NOT built on this note alone. On his ruling, the build is one line in `promotion_judge.shortfall_ci_gate`
+(`limit = 0.125 * cost_dial_bps`, with the round-trip dial still passed), plus the units record. If he reverts, D0 stands, and the units
+record (built in F68 #2) states the 2x ratio.
+
+**Break-test before adopting (drill step 14):**
+* **Reused holdout:** none.
+* **Hindsight labels:** none.
+* **Small N per cell:** yes, 2 to 9 fills. Step 4's worlds answer it.
+* **Uncounted trials:** none.
+* **Cost differences:** none; the dial is unchanged.
+* **A settled ruling it re-opens:** addendum 691's "(d) is the ruled text", which was an engineering pre-commitment in F68 #1's note
+  (R-F68-1), not a ruling by Hussain. The words stand, and only their unit is asked.
+* **An existing module it duplicates:** none.
+
+RULINGS: R-CL1102-1 (D1, the per-fill reading of "25% of the dial"), asked of Hussain after step 4; D0 stays in force until then.
