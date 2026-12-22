@@ -288,3 +288,40 @@ no first-day page; the disk form (O2) never false-pages and never pages a light 
 
 Trials counted: 1 (this). The fixed seeds 1..40 are from here on DEVELOPMENT seeds: every design
 look after this result used them, so no later verdict is judged on them.
+
+## 6. Step 3 — the recommendation refined after trial 1: R2. PROVISIONAL (R-CL1467-1)
+
+What trial 1 broke, and the refinement at each break (designed on the DEVELOPMENT seeds 1..40
+only, disclosed as such; every look is counted under trial 2's design, none is a verdict):
+
+- **The commit trend pages alone on held jobs** (16 of 20 healthy first pages). R2: the commit
+  trend pages ONLY beside a process leak (then P0 within 24 h, P1 within 7 days). Alone, commit is
+  watched by its floors (75 % P1, S1; 90 % P0). The cost, stated: a leak of FEW heavy processes
+  (one process leaking memory) is paged at 75 % of the limit, not by trend; its time to fill is
+  the share of the limit still free, which on today's machine is about 3/4 of 549 GB.
+- **The total-count slope pages on session waves.** R2 reads WHICH images grew: a session wave
+  grows a mix (claude, bash, conhost, python, node together), a leak grows one image. A LEAK in R2
+  is: the top `CONC_TOP` (2) grown images hold at least `CONC_MIN` (0.7) of the window's growth,
+  AND one of them rises ON ITS OWN in every third of the 12 h window faster than 5 /h
+  (Theil–Sen), by at least `IMG_MIN_RISE` (50). P0 when the total is ≥ 3 × the baseline beside
+  such a leak. All CHOSEN A PRIORI on development seeds (no source gives any process threshold,
+  S4). The image found IS the name on the page.
+- **Development look, seeds 1..40** (not a verdict): concentration alone (with the total-count
+  rule) gave H 0, HR 0 and L 40 within 24 h, but LL 30 of 40 within 24 h (slow light leaks
+  under the total-count floor); a per-image rule alone false-paged 13 of 40 healthy worlds
+  (chained waves on one image); BOTH together gave all six bars green and the plants P-a..P-c RED
+  plus a new P-d (concentration off) RED on B1/B2/B5.
+
+**The assumption R2 rests on, named:** that a healthy wave on this machine grows a MIX of images.
+That is a model, not a measurement: the drawn waves are mixed by construction, so the simulation
+cannot test it. It is tested on the machine's own record instead: the healthy sampler
+(`research/data/R-CL1467/healthy_samples_2026-12-22.jsonl`) is read for the concentration of its
+real rises in the results, and the shipped watch keeps every sample, so the assumption is checked
+against each future day's record. What breaks it: a leak in an image that is also the wave's
+largest member, and a wave of one image (a runaway `py.exe` fan-out from a single loop), which R2
+WOULD page — and that is a page worth having.
+
+Break-test, the seven items, for R2: reused holdout — the dev seeds are retired from judgment and
+trial 2 is judged on unseen seeds; hindsight labels — none (planted truth); small N — 40 per class
+per set; uncounted trials — this is trial 2, the dev looks named above; cost — unchanged (one more
+pass over at most two images' counts); settled ruling — none re-opened; duplicate module — none.
