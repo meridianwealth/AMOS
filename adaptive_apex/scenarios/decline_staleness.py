@@ -1366,6 +1366,20 @@ def surface() -> tuple:
 #: suffix, kraken, ibkr, venue name, instrument name, last trade, mid, quote and venue. One hit, D5-4's "venue"
 #: (`venue_availability.py` discharged the venue concept; `d5_4_oracle` needs an order at an available venue,
 #: #54). None turns on what a venue calls an instrument. No decline changes.
+#: **ARRIVAL, 2026-12-22, third (F353 / CL-1477, session A11, worktree wt-A11; re-read by session A11):
+#: `data_vendors/legacy_pairs.py` enters the surface. HARVEST NIL, re-read:** the module names the cache pairs
+#: whose sidecar the provenance loader refuses, archives them losslessly (`governance/store_archive.py`) and
+#: removes from the cache only pairs still byte-equal to the archive, so the next read refetches the whole
+#: schema. It places, sizes and sends nothing, decides nothing, and is imported only by
+#: scripts/retire_legacy_pairs.py and scripts/measure_barclose.py, and by no scenario module. Every
+#: DeclineEvidence of both harnesses (40, read by walking the imported modules' dict, list and tuple values,
+#: as the 2026-12-10 note did) was searched by word, struck text excluded, for cache, sidecar, provenance,
+#: stale, archive, retire, schema, refetch, undeclared, legacy, migrat, trusted, complete, fetch, evict, data
+#: file and series. Hits read in context: A1-3's and D4-1's "stale" (a stale-price onset and a data-age bound,
+#: both order-gated); one "stale" on the FX as-of bound in `runtime/sizing.py`; "schema" in a disputed claim
+#: about `regime_declared` on `Evaluation`; "series" in `source_series` (an estimator-input condition); the
+#: "retire" hits are the R-CER-1 retirements (section 46.3(b)) and the evidence ledger's retirement cascade.
+#: None turns on a cache file's declaration or its retirement. No decline changes.
 VERIFIED_ON = "2026-12-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1439,6 +1453,7 @@ VERIFIED_SURFACE = (
     "data_vendors/kraken_depth_adapter.py",
     "data_vendors/kraken_ohlc_fallback.py",    # arrived 2026-09-26, harvest NIL
     "data_vendors/kraken_reference.py",   # F14 / CL-552, the 2026-11-04 note above
+    "data_vendors/legacy_pairs.py",  # arrived 2026-12-22 (F353 / CL-1477), harvest NIL, the 2026-12-22 third note above
     "data_vendors/listing_reconciliation.py",  # arrived 2026-09-26, harvest NIL
     "data_vendors/market_data.py",           # arrived 2026-08-28, harvest NIL
     "data_vendors/onchain_adapter.py",

@@ -1,0 +1,262 @@
+{
+ "cache": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+ "sidecars": 3695,
+ "loader_accepts": 3681,
+ "legacy": [
+  {
+   "stem": "ATVI_US_daily",
+   "csv": "ATVI_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-25",
+   "last": "2023-10-13",
+   "mtime_utc": "2026-09-25T10:41:15.683665+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ATVI_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_co"
+  },
+  {
+   "stem": "BABA_US_daily",
+   "csv": "BABA_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-08",
+   "last": "2026-09-04",
+   "mtime_utc": "2026-09-08T00:10:50.756532+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\BABA_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_co"
+  },
+  {
+   "stem": "DBA_US_daily",
+   "csv": "DBA_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-08-30",
+   "last": "2026-08-28",
+   "mtime_utc": "2026-08-30T12:55:19.062211+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\DBA_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_con"
+  },
+  {
+   "stem": "FRC_US_daily",
+   "csv": "FRC_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-25",
+   "last": "2023-05-02",
+   "mtime_utc": "2026-09-25T10:41:14.550476+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\FRC_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_con"
+  },
+  {
+   "stem": "HSBA_LSE_1h",
+   "csv": "HSBA_LSE_1h.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "first",
+    "interval",
+    "last",
+    "native_interval",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-19",
+   "last": "2026-09-18 15:30",
+   "mtime_utc": "2026-09-19T17:09:57.464714+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_conv"
+  },
+  {
+   "stem": "HSBA_LSE_daily",
+   "csv": "HSBA_LSE_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-19",
+   "last": "2026-09-18",
+   "mtime_utc": "2026-09-19T17:09:54.767100+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_c"
+  },
+  {
+   "stem": "ISUS_LSE_1h",
+   "csv": "ISUS_LSE_1h.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "first",
+    "interval",
+    "last",
+    "native_interval",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-19",
+   "last": "2026-09-18 15:30",
+   "mtime_utc": "2026-09-19T17:10:04.383468+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ISUS_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_conv"
+  },
+  {
+   "stem": "JO_US_daily",
+   "csv": "JO_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-08-30",
+   "last": "2023-07-21",
+   "mtime_utc": "2026-08-30T12:55:17.054936+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\JO_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_conv"
+  },
+  {
+   "stem": "SGLN_LSE_1h",
+   "csv": "SGLN_LSE_1h.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "first",
+    "interval",
+    "last",
+    "native_interval",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-19",
+   "last": "2026-09-18 15:30",
+   "mtime_utc": "2026-09-19T17:10:00.913527+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SGLN_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_conv"
+  },
+  {
+   "stem": "SGLN_LSE_daily",
+   "csv": "SGLN_LSE_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-19",
+   "last": "2026-09-18",
+   "mtime_utc": "2026-09-19T17:09:58.441068+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SGLN_LSE_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_c"
+  },
+  {
+   "stem": "SIVB_US_daily",
+   "csv": "SIVB_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-25",
+   "last": "2023-03-09",
+   "mtime_utc": "2026-09-25T10:41:13.605111+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SIVB_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_co"
+  },
+  {
+   "stem": "TCEHY_US_daily",
+   "csv": "TCEHY_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-08",
+   "last": "2026-09-04",
+   "mtime_utc": "2026-09-08T00:10:51.219131+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\TCEHY_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_c"
+  },
+  {
+   "stem": "TWTR_US_daily",
+   "csv": "TWTR_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-25",
+   "last": "2022-10-27",
+   "mtime_utc": "2026-09-25T10:41:16.610656+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\TWTR_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_co"
+  },
+  {
+   "stem": "VALE_US_daily",
+   "csv": "VALE_US_daily.csv",
+   "keys": [
+    "bars",
+    "fetched_on",
+    "field",
+    "first",
+    "last",
+    "note",
+    "symbol",
+    "vendor"
+   ],
+   "fetched_on": "2026-09-08",
+   "last": "2026-09-04",
+   "mtime_utc": "2026-09-08T01:10:55.310862+00:00",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\VALE_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_co"
+  }
+ ]
+}

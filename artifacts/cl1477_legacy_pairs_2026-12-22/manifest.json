@@ -1,0 +1,263 @@
+{
+ "files": {
+  "ATVI_US_daily.csv": {
+   "bytes": 144889,
+   "lines": 7487,
+   "sha256_frame": "fa48b1ab2a0a7d50219d7bdd6a10449ba20b6d246e8cd387f2d5efb67463c5a1",
+   "sha256_src": "0f8ace93585d96f4bd216f62b3c880294d2858079d4adf75fa55bedab82a966c"
+  },
+  "ATVI_US_daily.provenance.json": {
+   "bytes": 279,
+   "lines": 9,
+   "sha256_frame": "f348a1d96ea3658120525195d3f440ea64567cd901a4a48f3822a1976fb6f057",
+   "sha256_src": "5b398c5e8febb619f1286707a1fa4e9cb870740d5c45965ee72f5b58f030b7a7"
+  },
+  "BABA_US_daily.csv": {
+   "bytes": 61472,
+   "lines": 3009,
+   "sha256_frame": "aeb938cf6f7d50ddbc0b2990676d4a75cefed8cd249087d3193fbaa1531afb20",
+   "sha256_src": "33d18196bd2ee7d112ada511c25f2890f4ab8e439ad8cfd68cafc3133581d94d"
+  },
+  "BABA_US_daily.provenance.json": {
+   "bytes": 279,
+   "lines": 9,
+   "sha256_frame": "c505f4d028f080741cd1d50603d0d13e1ce2ec79922fd1dd0d163c115e800166",
+   "sha256_src": "3c8c8aef209d60552291a7c92a525e14aa35c6486607500ff035339448de57cd"
+  },
+  "DBA_US_daily.csv": {
+   "bytes": 97986,
+   "lines": 4943,
+   "sha256_frame": "940ce959c9a015189753ec1e9dec45aca1e06a177737702b9ea52f6ec6070380",
+   "sha256_src": "c9d16300591cb87fac218296b93f209faa8f939ad9e8f2bccbc943c1bfa772fe"
+  },
+  "DBA_US_daily.provenance.json": {
+   "bytes": 278,
+   "lines": 9,
+   "sha256_frame": "e7074ad422259d141d1a520fd93c5ecfdc428c33490fe29b340b1914c83a48c1",
+   "sha256_src": "9e1a6a6022d0d39a3926de84e8c06c69b6fec00235b96a54b98dc9a6d2a4bb92"
+  },
+  "FRC_US_daily.csv": {
+   "bytes": 56581,
+   "lines": 3109,
+   "sha256_frame": "413c14089593bacf7271d4fad51a1b06ce3cd86f2c960624623c4d2342d5eab8",
+   "sha256_src": "3c6aaa2bdf8580bbee9d91a1b1fcac759baff38b71636e8b93312774dabad69c"
+  },
+  "FRC_US_daily.provenance.json": {
+   "bytes": 278,
+   "lines": 9,
+   "sha256_frame": "117264f1b7e5f5742672f5135ef1e75c5f8b79745998c6a18dbb1bee32b9878b",
+   "sha256_src": "e1ae8fe7172b1b72f9faa71cf77ef980866241a6a9942a0ebbe323b34eef5b2e"
+  },
+  "HSBA_LSE_1h.csv": {
+   "bytes": 410591,
+   "lines": 14552,
+   "sha256_frame": "8051b2d6d300c364a0b1a4432aa4deec875e7735321bcbd8b3be416c43fe80b7",
+   "sha256_src": "b5f57b3fab28edd49da92f93fb54bd85d31697b8fb94062500b7ecbb5a899d8e"
+  },
+  "HSBA_LSE_1h.provenance.json": {
+   "bytes": 389,
+   "lines": 10,
+   "sha256_frame": "4061b6038944c4d3e297ca953d89ec9a4f15d0a8241759cd0054a837dedea0a5",
+   "sha256_src": "7527a4a1374b50c33533738c0e2c2d7ea28e5ec14d3ebaeb8258ef7fa11e79a0"
+  },
+  "HSBA_LSE_daily.csv": {
+   "bytes": 169162,
+   "lines": 8638,
+   "sha256_frame": "df86593553428826fffd3531c21ec0245cf5d940651312b39b62ae970aa41105",
+   "sha256_src": "13be3ee0aced04be09b0771701ed55f5f6bb1a5c87d19529ba0ec67240341cff"
+  },
+  "HSBA_LSE_daily.provenance.json": {
+   "bytes": 271,
+   "lines": 9,
+   "sha256_frame": "4557dd395ec81ac7281a6ee181b9d8b4c11c97c0d9efb206d1d609c9cebd80df",
+   "sha256_src": "69a149042c67c313a9aa1f913bcd515f55c6e863c29e612fc2fd513db78861ff"
+  },
+  "ISUS_LSE_1h.csv": {
+   "bytes": 318944,
+   "lines": 12424,
+   "sha256_frame": "ceca0c87ddf5326b1b41f8237fae341193202f4ea60c71f41d3184c9d5c8718a",
+   "sha256_src": "16ce5953be5ca6f9932c2e5ac46836477d25792d4bcc937624f62dbf78014061"
+  },
+  "ISUS_LSE_1h.provenance.json": {
+   "bytes": 389,
+   "lines": 10,
+   "sha256_frame": "673d4513f2b5e92fb6dbb5674cb69305de6c028d582c10f650f28ea9d4a5f887",
+   "sha256_src": "4cf7c3137400d73e2e9e549731e2ecad6bb1e7048db748ff3e2a531e303fba4c"
+  },
+  "JO_US_daily.csv": {
+   "bytes": 24803,
+   "lines": 1372,
+   "sha256_frame": "8217b3bd2fdce8d762a1705de1b45876273b954d4c92db9bf488ea5a9217dcce",
+   "sha256_src": "e1ffc09cf5c3aa318a6a9a83683a28ccec2ba75aad72ae99a0aa6b4d82896846"
+  },
+  "JO_US_daily.provenance.json": {
+   "bytes": 277,
+   "lines": 9,
+   "sha256_frame": "a44a5fa640f66129abdd2ecaab1351553e20e29966b1393d8245d956a5c23acd",
+   "sha256_src": "36424cafd7a55a8e987c8a785a96702df43204024c93340ceb779141ee82de60"
+  },
+  "SGLN_LSE_1h.csv": {
+   "bytes": 359165,
+   "lines": 14138,
+   "sha256_frame": "dd2333f186b6aee0dafc4e3fb1384f3e223866a84aac293b05b90b4f7dd630a8",
+   "sha256_src": "d72ca465ee5771ee77798116be88d07053547b302cc2f78f6d837f7120be349f"
+  },
+  "SGLN_LSE_1h.provenance.json": {
+   "bytes": 389,
+   "lines": 10,
+   "sha256_frame": "b8a8abf2610d1e280098ce472ffd126e9b138ca0705c6e16a9b83e1c7fe67866",
+   "sha256_src": "ea69ece3bb4e242d163863723bc39a147ae3dc1b1d643301cab79c7dd7a2c32e"
+  },
+  "SGLN_LSE_daily.csv": {
+   "bytes": 74286,
+   "lines": 3877,
+   "sha256_frame": "4d7cf34e39096fe3470eb75d1307b8df96272bd9994a972ad2cde63692d2d0ca",
+   "sha256_src": "937225ae2ee98dee4e69b5f78f4458e5ae82d6195a71044bf1d52ace7daaf273"
+  },
+  "SGLN_LSE_daily.provenance.json": {
+   "bytes": 271,
+   "lines": 9,
+   "sha256_frame": "692c55d1a0a9fcc380ca4df946ab8ede727066560e123bb2f42e7960285327c1",
+   "sha256_src": "b0cbef4b41ba22d4a68cfc013af9b5eebe8da216a312bfe92f48b13aec059512"
+  },
+  "SIVB_US_daily.csv": {
+   "bytes": 153120,
+   "lines": 8306,
+   "sha256_frame": "67a83fc62fe8b4a9b81319b5dba2b4f3146510dcb8f7e8d68ae7def3b219720b",
+   "sha256_src": "f8f4853ccad0418167c9e1a80b871869cf5dc96e86b3d89845c885f9d48c5a6c"
+  },
+  "SIVB_US_daily.provenance.json": {
+   "bytes": 279,
+   "lines": 9,
+   "sha256_frame": "11d992b42f2032596e280455eae0074dc807d3172432d0a7f582db0aad0ac9f6",
+   "sha256_src": "4128714d577ff939f7dffff749b5927d1d989eba59b27cb8d6f622872926dc8f"
+  },
+  "TCEHY_US_daily.csv": {
+   "bytes": 84901,
+   "lines": 4333,
+   "sha256_frame": "802904ce907daeeb4d05d9bd0dd4d8a5e303a54fdbdb47007573cbbe4b4e3685",
+   "sha256_src": "30740c4076373490b465fb85ebc1ed67b32abfe372d739534dabebe04cc448db"
+  },
+  "TCEHY_US_daily.provenance.json": {
+   "bytes": 280,
+   "lines": 9,
+   "sha256_frame": "9ebb5b124011cff35e0a7451229168d7b60248635cf133a630a6e2f803fda4d4",
+   "sha256_src": "0ab3dd7b431b2364bb0d4e75d22c66f87eb71082989208a762086ef4e92cfade"
+  },
+  "TWTR_US_daily.csv": {
+   "bytes": 40410,
+   "lines": 2259,
+   "sha256_frame": "0145b77388605cf938c75188f157c9410c0e050160c02579efa2bcb53ec4ec07",
+   "sha256_src": "ad1e234760379bbb6ab431c51e77f1b27e6928df8058ef7a6c72b844df234fbb"
+  },
+  "TWTR_US_daily.provenance.json": {
+   "bytes": 279,
+   "lines": 9,
+   "sha256_frame": "d09ff4ee6cd686e8c5b1b63cc7a84d22a18e3bac520e6961a71e757609c0f4c9",
+   "sha256_src": "c18ebf2f684a900d63784c6eb0bf1e99f6a07d30194c5ba99bdd0b72ea212d62"
+  },
+  "VALE_US_daily.csv": {
+   "bytes": 117708,
+   "lines": 6155,
+   "sha256_frame": "da4678b6100ef2b1da96b18984e9c9580daf52262a84b811159acc97160a6627",
+   "sha256_src": "d1aaddd403f0e26653bcdafad53f7607a50fa863ff9895b414c2aaea67ab4746"
+  },
+  "VALE_US_daily.provenance.json": {
+   "bytes": 279,
+   "lines": 9,
+   "sha256_frame": "38d2a2232fcc805af069d71ccaf7c656d5c2c10eb9385bf4406dfbfc88021131",
+   "sha256_src": "ac1a33c8d69e8018781555338b323ece2ead26c5604c3a939fdfcf4e3521f77c"
+  }
+ },
+ "format": "zstd frame per file (RFC 8878), restore with any zstd tool",
+ "level": 19,
+ "pairs": [
+  {
+   "csv": "ATVI_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ATVI_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version",
+   "sidecar": "ATVI_US_daily.provenance.json",
+   "stem": "ATVI_US_daily"
+  },
+  {
+   "csv": "BABA_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\BABA_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version",
+   "sidecar": "BABA_US_daily.provenance.json",
+   "stem": "BABA_US_daily"
+  },
+  {
+   "csv": "DBA_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\DBA_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version'",
+   "sidecar": "DBA_US_daily.provenance.json",
+   "stem": "DBA_US_daily"
+  },
+  {
+   "csv": "FRC_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\FRC_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version'",
+   "sidecar": "FRC_US_daily.provenance.json",
+   "stem": "FRC_US_daily"
+  },
+  {
+   "csv": "HSBA_LSE_1h.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version',",
+   "sidecar": "HSBA_LSE_1h.provenance.json",
+   "stem": "HSBA_LSE_1h"
+  },
+  {
+   "csv": "HSBA_LSE_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\HSBA_LSE_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_versio",
+   "sidecar": "HSBA_LSE_daily.provenance.json",
+   "stem": "HSBA_LSE_daily"
+  },
+  {
+   "csv": "ISUS_LSE_1h.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\ISUS_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version',",
+   "sidecar": "ISUS_LSE_1h.provenance.json",
+   "stem": "ISUS_LSE_1h"
+  },
+  {
+   "csv": "JO_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\JO_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version',",
+   "sidecar": "JO_US_daily.provenance.json",
+   "stem": "JO_US_daily"
+  },
+  {
+   "csv": "SGLN_LSE_1h.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SGLN_LSE_1h.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version',",
+   "sidecar": "SGLN_LSE_1h.provenance.json",
+   "stem": "SGLN_LSE_1h"
+  },
+  {
+   "csv": "SGLN_LSE_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SGLN_LSE_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_versio",
+   "sidecar": "SGLN_LSE_daily.provenance.json",
+   "stem": "SGLN_LSE_daily"
+  },
+  {
+   "csv": "SIVB_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\SIVB_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version",
+   "sidecar": "SIVB_US_daily.provenance.json",
+   "stem": "SIVB_US_daily"
+  },
+  {
+   "csv": "TCEHY_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\TCEHY_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_versio",
+   "sidecar": "TCEHY_US_daily.provenance.json",
+   "stem": "TCEHY_US_daily"
+  },
+  {
+   "csv": "TWTR_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\TWTR_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version",
+   "sidecar": "TWTR_US_daily.provenance.json",
+   "stem": "TWTR_US_daily"
+  },
+  {
+   "csv": "VALE_US_daily.csv",
+   "reason": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache\\VALE_US_daily.provenance.json omits required field(s) ['schema_version', 'series_id', 'bar_interval_seconds', 'timestamp_unit', 'timestamp_convention', 'interval_declared_by', 'venue', 'source', 'trusted_bars']. Every one of ['schema_version",
+   "sidecar": "VALE_US_daily.provenance.json",
+   "stem": "VALE_US_daily"
+  }
+ ],
+ "source": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache",
+ "taken_on": "2026-12-22",
+ "why": "F353 / CL-1477: cache pairs whose sidecar the provenance loader refuses (pre-schema), retired so the next reader refetches the whole schema; the disposable-cache ruling, addendum 132"
+}

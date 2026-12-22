@@ -241,7 +241,11 @@ def sidecar_conformance():
                 present[key] += 1
     full = sum(1 for _p, s in _sidecars()
                if all(k in s for k in _REQUIRED))
+    # F353 / CL-1477: the pairs counted short, NAMED by the loader's own census, so a residue no
+    # fetch will cure is a list someone can act on (scripts/retire_legacy_pairs.py), not a count.
+    from adaptive_apex.data_vendors.legacy_pairs import census
     return {"sidecars": total,
+            "pairs_the_loader_refuses": [p.stem for p in census(CACHE)],
             "required_fields": list(_REQUIRED),
             "present_count_per_required_field":
                 {k: present.get(k, 0) for k in _REQUIRED},
