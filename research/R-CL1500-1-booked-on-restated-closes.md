@@ -419,3 +419,27 @@ Feasibility FEASIBLE, read before scoring: `c1_steps` 41, `c3_scored_paths` 200.
 2.2e-16), C2 holds (P1-P5), and C3 holds (200 of 200 per seed, worst 1.6e-15 and 1.1e-15). This reproduces trial 2
 exactly, as a deterministic replay must. **Verdict GREEN; trials counted: 3 (RED, GREEN, GREEN).** Section 8's
 scenario check, break-test, Agreement line and RULINGS stand unchanged.
+
+## 11. Step 4 — pre-registration, trial 4 (2026-12-22)
+
+**Four-step: step 4 of 4 (pre-registration, trial 4)**
+
+Trial 3's text put prose where ask_readiness F2 reads its declaration. This trial restates section 7 whole, so
+nothing is read by reference. The gate is `scripts/mc_cl1500_remark.py`, committed after this section with only
+its R24 label changed, then run once to `artifacts/mc_cl1500_remark_t4.json`. Counted: four trials.
+
+- `c1_steps`: HOLD-BTC-USD.CC-1d's recorded steps after the 2026-11-10 base whose date is in today's cache. Minimum
+  20, chosen a priori (four weeks of daily steps).
+- `c3_scored_paths`: simulated paths with no UNATTRIBUTED bar, per seed. Minimum 200, which is every path, chosen
+  a priori (the claim is exact on every path the definition handles).
+
+**Criteria.** C1: HOLD-BTC's re-marked equity at every counted step equals the base equity times today's cache
+ratio, to a relative 1e-9. C2: plants P1-P5 read as section 4 states. C3: seeds 20261222 and 20261223, 200 paths
+of 60 daily bars each, with stale first prints, one-bar (70%) or two-bar (30%) steps, and fills drawn at 20% on
+one-bar steps only. Every path is scored, and the re-marked equity equals the final-close equity of the exposed
+bars to a relative 1e-9.
+
+**Verdict.** GREEN if C1, C2 and C3 hold; RED otherwise, and then the activity reading is withdrawn; INFEASIBLE
+below either minimum.
+
+**Deciding inputs:** c1_steps, c3_scored_paths
