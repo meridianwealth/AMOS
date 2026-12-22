@@ -127964,3 +127964,69 @@ LEFTOVERS:
 - LIMIT — the standing loops run the release, so nothing samples until a release carrying this build is adopted `CL-1467`
 
 FILES. `adaptive_apex/health/resource_watch.py`, `adaptive_apex/alerts/rules.py`, `scripts/loop_alerts.py`, `tests/test_cl1467_resource_watch.py` (new) (f5c7e957); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (4794ebbc): the CL-1519 row and CL-1467's status cell, `Residual: CL-1519`. CL-1519's door lines (`FAULT_CLASS` in `adaptive_apex/health/benchmark.py`, F182's rows in `tools/fold_clusters.py`) land in a separate commit once A7's F70 claim on those units is released.
+
+## Addendum 1854 — F345 / CL-1459 BUILT at 05ecb155: the settled-residual backlog is counted, and a reading of a settled row lands as a dated `Residual:` declaration in the guard's own grammar (session A13, worktree wt-A13, 2026-12-22)
+
+*Session A13, worktree wt-A13. Cluster F345-SETTLED-RESIDUAL-BACKLOG, row CL-1459, dispatched from batch B-2026-12-21 (Hussain, 2026-12-21: "okay approved"); not ruling-held. Research: `research/R-CL1459-settled-residual-backlog.md` (Route, Differential, Gap, Classification, Pre-mortem, graded full-text sources, Reconciliation, planted-run leg, Agreement).*
+
+**THE GAP (R3).** CL-1223's guard (`adaptive_apex/governance/register_schema.py` `settling_breaches`) asks a row for its residual only at the commit that settles it: "It reads transitions only, so no inherited row can refuse." The rows settled before it landed (vault 23fbe81, 2026-12-18) are never asked again, and nothing recorded which of them were read. Measured on the live vault 2026-12-22 (derived from data: `05-build/open-items.md` read through `register_schema._fault_rows` and `red_routing.row_reads_open`): **1,328 settled CL rows, 112 declared, 1,216 undeclared**, working copy and HEAD ae236f10 alike; all 811 settled since 2026-11-01 undeclared. A blind screen (calibrated against A9's 80 hand labels: 12 of 12 residuals read non-N) read 212 of the 731 unsampled rows as stating remaining work.
+
+**BUILT (05ecb155).**
+- `register_schema.undeclared_settled(text)`: the backlog, read by the guard's own readers, in number order.
+- `tools/residual_backlog.py`:
+  - `census`, on the working copy or at `--rev`.
+  - `declare`, for one row or a `--batch` TSV. It APPENDS to a settled Status cell ` *Dated note <on> (<by>, backlog read, F345 / CL-1459):* Residual: none|CL-n. Basis: <evidence>.` in R-CL1223-1's grammar.
+  - The append is read back through `residual_declaration` before anything is written. It is written under the fault door's lock onto the working copy and a HEAD-plus-mine blob for `tools/safe_commit.py --repo`, durably, bytes built first.
+  - Refuses:
+    - an OPEN row;
+    - a row already declared;
+    - a stray non-grammar `Residual:` in the live cell (CL-1247 on the live vault);
+    - a carrier that does not read OPEN in the text that LANDS (HEAD);
+    - a self-carrier, or a row named twice;
+    - a basis that is blank, names no evidence (R1), or carries a pipe, newline, strike or `Residual:`;
+    - a bad date;
+    - any other line changing;
+    - any refusal of `register_schema.regressions`;
+    - a working copy that moved while the lock was held.
+- **What it does that the check does not require:**
+  - the reading becomes countable and a regrowth visible;
+  - a declaration the guard's reader would not read is refused before it is written;
+  - only HEAD plus the note lands, never a peer's uncommitted lines.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1459_residual_backlog.py`, 30 collected.
+  - 30 FAILED on 4e8247f0's code (`research/data/R-CL1459/plants_on_head_4e8247f0.txt`, run on a `git archive` export of that commit).
+  - 30 passed after.
+- **Focused** (`tools/suite_time.py focused`, test-select-5, 9 files for 3 paths, loop and store-write censuses added): 151 collected, 151 passed (`research/data/R-CL1459/focused_build.txt`).
+- **Live dry run:**
+  - `declare --row CL-994 --residual none` conforms on the working copy and on HEAD.
+  - `--row CL-1247` is REFUSED.
+  - No vault cell was written by this build.
+- **fix_blast** `--commit 05ecb155` was running at this write; its result is relayed if it shows a move.
+
+**Under addendum 1833:**
+- Graded on full text (read in full this session):
+  - Tagra et al. 2022 (A, replicating an earlier Eclipse study): closed-item fields are wrong often enough to be re-read.
+  - Xavier et al. 2020 (A-).
+  - Khatoonabadi et al. 2023 (A-): rule-based closing loses work.
+  - Google SRE workbook (C): track at filing, which the guard already is.
+  - Singer, *Shape Up* (C, argues the other way: dropped work comes back on its own). Answered by our named cases: CL-1086's ruled build and CL-994's ruling did not come back.
+- NOT USED (PDF unreadable): Herzig 2013, Aranda 2009, Bird 2009.
+- No source measures a retroactive sweep of this kind (E).
+
+**Stated limits.**
+- The census says which rows were READ, not that each reading is right.
+- The tool reads no row: a session does, against the code and the record.
+- The grammar admits `CL-n` carriers only, so a residual carried by a live-table row (CL-76's by L09) cannot be declared; such a row stays in the census until a CL row carries it. A grammar change is R-CL1223-1's, not this build's.
+
+**A step skipped, named (drill step 23).** None in the build. Two corrections, each before landing:
+- the note's first source table put its grade in the second column, which R-24 (c) does not read, so the commit route refused it;
+- the plants' fixture first wrote unbolded ids (`| CL-3 |`) where the live register writes `| **CL-3** |`.
+
+**Also this session:** under addendum 1833, Goldacre 2019, Zarin 2011 and Nosek 2018 were read in full text from the PDFs Hussain supplied. The dated notes are in `research/R-CL1479-nested-label-correction.md` and `research/R-CL1341-coord-events-kept.md` (c9d77817). Nothing moves: Nosek does not support the struck data-retention claim, and that decision already rests on the vendor row.
+
+RULINGS: none outstanding. R-CL1223-1's grammar (PROVISIONAL, addendum 1782) is used as it stands and not re-opened.
+
+LEFTOVERS: CL-1514 (slice ASKED, 75 rows), CL-1515 (RU other), CL-1516 (RC other): the per-row reading of the screened backlog, each row read against code and record before `declare --write`; all three are OPEN in F345 and owned by A13. The about 405 undeclared settled rows from before 2026-11-01 are not yet screened.
+
+FILES. 05ecb155: `adaptive_apex/governance/register_schema.py`, `tools/residual_backlog.py`, `tests/test_cl1459_residual_backlog.py`, `research/R-CL1459-settled-residual-backlog.md`, `research/data/R-CL1459/plants_on_head_4e8247f0.txt`, `research/data/R-CL1459/focused_build.txt`. c9d77817: `research/R-CL1479-nested-label-correction.md`, `research/R-CL1341-coord-events-kept.md`. This addendum: `MILESTONE_LEDGER.md`.
