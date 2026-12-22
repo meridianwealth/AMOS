@@ -129242,3 +129242,51 @@ LEFTOVERS:
 FILES. `research/R-CL779-priceable-span.md` (section 6), `research/cl779/break_test_f213_1.py`, `MILESTONE_LEDGER.md` (this addendum). Live store: `data/research/break_tests.jsonl` (F213-PRICEABLE-SPAN#1, through the tool). The build cited is ba1df8c3 (A13).
 
 *Dated correction, 2026-12-22 (session A12): one LEFTOVERS tag above is struck. `tools/handoff_check.py` check L read it, under FIX_DRILL's 2026-10-13 rule 1(a). CL-779's Where cell names `adaptive_apex/execution/cost_registry.py` and `adaptive_apex/research/backtest_costs.py`. Build ba1df8c3 changed `adaptive_apex/research/cell_cost.py`, `scripts/loop_background.py` and its test, and left both named files untouched on purpose (R-CL779-1 item 1: no backward registration). So the fix cannot be shown inside the build's own diff, and its tag is the bare id, as in addendum 1869's correction. Nothing else moves.*
+
+## Addendum 1890 — F08 / CL-77, R-CL77-2 W1b BUILT PROVISIONAL at f8b6a69e: every look the creation sweep registers is indexed by its RUN date's phase, a capped stream is snapshot, and a nightly job continues it and writes the phase-end BHY at the quarter boundary beside the per-look 5% passes and the judge's weekly promotions; record-only (session A9, worktree wt-A9, 2026-12-22)
+
+Session A9, worktree wt-A9. Cluster F08-HUNT-BY-SHAPE, row CL-77, component (5): *"every look's p-value logged and BHY over the vector at phase end"* (ruled 2026-10-07, note under addendum 481). The build is PROVISIONAL on the READY note `research/R-CL77-2-hunt-wiring-four-steps.md` (steps each committed alone; the replication GREEN at fresh seeds 20261224 and 20261225, section 9, 8c680198; R1/V1 records 36b6809d, 0 WRONG). The ask R-CL77-2 is with amos-assistant.
+
+**The gap (R3).** R-CL77-1 O2c (ruled "yes", addendum 1631's dated note) built the continuation and left WHERE it runs to the hunt's wiring act. Until this build nothing called it from the sweep. The sweep wrote only the 999-draw p into the pool, and the lone-discovery BHY bar at the Q4 m (about 2e-7) sits far below 1/1000, so a control over the pool could discover nothing (note section 5: W0 power 0.000). The pool's row carries the cell's DATA date in continuous mode (`scripts/loop_background.py`: *"cell_run_on = data_date if args.continuous else run_on"*), so a phase keyed on it mixes two quarters. No phase-end record was ever written.
+
+**Built, f8b6a69e.**
+- `adaptive_apex/research/phase_ledger.py` (new):
+  - `record_look`: one index row per registered look in `data/loop_state/phase_looks.jsonl` (absent before this build's first run: evidence@92c4157e0e8e), keyed by `phase_calendar.phase_of(run_on)`. A refused look is indexed with no p, so it counts in m. A capped stream (999-draw p <= 0.010, fewer than h = 10 exceedances) has its generator state and frame saved to `phase_snapshots/<phase>/<trial>.npz`, float64 exact, through `durable_replace.write_bytes`;
+  - `continue_pending`: continues each capped snapshot toward a cap under a budget counted in DRAWS, in index order (deterministic, S8);
+  - `close_phase`: tops every capped look up to `look_ledger.draws_needed(m)` and runs `look_ledger.phase_end_control` (BHY, q 0.05) over all m looks. The record goes to `phase_end_control.jsonl` beside `per_look_passes` (what the sweep spawned on) and `judge_promotions` (the weekly `bg_batch_control.jsonl` promotions closed in the phase). A lost snapshot enters at its CAPPED p and is named. One close per phase is allowed, and a second is refused;
+  - `nightly`: closes every ended phase still open (a missed boundary day closes on the next run), then continues the current phase toward `look_ledger.continuation_cap(last_phase_m, pro_rata_m)`.
+- `scripts/run_phase_ledger.py` (new): the nightly CLI. `--on` is required (no clock), `--budget-draws` is optional, and the CPU seconds are reported and decide nothing.
+- `adaptive_apex/research/fold_refit.py`: `Calibration.phase_cap`, `ScreenReading.phase`, and `calibrated_screen(phase_cap=)` passed to `run_screen`. The pool line is `dataclasses.replace(out, phase=None).result_summary()`, so the line is byte-identical with or without the snapshot.
+- `scripts/loop_background.py` `run_cell_pipeline`: the sweep's OWN look sets `phase_cap = CALIBRATION_DRAWS` (no draw past the verdict's 999) and takes it off again at once, so the folds' re-ask stays uncapped. After `resolve`, `record_look(STATE, run_on=run_on)` runs on the RUN date. A failed index write is logged, never raised.
+- **What it does that no check requires:** each quarter, it writes the comparison no store could make: which of the phase's spawns a phase-wide control keeps, against the judge's weekly promotions. That is the before-and-after a later ruling on whether BHY should GATE anything needs. It changes no spawn and no promotion.
+
+**Proof.**
+- `tests/test_cl77_2_phase_ledger.py` (new). The three plants and the twins were written first, and all 8 tests then present FAIL on HEAD c8187aa6 (`research/data/R-CL77-2/plants_on_head_c8187aa6.txt`). The plants are: a resumed snapshot equals the stream run straight; a closed phase equals `phase_end_control` over the index with capped looks topped up; looks are phased by RUN date (2026-12-31 and 2027-01-01 fall in two phases). The twins are: the pool line and verdict are unchanged; a look above 0.010 is not snapshot; a lost snapshot reads its capped p; the stepwise budget continuation equals the straight one; the record carries the passes and the promotions. Two wiring tests were added after. With the build: 10 collected, 10 passed.
+- Focused (`tools/suite_time.py focused` on the four changed paths, test-select-5), HEAD's code at base c8187aa6: 2,360 collected, 2,357 passed, 1 skipped, 2 errors. The tool's output dropped the errors' names, and the after-run raised no error. Live lane: 41 collected, 41 passed.
+- The first run after the build caught two regressions of my own, both fixed before landing:
+  - `tests/test_cl22_cl76_calibrated_sweep_screen.py::test_the_sweep_calls_the_calibrated_screen_and_refuses_before_opening` pins the call text, which is now restored;
+  - `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`: the ledger now reads through `jsonl_rows.read_rows`.
+- The run after the fixes: 2,370 collected, 2,368 passed, 1 skipped, 1 failed. The failure is `tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done` on CL-1507, whose build d5e36dc9 (A2) was not yet in this tree (tree lag, not this diff). After `tools/worktree.py sync` to da79972b, `test_cl77_2_phase_ledger`, `test_cl22_cl76_calibrated_sweep_screen` and `test_done_index` gave 69 collected, 69 passed. Live lane: 41 collected, 41 passed. `research/data/R-CL77-2/focused_after.txt` holds the after-run.
+- `scripts/fix_blast.py` was not run: CL-77 is a register row, not a fix-loop row (`fix_loop.py prove` refuses it: *"not a live row in the queue"*).
+
+**Classification.** None of the HALT classes applies:
+- no money, venue order, universe or compliance change;
+- no new number in a decision path, because no spawn or promotion reads the new stores;
+- the 0.010 snapshot line is `CONTINUATION_EXCEEDANCES` (h = 10, addendum 1631) at 999 draws, not a new figure.
+
+**Agreement.** All three legs agree on W1b. The code (O2c's `continued_p`, `top_up` and `phase_end_control`, all present and never called from the sweep) needed only the wiring. The vault (CL-77 (5), ruled) names the control. The research (Besag & Clifford; Benjamini & Yekutieli; note section 2) gives the estimator and the procedure. They disagree on one point, recorded as R4 (a) in the note's section 3: R-CL77-1's *"about 34 minutes a day"* bound against the live 62 to 166 minutes. That disagreement is why the continuation runs in its own job and not in the sweep.
+
+**Stated limits.**
+- Small N: one phase a quarter. 2026-Q4 holds only the looks indexed after a release carries this build, so the first readable record is 2027-Q1's (note section 3).
+- The job is scheduled nowhere: logged as CL-1555 (K03, cluster F08, vault 99a354f2, repo 64b31a46).
+- The judge's promotions are attributed to a phase by their week's `closed_on`.
+- The close day tops up every look the nightly job has not finished, at up to about 12.7 CPU-minutes a look (note section 3), and the cost is reported, not bounded.
+
+RULINGS: R-CL77-2 PROVISIONAL, self-resolved by its four steps (READY, 36b6809d) and sent to amos-assistant with its recommendation and break-test. The provisional defaults inside it: the continuation is ON in the nightly job; the phase is the RUN-date calendar quarter; the job's budget is reported, not enforced.
+
+LEFTOVERS:
+* the nightly job is not scheduled into a standing loop — `CL-1555`
+* whether the phase-end BHY ever GATES a spawn or a promotion — `LIMIT — a later ruling on the record this build writes; R-CL77-2 W2 broke on gating spawns`
+* the shared live tree's index was not re-synced after f8b6a69e because a peer held `.git/index.lock` — `LIMIT — not this session's lock; reported to amos-assistant`
+
+FILES. `adaptive_apex/research/phase_ledger.py` (new), `scripts/run_phase_ledger.py` (new), `adaptive_apex/research/fold_refit.py`, `scripts/loop_background.py`, `tests/test_cl77_2_phase_ledger.py` (new), `research/data/R-CL77-2/` (new) (f8b6a69e). `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (64b31a46). Vault `05-build/open-items.md`: the CL-1555 row (99a354f2) and CL-77's status cell (610cbbf5). `MILESTONE_LEDGER.md` (this addendum).
