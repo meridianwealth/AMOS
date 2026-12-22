@@ -1,12 +1,18 @@
 base: 11513540b (the HEAD your claim recorded)
-  landing turn WAIT A7 safe_commit: 30 s; held by pid 78836 A6 safe_commit since 2026-12-22T20:36:27Z
-  landing turn TAKEN after 60 s
-SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 859f713d9
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 632971c7b
   adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
     bytes 283,521 -> 283,647, CR 0 -> 0, 0 unchanged line(s) re-terminated
   tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
     bytes 439,092 -> 439,100, CR 0 -> 0, 0 unchanged line(s) re-terminated
-  REFUSED: adaptive_apex/health/benchmark.py: a shared-write-set file committed from the working tree needs a dry run first (--dry-run, read the lines it prints, then commit) — or pass it as a HEAD-plus-mine --blob
-  REFUSED: tools/fold_clusters.py: a shared-write-set file committed from the working tree needs a dry run first (--dry-run, read the lines it prints, then commit) — or pass it as a HEAD-plus-mine --blob
-  REFUSED: adaptive_apex/health/benchmark.py adds FAULT_CLASS for CL-1552, whose vault row is not committed yet: a close reading the committed vault would read the class census red (CL-678). Commit the vault row first (tools/safe_commit.py --repo <vault> ... 05-build/open-items.md), then this.
-Nothing committed.
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 65.5 s
+COMMITTED 03587342e32cc1463d81b1d5381fd02a9079c98b on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 03587342e
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree tools/fold_clusters.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

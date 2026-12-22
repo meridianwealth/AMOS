@@ -1,0 +1,11 @@
+base: 11513540b (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 921f93540
+  adaptive_apex/series/split_adjust.py  +28 -4  from worktree  touches misplaced_prints
+    bytes 49,039 -> 50,937, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1549-misplaced-prints-real-bars.md  +241 -0  from worktree
+    bytes 5,653 -> 24,038, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1549_misplaced_identity.py  +102 -0  from worktree  touches <docstring>, <imports>, _adjusted, _dates, _world, module::BPD, module::E, module::F, test_a_closed_round_trip_before_the_placed_bar_is_still_deleted, test_a_real_print_revisiting_a_mid_session_pre_split_price_is_kept, test_a_round_trip_after_the_placed_bar_that_is_no_pre_split_print_is_kept, test_the_last_pre_split_print_reported_again_is_still_deleted  [new: <docstring>, <imports>, _adjusted, _dates, _world, module::BPD, module::E, module::F, test_a_closed_round_trip_before_the_placed_bar_is_still_deleted, test_a_real_print_revisiting_a_mid_session_pre_split_price_is_kept, test_a_round_trip_after_the_placed_bar_that_is_no_pre_split_print_is_kept, test_the_last_pre_split_print_reported_again_is_still_deleted]
+    bytes 0 -> 4,139, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  REFUSED: artifacts/mc_cl1549: a directory — name files explicitly
+  REFUSED: research/cl1549: a directory — name files explicitly
+Nothing committed.

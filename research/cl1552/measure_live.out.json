@@ -1,0 +1,84 @@
+{
+ "series": 738,
+ "count": {
+  "records": 2272,
+  "step_applied_wide": 34,
+  "step_applied_narrow": 37,
+  "differ": 3
+ },
+ "moved_vs_head": [],
+ "differ": [
+  {
+   "series": "068270.KO 15m",
+   "record": "2021-12-29",
+   "factor": 0.980392,
+   "head": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-12-29 00:10"
+   ],
+   "wide": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2021-12-29 00:10"
+   ],
+   "narrow": [
+    "APPLIED",
+    "witness_step",
+    "2021-12-29 00:10"
+   ],
+   "served_wide": 37130,
+   "served_narrow": 37130,
+   "narrow_step_at_bar": -0.003548,
+   "narrow_seam_left": false
+  },
+  {
+   "series": "AI.PA 1h",
+   "record": "2022-06-06",
+   "factor": 0.909091,
+   "head": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:00"
+   ],
+   "wide": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:00"
+   ],
+   "narrow": [
+    "APPLIED",
+    "witness_step",
+    "2022-06-06 07:00"
+   ],
+   "served_wide": 15450,
+   "served_narrow": 15450,
+   "narrow_step_at_bar": 0.0,
+   "narrow_seam_left": false
+  },
+  {
+   "series": "AI.PA 15m",
+   "record": "2022-06-06",
+   "factor": 0.909091,
+   "head": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:10"
+   ],
+   "wide": [
+    "UNDISCRIMINATED",
+    "noise",
+    "2022-06-06 07:10"
+   ],
+   "narrow": [
+    "APPLIED",
+    "witness_step",
+    "2022-06-06 07:10"
+   ],
+   "served_wide": 55202,
+   "served_narrow": 55202,
+   "narrow_step_at_bar": 0.0,
+   "narrow_seam_left": false
+  }
+ ]
+}

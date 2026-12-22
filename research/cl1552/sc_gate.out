@@ -1,0 +1,15 @@
+base: b4d35790f (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4ad0a185d
+  scripts/mc_cl1552_stale_close.py  +262 -0  from worktree  touches <docstring>, <imports>, f70, last_repeat, live, main, module::BPD, module::D, module::FACTORS, module::HERE, module::LIVE, module::NOISE, module::N_WORLDS, module::R24, module::SESSIONS, module::_NEW, module::_OLD, module::__main__, planted, variants, world  [new: <docstring>, <imports>, f70, last_repeat, live, main, module::BPD, module::D, module::FACTORS, module::HERE, module::LIVE, module::NOISE, module::N_WORLDS, module::R24, module::SESSIONS, module::_NEW, module::_OLD, module::__main__, planted, variants, world]
+    bytes 0 -> 12,851, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 15.3 s
+COMMITTED da79972bd65180887d14277e6fb5e143dc85e368 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to da79972bd
+  shared tree scripts/mc_cl1552_stale_close.py: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

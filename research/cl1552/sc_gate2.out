@@ -1,0 +1,14 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over da79972bd
+  scripts/mc_cl1552_stale_close.py  +8 -1  from worktree  touches module::R24
+    bytes 12,851 -> 13,269, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 19.0 s
+COMMITTED 880fc60526f4bf5232f61b38aa7b2d5b33262dcb on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 880fc6052
+  shared tree scripts/mc_cl1552_stale_close.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
