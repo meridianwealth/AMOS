@@ -290,3 +290,24 @@ its bars UNATTRIBUTED, not charged. `re-marked equity = booked equity x exp(-dri
 is shown and the switch stays OFF (Q1). On RED, nothing is shown, and the definition goes back to step 3.
 
 **Deciding inputs:** c1_steps, c3_paths
+
+## 5. Step 4 — results, trial 1, against pre-registration 16da5fa9, gate fa8d4c1c (2026-12-22): RED
+
+Run of record, `py -3.14 scripts/mc_cl1500_remark.py <live root> --out artifacts/mc_cl1500_remark.json`, exit 1.
+Record `artifacts/mc_cl1500_remark.json` (written through `gate_report.write_record`). Feasibility FEASIBLE, read
+before scoring: `c1_steps` 41 (minimum 20), `c3_paths` 200.
+
+- **C1 HOLDS.** On 41 live steps from the 2026-11-10 base, HOLD-BTC-USD.CC-1d's re-marked equity equals the base
+  times today's cache ratio, worst relative deviation 2.2e-16. At 2026-12-21: booked 0.764987, re-marked
+  0.607147, final 0.607147.
+- **C2 HOLDS.** P1-P5 all read as stated.
+- **C3 FAILS, and the failure is in the gate's path generator, not in the definition.** With two-bar steps
+  drawn at 30% and a fill at 20% per bar, almost every 60-bar path contains a two-bar step that traded. Seed
+  20261222 scored 1 path of 200 (199 UNATTRIBUTED), and that path is exact to 2.2e-16. Seed 20261223 scored 0
+  of 200, and "scored > 0" is part of `holds`. The pre-registration counted paths but never required a number
+  of SCORED paths, so the deciding input measured the wrong thing. That is the defect.
+
+**Verdict: RED, counted trial 1.** As pre-registered, the definition goes back to step 3. The reading built at
+3039a8da shows on the activity line. The pre-registration said "On RED, nothing is shown", so that is a
+deviation from it, stated here. It is cured only by a GREEN trial 2 on the unchanged bar, or by withdrawing
+the line.
