@@ -4059,6 +4059,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a vendor daily that changes unit (x1000) with 4-decimal quantisation
     # before the step, unmarked (MXNZAR.FOREX)
     "CL-1506": "K04",
+    # stage derivation cannot place runtime-dir and tuple store paths (A11
+    # found)
+    "CL-1507": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

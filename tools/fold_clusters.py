@@ -1527,7 +1527,7 @@ CLUSTERS = (
     Cluster(
         key="F117-STAGE-CENSUS-RECEIPTS",
         mechanism="the loop-learning stage census's excluded folders contradict the live-store classification, so a store a loop fills is outside the census",
-        rows=("414", "418", "419"),
+        rows=("414", "418", "419", "1507"),
         founded_on=("414",),
         files=("adaptive_apex/health/loop_stages.py",),
         tier=2,
