@@ -258,3 +258,33 @@ named (89 MB a process, 549/511 GB limits, the Processes = 1 outlier, the bursty
 RED. If any bar fails, R is NOT adopted as is; a refinement is trial 2, pre-registered again,
 counted, and the near-miss is not re-read under a loosened bar. The options O1, O2 (disk form)
 and O3 alone are reported beside R for the record, not barred.
+
+## 5. Step 4 — results, trial 1, against the pre-registration at 24950789
+
+Gate `scripts/mc_cl1467_resource_watch.py` (658581a1, committed alone after the pre-registration and
+after the module under test at cdcbb5ab), run once, record
+`artifacts/mc_cl1467_resource_watch/run1.json`. Disclosed: before the gate was committed one world
+per class on seed 999 (in neither seed set) was run for crashes only; it showed a healthy world
+paging P1 on commit, and nothing was changed after it.
+
+| run | B1 H | B2 HR | B3 L (≤24 h, lead ≥24 h) | B4 LL | B5 LF (paged, P0) | B6 named | |
+|---|---|---|---|---|---|---|---|
+| R fixed | 40 ✗ | 38 ✗ | 26, 26 ✗ | 22, 22 ✗ | 17, 40 ✗ | 60/65 | RED |
+| R fresh | 34 ✗ | 40 ✗ | 23, 23 ✗ | 19, 19 ✗ | 19, 38 ✗ | 61/61 | RED |
+| P-a | 40 | 40 | 5, 5 | 2, 2 | 1, 40 | 0/8 | RED (as predicted) |
+| P-b | 40 | 33 | 30, 30 | 19, 7 | 21, 40 | 67/70 | RED (as predicted) |
+| P-c | 0 | 0 | 0, 24 | 0, 0 | 40, 39 | 80/80 | RED (as predicted) |
+| O2 (disk form) | 0 | 0 | 0, 32 | 0, 0 | 36, 28 | 0/77 | RED |
+| O3 alone | 24 | 27 | 33, 33 | 32, 31 | 29, 38 | 87/94 | RED |
+
+**Verdict, by the decision rule as written: NOT ADOPTED.** R fails B1–B5 on both sets. The leak
+classes fail because a false page lands BEFORE the leak starts (counted as a failure, as the gate
+says). Diagnosis on seeds 1..20 (first page of each healthy world): 16 of 20 were the commit
+TREND ("commit reaches the limit in 3–7 days"), from overlapping held jobs rising in every third
+of 12 h; 4 were the process rule on overlapping session waves (one 1,955 processes, 3.6 × its
+baseline). **The finding (R3): a slope of the total count or of commit cannot tell a 12 h run of
+session waves or held jobs from a leak's first day.** The floors (P-c) never false-page but give
+no first-day page; the disk form (O2) never false-pages and never pages a light leak.
+
+Trials counted: 1 (this). The fixed seeds 1..40 are from here on DEVELOPMENT seeds: every design
+look after this result used them, so no later verdict is judged on them.
