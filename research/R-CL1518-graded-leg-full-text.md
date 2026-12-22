@@ -139,3 +139,37 @@ All three PDFs were fetched by this session's research leg on 2026-12-22 and rea
   - `ask_readiness` reads the refetch record for asks only.
 
 **The residual.** Logged through the door as its own fault: CL-863's four-step line has no end and no reader (§2.1), and it joins F236 by mechanism (a declared exception at R-24 (c) landing). Its build is item 4 above.
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1518_graded_leg.py
+
+### 4.1 What the gate reads
+
+The gate generates synthetic research notes from a seed. Each note is one of seven kinds. It reads every note with the reader under test, which is `tools/r24_conformance.py` as the commit lands it, and compares the result with the kind's planted truth:
+
+| Kind | Planted note | Truth under O3′ |
+|---|---|---|
+| K1 | an A/B row read in full | leg MET |
+| K2 | A/B rows that all say NOT USED / UNFETCHABLE / SUMMARY-ONLY / abstract only / paywalled, no declaration | leg MISSING, refused at landing |
+| K3 | as K2, plus `**Graded leg: none read in full**` | leg MISSING, ADMITTED at landing, listed as a declared exception |
+| K4 | the declaration with no unread A/B row | leg MISSING, refused, and the refusal quotes the form |
+| K5 | a read row beside an unread row | leg MET |
+| K6 | a row whose words say read, while its `.refetch.json` gives the row an UNREAD verdict | leg MISSING (the record overrides the words) |
+| K7 | a note listed in the cutover record with only unread rows | the old reading holds (leg MET by words), and the note is listed by name among the old unread-only notes |
+
+**The age reader.** Each declared note (K3, plus a four-step step 1-3 note missing a leg) is given a first-commit date drawn from 0 to 60 days before `run_on`. The reader must be AMBER on exactly those older than 30 days, and must name each one.
+
+**Worlds and seeds.** 2,000 worlds of 40 notes each (chosen a priori: enough for every kind to appear many hundreds of times; the reading is deterministic, so worlds test coverage, not variance). Fixed seeds 1518 and 1551. The fresh seed is drawn from the operating system and printed. It is NOT the run day, because CL-1004 found that a run-day seed collapses into a fixed seed equal to that day.
+
+### 4.2 Criteria (each a bar, fixed now)
+
+- **C1 (the fix):** on every seed, every planted note is read exactly as its kind's truth, with 0 misreads over all worlds.
+- **C2 (the plants are RED on the old reading):** on HEAD before the build, the gate fails C1 on K2, K4 and K6. The plant `--plant-presence` restores `_GRADE_ROW`'s presence reading inside the built reader and must fail C1 on K2 and K6. The plant `--plant-no-anchor` admits the declaration without its unread row and must fail C1 on K4. The plant `--plant-no-age` disables the age reader and must fail the age bar.
+- **C3 (nothing old moves):** on this tree's 953 real notes, the built reader changes the conformance of no note the cutover record lists. The ratchet's `notes_conforming` is unmoved. The old unread-only list is exactly R-CL1007-1, R-CL1044-1, R-CL1179, R-CL1458 and R-CL616-7.
+- **C4 (age):** AMBER on exactly the planted declared notes older than 30 days, on every seed. On the real store the count of declared notes older than 30 days is REPORTED and is not a bar.
+
+**What would refute O3′:**
+- C1 failing on a kind that cannot be repaired without reading the row's prose beyond the five unread phrases;
+- C3 moving any old note.
+Either sends the row back to step 3.
