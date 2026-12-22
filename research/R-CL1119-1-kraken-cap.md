@@ -90,3 +90,38 @@ over the last year) refuses no order the ruled envelope sends (the GBP 25 pilot 
 BTC). Keep it as it is, and re-rule it in the same act as any larger Kraken order size?"*
 Default if unanswered: keep it (today's behaviour). Nothing is built on this ruling before he
 answers. The message change in (ii) is wording only, and it waits with the ruling.
+
+## 4. Step 4: the recommendation broken before it is asked
+
+**Four-step: step 4 of 4**
+
+O4' is attacked on the method's seven items (addendum 411):
+* **Reused holdout, hindsight labels:** none. Nothing is fitted or labelled. The 365-day range is
+  descriptive, used only to say the cap does not bind today.
+* **Small N per cell:** one instrument, one year. The claim is arithmetic (pilot / price vs
+  0.001), not a statistic, so N bounds nothing but the year's low. Its failure point is named
+  instead: BTC below 25,000.
+* **Uncounted trials:** none. One option set, no search.
+* **Cost differences:** none. The cap refuses or admits; it changes no cost.
+* **A settled ruling it re-opens:** none. Envelope v1 (addendum 183) stands and is the measure.
+  Addendum 1653 (keep the probe disarmed) is untouched.
+* **An existing module it duplicates:** none. CL-1168's pilot book and CL-1501's cash check bound
+  the book and the funds; the cap bounds a single order at the adapter, the one bound that covers
+  a caller outside the two senders.
+
+**Where it could still fail:** a ruled envelope v2 with a larger pilot would meet the cap at the
+first send. O4' (i) answers exactly that: the cap is re-ruled in the same act.
+
+**Simulation leg (planted run):** tests/test_cl1119_kraken_cap_trigger.py. Through the REAL
+adapter's `submit_order` up to its cap, with no connection: the GBP 25 pilot passes at the year's
+lowest close (43,020) and the GBP 10 probe passes, while the pilot is refused at 24,000, the
+trigger the recommendation names. 3 passed. They pin today's behaviour, which the recommendation
+keeps.
+
+**Own measurement:** measured on the live tree's `data/cache/BTC-USD_CC_daily.csv` and
+`data/tester/t2_envelope_v1.json` (§1).
+
+**Agreement:** the store (the cap binds no ruled order), the venue's own page (no spot ceiling
+exists, so the cap is ours) and the code (the cap is the only single-order bound outside the two
+senders) agree on keeping it. The one leg that argues the other way, the venue's funds bound, is
+a different bound and does not replace this one.
