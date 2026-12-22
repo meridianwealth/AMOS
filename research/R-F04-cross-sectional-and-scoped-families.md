@@ -6,7 +6,7 @@ Session A1, worktree wt-A1, 2026-12-22. Hand: F04-SHAPE-MAP-COVERAGE#5 (batch B-
 ISUS.LSE may be offered to `vrp_timing` alone). Each step below is its own commit (the four-step method;
 `tools/ask_readiness.py` reads the order from git).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Measurement script, read only on the live tree's stores: `research/data/R-F04-cs/step1_feasibility.py`;
 outputs `research/data/R-F04-cs/step1_2026-12-22.json` and `step1_2026-12-22_unbalanced.json`. It
@@ -179,3 +179,70 @@ re-open it. How correlated the 49 sub-day SPUS trials are with a daily VIX rule 
   The mixed-class ebkt-001 is no source's object.
 - CL-1177: no ground to exempt or re-scope the cap (T1, T2); BTZ's own predictor is VIX^2 minus realized
   variance at a quarterly horizon, the VIX level alone t=1.41, so a daily VIX-level rule is the weak form.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+**One gap under two rows (CL-1176, CL-1178), named (R3):** the estate's one route for a CROSS-SECTIONAL
+effect (R-CL-28's bucket gate, ridden once by `cs_momentum`) builds its panel by INTERSECTING its members'
+dates, so a bucket is held to its youngest member's history (step 1: 633 of ~9,000 bars for the 58 PASS
+peers; 0 bars for today's ebkt-001), and nothing else in the hunt sorts a cross-section. In its absence a
+cross-sectional effect is either forced into a per-instrument timing cell that the trade floor refuses
+(low-vol), or judged once on a convention its author flagged (momentum). Every A source (L1-L4, M1-M3)
+evidences these effects as a portfolio sorted over the members alive at each rebalance.
+
+**What the mechanism does that the rows' checks do not require:** an unbalanced-panel sort (each rebalance
+ranks only members with a full formation window ending at that bar, and refuses a date with fewer than
+`family_scope.MIN_PEERS` = 10 ranked members, the estate's existing peer floor), one implementation for
+any ranking signal (trailing return with a skip, trailing volatility), the three R-CL-28 streams on the
+same alive-set, costs on weight changes as v1 charges them, and a versioned convention record so a
+version is added, never edited. It serves any later cross-sectional family, not these two.
+
+### R-CL1176-1 — RECOMMENDATION
+
+Evidence the low-volatility effect as the literature does: **a cross-sectional bucket convention
+`low_vol_bucket` v1** over the Sharia-PASS single-company peers (`family_scope.pass_equities`, the
+per-instrument family's own peer set): rank by the standard deviation of the trailing 252 daily log
+returns (the per-instrument family's own n = 252, q = 0.2), hold the BOTTOM quintile equal weight,
+rebalance every 21 bars, judged by R-CL-28's simplicity gate against BH(B) (1/N) and S(B), on the gate's
+held-out window, in ONE counted spawn with membership frozen at spawn. The 30-trip floor is untouched: it
+governs timing cells; the bucket route never read it (as CL-74 gave buy-and-hold its own route). The
+per-instrument `low_vol_rank` cell stays as ruled, refused, and reads LIVE_PARKED (CL-1345).
+Reason: step 1 O2-O3 break, O4 survives with the unbalanced sort (432 monthly sorts, median 51 peers);
+step 2 says the portfolio return per month IS the unit. Honest expectation stated now (L1's long-only IR
+0.08-0.17, L5): it may read null, and a null is a verdict. Its parameters are the per-instrument family's
+own (n 252, q 0.2, from CL-23's ruled convention) and v1's (21-bar rebalance): no new number.
+
+### R-CL1178-1 — RECOMMENDATION
+
+**`cs_momentum` v2: 12-1** (252-bar formation, skip 21 bars, top third equal weight, 21-bar rebalance,
+unbalanced sort), on **ebkt-001's `.US` members only** (80 at today's cut, frozen at spawn), in ONE counted
+spawn by the same gate; v1 and its record stand unedited. Reasons: M1-M3 all skip a month; the mixed-class
+bucket (84 crypto, 18 FX) is no source's object and sorts volatility as much as momentum; O4 (standing hunt)
+re-reads the held-out window each sweep and is refused. Honest expectation: M3 (big-stock t = 1.23) says a
+large-cap long-only cut may read null. The skip 21 is "chosen a priori" from M2's "skip the most recent
+month" at v1's own 21 bars per month.
+
+### R-CL1177-1 — RECOMMENDATION (an ask; not built)
+
+Correct CL-1177's diagnosis (the family IS reached at 1d on SPUS and HLAL and parked VARIANT_CAP, budgets
+spent before its first visit), keep CL-41 (ii)'s cap scope (T1, T2), and **offer ISUS.LSE to `vrp_timing`
+ALONE** (never to the price families, which would spend its budget as they spent SPUS's), with the VIX read
+at the PRIOR US date. Not built provisionally: ISUS's own eligibility record reserves that it is *"Not an
+assertion that ISUS is cleared as a wave-1 backtest candidate"*, which is the screen's own reservation and
+a compliance-class act (drill step 6: STOP, for the sitting). Expectation (V1, V3): the VIX level is the
+weak form of the predictor.
+
+### What is built PROVISIONAL, and what waits
+
+Built under `fold_claim --provisional` on this note: the unbalanced-panel bucket streams, the two new
+convention versions as frozen records, and a spawn script per convention. **The spawns themselves are NOT
+run:** a spawn spends KC4 trials and reads a held-out window once, which cannot be undone, so it is the
+ruling's act. Ruled "no", the code is unused and v1 stands; ruled "yes", the spawn is one command.
+
+Pre-adoption break-test of this recommendation (the seven items): reused holdout — one spawn per version,
+held-out read once, no re-judging; hindsight labels — membership frozen at spawn by data presence, ranks
+causal (formation ends at the rebalance bar, acts from the next); small N per cell — the step 4 gate
+measures the gate's power at our panel sizes; uncounted trials — KC4 counts every leg, as v1's did; cost
+differences — the same per-member side costs on |dw|, all three streams; a settled ruling it re-opens — none
+(floor, cap and v1 untouched; v2 is the addendum 196 "new convention version"); an existing module it
+duplicates — none: it extends `cs_momentum.py`, the only cross-sectional builder (inventory, step 1).
