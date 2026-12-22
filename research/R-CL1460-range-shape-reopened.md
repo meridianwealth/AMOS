@@ -247,3 +247,60 @@ Hussain, 2026-12-22, verbatim: *"can we make sure if you need access to literatu
 - S2, S3 and S4 stand: read in full text (arXiv versions).
 
 No claim, option or recommendation in this note changes. The Agreement line's source leg is S2-S4 only.
+
+## Dated note, 2026-12-22 (later, A10): S5 and S6 read in full from Hussain's reading list
+
+Hussain supplied both full texts (relayed by amos-assistant) in
+`C:\Users\info\OneDrive\READING LIST FOR EDGE\Execution costs\`. Both were read in full and are cited by path
+and sha256 prefix. They are not committed.
+
+- **S5**: `040389.pdf` (sha256 09c7dfc9d2a7) **is** Harris, "Stock Price Clustering and Discreteness", The
+  Review of Financial Studies 4(3), 1991, pp. 389-415. The first page was checked by A10 itself.
+  - **How it was read:** the PDF is a scan with no text layer. All 27 page images were read in order by a reader
+    A10 briefed with only this note's claim. A10 itself checked page 390's quotes against the image.
+  - **What it measures:**
+    - US equity transaction and closing prices on a 1/8 grid: CRSP 1963-1987, 14,064,759 prices; the 1854
+      NYS&EB; Fitch NYSE 1981-83.
+    - Bid and ask quote LEVELS for one week in 1987.
+    - It never measures a spread (ask minus bid).
+  - **Quotes:**
+    - *"Clustering is found in quotes almost to the same extent as it is found in transaction prices"* (p. 391).
+    - *"The minimum price variation determines both the minimum quotable bid/ask spread and the maximum value
+      of time precedence at a given price. If the bid/ask spread constraint is binding (as it usually is for
+      low-price stocks and for actively traded stocks), dealer profits may be supported"* (pp. 390-391).
+  - **Correction:** the row's *"Prices cluster on round fractions. Supports discreteness only indirectly"* is
+    replaced by this: trade prices and bid/ask quotes cluster on round fractions (US equities, 1/8 tick). The
+    paper ASSERTS that the minimum-tick spread constraint usually binds for low-price and active stocks, with no
+    frequency shown, and measures no spread distribution.
+  - Grade A for its own measurement (peer-reviewed). For this note's question it is background only. It does
+    not test whether a few spread reads seconds apart are uniform on their [min, max].
+- **S6, the other way**: `1-s2.0-S0378426620303022-main.pdf` (sha256 4cfae49638a7), Brauneis, Mestel, Riordan &
+  Theissen, "How to measure the liquidity of cryptocurrency markets?", Journal of Banking and Finance 124 (2021)
+  106041.
+  - **How it was read:** the full extracted text (pypdf, 26 pages) was read by a reader. A10 checked seven of
+    its quotes verbatim against the extraction.
+  - **Data:** Bitfinex, Bitstamp and Coinbase Pro; BTCUSD and ETHUSD; *"two-year period from 12/16/2017"*. An
+    order-book snapshot *"every nine seconds on average"*. Not Kraken.
+  - **Corrections to the row:**
+    - *"assume continuous prices"* and *"under a diffusion"* are NOT in this paper. "Diffusion", "Brownian" and
+      "uniform" each occur 0 times. The only stated continuity assumption is the Roll estimator's (*"i.i.d.
+      returns and continuous trading seven days a week"*, fn. 28). The struck clauses could be cited only to
+      the original Corwin-Schultz and Abdi-Ranaldo papers, which are not read here.
+    - *"track crypto liquidity"* is narrowed to **time-series variation**. For levels, Kyle-Obizhaeva and
+      Amihud win. The authors' own summary: *"there is not yet a universally best measure"*.
+    - *"trade-price ranges"* stands (*"our record of all transactions"*).
+    - *"many observations"* stands only as the paper's own frequency finding (*"the higher the data frequency
+      (and, correspondingly, the number of observations), the better the performance of the Abdi and Ranaldo
+      (2017) estimator"*).
+    - *"no uniform assumption"* stands as an absence.
+  - **Interest:** *"We gratefully acknowledge financial support from the University of Graz"*. No seller.
+  - It says nothing about the distribution of spreads: no ticks, point mass, tails or persistence.
+
+**Does anything move? No.**
+- Neither paper tests this note's question. S6 is now READ, and it neither supports nor refutes the
+  (n+1)/(n-1) correction, so it stands as a scoped other-way source: range estimators work for crypto liquidity
+  in time series, on trade ranges, and are silent on spread shape.
+- S5 adds direct evidence that quotes are discrete in US equities, and only asserts that spreads sit at the
+  minimum tick.
+- The verdict rests, as before, on our own store's tie test and on S2-S4. The earlier dated note's *"No
+  other-way source therefore stands in this note"* is superseded: S6 now stands, scoped as above.
