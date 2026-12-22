@@ -127519,3 +127519,27 @@ LEFTOVERS:
 * seven sources NOT USED — `LIMIT — paywalled or browser-only; requested of Hussain through amos-assistant, restored by dated note when read in full`
 
 FILES. Build b1cd1006: `adaptive_apex/execution/key_turn.py` (new), `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/connectors/venue_telemetry.py`, `adaptive_apex/execution/venue_fee_measure.py`, `adaptive_apex/health/receipt_findings.py`, `tests/test_cl1109_key_turn.py` (new), `research/R-CL1109-one-nonce-per-key.md` (new), `research/data/R-CL1109/plants_on_head_62616e1b.txt` (new), and the three notes named above. This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1845 — the 2026-12-22 sitting, part 2: R-CL1114-1 with S4-B′, R-CL1253-1, R-CL1470-1, R-CL1468-1, R-CL246-1, R-CL1102-1 and R-CL1159-1 RULED (2026-12-22)
+
+*Session amos-assistant, worktree wt-amos-assistant. Hussain's words were taken at this terminal on 2026-12-22. Each ruling was put to him one by one, in plain words, with its recommendation. Before each was put, its note read READY on tools/ask_readiness.py, and addendum 1833's full-text rule was checked by hand: every SUMMARY-ONLY refetch row was either read raw by a dated note or marked NOT USED.*
+
+*(8) R-CL1114-1 with the S4 §46.3 repair (CL-1114, F70; notes research/R-CL1114-1-located-witness.md, READY after A7's dated full-text note at 836640eb, and research/R-F70-S4-S5-check-wording.md). Switch on round 5d's located witness step with L1 and L2 (LOCATED_STEP), and adopt S4-B′ as S4's §46.3 repair, both together. His answer, verbatim: "YES FOR 8".*
+
+*(9) R-CL1253-1 (CL-1253, F53; note research/R-F53-7-stage1-asks.md §3.7). O1: the scored count governs. §46.3's wording is repaired through §46.3's own route: 180 is the register's size, the effective count is computed from the scenarios scored, and line 179's stale "176 scenarios scored" is corrected. No code change. His answer, verbatim: "option 1".*
+
+*(10) R-CL1470-1 (CL-1470, F118; note research/R-CL1470-cl409-flip-localised.md). O5: re-register scripts/mc_cl409_g4_intraday.py decision B's B1 in the pooled form, per k over fresh seeds, with the same 0.05 margin and p < 0.01. Each seed's margin is reported, and round 1's red is reported beside it (§46.3 route). His answer, verbatim: "3".*
+
+*(11) R-CL1468-1 (CL-1468, F118; note research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md). Adopt neither specified CPU-quiet form, because step 4 refuted CPU load as J5's mover. The next round is option (ii): J5 is read as the lower confidence bound of the ratio over N pairs against the same 10x bar, pre-registered and tested before it is built (§46.3 route on CL-469's reading). Option (i), disk-quiet, is not taken. A4's note offered (i) and (ii) without choosing; amos-assistant recommended (ii). His answer, verbatim: "yes".*
+
+*(12) R-CL246-1 (CL-246, F76; note research/R-CL246-1-week-anchor-four-steps.md). Confirm O1: the breadth screen leg's weekly mark falls on the ISO 8601 Monday, as shipped at ed6aa38e. The note's separate finding (a null false-admission rate of about 0.37 over 13 weekly reads at today's density) is CL-1478, already logged, and is not ruled here. His answer, verbatim: "yes".*
+
+*(14) R-CL1102-1 (CL-1102, F68; note research/R-CL1102-1-d-limit-units.md). D1: condition (d) reads "25% of the dial" in the per-fill unit (limit = 0.125 x the round-trip cost_dial_bps), so the ruled 4x ratio holds. The spec's words are unchanged. Cost stated: about 1.6 to 2.6 times the fills to stop. His answer, verbatim: "yes".*
+
+*(15) R-CL1159-1 (CL-1159, F53; note research/R-F53-7-stage1-asks.md §3.3 and §7). Adopt O5h: S1-1 is read group-sequentially, one look per 63-period window up to K = 12 (three years). Each look uses all the excess to date with a Newey-West long-run sd, against the Pocock constant calibrated to 5% over the 12 looks (2.3863). s42_instruments.S11_GROUP_SEQUENTIAL is switched on in place of O0. Cost stated: at book IR 1 it reads MET by year 3 about 30% of the time. His answer, verbatim: "yes".*
+
+*Not ruled at this sitting (13): R-CL696-1 (CL-696, F175). Asked whether the note was well researched, he was told it measured Sharpe only and not the single-trade tail. He answered: "can we research it fully first before i rule". F175's queued close was cancelled, and the note returns to step 1 for tail measures and per-trade stop options in a fresh hand. CL-1185's provisional was withdrawn by A2 as engineering (dated note 76a6c494) and was not put.*
+
+RULINGS: R-CL1114-1 (CL-1114) — RULED by Hussain, 2026-12-22: *"YES FOR 8"* (round 5d's located witness step switched on together with S4-B′ as S4's §46.3 repair). R-CL1253-1 (CL-1253) — RULED by Hussain, 2026-12-22: *"option 1"* (the scored count governs; §46.3's wording repaired). R-CL1470-1 (CL-1470) — RULED by Hussain, 2026-12-22: *"3"* (O5, B1 pooled over fresh seeds, same margin and bar). R-CL1468-1 (CL-1468) — RULED by Hussain, 2026-12-22: *"yes"* (neither CPU form; next round option (ii), J5's lower confidence bound over N pairs against 10x). R-CL246-1 (CL-246) — RULED by Hussain, 2026-12-22: *"yes"* (the ISO Monday, as shipped). R-CL1102-1 (CL-1102) — RULED by Hussain, 2026-12-22: *"yes"* (D1, the per-fill dial). R-CL1159-1 (CL-1159) — RULED by Hussain, 2026-12-22: *"yes"* (O5h, K = 12, switched on).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
