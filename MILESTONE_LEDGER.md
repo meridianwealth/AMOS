@@ -128123,7 +128123,7 @@ Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER; row CL-1491 (logged by
 
 **LEARN (drill step 23).** CL-667 (dispatch on submit) read ownership of a close as authorship of the build; its scope predated any coordinator close-only hand. The step skipped there was drill step 4 (differential): who else can own a close.
 
-**What it moves.** The dispatch-on-submit and the dispatch verb only. The existing `wt-amos-assistant` binding is not removed (a worktree is removed only through `tools/worktree.py`, the coordinator's act); F28, held by amos-assistant since F14's submit, still needs a release.
+**What it moves.** The dispatch-on-submit and the dispatch verb only. The existing `wt-amos-assistant` binding is not removed (a worktree is removed only through `tools/worktree.py`, the coordinator's act); ~~F28, held by amos-assistant since F14's submit, still needs a release.~~ *(Dated correction, 2026-12-22, same day: wrong. The board (assignments.current) shows F28-LIVE-PATH-RESIDUE CLOSED by A9, parked --waits-on R-CL1085-1; amos-assistant holds only its close-only hands. The wt-amos-assistant binding is deliberate: the coordinator commits the ledger from it. Checked by reading the board after amos-assistant's reply.)*
 
 RULINGS: none. Engineering row; it applies R-F119-1 (RATIFIED, addendum 960); nothing self-resolved, nothing provisional.
 
