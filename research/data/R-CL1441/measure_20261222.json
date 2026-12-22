@@ -1,0 +1,25 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "register_keys": 177,
+ "bare_keys": [
+  "EFA",
+  "GSG",
+  "IEF",
+  "ISDW",
+  "ISUS",
+  "SGLN",
+  "SPRE",
+  "SPSK",
+  "SPUS",
+  "SPY",
+  "VNQ"
+ ],
+ "consumers": {
+  "t1_registry": [],
+  "universe": {
+   "file": "universe_u-2026-12-22.json",
+   "n": 1187,
+   "via_bare": []
+  }
+ }
+}

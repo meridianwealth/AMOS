@@ -1,0 +1,13 @@
+tests\test_cl1483_creation_off_session.py:94: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1441_bare_key.py::test_plant_a_bare_FAIL_is_not_read_for_a_namesake_listing
+FAILED tests/test_cl1441_bare_key.py::test_plant_a_bare_PASS_does_not_admit_a_namesake_to_testing
+FAILED tests/test_cl1441_bare_key.py::test_plant_the_refused_read_names_the_bare_key_and_the_namesakes
+FAILED tests/test_cl1441_bare_key.py::test_plant_a_suffixed_register_key_is_a_namesake_without_a_listing_set
+FAILED tests/test_cl1441_bare_key.py::test_plant_the_forward_hold_passes_the_universe
+FAILED tests/test_cl1441_bare_key.py::test_plant_pass_equities_reads_the_universe_as_its_listing_set
+FAILED tests/test_cl1441_bare_key.py::test_plant_the_universe_string_answers_when_the_bare_read_is_refused
+FAILED tests/test_cl1483_creation_off_session.py::test_plant_creation_drops_weekend_FX_bars
+FAILED tests/test_cl1483_creation_off_session.py::test_plant_creation_records_what_it_dropped_by_name
+FAILED tests/test_cl1483_creation_off_session.py::test_plant_the_weekday_leg_keeps_a_pre_2022_juneteenth_session
+10 failed, 9 passed in 2.76s

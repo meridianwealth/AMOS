@@ -1,0 +1,2358 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "files": [
+  {
+   "symbol": "AUDCAD.FOREX",
+   "bars": 9770,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 143,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 139,
+   "off_session_drops": 143,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDCHF.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 82,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "AUDEUR.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 82,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDGBP.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 79,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDJPY.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDMXN.FOREX",
+   "bars": 7383,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 358,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 351,
+   "off_session_drops": 358,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDNOK.FOREX",
+   "bars": 9774,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 152,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 145,
+   "off_session_drops": 152,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDNZD.FOREX",
+   "bars": 10344,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 707,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 707,
+   "off_session_drops": 707,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "AUDSEK.FOREX",
+   "bars": 7437,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 402,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 396,
+   "off_session_drops": 402,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "AUDSGD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 82,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "AUDUSD.FOREX",
+   "bars": 10880,
+   "first": "1990-01-02",
+   "last": "2026-12-07",
+   "weekend": 1252,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 1238,
+   "off_session_drops": 1252,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "AUDZAR.FOREX",
+   "bars": 7476,
+   "first": "2000-01-03",
+   "last": "2026-12-22",
+   "weekend": 442,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 415,
+   "off_session_drops": 442,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CADAUD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 83,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CADCHF.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 84,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CADEUR.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADGBP.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 75,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADJPY.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 84,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CADMXN.FOREX",
+   "bars": 7412,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 387,
+   "weekend_since_2026_09_01": 18,
+   "weekend_with_move": 379,
+   "off_session_drops": 387,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADNOK.FOREX",
+   "bars": 9777,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 150,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 145,
+   "off_session_drops": 150,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADNZD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 84,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CADSEK.FOREX",
+   "bars": 7254,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 229,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 225,
+   "off_session_drops": 229,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADSGD.FOREX",
+   "bars": 7463,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 438,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 420,
+   "off_session_drops": 438,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADUSD.FOREX",
+   "bars": 9707,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 73,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CADZAR.FOREX",
+   "bars": 7478,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 443,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 417,
+   "off_session_drops": 443,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CHFAUD.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 80,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CHFCAD.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 83,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CHFEUR.FOREX",
+   "bars": 9713,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 86,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 84,
+   "off_session_drops": 86,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CHFGBP.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 79,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CHFJPY.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 83,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CHFMXN.FOREX",
+   "bars": 6366,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 349,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 315,
+   "off_session_drops": 349,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "CHFNOK.FOREX",
+   "bars": 9729,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 102,
+   "weekend_since_2026_09_01": 19,
+   "weekend_with_move": 98,
+   "off_session_drops": 102,
+   "weekend_last3": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "CHFNZD.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 83,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CHFSEK.FOREX",
+   "bars": 7379,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 344,
+   "weekend_since_2026_09_01": 20,
+   "weekend_with_move": 327,
+   "off_session_drops": 344,
+   "weekend_last3": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CHFSGD.FOREX",
+   "bars": 7414,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 379,
+   "weekend_since_2026_09_01": 19,
+   "weekend_with_move": 368,
+   "off_session_drops": 379,
+   "weekend_last3": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "CHFUSD.FOREX",
+   "bars": 9712,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 75,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 74,
+   "off_session_drops": 75,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "CHFZAR.FOREX",
+   "bars": 6397,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 380,
+   "weekend_since_2026_09_01": 20,
+   "weekend_with_move": 372,
+   "off_session_drops": 380,
+   "weekend_last3": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURAUD.FOREX",
+   "bars": 5430,
+   "first": "2006-03-01",
+   "last": "2026-12-22",
+   "weekend": 0,
+   "weekend_since_2026_09_01": 0,
+   "weekend_with_move": 0,
+   "off_session_drops": 0,
+   "weekend_last3": []
+  },
+  {
+   "symbol": "EURCAD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 82,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURCHF.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 84,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "EUREUR.FOREX",
+   "bars": 13427,
+   "first": "1990-01-01",
+   "last": "2026-11-19",
+   "weekend": 3827,
+   "weekend_since_2026_09_01": 22,
+   "weekend_with_move": 0,
+   "off_session_drops": 3827,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-14",
+    "2026-11-15"
+   ]
+  },
+  {
+   "symbol": "EURGBP.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 81,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURJPY.FOREX",
+   "bars": 9724,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 97,
+   "weekend_since_2026_09_01": 24,
+   "weekend_with_move": 96,
+   "off_session_drops": 97,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "EURMXN.FOREX",
+   "bars": 7375,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 350,
+   "weekend_since_2026_09_01": 12,
+   "weekend_with_move": 328,
+   "off_session_drops": 350,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-22",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "EURNOK.FOREX",
+   "bars": 10469,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 829,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 828,
+   "off_session_drops": 829,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURNZD.FOREX",
+   "bars": 9765,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 128,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 126,
+   "off_session_drops": 128,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURSEK.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "EURSGD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 83,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURUSD.FOREX",
+   "bars": 9764,
+   "first": "1990-01-02",
+   "last": "2026-12-21",
+   "weekend": 127,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 120,
+   "off_session_drops": 127,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "EURZAR.FOREX",
+   "bars": 10183,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 555,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 547,
+   "off_session_drops": 555,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPAUD.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 83,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPCAD.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPCHF.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 82,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "GBPEUR.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 84,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "GBPGBP.FOREX",
+   "bars": 2496,
+   "first": "2019-04-06",
+   "last": "2026-11-19",
+   "weekend": 673,
+   "weekend_since_2026_09_01": 22,
+   "weekend_with_move": 0,
+   "off_session_drops": 673,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-14",
+    "2026-11-15"
+   ]
+  },
+  {
+   "symbol": "GBPJPY.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 83,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "GBPMXN.FOREX",
+   "bars": 7355,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 330,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 329,
+   "off_session_drops": 330,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPNOK.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 85,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "GBPNZD.FOREX",
+   "bars": 9774,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 147,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 145,
+   "off_session_drops": 147,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPSEK.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 83,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPSGD.FOREX",
+   "bars": 7461,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 426,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 415,
+   "off_session_drops": 426,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "GBPUSD.FOREX",
+   "bars": 9633,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 5,
+   "weekend_since_2026_09_01": 5,
+   "weekend_with_move": 5,
+   "off_session_drops": 5,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "GBPZAR.FOREX",
+   "bars": 7201,
+   "first": "2001-01-02",
+   "last": "2026-12-22",
+   "weekend": 427,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 421,
+   "off_session_drops": 427,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "JPYAUD.FOREX",
+   "bars": 9720,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 15,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "JPYCAD.FOREX",
+   "bars": 9695,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 14,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYCHF.FOREX",
+   "bars": 9706,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 9,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+   ]
+  },
+  {
+   "symbol": "JPYEUR.FOREX",
+   "bars": 9708,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 9,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYGBP.FOREX",
+   "bars": 9708,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 4,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYMXN.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 69,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+   ]
+  },
+  {
+   "symbol": "JPYNOK.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 76,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "JPYNZD.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 24,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYSEK.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 71,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYSGD.FOREX",
+   "bars": 9706,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 69,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 12,
+   "off_session_drops": 69,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "JPYUSD.FOREX",
+   "bars": 8076,
+   "first": "1996-10-30",
+   "last": "2026-12-07",
+   "weekend": 266,
+   "weekend_since_2026_09_01": 25,
+   "weekend_with_move": 27,
+   "off_session_drops": 266,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "JPYZAR.FOREX",
+   "bars": 6392,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 375,
+   "weekend_since_2026_09_01": 18,
+   "weekend_with_move": 326,
+   "off_session_drops": 375,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-28",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "MXNAUD.FOREX",
+   "bars": 9600,
+   "first": "1990-05-30",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 65,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "MXNCAD.FOREX",
+   "bars": 9602,
+   "first": "1990-05-30",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 54,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "MXNCHF.FOREX",
+   "bars": 9603,
+   "first": "1990-05-30",
+   "last": "2026-12-22",
+   "weekend": 74,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 58,
+   "off_session_drops": 74,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "MXNEUR.FOREX",
+   "bars": 9610,
+   "first": "1990-05-30",
+   "last": "2026-12-22",
+   "weekend": 80,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 44,
+   "off_session_drops": 80,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "MXNGBP.FOREX",
+   "bars": 9612,
+   "first": "1990-05-30",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 39,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "MXNJPY.FOREX",
+   "bars": 7380,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 355,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 353,
+   "off_session_drops": 355,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-22",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "MXNSGD.FOREX",
+   "bars": 9606,
+   "first": "1990-05-30",
+   "last": "2026-12-22",
+   "weekend": 77,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 61,
+   "off_session_drops": 77,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "MXNUSD.FOREX",
+   "bars": 9552,
+   "first": "1990-05-30",
+   "last": "2026-12-22",
+   "weekend": 23,
+   "weekend_since_2026_09_01": 4,
+   "weekend_with_move": 14,
+   "off_session_drops": 23,
+   "weekend_last3": [
+    "2026-09-13",
+    "2026-10-04",
+    "2026-11-15"
+   ]
+  },
+  {
+   "symbol": "MXNZAR.FOREX",
+   "bars": 9639,
+   "first": "1990-05-30",
+   "last": "2026-12-08",
+   "weekend": 119,
+   "weekend_since_2026_09_01": 18,
+   "weekend_with_move": 117,
+   "off_session_drops": 119,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKAUD.FOREX",
+   "bars": 9807,
+   "first": "1990-01-02",
+   "last": "2026-12-21",
+   "weekend": 173,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 122,
+   "off_session_drops": 173,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NOKCAD.FOREX",
+   "bars": 7463,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 443,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 263,
+   "off_session_drops": 443,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKCHF.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 61,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NOKEUR.FOREX",
+   "bars": 9720,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NOKGBP.FOREX",
+   "bars": 9765,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 138,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 108,
+   "off_session_drops": 138,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKJPY.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKNZD.FOREX",
+   "bars": 9795,
+   "first": "1990-01-02",
+   "last": "2026-12-07",
+   "weekend": 170,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 126,
+   "off_session_drops": 170,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKSEK.FOREX",
+   "bars": 10330,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 703,
+   "weekend_since_2026_09_01": 7,
+   "weekend_with_move": 703,
+   "off_session_drops": 703,
+   "weekend_last3": [
+    "2026-10-04",
+    "2026-10-11",
+    "2026-10-18"
+   ]
+  },
+  {
+   "symbol": "NOKSGD.FOREX",
+   "bars": 9795,
+   "first": "1990-01-02",
+   "last": "2026-12-07",
+   "weekend": 169,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 116,
+   "off_session_drops": 169,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NOKUSD.FOREX",
+   "bars": 9719,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 78,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NOKZAR.FOREX",
+   "bars": 3066,
+   "first": "2016-08-18",
+   "last": "2026-12-08",
+   "weekend": 452,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 386,
+   "off_session_drops": 452,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDAUD.FOREX",
+   "bars": 9703,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 76,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 73,
+   "off_session_drops": 76,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDCAD.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 82,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NZDCHF.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 80,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDEUR.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 83,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 83,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDGBP.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 79,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NZDJPY.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDMXN.FOREX",
+   "bars": 7387,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 356,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 351,
+   "off_session_drops": 356,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NZDNOK.FOREX",
+   "bars": 7446,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 426,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 335,
+   "off_session_drops": 426,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDSEK.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDSGD.FOREX",
+   "bars": 7474,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 439,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 427,
+   "off_session_drops": 439,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "NZDUSD.FOREX",
+   "bars": 10109,
+   "first": "1990-01-02",
+   "last": "2026-12-07",
+   "weekend": 482,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 476,
+   "off_session_drops": 482,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "NZDZAR.FOREX",
+   "bars": 6456,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 439,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 407,
+   "off_session_drops": 439,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SEKAUD.FOREX",
+   "bars": 7424,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 399,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 370,
+   "off_session_drops": 399,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SEKCAD.FOREX",
+   "bars": 7437,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 402,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 364,
+   "off_session_drops": 402,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SEKCHF.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 62,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SEKEUR.FOREX",
+   "bars": 9721,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 77,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SEKGBP.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 74,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SEKJPY.FOREX",
+   "bars": 9734,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 97,
+   "weekend_since_2026_09_01": 21,
+   "weekend_with_move": 96,
+   "off_session_drops": 97,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SEKNOK.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SEKSGD.FOREX",
+   "bars": 9695,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 68,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 63,
+   "off_session_drops": 68,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SEKUSD.FOREX",
+   "bars": 9708,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 76,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SEKZAR.FOREX",
+   "bars": 4272,
+   "first": "2012-01-02",
+   "last": "2026-12-08",
+   "weekend": 385,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 345,
+   "off_session_drops": 385,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDAUD.FOREX",
+   "bars": 7476,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 441,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 428,
+   "off_session_drops": 441,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SGDCAD.FOREX",
+   "bars": 9707,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 70,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 70,
+   "off_session_drops": 70,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SGDCHF.FOREX",
+   "bars": 7480,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 445,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 428,
+   "off_session_drops": 445,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SGDEUR.FOREX",
+   "bars": 9709,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 80,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDGBP.FOREX",
+   "bars": 9719,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 80,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "SGDJPY.FOREX",
+   "bars": 9708,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDMXN.FOREX",
+   "bars": 6361,
+   "first": "2003-12-01",
+   "last": "2026-12-08",
+   "weekend": 354,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 346,
+   "off_session_drops": 354,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDNOK.FOREX",
+   "bars": 3013,
+   "first": "2015-09-16",
+   "last": "2026-12-08",
+   "weekend": 395,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 387,
+   "off_session_drops": 395,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDNZD.FOREX",
+   "bars": 7459,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 434,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 414,
+   "off_session_drops": 434,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDSEK.FOREX",
+   "bars": 7230,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 205,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 197,
+   "off_session_drops": 205,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDUSD.FOREX",
+   "bars": 9698,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 71,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 65,
+   "off_session_drops": 71,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "SGDZAR.FOREX",
+   "bars": 5764,
+   "first": "2005-12-23",
+   "last": "2026-12-22",
+   "weekend": 286,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 279,
+   "off_session_drops": 286,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "USDAUD.FOREX",
+   "bars": 9700,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 13,
+   "weekend_with_move": 77,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDCAD.FOREX",
+   "bars": 9722,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 84,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 83,
+   "off_session_drops": 84,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "USDCHF.FOREX",
+   "bars": 9700,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 72,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 72,
+   "off_session_drops": 72,
+   "weekend_last3": [
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-29"
+   ]
+  },
+  {
+   "symbol": "USDEUR.FOREX",
+   "bars": 9571,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 0,
+   "weekend_since_2026_09_01": 0,
+   "weekend_with_move": 0,
+   "off_session_drops": 0,
+   "weekend_last3": []
+  },
+  {
+   "symbol": "USDGBP.FOREX",
+   "bars": 9642,
+   "first": "1990-01-01",
+   "last": "2026-12-08",
+   "weekend": 80,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 75,
+   "off_session_drops": 80,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDJPY.FOREX",
+   "bars": 9637,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 9,
+   "weekend_since_2026_09_01": 9,
+   "weekend_with_move": 9,
+   "off_session_drops": 9,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDMXN.FOREX",
+   "bars": 9656,
+   "first": "1990-01-01",
+   "last": "2026-12-22",
+   "weekend": 24,
+   "weekend_since_2026_09_01": 4,
+   "weekend_with_move": 23,
+   "off_session_drops": 24,
+   "weekend_last3": [
+    "2026-09-13",
+    "2026-10-04",
+    "2026-11-15"
+   ]
+  },
+  {
+   "symbol": "USDNOK.FOREX",
+   "bars": 9708,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 80,
+   "weekend_since_2026_09_01": 11,
+   "weekend_with_move": 79,
+   "off_session_drops": 80,
+   "weekend_last3": [
+    "2026-11-01",
+    "2026-11-08",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDNZD.FOREX",
+   "bars": 9679,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 82,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDSEK.FOREX",
+   "bars": 9710,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 82,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 82,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "USDSGD.FOREX",
+   "bars": 9711,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 73,
+   "weekend_since_2026_09_01": 16,
+   "weekend_with_move": 69,
+   "off_session_drops": 73,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "USDUSD.FOREX",
+   "bars": 9619,
+   "first": "1990-01-01",
+   "last": "2026-11-18",
+   "weekend": 1,
+   "weekend_since_2026_09_01": 0,
+   "weekend_with_move": 0,
+   "off_session_drops": 1,
+   "weekend_last3": [
+    "2016-02-06"
+   ]
+  },
+  {
+   "symbol": "USDZAR.FOREX",
+   "bars": 9672,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 36,
+   "weekend_since_2026_09_01": 3,
+   "weekend_with_move": 35,
+   "off_session_drops": 36,
+   "weekend_last3": [
+    "2026-10-11",
+    "2026-12-06",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "XAGUSD.FOREX",
+   "bars": 10616,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 986,
+   "weekend_since_2026_09_01": 29,
+   "weekend_with_move": 946,
+   "off_session_drops": 986,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "XAUUSD.FOREX",
+   "bars": 9621,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 7,
+   "weekend_since_2026_09_01": 7,
+   "weekend_with_move": 7,
+   "off_session_drops": 7,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "XPDUSD.FOREX",
+   "bars": 9697,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 85,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 85,
+   "off_session_drops": 85,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "XPTUSD.FOREX",
+   "bars": 9704,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 88,
+   "weekend_since_2026_09_01": 15,
+   "weekend_with_move": 88,
+   "off_session_drops": 88,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARAUD.FOREX",
+   "bars": 6458,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 441,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 402,
+   "off_session_drops": 441,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARCAD.FOREX",
+   "bars": 6460,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 443,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 406,
+   "off_session_drops": 443,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARCHF.FOREX",
+   "bars": 7481,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 446,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 402,
+   "off_session_drops": 446,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZAREUR.FOREX",
+   "bars": 9715,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 12,
+   "weekend_with_move": 57,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-11-15",
+    "2026-12-06",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARGBP.FOREX",
+   "bars": 7460,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 425,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 362,
+   "off_session_drops": 425,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARJPY.FOREX",
+   "bars": 9716,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 81,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 81,
+   "off_session_drops": 81,
+   "weekend_last3": [
+    "2026-12-06",
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARMXN.FOREX",
+   "bars": 6250,
+   "first": "2005-01-03",
+   "last": "2026-12-22",
+   "weekend": 522,
+   "weekend_since_2026_09_01": 21,
+   "weekend_with_move": 454,
+   "off_session_drops": 522,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARNOK.FOREX",
+   "bars": 7305,
+   "first": "1999-12-31",
+   "last": "2026-12-22",
+   "weekend": 270,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 260,
+   "off_session_drops": 270,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARNZD.FOREX",
+   "bars": 6455,
+   "first": "2003-12-01",
+   "last": "2026-12-22",
+   "weekend": 438,
+   "weekend_since_2026_09_01": 32,
+   "weekend_with_move": 397,
+   "off_session_drops": 438,
+   "weekend_last3": [
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ]
+  },
+  {
+   "symbol": "ZARSEK.FOREX",
+   "bars": 7241,
+   "first": "1999-12-31",
+   "last": "2026-12-08",
+   "weekend": 216,
+   "weekend_since_2026_09_01": 28,
+   "weekend_with_move": 210,
+   "off_session_drops": 216,
+   "weekend_last3": [
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "ZARSGD.FOREX",
+   "bars": 9699,
+   "first": "1990-01-02",
+   "last": "2026-12-08",
+   "weekend": 76,
+   "weekend_since_2026_09_01": 14,
+   "weekend_with_move": 62,
+   "off_session_drops": 76,
+   "weekend_last3": [
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06"
+   ]
+  },
+  {
+   "symbol": "ZARUSD.FOREX",
+   "bars": 9670,
+   "first": "1990-01-02",
+   "last": "2026-12-22",
+   "weekend": 38,
+   "weekend_since_2026_09_01": 3,
+   "weekend_with_move": 27,
+   "off_session_drops": 38,
+   "weekend_last3": [
+    "2026-10-11",
+    "2026-12-06",
+    "2026-12-20"
+   ]
+  }
+ ],
+ "summary": {
+  "fx_files": 157,
+  "with_weekend": 155,
+  "weekend_bars": 34943,
+  "weekend_with_move": 27883,
+  "off_session_drops": 34943,
+  "weekend_bars_not_dropped": 0
+ }
+}

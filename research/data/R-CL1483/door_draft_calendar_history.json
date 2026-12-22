@@ -1,0 +1,21 @@
+{
+ "fault": "**[DATA]** The venue session calendar applies today's holiday rules to every past year: Juneteenth is a US market holiday in every year (it is one from 2022), and the UK calendar always puts the Early May and Spring bank holidays on their usual Mondays (2020's moved to 8 May, 2022's to 2 June). So `forward_series.off_session` reads 17,955 real US sessions before 2022, 298 LSE, 204 TSX and 62 ASX sessions as off-session, and any reader that cuts a history to the calendar would delete traded days. The UK calendar also moves a Saturday New Year's Day or Christmas back to the Friday (`_observed`, the US convention); a UK substitute day is the following Monday, so 2021-12-24 (a trading day) reads closed, a present-day error, not only a historical one",
+ "where": "`adaptive_apex/runtime/session_calendar.py` (`us_market_holidays` line 129 Juneteenth with no first year; `uk_market_holidays` Early May and Spring bank holiday by nth-Monday only; KNOWN_GAPS and KNOWN_GAPS_UK do not state it) `adaptive_apex/testing/forward_series.py` (`off_session`, which drops `cal.holidays(day.year)`)",
+ "today": "`us_market_holidays(year)` returns `_observed(date(year, 6, 19))` for every year, and `uk_market_holidays` returns the first and last Monday of May for every year. Its docstring: 'The holiday RULES (fixed dates, nth-weekday) are the published US market holidays', with no year scope; KNOWN_GAPS names Good Friday and ad-hoc closures only. `off_session` drops every bar dated on `cal.holidays(day.year)`. The forward path reads recent windows, where the 2022+ rules are right except LSE 2022-05-30; creation must not use the holiday leg until the calendar is dated (CL-1483 wires the weekday leg only).",
+ "evidence": "measured 2026-12-22 by A8 (F03 hand #11, CL-1483 blast leg) on the live tree's daily caches through the shared-read door, read-only: `research/measure_cl1483_non_fx_drops.py`, output `research/data/R-CL1483/non_fx_drops_20261222.json`. off_session would drop 17,955 bars from 716 of 741 US caches (AAPL.US 40, last three 2019-06-19, 2020-06-19, 2021-06-18: Juneteenth before NYSE observed it), 307 from 9 LSE caches (2020-05-04, 2021-12-24, 2022-05-30), 208 from 20 TSX caches (2005-02-21, 2006-02-20, 2007-02-19: Family Day, an Ontario holiday from 2008; plus 4 weekend-dated bars), 62 from 5 ASX caches. By year, only 9 drops are from 2022 or later, all LSE 2022-05-30 (the Spring bank holiday moved to 2 June for the Jubilee). n = every non-FX daily cache, a census. Source for the dates: NYSE first closed for Juneteenth in 2022 (NYSE holiday calendar).",
+ "why": "A calendar that answers a past date with a rule from a later year turns traded sessions into closed days for every reader that cuts history to it; today that is the forward path's off_session (recent windows, low exposure) and it is the reason the creation-side wiring of CL-1483 cannot use the holiday leg. The calendar's own KNOWN_GAPS declares omissions but not this one, so it reads as complete for any year.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K11",
+ "class_comment": "a holiday rule dated today is read for every past year: the calendar answers a past date with a later rule",
+ "owner_module": "adaptive_apex/runtime/session_calendar.py",
+ "cluster": "F14-VENDOR-FETCH-AND-TIME",
+ "related": {
+  "CL-1483": "CL-1483 is creation not reading the session rule at all; this row is the rule's holiday table being wrong for past years and for UK Saturday holidays, which is why CL-1483 can wire only the weekday leg"
+ },
+ "not_joined": {
+  "F43-TRUSTED-PREFIX-UNENFORCED": "F43 is the trusted-prefix exclusion reaching no loop (and CL-1115 the half-day close time); this is the holiday table answering past years with later rules, a date-set defect, not a bar-close or prefix defect",
+  "F03-DATA-GATE-GATES-NOTHING": "F03 is the data gate admitting everything; this row shares only forward_series.py, where the calendar is read, and its fix is in session_calendar.py",
+  "F112-RELEASE-INTERPRETER-ISOLATION": "F112 is the release interpreter and tzdata environment; this row is the holiday rules' year scope, which no environment change touches"
+ }
+}
