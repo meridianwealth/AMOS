@@ -1,6 +1,6 @@
 # R-CL1416-3: the three readings G3 rests on (unread phase, settle rule, fabric-ledger log): four steps
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A5, worktree wt-A5, 2026-12-22. Cluster F336-CREATION-OFF-TABLE-SOURCE, row CL-1416. The build is 303ea795
 (ledger addendum 1876, note `research/R-CL1416-g3-comparison.md`). It was built PROVISIONAL on three self-resolved
@@ -91,3 +91,24 @@ The upper bounds are wider, because snapshots are days apart, up to 14 days.
   section 2.3 names the two failure modes S1 and S2 trade between. Accumulating mode is the shape S1 already has.
   The other-way passages bound how long S1 should wait: one tick, not a fitted lag.
 - **P3:** no external source. The constraint is the enum's own text (step 1, L2).
+
+## 3. Step 3 — refine, and the recommendation
+
+- **P1: O1, as built.** UNREAD is recorded, is not a miss, and keeps shadow. O1's own break (two phases pass with
+  no verdict) is answered by the act surfaced in addendum 1876, not by the reading: a release carrying 303ea795
+  before 2027-01-01 makes 2027-Q1 the first readable phase.
+- **P2: S1', a refinement of S1.** S1's break is a quiet tick. When the creation loop does not run between two
+  reads, nothing new can arrive, so the reads agree and the phase settles while rows from the loop's earlier
+  sweeps are still to be written. **S1':** a closed phase is FINAL once two consecutive reads agree to the count
+  AND the creation loop wrote at least one progress row (`data/loop_state/bg_progress.jsonl`, `t`) on a day after
+  the earlier read and on or before the later one. It adds no number: the condition is "the source of late rows
+  ran in between". S2 is not recommended (the boundary read misses most of the last day). S3 and S4 are not
+  recommended (each needs a new number in a decision path, and S4 also needs a change to a store outside this
+  cluster). The REFINE rows stay, so a verdict a late row would change is recorded, never acted on.
+- **P3: L1, as built.** Log beside the pre-registration, and add no eighth kind. Whether the pre-registration's
+  words *"in the fabric ledger"* need L2 is a governance act, and it is put to Hussain as the one question here
+  that is his alone.
+
+**Deciding inputs:**
+- `research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt`
+- the creation loop's progress days in 2026-Q4 (`data/loop_state/bg_progress.jsonl`)
