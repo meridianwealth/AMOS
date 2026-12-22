@@ -1044,3 +1044,49 @@ otherwise.
   provision is dropped.
 * **T3** sizing I1 / I2 / I3: the share of stop-outs whose loss, gap included, exceeds the risk budget (I2 must hold it
   under 5% where I1 does not), and expected return per unit risk (I3 kept only if not lower than I1).
+
+## 15. Step 4a (per class, fresh) — pre-registration, committed before the gate script (2026-12-22, A9)
+
+**Simulation leg:** scripts/mc_cl1085_crowd_levels.py
+
+**Gate:** `scripts/mc_cl1085_crowd_levels.py`, committed ALONE after this section, then run once for the record
+(`py -3.14 scripts/mc_cl1085_crowd_levels.py`), and its two plants once each and seen RED. Read-only over the live
+tree's caches. Bootstrap seed 20261226, 2,000 resamples (chosen a priori).
+
+**Fresh data per class (none read by §12):**
+* crypto: ADA, LTC, DOGE, AVAX, LINK, Binance 15m OHLC, 2023-01-01 on.
+* US equities and ETFs: GOOGL, META, KO, PG, UNH, HD, JNJ, EODHD daily OHLC, 2015 on (split windows skipped).
+* EU and Asia equities: every `*_{XETRA,LSE,PA,AS,SW,KO,HK}_ohlcv.csv` in the cache, daily, 2015 on (split windows
+  skipped). Not read by §12, whose EU/Asia row was unmeasured.
+* FX: the 8 pairs of `fx_candles`, **2010-01-01 to 2014-12-31**, a period §12 (2015 on) did not read.
+
+**Non-overlapping entries:** one entry per horizon (crypto: one per UTC day at 00:00, horizon 96 bars; daily
+classes: one every 20 bars, horizon 20). The definitions of the crowd levels, the matched control, WICK and RECLAIM
+are §12's, restated in the gate.
+
+**Criteria (each per class; never pooled across classes):**
+* **T1 (decides GREEN/RED).** For each STRUCTURAL crowd level (20-bar swing low, round number, prior-day low, and the
+  opening range in crypto): the bootstrap 95% interval of (wick rate at the crowd level − wick rate at its matched
+  control). **T1 holds for a class if no structural level's interval lies entirely above 0.**
+* **T2 (decides the provision in H; reported).** Round number AT the level against 0.1% BEYOND it: the reclaim rate
+  given a pierce, at and beyond, and the 95% interval of (beyond − at). The provision is KEPT only if that interval
+  lies entirely below 0.
+* **T3 (sizing).** A long from each entry, stop at 2% (all classes; chosen a priori, the §12.1 measurement's level),
+  held to the horizon or the stop. A stop fills at the pierce bar's open if it opened past the level, else at the
+  level. Risk budget 1 unit.
+  - I1 sizes 1/0.02.
+  - I2 sizes 1/(0.02 + g), with g the class's p95 gap overshoot measured by §12.1 (US equities 343 bps, FX 832 bps,
+    crypto 0; EU/Asia take the US figure, stated as a borrowed figure).
+  - I3 has its stop at 4% and sizes 1/0.04.
+  - **Decides GREEN/RED:** I2's share of stop-outs losing more than 1.0 unit is under 0.05 in every class.
+  - **Reported (decides whether I3 is recommended):** the 95% interval of mean P&L per unit risk, I3 − I1. I3 is
+    recommended only if that interval's lower bound is above −0.05 units.
+
+**GREEN** = T1 holds and I2's breach share < 0.05, in every class (exit 0). Anything else reads **RED** (exit 1), and
+§14.3 says what it overturns.
+
+**Plants, each must read RED:**
+* `--plant-sweep`: at every crypto 20-bar-swing-low pierce, the pierce bar's close is set back above the level, a
+  planted sweep-and-reverse. T1 fails for crypto.
+* `--plant-no-gap-size`: I2 sizes with g = 0 in every class. I2's breach share reaches I1's, over 0.05 in US
+  equities.
