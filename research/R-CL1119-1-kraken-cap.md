@@ -43,3 +43,23 @@ in base units (audit V-204).
   so.** It binds no ruled order (measured above). It fails only if BTC falls below 25,000 (it fell
   to 43,020 at the year's low), or when a larger size is ruled. Survives today, with its trigger
   named.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| B | Kraken, "Get Tradable Asset Pairs" (`/public/AssetPairs`), docs.kraken.com/api-reference/market-data/get-tradable-asset-pairs.md (Kraken sells the exchange service) | `ordermin`: *"Minimum order size (in terms of base currency)"*; `costmin`: *"Minimum order cost (in terms of quote currency)"*; `long_position_limit`: *"Maximum long margin position size (in terms of base currency)"*; the example `XXBTZUSD` carries `ordermin: '0.0001'`, `costmin: '0.5'` | the venue publishes a FLOOR per pair and a ceiling only for MARGIN positions; a spot order has no venue ceiling, so any spot cap is ours alone |
+| B | Kraken, "Error messages", docs.kraken.com/exchange/guides/general/errors.md (same seller) | `EOrder:Insufficient funds`: *"The account does not have enough available balance to place this order (for the quote currency on buys, base currency on sells)"* | ARGUES THE OTHER WAY (for O1): the venue itself bounds a spot order by funds, and CL-1501 now checks cash before the send |
+
+**Read depth (addendum 1833):** both read WHOLE by this session, 2026-12-22, from the raw
+markdown the docs serve (curl). AssetPairs: 15,293 bytes, sha256 prefix `7f999be9fe94`. Errors:
+12,429 bytes, `ac8a12125222`. Every quote above was found verbatim. The `ordermin` and `costmin`
+values are the page's EXAMPLE response, not a live read of our pairs, and no figure rests on
+them.
+
+**What the sources change in step 1.** Nothing breaks O4. They confirm that no venue limit
+replaces the cap, so O1 leaves only the funds bound (the venue's, and CL-1501's). They supply no
+figure for O2 or O3: a ceiling is a sizing choice, and sizing is ruled through the envelope
+(addendum 183), not taken from the venue.
