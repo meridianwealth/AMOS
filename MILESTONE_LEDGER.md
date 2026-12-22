@@ -127217,3 +127217,23 @@ LEFTOVERS:
 RULINGS: none (a standing working rule given by Hussain, 2026-12-22: *"can we make sure if you need access to literature you ask instead of reading abstracts"*).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1834 — the 2026-12-21/22 sitting: R-CL1436-1, R-CL1416-1 Q2, R-CL1476-1 and R-CL1135-1 RULED yes; R-CL1169-1 and R-CL1170-1 NOT adopted (2026-12-22)
+
+*Session amos-assistant, worktree wt-amos-assistant. Hussain's words were taken at this terminal over 2026-12-21 and 2026-12-22. Each ruling was put to him one by one, in plain words when he asked, with its recommendation, after its note read READY. Before ruling 3 he asked whether the rulings had been through the four-step method, and was told yes.*
+
+*(1) R-CL1436-1 (CL-1465 and CL-1436, F348; note research/R-CL1436-1-crowding-measure.md): switch crowding v2 into the attention index by flipping APPLY_TO_INDEX, with a dated note. His answer, verbatim: "yes for ruling 1".*
+
+*(2) R-CL1416-1 Q2 (CL-1416, F336; notes research/R-CL1416-2-cutover-power.md and research/R-CL1416-b-reader.md): keep the 2026-09-01 cutover pre-registration. Measure (b) by its own words, as edge-screen episodes, standardised to the incumbent's screen-version mix (Q-4). No power re-ruling. He asked "plain words for ruling 2" and was given them, then answered, verbatim: "yes for ruling 2".*
+
+*(3) R-CL1476-1 (CL-1476, F120; note research/R-CL1476-command-headroom.md): the command run-room watch warns when a command reaches a third of its limit, which is addendum 984's 3x rule read backwards. It writes a receipt only and never pages. He asked "but it can eventually become a load on our storage?" and was answered, then answered, verbatim: "ruling 3 yes on recommndation".*
+
+*(4) R-CL1135-1 (CL-1135, F284, kept kind; note research/R-CL1135-1-edge-against-zero.md): adopt E3X-K. For timing routes, the Kelly numerator is the held-bar mean minus the instrument's mean over the same window. It is zero when not positive, and never above today's fraction. The HOLD route, shrink, floor and cap are unchanged. The C5 one-seed miss (0.633 and 0.634 against 0.65) is accepted. His answer, verbatim: "yes".*
+
+*(5) R-CL1169-1 (CL-1169, F349, kept kind; note research/R-F349-1-rulings-1169-1170.md): the K3' change to the sign-off readers. His answer, verbatim: "leave it as it is for ruling 5".*
+
+*(6) R-CL1170-1 (CL-1170, F349, kept kind; same note): the G3' change that would date g1_ready. His answer, verbatim: "leave it as it is as well".*
+
+RULINGS: R-CL1436-1 (CL-1465, CL-1436) — RULED by Hussain, 2026-12-21: *"yes for ruling 1"* (crowding v2 into the attention index). R-CL1416-1 Q2 (CL-1416) — RULED by Hussain, 2026-12-21: *"yes for ruling 2"* (keep the 2026-09-01 pre-registration; (b) by its words, mix-standardised; no power re-ruling). R-CL1476-1 (CL-1476) — RULED by Hussain, 2026-12-22: *"ruling 3 yes on recommndation"* (warn at a third of the limit, receipt only). R-CL1135-1 (CL-1135) — RULED by Hussain, 2026-12-22: *"yes"* (E3X-K as stated). R-CL1169-1 (CL-1169) — RULED NOT ADOPTED by Hussain, 2026-12-22: *"leave it as it is for ruling 5"*. The sign-off readers stay as they are, K3' is not built, and CL-1169 stays open on this answer. R-CL1170-1 (CL-1170) — RULED NOT ADOPTED by Hussain, 2026-12-22: *"leave it as it is as well"*. g1_ready stays undated, G3' is not built, and CL-1170 stays open on this answer. K2 was set aside as moot and is not ruled here. With both rulings declined, the BTC-USD/kraken Sharia screening record that expired on 2026-11-30 stays unflagged by these readers. Renewing it remains Hussain's act.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
