@@ -1,6 +1,6 @@
 # R-CL1518: R-24 (c) admits a note on any A/B row, while addendum 1833 admits a source only on its full text (F236-R24-SIM-LEG-FROM-WORDS)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 - **Session:** A6, worktree wt-A6, 2026-12-22.
 - **Row:** CL-1518 (F236, joined by mechanism), logged 2026-12-22 by A3 (door lines 90405cca, vault ed2d8e7b). Needs a ruling: R-CL1518-1, *which rule governs a build note whose external leg is honestly empty: R-24 (c)'s three-leg admission or addendum 1833's full-text rule, and whether a NOT USED row may count as a leg.*
@@ -84,3 +84,58 @@ All three PDFs were fetched by this session's research leg on 2026-12-22 and rea
 - **O5:** dropped at step 1. It re-opens R-24 (c).
 
 **Leaning after step 2:** O3′ with O4 inside it, to be recommended at step 3 with its break-test against the seven checks.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1518-1: RECOMMEND O3′ with O4 inside it (PROVISIONAL, self-resolved under addendum 718)
+
+**What is built** (in `tools/r24_conformance.py`, plus one health reader):
+
+1. **An unread row is not a leg.** The graded leg is met only by an A/B row whose text does not say the source went unread. The unread words come from `refetch_record`, which is ruled: NOT USED, UNFETCHABLE and SUMMARY-ONLY. To these are added the two forms §1.0 measured in use, "abstract only" and "paywalled". Where the note's `research/<stem>.refetch.json` gives a row an UNREAD verdict, that row is unread whatever its words say (this is O4).
+2. **An honest empty leg, declared beside what it awaits.** A note may carry the line `**Graded leg: none read in full**`. It is admitted at landing only when it also carries at least one unread A/B row, which names the source being waited for. A declaration with no such row is refused, and the refusal quotes the form.
+3. **The cutover, as CL-888 did it.** Readings 1 and 2 apply to notes the cutover record `artifacts/r24_sim_leg_cutover.json` does not list, which are the notes first committed after CL-888. Earlier notes keep the word reading. Those that meet the leg only on unread rows (the 5 at §1.0) are LISTED BY NAME and pinned as a count that may only fall. None is refused and none is retrofitted.
+4. **Every declared exception gets an end.** A new health condition, `HC.research.declared_exceptions`, runs in SHADOW. It reads every note that declares an exception, either an empty graded leg or CL-863's four-step step 1-3, and still lacks a leg. It is AMBER when such a note's first commit is more than **30 days** before `run_on`, and it names each note.
+
+**Why O3′.**
+- It closes the measured gap: 5 notes stand on rows that say they were not read (§1.0).
+- It honours addendum 1833 ("NOT USED until it arrives") without stopping a build on an unreachable source, as "never block a build on evidence" requires.
+- It ends the declared exception, which §2.1 measured as never ending.
+- It reuses the ruled vocabulary (§2.2) and the ruled cutover (CL-888, R-CL888-2 (f)).
+
+**Why not each other option.**
+- O1 certifies unread sources.
+- O2 blocks a build on evidence.
+- O3 as first written copies a pattern measured to become standing.
+- O4 alone does not apply to most build notes, which carry no refetch record. It is kept inside O3′.
+- O5 re-opens R-24 (c).
+
+**The provisional choices, each with its basis (R1).**
+- (a) **The unread vocabulary.** Primary source: `adaptive_apex/governance/refetch_record.py` `UNREAD` and its NOT USED reading. "abstract only" and "paywalled" are derived from data (§1.0's regex over 953 notes).
+- (b) **At least one named unread row beside the declaration.** Chosen a priori. It makes the declaration point at a source that can arrive, and it costs an honest author nothing, because addendum 1833 already requires that row.
+- (c) **30 days.** Chosen a priori. A literature ask goes through amos-assistant to Hussain's sitting, and a source he supplies is read in the next session, so 30 days allows about four weekly sittings. §2.1 shows that a 14-day cut already catches 24 notes, so the figure is not tight. It is a new number in a decision path (FIX_DRILL step 6), so the build is PROVISIONAL and the number goes to Hussain with this note. It is the only figure that moves.
+- (d) **SHADOW, AMBER only.** Chosen a priori, following the estate's rule for a new health condition: it sees and never blocks.
+
+**What it does that the check does not require (R3).** The row's check is that A3's note can land honestly. This build does more:
+- it stops crediting unread rows in every new note, not only A3's;
+- it gives CL-863's four-step exception the end it never had (§2.1);
+- it lets the refetch checker's verdict override an author's words;
+- it lists the old notes by name instead of leaving them unseen.
+
+### 3.2 The seven break-test items, against the recommendation
+
+- **Reused holdout.** None: nothing is fitted. The gate (step 4) replays the 953 real notes, which confirms and is not out of sample. Planted notes on fresh seeds are the out-of-sample leg.
+- **Hindsight labels.** A row's unread label is its own text, or the checker's verdict, both fixed when written. A note's age comes from its first commit date, read from git and never from the wall clock (S8: `run_on` is a parameter).
+- **Small N per cell.** 5 unread-only notes and 24 stale declarations. The rule does not rest on these counts, and the planted worlds carry every kind.
+- **Uncounted trials.** None: nothing is re-judged.
+- **Cost differences.** None: no cost figure moves.
+- **A settled ruling it re-opens.** None, checked:
+  - R-24 (c)'s three legs are kept, since an unread row was never a source under `note_legs`' own docstring;
+  - R-CL888-1 (ii) and -2 (f) are reused unchanged;
+  - addendum 1833 is implemented, not altered;
+  - CL-863's four-step admission is unchanged at landing and only gains an age reader. CL-863 is A6's own self-resolved PROVISIONAL, and the age reader is reported to amos-assistant with this note.
+- **An existing module it duplicates.**
+  - It reads `refetch_record`, which it does not copy.
+  - `fix_judgement` already names a cited note's missing legs at a row's closure. It is not duplicated: it reads only notes a closing row cites, and it has no age. §2.1's 24 stale notes stood beside it.
+  - `ask_readiness` reads the refetch record for asks only.
+
+**The residual.** Logged through the door as its own fault: CL-863's four-step line has no end and no reader (§2.1), and it joins F236 by mechanism (a declared exception at R-24 (c) landing). Its build is item 4 above.
