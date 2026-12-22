@@ -4187,6 +4187,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the later-catch writer exists; the fault door, where later finds arrive,
     # never calls it
     "CL-1557": "K03",
+    # identity reading admits source-less registry names (CL-1553 four steps)
+    "CL-1558": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
