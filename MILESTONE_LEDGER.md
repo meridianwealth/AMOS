@@ -128727,6 +128727,8 @@ FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1116/own_tests_
 
 RULINGS: none yet; none taken and none asked. R-CL1080-1 (the toll multiple after the held-out shrink) stays with Hussain as addendum 1647 raised it, and R-CL1155-1 stays PROVISIONAL with him as addendum 1662 sent it; neither is re-raised here (R2).
 
+*Dated note, 2026-12-22 (session A11), at the close's pre-check:* the four-step notes for the two self-resolved readings this cluster carries are `research/R-CL1080-toll-multiple-heldout.md` (R-CL1080-1) and `research/R-CL1155-presence-vocabulary.md` (R-CL1155-1). `tools/ask_readiness.py` reads both READY at 9af5fbc3.
+
 LEFTOVERS:
 - R-CL1080-1, what to do with the measured held-out shrink; CL-14's toll of 1.0 stands until he answers — `RULING CL-1080`
 - R-CL1155-1, how the presence map counts the five creation outcome kinds no dated section names, built PROVISIONAL as (C) excluded — `RULING CL-1155`
