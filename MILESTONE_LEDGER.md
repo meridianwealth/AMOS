@@ -128846,3 +128846,59 @@ LEFTOVERS:
 RULINGS: CL-1441's build RULED by Hussain, 2026-12-22, *"yes"* (addendum 1863). No new ruling asked. CL-1205, CL-1206 and CL-1255 stay open in F358 for his rulings.
 
 FILES. `adaptive_apex/research/screening_stage.py`, `adaptive_apex/research/creation_gate.py`, `adaptive_apex/research/family_scope.py`, `adaptive_apex/testing/forward_holds.py`, `tests/test_cl1441_bare_key.py`, `research/data/R-CL1441/` (measure, plants on head, focused and closure output), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1878 — F118 / CL-1094 D4 BUILT at 97852bd0: a gate's argument refusal written as `raise SystemExit("<message>")` reads NEEDS_ARGS at the release gate, not RED; mc_cl964_1_tif_fresh_window's 28 false reds end (2026-12-22, session A4, worktree wt-A4)
+
+**Context.** The D4 route of `research/R-CL1094-never-green-gates.md` section 9 (addendum 1847): one of CL-1094's 27
+never-GREEN gates, mc_cl964_1_tif_fresh_window, was a harness misread, not a verdict. Claim on F118 taken narrowly
+(release_gates `_arg_refusals`, `_exit_refusals`, `_string_exit`, `signal_of`, `refused_on_arguments`, `read_run`,
+`run_gates`; the new test), released while the focused set ran and re-taken to land; released after landing.
+
+**THE GAP (R3).** CL-956 (addendum 1614) taught `release_gates.signal_of` the argument refusal written as print, then
+`return 2`. Python's other idiom, `raise SystemExit("<message>")`, prints the message to stderr and exits 1 (the
+interpreter's own `sys.exit` docstring: *"If it is another kind of object, it will be printed and the system exit status
+will be one"*), and nothing read it. cl964_1, run bare by every promotion (it has no `required=True`), prints
+"REFUSED: --sha256 (the fetch's digest) is required to score (G6)" and exits 1, so `read_run` read RED: 28 RED and 1
+TIMEOUT in `data/governance/gate_verdicts.jsonl` (evidence@e6f34152e862), 2026-12-02 to 2026-12-22, never a verdict (measured on the live store
+and by a bare run, 2026-12-22).
+
+**BUILT (97852bd0).** `_string_exit` and `_exit_refusals`: a branch of `main` whose condition reads only the parsed
+arguments (the CL-956 test, reused), whose body is prints and then a string exit (`raise SystemExit`, `sys.exit`, `exit`;
+a literal or an f-string), is listed in the signal's new `exit_refusals`. `refused_on_arguments` and `read_run` read each
+list only on its own exit code (CL-956's on rc 2, this one on rc 1), whole-line; `run_gates` passes both and names the
+refused line in the result's `why`. A numeric exit, a computed condition and a quoted line are never a refusal.
+
+**What the mechanism does that the check does not require.** The check is cl964_1 reading NEEDS_ARGS. The mechanism reads
+the idiom for every gate, present and future, in its three spellings and with an f-string message; it keys each refusal
+list to its own exit code, so neither text is read on the other code; and it names the refused line on the result.
+
+**Census** (`research/cl1094/census_systemexit_refusal.py`, output committed): over every gate `signal_of` reads RUN, 2
+gates have the form (cl964_1, which fires bare; mc_cl1298_promotion_line, only on `--skip-d`, never passed by the
+harness). A residual named in the note's pre-mortem and measured: of the 49 gates read NO_SIGNAL because every return in
+`main` is 0, only 2 exit non-zero from `main` at all, both by a string refusal; no gate hides a RED verdict behind
+NO_SIGNAL that way today (`research/cl1094d4/no_signal_systemexit_census_7ad160f4.txt`).
+
+**PROOF.**
+- `tests/test_cl1094_exit_refusal.py`: 13 collected; the 6 plants FAILED on 7ad160f4
+  (`research/cl1094d4/plants_on_head_7ad160f4.txt`), the 7 twins passed either way; 13 passed after.
+  `tests/test_cl956_gate_argument_refusal.py` 17 collected, 17 passed, unchanged.
+- Focused (`tools/suite_time.py focused --run`, 37 files): 544 collected, 544 passed (`research/cl1094d4/focused_build.txt`).
+- fix_blast `--commit 97852bd0`: RUNNING when this addendum landed; its result follows as a dated line under this
+  addendum (record `artifacts/fix_blast/cl1094_d4_2026-12-22.json` and its console, under `research/cl1094d4/`).
+- Note: `research/R-CL1094-D4-exit-refusal.md` (route, differential, gap, classification, pre-mortem, graded research,
+  reconciliation, own measurement, simulation leg, break-test, agreement).
+
+**Classification.** Engineering: the CL-956 rule, already ruled, read in a second idiom. No money, venue order, universe or
+compliance; no §51/§46.3 amendment (the gate's bytes, bar and criteria are untouched); no new number in a decision path;
+not a retirement (the gate stays selected; any output but its refusal line reads as before).
+
+**CL-1094 after this.** Six of the 27 now leave the false-red set (five class entries, 1847; this one). The rest stay as
+routed in section 9 of the CL-1094 note: D2 provisional rows, D3 for CL-1218's retirement route, D5 cl894, D6 TIMEOUTs
+(eight budgeted in 1850; cl880, meta_plants_fire and cl245 still to route).
+
+RULINGS: none yet. No ruling asked or needed: the build applies CL-956's ruled rule (addendum 1614).
+
+FILES. `adaptive_apex/governance/release_gates.py`; `tests/test_cl1094_exit_refusal.py`;
+`research/R-CL1094-D4-exit-refusal.md`; `research/cl1094/census_systemexit_refusal.py`,
+`research/cl1094/census_systemexit_refusal_2026-12-22.txt`; `research/cl1094d4/` (plants on head and after, the listing,
+the NO_SIGNAL census, the focused run, the commit message and its landing); `MILESTONE_LEDGER.md` (this addendum).
