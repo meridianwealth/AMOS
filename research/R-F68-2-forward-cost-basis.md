@@ -302,3 +302,39 @@ carries no link onto them, by S16/S17.
 * There is no freshness bound on the GBPUSD cross (dated 2026-12-08 on 2026-12-22).
 * CL-1102: the section 51 question R-CL1102-1 (four steps owed).
 * CL-1484: its own four steps (it re-opens R-CL1111-1's scope).
+
+## Dated note, 2026-12-22 (A2): the ADV's price is put in post-split units (found by Hussain's vendor text, relayed by amos-assistant)
+
+**The defect, with its file and quote.** In `budget_estimator.median_daily_notional` as first built, the line was
+`daily_notional(c, v, ...)` with `c = float(r["close"])`. That is the RAW close. EODHD's methodology says
+*"Open, high, low, close are raw prices"*, *"volume is adjusted for splits only"*, and
+*"Multiply volume, which is split-adjusted, by a split-adjusted price ... Do not multiply it by raw close or by
+adjusted_close"*. The source is the vendor's own page (grade B: EODHD sells the data), saved at
+`C:\Users\info\OneDrive\READING LIST FOR EDGE\PRICE HISTORY\Vendor\eodhd_methodology_2026-12-22.txt`. The companion
+page `...\Vendor\eodhd_adjusted_close_vs_close_2026-12-22.txt` says to use adjusted close for returns and signals, and
+the raw close for what must match what was traded. For a notional, that means the raw close times the split factors
+only, with no dividend factor. As first built, every bar before a split was overstated by the split ratio. The
+HEAD reader had the same defect, over its whole history.
+
+**Which owner answered (R4).** Step 7, external research, supplied by Hussain. Steps 1 to 6 did not catch it: the
+cache's columns carry no units. This is the step-23 lesson: a vendor's column semantics are a source to read before
+multiplying two of its columns.
+
+**The fix, inside the ruled build.** R-CL1192-1 rules the window and the currency, not this mistake.
+* Each bar's close is multiplied by the CRSP-form `factor` of every split record dated AFTER the bar. The records
+  come from `split_records.records_for`, the vendor's own records, already cached, so no new reader is written.
+* A symbol that carries no splits (fx, crypto) reads none.
+* An equity whose records are not cached reads the raw close, and the basis says *"split records NOT READ"*.
+* The status row's `adv_basis` names the split records read.
+
+**Plant and twin:**
+* `test_plant_cl1192_volume_is_split_adjusted_so_the_close_must_be_too`: a 4-for-1 split inside the window, where
+  the true notional is 40,000 and the raw-close reading is 160,000.
+* `test_twin_cl1192_no_split_record_reads_raw_and_says_so`.
+
+The test file now has 16 nodes (it had 14). With `tests/test_t2_live_gate.py` and `tests/test_cl1343_held_series.py`,
+42 collected and 42 passed.
+
+**Measured on the stores** (`research/measure_f68_2_ceiling.py`, re-run 2026-12-22 with the split records from the
+live cache's `splits/`, 2,478 files): **0 of 451 caches have a split inside their 20-bar window today**, so no
+figure in section "Measured on this tree's stores" moves. The fix guards the next split and every replay.
