@@ -1,0 +1,276 @@
+diff --git a/adaptive_apex/data_vendors/aux_feeds.py b/adaptive_apex/data_vendors/aux_feeds.py
+index ca29928ff..19050aa1a 100644
+--- a/adaptive_apex/data_vendors/aux_feeds.py
++++ b/adaptive_apex/data_vendors/aux_feeds.py
+@@ -315,12 +315,23 @@ def produce_breadth(root: str, now: datetime) -> dict:
+             h = held.get(sym, {})
+             both = [d for d, _v, _p in served if d in h]
+             differs = [d for d, v, px in served if d in h and (v, px) != h[d]]
++            kind = "differs" if differs else "uncompared"
+             if both and not differs:
+-                added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
+-                continue
++                # F47 / CL-1508: an event the vendor publishes late, dated
++                # before the overlap, re-bases only the rows before it, so the
++                # overlap cannot see it; the head (the first rows held) can.
++                try:
++                    both, differs = _bp.head_reading(adapter, h, _ask_constituent, sym)
++                except Exception as exc:                # noqa: BLE001
++                    failed[sym] = str(exc)
++                    continue
++                if both and not differs:
++                    added += [(sym, d, v, px) for d, v, px in served if d > last[sym]]
++                    continue
++                kind = "head_differs" if differs else "head_uncompared"
+             # A re-read close differs from the held one, or nothing could be
+             # compared: the vendor restated (or it cannot be shown it did not).
+-            why[sym] = {"why": "differs" if differs else "uncompared",
++            why[sym] = {"why": kind,
+                         "first_differing": differs[0] if differs else None,
+                         "compared": len(both)}
+         else:
+diff --git a/adaptive_apex/data_vendors/breadth_pit_feed.py b/adaptive_apex/data_vendors/breadth_pit_feed.py
+index 64e563ee4..abf43bec4 100644
+--- a/adaptive_apex/data_vendors/breadth_pit_feed.py
++++ b/adaptive_apex/data_vendors/breadth_pit_feed.py
+@@ -306,6 +306,26 @@ def vendor_symbol(ticker: str) -> str:
+     return ticker.replace(".", "-").replace("_", "-") + ".US"
+ 
+ 
++def head_reading(adapter, held: Dict[str, object], ask, code: str) -> Tuple[List[str], List[str]]:
++    """F47 / CL-1508: re-read the HEAD of a held history, its first
++    `OVERLAP_DAYS` (the overlap's own number, not a new one), and compare it
++    with what is held. Returns (dates compared, dates that differ), in order.
++
++    Why the head: the vendor re-bases only the history BEFORE an event (EODHD:
++    "on a new event all adjusted prices BEFORE it change, those after stay the
++    same"), so an event it adds or corrects late, dated before the overlap,
++    leaves the overlap unchanged. The head is before every event in the held
++    span, so any such re-base moves it. `ask(adapter, code, start, end)` answers
++    {date: value} or [(date, *values)]; `held` is {date: value-or-tuple}.
++    Raises what the vendor raised."""
++    first = date.fromisoformat(min(held))
++    served = ask(adapter, code, first, first + timedelta(days=OVERLAP_DAYS))
++    if not isinstance(served, dict):
++        served = {r[0]: tuple(r[1:]) for r in served}
++    both = sorted(d for d in served if d in held)
++    return both, [d for d in both if served[d] != held[d]]
++
++
+ def _dump(data: Dict[str, float]) -> str:
+     return json.dumps({d: data[d] for d in sorted(data)})
+ 
+@@ -331,12 +351,21 @@ def refresh_name(root: str, ticker: str, end: date, adapter, *, run_on: str) ->
+     served = _ask(adapter, ticker, date.fromisoformat(last) - timedelta(days=OVERLAP_DAYS), end)
+     both = sorted(d for d in served if d in held)
+     differs = [d for d in both if served[d] != held[d]]
++    why = "differs" if differs else "uncompared"
+     if both and not differs:
+-        added = {d: v for d, v in served.items() if d > last}
+-        if not added:
+-            return "current"
+-        _write(path, _dump({**held, **added}))
+-        return "extended"
++        # F47 / CL-1508: the overlap cannot see an event the vendor adds or
++        # corrects LATE, dated before it (only the history BEFORE an event is
++        # re-based). The head lies before every event in the held span, so it
++        # is re-based by any of them: re-read it too.
++        h_both, h_differs = head_reading(adapter, held, _ask, ticker)
++        if h_both and not h_differs:
++            added = {d: v for d, v in served.items() if d > last}
++            if not added:
++                return "current"
++            _write(path, _dump({**held, **added}))
++            return "extended"
++        why = "head_differs" if h_differs else "head_uncompared"
++        both, differs = h_both, h_differs
+     # A re-read close differs from the held one, or nothing could be compared:
+     # the history was restated (or cannot be shown not to have been). Fetch it
+     # whole, and keep what it replaces.
+@@ -347,7 +376,7 @@ def refresh_name(root: str, ticker: str, end: date, adapter, *, run_on: str) ->
+     after = _dump(fresh)
+     _write(os.path.join(live, REPLACED, f"{_name_file(ticker)[:-5]}.{run_on}.json"), before)
+     _write(path, after)
+-    _record(root, {"kind": "restated", "on": run_on, "ticker": ticker,
++    _record(root, {"kind": "restated", "on": run_on, "ticker": ticker, "why": why,
+                    "first_differing": differs[0] if differs else None,
+                    "compared": len(both), "digest_before": _digest(before),
+                    "digest_after": _digest(after), "bars_before": len(held),
+diff --git a/tests/test_cl1480_breadth_break_reading.py b/tests/test_cl1480_breadth_break_reading.py
+index 59880ee36..39238a80c 100644
+--- a/tests/test_cl1480_breadth_break_reading.py
++++ b/tests/test_cl1480_breadth_break_reading.py
+@@ -169,7 +169,12 @@ def test_restatement_is_recorded_and_what_it_replaced_is_kept(tmp_path, monkeypa
+     assert kept, "the replaced rows are kept"
+ 
+ 
+-def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch):
++def test_a_certified_symbol_is_never_read_whole_when_nothing_moved(tmp_path, monkeypatch):
++    """Replaced by function identity 2026-12-22 (F47 / CL-1508): this pin said a
++    certified symbol is asked over its overlap ONLY; CL-1508 adds the head, whose
++    pin is tests/test_cl1508_late_event_head.py
++    ::test_a_certified_symbol_is_asked_over_its_head_and_its_overlap. What still
++    holds here: once certified, nothing unmoved is asked from the seed's start."""
+     root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
+     _run(monkeypatch, root, book)                      # first pass: certifies
+     later = datetime(2026, 6, 23, 22, 0, tzinfo=timezone.utc)
+@@ -177,7 +182,8 @@ def test_a_certified_symbol_is_asked_over_the_overlap_only(tmp_path, monkeypatch
+     monkeypatch.setattr(AF, "_eodhd", lambda: v)
+     AF.produce_breadth(root, later)
+     starts = {c[1] for c in v.calls if c[0] == "SPL"}
+-    assert starts == {(date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat()}
++    assert AF.CONSTITUENT_START.isoformat() not in starts
++    assert (date(2026, 6, 19) - timedelta(days=B.OVERLAP_DAYS)).isoformat() in starts
+ 
+ 
+ def _store_volume(root, sym):
+diff --git a/tests/test_cl1508_late_event_head.py b/tests/test_cl1508_late_event_head.py
+new file mode 100644
+index 000000000..7e90bc3fb
+--- /dev/null
++++ b/tests/test_cl1508_late_event_head.py
+@@ -0,0 +1,144 @@
++"""F47 / CL-1508: a restatement the vendor makes LATE, for an event dated BEFORE
++the overlap, is seen by both breadth producers.
++
++CL-1499's guard re-reads the last `OVERLAP_DAYS` held. The vendor re-bases only
++the history BEFORE an event (EODHD: "on a new event all adjusted prices BEFORE it
++change, those after stay the same"), so a split or dividend it adds or corrects
++late, dated before the overlap, leaves the overlap unchanged and the held rows
++before the event on the old basis: a seam nothing records. The earliest held
++bars (the HEAD) lie before every event in the held span, so a re-read of the
++head sees any such re-base.
++
++Plants (RED on HEAD) and twins (GREEN on HEAD and after), per FIX_DRILL step 12.
++The fake vendor and the world are CL-1480's (tests/test_cl1480_breadth_break_reading.py).
++"""
++from __future__ import annotations
++
++import json
++import os
++from datetime import date, datetime, timedelta, timezone
++from pathlib import Path
++
++from adaptive_apex.data_vendors import aux_feeds as AF
++from adaptive_apex.data_vendors import breadth_pit_feed as B
++from tests.test_cl1480_breadth_break_reading import (
++    DAYS, NOW, Vendor, _store, _store_volume, _true_closes, _world)
++
++#: The late event: a dividend dated well before the overlap (June), which the
++#: vendor publishes only now. Every adjusted close BEFORE it is re-based.
++LATE = "2026-03-02"
++FACTOR = 0.98
++
++
++def _late_basis(closes):
++    """The vendor's history after it publishes the late event."""
++    return {d: (round(v * FACTOR, 4) if d < LATE else v) for d, v in closes.items()}
++
++
++def _certified(root, syms, on="2026-06-01"):
++    p = Path(root, AF.CONSTITUENT_BASIS)
++    p.parent.mkdir(parents=True, exist_ok=True)
++    p.write_text(json.dumps({s: on for s in syms}), encoding="utf-8")
++
++
++def _volume_world(tmp_path, monkeypatch, *, late):
++    """Every symbol certified (read whole once already), held through 06-09 on
++    the OLD basis; the vendor serves SPL on the late basis when `late`."""
++    root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
++    _certified(root, list(book))
++    if late:
++        book = dict(book, SPL=_late_basis(book["SPL"]))
++    v = Vendor(book)
++    monkeypatch.setattr(AF, "_eodhd", lambda: v)
++    res = AF.produce_breadth(root, NOW)
++    return root, book, v, res
++
++
++# -- the constituent-volume store (aux_feeds.produce_breadth) -----------------
++def test_plant_volume_store_a_late_event_before_the_overlap_is_a_restatement(tmp_path, monkeypatch):
++    """RED on HEAD: the overlap (June) is unchanged by a March event, so HEAD
++    appends onto the old basis and keeps a 2% seam at 2026-03-02 that no row
++    records. The fix re-reads the head, sees the re-base and holds the vendor's
++    whole current history, recording why."""
++    root, book, _v, res = _volume_world(tmp_path, monkeypatch, late=True)
++    held = _store(root, "SPL")
++    assert held == book["SPL"], "the held rows before the late event keep the old basis"
++    assert res["restated"] == 1
++    rows = [json.loads(x) for x in Path(root, AF.CONSTITUENT_RESTATED).read_text(encoding="utf-8").splitlines()]
++    spl = [r for r in rows if r["symbol"] == "SPL"]
++    assert spl and spl[-1]["why"] == "head_differs"
++    assert spl[-1]["first_differing"] == DAYS[0]
++
++
++def test_twin_volume_store_no_late_event_extends_and_keeps_every_held_value(tmp_path, monkeypatch):
++    """GREEN on HEAD and after: nothing restated, so nothing is re-read whole
++    and every held value stands."""
++    root, book, _v, res = _volume_world(tmp_path, monkeypatch, late=False)
++    assert res["restated"] == 0
++    for sym, ser in book.items():
++        assert _store(root, sym) == ser, sym
++
++
++def test_a_certified_symbol_is_asked_over_its_head_and_its_overlap(tmp_path, monkeypatch):
++    """The successor of CL-1499's overlap-only pin: a certified symbol costs two
++    asks a pass, its head and its overlap, and is never read whole unprompted."""
++    _root, _book, v, _res = _volume_world(tmp_path, monkeypatch, late=False)
++    asks = sorted(c[1:] for c in v.calls if c[0] == "SPL")
++    head = (DAYS[0], (date.fromisoformat(DAYS[0]) + timedelta(days=B.OVERLAP_DAYS)).isoformat())
++    over = ((date(2026, 6, 9) - timedelta(days=B.OVERLAP_DAYS)).isoformat(), NOW.date().isoformat())
++    assert asks == sorted([head, over])
++
++
++def test_plant_volume_store_a_late_split_rebases_volume_too(tmp_path, monkeypatch):
++    """RED on HEAD: a late SPLIT before the overlap re-bases past volume as well
++    (EODHD: historical volume is in post-split share units). Held rows before it
++    keep the old volume; the fix replaces them."""
++    root, book = _world(tmp_path, "2026-06-09", spl_held=_true_closes())
++    _certified(root, list(book))
++    v = Vendor(book, vol_factor={"SPL": lambda d: 2.0 if d < LATE else 1.0})
++    monkeypatch.setattr(AF, "_eodhd", lambda: v)
++    AF.produce_breadth(root, NOW)
++    vols = _store_volume(root, "SPL")
++    assert vols[DAYS[0]] == 2.0 * 1000.0, "the held volume before the late split keeps the old basis"
++
++
++# -- the point-in-time store (breadth_pit_feed.refresh_name) ------------------
++def _pit(tmp_path, held, served):
++    root = str(tmp_path)
++    live = B.live_dir(root)
++    os.makedirs(live, exist_ok=True)
++    Path(live, "SPL.json").write_text(json.dumps(held), encoding="utf-8")
++    v = Vendor({"SPL": served})
++    out = B.refresh_name(root, "SPL", NOW.date(), v, run_on="2026-06-20")
++    with open(os.path.join(live, "SPL.json"), encoding="utf-8") as fh:
++        return out, json.load(fh), v
++
++
++def test_plant_pit_a_late_event_before_the_overlap_is_a_restatement(tmp_path):
++    """RED on HEAD: HEAD answers "extended" and keeps the seam at 2026-03-02."""
++    true = _true_closes()
++    held = {d: x for d, x in true.items() if d <= "2026-06-09"}
++    out, now_held, _v = _pit(tmp_path, held, _late_basis(true))
++    assert out == "restated"
++    assert now_held == _late_basis(true)
++    rows = [json.loads(x) for x in Path(B.live_dir(str(tmp_path)), B.VINTAGES).read_text(encoding="utf-8").splitlines()] \
++        if Path(B.live_dir(str(tmp_path)), B.VINTAGES).exists() else \
++        [json.loads(x) for x in Path(str(tmp_path), "data", "aux", "breadth_pit", B.VINTAGES).read_text(encoding="utf-8").splitlines()]
++    assert rows[-1]["ticker"] == "SPL" and rows[-1]["first_differing"] == DAYS[0]
++
++
++def test_twin_pit_no_late_event_extends_and_keeps_every_held_value(tmp_path):
++    true = _true_closes()
++    held = {d: x for d, x in true.items() if d <= "2026-06-09"}
++    out, now_held, _v = _pit(tmp_path, held, true)
++    assert out == "extended"
++    assert now_held == true
++
++
++def test_pit_a_held_name_is_asked_over_its_head_and_its_overlap(tmp_path):
++    true = _true_closes()
++    held = {d: x for d, x in true.items() if d <= "2026-06-09"}
++    _out, _held, v = _pit(tmp_path, held, true)
++    head = (DAYS[0], (date.fromisoformat(DAYS[0]) + timedelta(days=B.OVERLAP_DAYS)).isoformat())
++    over = ((date(2026, 6, 9) - timedelta(days=B.OVERLAP_DAYS)).isoformat(), NOW.date().isoformat())
++    assert sorted(c[1:] for c in v.calls) == sorted([head, over])
