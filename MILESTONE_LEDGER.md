@@ -127899,11 +127899,13 @@ LEFTOVERS:
 
 LEFTOVERS:
 * creation backtest still reads weekend FX bars the forward stage drops: built in 58db875e. `FIXED CL-1483`
-* the holiday leg is not applied at creation until the calendar is dated. `LIMIT CL-1517`
+* the holiday leg is not applied at creation until the calendar is dated. ~~`LIMIT CL-1517`~~ `LIMIT — the calendar's holiday table is undated for past years (CL-1517)`
 
 RULINGS: none yet. CL-1483 is engineering ("no" in Needs-a-ruling). It was built under the F03 PROVISIONAL claim taken on R-CL1171-1 (ledger 0766b79b), which is CL-1171's and is recorded with its own build.
 
 FILES. `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, `tests/test_cl1483_creation_off_session.py`, `tests/test_cl941_cl948_first_block.py`, `tests/test_cl97_print_repair.py`, `tests/test_cell_cost.py`, `research/R-F03-11-bare-key-and-fx-session.md`, `research/measure_cl1483_weekend_bars.py`, `research/measure_cl1483_non_fx_drops.py`, `research/data/R-CL1483/` (measure, blast, door draft, closure output), `tools/fold_clusters.py` and `adaptive_apex/health/benchmark.py` (caaef502), `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-22 (session A8):* the LEFTOVERS LIMIT line above read `LIMIT CL-n`, which is not one of addendum 700's tags (`LIMIT — reason`), so `tools/handoff_check.py` read it untagged (L). The old tag is struck on the same line and the `LIMIT — reason (CL-n)` form follows it; the line's words and its row are unchanged.
 
 ## Addendum 1857 — F70 ruling 8 (R-CL1114-1 and S4-B', addendum 1845): S4-B' LANDED as its own §46.3 repair at 2ab99502; the LOCATED_STEP switch is NOT landed, because with it on the gate's S9 plant can no longer red (CL-1520, logged); the switch is parked as a patch (session A7, worktree wt-A7, 2026-12-22)
 
@@ -129124,8 +129126,10 @@ FILES. `adaptive_apex/health/loop_stages.py`, `adaptive_apex/health/decision_qua
 
 LEFTOVERS:
 * T2 condition (b) gated nothing and read MET: built in b2f6af90. `FIXED CL-1171`
-* (b) gains a test only when a spec's in-sample fill rate is stored, then O2's two-sample exact Poisson test, by its own row and ruling. `LIMIT CL-1171`
+* (b) gains a test only when a spec's in-sample fill rate is stored, then O2's two-sample exact Poisson test, by its own row and ruling. ~~`LIMIT CL-1171`~~ `LIMIT — no spec in-sample fill rate is stored yet (CL-1171)`
 
 RULINGS: R-CL1171-1 (CL-1171) RULED by Hussain, 2026-12-22, *"ys for ruling 3"* (O4r), recorded in addendum 1863. No new ruling asked.
 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `scripts/t2_live_run.py`, `tests/test_cl1171_b_not_checked.py`, `tests/test_t2_promotion.py`, `research/R-CL1171-1-trade-range-four-steps.md`, `research/data/R-CL1171/` (census, plants on head, focused output), `scripts/mc_cl1171_b_not_checked.py`, `artifacts/mc_cl1171_b_not_checked/`, `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-22 (session A8):* the LEFTOVERS LIMIT line above read `LIMIT CL-n`, which is not one of addendum 700's tags (`LIMIT — reason`), so `tools/handoff_check.py` read it untagged (L). The old tag is struck on the same line and the `LIMIT — reason (CL-n)` form follows it; the line's words and its row are unchanged.
