@@ -82,13 +82,28 @@ def declines_block(outcomes=()) -> dict:
     been chosen, as distinct from declines that were classified and evidenced.
     A reader who sees only `by_kind` would read 99 settled findings.
     """
-    declined = [o for o in outcomes if getattr(o, "kind", "RUN") != "RUN"]
+    # F53 / CL-1172 (2026-12-22, A1): an E/F decline is an `apex_impact.ScenarioDecline`, which carries
+    # `scored=False` and no `kind`, so the old `getattr(o, "kind", "RUN")` read every one as RUN and the six
+    # (E1-4, F5-4, F7-1..F7-4) dropped out silently. And an id the register REMOVED (§46.3, "Removals are
+    # counted") is not a register scenario left unscored: it is named under `removed`, not in `total`.
+    from adaptive_apex.scenarios.register_ceremony import register_ids
+
+    def _kind(o):
+        k = getattr(o, "kind", None)
+        if k is None:
+            return "RUN" if getattr(o, "scored", True) else "EF_DECLINE"
+        return k
+
+    candidates = [o for o in outcomes if _kind(o) != "RUN"]
+    in_reg = set(register_ids([o.scenario_id for o in candidates]))
+    declined = [o for o in candidates if o.scenario_id in in_reg]
+    removed = sorted(o.scenario_id for o in candidates if o.scenario_id not in in_reg)
 
     by_kind: dict = {}
     by_route: dict = {}
     unclassified = []
     for o in declined:
-        by_kind[o.kind] = by_kind.get(o.kind, 0) + 1
+        by_kind[_kind(o)] = by_kind.get(_kind(o), 0) + 1
         ev = getattr(o, "evidence", None)
         # `None` is recorded as its own bucket rather than skipped. An outcome
         # that reached here with no evidence would be a finding, and silently
@@ -103,6 +118,7 @@ def declines_block(outcomes=()) -> dict:
         "by_kind": dict(sorted(by_kind.items())),
         "by_route": dict(sorted(by_route.items())),
         "unclassified": sorted(unclassified),
+        "removed": removed,
     }
 
 

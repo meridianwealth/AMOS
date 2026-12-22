@@ -125,10 +125,13 @@ def test_plant_a_void_leg_is_not_in_the_book(tmp_path):
 
 
 def test_a_leg_with_no_cached_series_is_left_out_and_named(tmp_path):
+    # ~~assert r.state == "MET" and "S-B" in r.detail~~ (struck 2026-12-22, F53 / CL-1337, session A1: the
+    # register row names exactly this as the defect, a book judged on its survivors. The leg is still named;
+    # the window is no longer read.)
     ds = _estate(tmp_path, book_extra=0.002)
     os.remove(tmp_path / "data" / "cache" / M._cache_name("X1.US"))
     r = _read(M.read_value_proposition, tmp_path, ds[-1], V)
-    assert r.state == "MET" and "S-B" in r.detail
+    assert r.state == "UNMEASURED" and "S-B" in r.detail
 
 
 def test_zero_excess_days_are_kept_not_dropped():
@@ -262,6 +265,9 @@ def test_a_leg_is_compared_on_the_series_t1_replays_it_on_not_its_registry_key(t
     reg = tmp_path / "data" / "tester" / "registry.jsonl"
     reg.write_text(json.dumps({"strategy_id": "BH-ISUS-001", "instrument": "ISUS"}) + "\n", encoding="utf-8")
     cache = tmp_path / "data" / "cache"
-    os.replace(cache / M._cache_name("X0.US"), cache / M._cache_name("SPY.US"))
+    # ~~os.replace(cache / M._cache_name("X0.US"), cache / M._cache_name("SPY.US"))~~ (struck 2026-12-22,
+    # F53 / CL-1193, session A1: since F57 / CL-813 T1 SCORES the ISUS leg on its trade route ISUS.LSE
+    # (t0_parity.scoring_spec), so the comparator stands there; SPY.US alone no longer serves it.)
+    os.replace(cache / M._cache_name("X0.US"), cache / M._cache_name("ISUS.LSE"))
     ws, n, left = M.s1_1_windows(str(tmp_path), ds[-1])
     assert (len(ws), left) == (1, [])

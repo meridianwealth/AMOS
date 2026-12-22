@@ -254,8 +254,8 @@ reader knows it was looked for.
   makes containment THE gate". No external source settles which floor an exit uses; it is an owner
   question. O3 (report the binding count) is engineering's either way.
 - **R-CL1159-1.** G1 (B-like, full text) confirms O0's leak by the arithmetic A10 measured (5 looks
-  at 0.025 one-sided → 0.071; 12 looks at 63 periods → 0.47 measured). G2 and G3 (A, abstract only,
-  NOT USED) say K is fixed in group-sequential designs; T1 (A) offers the anytime-valid alternative.
+  at 0.025 one-sided → 0.071; 12 looks at 63 periods → 0.47 measured). ~~G2 and G3 (A, abstract only,
+  NOT USED) say K is fixed in group-sequential designs;~~ *(struck 2026-12-22, addendum 1833: see §9)* T1 (A) offers the anytime-valid alternative.
   G4 argues looks need not be fixed under a subjective Bayesian reading; it makes no type-I claim, so
   it does not reach a 5% false-pass criterion. The decision stands on T1 + G1 + A10's D measurement.
 - **R-CL1182-1.** No external source was reached in full text; the decision rests on V4 alone (a
@@ -398,8 +398,8 @@ worlds a cell; Pocock constant calibrated on seed 1221: 2.7623.
 - **H-A2 FAILS** on both seeds: O5's gain over window 1 alone at IR 1 is 0.07, not 0.20. **The cause
   is in the gate, and it is mine:** the registered O5 tests EACH WINDOW ALONE against the constant,
   which is a max-over-independent-windows rule, not a group-sequential test. A group-sequential test
-  reads the CUMULATIVE data at each look (Pocock's "repeated significance tests of the accumulated
-  data", G3's abstract). So round 1 does not test §3.3's recommendation; it tests a weaker rule.
+  reads the CUMULATIVE data at each look ~~(Pocock's "repeated significance tests of the accumulated
+  data", G3's abstract)~~ *(citation struck 2026-12-22, addendum 1833: see §9; the definition stands on G1's full text)*. So round 1 does not test §3.3's recommendation; it tests a weaker rule.
 - **TRIGGER FIRES**: O5's false pass at rho 0.2 is 0.166 and 0.143, above 0.10. Even modest positive
   autocorrelation breaks an i.i.d. sd plug-in. §3.3 must add a long-run variance plug-in.
 - **H-B HOLDS**: the capital that clears GBP 100 is GBP 1,182.08 at par and 2,364.16 at 0.5, ratio
@@ -466,6 +466,103 @@ up to K = 12 (three years), each look on ALL the excess to date with a Newey-Wes
 Pocock constant calibrated to 5% over the 12 looks (2.3863 on this model, the round-2 record's c_O5h). Its cost, stated with it: at
 book IR 1 it reads MET by year 3 about 30% of the time; at IR 2 about 78%. A10's 0.39-0.41 at IR 1 was
 measured at 252 periods a year; the book has a date every calendar day (365), which is why ours is
-lower. K and the final date remain his to rule (G2, abstract only: "the total number of decision times be
-specified in advance"). The ruled O0 is left as the verdict; the PROVISIONAL build adds no reading of
+lower. K and the final date remain his to rule ~~(G2, abstract only: "the total number of decision times be
+specified in advance")~~ *(citation struck 2026-12-22, addendum 1833: see §9)*. The ruled O0 is left as the verdict; the PROVISIONAL build adds no reading of
 O5h (a new criterion is his to adopt), so nothing in the code moves for R-CL1159-1.
+
+## 8. Part 2 — the hand's remaining code rows (2026-12-22, session A1)
+
+Built at the claim of 2026-12-22 on 62616e1b (PROVISIONAL claim on this note; kept-kind words re-cleared by
+amos-assistant 2026-12-22 because addendum 1820's vault cells changed the rows' hash). No figure, threshold
+or criterion moves in any of these, so no simulation leg is owed beyond rounds 1 and 2 above.
+
+**Route (R4), each row:** step 2 (the failing thing's own docstring) answered every one, and each is a
+contradiction between an owner and its reader (clause (a)):
+- CL-1337: `s42_instruments.book_series` docstring, "the two sides always hold the same legs", and nothing
+  records which legs left; `milestone_score.s1_1_windows` read MET on the survivors.
+- CL-1193: `milestone_score.s1_1_windows` comment, "the series T1 replays the leg on ... never the registry
+  key", while `t0_parity.scoring_spec` says T1 SCORES a `score_on` leg on its trade route.
+- CL-1347: `read_prl_trail`, `str(r.get("resolved_at", "")) <= run_on` admits ''.
+- CL-1157: `s42_decisions` docstring, "adoption from the release chain's adopt and rollback acts"; S1-5's
+  ruled class is HIS decisions (45e874a0), and `adopt_authority` itself writes FREE_TEXT "a name is not an
+  authority".
+- CL-1172: `gate_artifact.declines_block` docstring, "silently dropping it would hide exactly what this block
+  is for", while `getattr(o, "kind", "RUN")` drops every `ScenarioDecline`.
+- CL-1173 / CL-1122: `read_continuation` never compared the snapshot's date with the window; the S1-6
+  criterion says "at the deployed capital".
+- CL-1125: measure 3's BELOW_FLOOR detail printed the pooled n only; `containment.FLOOR_N` binds own fills.
+- CL-1127: `shadow_proposals.claim_can_count` counts only APPLIED_BY_HAND within the horizon; no L.json task
+  read the record.
+
+**Differential:** for CL-1337, (i) the drop is intended and only unrecorded, versus (ii) the comparator series
+is wrong for the leg. The live store separates them: all 47 legs have a series (CL-1337's own measurement),
+so the defect is (i), the missing record and refusal. For CL-1173, (i) the reader picks the wrong field,
+versus (ii) no dated equity exists to pick. `data/tester/` holds one overwritten `t2_status.json` and no
+history (measured on the live tree 2026-12-22), so it is (ii): the reader can only SAY it; the store is
+CL-1502.
+
+**Gap:** a Stage-1 reading that names the evidence it stands on and refuses when the evidence is not the
+thing the criterion names: a partial book (1337), the wrong comparator series (1193), an undated
+resolution (1347), an act that is not his decision (1157), a decline the block cannot see (1172); and,
+where the store cannot answer, the reading says what it priced on (1173, 1122) and the residual is a row
+(CL-1502, CL-1503).
+
+**Classification:** eng throughout, no new number in a decision path. CL-1125 is R-CL1125-1's PROVISIONAL
+detail line (no criterion moves). The comparator age limit CL-1337 also names IS a new number: not built,
+logged as CL-1503 with **YES** in its ruling cell.
+
+**Pre-mortem:** "in a month the partial-book refusal reads UNMEASURED for good": a vendor gap on one leg
+inside every window would hold S1-1 off. Mitigation: the reading names each leg-date, so the gap is fixed at
+its feed, never hidden. "The ISUS comparator now reads a GBX series against a GBX leg but the book mixes
+currencies": returns are unitless, so a per-leg ratio is currency-free.
+
+**Measured on this tree:** plants 10 RED on 62616e1b (`tests/test_f53_hand7_part2.py`, HEAD source swapped in,
+then restored), 16/16 on the build. Two tests in `tests/test_cl746_s42_instruments.py` pinned the defects
+themselves (a leg with no series still MET; ISUS on SPY.US); amended by function identity with dated strikes,
+24 collected before and after.
+
+**Agreement:** code, vault rows and the ruled S1 criteria agree on every row once read together; they
+disagree only where a store is missing (CL-1173's equity history), which is recorded, not papered over.
+
+## 9. Dated note, 2026-12-22 (session A1): sources read only in part, under addendum 1833
+
+Hussain's standing rule (addendum 1833, a0c0dc31): *"can we make sure if you need access to literature you
+ask instead of reading abstracts"*. Under it a source counts only on its full text. Three passages above
+cited G2's or G3's abstract as support. They are struck where they stand. Nothing they supported moves:
+- K fixed in advance, and a look reading the cumulative data, stand on G1, the gsDesign manual read in full
+  (§2): "we are testing 5 times at a nominal 0.025 level at five equally spaced analyses".
+- That K is his to rule stands on the ruling route (S10), not on a source.
+
+The full texts of G2, G3, M2, M3, K3, P1, P2 and P3 were asked of Hussain through amos-assistant on
+2026-12-22. Each stays NOT USED until its full text arrives. No option, claim or recommendation rests on any
+of them.
+
+**Dated addition, same day (amos-assistant, under FIX_DRILL's dated addition 33009f51):** a source with open
+access is read in full by the session, not asked for. Three are now read in full. Each was downloaded to the
+session scratchpad, its text extracted with pypdf, and is cited by URL and sha256 prefix. Their NOT USED marks
+above are lifted for what each text says:
+- **M2**, MHRA (2018), "'GXP' Data Integrity Guidance and Definitions", 21 pages,
+  https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf
+  (sha256 e05dda11a93324c4). Grade A: the regulator's own guidance. §5.2: "the recording by the second
+  person should be contemporaneous with the task being performed, and the records should identify both the
+  person performing the task and the person completing the record. The person performing the task should
+  countersign the record wherever possible, although it is accepted that this countersigning step will be
+  retrospective." The full text NARROWS what the secondary quote seemed to say. The one retrospective step
+  is tolerated only where a contemporaneous record by a second person exists. That is R-CL1227-1's O3 exactly:
+  a back-dated ask counts only on a witness commit made at the time. The recommendation stands, now on M1
+  and M2.
+- **M3**, FDA (2018), "Data Integrity and Compliance With Drug CGMP: Questions and Answers", 17 pages,
+  https://www.fda.gov/media/119267/download (sha256 1b5074c592ed7503). Grade A. §1.a: data "should be
+  attributable, legible, contemporaneously recorded, original or a true copy, and accurate (ALCOA)", and
+  note 5 reads "contemporaneously recorded (at the time of performance)", citing 21 CFR 211.100(b) and
+  211.160(a). This supports R-CL1227-1's record field: the day an ask was RECORDED is part of the record,
+  so `recorded_on` is written beside `asked_on`.
+- **K3**, ESS Round 3 sampling guidelines (one page),
+  https://www.europeansocialsurvey.org/sites/default/files/2023-06/ESS3_sampling_guidelines.pdf
+  (sha256 fad414c79a3fe6f1). Read whole: "The minimum effective sample size is 1,500 ... n_net=n_eff*DEFF=1,500*DEFF".
+  As the table said, this is a PLANNED effective size used to size a sample in advance. It argues the other
+  way only for a planning reading of §46.3's sentence. It does not bear on which count a realised gate
+  reads, so R-CL1253-1 (O1, the scored count) stands.
+- **Still NOT USED:** P2 (both the AQR URL and SSRN's delivery link returned an HTML page, not the paper).
+  P3: the exact Research Affiliates article could not be identified from the secondary quote, so no
+  citation could be fetched. G2, G3 and P1 are paywalled and were put to Hussain by amos-assistant.

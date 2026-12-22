@@ -155,6 +155,22 @@ def book_series(legs: Mapping[str, Sequence[Tuple[str, float]]],
             for d, v in sorted(by_date.items())]
 
 
+def book_gaps(legs: Mapping[str, Sequence[Tuple[str, float]]],
+              comparators: Mapping[str, Mapping[str, float]],
+              *, start_after: str = WINDOW_START_AFTER) -> Dict[str, List[str]]:
+    """{date: [leg ids]} for every leg-date `book_series` leaves out: the leg carries a return that date and its
+    comparator does not. F53 / CL-1337 (2026-12-22, A1): the drop was the design ("the two sides always hold the
+    same legs") but nothing recorded it, so a losing leg whose comparator was missing left the book and the
+    survivors were judged as the whole book. This is the record; the scorer refuses a window it touches."""
+    out: Dict[str, List[str]] = {}
+    for sid, rets in legs.items():
+        comp = comparators.get(sid) or {}
+        for d, _ in rets:
+            if d > start_after and d not in comp:
+                out.setdefault(d, []).append(sid)
+    return {d: sorted(v) for d, v in sorted(out.items())}
+
+
 def screen_leg(rets: Sequence[Tuple[str, float]], comp: Mapping[str, float],
                bad_dates) -> Tuple[List[Tuple[str, float]], Dict[str, float], List[str]]:
     """F18 / CL-1128, R-CL1112-1 (BUILT PROVISIONALLY under ledger note 0766b79b, Hussain reviews

@@ -433,13 +433,44 @@ def _screened_bars(root: str, symbols, run_on: str, idx: Mapping[str, list]) -> 
     return out
 
 
+def _scored_symbol(instrument: str) -> str:
+    """The series T1 SCORES a leg on, so its comparator stands on the same series. F53 / CL-1193 (2026-12-22,
+    A1): since F57 / CL-813 a declaration carrying `score_on` re-bases the leg onto its trade route
+    (`t0_parity.scoring_spec`), while this reader kept `research_symbol`, so BH-ISUS-001's ISUS.LSE (GBX) leg
+    was compared with SPY.US (USD). Without `score_on` the two agree and nothing moves."""
+    from adaptive_apex.testing.t0_parity import research_symbol, scoring_spec
+    tag = scoring_spec(instrument)[1]
+    return str(tag) if tag else research_symbol(instrument)[0]
+
+
 def s1_1_windows(root: str, run_on: str):
     """(complete windows, book dates counted, legs left out with why). Points
     dated after `run_on` are not seen."""
+    ws, n, out, _ = s1_1_book(root, run_on)
+    return ws, n, out
+
+
+def _window_gaps(gaps: Mapping[str, Sequence[str]], w) -> List[str]:
+    """The leg-dates inside window `w` the book left out (CL-1337), as 'leg date' strings."""
+    return [f"{sid} {d}" for d, sids in gaps.items() if w.start <= d <= w.end for sid in sids]
+
+
+def _partial(measure: str, w, missing: Sequence[str], criterion: str, sources) -> Reading:
+    """F53 / CL-1337 (2026-12-22, A1): a window whose book left out a leg-date is not the book's window, so it
+    reads neither MET nor NOT_MET: the survivors are not the book (the dossier's fixture read +10% where the
+    book lost 5%)."""
+    return Reading(measure, UNMEASURED, "NO_RECORD", None, w.end, sources, criterion,
+                   f"window {w.start}..{w.end}: the book left out {len(missing)} leg-date(s) whose "
+                   f"comparator has no close ({', '.join(list(missing)[:4])}), so the survivors are not the "
+                   "book and the window is not read (CL-1337)")
+
+
+def s1_1_book(root: str, run_on: str):
+    """(complete windows, book dates counted, legs left out with why, {date: [legs]} the book left out). A leg
+    with no cached series leaves every one of its return dates out, so it is a gap too (CL-1337)."""
     from adaptive_apex.health import s42_instruments as S
     from adaptive_apex.testing.forward_exposure import bar_path, bar_returns
     from adaptive_apex.testing.forward_holds import voided
-    from adaptive_apex.testing.t0_parity import research_symbol
     state = []
     for r in _jsonl(os.path.join(root, T1_STATE_REL)):
         be = r.get("bar_equity")
@@ -461,15 +492,16 @@ def s1_1_windows(root: str, run_on: str):
             continue
         syms = list(reg.get("instruments") or []) or [reg.get("instrument")]
         # the series T1 replays the leg on (F47 / CL-147's one reader), never the registry key
-        series = [_closes(root, research_symbol(str(s))[0], run_on) for s in syms if s]
+        series = [_closes(root, _scored_symbol(str(s)), run_on) for s in syms if s]
         if not series or any(c is None for c in series):
             out.append(f"{sid} (no cached series)")
+            legs[sid], comps[sid] = rets, {}
             continue
         comp = S.leg_comparator_returns([d for d, _ in bar_path(state, sid)], series)
         # F18 / CL-1128, R-CL1112-1 (PROVISIONAL, ledger note 0766b79b): a bar the forward print
         # rule flags on the value the paper stage first consumed, unconfirmed by the 1h record,
         # leaves BOTH sides of the book with the leg's next date; the count is named.
-        bad = _screened_bars(root, [research_symbol(str(x))[0] for x in syms if x], run_on, consumed)
+        bad = _screened_bars(root, [_scored_symbol(str(x)) for x in syms if x], run_on, consumed)
         rets, comp, dropped = S.screen_leg(rets, comp, bad)
         if dropped:
             out.append(f"{sid} ({len(dropped)} leg-date(s) screened as a print, R-CL1112-1: "
@@ -477,7 +509,7 @@ def s1_1_windows(root: str, run_on: str):
         legs[sid] = rets
         comps[sid] = comp
     ser = S.book_series(legs, comps)
-    return S.windows(ser), len(ser), out
+    return S.windows(ser), len(ser), out, S.book_gaps(legs, comps)
 
 
 def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
@@ -489,10 +521,12 @@ def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
 
 
 def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
-    ws, n, left = s1_1_windows(root, run_on)
+    ws, n, left, gaps = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S11, "")
     w = ws[-1]
+    if _window_gaps(gaps, w):
+        return _partial(measure, w, _window_gaps(gaps, w), _S11, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
     note = f"; left out: {', '.join(left)}" if left else ""
     detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
               f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
@@ -516,20 +550,31 @@ def s42_decisions(root: str, run_on: str):
         if d.day and d.day <= run_on[:10]:
             k = "capital" if 1 in EA.halt_classes_of(d.text) else "rulings"
             out.append(S.Decision(k, d.id, d.day, EA.answer_kind(d.his_words)))
+    # F53 / CL-1157 (2026-12-22, A1): S1-5 counts HIS decisions, so one per authority, the first act that
+    # stood on it (a re-adopt under ADD-1325 after an accidental rollback is not a second ruling), and an act
+    # whose authority is FREE_TEXT ("a name is not an authority", adopt_authority) is no decision of his.
+    from adaptive_apex.governance.adopt_authority import FREE_TEXT
+    seen = set()
     for r in _jsonl(os.path.join(root, RELEASE_ACTS_REL)):
         if r.get("kind") in ("release_adopt", "release_rollback") and str(r.get("t", ""))[:10] <= run_on[:10]:
             ev = r.get("event") or {}
-            q = (ev.get("authority") or {}).get("quote") or ""
+            auth = ev.get("authority") or {}
+            tok = str(auth.get("token") or "")
+            if not tok or auth.get("status") == FREE_TEXT or tok in seen:
+                continue
+            seen.add(tok)
             out.append(S.Decision("adoption", str(ev.get("release_id", "")), str(r["t"])[:10],
-                                  EA.answer_kind(q)))
+                                  EA.answer_kind(auth.get("quote") or "")))
     return out
 
 
 def read_reliance(root: str, run_on: str, measure: str) -> Reading:
     from adaptive_apex.health import s42_instruments as S
-    ws, n, _ = s1_1_windows(root, run_on)
+    ws, n, _, gaps = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S15, "activates once S1-1 has one window: ")
+    if _window_gaps(gaps, ws[-1]):
+        return _partial(measure, ws[-1], _window_gaps(gaps, ws[-1]), _S15, (T1_STATE_REL, RELEASE_ACTS_REL))
     rel = S.reliance(s42_decisions(root, run_on), S.read_asks(root, run_on), ws[-1])
     reason = rel.state if rel.state != UNMEASURED else "NO_RECORD"
     return Reading(measure, rel.state, "FAILED" if rel.state == NOT_MET else reason, None,
@@ -538,20 +583,38 @@ def read_reliance(root: str, run_on: str, measure: str) -> Reading:
 
 def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     from adaptive_apex.health import s42_instruments as S
-    ws, n, _ = s1_1_windows(root, run_on)
+    ws, n, _, gaps = s1_1_book(root, run_on)
     if not ws:
         return _awaiting(measure, n, _S16, "")
     w = ws[-1]
-    equity, why = None, "no T2 status record"
+    if _window_gaps(gaps, w):
+        return _partial(measure, w, _window_gaps(gaps, w), _S16, (T1_STATE_REL, T2_STATUS_REL))
+    equity, why, eq_on = None, "no T2 status record", None
     st = os.path.join(root, T2_STATUS_REL)
     if os.path.exists(st):
         with open(st, encoding="utf-8") as fh:
             doc = json.load(fh)
-        if str(doc.get("as_of", ""))[:10] <= run_on[:10]:
+        eq_on = str(doc.get("as_of", ""))[:10] or None
+        if eq_on is None:
+            why = "the T2 status is undated"
+        elif eq_on <= run_on[:10]:
             equity, why = _venue_equity(doc)
+        else:
+            why = f"the T2 status is dated {eq_on}, after the run day"
     c = S.continuation(w, equity_gbp=equity, cost=S.cost_on(S.read_costs(root), w.end))
     if equity is None:
         c = S.Continuation(c.state, f"{c.detail} ({why})", c.improvement_low_gbp, c.cost_gbp)
+    elif c.improvement_low_gbp is not None:
+        # F53 / CL-1173 and CL-1122 (2026-12-22, A1): what the pound figure stands on, said beside it. The
+        # equity is ONE snapshot (t2_status.json is overwritten each run), so a window is priced at the
+        # capital of the snapshot's day, not the capital it held; and the excess is the unit-size paper
+        # excess, so the pounds are a projection, never a P&L recorded at the deployed size.
+        on = (f"equity read {eq_on}, inside the window" if w.start <= eq_on <= w.end
+              else f"equity read {eq_on}, NOT the window's own capital: no dated equity record covers "
+                   f"{w.start}..{w.end}")
+        c = S.Continuation(c.state, f"{c.detail}; {on}; the pounds are the unit-size paper excess projected "
+                                    "onto that equity, not a P&L at the deployed size (CL-1122)",
+                           c.improvement_low_gbp, c.cost_gbp)
     reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
     return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
                    w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16,
@@ -649,9 +712,15 @@ def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
         return Reading(measure, UNMEASURED, "AWAITING_HORIZON", "REPLAY", as_of,
                        sources, crit, f"{replay_note}; paper half awaits its "
                        f"first g3 horizon — {dist}")
-    resolved_ids = {str(r.get("prediction_id")) for r in
-                    _jsonl(os.path.join(root, G3_RECORD_REL))
-                    if str(r.get("resolved_at", "")) <= run_on}
+    # F53 / CL-1347 (2026-12-22, A1): a resolution counts only when it is DATED on or before run_on; an
+    # undated row is not evidence known at the scoring date ('' sorted below every date and counted).
+    g3_rows = _jsonl(os.path.join(root, G3_RECORD_REL))
+    resolved_ids = {str(r.get("prediction_id")) for r in g3_rows
+                    if _day(r.get("resolved_at")) is not None and str(r["resolved_at"])[:10] <= run_on[:10]}
+    undated = sorted({str(r.get("prediction_id")) for r in g3_rows if _day(r.get("resolved_at")) is None})
+    if undated:
+        replay_note += (f"; {len(undated)} g3 resolution row(s) carry no resolved_at and are not counted "
+                        f"({', '.join(undated[:4])})")
     missing = [s for s in due if s not in resolved_ids]
     if missing:
         return Reading(measure, NOT_MET, "FAILED", "PAPER", as_of, sources, crit,
@@ -726,6 +795,7 @@ def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
             pass_of[str(r["strategy_id"])] = r
     pooled: Dict[str, int] = {}
     own: Dict[str, int] = {}
+    own_best: Tuple[int, str] = (0, "")
     mixed: set = set()
     promoted: Dict[str, List[str]] = {}
     excluded: Dict[str, int] = {}
@@ -740,6 +810,7 @@ def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
         n = int(pool.get("pooled_n") or s.get("n_fills") or 0)
         pooled[key] = max(pooled.get(key, 0), n)
         own[key] = own.get(key, 0) + int(s.get("n_fills") or 0)
+        own_best = max(own_best, (int(s.get("n_fills") or 0), str(sid)))
         if s.get("state") in PROMOTED_STATES:
             promoted.setdefault(key, []).append(sid)
     pools = {k: (own[k] if k in mixed else n) for k, n in pooled.items()}
@@ -753,6 +824,14 @@ def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
                        "no counted strategy in the paper book" + left_out)
     at_floor = sorted(k for k, n in pools.items() if n >= floor)
     lead = max(pools.items(), key=lambda kv: (kv[1], kv[0]))
+    # F53 / CL-1125, R-CL1125-1 (PROVISIONAL, research/R-F53-7-stage1-asks.md §3.2): promotion past T1 is the T2
+    # gate's, whose condition (c) applies containment.FLOOR_N to the strategy's OWN fills, so the binding
+    # distance is the leading strategy's own count, said beside the pooled one; no criterion moves.
+    from adaptive_apex.testing.containment import FLOOR_N
+    binding = (f"; binding: T2 condition (c) needs {FLOOR_N} of a strategy's own fills, highest own n "
+               f"{own_best[0]} of {FLOOR_N}" + (f" ({own_best[1]})" if own_best[1] else "")
+               + " (R-CL1125-1, PROVISIONAL)")
+    left_out = binding + left_out
     if not at_floor:
         return Reading(measure, UNMEASURED, "BELOW_FLOOR", "PAPER", as_of,
                        sources, crit, f"largest pooled paper n is "

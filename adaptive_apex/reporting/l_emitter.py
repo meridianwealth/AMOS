@@ -782,6 +782,9 @@ def _tasks(root: Optional[str] = None, today: Optional[str] = None) -> list:
         out.extend(_ot.project(root))
     if root is not None and today is not None:
         out.append(_rulings_task(root, today))      # CL-1342
+        pt = _proposals_task(root, today)           # CL-1127
+        if pt:
+            out.append(pt)
     if not proposed and not questions:
         return out
     if proposed:
@@ -819,6 +822,33 @@ def _rulings_task(root: str, today: str) -> dict:
             "wy": "the rulings queue and the presentation list are the record of decisions reserved to you; "
                   "the assistant presents them one by one (CL-1342).",
             "t": "the sitting"}
+
+
+def _proposals_task(root: str, today: str) -> Optional[dict]:
+    """F53 / CL-1127 (2026-12-22, A1): the universe proposals that wait on his hand, with the day each lapses.
+    Stage-1 measure 7 counts a universe occasion only when he APPLIES the proposal by hand inside its horizon
+    (`shadow_proposals.claim_can_count`), and nothing asked him: all 4 resolved by 2026-12-09 were UNRESOLVABLE.
+    None when none is open; an unreadable record is said, never dropped."""
+    try:
+        from adaptive_apex.research import shadow_proposals as _sp
+        rows = _sp._jsonl(os.path.join(root, _sp.RECORD_REL))
+    except Exception as exc:                                    # noqa: BLE001 - said, never dropped
+        return {"do": f"The universe proposal record could not be read ({type(exc).__name__}: {exc})",
+                "wy": "measure 7 counts only proposals you apply in time, so this list may be short (CL-1127).",
+                "t": "1 line"}
+    decided = {r.get("proposal_id") for r in rows if r.get("kind") == "decided"}
+    resolved = {r.get("proposal_id") for r in rows if r.get("kind") == "resolved"}
+    due = sorted((str(r.get("horizon_on", ""))[:10], str(r["proposal_id"])) for r in rows
+                 if r.get("kind") == "raised" and r.get("proposal_id")
+                 and r["proposal_id"] not in decided and r["proposal_id"] not in resolved
+                 and str(r.get("horizon_on", ""))[:10] >= str(today)[:10])
+    if not due:
+        return None
+    return {"do": f"Apply or refuse {len(due)} universe proposal(s) before each lapses: "
+                  + ", ".join(f"{pid} by {on}" for on, pid in due[:6]),
+            "wy": "Stage-1 measure 7 counts an occasion only when a proposal is applied by your hand inside its "
+                  "horizon; one left undecided resolves UNRESOLVABLE and is never counted (CL-1127).",
+            "t": "1 line each"}
 
 
 #: CR-007's contract shape (contract 1.7.0): the only fields a published
