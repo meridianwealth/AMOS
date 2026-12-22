@@ -143,3 +143,14 @@ and after.
   the term reaches the live index only after an adopt carrying both (Hussain's act).
 - About 39 to 48% of null patches take a term below 0.5, and steady crowding is
   invisible (R-CL1436-1 sections 5 and 7).
+
+### Break test F348-CROWDING-SWITCH-RULING#1
+- attack the check's own claim :: the plant says the shipped caller passes no `apply`; `research/data/R-CL1465/breaktest_seeds.py` walks `scripts/run_prospecting.py` and finds 1 `boundary_record` call (line 429) with 0 `apply` keywords (`research/data/R-CL1465/breaktest_seeds.txt`), so the flag is what the live tick reads
+- include files I did not write :: `adaptive_apex/prospecting/attention_index.py:242` applies `(1.0 - crowding) ** CROWDING_EXPONENT`, A1's and the ratified factor; `tests/test_cl1436_crowding_wired.py` `test_twin_applied_record_is_clipped_and_the_index_accepts_it` passes through it
+- vary the world size :: `research/data/R-CL1465/breaktest_seeds.txt`, seeds 1436, 7, 20261222, 1, 99: the crowded patch X reads 1.0 on all five; the null patch Y reads 0.75, 0.0, 1.0, 0.0, 0.25. Two of five null readings sit at or above 0.75: the null-patch spread R-CL1436-1 sections 5 and 7 measured and the ruling took with the limit stated (LEFTOVERS LIMIT), not a new fault
+- try the obvious fix and show it is wrong :: the obvious fix is to apply the term to a phase already recorded held off; `tests/test_cl1465_crowding_switched_on.py` `test_twin_a_phase_recorded_held_off_stays_held_off` pins why not: it would rewrite a frozen phase (R-CL1436-1 step 4, ratified), and the live store holds no such phase (section 4)
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_cl1436_crowding_wired.py` (A1's file): 6 collected, 6 passed after the switch
+- reproduce on the unchanged code first :: 3 plants of `tests/test_cl1465_crowding_switched_on.py` failed on 28488de9, the commit before `05e789ba`
+- walk it on the AST, not on a string :: `research/data/R-CL1465/breaktest_seeds.py` uses `ast.walk` over `scripts/run_prospecting.py` for the call and its keywords, not a grep
+
+Caught in test: none.

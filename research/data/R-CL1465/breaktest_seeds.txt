@@ -1,0 +1,6 @@
+1436 True {'X': 1.0, 'Y': 0.75}
+7 True {'X': 1.0, 'Y': 0.0}
+20261222 True {'X': 1.0, 'Y': 1.0}
+1 True {'X': 1.0, 'Y': 0.0}
+99 True {'X': 1.0, 'Y': 0.25}
+boundary_record calls: 1 with apply kwarg: 0 lines: [429]
