@@ -137,15 +137,19 @@ def order_request(intent: Intent, quantity: float, session, *, router=None) -> d
     measured from the DECISION instant (the order cannot outlive the decision
     by more than the deadline)."""
     from adaptive_apex.execution.live_order_router import LiveOrderRouter
+    from adaptive_apex.execution.venue_symbol import venue_symbol
     router = router or LiveOrderRouter()
+    # F268 / CL-1166: the venue's name for the instrument (`BTC-USD.CC` ->
+    # `BTC-USD`); VenueSymbolAbsent refuses the order by name
+    vsym = venue_symbol(intent.symbol, intent.venue)
     if intent.kind == ENTRY:
-        req = router.build_entry_order(intent.symbol, intent.venue, quantity,
+        req = router.build_entry_order(vsym, intent.venue, quantity,
                                        intent={"strategy_id": intent.strategy_id,
                                                "stage": "bar-loop", "bar_close":
                                                intent.bar_close.isoformat()},
                                        session=session, tif=ORDER_TIF)
     else:
-        req = router.build_exit_order(intent.symbol, intent.venue, quantity,
+        req = router.build_exit_order(vsym, intent.venue, quantity,
                                       "bar-loop decision", session=session, tif=ORDER_TIF)
     req["deadline_epoch"] = intent.decided.timestamp() + DEADLINE_SECONDS
     return req

@@ -128,6 +128,24 @@ def _reference_quote(event: dict) -> tuple:
     return (last if last > 0 else None), ("last" if last > 0 else "none")
 
 
+def _sizing_price(event: dict) -> tuple:
+    """F268 / CL-1330, CL-1375: the price a pilot is sized by. The last trade
+    under any of the adapters' keys (`last`, IBKR's `close` = field 31,
+    Kraken's `price`); with none, the bid/ask midpoint when the quote is
+    two-sided and uncrossed; else 0.0 (refused by the caller). The basis is
+    named. Before, only `last` or `close` were read, so every Kraken order and
+    every IBKR quote without a last trade was refused as "no live price"."""
+    for key in ("last", "close", "price"):
+        try:
+            v = float(event.get(key) or 0)
+        except (TypeError, ValueError):
+            v = 0.0
+        if v > 0:
+            return v, key
+    px, basis = _reference_quote(event)
+    return (float(px), basis) if px and basis == "mid" else (0.0, "none")
+
+
 def _fill_block(st: dict):
     """The fill a venue status carries, or None when it carries none."""
     filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
@@ -569,11 +587,20 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
     session = auction_capacity.resolve(instrument, venue, send_time, notional_gbp)
     if session.session == order_session.REFUSED:
         return {"state": "REFUSED", "why": f"CL-479 order session: {session.reason}"}
+    # F268 / CL-1166, CL-1330: the adapter is asked in the VENUE's name for the
+    # instrument (`BTC-USD.CC` -> `BTC-USD`); every record keeps the vendor name.
+    from adaptive_apex.execution.venue_symbol import VenueSymbolAbsent, venue_symbol
+    try:
+        vsym = venue_symbol(instrument, venue)
+    except VenueSymbolAbsent as exc:
+        return {"state": "REFUSED", "why": str(exc)}
     try:
         adapter = build_live_adapter(venue, {})
         adapter.connect()
-        event = adapter.get_latest_market_event(instrument)
-        price = float(event.get("last") or event.get("close") or 0)
+        event = adapter.get_latest_market_event(vsym)
+        # CL-1330 (Kraken names its last trade `price`) and CL-1375 (a two-sided
+        # IBKR quote with no last trade): the last trade, else the quote's mid
+        price, _px_basis = _sizing_price(event)
         if price <= 0:
             return {"state": "REFUSED",
                     "why": f"{venue}: no live price for {instrument}"}
@@ -663,7 +690,8 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                         "why": "CL-524: the order intent could not be journaled, "
                                f"so nothing was sent: {type(exc).__name__}: {str(exc)[:120]}"}
         try:
-            result = adapter.submit_order(order)
+            # CL-1166: the venue gets its own name; the recorded order keeps the vendor's
+            result = adapter.submit_order(dict(order, symbol=vsym))
         except Exception as exc:
             if journal is not None:
                 from adaptive_apex.execution.venue_errors import (

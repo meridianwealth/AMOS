@@ -1357,6 +1357,15 @@ def surface() -> tuple:
 #: book, `book_monitor`, and a segment Apex does not trade); G4-3's "held" (a concentration only held positions
 #: produce, order-gated #54); the many "cap" hits are the field name `capability` or a capital decision. None
 #: turns on a cap over live pilots or a second entry for a held strategy. No decline changes.
+#: **ARRIVAL, 2026-12-22, second (F268 / CL-1166, CL-1330, CL-1375, session A3; re-read by session A3, worktree
+#: wt-A3): `execution/venue_symbol.py` enters the surface. HARVEST NIL, re-read:** the module turns a vendor
+#: instrument name into the venue's (`BTC-USD.CC` -> `BTC-USD`) at the adapter edge; it is pure, places, sizes
+#: and sends nothing, and is imported only by scripts/t2_live_run.py and runtime/bar_orders.py, and by no scenario
+#: module. Every DeclineEvidence of both harnesses (40, read by walking the imported modules' dict, list and
+#: tuple values, as the 2026-12-10 note did) was searched by word, struck text excluded, for symbol, allowlist,
+#: suffix, kraken, ibkr, venue name, instrument name, last trade, mid, quote and venue. One hit, D5-4's "venue"
+#: (`venue_availability.py` discharged the venue concept; `d5_4_oracle` needs an order at an available venue,
+#: #54). None turns on what a venue calls an instrument. No decline changes.
 VERIFIED_ON = "2026-12-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1528,6 +1537,7 @@ VERIFIED_SURFACE = (
                                             # gate did not tip, orders
                                             # placed still ['G1-3']
     "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
+    "execution/venue_symbol.py",          # arrived 2026-12-22 (F268 / CL-1166), harvest NIL
     "runtime/account_lock.py",           # arrived 2026-10-07 (L23), harvest NIL
     "runtime/account_sync.py",           # arrived 2026-10-07 (F23), harvest NIL
     "runtime/adaptive_proposal.py",
