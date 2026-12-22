@@ -558,3 +558,31 @@ O2p, worlds W15 and W16, seeds 1443, 20261218, 7; runs scripts/mc_r_cl1443_2_per
   the gate's results (dee0d14d, both seeds), which are our own measurement**, not on S10. The full
   text is open access (arXiv:1704.09011) and will be read in a fresh context; the row is listed to
   amos-assistant.
+
+## Dated note, 2026-12-22 — the sources re-fetched raw, each quote checked verbatim (addendum 1833)
+
+amos-assistant's hand check found the section-7 sources were read through a research leg whose tool
+summarises (its refetch record reads all of them SUMMARY-ONLY), and that no row carried a sha256. That
+reading is struck as the basis of the "full text" depth claims above; this note replaces it.
+
+Each paper was fetched raw by session A15 from `https://export.arxiv.org/pdf/<id>` (curl, no
+summariser), its text extracted with pypdf 6.16.1, and the quoted words searched for in the whole
+extracted text after whitespace, ligature and line-break-hyphen normalisation only. The PDFs are
+not committed (copyright); each is cited by the sha256 prefix of the file as served on 2026-12-22.
+
+| # | arXiv | sha256 (PDF, prefix) | extracted chars | quote in section 7 found verbatim |
+|---|---|---|---|---|
+| S1 | 1506.03378 | f470762ceb0e163b | 56,623 | yes |
+| S2 | 1710.11214 | 3965bdb1e39d274a | 57,154 | yes |
+| S3 | 1602.04282 | 92daed9cb7268de3 | 49,389 | yes |
+| S4 | 2111.06929 | f870c21491b0c98b | 65,229 | yes |
+| S5 | 1209.2355 | 4d70d1a531b20bbb | 148,859 | yes |
+| S6 | 1003.5956 | ea72ce425888ae8a | 53,700 | yes |
+| S8 | 1903.06059 | 3592f71eb6b47cce | 50,717 | yes (the PDF sets "sizek" without its space; in context: "taking the topk largest perturbed log-probabilities ... yields a sample of size k from the categorical distribution without replacement") |
+| S9 | 1012.0256 | 361bdecf21c8dd63 | 35,487 | yes |
+| S10 | 1704.09011 | 525fc20ef1ad5c1e | 155,587 | yes; the row STAYS **NOT USED**: the quote is verified, but nothing in this note rests on S10 (O2r's adoption stands on dee0d14d) |
+
+What this checks, and what it does not: every quoted sentence is the paper's own words, in the
+paper as served today. It does not re-establish that each paper was read in full; the "Bears on"
+column rests on the quoted passage and its section, which the extracted text now lets any reader
+check against the cited bytes. No grade, option or recommendation moves.
