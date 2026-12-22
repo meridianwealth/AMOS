@@ -311,3 +311,17 @@ before scoring: `c1_steps` 41 (minimum 20), `c3_paths` 200.
 3039a8da shows on the activity line. The pre-registration said "On RED, nothing is shown", so that is a
 deviation from it, stated here. It is cured only by a GREEN trial 2 on the unchanged bar, or by withdrawing
 the line.
+
+## 6. Step 3 restated after trial 1 (2026-12-22)
+
+**Four-step: step 3 of 4 (restated)**
+
+**The definition is unchanged** (section 3). Trial 1 shows it is exact wherever it is scored: 41 live steps,
+five plants, and the one simulated path that was scorable. **What changes is the simulation's claim, and it is
+made STRICTER, not looser.** C3 must score every path, so the path generator must produce paths the definition
+claims to handle. A two-bar step that traded is the case the definition declares it does NOT handle
+(UNATTRIBUTED, not charged). That case is pinned by plant P5 and is not a claim C3 can test. Trial 2 therefore
+draws fills only on one-bar steps, keeps two-bar steps (without a fill) and stale first prints, and requires ALL
+200 paths per seed to be scored and exact. The bar stays 1e-9. Nothing about C1 or C2 changes.
+
+**Recommendation unchanged:** O2+O3, one definition, `REMARK_BOOKED` off until Q1.
