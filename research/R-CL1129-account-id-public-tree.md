@@ -10,7 +10,7 @@ them and does not pick them"*. Dispatched RULING-HELD from batch B-2026-12-21.
 written here as U****9019 (the live-review masking rule) and measured by scripts that
 read it from `config/system.yaml` and print only counts and hashes.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -210,3 +210,89 @@ nightly push, where no flag skips it, but a manual push passes it (1.2, O3).
   positive a shape rule would raise; a value-keyed rule cannot raise them. S2 and S3
   both take custom patterns; neither says how to avoid such fixtures, so that choice
   is ours and rests on 1.1's measurement.
+
+**Re-read on the trunk, 2026-12-22:** of 7,644 commit messages, **1 carries the value**
+(241a36e0, 2026-10-05). So a patch-only rule would have passed one real occurrence;
+the message scan is needed, not decorative.
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1129-1: RECOMMEND O1 + O3 now, O2 at his word (PROVISIONAL, self-resolved for O3 only)
+
+**Recommended, in three parts, each with its authority:**
+
+1. **O1 — Hussain makes the GitHub mirror private** (or removes the mirror if nothing
+   reads it). His act, on his account; engineering cannot and does not do it. Reason:
+   it is the only option that stops the standing disclosure of what is already
+   committed (1.2), and S1 says the alternatives do not recall it. It is
+   reversible by him. What it cannot do (S1): recall clones, forks or archives made
+   while public. **Asked, not built.**
+2. **O2 — the live value moves out of the tracked config**, to an environment variable
+   `IBKR_ACCOUNT_ID` read where `ibkr.account_id` is read today, with
+   `scripts/ibkr_probe_prepare.py` writing the untracked home rather than the YAML.
+   **A kept kind** (it changes an input of venue order submission,
+   `live_ibkr_adapter.py` `place_order`): it waits for his word and is not built
+   provisionally. Recommended because the canonical home is the one occurrence every
+   future copy of the tree inherits.
+3. **O3 — built PROVISIONAL now.** G4 in `adaptive_apex/governance/backup.py` gains a
+   `private_id` rule keyed on the EXACT values held where the live value is held
+   (`config/system.yaml` `ibkr.account_id` of the code repository, and
+   `IBKR_ACCOUNT_ID` when set, so O2 landing later does not blind it), applied to
+   every ADDED line of the outgoing range **and to every commit message in it**; the
+   values are held in memory only, never printed, never recorded, carried on a hit
+   as a sha256. `guard` arms it by default and records how many values armed it
+   (`private_ids_armed`), so an unarmed rule is visible in the nightly record rather
+   than silent. The 8 text-only occurrences of 1.1 are respelled masked, and the
+   harness literal in `scripts/mc_f22_harness_hygiene.py` becomes a synthetic value.
+   Nothing on the live path changes: `config/system.yaml` is untouched.
+
+**Not recommended:** O4 (dropped, 1.2; S1 says it does not undo the disclosure) and
+O5 (unsourced either way, 2; and it leaves the estate's own contradiction standing).
+
+**What O3 does that the row's check does not require (R3).** The row asks that the
+id stop sitting in clear text in tracked files. O3 (a) scans commit messages, the
+occurrence a patch rule misses (one real one, 241a36e0); (b) reads the value from
+where it is held rather than a shape, so the 14 synthetic fixtures never refuse a
+night; (c) stays armed across O2, reading the environment as well as the YAML; and
+(d) records its arming, so a value that vanished from both homes shows as 0 armed
+in the backup record instead of a guard that silently guards nothing.
+
+**Its stated limits.** It refuses ADDITIONS only: the 14 record occurrences and every
+historical commit stay. It runs on the nightly push: a manual `git push` passes no
+guard (the same limit the existing G4 has). `guard_range`, the replay entry other
+rows' gates use, takes the values as an explicit argument and arms nothing by
+default, so gates of other rows (`mc_cl368_nightly_backup.py`, `mc_cl727_g4_acknowledged.py`,
+`mc_cl1073_backup_told.py`) measure exactly what they measured; this note's gate
+passes the values explicitly. The value read is a substring match: a value split
+across a line break, or re-encoded, passes.
+
+### 3.2 The seven break-test items, against the recommendation
+
+1. **Reused holdout.** No model is fitted; the gate replays the whole trunk history
+   once and synthetic plants. Nothing is tuned on the replay: the rule has no
+   parameter (exact value, substring).
+2. **Hindsight labels.** The replay's truth is `git log -S` (which commits changed the
+   value's count) and the message search of 2.1, both computed independently of the
+   rule. A commit that only REMOVED the value must NOT be flagged; the truth set is
+   split into adders and removers by counting the value in each commit's tree against
+   its parent's.
+3. **Small N per cell.** 13 commits touch the value, 1 message carries it. Small, so
+   the gate is not a rate: it demands every adder flagged and no other commit flagged,
+   over all 7,644 commits, plus seeded synthetic plants (many per seed) for the
+   placement of the value (line start, middle, inside quotes, in a message).
+4. **Uncounted trials.** One rule, one design. The shape rule was measured (1.1) and
+   rejected on that measurement, recorded here: that is the one other trial.
+5. **Cost differences.** None in a money sense. The cost is a refused night: a
+   legitimate push refused when a session writes the value into a new addendum. That
+   refusal is the point; it waits for a person, as G4 already does.
+6. **A settled ruling it re-opens.** CL-727 ruled G4 must not widen to shape or entropy
+   tests (option 3, ledger note e0247061; `registered_ids` docstring: *"Never a shape
+   or entropy test"*). O3 is an exact-value rule, not a shape rule, so it keeps that
+   ruling; it does not add to `SECRET_RULES` (whose shape rules CL-727 governs) but
+   beside them. CL-1073's registered-id skip applies to `assignment` hits only and
+   cannot skip a `private_id` hit. The evidence branch never being pushed (F104) is
+   unchanged.
+7. **An existing module it duplicates.** `capability_inventory --check` for
+   `account_id`, `secret_scan`, `mask`, `redact`, `backup`: the push-time secret scan
+   is `backup.py` G4 and O3 extends it in place; `fill_backfill.account_hash` hashes
+   the id for a store key and is not a guard. Nothing duplicated.
