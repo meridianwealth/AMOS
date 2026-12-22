@@ -66,8 +66,8 @@ All three PDFs were fetched by this session's research leg on 2026-12-22 and rea
 | E | Simkin & Roychowdhury (2003), "Read before you cite!", arXiv cond-mat/0212043; https://arxiv.org/pdf/cond-mat/0212043 (sha256 366ca10fbdaf6701) | p.1: *"only about 20% of citers read the original"* (R ≈ 0.17 to 0.22, from repeated misprints among 4,300 citations). | One model, one cited paper, physics, before 2003. It shows that a citation can be present without being read, which is what the regex certifies. It is worth pre-registering here. On our own store, the equivalent measure is §1.0's count of unread-only rows. |
 
 **NOT USED (full text not reached; asked of Hussain through amos-assistant under addendum 1833):**
-- Banja, J. (2010), "The normalization of deviance in healthcare delivery", Business Horizons 53(2):139-148, doi:10.1016/j.bushor.2009.10.006. PMC2821100 returned reCAPTCHA. Europe PMC returned 403.
-- Koppel, R. et al. (2008), "Workarounds to barcode medication administration systems", JAMIA 15(4):408-423, doi:10.1197/jamia.M2616. PMC2442264 returned reCAPTCHA. OUP showed the abstract only.
+- NOT USED: Banja, J. (2010), "The normalization of deviance in healthcare delivery", Business Horizons 53(2):139-148, doi:10.1016/j.bushor.2009.10.006. PMC2821100 returned reCAPTCHA. Europe PMC returned 403.
+- NOT USED: Koppel, R. et al. (2008), "Workarounds to barcode medication administration systems", JAMIA 15(4):408-423, doi:10.1197/jamia.M2616. PMC2442264 returned reCAPTCHA. OUP showed only a summary page.
 
 **What the graded leg does and does not settle.** No full-text source measures the two questions that separate O2 from O3. Does a declared, named exception turn into a routine bypass? Does a check with no exception drive covert workarounds? Both are open on the literature, and no option rests on the two NOT USED sources. The A-graded finding is narrower: violations that are *visible* breed more violations. It argues against O1, where 5 notes stand silently on unread rows. It does not choose between O2 and O3. The question that does separate them is answered on our own store (§2.1): a declared exception with no end and no reader became a standing state.
 
@@ -195,3 +195,19 @@ The runs are recorded in `research/data/R-CL1518/gate_runs_2026-12-22.txt` (gate
 - the simulation shows O3′ reads every planted kind correctly while the presence reading misreads three.
 They also agree that a declared exception needs an end: the own store measured 24 stale four-step declarations, and the age plant shows the reader is what catches them.
 **Where they do not reach:** no source read in full measures whether a declared, named exception becomes routine (§2.3). The 30-day line rests on a choice made a priori, not on evidence. Banja and Koppel are asked and NOT USED.
+
+## 6. Step 4c — results re-scored after the gate landed alone (gate 9b71e750)
+
+**The ordering breach, recorded.** The gate first landed in the results commit b9b6bbc9 (§5). Its runs were therefore scored before it had been committed alone, which ask_readiness G1 refuses because a gate could be tuned to its own result. The cure:
+- 9b71e750 commits a gate change ALONE: C3 was pre-registered but only printed, and is now scored as a bar. No other branch changed.
+- Every arm is re-run here on a NEW fresh seed. The runs are in `research/data/R-CL1518/gate_runs_2026-12-22_rescore.txt`.
+- The step of the drill that was skipped is step 13's order: gate, then run.
+
+| Criterion | spec (O3′), seeds 1518, 1551 and fresh 165590486 | built, on HEAD before the build |
+|---|---|---|
+| C1 | **PASS**, 0 misreads | FAIL on K2, K3, K4, K6 and K7 (no build yet) |
+| C2 | **PASS**: presence RED on K2, K3 and K6; no-anchor RED on K4; no-age RED on C4 (1,944 and 1,953 of 2,000) | old reading RED on K2, K4 and K6, as pre-registered |
+| C3 | owed on the build (`--real`) | owed on the build |
+| C4 | **PASS**, 0 wrong worlds | FAIL (no age reader yet) |
+
+The numbers are identical to §5 on the fixed seeds, as a deterministic reader must give, and the fresh seed agrees. The verdict of §5 stands: O3′ is not refuted, and the build is owed to `--reader built --real`.
