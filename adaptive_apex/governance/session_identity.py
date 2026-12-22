@@ -53,11 +53,15 @@ from __future__ import annotations
 import json
 import os
 import sys
-from dataclasses import dataclass, field
-from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
+from dataclasses import dataclass, field, replace
+from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 SESSIONS_DIR = os.path.join(os.path.expanduser("~"), ".claude", "sessions")
 USER = "user"                    # the registry's word for a name someone set (measured)
+#: F252 / CL-1553 (PROVISIONAL on R-CL643-1's extension, research/R-CL643-1-peer-name-four-steps.md section 7):
+#: the registry's word for a name it records as set by a peer (measured 2026-12-22 on board-named background
+#: sessions started with -n; undocumented). Declared ONLY when vouched by the board (`Entry.vouched`).
+PEER = "peer"
 CLAUSE = "ARCH-06 §28.F (v1.7, ledger addendum 932); addendum 1004's explicit names"
 #: How far up the process tree an act may sit below its session: measured
 #: 2026-11-11, six hops (python, py, three bash, claude); a priori headroom.
@@ -82,6 +86,12 @@ class Entry:
     kind: Optional[str] = None
     job_id: Optional[str] = None
     parked_job_id: Optional[str] = None
+    #: F252 / CL-1553: the registry's `cwd` (the directory the session started in) and `spare` (a daemon process
+    #: pre-started to become the next background session; it runs no conversation), both undocumented, measured
+    #: 2026-12-22. `vouched` is set by `vouch`, never read from the registry.
+    cwd: Optional[str] = None
+    spare: bool = False
+    vouched: bool = False
 
     @property
     def parked(self) -> bool:
@@ -99,7 +109,7 @@ class Entry:
         than "user" (measured: "derived"). An entry recording no source at
         all is an older registry shape and reads as declared, named by
         `source_word` (R-CL643-1)."""
-        return bool(self.name_source) and self.name_source != USER
+        return bool(self.name_source) and self.name_source != USER and not self.vouched
 
     @property
     def declared(self) -> bool:
@@ -108,6 +118,7 @@ class Entry:
     @property
     def source_word(self) -> str:
         return ("declared" if self.name_source == USER else
+                f"{self.name_source}, vouched by its bound tree (CL-1553, PROVISIONAL)" if self.vouched else
                 f"generated ({self.name_source})" if self.generated else "source unrecorded")
 
 
@@ -146,7 +157,8 @@ def read_registry(sessions_dir: str = SESSIONS_DIR) -> Tuple[List[Entry], List[s
         entries.append(Entry(name, pid, d.get("name") or None, d.get("nameSource"),
                              d.get("sessionId"), ps, d.get("entrypoint"),
                              kind=d.get("kind") or None, job_id=d.get("jobId") or None,
-                             parked_job_id=d.get("parkedJobId") or None))
+                             parked_job_id=d.get("parkedJobId") or None,
+                             cwd=d.get("cwd") or None, spare=d.get("spare") is True))
     return entries, unread
 
 
@@ -253,6 +265,39 @@ def ancestors(pid: int, table: Dict[int, int]) -> List[int]:
 
 
 # ------------------------------------------------------------------ the readings
+def canon(path) -> str:
+    """One spelling per tree, as `session_binding.canon` (no import: that module imports this one)."""
+    return os.path.normcase(os.path.normpath(os.path.abspath(str(path))))
+
+
+def vouch(entries: Sequence[Entry], bound: Optional[Mapping[str, str]]) -> List[Entry]:
+    """F252 / CL-1553 (O2, PROVISIONAL): an entry whose name the registry records as set by a PEER is declared when
+    it is a background session and its `cwd` is the worktree the board binds to that very name. `bound` is the
+    board's ENGINEERING bindings ({name: tree}, the shared tree left out); None when the board could not be read,
+    which vouches nothing. A generated name (a title, a directory plus two characters, `name (2)`) is bound to no
+    tree, so it is never vouched."""
+    if not bound:
+        return list(entries)
+    out = []
+    for e in entries:
+        b = bound.get(e.name or "")
+        if (e.name_source == PEER and e.kind == "bg" and b and e.cwd
+                and canon(e.cwd) == canon(b)):
+            e = replace(e, vouched=True)
+        out.append(e)
+    return out
+
+
+def tree_mates(o: Entry, entries: Sequence[Entry], alive_f: Callable[[Entry], bool] = is_alive
+               ) -> Tuple[List[Entry], List[Entry]]:
+    """(other live NON-SPARE entries, live spares) whose `cwd` is `o`'s. Any name, any kind, any source."""
+    if not o.cwd:
+        return [], []
+    here = [e for e in entries if e.cwd and canon(e.cwd) == canon(o.cwd) and alive_f(e)
+            and not (e.pid == o.pid and e.file == o.file)]
+    return [e for e in here if not e.spare], [e for e in here if e.spare]
+
+
 def declared(event: dict, env, entries: Sequence[Entry]) -> Tuple[Optional[str], str, Optional[str]]:
     """(declared name, where it was read, a generated name that was NOT taken).
     Order: the hook input's `session_title`; the registry entry for the
@@ -346,7 +391,8 @@ class Reading:
 
 def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Sequence[int]],
             alive_f: Callable[[Entry], bool] = is_alive, unread: Iterable[str] = (),
-            refuse_namesakes: bool = False) -> Reading:
+            refuse_namesakes: bool = False, bound: Optional[Mapping[str, str]] = None,
+            one_tree: bool = False) -> Reading:
     """The route's reading for an act declared as `session` (see the module
     docstring for what refuses and what is only detected).
 
@@ -355,8 +401,15 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
     routes REFUSE an act while another live session runs under the acting
     session's own declared name. Off for the acts that name a recipient
     (`session_binding.actor_refusal`), which the ruling does not reach. A
-    session declaring ANOTHER name stays DETECTED under either setting."""
+    session declaring ANOTHER name stays DETECTED under either setting.
+
+    `bound` (F252 / CL-1553, PROVISIONAL): the board's engineering bindings, which vouch a peer-named background
+    session in its own bound tree (`vouch`). `one_tree` (Hussain's condition, 2026-12-22, *"one builder in one
+    worktree at one time at the time of claim"*): the claim, commit and close routes REFUSE an act whose session
+    started in a worktree `bound` names while another live NON-SPARE entry has that worktree as its cwd. A daemon
+    spare is named and never counted. The shared tree is not in `bound`, so its roles are outside the rule."""
     r = Reading(session, unread=list(unread))
+    entries = vouch(entries, bound)
     if chain is None:
         r.unread.append("the process table")
         return r
@@ -371,6 +424,19 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
                      f"holds no hand: start the session with claude -n <its board name>, or "
                      f"/rename it, then act (R-CL643-1)")
         return r
+    if one_tree and bound and o.cwd and any(canon(o.cwd) == canon(t) for t in bound.values()):
+        mates, spares = tree_mates(o, entries, alive_f)
+        if spares:
+            r.detections.append(f"{len(spares)} daemon spare(s) share this worktree "
+                                f"({', '.join(f'pid {e.pid} {e.file}' for e in spares)}): a spare, not a session, "
+                                f"not counted (CL-1553)")
+        if mates:
+            r.refusal = (f"REFUSED under {CLAUSE}, one builder in one worktree (CL-1553, PROVISIONAL on "
+                         f"R-CL643-1's extension): {len(mates) + 1} live sessions have {o.cwd} as their working "
+                         f"tree: this one (pid {o.pid}, {o.name!r}) and "
+                         f"{', '.join(f'pid {e.pid} {e.name!r} ({e.kind}, {e.file})' for e in mates)}. "
+                         f"Close the other, then act")
+            return r
     if session and o.name != session:
         holders = namesakes(session, entries, alive_f, besides=o)
         held = (f"; the live session named {session!r} is pid {', '.join(str(e.pid) for e in holders)}"
@@ -403,13 +469,35 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
     return r
 
 
+def board_bindings(unread: List[str]) -> Optional[Dict[str, str]]:
+    """F252 / CL-1553: {name: tree} of the board's ENGINEERING bindings, the shared tree left out; None (and NAMED
+    in `unread`) when the board cannot be read, which vouches nothing and applies no one-tree rule (R1, R6)."""
+    try:
+        from pathlib import Path
+        from adaptive_apex.governance import assignments as AS
+        from adaptive_apex.governance import live_root as LR
+        from adaptive_apex.governance import session_binding as SB
+        main = LR.live_root(Path(__file__).resolve().parents[2])
+        out = {}
+        for name, b in SB.bindings(AS._rows(AS.ledger_path()), main).items():
+            if b.role == SB.ENGINEERING and b.tree and canon(b.tree) != canon(main):
+                out[name] = b.tree
+        return out
+    except Exception as e:                          # noqa: BLE001 - fail closed, named
+        unread.append(f"the board's bindings ({type(e).__name__}): no peer name vouched, no one-tree rule")
+        return None
+
+
 def live_reading(session: Optional[str], *, env=None, sessions_dir: str = SESSIONS_DIR,
                  pid: Optional[int] = None, refuse_namesakes: bool = False) -> Reading:
-    """`reading` against this machine, for the act this process is running."""
+    """`reading` against this machine, for the act this process is running. The claim, commit and close routes
+    (`refuse_namesakes`) also apply the one-tree rule (CL-1553)."""
     env = os.environ if env is None else env
     if env.get("PYTEST_CURRENT_TEST") and not env.get(LIVE_UNDER_TEST):
         return Reading(session, unread=["the live reading (under pytest, by design)"])
     entries, unread = read_registry(sessions_dir)
+    bound = board_bindings(unread)
     table = process_table()
     chain = ancestors(os.getpid() if pid is None else pid, table) if table else None
-    return reading(session, entries, chain, unread=unread, refuse_namesakes=refuse_namesakes)
+    return reading(session, entries, chain, unread=unread, refuse_namesakes=refuse_namesakes, bound=bound,
+                   one_tree=refuse_namesakes)

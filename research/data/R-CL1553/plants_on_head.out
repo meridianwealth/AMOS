@@ -1,0 +1,12 @@
+tests\test_cl1553_peer_name_one_tree.py:15: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_plant_a_peer_named_bg_session_in_its_bound_tree_holds_its_name
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_plant_two_live_sessions_in_one_worktree_are_refused_whatever_their_names
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_plant_a_second_user_named_builder_in_the_tree_is_refused_too
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_a_lone_builder_beside_a_daemon_spare_acts_and_the_spare_is_named
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_a_namesake_in_another_tree_is_still_refused_cl656
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_a_peer_name_outside_its_bound_tree_or_a_generated_title_holds_nothing
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_the_board_unread_vouches_nothing_and_says_so
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_the_shared_tree_roles_are_outside_the_one_tree_rule
+FAILED tests/test_cl1553_peer_name_one_tree.py::test_twin_the_recipient_acts_keep_no_one_tree_rule
+9 failed in 1.94s

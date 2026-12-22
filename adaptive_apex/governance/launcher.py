@@ -61,14 +61,17 @@ from adaptive_apex.governance import session_state as SS
 
 LAUNCHES_REL = os.path.join("data", "governance", "launches.jsonl")
 
-#: R-CL935-1 (ruled, ee2fc766): "idle 60 minutes"
-IDLE_S = 60 * 60
-#: R-CL935-1 (ruled, ee2fc766): "at most 2 launches per session in the night window 21:00Z-10:00Z"
-NIGHT_CAP = 2
+#: R-CL935-1 (ruled, ee2fc766): ~~"idle 60 minutes"~~ (IDLE_S = 60 * 60). *Dated note, 2026-12-22 (F252 / CL-1553,
+#: session A15): RULED by Hussain, ledger addendum 1870, "10 minutes".*
+IDLE_S = 10 * 60
+#: R-CL935-1 (ruled, ee2fc766): ~~"at most 2 launches per session in the night window 21:00Z-10:00Z"~~ (NIGHT_CAP = 2).
+#: *Dated note, 2026-12-22: RULED by Hussain, ledger addendum 1881, "lets jump restarts to 5 per session".*
+NIGHT_CAP = 5
 NIGHT_START_H, NIGHT_END_H = 21, 10
 #: R-CL935-1's day window, RULED (ledger addendum 1609, b08508b1): "keep it same as night", at most 2 launches
 #: per session in the day window 10:00Z-21:00Z. Overturns the PROVISIONAL None of addendum 1582.
-DAY_CAP: Optional[int] = 2
+#: *Dated note, 2026-12-22: addendum 1881 raises it with the night cap (1609 keeps the two the same): 5.*
+DAY_CAP: Optional[int] = 5
 
 STARTED, FAILED, SKIPPED = "started", "failed", "skipped"
 LAUNCHER = "launcher"
@@ -76,7 +79,7 @@ START_PROMPT = "/build-method"
 
 # skip reasons, each the words a plant reads
 NOT_WAITING = "newest record is not a declared WAITING-CLEAR"
-NOT_IDLE_LONG = "declared WAITING-CLEAR under 60 minutes ago"
+NOT_IDLE_LONG = f"declared WAITING-CLEAR under {IDLE_S // 60} minutes ago"
 NO_AGENT = "no live agent bears the name"
 NAMESAKE = "more than one live agent bears the name (namesake)"
 INTERACTIVE = "the live agent is not a background session"
@@ -84,8 +87,8 @@ BUSY = "the live agent is not idle"
 EXCLUDED = "never launched: the assistant, or no bound tree"
 LAUNCHED_ALREADY = "already launched after its newest declaration"
 HELD = "HELD: a failed launch, until a later declaration of its own"
-NIGHT_BOUND = "night bound reached (2 launches this night)"
-DAY_BOUND = "day bound reached (2 launches this day)"
+NIGHT_BOUND = f"night bound reached ({NIGHT_CAP} launches this night)"
+DAY_BOUND = f"day bound reached ({DAY_CAP} launches this day)"
 NOTICE_PENDING = "an undelivered notice waits for it"
 NO_HAND = "no hand: no YOUR NEXT CLUSTER and not free with a pick"
 

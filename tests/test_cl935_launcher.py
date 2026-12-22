@@ -39,13 +39,20 @@ def test_p1_waiting_clear_61_minutes_launches_stop_then_start_in_its_tree():
 
 
 def test_p2_at_59_minutes_nothing():
-    d = go("2026-12-03T22:59:00Z", states=[declared("A7", "2026-12-03T22:00:00Z")])
+    # ~~at 59 minutes nothing (IDLE_S 60 minutes)~~ -- dated 2026-12-22 (F252 / CL-1553): IDLE_S RULED 10 minutes
+    # (addendum 1870). The same property one step under the bound: at 9 minutes nothing, at 10 a launch.
+    d = go("2026-12-03T22:09:00Z", states=[declared("A7", "2026-12-03T22:00:00Z")])
     assert not d.launch and d.reason == L.NOT_IDLE_LONG
+    assert L.IDLE_S == 10 * 60
+    d = go("2026-12-03T22:10:00Z", states=[declared("A7", "2026-12-03T22:00:00Z")])
+    assert d.launch, d.reason
 
 
 def test_p3_night_two_launches_already_tonight_nothing():
-    launches = [{"session": "A7", "verb": "started", "at": "2026-12-03T21:30:00Z"},
-                {"session": "A7", "verb": "started", "at": "2026-12-04T01:00:00Z"}]
+    # ~~two launches tonight bound it (NIGHT_CAP 2)~~ -- dated 2026-12-22 (F252 / CL-1553): NIGHT_CAP RULED 5
+    # (addendum 1881). The same property at the new cap: five launches tonight bound it.
+    launches = [{"session": "A7", "verb": "started", "at": f"2026-12-0{d}T{h}:00:00Z"}
+                for d, h in ((3, 21), (3, 22), (3, 23), (4, "00"), (4, "01"))]
     d = go("2026-12-04T04:00:00Z", states=[declared("A7", "2026-12-04T02:30:00Z")], launches=launches)
     assert not d.launch and d.reason == L.NIGHT_BOUND
 
@@ -102,10 +109,11 @@ def test_a_newer_non_clear_declaration_is_not_a_trigger():
 def test_p9_day_two_launches_already_today_third_refused():
     # R-CL935-1's day window RULED (addendum 1609, "keep it same as night"): at most 2 launches per session by day.
     # Replaces the PROVISIONAL no-cap twin (three launches today still launched), which the ruling overturns.
-    launches = [{"session": "A7", "verb": "started", "at": f"2026-12-03T1{h}:00:00Z"} for h in (1, 2)]
-    d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:00:00Z")], launches=launches)
+    # ~~2~~ -- dated 2026-12-22 (F252 / CL-1553): both caps RULED 5 (addendum 1881); five launches today bound it.
+    launches = [{"session": "A7", "verb": "started", "at": f"2026-12-03T1{h}:00:00Z"} for h in (0, 1, 2, 3, 4)]
+    d = go("2026-12-03T15:30:00Z", states=[declared("A7", "2026-12-03T14:30:00Z")], launches=launches)
     assert not d.launch and d.reason == L.DAY_BOUND
-    assert L.DAY_CAP == L.NIGHT_CAP == 2
+    assert L.DAY_CAP == L.NIGHT_CAP == 5
 
 
 def test_green_twin_by_day_one_launch_today_or_two_yesterday_still_launches():
