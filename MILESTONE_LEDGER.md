@@ -129502,6 +129502,6 @@ RULINGS: R-CL1558-1 (N0+): self-resolved, PROVISIONAL, READY, routed to amos-ass
 
 LEFTOVERS:
 - whether an entry with no recorded nameSource is declared (N0+ as built) waits for Hussain's ruling `RULING CL-1558`
-- the unguarded row-store read at breaktest_record.py:241 is A12's F231 `PEER A12 F231`
+- the unguarded row-store read at breaktest_record.py:241 is A12's F231 ~~`PEER A12 F231`~~ `CL-1560` *(dated 2026-12-22 about 23:55Z: the struck tag is not one of addendum 700's; the fault was logged through the door as CL-1560, F231, owner A12)*
 
 FILES. `adaptive_apex/governance/session_identity.py`, `tests/test_cl1558_no_source.py` (new), `research/data/R-CL1553/cl1558_plants_on_head.out`, `research/data/R-CL1553/cl1558_focused.txt` at 31c7713f; the note, its records, `scripts/mc_cl1558_no_source.py` and `artifacts/mc_cl1558/` (the commits above); `MILESTONE_LEDGER.md` (this addendum).
