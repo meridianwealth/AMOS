@@ -57,3 +57,15 @@ Read in full in this session by a read-only research leg (2026-12-22; rule 1833:
 | C | Singer, *Shape Up*, ch. 7 "Bets, Not Backlogs", https://basecamp.com/shapeup/2.1-chapter-07 (Basecamp sells project software). **ARGUES THE OTHER WAY** | "Really important ideas will come back to you." | Against O1's 42 rows: let unasked items lapse. Answered on our record: CL-1086's and CL-994's remaining work did not come back on its own (`research/R-CL1459-settled-residual-backlog.md`, Gap), and a provisional the list cannot see is never presented (step 1) |
 
 NOT USED: Herzig, Just & Zeller 2013, Aranda & Venolia 2009 and Bird et al. 2009, because their PDFs were fetched as binary with no text rendered. No source was found that measures a carrier for owed approvals in a tracker (grade E: worth pre-registering).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O5, the split by kind**, refined against its two breaks. Reason: it is the only option that gives every one of the 42 a carrier some reader ACTS on, without duplicating the presentation list (O1's break (a)), without a cross-repository read in a commit guard or a grammar change to a PROVISIONAL ruling (O2's breaks (b) and (c)), and without one first word over many asks (O3).
+
+Refinements:
+1. **(i) Provisionals.** The first step is the reader fix, not the declarations: the `_MADE` defect is logged through the door as its own row (draft d5), in F35-SITTING-RULING-ROUTE, which owns `alerts/rulings.py`. **No settled row is declared to that fix row**, which drops O5's break (a): a residual carried by a row about a reader is not carried. Until the fix lands, these rows stay UNDECLARED in the census, which is the honest state. After the fix, each row is re-read: an ask the list now holds unsettled is declared `none`, with the list item named in its basis and the basis saying it is carried by the presentation list, because the grammar has no other form. **That use of `none` is itself a reading Hussain may overturn**: `none` would then mean "no fault-log carrier", not "no work". It stays PROVISIONAL here. The alternative, O1 for these rows, duplicates the list.
+2. **(ii) Acts (6 distinct).** One door row each, needs-ruling NO, owner amos-assistant, as CL-1350 is. The settled rows then declare `Residual: CL-n`.
+3. **(iii) Unrecommended asks** (CL-979, CL-881, CL-910, CL-767 and any the re-read finds). One door row each, owner eng, for the four steps. The settled rows declare it.
+4. **Re-reading keeps its basis** (Tagra, step 2). Each declaration names its class and the reads file's line, and a class found wrong is corrected by a struck, dated note (S6).
+
+What this does NOT decide: whether `none` may mean "carried by the presentation list". That is the provisional reading in refinement 1, routed to amos-assistant with this note.
