@@ -3,8 +3,6 @@
 Session A9, worktree wt-A9, 2026-12-22. F28-LIVE-PATH-RESIDUE, row CL-1085. Kind: a venue order
 (drill step 6): **ask only, never built provisionally.**
 
-**Four-step: step 3 of 4**
-
 **Simulation leg:** scripts/mc_cl1085_wiring.py (pre-registered in section 4 before it exists)
 
 **What is already ruled, and is not re-opened here.** R-CL809-1, "yes for e3" (ledger addendum
@@ -384,3 +382,76 @@ C2's blocked hours.
 **What this gate cannot show:** that Kraken's stop holds the balance, triggers on our chosen
 `trigger`, or survives maintenance (K9); these stay E-grade. The B and C arms are policy logic on
 our price and outage data, not a replay of the venue.
+
+## 5. Step 4c — results, against the pre-registration 3caa8926
+
+**Run of record:** `py -3.14 scripts/mc_cl1085_wiring.py` at the gate commit a3263fab, 2026-12-22,
+seeds 20261222, 20261223 and 739972 (the run day's ordinal), 4,000 worlds a cell; output
+`artifacts/mc_cl1085_wiring/run_20261222.json`. **VERDICT GREEN**: CB1, CB2, CC1 and CC2 hold on
+every cell of every seed. B1's removal of the stop was read from the shipped code at run time
+(both `orders_to_cancel` and `DeadMan.plan` removed it).
+
+### 5.1 Arm B — the cancel paths (crossings per cell about 3,100 at d = 0.02, 2,200 at 0.05)
+
+| cell (d, episodes, length) | unprotected crossings B1 / B2 / B3 (three seeds) | p95 beyond stop, bps, B1 / B2 / B3 (seed 20261222) | B2 fills during a halt |
+|---|---|---|---|
+| 0.02, 1, 6 h | 63, 42, 41 / 0 / 16, 8, 10 | 32 / 31 / 32 | 25-28 |
+| 0.02, 1, 24 h | 95, 124, 92 / 0 / 32, 44, 28 | 32 / 31 / 32 | 64-85 |
+| 0.02, 4, 6 h | 115, 105, 120 / 0 / 43, 47, 54 | 33 / 31 / 32 | 81-98 |
+| 0.02, 4, 24 h | 328, 326, 347 / 0 / 163, 169, 182 | 47 / 31 / 33 | 304-324 |
+| 0.05, 1, 6 h | 33, 34, 45 / 0 / 8, 8, 5 | 24 / 24 / 25 | 18-19 |
+| 0.05, 1, 24 h | 70, 88, 73 / 0 / 22, 33, 29 | 29 / 24 / 26 | 55-71 |
+| 0.05, 4, 6 h | 86, 108, 82 / 0 / 38, 54, 33 | 29 / 24 / 27 | 67-90 |
+| 0.05, 4, 24 h | 263, 278, 263 / 0 / 124, 139, 113 | 68 / 24 / 30 | 243-266 |
+
+The sequenced door refused 0 sells in every cell; the P-door-unseq plant was refused 90-550
+times a cell.
+
+**Read honestly.** B2 leaves no crossing bare; B1 leaves 1-11% bare, more as halts get longer and
+more frequent. **The p95 loss advantage is material only in the frequent-and-long cells** (B1
+47-75 bps against B2's 24-32 at 4 episodes of 24 h); in the rare cells the difference is 0-2 bps,
+because only 1-3% of crossings are bare and the p95 sits in the stop's own overshoot. CB1 held
+(strictly less) in every cell, but at 0-2 bps it would not survive a materiality bar, and none
+was pre-registered. So the case for B2 rests on the bare count and the worst case, not on the
+p95. **B2's price**, reported not judged: 18-324 stop fills a cell happen while the bot is halted,
+i.e. a sell the halted bot did not decide. Each is a risk-reducing sell at the strategy's own
+level, the kind FIA §1.5 allows during a halt (F268 note Q3).
+
+### 5.2 Arm C — the restart (452-792 restarts with the stop resting, a cell)
+
+| cell (d, q) | C1 refused sells (three seeds) | C1 believed-protected-but-bare hours | C2 refused / bare | C2 blocked hours |
+|---|---|---|---|---|
+| 0.02, 0.01 | 20, 25, 31 | 462, 94, 389 | 0 / 0 | 7, 8, 8 |
+| 0.02, 0.05 | 20, 14, 33 | 2,338; 1,956; 1,252 | 0 / 0 | 7, 12, 9 |
+| 0.05, 0.01 | 23, 27, 25 | 442, 295, 465 | 0 / 0 | 13, 20, 18 |
+| 0.05, 0.05 | 24, 25, 19 | 4,189; 3,956; 4,881 | 0 / 0 | 12, 10, 17 |
+
+**Read honestly.** C1's refused sells are the stop that filled while we were down (3-7% of
+restarts): each is one refusal, and three in a row halt the bot. Its bare hours scale with the
+a-priori removal chance q, which no store measures; the refused sells do not depend on q. C2's
+cost is a blocked hour at 2% of restarts, by construction of the stated chance.
+
+### 5.3 What the results do to each recommendation (§3.3, applied as written)
+
+* **B2 stands.** Not overturned: zero bare crossings, p95 below B1 in every cell (materially only
+  in the long-halt cells), the sequenced door never refused.
+* **C2 stands.** Not overturned.
+* **A, D, E, F** were not simulated (§3.3) and stand on §1 and §2.
+
+**Agreement:** the three legs agree on B and C: the code (§1.0) shows today's paths remove a
+booked stop and a restart has no stop state to read; the sources (K7, V3, V4) say the stop holds
+the balance and the venue can be asked by our id; the simulation shows B2 and C2 remove the bare
+and refused cases. They **disagree** on how much B matters: the simulation finds the p95 gain
+immaterial unless halts are long and frequent, which no store measures (LiveBot has not run since
+2026-05-01). On A the sources disagree with each other (G1 against a bare flag; G2-G5 for a
+managed switch; G6 finds no measured effect) and no leg measures it.
+
+### 5.4 Grade index (section 2's B-graded sources, grade first; no source reaches A)
+
+| Grade | Source | Seller named |
+|---|---|---|
+| B | V1 Kraken REST AddOrder | Kraken sells exchange services |
+| B | V2 Kraken WebSocket v1 addOrder | Kraken |
+| B | V3 Kraken REST OpenOrders / QueryOrders | Kraken |
+| B | V4 Freqtrade code and stop-loss docs | none directly (open-source project) |
+| B | V6 PostgreSQL WAL documentation | none directly (free software) |

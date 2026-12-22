@@ -1,0 +1,815 @@
+{
+ "gate": "mc_cl1085_wiring",
+ "prereg": "3caa8926",
+ "quick": false,
+ "seeds": [
+  20261222,
+  20261223,
+  739972
+ ],
+ "runs": [
+  {
+   "seed": 20261222,
+   "arm_b": {
+    "d=0.02,k=1,L=6": {
+     "triggered": {
+      "B1": 3149,
+      "B2": 3149,
+      "B3": 3149
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.3259046690724,
+      "B2": 30.976526426137532,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 63,
+      "B2": 0,
+      "B3": 16
+     },
+     "B2_fills_during_halt": 28,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 120
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=1,L=24": {
+     "triggered": {
+      "B1": 3131,
+      "B2": 3131,
+      "B3": 3131
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.42371835860921,
+      "B2": 30.831657089512937,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 95,
+      "B2": 0,
+      "B3": 32
+     },
+     "B2_fills_during_halt": 68,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 105
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=6": {
+     "triggered": {
+      "B1": 3161,
+      "B2": 3161,
+      "B3": 3161
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.52153204814601,
+      "B2": 30.831657089512937,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 115,
+      "B2": 0,
+      "B3": 43
+     },
+     "B2_fills_during_halt": 85,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 408
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=24": {
+     "triggered": {
+      "B1": 3103,
+      "B2": 3103,
+      "B3": 3103
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 46.50653795090346,
+      "B2": 31.08445183513568,
+      "B3": 32.641008216470944
+     },
+     "unprotected_crossings": {
+      "B1": 328,
+      "B2": 0,
+      "B3": 163
+     },
+     "B2_fills_during_halt": 304,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 407
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=6": {
+     "triggered": {
+      "B1": 2223,
+      "B2": 2223,
+      "B3": 2223
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 24.37975573568377,
+      "B2": 23.846867872124722,
+      "B3": 25.210141403399
+     },
+     "unprotected_crossings": {
+      "B1": 33,
+      "B2": 0,
+      "B3": 8
+     },
+     "B2_fills_during_halt": 18,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 128
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=24": {
+     "triggered": {
+      "B1": 2214,
+      "B2": 2214,
+      "B3": 2214
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 29.215354167409238,
+      "B2": 23.846867872124722,
+      "B3": 26.337868448360318
+     },
+     "unprotected_crossings": {
+      "B1": 70,
+      "B2": 0,
+      "B3": 22
+     },
+     "B2_fills_during_halt": 55,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 132
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=6": {
+     "triggered": {
+      "B1": 2192,
+      "B2": 2192,
+      "B3": 2192
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 29.36458779995764,
+      "B2": 24.12622178287887,
+      "B3": 26.337868448360318
+     },
+     "unprotected_crossings": {
+      "B1": 86,
+      "B2": 0,
+      "B3": 38
+     },
+     "B2_fills_during_halt": 71,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 530
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=24": {
+     "triggered": {
+      "B1": 2179,
+      "B2": 2179,
+      "B3": 2179
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 68.42298051284105,
+      "B2": 23.846867872124722,
+      "B3": 29.627791563275792
+     },
+     "unprotected_crossings": {
+      "B1": 263,
+      "B2": 0,
+      "B3": 124
+     },
+     "B2_fills_during_halt": 243,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 489
+     },
+     "CB1": true,
+     "CB2": true
+    }
+   },
+   "arm_c": {
+    "d=0.02,q=0.01": {
+     "restarts": 464,
+     "C1": {
+      "refused": 20,
+      "bare_believed_hours": 462,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 7
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.02,q=0.05": {
+     "restarts": 452,
+     "C1": {
+      "refused": 20,
+      "bare_believed_hours": 2338,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 7
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.01": {
+     "restarts": 764,
+     "C1": {
+      "refused": 23,
+      "bare_believed_hours": 442,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 13
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.05": {
+     "restarts": 746,
+     "C1": {
+      "refused": 24,
+      "bare_believed_hours": 4189,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 12
+     },
+     "CC1": true,
+     "CC2": true
+    }
+   },
+   "green": true
+  },
+  {
+   "seed": 20261223,
+   "arm_b": {
+    "d=0.02,k=1,L=6": {
+     "triggered": {
+      "B1": 3133,
+      "B2": 3133,
+      "B3": 3133
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.3259046690724,
+      "B2": 30.976526426137532,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 42,
+      "B2": 0,
+      "B3": 8
+     },
+     "B2_fills_during_halt": 25,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 110
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=1,L=24": {
+     "triggered": {
+      "B1": 3125,
+      "B2": 3125,
+      "B3": 3125
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.89781005549694,
+      "B2": 31.08445183513568,
+      "B3": 32.264841959333346
+     },
+     "unprotected_crossings": {
+      "B1": 124,
+      "B2": 0,
+      "B3": 44
+     },
+     "B2_fills_during_halt": 85,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 97
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=6": {
+     "triggered": {
+      "B1": 3112,
+      "B2": 3112,
+      "B3": 3112
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.641008216470944,
+      "B2": 31.20467163507264,
+      "B3": 31.205893161870353
+     },
+     "unprotected_crossings": {
+      "B1": 105,
+      "B2": 0,
+      "B3": 47
+     },
+     "B2_fills_during_halt": 81,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 363
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=24": {
+     "triggered": {
+      "B1": 3095,
+      "B2": 3095,
+      "B3": 3095
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 46.818773462388215,
+      "B2": 31.205893161870353,
+      "B3": 33.60998470158623
+     },
+     "unprotected_crossings": {
+      "B1": 326,
+      "B2": 0,
+      "B3": 169
+     },
+     "B2_fills_during_halt": 313,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 439
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=6": {
+     "triggered": {
+      "B1": 2174,
+      "B2": 2174,
+      "B3": 2174
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 26.337868448360318,
+      "B2": 24.12622178287887,
+      "B3": 25.210141403399
+     },
+     "unprotected_crossings": {
+      "B1": 34,
+      "B2": 0,
+      "B3": 8
+     },
+     "B2_fills_during_halt": 19,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 123
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=24": {
+     "triggered": {
+      "B1": 2220,
+      "B2": 2220,
+      "B3": 2220
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 29.215354167409238,
+      "B2": 24.37975573568377,
+      "B3": 27.21535420340262
+     },
+     "unprotected_crossings": {
+      "B1": 88,
+      "B2": 0,
+      "B3": 33
+     },
+     "B2_fills_during_halt": 71,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 119
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=6": {
+     "triggered": {
+      "B1": 2219,
+      "B2": 2219,
+      "B3": 2219
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 29.215354167409238,
+      "B2": 26.337868448360318,
+      "B3": 26.782300241796893
+     },
+     "unprotected_crossings": {
+      "B1": 108,
+      "B2": 0,
+      "B3": 54
+     },
+     "B2_fills_during_halt": 90,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 506
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=24": {
+     "triggered": {
+      "B1": 2191,
+      "B2": 2191,
+      "B3": 2191
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 73.65368973103969,
+      "B2": 24.37975573568377,
+      "B3": 29.627791563275792
+     },
+     "unprotected_crossings": {
+      "B1": 278,
+      "B2": 0,
+      "B3": 139
+     },
+     "B2_fills_during_halt": 266,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 539
+     },
+     "CB1": true,
+     "CB2": true
+    }
+   },
+   "arm_c": {
+    "d=0.02,q=0.01": {
+     "restarts": 452,
+     "C1": {
+      "refused": 25,
+      "bare_believed_hours": 94,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 8
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.02,q=0.05": {
+     "restarts": 492,
+     "C1": {
+      "refused": 14,
+      "bare_believed_hours": 1956,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 12
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.01": {
+     "restarts": 762,
+     "C1": {
+      "refused": 27,
+      "bare_believed_hours": 295,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 20
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.05": {
+     "restarts": 763,
+     "C1": {
+      "refused": 25,
+      "bare_believed_hours": 3956,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 10
+     },
+     "CC1": true,
+     "CC2": true
+    }
+   },
+   "green": true
+  },
+  {
+   "seed": 739972,
+   "arm_b": {
+    "d=0.02,k=1,L=6": {
+     "triggered": {
+      "B1": 3019,
+      "B2": 3019,
+      "B3": 3019
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 31.205893161870353,
+      "B2": 31.20467163507264,
+      "B3": 31.20479378775241
+     },
+     "unprotected_crossings": {
+      "B1": 41,
+      "B2": 0,
+      "B3": 10
+     },
+     "B2_fills_during_halt": 25,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 110
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=1,L=24": {
+     "triggered": {
+      "B1": 3130,
+      "B2": 3130,
+      "B3": 3130
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 32.641008216470944,
+      "B2": 31.08445183513568,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 92,
+      "B2": 0,
+      "B3": 28
+     },
+     "B2_fills_during_halt": 64,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 90
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=6": {
+     "triggered": {
+      "B1": 3077,
+      "B2": 3077,
+      "B3": 3077
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 33.40414634277482,
+      "B2": 32.0218727646543,
+      "B3": 31.545097046780818
+     },
+     "unprotected_crossings": {
+      "B1": 120,
+      "B2": 0,
+      "B3": 54
+     },
+     "B2_fills_during_halt": 98,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 397
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.02,k=4,L=24": {
+     "triggered": {
+      "B1": 3107,
+      "B2": 3107,
+      "B3": 3107
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 75.29882641739714,
+      "B2": 32.3259046690724,
+      "B3": 36.13951879847906
+     },
+     "unprotected_crossings": {
+      "B1": 347,
+      "B2": 0,
+      "B3": 182
+     },
+     "B2_fills_during_halt": 324,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 369
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=6": {
+     "triggered": {
+      "B1": 2161,
+      "B2": 2161,
+      "B3": 2161
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 27.21535420340262,
+      "B2": 25.210141403399,
+      "B3": 25.210141403399
+     },
+     "unprotected_crossings": {
+      "B1": 45,
+      "B2": 0,
+      "B3": 5
+     },
+     "B2_fills_during_halt": 19,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 129
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=1,L=24": {
+     "triggered": {
+      "B1": 2190,
+      "B2": 2190,
+      "B3": 2190
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 27.28408783718706,
+      "B2": 24.37975573568377,
+      "B3": 25.210141403399
+     },
+     "unprotected_crossings": {
+      "B1": 73,
+      "B2": 0,
+      "B3": 29
+     },
+     "B2_fills_during_halt": 59,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 158
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=6": {
+     "triggered": {
+      "B1": 2145,
+      "B2": 2145,
+      "B3": 2145
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 29.215354167409238,
+      "B2": 24.37975573568377,
+      "B3": 26.782300241796893
+     },
+     "unprotected_crossings": {
+      "B1": 82,
+      "B2": 0,
+      "B3": 33
+     },
+     "B2_fills_during_halt": 67,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 550
+     },
+     "CB1": true,
+     "CB2": true
+    },
+    "d=0.05,k=4,L=24": {
+     "triggered": {
+      "B1": 2166,
+      "B2": 2166,
+      "B3": 2166
+     },
+     "p95_beyond_stop_bps": {
+      "B1": 61.32752592688057,
+      "B2": 25.210141403399,
+      "B3": 29.36458779995764
+     },
+     "unprotected_crossings": {
+      "B1": 263,
+      "B2": 0,
+      "B3": 113
+     },
+     "B2_fills_during_halt": 245,
+     "door_refused": {
+      "door_seq": 0,
+      "P-door-unseq": 522
+     },
+     "CB1": true,
+     "CB2": true
+    }
+   },
+   "arm_c": {
+    "d=0.02,q=0.01": {
+     "restarts": 500,
+     "C1": {
+      "refused": 31,
+      "bare_believed_hours": 389,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 8
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.02,q=0.05": {
+     "restarts": 462,
+     "C1": {
+      "refused": 33,
+      "bare_believed_hours": 1252,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 9
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.01": {
+     "restarts": 792,
+     "C1": {
+      "refused": 25,
+      "bare_believed_hours": 465,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 18
+     },
+     "CC1": true,
+     "CC2": true
+    },
+    "d=0.05,q=0.05": {
+     "restarts": 711,
+     "C1": {
+      "refused": 19,
+      "bare_believed_hours": 4881,
+      "blocked_hours": 0
+     },
+     "C2": {
+      "refused": 0,
+      "bare_believed_hours": 0,
+      "blocked_hours": 17
+     },
+     "CC1": true,
+     "CC2": true
+    }
+   },
+   "green": true
+  }
+ ],
+ "verdict": "GREEN",
+ "R24": {
+  "red": [
+   "B1 (today's cancel paths): unprotected crossings > 0 in every cell",
+   "B3: unprotected crossings > 0 in every cell (suspensions cancel the stop)",
+   "P-door-unseq: an operator sell sent over a resting stop; refused sells > 0 (K7)",
+   "C1 (snapshot): refused sells > 0, and believed-protected-but-bare hours > 0 where q_ext > 0"
+  ],
+  "green": [
+   "B2: unprotected crossings 0 and p95 beyond stop < B1's, every cell",
+   "the H3 door run as cancel, confirm, sell: refused sells 0",
+   "C2 (venue by client id): refused sells 0 and believed-protected-but-bare hours 0"
+  ],
+  "same_path": "each policy changes which path removes the stop and nothing else; B1's removal is read from the shipped tradeability.orders_to_cancel and DeadMan.plan, and the door's sequence from the shipped exit_plan.plan_strategy_exit",
+  "seeds": {
+   "fixed": [
+    20261222,
+    20261223
+   ],
+   "fresh": "the run day's ordinal (date.toordinal())"
+  }
+ }
+}
+VERDICT GREEN 
