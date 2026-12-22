@@ -56,3 +56,57 @@ equivalent mutants and redundant defences, full text only, addendum 1833), step 
 (pre-registration and the run).
 
 **Four-step: step 1 of 4**
+
+
+## 2. Step 2: sources, fetched and quoted
+
+Each source was read in full (addendum 1833). A research-leg agent fetched each one, and this session then
+re-checked every quote below verbatim against the PDF text, by sha256 prefix and byte count. One caution
+applies to all of them: this literature scores how adequate a TEST SUITE is against PROGRAM mutants.
+None of it studies a planted gate that guards a single invariant. Mapping it onto O1 to O4 is our
+analogy, not a finding of any paper.
+
+| Grade | Source | Read | Says | Bearing |
+|---|---|---|---|---|
+| A | Jia & Harman (2011), "An Analysis and Survey of the Development of Mutation Testing", IEEE TSE 37(5), doi 10.1109/TSE.2010.62 | full text, https://web.eecs.umich.edu/~weimerw/2020-481F/readings/mutation-testing.pdf (a course-site copy in journal layout), sha256 056ac9b99410321c, 1,181,976 bytes, 31 pp. | II-B: *"The mutation score (MS) is the ratio of the number of killed mutants over the total number of non-equivalent mutants."* III-A-4: a strongly subsuming HOM is *"only killed by a subset of the intersection of test cases that kill each FOM from which it is constructed."* IX-A: *"we seek to retain the highly valuable, so-called stubborn mutants, while filtering out those that are equivalent. However, behaviourally these two classes of mutants are highly similar."* | Excluding the equivalent plant from the score is standard (O3). A plant that is killed only when its parts are combined has a name and a definition (the shape of O1). Before excluding a plant, show it is equivalent and not merely stubborn. |
+| A | Papadakis, Kintis, Zhang, Jia, Le Traon & Harman (2019), "Mutation Testing Advances: An Analysis and Survey", Advances in Computers | full text, the authors' preprint https://mutationtesting.uni.lu/survey.pdf, sha256 63b7bfca877cd466, 1,129,278 bytes, 153 pp. | s.5: *"remove some problematic mutants, such as equivalent ... and redundant mutants, i.e., mutants that are semantically different to the original program but are subsumed by others"*. s.4: test cases kill *"a much larger ratio of complex (higher order) mutants than simple ones ... indicating that higher order mutants are of relatively lower strength than the first order ones."* s.2: *"there is no formal subsumption relation between any of the variants"* (weak, firm, strong). | ARGUES AGAINST O1 as a stronger check, and for removing redundant plants (O3). It gives O4, which judges internal state, no ordering above outcome judging. |
+| A | Madeyski, Orzeszyna, Torkar & Józala (2014), "Overcoming the Equivalent Mutant Problem", IEEE TSE 40(1), doi 10.1109/TSE.2013.44 | full text, the authors' preprint https://madeyski.e-informatyka.pl/download/Madeyski14TSE.pdf, sha256 bad1b681b1d6d6ce, 1,126,684 bytes, 22 pp. | s.8: *"the SOM approach hides some of the equivalent mutants behind killable mutants."* s.6.5: *"our second order mutants appear to be easier to kill then first order mutants."* s.9: second-order techniques improve efficiency *"at a cost in the testing strength."* Scope: *"our SOM strategies do not search for subsuming HOMs"*. | ARGUES AGAINST O1. A both-off plant that reds shows that the pair matters, and can hide whether either defence alone does. |
+| NOT USED | Jia & Harman (2009), "Higher Order Mutation Testing", IST 51(10), doi 10.1016/j.infsof.2009.04.016 | no full text reachable | Its definitions are reached second-hand, through the two rows above. | none |
+| NOT USED | Harman, Jia, Mateo & Polo (2014), "Angels and Monsters", ASE, doi 10.1145/2642937.2643008 | HTTP 403 | none | none |
+
+Nothing on our stores is a step-2 input: the plant is synthetic, and step 1's table is the measurement.
+
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Reconciliation.**
+- *The code* (what runs): two defences, CL-261's `witness_unrescaled` and the step's young hold. Each has
+  its own single-fault unit plants: `tests/test_cl243_split_window.py` for CL-261, and
+  `tests/test_cl1114_located_step.py` with `tests/test_cl1437_young_seam.py` for the step.
+- *The vault and record* (what was ruled): R24, under which every invariant keeps a RED plant, and
+  addendum 1845, which turns the step on.
+- *The sources* (what is known): exclude an equivalent plant from the score, but prove that it is
+  equivalent and not stubborn. A combined plant is weaker and can hide its parts.
+
+Where they disagree, and why. The sources' O3 assumes a suite scored by a ratio, where dropping one mutant
+costs nothing. Our gate is per-invariant: dropping S9's only plant leaves S9 with no RED plant at all,
+which R24 forbids. So pure O3 does not carry over. The objection to O1 (it hides its parts) is answered
+here by the code, not the gate: each defence's own unit plants already show it is needed, and the gate's
+plant only has to show that S9 sees the outcome.
+
+**Stubborn or equivalent, measured.** The single plant reads GREEN on 231 of 231 young rows on both seeds
+(step 1). The step's young hold holds every row that CL-261's check would have held. Within the gate's
+worlds, it is equivalent with respect to S9, not stubborn.
+
+**Recommendation: O1 with O3's reporting.**
+- `trust_witness` plants BOTH defences off: `witness_unrescaled` False and the step's young-seam
+  consult off. R24's text becomes *"neither the witness's rescale check nor the step's young hold stands:
+  a young raw split reads ALREADY_ADJUSTED (S9)"*.
+- The single-defence result is REPORTED, deciding nothing: S9 stays GREEN with either defence removed.
+  This is the gate's own record that the series is doubly defended.
+- No invariant, threshold or scope moves. Only the plant and its R24 line change.
+
+The alternative is O2: keep the plant and turn the step off inside it. It is rejected because it plants
+a configuration the live code no longer runs.
+
+**Four-step: step 3 of 4**
