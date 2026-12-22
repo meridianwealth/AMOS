@@ -5,7 +5,7 @@ B-2026-12-21 (Hussain, 2026-12-21: "okay approved"). The watch's numbers are new
 ALERTING path (none in a trading decision path), the same kind as R-CL717-1, so the reading is
 self-resolved as **R-CL1467-1, PROVISIONAL**, through the four steps, and routed to amos-assistant.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Research on record read first (per the hand): `research/R-F182-live-disk-watch.md` (A5,
 2026-11-13) and `research/R-CL742-disk-watch-four-step.md` (A5, 2026-11-17). R-CL742-1 (adopt
@@ -107,3 +107,53 @@ stores listed).
 
 No option alone both pages on the first day of the measured leak AND covers a commit-light leak
 AND names the image. Step 2 asks the sources at each break.
+
+## 2. Step 2 — research at each break, graded
+
+Sources fetched from full text by a research leg (this session, 2026-12-22) and read here. Grades
+by addendum 411's scale; B names what the publisher sells.
+
+| # | Finding (verbatim quote) | Source | Grade | Scope |
+|---|---|---|---|---|
+| S1 | "If the "\Memory\ Committed Bytes In use" performance counter is over 75%, then the system is close to running out of memory" | learn.microsoft.com/en-us/archive/technet-wiki/2248.perfguide-out-of-system-committed-memory | B (Microsoft sells Windows and Premier support; the page advertises its workshop) | no measurement behind 75 %, no duration, no rate |
+| S2 | CommitLimit "can change if memory is added or deleted, or if pagefiles have grown, shrunk, or been added. If the paging file can be extended, this is a soft limit." | learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information | B (vendor's spec of its own API) | a percentage of a soft limit moves under the watch |
+| S3 | "When the commit limit is reached, virtual allocations that commit memory fail"; "the commit limit will grow when the commit charge nears it" | Russinovich, "Pushing the Limits of Windows: Virtual Memory" (Microsoft archive blog) | B (Microsoft / Sysinternals) | gives no percentage; Vista/2008-era defaults |
+| S4 | "most resources in Windows have no fixed upper bound"; measured about 6,600 processes on 4 GB at the commit limit, about 1.2 MB of commit each | Russinovich, "Pushing the Limits of Windows: Processes and Threads" | B (Microsoft / Sysinternals) | trivial Testlimit children; no alert threshold |
+| S5 | RADAR "warns you when the system commit charge reaches a critical level"; Resolve: "This is a normal condition. No further action is required." Microsoft's own sample fired at charge 21,258,543,104 of limit 21,261,021,104 (99.99 %) | learn.microsoft.com previous-versions cc774731; archive blog mikelag "detecting-low-virtual-memory-conditions" | B (Microsoft) | trigger level undocumented; one instance |
+| S6 | 64-bit "SharedSection=1024, 20480,768"; Event 243 "logged only once per session" | learn.microsoft.com troubleshoot "desktop-heap-limitation-out-of-memory" | B (Microsoft) | gives no process count for heap exhaustion |
+| S7 | `memoryHighUtilizationThreshold: 90`, `for: '15m'` (MemAvailable, not commit) | prometheus/node_exporter docs/node-mixin config.libsonnet | C (open-source default with no rationale; sells nothing) | Linux, physical memory only |
+| S8 | windows_exporter exposes `windows_memory_committed_bytes` and `windows_memory_commit_limit_bytes`; its only alert example is physical memory "> 90" for 10m | prometheus-community/windows_exporter docs/collector.memory.md | C | NO commit alert exists in it |
+| S9 | Zabbix `{$MEMORY.UTIL.MAX}` = `90` over `min(...,5m)`; no committed-memory trigger | zabbix templates/os/windows_agent README | C (Zabbix sells support) | physical memory only |
+| S10 | Datadog: `system.mem.pagefile.total` = "Commit Limit"; "monitor both"; no threshold | docs.datadoghq.com windows-memory-metrics | C (sells SaaS monitoring) | no default monitor |
+| S11 | PELT: "computational cost which, under mild conditions, is linear in the number of observations" | Killick, Fearnhead & Eckley, arXiv 1101.1438 (JASA 2012) | A on peer review (abstract read; JASA page 403) — ABSTRACT ONLY, NOT USED for a figure | detects mean/variance shifts, not a slope |
+| S12 | Theil–Sen tolerates "arbitrary corruption of up to 29.3%" | Wikipedia (Theil 1950; Sen 1968 JASA 63:1379 not fetched) | C as read (secondary) | a slope, no alert rule |
+| S13 | **The other way:** "it's better to spend much more effort on catching symptoms than causes"; yet saturation counts, e.g. "your database will fill its hard drive in 4 hours" | sre.google/sre-book/monitoring-distributed-systems | B (Google sells cloud) | written for multi-user services with SLOs |
+
+### At each break
+
+- **O1 (lead).** The only commit percentage any source gives is S1's 75 %, unmeasured (B). RADAR
+  (S5) fires at about 99.99 % and calls it "normal": the vendor itself treats the floor as no
+  warning. Every vendor default found (S7–S9, 90 % over 5–15 min) is PHYSICAL memory, not commit;
+  nothing graded A or B supports a commit floor near 95 %. A floor stays only as the last line,
+  and at S1's level it would page healthy days (healthy peak measured 31.6 %, far under; so 75 %
+  is safe on our data — derived from data, one 5-day span).
+- **O2 (soft limit, commit-light leak).** S2 and S3: the limit is SOFT and grows with the page
+  file. On this machine it read 549.09 GB on 12-14 and today, and 511.4 GB on 12-18 (A6, the
+  row): it MOVED. A slope projected against the limit read at each sample is the form S13
+  accepts ("will fill ... in 4 hours") and our disk watch already uses. S4 shows the
+  commit-light case is real: 1.2 MB a process reaches thousands of processes long before commit
+  moves, so O2 alone is blind to it — the process count must carry that case.
+- **O3 / O4 (no fixed cap; robust slope).** S4: there is no process limit to project to, so a
+  process rule is necessarily a TREND rule with a priori numbers, said wherever they appear. S12
+  (C, secondary; the primary unread) and the impossible Processes = 1 row in our own series argue
+  for a median-based slope over a least-squares one; the decision rests on our own row, not on S12.
+  S11 (abstract only) is NOT USED for any figure.
+- **The leak's resource.** Derived from data, not a source: 549 GB over ~4,900 leaked processes
+  is ~89 MB each, about 75 × S4's trivial child. Commit, not a process cap or desktop heap (S6
+  gives no count), was what ran out on 12-14; S6 stays a scenario the simulation draws (a
+  commit-light leak), because its count is unsourced.
+- **The other way (S13).** Symptom-first alerting is the SRE position; the book's own exception is
+  saturation that is imminent. On one workstation with no SLO and one responder, the symptom
+  (loops failing to spawn) arrived as two and a half dark days nobody was told of. A cause alert
+  is kept, under S13's own condition: it must be ACTIONABLE, so the page names the images whose
+  count grew (O4's naming), which is the one fact a person can act on.
