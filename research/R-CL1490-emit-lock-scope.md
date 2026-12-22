@@ -88,3 +88,14 @@ No figure, threshold or policy moves (the 3 s and 30 s stay, and the fence compa
 ## What the mechanism does that the check does not require (R3)
 
 The row names the lock's two bounds. The mechanism changes neither of them. It moves the build out of the lock, so that every caller (the tester loop, the executor, the watcher and the CMD-006 button) waits milliseconds at most and never builds unlocked because it timed out. It fences the write, so that overlapping builds, which are now allowed, cannot replace a newer L.json with an older one. It makes the release owner-checked, and recovers a crashed holder's lock at once rather than after 30 s. All of this holds whatever the build's length becomes as the stores grow, which no choice of bound would do.
+
+### Break test F120-NIGHTLY-OVER-ITS-LIMIT#2
+- attack the check's own claim :: `tests/test_cl1490_emit_lock_scope.py::test_plant_p4_an_older_build_is_not_written_over_a_newer_emit`
+- include files I did not write :: `tests/test_command_executor.py::test_emit_lock_is_exclusive_bounded_and_recovers_a_stale_lock`
+- vary the world size :: NOT PERFORMED
+- try the obvious fix and show it is wrong :: `research/R-CL1490-emit-lock-scope.md`
+- run it where I did not write the tests :: `research/data/R-CL1490/focused_4e8247f0_plus_build.txt`
+- reproduce on the unchanged code first :: `research/data/R-CL1490/plants_on_head_4e8247f0.txt`
+- walk it on the AST, not on a string :: NOT PERFORMED
+
+(*Dated addition, 2026-12-22, session A6:* "vary the world size" was not performed: no concurrency stress with N writers was run, and the plants are deterministic. "Try the obvious fix" is the Differential's candidate 2, raising the bounds, refuted on its own terms above. "Walk it on the AST" does not apply: no static reading is involved. #1 was an accidental duplicate prescribe in the same minute.)
