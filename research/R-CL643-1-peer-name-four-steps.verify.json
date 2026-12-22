@@ -3,13 +3,31 @@
  "note": "research/R-CL643-1-peer-name-four-steps.md",
  "claims": [
   {
-   "key": "13e0216f294ec5cb",
-   "claim": "So the restated recommendation O2 + C3 stands.",
+   "key": "010000b5d57d50a3",
+   "claim": "S4, https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html, sha256 8cf7f237e65cdbba (42,424 bytes): 2 of 2 found.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Recommendation stands only in research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Only the research note records this fetch; page unreproducible",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
+  },
+  {
+   "key": "13e0216f294ec5cb",
+   "claim": "So the restated recommendation O2 + C3 stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "GREEN verdict with both contrasts red supports restated O2+C3",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "14f3114d9e38bb86",
+   "claim": "So step 2's use of the numbering rule as a guard against two --bg -n A12 starts is an EXTRAPOLATION.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Extrapolation judgment appears only in the research note",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
   },
   {
    "key": "1aae1e88037e194b",
@@ -17,17 +35,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 2246469439 o2c3 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 2246469439 o2c3 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "28749d49e6b1e77b",
+   "claim": "Dated note, 2026-12-22 about 22:25Z (session A15; amos-assistant's addendum-1833 hand check): step 2's four USED sources were re-fetched RAW, with curl, the HTML stripped of tags, scripts and styles, and every quote checked as a verbatim su",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Re-fetch check recorded only in the research note",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "29ceb3497bbf368d",
    "claim": "Seeds 1553, 20261222 and the fresh seed 2246469439, 400 worlds each.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.json",
-   "why": "worlds 400; the .out lists the three seeds",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Three seeds listed; json records 400 worlds",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "2b7298aa360b6cb1",
@@ -35,8 +62,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 20261222 o2 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 20261222 o2 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "2cdaaa8063070ac5",
@@ -44,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1553_one_tree.py",
-   "why": "Script declares o2 RED on Q6; output confirms it",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "R24 red: o2 alone allowed on Q6",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "2e8eeda8f175a355",
@@ -53,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 20261222 o2c3 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 20261222 o2c3 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "3358265a050f5c74",
@@ -62,8 +89,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1553_one_tree.py",
-   "why": "Script declares c0 RED on Q7; output confirms it",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "R24 red: c0 refuses lone builder beside spare, Q7",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "38eb68a1fef36b4b",
@@ -71,8 +98,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 1553 o2 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 1553 o2 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "39e1e5cdff32afec",
+   "claim": "S2, https://code.claude.com/docs/en/agent-view, sha256 61f38512669b7cb2 (864,568 bytes): 5 of 5 found.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Only the research note records this; page unreproducible",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
+  },
+  {
+   "key": "3a8b1ee1072689b4",
+   "claim": "The pages are kept in the session scratchpad and are not committed (addendum 1833: cite by sha256).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Addendum 1833 backs not-committed; scratchpad storage uncheckable",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
+  },
+  {
+   "key": "42b0018725ed6108",
+   "claim": "S1, https://code.claude.com/docs/en/sessions, sha256 061131efb02dc854 (425,020 bytes): 3 of 3 quotes found verbatim.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Only the research note records this fetch; page unreproducible",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
   },
   {
    "key": "48e1bea274421959",
@@ -80,8 +134,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Requirement R6 appears only in the research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Refinement R6 appears only in research note",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "493ad7eaf175138e",
@@ -89,8 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Only the research note carries the quote and 15/18",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Only the research note states quote and 15 of 18",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "4b3f54853d9c1d8d",
@@ -98,8 +152,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 1553 c0 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 1553 c0 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "4b8674411d974a45",
@@ -107,8 +161,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Agreement paragraph appears only in research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "wt-A14 store and vendor reading only in research note",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "63a525286bc82057",
@@ -116,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "VERDICT GREEN; o2c3 zero on Q6-Q9, all seeds",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "VERDICT GREEN; o2c3 all bars zero on three seeds",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "6aae313c10a64fd5",
@@ -126,7 +180,16 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
    "why": "o2 Q6 allowed 544, 596, 599 across seeds",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "725f0024e1915250",
+   "claim": "Scope, read from the raw context: the (2) numbering rule is stated for a conversation moved to the background (\"the same way /background does\"), and the \"named automatically from the prompt\" sentence for a session dispatched from agent view",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Scope reading stated only in the research note",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
   },
   {
    "key": "7f2ac7fa04796104",
@@ -134,26 +197,44 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 20261222 c0 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 20261222 c0 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "8f220fa9dbc93f6c",
    "claim": "(vi) a namesake in ANOTHER tree where an act is ALLOWED (CL-656);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1553_one_tree.py",
+   "why": "Gate Q8 tests namesake in another tree being allowed",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "8f78a2da33c9d041",
+   "claim": "C3 and CL-656 refuse that pair whatever Claude Code names it, so no recommendation rests on it.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Question (vi) appears only in the research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "CL-656 refusal is in the ledger; C3 claim is note-only",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
+  },
+  {
+   "key": "9d56410e1d727e5d",
+   "claim": "S3, https://code.claude.com/docs/en/cli-reference, sha256 d29b789498e3c278 (435,984 bytes): 3 of 3 found.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Only the research note records this fetch; page unreproducible",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
   },
   {
    "key": "a048f6d1e7e82459",
    "claim": "Record artifacts/mc_cl1553/one_tree_1dfa1a147.json (sha256 99c83f76a6341b68), console artifacts/mc_cl1553/one_tree_1dfa1a147.out.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Artifacts exist; sha256 not recomputable without Bash",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.json",
+   "why": "Files exist; sha256 prefix could not be computed",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "b16c19640c359db4",
@@ -161,8 +242,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 2246469439 c0 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 2246469439 c0 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "c18c67e35988f923",
@@ -170,8 +251,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 2246469439 o2 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 2246469439 o2 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "cb84fe27b05101c0",
@@ -179,8 +260,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
-   "why": "Figures match seed 1553 o2c3 line",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Seed 1553 o2c3 figures match exactly",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "cbdfa5233d78e1b5",
@@ -188,8 +269,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Requirement R7 appears only in the research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Refinement R7 appears only in research note",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
+  },
+  {
+   "key": "dc01264621be7d01",
+   "claim": "Two differ only by a space that tag-stripping leaves before punctuation (Ctrl+R ., my-session (2) ,).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Tag-stripping detail stated only in the research note",
+   "run": "7ff2ac88-a620-423d-b202-e4f4f4b22da1"
   },
   {
    "key": "dce844de2f55e880",
@@ -197,8 +287,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Section 5 disagreement claim only in research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Section 5 disagreement stated only in research note",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "eb4970b73224901b",
@@ -206,17 +296,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1147 rules same-name live sessions refused at routes",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "why": "Addendum 1147 rules CL-656: same-name live sessions refused",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   },
   {
    "key": "ecabdaa517d31cf0",
    "claim": "Bars, a priori: 0 on each of (iv) to (vii) for O2 + C3, on two fixed seeds and one fresh seed.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Bars text appears only in the research note",
-   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1553_one_tree.py",
+   "why": "Gate bars o2c3 at 0; seeds two fixed plus fresh",
+   "run": "3235fda5-189e-43f6-a385-6387506d5d92"
   }
  ],
  "runs": [
@@ -263,6 +353,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "3235fda5-189e-43f6-a385-6387506d5d92",
+   "cost_usd": 0.3270996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "7ff2ac88-a620-423d-b202-e4f4f4b22da1",
+   "cost_usd": 0.2516401,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
    "as_of": "2026-12-22"
   }
  ]
