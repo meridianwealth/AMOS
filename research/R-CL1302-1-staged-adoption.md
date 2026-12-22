@@ -467,3 +467,53 @@ They also agree that the fault class on record is cross-loop vocabulary, already
 by CL-1155's contract (M8). **They disagree on one point:** the literature's attribution (S3) rests on spatial
 evidence that one host lacks. O5'' therefore rests on the temporal leg alone, and its cost (B5g) is carried by
 wording, not removed.
+
+## 10. Dated note, 2026-12-22 (A10): section 2's sources re-read in full under addendum 1833
+
+Hussain's rule of 2026-12-22 (ledger addendum 1833) is that a source counts only on its full text. The re-fetch
+record (`research/R-CL1302-1-staged-adoption.refetch.json`, 37105e5b) reads S1-S3 UNFETCHABLE and S4-S9
+SUMMARY-ONLY. Section 2's quotes came through a third-party text renderer and were never checked against the
+originals. **What was done:** A10 downloaded each of the nine sources raw from the URL in section 2's table. It
+extracted the three PDFs' text with pypdf 6.16.1 and stripped the six HTML pages of tags. It then checked every
+quote in section 2 as a substring of that text, after normalising whitespace, curly quotes and hyphenation at
+line breaks. The files stay in the session scratchpad and are not committed. They are cited by sha256 prefix:
+
+| # | File read in full | sha256 prefix |
+|---|---|---|
+| S1 | upgrade-sosp21.pdf (712,845 bytes) | 8423e86e48b3 |
+| S2 | socc16-cos.pdf (343,133 bytes) | 6eeca365c795 |
+| S3 | nsdi20-paper-li.pdf (1,250,985 bytes) | f95e1e4eda45 |
+| S4 | canarying-releases page | 2129ec6fefdb |
+| S5 | sre-book introduction page | 276ea6ea9a75 |
+| S6 | practicalities-of-dark-launches page | ef1a3eaa23a1 |
+| S7 | TolerantReader page | 879cb9668a0a |
+| S8 | ParallelChange page | 4d958f564dc7 |
+| S9 | version-skew-policy page | 2ed0255ccf75 |
+
+**Result: 25 of 26 quotes are present verbatim. Three corrections follow, and none moves a finding, the
+recommendation O5'' or the gate.**
+
+- **S6, one quote is wrong by a word.** Section 2 has *"means that you're not getting a full measurement of the
+  dark launched service"*. The page reads: "This is safe, but it does mean that you're not getting a full
+  measurement of the dark launched service". The quote is corrected to that text. Its sense is unchanged. The
+  page's byline is "August 12, 2017 Adrian Hilton".
+- **S3's authorship is stated too narrowly.** Section 2 says "Authored by Microsoft about its own Azure". The
+  author line names Microsoft Azure and Microsoft Research authors, plus one academic, Peng Huang of Johns
+  Hopkins University. The self-report caveat stands, because the system and the figures are Azure's own. The
+  full text also scopes "92.4% precision and 100% recall" to data-plane rollouts, as section 2 says, and gives
+  "94.9% precision and 99.8% recall" for control-plane rollouts.
+- **S1's single-version quote is attributed too broadly.** Section 2 has *existing upgrade testing "only runs
+  test cases against a single version of the system"*. The full text's subject is narrower: "the
+  state-of-practice testing framework [18] used by modern distributed systems only runs test cases against a
+  single version of the system". The quote stands. The claim is about that framework, and is read with that
+  scope.
+
+**Scope claims checked against the full text:**
+- S1: "123 real-world upgrade failures that were previously reported by users in 8 widely" used systems.
+- S2: "597 unplanned outages that occurred within a 7-year span from 2009 to 2015", drawn from "headline news
+  and public post-mortem reports".
+
+**Grades are unchanged.** No source gained a replication on reading: S1-S3 stay "peer-reviewed, not
+replicated", and S4-S9 keep their B and C grades. **Nothing in section 2 is NOT USED for want of text.** Nothing
+was asked of amos-assistant, because every source was open-access and has now been read in full. This note does
+not re-run the R1 checker: its record stands as a record of its own fetch.
