@@ -1,0 +1,32 @@
+{
+  "gate": "mc_cl1119_1_cap",
+  "healthy": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  },
+  "plant_reds_its_hypothesis": {
+    "P-H1": true,
+    "P-H2": true,
+    "P-H3": true
+  },
+  "plants": {
+    "P-H1": {
+      "H1": false,
+      "H2": true,
+      "H3": true
+    },
+    "P-H2": {
+      "H1": true,
+      "H2": false,
+      "H3": true
+    },
+    "P-H3": {
+      "H1": true,
+      "H2": true,
+      "H3": false
+    }
+  },
+  "seed": 1119,
+  "verdict": "GREEN"
+}

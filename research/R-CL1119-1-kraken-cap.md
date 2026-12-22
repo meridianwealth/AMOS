@@ -183,3 +183,18 @@ after this section and run once.
   gate's single run is the gate's counted run 1. Nothing is fitted, so there is no draw and no
   seed can move the verdict. Seeds 1119 and 21119 are recorded for form.
 * **Record:** `artifacts/mc_cl1119_1_cap.json`, through `gate_report.write_record`.
+
+## 8. Step 4: results of the R-CL1119-1 gate against the pre-registration at 73422ad8 (gate 23336854)
+
+**Four-step: step 4 of 4, results, gate.** One run of `scripts/mc_cl1119_1_cap.py --seed 1119`
+(the gate's counted run 1), record `artifacts/mc_cl1119_1_cap.json`. **Verdict GREEN:**
+* healthy inputs: H1, H2 and H3 all hold;
+* P-H1 reds H1 only, P-H2 reds H2 only, and P-H3 reds H3 only, so each plant turns exactly its
+  own hypothesis RED.
+
+**Decision, by the rule of §5 (unchanged in §7):** O4' is presented as recommended.
+
+**Simulation leg:** scripts/mc_cl1119_1_cap.py
+
+**Agreement:** the gate, the test file's counted run (§6), the store, the venue's page and the
+code agree. The funds bound argues the other way on a different object.
