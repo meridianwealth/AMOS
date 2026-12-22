@@ -1,0 +1,10 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1470_pooled_b1.py::test_the_fresh_seeds_are_the_five_the_amendment_declares_and_none_is_seen
+FAILED tests/test_cl1470_pooled_b1.py::test_plant_one_cell_one_count_short_no_longer_reads_b1_red_when_the_pool_clears
+FAILED tests/test_cl1470_pooled_b1.py::test_twin_a_pool_where_hold_is_no_better_than_end_reads_b1_not_met
+FAILED tests/test_cl1470_pooled_b1.py::test_the_seen_seeds_never_enter_the_pooled_read
+FAILED tests/test_cl1470_pooled_b1.py::test_round_one_and_each_seeds_margin_are_reported_and_decide_nothing
+FAILED tests/test_cl1470_pooled_b1.py::test_a_pooled_plant_that_reads_over_end_fails_b1_p
+FAILED tests/test_cl1470_pooled_b1.py::test_a_missing_fresh_seed_is_refused_not_pooled_over_fewer
+FAILED tests/test_cl1470_pooled_b1.py::test_b2_and_bp_are_still_read_on_every_seed_b_runs
+8 failed in 1.89s

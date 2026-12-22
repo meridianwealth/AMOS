@@ -1,0 +1,1151 @@
+{
+ "decision": {
+  "D1_A2_over_A1": false,
+  "D2_A3_over_A2": true,
+  "D3_A2h_over_A2": true,
+  "D4_A2_over_A2d": false,
+  "D5_A2_over_A2g": false,
+  "D6_A3m_delivers_A3": true,
+  "adopted": "A3",
+  "build_matches_decision": true,
+  "gap_rule": "bounded",
+  "join": "UTC-day inner join",
+  "per_seed": {
+   "409": {
+    "A1_perm": [
+     85,
+     597
+    ],
+    "A2_perm": [
+     113,
+     797
+    ],
+    "D2_mean_abs_gain": 0.050167557354750765,
+    "D4_mean_abs_gain": 0.00020508319007871153,
+    "D5_mean_abs_gain": -0.0017335353791155127,
+    "D6_mean_abs_excess": 0.002064296959424392
+   },
+   "4090": {
+    "A1_perm": [
+     95,
+     601
+    ],
+    "A2_perm": [
+     130,
+     801
+    ],
+    "D2_mean_abs_gain": 0.05121322248294057,
+    "D4_mean_abs_gain": 0.00018942959645967507,
+    "D5_mean_abs_gain": -0.003088627380354764,
+    "D6_mean_abs_excess": 0.0013645461566507385
+   },
+   "20261027": {
+    "A1_perm": [
+     84,
+     600
+    ],
+    "A2_perm": [
+     118,
+     800
+    ],
+    "D2_mean_abs_gain": 0.051069783665074794,
+    "D4_mean_abs_gain": 0.00019450242308659233,
+    "D5_mean_abs_gain": -0.0017475218734026429,
+    "D6_mean_abs_excess": 0.001488337353377434
+   }
+  },
+  "shipped": "A3m"
+ },
+ "decision_b": {
+  "B1P_pooled_plant_red": true,
+  "B1_HOLD_over_END": true,
+  "B2_SPLIT_over_winner": false,
+  "BP_plant_red": true,
+  "adopted": "B-HOLD",
+  "build_matches_decision": true,
+  "fresh_seeds": [
+   14706,
+   14707,
+   14708,
+   14709,
+   14710
+  ],
+  "per_seed_margin": {
+   "14706": {
+    "k4": 0.0651,
+    "k8": 0.1704
+   },
+   "14707": {
+    "k4": 0.055,
+    "k8": 0.1536
+   },
+   "14708": {
+    "k4": 0.0721,
+    "k8": 0.1765
+   },
+   "14709": {
+    "k4": 0.0832,
+    "k8": 0.1707
+   },
+   "14710": {
+    "k4": 0.0761,
+    "k8": 0.1883
+   },
+   "20261027": {
+    "k4": 0.0651,
+    "k8": 0.1906
+   },
+   "409": {
+    "k4": 0.0651,
+    "k8": 0.1486
+   },
+   "4090": {
+    "k4": 0.049,
+    "k8": 0.1684
+   }
+  },
+  "pooled": {
+   "k4": {
+    "END": [
+     351,
+     4994
+    ],
+    "HOLD": [
+     0,
+     1210
+    ],
+    "margin": 0.0703,
+    "over": true,
+    "p": 1.1071643863823483e-21
+   },
+   "k8": {
+    "END": [
+     852,
+     4908
+    ],
+    "HOLD": [
+     1,
+     656
+    ],
+    "margin": 0.1721,
+    "over": true,
+    "p": 7.51716789717238e-31
+   }
+  },
+  "pooled_plant": {
+   "k4": {
+    "END": [
+     351,
+     4994
+    ],
+    "PLANT": [
+     351,
+     4994
+    ],
+    "margin": 0.0,
+    "over": false,
+    "p": 0.5
+   },
+   "k8": {
+    "END": [
+     852,
+     4908
+    ],
+    "PLANT": [
+     852,
+     4908
+    ],
+    "margin": 0.0,
+    "over": false,
+    "p": 0.5
+   }
+  },
+  "round1_every_cell_B1": false
+ },
+ "decision_d": {
+  "D7_ALIGN_adopted": true,
+  "build_matches_decision": true
+ },
+ "experiment_b": {
+  "accounted": true,
+  "by_k": {
+   "4": {
+    "B-END": {
+     "abs": 36.97273538411388,
+     "mean_abs": 0.037046829042198276,
+     "measured": 998,
+     "permissive": 65,
+     "rate": 0.06513026052104208,
+     "scored": 998
+    },
+    "B-HOLD": {
+     "abs": 0.4115708158267061,
+     "mean_abs": 0.0016867656386340415,
+     "measured": 244,
+     "permissive": 0,
+     "rate": 0.0,
+     "scored": 244
+    },
+    "B-PLANT": {
+     "abs": 36.97273538411388,
+     "mean_abs": 0.037046829042198276,
+     "measured": 998,
+     "permissive": 65,
+     "rate": 0.06513026052104208,
+     "scored": 998
+    },
+    "B-SPLIT": {
+     "abs": 26.681855057176623,
+     "mean_abs": 0.02670856362079742,
+     "measured": 999,
+     "permissive": 17,
+     "rate": 0.01701701701701702,
+     "scored": 999
+    }
+   },
+   "8": {
+    "B-END": {
+     "abs": 60.197079506411754,
+     "mean_abs": 0.06136297605138813,
+     "measured": 981,
+     "permissive": 187,
+     "rate": 0.1906218144750255,
+     "scored": 981
+    },
+    "B-HOLD": {
+     "abs": 0.13525401677342916,
+     "mean_abs": 0.0010566720060424153,
+     "measured": 128,
+     "permissive": 0,
+     "rate": 0.0,
+     "scored": 128
+    },
+    "B-PLANT": {
+     "abs": 60.197079506411754,
+     "mean_abs": 0.06136297605138813,
+     "measured": 981,
+     "permissive": 187,
+     "rate": 0.1906218144750255,
+     "scored": 981
+    },
+    "B-SPLIT": {
+     "abs": 38.37035561157328,
+     "mean_abs": 0.03840876437594923,
+     "measured": 999,
+     "permissive": 58,
+     "rate": 0.05805805805805806,
+     "scored": 999
+    }
+   }
+  },
+  "twin": true
+ },
+ "experiment_b_fresh": {
+  "14706": {
+   "accounted": true,
+   "by_k": {
+    "4": {
+     "B-END": {
+      "abs": 37.58751212965547,
+      "mean_abs": 0.0376251372669224,
+      "measured": 1000,
+      "permissive": 65,
+      "rate": 0.06506506506506507,
+      "scored": 999
+     },
+     "B-HOLD": {
+      "abs": 0.5784298503303013,
+      "mean_abs": 0.002295356548929767,
+      "measured": 252,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 252
+     },
+     "B-PLANT": {
+      "abs": 37.58751212965547,
+      "mean_abs": 0.0376251372669224,
+      "measured": 1000,
+      "permissive": 65,
+      "rate": 0.06506506506506507,
+      "scored": 999
+     },
+     "B-SPLIT": {
+      "abs": 26.875505762529368,
+      "mean_abs": 0.026902408170700068,
+      "measured": 1000,
+      "permissive": 16,
+      "rate": 0.016016016016016016,
+      "scored": 999
+     }
+    },
+    "8": {
+     "B-END": {
+      "abs": 57.1285526757489,
+      "mean_abs": 0.058653544841631315,
+      "measured": 975,
+      "permissive": 166,
+      "rate": 0.1704312114989733,
+      "scored": 974
+     },
+     "B-HOLD": {
+      "abs": 0.34088551328706923,
+      "mean_abs": 0.0025630489720832273,
+      "measured": 133,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 133
+     },
+     "B-PLANT": {
+      "abs": 57.1285526757489,
+      "mean_abs": 0.058653544841631315,
+      "measured": 975,
+      "permissive": 166,
+      "rate": 0.1704312114989733,
+      "scored": 974
+     },
+     "B-SPLIT": {
+      "abs": 36.74584517639951,
+      "mean_abs": 0.03681948414468889,
+      "measured": 999,
+      "permissive": 42,
+      "rate": 0.04208416833667335,
+      "scored": 998
+     }
+    }
+   },
+   "twin": true
+  },
+  "14707": {
+   "accounted": true,
+   "by_k": {
+    "4": {
+     "B-END": {
+      "abs": 36.45239172754276,
+      "mean_abs": 0.03645239172754276,
+      "measured": 1000,
+      "permissive": 55,
+      "rate": 0.055,
+      "scored": 1000
+     },
+     "B-HOLD": {
+      "abs": 0.5109682113229085,
+      "mean_abs": 0.002102749840835014,
+      "measured": 243,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 243
+     },
+     "B-PLANT": {
+      "abs": 36.45239172754276,
+      "mean_abs": 0.03645239172754276,
+      "measured": 1000,
+      "permissive": 55,
+      "rate": 0.055,
+      "scored": 1000
+     },
+     "B-SPLIT": {
+      "abs": 25.76318530222586,
+      "mean_abs": 0.02576318530222586,
+      "measured": 1000,
+      "permissive": 8,
+      "rate": 0.008,
+      "scored": 1000
+     }
+    },
+    "8": {
+     "B-END": {
+      "abs": 55.841610940829185,
+      "mean_abs": 0.05680733564682521,
+      "measured": 983,
+      "permissive": 151,
+      "rate": 0.1536113936927772,
+      "scored": 983
+     },
+     "B-HOLD": {
+      "abs": 0.21213142537634275,
+      "mean_abs": 0.0014938832772981884,
+      "measured": 142,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 142
+     },
+     "B-PLANT": {
+      "abs": 55.841610940829185,
+      "mean_abs": 0.05680733564682521,
+      "measured": 983,
+      "permissive": 151,
+      "rate": 0.1536113936927772,
+      "scored": 983
+     },
+     "B-SPLIT": {
+      "abs": 37.797514942540474,
+      "mean_abs": 0.037797514942540474,
+      "measured": 1000,
+      "permissive": 51,
+      "rate": 0.051,
+      "scored": 1000
+     }
+    }
+   },
+   "twin": true
+  },
+  "14708": {
+   "accounted": true,
+   "by_k": {
+    "4": {
+     "B-END": {
+      "abs": 39.30281101793365,
+      "mean_abs": 0.039381574166266184,
+      "measured": 998,
+      "permissive": 72,
+      "rate": 0.07214428857715431,
+      "scored": 998
+     },
+     "B-HOLD": {
+      "abs": 0.35051738966575663,
+      "mean_abs": 0.0015043664792521744,
+      "measured": 233,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 233
+     },
+     "B-PLANT": {
+      "abs": 39.30281101793365,
+      "mean_abs": 0.039381574166266184,
+      "measured": 998,
+      "permissive": 72,
+      "rate": 0.07214428857715431,
+      "scored": 998
+     },
+     "B-SPLIT": {
+      "abs": 27.082844542349893,
+      "mean_abs": 0.027082844542349892,
+      "measured": 1000,
+      "permissive": 21,
+      "rate": 0.021,
+      "scored": 1000
+     }
+    },
+    "8": {
+     "B-END": {
+      "abs": 60.52144736448148,
+      "mean_abs": 0.06181966022929671,
+      "measured": 979,
+      "permissive": 181,
+      "rate": 0.18488253319713993,
+      "scored": 979
+     },
+     "B-HOLD": {
+      "abs": 0.4872759625196227,
+      "mean_abs": 0.004060633020996855,
+      "measured": 120,
+      "permissive": 1,
+      "rate": 0.008333333333333333,
+      "scored": 120
+     },
+     "B-PLANT": {
+      "abs": 60.52144736448148,
+      "mean_abs": 0.06181966022929671,
+      "measured": 979,
+      "permissive": 181,
+      "rate": 0.18488253319713993,
+      "scored": 979
+     },
+     "B-SPLIT": {
+      "abs": 37.902198831619344,
+      "mean_abs": 0.03790219883161934,
+      "measured": 1000,
+      "permissive": 54,
+      "rate": 0.054,
+      "scored": 1000
+     }
+    }
+   },
+   "twin": true
+  },
+  "14709": {
+   "accounted": true,
+   "by_k": {
+    "4": {
+     "B-END": {
+      "abs": 39.84678864623354,
+      "mean_abs": 0.03992664193009373,
+      "measured": 998,
+      "permissive": 83,
+      "rate": 0.08316633266533066,
+      "scored": 998
+     },
+     "B-HOLD": {
+      "abs": 0.34535112520764455,
+      "mean_abs": 0.0014821936704190752,
+      "measured": 233,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 233
+     },
+     "B-PLANT": {
+      "abs": 39.84678864623354,
+      "mean_abs": 0.03992664193009373,
+      "measured": 998,
+      "permissive": 83,
+      "rate": 0.08316633266533066,
+      "scored": 998
+     },
+     "B-SPLIT": {
+      "abs": 27.020755534956134,
+      "mean_abs": 0.027020755534956135,
+      "measured": 1000,
+      "permissive": 15,
+      "rate": 0.015,
+      "scored": 1000
+     }
+    },
+    "8": {
+     "B-END": {
+      "abs": 58.357339320507315,
+      "mean_abs": 0.05930623914685703,
+      "measured": 984,
+      "permissive": 168,
+      "rate": 0.17073170731707318,
+      "scored": 984
+     },
+     "B-HOLD": {
+      "abs": 0.10738633839793646,
+      "mean_abs": 0.0008260487569072035,
+      "measured": 130,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 130
+     },
+     "B-PLANT": {
+      "abs": 58.357339320507315,
+      "mean_abs": 0.05930623914685703,
+      "measured": 984,
+      "permissive": 168,
+      "rate": 0.17073170731707318,
+      "scored": 984
+     },
+     "B-SPLIT": {
+      "abs": 38.67483586292241,
+      "mean_abs": 0.03875234054401043,
+      "measured": 998,
+      "permissive": 45,
+      "rate": 0.045090180360721446,
+      "scored": 998
+     }
+    }
+   },
+   "twin": true
+  },
+  "14710": {
+   "accounted": true,
+   "by_k": {
+    "4": {
+     "B-END": {
+      "abs": 39.342005001377224,
+      "mean_abs": 0.03938138638776499,
+      "measured": 999,
+      "permissive": 76,
+      "rate": 0.07607607607607608,
+      "scored": 999
+     },
+     "B-HOLD": {
+      "abs": 0.28779832653444154,
+      "mean_abs": 0.0011558165724274761,
+      "measured": 249,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 249
+     },
+     "B-PLANT": {
+      "abs": 39.342005001377224,
+      "mean_abs": 0.03938138638776499,
+      "measured": 999,
+      "permissive": 76,
+      "rate": 0.07607607607607608,
+      "scored": 999
+     },
+     "B-SPLIT": {
+      "abs": 26.39864284058382,
+      "mean_abs": 0.026398642840583818,
+      "measured": 1000,
+      "permissive": 16,
+      "rate": 0.016,
+      "scored": 1000
+     }
+    },
+    "8": {
+     "B-END": {
+      "abs": 61.87233024003362,
+      "mean_abs": 0.06262381603242269,
+      "measured": 988,
+      "permissive": 186,
+      "rate": 0.1882591093117409,
+      "scored": 988
+     },
+     "B-HOLD": {
+      "abs": 0.2001736066229778,
+      "mean_abs": 0.0015280427986486857,
+      "measured": 131,
+      "permissive": 0,
+      "rate": 0.0,
+      "scored": 131
+     },
+     "B-PLANT": {
+      "abs": 61.87233024003362,
+      "mean_abs": 0.06262381603242269,
+      "measured": 988,
+      "permissive": 186,
+      "rate": 0.1882591093117409,
+      "scored": 988
+     },
+     "B-SPLIT": {
+      "abs": 39.44159357132973,
+      "mean_abs": 0.03944159357132973,
+      "measured": 1000,
+      "permissive": 54,
+      "rate": 0.054,
+      "scored": 1000
+     }
+    }
+   },
+   "twin": true
+  }
+ },
+ "experiment_d": {
+  "DP_red": true,
+  "align_fxoff_perm": 0,
+  "align_fxoff_scored": 200,
+  "fxoff_cells": 200,
+  "head_fxoff_wrong": 200,
+  "long": {
+   "align_perm": 0,
+   "align_scored": 4,
+   "head_perm": 4,
+   "head_scored": 4
+  },
+  "twin": true,
+  "unrel_held": true
+ },
+ "head_commit": "6f199556",
+ "part_c": {
+  "C1": true,
+  "CP1_red": true,
+  "CP2_red": true,
+  "blocks": 36640
+ },
+ "prereg_sha1": "9b146d599e9196e8212770eab251033cf61f3411",
+ "r24": {
+  "green": [
+   "D7: the daily join through the reader is right on the day-late file, unchanged elsewhere",
+   "C1: a SINGLE rule's 4h/8h P&L splits exactly into hourly P&L",
+   "BI: blocks ending on the member's own closes, B-HOLD cuts nothing and equals B-END",
+   "I4: a daily candidate's record equals HEAD's on every HEAD field",
+   "I5: a gap-free aligned 00:00 member, the build equals the oracle exactly",
+   "I1-I3, I6, I7 under the shipped arm on every seed"
+  ],
+  "red": [
+   "DP: an unrelated member read aligned is paired by the daily join (I2's test)",
+   "CP1: positions shifted one block refuse the split",
+   "CP2: another series' hourly closes under the same keys refuse the split",
+   "BP: the B-HOLD with a resampled block's span read as native reproduces B-END",
+   "B1-P (amendment 8): B-PLANT pooled over the fresh seeds does NOT read over B-END at either k",
+   "P-stamped: M-fxoff paired as stamped breaks I7 (on 16,000-day worlds)",
+   "P-unrel: the reader returning M-unrel as aligned breaks I2",
+   "P-silent: an absent or raising reader treated as aligned breaks I3",
+   "P-edge: a bar starting AT a close folded into the earlier window breaks I6"
+  ],
+  "same_path": "judge.g4_correlation_to_book with one member a call; each plant patches one helper of the build or feeds the reader a false state",
+  "seeds": {
+   "fixed": [
+    20261027,
+    409
+   ],
+   "fresh": "4090, fixed in the pre-registration; experiment B's B1 (amendment 8) pooled over 14706-14710, declared before any run on them"
+  }
+ },
+ "result": {
+  "a0_all_calendar": true,
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "I7": true,
+   "deterministic": true
+  },
+  "p_stamped_permissive_of_measured": [
+   6,
+   6
+  ],
+  "plants_red": {
+   "P-edge": true,
+   "P-silent": true,
+   "P-stamped": true,
+   "P-unrel": true
+  },
+  "seed": 20261027,
+  "summary": {
+   "A1": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": null,
+     "bias_ci99": null,
+     "cells": 200,
+     "mean_abs": null,
+     "measured": 0,
+     "permissive": 0,
+     "scored": 0
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A2": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": -0.03218577691613708,
+     "bias_ci99": [
+      -0.045107502170982784,
+      -0.019248917915223037
+     ],
+     "cells": 200,
+     "mean_abs": 0.06135795944192079,
+     "measured": 200,
+     "permissive": 34,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A2d": {
+    "M-au": {
+     "bias": -0.12314506165730996,
+     "bias_ci99": [
+      -0.17754772261683222,
+      -0.0687424006977877
+     ],
+     "cells": 200,
+     "mean_abs": 0.12314506165730996,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": -0.003080346619589419,
+     "bias_ci99": [
+      -0.00657876709019895,
+      -0.000282303704121674
+     ],
+     "cells": 200,
+     "mean_abs": 0.00839947627510281,
+     "measured": 200,
+     "permissive": 1,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.037948350783936914,
+     "bias_ci99": [
+      -0.05079528718167751,
+      -0.025790783903563756
+     ],
+     "cells": 200,
+     "mean_abs": 0.05771342067098347,
+     "measured": 200,
+     "permissive": 28,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": -0.03320258854984097,
+     "bias_ci99": [
+      -0.0460216885432875,
+      -0.020397025427553936
+     ],
+     "cells": 200,
+     "mean_abs": 0.061842104523585004,
+     "measured": 200,
+     "permissive": 35,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05937799665071251,
+     "bias_ci99": [
+      -0.07706062694961942,
+      -0.04300106218824396
+     ],
+     "cells": 200,
+     "mean_abs": 0.08492491527112868,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A2g": {
+    "M-au": {
+     "bias": -0.03577983189812216,
+     "bias_ci99": [
+      -0.1105305466346123,
+      0.08835016349682243
+     ],
+     "cells": 200,
+     "mean_abs": 0.1059782980271217,
+     "measured": 4,
+     "permissive": 2,
+     "scored": 4
+    },
+    "M-crypto": {
+     "bias": -0.0035408649239287975,
+     "bias_ci99": [
+      -0.0076475270290382365,
+      4.76743390755556e-05
+     ],
+     "cells": 200,
+     "mean_abs": 0.012715504239196953,
+     "measured": 200,
+     "permissive": 2,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.04076651511285479,
+     "bias_ci99": [
+      -0.05329399816449523,
+      -0.028920180795558068
+     ],
+     "cells": 200,
+     "mean_abs": 0.06057750191673242,
+     "measured": 200,
+     "permissive": 30,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": -0.036577102847066396,
+     "bias_ci99": [
+      -0.04958672993808717,
+      -0.02331441536401343
+     ],
+     "cells": 200,
+     "mean_abs": 0.06465073202549966,
+     "measured": 200,
+     "permissive": 37,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.055391962293559575,
+     "bias_ci99": [
+      -0.07016127762887771,
+      -0.04081949797584242
+     ],
+     "cells": 200,
+     "mean_abs": 0.07449959204559091,
+     "measured": 199,
+     "permissive": 54,
+     "scored": 199
+    }
+   },
+   "A2h": {
+    "M-au": {
+     "bias": -0.12256710690651135,
+     "bias_ci99": [
+      -0.17719199398619268,
+      -0.06794221982683002
+     ],
+     "cells": 200,
+     "mean_abs": 0.12256710690651135,
+     "measured": 2,
+     "permissive": 1,
+     "scored": 2
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": -0.038306171637972994,
+     "bias_ci99": [
+      -0.05138221208590145,
+      -0.02623509833681287
+     ],
+     "cells": 200,
+     "mean_abs": 0.05800345664785917,
+     "measured": 200,
+     "permissive": 27,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": null,
+     "bias_ci99": null,
+     "cells": 200,
+     "mean_abs": null,
+     "measured": 0,
+     "permissive": 0,
+     "scored": 0
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": -0.05881409045834318,
+     "bias_ci99": [
+      -0.07669073387213285,
+      -0.04251815279883541
+     ],
+     "cells": 200,
+     "mean_abs": 0.08453742171864051,
+     "measured": 198,
+     "permissive": 56,
+     "scored": 198
+    }
+   },
+   "A3": {
+    "M-au": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-crypto": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    }
+   },
+   "A3m": {
+    "M-au": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-crypto": {
+     "bias": -0.0006873782994520366,
+     "bias_ci99": [
+      -0.0030078875014628347,
+      0.0016141504198436338
+     ],
+     "cells": 200,
+     "mean_abs": 0.00744168676688717,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fx": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-fxoff": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    },
+    "M-unrel": {
+     "cells": 200,
+     "measured": 0
+    },
+    "M-us": {
+     "bias": 0.0,
+     "bias_ci99": [
+      0.0,
+      0.0
+     ],
+     "cells": 200,
+     "mean_abs": 0.0,
+     "measured": 200,
+     "permissive": 0,
+     "scored": 200
+    }
+   }
+  },
+  "worlds": 200
+ },
+ "verdict": "GREEN"
+}

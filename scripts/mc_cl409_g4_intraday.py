@@ -5,7 +5,8 @@ r"""F02 / CL-409: g4 for an INTRADAY candidate (pre-registered).
     py -3.14 scripts/mc_cl409_g4_intraday.py --seeds 7 --worlds 20   # quick
 
 Pre-registered in `artifacts/mc_cl409_g4_intraday/preregistration.md`
-(version 3 with amendments 1 and 2); its SHA-1 over LF-normalised bytes
+(version 3 with amendments 1-8; amendment 8, 2026-12-22, reads decision B's
+B1 pooled over fresh seeds, F118 / CL-1470); its SHA-1 over LF-normalised bytes
 (`prereg_sha1.txt`) is checked before the gate runs, which refuses on a
 mismatch.
 
@@ -67,6 +68,7 @@ R24 = {
             "CP1: positions shifted one block refuse the split",
             "CP2: another series' hourly closes under the same keys refuse the split",
             "BP: the B-HOLD with a resampled block's span read as native reproduces B-END",
+            "B1-P (amendment 8): B-PLANT pooled over the fresh seeds does NOT read over B-END at either k",
             "P-stamped: M-fxoff paired as stamped breaks I7 (on 16,000-day worlds)",
             "P-unrel: the reader returning M-unrel as aligned breaks I2",
             "P-silent: an absent or raising reader treated as aligned breaks I3",
@@ -80,7 +82,8 @@ R24 = {
               "I1-I3, I6, I7 under the shipped arm on every seed"],
     "same_path": "judge.g4_correlation_to_book with one member a call; each plant "
                  "patches one helper of the build or feeds the reader a false state",
-    "seeds": {"fixed": [20261027, 409], "fresh": "4090, fixed in the pre-registration"},
+    "seeds": {"fixed": [20261027, 409], "fresh": "4090, fixed in the pre-registration; experiment B's B1 "
+              "(amendment 8) pooled over 14706-14710, declared in amendment 8 before any of them was used"},
 }
 
 
@@ -541,6 +544,12 @@ def plants(seed: int) -> dict:
 # --------------------------------------------------------------------------
 
 B_KS = (4, 8)
+# Amendment 8 (2026-12-22, F118 / CL-1470, RULED by Hussain in ledger addendum 1845 item (10), "3"): B1 is read
+# POOLED per k over these fresh seeds, chosen a priori as the next five after R-CL1470-1's test seeds 14701-14705
+# and declared in the amendment before any run on them. The gate's own SEEDS still run experiment B; on them B1's
+# every-cell form is ROUND 1, reported and deciding nothing.
+B_FRESH = (14706, 14707, 14708, 14709, 14710)
+B_MARGIN, B_P = 0.05, 0.01                       # B1's registered margin and bar (amendment 5), unchanged
 
 
 def blocks(cand, k, phase):
@@ -630,18 +639,47 @@ def run_b_seed(seed: int, worlds: int) -> dict:
     return {"by_k": res, "twin": twin, "accounted": accounted}
 
 
-def decide_b(results: dict) -> dict:
-    b1, b2, bp = [], [], []
-    for r in results.values():
+def _pooled_over(results: dict, seeds, k: int, a: str, b: str) -> dict:
+    """Arm `a` against arm `b` at k, counts summed over `seeds`: is a's permissive rate over b's by B1's rule?"""
+    xa = sum(results[s]["by_k"][k][a]["permissive"] for s in seeds)
+    na = sum(results[s]["by_k"][k][a]["scored"] for s in seeds)
+    xb = sum(results[s]["by_k"][k][b]["permissive"] for s in seeds)
+    nb = sum(results[s]["by_k"][k][b]["scored"] for s in seeds)
+    margin = (xa / na if na else 0.0) - (xb / nb if nb else 0.0)
+    p = two_prop_p(xa, na, xb, nb)
+    return {"margin": round(margin, 4), "p": p, "over": bool(na and nb and margin >= B_MARGIN and p < B_P),
+            a.split("-")[1]: [xa, na], b.split("-")[1]: [xb, nb]}
+
+
+def decide_b(results: dict, fresh=B_FRESH) -> dict:
+    """Decision B under amendment 8: B1 and B1-P pooled over `fresh`; B2 and BP on every seed B ran.
+
+    Refuses (ValueError) when a declared fresh seed has no result: a pool over fewer seeds than were declared is
+    not the registered test."""
+    missing = [s for s in fresh if s not in results]
+    if missing:
+        raise ValueError(f"decision B: declared fresh seed(s) {missing} not run; B1 is pooled over all of {list(fresh)}")
+    round1, b2, bp, margins = [], [], [], {}
+    for s, r in results.items():
+        margins[str(s)] = {}
         for k in B_KS:
-            e, h, s, p = (r["by_k"][k][a] for a in ("B-END", "B-HOLD", "B-SPLIT", "B-PLANT"))
-            b1.append((e["rate"] or 0) - (h["rate"] or 0) >= 0.05
-                      and two_prop_p(e["permissive"], e["scored"], h["permissive"], h["scored"]) < 0.01)
-            b2.append(s["mean_abs"] is not None and s["mean_abs"] <= 0.02 and (s["rate"] or 0) <= 0.05)
+            e, h, sp, p = (r["by_k"][k][a] for a in ("B-END", "B-HOLD", "B-SPLIT", "B-PLANT"))
+            m = (e["rate"] or 0) - (h["rate"] or 0)
+            margins[str(s)][f"k{k}"] = round(m, 4)
+            if s not in fresh:      # ROUND 1: the every-cell B1 as registered in amendment 5, deciding nothing
+                round1.append(m >= B_MARGIN
+                              and two_prop_p(e["permissive"], e["scored"], h["permissive"], h["scored"]) < B_P)
+            b2.append(sp["mean_abs"] is not None and sp["mean_abs"] <= 0.02 and (sp["rate"] or 0) <= 0.05)
             # the plant must lose B1's margin: it reproduces B-END
             bp.append(not ((p["rate"] or 0) - (h["rate"] or 0) < 0.05 and p["rate"] != e["rate"]) and
                       (e["rate"] or 0) - (p["rate"] or 0) < 0.05)
-    d = {"B1_HOLD_over_END": all(b1), "B2_SPLIT_over_winner": all(b2), "BP_plant_red": all(bp)}
+    pooled = {f"k{k}": _pooled_over(results, fresh, k, "B-END", "B-HOLD") for k in B_KS}
+    plant = {f"k{k}": _pooled_over(results, fresh, k, "B-END", "B-PLANT") for k in B_KS}
+    d = {"B1_HOLD_over_END": all(v["over"] for v in pooled.values()),
+         "B1P_pooled_plant_red": not any(v["over"] for v in plant.values()),
+         "B2_SPLIT_over_winner": all(b2), "BP_plant_red": all(bp),
+         "round1_every_cell_B1": bool(round1) and all(round1),
+         "fresh_seeds": list(fresh), "pooled": pooled, "pooled_plant": plant, "per_seed_margin": margins}
     win = "B-HOLD" if d["B1_HOLD_over_END"] else "B-END"
     d["adopted"] = "B-SPLIT" if d["B2_SPLIT_over_winner"] else win
     d["build_matches_decision"] = d["adopted"] == "B-HOLD"
@@ -803,7 +841,8 @@ def main(argv=None) -> int:
                                     if k != "_err"}, sort_keys=True))
     dec = decide(results)
     shipped = dec["shipped"]
-    b_results = {s: run_b_seed(s, a.worlds) for s in seeds}
+    # amendment 8: experiment B runs on the gate's seeds (round 1, B2, BP) AND the declared fresh seeds (B1, B1-P)
+    b_results = {s: run_b_seed(s, a.worlds) for s in dict.fromkeys(seeds + B_FRESH)}
     dec_b = decide_b(b_results)
     for s, rb in b_results.items():
         print(f"B seed {s}: twin {rb['twin']} accounted {rb['accounted']}")
@@ -812,7 +851,7 @@ def main(argv=None) -> int:
                                None if v["mean_abs"] is None else round(v["mean_abs"], 4))
                          for arm, v in rb["by_k"][k].items()})
     print(f"decision B: {json.dumps(dec_b)}")
-    b_ok = (dec_b["build_matches_decision"] and dec_b["BP_plant_red"]
+    b_ok = (dec_b["build_matches_decision"] and dec_b["BP_plant_red"] and dec_b["B1P_pooled_plant_red"]
             and all(rb["twin"] and rb["accounted"] for rb in b_results.values()))
     c_results = {s: run_c(s) for s in seeds}
     for s, rc in c_results.items():
@@ -854,6 +893,7 @@ def main(argv=None) -> int:
         for s, r in out.items():
             rec = {"prereg_sha1": sha, "head_commit": HEAD_COMMIT, "result": r,
                    "decision": dec, "experiment_b": b_results[s], "decision_b": dec_b,
+                   "experiment_b_fresh": {str(f): b_results[f] for f in B_FRESH},
                    "part_c": c_results[s], "experiment_d": d_results[s], "decision_d": dec_d,
                    "verdict": verdict, "r24": R24}
             write_record(json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n",
