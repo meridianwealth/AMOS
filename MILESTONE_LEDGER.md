@@ -127819,3 +127819,36 @@ LEFTOVERS:
 - ownership from kernel membership (the release env's job object, as systemd's control group), which R4 and R5 of the note argue for over any parent-pid read. Not built: the two fail-closed rules close the defect on the record `LIMIT — the manager holds no job handle to query`
 - why taskkill /T /F left cross_asset 16012 and five others running is not measured: the return code was discarded until now, and the next failure is recorded with it `LIMIT — needs the next failed kill`
 - whether low virtual memory is what makes the process snapshot fail is an inference: no source and no record shows it, and the new tree_read_failed field measures it at the next failure `LIMIT — needs the next failed read`
+
+## Addendum 1853 — F247 / CL-1466 FIXED at 8ff4156d: an extending claim waits its turn in the CL-930 queue, and a claimant yields only when waiting would close a cycle (session A14, worktree wt-A14, 2026-12-22)
+
+**The row.** CL-1466 (F247-CLAIM-RULING-CHECK-NEW-CLUSTER, eng, no ruling; dispatched from batch B-2026-12-21, Hussain "okay approved"). `adaptive_apex/governance/fold_claims.py` `decide` read reservations only for a claimant holding nothing (`if mine is None`) and skipped every waiter that held (`wk in st.active`). Between two extending holders there was no queue: on 2026-12-18, A1/F341 was granted `benchmark.py::FAULT_CLASS` past A14/F18 (live claims ledger rows 5577-5592).
+
+**Measured** (live claims ledger, 5,933 rows, sha256 prefix 7da28ac11a12cd1e): 1,745 extending grants, 98 of them past an earlier waiter that did not wait on the extender.
+
+**Built** (8ff4156d):
+- `decide`: the reservation binds every claimant, and a holding waiter reserves what it wants. The blanket deadlock exemption is made exact by `_reaches`, a walk over the recorded waits-for edges: a reservation whose waiter reaches the claimant is skipped.
+- `decide`'s yield rule: a claimant yields only when a waiting holder reaches it.
+- `reserved_by_waiting` (the commit route, CL-985) honours a holding waiter's unheld wants.
+
+**Two trials, both counted.**
+- **Trial 1** (queue alone; `scripts/mc_cl1466_extender_wait.py`, pre-registered at 070f30e9): FAILED, not adopted. The gap closed (420 overtakes to 0), but yields rose 57% (2,062 to 3,233), because the old yield rule yielded on any waiting holder.
+- **Trial 2** (queue plus exact yield; `scripts/mc_cl1466_exact_yield.py`, pre-registered at feb88d2b after trial 1's result, disclosed): PASS on seeds 1466 and 1467 and fresh 1524139713. Overtakes 420 to 0 (203 to 0 fresh); yields 2,062 to 155 (878 to 68); per-world max wait -0.784 (se 0.103). No stall, no unsafe pair.
+
+**Research.** Read in full, under addendum 1833: PostgreSQL `lmgr/README` (B) — holders queue "in order of arrival", and a request is cancelled only on a real cycle. Linux `mutex-design.rst` (B, the other way) — optimistic spinning, which does not transfer. Gray & Reuter and Coffman et al. are NOT USED (not read). The break-test, the Agreement line and the scenario coverage are in `research/R-CL1466-extender-wait-order.md`.
+
+**Beyond the check (R3):** transitive cycles; the commit route; the exact yield rule.
+
+**Proof.** `tests/test_cl1466_extender_wait_order.py`, 11 tests: 7 plants RED and 4 twins green on 070f30e9's `fold_claims.py`; 11 passed after the build. Focused (`tools/suite_time.py focused --run -n 4`, test-select-5 direct, 20 files for 4 paths): 477 collected, 477 passed. Not a closure set.
+
+**Also in this hand, under addendum 1833** (commit 070f30e9): dated notes marking abstract-depth sources NOT USED in `research/R-CL882-outside-repair-prediction.md` (Barr 2015, Tan 2007, Wen 2019) and `research/R-CL114-freeze-board-unread.md` (Wickens 2009, Parasuraman & Riley 1997). amos-assistant has since supplied the R-CL882 full texts. They are read and recorded in a later dated note.
+
+**Learn (step 23).** The fault was found by a session waiting on its own claim (A14), so it is a human-visible find: the plant class is "an earlier waiter overtaken by a later one".
+
+RULINGS: none yet. CL-1466 is eng, needs_ruling no. No number in a decision path moves; the yield rule's change is a deadlock-avoidance mechanism with no recorded ruling (ledger searched for the yield rule; its record is b35997a38, `research/R-WAVE-CLAIMS.md`).
+
+FILES. `adaptive_apex/governance/fold_claims.py`, `tests/test_cl1466_extender_wait_order.py`, `scripts/mc_cl1466_extender_wait.py`, `scripts/mc_cl1466_exact_yield.py`, `research/R-CL1466-extender-wait-order.md`, `research/R-CL882-outside-repair-prediction.md`, `research/R-CL114-freeze-board-unread.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- a stale WAITING claim (a session that died while waiting) now delays extending claimants as well as new ones, until amos-assistant releases it; the remedy is unchanged (fold_claim.py status shows it) `LIMIT — no liveness reading for a waiter exists in the claims ledger`
+- the gate's worlds poll every tick, but live sessions poll on notices and minutes, so the size of the live improvement is unmeasured until the claims ledger has run under the build `LIMIT — needs a month of the live claims ledger`
