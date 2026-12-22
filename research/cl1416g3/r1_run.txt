@@ -1,0 +1,6 @@
+S01 UNFETCHABLE   https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf  PDF returned as unreadable binary; no verbatim text obtained
+S02 UNFETCHABLE   https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf  PDF returned as unreadable binary; no verbatim text obtained
+S03 UNFETCHABLE   https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf  PDF returned as unreadable binary; no verbatim text obtained
+S04 UNFETCHABLE   https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf  PDF returned as unreadable binary; no verbatim text obtained
+S05 UNFETCHABLE   https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf  PDF returned as unreadable binary; no verbatim text obtained
+wrote R-CL1416-3-g3-readings.refetch.json: commit it with the note

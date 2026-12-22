@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1416-3-g3-readings.md",
+ "rows": [
+  {
+   "key": "22e31756504b3305",
+   "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text obtained",
+   "run": "9f9254f3-3c6e-415d-a733-b75bffab43a6"
+  },
+  {
+   "key": "4377dcd17dd40769",
+   "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text obtained",
+   "run": "9f9254f3-3c6e-415d-a733-b75bffab43a6"
+  },
+  {
+   "key": "6d1afe33bfc00583",
+   "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text obtained",
+   "run": "9f9254f3-3c6e-415d-a733-b75bffab43a6"
+  },
+  {
+   "key": "8229572f7aa6af11",
+   "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text obtained",
+   "run": "9f9254f3-3c6e-415d-a733-b75bffab43a6"
+  },
+  {
+   "key": "b8424358cf751379",
+   "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable binary; no verbatim text obtained",
+   "run": "9f9254f3-3c6e-415d-a733-b75bffab43a6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9f9254f3-3c6e-415d-a733-b75bffab43a6",
+   "cost_usd": 0.152664,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+VERIFIED     scripts/mc_r_cl1416_3_settle.py          Commands: py -3.14 scripts/mc_r_cl1416_3_settle.py --live <live root> 
+VERIFIED     scripts/mc_r_cl1416_3_settle.py          Simulation leg: scripts/mc_r_cl1416_3_settle.py
+VERIFIED     artifacts/gates/r_cl1416_3_settle_red_20 Records: artifacts/gates/r_cl1416_3_settle_2026-12-22.json and artifac
+VERIFIED     adaptive_apex/prospecting/cutover_compar P1: O1, as built. UNREAD is recorded, is not a miss, and keeps shadow.
+LEAD         research/R-CL1416-3-g3-readings.md       Four-step: step 4 of 4
+VERIFIED     adaptive_apex/prospecting/cutover_compar P3: L1, as built. Log beside the pre-registration, and add no eighth k
+VERIFIED     research/data/R-CL1416/r3_step1_pool_lag research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt
+VERIFIED     data/loop_state/bg_progress.jsonl        the creation loop's progress days in 2026-Q4 (data/loop_state/bg_progr
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 C1 holds: S1' is at most 0.001 everywhere (≤ 0.01).
+VERIFIED     adaptive_apex/prospecting/cutover_compar S1': a closed phase is FINAL once two consecutive reads agree to the c
+VERIFIED     research/data/R-CL1416/r3_gate_run_2026- Printed: research/data/R-CL1416/r3_gate_run_2026-12-22.txt and researc
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 S1' settles a mean of 4.71-4.76 days after the boundary;
+VERIFIED     MILESTONE_LEDGER.md                      O1's own break (two phases pass with no verdict) is answered by the ac
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 Measured input: the creation loop had 2 down days in 70 (q = 0.0286, 2
+VERIFIED     artifacts/gates/r_cl1416_3_settle_red_20 The RED plant reads RED-AS-EXPECTED (S1' as a coin, mismatch 0.48-0.53
+VERIFIED     adaptive_apex/prospecting/cutover_compar As built and as simulated: a progress day on or after the earlier read
+VERIFIED     adaptive_apex/prospecting/cutover_compar What this does to the recommendation, as section 4 said before the run
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 on the upper-bound lags, S1' is at most 0.0005 and S2 reaches 0.0595;
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 Run 2026-12-22.
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 P(final verdict differs from the complete read), 2,000 phases, lower-b
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 P(final verdict differs from the complete read), 2,000 phases, lower-b
+VERIFIED     artifacts/gates/r_cl1416_3_settle_2026-1 P(final verdict differs from the complete read), 2,000 phases, lower-b
+wrote R-CL1416-3-g3-readings.verify.json: commit it with the note

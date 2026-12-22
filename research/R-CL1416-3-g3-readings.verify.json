@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "note": "research/R-CL1416-3-g3-readings.md",
+ "claims": [
+  {
+   "key": "07d01f67110a2464",
+   "claim": "Commands: py -3.14 scripts/mc_r_cl1416_3_settle.py --live <live root> --fresh 20261222, and the same with --plant-coinflip.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1416_3_settle.py",
+   "why": "Docstring and argparse show --live, --fresh, --plant-coinflip",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "0fbf6dabc1f1f566",
+   "claim": "Simulation leg: scripts/mc_r_cl1416_3_settle.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1416_3_settle.py",
+   "why": "Script exists",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "2412ffd905b76a98",
+   "claim": "Records: artifacts/gates/r_cl1416_3_settle_2026-12-22.json and artifacts/gates/r_cl1416_3_settle_red_2026-12-22.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_red_2026-12-22.json",
+   "why": "Both named gate records exist",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "32c290522368f827",
+   "claim": "P1: O1, as built. UNREAD is recorded, is not a miss, and keeps shadow.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/cutover_comparison.py",
+   "why": "UNREAD distinct from miss; flip only on CUTOVER",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1416-3-g3-readings.md",
+   "why": "Only a research note labels it step 4 of 4",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "5e9d8706ffe6db0c",
+   "claim": "P3: L1, as built. Log beside the pre-registration, and add no eighth kind.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/cutover_comparison.py",
+   "why": "Docstring logs beside pre-registration, no eighth kind",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "612b1ae71a1172c7",
+   "claim": "research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1416/r3_step1_pool_lag_2026-12-22.txt",
+   "why": "File exists with pool lag data",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "61e5202b6659f165",
+   "claim": "the creation loop's progress days in 2026-Q4 (data/loop_state/bg_progress.jsonl)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_progress.jsonl",
+   "why": "Store exists; gate JSON counts 70 days in window",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "72d1ee55f4ed020f",
+   "claim": "C1 holds: S1' is at most 0.001 everywhere (≤ 0.01).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "Max S1' mismatch 0.001, within 0.01",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "7e6a8a27cccadec3",
+   "claim": "S1': a closed phase is FINAL once two consecutive reads agree to the count AND the creation loop wrote at least one progress row (data/loop_state/bg_progress.jsonl, t) ~~on a day after the earlier read and on or before the later one.~~ (Dat",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/cutover_comparison.py",
+   "why": "Settle needs identical reads plus bg_progress t between",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "804a058037cc81d1",
+   "claim": "Printed: research/data/R-CL1416/r3_gate_run_2026-12-22.txt and research/data/R-CL1416/r3_gate_red_2026-12-22.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1416/r3_gate_run_2026-12-22.txt",
+   "why": "Both printed output files exist",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "8b34bcfe39b62213",
+   "claim": "S1' settles a mean of 4.71-4.76 days after the boundary;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "Delays range 4.712-4.755 days",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "962f831ab584050e",
+   "claim": "O1's own break (two phases pass with no verdict) is answered by the act surfaced in addendum 1876, not by the reading: a release carrying 303ea795 before 2027-01-01 makes 2027-Q1 the first readable phase.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1876 states release-before-2027-01-01 condition",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "98865ca95a121c16",
+   "claim": "Measured input: the creation loop had 2 down days in 70 (q = 0.0286, 2026-10-13..2026-12-21, live bg_progress.jsonl).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "70 days, 2 down, q 0.0286, window matches",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "9dcadd8a0cf9406b",
+   "claim": "The RED plant reads RED-AS-EXPECTED (S1' as a coin, mismatch 0.48-0.53), so the gate is live.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_red_2026-12-22.json",
+   "why": "RED-AS-EXPECTED; S1' mismatch 0.4835-0.526",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "a0bbec295f13309c",
+   "claim": "As built and as simulated: a progress day on or after the earlier read's day and before the later read's day.) It adds no number: the condition is \"the source of late rows ran in between\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/cutover_comparison.py",
+   "why": "Code uses earlier_day <= d < later_day exactly",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "aa2d71fc2d1475ad",
+   "claim": "What this does to the recommendation, as section 4 said before the run. The recommendation stays S1', and S1' is built in cutover_comparison.tick.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/cutover_comparison.py",
+   "why": "Gate PASS; S1' built in tick; 'section 4' part unchecked",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "aea118ea280cb911",
+   "claim": "on the upper-bound lags, S1' is at most 0.0005 and S2 reaches 0.0595;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "Upper-bound S1' max 0.0005, S2 max 0.0595",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "b41f4f01d7d0eeb7",
+   "claim": "Run 2026-12-22.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "Gate record dated 2026-12-22",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "bcaf08b8759ac713",
+   "claim": "P(final verdict differs from the complete read), 2,000 phases, lower-bound lags: S2, seeds 1416 / 1876 / 20261222; d = -0.02: 0.0075 / 0.0085 / 0.0125; -0.01: 0.019 / 0.023 / 0.0225; 0: 0.0275 / 0.0275 / 0.026; +0.01: 0.0235 / 0.027 / 0.023",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "All S2 figures match across seeds and d",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "ca85ab9594e68e03",
+   "claim": "P(final verdict differs from the complete read), 2,000 phases, lower-bound lags: S1'; d = -0.02: 0.0 / 0.0 / 0.0; -0.01: 0.0 / 0.0 / 0.0005; 0: 0.001 / 0.001 / 0.0005; +0.01: 0.0005 / 0.0 / 0.0005; +0.02: 0.0005 / 0.0005 / 0.0005",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "All S1' figures match across seeds and d",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  },
+  {
+   "key": "d47b6c52eae5ab77",
+   "claim": "P(final verdict differs from the complete read), 2,000 phases, lower-bound lags: S1; d = -0.02: 0.0 / 0.0005 / 0.0; -0.01: 0.001 / 0.001 / 0.0025; 0: 0.0035 / 0.003 / 0.0005; +0.01: 0.003 / 0.001 / 0.0015; +0.02: 0.0005 / 0.0015 / 0.001",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/gates/r_cl1416_3_settle_2026-12-22.json",
+   "why": "All S1 figures match across seeds and d",
+   "run": "95d1377c-8051-4ded-97d7-8974291b1b43"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "95d1377c-8051-4ded-97d7-8974291b1b43",
+   "cost_usd": 0.3998666,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
