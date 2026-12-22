@@ -126,3 +126,48 @@ disclosed rather than matched.
 * So the choice is N0 or N2, and it turns on step 1's harm: a one-sided bias toward a false decay or bad-luck alarm. That
   harm is small against the envelope (3.1) and whole in the means. Step 3 recommends between N0 and N2. Step 4 measures
   the ex-date signal flips and the share of strategies within 0.5% of their envelope on the stores.
+
+
+**Four-step: step 3 of 4**
+
+## 4. Step 3: the recommendation, each option broken
+
+### 4.1 A fact that prices N2 (read in code, 2026-12-22)
+
+`scripts/t1_paper_run.py` hands `_step` the series returned by `withholding.for_step`, so T1's SIGNALS, equity and
+drawdown are all computed on the net series. The leg's record keeps only a count (`ex_dates_taxed`), not each ex-date's
+factor. A gross twin therefore cannot be read off the record. N2 needs one of two builds:
+* **N2a, add-back.** Record each ex-date's factor and whether the leg was held, and rebuild a gross equity by dividing
+  it back out. This is exact only where no signal flips on the ex-date bar.
+* **N2b, shadow step.** Step every `.US` daily leg a second time, on the gross series, into a shadow state that books
+  nothing. This is exact, but it doubles the stepping for those legs and adds a second live state that must never be
+  read as the book.
+
+### 4.2 The options, broken
+
+| id | holds | breaks |
+|---|---|---|
+| N0+ | T1 books net (GIPS 2.B.5's "should"). Each cross-stage reader (forward feedback, scorecard, decay monitor) writes a `return_basis` field: "T1 net of 15% `.US` withholding against creation gross", which is GIPS 4.C.25's disclosure. No second series. | The spurious drift stays. It is about 1/50 to 1/500 of the drawdown envelope a year (3.1), but it lands whole in the forward means. A reader can discount it only by hand. Signal flips on ex-date bars stay unmeasured. |
+| N2a | One basis per comparison, at the cost of two fields per ex-date. | It is wrong exactly where it matters most: a flipped signal. It is a model of the gross path, not the path. |
+| N2b | One basis per comparison, exactly, flips included. | Twice the T1 stepping on `.US` legs. A second state store, which is a new live store and a misread hazard. It is the largest build. |
+
+### 4.3 Recommendation: N0+, with N2b as the alternative, and step 4 deciding between them on a pre-registered materiality bar
+
+**Basis.** Chosen a priori (R1), on three grounds:
+* GIPS (B) asks for disclosure, not matching (section 3).
+* The harm measured so far is small against the one reader with a stated scale, the envelope (3.1).
+* N2b's cost is a new live store.
+
+N0+ is the GIPS floor plus the reader-side field. **N2b is recommended instead if step 4 finds the gap MATERIAL.** The
+bar is fixed here, before step 4 runs, and chosen a priori:
+* **M1, signal flips.** Over the stores' `.US` daily T1 legs, the share of ex-dates on which the gross and net series
+  give a different signal exceeds 1%. Reasoning: at 1% the trade-count reading moves by more than T1_exit_up's own
+  rounding of the count.
+* **M2, envelope proximity.** Any live T1 strategy's observed drawdown lies within its leg's measured withholding drag
+  of its bad-luck dial. Reasoning: there, the basis alone could decide "decay" against "bad luck".
+
+Either one makes the gap material, and N2b is then recommended. N2a is not recommended either way: its error falls on
+the flips, which are the very case M1 measures.
+
+**What this does not do.** It does not reopen CL-1111 (T1 stays net), and it does not re-judge the library (N1 is
+dropped).
