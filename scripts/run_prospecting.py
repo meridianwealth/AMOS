@@ -400,6 +400,9 @@ def main() -> int:
             # recorded; every tick of the phase reads that frozen record. The
             # term is HELD OFF (crowding.APPLY_TO_INDEX, the gate's RED branch)
             # until R-CL1436-1 is ruled, so the index is unchanged today.
+            # (Dated note, 2026-12-22, F348 / CL-1465: R-CL1436-1 RULED yes,
+            # ledger addendum 1834; APPLY_TO_INDEX is True, so each phase
+            # recorded from now on is applied to the index.)
             from adaptive_apex.prospecting import crowding as _cr
             from adaptive_apex.prospecting.phase_calendar import (
                 phase_of as _phase_of)

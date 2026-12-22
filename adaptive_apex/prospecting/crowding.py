@@ -197,10 +197,17 @@ def hygiene_filter(instruments: Sequence[str], *,
 # branch the record says applied False and `phase_crowding` hands the index None.
 # Switching it on is the ruling R-CL1436-1, one flag below. The recommendation is to
 # switch it on (section 8).
+# *(Dated note, 2026-12-22, F348 / CL-1465: R-CL1436-1 is RULED yes, ledger addendum
+# 1834, and the flag below is on. The pre-registered RED verdict stays on the record.)*
 # ---------------------------------------------------------------------------
 
 #: R-CL1436-1, UNRULED: the pre-registered RED branch holds the term off.
-APPLY_TO_INDEX = False
+#: *(Dated note, 2026-12-22, F348 / CL-1465, session A11: the line above no longer
+#: holds. R-CL1436-1 was RULED yes by Hussain on 2026-12-21, "yes for ruling 1",
+#: ledger addendum 1834: crowding v2 (O-C, fold P1) goes into the attention index.
+#: A phase already recorded held off stays held off for that phase (one frozen
+#: record per phase); the switch reaches the index from the next phase record.)*
+APPLY_TO_INDEX = True
 #: Weeks between phase boundaries for the backfilled history: a calendar
 #: quarter (`phase_calendar.PHASE_BASIS`), 13 weeks.
 BOUNDARY_STEP_WEEKS = 13
@@ -208,6 +215,8 @@ BOUNDARY_STEP_WEEKS = 13
 BOUNDARY_HISTORY = 15
 HELD_OFF_REASON = ("R-CL1436-1 gate RED (plant not seen red, rounds 1 and 2); term "
                    "held off pending the ruling")
+APPLIED_REASON = ("R-CL1436-1 RULED yes by Hussain 2026-12-21 (ledger addendum "
+                  "1834): crowding v2 applied to the attention index")
 FOLD_BASIS = ("patch crowding = mean of its scored cells weighted by selected-set "
               "size (fold P1, R-CL1436-1 section 3, PROVISIONAL)")
 
@@ -292,7 +301,7 @@ def boundary_record(*, phase: str, on: str, weekly: Mapping[str, dict],
         wsum = sum(c["n_selected"] for c in scored)
         patches[patch] = round(sum(c["score"] * c["n_selected"] for c in scored) / wsum, 6)
     return {"phase": phase, "on": on, "applied": bool(apply),
-            "reason": "R-CL1436-1 ruled: applied" if apply else HELD_OFF_REASON,
+            "reason": APPLIED_REASON if apply else HELD_OFF_REASON,
             "fold": FOLD_BASIS, "patches": patches, "cells": cells,
             "history_step_weeks": BOUNDARY_STEP_WEEKS,
             "history_boundaries": BOUNDARY_HISTORY}

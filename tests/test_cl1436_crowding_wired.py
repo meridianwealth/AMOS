@@ -79,11 +79,13 @@ def test_plant_the_tick_hands_crowding_to_the_index():
 
 def test_twin_held_off_record_leaves_the_index_unchanged(tmp_path):
     """The pre-registered RED branch: measured and recorded, applied False, so the
-    index sees None for every patch, with the reason named."""
+    index sees None for every patch, with the reason named. (F348 / CL-1465, 2026-12-22:
+    R-CL1436-1 is ruled yes and the flag is on, so the held-off branch is asked for by
+    `apply=False`; test_cl1465_crowding_switched_on pins the flag.)"""
     w = _world()
     path = tmp_path / "crowding_boundaries.jsonl"
-    assert CR.APPLY_TO_INDEX is False
-    assert CR.record_boundary(path, CR.boundary_record(phase="2025Q2", **w)) is True
+    rec = CR.boundary_record(phase="2025Q2", apply=False, **w)
+    assert CR.record_boundary(path, rec) is True
     crowd, basis = CR.phase_crowding(path, "2025Q2")
     assert set(crowd) == {"X", "Y"} and all(v is None for v in crowd.values())
     assert "NOT applied" in basis and "R-CL1436-1" in basis
