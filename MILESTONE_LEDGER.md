@@ -127254,3 +127254,29 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: R-CL1170-1 (CL-1170) — RULED by Hussain, 2026-12-22: *"leave it as it is as well"*. G3' is not adopted, and g1_ready stays undated.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1837 — F139 / CL-1251, CL-1252, CL-1329 FIXED at f03bd404: the test selector reaches what the root package runs at import and a bare import below a root folder, and check T selects from the fold's changed paths; CL-1504 logged (session A8, worktree wt-A8, 2026-12-22)
+
+**The hand.** F139-SUITE-TIME-ONE-RUNNER, batch B-2026-12-21 (Hussain, "okay approved"). The three rows are eng, needs-ruling no.
+
+**Built (f03bd404).**
+- CL-1251. `test_select.boot` is the import-time closure of the package markers in `WHOLE_SUITE_FILES`, onward through `import_time_edges`, so imports inside function bodies are not followed. A changed file in it selects the whole suite and joins every test's `reach`, which `tools/promote.py`'s §28.D attribution reads. `adaptive_apex/token_owner.py` went from 14 of 1,430 test files to 1,433 of 1,433.
+- CL-1252. `test_select.deep_names` resolves a bare name to every `.py` file below `tools/`, `scripts/` or `tests/` that holds that stem. It is read in every file, not only tests, and by the import-time readers. `tools/hooks/prompt_pointers.py` went from 0 to 3 test files, and `tests/test_cl691_session_routing.py` is now selected for both hooks. That is 92 below-root files with no shared stem and no clash with top-level, stdlib or installed names; `tests/test_cl1252_bare_below_root.py` pins this. VERSION test-select-5.
+- CL-1329. `handoff_check.t_scope` splits the fold's changed paths, read through `close_range` (G's reader), into two sets. One is the closure input: the declared files plus every changed path outside the claim. The other is the register bookkeeping files (`role_cases.BOOKKEEPING`), which are selected one step out. `verify` records `out["t_scope"]` and names the paths outside the claim in T's detail. It FAILS T when the fold cannot be read rather than narrowing to the claim. On 8 live hands, 5 left tests unrun under the old rule. The widest folds (F48, F170, F255) now select about 1,320 of 1,433 files where T selected 44-556.
+- What the mechanism does that the checks do not require: boot is followed onward and enters `reach`; bare names resolve in every file; T records its own scope and refuses an unread fold.
+
+**Proof.** Plants were written first: 12 of 13 RED on HEAD 62616e1b and 13/13 after. The verify-world neighbours pass, 199 passed. Gate `scripts/mc_f139_select_scope.py` (R24 in the file) is GREEN at seeds 139 and 20261222 and at fresh seed 77031, 150 worlds each (`artifacts/mc_f139_select_scope.json`, `artifacts/mc_f139_select_scope_fresh77031.json`). Each plant turns only its own invariant RED. Focused (`tools/suite_time.py focused`, test-select-5 direct, 57 files): 885 collected, 885 passed.
+
+**Research.** `research/R-F139-close-scope-and-reach.md`, data in `research/data/R-F139-close-scope/`. Under addendum 1833 the one source used is the Python Language Reference ch. 5, read in full. The selection papers are marked NOT USED and requested through amos-assistant; no claim rests on them.
+
+**Found while building, logged through the door:** CL-1504. The GATE selector selects 0 gates for `token_owner.py`, against 289 for `git_env.py`, because `import_graph.gate_modules` drops the root `__init__`. Its vault row landed in A6's c61cf88e (swept in verbatim; A6 said so). Its door lines (`FAULT_CLASS` "CL-1504": "K00:design"; F139 rows += "1504") landed at 30540a43.
+
+LEFTOVERS:
+* the test selector misses what the root package runs at import: built in f03bd404. `FIXED CL-1251`
+* a bare import below a root folder is no selector edge: built in f03bd404. `FIXED CL-1252`
+* check T selects from the declared claim, not the fold: built in f03bd404. `FIXED CL-1329`
+* the gate selector misses what the root package runs at import: logged, OPEN in F139, next to build. `OPEN CL-1504`
+
+RULINGS: none yet. All three rows are engineering ("no" in Needs-a-ruling).
+
+FILES. `adaptive_apex/governance/test_select.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1251_boot_reach.py`, `tests/test_cl1252_bare_below_root.py`, `tests/test_cl1329_t_reads_the_fold.py`, `scripts/mc_f139_select_scope.py`, `research/R-F139-close-scope-and-reach.md`, `research/data/R-F139-close-scope/`, `artifacts/mc_f139_select_scope.json`, `artifacts/mc_f139_select_scope_fresh77031.json` at f03bd404; `adaptive_apex/health/benchmark.py` (FAULT_CLASS) and `tools/fold_clusters.py` (CLUSTERS) at 30540a43; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` rows CL-1251, CL-1252, CL-1329 (Status cells).
