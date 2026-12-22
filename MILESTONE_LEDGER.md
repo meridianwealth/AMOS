@@ -128099,3 +128099,35 @@ LEFTOVERS:
 - LIMIT — the universe key is read from the hand file only; if a machine-written universe ever carries it, the read must move to load_universe, and a test says so `CL-1512`
 
 FILES. `adaptive_apex/testing/asset_access.py`, `tests/test_cl1512_metal_class_from_universe.py` (new), `research/R-CL1512-metal-class-from-universe.md` (new) (b1b27da3); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: CL-1512's status cell.
+
+## Addendum 1860 — F160 / CL-1491 BUILT at dfaed2a6: the dispatcher hands no build at a close-only submit, and never hands the coordinator a build, at a submit or by the verb (session A5, worktree wt-A5, 2026-12-22)
+
+Session A5, worktree wt-A5. Cluster F160-LIVE-DISPATCHER; row CL-1491 (logged by A6 from amos-assistant's report, joined F160), `eng | no`. Build dfaed2a6 on bc85ae8f. Note `research/R-CL1491-coordinator-hand.md`.
+
+**The defect, with its file and quote.** `adaptive_apex/governance/dispatcher.py` `hand_on_submit` at bc85ae8f: *"if owner != session:"* was its only refusal before the reading. `BATCH_WRITER = "amos-assistant"` is defined in the same module and was not consulted there or in `dispatch`. `tools/close_queue.py` `cmd_submit` held the current hand (`close_only`, `built_by`) and passed only `owner`.
+
+**Measured on the live board (derived from data, 2026-12-22, evidence@c4ca2ee81ae0:data/governance/assignments/assignments.jsonl).** 9 close-only hands in all: 6 to amos-assistant (2026-12-21/22: F175, F76, F43, F14 twice, F204), 3 to builders (2026-10-19, 2026-11-09 twice, before dispatch-on-submit). Of 205 hands the dispatcher wrote at a submit, 3 went to amos-assistant: F22 at F76's submit, F128 at F204's, F28 at F14's (2026-12-22, after the row was logged). At F175's submit it added and bound `wt-amos-assistant`. The board reads amos-assistant `engineering`, so a role check could not have caught it.
+
+**The gap (R3).** The dispatcher did not know (1) that a close-only hand closes another session's build, or (2) that the coordinator builds nothing (R-F119-1, RATIFIED, addendum 960).
+
+**What is built (dfaed2a6).** `dispatcher.not_a_builder(session)` refuses `BATCH_WRITER` by name. `dispatch` (the one act) asks it first, before any reading, tree or hand, so `tools/dispatch.py hand` refuses the coordinator too. `hand_on_submit` takes `close_only` and `built_by`: a close-only submit hands nothing and names the builder, and a coordinator submit hands nothing. `tools/close_queue.py` passes both from the current hand.
+
+**What it does that the check does not require.** The refusal sits in the one act, so the verb is covered and not only the submit path. It reads the name, not the board binding the dispatcher itself had overwritten. A builder's close-only submit is also handed nothing, since the build it closes was not its own; a builder self-dispatches after its clear (2026-12-11 rule).
+
+**Evidence.**
+- Plants, `tests/test_cl1491_coordinator_hand.py`: on HEAD bc85ae8f, 8 collected, 7 failed (`research/cl1491/plants_on_head_bc85ae8f.txt`): C1 close-only submit, C2 coordinator close-only and own-hand submits, the verb's refusal, `not_a_builder`, the tool's flag, and twin C1, which fails on HEAD only for the new keyword. The verb's builder twin passed on HEAD. On the build: 8 of 8.
+- `tests/test_cl667_dispatch_on_submit.py`: 68 collected before and after; one assertion's expected keywords extended by function identity (`test_h2_an_accepted_submit_hands_once_after_the_queued_line`). With `test_cl658_live_dispatcher.py` and `test_cl751_822_dispatch_reason.py`: 146 collected, 146 passed.
+- Focused (`tools/suite_time.py focused --base bc85ae8f`, test-select-5): 761 collected, 761 passed (`research/cl1491/focused_bc85ae8f.txt`).
+- Research, graded: Ferraiolo and Kuhn 1992 (A, read in full, text `research/cl1491/ferraiolo_kuhn_1992.txt`): decide by function (rule 3), and its dissent (dynamic separation of duty needs role AND identity) is met by the per-instance `close_only`/`built_by` check.
+- Simulation leg: the planted run on the shipped path. No figure, threshold or policy moves.
+
+**LEARN (drill step 23).** CL-667 (dispatch on submit) read ownership of a close as authorship of the build; its scope predated any coordinator close-only hand. The step skipped there was drill step 4 (differential): who else can own a close.
+
+**What it moves.** The dispatch-on-submit and the dispatch verb only. The existing `wt-amos-assistant` binding is not removed (a worktree is removed only through `tools/worktree.py`, the coordinator's act); F28, held by amos-assistant since F14's submit, still needs a release.
+
+RULINGS: none. Engineering row; it applies R-F119-1 (RATIFIED, addendum 960); nothing self-resolved, nothing provisional.
+
+FILES. `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tests/test_cl1491_coordinator_hand.py` (new), `tests/test_cl667_dispatch_on_submit.py`, `research/R-CL1491-coordinator-hand.md` (new), `research/cl1491/plants_on_head_bc85ae8f.txt`, `research/cl1491/focused_bc85ae8f.txt`, `research/cl1491/ferraiolo_kuhn_1992.txt` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+* LIMIT — a second coordinator session under a name other than BATCH_WRITER is not refused
