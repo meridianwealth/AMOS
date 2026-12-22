@@ -128284,3 +128284,38 @@ FILES. `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/m
 RULINGS: R-CL1108-1 (CL-1108) — RULED by Hussain, 2026-12-22: *"for ruling 16, recommendation taken"* (R0). CL-1441's build (CL-1441) — RULED by Hussain, 2026-12-22: *"yes"* (A8 builds the bare-key fix as described). R-CL1171-1 (CL-1171) — RULED by Hussain, 2026-12-22: *"ys for ruling 3"* (O4r). R-CL1302-1 (CL-1302) — RULED by Hussain, 2026-12-22: *"ys"* (O5'' with its wording; adopt unchanged). R-CL1398-1 (CL-1398) — RULED by Hussain, 2026-12-22: *"yes"* (accept the known detection limit). R-CL1455-1 (CL-1455) — RULED by Hussain, 2026-12-22: *"yes"* (E4 with the tripwire). R-CL1153-1 (CL-1153) — RULED by Hussain, 2026-12-22: *"retire the old checks"* (D; A' meanwhile). R-CL1129-1 (CL-1129) — RULED by Hussain, 2026-12-22: *"make it private"* (O1; with O2 also ruled "yes" as stated above).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1852 — F47 / CL-1508 BUILT at e20efb1e: both breadth producers re-read the HEAD of each held history, so a split or dividend the vendor publishes late, dated before the overlap, is a restatement and not an unseen seam (session A15, worktree wt-A15, 2026-12-22)
+
+*Session A15, worktree wt-A15, F47-HELD-BOOK-SERIES-KEY.* Engineering row (cells "eng | no"), CL-1499's residual. Note `research/R-CL1508-late-event-head.md` (landed 4e8247f0).
+
+**Route (R4).** The claim: `breadth_pit_feed.refresh_name` and `aux_feeds.produce_breadth` detect a restatement only on the overlap (*"Each ask re-reads the last `OVERLAP_DAYS` already held"*, `breadth_pit_feed` docstring). Step 1 answered it on our own store. `research/data/R-CL1508/measure_head.py` re-asked the first and last `OVERLAP_DAYS` of every held name in the live point-in-time store: 807 names, 0 errors. **33 names differ at the head with an unchanged overlap, 25 of them alive**, each by one ratio across the head window (BIIB 0.9211, COTY 0.8406, XRX 0.9209, IP 1.0720, FLEX 1.0525, DXC 2.3651). On the other 774 names the head matches exactly (`research/data/R-CL1508/measure_head.out`). Clause (c): the limit was declared under addendum 1822 as unmeasured. This is its first value, and it is not small.
+
+**Gap (R3).** Neither producer compared any held bar dated before the overlap. EODHD re-bases only the history BEFORE an event (its page: *"on a new event all adjusted prices BEFORE it change, those after stay the same"*). So an event the vendor adds, corrects or rescinds late, dated before the overlap, left the held rows before it on the old basis. Nothing recorded it, and the breadth readers saw a one-day false return at the event.
+
+**Built (e20efb1e).**
+- `breadth_pit_feed.head_reading` re-asks the first `OVERLAP_DAYS` held (the overlap's own number) and returns the dates compared and the dates that differ. The head lies before every event in the held span, so any re-base inside the span moves it.
+- `refresh_name` and `produce_breadth` call it after an unchanged overlap. A differing or uncompared head is a restatement under the existing policy: whole re-fetch, replaced history kept, a restatement row with `why` set to `head_differs` or `head_uncompared`.
+- Both module docstrings carry the policy and its two stated limits.
+
+**What it does that the check does not require.** It repairs, on the first pass, the 25 live names already holding a late re-base, not only future ones. It records why each restatement happened, so the head cause can be told apart from an overlap difference. It covers volume in the constituent store (a late split re-bases past volume), not only the close.
+
+**The finding (R3).** The vault row expected a rare case (*"no instance found or sought"*). The store holds 33 today. The first point-in-time pass on this code re-fetches those names whole, once.
+
+**Merged onto F355.** A5's F355 / CL-1482 build (verification gate on the aux adapter) landed in both files while this one was built. The patch applied cleanly. `tests/test_cl1481_cl1482_gate_reach.py` passed with this build: 27 passed across cl1508, cl1480 and cl1481_cl1482 (`research/data/R-CL1508/plants_after_build.out`).
+
+**Test edited by function identity.** `tests/test_cl1480_breadth_break_reading.py::test_a_certified_symbol_is_asked_over_the_overlap_only` pinned the overlap-ONLY ask that this row overturns. It is replaced by `test_a_certified_symbol_is_never_read_whole_when_nothing_moved`, which keeps what still holds. Its head-and-overlap successor is `tests/test_cl1508_late_event_head.py::test_a_certified_symbol_is_asked_over_its_head_and_its_overlap`. 10 collected before, 10 after.
+
+Tests:
+- `tests/test_cl1508_late_event_head.py` (new, 7). On HEAD f6caee19, 3 plants and 2 call pins are RED and 2 twins GREEN (`research/data/R-CL1508/plants_on_head_f6caee19.out`). All 7 are GREEN after.
+- Focused at e20efb1e (14 files, with the CL-706 loop census and the CL-1091 store-write census): 149 collected, 149 passed (`research/data/R-CL1508/focused_build.txt`).
+- Blast, `scripts/fix_blast.py --commit e20efb1e`: still running when this addendum landed (amos-assistant: land it, do not wait). Its result comes as a dated line under this addendum, with its record `research/data/R-CL1508/cl1508_fix_blast_e20efb1e.json`.
+
+RULINGS: none yet. No ruling needed: no new number (the head window is `OVERLAP_DAYS`, and the re-fetch and its start are the existing policy's). The cost is one more vendor call per asked symbol per pass, about 1,400 a day against EODHD's 100,000.
+
+LEFTOVERS:
+- a departed name is never asked again (existing policy), so 8 departed names with a head-only difference (CBE, FRC, GR, K, LEG, NBL, SIAL, WBD) keep their held basis `CL-1508`
+- an event whose effect on the head is inside the vendor's 4-decimal rounding is not seen; its seam is of the same size `CL-1508`
+- a one-bar correction that is not a re-base moves neither the head nor the overlap; it is not an adjustment event `CL-1508`
+
+FILES. `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/breadth_pit_feed.py`, `tests/test_cl1480_breadth_break_reading.py`, `research/data/R-CL1508/focused_build.txt`, `research/data/R-CL1508/plants_after_build.out` at e20efb1e; `research/R-CL1508-late-event-head.md` (new), `tests/test_cl1508_late_event_head.py` (new), `research/data/R-CL1508/` measurement and plants at 4e8247f0; `MILESTONE_LEDGER.md` (this addendum).
