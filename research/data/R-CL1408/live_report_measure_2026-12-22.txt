@@ -1,0 +1,35 @@
+rows 173920 read s 2.5 report s 0.1
+{
+ "horizon": 111,
+ "first_day": "2026-09-01",
+ "last_day": "2026-12-22",
+ "patches": 43,
+ "lambda": 12.8,
+ "lambda_basis": "calibrated on shuffled yields (seed 131): 0 false-alarm instant(s) at lambda 12.8, the smallest on the pre-registered grid with at most 1",
+ "alarm_instants": 4,
+ "last_alarm_days": [
+  "2026-10-21",
+  "2026-11-11",
+  "2026-11-18",
+  "2026-11-30"
+ ],
+ "gamma": 0.952542,
+ "window": 22.864,
+ "shipped": {
+  "lambda": 0.05,
+  "alarm_instants": 104,
+  "gamma": 0.758011,
+  "window": 4.484
+ },
+ "basis": "Page-Hinkley, breakpoints counted as instants; Garivier-Moulines from measured breakpoints (grade A). The gate (R-CL1408-1 section 10) found the calibrated detector honest under no change and blind to most real jumps on yields this coarse",
+ "use": "RECORDED, FED TO NOTHING (R-CL1408-1, PROVISIONAL): each feed is a ruling at the phase boundary on these figures"
+}
+ready pool 0.884418 strength 0.6121 derived from data: method of moments over 18 rated patches (between-patch variance 0.06341 after binomial noise)
+patches with proposals only: 10
+  crypto/global/board-admitted {'ready': 828, 'not_ready': 771, 'proposals': 21562, 'raw': 0.517824, 'shrunk': 0.517964}
+  crypto/global/commodity-gold {'ready': 0, 'not_ready': 1, 'proposals': 0, 'raw': 0.0, 'shrunk': 0.335806}
+  crypto/global/lookthrough-admitted {'ready': 160, 'not_ready': 121, 'proposals': 2212, 'raw': 0.569395, 'shrunk': 0.57008}
+  crypto/global/research-only {'ready': 0, 'not_ready': 0, 'proposals': 184, 'raw': None, 'shrunk': None}
+  crypto/global/spot-route {'ready': 678, 'not_ready': 21, 'proposals': 0, 'raw': 0.969957, 'shrunk': 0.969882}
+  equity/AU/unclassified {'ready': 13, 'not_ready': 0, 'proposals': 0, 'raw': 1.0, 'shrunk': 0.994803}
+learners (recorded, fed to nothing): forgetting gamma 0.952542 window 22.864 on 4 instant(s) at lambda 12.8 (shipped lambda: 104 instants, gamma 0.758011); ready rate pool 0.884418 prior 0.6121 over 28 patch(es); screening yield on 0 patch(es)

@@ -247,7 +247,10 @@ def attention_index(evidence: PatchEvidence, *,
              f"{CROWDING_EXPONENT} (P-R13 clarification) x depletion "
              f"{depletion:.3f} (scale {scale} {scale_basis}) + "
              f"exploration {bonus:.3f} (c={EXPLORATION_C}, cap "
-             f"{EXPLORATION_CAP}); SW-UCB form, grade E until routed"
+             f"{EXPLORATION_CAP}); SW-UCB form with NO window (forgetting "
+             "deferred, gamma 1: the calibrated detector's gamma is recorded "
+             "in learner_report.json and fed to nothing, R-CL1408-1 "
+             "PROVISIONAL), grade E until routed"
              + ("; " + "; ".join(gaps) if gaps else ""))
     return IndexValue(patch_id=evidence.patch_id, value=value, basis=basis)
 

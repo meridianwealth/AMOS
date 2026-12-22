@@ -1,0 +1,10 @@
+FAILED tests/test_cl1408_learner_report.py::test_twin_shipped_detector_default_unchanged
+FAILED tests/test_cl1408_learner_report.py::test_plant_p_shipped_forgetting_stands_on_a_calibrated_lambda
+FAILED tests/test_cl1408_learner_report.py::test_plant_p_sum_breakpoints_are_instants
+FAILED tests/test_cl1408_learner_report.py::test_calibration_meets_its_false_alarm_target_and_is_seeded
+FAILED tests/test_cl1408_learner_report.py::test_plant_p_basis_says_no_window
+FAILED tests/test_cl1408_learner_report.py::test_plant_p_wire_the_tick_records_the_learners
+6 failed, 6 passed in 1.97s
+== pure HEAD 7fb6fec5 (no new module):
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+2 errors in 1.21s

@@ -256,6 +256,10 @@ data/governance/backup/
 /data/prospecting/stamp_weights.json
 /data/prospecting/table_k.json
 /data/prospecting/taxonomy_history.jsonl
+# F327 / CL-1408 (R-CL1408-1, PROVISIONAL): the learner report and the
+# tier grid's one row per phase, live stores written by the fabric tick
+/data/prospecting/learner_report.json
+/data/prospecting/tier_grid_history.jsonl
 /data/prospecting/timeframe_label_history.jsonl
 /data/prospecting/targeting_table.json
 /data/prospecting/table_membership.jsonl

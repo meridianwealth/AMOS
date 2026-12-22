@@ -258,6 +258,9 @@ def main() -> int:
 
     allocator = None
     focus_ranks: dict = {}
+    # F327 / CL-1408: the allocation's tier grid, kept for the learner
+    # report's one row per phase (it was computed and discarded).
+    alloc_out: dict = {}
     if args.allocate:
         from adaptive_apex.prospecting.attention_index import PatchEvidence
         from adaptive_apex.prospecting.budget_governor import (
@@ -593,6 +596,7 @@ def main() -> int:
                 l0_work=_l0_work, governor=gov, spend_so_far=spend,
                 seed=tick_ordinal(ledger.path, tick), flags=_flags)
             print(_ladder.summary())
+            alloc_out["tier_grid"] = result.tier_grid
             print("focus:", list(result.focus))
             if result.applied:
                 # F170 / CL-687: the allocator applied the last allocating
@@ -744,6 +748,31 @@ def main() -> int:
         learning["gate_feedback"] = {"patches": len(_rates)}
     except Exception as exc:
         learning["gate_feedback_error"] = f"{type(exc).__name__}: {exc}"[:200]
+    # F327 / CL-1408, PROVISIONAL on R-CL1408-1: every fabric learner
+    # RECORDED each tick and FED TO NOTHING (the calibrated forgetting
+    # rate, the ready rate with proposals apart and shrunk, the screening
+    # yield; the tier grid once a phase). Each feed is a boundary ruling.
+    try:
+        from adaptive_apex.prospecting import learner_report as _LR
+        from adaptive_apex.prospecting.focus_allocator import tick_ordinal
+        from adaptive_apex.prospecting.phase_calendar import (
+            phase_of as _lr_phase)
+        from adaptive_apex.runtime import durable_replace as _dr2
+        _lrep = _LR.build_report(
+            entries=_entries, on=on,
+            seed=tick_ordinal(OUT / "fabric_ledger.jsonl", _tick_id),
+            nodes=snapshot.all_nodes, get_verdict=gate.buckets.get)
+        _dr2.write_text(OUT / _LR.REPORT_NAME,
+                        json.dumps(_lrep, indent=1, sort_keys=True),
+                        encoding="utf-8")
+        if alloc_out.get("tier_grid") is not None:
+            _LR.record_tier_grid(OUT / _LR.TIER_HISTORY_NAME,
+                                 phase=_lr_phase(on), on=on, tick_id=_tick_id,
+                                 grid=alloc_out["tier_grid"])
+        print(_LR.summary(_lrep))
+        learning["learners"] = "recorded"
+    except Exception as exc:
+        learning["learners_error"] = f"{type(exc).__name__}: {exc}"[:200]
     try:
         from adaptive_apex.prospecting.boundary_learning import (
             run as boundary_run)
