@@ -457,3 +457,7 @@ drift is named; they disagree on which figure sizing reads, which is Q1, left to
 
 RULINGS: Q1 answered PROVISIONALLY (section 8): keep the decision record as booked; read the re-marked figure as
 the performance record once ruled; `REMARK_BOOKED` False until then.
+
+*Dated addition, 2026-12-22 (A10): the simulation leg, declared on one line for verify_citations (CL-888).*
+
+**Simulation leg:** scripts/mc_cl1500_remark.py

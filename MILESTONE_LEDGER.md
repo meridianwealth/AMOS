@@ -128131,3 +128131,50 @@ FILES. `adaptive_apex/governance/dispatcher.py`, `tools/close_queue.py`, `tests/
 
 LEFTOVERS:
 * LIMIT — a second coordinator session under a name other than BATCH_WRITER is not refused
+
+## Addendum 1861 — F43 / CL-1500 BUILT PROVISIONAL at 3039a8da: each T1 leg's drift from the vendor's closes is named, and the re-mark is built with its switch off until judge question Q1 (session A10, worktree wt-A10, 2026-12-22)
+
+**The hand.** F43-TRUSTED-PREFIX-UNENFORCED, dispatched from batch B-2026-12-22 (Hussain, 2026-12-22: "batch approved"). Rows CL-957, CL-1115, CL-1200, CL-1266, CL-1267 and CL-1500. The first five are disposed (fold note, addendum 1774). CL-1500 was logged 2026-12-21 by A7 and routed only to step 5. Built under Hussain's 2026-12-18 direction, quoted in addendum 1774. Note: `research/R-CL1500-1-booked-on-restated-closes.md`.
+
+**Routed (R4), answered at step 1.** The row asked whether the vendor restates closed BTC bars or HOLD-BTC-USD.CC-1d prices a different series. On the live store (`research/cl1500/measure_chain.py`), from the 2026-11-10 base the leg's booked equity is the exact chain of the consumed returns on 39 of 39 steps. So it prices the consumed series. Its drift from today's closes, log +0.2311, is the 30 chain breaks (log -0.2277): each step reads the restated previous close and the first-printed new one, and never revisits a bar. Clause (a): booked says -23.1% since 2026-11-10, and the vendor's closes say -39.0%. Over 46 consumed series, 21 break and 3 drift more than 1% (`research/cl1500/measure_series.py`).
+
+**The gap (R3).** CL-1266's line counts restated returns, but nothing names which LEG's equity drifted or by how much. Every consumer of `t1_state.jsonl` reads the booked figure.
+
+**Built (3039a8da), PROVISIONAL.**
+- `holder_restatement.leg_drift` is the sum, over exposed bars, of the consumed log return minus today's. It applies only where `compare_consumed` says the return differs.
+  - A bar is exposed when the leg was held at the end of the step before it.
+  - The bars of a multi-bar step that traded are UNATTRIBUTED and not charged.
+  - Bars dated before the series' first `consumed_on` are not charged.
+  - The newest bar is named provisional.
+- `legs_drift` ranks every registered leg.
+- The CL-1266 activity line names the largest leg. Live: *"12 leg(s) booked off the vendor's closes, largest HOLD-BTC-USD.CC-1d +23.1% (log)"*.
+- `REMARK_BOOKED = False`, so booked equity is unchanged.
+- **What it does that the check does not require:** it names the leg and the size, not a count. It keeps both the decision record and the performance record. It refuses to charge a bar it cannot attribute. It carries the Q1 answer built and switched off.
+
+**Four steps.** Each step and each trial landed in its own commit:
+- step 1 d25c9c2e, step 2 49033f49, step 3 7a278d81, pre-registration 16da5fa9;
+- gate fa8d4c1c, trial 1 RED 30550839 (C3's generator left no scorable path);
+- step 3 restated 6d22d7e6, trial 2: pre-registration 04471621, gate eb634635, GREEN 6cd7cc49;
+- trial 3: e9e72fc7, 52f0fd0e, GREEN 728a9d1e, and trial 4: a5710f3a, 97d95794, GREEN 368232a6. Both are wording only, for ask_readiness G1 and F2.
+
+Four trials are counted. At trial 4:
+- C1: HOLD-BTC's re-marked equity equals the final closes on 41 live steps (2.2e-16);
+- C2: plants P1-P5 hold;
+- C3: 200 of 200 simulated paths per seed are exact (1.6e-15).
+
+Sources (step 2) are Croushore & Stark 1999 WP (A), the CFA Institute GIPS sample error-correction policy (B, the seller named) and CF Benchmarks v17.4 (B, the other way). Four sources are NOT USED for want of full text, and they are asked for through amos-assistant.
+
+**Break-test (addendum 411's seven):** section 8 of the note. No reused holdout. No hindsight labels. C1 is an identity on one leg. Four trials are counted. No cost path is touched. No settled ruling is re-opened (Q1 is unruled). No duplicated module: it reuses `compare_consumed`, and `t0_parity` re-checks signals, not equity.
+
+**Proof.** Plants: 9 RED on 16da5fa9, then 10/10 after the build, including the before-record plant added in the build. Focused set (the 13 test files importing `holder_restatement` or `alerts.activity`): 141 collected, 141 passed.
+
+**LEARN (drill step 23).** Trials 1, 3 and 4 were each my own error in the gate's design or the pre-registration's wording: a generator the claim could not score, an unnamed gate, and prose on the declaration line. The step skipped was drill step 13's "check the simulation can score what it claims" before pre-registering. Saved as a lesson.
+
+RULINGS: Q1 (judge R10 scope 3: restate booked T1 returns, or keep them as booked) answered PROVISIONALLY in R-CL1500-1: keep the decision record as booked, and read the re-marked figure as the performance record once Hussain rules; `REMARK_BOOKED` stays False. Routed to amos-assistant with the note's break-test.
+
+FILES. `adaptive_apex/testing/holder_restatement.py` (`REMARK_BOOKED`, `leg_drift`, `legs_drift`), `adaptive_apex/alerts/activity.py` (`_restated`), `tests/test_cl1500_leg_drift.py` (new), `scripts/mc_cl1500_remark.py` (new), `artifacts/mc_cl1500_remark.json`, `artifacts/mc_cl1500_remark_t2.json`, `artifacts/mc_cl1500_remark_t3.json`, `artifacts/mc_cl1500_remark_t4.json`, `research/R-CL1500-1-booked-on-restated-closes.md`, `research/cl1500/`, `adaptive_apex/governance/fold_notes/F43-TRUSTED-PREFIX-UNENFORCED.json` (CL-1500 DONE, provisional), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- RULING CL-1500 — Q1, R-CL1500-1 PROVISIONAL: should the re-marked figure become the performance record (`REMARK_BOOKED` on)? Waiting on Hussain's confirm.
+- CL-1200 — OWED: the run of record of `scripts/mc_cl1200_o4_two_fetch.py`, on or after 2026-12-31 (addendum 1774), unchanged.
+- LIMIT — `leg_drift` charges nothing on a multi-bar step that traded (UNATTRIBUTED, counted), and C1 covers one live leg (HOLD-BTC); the timing legs are covered by plants and simulation only.
