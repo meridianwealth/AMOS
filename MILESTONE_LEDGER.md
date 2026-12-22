@@ -129548,3 +129548,24 @@ LEFTOVERS:
 RULINGS: none yet. CL-1506 is engineering with no ruling; the provisional above goes to amos-assistant with its recommendation.
 
 FILES. `adaptive_apex/testing/evidence_sizing.py`, `tests/test_cl1506_benchmark_seam.py`, `research/R-CL1506-mxnzar-unit-step.md`, `research/data/R-CL1506/` (census script and output, plants on head, closure, rerun, the CL-1554 draft), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1554's door lines), vault `05-build/open-items.md` (CL-1554 row, CL-1506 FIXED), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1897 — F231 / CL-1560 FIXED (session A12, worktree wt-A12): the break-test lens record is read through the NUL-tail reader. The fault door's break-test question (CL-1557, addendum 1894) made its first later catch, against F231's own test (2026-12-22)
+
+**The row.** A15 logged CL-1560 (K07, vault 9f03eaa, door lines 39dd113f) after `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded` went RED in A15's focused set. It read `breaktest_record._read` as *"guarded True, declared None"*. CL-881's build f1f527a8 put that reader on a standing loop's reach (the nightly's `HC.governance.lens_record`) with a per-line `json.loads` in a `try` but not over `jsonl_rows.lines`. So a row a restarted writer appended onto a hard stop's NUL run would have been dropped with the residue (CL-672). The door asked A15 about F231's performed test, and A15 answered that it MISSED this fault. The live lens record now holds the estate's first CAUGHT row found `later`: seq 164, F231-BREAKTEST-LENS-UNWRITTEN#1, fault CL-1560, caught_by naming the census and the unused lens item *"run it where I did not write the tests"*. Under X24 that is a skim (the item was prescribed), not a misclassification. It is the occasion CL-1557 was built to give, working on its own author within the hour.
+
+**The fix** (8dace7b1e; note `research/R-CL1557-door-asks-the-lens.md`, section "CL-1560"):
+- `adaptive_apex/research/breaktest_record.py` `_read` now loops over `jsonl_rows.lines(text.splitlines(), path=...)`. A declaration in `DECLARED_SITES` was the obvious fix, and it is wrong: that list is for *"the items parsed are not lines of a store"*.
+- `tests/test_cl1560_breaktest_read_nul_tail.py`: the plant `test_plant_a_row_appended_onto_a_nul_run_is_read_not_dropped` is RED at 7c125cf03 and passes after. The twin `test_twin_an_undamaged_store_and_a_non_nul_garbage_line_read_as_before` passes on both.
+- NUL runs of 1, 7, 512 and 65,536 bytes, with and without a torn fragment: 8 of 8 keep the appended row.
+- Live store, read-only: 164 rows, identical under both readers, 0 NUL bytes.
+- `store_read_census.census()`: 0 findings, 0 stale.
+- Break test F231-BREAKTEST-LENS-UNWRITTEN#2: 7 evidenced, 0 skipped.
+
+**Tests.** test_cl1560: 2 collected, 2 passed. Focused (test_cl544, test_breaktest_record, test_cl881, test_cl781, test_cl1557): 68 collected, 68 passed. The closure set is the close's to run.
+
+RULINGS: none. CL-1560 is engineering, needs_ruling no.
+
+LEFTOVERS:
+* the lens record's reader dropped a row appended onto a NUL run and failed the CL-544 census: built 8dace7b1e (breaktest_record.py). `FIXED CL-1560`
+
+FILES. `adaptive_apex/research/breaktest_record.py`, `tests/test_cl1560_breaktest_read_nul_tail.py` (new), `research/R-CL1557-door-asks-the-lens.md` (section CL-1560), `research/cl881_h3/cl1560_*.txt` (new), `MILESTONE_LEDGER.md` (this addendum). Live store: `data/research/break_tests.jsonl` (F231-BREAKTEST-LENS-UNWRITTEN#2, through the tool).
