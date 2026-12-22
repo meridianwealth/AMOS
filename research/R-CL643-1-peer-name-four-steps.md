@@ -1,6 +1,6 @@
 # R-CL643-1, extended for CL-1553: does a background session's name, recorded by the registry as "peer", hold a hand? The four steps
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1553. Handed by amos-assistant on 2026-12-22 (Hussain fast-tracked CL-1553: "yes").
 
@@ -47,3 +47,23 @@ Every background entry's `cwd` is its own worktree (`C:\dev\AdaptiveApex\wt-<nam
 - **O5 — launch with a first prompt of `/rename <name>`, then `/build-method`.** Not measured: whether a background session runs a slash command given as its start prompt the way a typed /rename does is unknown, and starting sessions to find out is an act on the estate. It also relies on the session's first turn, which the route cannot see.
 
 Left for step 3: O2, with O3 as its possible tightening. O0, O1 and O4 are broken by measurement, and O5 rests on an unmeasured act.
+
+## 2. Step 2 — sources, fetched and quoted from full text, graded
+
+Read 2026-12-22 through the web-fetch agent. Per addendum 1833: full text or NOT USED. No abstract is leaned on.
+
+| Grade | # | Source, as read | Verbatim, as used |
+|---|---|---|---|
+| B | S1 | Claude Code **Sessions** page, https://code.claude.com/docs/en/sessions, read in full (grade B: the vendor documenting its own product; it sells Claude Code) | *"Generated title: if you don't name a session, Claude Code generates a session title for it. The title is a short summary of your first prompt, written by a background request to the small/fast model"*; *"Default display name: the working directory's name plus a two-character suffix, for example `my-app-3f`"*; *"Accepting a plan replaces the generated title with a title based on the plan."* |
+| B | S2 | Claude Code **Agent view** page, https://code.claude.com/docs/en/agent-view, read verbatim to character 119,835 of 141,621; the version-history tail was summarised only, and nothing below rests on that tail (grade B, same interest) | *"Pass `--name` to set the session's display name in agent view instead of the auto-generated one"*; *"The session is named automatically from the prompt; rename it later with `Ctrl+R`."*; **namesakes:** *"If a different background session on the list already has the conversation's name, Claude Code numbers the new row's name, such as `my-session (2)`, and leaves the existing row's name alone."*; **the job record:** `~/.claude/jobs/<id>/state.json`, *"Read it through `claude agents --json` instead of parsing the file"* and *"The files under `~/.claude/jobs/<id>/` are not a stable interface."* |
+| B | S3 | Claude Code **CLI reference**, https://code.claude.com/docs/en/cli-reference, read verbatim to character 39,942 of 54,510 (grade B, same interest) | `--name`, `-n`: *"Set a display name for the session, shown in `/resume` and the terminal title. ... `/rename` changes the name mid-session"*. `--bg`: *"Start the session as a background agent and return immediately."* |
+| B | S4 | Kleppmann, *How to do distributed locking*, martin.kleppmann.com, 2016, read in full (grade B: a practitioner, self-published; sells the book *Designing Data-Intensive Applications*). **ARGUES THE OTHER WAY** against any check made before an act | *"You cannot fix this problem by inserting a check on the lock expiry just before writing back to storage."*; *"Note this requires the storage server to take an active role in checking tokens"* |
+| — | S5 | Gray and Cheriton, *Leases*, SOSP 1989 | **NOT USED.** The Stanford copy returned 404 and the ACM PDF returned 403. Asked of amos-assistant for the reading list. |
+| — | S6 | Saltzer, *Naming and Binding of Objects*, LNCS 60, 1978 | **NOT USED.** No full text was reached. R-CL643's earlier citation of it is not re-used here without the text. Asked of amos-assistant. |
+
+**What the sources settle, and what they do not.**
+- **`nameSource` and `"peer"` are in no vendor page read** (S1 to S3). The registry is undocumented, as R-CL643 measured. The vendor documents the job record (S2) and calls it *"not a stable interface"*. That breaks O3 a second time: it would rest the commit route on a store the vendor tells readers not to parse.
+- **A generated name is a documented, ordinary thing** (S1, S2: a default name, a generated title, a plan-accept title). A background session started WITHOUT a name gets one from its prompt (S2). Every such name is a short summary or a directory name plus two characters, so it is never a board name such as `A12` that has a bound tree. That is the property O2 relies on, and it is the incident class of R-CL643 (a derived name that equalled a board name, back when sessions ran in the shared tree).
+- **S2's namesake rule cuts both ways.** Two background sessions given one name are renamed `A12 (2)` by Claude Code itself. `A12 (2)` has no bound tree, so O2 refuses it, and CL-656's namesake refusal still covers two live A12 entries. An interactive A12 next to a background A12 is not renumbered (the rule names background sessions), and CL-656 refuses that pair as it does today.
+- **S4 bounds every option equally.** The route reads the registry at the act, and a session can change between that read and the commit. That limit is R-CL643's, stated there. No option here widens it.
+- **No source explains why A12, A8 and A5 read `"peer"` while A1 and A7 read `"user"`.** It stays UNMEASURED (step 1).
