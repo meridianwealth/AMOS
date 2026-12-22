@@ -1,0 +1,18 @@
+series 46 with any break >1bp: 21
+series | bars | breaks | sum log gap (leg drift) | breaks down
+BTC-USD.CC|1d            53   30 -0.2277 16
+COST.US|1d               36    1 -0.0277 1
+CHFSGD.FOREX|1d          89    6 +0.0172 1
+CHFZAR.FOREX|1d          90    6 -0.0050 2
+IMO.TO|1d                37    1 -0.0049 1
+AIQUY.US|1d              65   21 -0.0043 12
+TJX.US|1d                36    4 -0.0042 4
+EXPD.US|1d               36    1 -0.0041 1
+CHRW.US|1d               65    2 -0.0040 1
+WM.US|1d                 36    1 -0.0039 1
+ADI.US|1d                36    1 -0.0031 1
+CTAS.US|1d               36    1 -0.0023 1
+MSFT.US|1d               36    1 -0.0019 1
+AVGO.US|1d               36    1 -0.0018 1
+LRCX.US|1d               36    1 -0.0016 1
+series with |drift| > 1%: 3

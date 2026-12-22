@@ -1,0 +1,32 @@
+consumed rows 53 distinct dates 53 state rows 356 held rows 307
+first held: {'last_date': '2026-10-31', 'hold_px': 77832.003375, 'equity': 0.9920634920634921}
+chain-of-consumed vs recorded equity: 0/49 match to 1e-9, worst rel dev 4.847e-02
+2026-12-12 rec 0.818327 chain 0.787405 cache-ratio 0.609859 implied_px 63692.03 consumed_close 47389.39
+2026-12-13 rec 0.824985 chain 0.793812 cache-ratio 0.609650 implied_px 64210.25 consumed_close 47989.37
+2026-12-16 rec 0.762621 chain 0.733804 cache-ratio 0.563564 implied_px 59356.29 consumed_close 43988.54
+2026-12-17 rec 0.776213 chain 0.746882 cache-ratio 0.573608 implied_px 60414.18 consumed_close 44772.53
+2026-12-18 rec 0.770575 chain 0.741458 cache-ratio 0.585527 implied_px 59975.40 consumed_close 44447.36
+2026-12-19 rec 0.788508 chain 0.758713 cache-ratio 0.602746 implied_px 61371.17 consumed_close 46766.44
+2026-12-20 rec 0.775905 chain 0.746587 cache-ratio 0.594540 implied_px 60390.27 consumed_close 46294.88
+2026-12-21 rec 0.764987 chain 0.736081 cache-ratio 0.576321 implied_px 59540.48 consumed_close 45753.32
+chain breaks > 1bp: 30 sum log gap -0.2277
+  2026-12-12: consumed 2026-12-11 close 46554.96, next step's prev 46930.44 (log gap +0.0080)
+  2026-12-13: consumed 2026-12-12 close 47389.39, next step's prev 47602.06 (log gap +0.0045)
+  2026-12-14: consumed 2026-12-13 close 47989.37, next step's prev 47585.77 (log gap -0.0084)
+  2026-12-19: consumed 2026-12-18 close 44447.36, next step's prev 45702.83 (log gap +0.0279)
+  2026-12-20: consumed 2026-12-19 close 46766.44, next step's prev 47046.84 (log gap +0.0060)
+  2026-12-21: consumed 2026-12-20 close 46294.88, next step's prev 46406.33 (log gap +0.0024)
+-- per-step: recorded equity move vs consumed return (first 12 divergent)
+  2026-11-01 span 1 rec 1.002554 cons 1.010508  consumed_on 2026-11-11 prev 77434.75 val 78248.45 cache prev 77434.75 val 78248.45
+  2026-11-02 span 1 rec 1.002038 cons 0.979921  consumed_on 2026-11-11 prev 78248.45 val 76677.30 cache prev 78248.45 val 76677.30
+  2026-11-03 span 1 rec 1.002128 cons 1.008709  consumed_on 2026-11-11 prev 76677.30 val 77345.05 cache prev 76677.30 val 77345.05
+  2026-11-04 span 1 rec 0.981427 cons 1.039566  consumed_on 2026-11-11 prev 77345.05 val 80405.29 cache prev 77345.05 val 80405.29
+  2026-11-05 span 1 rec 1.003856 cons 0.944492  consumed_on 2026-11-11 prev 80405.29 val 75942.12 cache prev 80405.29 val 75942.12
+  2026-11-06 span 1 rec 1.000023 cons 0.997430  consumed_on 2026-11-11 prev 75942.12 val 75746.93 cache prev 75942.12 val 75746.93
+  2026-11-07 span 1 rec 1.002137 cons 1.000009  consumed_on 2026-11-11 prev 75746.93 val 75747.58 cache prev 75746.93 val 75747.58
+  2026-11-08 span 1 rec 1.000279 cons 0.984647  consumed_on 2026-11-11 prev 75747.58 val 74584.65 cache prev 75747.58 val 74584.65
+  2026-11-09 span 1 rec 1.011299 cons 1.008561  consumed_on 2026-11-11 prev 74584.65 val 75223.15 cache prev 74584.65 val 75223.15
+  2026-11-10 span 1 rec 0.997463 cons 0.993425  consumed_on 2026-11-11 prev 75223.15 val 74728.55 cache prev 75223.15 val 73720.12
+releases: {'r20261028-c10a975': ('2026-10-31', '2026-11-10', 268), 'r20261111-b88fad4': ('2026-11-11', '2026-11-17', 7), 'r20261118-9af1181': ('2026-11-18', '2026-12-07', 20), 'r20261207-0ba5bb7': ('2026-12-08', '2026-12-21', 12)}
+CL-482 era from 2026-11-10 (eq 0.994990): chain matches recorded 39/39, worst 0.000e+00; at 2026-12-21 recorded 0.7649871407385899, chain 0.764987, today's cache ratio 0.607147
+log gap from chain breaks in this era -0.2277; log(recorded/cache-ratio) +0.2311

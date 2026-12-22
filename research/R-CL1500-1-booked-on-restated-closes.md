@@ -1,0 +1,162 @@
+# R-CL1500-1 — a T1 leg's booked equity stands on closes the vendor then restated, and nothing says by how much (F43-TRUSTED-PREFIX-UNENFORCED, CL-1500): four steps
+
+**Four-step: step 1 of 4**
+
+Session A10, worktree wt-A10, 2026-12-22. Cluster F43-TRUSTED-PREFIX-UNENFORCED, dispatched from batch
+B-2026-12-22 (Hussain, 2026-12-22: "batch approved"). Rows on the hand: CL-957, CL-1115, CL-1200, CL-1266,
+CL-1267, CL-1500. Five are disposed (CL-957, CL-1115, CL-1267 FIXED; CL-1200 and CL-1266 FIXED PROVISIONAL,
+fold note addendum 1774). CL-1500 (logged 2026-12-21 by A7, routed to step 5 only) is this note's.
+
+Built under Hussain's direction of 2026-12-18 (addendum 1774 quotes it): *"can we make sure all the rulings are
+solved provisionally using the four step method and no build blocks on a ruling and the closes get submitted"*.
+
+## Route (R4, in order; the claim with its FILE and QUOTE)
+
+**The claim** (the row): *"HOLD-BTC-USD.CC-1d's equity matches neither vintage, so the forward evidence of every
+BTC leg is computed on closes that did not stand"*, and the row's own open question, *"whether the vendor restates
+closed crypto bars or the leg prices a different series is UNANSWERED"*. Files: `adaptive_apex/testing/t1_paper.py`
+`step_paper` (*"Idempotent: bars at or before the last processed date are skipped."*; a held bar books
+`equity *= px / prev_px` from the series in hand), `adaptive_apex/testing/forward_series.py` `consumable`.
+
+1. *Our own cached data.* `research/cl1500/measure_chain.py` over the live `data/tester/consumed_bars.jsonl`,
+   `data/tester/t1_state.jsonl` and `data/cache/BTC-USD_CC_daily.csv` (read-only, 2026-12-22; output
+   `research/cl1500/measure_chain.out.txt`):
+   - From the last state row of the pre-CL-482 release (r20261028-c10a975, last_date 2026-11-10, equity
+     0.994990), HOLD-BTC's recorded equity equals the chain of the CONSUMED returns (`value / prev_value`, each
+     row as consumed) on **39 of 39** recorded steps, to 0.0 relative error.
+   - The chain breaks: on 30 of the 52 adjacent date pairs, the next step's `prev_value` differs from the close the
+     previous step consumed by more than 1 bp. Their log gaps sum to **-0.2277**.
+   - At 2026-12-21 the recorded equity is 0.764987; the same span on today's cache gives 0.607147;
+     log(recorded / cache) = **+0.2311**. The chain breaks account for all but +0.0034 of it.
+   - Before 2026-11-11 (release r20261028-c10a975, 268 state rows over eleven dates) the recorded moves do not
+     match the consumed returns at all: that is the pre-CL-482 era, when the open tail bar was stepped on.
+   **Answered at step 1: the leg prices the consumed series, not a different one.** Its equity "matches neither
+   vintage" because each step reads the previous close from the publish in hand (the restated one) and the new
+   close as first published, so every restatement between two steps is lost from the chain and never re-marked.
+2. *The docstring.* `testing/holder_restatement.py` `restated_returns`: *"It RECORDS. Whether a consumer excludes or
+   discounts a restated return is judge question Q1, and re-marking a booked return waits on it."*
+   `restated_line`: *"One line for a consumer's own report. Counts, never a series list."* The flag counts
+   restated RETURNS over all series. It never says which LEG's equity moved, or by how much.
+3. *Provenance and scope.* Judge R10 scope 3 of 6 (`audit/handbacks/depth_judge/R10 judge scope 3 of 6.txt`,
+   live tree), line 67: *"Consumed returns are never re-marked, so the error is permanent: product of
+   consumed/final over BTC 1.342."* Line 236: *"Q1 (2 findings: CL-1200, CL-1266 evidence): Should T1 returns
+   already booked on provisional crypto, fx and equity closes, or before the vendor's dividend back-adjustment, be
+   restated to final data, or counted in the Stage-1 record as booked?"* Q1 is unruled:
+   `tools/rulings_tickets.py` reads "No open tickets", and the ledger carries Q1 only as addendum 1674's LEFTOVERS
+   *"re-marking a restated booked return waits on judge question Q1 — `RULING — Q1`"*.
+4. *Who consumes the value.* Booked equity is read from `data/tester/t1_state.jsonl` by
+   `testing/forward_judge.py` (line 677), `reporting/trading_headline.py` (line 74) and
+   `health/milestone_score.py` (line 351). None of them reads `restated_returns`.
+5. *The store of what happened.* As step 1.
+
+**Clause (a) applies:** two owners disagree about one leg. From 2026-11-10 the booked equity says HOLD-BTC is down
+23.1%; the vendor's closes as they stand today say 39.0% over the same span. That contradiction IS the finding.
+
+## Differential
+
+- **(a) The vendor restates closed bars between two T1 steps, and the step never re-marks.** Evidence: the
+  39/39 exact chain, and the log gaps that account for +0.2277 of +0.2311. This is CL-1200's mechanism (the
+  vendor's first post-close print is not final) meeting CL-1266's (a consumed return is never re-marked).
+- **(b) The leg prices a different series from the one consumed.** Ruled out by the exact chain: had the leg read
+  another series, its moves would not equal the consumed returns to machine precision on 39 steps. The row's
+  "implied price 1.13x / 1.46x" reads `equity x hold_px` as a price. That is a price only when the chain is
+  unbroken and no entry charge was paid, so it is not evidence of a second series.
+- **(c) The pre-CL-482 era is the whole of it.** Ruled out: the base is taken AFTER that era (2026-11-10), and
+  the gaps since then explain +0.2277.
+
+(a) holds. CL-1500 adds no new mechanism to CL-1200 and CL-1266. **What it adds is the size and the sign at the
+level a consumer reads.** For BTC the restatements are mostly downward in a falling market: the first print is
+stale, so the leg books the stale level and loses each correction. Nothing turns the flag's count into a
+per-leg figure.
+
+## Gap (R3)
+
+**What is missing:** a per-leg reading of how far each T1 leg's booked equity stands from the equity the same
+steps give on the vendor's closes as they stand today. It needs the size and the sign, recorded and shown
+where booked equity is consumed. It must also be computed exactly as a re-mark would book it, so that Q1 can be
+answered on a measured number.
+
+**What the system does today without it:** CL-1266's line says "N of M consumed returns differ". HOLD-BTC's
+booked equity is 0.765 where the final closes give 0.607 (+23.1% in log), and every consumer of `t1_state.jsonl`
+reads 0.765. Neither the forward judge, the headline nor the milestone score can see that the figure has drifted
+from the final closes, or which leg drifted.
+
+## Classification (drill step 6)
+
+- **The reading** (record and show; it decides nothing) is not in the delegation interval: no money, no order, no
+  universe or compliance act, no new number in a decision path. It is built.
+- **The re-mark** (booked equity moved to the final closes) is Q1's answer, and it moves a figure that sizing and
+  promotion read. That is a STOP for the sitting. Under the 2026-12-18 direction it is built PROVISIONAL **with
+  its switch OFF**: the function exists and the re-marked figure is recorded, but `t1_state.jsonl`'s booked equity
+  is unchanged until Q1 is ruled. This is the same shape as `CUT_SERVED` off in R-CL1442-1.
+- Not a kept kind: no Sharia question, T1 is paper, no live order or money.
+
+## Pre-mortem — "this was built and failed within a month: why?"
+
+- **The reading compares against a series that is itself not final.** Today's close of the newest bar is
+  provisional too, so the drift on the last step is understated. It must exclude the newest bar or name it as
+  provisional.
+- **A back-adjustment shows as drift.** A dividend back-adjustment (CL-1266's 1308.HK) rescales the whole history.
+  The reading must compare returns, never levels, as `compare_consumed` does. Otherwise a correct back-adjustment
+  of an old bar reads as a restatement of every step.
+- **The re-mark double-counts.** If the switch is later turned on, a carry applied at the next step plus a
+  history replay would book the same gap twice. There must be one definition of the re-marked figure.
+- **Nobody reads it.** A line in a store that no consumer joins is CL-1266's original defect again. The reading
+  must reach the activity line or the headline, by test.
+- **The drift is a one-asset story.** BTC carries 0.228 of the 0.318 summed absolute log drift over 46 series (step 1 below). A
+  mechanism justified on BTC alone may be noise elsewhere: the threshold for showing must be stated a priori.
+
+## 1. Step 1 — each option broken alone, on the live record (2026-12-22)
+
+### 1.1 The record (derived from data)
+
+`research/cl1500/measure_series.py` over the live `data/tester/consumed_bars.jsonl` (read-only, 2026-12-22;
+output `research/cl1500/measure_series.out.txt`). For every consumed series it computes the chain breaks: the
+log of the previous close the next step read over the close the step before consumed, kept when above 1 bp (the
+threshold CL-1200's row used, chosen a priori above the vendor's printed decimals).
+
+| Series | Bars consumed | Breaks > 1 bp | Sum of log gaps (a held leg's drift) |
+|---|---|---|---|
+| BTC-USD.CC 1d | 53 | 30 | -0.2277 |
+| COST.US 1d | 36 | 1 | -0.0277 |
+| CHFSGD.FOREX 1d | 89 | 6 | +0.0172 |
+| CHFZAR.FOREX 1d | 90 | 6 | -0.0050 |
+| AIQUY.US 1d | 65 | 21 | -0.0043 |
+| (16 more series) | | 1-4 each | each within ±0.005 |
+
+21 of 46 consumed series have at least one break; 3 drift by more than 1%. T1 holds 49 strategies (34 HOLD-*,
+14 S-BG-*, 1 BH-*); only HOLD-BTC-USD.CC-1d trades BTC.
+
+### 1.2 Each option, broken alone
+
+- **O1 — count as booked, flag the count (today, CL-1266).** Breaks on the record: BTC holds 30 of the 90 chain breaks above
+  1 bp over 46 series (33%) and 72% of the summed absolute drift (0.228 of 0.318 log), and a count cannot show
+  this. A reader cannot tell a 1-bp rounding restatement from a 12% one. It is honest
+  about the restatement and silent about its size.
+- **O2 — a per-leg drift reading, recorded and shown, deciding nothing.** For each leg, the booked equity since a
+  stated base is set against the same steps' equity on today's closes (returns, never levels), with the newest
+  bar named provisional. Breaks: (i) a leg that is flat (not held) on a break must not be charged with it, so
+  the reading needs each step's held state. That state is in `t1_state.jsonl` per run, not per bar, so a
+  timing leg whose state changed inside a multi-bar run cannot be attributed exactly. Measured: HOLD-* legs are
+  held throughout, and 14 S-BG legs remain to be checked in step 4. (ii) It is a reading nobody yet decides on.
+  That is the honest state while Q1 is open, and it is what Q1 needs to be answered.
+- **O3 — re-mark at the next step (a restatement carry): when a step's previous close differs from the close
+  consumed for that date, book `equity *= prev_now / prev_consumed` as an explicit adjustment, from then on.**
+  Breaks: it moves booked equity, which sizing and promotion read, and that is Q1's answer. Turned on today it
+  would move HOLD-BTC by 23% in one step, through the drift already accrued, unless it starts only from its own
+  switch-on date. It is the right SHAPE for "restated to final data", because it appends and rewrites no past
+  row.
+- **O4 — rewrite the booked history in `t1_state.jsonl` to the final closes.** Breaks: `t1_state.jsonl` is the
+  record of what was booked. Rewriting it destroys the evidence the restatement is measured against, and a store
+  rewrite in place is what F98 / CL-336's census exists to catch. **Dropped.**
+- **O5 — hold every bar until it is final (CL-1200's O4, two agreeing fetches).** This prevents new drift and
+  does nothing for the drift already booked. It is CL-1200's own route (b), WAITING on its run of record on or
+  after 2026-12-31, and is not re-opened here.
+
+### 1.3 What is left for the research
+
+O2 and O3 are one mechanism at two switch positions: compute the re-marked figure, record it beside the booked
+one, and book it only when Q1 says so. Step 2 must find what is known about (i) vendor first-print versus final
+close in crypto daily data, and whether the first print is systematically stale, (ii) how real-time and vintage
+data are treated in performance records: restated or kept as booked. It must also find at least one source that
+argues for keeping booked returns as booked.
