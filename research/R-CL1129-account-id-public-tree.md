@@ -275,9 +275,15 @@ across a line break, or re-encoded, passes.
    split into adders and removers by counting the value in each commit's tree against
    its parent's.
 3. **Small N per cell.** 13 commits touch the value, 1 message carries it. Small, so
-   the gate is not a rate: it demands every adder flagged and no other commit flagged,
-   over all 7,644 commits, plus seeded synthetic plants (many per seed) for the
+   the gate is not a rate: it demands every adder flagged and ~~no other commit flagged,
+   over all 7,644 commits~~, plus seeded synthetic plants (many per seed) for the
    placement of the value (line start, middle, inside quotes, in a message).
+   *(Dated correction, 2026-12-22, A11, after `tools/verify_claims.py` read this
+   sentence WRONG against the gate's record: the struck words said more than the
+   pre-registration fixed. Criterion (b) of section 4 admits a flagged commit outside
+   the `-S` set when its own patch also removes the value (a moved line), and the run
+   flagged three such commits; and the trunk counted 7,687 commits at the run, not the
+   7,644 of step 2. What the gate demands is section 4's (a) and (b), as run in section 5.)*
 4. **Uncounted trials.** One rule, one design. The shape rule was measured (1.1) and
    rejected on that measurement, recorded here: that is the one other trial.
 5. **Cost differences.** None in a money sense. The cost is a refused night: a

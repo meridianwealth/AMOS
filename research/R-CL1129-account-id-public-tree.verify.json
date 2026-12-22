@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "note": "research/R-CL1129-account-id-public-tree.md",
+ "claims": [
+  {
+   "key": "03a8e5101420cc7b",
+   "claim": "Run 2026-12-22 on this tree (live head 2b69dca1 plus the uncommitted build of 3.1, which lands after these results under the provisional claim).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Head 2b69dca1 not checked; build uncommitted",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "048e666964d088ab",
+   "claim": "CL-1073's registered-id skip applies to assignment hits only and cannot skip a private_id hit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "Skip logic for private_id not present in tree",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "0b7ffca3ace1bf94",
+   "claim": "(c) stays armed across O2, reading the environment as well as the YAML; and (d) records its arming, so a value that vanished from both homes shows as 0 armed in the backup record instead of a guard that silently guards nothing.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "Env-only repos refused; code not in tree",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "0c06656117ac1f9f",
+   "claim": "Criterion: (b) replay precision; Healthy arm (the build): 13 commits flagged: 10 in the -S set, 3 outside it (393c3618, 660b60e5, 6fc9e308), each of which also REMOVES the value in its own patch (a moved line): all admitted by (b); Planted ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "flagged 13; three outside: 393c3618, 660b60e5, 6fc9e308",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "161521d76b80f50c",
+   "claim": "S1 says it does not undo the disclosure) and O5 (unsourced either way, 2; and it leaves the estate's own contradiction standing).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Recommendation text, no source",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "196af6cb72955462",
+   "claim": "Record: artifacts/cl1129_private_id_guard/run_20261222.json (written through gate_report.write_record; it carries the value's sha256 prefix only, and a byte search of the record for the value finds 0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "Record exists, sha prefix only, leaks 0",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "28498e1be5bf1244",
+   "claim": "Deviation, stated. The trunk moved between the pre-registration and the run (7,644 commits counted at step 2, 7,687 at the run); the criteria are relative to the trunk at the run and none of them depends on the count.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1129-account-id-public-tree.md",
+   "why": "7687 confirmed in record; 7,644 only in research note",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "360b3559a35f2141",
+   "claim": "Criterion: (a) replay recall; Healthy arm (the build): 10 of 10 commits whose count ROSE are flagged; rose_missed = []; Planted arm (rule disarmed): not run (the replay is the healthy arm's)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "rose 10, rose_missed empty; planted arm run too",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "3e92bc03d971e493",
+   "claim": "Criterion: (e) guard end to end; Healthy arm (the build): per seed: file 4/4, message 4/4, env-only 4/4 refused; clean 4/4 and unarmed 4/4 passed; armed counts 1, 1, 1 and 0 as pre-registered; Planted arm (rule disarmed): per seed: 0 refuse",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "refused 4/4 each, armed 1,1,1,0, planted refused empty",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "430437f12d689cb5",
+   "claim": "A kept kind (it changes an input of venue order submission, live_ibkr_adapter.py place_order): it waits for his word and is not built provisionally.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/execution/live_ibkr_adapter.py",
+   "why": "No def place_order found; ruling status unsourced",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "433195570f28b17a",
+   "claim": "O3 (a) scans commit messages, the occurrence a patch rule misses (one real one, 241a36e0);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "msg_rule equals msg_truth: 241a36e01f only",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "434505429f58bd62",
+   "claim": "Small N per cell. 13 commits touch the value, 1 message carries it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "s_set 13, one message commit",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "477f97a426cc991d",
+   "claim": "Not recommended: O4 (dropped, 1.2;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Recommendation text, no source",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "4812f2b71307909d",
+   "claim": "Small, so the gate is not a rate: it demands every adder flagged and no other commit flagged, over all 7,644 commits, plus seeded synthetic plants (many per seed) for the placement of the value (line start, middle, inside quotes, in a messa",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "Record says 7687 commits, not 7,644",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "52545f5419aafcc4",
+   "claim": "Criterion: (f) never printed; Healthy arm (the build): 0 leaks in hits, findings, output or record; Planted arm (rule disarmed): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "leaks 0 in healthy and planted arms",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "675ae9bcd963d98b",
+   "claim": "The 8 text-only occurrences of 1.1 are respelled masked, and the harness literal in scripts/mc_f22_harness_hygiene.py becomes a synthetic value.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_f22_harness_hygiene.py",
+   "why": "Real literal still present; proposal, not yet built",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "681b12b13cef96b6",
+   "claim": "Reason: it is the only option that stops the standing disclosure of what is already committed (1.2), and S1 says the alternatives do not recall it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Reasoning about options; no primary source settles it",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "69486cdf287a0d3b",
+   "claim": "Criterion: (c) messages; Healthy arm (the build): rule {241a36e0} = independent count {241a36e0}, over 7,687 commits; Planted arm (rule disarmed): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "msg sets match 241a36e01f; commits 7687",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "83bce41fafaabfb4",
+   "claim": "(b) reads the value from where it is held rather than a shape, so the 14 synthetic fixtures never refuse a night;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Build absent from tree; fixture count unchecked",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "968496c674a6b6c4",
+   "claim": "300 plant worlds and 20 repositories per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "worlds_per_seed 300, repos_per_seed 20",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "a6c2cc56afca14e8",
+   "claim": "Criterion: (d) plants; Healthy arm (the build): 900 of 900 added-line plants flagged with the right sha256; 0 removed-only, 0 masked, 0 other-value flags; Planted arm (rule disarmed): 0 of 900 flagged (every plant missed)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "flagged_added 300x3 seeds, planted flagged 0, no stray flags",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "b1ef277d8ead0724",
+   "claim": "Asked, not built.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Status statement with no source",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "b37779e2abf57754",
+   "claim": "It does not show the number is sensitive (2, unsourced), does not guard a manual push, and recalls nothing already published: those are O1, O2 and the literature ask.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1129-account-id-public-tree.md",
+   "why": "O1/O2 and unsourced label only in research note",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "bb1344ca24f6bee4",
+   "claim": "A settled ruling it re-opens. CL-727 ruled G4 must not widen to shape or entropy tests (option 3, ledger note e0247061; registered_ids docstring: \"Never a shape or entropy test\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "Docstring at line 418 quotes CL-727 option 3",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "bdd2754a15db558b",
+   "claim": "O3 — built PROVISIONAL now. G4 in adaptive_apex/governance/backup.py gains a private_id rule keyed on the EXACT values held where the live value is held (config/system.yaml ibkr.account_id of the code repository, and IBKR_ACCOUNT_ID when se",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "No private_id rule in this tree; build uncommitted",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "be778788178c569a",
+   "claim": "O3 is an exact-value rule, not a shape rule, so it keeps that ruling; it does not add to SECRET_RULES (whose shape rules CL-727 governs) but beside them.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "Build absent; placement beside SECRET_RULES unchecked",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "e58c7f4c3cfbc01e",
+   "claim": "The evidence branch never being pushed (F104) is unchanged.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "F104 status not checked",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "ee1e33d29e93ea1f",
+   "claim": "Its stated limits. It refuses ADDITIONS only: the 14 record occurrences and every historical commit stay.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Limits statement; no source readable",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "f55f33e4639d4053",
+   "claim": "Criterion: (g) other gates unmoved; Healthy arm (the build): guard_range and the scans without the argument: 0 private_id hits over the replay; Planted arm (rule disarmed): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "replay unarmed_hits 0, g true, leaks 0",
+   "run": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf"
+  },
+  {
+   "key": "f5da0df573f479ab",
+   "claim": "It runs on the nightly push: a manual git push passes no guard (the same limit the existing G4 has). guard_range, the replay entry other rows' gates use, takes the values as an explicit argument and arms nothing by default, so gates of othe",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "guard_range and private-id build not in tree",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "f64796e43afc2177",
+   "claim": "Seeds 1129, 7 and 20261222;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "seeds 1129, 7, 20261222",
+   "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9b69ced8-415f-406b-b939-80cb2f28adfd",
+   "cost_usd": 0.3007625,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "d1a1f513-9910-4652-a7f2-eadc85ac6ccf",
+   "cost_usd": 0.22595089999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-22"
+  }
+ ]
+}
