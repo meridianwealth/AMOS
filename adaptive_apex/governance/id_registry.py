@@ -3642,6 +3642,10 @@ CL_DISPOSITION: dict = {
     # command's duration is read against its own limit (health/command_headroom.py, HC.command.headroom in
     # shadow), PROVISIONAL R-CL1476-1. Build 936ab9b7, wiring b5aff715 0176aae0 4c87c95c 0002d1c3
     "1476": FOLDED_DONE,
+    # F120 / CL-1490 (session A6, 2026-12-22, ledger addendum 1858; vault f650e1e3): the emit lock covers the
+    # fence, the seq mint and the write, not the build; owner-checked release; a dead holder is taken at once.
+    # Build 3fd05a99
+    "1490": FOLDED_DONE,
     # F284 (session A7, 2026-12-22): CL-1135 a timing route is sized on its exposure-matched intercept over its own
     # instrument held, as RULED (R-CL1135-1 E3X-K, ledger addendum 1834; build f787926b, addendum 1844); CL-1509 that
     # build's benchmark read goes through the shared-read door, not a plain open (79915398); vault 3b60f2c7, 9351c4a4
