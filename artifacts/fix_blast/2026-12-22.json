@@ -1,0 +1,48 @@
+{
+ "after": "05ecb155",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4976.9,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4639.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "05ecb1553",
+ "appeared": [
+  "HC.governance.assignments.EXTRA_HANDS.A14",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1854",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1855",
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-1857",
+  "HC.governance.assignments.RELEASED_OPEN.F03-DATA-GATE-GATES-NOTHING",
+  "HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE"
+ ],
+ "base": "05ecb155^",
+ "base_sha": "e91aa522f",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 05ecb1553",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5040.1,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/register_schema.py",
+  "tests/test_cl1459_residual_backlog.py",
+  "tools/residual_backlog.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms"
+ ],
+ "questions_after": 767,
+ "questions_before": 762,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.RELEASED_OPEN.F247-CLAIM-RULING-CHECK-NEW-CLUSTER"
+ ]
+}
