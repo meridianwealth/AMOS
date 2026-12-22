@@ -128359,3 +128359,68 @@ LEFTOVERS:
 RULINGS: R-CL1102-1 RULED by Hussain in addendum 1845 (*"yes"*, D1), built here as ruled. No PROVISIONAL.
 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_f68_2_forward_cost_basis.py`, `tests/test_cl1086_d_regime.py`, `tests/test_cl1086_eb_width.py`, `tests/test_f68_forward_cost_basis.py`, `tests/test_r_f23_1_switch.py`, `research/R-F68-2-forward-cost-basis.md` (e2fbe9d1); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1850 — F118 / CL-1470 FIXED at 2638d22e: mc_cl409_g4_intraday's decision B re-registered and read in the POOLED form as ruled; CL-1094's eight TIMEOUT gates budgeted under addendum 984 (971b930a); R-CL1468-1's option (ii) tested and FAILS by its own pre-registration (2026-12-22, session A4, worktree wt-A4)
+
+**Context.** Hussain ruled R-CL1470-1 O5 ("3") and R-CL1468-1 option (ii) for a test ("yes") in addendum 1845, items (10)
+and (11). Claim on F118 taken narrowly at build start (the cl409 gate, its pre-registration, the new test; then
+`release_gates.GATE_BUDGETS_S` and the budget test's count function).
+
+**CL-1470, THE GAP (R3).** `scripts/mc_cl409_g4_intraday.py` read decision B's B1 on EVERY seed x k cell. After CL-966 (a
+ruled build) seed 4090's k = 4 cell sat one count short of the 0.05 margin, so the gate read RED on every release while
+the advantage B1 exists to establish held plainly pooled (`research/R-CL1470-cl409-flip-localised.md`).
+
+**BUILT.**
+- Pre-registration amendment 8, committed alone first (9fe7f58b; `prereg_sha1.txt` declares 9b146d59 and carries +A7
+  7bfc5571 in its history): B1 pooled per k over the fresh seeds 14706-14710 (chosen a priori: the next five after the
+  R-CL1470-1 test's), the same 0.05 margin and p < 0.01; B1-P, a pooled plant; round 1 and each seed's margin reported.
+- 2638d22e: `B_FRESH`, `B_MARGIN`, `B_P`, `_pooled_over`, `decide_b(results, fresh=B_FRESH)`; experiment B runs on the
+  gate's seeds and the fresh ones; B2, BP, the twin and the account read on every seed B runs (harder, never easier); a
+  missing fresh seed is refused; the record carries `experiment_b_fresh`. No margin, bar or other decision changed.
+
+**What the mechanism does that the check does not require.** It refuses to pool over fewer seeds than were declared; it
+keeps the seen seeds out of the decision while still reading B2 and BP on them; and it adds a pooled plant, so the
+pooled form must still read a world where HOLD has no advantage as not over.
+
+**PROOF.**
+- `tests/test_cl1470_pooled_b1.py`: 8 collected, 8 FAILED on 9fe7f58b (`research/cl1470/plants_on_head_9fe7f58b.txt`),
+  8 passed after. `tests/test_cl409_g4_intraday.py` 43/43 and `tests/test_cl1004_fresh_seed_collision.py` unchanged.
+- The gate run once in-tree: VERDICT GREEN in 85 minutes loaded (`research/cl1470/gate_cl409_amend8_2026-12-22.txt`,
+  records `artifacts/mc_cl409_g4_intraday/amend8_2026-12-22/`). Pooled k = 4: END 351/4,994 against HOLD 0/1,210, margin
+  0.0703, p 1.1e-21; k = 8: 852/4,908 against 1/656, margin 0.1721, p 7.5e-31. Plant margin 0.0000 at both k. Round 1
+  false (seed 4090, k = 4, 0.049), as section 1 of the note found.
+- Focused set (`tools/suite_time.py focused`, both builds): 539 collected, 536 passed; the 3 failures (cl573 git add,
+  release_gates KeyError, cl594 git object Permission denied) pass alone, 3/3 (`research/cl1470/focused_three_alone.txt`): ENV.
+- fix_blast `--commit 2638d22e` and `--commit 971b930a`: RUNNING when this addendum landed; its result follows as a dated
+  line under this addendum, which names its record files.
+
+**CL-1094 / CL-1148, budgets (971b930a).** Addendum 984's rule (ceil 3 x one solo run), applied as written to the 8 gates
+that read GREEN alone in `research/cl1094/solo_2026-12-21.out.jsonl` (committed 779402845): cl1035 8025, cl22 3574, cl490
+8982, f12_four_step 3342, f12_refined 3406, f12_rejudge 2095, r_cl881_1 8510, rcl958_1 4256. No new number. cl880 read
+RED alone, and meta_plants_fire and cl245 (CL-1148) reached the 3,600 s cap: not budgeted. The budget test's count went
+49 to 57 by a dated strike in its own function (8 collected, 8 passed after).
+
+**R-CL1468-1 option (ii), tested, NOT built.** Pre-registration 8ac17dba, gate 885151bd, results b6f9642f
+(`research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md` section 8). The plant held (4 of 4 lower bounds below 10), the
+twin did not (1 of 4: 10.18, 5.93, 7.02, 7.39): the level moved within the hour at the same CPU busy share. By the rule
+fixed in advance (ii) FAILS and is not built. amos-assistant asked a four-step ask on the finding: R-CL1468-2
+(`research/R-CL1468-2-j5-moving-level-four-steps.md`, steps 1, 1b and 2 at e3541cb5, 55d9b493, e5580ffb; a working disk
+reading shows disk load moves the OTHER arm, and a memory-bandwidth neighbour lowers SHARED by about a quarter while CPU
+spin moves nothing). CL-1468 stays OPEN.
+
+**Owed, not done here.** The cl409 gate now runs experiment B on 8 seeds, not 3: its budget (9403 s on 3,134.1 s solo,
+2026-10-29) is to be re-measured alone by the CL-1093 route; the 85-minute run was loaded and is not a solo measurement.
+
+LEFTOVERS:
+- LIMIT CL-1470 cl409 budget not re-measured after B grew to 8 seeds, the loaded run took 85 minutes against a 9403 s budget
+
+RULINGS: none new. R-CL1470-1 and R-CL1468-1 were RULED in addendum 1845 items (10) and (11); this addendum builds the
+first and reports the test of the second. R-CL1468-2 is in its four steps, not yet asked.
+
+FILES. `scripts/mc_cl409_g4_intraday.py`, `artifacts/mc_cl409_g4_intraday/preregistration.md`,
+`artifacts/mc_cl409_g4_intraday/prereg_sha1.txt`, `artifacts/mc_cl409_g4_intraday/amend8_2026-12-22/`,
+`tests/test_cl1470_pooled_b1.py`, `adaptive_apex/governance/release_gates.py`, `tests/test_release_gate_budgets.py`,
+`scripts/mc_rcl1468_1_ratio_bound.py`, `artifacts/mc_rcl1468_1_ratio_bound/run_2026-12-22.json`,
+`research/R-CL1470-cl409-flip-localised.md`, `research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md`,
+`research/R-CL1468-2-j5-moving-level-four-steps.md`, `research/cl1470/`, `research/cl1468/`, `research/cl1094/`,
+vault `05-build/open-items.md` (CL-1470 and CL-1094 status cells).

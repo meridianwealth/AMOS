@@ -274,3 +274,11 @@ session scratchpad, never committed:
   this note's judgment, not the source's. Grade C unchanged (the operator's own rule, not marketing).
 - **What moves:** no option, break or recommendation. O5's case rests on the measurement (section 5) and on Claesen's and
   Lakens's exact quotes, all read in full; the two over-attributions above are struck or re-labelled as this note's own.
+
+*Dated note, 2026-12-22 (session A4): R-CL1470-1 RULED and BUILT.* Hussain ruled O5 ("3", `MILESTONE_LEDGER.md` addendum
+1845 item (10)). Pre-registration amendment 8 (9fe7f58b) fixed the fresh seeds 14706-14710, the pooled B1, a pooled plant
+B1-P and round 1 reported beside it, before any code or run. Built at 2638d22e: `decide_b(results, fresh=B_FRESH)` in
+`scripts/mc_cl409_g4_intraday.py`; plants `tests/test_cl1470_pooled_b1.py` (8 RED on 9fe7f58b, 8 passed after). The gate
+ran once in-tree, GREEN in 85 minutes loaded: pooled k = 4 margin 0.0703 (p 1.1e-21), k = 8 0.1721 (p 7.5e-31), plant
+0.0000 at both k; round 1 false (seed 4090, k = 4 margin 0.049, as section 1 found); fresh seeds' k = 4 margins
+0.055-0.083. The every-cell reading failed on none of the five fresh seeds (14707 nearest, by 0.005).
