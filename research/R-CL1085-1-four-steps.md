@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-22. F28-LIVE-PATH-RESIDUE, row CL-1085. Kind: a venue order
 (drill step 6): **ask only, never built provisionally.**
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_cl1085_wiring.py (pre-registered in section 4 before it exists)
 
@@ -244,3 +244,84 @@ superseded by G1. Already in our stores and not re-read: Kraken K1 (dead-man) an
 * **No source measures** deploy-off-enable-later against enable-at-deploy for a money path
   (G6 finds no defect effect either way in open source). Part A is decided on controls and
   authority, not on a measured rate.
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+No new option is added. Each recommendation is an option from step 1, with conditions taken from
+its own breaks in steps 1 and 2.
+
+### 3.1 Refinements considered
+
+* **A3 joined to A1: OFF means no live entry, never an entry without a stop.** A3's switch, while
+  off, must not leave LiveBot entering as today (that is A0, the gap). So while the switch is off
+  LiveBot refuses every LIVE entry (validate-only runs are unaffected), and while it is on every
+  live entry carries E3. A1's break (a blocked path) costs nothing measurable today: exposure is
+  0 and LiveBot has not saved state since 2026-05-01 (§1.0). **Taken.**
+* **A3's switch, held to G1, G2 and G5.** One NEW switch, never a re-used flag (G1 ¶13); read in
+  ONE place (`exit_plan`), so it cannot be half on; its value in a version-controlled config line
+  citing the ruling, so who turned it on and when is in git (G2 M3, G5); its one owner is
+  Hussain; the code tested with it OFF and ON (G5); and **removed once it has been ON and
+  settled** (G2 C2), by a later dated act. **Taken.**
+* **The validate-only send, scoped to what it proves (V1, V2).** It proves the venue parses our
+  stop fields (`price` as trigger, `trigger`, `cl_ord_id`), nothing more. It is run before the
+  switch is turned on and its answer is journaled; that the stop holds the balance, triggers and
+  fills stays E-grade until the first real stop. **Taken, with that scope written on it.**
+* **B2 with H3's sell sequenced.** The stop holds the balance (K7), so the operator door's sell
+  runs E3's own sequence (cancel the stop, wait for the confirmation, sell), using
+  `exit_plan.plan_strategy_exit`. The ability to cancel ALL (RTS 6 Art 12(1), *"any or all"*)
+  stays: the door can cancel the stop. **Taken.**
+* **The dead-man follows `exit_plan.deadman_timeout`**, not `DeadMan.plan(entry_resting=any open
+  order)`: armed while an ENTRY rests, never while a stop rests. This is the ruled rule; today's
+  heartbeat contradicts it (§1.0). **Taken.**
+* **C2 as V4's hybrid.** The journal names which orders to ask about; the venue, asked by
+  `cl_ord_id`, decides their state; while it cannot answer, the bot is blocked as for any unknown
+  order (F23 / CL-67, no new state); a held position whose stop the venue no longer holds gets a
+  new stop, booked first. **Taken.**
+* **D2 refused, and the residual named.** D2 decides which strategies may trade live (a universe
+  decision, not wiring). The T2 and bar-loop positions' lack of a venue-held stop is named as its
+  own row through the fault door when this is built, beside CL-1181 (their exit held by the T2
+  gate). **Taken.**
+
+### 3.2 The recommendation, each with its reason
+
+* **Part A — A3 joined to A1.** One new switch, `exit_plan` reads it, default OFF, value in a
+  version-controlled config line citing the ruling. OFF: LiveBot refuses every live entry. ON:
+  every live entry carries E3. Turning it on is Hussain's act alone, after a journaled
+  validate-only send of a stop order. The switch is removed by a later dated act once settled.
+  **Reason:** A0 is the ruled gap; A2 ties a new venue order type to an adopt made for other
+  reasons; A1 alone never closes the row. G1's controls (no re-used flag, no dead code, a written
+  review, a verified deploy) are met by construction, and the release route already verifies the
+  deploy (one release, `tools/release.py verify`). **Kept break:** no source measures this
+  against enabling at deploy (G6); the choice rests on controls and authority.
+* **Part B — B2.** The kill switch, a suspension and the dead-man spare a resting protective
+  stop; they still cancel entries and exits. The H3 door cancels the stop, waits for the
+  confirmation, then sells. **Reason:** under B1 every halt, suspension and host outage removes
+  protection exactly when something is wrong, and every operator flatten starts bare (§1.2). A
+  stop's level is fixed at entry and does not read the stale data a suspension guards against.
+  **What overturns it:** step 4 (below).
+* **Part C — C2.** **Reason:** the stop is never covered by the dead-man (ruled), so it lives
+  through our downtime and can fill or be removed while we are down; only the venue knows (V3,
+  V4); C1 sells over a filled stop (refused for funds) and believes a removed stop is protecting.
+* **Part D — D1**, with the signal strategies' missing venue stop logged as its own row.
+* **Part E — E1**: a separate operator command, run with no live loop alive, under the account
+  lock, writing the one order journal, planning through `operator_flatten` and, over a resting
+  stop, `exit_plan.plan_strategy_exit`. **Reason:** E2 is unreachable under a global kill (the
+  loop exits), which is the state H3 requires.
+* **Part F — F1**: `stop_bps` of 0.0 or None is no stop rule, so no live entry. **Reason:** F2
+  invents a level (the entry price) nobody chose.
+
+### 3.3 What step 4 must be able to overturn
+
+* **B:** B2 must leave **zero** crossings unprotected and lose less beyond the stop than B1 at
+  p95 in every cell; the door run as cancel, confirm, sell must have zero refused sells. If B2 is
+  not better than B1 at p95 in some cell, the recommendation falls to B1 with the stop re-sent at
+  the end of every episode. Plants: B1 and B3 must leave crossings unprotected; a door sell sent
+  over a resting stop must be refused.
+* **C:** C2 must have zero refused sells and zero hours believed protected while bare. If not,
+  the recommendation falls to C1. Plant: C1 must show refused sells and, where the venue removes
+  stops, believed-protected-but-bare hours.
+* **A, D, E, F are not simulated**: they move authority, scope and a reading, not a figure. Each
+  rests on its breaks in §1 and the sources in §2.
+
+**Pooling, fixed here before any prediction:** each criterion is judged per cell and per seed,
+never pooled.
