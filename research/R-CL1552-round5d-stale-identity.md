@@ -195,9 +195,46 @@ built); plants `wide` (HEAD's identity; must RED G1) and `no_skip` (round 5d rem
   whichever way it goes, and the build does not land on a RED.
 - **Not scored, reported:** `mid_last_coincidence`, `mid_unplanted`, `healthy_read`, G5's `differ` list.
 
+### Results against the pre-registration (dd940bc3; gate blob 0fd8807f at 880fc605)
+
+Records under `artifacts/mc_cl1552/` (run1, run2, run3, plant_wide, plant_no_skip, each with its log).
+
+| Run | Seed | Arm | G1 (mid changed / scored) | G2 (stale read / 1800) | G3 (healthy moved) | G4 F70 step on | G5 live (wide -> arm applied; moved; seams) | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| run1 | 20270501 | narrow | 0 / 1796 | 0 | 0 | 11/11 | 34 -> 37; 0; 0 | PASS |
+| run2 | 20270502 | narrow | 0 / 1795 | 0 | 0 | 11/11 | 34 -> 37; 0; 0 | PASS |
+| run3 | 20270501 | built | 0 / 1796 | 0 | 0 | 11/11 | 34 -> 37; 0; 0 | PASS |
+| plant_wide | 20270501 | wide | **1796 / 1796** | 0 | 0 | 11/11 | not run | G1 RED, as required |
+| plant_no_skip | 20270501 | no_skip | 0 | **1580** | 0 | **S7 False** | not run | G2 RED, as required |
+
+Reported, not scored: `mid_last_coincidence` 0, 0, 0; `mid_unplanted` 4, 5, 4; healthy worlds read by
+the step 1773, 1777, 1773 of 1800. G5's three differing readings are exactly the store leg's three.
+
+**Verdict: GREEN** under the pre-registered rule. The built module scores as the in-process candidate on
+every count (run3 = run1).
+
+## Break-test before adopting (FIX_DRILL step 14)
+
+- **Reused holdout.** Fresh seeds 20270501/02 ran once, after the gate (880fc605) and the
+  pre-registration (dd940bc3) were committed; seed 1 was design only.
+- **Hindsight labels.** The planted truth is set by construction (a mid-session revisit, or the last print
+  reported again with the true close the bar before); the live leg's label is the served series' own
+  seam against the vendor's adjusted close, computed by gate 3's C1 rule, not by this build.
+- **Small N per cell.** Live: 3 records, an existence proof; rates come from 9 cells x 200 worlds x 3 kinds
+  per seed.
+- **Uncounted trials.** Two G1 definitions and one plant placement were changed on seed 1 (section
+  Simulation, items 1-2), all before any fresh seed; one variant (narrow) was proposed and is the one built.
+- **Cost differences.** None: a data-reading rule, no figure.
+- **A settled ruling it re-opens.** Round 5d (addendum 1845): see Classification. The ruled gate's live
+  criterion (C1) is re-run as G5 and holds; the change follows the ruling's own reference; PROVISIONAL and
+  surfaced.
+- **An existing module it duplicates.** None: it edits the one line round 5d owns.
+
 ## Triangulation (FIX_DRILL step 15)
 
-**Agreement:** before the fresh runs, the store leg (3 live refusals, read seam-free under the narrow
-identity, 0 moved) and the research (an equal price is ordinary; a stale print is the last trade again)
-agree on G1; the simulation leg is pre-registered above and its result is owed, recorded here whichever
-way it goes.
+**Agreement:** the three legs agree. Store: 3 live records refused on a mid-session coincidence are read
+seam-free, 0 moved. Simulation: the coincidence changes no reading in 0 of 5387 scored worlds under the
+narrow identity, against every one under HEAD's, while every planted stale close is still refused and the
+F70 gate's S7 (round 5d's forcing world) stays True. Research: an equal price is ordinary; the last trade
+reported again is the stale print. They would DISAGREE on one case none can settle: a late print that is
+not the last trade becoming a session's close (pre-mortem 1), which no leg models; stated as the limit.

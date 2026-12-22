@@ -1,0 +1,46 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 790784628
+  research/R-CL1552-round5d-stale-identity.md  +203 -0  from worktree
+    bytes 0 -> 15,329, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1549/sc_build.out  +11 -0  from worktree
+    bytes 0 -> 1,448, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1549/sc_door.out  +13 -7  from worktree
+    bytes 1,305 -> 1,211, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/design_f70.py  +16 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::ROOT  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::ROOT]
+    bytes 0 -> 837, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/design_f70_narrow.out  +2 -0  from worktree
+    bytes 0 -> 298, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/design_f70_wide.out  +2 -0  from worktree
+    bytes 0 -> 294, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/measure_live.out.json  +84 -0  from worktree
+    bytes 0 -> 1,464, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/measure_live.py  +81 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIVE, module::ROOT, module::count, module::out, seam  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIVE, module::ROOT, module::count, module::out, seam]
+    bytes 0 -> 4,117, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/narrow.py  +19 -0  from worktree  touches <docstring>, <imports>, module::<assert>, module::<expr>, module::NARROW, module::WIDE, module::_NS, module::_OLD, module::_SRC, use  [new: <docstring>, <imports>, module::<assert>, module::<expr>, module::NARROW, module::WIDE, module::_NS, module::_OLD, module::_SRC, use]
+    bytes 0 -> 866, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/sc_gate.out  +15 -0  from worktree
+    bytes 0 -> 1,515, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/sc_gate2.out  +14 -0  from worktree
+    bytes 0 -> 958, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1552_stale_close_identity.py  +79 -0  from worktree  touches <docstring>, <imports>, _read, _witness, _world, module::BPD, module::D, module::E, module::F, module::SESSIONS, test_a_close_that_repeats_the_session_befores_last_print_is_still_skipped, test_an_ordinary_close_that_revisits_a_mid_session_price_is_read, test_the_healthy_world_is_read_raw_at_the_records_first_bar  [new: <docstring>, <imports>, _read, _witness, _world, module::BPD, module::D, module::E, module::F, module::SESSIONS, test_a_close_that_repeats_the_session_befores_last_print_is_still_skipped, test_an_ordinary_close_that_revisits_a_mid_session_price_is_read, test_the_healthy_world_is_read_raw_at_the_records_first_bar]
+    bytes 0 -> 3,126, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED dd940bc383262a3138d10d0d81e928ff90108c19 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to dd940bc38
+  shared tree research/R-CL1552-round5d-stale-identity.md: CREATED
+  shared tree research/cl1549/sc_build.out: CREATED
+  shared tree research/cl1549/sc_door.out: MERGED
+  shared tree research/cl1552/design_f70.py: CREATED
+  shared tree research/cl1552/design_f70_narrow.out: CREATED
+  shared tree research/cl1552/design_f70_wide.out: CREATED
+  shared tree research/cl1552/measure_live.out.json: CREATED
+  shared tree research/cl1552/measure_live.py: CREATED
+  shared tree research/cl1552/narrow.py: CREATED
+  shared tree research/cl1552/sc_gate.out: CREATED
+  shared tree research/cl1552/sc_gate2.out: CREATED
+  shared tree tests/test_cl1552_stale_close_identity.py: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

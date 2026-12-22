@@ -1,0 +1,240 @@
+{
+ "arm": "narrow",
+ "cells": [
+  {
+   "f": 0.5,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 195,
+   "mid": 199,
+   "mid_changed": 0,
+   "mid_head_refused": 199,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 1,
+   "sigma": 0.0005,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.5,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 198,
+   "mid": 200,
+   "mid_changed": 0,
+   "mid_head_refused": 200,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 0,
+   "sigma": 0.002,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.5,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 200,
+   "mid": 199,
+   "mid_changed": 0,
+   "mid_head_refused": 199,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 1,
+   "sigma": 0.008,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.909091,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 192,
+   "mid": 199,
+   "mid_changed": 0,
+   "mid_head_refused": 199,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 1,
+   "sigma": 0.0005,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.909091,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 200,
+   "mid": 199,
+   "mid_changed": 0,
+   "mid_head_refused": 199,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 1,
+   "sigma": 0.002,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.909091,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 199,
+   "mid": 200,
+   "mid_changed": 0,
+   "mid_head_refused": 200,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 0,
+   "sigma": 0.008,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.98,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 193,
+   "mid": 200,
+   "mid_changed": 0,
+   "mid_head_refused": 200,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 0,
+   "sigma": 0.0005,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.98,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 199,
+   "mid": 200,
+   "mid_changed": 0,
+   "mid_head_refused": 200,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 0,
+   "sigma": 0.002,
+   "stale": 200,
+   "stale_read": 0
+  },
+  {
+   "f": 0.98,
+   "healthy": 200,
+   "healthy_moved": 0,
+   "healthy_read": 197,
+   "mid": 200,
+   "mid_changed": 0,
+   "mid_head_refused": 200,
+   "mid_last_coincidence": 0,
+   "mid_unplanted": 0,
+   "sigma": 0.008,
+   "stale": 200,
+   "stale_read": 0
+  }
+ ],
+ "f70_ok": {
+  "P1": true,
+  "P2": true,
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "S7": true,
+  "S8": true,
+  "S9": true
+ },
+ "feasibility": {
+  "deciding": {
+   "f70_seed": 1,
+   "healthy": 1800,
+   "mid": 1800,
+   "stale": 1800
+  },
+  "infeasible": [],
+  "inputs": {
+   "f70_seed": {
+    "count": 1,
+    "count_from": "decision_times",
+    "minimum": 1
+   },
+   "healthy": {
+    "count": 1800,
+    "count_from": "decision_times",
+    "minimum": 1
+   },
+   "mid": {
+    "count": 1800,
+    "count_from": "decision_times",
+    "minimum": 1
+   },
+   "stale": {
+    "count": 1800,
+    "count_from": "decision_times",
+    "minimum": 1
+   }
+  },
+  "minimum": {
+   "f70_seed": 1,
+   "healthy": 1,
+   "mid": 1,
+   "stale": 1
+  },
+  "read_before_scoring": true,
+  "verdict": "FEASIBLE"
+ },
+ "live": {
+  "applied_cand": 37,
+  "applied_wide": 34,
+  "differ": [
+   [
+    "068270.KO",
+    "15m",
+    "2021-12-29",
+    "UNDISCRIMINATED",
+    "APPLIED"
+   ],
+   [
+    "AI.PA",
+    "1h",
+    "2022-06-06",
+    "UNDISCRIMINATED",
+    "APPLIED"
+   ],
+   [
+    "AI.PA",
+    "15m",
+    "2022-06-06",
+    "UNDISCRIMINATED",
+    "APPLIED"
+   ]
+  ],
+  "moved": [],
+  "records": 2272,
+  "seam_left": [],
+  "series": 738
+ },
+ "n_worlds": 200,
+ "plant": null,
+ "r24": {
+  "green": [
+   "narrow / built: the identity matching only the session before's last print must read G1-G5 GREEN"
+  ],
+  "red": [
+   "wide: round 5d's identity as built at HEAD (any price of the session before) must read G1 RED",
+   "no_skip: round 5d's stale-close skip removed must read G2 RED"
+  ],
+  "same_path": "split_adjust.witness_step from its own source; each arm substitutes only the identity line",
+  "seeds": {
+   "fixed": [
+    1
+   ],
+   "fresh": "pre-registered: 20270501, 20270502"
+  }
+ },
+ "seed": 20270501,
+ "verdict": {
+  "G1_reach": "PASS",
+  "G2_stale": "PASS",
+  "G3_healthy": "PASS",
+  "G4_f70": "PASS",
+  "G5_live": "PASS"
+ }
+}

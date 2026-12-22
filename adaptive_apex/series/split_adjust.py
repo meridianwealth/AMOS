@@ -782,6 +782,15 @@ def witness_step(dates: Sequence[str], px: Sequence[float],
     identity, VWDRY.US 2021-05-07 19:30); where one was skipped the close is
     not observed and no step is read across that session: (None, None), the
     record served as HEAD serves it (section 22). Every constant is HEAD's.
+    *(Dated note, 2026-12-22, CL-1552, session A7, PROVISIONAL, superseding
+    "a price of the session before" above: the skip follows its named source,
+    `misplaced_prints`' identity, which CL-1549 (93fb4eea) narrowed to the
+    LAST trade reported again - so a trailing print is skipped only where it
+    repeats the session before's LAST print. An ordinary close that revisits a
+    MID-session price of the day before is a real trade on a tick grid
+    (Brownlees & Gallo 2006; Harris 1991), and skipping it refused records the
+    step reads seam-free - live, step on, 068270.KO 15m 2021-12-29 and AI.PA
+    1h/15m 2022-06-06. `research/R-CL1552-round5d-stale-identity.md`.)*
 
     Stated limit (R4 (c), carried to the ruling): a series split-adjusted but
     NOT dividend-adjusted, with a cash dividend of about |e| on D, gives the
@@ -793,14 +802,15 @@ def witness_step(dates: Sequence[str], px: Sequence[float],
     for d, p in zip(dates, px):
         by_day.setdefault(d[:10], []).append(p)
     # round 5: the session's last print, skipping trailing prints that repeat (to 1e-9) a price of
-    # the session before - HEAD's stale-repeat identity (misplaced_prints)
+    # the session before - HEAD's stale-repeat identity (misplaced_prints); since CL-1552 its
+    # LAST print only, as misplaced_prints since CL-1549 (the last trade reported again)
     last: Dict[str, float] = {}
     stale_close: set = set()
     prev: List[float] = []
     for d in sorted(by_day):
         v = by_day[d]
         k = len(v) - 1
-        while k > 0 and any(abs(v[k] - x) <= 1e-9 * abs(x) for x in prev):
+        while k > 0 and any(abs(v[k] - x) <= 1e-9 * abs(x) for x in prev[-1:]):
             k -= 1
         if k < len(v) - 1:
             # round 5d: the session's close is not observed (its last print is stale), and the
