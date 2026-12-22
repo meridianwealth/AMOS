@@ -3104,6 +3104,9 @@ FOLDED_CL_IDS = frozenset({
     "1187",  # FOLDED_DONE - one live pilot book on the order journal; no second entry for a strategy holding or working a pilot (F268, 6c25a946, addendum 1827)
     "1168",  # FOLDED_DONE - the book caps live entries at the ruled envelope's 40 pilots and GBP 1,000; residual CL-1501 (cash) (F268, 6c25a946, addendum 1827)
     "1117",  # FOLDED_DONE - every real-order sender builds its adapter from the system config (F268, 4bf588ab, addendum 1830)
+    "1166",  # FOLDED_DONE - the venue is asked and sent in its own name, records keep the vendor name (F268, 58ae7f36, addendum 1831)
+    "1330",  # FOLDED_DONE - T2 sizes from Kraken's price key and asks Kraken as BTC-USD (F268, 58ae7f36, addendum 1831)
+    "1375",  # FOLDED_DONE - with no last trade T2 sizes from the uncrossed mid (F268, 58ae7f36, addendum 1831)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

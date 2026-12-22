@@ -3633,6 +3633,11 @@ CL_DISPOSITION: dict = {
     # F268 / CL-1117 (session A3, 2026-12-22): every real-order sender builds its adapter from the system config;
     # addendum 1653's hold met by CL-1187 and CL-1168. Build 4bf588ab, ledger addendum 1830.
     "1117": FOLDED_DONE,
+    # F268 / CL-1166, CL-1330, CL-1375 (session A3, 2026-12-22): the venue's own name at the adapter edge, and a
+    # pilot sized from the last trade under any adapter key or the mid. Build 58ae7f36, ledger addendum 1831.
+    "1166": FOLDED_DONE,
+    "1330": FOLDED_DONE,
+    "1375": FOLDED_DONE,
 }
 
 
