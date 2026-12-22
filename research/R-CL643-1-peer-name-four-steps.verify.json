@@ -3,355 +3,220 @@
  "note": "research/R-CL643-1-peer-name-four-steps.md",
  "claims": [
   {
-   "key": "037f9777cb1eebbb",
-   "claim": "the simulation: o2 refuses 0 of 1,510 to 1,681 such acts and lets no shared-name act through.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.json",
-   "why": "o2 Q1=0 of 1510..1681, Q3=0 on all seeds",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "0a6a255e34c61a46",
-   "claim": "The change to R-CL643-1's text, for Hussain: ~~a name counts only where the registry says \"user\"~~ → a name counts where the registry says \"user\", or says \"peer\" for a background session started in the tree the board binds to that name.",
+   "key": "13e0216f294ec5cb",
+   "claim": "So the restated recommendation O2 + C3 stands.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Proposed text change only in research note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
+   "why": "Recommendation stands only in research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "11051fdc16c6d84b",
-   "claim": "It keeps R-CL643-1's purpose.",
+   "key": "1aae1e88037e194b",
+   "claim": "seed: 2246469439; arm: o2c3; Q6 allowed / two-in-a-tree acts: 0 / 1345; Q7 refused / lone builder beside spares: 0 / 413; Q8 allowed / namesake acts: 0 / 1392; Q9 refused / shared-tree roles: 0 / 715",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 2246469439 o2c3 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "29ceb3497bbf368d",
+   "claim": "Seeds 1553, 20261222 and the fresh seed 2246469439, 400 worlds each.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.json",
+   "why": "worlds 400; the .out lists the three seeds",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "2b7298aa360b6cb1",
+   "claim": "seed: 20261222; arm: o2; Q6 allowed / two-in-a-tree acts: 596 / 1366; Q7 refused / lone builder beside spares: 0 / 411; Q8 allowed / namesake acts: 0 / 1341; Q9 refused / shared-tree roles: 0 / 725",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 20261222 o2 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "2cdaaa8063070ac5",
+   "claim": "O2 alone, without C3, must be RED on (iv) (the plant).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1553_one_tree.py",
+   "why": "Script declares o2 RED on Q6; output confirms it",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "2e8eeda8f175a355",
+   "claim": "seed: 20261222; arm: o2c3; Q6 allowed / two-in-a-tree acts: 0 / 1366; Q7 refused / lone builder beside spares: 0 / 411; Q8 allowed / namesake acts: 0 / 1341; Q9 refused / shared-tree roles: 0 / 725",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 20261222 o2c3 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "3358265a050f5c74",
+   "claim": "C0, counting spares, must be RED on (v) (the twin).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1553_one_tree.py",
+   "why": "Script declares c0 RED on Q7; output confirms it",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "38eb68a1fef36b4b",
+   "claim": "seed: 1553; arm: o2; Q6 allowed / two-in-a-tree acts: 544 / 1264; Q7 refused / lone builder beside spares: 0 / 377; Q8 allowed / namesake acts: 0 / 1337; Q9 refused / shared-tree roles: 0 / 729",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 1553 o2 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "48e1bea274421959",
+   "claim": "Fail closed on the condition.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Argument in note; Q2 no-source admission contradicts",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
+   "why": "Requirement R6 appears only in the research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "16be6d7b2dd63e63",
-   "claim": "seed: 20261222; arm: o0; Q1 refused / G1 acts: 823 / 1631; Q2 allowed / generated acts: 309 / 2218; Q3 allowed / shared-name acts: 0 / 415; Q4 allowed / out-of-tree bg: 0 / 608",
+   "key": "493ad7eaf175138e",
+   "claim": "Hussain's words, \"one builder in one worktree at one time\", name the builder, not how it was started, and 15 of 18 live builders are interactive.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Only the research note carries the quote and 15/18",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "4b3f54853d9c1d8d",
+   "claim": "seed: 1553; arm: c0; Q6 allowed / two-in-a-tree acts: 0 / 1264; Q7 refused / lone builder beside spares: 377 / 377; Q8 allowed / namesake acts: 0 / 1337; Q9 refused / shared-tree roles: 0 / 729",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 1553 c0 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "182a26c2431c4de8",
-   "claim": "So no live entry read \"peer\", o2 vouched none, and none failed.",
+   "key": "4b8674411d974a45",
+   "claim": "Agreement: the store (wt-A14: one builder plus one spare), the vendor (spares are daemon processes, not sessions) and the simulation agree that C3 must skip spares and must not reach the shared tree's roles.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Agreement paragraph appears only in research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "63a525286bc82057",
+   "claim": "Verdict: GREEN, read against section 8. o2c3 meets all four bars on all three seeds.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "C:/Users/info/.claude/sessions/20560.json",
-   "why": "those three read user, so none read peer",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "VERDICT GREEN; o2c3 zero on Q6-Q9, all seeds",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "1f8e4f5f5e3dc2dd",
-   "claim": "So the peer extension adds 0 allowed generated acts on any seed. o1 adds ~~773 to 812~~ 752 to 812 (peer; corrected 2026-12-22, tools/verify_claims.py read WRONG: the fresh seed gave 752), which is what it was built to show.",
+   "key": "6aae313c10a64fd5",
+   "claim": "The plant holds: o2 alone lets 544 to 599 second-session acts through (Q6).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.json",
-   "why": "o2 equals o0 on Q2; o1 peer 812, 773, 752",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "o2 Q6 allowed 544, 596, 599 across seeds",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "2bd4a03839f5a337",
-   "claim": "These are built plainly.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/governance/launcher.py",
-   "why": "Constants still 60*60 and 2; build not yet landed",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
+   "key": "7f2ac7fa04796104",
+   "claim": "seed: 20261222; arm: c0; Q6 allowed / two-in-a-tree acts: 0 / 1366; Q7 refused / lone builder beside spares: 411 / 411; Q8 allowed / namesake acts: 0 / 1341; Q9 refused / shared-tree roles: 0 / 725",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 20261222 c0 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "2ef0a51359bd08d1",
-   "claim": "The ruled half of the same build, not part of this ask: launcher.IDLE_S = 10 * 60 (R-CL935-1 RULED, addendum 1870, \"10 minutes\") and NIGHT_CAP = DAY_CAP = 5 (addendum 1881, \"lets jump restarts to 5 per session\").",
+   "key": "8f220fa9dbc93f6c",
+   "claim": "(vi) a namesake in ANOTHER tree where an act is ALLOWED (CL-656);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Question (vi) appears only in the research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "a048f6d1e7e82459",
+   "claim": "Record artifacts/mc_cl1553/one_tree_1dfa1a147.json (sha256 99c83f76a6341b68), console artifacts/mc_cl1553/one_tree_1dfa1a147.out.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Artifacts exist; sha256 not recomputable without Bash",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "b16c19640c359db4",
+   "claim": "seed: 2246469439; arm: c0; Q6 allowed / two-in-a-tree acts: 0 / 1345; Q7 refused / lone builder beside spares: 413 / 413; Q8 allowed / namesake acts: 0 / 1392; Q9 refused / shared-tree roles: 0 / 715",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 2246469439 c0 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "c18c67e35988f923",
+   "claim": "seed: 2246469439; arm: o2; Q6 allowed / two-in-a-tree acts: 599 / 1345; Q7 refused / lone builder beside spares: 0 / 413; Q8 allowed / namesake acts: 0 / 1392; Q9 refused / shared-tree roles: 0 / 715",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 2246469439 o2 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "cb84fe27b05101c0",
+   "claim": "seed: 1553; arm: o2c3; Q6 allowed / two-in-a-tree acts: 0 / 1264; Q7 refused / lone builder beside spares: 0 / 377; Q8 allowed / namesake acts: 0 / 1337; Q9 refused / shared-tree roles: 0 / 729",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1553/one_tree_1dfa1a147.out",
+   "why": "Figures match seed 1553 o2c3 line",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "cbdfa5233d78e1b5",
+   "claim": "The refusal text names every counted entry (file, name, kind, pid) and every spare it skipped, so the collision can be found and closed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Requirement R7 appears only in the research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "dce844de2f55e880",
+   "claim": "Section 5's disagreement on the no-source admission stands, and goes as its own row.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL643-1-peer-name-four-steps.md",
+   "why": "Section 5 disagreement claim only in research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
+  },
+  {
+   "key": "eb4970b73224901b",
+   "claim": "CL-656 stays as ruled. Two live sessions under one declared name are refused wherever they are.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addenda 1870 and 1881 quote rulings as stated",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
+   "why": "Addendum 1147 rules same-name live sessions refused at routes",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   },
   {
-   "key": "3076a663d8e0f8e7",
-   "claim": "the store: 3 of 7 such sessions were refused, each in its own bound tree;",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "3 of 7 refusals only in the note",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "313b54d583502a3b",
-   "claim": "seed: 1553; arm: o2; Q1 refused / G1 acts: 0 / 1510; Q2 allowed / generated acts: 282 / 2277; Q3 allowed / shared-name acts: 0 / 472; Q4 allowed / out-of-tree bg: 0 / 602",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "34c1fca44c5a6a1e",
-   "claim": "Under the same worlds, O0 must be RED on (iii) and O1 RED on (i).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1553_peer_name.py",
-   "why": "R24 red conditions P1 o0 Q1, P2 o1 Q2",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "3a8169c828dc5a17",
-   "claim": "The three sessions refused today (A12, A8, A5) each sit in their bound tree.",
+   "key": "ecabdaa517d31cf0",
+   "claim": "Bars, a priori: 0 on each of (iv) to (vii) for O2 + C3, on two fixed seeds and one fresh seed.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Store measurement only in note; sessions renamed since",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "44e0550fd539ee8c",
-   "claim": "It cures F1.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Gate RED on Q2; cure of F1 unproven by record",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "4cd12c4f83541905",
-   "claim": "seed: 1258585715; arm: o2; Q1 refused / G1 acts: 0 / 1681; Q2 allowed / generated acts: 328 / 2220; Q3 allowed / shared-name acts: 0 / 473; Q4 allowed / out-of-tree bg: 0 / 700",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "4d04f652d8642563",
-   "claim": "Step 1's measurement stands as the store evidence (3 of 7 board-named bg sessions refused while they read \"peer\").",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "step-1 measurement only in the note",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "523d1596c956e8df",
-   "claim": "Every Q2 act o2 allows carries NO recorded source (None: 282, 309, 328).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.json",
-   "why": "o2 Q2_by_source is all None",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "53dd83c180e42c28",
-   "claim": "Step 4's bars are chosen a priori: O2 is GREEN only if (i) and (ii) let through 0 acts and (iii) refuses 0, on two fixed seeds and one fresh seed.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1553_peer_name.py",
-   "why": "Header bars and R24 seeds match claim",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "5afbd1dd1ebb433d",
-   "claim": "Q5, the store leg: uninformative at run time. Between step 1 (about 21:50Z) and this run (about 21:56Z), A12, A8 and A5 were each renamed and now read \"user\".",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "C:/Users/info/.claude/sessions/20560.json",
-   "why": "A12, A8, A5 entries now nameSource user",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "71445a61f675252c",
-   "claim": "The miss is R-CL643's own older-shape rule (session_identity.Entry.generated: \"An entry recording no source at all is an older registry shape and reads as declared\"), which O2 does not touch.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/governance/session_identity.py",
-   "why": "docstring quotes older registry shape reads as declared",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "71ba1b5a1a2c9a5b",
-   "claim": "seed: 1553; arm: o0; Q1 refused / G1 acts: 778 / 1510; Q2 allowed / generated acts: 282 / 2277; Q3 allowed / shared-name acts: 0 / 365; Q4 allowed / out-of-tree bg: 0 / 602",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "720691e336aba21b",
-   "claim": "Every other non-\"user\" source stays generated, as R-CL643-1 has it.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Recommendation prose only in research note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "7383375d95adef0a",
-   "claim": "o2 MISSES Q2's bar of 0 on every seed (282, 309, 328).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.json",
-   "why": "o2 Q2 is 282, 309, 328",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "7de5dec0cc3b7abc",
-   "claim": "seed: 1553; arm: o1; Q1 refused / G1 acts: 0 / 1510; Q2 allowed / generated acts: 1094 / 2277; Q3 allowed / shared-name acts: 0 / 947; Q4 allowed / out-of-tree bg: 530 / 602",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "7fb62b251265d18f",
-   "claim": "seed: 1258585715; arm: o0; Q1 refused / G1 acts: 866 / 1681; Q2 allowed / generated acts: 328 / 2220; Q3 allowed / shared-name acts: 0 / 301; Q4 allowed / out-of-tree bg: 0 / 700",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "808603a9a2831125",
-   "claim": "Verdict, read strictly against section 4: RED. The plants hold on every seed: o0 is RED on Q1 and o1 is RED on Q2, so the gate is not void. o2 meets Q1 (0 refused) and Q3 (0 allowed) on all three seeds.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.json",
-   "why": "o0 Q1 and o1 Q2 red; o2 Q1=0, Q3=0 on seeds read",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "8323a6c045707c4a",
-   "claim": "It is also a live finding. The registry holds one such entry now: 76164.json, a daemon \"spare\" named ab7af9ff with no nameSource, kind bg, cwd wt-A14.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "C:/Users/info/.claude/sessions/76164.json",
-   "why": "bg spare ab7af9ff, no nameSource, cwd wt-A14",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "8b79ae901c523a2f",
-   "claim": "Run 2026-12-22 about 21:56Z on seeds 1553, 20261222 and the fresh seed 1258585715, 400 worlds each.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Seeds and worlds match JSON; run time only in note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "8c841fc431b53610",
-   "claim": "seed: 1258585715; arm: o1; Q1 refused / G1 acts: 0 / 1681; Q2 allowed / generated acts: 1080 / 2220; Q3 allowed / shared-name acts: 0 / 906; Q4 allowed / out-of-tree bg: 626 / 700",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "95145f7e2975c995",
-   "claim": "It keeps CL-656 (addendum 1147).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Namesake rule claim only in note; Q3 zero in run",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "9c67d7e43598c43e",
-   "claim": "O2 neither causes nor cures that, so the recommendation stands as O2, presented with the Q2 miss and with the no-source admission raised as a separate row.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "recommendation; only the research note states it",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "a1f8669a276dd5ef",
-   "claim": "Simulation leg: scripts/mc_cl1553_peer_name.py (R24 literal at its head; record artifacts/mc_cl1553/run_5ccb88bc.json, sha256 bb6c3f8b40c5dec0, console artifacts/mc_cl1553/run_5ccb88bc.out).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Files exist; sha256 uncomputed, only note states it",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "ad2c49f325a108f1",
-   "claim": "seed: 20261222; arm: o1; Q1 refused / G1 acts: 0 / 1631; Q2 allowed / generated acts: 1081 / 2218; Q3 allowed / shared-name acts: 0 / 1034; Q4 allowed / out-of-tree bg: 542 / 608",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "c23cc0ddb6ee48e5",
-   "claim": "That is a defect in the existing rule, raised as its own row, not folded into this ask.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "no fault row found; only the note says raised",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
-  },
-  {
-   "key": "c3c10e7025d8c9e8",
-   "claim": "The registry entry's cwd and kind are already in the store the route reads (kind since CL-767), and the binding is the board the route's tree check already reads.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Code-reads claim stated only in the note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "ceedc451fede7862",
-   "claim": "A generated name (a summary title, a directory name plus two characters, name (2)) is never a board name with a bound tree (S1, S2).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Rests on vendor docs summarized in note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "dd352157195f9bdc",
-   "claim": "Fail closed. If the board cannot be read, nothing is vouched and the reading NAMES that (unread).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Design refinement stated only in note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "f4bbee37f209f041",
-   "claim": "seed: 20261222; arm: o2; Q1 refused / G1 acts: 0 / 1631; Q2 allowed / generated acts: 309 / 2218; Q3 allowed / shared-name acts: 0 / 592; Q4 allowed / out-of-tree bg: 0 / 608",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1553/run_5ccb88bc.out",
-   "why": "All four figures match console line",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "f7754bc8eef84637",
-   "claim": "The result is today's rule, not an open door.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "Design consequence stated only in note",
-   "run": "59299cf8-0e99-4853-90d5-380c88ee8fae"
-  },
-  {
-   "key": "fecc2f0a564492c4",
-   "claim": "It holds no hand only because ab7af9ff is no board name.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL643-1-peer-name-four-steps.md",
-   "why": "board contents not checked; only note states it",
-   "run": "8281b0ba-d897-4512-9efe-bac5d4405272"
+   "why": "Bars text appears only in the research note",
+   "run": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f"
   }
  ],
  "runs": [
@@ -389,6 +254,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 14,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "92b3be1b-6d5e-497f-bc6a-4a3a8b20c76f",
+   "cost_usd": 0.2826579,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
    "as_of": "2026-12-22"
   }
  ]
