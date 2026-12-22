@@ -277,3 +277,5 @@ planned. That measures Bacry et al.'s caution, and it is why O1 stays dropped.
 | Bacry, Mastromatteo & Muzy 2015 | 917,995 | `a4dd4a8e65c4491c` | 20,864 | 2 of 2 |
 
 Each hash equals the hash of the bytes the research leg read (section 2), so the leg and A8 read the same documents. The V1 record (`.verify.json`) verifies every figure claim of the results against the artifacts. Its UNVERIFIABLE lines are about code that O4r has not built yet (promotion_judge, t2_live_run). Those are what this note recommends, not claims about the present code.
+
+**Simulation leg:** scripts/mc_cl1171_b_not_checked.py (R24 literal; results section 5, against the pre-registration 52c449aa). Declared 2026-12-22 by session A8 after verify_citations reported the line missing; the gate and its results are unchanged.
