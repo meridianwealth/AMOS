@@ -3378,6 +3378,15 @@ CLUSTERS = (
         tier=2,
         note="split on 2026-12-21 by session A3 out of F268-LIVE-ORDER-PATH-RESIDUE under addendum 1798's standing rule (2) (Hussain, 2026-12-21, \"ys for both\"; amos-assistant's word to A3 the same day): three kept-kind live-order-or-money rows held F268's 40 no-ruling rows from any claim; re-cluster only, no row, cell or ruling changes; left for amos-assistant to park; each still waits for his ruling through the four steps.",
     ),
+    Cluster(
+        key="F357-S1-BOOK-INPUT-RECORDS",
+        mechanism="the Stage-1 book's inputs carry no dated or freshness record the scorer can read at a window: the venue equity is one overwritten snapshot, and a comparator close is carried forward with no age limit",
+        rows=("1502", "1503"),
+        founded_on=("1502",),
+        files=("scripts/t2_live_run.py", "adaptive_apex/health/s42_instruments.py"),
+        tier=3,
+        note="residuals of F53 hand #7 part 2 (CL-1173, CL-1337), logged by A1 2026-12-22 DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set; this is the venue equity snapshot being overwritten with no history; F03-DATA-GATE-GATES-NOTHING: F03 is a data gate that refuses nothing; this is no dated record of equity for the S1-6 reader; F168-TRADING-FIRST: F168 allocates build capacity and reports a weekly headline; this is a missing dated store a Stage-1 reader needs.",
+    ),
 )
 
 

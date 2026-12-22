@@ -127280,3 +127280,30 @@ LEFTOVERS:
 RULINGS: none yet. All three rows are engineering ("no" in Needs-a-ruling).
 
 FILES. `adaptive_apex/governance/test_select.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1251_boot_reach.py`, `tests/test_cl1252_bare_below_root.py`, `tests/test_cl1329_t_reads_the_fold.py`, `scripts/mc_f139_select_scope.py`, `research/R-F139-close-scope-and-reach.md`, `research/data/R-F139-close-scope/`, `artifacts/mc_f139_select_scope.json`, `artifacts/mc_f139_select_scope_fresh77031.json` at f03bd404; `adaptive_apex/health/benchmark.py` (FAULT_CLASS) and `tools/fold_clusters.py` (CLUSTERS) at 30540a43; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` rows CL-1251, CL-1252, CL-1329 (Status cells).
+
+## Addendum 1838 — F53-MILESTONE-UNSCORED hand #7 part 2 (session A1, worktree wt-A1): seven Stage-1 rows FIXED at f0adefdd, R-CL1125-1 built PROVISIONAL, two residuals logged (CL-1502, CL-1503), and the four-step note brought under addendum 1833 (2026-12-22)
+
+**Claim.** Taken 2026-12-22 at 62616e1b, PROVISIONAL on `research/R-F53-7-stage1-asks.md` (READY). Addendum 1820's vault cells changed the hash of CL-1123, CL-1182, CL-1219 and CL-1220, so the earlier kept-kind clears lapsed. amos-assistant re-cleared all four the same day.
+
+**FIXED at f0adefdd (plants 10 RED on 62616e1b, `tests/test_f53_hand7_part2.py` 16/16 after):**
+- CL-1337: `s42_instruments.book_gaps` records each leg-date the book leaves out: a return with no comparator close, or a leg with no cached series. A window that holds any gap reads UNMEASURED in S1-1, S1-5 and S1-6, and the leg-dates are named. The survivors are no longer judged as the whole book.
+- CL-1193: a leg's comparator stands on the series T1 scores it on (`milestone_score._scored_symbol`, through `t0_parity.scoring_spec`). BH-ISUS-001 is compared on ISUS.LSE, not SPY.US. An instrument without `score_on` keeps its research symbol.
+- CL-1347: a g3 resolution counts only when it is dated on or before run_on. An undated row is named and not counted.
+- CL-1157: S1-5 counts one adoption decision per authority token, the first act that stood on it. An act whose authority is FREE_TEXT ("a name is not an authority") is no decision of his. On the live acts this gives ADD-1325 once and drops the accidental rollback.
+- CL-1172: `gate_artifact.declines_block` counts E/F ScenarioDeclines as EF_DECLINE, where `getattr(o, "kind", "RUN")` used to drop them. Ids the register removed (§46.3, "Removals are counted") are named under a new `removed` key and left out of `total`.
+- CL-1173 and CL-1122: S1-6 says whether its equity reading lies inside the window. If not, it says "NOT the window's own capital: no dated equity record covers" the window. It also says the pounds are the unit-size paper excess projected onto that equity, not a P&L at the deployed size. The missing dated equity store is CL-1502.
+- CL-1127: `l_emitter._tasks` carries a task listing the universe proposals that are undecided and still inside their horizon, each with the day it lapses. Measure 7 counts only proposals he applies by hand in time, and nothing asked him before.
+
+**PROVISIONAL (research/R-F53-7-stage1-asks.md §3.2, READY; Hussain reviews after):** R-CL1125-1. Measure 3's reading names the binding count, T2 condition (c)'s `containment.FLOOR_N` on a strategy's OWN fills, beside the pooled n. No criterion moves.
+
+**Residuals, logged through the door (cluster F357-S1-BOOK-INPUT-RECORDS, owner amos-assistant):** CL-1502, no dated record of the venue books' equity (`scripts/t2_live_run.py` overwrites the snapshot); CL-1503, the comparator close is carried forward with no age limit. An age limit is a new number in a decision path, so CL-1503 carries **YES** in its ruling cell. The vault rows landed in A6's c61cf88e, swept in from the working copy, and are not landed again. The door lines land in their own commit.
+
+**Addendum 1833 (Hussain: "can we make sure if you need access to literature you ask instead of reading abstracts").** Three passages of the note cited the G2 or G3 abstracts as support; they are struck in place (§9). Nothing they supported moves: G1, read in full, carries the fixed-K design, and the ruling route carries "his to rule". M2 (MHRA 2018, sha256 e05dda11a93324c4), M3 (FDA 2018, sha256 1b5074c592ed7503) and K3 (ESS3, sha256 fad414c79a3fe6f1) were then read in full and restored. M2's full text narrows the secondary quote: a retrospective step is tolerated only beside a record made at the time, which is R-CL1227-1's O3. G2, G3, P1 and P2 went to Hussain through amos-assistant; P3 could not be identified. Each stays NOT USED.
+
+**Tests.** `tests/test_cl746_s42_instruments.py`: two asserts pinned the defects themselves (a leg with no series read MET; ISUS compared on SPY.US). Both are amended by function identity with dated strikes; 24 collected before and after. Closure set over the changed paths (`tools/suite_time.py select --paths ... --run`): 1871 collected, 1871 passed; live lane: 64 collected, 64 passed (sealed, snapshot 8f06e3410d47).
+
+RULINGS: none given. PROVISIONAL for Hussain through amos-assistant, READY on research/R-F53-7-stage1-asks.md: R-CL1125-1 (built here), with R-CL1123-1, R-CL1159-1, R-CL1182-1, R-CL1219-1, R-CL1227-1 and R-CL1253-1 as in addendum 1820. CL-1503's age limit is a new ruling ask, owned by F357.
+
+LEFTOVERS: CL-1159, CL-1253 still OPEN in this hand — `OPEN — no code until ruled (R-CL1159-1, R-CL1253-1)`
+
+FILES. `adaptive_apex/health/milestone_score.py`, `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/scenarios/gate_artifact.py`, `adaptive_apex/reporting/l_emitter.py`, `tests/test_f53_hand7_part2.py` (new), `tests/test_cl746_s42_instruments.py`, `research/R-F53-7-stage1-asks.md` (§8, §9), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines CL-1502, CL-1503), `MILESTONE_LEDGER.md` (this addendum).

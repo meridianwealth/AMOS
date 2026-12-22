@@ -4052,6 +4052,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the gate selector drops the root package's import-time closure; CL-1251
     # fixed the test selector only
     "CL-1504": "K00:design",
+    # no dated equity series for S1-6 to read at a window's end
+    "CL-1502": "K00:design",
+    # S1-1 comparator close carried forward with no age limit
+    "CL-1503": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
