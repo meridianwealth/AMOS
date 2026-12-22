@@ -1,12 +1,13 @@
 {
- "addendum": 1662,
+ "addendum": 1832,
  "cluster": "F10-LOOP-COST-INPUT",
  "dispositions": {
   "1006": "DONE",
   "1061": "DONE",
   "1080": "DONE",
-  "1155": "DONE"
+  "1155": "DONE",
+  "1460": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A13"
+ "session": "A10"
 }
