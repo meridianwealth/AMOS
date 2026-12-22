@@ -172,3 +172,36 @@ complete read would give, at least as often as S1 and S2?
   mismatch rate goes to Hussain with the ask as the cost, and REFINE records every case.
 - **FAIL on C2:** S2 settles truer than S1', which would mean waiting hurts, so the recommendation is re-opened in
   a dated note. Nothing is rebuilt on the same reading.
+
+## 5. Results of the pre-registered gate (pre-registration 9308d0af, gate 8e4c41bd)
+
+**Simulation leg:** scripts/mc_r_cl1416_3_settle.py
+
+Run 2026-12-22.
+- Commands: `py -3.14 scripts/mc_r_cl1416_3_settle.py --live <live root> --fresh 20261222`, and the same with
+  `--plant-coinflip`.
+- Records: `artifacts/gates/r_cl1416_3_settle_2026-12-22.json` and `artifacts/gates/r_cl1416_3_settle_red_2026-12-22.json`.
+- Printed: `research/data/R-CL1416/r3_gate_run_2026-12-22.txt` and `research/data/R-CL1416/r3_gate_red_2026-12-22.txt`.
+
+**Outcome: PASS. C1 and C2 hold on every seed. The RED plant reads RED-AS-EXPECTED (S1' as a coin, mismatch
+0.48-0.53), so the gate is live.**
+
+Measured input: the creation loop had 2 down days in 70 (q = 0.0286, 2026-10-13..2026-12-21, live
+`bg_progress.jsonl`).
+
+| P(final verdict differs from the complete read), 2,000 phases, lower-bound lags | d = -0.02 | -0.01 | 0 | +0.01 | +0.02 |
+|---|---|---|---|---|---|
+| S2, seeds 1416 / 1876 / 20261222 | 0.0075 / 0.0085 / 0.0125 | 0.019 / 0.023 / 0.0225 | 0.0275 / 0.0275 / 0.026 | 0.0235 / 0.027 / 0.023 | 0.006 / 0.009 / 0.0095 |
+| S1 | 0.0 / 0.0005 / 0.0 | 0.001 / 0.001 / 0.0025 | 0.0035 / 0.003 / 0.0005 | 0.003 / 0.001 / 0.0015 | 0.0005 / 0.0015 / 0.001 |
+| S1' | 0.0 / 0.0 / 0.0 | 0.0 / 0.0 / 0.0005 | 0.001 / 0.001 / 0.0005 | 0.0005 / 0.0 / 0.0005 | 0.0005 / 0.0005 / 0.0005 |
+
+- **C1 holds:** S1' is at most 0.001 everywhere (≤ 0.01).
+- **C2 holds:** S1' is at or below S2 at every d, on every seed.
+- **C3, reported:**
+  - S1' settles a mean of 4.71-4.76 days after the boundary;
+  - on the upper-bound lags, S1' is at most 0.0005 and S2 reaches 0.0595;
+  - S1 is up to 0.0035, so the creation-ran condition removes most of S1's residual.
+
+**What this does to the recommendation, as section 4 said before the run.** The recommendation stays S1', and S1'
+is built in `cutover_comparison.tick`. P1 (O1) and P3 (L1) stand on step 1's breaks. P3's alternative, an eighth
+FabricEvent kind, is Hussain's.

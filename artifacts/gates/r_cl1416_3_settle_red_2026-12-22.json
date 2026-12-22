@@ -1,0 +1,359 @@
+{
+ "deltas": [
+  -0.02,
+  -0.01,
+  0.0,
+  0.01,
+  0.02
+ ],
+ "down_rate": {
+  "days": 70,
+  "down": 2,
+  "down_days": [
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "q": 0.02857142857142857,
+  "window": [
+   "2026-10-13",
+   "2026-12-21"
+  ]
+ },
+ "gate": "mc_r_cl1416_3_settle",
+ "lag_pmf_lower": [
+  0.458793,
+  0.439136,
+  0.088697,
+  0.000886,
+  0.012326,
+  0.0,
+  0.0,
+  0.000161
+ ],
+ "lag_pmf_upper": [
+  0.029324,
+  0.320551,
+  0.174656,
+  0.228712,
+  0.042617,
+  0.056634,
+  0.030935,
+  0.029405,
+  0.017321,
+  0.018448,
+  0.004109,
+  0.003625,
+  0.02296,
+  0.01724,
+  0.003464
+ ],
+ "outcome": "RED-AS-EXPECTED",
+ "per_seed": [
+  {
+   "by_d": {
+    "-0.01": {
+     "S1": {
+      "delay": 4.424,
+      "mismatch": 0.001,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7375,
+      "mismatch": 0.5075,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.019
+     },
+     "late_flip_possible": 0.019
+    },
+    "-0.02": {
+     "S1": {
+      "delay": 4.445,
+      "mismatch": 0.0,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.755,
+      "mismatch": 0.5085,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0075
+     },
+     "late_flip_possible": 0.0075
+    },
+    "0.0": {
+     "S1": {
+      "delay": 4.4395,
+      "mismatch": 0.0035,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.741,
+      "mismatch": 0.4955,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0275
+     },
+     "late_flip_possible": 0.0275
+    },
+    "0.01": {
+     "S1": {
+      "delay": 4.432,
+      "mismatch": 0.003,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.742,
+      "mismatch": 0.514,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0235
+     },
+     "late_flip_possible": 0.0235
+    },
+    "0.02": {
+     "S1": {
+      "delay": 4.4365,
+      "mismatch": 0.0005,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.753,
+      "mismatch": 0.4875,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.006
+     },
+     "late_flip_possible": 0.006
+    }
+   },
+   "criteria": {
+    "C1": false,
+    "C2": false
+   },
+   "seed": 1416
+  },
+  {
+   "by_d": {
+    "-0.01": {
+     "S1": {
+      "delay": 4.4335,
+      "mismatch": 0.001,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7225,
+      "mismatch": 0.4835,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.023
+     },
+     "late_flip_possible": 0.023
+    },
+    "-0.02": {
+     "S1": {
+      "delay": 4.4075,
+      "mismatch": 0.0005,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7385,
+      "mismatch": 0.488,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0085
+     },
+     "late_flip_possible": 0.0085
+    },
+    "0.0": {
+     "S1": {
+      "delay": 4.428,
+      "mismatch": 0.003,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.734,
+      "mismatch": 0.5095,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0275
+     },
+     "late_flip_possible": 0.0275
+    },
+    "0.01": {
+     "S1": {
+      "delay": 4.408,
+      "mismatch": 0.001,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.742,
+      "mismatch": 0.5035,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.027
+     },
+     "late_flip_possible": 0.027
+    },
+    "0.02": {
+     "S1": {
+      "delay": 4.388,
+      "mismatch": 0.0015,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.733,
+      "mismatch": 0.4855,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.009
+     },
+     "late_flip_possible": 0.009
+    }
+   },
+   "criteria": {
+    "C1": false,
+    "C2": false
+   },
+   "seed": 1876
+  },
+  {
+   "by_d": {
+    "-0.01": {
+     "S1": {
+      "delay": 4.4255,
+      "mismatch": 0.0025,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7325,
+      "mismatch": 0.499,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0225
+     },
+     "late_flip_possible": 0.0225
+    },
+    "-0.02": {
+     "S1": {
+      "delay": 4.431,
+      "mismatch": 0.0,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7325,
+      "mismatch": 0.5045,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0125
+     },
+     "late_flip_possible": 0.0125
+    },
+    "0.0": {
+     "S1": {
+      "delay": 4.4325,
+      "mismatch": 0.0005,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7235,
+      "mismatch": 0.526,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.026
+     },
+     "late_flip_possible": 0.026
+    },
+    "0.01": {
+     "S1": {
+      "delay": 4.417,
+      "mismatch": 0.0015,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.7275,
+      "mismatch": 0.494,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.023
+     },
+     "late_flip_possible": 0.023
+    },
+    "0.02": {
+     "S1": {
+      "delay": 4.4215,
+      "mismatch": 0.001,
+      "unsettled": 0
+     },
+     "S1'": {
+      "delay": 4.712,
+      "mismatch": 0.4905,
+      "unsettled": 0
+     },
+     "S2": {
+      "delay": 0.0,
+      "mismatch": 0.0095
+     },
+     "late_flip_possible": 0.0095
+    }
+   },
+   "criteria": {
+    "C1": false,
+    "C2": false
+   },
+   "seed": 20261222
+  }
+ ],
+ "phases": 2000,
+ "prereg": "9308d0af",
+ "r24": {
+  "green": [
+   "S1, S1' and S2 scored on C1 and C2 at every d, lower-bound lags; upper-bound lags reported"
+  ],
+  "red": [
+   "--plant-coinflip: S1' replaced by a fair coin per phase; C1 must fail on at least one seed"
+  ],
+  "same_path": "adaptive_apex/prospecting/cutover_comparison.tick settle rule (two identical reads), the (b) verdict table >= incumbent with ties passing, data/trials/kc4_pool.jsonl lag",
+  "seeds": {
+   "fixed": [
+    1416,
+    1876
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "seeds": [
+  1416,
+  1876,
+  20261222
+ ],
+ "upper_bound_sensitivity": null
+}
