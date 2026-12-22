@@ -128069,3 +128069,33 @@ RULINGS: none yet. CL-1490 is engineering and changes no number.
 LEFTOVERS: none in F120 once CL-1490 folds. The door lines for CL-1490, CL-1491 and CL-1505 (`benchmark.FAULT_CLASS`, `fold_clusters.CLUSTERS`) wait for the units' claim (queued behind A12/F182) and land in their own commit.
 
 FILES. 3fd05a99: `adaptive_apex/reporting/l_emitter.py`, `tests/test_cl1490_emit_lock_scope.py`, `research/R-CL1490-emit-lock-scope.md`, `research/data/R-CL1490/measure_emits.py`, `research/data/R-CL1490/measure_emits.json`, `research/data/R-CL1490/plants_on_head_4e8247f0.txt`, `research/data/R-CL1490/focused_4e8247f0_plus_build.txt`. 3038c4c2: `adaptive_apex/health/receipt_findings.py`. This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1859 — F90 / CL-1512 FIXED: a spot commodity's class is read from the universe's own `commodity:` key on a spot spelling, the ISO 4217 metal list stays as the fallback, and every class names the owner that decided it (session A12, worktree wt-A12, 2026-12-22)
+
+*Session A12, worktree wt-A12. Hand F90-METAL-CLASS-BY-SUFFIX#4, REOPENED by CL-1512 while its close F90-20261211T174052Z-502 stays QUEUED (CL-1001: the owner builds and the close keeps its place). No ruling: amos-assistant, 2026-12-22, on the row, "engineering design, not a ruling". `scripts/fix_loop.py take CL-1512` refused, verbatim: "CL-1512 is not a live row in the queue (state absent); only the checker opens rows", so the diagnosis and the contract are in the note. Research: `research/R-CL1512-metal-class-from-universe.md` (Route, Differential, Gap, Classification, Pre-mortem, measurement, graded sources, Reconciliation, planted-run leg, break-test, Agreement, Contract).*
+
+**The gap (R3).** `adaptive_apex/testing/asset_access.py` decided a spot commodity only by `SPOT_METAL_ISO_CODES`. ISO 4217 List One (published 2026-09-17, read in full, sha256 33139b438657d1ce) codes four metals and no other commodity, so a spot commodity the universe declares off that list classed `fx`, and paper would charge it a currency's side cost. The path is real: the vendor's own FOREX catalogue (`data/cache/catalogue_forex.json`, eodhd, 2026-09-09, 942 pairs) carries `XBRUSD`, whose base no ISO code names.
+
+**A contradiction found on the route (R4 clause a).** The key means two things. On the four `.FOREX` metal rows it is the instrument's class. On seven `.US` fund rows (`USO`, `UNG`, `CPER`, `WEAT`, `CORN`, `CANE`, `GSG`) it is the fund's exposure, and the fund is priced as equity. Reading it everywhere would have blocked seven funds in paper. The vault row's "rather than a code list" reads as replace; the catalogue's four ISO-metal crosses the universe does not list (`XAUEUR` and others) show the list must stay as the fallback.
+
+**The build (b1b27da3).**
+- `universe_commodities(root=)`: the hand universe's `commodity:` rows, located by `universe_files.hand_path` under `live_root.root_of(__file__)`, cached per mtime. Hand file only, which is exact: the machine-written universes are built from fixed row literals with no `commodity:` key (pinned by a test that goes red if either ever carries one). An unreadable file returns `({}, reason)`.
+- `class_basis(...)` returns `(class, basis)`: `schedule`, then `universe` (only on a spot spelling: `.FOREX`, `.COMM` or unsuffixed), then `iso4217`, then `suffix`. `asset_class_of` delegates to it, with new optional `universe=` and `root=`. `class_from_suffix` and `SPOT_METAL_ISO_CODES` are unchanged.
+- **What it does that the check does not require:** it names the deciding owner on every class; it keeps fund rows equity; it sees a hand-file edit without a restart; and an unreadable hand file leaves exactly the pre-build answer, never a block.
+
+**Measured (derived from data, the live tree's merged universe through `universe_files.load_universe`).** 1,258 symbols, **0 change class**; bases 47 schedule, 3 universe (XAG, XPT, XPD), 1,208 suffix. No live fee moves.
+
+**Proof.**
+- `tests/test_cl1512_metal_class_from_universe.py`: 15 collected, 15 passed. Before the build, on HEAD's module, 13 of the first 14 failed (the one green is the machine-writer source pin); the 15th, added after, calls `class_basis`, which HEAD lacks.
+- With `tests/test_asset_class_authority.py` and `tests/test_cost_registry_f12_registered.py`: 50 passed, 1 deselected.
+- Focused (`tools/suite_time.py focused --paths <the two> --run`, 16 files): 222 collected, 222 passed. Live lane: 7 collected, 7 passed.
+
+**Step skipped, for the record (drill step 23).** None found. The "other way" source (addendum 411) is OWED: none was read in full, and under addendum 1833 none is cited from memory. The argument for the list as sole owner is weighed in the note section 7 and is why the list stays.
+
+RULINGS: none yet. No ruling is asked (amos-assistant, 2026-12-22: engineering design).
+
+LEFTOVERS:
+- OPEN — an external source arguing for the code list as sole class owner is owed through amos-assistant (addendum 411, addendum 1833) `CL-1512`
+- LIMIT — the universe key is read from the hand file only; if a machine-written universe ever carries it, the read must move to load_universe, and a test says so `CL-1512`
+
+FILES. `adaptive_apex/testing/asset_access.py`, `tests/test_cl1512_metal_class_from_universe.py` (new), `research/R-CL1512-metal-class-from-universe.md` (new) (b1b27da3); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: CL-1512's status cell.
