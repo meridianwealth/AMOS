@@ -227,6 +227,43 @@ def path_ends_with(path: str, suffix: str) -> bool:
     return bool(b) and len(b) <= len(a) and a[-len(b):] == b
 
 
+def runtime_joined(path: str) -> Set[str]:
+    """F117 / CL-1507: the store file names this file joins onto a RUNTIME
+    part, `d / "index.jsonl"` or os.path.join(d, "index.jsonl") with `d`
+    neither a constant nor a once-bound module name. These are the names a
+    store directory plus a runtime component can place (`stores_named_by`'s
+    family reading); a lone constant such as `Z = "twin.jsonl"` is not one."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            tree = ast.parse(fh.read())
+    except (OSError, SyntaxError):
+        return set()
+    consts = module_str_constants(tree)
+
+    def part(node) -> Optional[str]:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.Name) and node.id in consts:
+            return consts[node.id]
+        return None
+
+    out: Set[str] = set()
+    for n in ast.walk(tree):
+        parts: List[Optional[str]] = []
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div):
+            parts = [part(n.left), part(n.right)]
+        elif isinstance(n, ast.Call):
+            f = n.func
+            if (isinstance(f, ast.Attribute) and f.attr == "join"
+                    and isinstance(f.value, ast.Attribute) and f.value.attr == "path"):
+                parts = [part(a) for a in n.args]
+        if (len(parts) >= 2 and parts[-2] is None and parts[-1] is not None
+                and "/" not in parts[-1].replace("\\", "/")
+                and parts[-1].endswith(STORE_SUFFIXES)):
+            out.add(parts[-1])
+    return out
+
+
 def path_literals(path: str) -> Tuple[Set[str], Set[str]]:
     """(chains, bare): `chains` are '/'-joined string constants from
     `a / "b" / "c"` and os.path.join(...) expressions, so a duplicate
@@ -326,6 +363,7 @@ def stores_named_by(files: Iterable[str], repo: str, stores: Mapping[str, List[s
     for f in files:
         rel_f = os.path.relpath(f, repo).replace("\\", "/")
         chains, bare = path_literals(f)
+        runtime = runtime_joined(f)
         for base, rels in stores.items():
             # whole-component suffixes only (CL-472): a chain ending in
             # "xruns.jsonl" names no store called runs.jsonl. A chain names
@@ -356,6 +394,22 @@ def stores_named_by(files: Iterable[str], repo: str, stores: Mapping[str, List[s
                              or path_ends_with(d, os.path.dirname(r))]
                         if len(m) == 1:
                             hits.append(m[0])
+                    if not hits:
+                        # F117 / CL-1507: a store DIRECTORY plus one runtime
+                        # component plus the bare name (register_shape's and
+                        # shared_watch's `store / name / "index.jsonl"`) names
+                        # the family of stores lying exactly ONE level under
+                        # that directory, one per runtime name. Only a name
+                        # the file joins onto a runtime part (`runtime_joined`)
+                        # counts, only a chain that is a directory (no store
+                        # suffix), and only at one level, so a lone constant
+                        # or a wider directory never reads as every store of
+                        # the name (CL-472's line).
+                        if base in runtime:
+                            dirs = [d for d in chains if not d.endswith(STORE_SUFFIXES)]
+                            hits = [r for r in rels
+                                    if any(path_ends_with(os.path.dirname(os.path.dirname(r)), d)
+                                           for d in dirs)]
                     if not hits:
                         ambiguous.append(f"{rel_f}: {base} -> {rels}")
             for r in hits:

@@ -18,6 +18,7 @@ Determinism: pure functions over caller-supplied records.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
@@ -286,7 +287,10 @@ def census(judged_rows, telemetry_rows) -> dict:
 
 #: The nightly question (born in SHADOW, H68) and its stores.
 QUESTION = "H71"
-TELEMETRY = ("data", "tester", "telemetry.jsonl")
+#: F117 / CL-1507: one joined path, as CL-855 did for forward_expectation's verdict store. The loop-stage
+#: census (`health/loop_stages.path_literals`) reads a joined chain and places the store by directory;
+#: the tuple form it read as a bare `telemetry.jsonl`, ambiguous between data/forward and data/tester.
+TELEMETRY = os.path.join("data", "tester", "telemetry.jsonl")
 FORWARD_RECORD = ("data", "health", "forward_follow")
 
 
@@ -338,7 +342,7 @@ def h71_receipt(run_on: str, repo_root: str = ".", shadow: bool = False):
     try:
         from .f08_reopen import judged_rows
         judged = judged_rows(repo_root)
-        tel = _jsonl(os.path.join(repo_root, *TELEMETRY))
+        tel = _jsonl(os.path.join(repo_root, TELEMETRY))
         if not judged and not tel:
             return rc("SKIPPED", "UNMEASURED - no judged rows and no forward telemetry")
         c = census(judged, tel)
