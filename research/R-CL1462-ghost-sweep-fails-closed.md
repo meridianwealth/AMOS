@@ -198,3 +198,12 @@ So the two fail-closed rules close the defect on the record. **They disagree on 
 and R5 say ownership should come from kernel membership, not from a parent-pid read. That is not built
 (LEFTOVER). And no source establishes that low memory makes the snapshot fail. That stays an inference: the new
 `tree_read_failed` field will measure it at the next failure.
+
+### Break test F346-GHOST-SWEEP-FAILS-OPEN#1
+- attack the check's own claim :: `tests/test_cl1462_ghost_sweep_fails_closed.py` test_plant_cl1462_an_unread_ancestry_is_never_a_ghost raises in BOTH tree reads (children and parents), the case where "fails closed" could still kill; green at 28bb751c
+- include files I did not write :: `tests/test_f69_ghost_identity.py` and `tests/test_cl540_daemon_pages.py` (F69's and CL-540's own tests of the walker), 34 collected, 34 passed with the build
+- vary the world size :: `scripts/mc_f69_ghost_identity.py` re-run unchanged at seeds 7, 11 and fresh 20261222, 120 worlds each: GREEN, I1-I4 ok
+- try the obvious fix and show it is wrong :: scripts/daemon_manager.py:1005 — the first draft read any NoSuchProcess from the ancestry as "gone"; psutil 7.2.2 `_pswindows.py` ppid() raises NoSuchProcess on a KeyError in the snapshot map, so a LIVE candidate could pass to the kill; split so only NoSuchProcess on the candidate itself is gone (commit 28bb751c)
+- run it where I did not write the tests :: `py -3.14 tools/suite_time.py select --paths scripts/daemon_manager.py tests/test_cl1462_ghost_sweep_fails_closed.py --run` — test-select-5, 7,530 collected, 7,528 passed, 2 skipped; live lane 73 collected, 72 passed, the one red passing 3 of 3 on re-run
+- reproduce on the unchanged code first :: `tests/test_cl1462_ghost_sweep_fails_closed.py` on base 9fe7f58b: the three plants RED (a venv loop's child killed, `assert [16732] == []`)
+- walk it on the AST, not on a string :: NOT PERFORMED — the build adds no string or pattern rule; identity is still process_identity's anchored rule, unchanged
