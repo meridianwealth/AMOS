@@ -420,7 +420,15 @@ def benchmark_over_bars(bar_dates: Sequence[str], closes_by_leg) -> Optional[lis
     """One instrument-held return per step of a bar path (F284 / CL-1135): step i is bar i -> i+1, the
     equal-weight mean over legs (R-CL-26) of each leg's close ratio. `closes_by_leg` maps a leg to {date:
     close} read from the series the strategy is priced on. None when any leg lacks a close on any bar: a
-    benchmark with a hole is UNMEASURED, never filled."""
+    benchmark with a hole is UNMEASURED, never filled.
+
+    F03 / CL-1506 (session A8, research/R-CL1506-mxnzar-unit-step.md): None also when any leg's step is a
+    UNIT STEP, |log(c1/c0)| above the estate's one seam line (`research/data_defects.seam_indices`, read, never
+    restated). A step across a vendor's change of unit (MXNZAR.FOREX's daily cache, x1000 at 2025-05-02) is not
+    a return of the instrument held, so it is a hole in the measurement, not a value: this was the one reader of
+    a cached daily close no defect reading reached (creation parks the series on `splice_seam`; the held book
+    drops it under CL-308)."""
+    from adaptive_apex.research.data_defects import seam_indices
     dates = [str(d)[:10] for d in bar_dates]
     legs = list(closes_by_leg.values())
     if not legs or len(dates) < 2:
@@ -431,6 +439,8 @@ def benchmark_over_bars(bar_dates: Sequence[str], closes_by_leg) -> Optional[lis
         for cl in legs:
             c0, c1 = cl.get(d0), cl.get(d1)
             if c0 is None or c1 is None or not c0 > 0 or not math.isfinite(c1):
+                return None
+            if seam_indices([float(c0), float(c1)]):            # CL-1506: a unit step is not a return
                 return None
             rs.append(float(c1) / float(c0) - 1.0)
         out.append(sum(rs) / len(rs))

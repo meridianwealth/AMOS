@@ -1,0 +1,12 @@
+E       AssertionError: assert [0.0, 19.105622460110855, 0.0] is None
+E        +  where [0.0, 19.105622460110855, 0.0] = <function benchmark_over_bars at 0x000002302DA2E610>(['2026-01-05', '2026-01-06', '2026-01-07', '2026-01-08'], {'A': {'2026-01-05': 1.0, '2026-01-06': 1.0, '2026-01-07': 20.105622460110855, '2026-01-08': 20.105622460110855}})
+E        +    where <function benchmark_over_bars at 0x000002302DA2E610> = ES.benchmark_over_bars
+
+tests\test_cl1506_benchmark_seam.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1506_benchmark_seam.py::test_plant_a_x1000_unit_step_between_two_bars_leaves_the_benchmark_unmeasured
+FAILED tests/test_cl1506_benchmark_seam.py::test_plant_a_div1000_unit_step_leaves_the_benchmark_unmeasured
+FAILED tests/test_cl1506_benchmark_seam.py::test_plant_one_stepped_leg_of_two_leaves_the_basket_unmeasured
+FAILED tests/test_cl1506_benchmark_seam.py::test_plant_mxnzar_own_closes_across_2025_05_02_are_unmeasured
+FAILED tests/test_cl1506_benchmark_seam.py::test_plant_a_step_just_past_the_estate_line_is_unmeasured
+5 failed, 4 passed in 1.92s

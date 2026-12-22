@@ -1,0 +1,9 @@
+{"fault": "**[DOC]** `scripts/t2_live_run.py` `_budget_for` says an UNMEASURED benchmark is one \"which `evidence_sizing` sizes zero on a timing route\"; the owner says and does the opposite: `evidence_sizing._against_the_hold` keeps the record \"as sized against cash (R-CL1135-1, addendum 1834)\" when the benchmark is None, as ruling 1834 asks. A reader of the runner takes a hole in the benchmark for a zero size",
+ "where": "`scripts/t2_live_run.py` (the F284 comment above `_timing = ...` in `_budget_for`) `adaptive_apex/testing/evidence_sizing.py` (`_against_the_hold`: \"timing edge UNMEASURED: ... the record stands as sized against cash\")",
+ "today": "The code sizes as ruled (cash-sized record stands); only the runner's comment misstates it, so the next session reading the runner, not the owner, reasons about a benchmark hole as if it zeroes the size",
+ "evidence": "read 2026-12-22 by session A8 (F03 / CL-1506 route, research/R-CL1506-mxnzar-unit-step.md): t2_live_run.py at 99d3cc2d, comment line ~1400 \"A hole in any leg's closes leaves the benchmark UNMEASURED, which `evidence_sizing` sizes zero on a timing route\"; evidence_sizing.py _against_the_hold \"if benchmark is None: return replace(out, basis=(\\\"timing edge UNMEASURED: no instrument-held series over these steps, so the record stands as sized against cash ...\\\"\"; the docstring of evidence_sizing: \"A timing route with NO benchmark ... keeps today's record\"",
+ "why": "Two owners of one rule disagree in words; the comment sits on the decision path a session reads first, and a wrong reading of which direction a hole moves a size is exactly how a sizing defect gets argued away or invented",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K00:prose", "class_comment": "design: a comment on a decision path misstates its owner's ruled behaviour",
+ "owner_module": "scripts/t2_live_run.py",
+ "cluster": "F284-EDGE-AGAINST-ZERO"}
