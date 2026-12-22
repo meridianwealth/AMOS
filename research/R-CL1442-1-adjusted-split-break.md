@@ -629,3 +629,32 @@ Of the four breaks a second reference CONFIRMED with a raw close cached (1177_HK
   to step 3, after the sources.
 
 **Four-step: step 1 of 4 (again, for O-R)**
+
+## 19. Step 2 again: the vendor texts Hussain saved, quoted (for O-R)
+
+Saved 2026-12-22 under `C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\`, read in full here; cited by path and
+sha256 prefix. Two are Hussain's pastes of a page's KEY CONTENT (said so in each file's header), not the page
+verbatim, and are graded and used as such.
+
+| Grade | Source | Read | Quote | Bears on |
+|---|---|---|---|---|
+| B (EODHD sells the data) | EODHD, "How our end-of-day data is built", https://eodhd.com/help/methodology; local `eodhd_methodology_2026-12-22.txt`, sha256 f00775687d934053 | full text as pasted | *"Because raw OHLC is not rewritten for corporate actions, you can also rebuild an as-of adjusted series yourself by applying only the splits and dividends with ex-dates on or before each date."*; *"Previously published bars, splits and dividends can be corrected, and there is no fixed correction window."*; *"A correction overwrites the existing record, and change timestamps are not stored."* | O-R's premise, and that a corrected record or bar leaves no trace |
+| B (EODHD sells the data) | EODHD, "Adjusted close and close: what's the difference", https://eodhd.com/financial-academy/financial-faq/adjusted-close-and-close-whats-the-difference; local `eodhd_adjusted_close_vs_close_2026-12-22.txt`, sha256 0dbc98a2c4932212 | key content as pasted | *"close: the actual last traded price of the day; never changes after the fact."*; the page's rebuild of AAPL 2020-01-01 to 2026-11-04, 1,720 days, *"largest absolute difference 0.0000"*; its caveat, *"request the events from that start date up to today, because every later split and dividend also changes earlier adjusted prices."* | O-R's recipe, and that it needs every event to today |
+| B (Databento sells the data; not an AMOS vendor) | Databento, "Adjustment factors", https://databento.com/docs/datasets/adjustment-factors; local `databento_adjustment_factors_2026-12-22.txt`, sha256 c9831dd5843a5e4e | key content as pasted | *"Rescinded adjustments can happen years after the ex_date."*; *"Never apply multiple adjustments with the same ex_date, event_id and different options."*; a factor of 1 may be *"a DEFAULT placeholder when a factor could not be calculated"* | How a factor list goes wrong: what a rebuild inherits |
+
+**What the sources say, reconciled with the store (section 18).**
+- **The two EODHD pages disagree with each other.** One says the raw close *"never changes after the fact"*, the
+  other that *"previously published bars ... can be corrected"* with no window and no trace. **Our store sides with
+  the second.** 31 of 713 split records show a raw close that does not carry its split as stated (6 rewritten, 25
+  neither), and CL-1500 measured closed BTC bars restated by 11% the next day. Under R4 (a) the contradiction is
+  the finding: the premise O-R rests on ("raw OHLC is not rewritten") does not hold on 4.3% of our split records,
+  and those are where the breaks live (section 18: 15 of the 17 measurable breaks are inherited).
+- **The recipe is exact where its inputs are right.** AAPL's 0.0000 difference is one stock with clean records. It
+  is consistent with our 2 CURES and says nothing about the 15 INHERITS.
+- **It needs inputs we do not hold:** every dividend (none cached) and every event to today (the splits cache
+  cannot show it is complete, and a correction leaves no trace).
+- **A rebuild multiplies whatever the factor list says on the day it is read** (Databento: rescinds years later,
+  placeholders, competing options). It moves the error from adjusted_close into the record list, and does not
+  remove it.
+
+**Four-step: step 2 of 4 (again, for O-R)**
