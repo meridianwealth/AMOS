@@ -3626,6 +3626,10 @@ CL_DISPOSITION: dict = {
     "1180": FOLDED_DONE,
     "1249": FOLDED_DONE,
     "1191": FOLDED_DONE,
+    # F268 batch 3a (session A3, 2026-12-22): one live pilot book read by T2 and the bar loop before every entry
+    # (CL-1187), capped at the ruled envelope (CL-1168; residual CL-1501). Build 6c25a946, ledger addendum 1827.
+    "1187": FOLDED_DONE,
+    "1168": FOLDED_DONE,
 }
 
 

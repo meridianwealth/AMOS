@@ -3101,6 +3101,8 @@ FOLDED_CL_IDS = frozenset({
     "1180",  # FOLDED_DONE - an exit sells the filled quantity on record (F268, 392e9afe, addendum 1818)
     "1249",  # FOLDED_DONE - the pending mark is written before the send and read against the journal at each live pass (F268, 392e9afe, addendum 1818)
     "1191",  # FOLDED_DONE - a given-up bar is recorded expired, with an observed cursor of its own (F268, 392e9afe, addendum 1818)
+    "1187",  # FOLDED_DONE - one live pilot book on the order journal; no second entry for a strategy holding or working a pilot (F268, 6c25a946, addendum 1827)
+    "1168",  # FOLDED_DONE - the book caps live entries at the ruled envelope's 40 pilots and GBP 1,000; residual CL-1501 (cash) (F268, 6c25a946, addendum 1827)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
