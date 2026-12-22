@@ -338,3 +338,28 @@ record.
 **Criteria: section 4's C1-C4, unchanged, at each seed separately (never pooled).** GREEN = C1-C4 hold at both seeds
 and each plant reads RED on its own criterion (no-job: C3; late-snapshot: C2; data-date: C2). Anything else is RED,
 and section 7 says what it overturns.
+
+## 9. Step 4c (replication) — results, against the pre-registration bc85ae8f (gate 11f9d595), 2026-12-23
+
+Record: `artifacts/mc_cl77_2_replicate.json`, **GREEN**. The gate under test was the blob pinned in section 8
+(`mc_cl77_2_snapshot_job.py` a91cb5f2, `mc_cl77_bhy_reach.py` 19e983df), checked on disk before scoring. 60
+worlds a seed, m = 100.
+
+| seed (fresh) | C1 sweep untouched (mismatches; snapshots) | C2 W1b = O2c (p / set) | C3 power W1b vs W0 (W1b-only discordant; FDR ± 99%) | C4 FDR at 10% / 50% lost |
+|---|---|---|---|---|
+| 20261224 | 0; 539 | 0 / 0 | 0.508 vs 0.000 (305; 0.007 ± 0.010) | 0.005 / 0.000 |
+| 20261225 | 0; 554 | 0 / 0 | 0.488 vs 0.000 (293; 0.006 ± 0.012) | 0.007 / 0.006 |
+
+Plants, at seed 20261224, each RED on its own criterion:
+- no-job: C3 fails (power 0.000);
+- late-snapshot: C2 fails (191 phase p-values differ);
+- data-date: C2 fails (31 discoveries differ).
+
+**What it says.** The replication at two seeds no run had used reproduces section 5 on every criterion:
+- W1b is O2c bit for bit, and the sweep is untouched;
+- the 999-draw record discovers nothing;
+- W1b recovers about half the planted edges at an FDR near 0.006;
+- losing snapshots stays conservative.
+
+The recommendation (section 7) stands. *(The pinned module's working copy was rewritten to its blob's LF bytes for
+the pin check and restored to CRLF after the run; git saw no content change either way.)*

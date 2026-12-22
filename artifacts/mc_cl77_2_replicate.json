@@ -1,0 +1,143 @@
+{
+  "R24": {
+    "green": [
+      "seeds 20261224 and 20261225 GREEN under C1-C4, and no-job fails C3, late-snapshot fails C2, data-date fails C2; exit 0"
+    ],
+    "red": [
+      "a pinned gate whose blob differs from the pre-registration's -> REFUSED (exit 2), nothing scored",
+      "any seed with C1-C4 not all holding, or any plant not RED on its own criterion -> RED (exit 1)"
+    ],
+    "same_path": "scripts/mc_cl77_2_snapshot_job.run (the gate under test), which imports scripts/mc_cl77_bhy_reach",
+    "seeds": {
+      "fresh": [
+        20261224,
+        20261225
+      ]
+    }
+  },
+  "pins": {
+    "scripts/mc_cl77_2_snapshot_job.py": "a91cb5f2e37fcf78c266831df378a89c3f47ab22",
+    "scripts/mc_cl77_bhy_reach.py": "19e983dfbea0cf2afa6a4c4560bdc07afc9aa699"
+  },
+  "plants": {
+    "data_date": {
+      "C2": {
+        "holds": false,
+        "p_mismatches": 0,
+        "set_mismatches": 31
+      },
+      "criterion": "C2",
+      "red_on_it": true
+    },
+    "late_snapshot": {
+      "C2": {
+        "holds": false,
+        "p_mismatches": 191,
+        "set_mismatches": 0
+      },
+      "criterion": "C2",
+      "red_on_it": true
+    },
+    "no_job": {
+      "C3": {
+        "discordant_w0_only": 0,
+        "discordant_w1b_only": 0,
+        "fdr_w0": 0.0,
+        "fdr_w1b": 0.0,
+        "half_width99": 0.0,
+        "holds": false,
+        "mcnemar_exact_p": 1.0,
+        "power_w0": 0.0,
+        "power_w1b": 0.0
+      },
+      "criterion": "C3",
+      "red_on_it": true
+    }
+  },
+  "prereg": "research/R-CL77-2-hunt-wiring-four-steps.md section 8, bc85ae8f",
+  "quick": false,
+  "seeds": {
+    "20261224": {
+      "C1": {
+        "holds": true,
+        "looks": 6000,
+        "mismatches": 0,
+        "snapshots": 539
+      },
+      "C2": {
+        "holds": true,
+        "p_mismatches": 0,
+        "set_mismatches": 0
+      },
+      "C3": {
+        "discordant_w0_only": 0,
+        "discordant_w1b_only": 305,
+        "fdr_w0": 0.0,
+        "fdr_w1b": 0.006712962962962962,
+        "half_width99": 0.009971601570393906,
+        "holds": true,
+        "mcnemar_exact_p": 1.5340917079055395e-92,
+        "power_w0": 0.0,
+        "power_w1b": 0.5083333333333333
+      },
+      "C4": {
+        "by_loss_rate": {
+          "0.1": {
+            "fdr": 0.00462962962962963,
+            "half_width99": 0.008532367900677603,
+            "holds": true
+          },
+          "0.5": {
+            "fdr": 0.0,
+            "half_width99": 0.0,
+            "holds": true
+          }
+        },
+        "holds": true
+      },
+      "holds": true
+    },
+    "20261225": {
+      "C1": {
+        "holds": true,
+        "looks": 6000,
+        "mismatches": 0,
+        "snapshots": 554
+      },
+      "C2": {
+        "holds": true,
+        "p_mismatches": 0,
+        "set_mismatches": 0
+      },
+      "C3": {
+        "discordant_w0_only": 0,
+        "discordant_w1b_only": 293,
+        "fdr_w0": 0.0,
+        "fdr_w1b": 0.00625,
+        "half_width99": 0.011918596303806392,
+        "holds": true,
+        "mcnemar_exact_p": 6.28363963558109e-89,
+        "power_w0": 0.0,
+        "power_w1b": 0.48833333333333334
+      },
+      "C4": {
+        "by_loss_rate": {
+          "0.1": {
+            "fdr": 0.006547619047619048,
+            "half_width99": 0.012271538580541154,
+            "holds": true
+          },
+          "0.5": {
+            "fdr": 0.005555555555555555,
+            "half_width99": 0.014311111111111108,
+            "holds": true
+          }
+        },
+        "holds": true
+      },
+      "holds": true
+    }
+  },
+  "verdict": "GREEN",
+  "worlds": 60
+}
