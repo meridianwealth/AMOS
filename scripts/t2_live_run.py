@@ -437,7 +437,8 @@ def _resolve_queued(as_of: str) -> dict:
     that reached the venue is a position, and it is booked even when its
     strategy has since stopped passing. Under each venue account's lock (F105);
     read-only at the venue. Returns each venue's outcomes or its refusal."""
-    from adaptive_apex.execution.live_factory import build_live_adapter
+    from adaptive_apex.execution.live_factory import (  # F268 / CL-1117: the system config's section
+        build_configured_adapter as build_live_adapter)
     from adaptive_apex.runtime import account_lock, money_path
     from adaptive_apex.runtime import order_event_log as oel
     from adaptive_apex.runtime import t2_unknown_orders as tuo
@@ -481,7 +482,8 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
     REFUSES with the reason; nothing simulates a fill. A submitted
     order's raw result is appended to live_orders.jsonl (append-only)
     and starts the twin-vs-live Perold comparison."""
-    from adaptive_apex.execution.live_factory import build_live_adapter
+    from adaptive_apex.execution.live_factory import (  # F268 / CL-1117: the system config's section
+        build_configured_adapter as build_live_adapter)
     from adaptive_apex.execution.live_order_router import LiveOrderRouter
     from adaptive_apex.runtime import account_lock, money_path
     venue = VENUE_BY_CLASS.get(cls)
@@ -817,7 +819,8 @@ def _settle_queued(rows: list, as_of: str) -> dict:
     venue account's lock, as an order is sent (F105). Read-only at the
     venue; a refusal at any step is returned with its reason, and the
     orders stay unsettled for the next cycle."""
-    from adaptive_apex.execution.live_factory import build_live_adapter
+    from adaptive_apex.execution.live_factory import (  # F268 / CL-1117: the system config's section
+        build_configured_adapter as build_live_adapter)
     from adaptive_apex.runtime import account_lock, money_path
     todo = _unsettled(rows)
     out = {"settled": [], "pending": []}

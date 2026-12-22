@@ -44,6 +44,49 @@ def build_live_adapter(name: str, config: dict | None = None):
     return adapter
 
 
+#: F268 / CL-1117: the system config a sender's adapter is built from, the one
+#: `run_live_bot`, `run_live_loop` and `scripts/run_execution_probe.py` read
+#: (`config.config_loader.load_config`), anchored to this code's own tree so a
+#: release builds from its own copy, whatever the working directory.
+CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "config", "system.yaml")
+
+
+class AdapterUnconfigured(ValueError):
+    """The system config has no section for the venue: refused by name, never
+    with a value from the config (S11)."""
+
+
+def build_configured_adapter(name: str, config: dict | None = None, *,
+                             config_path=None):
+    """F268 / CL-1117: build `name`'s adapter from its section of the system
+    config when the caller gives none.
+
+    Every real-order sender (T2's order, lookup and settlement; the bar loop's
+    send and reconcile) called `build_live_adapter(venue, {})`, which the
+    factory refuses (Kraken: *"requires api_key and api_secret"*; IBKR:
+    *"requires gateway_url"*), so nothing could reach a venue and the failure
+    read as an ordinary REFUSED. A non-empty `config` is used as given. HELD
+    until CL-1187 and CL-1168 were fixed (ledger addendum 1653, Ruling 1);
+    `research/R-CL1117-adapter-config.md`."""
+    if config:
+        return build_live_adapter(name, config)
+    from config.config_loader import load_config
+    path = os.fspath(config_path or CONFIG_PATH)
+    try:
+        cfg = load_config(path) or {}
+    except Exception as exc:                               # noqa: BLE001
+        raise AdapterUnconfigured(
+            f"CL-1117: the system config could not be read for {name!r}: "
+            f"{type(exc).__name__}") from exc
+    section = cfg.get(str(name or "").lower())
+    if not isinstance(section, dict) or not section:
+        raise AdapterUnconfigured(
+            f"CL-1117: the system config has no {str(name).lower()!r} section, "
+            "so no adapter is built for it")
+    return build_live_adapter(name, section)
+
+
 def _build_live_adapter(name: str, config: dict | None = None):
     config = config or {}
     name = (name or "").lower()

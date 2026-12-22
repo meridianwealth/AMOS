@@ -539,7 +539,8 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
     adapters' own caps stay in force."""
     def send(passed):
         from adaptive_apex.execution import order_session
-        from adaptive_apex.execution.live_factory import build_live_adapter
+        from adaptive_apex.execution.live_factory import (  # F268 / CL-1117: the system config's section
+            build_configured_adapter as build_live_adapter)
         from adaptive_apex.runtime import account_lock, bar_orders as bo, money_path
         from adaptive_apex.runtime import order_event_log as oel
         rows = []
@@ -599,7 +600,8 @@ def _live_reconciler(clock_epoch=time.time):
     counts once. A venue whose lock is held or whose adapter fails is asked
     nothing this pass: its marks stay."""
     def reconcile(marks):
-        from adaptive_apex.execution.live_factory import build_live_adapter
+        from adaptive_apex.execution.live_factory import (  # F268 / CL-1117: the system config's section
+            build_configured_adapter as build_live_adapter)
         from adaptive_apex.runtime import account_lock, bar_orders as bo, money_path
         from adaptive_apex.runtime import order_event_log as oel
         from adaptive_apex.runtime import submit_resolution as sr

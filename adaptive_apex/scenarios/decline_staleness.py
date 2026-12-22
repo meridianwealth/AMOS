@@ -1342,7 +1342,22 @@ def surface() -> tuple:
 #: is BLOCKED on SIZE never being reached (`cost_model.estimate` raises before `kernel.decide`, #52), which a
 #: record-only cross does not touch; A5-3's "source_timestamp" and C3-3's "source_series" are a duplicate-record
 #: order (#54) and an estimator-input condition. None turns on a second witness to a price. No decline changes.
-VERIFIED_ON = "2026-12-21"
+#: ~~VERIFIED_ON = "2026-12-21"~~ (struck 2026-12-22 by the note below)
+#: **ARRIVAL, 2026-12-22 (F268 / CL-1187, CL-1168, session A3, build 6c25a946, ledger addendum 1827; re-read by
+#: session A3, worktree wt-A3): `runtime/pilot_book.py` enters the surface. HARVEST NIL, re-read:** the module reads
+#: the ONE order journal into the strategies that hold or work a live pilot and refuses an ENTRY for a strategy
+#: already open or past the ruled envelope (40 pilots, GBP 1,000); it places, sizes and sends nothing, and is
+#: imported only by scripts/t2_live_run.py and scripts/loop_bars.py, and by no scenario module. Every
+#: DeclineEvidence of both harnesses (40, read by walking the imported modules' dict, list and tuple values, as
+#: the 2026-12-10 note did) was searched by word, struck text excluded, for exposure, cap, concurren, pilot, book,
+#: position limit, journal, duplicate, ceiling, envelope, aggregate, re-buy, held and holding. Hits read in
+#: context: A5-3's "duplicate" (a second order on a repeated record; Apex places no order in this suite, #54);
+#: C1-1 and C1-3's "exposure" (a scored regime detector and a ruled sizing response); C1-2's "exposure"
+#: (`exposure_fraction > before`, no position held, #54); C1-4 (retired, §46.3(b)); C3-4's "book" (the ORDER
+#: book, `book_monitor`, and a segment Apex does not trade); G4-3's "held" (a concentration only held positions
+#: produce, order-gated #54); the many "cap" hits are the field name `capability` or a capital decision. None
+#: turns on a cap over live pilots or a second entry for a held strategy. No decline changes.
+VERIFIED_ON = "2026-12-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1579,6 +1594,7 @@ VERIFIED_SURFACE = (
     "runtime/parameter_store.py",
     "runtime/partial_position.py",
     "runtime/pause_state.py",
+    "runtime/pilot_book.py",             # arrived 2026-12-22 (F268 / CL-1187, CL-1168), harvest NIL
     "runtime/pipeline.py",
     "runtime/power_gate.py",
     "runtime/prediction_ledger.py",
