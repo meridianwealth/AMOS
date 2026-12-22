@@ -1,0 +1,3 @@
+tested clusters: 63 (with a files list: 60)
+door rows CL-1034+: 521; the door would ASK on 156; candidates per ask: {1: 110, 3: 5, 7: 11, 5: 8, 4: 9, 2: 13}
+most asked: [('F101-SIZER-OMITS-DEPLOYED-FLAT', 28), ('F67-LIBRARY-RULE-FIDELITY', 18), ('F199-PIT-REPLAY-PROOFS', 13), ('F139-SUITE-TIME-ONE-RUNNER', 12), ('F62-BOUNDARY-OWNER-CALLERS', 12), ('F339-VARIANT-CAP-COUNTS-UNTRIED', 12), ('F176-MULTI-INSTRUMENT-LANE', 11), ('F332-FAMILY-QUOTA-UNSPENT', 11)]

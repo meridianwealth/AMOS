@@ -4184,6 +4184,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1553": "K00:design",
     # phase ledger nightly job built, not scheduled (R-CL77-2 W1b)
     "CL-1555": "K03",
+    # the later-catch writer exists; the fault door, where later finds arrive,
+    # never calls it
+    "CL-1557": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1,0 +1,7 @@
+L1 lens rows: 161 {('caught', 'after'): 9, ('caught', 'before'): 13, ('performed', 'after'): 66, ('performed', 'before'): 3, ('prescribed', 'after'): 67, ('prescribed', 'before'): 3}
+L2 caught by found mark: {'<none>': 13, 'in_test': 9}
+L3 door rows CL-1034 onward: 521; naming a causing build or regression: 239
+L4 of those, naming a cluster that registered a break test: 3
+   CL-1431: F336-CREATION-OFF-TABLE-SOURCE
+   CL-1432: F336-CREATION-OFF-TABLE-SOURCE
+   CL-1439: F20-HEALTH-ESTATE, F43-TRUSTED-PREFIX-UNENFORCED
