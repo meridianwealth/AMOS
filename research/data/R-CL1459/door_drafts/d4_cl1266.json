@@ -1,0 +1,8 @@
+{"fault": "**[TRADING]** Booked T1 returns the vendor has since restated are read and reported but never re-marked: re-marking waits on judge question Q1 ('restated to final data, or counted ... as booked?'), which is unruled, and no row carries the wait (CL-1459 instance)",
+ "where": "`adaptive_apex/testing/holder_restatement.py` (`restated_returns`) the Stage-1 booked-return record",
+ "today": "68 of 1,771 consumed returns read restated (CL-1266, 2026-12-11); the booked figures stay as first booked and the activity message names them",
+ "evidence": "read 2026-12-22, session A13, F345 / CL-1459: CL-1266 Status 're-marking waits on Q1'; ledger addendum 1674 'LEFTOVERS: re-marking a restated booked return waits on judge question Q1'; Q1 at audit/handbacks/depth_judge/R10 judge scope 3 of 6.txt:236 in the live tree; no ruling found; CL-1500 (OPEN) concerns step_paper re-marking of crypto bars, not Q1",
+ "why": "the Stage-1 record's booked returns may disagree with the vendor's final series with no decision recorded on which counts",
+ "owner": "eng", "needs_ruling": "**YES** — judge question Q1: restate booked T1 returns to final data, or count them as booked", "fault_class": "K04",
+ "class_comment": "restated booked returns never re-marked, Q1 unruled (CL-1266 residual)",
+ "owner_module": "adaptive_apex/testing/holder_restatement.py", "assign_to": {"session": "A13", "handed_by": "amos-assistant", "tree": "C:/dev/AdaptiveApex/wt-A13"}, "cluster": "F43-TRUSTED-PREFIX-UNENFORCED"}

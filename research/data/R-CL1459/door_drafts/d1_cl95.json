@@ -1,0 +1,8 @@
+{"fault": "**[RESEARCH]** Two loops read a holdout boundary and never write its reservation: `scripts/loop_first_pass.py` and `scripts/loop_kk_queue.py` call `boundary_for_dated(...).index` only. CL-95's 'wiring OPEN' was settled when the main creation loop was wired (CL-721), and these two were left uncarried (CL-1459 instance)",
+ "where": "`scripts/loop_first_pass.py` `scripts/loop_kk_queue.py` (callers of `boundary_for_dated`) `adaptive_apex/research/holdout.py` (`reserve_dated`, 'The boundary AND its reservation record, in one call (CL-95 + CL-96)')",
+ "today": "a holdout read by either loop leaves no reservation in the record, so a later reuse of that holdout cannot be detected from it; the main loop (`scripts/loop_background.py` 5030-5039) writes one",
+ "evidence": "read 2026-12-22, session A13, F345 / CL-1459: grep 'reserv' in both files finds nothing; `scripts/loop_background.py:5030` carries 'CL-721 ... the holdout RESERVATION at the cell's first visit ... RECORDING only.' and calls `reserve_dated`; CL-721 Status FIXED 2026-11-16 (be63db59a); CL-95 Status 'record BUILT 2026-10-05 (addendum 571); wiring OPEN', settled, no carrier (research/R-CL1459-settled-residual-backlog.md)",
+ "why": "a reused holdout is item 1 of the build method's break test; a reservation record with gaps cannot show reuse for these two loops",
+ "owner": "eng", "needs_ruling": "no", "fault_class": "K03",
+ "class_comment": "two loops read the holdout boundary without the reservation call (CL-95 residual)",
+ "owner_module": "scripts/loop_first_pass.py", "assign_to": {"session": "A13", "handed_by": "amos-assistant", "tree": "C:/dev/AdaptiveApex/wt-A13"}, "cluster": "F01-JUDGE-VALIDATION-SET"}
