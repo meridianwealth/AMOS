@@ -245,3 +245,48 @@ WAITING to 2026-12-31; it prevents new drift and cannot remove drift already boo
   price (the close of an earlier fraction of the day), with random flat spells. The re-marked equity must equal
   the final-close equity on exposed bars to a relative 1e-9 on every path. Booked drift is reported, never
   scored.
+
+## 4. Step 4 — pre-registration (2026-12-22)
+
+**Four-step: step 4 of 4 (pre-registration)**
+
+Committed ALONE, before the function exists and before its gate. Order: this section; the plants (tests) written
+and seen RED on HEAD; the function `holder_restatement.leg_drift` built; the gate `scripts/mc_cl1500_remark.py`
+committed alone, importing the shipped function; then ONE run of record, written to
+`artifacts/mc_cl1500_remark.json` through `gate_report.write_record`. A failed run is reported as a counted trial,
+never re-run with a changed bar.
+
+**The definition under test (section 3, unchanged).** For one leg over one series:
+`drift = sum over EXPOSED bars d of (log(value_d / prev_value_d) as consumed - log(now[d] / now[prev_d]))`, taken
+only where `compare_consumed` says the pair DIFFERS (beyond its own rounding bound; otherwise 0). A bar is EXPOSED
+when the leg was held at the end of the step before it. A step that covered more than one bar and traded makes
+its bars UNATTRIBUTED, not charged. `re-marked equity = booked equity x exp(-drift)`.
+
+**Deciding inputs:** c1_steps, c3_paths
+
+- `c1_steps`: HOLD-BTC-USD.CC-1d's recorded steps after the 2026-11-10 base whose date is in today's cache,
+  counted with no equity compared. **Minimum 20, chosen a priori:** four weeks of daily steps, so a definition
+  error that bites only on some bars (a weekend, a multi-bar step) has room to show. Today: 39 (section 1).
+- `c3_paths`: simulated legs. **Fixed at 200 per seed**, chosen a priori: the claim is exact (1e-9) on every
+  path, not a rate, so n bounds only how many path shapes are tried, not a confidence interval.
+
+**Criteria.**
+- **C1 (live reproduction).** On the live store, HOLD-BTC's re-marked equity at each of the `c1_steps` dates equals
+  `base equity x now[d] / now[base]` to a relative 1e-9 (HOLD is exposed on every bar), excluding no date. The
+  newest bar is included and named provisional. The tolerance 1e-9 is chosen a priori: well above float
+  rounding over 50 products (about 1e-14), and far below any restatement the compare's bound admits.
+- **C2 (plants).** Each must read as stated, through the shipped function:
+  P1 restated between steps, drift = the injected log gap (1e-12); P2 no restatement, drift = 0 exactly;
+  P3 history uniformly back-adjusted by 0.97 before an ex-date, drift = 0 on every bar but the ex-date;
+  P4 a timing leg flat over the restated bar, drift = 0; P5 a two-bar step that traded, its bars
+  UNATTRIBUTED (count 2) and drift = 0.
+- **C3 (simulation).** Seeds 20261222 (fixed) and 20261223 (fresh), 200 legs each, 60 daily bars. Each close's
+  first print is the price at a random fraction of the day before the close (a stale print), and the next step's
+  previous close is the final one. Each leg has random flat spells, and steps are 1 or 2 bars, at random. On every
+  path with no UNATTRIBUTED bar, the re-marked equity equals the final-close equity of the exposed bars to a
+  relative 1e-9. Paths with an UNATTRIBUTED bar are counted and reported, not scored.
+
+**Verdict.** GREEN if C1, C2 and C3 all hold. RED otherwise. INFEASIBLE if `c1_steps` < 20. On GREEN, the reading
+is shown and the switch stays OFF (Q1). On RED, nothing is shown, and the definition goes back to step 3.
+
+**Deciding inputs:** c1_steps, c3_paths
