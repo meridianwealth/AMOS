@@ -3,7 +3,7 @@
 Session A9, worktree wt-A9, 2026-12-22. F08-HUNT-BY-SHAPE, row CL-77 (with CL-190 / benchmark L22.a),
 dispatched from batch B-2026-12-22 (Hussain, "batch approved"). Step 1 is in progress.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 **Why this is a ruling.** R-CL77-1 was ruled "yes" as built, with the continuation OPT-IN and *"its
 default is decided at the hunt's wiring act"* (ledger addendum 1631, note of 2026-12-04; addendum 1642
@@ -227,3 +227,56 @@ phases; C2's discovery sets differ).
 **Materiality, stated before the run:** C1 and C2 are identities, so a single mismatch is material. C3 is
 material at the stated McNemar level only; a W1b whose gain over W0 is not significant at 0.01 on 600 planted
 edges is not worth its compute. C4 bounds error, not power.
+
+## 5. Step 4c — results, against the pre-registration a9c5ab1a (gate 1200b31d), 2026-12-22
+
+Records: `artifacts/mc_cl77_2_snapshot_job.json` (fixed seed 20261222) **GREEN**,
+`artifacts/mc_cl77_2_snapshot_job_seed20261223.json` (fresh) **GREEN**; plants `..._plant_no_job.json`,
+`..._plant_late_snapshot.json`, `..._plant_data_date.json`, each **RED**. 60 worlds a seed, m = 100 looks a world.
+
+| run | C1 sweep untouched (mismatches; snapshots) | C2 W1b = O2c (p / set mismatches) | C3 power W1b vs W0 (McNemar; FDR ± 99%) | C4 FDR at 10% / 50% lost |
+|---|---|---|---|---|
+| fixed 20261222 | 0; 565 of 6,000 | 0 / 0 | 0.520 vs 0.000 (312 vs 0 discordant, p ≈ 0; 0.003 ± 0.007) | 0.003 / 0.000 |
+| fresh 20261223 | 0; 552 | 0 / 0 | 0.525 vs 0.000 (315 vs 0; 0.000) | 0.000 / 0.000 |
+| plant no-job | 0 | 565 / 313 | 0.000 vs 0.000: **fails** | — |
+| plant late-snapshot | 0 | **204** / 0: **fails** | 0.520 | — |
+| plant data-date | 0 | 0 / **46**: **fails** | 0.458 | — |
+
+What it says. W1b is O2c bit for bit, and leaves the sweep's 999-draw verdict untouched; the 9.3% of looks that
+snapshot (p ≤ 0.010) are exactly those with g999 < 10. At the planted worlds' m, the 999-draw record (W0)
+discovers NOTHING (power 0.000, both seeds), and W1b discovers about half the planted edges at an FDR well under q.
+Losing up to half the snapshots stays conservative. Each plant fires its own criterion: a job that never runs
+loses all reach; a snapshot saved one draw late changes 204 phase p-values; a DATA-date key that mixes two phases
+changes 46 discoveries. **C4 bounds error, not power:** the power lost with snapshots is not measured.
+
+**Added from a full text read after the pre-registration (2026-12-22):** Zehetmayer & Posch 2012, *BMC
+Bioinformatics* 13:81, 10.1186/1471-2105-13-81, read in full from Europe PMC's XML
+(https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3496575/fullTextXML, sha256 `ccd89477331754fe`), open access.
+Its abstract: FDR-controlling procedures for *"designs where a fixed number of top-ranked hypotheses are selected
+and designs where the selection in the interim analysis is based on an FDR threshold"*, and *"the testing
+procedures based on the pooled data from both stages can give a considerable improvement in power compared to
+tests based on the second-stage data only."* **This corrects section 2b (i):** selecting at the screen by an
+FDR threshold IS a design the literature controls, so W2's literature is not empty. W2 still breaks on its other
+two counts (a quarter's delay on every spawn, and a second control over the set the weekly judge BHY already
+controls, f5c169cc). The recommendation (W1b, record-only) does not move. Whether the screen should ever SELECT by
+the phase BHY is the later gating ruling this record feeds.
+
+**Agreement:** the three legs agree on W1b. The code: the sweep's verdict is untouched, R-CL77-1's continuation is
+reused, and judge BHY already controls the final set. The vault: full coverage and BHY at phase end (CL-77 (a)),
+with the continuation's default left to this act (R-CL77-1). The research: control at the end, and sequential
+Monte Carlo for decisions near the bar (Zehetmayer et al., Gandy & Hahn). They disagree on two points, both
+recorded: R-CL77-1's 34-min compute bound against the live 62-166 min (section 3, R4 (a)); and section 2b's "no
+source selects by FDR at the screen", corrected above by Zehetmayer & Posch 2012.
+
+### The ask, R-CL77-2
+
+**Recommendation W1b, record-only, built PROVISIONAL:**
+(1) The sweep's look snapshots its stream and frame when its 999-draw p ≤ 0.010. Its verdict is unchanged.
+(2) A nightly job of its own continues each snapshot toward `draws_needed(1.5 × m̂)`, under a CPU budget it reports.
+(3) At each calendar-quarter boundary, keyed by RUN date, the job tops every capped look up to `draws_needed(m)`
+and writes the phase-end BHY record beside the per-look 5% spawns and the weekly judge BHY's promotions.
+
+No spawn and no promotion changes.
+
+**Provisional defaults inside it:** the continuation is ON in the nightly job (R-CL77-1's default, decided here at
+the wiring act). The quarter is RUN-date keyed. The job's CPU budget is reported, not enforced.

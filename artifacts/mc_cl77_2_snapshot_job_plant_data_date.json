@@ -1,0 +1,96 @@
+{
+  "C1": {
+    "holds": true,
+    "looks": 6000,
+    "mismatches": 0,
+    "snapshots": 565
+  },
+  "C2": {
+    "holds": false,
+    "p_mismatches": 0,
+    "set_mismatches": 46
+  },
+  "C3": {
+    "discordant_w0_only": 0,
+    "discordant_w1b_only": 275,
+    "fdr_w0": 0.0,
+    "fdr_w1b": 0.0,
+    "half_width99": 0.0,
+    "holds": true,
+    "mcnemar_exact_p": 1.6472184286297693e-83,
+    "power_w0": 0.0,
+    "power_w1b": 0.4583333333333333
+  },
+  "C4": {
+    "by_loss_rate": {
+      "0.1": {
+        "fdr": 0.0027777777777777775,
+        "half_width99": 0.007155555555555553,
+        "holds": true
+      },
+      "0.5": {
+        "fdr": 0.0,
+        "half_width99": 0.0,
+        "holds": true
+      }
+    },
+    "holds": true
+  },
+  "R24": {
+    "green": [
+      "unplanted: sweep p identical and snapshot iff g999 < 10 (C1), W1b identical to O2c (C2), reach over W0 at McNemar p <= 0.01 with FDR in band (C3), lost snapshots in band (C4); exit 0"
+    ],
+    "red": [
+      "--plant-no-job: the nightly job never runs; every look enters BHY at its 999-draw p, so W1b = W0 and C3's reach fails -> RED (exit 1)",
+      "--plant-late-snapshot: the snapshot is saved after draw 1,000 and resumed as if after 999; C2's identity fails -> RED (exit 1)",
+      "--plant-data-date: the phase vector also takes the previous world's looks (a DATA-date key mixing two phases); C2's discovery sets differ -> RED (exit 1)"
+    ],
+    "same_path": "screen_core.calibrated_p, screen_core.resample_indices, screen_core.direction_statistic, screen_core.on_off, look_ledger.phase_end_control, look_ledger.draws_needed",
+    "seeds": {
+      "fixed": [
+        20261222
+      ],
+      "fresh": [
+        20261223
+      ]
+    }
+  },
+  "draws_full": 10374,
+  "draws_under": 2698,
+  "feasibility": {
+    "deciding": {
+      "edge_looks": 600,
+      "worlds": 60
+    },
+    "infeasible": [],
+    "inputs": {
+      "edge_looks": {
+        "count": 600,
+        "count_from": "decision_times",
+        "minimum": 1
+      },
+      "worlds": {
+        "count": 60,
+        "count_from": "decision_times",
+        "minimum": 1
+      }
+    },
+    "minimum": {
+      "edge_looks": 1,
+      "worlds": 1
+    },
+    "read_before_scoring": true,
+    "verdict": "FEASIBLE"
+  },
+  "m": 100,
+  "plants": {
+    "data_date": true,
+    "late_snapshot": false,
+    "no_job": false
+  },
+  "prereg": "research/R-CL77-2-hunt-wiring-four-steps.md section 4, a9c5ab1a",
+  "quick": false,
+  "seed": 20261222,
+  "verdict": "RED",
+  "worlds": 60
+}
