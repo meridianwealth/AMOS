@@ -141,3 +141,44 @@ one quote from each in the pdftotext output of those bytes. The mirrors are name
   trading frequency a significant predictor of shortfall.
 - **No source gives a threshold for a promotion gate on trade count.** Any band or span floor would be
   a new number with no source basis.
+
+## 3. Step 3 — the recommendation, stated before any pre-registration (2026-12-22)
+
+**Recommendation: O4r. (b) stops reading MET and is recorded honestly. It gates nothing until the spec's
+own in-sample rate is stored. The ruling asked is whether that holds.**
+
+1. `t2_promotion_gate`'s condition (b) takes the count in a stated UNIT (`fills`, legs) and an
+   expected rate with its source. Where no expected rate exists, (b) reads **NOT CHECKED**, never MET,
+   and it does not count toward `promote`. Until now an unchecked (b) passed as MET, and that stops.
+   - A strategy is not refused for an unchecked (b). Refusing would be a new criterion with no source
+     basis (step 2: no source gives a threshold).
+   - It is not passed silently either.
+2. The record carries what step 1 measured, as information read by no gate:
+   - the fill count and the paper span;
+   - the family plan's expected fills (2 x N x years, `sesoi.N`, its provenance named);
+   - the ratio;
+   - the exact one-sample Poisson tail probabilities.
+
+   The 2 of 10 departures (S-BG-0239, S-BG-15164) then show in the status, not in a scratch census.
+3. `t2_live_run` stops passing `(1, 10 ** 6)`. It passes the family-plan expectation as the
+   INFORMATION above, and no range.
+
+**Why, against each option.**
+- **O1 (a family-plan Poisson band as a gate):** dropped. Its shape has no source (step 2). At 0.2-5
+  expected fills a Poisson test detects only multi-fold departures (Krishnamoorthy & Thomson). A Poisson
+  band is too narrow for clustered events (Bacry et al.). One of its two refusals rests on a 6-day span.
+  Both would need new numbers, a band and a span floor, with no basis.
+- **O2 (the spec's own in-sample rate, two-sample exact test):** the right shape. It is not buildable
+  today, because no store holds the in-sample count. Kept as the successor: once T0 or the judge records
+  the spec's development-window fill count, (b) can be an E-test. That is a later row and a later
+  ruling, not this build.
+- **O3 (a replay on the same window):** dropped. It duplicates T0 parity and cannot refuse.
+- **O4 as first stated:** refined into O4r by stating the unit and making NOT CHECKED distinct from MET.
+
+**What the mechanism does that the check does not require (R3).** The row asks that (b) stop being
+unenforced. O4r also makes the gate's record truthful about every condition it did not check. It carries
+the unit, and it carries the departure evidence where the owner can read it. Today none of these exists.
+
+**What this asks Hussain.** Whether (b) may read NOT CHECKED and gate nothing until a spec's in-sample
+rate is stored (O4r, recommended), or whether he wants a family-plan band now (O1, with a band and a span
+floor he would set).
