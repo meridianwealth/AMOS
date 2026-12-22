@@ -79,21 +79,37 @@ past TRIN values: by construction, and measured (22 of 82 days); every restateme
 `adjusted_reader_census`; pinned by `tests/test_cl1480_breadth_break_reading.py` instead.
 (e) 421 of 807 names have no cached split record, so the door reads nothing for them: CL-1442's
 reach, unchanged, stated.
+(f) **A late event is invisible to the overlap** (added 2026-12-22 from EODHD's page: *"on a new
+event all adjusted prices BEFORE it change, those after stay the same"*). When the vendor adds or
+corrects a split or dividend dated BEFORE the overlap window (Databento's adjustment-factor
+documentation: *"Rescinded adjustments can happen years after the ex_date"*,
+`C:/Users/info/OneDrive/READING LIST FOR EDGE/Vendor/databento_adjustment_factors_2026-12-22.txt`, c9831dd5843a5e4e), the re-read overlap is
+unchanged and the earlier rows keep the old basis. `breadth_pit_feed.refresh_name` shares the
+limit. Stated, not fixed here: closing it means comparing the whole history on every pass. That is
+one call per symbol either way, but carries far more bars, and it would change both producers.
 
 ## Research (graded)
 
 | Grade | Source | Used for |
 |---|---|---|
-| A | Ince, O. S. & Porter, R. B. 2006, "Individual Equity Return Data from Thomson Datastream: Handle with Care!", Journal of Financial Research 29(4) 463-479 | decides: a vendor's adjusted price series carries adjustment errors that produce spurious returns, so a return series must be built from one consistent adjustment of the history, never spliced |
-| A | (against) Croushore, D. & Stark, T. 2001, "A real-time data set for macroeconomists", Journal of Econometrics 105(1) 111-130 | argues the other way: overwriting a series with its revised vintage destroys what a decision actually saw. Reconciled, not overruled: the replaced rows are KEPT per symbol and dated, and each restatement is a row, as the point-in-time producer already does |
-| D | Own measurement, this note (`research/data/R-CL1480/*.out`, live tree 2026-12-21) | the 7 seams, the 22 of 82 days, the 6 and 5 CUT names |
+| — | **NOT USED** — Ince, O. S. & Porter, R. B. 2006, "Individual Equity Return Data from Thomson Datastream: Handle with Care!", Journal of Financial Research 29(4) 463-479 | nothing. It was cited from recollection, and its full text was not read (struck 2026-12-22 under Hussain's rule in addendum 1833). Asked of amos-assistant; no claim rests on it |
+| — | **NOT USED** — Croushore, D. & Stark, T. 2001, "A real-time data set for macroeconomists", Journal of Econometrics 105(1) 111-130 | nothing, for the same reason, and asked the same way |
+| B | (CRSP sells the database it documents) CRSP, Data Description Guide, ch. 4 "Factor to Adjust Price", pp. 61-62; full text read at `C:/Users/info/OneDrive/READING LIST FOR EDGE/PRICE HISTORY/crsp_factor_adjustment.pdf` (sha256 74cf4d6ffc823f93) | shapes: an adjusted series exists *"so that a comparison can be made on an equivalent basis between prices before and after the distribution"*, which is the one-basis requirement the volume store broke. Spin-offs carry their own price factor (item 4), which is why CTVA's seam is not a split |
+| B | (the vendor sells the data this store holds) EODHD, "Adjusted close and close: what's the difference", read 2026-12-22 at `C:/Users/info/OneDrive/READING LIST FOR EDGE/Vendor/eodhd_adjusted_close_vs_close_2026-12-22.txt` (0dbc98a2c4932212), with its methodology FAQ (`C:/Users/info/OneDrive/READING LIST FOR EDGE/Vendor/eodhd_methodology_2026-12-22.txt`, f00775687d934053) | decides how THIS vendor behaves, the primary source for it: *"on a new event all adjusted prices BEFORE it change, those after stay the same"*; volume is re-based at every split; corrections overwrite and are not versioned. It also bounds the guard (pre-mortem (f)) |
+| A- | (peer-reviewed, Accounting Research Journal 31(3) 2018, doi 10.1108/ARJ-06-2016-0065; one study, replication not shown, so it shapes and does not decide) Francis, R. N., Mubako, G. & Olsen, L., "Archival research considerations for CRSP data"; full text read at `C:/Users/info/OneDrive/READING LIST FOR EDGE/PRICE HISTORY/crsp data.pdf` (bcb55ad734271a61) | shapes: prices adjusted through spin-off, property-dividend and rights events *"creates erroneous sample observations"* when read stand-alone. This is why the door's UNREFERENCED cuts at spin-off records (DD 2019, VTR 2015, EXPE 2011) are declared and not served, and why the guard does not try to undo a spin-off factor: it re-fetches the vendor's history whole |
+| B- | (against; an ECGI working paper, revised July 2024, unrefereed in this copy; the authors sell nothing) Akey, P., Robertson, A. Z. & Simutin, M., "Noisy Factors? The Retroactive Impact of Methodological Changes on the Fama-French Factors"; full text at `C:/Users/info/OneDrive/READING LIST FOR EDGE/PRICE HISTORY/ssrn-3930228.pdf` (e343fccf23c7eeaa), abstract and introduction read | argues the other way: *"factor returns differ substantially depending on when the data were downloaded"*, so overwriting a history with its latest vintage changes past results silently. Reconciled, not overruled: every replaced history is KEPT per symbol and dated, and each restatement is a row; the 22-of-82-days change is measured and stated |
+| D | Own measurement, this note (`research/data/R-CL1480/*.out`, live tree 2026-12-21) | decides: the 7 seams, the 22 of 82 days, the 6 and 5 CUT names |
+
+No A source decides this build. It is decided on our own measurement (D) and on the vendor's own
+documentation of how it re-bases (B, the primary source for that vendor). The literature shapes it.
 
 ## Reconciliation
 
 Code: the point-in-time producer guards bases; the volume producer does not; neither store's reader
 reaches the CL-1442 door. Vault: CL-1480 says the writers cannot be read (true of a window, not of a
-store); CL-1474's pre-mortem (c) carried the same reading. Research: a spliced adjusted series is the
-documented source of spurious returns (Ince & Porter). They disagree because CL-1474 censused READ
+store); CL-1474's pre-mortem (c) carried the same reading. Research: an adjusted series exists only to put
+both sides of a distribution on one basis (CRSP), and this vendor re-bases the past at every event
+(EODHD). They disagree because CL-1474 censused READ
 SITES of the vendor field, and the breadth stores are read through files that never name it; the
 reconciled picture is: guard the writer, read the break at the readers.
 
