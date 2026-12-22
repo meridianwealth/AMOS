@@ -554,3 +554,116 @@ stays struck: G6 leans against toggles as a large, non-significant point estimat
 classifier, and the reading in "What this changes" above is unchanged. The step-of-the-drill
 skipped (drill step 23): R4 step 2-3, reading a source's provenance AND ITS SCOPE, applied to my
 own correction: one substring hit was taken as the passage.
+
+## 7. Step 1 RETURNED — stop-hunting broken on our own data (2026-12-22, A9)
+
+*Dated return, 2026-12-22. Nothing above is changed or withdrawn; this section adds the break
+the first four steps did not test.* **Four-step: step 1 of 4 (returned; steps 2-4 to follow, each
+its own dated return).**
+
+**Why it is back.** R-CL1085-1 was NOT ruled. Hussain, verbatim, relayed by amos-assistant
+2026-12-22: *"but by the game theory logic, what if the other party is manipulating the market
+to hit our stop losses?"* Sections 1-6 broke the wiring (when it sends, what cancels it, where a
+restart reads it) and never broke the STOP LEVEL against an adversary. That is the gap.
+
+**Measurement:** `research/cl1085/stop_hunt_step1.py`, output `stop_hunt_step1.out.txt`,
+derived from data: `data/cache/binance_ohlcv/BTC-USD_CC_15m.csv` and `XRP-USD_CC_15m.csv`
+(Binance public klines, OHLC, to 2026-12-20 and 2026-12-18), read-only. One long entry per day at
+the 00:00 UTC hourly close, horizon 240 h (F268's strategy exit), levels E3 would carry: 75 bps
+(`trend_breakout_v1`'s floor), 113 bps (`mean_reversion_v2`), the ATR level `trend_breakout_v1`
+declares (max(75, ATR20/close)), 1.5×ATR, and F268's 2% and 5%. "Hunted" = the stop is pierced
+and the price trades back to the ENTRY within 4 h, the strong form of a stop run. Every parameter
+is chosen a priori, stated in the script's header.
+
+**Data gaps, stated (R4 (c): they explain the absence of a measurement, never a value).** (1) The
+series is a PROXY: a Binance wick is not a Kraken wick (`testing/proxy_fidelity.py` is the
+owner of that distance; not measured here). (2) No minute OHLC is cached (the 1m file holds
+closes for five days), so 15 minutes is the finest wick grain. (3) **Kraken's index price is not
+cached anywhere**, so the index-trigger option is NOT measured on our data.
+
+### 7.1 What the venue shows, from Kraken's own pages (read 2026-12-22)
+
+- **An untriggered stop is NOT visible to other traders.** support.kraken.com, "Other order
+  options" (article 7987518770708, updated 2026-12-14): *"Trigger order types (i.e. stop-loss,
+  take-profit and trailing-stop) are not placed into the visible book until their trigger
+  conditions are met."* The L3 guide (docs.kraken.com/exchange/guides/general/l3-data.md):
+  *"The Level 3 feed shows orders **resting** in the visible order book"*, and its exclusion list
+  names *"Untriggered stop-loss and take-profit orders."*
+- **The venue holds it** (it is the party that triggers it). No page read says who inside the
+  venue can see it. That is silence, not an answer (R4 (b)).
+- **The trigger signal.** AddOrder (docs.kraken.com/api/docs/rest-api/add-order): `trigger` is
+  `index` or `last`, *"default: last"*; *"the last price will be used as fallback reference price
+  during connectivity issues with external index feeds."* The support page's own example (an
+  index-triggered ETH stop-limit): *"if any sudden price move was experienced on Kraken only,
+  leading the price to fall below 1,650 while the prevailing market price was above, this "index
+  based" stop limit order would not be triggered."* Neither page defines the index's composition
+  (it points to a "price terminology" article, not read) or says anything on stop slippage.
+
+So an outside party cannot SEE our stop. A stop run against us would have to be a run against
+where stops are LIKELY to be (Osler's round-number clustering), or a venue-side act, or a
+market-wide sweep that hits everyone.
+
+### 7.2 What our data shows (2023-01-01 on; the full history agrees in sign on every line)
+
+| BTC, 2023 on (1,439 entries) | triggered | hunted (back to entry ≤ 4 h) | NULL, same bars shuffled: hunted | stop vs hold, mean | hunted ones vs hold |
+|---|---|---|---|---|---|
+| 75 bps | 0.892 | 0.439 | — | 67.4 bps | 149.2 bps |
+| 113 bps | 0.849 | 0.299 | 0.642 | 54.7 bps | 155.5 bps |
+| ATR (tb_v1) | 0.885 | 0.406 | 0.658 | 66.7 bps | 145.5 bps |
+| 1.5×ATR | 0.876 | 0.367 | 0.482 | 77.8 bps | 182.0 bps |
+| 200 bps | 0.749 | 0.131 | — | 52.5 bps | 264.8 bps |
+| 500 bps | 0.431 | 0.027 | — | 47.4 bps | 818.1 bps |
+
+XRP (2023 on, 1,437 entries) has the same shape and is worse at every tight level: at 113 bps,
+triggered 0.916, hunted 0.437 (null 0.744), stop vs hold 110.0 bps; at 75 bps hunted 0.621.
+
+**Each option, broken alone.**
+
+- **The threat itself, against a null.** A protective stop at E3's own levels (75-113 bps) is
+  touched on 85-95% of entries within 240 h, and 30-62% of those touches are full reversals within
+  4 h. The cost is real: a hunted stop costs 145-310 bps against holding. **But a sequence-free
+  null (the same 15m bars in a random order, seed 20261222) is reversed MORE often (0.64-0.76),
+  not less.** On our data a pierce is followed by CONTINUATION more often than chance, which is
+  Osler's cascade (stops trigger more selling), not a planted reversal. The null is crude (it
+  breaks volatility clustering too), so this is a reading against systematic stop runs at our
+  grain, not proof that none happen.
+- **Round numbers (Osler's clustering).** Stops sitting in the 0.30% just below a round level
+  (BTC multiples of 1,000; XRP of 0.10) are hunted LESS, not more: BTC 113 bps 57/214 (0.27)
+  inside the band vs 308/1,007 (0.31) outside; XRP 20/62 (0.32) vs 556/1,255 (0.44). On these
+  coarse levels at a 15m grain, "avoid round numbers" buys nothing measurable. Finer round levels
+  (BTC 100s) were not tested.
+- **Market-wide sweeps.** Of 365 BTC hunted triggers at 113 bps, 288 (0.789) fall in a 15m bar
+  where XRP also dropped at least 56.5 bps. The base rate for any BTC bar that fell 113 bps or more
+  is 0.968. The pierces that hit us are overwhelmingly market-wide moves that hit every holder,
+  slightly less so than an ordinary large drop.
+- **A volatility-scaled level (1.5×ATR).** Hunted 0.367 against 0.299 for 113 bps (BTC) and
+  0.354 against 0.437 (XRP), and the cost against holding is not lower (77.8 vs 54.7 bps BTC; 104.0
+  vs 110.0 XRP). Not better on this break.
+- **A wider level.** This is the one lever that moves the hunted rate a lot: BTC 0.299 → 0.131 →
+  0.027 from 113 to 200 to 500 bps; XRP 0.437 → 0.252 → 0.060. It trades frequency for size: each
+  hunted stop at 500 bps costs 818 bps (BTC). The level is the strategy's declared `stop_bps`
+  (E3's "no stop rule, no live entry"). Moving it is a strategy change, not a wiring choice.
+- **A confirmation rule (1h close beyond the level, bot-managed).** Trigger rate 0.79 vs 0.85
+  (BTC, 113 bps). The exit lands a median 25.7 bps beyond the level, p95 156.8 (XRP 31.9 / 207.8).
+  Cost against holding is 56.0 vs 54.7 bps for BTC (no gain) and 96.4 vs 110.0 for XRP (14 bps
+  gain). **Its break is the one E3 exists for: it needs the bot alive.** A dead bot holds no stop
+  at all (section 1.0: the dead-man and the host's blind windows), so it re-opens what E3 closed.
+- **Stop-limit instead of stop-market.** It caps the fill. Its break is non-fill when the price
+  gaps through the limit. At our 1h grain, the confirmation exits overshoot the level by p95
+  157-208 bps at 113 bps, and F268's minute measurement (its note §6.1) put a venue stop's minute
+  overshoot at p95 247-352 bps. A stop-limit tight enough to bind would go unfilled exactly in the
+  fast moves the stop is for. Measured as a range, not a rate: we hold no order-book data.
+- **Index trigger instead of last.** UNMEASURED on our data (no index series). By Kraken's own
+  example it ignores a Kraken-only wick, which is the one wick a venue-local hunter could make. It
+  falls back to last during index-feed outages. On 7.2's market-wide reading, about 79% of the
+  pierces are not Kraken-only, so the index would not have spared most of them.
+- **The honest null.** Our stop cannot be seen. Exposure is zero today (section 1.0), and the
+  sizes T2 would trade are retail. Nothing here measures a party able to see our order (the
+  venue). What the data does show is that the stops which reversed were mostly hit by
+  market-wide moves.
+
+**What step 1 hands step 2.** Read in full: Osler (2003, *Journal of Finance*; 2005, *Journal of
+International Money and Finance*) on stop clustering and cascades, and the literature on
+liquidity sweeps, stop runs, and venue-side order visibility. Then check two things against it:
+the cascade reading in 7.2 and the "hunted less at round numbers" result. The paywalled ones go to
+amos-assistant by DOI.
