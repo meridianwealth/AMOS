@@ -1,0 +1,26 @@
+# R-CL1558-1 — is a session registry entry that records no nameSource a declared name? The four steps
+
+**Four-step: step 1 of 4**
+
+Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3, row CL-1558 (logged this hand from R-CL643-1 section 5). amos-assistant, 2026-12-22: four-step it and build the step-3 recommendation PROVISIONAL; a ruling never parks a build.
+
+The question. `adaptive_apex/governance/session_identity.py` `Entry.generated`: *"An entry recording no source at all is an older registry shape and reads as declared"*. CL-1558 claims this lets a generated name with no recorded source pass the identity reading.
+
+## 1. Step 1 — each option broken alone, on our stores
+
+**Measured 2026-12-22 about 23:00Z, live registry (`~/.claude/sessions`), read-only.** 19 live entries, 17 of them recording a `nameSource`. The two that record none:
+
+| file | name | kind | spare | cwd | what it is |
+|---|---|---|---|---|---|
+| 49112.json | 1e267e6a | bg | **true** | shared tree | a daemon spare (job-id name; it runs no conversation) |
+| 81736.json | **amos-assistant** | bg | false | shared tree | **amos-assistant itself, moved to the background.** Its daemon job record (`~/.claude/jobs/53c69fa0/state.json`) reads `name` amos-assistant, `nameSource` **user**, created 21:58:58Z, timeline *"Checking background session name sources"* |
+
+At 22:05Z a second spare, `76164.json` `ab7af9ff`, was in wt-A14 (R-CL643-1 section 6). **So every source-less live entry on record is either a spare or a NAMED session that was backgrounded.** No source-less entry carries a generated title or a default name, and the claim's exposure (a generated name with no source equal to a board name) has **0** instances on our store. The first gate's Q2 counts (R-CL643-1 section 5) came from a generator that DRAWS source-less titles. That was a modelling choice, not a measurement.
+
+**The options, each broken alone:**
+- **N0 — keep it: no recorded source reads as declared, named "source unrecorded".** Tried against the store: the spares never act, and the backgrounded assistant is genuinely declared. Breaks only on an UNMEASURED case: a generated name written with no source. Its residual is bounded by C3 and the tree check, because a generated name is bound to no worktree and holds no hand at `session_binding.check`.
+- **N1 — no recorded source reads as generated.** BROKEN by 81736: amos-assistant, backgrounded, would be refused at every claim, commit and close it makes. The defect would move from a hypothetical hole to a measured false refusal of the governance session.
+- **N2 — shape rule: source-less is generated unless NO live non-spare entry records a source** (the older registry shape, everywhere at once). BROKEN by the same entry: 17 of 19 record a source, so 81736 would be refused.
+- **N3 — source-less is declared only when the board binds that name to the entry's cwd** (O2's vouching, widened to the roles' shared-tree bindings). Tried: 81736 (amos-assistant, shared tree, bound there by role) passes; the spares do not, and they never act. BROKEN on reach: the start hooks read `Entry.declared` without the board (`declared()`, `shell_law`), so a backgrounded, source-less named session would lose its name at its next start, unless every hook reader also read the board. That widens the change to five hooks for no measured case.
+
+Left for step 3: N0 (keep, with the meaning corrected) and N3. N1 and N2 are broken by a measured false refusal.
