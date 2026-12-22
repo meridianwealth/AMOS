@@ -1,0 +1,32 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_the_census_names_every_settled_row_without_a_declaration
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_the_census_orders_by_number_not_by_text
+FAILED tests/test_cl1459_residual_backlog.py::test_twin_a_register_whose_backlog_is_read_has_an_empty_census
+FAILED tests/test_cl1459_residual_backlog.py::test_twin_an_open_row_is_never_in_the_census
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_declare_appends_a_dated_none_the_guards_reader_reads
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_declare_names_an_open_carrier
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_declare_changes_only_the_named_line
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl0-reads OPEN]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl1-already declares]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl2-already declares]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl3-does not read OPEN]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl4-does not read OPEN]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl5-itself]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl6-exactly one]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl7-basis]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl8-basis]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl9-pipe]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl10-newline]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl11-strike]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_declaration_the_guard_would_not_read_is_refused[decl12-Residual:]
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_stray_residual_word_outside_the_grammar_is_refused_not_buried
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_the_same_row_twice_in_one_batch_is_refused
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_bad_date_is_refused
+FAILED tests/test_cl1459_residual_backlog.py::test_twin_the_declared_row_still_reads_settled_to_every_first_word_reader
+FAILED tests/test_cl1459_residual_backlog.py::test_parse_residual_spellings
+FAILED tests/test_cl1459_residual_backlog.py::test_read_batch_tsv - ImportErr...
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_apply_writes_the_working_copy_and_a_head_plus_mine_blob
+FAILED tests/test_cl1459_residual_backlog.py::test_twin_a_dry_run_writes_nothing
+FAILED tests/test_cl1459_residual_backlog.py::test_plant_a_carrier_open_only_in_the_working_copy_is_refused
+FAILED tests/test_cl1459_residual_backlog.py::test_cli_census_prints_the_count
+30 failed in 3.88s

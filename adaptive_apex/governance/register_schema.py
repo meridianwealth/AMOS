@@ -94,6 +94,17 @@ and born settled is not a transition and is not read (the door logs rows
 OPEN). A Hussain act left over (an install, a rebase) is declared like any
 residual; this check cannot tell it from engineering work.
 
+**THE BACKLOG IS COUNTED AND READ (F345 / CL-1459,
+`research/R-CL1459-settled-residual-backlog.md`).** The guard above reads
+transitions only, so a row settled before it landed is never asked.
+`undeclared_settled` names every settled row with no valid declaration, and
+`tools/residual_backlog.py` appends, after a row is read against the code and
+the record, a dated note carrying the declaration in this grammar and its
+basis: the census is the reading's progress, and the readers already count a
+carrier it names. A declaration so written is as forced and as fallible as
+the guard's (the stated limit above); the census says which rows were read,
+not that each reading is right.
+
 **ONE COPY OF THE SCHEMA.** The vocabulary, the one-line limit and the
 verdict words below are the test's constants, restated because library code
 does not import a test module; `tests/test_cl1009_register_schema_route.py`
@@ -235,6 +246,22 @@ def _fault_rows(text: str) -> Dict[str, object]:
         if i.prefix == "CL" and i.qualified not in out:
             out[i.qualified] = i
     return out
+
+
+def undeclared_settled(text: str) -> List[str]:
+    """The BACKLOG (F345 / CL-1459): every fault-log CL row that reads settled
+    (not OPEN, by `red_routing.row_reads_open`, the readers' own reading) and
+    carries no valid declaration (`residual_declaration` is None), in number
+    order. `settling_breaches` reads transitions only, so these rows, settled
+    before the guard landed (vault 23fbe81, 2026-12-18) or born settled, are
+    never asked again; this names them, so a read of the backlog is countable
+    and a regrowth is visible. `tools/residual_backlog.py` prints it and
+    appends the declaration a row's reading supports. Read on the live vault
+    2026-12-22: 1,216 of 1,328 settled rows."""
+    from adaptive_apex.governance.red_routing import row_reads_open
+    out = [rid for rid, row in _fault_rows(text).items()
+           if not row_reads_open(row) and residual_declaration(row.cell("Status")) is None]
+    return sorted(out, key=lambda r: int(r.split("-", 1)[1]))
 
 
 def settling_breaches(head_txt: Optional[str], new_txt: str) -> Dict[str, str]:
