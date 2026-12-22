@@ -276,3 +276,22 @@ C1 still BEATS at every rung. HOLDS fails at every rung above (60,30), and again
 - **An existing module it duplicates:** none. The gate imports M and G unchanged.
 
 **Agreement:** (results, 2026-12-02) on the MEAN, all three legs agree that the fee spread dominates at rung 1: our 30 unseen days, R1 and the sources' sign all put a post-then-take saving of about 33 to 43 bps a decision at T = 5 to 15, far above the roughly 1 bp of adverse selection the sources measure. On the TAIL they DISAGREE with the decision rule. The point estimate says the candidate's 1% tail is no worse, but the pre-registered test cannot certify that at this N. The rule decides, so IOC stays.
+
+**Dated note, 2026-12-22 (session A8; amos-assistant's word, under the standing rule of ledger addendum 1833: a source counts only on its FULL text).** Each source in section 2 was fetched raw by session A8 on 2026-12-22 with curl (no fetch tool's summary in between). The PDFs were turned to text with pdftotext, and the HTML pages were stripped of tags. Every quote section 2 uses was then searched, normalised for case, punctuation and line-break hyphens, in the text of the source it cites. The sha256 below is the first 16 hex characters of the fetched bytes.
+
+| Source | Fetched | sha256 (16) | Quotes found verbatim |
+|---|---|---|---|
+| Kraken Pro fees, https://www.kraken.com/pro/fees | HTML, 2,581,488 bytes | `35f7965f0beb7607` | 1 of 1 |
+| Kraken Exchange Trading Rules, https://kraken.com/legal/exchangetradingrules | HTML, 718,693 bytes | `c454bcbbff357c04` | 3 of 3 |
+| Kraken Add Order API, https://docs.kraken.com/api/docs/rest-api/add-order/ | HTML, 404,678 bytes | `3a87bd7c7d59577d` | 1 of 1 |
+| Kraken Spot API rate limits, https://docs.kraken.com/api/docs/guides/spot-ratelimits/ | HTML, 233,296 bytes | `961f9057e0c82ee3` | 2 of 2 |
+| Chung, Van Ness & Van Ness 1999, https://www.acsu.buffalo.edu/~keechung/limit%20orders.pdf | PDF, 296,960 bytes, 13,701 words | `179159ca85bd7b75` | 1 of 1 |
+| DeLise 2024, arXiv:2407.16527v1, https://arxiv.org/pdf/2407.16527v1 | PDF, 841,311 bytes, 10,975 words | `86bdcfe2ae09ea0e` | 2 of 2 |
+| Albers et al. 2025, arXiv:2502.18625v2, https://arxiv.org/pdf/2502.18625v2 | PDF, 4,357,172 bytes, the whole paper (18,788 words), replacing the earlier truncated HTML read | `0d632558381334e1` | 1 of 1 |
+| Makarov & Schoar 2020, accepted version, https://researchonline.lse.ac.uk/id/eprint/100409/1/Cryptocurrency_Markets_JFE_final_v4.pdf | PDF, 1,299,766 bytes, 20,052 words | `c697e236f50b0172` | 2 of 2 |
+| Politis & White 2004, https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Politiswhite.pdf | PDF, 250,450 bytes, 7,828 words | `5bd150e617e8fda2` | 2 of 2 |
+| Plazuelo Pascual et al., arXiv:2506.08718 (already NOT USED above) | PDF, 2,167,566 bytes | `8497ac1ddd40619b` | none quoted; stays NOT USED |
+
+**NOT USED: Handa & Schwartz (1995 draft / J. Finance 1996).** The working-paper host (archive.nyu.edu) refused the connection on 2026-12-22, and the journal article is paywalled. It has gone to amos-assistant as a literature request.
+- **What loses its support:** its three quotes in section 2. These are the theory that limit orders are sub-optimal under information-driven prices, the closest design to post-then-take, and its NYSE data reading non-execution, not adverse selection, as the cost.
+- **What stands:** the adverse-selection sign rests on DeLise and Albers et al., both read in full. The verdict (IOC stays, the tail not certifiable at this N) rests on our own fresh-window measurement, not on any source. Nothing in the results moves.
