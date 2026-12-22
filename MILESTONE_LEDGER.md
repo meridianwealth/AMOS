@@ -128963,3 +128963,23 @@ LEFTOVERS:
 RULINGS: R-CL935-1 (CL-935) — RULED by Hussain, 2026-12-22: *"lets jump restarts to 5 per session"*. adaptive_apex/governance/launcher.py NIGHT_CAP becomes 5 and DAY_CAP becomes 5, since addendum 1609 keeps the day cap the same as the night cap. Together with addendum 1870's IDLE_S of 10 minutes, these are the launcher constants to build. Every other clause of R-CL935-1 stands.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1880 — F337 / DAILY-FIELD-READ RE-HANDED for its close: nothing to build, CL-1268 and CL-1290 re-verified at HEAD, and the stale-sweep cancel of A9's close found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-22)
+
+**The hand.** F337-DAILY-FIELD-READ, rows CL-1268 and CL-1290, dispatched to A11 on 2026-12-22 at A11's close submit F10-20261222T203348Z-613, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built by A9 at fd4d02ba under addendum 1686, and the fold note `adaptive_apex/governance/fold_notes/F337-DAILY-FIELD-READ.json` (addendum 1686, A9) disposes 1268 and 1290 DONE.
+
+**Why the cluster came back.** A9's close F337-20261211T104334Z-486 was cancelled by amos-assistant at 2026-12-22T19:26:38Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, held at evidence@eda85b622efa): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F337 that reading does not hold on the record:** both Status cells in vault `05-build/open-items.md` begin `~~OPEN~~ FIXED 2026-12-11 (F337, session A9, build fd4d02ba, ledger addendum 1686)`, and today `tools/handoff_check.py F337-DAILY-FIELD-READ --no-tests` reads `ok R every row folded` and `ok B board DONE`. This is the same reading addendum 1873 found for F10 and addendum 1874 for F17; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor fd4d02ba HEAD` holds at be78e56d. Five later commits touch `adaptive_apex/data_vendors/market_data.py` (1374c784 F70/CL-1114, c4353c67 F281/CL-1154, 1c1100e7 F319/CL-1393, e9145acd F14/CL-1201, c02ff031 F70/CL-1442); none moves the proof below.
+- The tests, at be78e56d in wt-A11: `tests/test_cl1268_cl1290_daily_field.py` with the neighbours addendum 1686 named, `tests/test_cl984_c1_adjusted_default.py`, `tests/test_cl984_field_miss.py`, `tests/test_cl984_r2_only_filter.py`, `tests/test_cl807_cache_pair_and_staleness.py` and `tests/test_market_data_eodhd_intraday.py`: 49 collected, 49 passed, the same count as at the build.
+- The break test: handoff_check reads F337's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+- The contract (addendum 1686: CHFZAR's vintage ledger shows no field alternation over the 48 h after the next release adoption) **cannot be scored yet**: `tools/release.py status` reads current r20261207-0ba5bb7, which predates fd4d02ba, so the standing loops still run the old writer. Measured read-only on the live tree, `data/cache/vintages/CHFZAR_FOREX_daily.jsonl` (held at evidence@eda85b622efa), 27 publishes from 2026-12-11T00:36Z to 2026-12-22T05:38Z: the field flipped 11 times, which is the old code's expected behaviour, not a failure of the fix. Bar counts ran 6,386 to 6,397 with no short-history publish, and the newest bar was withdrawn once (the publish after 2026-12-11T00:36Z moved the last bar from 2026-12-11 back to 2026-12-10). Why the short-history `close` publish of CL-1290's measurement stopped was not traced; it is not credited to this fix, which is not live (R4 clause (c)).
+
+RULINGS: none yet; none taken and none asked. Both rows were ruled BUILD by the judge and approved in batch B-2026-12-10, as addendum 1686 records.
+
+LEFTOVERS:
+- the contract read, CHFZAR's vintage ledger over the 48 h after the first adoption that carries fd4d02ba; the field still alternates under r20261207-0ba5bb7 — `CL-1290`
+- the one-series rule's reach beyond FX and crypto, declared in _one_series's docstring, carried from addendum 1686 — `LIMIT — not measured on any other asset class`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
