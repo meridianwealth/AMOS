@@ -3,13 +3,31 @@
  "note": "research/R-CL1296-ruled-behaviour-residue.md",
  "claims": [
   {
+   "key": "02af1bee6c717e7f",
+   "claim": "The SUMMARY-ONLY marks on these rows are lifted: each quote stands on the source's own bytes.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1296-ruled-behaviour-residue.md",
+   "why": "Lifting of marks is stated only in the note",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
    "key": "0e55a1dfac2c8140",
    "claim": "py -3.14 scripts/mc_cl1296_renewal_alarm.py, recorded at artifacts/cl1296_renewal_alarm/gate_run.txt:",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "The gate record exists at the stated path",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "Gate script exists and its record is at that path",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "141c498b984dbeed",
+   "claim": "9 of 9 quotes verbatim. The sha256 prefix of the bytes read, per source:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Nine quotes OK across five sources",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "15bbc72c0f1ab496",
@@ -17,17 +35,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "Seed 1296 figures all match the record",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "Seed 1296 figures match exactly",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "2a96b932811d1d12",
+   "claim": "6, https://sre.google/sre-book/monitoring-distributed-systems/ — 3117d94aca6d7422 (\"Every page should be actionable.\")",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Hash 3117d94aca6d7422, quote OK",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "32207b10fffc30b0",
    "claim": "O5 is the only option that is both silent on all 27 live nights and names a real stop.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1795 replay: old rule 8 firings, built rule 0",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1296-ruled-behaviour-residue.md",
+   "why": "Option comparison only in the research note; ledger shows 0 firings",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "348cda4cb95df305",
@@ -35,8 +62,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1296_renewal_alarm.py",
-   "why": "Gate simulates random demand, absences and stop lengths 1-5",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "Docstring: random demand, absences, planted stops of random length",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "603f48ce5ab66db8",
+   "claim": "prometheus-operator Watchdog runbook, https://runbooks.prometheus-operator.dev/runbooks/general/watchdog/ — 7422a6f6de0ead2f (both halves either side of the note's ellipsis)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Hash 7422a6f6de0ead2f, two halves OK",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "66faf3cca202e022",
@@ -44,8 +80,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "tests/test_cl1296_ruled_residue.py",
-   "why": "tests n3, g3 and g2 exist",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "n3, g3, g2 tests exist as named",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "8d40e05ae0238e4b",
+   "claim": "SRE Workbook, \"Alerting on SLOs\", https://sre.google/workbook/alerting-on-slos/ — 340f148f65a7a925 (3 quotes: precision, recall, artificial traffic)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Hash 340f148f65a7a925 with three OK quotes",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "940ab9486dd412c9",
@@ -53,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "GATE GREEN on both seeds; the 2d5c6aad prereg hash is unchecked",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "GATE GREEN; script docstring cites prereg 2d5c6aad",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "9607376166615955",
@@ -62,17 +107,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "Unseen stops 3 plus 1 equals 4",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "Unseen 3+1=4; n3 test exists",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "b027581d6d33e03b",
+   "claim": "Healthchecks.io docs, https://healthchecks.io/docs/ — c29c52c01c765426 (\"works as a dead man's switch ...\")",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Hash c29c52c01c765426, quote OK",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "b86d41f215d3fcb0",
+   "claim": "Prometheus query functions, https://prometheus.io/docs/prometheus/latest/querying/functions/ — 6cf2106b059ff0d6 (both fragments of the absent_over_time quote)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Hash 6cf2106b059ff0d6, two fragments OK",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "cb3ab1a7bfa2989f",
    "claim": "R-CL1296-1 is READY to present: recommendation O5 (step 3), as built at 8a404c8c.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1795 records PROVISIONAL R-CL1296-1 built at 8a404c8c",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1296-ruled-behaviour-residue.md",
+   "why": "READY status stated only in the note itself",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "ce41f11cf30f659c",
@@ -80,8 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1296-ruled-behaviour-residue.md",
-   "why": "Cost reasoning appears only in the research note",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "O3 critique appears only in the research note",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "dfcbbcb447f45381",
@@ -89,8 +152,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "Seed 20261221 figures all match the record",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "Seed 20261221 figures match exactly",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "e2d8aa15fe8c32ef",
+   "claim": "Cvach 2012 stays NOT USED (abstract only).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1296-ruled-behaviour-residue.md",
+   "why": "Cvach NOT USED status appears only in the note",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "ed00942364118054",
@@ -98,17 +170,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1296_renewal_alarm/gate_run.txt",
-   "why": "Twin false firings 2134 and 2157, about 2,100 per seed",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "why": "C3 is 2134 and 2157, about 2,100 per seed",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   },
   {
    "key": "f2153a27a8cceb7a",
    "claim": "Recommendation: O5, condition the renewal alarm on demand, as built at 8a404c8c, with O1's window kept as the fallback when the receipt history cannot be read.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/health/ruled_behaviour.py",
-   "why": "demand-conditioned renewal_stopped with fallback to window rule exists",
-   "run": "9647cac5-70ad-43ef-9e45-b786ef8b5aaf"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1795: O5 built at 8a404c8c with old-window fallback",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
+  },
+  {
+   "key": "f9fcae533028f676",
+   "claim": "Dated note, 2026-12-22 (A9; the raw read addendum 1833's hand check asks for, relayed by amos-assistant): every web source of R-CL1296-1's step 2 was fetched RAW, its tags stripped, and each quote compared verbatim (research/cl1296/check_qu",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1296/check_quotes_raw.out.txt",
+   "why": "Raw-fetch checker output shows all quotes OK",
+   "run": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3"
   }
  ],
  "runs": [
@@ -120,6 +201,15 @@
    ],
    "claims": 12,
    "as_of": "2026-12-21"
+  },
+  {
+   "session_id": "ef7083f9-55a6-4186-b0c2-db5da13ce4a3",
+   "cost_usd": 0.3145239,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-22"
   }
  ]
 }
