@@ -33,6 +33,11 @@ R24 = {
     "green": [
         "o2: no G1 act refused, no generated-name act allowed, no act under a shared declared name allowed",
     ],
+    # dated 2026-12-22, after the results e1d09476 (metadata only, nothing the run read moved): the two keys R-24 (c)
+    # reads, as section 4 pre-registered them
+    "same_path": "one route outcome (declared, then CL-656's namesake rule) for every arm; the arms differ only in "
+                 "which recorded sources `declared` admits",
+    "seeds": {"fixed": [1553, 20261222], "fresh": "secrets.randbits(32) at run time, printed (run 1: 1258585715)"},
     "legs": "S Claude Code Sessions, Agent view and CLI reference pages (read 2026-12-22); "
             "M the live registry, the daemon job records and the board, measured 2026-12-22; X this simulation",
 }
