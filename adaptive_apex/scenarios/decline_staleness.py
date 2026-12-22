@@ -1380,6 +1380,19 @@ def surface() -> tuple:
 #: about `regime_declared` on `Evaluation`; "series" in `source_series` (an estimator-input condition); the
 #: "retire" hits are the R-CER-1 retirements (section 46.3(b)) and the evidence ledger's retirement cascade.
 #: None turns on a cache file's declaration or its retirement. No decline changes.
+#: **ARRIVAL, 2026-12-22, fourth (F28 / CL-1109, session A9, worktree wt-A9; re-read by session A9; the red was
+#: relayed by amos-assistant from A11): `execution/key_turn.py` enters the surface. It landed at b1cd1006 WITHOUT
+#: this re-read, which turned tests/test_decline_staleness.py red; this is that re-read. HARVEST NIL, re-read:**
+#: the module holds a machine-wide turn per venue API key across sign-and-send, so two processes sharing a key
+#: cannot send nonces out of order; it places, sizes and decides nothing itself, and is imported only by
+#: execution/live_kraken_adapter.py, execution/venue_fee_measure.py and connectors/venue_telemetry.py, and by no
+#: scenario module. Every DeclineEvidence of both harnesses (40, read by walking the imported modules' dict,
+#: list and tuple values, as the 2026-12-10 note did) was searched by word, struck text excluded, for nonce,
+#: key, turn, lock, sign, concurren, parallel, two process, second process, interleav, same account, sequence,
+#: invalid, serial and race. Hits read in context: A5-3's "key" (the dict key of a duplicate-record check,
+#: order-gated #54); B3-1's "sequence" (the order_size_gbp sequence under connection flapping, #54); every
+#: "sign" hit is "signal", "designed" or "signature". None turns on a nonce, an API key or the ordering of
+#: two signers. No decline changes.
 VERIFIED_ON = "2026-12-22"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1484,6 +1497,7 @@ VERIFIED_SURFACE = (
     "execution/impact_estimate.py",
     "execution/intraday_spread_profile.py",
     "execution/kappa_estimate.py",  # arrived 2026-10-16 (F10), harvest NIL: D1-4/G4-1 need an ORDER; no LiquidityRegime
+    "execution/key_turn.py",            # arrived 2026-12-22 (F28 / CL-1109), harvest NIL
     "execution/live_adapter_base.py",
     "execution/live_binance_adapter.py",
     "execution/live_factory.py",
