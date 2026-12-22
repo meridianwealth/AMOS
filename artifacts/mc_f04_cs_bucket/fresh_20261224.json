@@ -1,0 +1,39 @@
+{
+ "verdict": "GREEN",
+ "runs": [
+  {
+   "seed": 20261224,
+   "plant": null,
+   "I1": {
+    "ok": true,
+    "build_ranked": 343,
+    "oracle_ranked": 343,
+    "union_bars": 8891,
+    "intersect_bars": 882
+   },
+   "I2": {
+    "ok": true,
+    "rebalances_compared": 211
+   },
+   "I3": {
+    "ok": true,
+    "null_mean_sr_diff": -0.0018565117045067265,
+    "planted_mean_sr_diff": 0.01092499714403373
+   },
+   "I4": {
+    "ok": true,
+    "null_reject_rate": 0.1,
+    "bound": 0.12958224257542217
+   },
+   "I5": {
+    "ok": true,
+    "rebalances_checked": 3
+   },
+   "power_reported": {
+    "planted_reject_rate": 0.13333333333333333,
+    "held_out_bars": 252,
+    "reps": 30
+   }
+  }
+ ]
+}

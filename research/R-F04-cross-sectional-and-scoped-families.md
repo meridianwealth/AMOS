@@ -6,7 +6,6 @@ Session A1, worktree wt-A1, 2026-12-22. Hand: F04-SHAPE-MAP-COVERAGE#5 (batch B-
 ISUS.LSE may be offered to `vrp_timing` alone). Each step below is its own commit (the four-step method;
 `tools/ask_readiness.py` reads the order from git).
 
-**Four-step: step 3 of 4**
 
 Measurement script, read only on the live tree's stores: `research/data/R-F04-cs/step1_feasibility.py`;
 outputs `research/data/R-F04-cs/step1_2026-12-22.json` and `step1_2026-12-22_unbalanced.json`. It
@@ -302,3 +301,33 @@ store, CL-41 (ii), T1/T2) and DISAGREE with the row's text, whose "never reached
 the progress store alone; on CL-1176 and CL-1178 the research (every A source sorts a cross-section) and
 the ruled route (R-CL-28's bucket gate, addendum 196's "new convention version") agree, and the code
 disagrees with both only in building its panel by intersection. Results to follow, citing this commit.
+
+## 5. Results (against the pre-registration e43fcac4; gate 7e880f10)
+
+Run 2026-12-22 on the working-tree build (the code under test, `cs_momentum.unbalanced_streams` and
+`CONVENTIONS`, committed after these results). Records: `artifacts/mc_f04_cs_bucket/` (fixed, fresh,
+three plants).
+
+| run | verdict | I1 build = oracle (intersect bars / union bars) | I2 | I3 | I4 null reject | planted reject (power, reported) |
+|---|---|---|---|---|---|---|
+| fixed 20261222 | GREEN | 364 = 364 (1,042 / 8,987) | ok | ok | 0.067 | 0.067 |
+| fixed 20261223 | GREEN | 337 = 337 (869 / 8,467) | ok | ok | 0.067 | 0.333 |
+| fresh 20261224 | GREEN | 343 = 343 (882 / 8,891) | ok | ok | 0.100 | 0.133 |
+| plant intersect | RED, I1 on both seeds | 38, 30 ranked | ok | ok | | |
+| plant lookahead | RED, I2 on both seeds | ok | RED | ok | | |
+| plant shuffle | RED: I3 on 20261222; on 20261223 I3 stayed ok (I2, I5 RED) | ok | RED | RED / ok | | |
+
+Read against what was pre-registered:
+- I1-I5 hold on both fixed seeds and the fresh seed. The intersected panel keeps 10-12% of the bars.
+- **The shuffle plant turned I3 RED on one of two seeds**, not both: over 30 replications the planted
+  world's mean Sharpe difference is noisy at 252 held-out bars. Stated, not re-run with more replications
+  (that would edit the gate after its commit).
+- **Power, the finding that matters for the asks:** at a 252-bar held-out window the ruled test finds a
+  6%-a-year planted low-vol premium in 7% to 33% of replications. A spawn on v1's held-out length that
+  reads null is WEAK evidence of absence. The held-out length (252, v1's) is carried unchanged: choosing a
+  longer one is a new number in a decision path, so it is named in R-CL1176-1 and R-CL1178-1 as the one
+  further choice the ruling may make, with this figure beside it. The recommendations stand (I3 held on
+  the GREEN build); each ask now carries its power.
+
+RULINGS: R-CL1176-1, R-CL1178-1, R-CL1177-1 asked (none ruled). Built provisional: the unbalanced sort and
+the two convention records; the spawns wait on the rulings; R-CL1177-1 is not built.
