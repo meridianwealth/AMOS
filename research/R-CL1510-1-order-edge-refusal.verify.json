@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "note": "research/R-CL1510-1-order-edge-refusal.md",
+ "claims": [
+  {
+   "key": "0015955ba5717a9a",
+   "claim": "(iii) IBKR, no grade: reference_grade == \"NO_ANSWER\" on an IBKR event, once CL-1332/1333 request 6509.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Proposed rule; verdict_of supports NO_ANSWER semantics only",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "097cb35fe2344975",
+   "claim": "The holdout H, which step 1 never read, refused FEWER real moves than W (1 against 2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "H1_H refused 1 versus H1_W refused 2",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "0be221a8b4e924dc",
+   "claim": "Nothing in the estate refuses on quote against decision price today (the row, re-read at 9fe7f58b).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/testing/t1_paper.py",
+   "why": "no quote-vs-decision refusal found; absence not proven",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "0c8155bfd7a43a26",
+   "claim": "Named, not built: O5 (a marketable limit) remains the only bound on a market-on-open fill that gaps at the cross on IBKR.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/execution/live_ibkr_adapter.py",
+   "why": "MOO path exists; only-bound claim unsettled",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "0e586332fe1a459f",
+   "claim": "Record artifacts/mc_cl1510_1_band.json; output research/data/R-CL1510-1/gate_run_1.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "Record and gate_run_1.txt both exist",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "1277b198ae71cac4",
+   "claim": "That is 3 in 35,000 here, and each was a session on which the decision was stale by more than a fifth of the price.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1' refused 2 in W and 1 in H of 17500",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "1a891816da4a142e",
+   "claim": "This is the gate's run 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b3ef45e0f",
+   "why": "commit says gate run once as pre-registered",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "1b7013d1cc6246bd",
+   "claim": "Plants x100, /100, 82%-low, wrong-instrument and absent-decision-price RED the arms they must; the healthy real moves of both windows GREEN on O1'.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1' holds H1-H4; competing arms red as named",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "1d917a321c8f9411",
+   "claim": "arm: O1' (20%, recommended); H1 in W (of 17,500): 2 (0.011%) holds; H1 in H, the holdout (of 17,500): 1 (0.006%) holds; H2 (of 52,500): 52,500 holds; H3 by seed (1510 / 20261222 / fresh): 90.3% / 90.2% / 90.0%, holds",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1' counts and seed rates match exactly",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "228182019d4b58be",
+   "claim": "The refusals themselves are rare (2 and 1), so the RATE is uncertain in its digits, but the bar is 8 in 17,500 and both windows sit far below it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1510_1_band.py",
+   "why": "H1_BAR 0.0005 gives 8 in 17,500; counts 2 and 1",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "25f89b80a85d9131",
+   "claim": "They disagree on the number. LULD's 5-10% is set on a five-minute reference, and our horizon is a session; on our horizon 10% refuses 66 real moves.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1-10 refuses 66 real moves in W",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "2c7a086fe155ac19",
+   "claim": "Verdict GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "verdict field is GREEN",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "2f3866cfedb5660c",
+   "claim": "On T2's 35-name roster over the last 500 bars, it refuses 2 of 17,500 real one-session moves (0.011%), and it refuses every x100, /100 and 82%-low quote and 90.1% of wrong-instrument quotes (§1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1510-1/step1_run.txt",
+   "why": "Run output shows 2/17,500, 90.1%, 100% plants",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "2f5b3d2a3b4f21ea",
+   "claim": "Uncounted trials: step 1's 8 exploratory arms are counted (§4).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "exploratory arm count only in research note",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "32800e03ac328a97",
+   "claim": "arm: O1-50; H1 in W (of 17,500): 0; H1 in H, the holdout (of 17,500): 0; H2 (of 52,500): 52,500; H3 by seed (1510 / 20261222 / fresh): 74.9% / 74.9% / 74.7%, RED as registered",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1-50 zeros, 74.9/74.9/74.7%, H3 red",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "3407d080604ec3f7",
+   "claim": "LULD's fixed bands) and the code (the quote is read from the same venue symbol the order goes to, so a far quote is evidence about the ORDER) agree on O1'.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "LULD and venue-symbol code reading not checkable",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "3cc8535bd67cdbd1",
+   "claim": "(i) divergence: abs(quote_px / decision_px - 1) > 0.20, where quote_px is the same venue-symbol quote _sizing_price read.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Rule stated in note; code held uncommitted in wt-A3",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "41bfb2063de41899",
+   "claim": "R-CL286-1 (the realtime feed is Hussain's act) is left alone: O4a was rejected for that reason.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "ruling exists in code; O4a rejection only in note",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Step label appears only in research note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "624a9df58afe6db6",
+   "claim": "Small N per cell: 17,500 moves per window.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "n is 17500 in W and H",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "6867d6a694d73768",
+   "claim": "Envelope v1 (addendum 183) is unchanged; the band refuses, it never sizes.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 183 not read; band only refuses is true",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "69980ed1f78d2945",
+   "claim": "It equals LULD's widest band for a stock above $0.75 (B, §2), applied here to a horizon of up to a session where LULD's is five minutes;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "LULD equivalence cited only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "82d2f95b04c14e25",
+   "claim": "arm: O1-10; H1 in W (of 17,500): 66 (0.38%), RED as registered; H1 in H, the holdout (of 17,500): 30 (0.17%); H2 (of 52,500): 52,500; H3 by seed (1510 / 20261222 / fresh): 95.0% / 95.1% / 95.0%",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O1-10: 66, 30, 52500, 95.0/95.1/95.0%",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "837fc0d55ebfc0c5",
+   "claim": "Refuse the send when the quote is more than 20% from the decision price, or when there is no decision price (on the last 500 days of T2's 35 names that refuses 2 of 17,500 real moves and every wrong-unit quote), and on IBKR when the venue g",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Ask text and default only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "86e1e72f22581405",
+   "claim": "So the 20% band was not fitted to the window it was chosen on.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Interpretive inference; supported by 1 vs 2 counts",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "8bc0e5e0a827683d",
+   "claim": "Provenance of 0.20: chosen a priori, informed by data.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Provenance statement only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "8dbdd68a46d9f0d7",
+   "claim": "All 35 of 35 roster series were used.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "used list has all 35 roster series",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "aba550de3369ea33",
+   "claim": "The cost is the missed entry on a real move above 20%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1510_1_band.py",
+   "why": "O1' refuses when abs(q/d-1) exceeds 0.20",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "c04ed58d6d4260c3",
+   "claim": "Break-test, the method's seven items (addendum 411):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Seven-item break-test only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "c7dd9e1e46b23aab",
+   "claim": "no age bound (O3 is blind on both venues' present clocks), and no realtime-only rule (O4a re-rules R-CL286-1's settled ground).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Recommendation text only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "d6f736ac35fd77b6",
+   "claim": "This follows the estate's rule that an unreadable input refuses (CL-1501's cash check);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "CL-1501 analogy only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "d8c2a5cbb2a0dc4f",
+   "claim": "The band cannot be checked, and the decision itself is not on the record, so the send fails closed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Design rationale only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "d9cb57bdb99c36e5",
+   "claim": "15c3-5's \"duplicative orders\" is CL-680 / CL-1187's ground (one identity per decision, the pilot book), not this row's.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "no 15c3-5 text found in code",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "dbe38487aa3ff184",
+   "claim": "Agreement: the store (2 + 1 real moves refused in 35,000; every gross plant caught), the regulated practice (15c3-5's pre-send price check;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "store half true; regulatory practice not checkable",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "e528477d8ddea9b2",
+   "claim": "An existing module it duplicates: runtime/data_integrity's outlier_sigma is ruled for INGEST (CL-1510's own cell, R4 step 3, scope), not the order edge.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/runtime/data_integrity.py",
+   "why": "plausibility check exists; ingest-only ruling not shown",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "e6179c740d89c7f4",
+   "claim": "Four-step: step 4 of 4, results. One run of scripts/mc_cl1510_1_band.py (the gate's counted run 1), seeds 1510, 20261222 and the fresh 1762656369, on the live tree's store.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "Three seeds recorded, gate_run_1.txt matches record",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "ec969d1782bb7504",
+   "claim": "arm: O0; H1 in W (of 17,500): 0; H1 in H, the holdout (of 17,500): 0; H2 (of 52,500): 0, RED as registered; H3 by seed (1510 / 20261222 / fresh): 0%",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "O0 all zeros, H2 holds false",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "ee998760827f4175",
+   "claim": "Own measurement: derived from data on the live tree's data/cache/_daily.csv for the 35 names data/tester/t2_status.json lists (§1, and this run), and the quote stores data/health/kraken_kappa_samples.jsonl and data/health/ibkr_quote_spreads",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1510_1_band.json",
+   "why": "35 roster names, daily cache, as scripted",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "f6391a73bcc8f3ba",
+   "claim": "Simulation leg (planted run): scripts/mc_cl1510_1_band.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1510_1_band.py",
+   "why": "script is the planted-run simulation gate",
+   "run": "4d1a81d3-0332-4f4a-b418-66a098d57703"
+  },
+  {
+   "key": "fc832240320e8163",
+   "claim": "10% refuses 33 times as many real moves (66) to catch 4.7 points more wrong-instrument quotes, and the size of what it misses is already bounded by CL-1372.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Numbers match gate; CL-1372 bound only in note",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  },
+  {
+   "key": "fcb8bd994f2217c6",
+   "claim": "Nothing is built on this ruling before he answers.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1510-1-order-edge-refusal.md",
+   "why": "Promissory statement; no band code in live tree",
+   "run": "9f040fb1-97a0-401c-8a96-b70778e38ddf"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9f040fb1-97a0-401c-8a96-b70778e38ddf",
+   "cost_usd": 0.37766109999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "4d1a81d3-0332-4f4a-b418-66a098d57703",
+   "cost_usd": 0.3263658000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

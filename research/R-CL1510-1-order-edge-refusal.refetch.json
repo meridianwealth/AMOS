@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1510-1-order-edge-refusal.md",
+ "rows": [
+  {
+   "key": "25b6b2c00f8e3996",
+   "url": "https://www.ecfr.gov/current/title-17/section-240.15c3-5",
+   "verdict": "SUMMARY-ONLY",
+   "why": "eCFR redirected to a wall; Cornell summary showed partial quote only",
+   "run": "77bc18af-d852-4d40-b161-aedd39743a56"
+  },
+  {
+   "key": "31fb53fb0801033f",
+   "url": "https://support.kraken.com/hc/en-us/articles/201648183",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary showed sentences; XBT/USD and three BTC/USD rows unseen",
+   "run": "77bc18af-d852-4d40-b161-aedd39743a56"
+  },
+  {
+   "key": "da0570d148c323a7",
+   "url": "https://docs.kraken.com/api-reference/trading/add-order.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes appeared only in WebFetch summary, never verbatim page text",
+   "run": "77bc18af-d852-4d40-b161-aedd39743a56"
+  },
+  {
+   "key": "ebd959bdf6569933",
+   "url": "https://cdn.luldplan.com/plans/LULD-Plan-23rd-Amendment.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as unreadable compressed binary; quotes unverifiable",
+   "run": "77bc18af-d852-4d40-b161-aedd39743a56"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "77bc18af-d852-4d40-b161-aedd39743a56",
+   "cost_usd": 0.14928570000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
