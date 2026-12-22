@@ -4170,6 +4170,9 @@ FAULT_CLASS: Dict[str, str] = {
     # misplaced_prints deletes real bars after a step application of a small
     # factor (coincidental tick-grid repeats)
     "CL-1549": "K00:measured",
+    # provisional admission reads fold-noted DONE rows as open kept kinds (two
+    # readers of the board disagree)
+    "CL-1550": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
