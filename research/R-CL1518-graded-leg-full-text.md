@@ -196,7 +196,7 @@ The runs are recorded in `research/data/R-CL1518/gate_runs_2026-12-22.txt` (gate
 They also agree that a declared exception needs an end: the own store measured 24 stale four-step declarations, and the age plant shows the reader is what catches them.
 **Where they do not reach:** no source read in full measures whether a declared, named exception becomes routine (§2.3). The 30-day line rests on a choice made a priori, not on evidence. Banja and Koppel are asked and NOT USED.
 
-## 6. Step 4c — results re-scored after the gate landed alone (gate 9b71e750)
+## 6. Step 4c — results re-scored after the gate landed alone (gate 9b71e750), against the pre-registration at 996149a8
 
 **The ordering breach, recorded.** The gate first landed in the results commit b9b6bbc9 (§5). Its runs were therefore scored before it had been committed alone, which ask_readiness G1 refuses because a gate could be tuned to its own result. The cure:
 - 9b71e750 commits a gate change ALONE: C3 was pre-registered but only printed, and is now scored as a bar. No other branch changed.
