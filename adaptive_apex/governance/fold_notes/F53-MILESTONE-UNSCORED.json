@@ -1,5 +1,5 @@
 {
- "addendum": 1840,
+ "addendum": 1869,
  "cluster": "F53-MILESTONE-UNSCORED",
  "dispositions": {
   "1122": "DONE",
@@ -20,6 +20,7 @@
   "1220": "DONE",
   "1221": "DONE",
   "1227": "DONE",
+  "1253": "DONE",
   "1275": "DONE",
   "1276": "DONE",
   "1277": "DONE",
@@ -28,5 +29,5 @@
   "825": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A1"
+ "session": "A10"
 }

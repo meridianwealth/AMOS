@@ -128624,3 +128624,42 @@ Research note: `research/R-F268-probe-sender.md`. B: Kraken's errors guide, read
 RULINGS: none yet. Both rows are within the delegation interval, and nothing was self-resolved.
 
 FILES. Build afdd305c: `scripts/crypto_probe_run.py`, `tests/test_f268_probe_sender.py` (new), `research/R-F268-probe-sender.md` (new), `research/data/R-F268-probe-sender/` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1869 — F53-MILESTONE-UNSCORED hand #8 (session A10, worktree wt-A10): the two rulings of 2026-12-22 carried. R-CL1159-1 switched ON at 0bcf7b6b, and section 46.3's wording repaired at vault 2c1188b6 (2026-12-22)
+
+**The hand.** F53 #8, dispatched from batch B-2026-12-22 (Hussain: "batch approved"). 24 of its 25 rows were already DONE in the fold note (A1, addenda 1838 and 1840). The two asks left were ruled in addendum 1845: item (15) R-CL1159-1, "yes", and item (9) R-CL1253-1, "option 1". Their four steps are `research/R-F53-7-stage1-asks.md` (READY). This hand's note is `research/R-F53-8-rulings-switch-on.md`.
+
+**CL-1159, FIXED at 0bcf7b6b (R-CL1159-1, RULED).**
+- `s42_instruments.S11_GROUP_SEQUENTIAL = True`; the False line is struck with a dated note. S1-1 is now read by O5h: one look per complete 63-period window, up to 12 looks. At each look, the Newey-West t of the mean net excess on all data so far is compared with 2.3863155126879425. The reading is MET at the first crossing, NOT_MET only at look 12, and UNMEASURED before.
+- `milestone_score._S11` carries O5h's criterion text. The window rule's text is kept as `_S11_WINDOW` for the OFF branch only. `CRITERIA_VERSION` is 5, pinned with fingerprint 663883dd1f894c33, so O5h readings never pool with window-rule readings (CL-745).
+- What the mechanism does that the check does not require:
+  - The CL-1337 gap refusal reads only the span the looks read, so a gap after look 12 cannot refuse or re-date a verdict already fixed. Flipping the switch alone would have refused every look-12 verdict on a newest-window gap.
+  - The reading is dated at the last looked-at date.
+  - The legs left out are named under O5h too.
+- Live: S1-1 reads UNMEASURED (36 of 63 book dates) under both rules. No live verdict moves today.
+
+**CL-1253, FIXED at vault 2c1188b6 (R-CL1253-1 O1, RULED).** In S46's REGISTER SIZE paragraph, the clause "and the gate's effective count is computed from it" is struck. A dated repair note follows it: 180 is the register's size, the effective count is computed from the scenarios scored, and 180 / 2.2000 = 81.82 is a sizing statement. Line 179's "176 scenarios scored" is struck and corrected to 180. No code change: the code already reads the scored count. Register Status cells for both rows: vault e8044c88.
+
+**Tests.**
+- `tests/test_f53_hand8_rulings.py` is new: 5 tests, of which 4 plants are RED on 28488de9 and 1 twin is green.
+- Four tests asserted NOT_MET on a single window, which under the ruled O5h reads UNMEASURED. They are amended by function identity with dated notes, and their assertions are unchanged; each now runs on a 12-window estate:
+  - `test_cl746_s42_instruments.py`: `test_plant_a_book_identical_to_its_baseline_reads_not_met` and `test_plant_a_void_leg_is_not_in_the_book`. In the void-leg test, the void leg now declines geometrically, because the linear form reaches 0 at period 100.
+  - `test_cl1217_single_witness.py`: `test_plant_a_not_met_s1_1_reading_declares_one_witness`.
+  - `test_f53_hand7_part2.py`: `_isus_estate` gains `n`, and the CL-1193 plant runs 12 windows.
+- In `test_f53_hand7_part2.py`, `test_rcl1159_twin_off_by_default_the_ruled_window_rule_stands` is replaced by `test_rcl1159_twin_switched_off_the_window_rule_still_reads`, which pins the OFF branch. The default is pinned in the new file. That file's count is unchanged: 20 collected before and after.
+- The 14 files that read S1-1: 210 collected and 210 passed before; 215 collected and 215 passed after, with the new file.
+- Closure set (`tools/suite_time.py select --paths`, test-select-5, 62 of 1457 files): 698 collected, 698 passed. Live lane: 4 collected, 4 passed.
+
+**Break test F53-MILESTONE-UNSCORED#1** (`research/R-F53-8-rulings-switch-on.md` §5; records under `research/data/R-F53-8/`).
+- Under the null, the shipped O5h reads MET 0.054 and 0.057 (4,000 worlds on each of two fresh seeds), against the gate's 0.048 and 0.0525. The difference is within the noise of a constant calibrated as a 4,000-world quantile. It is reported, not acted on: a new constant is his.
+- The window rule it replaces false-passes 0.285 over 12 windows.
+- An AST walk finds the switch read only at `milestone_score.py` lines 542 and 547.
+
+LEFTOVERS:
+* S1-1 read the window rule after O5h was ruled: built in 0bcf7b6b. `FIXED CL-1159`
+* section 46.3 cited the register size as the effective count's basis: repaired at vault 2c1188b6. `FIXED CL-1253`
+* S46 lines 19, 21, 27, 41, 136, 171, 175, 177 and 181 still state the original 176 and 44-family sizing; the ruling named only line 79's clause and line 179, so they are not touched and are named to amos-assistant. `LIMIT CL-1253`
+
+RULINGS: R-CL1159-1 and R-CL1253-1 RULED in addendum 1845 (items 15 and 9), both carried here. None new. The O5h null rate (5.4-5.7% against 5%) is reported for information, with no ask.
+
+FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`, `tests/test_f53_hand8_rulings.py`, `tests/test_f53_hand7_part2.py`, `tests/test_cl746_s42_instruments.py`, `tests/test_cl1217_single_witness.py`, `research/R-F53-8-rulings-switch-on.md`, `research/data/R-F53-8/` (4 files) at 0bcf7b6b; vault `01-architecture/S46-probability-and-stress-assessment.md` at 2c1188b6; vault `05-build/open-items.md` (CL-1159, CL-1253 Status cells) at e8044c88; `adaptive_apex/governance/fold_notes/F53-MILESTONE-UNSCORED.json` (CL-1253 DONE), `MILESTONE_LEDGER.md` (this addendum).
