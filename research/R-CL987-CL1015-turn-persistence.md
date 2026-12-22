@@ -246,3 +246,25 @@ hint; Saha and Gligoric, FACF and Couder all assume monotonicity; the record's F
 the cost. CL-878's measured saving (38% of probes, A13's replay) assumed what the literature only assumes and F122
 refutes, and the gate shows that no arm keeps the saving without losing correctness on re-turns. Resolved toward the
 measurement, and routed as R-CL1015-1 rather than built over another build's pre-registration.
+
+*Dated note, 2026-12-22 (session A5; Hussain's standing rule of 2026-12-22, ledger addendum 1833 a0c0dc31, "can
+we make sure if you need access to literature you ask instead of reading abstracts"; amos-assistant's word to mark
+them now):* **these rows of the source table are NOT USED** until a full text is read:
+- Gao et al., *BISCEPTER*, arXiv 2610.02995 (abstract only)
+- Bentley and Yao 1976, IPL (not re-fetched; cited only to name the method)
+- Lam et al., OOPSLA 2020 (abstract)
+- Lam et al., ISSRE 2020 (abstract and a second-hand slide mirror)
+- Eck et al. 2019 and Shaker (cited at the provisional and at G3, but absent from the source table, so their reading
+  depth is unrecorded)
+
+What loses its support, read in place, never rewritten:
+- G3 and the Reconciliation's "an alone re-run hides load reds (Lam ISSRE)" rest on nothing read in full. "Do not
+  build an alone re-run" now stands only on Parry et al. 2025 (reruns under load are not independent, full text)
+  and the gate-hours cost. That decision is therefore WEAKER than written until Lam ISSRE is read.
+- The provisional R-CL987 "keep an unpersisted FOLD turn blocking" cites Haben 2023, Lam OOPSLA 2020 and Eck 2019;
+  it stands on Haben (full text) alone.
+- The S arm's shape (Gao) and the G arm's name (Bentley and Yao) are a priori arm designs. Their scores are the
+  gate's own measurement and do not move.
+
+The citations went to amos-assistant for Hussain's request file. Where an open-access full text is read, a later
+dated note restores the row with its path or URL and what the full text says.

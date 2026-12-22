@@ -1018,3 +1018,24 @@ on R-CL04-1's re-ask.
 - Cost: registry side cost on every exposure change; turnover is reported.
 - A settled ruling re-opened: none, since A stands.
 - A module duplicated: none; the predictor sits at the existing seam.
+
+*Dated note, 2026-12-22 (session A5; Hussain's standing rule of 2026-12-22, ledger addendum 1833 a0c0dc31, "can
+we make sure if you need access to literature you ask instead of reading abstracts"; amos-assistant's word to mark
+them now):* **the section 7 rows read at ABSTRACT depth are NOT USED** until a full text is read:
+- L3 Liu, Tang & Zhou 2019, JPM
+- L4 Barroso & Detzel 2021, JFE
+- L6 Bongaerts, Kang & van Dijk 2020, FAJ
+- L10 Ang & Bekaert 2002/2004; Nystrup et al. 2015/2018; Bulla et al. 2011
+- L11 Kritzman, Page & Turkington 2012, FAJ (already NOT USED at the table near the end)
+- L12 Grobys et al. 2025, FMPM (abstract plus excerpts)
+
+What loses its support, read in place, never rewritten:
+- "fails out-of-sample across the broad universe (L2, L3, L4)" now rests on L2 alone.
+- "the A sources L2, L3, L4 and L7" are L2 and L7.
+- "Not crypto: L12" rests on the 80 bps/side cost against L1's break-even alone.
+- E4's (L6, Wang & Yan) rests on Wang & Yan alone.
+- (c)'s out-of-sample regime-switching claims (L10, L11) rest on nothing read.
+
+No verdict of this note is re-scored here. The citations went to amos-assistant for Hussain's request file. Where
+an open-access full text is read, a later dated note restores the row with its path or URL and what the full text
+says.
