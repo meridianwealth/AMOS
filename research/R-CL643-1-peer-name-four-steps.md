@@ -197,3 +197,25 @@ Left for step 3: C1 (as specified) and C3 (the wider reading of his words). C0 a
 - (vii) an assistant act in the shared tree, with its roles and spares, where it is REFUSED.
 
 Bars, a priori: **0** on each of (iv) to (vii) for O2 + C3, on two fixed seeds and one fresh seed. O2 alone, without C3, must be RED on (iv) (the plant). C0, counting spares, must be RED on (v) (the twin).
+
+## 8. Step 4 — pre-registration, second (committed before its gate exists)
+
+**Gate:** `scripts/mc_cl1553_one_tree.py`, committed ALONE after this section, with an R24 literal carrying `same_path` and `seeds`. It imports no estate module (section 5's gate defect: its store leg is not repeated). Each arm is a pure function in the gate over one route outcome:
+- `o2`: section 4's o2, then CL-656;
+- `o2c3`: o2, then C3 (refuse when the acting entry's cwd is an engineering-bound worktree and more than one live entry without `spare: true` has that cwd), then CL-656;
+- `c0`: o2c3 with spares counted.
+
+**Worlds.** 400 per seed. 15 board names `A1..A15`, each bound to `wt-A<k>`. The shared tree is bound to the roles `amos-assistant` and `live-review`. The generators, each a priori:
+- H1, one builder per worktree (bg `"peer"` or `"user"`, or interactive `"user"`);
+- H2, a daemon spare in a worktree or the shared tree (`spare: true`, no source, a job-id name);
+- H3, a SECOND non-spare session in an occupied worktree (any name: the board name, another board name, or a generated title; any kind);
+- H4, a namesake of a live builder in ANOTHER tree;
+- H5, the shared tree's roles (both interactive `"user"`), plus at times a no-source bg entry there.
+
+**Questions and bars:**
+- **Q6 (iv)** acts by a non-spare entry in a worktree holding two or more non-spare entries, ALLOWED. o2c3 must allow **0**; o2 must allow **> 0** (the plant).
+- **Q7 (v)** acts by a lone H1 builder whose worktree also holds only spares, REFUSED. o2c3 must refuse **0**; c0 must refuse **> 0** (the twin's contrast).
+- **Q8 (vi)** acts under a name another live declared entry in another tree also bears, ALLOWED. o2c3 must allow **0**.
+- **Q9 (vii)** acts by the shared tree's `"user"`-named roles with no namesake, REFUSED. o2c3 must refuse **0**.
+
+**Seeds:** 1553 and 20261222 fixed, plus one fresh seed from `secrets.randbits(32)`, printed. **GREEN** means every o2c3 bar is met on all three seeds and both contrasts (o2 on Q6, c0 on Q7) are RED on every seed. Otherwise the gate is VOID. **Material:** any o2c3 bar missed on any seed means the restated recommendation falls.
