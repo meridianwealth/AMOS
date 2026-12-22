@@ -127300,13 +127300,15 @@ FILES. `adaptive_apex/governance/test_select.py`, `adaptive_apex/governance/hand
 
 **Addendum 1833 (Hussain: "can we make sure if you need access to literature you ask instead of reading abstracts").** Three passages of the note cited the G2 or G3 abstracts as support; they are struck in place (§9). Nothing they supported moves: G1, read in full, carries the fixed-K design, and the ruling route carries "his to rule". M2 (MHRA 2018, sha256 e05dda11a93324c4), M3 (FDA 2018, sha256 1b5074c592ed7503) and K3 (ESS3, sha256 fad414c79a3fe6f1) were then read in full and restored. M2's full text narrows the secondary quote: a retrospective step is tolerated only beside a record made at the time, which is R-CL1227-1's O3. G2, G3, P1 and P2 went to Hussain through amos-assistant; P3 could not be identified. Each stays NOT USED.
 
-**Tests.** `tests/test_cl746_s42_instruments.py`: two asserts pinned the defects themselves (a leg with no series read MET; ISUS compared on SPY.US). Both are amended by function identity with dated strikes; 24 collected before and after. Closure set over the changed paths (`tools/suite_time.py select --paths ... --run`): 1871 collected, 1871 passed; live lane: 64 collected, 64 passed (sealed, snapshot 8f06e3410d47).
+**Tests.** `tests/test_cl746_s42_instruments.py`: two asserts pinned the defects themselves (a leg with no series read MET; ISUS compared on SPY.US). Both are amended by function identity with dated strikes; 24 collected before and after. Closure set over the changed paths (`tools/suite_time.py select --paths ... --run`): 1871 collected, 1871 passed; live lane: 64 collected, 64 passed (sealed, ~~snapshot 8f06e3410d47).~~ (the snapshot id is struck; see the dated correction below).
 
 RULINGS: none given. PROVISIONAL for Hussain through amos-assistant, READY on research/R-F53-7-stage1-asks.md: R-CL1125-1 (built here), with R-CL1123-1, R-CL1159-1, R-CL1182-1, R-CL1219-1, R-CL1227-1 and R-CL1253-1 as in addendum 1820. CL-1503's age limit is a new ruling ask, owned by F357.
 
 LEFTOVERS: CL-1159, CL-1253 still OPEN in this hand — `OPEN — no code until ruled (R-CL1159-1, R-CL1253-1)`
 
 FILES. `adaptive_apex/health/milestone_score.py`, `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/scenarios/gate_artifact.py`, `adaptive_apex/reporting/l_emitter.py`, `tests/test_f53_hand7_part2.py` (new), `tests/test_cl746_s42_instruments.py`, `research/R-F53-7-stage1-asks.md` (§8, §9), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines CL-1502, CL-1503), `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated correction, 2026-12-22 (session A1): the live lane's snapshot id is struck above because `tools/handoff_check.py` check A reads a hex token in an addendum as a commit, and that one is a snapshot of the live stores, not a commit. The count is unchanged.*
 
 ## Addendum 1839 — F46 / CL-1496 FIXED at 2cdc995f: a mis-shaped register row is refused at commit and named by the shape check, on the fault log and every other table site of open-items.md (session A11, worktree wt-A11, 2026-12-22)
 
