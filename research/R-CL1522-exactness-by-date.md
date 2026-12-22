@@ -135,3 +135,51 @@ measurement is the one a world with nothing stale planted makes (E4).
 
 Our stores' measurement for step 2 is step 1's: on 738 live series the step-only deletions are prints
 equal to earlier prints on the grid (CNQ.TO, 068270.KO).
+
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Reconciliation.**
+- *The code* (what runs): `part_s` and `part_s9` pair the served series with the clean walk by
+  position; `part_s7` already pairs by date and admits only the planted stale bar as missing (dated
+  2026-10-15). `split_adjust` declares every deletion in `RecordReading.dropped`, and step 1 found the
+  declaration complete on every row of every seed and every live series.
+- *The vault and record* (what was ruled): S1's text, *"every APPLICATION equals the clean walk"*;
+  S8(b)'s, *"the twin - nothing stale (c = 0) - loses no bar to a deletion"*; R3's *"Nothing about the
+  check may be changed to accommodate the build"*; R-CL1114-1's switch, ruled (addendum 1845).
+- *The sources* (what is known): prices cluster on a grid (Harris 1991, A; Holý & Tomanová 2022, A),
+  so equality with an earlier print is ordinary. The cleaning literature reports deletion as a tolerated
+  share (VOLARE, Chen et al., both E), but the one equality-aware rule read (VOLARE's γ) is built so that
+  equal prices are NOT flagged. No source measures genuine prints lost against a known truth.
+
+**Where they disagree, and why.**
+1. *Our own row against our own measurement.* CL-1522's cell says the two deleted bars are *"S8's known
+   cost, reported only"*. Step 1 shows that is wrong: S8 reports real-bar loss only where the adjustment
+   landed on the next session after a STALE print, and S8(b) bars loss in a world with nothing stale.
+   The cell was written before the measurement (a stale document); it is corrected by dated note when the
+   row's cells are next written.
+2. *The cleaning literature against E4.* It tolerates a deletion share because it has no truth to check
+   against. Our gate worlds have one: the clean walk. Where truth is known, a lost genuine bar is
+   measurable, and the literature's own over-cleaning warning (VOLARE) names it a harm. So E4 does not
+   contradict the sources; it measures what they could not.
+
+**Recommendation: E4, everywhere the gate judges exactness positionally.**
+- *Reading.* An application's exactness is read BY DATE over the bars served: each served bar against
+  the clean walk at its own date, max |log diff| < 1e-6 (S1's tolerance, unchanged).
+- *Completeness.* In a world that plants no print from the other side (every `part_s` and `part_s9`
+  world), no bar up to the last served may be missing, declared or not. A missing bar makes the
+  application inexact.
+- *Where.* `part_s` (read by S1, S4-B' and S6) and `part_s9` (read by S9). `part_s7` is already by date
+  and keeps its stale-bar admission. No scope, threshold, plant or invariant text moves; S1's sentence is
+  measured as it reads.
+- *Reported, deciding nothing.* Each part's count of applications that declared a deletion, and how
+  many of those bars the world planted as stale (zero in these worlds).
+
+**What E4 costs.** With the step on, the gate reads RED wherever CL-1549 deletes real bars (seed
+20270303 today). That is the right verdict: the switch would ship CL-1549 on three live series. So the
+switch now waits on three acts, in order: R-CL1520-1's re-plant, this repair, and CL-1549's fix.
+
+**Rejected.** E1, because it is right only by accident. E2 and E3, because each reads k=377 GREEN while
+two real bars are gone, which loosens S1 to let the switch land (R3).
+
+**Four-step: step 3 of 4**
