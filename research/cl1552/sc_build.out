@@ -1,0 +1,53 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2ed0c560c
+  adaptive_apex/series/split_adjust.py  +12 -2  from worktree  touches witness_step
+    bytes 50,937 -> 51,734, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/plant_no_skip.json  +209 -0  from worktree
+    bytes 0 -> 3,939, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/plant_no_skip.log  +1 -0  from worktree
+    bytes 0 -> 115, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/plant_wide.json  +209 -0  from worktree
+    bytes 0 -> 3,933, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/plant_wide.log  +1 -0  from worktree
+    bytes 0 -> 112, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run1.json  +240 -0  from worktree
+    bytes 0 -> 4,340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run1.log  +1 -0  from worktree
+    bytes 0 -> 133, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run2.json  +240 -0  from worktree
+    bytes 0 -> 4,340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run2.log  +1 -0  from worktree
+    bytes 0 -> 133, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run3.json  +240 -0  from worktree
+    bytes 0 -> 4,339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1552/run3.log  +1 -0  from worktree
+    bytes 0 -> 132, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1552-round5d-stale-identity.md  +41 -4  from worktree
+    bytes 15,329 -> 18,020, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/focused.txt  +14 -0  from worktree
+    bytes 0 -> 1,123, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1552/sc_prereg.out  +46 -0  from worktree
+    bytes 0 -> 4,268, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 17.1 s
+COMMITTED c0e5c44eeeb459418c2d8f2309cde2dcdc774bf5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to c0e5c44ee
+  shared tree adaptive_apex/series/split_adjust.py: MERGED
+  shared tree artifacts/mc_cl1552/plant_no_skip.json: CREATED
+  shared tree artifacts/mc_cl1552/plant_no_skip.log: CREATED
+  shared tree artifacts/mc_cl1552/plant_wide.json: CREATED
+  shared tree artifacts/mc_cl1552/plant_wide.log: CREATED
+  shared tree artifacts/mc_cl1552/run1.json: CREATED
+  shared tree artifacts/mc_cl1552/run1.log: CREATED
+  shared tree artifacts/mc_cl1552/run2.json: CREATED
+  shared tree artifacts/mc_cl1552/run2.log: CREATED
+  shared tree artifacts/mc_cl1552/run3.json: CREATED
+  shared tree artifacts/mc_cl1552/run3.log: CREATED
+  shared tree research/R-CL1552-round5d-stale-identity.md: MERGED
+  shared tree research/cl1552/focused.txt: CREATED
+  shared tree research/cl1552/sc_prereg.out: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

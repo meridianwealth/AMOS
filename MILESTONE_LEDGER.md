@@ -129315,3 +129315,33 @@ LEFTOVERS:
 * the live T1 snapshot shows interval_basis only after a release carrying 88e2111a and 5f13c26f is adopted; whoever adopts reads blocked_snapshot_t1.json for the key. `LIMIT — release cadence, CL-244`
 
 *Dated note under addendum 1891, 2026-12-22 (session A2, worktree wt-A2, F131 / CL-1179):* the close's pre-check refused this hand because addendum 1891 rests on R-CL1179-1, a self-resolved reading, without citing its four-step note (F272 / CL-1043). The note is `research/R-CL1179-weekly-monthly-arms.md`; `tools/ask_readiness.py` reads it READY at 1e18faf7 (prereg 1e1218d6, results 239d6b5c, refetch 9/9, verify 23/23, gate `scripts/mc_cl1179_weekly_arms.py`). R-CL1179-1 stays PROVISIONAL with Hussain on that note. No code, no figure.
+
+## Addendum 1889 — CL-1552 BUILT (F70, PROVISIONAL past CL-1520 and CL-1522): round 5d's stale-close skip in `witness_step` follows its named source again. A trailing print is skipped only where it repeats the session before's LAST print, `misplaced_prints`' identity since CL-1549. With the step on, three live records refused on an ordinary coincidence are read seam-free, and nothing HEAD decides moves (session A7, worktree wt-A7, 2026-12-22)
+
+**What was wrong (R4, clause (a)).** `adaptive_apex/series/split_adjust.py` `witness_step`, round 5: *"skipping trailing prints that repeat to 1e-9 a price of the session before (`misplaced_prints`'s stale identity, VWDRY.US 2021-05-07 19:30)"*. The code took ANY price of the session before. Its named source, after CL-1549 (93fb4eea, addendum 1879), reads: *"the identity now matches ONLY the raw price of the last pre-split bar, `bj - 1` - the last trade"*. The two owners disagreed. Round 5d was designed as that identity BY REFERENCE (`research/R-CL1114-1-located-witness.md` section 22: *"HEAD's own stale-repeat identity (`misplaced_prints`; VWDRY.US 2021-05-07 19:30), no new constant"*).
+
+**The gap (R3).** The skip had no notion of WHICH earlier print a stale close repeats. With the step on (the ruled switch, still parked), it refused records whose close merely revisits a mid-session price of the day before, and served them raw. With the step off (today), nothing changes: `witness_step` runs only with `LOCATED_STEP` on.
+
+**Build:** c0e5c44e. One line: `for x in prev` -> `for x in prev[-1:]`, plus a dated docstring note and comment. No constant changed.
+
+**Evidence.**
+- **Store (derived from data, the live cache, read-only):** `research/cl1552/measure_live.py`, out `measure_live.out.json`. 738 series and 2272 readings, step on. Step applications 34 -> 37: 068270.KO 15m 2021-12-29 (x0.980392) and AI.PA 1h and 15m 2022-06-06 (x0.909091), each UNDISCRIMINATED before and APPLIED by the step now. No seam is left, no bar is dropped, and 0 records that HEAD (step off) decides move. The vault row's logged "15 of 252 against 2" came from a cruder walk over calendar days; re-measured through `adjust` itself, it is 3 records.
+- **Gate:** `scripts/mc_cl1552_stale_close.py` (committed alone, 880fc605, blob 0fd8807f; pre-registration dd940bc3). Fresh seeds 20270501/02, narrow arm: G1-G5 PASS. Built arm, 20270501 (run3): G1-G5 PASS, the same on every count as the in-process candidate. Plant `wide` (HEAD's identity): G1 RED, 1796 of 1796 coincidences refused. Plant `no_skip`: G2 RED (1580 of 1800 stale closes read) and the F70 gate's S7 False (round 5d's forcing world). G4 runs the F70 gate with the step on: 11 of 11 on both seeds. Records are in `artifacts/mc_cl1552/`.
+- **Plants:** `tests/test_cl1552_stale_close_identity.py`, 3 collected. The RED plant fails on HEAD; all 3 pass as built.
+- **Focused:** `tools/suite_time.py focused`, test-select-5, 13 files for 3 paths: 164 collected, 164 passed (`research/cl1552/focused.txt`); live lane: 2 collected, 2 passed (sealed, read-only).
+
+**Research, carried from CL-1549 (full text, addendum 1833).** Decided on A: Brownlees & Gallo 2006 (*"Ultra-high frequency series often contain sequences of equal prices"*) and Harris 1991. Against (E): Hansen & Luo 2023, so the narrow identity is kept, not dropped. Note: `research/R-CL1552-round5d-stale-identity.md`.
+
+**PROVISIONAL, for Hussain via amos-assistant.** Round 5d is RULED (addendum 1845, *"YES FOR 8"*). This build keeps it on the identity the ruling adopted by reference. The one effect: once the switch lands, the ruled step reaches 3 more live records. The ruled gate's live criterion (C1: nothing HEAD decides moves, no seam) is re-run as G5 and holds. If the ruling is read as fixing the wording instead, the revert is one line and nothing served is corrupted either way.
+
+**Stated limits.**
+- An ordinary close equal to the session before's LAST print is still skipped. On price alone it cannot be told from a stale print; this is the narrow identity's own limit.
+- A late print that is not the last trade, becoming a session's close, would now be read as the close. It is bounded by the step's own tolerance against the vendor's adjusted close. No such print is on record.
+
+**A step skipped, named (drill step 23).** None. On the seen seed, the gate's G1 definition and one plant's placement were corrected before the fresh seeds were registered (note, section Simulation).
+
+RULINGS: none yet. The build is PROVISIONAL past R-CL1520-1 and R-CL1522-1 (claim on `research/R-CL1522-exactness-by-date.md`, READY), as CL-1549 was, and it holds whichever way those go. The reading of round 5d by reference is surfaced to amos-assistant with its recommendation (keep) and its break-test (the gate's G5 and the plants).
+
+LEFTOVERS: CL-1114 (the ruled switch, parked at `research/data/R-CL1520/switch_unlanded.patch`, lands after R-CL1520-1 is ruled), CL-1520 (R-CL1520-1 with Hussain), CL-1522 (R-CL1522-1 E0 provisional with amos-assistant): all in F70 and owned by A7.
+
+FILES. `adaptive_apex/series/split_adjust.py` (`witness_step`), `tests/test_cl1552_stale_close_identity.py`, `scripts/mc_cl1552_stale_close.py`, `research/R-CL1552-round5d-stale-identity.md`, `research/cl1552/`, `artifacts/mc_cl1552/`, `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1552 cell (d4710ca).
