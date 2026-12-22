@@ -5,11 +5,11 @@
   {
    "key": "00ff78fb25b4842d",
    "claim": "O2''(a) is adopted as R-CL1442-1's recommendation and built PROVISIONAL. The prediction held except on M: 1 of 200 misdated worlds was cut on seed 20261221 where 0 was predicted.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_r_cl1442_4/run2.json",
-   "why": "M cut 1/200 on seed 20261221; adoption matches ledger",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "1/200 matches record; prediction of 0 only in note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "068d8b334f3e1eab",
@@ -17,8 +17,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Read-in-full claim cannot be checked from primary source",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "local reading claims only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "0969319d18731474",
@@ -26,8 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Only the research note carries 2/34, 15 and 4.3%",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "only the research note carries the O-R measurements",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "0a9beb012ea3f766",
@@ -35,8 +35,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "PDF exists; sha256 and page count not computable",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "path and sha only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "20c9dc6351d1702e",
@@ -44,8 +44,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Dated note exists only in research note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "dated note exists only in research note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "22e8864e2ce4eb8e",
@@ -53,8 +53,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "S5-C reading argued only in research note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "only the note carries this S5-C reading",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "24b0a475137779f3",
@@ -62,8 +62,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run1.json",
-   "why": "Both run1.json and run2.json exist",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "both run1.json and run2.json exist",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "3e95ef4b061bd100",
@@ -71,8 +71,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Section 19 reasoning and CL-1500 link only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "reasoning appears only in the research note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "40e8703d0dd95cd1",
@@ -80,8 +80,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Step status line exists only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "step marker exists only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
+  },
+  {
+   "key": "414e308ee4597853",
+   "claim": "Its scope is narrower than \"18 symbols wrong\": 18 symbols were REPORTED (22 lines), and Alpaca's staff reply of 2025-09-24 fixed 14 of them (APD, CAG, DHR, DXC, FMC, HLT, HPE, HSIC, JCI, MET, VAR, VFC, VNO, XRX) and explained 4 as not error",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Alpaca symbol breakdown only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "4199289ecfd71bcb",
@@ -89,8 +98,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Other JAE PDFs exist; non-use claim only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "usage statement only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "481c5f917d36bcb3",
@@ -98,8 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "2 of 34 (6%) only in research note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "2 of 34 only in research note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "5867238feedc1ff7",
@@ -107,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Citation fragment; only the note carries it",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "citation only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "75f2086124c7dfd4",
@@ -116,8 +125,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Cause of the one cut explained only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "explanation of the one cut only in note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "7cce2a55a766b2bd",
@@ -125,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run2.json",
-   "why": "Seed 20261221: 1/200, 1057, 176/200, GREEN match",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "all figures match seed 20261221 record",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "87516c8218efec96",
@@ -134,8 +143,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Section 15 agreement line only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "section 15 agreement line only in note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "8a97d06d8ba5442f",
@@ -143,8 +152,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1794: c02ff031, CUT_SERVED off, S5 §46.3 pending",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "addendum 1794: built provisional c02ff031, CUT_SERVED False pending S5",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "9a43ec9da04406a8",
@@ -152,8 +161,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run2.json",
-   "why": "Both runs overall GREEN",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "overall GREEN on both seeds",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "a33f4555a0cb7355",
@@ -161,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_r_cl1442_4/run1.json",
-   "why": "Seed 20261220 counts, 1060, 178/200, GREEN match",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "all figures match seed 20261220 record",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "c57f58e85712ac61",
@@ -170,8 +179,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "Gate blob matches artifact; wrapper blob and commit unchecked",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "gate3 blob and 200 worlds match; wrapper blob and commit unchecked",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "db39ad9f8b5e8a60",
@@ -179,8 +188,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "x15.4 TECH figure appears only in research note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "x15.4 TECH figure only in research note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "e474f419fa4f9bce",
@@ -188,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "ssrn-3930228.pdf exists; hash and pages unchecked",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "path and sha only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "eef61fc36b8b3fd4",
@@ -197,8 +206,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "crsp data.pdf exists; hash and pages unchecked",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "path and sha only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   },
   {
    "key": "f0e5adbceb737c7e",
@@ -206,8 +215,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1442-1-adjusted-split-break.md",
-   "why": "READY at 0a002ec7 is earlier; this restated status only in note",
-   "run": "2a2392fa-6820-42ca-bb91-e4324349337f"
+   "why": "READY marker only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
+  },
+  {
+   "key": "f9555d56245b23b0",
+   "claim": "Dated note, 2026-12-22 (session A7; standing rule of addendum 1833, full text only): the Alpaca forum thread https://forum.alpaca.markets/t/incorrect-historical-data-of-stock-split-ratios/17839 was fetched RAW (https://forum.alpaca.markets/",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1442-1-adjusted-split-break.md",
+   "why": "Alpaca fetch and sha only in the note",
+   "run": "a08b56c5-90bb-4432-9001-5574ad2ed3cf"
   }
  ],
  "runs": [
@@ -227,6 +245,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 23,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "a08b56c5-90bb-4432-9001-5574ad2ed3cf",
+   "cost_usd": 0.37206520000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
    "as_of": "2026-12-22"
   }
  ]
