@@ -350,3 +350,56 @@ section 1.2 has points at 0.09 and 0.38 only."~~ The step-4 rounds measured J5 a
 10.8x in rounds 1-2; pooled 51 of 54 at or above 10x, section 5). ~~"Step 4 sets the ceiling by measurement: the highest
 injected load at which every pre-registered run reads at least 10x."~~ Step 4 ran and its plant failed in all three
 rounds, so no ceiling was adopted and O5 was not built (section 5). No verdict moves.
+
+## 7. Option (ii), RULED for a test: pre-registration (committed before its gate script exists) (dated addition, 2026-12-22, session A4)
+
+**The ruling.** `MILESTONE_LEDGER.md` addendum 1845 item (11), Hussain, verbatim *"yes"*: adopt neither CPU form; the next
+round is option (ii), J5 read as the lower confidence bound of the ratio over N pairs against the same 10x bar,
+pre-registered and tested before it is built (§46.3 route on CL-469's reading). Option (i), disk-quiet, is not taken.
+
+**Question.** Read as a one-sided 95% lower bound over N pairs, does J5 (a) hold 10x on this machine as it is found,
+with other sessions running, and (b) still fall below 10x on a planted SHARED arm that publishes at about half its rate?
+
+**The form under test (fixed now).**
+- **A pair** is the shipped gate's two arms, unchanged and 15 s each: CONTEND build
+  (`kill_trial.arm_contend_journal(d, 15.0, "defer")`) and SHARED (`mc_cl351_cache_pair_journal.arm_shared(d, 15.0)`).
+  Pair i runs CONTEND first for even i and SHARED first for odd i (addendum 1015's ABBA order, so a linear drift in load
+  falls on both arms). Its ratio is SHARED publishes over max(1, CONTEND publishes).
+- **N = 10 pairs.** Derived from data: the 54 single-pair ratios of rounds 1-3 (the three round records under
+  `artifacts/mc_rcl1468_1_quiet_ceiling/`) have a geometric mean of 12.8 and a log standard deviation of 0.152. Bootstrapped
+  from those 54 (seed 1468, 10,000 draws per N): a healthy run reads a bound below 10 with probability 0.32 at N = 4,
+  0.090 at N = 6, 0.019 at N = 8, 0.003 at N = 10 and 0.001 at N = 12, against 0.055 for today's single-pair reading.
+  N = 10 is the smallest with a false-RED rate below 1%. A shift to 0.52 of the level (the 6.71 of section 1.2) is read
+  below 10 in every draw at every N from 4, and a shift to 0.75 in 0.985 at N = 10.
+- **The bound** (chosen a priori; Kalibera & Jones s.4.2 propose a confidence interval for a ratio, here in its plainest
+  one-level form because a pair is the only level of repetition): exp(mean(ln r) - t(0.95, N-1) x sd(ln r) / sqrt(N)) over
+  the N pair ratios r.
+- **J5 under (ii):** the bound is at least 10, AND no SHARED publish defers in any pair (the deferral clause is
+  unchanged).
+
+**The gate:** `scripts/mc_rcl1468_1_ratio_bound.py`, committed alone after this and run once as committed. Its record
+goes to `artifacts/mc_rcl1468_1_ratio_bound/run_2026-12-22.json`.
+- **Twin:** 4 trials of the form above, on the machine as found (no injected load). Each trial records its pairs, its
+  CPU busy share, and its disk busy time (psutil `disk_io_counters` read and write time over the trial).
+- **Plant:** 4 trials of the same form with the SHARED arm's writer slowed to about half its rate: each publish is
+  followed by a sleep equal to its own duration, patched onto `durable_replace.write_texts` for the SHARED arm only.
+- Order: twin, plant, plant, twin, twin, plant, plant, twin.
+
+**Decision rule (fixed now).**
+- **VOID:** any pair whose CONTEND arm published 0 times, or any twin pair that deferred. Then no verdict.
+- **Plant FAILED:** fewer than 4 of 4 plant trials read a bound below 10. Then no verdict: the form cannot see the shift
+  J5 exists to catch.
+- **(ii) HOLDS:** the plant holds AND 4 of 4 twin trials read a bound at least 10 with nothing deferred. Then the
+  recommendation is to build J5 in this form in `scripts/mc_cl351_cache_pair_journal.py`, the 10x bar unchanged.
+- **(ii) FAILS:** the plant holds AND some twin trial reads a bound below 10. Then (ii) is not built. The finding is that
+  the level itself moves on this machine as found, which no interval cures; it goes back to Hussain with the disk-busy
+  readings beside each trial.
+- **Reported, deciding nothing:** every pair ratio; how many single pairs read below 10 (today's form's false-RED rate);
+  each trial's geometric mean, CPU busy share and disk busy time.
+
+**Materiality.** The bar (10x) and the deferral clause do not move. What moves is the reading: from one pair to the lower
+bound of ten. The gate's run grows from one pair (about 30 s) to ten (about 5 minutes).
+
+**Prediction, written now:** the plant holds (every plant trial below 10). The twin holds in at least 3 of 4 trials;
+whether it holds in all 4 depends on the estate's disk load during the run, which this round records but does not
+control. Section 1.2's 6.71 came while other sessions ran; if a twin trial lands in such a window, (ii) FAILS.
