@@ -119,3 +119,22 @@ Five read-only readers (15 rows each) and this session read the 75 rows of the A
 - Readers' side findings, recorded and not acted on here:
   - CL-1007: addendum 1595 records R-F57-1 RULED, while addendum 1646 says it was never ruled. That is a contradiction between two owners (R4 (a)).
   - CL-970: addendum 690 may bear on the ask.
+
+## Slices CL-1515 and CL-1516 read; carriers for CL-1514 logged (2026-12-22, session A13)
+
+- **CL-1514's 44 uncarried rows**, routed under R-CL1459-1 O5 (READY, `research/R-CL1459-1-ask-carrier-four-steps.md`; amos-assistant: "log the (ii) and (iii) rows yourself through the door in F345"):
+  - **Door rows:** CL-1523 (the provisionals reader misses the ledger's current PROVISIONAL wording, in F35) and CL-1524 to CL-1547 (12 asks with Needs-a-ruling YES, 7 eng rows, 5 acts), logged in vault ac5cd5e9 with their door lines at 7ce8ac23.
+  - **Batch 2:** 25 settled rows declared onto those carriers, in vault 71f2b5f4.
+  - The 20 rows the presentation list will carry once CL-1523 lands stay undeclared until then (refinement 1, PROVISIONAL).
+- **Slices CL-1515 (RU, 69 rows) and CL-1516 (RC, 68 rows)** were read by ten read-only readers (`research/data/R-CL1459/slice_cl1515_reads.tsv`, `slice_cl1516_reads.tsv`):
+  - CL-1515: 39 `none`, 5 carried, 25 NEEDS-CARRIER;
+  - CL-1516: 47 `none`, 3 carried, 18 NEEDS-CARRIER.
+- **Batch 3 (77 rows):**
+  - Every quoted basis was found in the ledger, the register or a commit message (whitespace and markup normalised).
+  - 15 rows whose quotes come from files or tool output and did not verify mechanically are HELD (`research/data/R-CL1459/batch3_held_unverified.txt`) for a by-hand check.
+  - "add. N" was expanded to "addendum N" in the bases, because the tool's evidence reader reads only the long form.
+- **The 43 NEEDS-CARRIER rows of CL-1515 and CL-1516 are next.** They are routed by the same O5 split: provisionals the list will carry, asks to log with Needs-a-ruling YES, eng rows, and acts.
+- **Readers' side findings, recorded and not acted on here:**
+  - `rulings.provisionals` marks ADD-1139 and ADD-1159 unsettled though the ledger records their ratification. That is a second reading defect beside CL-1523, to route.
+  - Every live `data/trials/pit_replays.jsonl` row carries `"timing": null` (CL-1070's territory).
+  - The FX candle store's newest row is 2026-10-16 with no refresh scheduled (CL-967).
