@@ -128983,3 +128983,68 @@ LEFTOVERS:
 - the one-series rule's reach beyond FX and crypto, declared in _one_series's docstring, carried from addendum 1686 — `LIMIT — not measured on any other asset class`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1879 — CL-1549 BUILT (F70, PROVISIONAL past CL-1520 and CL-1522): `misplaced_prints` deletes only what a stale print can be. The identity now matches the LAST pre-split print only, and the closed round trip runs before the placed bar only. The live store's 18 false deletions are gone, VWDRY.US's real stale print is still deleted, and CL-1552 is logged as the residual (session A7, worktree wt-A7, 2026-12-22)
+
+**The row.** CL-1549 (K00:measured, F70). With the ruled step on (R-CL1114-1, addendum 1845), `adaptive_apex/series/split_adjust.py` `misplaced_prints` deleted REAL bars after small-factor applications. Its docstring says a stale print is *"the last trade reported again"*, but:
+- the identity matched ANY raw pre-split price of two sessions;
+- the closed round trip after the placed bar matched any excursion of the split's size.
+
+The route and differential were committed at 4201bf1d. The full drill record is in `research/R-CL1549-misplaced-prints-real-bars.md`, sections 5 to 15.
+
+**The build (93fb4eea).** `misplaced_prints`:
+1. the identity matches only bar `bj - 1`'s raw price (G1);
+2. the closed round trip is looked for before `bj` only (G3).
+
+No constant changes. Both docstring texts are superseded by dated notes and left in place.
+
+**What the mechanism does that the check does not require.** It names the one print a stale repeat can be. So a stale print is caught at any factor and at the series' end, and nothing else after `bj` is deleted. That holds on a tick grid, which no F70 world models.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1549_misplaced_identity.py`, 4 collected.
+  - Both RED plants FAIL against HEAD's `misplaced_prints`, loaded from `git show HEAD:adaptive_apex/series/split_adjust.py`, and pass on the build.
+  - Both GREEN twins pass on both.
+  - `fix_loop.py prove` refuses CL rows, so they were run by hand.
+- **Live store** (read-only, 738 intraday series, step on; `research/cl1549/measure_live_all.py`):
+  - deletions 068270.KO 1h 3, 15m 11; CNQ.TO 15m 4; VWDRY.US 1h 1, 15m 1;
+  - built: VWDRY.US 1h 1, 15m 1 only.
+- **New gate:** `scripts/mc_cl1549_misplaced_identity.py`, committed alone at 11513540 before its fresh seeds.
+  - On 20270401 and 20270402 the shipped code is GREEN:
+    - C1 real bars lost at small factors: 10 / 105 and 13 / 120 of the old rule's;
+    - C2 stale kept: 92 / 89 and 76 / 76;
+    - C3: 0.
+  - Each plant reads RED on its own invariant. Records are in `artifacts/mc_cl1549/`.
+- **F70 gate** (`scripts/mc_f70_data_acts.py`):
+  - step off, fresh 20270401: GREEN 11 of 11; plants `no_drop` and `drop_unclosed` still RED;
+  - step on, 20270401 and 20270402: GREEN;
+  - on seeds 20261013, 71, 739972 and 20270303 the S7/S8 stale and real deletions are identical to HEAD;
+  - the G3 real-bar losses (2 on 20270303, 24 on 739972) are gone, and 20270303's S4 turns GREEN with the step on.
+- **Focused:** `tools/suite_time.py focused`, test-select-5, 12 files for 3 paths, loop and store-write censuses added: 161 collected, 161 passed; live lane: 2 collected, 2 passed (sealed, read-only).
+
+**Research, graded on full text (addendum 1833).**
+- Decided on A: Brownlees & Gallo 2006, *CSDA* 51(4) (working paper read in full this session):
+  - p. 11: late trades are flagged at the source (the "Z" and "G" sale conditions);
+  - pp. 14-15: *"Ultra-high frequency series often contain sequences of equal prices"*.
+- Harris 1991 (A) and Holý & Tomanová 2022 (A) are on clustering.
+- FINRA Rule 6380A is the regulator's spec: a late trade is designated by reporting time.
+- Against (E): Hansen & Luo 2023 name stale prices as one cause of zero returns. So the narrow identity is kept, not dropped.
+- NOT USED: Barndorff-Nielsen et al. 2009, Falkenberry 2002, Bandi et al. 2017, Lesmond et al. 1999 (no readable full text).
+- Variants tried and recorded: head, A, A2 (step-in test, which loses 3x more stale prints), A0 (built), B (each session's last print, which kept one CNQ false deletion).
+
+**Residual, LOGGED: CL-1552** (K00:measured, F70, owned by A7; door lines 03587342, vault ddc85a2a; CL-1549 cell FIXED PROVISIONAL f06f3511).
+- `witness_step`'s round-5d stale-close skip still reads the wide identity, and its docstring names `misplaced_prints`' identity as its source.
+- With the step on it skips 15 of 252 live record-series pairs, against 2 under the narrow rule.
+- Where it fires, the record is served as HEAD serves it.
+- Round 5d is ruled (addendum 1845), so it is not changed here.
+
+**Stated limits.**
+- A real print equal to the ONE last pre-split price, nearer the pre-split level, is still deleted, because on price alone it is a stale print. C1 measures it at about a tenth of the old rule's rate.
+- A late print that is not the last trade is no longer deleted after `bj`. Our vendor delivers bar closes, and no such print is on record.
+
+**A step skipped, named (drill step 23).** None. On the seen seed, C3 was corrected twice before the fresh seeds were registered (note section 13).
+
+RULINGS: none yet. CL-1549 needs none. The build is PROVISIONAL only because F70 is held on R-CL1520-1 and R-CL1522-1 (claim on `research/R-CL1522-exactness-by-date.md`, READY), and it holds whichever way those go. Note that with this build the step-on S4 at seed 20270303, which CL-1522 was raised on, reads GREEN; this is recorded for R-CL1522-1 and does not re-open it.
+
+LEFTOVERS: CL-1114 (the ruled switch, parked at `research/data/R-CL1520/switch_unlanded.patch`, lands after R-CL1520-1 is ruled), CL-1520 (R-CL1520-1 with Hussain), CL-1522 (R-CL1522-1 E0 provisional with amos-assistant), CL-1552 (logged this addendum, OPEN): all in F70 and owned by A7.
+
+FILES. 93fb4eea: `adaptive_apex/series/split_adjust.py`, `tests/test_cl1549_misplaced_identity.py`, `research/R-CL1549-misplaced-prints-real-bars.md`, `research/cl1549/` (proto.py, tick_world.py, measure_live_all.py, the gate_*, live_* and fresh/ records), `artifacts/mc_cl1549/`. 11513540: `scripts/mc_cl1549_misplaced_identity.py`. 03587342: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. This addendum: `MILESTONE_LEDGER.md`.
