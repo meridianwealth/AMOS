@@ -151,3 +151,9 @@ and 009150.KO to R-CL504-1. The code is right; the row's cell is corrected when 
 - run it where I did not write the tests :: `py -3.14 tools/suite_time.py focused --base HEAD --paths adaptive_apex/execution/cost_registry.py tests/test_cost_coverage.py --run -n 8` (65 files, among them `tests/test_cost_registry_cl694.py`, `tests/test_cost_registry_cl504.py`, `tests/test_cost_registry_f12_registered.py`, `tests/test_cost_registry_corrections.py`: 1250 collected, 1249 passed, 1 skipped)
 - reproduce on the unchanged code first :: commit 392e9afe (the claim's HEAD): the old `_check_the_meeting_set` on the live table read the seven non-fx meetings and failed, as the row measured on 2026-12-18 (§8)
 - walk it on the AST, not on a string :: NOT PERFORMED; not applicable: the lookup compares schedule identity tuples built by the registry's own builders, and parses no source text
+
+### Dated note, 2026-12-22: section 6's sources marked NOT USED under addendum 1833 (session A8; amos-assistant's word)
+
+Hussain's standing rule (ledger addendum 1833) says a source counts only on its FULL text. None of section 6's four rows was read in full when this note was written: Barr et al. 2015 (IEEE TSE), Luo et al. 2014 (FSE), Hunt & Thomas (*The Pragmatic Programmer*) and the Google Testing Blog post. **All four are NOT USED from today.** Their citations went to amos-assistant on 2026-12-22 to be requested.
+
+**What loses its support.** The framing in sections 6 and 7 loses it: that an oracle should be derived from a trusted specification (Barr), that state outside a test is a flakiness root cause (Luo), and DRY against DAMP. **What stands.** The build (cf9ff9ac) and its verdict rest on the registry itself (`cost_registry.registering_ruling` over the four ruled tables) and on the live targeting table of 2026-12-21 (7 meetings, all ruled). That is our own measurement, section 8, and nothing in it moves. Appended; nothing above is rewritten.
