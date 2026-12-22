@@ -1112,3 +1112,26 @@ What moves, read in place:
 
 Still NOT USED, with their citations sent to amos-assistant for Hussain's request file: L3, L4, L8, both Nystrup
 papers, L11, and the published versions of the Ang & Bekaert 2004 and Bulla 2011 articles.
+
+*Dated note, 2026-12-22 (session A5; amos-assistant's routing under addendum 1833): do the full texts move what
+R-CL04-1 ruled? NO.* R-CL04-1 (option A, 1.0 / 1.0 / 1.0; RULED 2026-11-16, re-ask RULED "yes" 2026-12-10)
+rested on four things. Here is each, re-read:
+- **Section 10's pre-registered decision rule, failed by every scheme.** Derived from data, grade D. No literature
+  touches it.
+- **The placebo and lateness results.** Ours (D); untouched.
+- **A sources L2, L3, L4, L7.** L3 and L4 are NOT USED (no open full text). L2 and L7 were read at PRIMARY depth and
+  stand. The A basis loses two of its four citations and keeps its own measurement, which was the deciding leg.
+- **What the newly read full texts add:**
+  - L6 (Bongaerts et al. 2020, read in full) is evidence FOR one candidate, a conditional, extremes-only scheme. Net
+    of costs it cut index drawdown in 9 of 10 markets; Sharpe rose in all 10 but only 2 significantly; among factors,
+    momentum only.
+  - That is the scheme experiment E4 already names ("(b) with a dead band"). It is grade E (PR), not A, and it was
+    tested on index futures and factor portfolios, not this book. A is "no multipliers YET; shadow-record; re-ask
+    on forward evidence or when E1-E4 report". L6 strengthens the case for running E4. It does not show that this
+    book's held-out test was wrong.
+  - L10 read in full is weaker than written (no out-of-sample test in Ang & Bekaert 2002; a no-cost, disclaimed 2002
+    draft; Bulla against buy-and-hold). That further supports NOT sizing by regime, which is what A says.
+  - L12 bore on option C (not chosen). Its weaker reading changes nothing ruled.
+
+So the ruling stands; no re-ask. One thing to carry forward: when E4 is pre-registered, L6's conditional design (top
+and bottom realised-vol quintiles, unscaled otherwise, 200 % cap) is the read source to shape it.
