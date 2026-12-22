@@ -108,3 +108,14 @@ NOT USED (PDF fetched as binary, no text rendered): Herzig, Just & Zeller 2013 (
 **State at this write:** mechanism BUILT in wt-A13 (uncommitted at this line); no vault cell written yet. The reading of the backlog proceeds by the slices CL-1514 (Hussain kind), CL-1515 (RU other), CL-1516 (RC other), each row read against the code and the record before `declare --write`.
 
 **Focused set (2026-12-22, `tools/suite_time.py focused --paths adaptive_apex/governance/register_schema.py tools/residual_backlog.py tests/test_cl1459_residual_backlog.py --run`, test-select-5 direct, loop census and store-write census added): focused: 151 collected, 151 passed** (`research/data/R-CL1459/focused_build.txt`).
+
+## Slice CL-1514 read (2026-12-22, session A13)
+
+Five read-only readers (15 rows each) and this session read the 75 rows of the ASKED slice against the current record (derived from data: the live vault register, `MILESTONE_LEDGER.md`, the code at wt-A13). Brief: decide `none` / an OPEN `CL-n` carrier / NEEDS-CARRIER / UNSURE, each with a one-line basis naming its evidence. Reads: `research/data/R-CL1459/slice_cl1514_reads.tsv`.
+
+- **25 `none`, 6 carried by an OPEN row, 44 NEEDS-CARRIER, 0 UNSURE.**
+- The 31 declarable rows were checked mechanically before any write: every cited addendum exists; every quoted fragment and short sha was found, where the parser missed one it was grepped by hand; each carrier's own text was read. They were written as batch 1 through `tools/residual_backlog.py` and landed in vault 31c3ddab. HEAD census after: 1,335 settled, 150 declared, 1,185 undeclared.
+- **The 44 NEEDS-CARRIER rows are mostly asks of Hussain**: a provisional awaiting his confirm, an unasked question, or his act (an `.env` key, an elevated sweep, a key rotation, a launcher tick). The grammar admits only `CL-n` carriers. Some of these asks ARE carried, by the provisionals presentation list (`adaptive_apex/alerts/rulings.py` `provisionals`, unsettled: ADD-1566, ADD-1718, ADD-1709, ADD-1662, ADD-1278). Others are ABSENT from it (ADD-1646, ADD-1673, ADD-1725, ADD-1647), so no reader carries them. Which carrier form to use (a door row per ask, or a declaration that names the presentation-list item) is R-CL1459-1, owed as a four-step note before those rows are declared. The list's absences are a defect claim to route (R4) on their own.
+- Readers' side findings, recorded and not acted on here:
+  - CL-1007: addendum 1595 records R-F57-1 RULED, while addendum 1646 says it was never ruled. That is a contradiction between two owners (R4 (a)).
+  - CL-970: addendum 690 may bear on the ask.
