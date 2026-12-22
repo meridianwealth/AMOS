@@ -1,0 +1,145 @@
+{
+ "R24": {
+  "red": [
+   "o2 alone: a second non-spare session in a builder's worktree is allowed to act (Q6)",
+   "c0: a lone builder beside a daemon spare is refused (Q7)"
+  ],
+  "green": [
+   "o2c3: Q6-Q9 all 0 on every seed"
+  ],
+  "same_path": "one route outcome for every arm (declared, then the one-tree rule where the arm has it, then CL-656); the arms differ only in whether C3 runs and whether spares count",
+  "seeds": {
+   "fixed": [
+    1553,
+    20261222
+   ],
+   "fresh": "secrets.randbits(32) at run time, printed"
+  },
+  "legs": "S Claude Code Sessions and Agent view pages (read 2026-12-22); M the live registry per cwd, 2026-12-22 22:05Z; X this simulation"
+ },
+ "prereg": "cda84b3c",
+ "worlds": 400,
+ "seeds": [
+  {
+   "seed": 1553,
+   "arms": {
+    "o2": {
+     "Q6": 544,
+     "Q6_n": 1264,
+     "Q7": 0,
+     "Q7_n": 377,
+     "Q8": 0,
+     "Q8_n": 1337,
+     "Q9": 0,
+     "Q9_n": 729
+    },
+    "o2c3": {
+     "Q6": 0,
+     "Q6_n": 1264,
+     "Q7": 0,
+     "Q7_n": 377,
+     "Q8": 0,
+     "Q8_n": 1337,
+     "Q9": 0,
+     "Q9_n": 729
+    },
+    "c0": {
+     "Q6": 0,
+     "Q6_n": 1264,
+     "Q7": 377,
+     "Q7_n": 377,
+     "Q8": 0,
+     "Q8_n": 1337,
+     "Q9": 0,
+     "Q9_n": 729
+    }
+   },
+   "verdict": {
+    "o2c3_green": true,
+    "o2_red_q6": true,
+    "c0_red_q7": true
+   }
+  },
+  {
+   "seed": 20261222,
+   "arms": {
+    "o2": {
+     "Q6": 596,
+     "Q6_n": 1366,
+     "Q7": 0,
+     "Q7_n": 411,
+     "Q8": 0,
+     "Q8_n": 1341,
+     "Q9": 0,
+     "Q9_n": 725
+    },
+    "o2c3": {
+     "Q6": 0,
+     "Q6_n": 1366,
+     "Q7": 0,
+     "Q7_n": 411,
+     "Q8": 0,
+     "Q8_n": 1341,
+     "Q9": 0,
+     "Q9_n": 725
+    },
+    "c0": {
+     "Q6": 0,
+     "Q6_n": 1366,
+     "Q7": 411,
+     "Q7_n": 411,
+     "Q8": 0,
+     "Q8_n": 1341,
+     "Q9": 0,
+     "Q9_n": 725
+    }
+   },
+   "verdict": {
+    "o2c3_green": true,
+    "o2_red_q6": true,
+    "c0_red_q7": true
+   }
+  },
+  {
+   "seed": 2246469439,
+   "arms": {
+    "o2": {
+     "Q6": 599,
+     "Q6_n": 1345,
+     "Q7": 0,
+     "Q7_n": 413,
+     "Q8": 0,
+     "Q8_n": 1392,
+     "Q9": 0,
+     "Q9_n": 715
+    },
+    "o2c3": {
+     "Q6": 0,
+     "Q6_n": 1345,
+     "Q7": 0,
+     "Q7_n": 413,
+     "Q8": 0,
+     "Q8_n": 1392,
+     "Q9": 0,
+     "Q9_n": 715
+    },
+    "c0": {
+     "Q6": 0,
+     "Q6_n": 1345,
+     "Q7": 413,
+     "Q7_n": 413,
+     "Q8": 0,
+     "Q8_n": 1392,
+     "Q9": 0,
+     "Q9_n": 715
+    }
+   },
+   "verdict": {
+    "o2c3_green": true,
+    "o2_red_q6": true,
+    "c0_red_q7": true
+   }
+  }
+ ],
+ "verdict": "GREEN"
+}

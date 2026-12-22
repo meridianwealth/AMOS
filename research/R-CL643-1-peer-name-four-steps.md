@@ -219,3 +219,23 @@ Bars, a priori: **0** on each of (iv) to (vii) for O2 + C3, on two fixed seeds a
 - **Q9 (vii)** acts by the shared tree's `"user"`-named roles with no namesake, REFUSED. o2c3 must refuse **0**.
 
 **Seeds:** 1553 and 20261222 fixed, plus one fresh seed from `secrets.randbits(32)`, printed. **GREEN** means every o2c3 bar is met on all three seeds and both contrasts (o2 on Q6, c0 on Q7) are RED on every seed. Otherwise the gate is VOID. **Material:** any o2c3 bar missed on any seed means the restated recommendation falls.
+
+## 9. Results, second (gate 1dfa1a14, as pre-registered at cda84b3c)
+
+Record `artifacts/mc_cl1553/one_tree_1dfa1a147.json` (sha256 99c83f76a6341b68), console `artifacts/mc_cl1553/one_tree_1dfa1a147.out`. Seeds 1553, 20261222 and the fresh seed 2246469439, 400 worlds each.
+
+| seed | arm | Q6 allowed / two-in-a-tree acts | Q7 refused / lone builder beside spares | Q8 allowed / namesake acts | Q9 refused / shared-tree roles |
+|---|---|---|---|---|---|
+| 1553 | o2 | **544 / 1264** | 0 / 377 | 0 / 1337 | 0 / 729 |
+| 1553 | o2c3 | **0** / 1264 | **0** / 377 | **0** / 1337 | **0** / 729 |
+| 1553 | c0 | 0 / 1264 | **377 / 377** | 0 / 1337 | 0 / 729 |
+| 20261222 | o2 | **596 / 1366** | 0 / 411 | 0 / 1341 | 0 / 725 |
+| 20261222 | o2c3 | **0** / 1366 | **0** / 411 | **0** / 1341 | **0** / 725 |
+| 20261222 | c0 | 0 / 1366 | **411 / 411** | 0 / 1341 | 0 / 725 |
+| 2246469439 | o2 | **599 / 1345** | 0 / 413 | 0 / 1392 | 0 / 715 |
+| 2246469439 | o2c3 | **0** / 1345 | **0** / 413 | **0** / 1392 | **0** / 715 |
+| 2246469439 | c0 | 0 / 1345 | **413 / 413** | 0 / 1392 | 0 / 715 |
+
+**Verdict: GREEN, read against section 8.** o2c3 meets all four bars on all three seeds. The plant holds: o2 alone lets 544 to 599 second-session acts through (Q6). The twin's contrast holds: counting spares refuses every lone builder that sits beside a spare (Q7, c0). So the restated recommendation **O2 + C3** stands.
+
+**Agreement:** the store (wt-A14: one builder plus one spare), the vendor (spares are daemon processes, not sessions) and the simulation agree that C3 must skip spares and must not reach the shared tree's roles. They do NOT settle C3 against C1: the simulation scores C3, and C1 differs only on interactive builders, which Hussain's words cover. Section 5's disagreement on the no-source admission stands, and goes as its own row.
