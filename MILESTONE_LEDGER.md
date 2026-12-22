@@ -127712,8 +127712,8 @@ whose schema it applies. Here that store is named by its writer, `market_data.CA
 * Live lane: 4 collected, 4 passed.
 
 LEFTOVERS:
-* the cache door serves a pre-schema pair as a HIT to a reader without refresh (G2 in the note; changing it moves every cached-bars-only replay): `LIMIT CL-1477`
-* the census is not scheduled, so a future schema bump is named only when measure_barclose runs: `LIMIT CL-1477`
+* the cache door serves a pre-schema pair as a HIT to a reader without refresh (G2 in the note; changing it moves every cached-bars-only replay): ~~LIMIT CL-1477~~ (tag form corrected 2026-12-22, A11: the close reads LIMIT with a dash) `LIMIT — the cache door's HIT on a pre-schema pair, CL-1477`
+* the census is not scheduled, so a future schema bump is named only when measure_barclose runs: ~~LIMIT CL-1477~~ (tag form corrected 2026-12-22, A11) `LIMIT — the legacy-pair census is unscheduled, CL-1477`
 
 RULINGS: none yet. The row is `eng` with no ruling owed. The removal acts on a disposable cache (addendum 132).
 
