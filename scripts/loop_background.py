@@ -5290,13 +5290,36 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # refit re-asks below with the same calibration.
             import dataclasses as _dc
             _screen_cal = _dc.replace(_screen_cal, trial_id=trial.trial_id)
+            # F08 / CL-77, R-CL77-2 W1b (PROVISIONAL): the sweep's OWN look
+            # asks for its phase p at the verdict's 999 draws (no draw more),
+            # which snapshots a stream whose p is at or below 0.010. Only this
+            # call: the cap is taken off again at once, so the `_screen_cal`
+            # the folds re-ask carries none.
+            from adaptive_apex.research import screen_core as _SC
+            _screen_cal = _dc.replace(_screen_cal,
+                                      phase_cap=_SC.CALIBRATION_DRAWS)
             _scr = _fr.screen(series, posmap, iidx,
                               [d for d, _ in dated[:dev_n]],
                               warmup=rs.WARMUP, calibrate=_screen_cal)
+            _screen_cal = _dc.replace(_screen_cal, phase_cap=None)
             result = _scr.line
             present = _scr.present
             resolve(POOL, trial.trial_id, result_summary=result,
                     date=use_run_on)
+            # R-CL77-2 W1b: every registered look indexed under its RUN date's
+            # phase (a refused one with no p: it counts in m), for the nightly
+            # `scripts/run_phase_ledger.py`. Record-only: no verdict reads it.
+            try:
+                from adaptive_apex.research import phase_ledger as _pl
+                from adaptive_apex.research.look_ledger import p_from_summary
+                _pl.record_look(STATE, trial_id=trial.trial_id,
+                                run_on=run_on, phase=_scr.phase,
+                                p999=p_from_summary(result),
+                                shape=srec.shape, instrument=sym)
+            except Exception as _exc:                   # noqa: BLE001
+                log(f"phase ledger: look {trial.trial_id} NOT indexed "
+                    f"({type(_exc).__name__}: {_exc}); the phase-end m "
+                    "will be short by it")
         if not present:
             mark(cell, "screen: absent", tier=tier, family=family,
                  trial_id=probe)

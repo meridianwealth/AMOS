@@ -1,0 +1,12 @@
+tests\test_cl77_2_phase_ledger.py:170: ImportError
+E       ImportError: cannot import name 'phase_ledger' from 'adaptive_apex.research' (C:\dev\AdaptiveApex\wt-A9\adaptive_apex\research\__init__.py)
+tests\test_cl77_2_phase_ledger.py:184: ImportError
+FAILED tests/test_cl77_2_phase_ledger.py::test_plant_a_resumed_snapshot_equals_the_stream_run_straight
+FAILED tests/test_cl77_2_phase_ledger.py::test_plant_a_closed_phase_is_bhy_over_the_index_with_capped_looks_topped_up
+FAILED tests/test_cl77_2_phase_ledger.py::test_plant_looks_are_phased_by_their_run_date
+FAILED tests/test_cl77_2_phase_ledger.py::test_twin_the_pool_line_and_verdict_are_unchanged_by_the_snapshot
+FAILED tests/test_cl77_2_phase_ledger.py::test_twin_a_look_above_one_percent_is_not_snapshotted
+FAILED tests/test_cl77_2_phase_ledger.py::test_twin_a_lost_snapshot_enters_at_its_capped_p_never_lower
+FAILED tests/test_cl77_2_phase_ledger.py::test_twin_the_nightly_continuation_spends_a_deterministic_budget
+FAILED tests/test_cl77_2_phase_ledger.py::test_twin_the_close_record_carries_the_per_look_passes_and_judge_promotions
+8 failed in 4.71s

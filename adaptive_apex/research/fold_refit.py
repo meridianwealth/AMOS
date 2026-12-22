@@ -120,6 +120,11 @@ class ScreenReading:
     #: F08 / R-CL22-1: the calibrated reading's result line (its p-value first),
     #: "" for the coin
     line: str = ""
+    #: F08 / CL-77, R-CL77-2 W1b (PROVISIONAL): the look's phase-end p
+    #: (`screen_core.PhaseP`) when the caller asked for one with
+    #: `Calibration.phase_cap`; a READING for `phase_ledger`, never the verdict,
+    #: and never in `line` (the pool's row is the same bytes with or without it)
+    phase: Optional[object] = None
 
 
 @dataclass(frozen=True)
@@ -137,6 +142,12 @@ class Calibration:
     holdout_is_thin: bool = False
     available_marks: Tuple[str, ...] = ()
     look: str = ""
+    #: F08 / CL-77, R-CL77-2 W1b (PROVISIONAL): passed to `run_screen` as its
+    #: `phase_cap`. The sweep's own look sets `screen_core.CALIBRATION_DRAWS`,
+    #: which costs no draw past the verdict's and SNAPSHOTS a look whose
+    #: 999-draw p is at or below 0.010 (g < h); `phase_ledger`'s nightly job
+    #: continues it. None (a fold's re-ask, every other caller): no phase p.
+    phase_cap: Optional[int] = None
 
 
 def screen(series: Sequence, posmap: Mapping[int, object],
@@ -158,7 +169,8 @@ def screen(series: Sequence, posmap: Mapping[int, object],
             instrument=calibrate.instrument, trial_id=calibrate.trial_id,
             total_bars=calibrate.total_bars,
             holdout_is_thin=calibrate.holdout_is_thin,
-            available_marks=calibrate.available_marks, look=calibrate.look)[0]
+            available_marks=calibrate.available_marks, look=calibrate.look,
+            phase_cap=calibrate.phase_cap)[0]
     on_r, off_r = [], []
     for d in dates:
         i = iidx[d]
@@ -201,7 +213,8 @@ def calibrated_screen(series: Sequence, posmap: Mapping[int, object],
                       iidx: Mapping[str, int], dates: Sequence[str], *,
                       warmup: int, shape: str, instrument: str, trial_id: str,
                       total_bars: int, holdout_is_thin: bool = False,
-                      available_marks: Sequence[str] = (), look: str = ""):
+                      available_marks: Sequence[str] = (), look: str = "",
+                      phase_cap: Optional[int] = None):
     """F08 / CL-22, CL-76 (ratified, ledger addendum 1095; recorded 1581): the
     sweep's REGISTERED screen through `screen_core.run_screen`, the per-shape
     statistic calibrated against its own null at the ruled 5% false-pass level,
@@ -227,12 +240,17 @@ def calibrated_screen(series: Sequence, posmap: Mapping[int, object],
         frame = screen_frame(series, posmap, iidx, dates, warmup=warmup,
                              total_bars=total_bars, holdout_is_thin=holdout_is_thin)
         out = sc.run_screen(instrument=instrument, shape=shape, trial_id=trial_id,
-                            frame=frame, seed=seed, available_marks=available_marks)
+                            frame=frame, seed=seed, available_marks=available_marks,
+                            phase_cap=phase_cap)
     except (sc.ScreenRefused, SpecSilent) as exc:
         why = f"screen refused: {type(exc).__name__}: {exc}"[:300]
         return ScreenReading(False, coin.m_on, coin.m_off, why, why), why
-    line = out.result_summary()
-    return ScreenReading(bool(out.present), coin.m_on, coin.m_off, "", line), line
+    # R-CL77-2 W1b: the pool's line is the line without the phase p, so a row
+    # written with the snapshot on is byte-identical to one written without it
+    import dataclasses as _dc
+    line = _dc.replace(out, phase=None).result_summary()
+    return ScreenReading(bool(out.present), coin.m_on, coin.m_off, "", line,
+                         phase=out.phase), line
 
 
 def max_hold_bars(positions: Mapping[str, Sequence], upto: int) -> int:
