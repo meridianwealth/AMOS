@@ -127091,3 +127091,22 @@ LEFTOVERS:
 RULINGS: none. An own-regression fix in a health reader, not a parked class.
 
 FILES. `adaptive_apex/health/governance_interval.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/R-CL1495-salted-cache-key.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1829 — F06-TRIAL-REGISTRY-BLANK-SLOTS hand #6 (CL-1469, CL-1479, CL-1498): the close's record, all three rows FIXED; CL-1498's door lines landed (2144535e) (session A13, worktree wt-A13, 2026-12-22)
+
+**The hand.** amos-assistant re-handed F06 as #6 on 2026-12-22, listing CL-1469, CL-1479 and CL-1498. #5 had omitted CL-1498, logged while F06 was released. Nothing is built here: this addendum is the close's record for the re-hand.
+
+- CL-1469: FIXED at 77d75999, addendum 1793.
+- CL-1479 and CL-1498: FIXED at ec2f8227, addendum 1823. The dated correction was run live 2026-12-21: 91 written, 0 refused, and the live pool reads 0 unlabelled `-NESTED` trials (evidence@8bdd91c55fa6).
+- CL-1498's door lines (`FAULT_CLASS` "CL-1498": "K16" in `adaptive_apex/health/benchmark.py`; "1498" in F06's rows in `tools/fold_clusters.py`) waited on A2/F35's claim. They landed at 2144535e, re-applied by hand from `research/data/R-CL1479/cl1498_door_lines.patch` because the context had moved.
+- Fold note `adaptive_apex/governance/fold_notes/F06-TRIAL-REGISTRY-BLANK-SLOTS.json`: 1469, 1479 and 1498 DONE (be8efd15). Vault cells: bad81c5 (CL-1479, CL-1498), the CL-1498 row in f4cdc8f.
+
+RULINGS: none given in this addendum, none needed (all three rows eng, no ruling).
+
+LEFTOVERS:
+* the nested regime-weight trial carries F06's regime label: built in 77d75999. `FIXED CL-1469`
+* the 91 `-NESTED` trials written without a label carry it through a dated correction read from their own judged rows: built in ec2f8227 and run live. `FIXED CL-1479`
+* the trial registry's writer dropped `registered_on`: built in ec2f8227. `FIXED CL-1498`
+* the loops write unlabelled `-NESTED` trials until a release carries 77d75999; amos-assistant holds the idempotent re-run of `scripts/correct_nested_regime_labels.py --write` for that adoption. `LIMIT — release cadence, CL-244`
+
+FILES. `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (2144535e); `MILESTONE_LEDGER.md` (this addendum)
