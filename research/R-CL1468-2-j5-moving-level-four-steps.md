@@ -9,7 +9,9 @@ nothing is built and nothing about the gate is changed (R3).
 
 ~~Four-step: step 1 of 4~~ (struck 2026-12-22 at step 2)
 
-**Four-step: step 2 of 4**
+~~Four-step: step 2 of 4~~ (struck 2026-12-22 at step 3)
+
+**Four-step: step 3 of 4**
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -149,3 +151,56 @@ snippet on randomized multiple interleaved trials, secondary); Maricq et al., "T
 - Source 2 argues against any one-shot static bar on a noisy measurement, which is O1's state and CL-469's bar; its
   remedy (a series with triage) is not a gate.
 - No source gives a threshold for an idle reading; any census or counter bound is ours to derive from data.
+
+## 3. Step 3 — the options refined from the sources, broken again, and the recommendation
+
+### 3.1 Measured: is the estate ever free of heavy work? (derived from data)
+
+`research/cl1468/estate_census_sampler.py`, record `research/cl1468/estate_census_2026-12-22.jsonl`: every 30 s for an
+hour (2026-12-22 16:59-17:59Z), the python processes whose command line names a heavy job (pytest, a `scripts/mc_` gate,
+a close or release build, `run_specifications`), with their summed CPU over 1 s. 120 samples.
+- **Heavy jobs never stopped:** 11-25 heavy processes in every sample; their summed CPU never fell below 173% (deciles
+  264-911%); machine busy share deciles 0.52-0.93. No idle window this afternoon.
+- **But the night of 2026-12-18 was quiet:** `research/cl1468/busy_samples_2026-12-18.jsonl`, 21:16-23:16Z, busy share
+  deciles 0.054-0.216 (median 0.093). R-CL1468-1's three CPU rounds ran that night, and pooled 51 of 54 pairs read at
+  least 10x even with up to 32 CPU burners added. The quiet-day records (2026-10-22: 14.75x; addendum 1015's solo runs:
+  13.18x) are of the same kind.
+- So the level returns when the estate's own heavy work stops; CPU burners alone do not move it (rounds 1-3, step 1b);
+  memory bandwidth does (step 1b). How often, and for how long, the estate is free of heavy work on a typical night is
+  NOT measured: one quiet two-hour record and one busy hour.
+
+### 3.2 The options broken again with the sources
+
+| Option | Our stores (steps 1, 1b, 3.1) | Sources (step 2) | Standing |
+|---|---|---|---|
+| O1 keep J5 RED, CL-469's bar standing | RED on every promotion since 2026-12-02 | Daly: a static bar on a noisy measurement floods alerts | the fallback |
+| O2 disk-quiet wait | disk load moves the OTHER arm; the natural level does not follow disk busy | Bulej s.4.5: different-bottleneck arms | **broken** |
+| O3 census window: read J5 only when the estate's own heavy jobs are below a bound, with a bounded wait; else UNMEASURED-LOAD, with a count that pages | the level is near 13x when the estate is quiet (12-18 night, 10-22, 1015) and falls when heavy jobs run; a census sees heavy jobs, which CPU busy share cannot weigh by kind | Daly's canary reads the test system's own state; Leitner & Cito and Duplyakin argue that time-of-day or quiet need not bring a level back (in clouds with other tenants' load, or no load) | **stands**, unmeasured on how often the window comes |
+| O4 a reference arm measured beside SHARED | — | Bulej: a same-run reference cancels only same-bottleneck load | broken on CL-469 (1), a settled ruling |
+| O6 (new) read J5 with the ESTATE paused: the gate takes an estate-wide lock that heavy jobs wait on for J5's 30 s | would make its own window | none | **refuted:** a gate that stops every session's work reaches outside its own run; a governance act far beyond CL-469's "solo" |
+
+### 3.3 Break-test (addendum 411's seven), on O3
+
+- **Reused holdout:** the quiet-night readings were not read under a census; step 4 reads J5 fresh, inside and outside
+  census windows, on runs it pre-registers.
+- **Hindsight labels:** "heavy" is a list of command-line kinds fixed in the sampler before step 4; the bound on their CPU
+  is fixed in the pre-registration before any step-4 run.
+- **Small N per cell:** one quiet record and one busy hour. Step 4 must run over a whole night.
+- **Uncounted trials:** every J5 read so far is listed in R-CL1468-1 and here (3 CPU rounds, the ratio-bound round, the
+  disk and mem samplers); none is scored by O3.
+- **Cost differences:** none; it is a gate's reading.
+- **A settled ruling it re-opens:** CL-469 (2) READ SOLO, read as "solo on the machine". That is the ask (46.3 route on
+  CL-469's reading); the 10x bar of CL-469 (1) does not move.
+- **An existing module it duplicates:** the release gate's `SOLO_GATES` and `gate_slot` serialise gates within the
+  estate's gate runs; neither sees pytest runs, closes or other sessions' work. The census would sit beside them, not
+  replace them.
+
+### 3.4 Recommendation
+
+**O3: J5 is read when a census of the estate's own heavy jobs shows their summed CPU at or under a bound, waiting at most
+a bound for such a window; if none comes, J5 reads UNMEASURED-LOAD (a named state the promotion carries, never GREEN) and
+a count of consecutive unmeasured nights pages after a bound. The 10x bar stands.** Reason: the level holds near 13x when
+the estate is quiet and falls when its own heavy work runs (steps 1b and 3.1); neither CPU busy share nor disk busy can
+see that work, and a census can. O1 (keep RED) is the fallback if step 4 finds no window or finds J5 below 10x inside
+windows. The three bounds (heavy CPU, wait, unmeasured nights) are new numbers in a decision path; step 4 fixes the first
+two from a night's census before any scored run, and they go to Hussain with the ask.
