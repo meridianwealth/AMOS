@@ -373,3 +373,32 @@ intraday cells (daily only); the open cause of the store's `sample_sufficiency:P
 This note is not READY (F230 stopped at step 15). Its step 3 must be re-read on these marks before any ask.
 
 *Same day, grading per amos-assistant's step-2 answer:* Petersen 2009 is graded as a THIRD-PARTY copy of the complete published paper. Kleinberg is graded as NBER w23180, the working paper, and Bailey & Lopez de Prado as the SSRN working version; neither is graded as its published article. Each claim this note takes from them is the framing of the paper itself: outcomes are observed only for released defendants, and MinTRL tests "skill beyond a given threshold". No claim rests on a figure or wording that could differ in the published text.
+
+*Dated note, 2026-12-22 (A9; full texts supplied by Hussain through amos-assistant, read locally, PDFs not committed):*
+three of the NOT USED sources are now read in full, and their marks are lifted only for what each text says.
+* **Andrikogiannopoulou & Papakonstantinou 2019**, J. Finance 74(5), King's Research Portal peer-reviewed version,
+  `OneDrive\READING LIST FOR EDGE\A9\ReassessingFalseDiscoveries.pdf` (sha256 `0af35a930858`), 34 pages via pypdf.
+  The row-152 quote is FOUND verbatim in the abstract: *"65% of funds with economically large alphas of ±2% are
+  misclassified as zero-alpha"*; and in the body: *"while the number of observations per fund affects the
+  estimator's accuracy, the number of funds itself does not, as it does not affect the signal-to-noise ratio."*
+  The row's reading (**against**: at low power the aggregate reads non-nulls as nulls) STANDS on the full text.
+* **The SSRN file is the Barras, Scaillet & Wermers reply**, not Wiecki: *"Reassessing False Discoveries in Mutual
+  Fund Performance: Skill, Luck, or Lack of Power? A Reply"*, version of March 11, 2019,
+  `...\A9\SSRN-id3439231.pdf` (sha256 `b0ca30dbffd4`), 40 pages. **Row 153's "32%" is NOT the reply's figure and
+  is corrected here:** the reply reports misclassification *"a much lower 41% (38-44%)"* in the BSW sample and
+  *"near 29% for all funds (27-32%), and merely 18% among large cap funds (17-20%)"* in the updated sample; 32% is
+  only the upper end of one interval. Row 153's "improves with LONGER samples" overstates the text: the reply's
+  table shows a minimum of 120 observations lowering the rate (its "Min. Obs. (120)" row), and argues that
+  lower-alpha funds come *"with ... a longer return history"*. Its reading (concedes the mechanism, disputes the
+  size) stands. Wiecki et al. 2016 stays NOT USED (not supplied).
+* **Rogan & Gladen 1978**, Am. J. Epidemiol. 107(1):71-76, a scan with no text layer,
+  `...\A9\107-1-71.pdf` (sha256 `d7d55b4b23e0`), read page by page from its images. Row 156's quote is FOUND
+  in the abstract: *"frequency of positive tests is shown to be a bad estimate, and the necessary adjustments are
+  given."* The adjustment (p. 73): p̂ = (t + β − 1)/(α + β − 1), *"unbiased if α and β are known. If they must also be
+  estimated, then p̂ is again biased, but to a much smaller degree than t"*. The row's reading (correct an
+  aggregate by the test's error rates) STANDS.
+
+**Does anything move?** No option or recommendation of this note rested on these three (the NOT USED rule held),
+and the full texts support each row's reading. One figure moves: row 153's 32% becomes 41% (BSW sample) / about 29%
+(updated sample). The note is still not READY (F230 at step 15); its step 3 is re-read on these marks when F230
+resumes. Lo 2002 and Hand & Henley 1993 stay NOT USED.

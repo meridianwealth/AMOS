@@ -377,3 +377,17 @@ final bytes on seeds 7, 11 and 20261221 at 300 worlds: each output is identical 
 The R1 and V1 checker records (spend under addendum 1809) are committed with this note: R1 read all
 five sources as SUMMARY-ONLY or UNFETCHABLE (no quote contradicted); V1 found no claim WRONG.
 *Dated note, 2026-12-22 (addendum 1833, Hussain: "can we make sure if you need access to literature you ask instead of reading abstracts"; FIX_DRILL 33009f51; session A9, hand F28):* every external source below was re-read against FULL TEXT, downloaded raw and extracted locally (pypdf / HTML strip), cited by URL and sha256 prefix. A source counts only on its full text. Result: all five USED sources are now read in full, and every quote the note rests on is in the full text. Cameron & Miller 2015, author's Feb 2015 version (`a2d6ef5622b5`): the rejection rates ".068, .081, .118, and .208" are on p.24, and "T(G-1) critical values" is on p.23. Keiding & Clayton 2014, arXiv:1503.02853 (`a9a4198fa6a2`): the quote is on p.1. The clause "says nothing about which population a rule should govern" is THIS NOTE'S INFERENCE, not the text's. Xie et al., arXiv:2104.04186 (`48da34058eba`): on p.4. Johari, Pekelis & Walsh, arXiv:1512.04922 (`5c2d29ac4846`): on p.1. Chang et al. 2017, JDM 12(6), Cambridge open access (`ea78f477549e`): on p.1 (journal p.610). The R1 checker's SUMMARY-ONLY reading of these five is superseded by this full read. Nothing the note recommends moves. Lan & DeMets 1983 stays NOT USED (paywalled, requested of Hussain). Lakkaraju et al. 2017 is now read in full (`ccc62a45799c`, cs.stanford.edu/~jure/pubs/contraction-kdd17.pdf). It stays NOT USED here because this note rests nothing on it. Aiyer et al. 2023 and the unread row stay NOT USED.
+
+*Dated note, 2026-12-22 (A9; full text supplied by Hussain through amos-assistant, read locally, PDF not committed):*
+**Lan & DeMets (1983), Biometrika 70(3):659-663**, `OneDrive\READING LIST FOR EDGE\Statistical and
+sequential\70-3-659.pdf` (sha256 `2b7c2e3dda29`), 5 pages via pypdf, read in full. Its NOT USED mark is lifted.
+What it says: *"it is widely recognized that when statistical data analyses are performed repeatedly, some
+adjustment has to be made to maintain the probability of type I error at a specified level"*. It proposes a
+spending function *"a*(t), which characterizes the rate at which the error level a is spent"*, so that a boundary
+*"does not depend on the future decision times or the total number of decision times."* **What it moves (a
+reading, not the recommendation):** R-CL1139-1 reads R-F08-2's 0.22 re-open trigger EVERY NIGHT. That is a
+repeated look at one threshold, and by this source an unadjusted nightly re-read raises the chance of a false
+"MET" above the level a single read carries. The trigger is a ruled point-estimate comparison (addendum 708),
+not a test at a stated level, so nothing here re-opens it. But the MET reading asked of Hussain (0.2417 on the
+GATE-decided rows) should be read as one of many nightly looks, not as a single test. Flagged to amos-assistant;
+no figure or option of this note changes.
