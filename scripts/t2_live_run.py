@@ -1828,10 +1828,28 @@ def main() -> int:
         pooled = list(pool.values) if pool is not None else fills
         het = pool.heterogeneity if pool is not None else None
         _d_range = _d_ranges.get(_keys[sid][1] if sid in _keys else _venue)
+        # F03 / CL-1171 (O4r): the family plan's rate over the paper span, as
+        # INFORMATION for (b) (never a gate). The span runs from the strategy's
+        # T1 admission (`verified_on`) to the judge day; a row without either
+        # carries no plan.
+        _b_plan = None
+        try:
+            import datetime as _bdt
+            _b_from = str(s.get("verified_on") or "")[:10]
+            if sesoi.get("N") and _b_from:
+                _b_plan = {"N_rt_per_yr": float(sesoi["N"]),
+                           "years": max((_bdt.date.fromisoformat(str(args.as_of)[:10])
+                                         - _bdt.date.fromisoformat(_b_from)).days, 1) / 365.25,
+                           "source": f"sesoi.N ({sesoi.get('profile_source', '')}) "
+                                     f"from verified_on {_b_from}"}
+        except (TypeError, ValueError):
+            _b_plan = None
         gate = t2_promotion_gate(
             parity_streak_unbroken=_parity_streak_unbroken(sid),
             paper_trade_count=len(fills),
-            expected_trade_range=(1, 10 ** 6),
+            # F03 / CL-1171 (O4r, addendum 1863): no range is passed; (b) reads
+            # NOT CHECKED and carries the family plan's departure as information
+            trade_count_plan=_b_plan,
             paper_shortfall_mean_bps=(sum(fills) / len(fills)
                                       if fills else None),
             cost_dial_bps=allin,
@@ -1894,7 +1912,7 @@ def main() -> int:
             status[sid] = {"state": "HOLDING_AT_T1", "why": gate.reason,
                            "n_fills": len(fills), "budget": budget,
                            "pool": pool_report, "cost": cost_report,
-                           "sesoi": sesoi}
+                           "sesoi": sesoi, "b_trade_count": gate.b_trade_count}
             continue
         # F176 / CL-1184 (R-CL1184-1, PROVISIONAL): a creation pass no weekly batch control
         # judged is REFUSED as creation evidence; it holds at T1 and stays in the paper book.

@@ -42,7 +42,9 @@ def test_the_gate_passes_on_all_four_ruled_conditions():
 
 def test_each_condition_fails_the_gate_alone():
     assert not _gate(parity_streak_unbroken=False).passed
-    assert not _gate(paper_trade_count=0).passed
+    # F03 / CL-1171 (O4r, RULED addendum 1863): (b) gates nothing, so a zero-fill
+    # strategy is refused by (c), which has no shortfall mean to read
+    assert not _gate(paper_trade_count=0, paper_shortfall_mean_bps=None).passed
     assert not _gate(paper_shortfall_mean_bps=50.0).passed          # > dial
     assert not _gate(pooled_shortfalls_bps=[6.0] * 10).passed       # n < 30
     r = _gate(pooled_shortfalls_bps=[6.0] * 10)

@@ -1,0 +1,10 @@
+plants on HEAD 75137b80 (promotion_judge and t2_live_run from git show HEAD)
+test_plant_a_count_far_outside_a_supplied_range_refuses_nothing: FAIL AssertionError: 
+test_plant_b_is_never_a_condition_and_never_reads_MET: FAIL AssertionError: {'a_parity_streak_unbroken': True, 'b_trade_count_in_range': True, 'c_shortfall_mean_insid
+test_plant_no_plan_reads_not_checked_with_no_plan: FAIL AttributeError: module 'adaptive_apex.testing.promotion_judge_head' has no attribute 'trade_count_reading'
+test_plant_the_T2_runner_passes_no_range: FAIL AssertionError: 
+test_plant_the_family_plan_departure_is_information_matching_the_census: FAIL AttributeError: module 'adaptive_apex.testing.promotion_judge_head' has no attribute 'trade_count_reading'
+test_plant_the_reason_says_b_was_not_checked: FAIL AssertionError: 
+test_twin_a_healthy_strategy_still_passes: PASS
+test_twin_each_other_condition_still_refuses_alone: PASS
+test_twin_zero_fills_with_no_shortfall_mean_never_promotes: PASS

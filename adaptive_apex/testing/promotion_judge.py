@@ -364,12 +364,68 @@ class T2GateResult:
     #: F277 / CL-1086 (R-CL1086-2): the width condition (d) stopped on ("plug-in" or
     #: "PrPl-EB [lo, hi]"), None below the floor.
     d_stop_basis: Optional[str] = None
+    #: F03 / CL-1171 (R-CL1171-1 O4r, RULED addendum 1863): condition (b)'s
+    #: reading, NOT CHECKED, with its unit and the family-plan departure as
+    #: information (`trade_count_reading`). It is never in `conditions`.
+    b_trade_count: Optional[Mapping] = None
+
+
+def trade_count_reading(paper_trade_count: int, *,
+                        plan: Optional[Mapping] = None) -> dict:
+    """Condition (b) as RULED (F03 / CL-1171, R-CL1171-1 option O4r, Hussain
+    "ys for ruling 3", ledger addendum 1863): **NOT CHECKED, never MET, and it
+    gates nothing** until a spec's own in-sample fill rate is stored (then
+    O2's two-sample exact Poisson test, a later row). Until this, (b) was
+    `1 <= count <= 10 ** 6` and read MET for every strategy with one fill.
+
+    The UNIT is fills (legs): a round trip is two, a buy-and-hold one.
+    `plan`, where the caller has it, is the family plan's rate and the paper
+    span: {"N_rt_per_yr": float, "years": float, "source": str}. It is
+    reported as INFORMATION, read by no gate: the expected fills (2 x N x
+    years), the ratio and the exact one-sample Poisson tails. Why it is not a
+    gate: at 0.2-5 expected fills a Poisson test detects only multi-fold
+    departures (Krishnamoorthy & Thomson 2004), and under clustered fills a
+    99% family-plan band refused 8.7-10.1% of strategies trading as planned
+    (gate scripts/mc_cl1171_b_not_checked.py, results da04ad34). Research:
+    research/R-CL1171-1-trade-range-four-steps.md."""
+    import math
+    n = int(paper_trade_count)
+    out = {"reading": "NOT CHECKED", "unit": "fills (legs: a round trip is 2)",
+           "count": n, "gates": False,
+           "why": ("no spec in-sample fill rate is stored; the family plan is "
+                   "information only (R-CL1171-1 O4r, addendum 1863)")}
+    try:
+        N = float((plan or {}).get("N_rt_per_yr"))
+        yrs = float((plan or {}).get("years"))
+    except (TypeError, ValueError):
+        out["plan"] = None
+        return out
+    if not (N > 0 and yrs > 0):
+        out["plan"] = None
+        return out
+    lam = 2.0 * N * yrs
+
+    def cdf(k):
+        if k < 0:
+            return 0.0
+        s, t = 0.0, math.exp(-lam)
+        for i in range(k + 1):
+            s += t
+            t *= lam / (i + 1)
+        return min(s, 1.0)
+    out["plan"] = {"N_rt_per_yr": round(N, 4), "years": round(yrs, 4),
+                   "source": str((plan or {}).get("source") or ""),
+                   "expected_fills": round(lam, 3),
+                   "ratio": round(n / lam, 3),
+                   "p_at_most": round(cdf(n), 6),
+                   "p_at_least": round(1.0 - cdf(n - 1), 6)}
+    return out
 
 
 def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       paper_trade_count: int,
-                      expected_trade_range: Sequence,
-                      paper_shortfall_mean_bps: Optional[float],
+                      expected_trade_range: Optional[Sequence] = None,
+                      paper_shortfall_mean_bps: Optional[float] = None,
                       cost_dial_bps: float,
                       pooled_shortfalls_bps: Sequence,
                       own_shortfalls_bps: Optional[Sequence] = None,
@@ -380,10 +436,14 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       measured_spread_absent_reason: Optional[str] = None,
                       horizon_wait_reason: Optional[str] = None,
                       first_tradable_wait_reason: Optional[str] = None,
-                      shortfall_range_bps: Optional[Tuple[float, float]] = None
+                      shortfall_range_bps: Optional[Tuple[float, float]] = None,
+                      trade_count_plan: Optional[Mapping] = None
                       ) -> T2GateResult:
-    """(a) T0 parity streak unbroken through T1; (b) paper trade count
-    within the spec's expected range; (c) the strategy's paper shortfall
+    """(a) T0 parity streak unbroken through T1; (b) ~~paper trade count
+    within the spec's expected range~~ *(F03 / CL-1171, RULED O4r, addendum
+    1863: NOT CHECKED and in no condition until a spec's in-sample fill rate
+    is stored; `trade_count_reading` carries it on the result, and
+    `expected_trade_range` is accepted and not read)*; (c) the strategy's paper shortfall
     is CONTAINED in the F28 cost dial — `abs(mean) + hw <= dial` with an
     anytime-valid half-width (item 12, `testing/containment.py`,
     PROVISIONAL under the 2026-09-19 ruling until real dispersion exists
@@ -443,7 +503,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     bars, never refused for it). `first_tradable_wait_reason` is the caller's
     lookup (`research/convention_recheck.wait_reason`); set, it REFUSES the
     gate. None leaves (i) met and every existing caller unchanged."""
-    lo, hi = expected_trade_range
+    # F03 / CL-1171 (O4r, addendum 1863): (b) is read, recorded and never gated.
+    b_reading = trade_count_reading(paper_trade_count, plan=trade_count_plan)
     # F277 / CL-1086 (R-CL1086-2): the venue's declared range, when the caller supplies it,
     # puts (d) on the empirical-Bernstein width (`shortfall_ci_gate`'s docstring); None keeps the
     # plug-in stop and every existing caller unchanged.
@@ -452,7 +513,6 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                            shortfall_range_bps=shortfall_range_bps)
     conditions = {
         "a_parity_streak_unbroken": bool(parity_streak_unbroken),
-        "b_trade_count_in_range": bool(lo <= paper_trade_count <= hi),
     }
     containment = None
     if own_shortfalls_bps is not None:
@@ -507,8 +567,10 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                    if measured_spread_absent_reason else "")
                 + (f"; {horizon_wait_reason}" if horizon_wait_reason else "")
                 + (f"; {first_tradable_wait_reason}"
-                   if first_tradable_wait_reason else "")),
-        containment=containment, d_stop_basis=ci.stop_basis)
+                   if first_tradable_wait_reason else "")
+                + f"; (b) NOT CHECKED: {paper_trade_count} fill(s), gates nothing (CL-1171)"),
+        containment=containment, d_stop_basis=ci.stop_basis,
+        b_trade_count=b_reading)
 
 
 def exchange_rate_from_measurement(*, paper_shortfalls_bps: Sequence,
