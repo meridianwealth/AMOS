@@ -128734,3 +128734,21 @@ LEFTOVERS:
 - whether Kraken's excursion reads are real touches or depleted or stale depth snapshots, carried from addendum 1832 — `LIMIT — no second-source quote at the read instants`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1874 — F17 hand #4 (CL-1138, CL-1146, CL-1211): nothing to build, all three rows were FIXED at aee879f1 under addendum 1719; this hand records the re-verification so the close can run (session A10, worktree wt-A10, 2026-12-22)
+
+**The hand.** Dispatched 2026-12-22 at A10's close submit F53-20261222T201053Z-604, from batch B-2026-12-22b (Hussain, "do"): F17-CREATION-FEEDBACK-CIRCUIT, rows CL-1138, CL-1146, CL-1211.
+
+**What was found.** All three register Status cells already read FIXED 2026-12-11 (F17, session A9, build aee879f1, addendum 1719). A9 submitted the close as F17-20261211T204859Z-514. amos-assistant cancelled it on 2026-12-22 in the stale-close sweep (Hussain, "do"). The reason recorded was *"the cluster has open rows, so this queued close is certain to fail R"*. At 84b3b561, `tools/handoff_check.py F17-CREATION-FEEDBACK-CIRCUIT --no-tests` reads *"ok  R  every row folded"* and *"ok  B  board DONE"*. The fold note `adaptive_apex/governance/fold_notes/F17-CREATION-FEEDBACK-CIRCUIT.json` cites addendum 1719 and disposes the three rows DONE. The checks that failed were A, L and H, which want a record from this hand, and T, which was not run under --no-tests.
+
+**Re-verification at HEAD.** `tests/test_cl1138_cl1146_cl1211_decay_learning.py`, the build's proof: 11 collected, 11 passed at 141a2e45 and again at 84b3b561. Commits since aee879f1 touch `boundary_learning.py` and its neighbours (85ff6479 F283/CL-1134, c69f5410 F330/CL-1411, 5b803fce F283/CL-1458). None of them moves the proof.
+
+**Change.** None. No code, no figure, no register cell moves.
+
+**Learn (step 23).** A sweep that cancels a queued close for "open rows" should read check R first. Here R read every row folded.
+
+RULINGS: none yet; none needed (a record of re-verification, no code, no figure).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: none
