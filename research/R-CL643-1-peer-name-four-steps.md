@@ -173,3 +173,27 @@ A spare is a pre-started daemon process waiting to become the next background se
 - C3. **Apply C1 to every act whose cwd is a WORKTREE bound to an engineering session, whatever the name's source.** This reaches the interactive builders too (15 of the 18 live sessions are interactive, all `"user"`). It matches the words *"one builder in one worktree at one time"* more fully than C1, which guards only the background path. No live case breaks it now: every worktree but wt-A14 holds one non-spare entry, and wt-A14's second entry is its spare.
 
 Left for step 3: C1 (as specified) and C3 (the wider reading of his words). C0 and C2 are broken.
+
+## 7. Step 3 (restated) — the recommendation with Hussain's condition built in
+
+**RECOMMENDATION: O2 + C3.** This restates section 3. Section 5's results stand as the evidence for O2's half.
+
+1. **O2, unchanged.** A `"peer"` name counts as declared only for a background session whose recorded cwd is the worktree the board binds to that name.
+2. **C3, the hard condition.** The claim, commit and close routes REFUSE an act whose acting session started in a worktree bound to an ENGINEERING session (`session_binding.bindings`, role engineering, not the shared tree) while more than one LIVE, NON-SPARE registry entry has that worktree as its cwd. Live means `is_alive`, the pid and its creation time. Non-spare means the entry does not read `"spare": true`. Any name, any kind, any source counts.
+3. **CL-656 stays as ruled.** Two live sessions under one declared name are refused wherever they are.
+4. **Spares are named, not hidden.** A live spare in the tree is printed as a detection (*"a daemon spare, not a session, not counted"*), so it is neither a false refusal nor a silent hole. A spare that becomes a session loses its flag and counts from that moment.
+
+**Why C3 over C1.** C1 guards only the background path. Hussain's words, *"one builder in one worktree at one time"*, name the builder, not how it was started, and 15 of 18 live builders are interactive. C3 is C1 extended to them. It costs nothing new to read: the cwd and `spare` are in the same registry entry, and the binding is the board the route already reads. **If he wants only what the assistant specified, C1 is the subset**, and the build differs by one condition.
+
+**Refinements, from step 1 (b):**
+- R5. The shared tree is outside C3 (break (c)). Its roles are bound by role, and the assistant's governance commits run there by design.
+- R6. Fail closed on the condition. If the board cannot be read, the reading names it, and no vouching happens (R1). C3 then reads the cwd against a board it could not read, so it cannot apply, and it says so.
+- R7. The refusal text names every counted entry (file, name, kind, pid) and every spare it skipped, so the collision can be found and closed.
+
+**What could make it wrong (for the second step 4):**
+- (iv) two non-spare sessions in one bound worktree where an act is ALLOWED;
+- (v) a single builder in its bound worktree beside a spare where an act is REFUSED;
+- (vi) a namesake in ANOTHER tree where an act is ALLOWED (CL-656);
+- (vii) an assistant act in the shared tree, with its roles and spares, where it is REFUSED.
+
+Bars, a priori: **0** on each of (iv) to (vii) for O2 + C3, on two fixed seeds and one fresh seed. O2 alone, without C3, must be RED on (iv) (the plant). C0, counting spares, must be RED on (v) (the twin).
