@@ -4068,6 +4068,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a holiday rule dated today is read for every past year: the calendar
     # answers a past date with a later rule
     "CL-1517": "K11",
+    # a standing loop reads a cache file with a plain open outside the pair
+    # door (F284 benchmark read)
+    "CL-1509": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
