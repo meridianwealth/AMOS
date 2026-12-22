@@ -127237,3 +127237,12 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: R-CL1436-1 (CL-1465, CL-1436) — RULED by Hussain, 2026-12-21: *"yes for ruling 1"* (crowding v2 into the attention index). R-CL1416-1 Q2 (CL-1416) — RULED by Hussain, 2026-12-21: *"yes for ruling 2"* (keep the 2026-09-01 pre-registration; (b) by its words, mix-standardised; no power re-ruling). R-CL1476-1 (CL-1476) — RULED by Hussain, 2026-12-22: *"ruling 3 yes on recommndation"* (warn at a third of the limit, receipt only). R-CL1135-1 (CL-1135) — RULED by Hussain, 2026-12-22: *"yes"* (E3X-K as stated). R-CL1169-1 (CL-1169) — RULED NOT ADOPTED by Hussain, 2026-12-22: *"leave it as it is for ruling 5"*. The sign-off readers stay as they are, K3' is not built, and CL-1169 stays open on this answer. R-CL1170-1 (CL-1170) — RULED NOT ADOPTED by Hussain, 2026-12-22: *"leave it as it is as well"*. g1_ready stays undated, G3' is not built, and CL-1170 stays open on this answer. K2 was set aside as moot and is not ruled here. With both rulings declined, the BTC-USD/kraken Sharia screening record that expired on 2026-11-30 stays unflagged by these readers. Renewing it remains Hussain's act.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1835 — R-CL1169-1 and R-CL1170-1: addendum 1834's two not-adopted answers restated one row per sentence, so the register can bind each quote to its row (2026-12-22)
+
+*Session amos-assistant, worktree wt-amos-assistant. tools/record_ruling.py refused CL-1169 and CL-1170 on addendum 1834 (CL-1066): its RULINGS line carries six quotes, and the tool could not read which quote belonged to each of these two rows. Nothing new is ruled here. The words are Hussain's from the same sitting, quoted in addendum 1834 and repeated below unchanged.*
+
+RULINGS: R-CL1169-1 (CL-1169) — RULED by Hussain, 2026-12-22: *"leave it as it is for ruling 5"*. K3' is not adopted, and the sign-off readers stay as they are.
+R-CL1170-1 (CL-1170) — RULED by Hussain, 2026-12-22: *"leave it as it is as well"*. G3' is not adopted, and g1_ready stays undated.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
