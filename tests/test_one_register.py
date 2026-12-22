@@ -3112,6 +3112,8 @@ FOLDED_CL_IDS = frozenset({
     "1135",  # FOLDED_DONE - a timing route sized on its intercept over its own instrument held, RULED R-CL1135-1 (F284, f787926b, addendum 1844)
     "1509",  # FOLDED_DONE - F284's benchmark read goes through the shared-read door, not a plain open (F284, 79915398, addendum 1844)
     "1501",  # FOLDED_DONE - T-R9 applied on the book before every entry at both live senders (F268, 93347e49, addendum 1867)
+    "1208",  # FOLDED_DONE - the probe re-sends a SELL only on a TRANSIENT answer, retries reads only once accepted (F268, afdd305c, addendum 1868)
+    "1209",  # FOLDED_DONE - the probe guards raise ProbeHalt, no bare assert (F268, afdd305c, addendum 1868)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

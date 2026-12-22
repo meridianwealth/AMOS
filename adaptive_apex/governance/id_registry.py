@@ -3654,6 +3654,10 @@ CL_DISPOSITION: dict = {
     # F268 / CL-1501 (session A3, 2026-12-22): T-R9 applied on the book before every entry at both live senders
     # (runtime/account_cash.py over t2_live_gate.net_book_check). Build 93347e49, ledger addendum 1867
     "1501": FOLDED_DONE,
+    # F268 / CL-1208, CL-1209 (session A3, 2026-12-22): the weekly probe re-sends a SELL only when the venue proves
+    # it was not placed, and its guards raise explicitly (survive -O). Build afdd305c, ledger addendum 1868
+    "1208": FOLDED_DONE,
+    "1209": FOLDED_DONE,
 }
 
 
