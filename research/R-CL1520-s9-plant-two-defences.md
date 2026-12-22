@@ -300,3 +300,40 @@ the planted runs and the reconciliation agree on O1. The sources disagree, for t
 and is carried to its own row.
 
 **Four-step: READY**
+
+
+## 10. Step 4e: pre-registration 3 (fixed before the gate runs on its seeds)
+
+*Why a third one, and why its seeds are new:* ask_readiness read pre-registration 2 NOT READY on form,
+not on outcome. Its blob pins split the path and the blob over two lines, so neither gate under test
+read as pinned (G1). Its records carried no feasibility block (F2, o4e, addendum 1542). Pre-registration
+2's GREEN stays on the record and is not the result this ask rests on. Criteria and outcome rule are
+unchanged. The new wrapper adds only the block, declared before scoring.
+
+**Gate:** scripts/mc_cl1520_s9_replant_3.py (the wrapper, committed alone after this section)
+**Gate under test:** `scripts/mc_cl1520_s9_replant.py` at blob `b239255dfbc3798d2d6be625c2e89fd38e19df96`
+**Gate under test:** `scripts/mc_f70_data_acts.py` at blob `e519b48d3641437e1926a034ce700c529d68f70d`
+**Seeds:** 20270305 and 20270306, one run each, records artifacts/mc_cl1520_s9/prereg3_run1.json and
+prereg3_run2.json. Neither seed was run before.
+**Seeds already seen (never scored here):** 20261013, 20270301, 20270302, 20270303, 20270304.
+
+**Deciding inputs:** C1, C2, C4
+
+**Feasibility, declared before scoring.** Each deciding input is counted from its decision times: the
+young, discernible, unrescaled raw S9 worlds the seed builds, with the step on and nothing planted. The
+gate's `ref` and `n` decide which worlds qualify, not the code under test. The floor is 1 (FLOOR).
+
+**Criteria, restated verbatim from pre-registration 1 (57793e8a), nothing moved:**
+- **C1:** `none` reads S9 True.
+- **C2:** `both` reads S9 False with `s9a_young_read_already_adjusted` > 0, so it is red by the fault,
+  not by starvation.
+- **C4:** the whole gate under `both` reads S9 False.
+
+**Outcome rule:** GREEN if C1, C2 and C4 hold on both seeds. Otherwise RED, and O1 is not recommended.
+
+**Reported, deciding nothing, with predictions:**
+- the single-defence arms read S9 True;
+- under `both`, S7 may read False where young-seam rows exist;
+- under `both`, S4 may read False where a step application drops bars (CL-1522, the gate's positional
+  exactness);
+- every other invariant reads True.
