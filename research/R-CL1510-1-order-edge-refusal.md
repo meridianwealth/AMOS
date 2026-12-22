@@ -97,3 +97,35 @@ book, not at our quote, so a wrong quote cannot move the fill. Its two remaining
 **What step 1 leaves standing:** O1 at a band between 10% and 20%, and O4b once `6509` is
 requested. O3 is not a usable control on either venue's present clocks.
 
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| B | US SEC, Rule 15c3-5 (Market Access Rule), 17 CFR 240.15c3-5, eCFR current text (a rule, not research; no seller, graded B because it is practice, not a replicated finding) | (c)(1)(ii): *"Prevent the entry of erroneous orders, by rejecting orders that exceed appropriate price or size parameters, on an order-by-order basis or over a short period of time, or that indicate duplicative orders."* | a pre-send PRICE refusal is the regulated broker practice next to the size bound. It leaves the parameter to the firm ("appropriate"), so it supplies no number |
+| B | Kraken, "Add Order" (`/private/AddOrder`), docs.kraken.com/api-reference/trading/add-order.md (Kraken sells the exchange service) | `nompp`: *"(DEPRECATED) — disabling Market Price Protection for market orders is no longer supported"*; `deadline`: *"after which the matching engine should reject the new order request, in presence of latency or order queueing: min now() + 2 seconds, max now() + 60 seconds"* | Kraken now always protects a market order on its side. A latency bound exists at the venue, as a parameter we do not send |
+| B | Kraken Support, "Market Price Protection", support.kraken.com/hc/en-us/articles/201648183 (same seller; updated 2026-10-30) | *"It will cancel any market order as soon as the bid/ask spread gets unusually wide (when the spread is 2.5-20% of market price, depending on the currency pair). Additionally, market buy orders are subject to a 5% order spending limit."* The table lists XBT/USD 10.00%, BTC/USD at 10.00% and 15.00% (three rows), and BTC/GBP 15.00% | ARGUES THE OTHER WAY for Kraken: the fill is already collared at the venue, so O5 adds little there. But MPP bounds the SPREAD and the walk, not the distance from OUR decision price. It cannot see a wrong instrument or a stale decision |
+| B | LULD Plan, 23rd Amendment (the plan's Participants, the US exchanges that run it, to the SEC, 2023-10-24), cdn.luldplan.com/plans/LULD-Plan-23rd-Amendment.pdf | *"5% for Tier 1 NMS Stocks with a Reference Price more than $3.00"*; *"10% for Tier 2 NMS Stocks with a Reference Price of more than $3.00"*; *"20% for ... a Reference Price equal to $0.75 and up to and including $3.00"*; the Reference Price is *"the arithmetic mean price of Eligible Reported Transactions ... over the immediately preceding five-minute period"*; *"the purpose of having different LULD tiers is to assign price bands that are commensurate with a security's underlying volatility"* | the regulated precedent sets FIXED percentage bands, tiered by volatility class, not a fitted sigma. Its reference is FIVE MINUTES old; ours is a decision price up to a session old. So its 5-10% cannot be carried over: our own measurement (§1) is what scales the band to our horizon |
+| — | IBKR Client Portal "precautionary settings" / price-cap on market orders | not read: interactivebrokers.com refuses automated fetches (403), as for CL-1202's page | **NOT USED.** Whether IBKR itself collars our market orders is unknown, and nothing here rests on it. Asked through amos-assistant with the CL-1202 page |
+
+**Read depth (addendum 1833).** 15c3-5: the whole section, 2026-12-22, from the eCFR renderer
+(sha256 prefix `312df7e4d9b0`). AddOrder: whole, raw markdown, 21,406 bytes, `42a0c28be861`.
+MPP article: the whole article text including its full pair table, `3f7427f3b2e5`. Kraken's SBE
+page (`26ae7260eeb8`) was read whole for its "Price controls" section; it says *"Market-order
+protection is separate and is not represented by `variation`"*, and nothing more rests on it.
+LULD 23rd Amendment (`04d1eaeb33df`, 2,022 text lines): **read in PART**, lines 150-470 (the
+statement of purpose, the current Appendix A parameters, and the study's data and method). The
+quotes above all come from those lines. The rest of the filing (the study's results tables and
+the amendment text) was not read, and nothing rests on it.
+
+**What the sources change in step 1.**
+* They confirm O1's shape: a fixed percentage price check before the send (15c3-5's "price
+  parameters", LULD's tiers).
+* They do not supply its number. LULD's bands are set around a five-minute reference, and ours
+  spans a session; Kraken's MPP percentages bound the spread.
+* They weaken O5 on Kraken (the venue already collars the fill) and leave it open on IBKR (NOT
+  USED).
+* They give no reason to revive O3. Kraken's `deadline` is a send-latency bound at the venue, not
+  a quote-age bound.
+
