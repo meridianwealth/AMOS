@@ -127720,3 +127720,56 @@ LEFTOVERS:
 RULINGS: none yet. The row is `eng` with no ruling owed. The removal acts on a disposable cache (addendum 132).
 
 FILES. `adaptive_apex/data_vendors/legacy_pairs.py`, `scripts/retire_legacy_pairs.py`, `scripts/measure_barclose.py`, `tests/test_cl1477_legacy_pairs.py`, `adaptive_apex/scenarios/decline_staleness.py`, `artifacts/cl1477_legacy_pairs_2026-12-22/`, `research/R-CL1477-legacy-sidecars.md`, `research/data/R-CL1477/` (4f0dec2f, 8de26bc7); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1849 — F355 / CL-1481 + CL-1482 BUILT at 42efc530: the per-scope verification gate is a property of the adapter handle, so the aux producers, the breadth PIT feed and the hand-run fetch scripts are scoped, recorded and enforceable, and every aux vintage row carries its state (session A5, worktree wt-A5, 2026-12-22)
+
+*Session A5, worktree wt-A5. Cluster F355-VERIFICATION-GATE-REACH, rows CL-1481 and CL-1482 (the residual of CL-1201, addendum 1770 LEFTOVERS), dispatched from batch B-2026-12-21 (Hussain, 2026-12-21: "okay approved"); neither row ruling-held. Research `research/R-CL1481-CL1482-verification-gate-reach.md`.*
+
+**THE GAP (R3).** `verification_gate.require_scope` had ONE caller, `market_data._verification_for`, so the per-scope gate CL-1201 built reached only the reads `market_data` makes. A caller holding an adapter passed the vendor-level check and nothing else:
+- `aux_feeds.produce_breadth`;
+- `breadth_pit_feed`;
+- the four scripts CL-1481 names, which also passed the bypass;
+- `scripts/rebuild_breadth_pit.py`, the same mechanism, though the row does not name it.
+
+Their fetches were never scoped. `aux` in `ENFORCED_SCOPES` refused nothing. What they wrote carried no state: 0 of the 110 rows in `data/aux/vintages.jsonl` and 0 of the 658 in `data/aux/breadth_pit/vintages.jsonl` (measured 2026-12-21, live tree, read-only; both stores as held at evidence@0bd92c90c567).
+
+**BUILT (42efc530).**
+- **`verification_gate`:**
+  - `ScopedAdapter`: every `fetch_ohlcv` passes `require_scope` before the vendor is asked, and the call is passed on exactly as made; every other attribute is delegated.
+  - `summarise`: every scope's reading, plus the weakest state.
+  - `scoped`.
+  - `script_adapter`: built on `production_registry`, never the bypass.
+  - `AUX`.
+- **`aux_feeds`:**
+  - `_eodhd` returns the aux-scoped handle, and `produce_breadth` scopes whatever handle it is given.
+  - Each producer returns `verification`. The onchain producer says UNVERIFIED and names its vendor as not EODHD.
+  - `refresh_due` writes the state on the vintage row.
+  - `verification_of` reads a feed's newest state, and says so when a row predates the record, never reading that as VERIFIED.
+- **`breadth_pit_feed`** scopes any handle.
+- **The five scripts** build through `script_adapter` and write the state beside what they fetch.
+- **RECORD mode is unchanged:** `ENFORCED_SCOPES` stays empty, so no read the loops make changes.
+
+**What the mechanism does that the check does not require:**
+- a future adapter caller is gated simply by holding the handle;
+- `aux` is enforceable for the first time;
+- a mixed output (`etf_and_leaders` reads `us_eod` and `crypto`) keeps each scope's reading, never one collapsed word.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1481_cl1482_gate_reach.py`, 10 collected, committed before the fix at b6d71064.
+  - On HEAD code: P1-P7, T2 and T3 RED as planted, held `xfail(strict=True)` at 320f1540 at amos-assistant's word while the claim waited on A15/F47. T1 GREEN. T1 was repaired at c5ccd5d9: the test, not the code, had lagged A15's 19d83335.
+  - After the fix: 10 passed, with the marks removed in 42efc530.
+- **Neighbours** (`test_cl1480_breadth_break_reading`, `test_cl1201_verification_scope`): 28 passed.
+- **Focused** (`tools/suite_time.py focused`, test-select-5, 15 files for 9 paths, loop and store-write censuses added): 169 collected, 169 passed.
+- **fix_blast** `--commit 42efc530` is running; its result is relayed if it shows a move.
+
+**MEASURED.** None of the scripts' output folders (`data/panel_extended/`, `data/crypto_extended/`) exist in the live tree, so there is nothing to backfill. The live cache sidecars carry no `verification` either (3,695, 0 with it) because the loops run release r20261207-0ba5bb7, which predates CL-1201's e9145acd. That is the release model working, and both builds reach the stores at the next adoption.
+
+**Under addendum 1833** the note's three literature rows were cited from memory. They were marked NOT USED (aaa04d27) and their citations sent to amos-assistant. The design rests on the code reading, the store measurement and the planted run.
+
+**A step skipped, named (drill step 23).** Step 3 (check what exists): `scripts/rebuild_breadth_pit.py` was found only when plant P2's construction census ran, not in the step-3 search, which grepped for the bypass flag instead of for every adapter construction. It is folded in here as the same mechanism.
+
+RULINGS: none outstanding. CL-1201's PROVISIONAL O3 (addendum 1770) is kept as it is: RECORD mode, and `aux` named by the caller. Whether the aux constituent reads (US end-of-day bars) should count as `us_eod` rather than `aux` is not raised here: moving a scope to VERIFIED is a human's verdict on a logged sample pull (`verification_gate.RECORDED`'s own comment). It is stated as a limit in the note.
+
+LEFTOVERS: none
+
+FILES. 42efc530: `adaptive_apex/data_vendors/verification_gate.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `adaptive_apex/data_vendors/breadth_pit_feed.py`, `scripts/fetch_and_screen_named_instruments.py`, `scripts/fetch_constituent_volume.py`, `scripts/fetch_crypto_universe.py`, `scripts/fetch_extended_panel.py`, `scripts/rebuild_breadth_pit.py`, `tests/test_cl1481_cl1482_gate_reach.py`. b6d71064, 320f1540, c5ccd5d9: the plants and their marks. aaa04d27: the note. `MILESTONE_LEDGER.md` (this addendum).
