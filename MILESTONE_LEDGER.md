@@ -127334,3 +127334,18 @@ LEFTOVERS:
 RULINGS: none yet. CL-1496 is engineering ("no" in Needs-a-ruling); the P2 tier is a priori, stated in the note.
 
 FILES. `adaptive_apex/governance/register_schema.py`, `adaptive_apex/governance/register_shape.py`, `adaptive_apex/alerts/rules.py` (`register_shape` only), `tools/register_shape.py`, `tests/test_cl1496_fault_log_row_shape.py`, `research/R-CL1496-fault-log-row-shape.md` at 2cdc995f; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1496 Status cell) at vault 17ba2600.
+
+## Addendum 1841 — F139 / CL-1504 FIXED at 40172a34: a gate that imports the package reaches what the root package runs at import (session A8, worktree wt-A8, 2026-12-22)
+
+**The row.** I logged CL-1504 while building CL-1251 (addendum 1837). `import_graph.gate_modules` drops `adaptive_apex/__init__.py`, so no gate's closure held the root `__init__` or what it runs at import. At e98dbba5 a change to `token_owner.py` selected 0 of 795 gates, and so did a change to the root `__init__` itself (a second miss, found while measuring). 725 gates import the package.
+
+**Built (40172a34).** `release_gates.gate_index` passes both its paths through `_with_boot`. That adds `test_select.boot`, seeded with `ROOT_INIT` alone through its new `seeds` argument, to every gate whose closure holds an `adaptive_apex/` file. token_owner.py now selects 725 gates and the root `__init__` 725; git_env.py is unmoved at 289. The 70 gates that never import the package stay unselected. What it does that the check does not require: the boot set is followed onward, and the root marker itself now selects.
+
+**Proof.** `tests/test_cl1504_gate_boot_reach.py`: 2 plants RED on HEAD with the twin green, 3/3 after. Gate `scripts/mc_f139_select_scope.py` gains I5 and `--plant-no-gate-boot`, which turns only I5 RED. It is GREEN at seeds 139 and 20261222 and at fresh seed 88117 (`artifacts/mc_f139_select_scope_cl1504.json`, `artifacts/mc_f139_select_scope_cl1504_fresh88117.json`). Focused (test-select-5 direct, 44 files): 624 collected, 624 passed. Note `research/R-F139-close-scope-and-reach.md` section 13.
+
+LEFTOVERS:
+* the gate selector misses what the root package runs at import: built in 40172a34. `FIXED CL-1504`
+
+RULINGS: none yet. CL-1504 is engineering ("no" in Needs-a-ruling).
+
+FILES. `adaptive_apex/governance/release_gates.py`, `adaptive_apex/governance/test_select.py`, `tests/test_cl1504_gate_boot_reach.py`, `scripts/mc_f139_select_scope.py`, `research/R-F139-close-scope-and-reach.md`, `artifacts/mc_f139_select_scope_cl1504.json`, `artifacts/mc_f139_select_scope_cl1504_fresh88117.json` at 40172a34; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` row CL-1504 (Status cell).
