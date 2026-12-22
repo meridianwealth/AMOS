@@ -128711,3 +128711,26 @@ LEFTOVERS:
 - CL-1199 waits for Hussain's ruling R-CL1199-1 in F351-SIZER-FLOOR-UNIT, parked, as addendum 1805 recorded `RULING CL-1199`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1116/own_tests_at_aa45eeb9.out` (new).
+
+## Addendum 1873 — F10 / LOOP-COST-INPUT RE-HANDED for its close: nothing to build, all five rows re-verified at HEAD, and the stale-sweep cancel of A10's close found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-22)
+
+**The hand.** F10-LOOP-COST-INPUT, rows CL-1006, CL-1061, CL-1080, CL-1155 and CL-1460, dispatched to A11 on 2026-12-22 from batch B-2026-12-22b (Hussain, 2026-12-22: "do"). Every row was built by an earlier hand: CL-1006 by A11 (b7a0daec, addendum 1484; R-CL1006-1 RATIFIED, addendum 1542 item 15), CL-1061 by A13 (8423e0af, addendum 1618), CL-1080 by A13 (research only, addendum 1647), CL-1155 by A13 (1973bd47, addendum 1662, PROVISIONAL R-CL1155-1) and CL-1460 by A10 (6b29bcd1, addendum 1832).
+
+**Why the cluster came back.** A10's close F10-20261222T014430Z-586 was cancelled by amos-assistant at 2026-12-22T19:15:30Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F10 that reading does not hold on the record.** CL-1460's Status cell was set FIXED in vault d2052b4 at 2026-12-22 01:36:20Z and the fold note naming all five rows DONE landed at eeeb2b33 at 01:40:27Z, both before the close was submitted (01:44:30Z) and seventeen hours before the sweep. Today `tools/handoff_check.py F10-LOOP-COST-INPUT --no-tests` reads `ok R every row folded` and `ok B board DONE`. Nothing is lost by the cancel except the close's place in the queue; the close is resubmitted below. Reported to amos-assistant so the sweep's other cancels of the same reading can be read against their own fold notes; not logged as a fault, because the cancel was a session's act and no code made the reading.
+
+**What was checked, and how (no code changed).**
+- The rows: vault `05-build/open-items.md`, each of the five Status cells begins `~~OPEN~~ FIXED`. CL-1006's cell already carries A13's dated 2026-12-22 note (R-CL1006-1 RATIFIED, Residual CL-1471), so the stale-PROVISIONAL cell that addendum 1847 recorded is corrected and nothing is owed here.
+- The fold note: `adaptive_apex/governance/fold_notes/F10-LOOP-COST-INPUT.json` (addendum 1832, A10) lists 1006, 1061, 1080, 1155 and 1460 DONE.
+- The code since each build: `git diff 32cbb0b5f HEAD` over the five builds' modules and tests is empty.
+- The tests, at 84b3b561 in wt-A11: `tests/test_cl1006_calibration_vintage.py`, `tests/test_cl1061_cost_door_one_annualisation.py`, `tests/test_cl1155_presence_vocabulary.py`, `tests/test_cl1460_range_shape_census.py` and `tests/test_band_bound_is_declared.py`: 57 collected, 56 passed, 1 deselected. The deselected node is the declared live-state test `test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE` (it reads `data/health/per_instrument_cost.jsonl`); run alone in the live tree at 1383e5b3 with `AMOS_SUITE_LANE=live`, read only: 1 collected, 1 passed. Both live stores this addendum cites, `data/governance/close_queue.jsonl` and `data/health/per_instrument_cost.jsonl`, are held at evidence@194752f8e6f7.
+- The break test: handoff_check reads F10-LOOP-COST-INPUT#1 registered and performed (028a3468, 52af8bbb); CL-1460's build added no new mechanism to the cluster after it, and nothing is built in this hand, so no new break test is owed.
+
+RULINGS: none yet; none taken and none asked. R-CL1080-1 (the toll multiple after the held-out shrink) stays with Hussain as addendum 1647 raised it, and R-CL1155-1 stays PROVISIONAL with him as addendum 1662 sent it; neither is re-raised here (R2).
+
+LEFTOVERS:
+- R-CL1080-1, what to do with the measured held-out shrink; CL-14's toll of 1.0 stands until he answers — `RULING CL-1080`
+- R-CL1155-1, how the presence map counts the five creation outcome kinds no dated section names, built PROVISIONAL as (C) excluded — `RULING CL-1155`
+- the ATEYY/AIQUY quote-sampling day that re-pins the v1 calibration; mc_f10_cost_knowledge_and_bounds reads I5 STATE until then, owned by F118 — `CL-1471`
+- whether Kraken's excursion reads are real touches or depleted or stale depth snapshots, carried from addendum 1832 — `LIMIT — no second-source quote at the read instants`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
