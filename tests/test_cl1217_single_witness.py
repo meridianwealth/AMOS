@@ -21,7 +21,10 @@ def test_plant_a_met_s1_1_reading_declares_one_witness(tmp_path):
 
 
 def test_plant_a_not_met_s1_1_reading_declares_one_witness(tmp_path):
-    ds = _estate(tmp_path, book_extra=0.0)
+    # F53 hand #8 (2026-12-22, A10): R-CL1159-1 RULED (addendum 1845 item 15): S1-1 reads O5h, NOT_MET only at
+    # look 12, so the estate is twelve windows long (was one, n = S.WINDOW + 1); the assertion is unchanged.
+    from adaptive_apex.health import s42_instruments as S
+    ds = _estate(tmp_path, n=S.WINDOW * S.GS_LOOKS + 1, book_extra=0.0)
     r = _read(M.read_value_proposition, tmp_path, ds[-1], V)
     assert r.state == "NOT_MET" and DECLARED in r.detail, r.detail
 

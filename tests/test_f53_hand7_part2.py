@@ -58,8 +58,10 @@ def test_cl1337_twin_a_whole_book_still_reads(tmp_path):
 
 # --- CL-1193: the ISUS leg's comparator was SPY.US while T1 scores it on ISUS.LSE ----------------------------
 
-def _isus_estate(root):
-    ds = _estate(root, book_extra=0.0, sids=("BH-ISUS-001",))
+def _isus_estate(root, n=None):
+    # F53 hand #8 (2026-12-22, A10): `n` added (default unchanged) so the CL-1193 plant can run twelve windows.
+    ds = _estate(root, book_extra=0.0, sids=("BH-ISUS-001",)) if n is None else _estate(
+        root, n=n, book_extra=0.0, sids=("BH-ISUS-001",))
     (root / "data" / "tester" / "registry.jsonl").write_text(
         json.dumps({"strategy_id": "BH-ISUS-001", "instrument": "ISUS"}) + "\n", encoding="utf-8")
     cache = root / "data" / "cache"
@@ -73,7 +75,10 @@ def _isus_estate(root):
 def test_cl1193_plant_the_isus_leg_is_compared_on_the_series_it_is_scored_on(tmp_path):
     # The leg IS the ISUS.LSE series (book_extra 0), so its excess over its own buy-and-hold is exactly 0:
     # NOT_MET. Compared on a flat SPY.US it read the whole rise as excess: MET.
-    ds = _isus_estate(tmp_path)
+    # F53 hand #8 (2026-12-22, A10): R-CL1159-1 RULED (addendum 1845 item 15): S1-1 reads O5h, NOT_MET only at
+    # look 12, so the estate is twelve windows long (was one, n = S.WINDOW + 1); the assertion is unchanged.
+    from adaptive_apex.health import s42_instruments as S
+    ds = _isus_estate(tmp_path, n=S.WINDOW * S.GS_LOOKS + 1)
     r = M.read_value_proposition(str(tmp_path), ds[-1], V)
     assert r.state == M.NOT_MET, r
 
@@ -240,9 +245,13 @@ def test_rcl1159_plant_switched_on_s1_1_reads_the_cumulative_rule(tmp_path, monk
     assert r.state == M.MET and "O5h" in r.detail and "look 1 of 12" in r.detail, r
 
 
-def test_rcl1159_twin_off_by_default_the_ruled_window_rule_stands(tmp_path):
+def test_rcl1159_twin_switched_off_the_window_rule_still_reads(tmp_path, monkeypatch):
+    # F53 hand #8 (2026-12-22, A10): ~~test_rcl1159_twin_off_by_default_the_ruled_window_rule_stands~~, which
+    # asserted S11_GROUP_SEQUENTIAL is False. R-CL1159-1 is RULED (addendum 1845 item 15, "yes") and the switch is
+    # ON, so this twin now pins the OFF branch by switching it off; the default is pinned in
+    # tests/test_f53_hand8_rulings.py. The reading assertion is unchanged.
     from adaptive_apex.health import s42_instruments as S
-    assert S.S11_GROUP_SEQUENTIAL is False
+    monkeypatch.setattr(S, "S11_GROUP_SEQUENTIAL", False)
     ds = _estate(tmp_path, book_extra=0.002)
     r = M.read_value_proposition(str(tmp_path), ds[-1], V)
     assert r.state == M.MET and "O5h" not in r.detail and "lower 95%" in r.detail, r

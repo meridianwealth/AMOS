@@ -76,7 +76,9 @@ def _read(fn, root, run_on, key):
 # ------------------------------------------------------------------ S1-1 --
 
 def test_plant_a_book_identical_to_its_baseline_reads_not_met(tmp_path):
-    ds = _estate(tmp_path, book_extra=0.0)
+    # F53 hand #8 (2026-12-22, A10): R-CL1159-1 RULED (addendum 1845 item 15): S1-1 reads O5h, NOT_MET only at
+    # look 12, so the estate is twelve windows long (was one, n = S.WINDOW + 1); the assertion is unchanged.
+    ds = _estate(tmp_path, n=S.WINDOW * S.GS_LOOKS + 1, book_extra=0.0)
     r = _read(M.read_value_proposition, tmp_path, ds[-1], V)
     assert (r.state, r.mode) == ("NOT_MET", "PAPER"), r
 
@@ -110,10 +112,13 @@ def test_rows_dated_after_run_on_are_not_seen(tmp_path):
 
 def test_plant_a_void_leg_is_not_in_the_book(tmp_path):
     # A void leg that loses every period would take the book below its baseline; voided, it is not read.
-    ds = _estate(tmp_path, book_extra=0.002, sids=("S-A",))
+    # F53 hand #8 (2026-12-22, A10): R-CL1159-1 RULED (addendum 1845 item 15): S1-1 reads O5h, NOT_MET only at
+    # look 12, so the estate is twelve windows long (was one, n = S.WINDOW + 1); the void leg now loses 1%
+    # a period geometrically (was 0.01 a period linearly, which reaches 0 at period 100); the assertions are unchanged.
+    ds = _estate(tmp_path, n=S.WINDOW * S.GS_LOOKS + 1, book_extra=0.002, sids=("S-A",))
     st = tmp_path / "data" / "tester" / "t1_state.jsonl"
     rows = [json.loads(x) for x in st.read_text(encoding="utf-8").splitlines()]
-    bad = {"strategy_id": "S-VOID", "bar_equity": [[d, 1.0 - 0.01 * i] for i, d in enumerate(ds)]}
+    bad = {"strategy_id": "S-VOID", "bar_equity": [[d, 0.99 ** i] for i, d in enumerate(ds)]}
     st.write_text("".join(json.dumps(r) + "\n" for r in rows + [bad]), encoding="utf-8")
     reg = tmp_path / "data" / "tester" / "registry.jsonl"
     reg.write_text(reg.read_text(encoding="utf-8") + json.dumps(

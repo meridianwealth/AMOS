@@ -222,7 +222,9 @@ def windows(series: Sequence[Tuple[str, float, float]], *, size: int = WINDOW) -
 #: verdict until Hussain rules. ON, S1-1 reads the recommended O5h instead: a cumulative test at each of
 #: `GS_LOOKS` looks (one per complete window), the t of the mean excess on ALL data so far with a Newey-West
 #: long-run sd, MET at the first look whose t exceeds `GS_CRITICAL`, NOT_MET only at the last look.
-S11_GROUP_SEQUENTIAL = False
+#: ~~S11_GROUP_SEQUENTIAL = False~~ *(2026-12-22, F53 hand #8, session A10: RULED by Hussain, ledger addendum 1845
+#: item (15), "yes": adopt O5h, switched on in place of O0. The window rule stays below as the OFF branch only.)*
+S11_GROUP_SEQUENTIAL = True
 #: chosen a priori with the recommendation (A10's O5, K = 12 windows of 63 periods: about three years).
 GS_LOOKS = 12
 #: derived from data: c_O5h, the 95th percentile of the max over 12 looks of the HAC t under the null, calibrated
@@ -262,10 +264,10 @@ def group_sequential(series: Sequence[Tuple[str, float, float]], *, size: int = 
         ex = [b - c for (_, b, _), c in zip(blk, comp)]
         t = statistics.fmean(ex) / (nw_sd(ex) / math.sqrt(len(ex)))
         if t > critical:
-            return MET, (f"O5h (R-CL1159-1, PROVISIONAL): look {k} of {looks} ({blk[0][0]}..{blk[-1][0]}), "
+            return MET, (f"O5h (R-CL1159-1, RULED addendum 1845): look {k} of {looks} ({blk[0][0]}..{blk[-1][0]}), "
                          f"HAC t {t:.3f} > {critical:.4f}")
     st = NOT_MET if k_avail >= looks else UNMEASURED
-    return st, (f"O5h (R-CL1159-1, PROVISIONAL): look {k_avail} of {looks}, HAC t {t:.3f} not above "
+    return st, (f"O5h (R-CL1159-1, RULED addendum 1845): look {k_avail} of {looks}, HAC t {t:.3f} not above "
                 f"{critical:.4f}" + ("" if st == NOT_MET else "; the next look comes with the next window"))
 
 

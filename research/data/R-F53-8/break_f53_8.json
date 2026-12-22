@@ -1,0 +1,28 @@
+{
+ "built_fingerprint": "663883dd1f894c33",
+ "built_version": 5,
+ "flip_only_fingerprint": "2f9d0c0cdbd5cfb9",
+ "flip_only_version": 4,
+ "live_s1_1_switch_False": [
+  "UNMEASURED",
+  "AWAITING_HORIZON",
+  "36 of 63 book dates after 2026-11-16 recorded"
+ ],
+ "live_s1_1_switch_True": [
+  "UNMEASURED",
+  "AWAITING_HORIZON",
+  "36 of 63 book dates after 2026-11-16 recorded"
+ ],
+ "null_met_rate_12_windows": 0.064,
+ "null_met_rate_13_windows": 0.063,
+ "null_met_rate_1_windows": 0.024,
+ "null_met_rate_4_windows": 0.024,
+ "null_window_rule_any_of_12": 0.285,
+ "switch_readers_ast": [
+  "adaptive_apex/health/milestone_score.py:542",
+  "adaptive_apex/health/milestone_score.py:547",
+  "tests/test_f53_hand7_part2.py:243 (string)",
+  "tests/test_f53_hand7_part2.py:254 (string)",
+  "tests/test_f53_hand8_rulings.py:51 (string)"
+ ]
+}

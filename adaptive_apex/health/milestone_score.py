@@ -114,7 +114,9 @@ HISTORY_REL = os.path.join("data", "health", "milestone_scores.jsonl")
 #: criteria for measures 1, 5 and 6, read by `health/s42_instruments.py`.)*
 #: ~~CRITERIA_VERSION = 3~~ *(2026-12-21, F53 hand #7 / R-CL1182-1, PROVISIONAL, session A1: version 4 = S1-6
 #: prices paper excess at T-R8's paper-to-live rate, research/R-F53-7-stage1-asks.md §3.4.)*
-CRITERIA_VERSION = 4
+#: ~~CRITERIA_VERSION = 4~~ *(2026-12-22, F53 hand #8, session A10: version 5 = S1-1 read by R-CL1159-1 O5h,
+#: RULED by Hussain, ledger addendum 1845 item (15), "yes"; research/R-F53-7-stage1-asks.md §3.3 and §7.)*
+CRITERIA_VERSION = 5
 
 #: version -> the 16-hex criteria fingerprint it was landed with. Version 1
 #: predates the fingerprint and is not reproducible from this module. A new
@@ -123,6 +125,7 @@ CRITERIA_FINGERPRINTS: Dict[int, str] = {
     2: "21a3712ab2045d2a",
     3: "25e2d634784f0790",   # CL-746: S1-1, S1-5, S1-6 read as ruled
     4: "2f9d0c0cdbd5cfb9",   # R-CL1182-1 (PROVISIONAL): S1-6 at T-R8's paper-to-live rate
+    5: "663883dd1f894c33",   # R-CL1159-1 (RULED, addendum 1845): S1-1 read by O5h, 12 looks
 }
 
 #: R-F53-2, CHOSEN A PRIORI: one quarter. The DoD guidebook's experts put a
@@ -358,6 +361,17 @@ _S11 = ("334496a8 + e58697b6 (RULED): the net return of the paper book over a "
         "the net excess over the better of the two is above 0. Window from the "
         "first book date after 2026-11-16, bound mean - Z_95 sd/sqrt(n) with ties "
         "kept, void legs out (P1-P3, provisional)")
+#: F53 hand #8 (2026-12-22, session A10): R-CL1159-1 RULED, ledger addendum 1845 item (15), "yes". S1-1 is read
+#: by O5h, so its criterion text is O5h's; the window rule's text above is kept as `_S11_WINDOW` (the OFF branch)
+#: and `_S11` is rebound, which moves the criteria fingerprint and so CRITERIA_VERSION (CL-745).
+_S11_WINDOW = _S11
+_S11 = ("334496a8 + e58697b6 (RULED), read by R-CL1159-1 O5h (RULED 2026-12-22, addendum 1845): the net return "
+        "of the paper book against cash and equal-weight buy-and-hold of the same instruments, read "
+        "group-sequentially: one look per complete 63-period window, up to 12 looks; at each look the HAC t "
+        "(Newey-West, Bartlett lag floor(4 (n/100)^(2/9))) of the mean net excess over the better of the two on "
+        "ALL data so far; MET at the first look whose t exceeds 2.3863155126879425 (Pocock, 5% over 12 looks), "
+        "NOT_MET only at look 12, UNMEASURED before. Window from the first book date after 2026-11-16, void legs "
+        "out (P1-P3, provisional)")
 _S15 = ("45e874a0 + a3de973a (RULED): in each of capital, adoption and rulings, "
         ">= 80% of recommendations acted on without override and a median <= 2 "
         "days to decide, over S1-1's window; activates once S1-1 has one window. "
@@ -521,32 +535,36 @@ def _awaiting(measure: str, n: int, criterion: str, what: str) -> Reading:
 
 
 def read_value_proposition(root: str, run_on: str, measure: str) -> Reading:
-    ws, n, left, gaps, ser = s1_1_book(root, run_on)
-    if not ws:
-        return _awaiting(measure, n, _S11, "")
-    w = ws[-1]
-    if _window_gaps(gaps, w):
-        return _partial(measure, w, _window_gaps(gaps, w), _S11, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
     from adaptive_apex.health import s42_instruments as S
+    ws, n, left, gaps, ser = s1_1_book(root, run_on)
+    # F53 hand #8 (2026-12-22, A10): the criterion a reading carries is the rule that read it, O5h when switched
+    # on (RULED, addendum 1845 item 15) and the window rule only on the OFF branch.
+    crit = _S11 if S.S11_GROUP_SEQUENTIAL else _S11_WINDOW
+    if not ws:
+        return _awaiting(measure, n, crit, "")
+    w = ws[-1]
+    note = f"; left out: {', '.join(left)}" if left else ""
     if S.S11_GROUP_SEQUENTIAL:
-        # R-CL1159-1 (PROVISIONAL, OFF by default): the recommended cumulative rule replaces the ruled one only
-        # when switched on; a gap anywhere in the looked-at data refuses it as it refuses a window (CL-1337).
+        # R-CL1159-1, RULED 2026-12-22 (addendum 1845 item 15): the cumulative rule is S1-1's verdict. It reads the
+        # first min(complete windows, 12) x 63 periods; a gap anywhere in THOSE data refuses it as it refuses a
+        # window (CL-1337), and a gap after look 12 cannot move a verdict already fixed at look 12.
         span = ser[:min(len(ser) // S.WINDOW, S.GS_LOOKS) * S.WINDOW]
         miss = [f"{sid} {d}" for d, sids in gaps.items() if span and span[0][0] <= d <= span[-1][0] for sid in sids]
         if miss:
-            return _partial(measure, w, miss, _S11, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
+            return _partial(measure, w, miss, crit, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
         st, det = S.group_sequential(ser)
         return Reading(measure, st, MET if st == MET else ("FAILED" if st == NOT_MET else "AWAITING_HORIZON"),
-                       "PAPER" if st != UNMEASURED else None, w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
-                       _S11, f"{det}; {_witness_note(root)}")
-    note = f"; left out: {', '.join(left)}" if left else ""
+                       "PAPER" if st != UNMEASURED else None, span[-1][0], (T1_STATE_REL, REGISTRY_REL, "data/cache"),
+                       crit, f"{det}{note}; {_witness_note(root)}")
+    if _window_gaps(gaps, w):
+        return _partial(measure, w, _window_gaps(gaps, w), crit, (T1_STATE_REL, REGISTRY_REL, "data/cache"))
     detail = (f"window {w.start}..{w.end} ({w.n} periods): book {w.book_mean:+.5f}, "
               f"buy-and-hold {w.hold_mean:+.5f}, cash 0 a period; excess over "
               f"{w.better} {w.excess_mean:+.5f}, lower 95% {w.lower:+.5f}{note}; "
               f"{_witness_note(root)}")
     return Reading(measure, MET if w.met else NOT_MET, MET if w.met else "FAILED",
                    "PAPER", w.end, (T1_STATE_REL, REGISTRY_REL, "data/cache"),
-                   _S11, detail)
+                   crit, detail)
 
 
 def s42_decisions(root: str, run_on: str):
