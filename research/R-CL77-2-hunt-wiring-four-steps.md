@@ -190,3 +190,40 @@ WHERE it runs changes, which R-CL77-1 left to this act); an existing module it d
 snapshot; (C2) on planted worlds at the real m, W1b's phase-end BHY holds FDR ≤ q and discovers planted edges
 that W0 cannot; (C3) a lost snapshot or a lagging job never raises a discovery (capped p only); (C4) a plant
 keyed by DATA date (two phases mixed) reads RED.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code), 2026-12-22
+
+**Simulation leg:** scripts/mc_cl77_2_snapshot_job.py
+
+**Gate:** `scripts/mc_cl77_2_snapshot_job.py`, committed ALONE after this section, then run for the record:
+`py -3.14 scripts/mc_cl77_2_snapshot_job.py` (fixed seed 20261222) and `--seed 20261223` (fresh); each plant
+once and seen RED. A `--quick` run is never of record. It reuses R-CL77-1's gate's worlds and estimators
+by import (`scripts/mc_cl77_bhy_reach.py`: `world_look`, `stat_of`, `Stream`, `o2c_live`, `top_up`), so the
+two gates test one model; the WORLDS (m = 100 looks a phase, 50 on/off + 50 direction, 10 planted edges,
+Student-t(5) AR(1) bars) and their parameters are R-CL77-1's pre-registered a priori values, unchanged.
+**Worlds:** 60 a seed (R-CL77-1's figure).
+
+**W1b as the gate runs it.** The sweep's look: 999 draws, `screen_core.calibrated_p` (shipped). If its p ≤
+0.010 (g < h = 10), the look SNAPSHOTS its generator state after draw 999 and its frame. The nightly job
+continues each snapshot to an under-forecast cap (`draws_needed(33)`, R-CL77-1's I4 value), and the phase end
+tops every capped look up to `draws_needed(m)`. **W0** is the 999-draw p alone.
+
+**Criteria (GREEN = all four; any failing -> RED, exit 1):**
+* **C1 — the sweep is untouched.** For every look, the snapshot pass's first-999 p equals
+  `screen_core.calibrated_p`'s bit for bit, and a snapshot is taken if and only if g999 < 10. Zero mismatches.
+* **C2 — W1b is O2c.** Every look's W1b phase p equals the straight O2c p (`Stream.o2c`) bit for bit, and in
+  every world W1b's BHY discovery set equals O2c's. Zero mismatches.
+* **C3 — reach over W0.** Pooled over worlds, W1b discovers more planted edges than W0 with the exact McNemar
+  p ≤ 0.01 on the discordant edges, and W1b's mean false-discovery proportion ≤ q (0.05) + its 99% MC
+  half-width.
+* **C4 — lost snapshots stay conservative.** With 10% and with 50% of snapshots lost (each, seeded, enters BHY
+  at its 999-draw p, as `close_phase` does), mean FDP ≤ q + its 99% half-width at both rates.
+
+**Plants, each must read RED:** `--plant-no-job` (the job never runs: every look enters at its 999-draw p; C3's
+reach fails); `--plant-late-snapshot` (the snapshot is saved one draw late, after draw 1,000; C2's identity
+fails); `--plant-data-date` (the phase's vector also takes the next world's looks, as a DATA-date key mixes two
+phases; C2's discovery sets differ).
+
+**Materiality, stated before the run:** C1 and C2 are identities, so a single mismatch is material. C3 is
+material at the stated McNemar level only; a W1b whose gain over W0 is not significant at 0.01 on 600 planted
+edges is not worth its compute. C4 bounds error, not power.
