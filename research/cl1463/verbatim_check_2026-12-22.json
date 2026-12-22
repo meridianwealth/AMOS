@@ -1,0 +1,130 @@
+{
+ "S01": {
+  "sha256": "a8782924ed62c2cf2b46a0b5ecf45e12084e0d1cdeae40153a353e4d7bd3cd09",
+  "bytes": 108638,
+  "text_chars": 69454,
+  "quotes": [
+   {
+    "quote": "Figuring out which version introduced the breakage is called culprit finding.",
+    "verbatim": false,
+    "near": "figuring out which version introduced the breakage is called culprit finding . many companies now employ automated cu"
+   },
+   {
+    "quote": "Approximately 60% of the items had a culprit version and 40% did not (as these were caused by a flaky failure).",
+    "verbatim": true,
+    "near": null
+   },
+   {
+    "quote": "At Google we consider the passing status of a test to be 100% reliable.",
+    "verbatim": false,
+    "near": "at google we consider the passing status of a test to be 100% reliable and therefore version \\(a\\) cannot be a "
+   }
+  ]
+ },
+ "S02": {
+  "sha256": "e556e0216c5c06fc02b21d55f19db48d0e13c9770037335e94e531c8d4b7bce6",
+  "bytes": 165031,
+  "text_chars": 78756,
+  "quotes": [
+   {
+    "quote": "with reruns, you do not understand the issue and you can ignore actual problems",
+    "verbatim": true,
+    "near": null
+   },
+   {
+    "quote": "developers lose trust in test suites, disregard their signals and integrate features containing real failures",
+    "verbatim": true,
+    "near": null
+   }
+  ]
+ },
+ "S03": {
+  "sha256": "dc7dc43fd4c6fcbbcf0feabcd0da460ba62198e5473ef3104deed9153f62ea9d",
+  "bytes": 166170,
+  "text_chars": 66875,
+  "quotes": [
+   {
+    "quote": "Flaky tests have a strong fault-triggering capability, i.e., more than 1/3 of all regression faults are triggered by a test that exhibits flaky behaviour at some point in time.",
+    "verbatim": false,
+    "near": "flaky tests have a strong fault-triggering capability, i.e. , more than 1 / 3 \\nicefrac{{1}}{{3}} of all regression faults are triggered by a test that exhibits flaky behaviour at some point in time. this means that "
+   },
+   {
+    "quote": "Nonetheless, 1,768 (76.2%) out of the 2,320 fault-triggering failures are mislabeled as flaky.",
+    "verbatim": true,
+    "near": null
+   }
+  ]
+ },
+ "S04": {
+  "sha256": "a2609e53bb3c2eafe379b03679411d1800a9ab395ab4e991d577cdf5f4e0cb1c",
+  "bytes": 196294,
+  "text_chars": 72355,
+  "quotes": [
+   {
+    "quote": "which guarantees reported test failures to indicate diff introducing a regression.",
+    "verbatim": true,
+    "near": null
+   },
+   {
+    "quote": "Tickets are created for failing tests, which are then triaged either to their respective owners or authors of breaking changes.",
+    "verbatim": true,
+    "near": null
+   }
+  ]
+ },
+ "S05": {
+  "sha256": "6da95d4c60a89a26f6a5363507783ab09f0360e48465d7bc721b4956a317194f",
+  "bytes": 124746,
+  "text_chars": 29488,
+  "quotes": [
+   {
+    "quote": "A passing test indicates the absence of corresponding regression, while a failure is merely a hint to run the test again.",
+    "verbatim": true,
+    "near": null
+   }
+  ]
+ },
+ "S06": {
+  "sha256": "45feb59ad03890c65877cbf3a0f2b1f2ae37aaa37c0f307fbee28fc83f22574c",
+  "bytes": 179420,
+  "text_chars": 134563,
+  "quotes": [
+   {
+    "quote": "Tests that fail in 'without patch' should be ignored, since they're failing without the CL patched in.",
+    "verbatim": true,
+    "near": null
+   },
+   {
+    "quote": "when a 'without patch' test fails with a different status, don't ignore it.",
+    "verbatim": true,
+    "near": null
+   }
+  ],
+  "without_patch_lines_after_100000": [
+   128315,
+   128342,
+   128411,
+   128576,
+   129532
+  ],
+  "decoded_sha256": "1ec34e42c043a57456e059b03e955b30cf49f693a49239074ec6a1eb8742bdd4"
+ },
+ "S07": {
+  "sha256": "e405305908d078e46af83284ed534aacf9765c11015838c4137269b0cf7c0f12",
+  "bytes": 63931,
+  "text_chars": 15981,
+  "quotes": [
+   {
+    "quote": "Existing failures: Tests that failed on both branches.",
+    "verbatim": true,
+    "near": null
+   }
+  ]
+ },
+ "S08": {
+  "sha256": "f55fb803ee5db21d0b794b2fd2e1dffb41ba762a80a6145bf0d02a6edd90c5a7",
+  "bytes": 225802,
+  "text_chars": 17306,
+  "quotes": []
+ }
+}

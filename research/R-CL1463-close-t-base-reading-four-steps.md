@@ -185,7 +185,7 @@ NOT USED: no full text could be read this run (abstract or metadata only, or the
 
 > "Approximately 60% of the items had a culprit version and 40% did not (as these were caused by a flaky failure)."
 
-> "At Google we consider the passing status of a test to be 100% reliable."
+> ~~"At Google we consider the passing status of a test to be 100% reliable."~~ *(struck 2026-12-22: the raw text goes on, so the period was not the source's:)* "At Google we consider the passing status of a test to be 100% reliable" (fragment; the sentence continues "and therefore version (a) cannot be a ...")
 
 Establishes: Google attributes a red by SEARCHING between a last pass and a first fail, and treats a pass as reliable and a fail as noisy; 40% of its ~13,600 evaluated breakages had no culprit. Does not establish: anything about reds already red at a change's base; it does not discuss excusing them. Bears on B, W and O: a single extra run is not a reading of a flaky red (pre-mortem 2).
 
@@ -345,3 +345,21 @@ The gate is `scripts/mc_cl1463_t_three_point.py` at be78e56d, committed alone af
 **What this establishes, and what it does not.** On the model, W3 frees about three in four of the closes that today block on reds they did not cause. It costs about one close in twenty, among those carrying a flaky red of their own, passing that red. The flaky share (5%) and q's range are chosen a priori and are not measured. The record has 3 OWN reds in 93 closes, too few to measure them. The pass rate is therefore a model figure, and that limit goes to Hussain with it.
 
 **The ask, READY for amos-assistant (R-CL1463-1):** adopt W3 for the close's T check, or keep K325. W3 re-opens R-F91-7 (RATIFIED, addendum 785) and bears on CL-706's terms. Nothing is built until he rules.
+
+*Dated note, 2026-12-22 ~21:10Z (session A12, at amos-assistant's hand check under FIX_DRILL's 2026-12-22 rule):* **every step-2 source was re-fetched RAW and every quote checked verbatim.** Step 2's agent read summaries, and the refetch record (7eb922cc) read none of the eight verbatim. Each page was fetched with curl into an empty scratch folder, stripped of tags (Chromium's file is base64 from `?format=TEXT`, decoded), whitespace-normalised and checked by `research/verify_cl1463_verbatim.py`. The output is `research/cl1463/verbatim_check_2026-12-22.json`. Raw bytes, sha256 prefix:
+
+| Source | URL fetched | sha256 (raw) | Quotes verbatim |
+|---|---|---|---|
+| S01 Henderson et al. 2023 | https://hackthology.com/flake-aware-culprit-finding.html | a8782924ed62c2cf | 3 of 3: "culprit finding." has a tag before its period; the "100% reliable" sentence continues in the source, so that quote is a fragment, corrected above |
+| S02 Habchi et al. | https://ar5iv.labs.arxiv.org/html/2112.04919 | e556e0216c5c06fc | 2 of 2 |
+| S03 Haben et al. | https://ar5iv.labs.arxiv.org/html/2302.10594 | dc7dc43fd4c6fcbb | 2 of 2: "1/3" is MathML on the page (`1 / 3 
+icefrac{{1}}{{3}}`), the words around it are exact |
+| S04 Machalica et al. | https://ar5iv.labs.arxiv.org/html/1810.05286 | a2609e53bb3c2eaf | 2 of 2 |
+| S05 Meta blog | https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/ | 6da95d4c60a89a26 | 1 of 1 |
+| S06 Chromium steps.py | https://chromium.googlesource.com/chromium/tools/build/+/HEAD/recipes/recipe_modules/chromium_tests/steps.py?format=TEXT | 45feb59ad03890c6 (decoded: 134,563 characters, read whole) | 2 of 2 |
+| S07 GitLab Docs | https://docs.gitlab.com/ci/testing/unit_test_reports/ | e405305908d078e4 | 1 of 1 |
+| S08 GitLab blog | https://about.gitlab.com/blog/how-to-avoid-broken-master-with-pipelines-for-merge-requests/ | f55fb803ee5db21d | no quote in the note; the step-2 reading is confirmed in the raw text: "it ran on a source (feature) branch which could be based on an outdated version of master" and "pipelines run on merge commits, instead of source branches, before the actual merge happens" |
+
+**The last 20,152 characters of Chromium's file, read now.** They hold the Skylab suite's run. Its without-patch pass re-runs exactly the with-patch failures (`runtime_override_tests = [... for t in failures]` under `if suffix == 'without patch'`), and is never retried (`runtime_no_retry=is_without_patch`). This agrees with step 2's reading: Chromium excuses a red by re-running it at the same tip without the patch. Nothing in the tail changes step 3's recommendation. X stays refused on our stores (0 of 28 folds revert cleanly), whatever Chromium does with its own.
+
+No figure, rate or recommendation in steps 3 and 4 moves. The one correction is the S01 quote's ending, struck above.
