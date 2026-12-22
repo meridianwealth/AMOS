@@ -1,0 +1,120 @@
+FFF.FFFF.                                                                [100%]
+================================== FAILURES ===================================
+______ test_plant_cl1501_t2_refuses_an_entry_the_account_cannot_pay_for _______
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-r34gt8d5/ptrh86tgo0/pytest-of-info/pytest-0/test_plant_cl1501_t2_refuses_a0')
+
+    def test_plant_cl1501_t2_refuses_an_entry_the_account_cannot_pay_for(world):
+        v = Venue(zusd=10.0)
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED" and "CL-1501" in st["why"], st
+E       AssertionError: {'order': {'client_order_id': '8593530e478711bafde71322fc4efc9b', 'intent': {'label': 'IMPACT-FREE pilot (envelope v1)...uantity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'}
+E       assert ('LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED)
+
+tests\test_f268_account_cash.py:84: AssertionError
+_______ test_plant_cl1501_cash_held_by_working_orders_is_not_available ________
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-r34gt8d5/ptrh86tgo0/pytest-of-info/pytest-0/test_plant_cl1501_cash_held_by0')
+
+    def test_plant_cl1501_cash_held_by_working_orders_is_not_available(world):
+        v = Venue(zusd=30.0, held=10.0)          # 20 available against a 25 cost
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED" and "CL-1501" in st["why"], st
+E       AssertionError: {'order': {'client_order_id': '8593530e478711bafde71322fc4efc9b', 'intent': {'label': 'IMPACT-FREE pilot (envelope v1)...uantity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'}
+E       assert ('LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED)
+
+tests\test_f268_account_cash.py:91: AssertionError
+___________ test_plant_cl1501_an_unreadable_account_refuses_by_name ___________
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-r34gt8d5/ptrh86tgo0/pytest-of-info/pytest-0/test_plant_cl1501_an_unreadabl0')
+
+    def test_plant_cl1501_an_unreadable_account_refuses_by_name(world):
+        v = Venue(unreadable=True)
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED" and "could not be read" in st["why"], st
+E       AssertionError: {'order': {'client_order_id': '8593530e478711bafde71322fc4efc9b', 'intent': {'label': 'IMPACT-FREE pilot (envelope v1)...uantity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'}
+E       assert ('LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED)
+
+tests\test_f268_account_cash.py:97: AssertionError
+________ test_plant_cl1501_a_batch_cannot_together_spend_what_one_sees ________
+
+    def test_plant_cl1501_a_batch_cannot_together_spend_what_one_sees():
+>       from adaptive_apex.runtime.account_cash import entry_refusals
+E       ModuleNotFoundError: No module named 'adaptive_apex.runtime.account_cash'
+
+tests\test_f268_account_cash.py:109: ModuleNotFoundError
+______ test_plant_cl1501_ibkr_reads_totalcashvalue_and_refuses_beyond_it ______
+
+    def test_plant_cl1501_ibkr_reads_totalcashvalue_and_refuses_beyond_it():
+>       from adaptive_apex.runtime.account_cash import entry_refusals
+E       ModuleNotFoundError: No module named 'adaptive_apex.runtime.account_cash'
+
+tests\test_f268_account_cash.py:117: ModuleNotFoundError
+_____________ test_plant_cl1501_ibkr_with_no_cash_figure_refuses ______________
+
+    def test_plant_cl1501_ibkr_with_no_cash_figure_refuses():
+>       from adaptive_apex.runtime.account_cash import entry_refusals
+E       ModuleNotFoundError: No module named 'adaptive_apex.runtime.account_cash'
+
+tests\test_f268_account_cash.py:131: ModuleNotFoundError
+_________ test_plant_cl1501_the_bar_loop_refuses_an_entry_beyond_cash _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-r34gt8d5/ptrh86tgo0/pytest-of-info/pytest-0/test_plant_cl1501_the_bar_loop0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000284D1C9C6B0>
+
+    def test_plant_cl1501_the_bar_loop_refuses_an_entry_beyond_cash(tmp_path, monkeypatch):
+        import loop_bars as lb
+        from adaptive_apex.execution import live_factory
+        from adaptive_apex.runtime import account_lock, bar_orders as bo, money_path
+    
+        sent = []
+        v = Venue(zusd=10.0)
+    
+        class Lock:
+            def __init__(self, *a, **k):
+                pass
+    
+            def acquire(self, **k):
+                return None
+    
+            def release(self):
+                return None
+    
+        monkeypatch.setattr(money_path, "live_root_verdict", lambda *a, **k: {"ok": True})
+        monkeypatch.setattr(money_path, "paths", lambda *a, **k: type(
+            "P", (), {"lock_dir": tmp_path, "journal": tmp_path / "events.jsonl"})())
+        monkeypatch.setattr(account_lock, "AccountLock", Lock)
+        monkeypatch.setattr(live_factory, "build_configured_adapter", lambda name, config=None, **k: v)
+        monkeypatch.setattr(bo, "send_all_then_poll",
+                            lambda reqs, *a, **k: sent.extend(reqs) or [])
+        it = bo.Intent(strategy_id="S-B|BTC-USD.CC", symbol="BTC-USD.CC", venue="kraken",
+                       kind=bo.ENTRY, bar_close=SEND, decided=SEND)
+        rows = lb._live_sender(lambda sid: PX, clock_epoch=lambda: SEND.timestamp())([(it, NOTIONAL)])
+>       assert sent == []
+E       AssertionError: assert [(Intent(stra...285714, ...})] == []
+E         
+E         Left contains one more item: (Intent(strategy_id='S-B|BTC-USD.CC', symbol='BTC-USD.CC', venue='kraken', kind='ENTRY', decided=datetime.datetime(202..., 'stage': 'bar-loop', 'strategy_id': 'S-B|BTC-USD.CC'}, 'order_type': 'MKT', 'quantity': 0.00035714285714285714, ...})
+E         Use -v to get more diff
+
+tests\test_f268_account_cash.py:172: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_f268_account_cash.py::test_twin_cl1501_an_entry_the_account_can_pay_for_is_sent
+PASSED tests/test_f268_account_cash.py::test_twin_cl1501_the_bar_loop_sends_what_cash_covers
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_t2_refuses_an_entry_the_account_cannot_pay_for
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_cash_held_by_working_orders_is_not_available
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_an_unreadable_account_refuses_by_name
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_a_batch_cannot_together_spend_what_one_sees
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_ibkr_reads_totalcashvalue_and_refuses_beyond_it
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_ibkr_with_no_cash_figure_refuses
+FAILED tests/test_f268_account_cash.py::test_plant_cl1501_the_bar_loop_refuses_an_entry_beyond_cash
+7 failed, 2 passed in 2.69s

@@ -578,6 +578,22 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                         continue
                     sess = order_session.resolve(it.symbol, venue, _dt.datetime.now(UTC))
                     reqs.append((it, bo.order_request(it, float(notional) / float(px), sess)))
+                # F268 / CL-1501 (research/R-F268-account-cash.md): T-R9 on the
+                # BOOK for this venue's ENTRIES, the account's cash read once and
+                # drawn down in send order; an exit is never held by cash.
+                from adaptive_apex.runtime.account_cash import entry_refusals
+                _entries = [(str(i), r.get("symbol"), float(r.get("quantity") or 0.0),
+                             float(decisions_close(it.strategy_id) or 0.0))
+                            for i, (it, r) in enumerate(reqs) if it.kind == bo.ENTRY]
+                _no = entry_refusals(adapter, venue, _entries)
+                kept = []
+                for i, (it, r) in enumerate(reqs):
+                    if str(i) in _no:
+                        rows.append({"strategy_id": it.strategy_id, "state": "REFUSED",
+                                     "reasons": [_no[str(i)]]})
+                    else:
+                        kept.append((it, r))
+                reqs = kept
 
                 outs = bo.send_all_then_poll(reqs, adapter, journal, clock=clock_epoch,
                                              sleep=time.sleep, client_id_of=_bar_client_id)

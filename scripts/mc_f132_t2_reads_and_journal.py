@@ -334,6 +334,18 @@ class FakeVenue:
     def get_latest_market_event(self, instrument):
         return {"last": self.price, "bid": self.price * 0.9999, "ask": self.price * 1.0001}
 
+    # Dated note, 2026-12-22 (F268 / CL-1501, session A3,
+    # research/R-F268-account-cash.md): the senders now read the account's
+    # cash and holdings before an entry (T-R9), and an account that cannot be
+    # read refuses. This venue had no account; it is given one that covers
+    # every order it is sent, in both venues' shapes. A world, not a criterion.
+    def get_account_snapshot(self):
+        return {"balances": {"ZUSD": 1e12, "ZGBP": 1e12}, "held": {}, "basis": "BalanceEx",
+                "cash": 1e12, "currency": "GBP"}
+
+    def get_open_positions(self):
+        return []
+
     def submit_order(self, order):
         rows = oel.read(str(self.jp)).rows
         self.intent_on_disk_at_submit = any(

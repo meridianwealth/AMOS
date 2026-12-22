@@ -42,6 +42,18 @@ class Venue:
     def get_latest_market_event(self, instrument):
         return {"last": 70000.0, "bid": 69999.0, "ask": 70001.0}
 
+    # Dated note, 2026-12-22 (F268 / CL-1501, session A3,
+    # research/R-F268-account-cash.md): the senders now read the account's
+    # cash and holdings before an entry (T-R9), and an account that cannot be
+    # read refuses. This venue had no account; it is given one that covers
+    # every order it is sent, in both venues' shapes. A world, not a criterion.
+    def get_account_snapshot(self):
+        return {"balances": {"ZUSD": 1e12, "ZGBP": 1e12}, "held": {}, "basis": "BalanceEx",
+                "cash": 1e12, "currency": "GBP"}
+
+    def get_open_positions(self):
+        return []
+
     def submit_order(self, order):
         self.sent.append(order)
         return {"order_id": f"V{len(self.sent)}", "status": "OPEN"}

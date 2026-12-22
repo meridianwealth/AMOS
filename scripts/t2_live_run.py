@@ -611,6 +611,14 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
             intent={"strategy_id": strategy_id, "stage": "T2-pilot",
                     "label": "IMPACT-FREE pilot (envelope v1)"},
             session=session)
+        # F268 / CL-1501 (research/R-F268-account-cash.md): T-R9 on the BOOK,
+        # before anything is journalled or sent: the account's available cash
+        # in the quote currency and its holdings, read from the venue; an
+        # entry it cannot pay for, or an account that cannot be read, refused.
+        from adaptive_apex.runtime.account_cash import entry_refusals
+        _cash_why = entry_refusals(adapter, venue, [("t2", vsym, qty, price)]).get("t2")
+        if _cash_why:
+            return {"state": "REFUSED", "why": _cash_why}
         tag = client_id = None
         if journal is not None:
             # An earlier T2 order of this strategy whose existence is UNKNOWN (a
