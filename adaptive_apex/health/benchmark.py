@@ -4040,6 +4040,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1479": "K12",
     # a build added an unexplained salted hash() the CL-134 census refuses
     "CL-1495": "K05",
+    # bar loop pending mark never resolved across runs (F268 batch 2
+    # follow-on)
+    "CL-1497": "K09",
     # CL-1480 sibling: constituent-volume append mixes adjustment bases (no
     # overlap re-read)
     "CL-1499": "K04",
@@ -4049,6 +4052,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a closed 24/7 bar consumed as trusted and restated by the vendor next
     # publish (BTC-USD.CC, up to ~13%)
     "CL-1500": "K15",
+    # no sender reads account cash before an entry (CL-1168 residual)
+    "CL-1501": "K09",
     # the gate selector drops the root package's import-time closure; CL-1251
     # fixed the test selector only
     "CL-1504": "K00:design",
@@ -4083,6 +4088,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1515": "K07",
     # settled-cell residual backlog, CL-1459 slice RC
     "CL-1516": "K07",
+    # T2 sends a MKT order whatever the quote's divergence or age; no refusal
+    # bound (CL-1372 residual)
+    "CL-1510": "K00:venue",
+    # R-24 (c) admits a note on any A/B row (NOT USED counts) and refuses one
+    # honestly empty under addendum 1833
+    "CL-1518": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
