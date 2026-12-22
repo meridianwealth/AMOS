@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "note": "research/R-F04-cross-sectional-and-scoped-families.md",
+ "claims": [
+  {
+   "key": "0cc90752dcf19eb0",
+   "claim": "Built under fold_claim --provisional on this note: the unbalanced-panel bucket streams, the two new convention versions as frozen records, and a spawn script per convention.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cs_momentum.py",
+   "why": "Built code not found in tree; claim record absent",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "19e16c8e72bc1895",
+   "claim": "The 30-trip floor is untouched: it governs timing cells; the bucket route never read it (as CL-74 gave buy-and-hold its own route).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Floor and CL-74 route not checked; git unavailable",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "1a2cab59262a266f",
+   "claim": "The shuffle plant turned I3 RED on one of two seeds, not both: over 30 replications the planted world's mean Sharpe difference is noisy at 252 held-out bars.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/plant_shuffle.json",
+   "why": "I3 RED one seed, ok other; 30 reps, 252 bars",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "25386a0057f19596",
+   "claim": "The skip 21 is \"chosen a priori\" from M2's \"skip the most recent month\" at v1's own 21 bars per month.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Rationale statement; M2 source not located",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "26e93230cff00645",
+   "claim": "cs_momentum v2: 12-1 (252-bar formation, skip 21 bars, top third equal weight, 21-bar rebalance, unbalanced sort), on ebkt-001's .US members only (80 at today's cut, frozen at spawn), in ONE counted spawn by the same gate; v1 and its record",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "v1 facts match addendum 196; v2 detail and 80 count unverified",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "287ccd8edf7bd95d",
+   "claim": "run: plant shuffle; verdict: RED: I3 on 20261222; on 20261223 I3 stayed ok (I2, I5 RED); I1 build = oracle (intersect bars / union bars): ok; I2: RED; I3: RED / ok",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/plant_shuffle.json",
+   "why": "I3 RED on 20261222 only; I2, I5 RED on 20261223",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "2dd6b3628dbb0c58",
+   "claim": "I1-I5 hold on both fixed seeds and the fresh seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "GREEN all I1-I5 both seeds; fresh seed also GREEN",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "2f15f659bd108fba",
+   "claim": "Not built provisionally: ISUS's own eligibility record reserves that it is \"Not an assertion that ISUS is cleared as a wave-1 backtest candidate\", which is the screen's own reservation and a compliance-class act (drill step 6: STOP, for the",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ISUS eligibility record quote not checked",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "323b35b8942ffecd",
+   "claim": "The spawns themselves are NOT run: a spawn spends KC4 trials and reads a held-out window once, which cannot be undone, so it is the ruling's act.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Statement of intent; no spawn record checked",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "48f9fe16f9f4c617",
+   "claim": "Evidence the low-volatility effect as the literature does: a cross-sectional bucket convention low_vol_bucket v1 over the Sharia-PASS single-company peers (family_scope.pass_equities, the per-instrument family's own peer set): rank by the s",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposal; no ledger record of v1 convention found",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "533c7486eb95920e",
+   "claim": "The intersected panel keeps 10-12% of the bars.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "intersect/union 11.6%, 10.3%; fresh 9.9%",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "54e951c7d3bb4381",
+   "claim": "Reason: step 1 O2-O3 break, O4 survives with the unbalanced sort (432 monthly sorts, median 51 peers); step 2 says the portfolio return per month IS the unit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step-1 figures 432 sorts, median 51 not found",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "5741f2cd1bd51745",
+   "claim": "0 bars for today's ebkt-001), and nothing else in the hunt sorts a cross-section.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Absence claim; no accessible primary source settles it",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "6cd90fe132a80d07",
+   "claim": "RULINGS: R-CL1176-1, R-CL1178-1, R-CL1177-1 asked (none ruled).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F04-cross-sectional-and-scoped-families.md",
+   "why": "no ledger record of the asks; research note only",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "701564e4fc3b1f99",
+   "claim": "The per-instrument low_vol_rank cell stays as ruled, refused, and reads LIVE_PARKED (CL-1345).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1345 parked status not found in accessible sources",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "78be185218df236f",
+   "claim": "run: fresh 20261224; verdict: GREEN; I1 build = oracle (intersect bars / union bars): 343 = 343 (882 / 8,891); I2: ok; I3: ok; I4 null reject: 0.100; planted reject (power, reported): 0.133",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fresh_20261224.json",
+   "why": "All figures match fresh seed 20261224 run",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "7c2810ccb595cd15",
+   "claim": "run: plant intersect; verdict: RED, I1 on both seeds; I1 build = oracle (intersect bars / union bars): 38, 30 ranked; I2: ok; I3: ok",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/plant_intersect.json",
+   "why": "RED, I1 fails both seeds, 38 and 30 ranked",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "7e58a474cf3db088",
+   "claim": "A spawn on v1's held-out length that reads null is WEAK evidence of absence.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "low power 7-33% implies null is weak evidence",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "83c4d48ac455a356",
+   "claim": "run: fixed 20261223; verdict: GREEN; I1 build = oracle (intersect bars / union bars): 337 = 337 (869 / 8,467); I2: ok; I3: ok; I4 null reject: 0.067; planted reject (power, reported): 0.333",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "All figures match seed 20261223 run",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "87b7d12ff9349311",
+   "claim": "What the mechanism does that the rows' checks do not require: an unbalanced-panel sort (each rebalance ranks only members with a full formation window ending at that bar, and refuses a date with fewer than family_scope.MIN_PEERS = 10 ranked",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/family_scope.py",
+   "why": "MIN_PEERS=10 confirmed; mechanism code not found in tree",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "906b70ba43f9b552",
+   "claim": "Correct CL-1177's diagnosis (the family IS reached at 1d on SPUS and HLAL and parked VARIANT_CAP, budgets spent before its first visit), keep CL-41 (ii)'s cap scope (T1, T2), and offer ISUS.LSE to vrp_timing ALONE (never to the price famili",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1177 and CL-41 records not found",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "969f28ce752c94ed",
+   "claim": "Power, the finding that matters for the asks: at a 252-bar held-out window the ruled test finds a 6%-a-year planted low-vol premium in 7% to 33% of replications.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "planted reject 6.7%-33.3%, fresh 13%; premium 0.06",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "9c39dee4046cd40f",
+   "claim": "Pre-adoption break-test of this recommendation (the seven items): reused holdout — one spawn per version, held-out read once, no re-judging; hindsight labels — membership frozen at spawn by data presence, ranks causal (formation ends at the",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Break-test narrative; no primary source settles it",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "9cf2cb8e8b6ea1c6",
+   "claim": "Honest expectation stated now (L1's long-only IR 0.08-0.17, L5): it may read null, and a null is a verdict.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Expectation statement; IR range source not located",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "b3d5b12e13a8e9d2",
+   "claim": "Run 2026-12-22 on the working-tree build (the code under test, cs_momentum.unbalanced_streams and CONVENTIONS, committed after these results).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "Records exist; commit ordering needs git, unavailable",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "bdd360751ad4c396",
+   "claim": "Ruled \"no\", the code is unused and v1 stands; ruled \"yes\", the spawn is one command.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Conditional statement; nothing to verify",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "bdeff2c254d541e0",
+   "claim": "Its parameters are the per-instrument family's own (n 252, q 0.2, from CL-23's ruled convention) and v1's (21-bar rebalance): no new number.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-23 convention parameters not located",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "c1883e9d4c050791",
+   "claim": "The held-out length (252, v1's) is carried unchanged: choosing a longer one is a new number in a decision path, so it is named in R-CL1176-1 and R-CL1178-1 as the one further choice the ruling may make, with this figure beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F04-cross-sectional-and-scoped-families.md",
+   "why": "HELD_OUT 252 in script; ask text only in research note",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "c841099267e9f685",
+   "claim": "O4 (standing hunt) re-reads the held-out window each sweep and is refused.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design-reasoning claim; no primary source located",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "cb5092034358322e",
+   "claim": "Built provisional: the unbalanced sort and the two convention records; the spawns wait on the rulings;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F04-cross-sectional-and-scoped-families.md",
+   "why": "build state stated only in research note",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "cc27c45ee47576bb",
+   "claim": "run: plant lookahead; verdict: RED, I2 on both seeds; I1 build = oracle (intersect bars / union bars): ok; I2: RED; I3: ok",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/plant_lookahead.json",
+   "why": "I2 false both seeds, I1 matches oracle, I3 ok",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "d13fec587aac7597",
+   "claim": "The recommendations stand (I3 held on the GREEN build); each ask now carries its power.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F04-cross-sectional-and-scoped-families.md",
+   "why": "I3 held on GREEN; asks' power only in research note",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "d29bdfb6a94c44ca",
+   "claim": "run: fixed 20261222; verdict: GREEN; I1 build = oracle (intersect bars / union bars): 364 = 364 (1,042 / 8,987); I2: ok; I3: ok; I4 null reject: 0.067; planted reject (power, reported): 0.067",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "All figures match seed 20261222 run",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "e630f9bcd9e98e59",
+   "claim": "One gap under two rows (CL-1176, CL-1178), named (R3): the estate's one route for a CROSS-SECTIONAL effect (R-CL-28's bucket gate, ridden once by cs_momentum) builds its panel by INTERSECTING its members' dates, so a bucket is held to its y",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 196 shows one ride; bar counts not found",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "f44b891495f85e7f",
+   "claim": "Records: artifacts/mc_f04_cs_bucket/ (fixed, fresh, three plants).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_f04_cs_bucket/fixed_2026-12-22.json",
+   "why": "Fixed, fresh and three plant records all present",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  },
+  {
+   "key": "fc9dc45a68edc64d",
+   "claim": "R-CL1177-1 is not built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F04-cross-sectional-and-scoped-families.md",
+   "why": "not-built statement only in research note",
+   "run": "4c6086c9-d2cb-40a5-bc89-a69111cb5116"
+  },
+  {
+   "key": "fe5fb33a5b486db7",
+   "claim": "Reasons: M1-M3 all skip a month; the mixed-class bucket (84 crypto, 18 FX) is no source's object and sorts volatility as much as momentum;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Reasoning claim; 84 crypto and 18 FX counts not checked",
+   "run": "92bb7317-5a47-4f02-821b-7a63b276fca8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "92bb7317-5a47-4f02-821b-7a63b276fca8",
+   "cost_usd": 0.3393404,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "4c6086c9-d2cb-40a5-bc89-a69111cb5116",
+   "cost_usd": 0.3126398,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-22"
+  }
+ ]
+}

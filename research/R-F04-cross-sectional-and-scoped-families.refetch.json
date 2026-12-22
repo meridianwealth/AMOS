@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "note": "research/R-F04-cross-sectional-and-scoped-families.md",
+ "rows": [
+  {
+   "key": "144ef107e62e2240",
+   "url": "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "16dbcc938c6161af",
+   "url": "https://carmamaths.org/jon/backtest.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "19d9a01d1da6632d",
+   "url": "https://w4.stern.nyu.edu/facdir/lpederse/papers/ValMomEverywhere.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "1fea5b8fb264c8b8",
+   "url": "https://repec.econ.au.dk/repec/creates/rp/08/rp08_48.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "201fee1bcfc67844",
+   "url": "https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "2351bb76f70caf56",
+   "url": "https://anderson.ucla.edu/document/77984",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "37267efc038b987b",
+   "url": "https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Scanned image tables undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "42cf372e1362a030",
+   "url": "https://www.bauer.uh.edu/rsusmel/phd/jegadeesh-titman93.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Scanned image tables undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "4b813bee7502244c",
+   "url": "https://www.pbcsf.tsinghua.edu.cn/__local/5/46/C5/9F59EAAB349CC16CBB7059581A2_F019B2D0_53807.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "68df29f5a4725c0e",
+   "url": "https://mysimon.rochester.edu/novy-marx/research/BABAB.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "9be3ba7e70576ff9",
+   "url": "https://vbn.aau.dk/ws/files/312273869/VIX_VP_Predictability.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "ae70c907aefffb46",
+   "url": "https://repub.eur.nl/pub/10460/ERS-2007-044-F&A.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "ce4ecce60f4b79c8",
+   "url": "https://static1.squarespace.com/static/5e6033a4ea02d801f37e15bb/t/5f5aa60971907a7a732c83e7/1599776266330/Fama_French_size_value_momentum_JFE.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "cf64f4c97f77e056",
+   "url": "https://research-api.cbs.dk/ws/portalfiles/portal/60082899/lasse_heje_pedersen_et_al_betting_against_beta_publishersversion.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "d09a927e0c7d51e7",
+   "url": "https://www.lehigh.edu/~xuy219/research/COWY.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  },
+  {
+   "key": "e4ba4dff0c6e68ce",
+   "url": "https://mysimon.rochester.edu/novy-marx/research/UDE.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary undecodable; no verbatim text read",
+   "run": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "bca93219-2b57-4bd9-a014-ae4e3e33ba0d",
+   "cost_usd": 0.26755719999999994,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 16
+  }
+ ]
+}
