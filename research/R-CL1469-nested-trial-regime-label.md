@@ -70,12 +70,24 @@ reads the 89 historical rows as labelled: they are not; raised, section 12.
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Harvey, Liu and Zhu, *...and the Cross-Section of Expected Returns*, RFS 29(1), 2016 | every look must be counted for a multiple-testing correction to hold | decides: a look with no regime bookkeeping is an uncounted look in that regime |
-| A | Bailey and López de Prado, *The Deflated Sharpe Ratio*, JPM 40(5), 2014 | the deflation needs the number and variance of trials actually run | decides: the nested trial is a trial and must carry the slots the deflation reads |
+| ~~A~~ | ~~Harvey, Liu and Zhu, *...and the Cross-Section of Expected Returns*, RFS 29(1), 2016~~ | ~~every look must be counted for a multiple-testing correction to hold~~ | ~~decides: a look with no regime bookkeeping is an uncounted look in that regime~~ |
+| ~~A~~ | ~~Bailey and López de Prado, *The Deflated Sharpe Ratio*, JPM 40(5), 2014~~ | ~~the deflation needs the number and variance of trials actually run~~ | ~~decides: the nested trial is a trial and must carry the slots the deflation reads~~ |
 | B | `research/R-F06-trial-registry-slots.md` (estate's own, already graded there) | the label is the window's composition, not one state | shapes: the join is over the statistic's own dates |
 | C | "the station gates nothing, so its trial needs no label" | **ARGUES THE OTHER WAY** | rejected: CL-994 counts the look in `pool_deflation` whether it gates or not |
 
-Cited from prior knowledge at abstract depth; not re-fetched this session.
+~~Cited from prior knowledge at abstract depth; not re-fetched this session.~~
+
+### 7a. Dated correction, 2026-12-22: the two literature rows re-graded on their FULL text (Hussain's standing rule, addendum 1833)
+
+The two A rows above were cited at abstract depth, and they are struck. Under Hussain's rule of 2026-12-22 (*"can we make sure if you need access to literature you ask instead of reading abstracts"*, addendum 1833) a source counts only on its full text:
+
+| Grade | Source (full text read) | Finding, with the passage | Use |
+|---|---|---|---|
+| A | Harvey C.R. and Liu Y., *Evaluating Trading Strategies*, J. Portfolio Management 40(5), 2014; reading list `C:/Users/info/OneDrive/READING LIST FOR EDGE/ssrn-2474755.pdf` (16 pp., sha256 f745fa4bb5c2) | p. 2: *"It is crucial to correct for multiple testing."* p. 10: *"Sharpe Ratios based on historical backtests are often inflated because of multiple testing. Researchers explore many strategies and often choose to present the one with the largest Sharpe Ratio."* | decides: every look must be counted, and a look with no regime bookkeeping is uncounted in that regime |
+| A | Bailey D.H. and López de Prado M., *The Deflated Sharpe Ratio*, J. Portfolio Management 40(5), 2014; authors' copy https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf (22 pp., sha256 ca4a1e834a29) | Introduction: *"Not controlling for the number of trials involved in a particular discovery leads to over-optimistic performance expectations."* p. 9: the disclosure of *"The number of independent trials carried out (N); ii) the variance of the backtest results"* | decides: the nested trial is a trial and must carry the slots the deflation reads |
+
+**NOT USED:** Harvey, Liu and Zhu, *...and the Cross-Section of Expected Returns*, RFS 29(1), 2016, https://doi.org/10.1093/rfs/hhv059: no full text was read, and the Harvey and Liu row carries its claim. The build and section 13's **Agreement** are unchanged: the claim each struck row carried is carried by a full-text row.
+
 
 ## 8. Reconciliation
 

@@ -84,14 +84,32 @@ keep writing unlabelled nested rows until a release carries 77d75999: the run is
 
 | Grade | Source | Finding | Use |
 |---|---|---|---|
-| A | Goldacre B. et al., *COMPare: a prospective cohort study correcting and monitoring 58 misreported trials in real time*, Trials 20:118 (2019), https://doi.org/10.1186/s13063-019-3173-2 | **ARGUES THE OTHER WAY:** post-hoc changes to a registered trial's record are how outcome switching enters; journals accepted silent changes | decides the refusals: a correction never changes a result, a registration, or a recorded value; it fills a blank, dated and sourced |
-| A | Zarin D.A. et al., *The ClinicalTrials.gov results database: update and key issues*, NEJM 364:852-860 (2011), https://doi.org/10.1056/NEJMsa1012065 | a registry keeps every version of a record; a change is a new dated version, the old one stays visible | decides the form: an appended row, the history intact |
-| A | Bailey D.H. and López de Prado M., *The Deflated Sharpe Ratio*, J. Portfolio Management 40(5), 2014, https://doi.org/10.3905/jpm.2014.40.5.094 | deflation needs every trial actually run, with its bookkeeping | decides: the 91 are trials whose bookkeeping must be complete |
-| B | Snodgrass R.T., *Developing Time-Oriented Database Applications in SQL*, Morgan Kaufmann 2000 (selling: the book) | bitemporal records: a correction is a new row with its own transaction time; valid-time facts are never overwritten | shapes: `corrected_on` (when written) beside `date` (what the trial is about) |
+| ~~A~~ | ~~Goldacre B. et al., *COMPare: a prospective cohort study correcting and monitoring 58 misreported trials in real time*, Trials 20:118 (2019), https://doi.org/10.1186/s13063-019-3173-2~~ | ~~**ARGUES THE OTHER WAY:** post-hoc changes to a registered trial's record are how outcome switching enters; journals accepted silent changes~~ | ~~decides the refusals: a correction never changes a result, a registration, or a recorded value; it fills a blank, dated and sourced~~ |
+| ~~A~~ | ~~Zarin D.A. et al., *The ClinicalTrials.gov results database: update and key issues*, NEJM 364:852-860 (2011), https://doi.org/10.1056/NEJMsa1012065~~ | ~~a registry keeps every version of a record; a change is a new dated version, the old one stays visible~~ | ~~decides the form: an appended row, the history intact~~ |
+| ~~A~~ | ~~Bailey D.H. and López de Prado M., *The Deflated Sharpe Ratio*, J. Portfolio Management 40(5), 2014, https://doi.org/10.3905/jpm.2014.40.5.094~~ | ~~deflation needs every trial actually run, with its bookkeeping~~ | ~~decides: the 91 are trials whose bookkeeping must be complete~~ |
+| ~~B~~ | ~~Snodgrass R.T., *Developing Time-Oriented Database Applications in SQL*, Morgan Kaufmann 2000 (selling: the book)~~ | ~~bitemporal records: a correction is a new row with its own transaction time; valid-time facts are never overwritten~~ | ~~shapes: `corrected_on` (when written) beside `date` (what the trial is about)~~ |
 | B | `adaptive_apex/connectors/fill_backfill.py` (estate's own, F80 / CL-280) | a hole is closed only with a record the source itself states, refused whole where it cannot state its window | shapes: the label comes from the judged row, refused where the row cannot prove the window |
 | C | "re-run the labeller on the cached series; it is causal, so it gives the same answer" | rejected | the series and the labeller version can both have moved since; D2 |
 
-Cited from prior knowledge at abstract depth; not re-fetched this session.
+~~Cited from prior knowledge at abstract depth; not re-fetched this session.~~
+
+### 7a. Dated correction, 2026-12-22: every source re-graded on its FULL text (Hussain's standing rule, addendum 1833)
+
+The table above was written from prior knowledge at abstract depth. Under Hussain's rule of 2026-12-22 (*"can we make sure if you need access to literature you ask instead of reading abstracts"*, addendum 1833, a0c0dc31) a source counts only on its full text. Its four literature rows are struck above and replaced by this table. Full texts were extracted locally from the downloaded or reading-list copies (pypdf; the Snodgrass PDF's glyph-coded text layer decoded by its fixed offset); none is committed.
+
+| Grade | Source (full text read) | Finding, with the passage | Use |
+|---|---|---|---|
+| A | Bailey D.H. and López de Prado M., *The Deflated Sharpe Ratio*, J. Portfolio Management 40(5), 2014; authors' copy https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf (22 pp., sha256 ca4a1e834a29) | Introduction: *"Not controlling for the number of trials involved in a particular discovery leads to over-optimistic performance expectations."* The worked example (p. 9) has the investor ask for *"i) The number of independent trials carried out (N); ii) the variance of the backtest results"* | decides: every trial is counted with its bookkeeping, so the 91 trials' slots must be complete |
+| B | Snodgrass R.T., *Developing Time-Oriented Database Applications in SQL*, Morgan Kaufmann 1999; author's free copy https://www2.cs.arizona.edu/~rts/tdbbook.pdf (528 pp., sha256 63e7657d379d). Selling: the book was a commercial title, and the author also sells database consulting | §2.2 "Transaction-Time State Tables" (book p. 18): *"rows are logically deleted, because physically deleting old rows would prevent past states from being reconstructed"*; *"Only current modifications are permitted on transaction-time state tables, as past states cannot be changed. Modifications must permit subsequent reconstructions."* | shapes: the correction is an appended row with its own `corrected_on`, and the rows before it stay as written. The decision itself rests on S6 (ruled) |
+| B | `adaptive_apex/connectors/fill_backfill.py` (estate's own, F80 / CL-280) | unchanged from the table above | shapes |
+| C | "re-run the labeller on the cached series" | **ARGUES THE OTHER WAY**; unchanged from the table above | rejected (D2) |
+
+**NOT USED, pending full text (asked of amos-assistant 2026-12-22; no claim, option or recommendation rests on them):**
+- Goldacre B. et al., *COMPare: a prospective cohort study correcting and monitoring 58 misreported trials in real time*, Trials 20:118 (2019), https://doi.org/10.1186/s13063-019-3173-2. The publisher redirected to a login page.
+- Zarin D.A. et al., *The ClinicalTrials.gov results database: update and key issues*, NEJM 364:852-860 (2011), https://doi.org/10.1056/NEJMsa1012065 (PMC3066456). PMC served a reCAPTCHA page and NEJM returned 403.
+
+**What changes in the build's grounds:** nothing in the code. The refusals in section 4 (never replace a value, never touch a result or a registration) rested in the struck table on Goldacre. They now rest on S6 (ruled: the record is append-only, corrected by appending) and on Snodgrass's *"past states cannot be changed"* (B, shaping). The appended-row form rested on Zarin, and now rests on the same two. The argued-the-other-way requirement is held by the C row. Section 13's **Agreement** stands: the code, the ruled record and the research still agree on an appended, dated, sourced correction that never replaces a value.
+
 
 ## 8. Reconciliation
 
