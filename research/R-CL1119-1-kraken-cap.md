@@ -63,3 +63,30 @@ them.
 replaces the cap, so O1 leaves only the funds bound (the venue's, and CL-1501's). They supply no
 figure for O2 or O3: a ceiling is a sizing choice, and sizing is ruled through the envelope
 (addendum 183), not taken from the venue.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: O4, refined as O4'.** Keep `MAX_QUANTITY_BTC = 0.001` as it stands. Record its
+trigger, so it is changed by a ruling and never found by a refusal:
+* (i) the cap is re-ruled in the same act that rules any Kraken order size above envelope v1's
+  pilot;
+* (ii) until then, the refusal message names itself as the probe-era cap and points at this
+  ruling, so a refused order says why and who decides.
+
+**Why not the others, after step 2:**
+* O1 leaves only the funds bound. That bound is real (the venue's and CL-1501's), but it bounds
+  what the account CAN pay, not what a pilot SHOULD be.
+* O2 grants a size no ruling gave.
+* O3 adds numbers for pairs the allowlist refuses.
+
+**What O4' does that the row's check does not require:** it names WHEN the cap must change (the
+envelope's next version, a ruled deployment size) instead of picking a size now, and it makes a
+refusal self-explaining.
+
+**The ask for Hussain (one question):** *"Kraken's defensive cap of 0.001 BTC per order (43-97 USD
+over the last year) refuses no order the ruled envelope sends (the GBP 25 pilot is at most 0.00058
+BTC). Keep it as it is, and re-rule it in the same act as any larger Kraken order size?"*
+Default if unanswered: keep it (today's behaviour). Nothing is built on this ruling before he
+answers. The message change in (ii) is wording only, and it waits with the ruling.
