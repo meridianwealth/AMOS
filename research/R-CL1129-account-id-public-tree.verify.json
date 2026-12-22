@@ -120,15 +120,6 @@
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
   },
   {
-   "key": "48411f10e79555c0",
-   "claim": "(Dated correction, 2026-12-22, A11, after tools/verify_claims.py read this sentence WRONG against the gate's record: the struck words said more than the pre-registration fixed.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1129-account-id-public-tree.md",
-   "why": "Record supports the figures; pre-registration text only in research note",
-   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
-  },
-  {
    "key": "52545f5419aafcc4",
    "claim": "Criterion: (f) never printed; Healthy arm (the build): 0 leaks in hits, findings, output or record; Planted arm (rule disarmed): 0",
    "verdict": "VERIFIED",
@@ -165,6 +156,15 @@
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
   },
   {
+   "key": "79a81b1cdaa1a7ac",
+   "claim": "The run flagged three moved-line commits outside the -S set, which (b) admits, and counted 7,687 commits.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
+   "why": "commits 7687; three flagged_outside_s entries in gate record",
+   "run": "0464144e-d885-40c6-a047-d1b10ac5a740"
+  },
+  {
    "key": "83bce41fafaabfb4",
    "claim": "(b) reads the value from where it is held rather than a shape, so the 14 synthetic fixtures never refuse a night;",
    "verdict": "UNVERIFIABLE",
@@ -174,15 +174,6 @@
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
   },
   {
-   "key": "90f2d27095dd0252",
-   "claim": "Criterion (b) of section 4 admits a flagged commit outside the -S set when its own patch also removes the value (a moved line), and the run flagged three such commits; and the trunk counted 7,687 commits at the run, not the 7,644 of step 2.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
-   "why": "flagged_outside_s has three entries, b true, commits 7687",
-   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
-  },
-  {
    "key": "968496c674a6b6c4",
    "claim": "300 plant worlds and 20 repositories per seed.",
    "verdict": "VERIFIED",
@@ -190,6 +181,15 @@
    "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
    "why": "worlds_per_seed 300, repos_per_seed 20",
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "9ca080479071949d",
+   "claim": "The sentence now states what section 4 fixed; the first wording is in the history of this file at 8c5fb47d.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1129-account-id-public-tree.md",
+   "why": "Commit 8c5fb47d named only in note; git unavailable to check",
+   "run": "0464144e-d885-40c6-a047-d1b10ac5a740"
   },
   {
    "key": "a6c2cc56afca14e8",
@@ -208,6 +208,15 @@
    "file": "",
    "why": "Status statement with no source",
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
+  },
+  {
+   "key": "b24771667e62ccf5",
+   "claim": "(Dated correction, 2026-12-22, A11: tools/verify_claims.py read this sentence WRONG against the gate's record.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1129-account-id-public-tree.verify.json",
+   "why": "Only research note and its verify json record the WRONG reading",
+   "run": "0464144e-d885-40c6-a047-d1b10ac5a740"
   },
   {
    "key": "b37779e2abf57754",
@@ -244,15 +253,6 @@
    "file": "adaptive_apex/governance/backup.py",
    "why": "Build absent; placement beside SECRET_RULES unchecked",
    "run": "9b69ced8-415f-406b-b939-80cb2f28adfd"
-  },
-  {
-   "key": "e360aa92ce4a7b9d",
-   "claim": "Small, so the gate is not a rate: it demands every adder flagged and ~~no other commit flagged, over all 7,644 commits~~, plus seeded synthetic plants (many per seed) for the placement of the value (line start, middle, inside quotes, in a m",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/cl1129_private_id_guard/run_20261222.json",
-   "why": "Run flagged 3 commits outside -S set; 7687 commits, not 7644",
-   "run": "b390dfde-6f47-4972-99b4-a43bee2f1d65"
   },
   {
    "key": "e58c7f4c3cfbc01e",
@@ -322,6 +322,15 @@
   {
    "session_id": "b390dfde-6f47-4972-99b4-a43bee2f1d65",
    "cost_usd": 0.25243530000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-22"
+  },
+  {
+   "session_id": "0464144e-d885-40c6-a047-d1b10ac5a740",
+   "cost_usd": 0.29881159999999996,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
