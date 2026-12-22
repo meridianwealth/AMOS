@@ -283,3 +283,8 @@ committed):
   family), which tested both one and three half-lives and refuted both. **A limit added:** cap multiples between 4 and 10
   half-lives (Chan's "3 or 4" and "<10") were not tested; O5' was milder than O5, so a longer cap converges on no cap. The
   hindsight-labels break (s.3.2) now reads: O5' is Chan's arbitrary worked example, fixed before its read.
+
+*Dated note, 2026-12-22, later (session A4; the V1 re-run at 05a6e0a8):* O2's count is ~~22 of 24~~ **23 of 24** cells below
+zero (sections 1.3 and 3.1): `research/cl696/step1_breaks_2026-12-21.json` `table`, time_N, reads 23 cells with a negative
+median Sharpe change and one at +0.0109 (crypto rsi_reversion h1), the one gain both rows already name. The miscount was
+in O2's favour; correcting it strengthens the refutation. No verdict moves.

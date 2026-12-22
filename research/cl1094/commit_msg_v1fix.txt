@@ -1,0 +1,3 @@
+V1 corrections (session A4, worktree wt-A4) from the 05a6e0a8 re-run. R-CL1468-1: the 0.382 busy share is cited to research/cl1095/cl351_alone.txt, not the busy-sample record (max 0.269); two step-3 sentences that step 4 superseded are struck in place. R-CL696-1: O2 is below zero in 23 of 24 cells, not 22 (step1_breaks table). Both by strike plus dated note; no verdict moves. Tests: none run (research notes only).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

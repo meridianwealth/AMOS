@@ -135,8 +135,9 @@ is BOUNDED and the fallback is named (O5), not assumed away.
   short wait would not cure. Dropped alone.
 - **O5 (bounded wait, then a named fallback):** survives. Each part's number:
   - **Ceiling:** the busy share at or under which J5 is read. Candidate 0.20, about twice 1015's solo median busy share
-    (0.092). Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only. **Step 4 sets
-    the ceiling by measurement:** the highest injected load at which every pre-registered run reads at least 10x.
+    (0.092). ~~Whether J5 holds 10x at 0.20 is NOT measured: section 1.2 has points at 0.09 and 0.38 only.~~ *(superseded by step 4; dated note of 2026-12-22, later)* ~~**Step 4 sets
+    the ceiling by measurement:** the highest injected load at which every pre-registered run reads at least 10x.~~
+    *(superseded: step 4's plant failed in all three rounds, no ceiling adopted; dated note of 2026-12-22, later)*
   - **Wait bound:** 600 s, chosen a priori above the p90 wait at the tightest ceiling measured (430 s at 0.10). It adds
     at most 10 minutes to a solo gate already budgeted.
   - **Fallback:** J5 reads UNMEASURED-LOAD, with the busy share and the wait. Never GREEN. The gate's verdict is then
@@ -333,10 +334,19 @@ committed); every quote below the step-2 table is exact in the full text. What t
 - Source 7, Chen & Revels (arXiv 1608.04295, sha256 bff7960511b9): the s.I-B quote is exact and is about modifying the
   environment (custom kernels, compilers, GCs). ~~quiet may not come~~ (section 2.1, 3.2 and the Agreement line) is NOT in
   the paper: its remedy is the minimum estimator. That a night can stay loaded rests on OUR measurement alone (busy share
-  0.382, research/cl1468/busy_samples_2026-12-18.jsonl).
+  0.382, ~~research/cl1468/busy_samples_2026-12-18.jsonl~~ research/cl1095/cl351_alone.txt, the J5 run alone in its batch; the
+  busy-sample record's maximum is 0.269).
 - Source 8, Eck et al., ESEC/FSE '19 (arXiv 1907.01466, sha256 1eb761c061cd): both quotes exact. PARTLY: of the 65%, 45%
   fix the cause and 20% widen the range (Table 1); 16% disable. ~~Practice widens the bound or disables the test~~ reads
   "practice mostly fixes the cause; widening (20%) and disabling (16%) follow".
 - **What moves:** no verdict. ADOPT NEITHER stands on the three rounds' measurement (plant failed 3/3; pooled 51/54 >= 10x).
   The case for option (i) gains a B source; option (ii) keeps its A-pending source 4. No claim now rests on sources 2, 3
   or source 7's misread.
+
+*Dated note, 2026-12-22, later (session A4; the V1 re-run at 05a6e0a8):* (1) the 0.382 above is corrected in place by strike:
+it is recorded in `research/cl1095/cl351_alone.txt`, not in the busy-sample record (max 0.269). (2) Two step-3 sentences are
+SUPERSEDED by step 4 and are read as history, not as the current state: ~~"Whether J5 holds 10x at 0.20 is NOT measured:
+section 1.2 has points at 0.09 and 0.38 only."~~ The step-4 rounds measured J5 at busy 0.20-0.73 (34 of 36 at or above
+10.8x in rounds 1-2; pooled 51 of 54 at or above 10x, section 5). ~~"Step 4 sets the ceiling by measurement: the highest
+injected load at which every pre-registered run reads at least 10x."~~ Step 4 ran and its plant failed in all three
+rounds, so no ceiling was adopted and O5 was not built (section 5). No verdict moves.
