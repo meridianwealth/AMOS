@@ -45,8 +45,9 @@ class _FakeAdapter:
 
     def fetch_ohlcv(self, symbol, start, end, interval="d", expect_delisting=False):
         _FakeAdapter.asked.append(symbol)
-        n = max(0, min((end - start).days + 1, 700))
-        return [_Bar(start + timedelta(days=i), 100.0 + i * 0.01) for i in range(n)]
+        n = max(0, min((end - start).days + 1, 700))      # the newest 700 days of the window
+        first = end - timedelta(days=n - 1)
+        return [_Bar(first + timedelta(days=i), 100.0 + i * 0.01) for i in range(n)]
 
     def vendor_name(self):
         return "fake"
@@ -76,7 +77,7 @@ def _breadth_root(tmp_path):
         "symbol,date,volume,adjusted_close\nAAA,2026-12-17,10,1.0\nBBB,2026-12-17,20,2.0\n", encoding="utf-8")
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "build_breadth_series.py").write_text(
-        "def main(volume=None, out=None):\n    return 0\n", encoding="utf-8")
+        "def main(volume=None, out=None, **_):\n    return 0\n", encoding="utf-8")
     return tmp_path
 
 
@@ -159,7 +160,7 @@ def test_plant_p3_a_breadth_refresh_records_the_aux_scope(fake_vendor, tmp_path,
     from adaptive_apex.data_vendors import aux_feeds as AF
     root = _breadth_root(tmp_path)
     res = AF.produce_breadth(str(root), NOW)
-    assert res["rows_added"] > 0
+    assert res["rows_added"] + res.get("restated", 0) > 0, res
     v = res["verification"]
     assert v["state"] == "UNVERIFIED" and [s["scope"] for s in v["scopes"]] == ["aux"], v
     # and the vintage row refresh_due writes carries it (a fresh root: the first is already current)
@@ -224,8 +225,15 @@ def test_twin_t1_with_nothing_enforced_breadth_writes_its_rows(fake_vendor, tmp_
     assert vg.ENFORCED_SCOPES == frozenset()
     root = _breadth_root(tmp_path)
     res = AF.produce_breadth(str(root), NOW)
-    assert res["failed"] == 0 and res["rows_added"] == 2 * 4  # two names, 2026-12-18 .. 12-21
+    assert res["failed"] == 0, res
     assert sorted(set(fake_vendor.asked)) == ["AAA", "BBB"]
+    # both names are written through 2026-12-21, whether appended or read whole (F47 / CL-1499's policy)
+    held = (root / "data" / "aux" / "constituent_volume.csv").read_text(encoding="utf-8").splitlines()[1:]
+    newest = {}
+    for line in held:
+        sym, d = line.split(",")[:2]
+        newest[sym] = max(newest.get(sym, ""), d)
+    assert newest == {"AAA": "2026-12-21", "BBB": "2026-12-21"}, newest
 
 
 @_AWAITS
