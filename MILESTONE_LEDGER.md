@@ -129479,3 +129479,29 @@ LEFTOVERS:
 * whether the 156 asked rows hold real misses or are unrelated is measured only after the door ships. The contract asks for a later catch, or the unrelated share, within 30 days. `LIMIT — G1 vs G2 separable only post-ship`
 
 FILES. `adaptive_apex/governance/fault_intake.py`, `tools/log_fault.py`, `tests/test_cl1557_door_asks_the_lens.py` (new), `research/R-CL1557-door-asks-the-lens.md` (new), `research/cl881_h3/` (new: measure_later_finds.py/.txt, measure_candidates.py/.txt, fault_draft.json, plants_on_head_8b7896ec.txt, focused_after_fix.txt, live_dry_run_asks.txt), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1557, CL-1558, CL-1559 door lines), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (CL-1557 row 0a78ccbb; status cells). Live store: `data/research/break_tests.jsonl` (F231-BREAKTEST-LENS-UNWRITTEN#1, through the tool).
+
+## Addendum 1895 — F252 / CL-1558 BUILT PROVISIONAL at 31c7713f: an entry with no recorded nameSource stays declared, but on the claim, commit and close routes a source-less board name holds a hand only in its bound worktree (session A15, worktree wt-A15, 2026-12-22)
+
+*Session A15, worktree wt-A15, F252-HANDSOFF-LAUNCHER #3.* CL-1558 was logged in this hand under addendum 1893. amos-assistant: keep it in F252, four-step it and build PROVISIONAL (F119 is closed, and a ruling never parks a build). Four-step note `research/R-CL1558-1-no-source-four-steps.md`, READY: steps ca6b3f42, 8251cc5f, 106fa263; pre-registration 12fdd9ff; gate 9ac331e8; results e87b9529; records ad29a5d2.
+
+**Route (R4).** The claim is that `session_identity.Entry.generated` reads a source-less entry as declared (*"An entry recording no source at all is an older registry shape and reads as declared"*). Step 1 answered it on our own store. Of 19 live entries, 2 record no source: a daemon spare, and **amos-assistant itself, moved to the background** (`81736.json`; its daemon job record reads `nameSource` `user`). No source-less generated name is on record. The docstring's reason ("older shape") is wrong, but the admission protects a real declared session.
+
+**Gap (R3).** Nothing tied a source-less name to where its hand is. A source-less entry bearing a board name was declared wherever it started.
+
+**Built (31c7713f), N0+.** A source-less entry stays declared and is named "source unrecorded". On the routes, `vouch` marks a source-less entry whose name is a board name but whose cwd is not that name's bound worktree as `unbound`, and it reads generated. The start hooks, which read without the board, are unchanged. The old reason is struck with a dated note.
+
+**What it does that the check does not require.** It keeps the backgrounded assistant and the backgrounded builders acting: N1 and N2 would refuse them, and the gate shows n1 refusing 100% of them. It names its basis in the trailer.
+
+**Simulation.** `scripts/mc_cl1558_no_source.py` was GREEN on seeds 1558, 20261222 and 2723573670. n0p refuses 0 backgrounded declared sessions and allows 0 out-of-tree source-less board names. n0 allows 245 to 279; n1 refuses every backgrounded declared session.
+
+**Tests.**
+- `tests/test_cl1558_no_source.py` (new, 4): the plant is RED on ad29a5d2 and the 3 twins are GREEN (`research/data/R-CL1553/cl1558_plants_on_head.out`); 4/4 after.
+- Focused (test-select-5, 2 paths, 11 files): 178 collected, 177 passed, 1 failed (`research/data/R-CL1553/cl1558_focused.txt`). The failure is PEER: `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded` names `adaptive_apex/research/breaktest_record.py:241`, added by A12's F231 commit f1f527a8, a file this build does not touch.
+
+RULINGS: R-CL1558-1 (N0+): self-resolved, PROVISIONAL, READY, routed to amos-assistant with R-CL643-1's extension.
+
+LEFTOVERS:
+- whether an entry with no recorded nameSource is declared (N0+ as built) waits for Hussain's ruling `RULING CL-1558`
+- the unguarded row-store read at breaktest_record.py:241 is A12's F231 `PEER A12 F231`
+
+FILES. `adaptive_apex/governance/session_identity.py`, `tests/test_cl1558_no_source.py` (new), `research/data/R-CL1553/cl1558_plants_on_head.out`, `research/data/R-CL1553/cl1558_focused.txt` at 31c7713f; the note, its records, `scripts/mc_cl1558_no_source.py` and `artifacts/mc_cl1558/` (the commits above); `MILESTONE_LEDGER.md` (this addendum).
