@@ -4046,6 +4046,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the trial registry's writer drops the record V4 `registered_on` field at
     # the file
     "CL-1498": "K16",
+    # a closed 24/7 bar consumed as trusted and restated by the vendor next
+    # publish (BTC-USD.CC, up to ~13%)
+    "CL-1500": "K15",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
