@@ -1,0 +1,31 @@
+{
+ "sidecars": 3681,
+ "pairs_the_loader_refuses": [],
+ "required_fields": [
+  "schema_version",
+  "series_id",
+  "bar_interval_seconds",
+  "timestamp_unit",
+  "timestamp_convention",
+  "interval_declared_by",
+  "symbol",
+  "venue",
+  "source",
+  "trusted_bars"
+ ],
+ "present_count_per_required_field": {
+  "schema_version": 3681,
+  "series_id": 3681,
+  "bar_interval_seconds": 3681,
+  "timestamp_unit": 3681,
+  "timestamp_convention": 3681,
+  "interval_declared_by": 3681,
+  "symbol": 3681,
+  "venue": 3681,
+  "source": 3681,
+  "trusted_bars": 3681
+ },
+ "sidecars_meeting_the_whole_schema": 3681,
+ "measured_on": "2026-12-22",
+ "cache": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\data\\cache"
+}

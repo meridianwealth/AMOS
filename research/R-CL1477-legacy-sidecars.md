@@ -219,3 +219,55 @@ retirement below), and the drill runs a simulation only where a number moves.
    retirement module.
 
 **Agreement:** see the section of that name, appended after the retirement.
+
+## Results after the build (2026-12-22, appended; nothing above is changed)
+
+- **Build** 4f0dec2f (`legacy_pairs.py`, `retire_legacy_pairs.py`, `measure_barclose.py` naming the refused pairs,
+  the decline re-read). The archive `artifacts/cl1477_legacy_pairs_2026-12-22/` (28 files, manifest naming the 14
+  pairs, `store_archive.verify` = []) is in the same commit.
+- **Removal on the live cache**, run after the commit by `scripts/retire_legacy_pairs.py remove`: 14 retired,
+  0 skipped, 0 refused. Every pair was byte-equal to the archive when removed.
+- **Re-measure** (`research/data/R-CL1477/census_live_after_2026-12-22.json` and
+  `research/data/R-CL1477/measure_barclose_conformance_after_2026-12-22.json`): 3,681 sidecars, 3,681 meeting
+  the whole schema, `pairs_the_loader_refuses` = []. That is the contract's "WILL go quiet", met on the day.
+  L04's clause *"`scripts/measure_barclose.py` reads 0 cache sidecars UNDECLARED"* holds. It read 3,087 of 3,087
+  on 2026-10-05 and 14 of 3,695 on 2026-12-21.
+- **Contract "must NOT move"**:
+  - The sidecar count fell by exactly 14 (3,695 to 3,681). Every accepted pair is still present: the census
+    reads 3,681 accepted both before and after.
+  - The tool removes only the files the archive names, and it removes no `.rwlock` and no vintage ledger.
+- **One correction to the claim above.** "The bytes then live off this disk" (the script's docstring, and the
+  route through the CL-702 precedent) holds only once the commit reaches the remote. At the removal the remote's
+  `m14/kc4-spa-and-library-backtesting` stood at ef0e478c (`git ls-remote origin`), behind 4f0dec2f. So the
+  archive lived in this repository's object store, which a wholesale cache delete (addendum 132) cannot touch, and
+  it reaches the remote at the next promotion push. Residual, named: until that push, a loss of this disk loses
+  the archive with the repository.
+- **Suite.**
+  - Focused set (`tools/suite_time.py focused --scanners`): 1,093 collected; 1,082 passed, 2 failed and
+    9 xfailed before the two fixes.
+    - Fix 1: `retire_legacy_pairs.py` set to ASCII, plus `utf8_stdio`, which cleared the CL-981 census.
+    - Fix 2: the decline re-read added `legacy_pairs.py` to the surface.
+  - After the fixes, the three files ran 18 of 18 and the decline control read only `execution/key_turn.py`
+    ARRIVED. That module came from A9's F28 commit b1cd1006 and is absent from the surface on HEAD. It is PEER,
+    with no change of mine.
+  - Live lane: 4 collected, 4 passed.
+
+**Agreement:** the three legs agree, and the disagreement among them is what the build answers.
+- The code shows the upgrade happens only on a fetch, and a stale pre-schema pair is served as a HIT.
+- The record shows no refresher touched these 14 pairs in three months, the loops having moved to the OHLCV door.
+- The research (RFC 9111 §4, A) says an entry whose freshness cannot be established is evicted or validated,
+  never served as-is.
+- The migration literature (A-, against) holds that tolerating lazy residue is a legitimate cost choice. That fits
+  the live pairs, which keep their lazy upgrade, and it fails for residue nobody will ever read again, where
+  tolerance has no cost saving to buy.
+- Where the vault (addendum 588's "a matter of time") disagreed with the store, the store was right. The cause was
+  an overturned assumption (demand moved to another door), and it is recorded above.
+
+### Break test F353-LEGACY-SIDECARS-NEVER-REFETCHED#1
+- attack the check's own claim :: `research/data/R-CL1477/measure_barclose_conformance_after_2026-12-22.json` beside `research/data/R-CL1477/census_live_after_2026-12-22.json`. `measure_barclose` counts the `_REQUIRED` keys as present. The loader also demands `schema_version == SCHEMA_VERSION`, so a sidecar could pass the check and still be refused. Both read 3,681 of 3,681, so on the live cache the check and the loader agree. The census reads the LOADER's verdict (`legacy_pairs.py` `_loader_refusal` calls `provenance_from_text`), never the key count.
+- include files I did not write :: `research/data/R-CL1477/bt_peer_tests.txt`: `tests/test_bar_completeness.py`, `test_cache_pair_write.py`, `test_cache_provenance.py`, `test_cl351_cache_pair_journal.py`, `test_cl359_cache_pair_joint_read.py`, `test_cl702_store_archive.py`, `test_cl807_cache_pair_and_staleness.py`, `test_cl957_barclose_world.py` and `test_series_provenance_and_alignment.py`. These are the peers' pins on the cache door, the archiver and the loader: 173 passed.
+- vary the world size :: `research/data/R-CL1477/bt_world_size.txt`. The census was run on every folder under the live `data/`, not only the cache root. **Caught in test.** The cache's SUBFOLDER stores (`binance_ohlcv` 253 of 539, `splits` 826 of 826, `presample` 252 of 252, `fx_candles` 8 of 8 and `minutes` 3 of 3) keep their own sidecar schemas, so the loader "refuses" 1,342 sidecars it never governs. A census pointed there would have named whole stores as residue, the split records among them. Nothing was removed: the live removal ran on the root only. It is fixed in `legacy_pairs._require_store`, which refuses any folder but a cache root (named `cache`, as `market_data.CACHE`). It is pinned by `tests/test_cl1477_legacy_pairs.py::test_a_subfolder_store_with_its_own_sidecar_schema_is_refused`.
+- try the obvious fix and show it is wrong :: The obvious fix is G2 in the Differential: make the cache door treat a pre-schema sidecar as a MISS. The test is `grep -rn "refresh=False" scripts`, which lists the replays and gates that read "cached bars only, no vendor fetch". Among them are `scripts/mc_cost_wiring_proposal.py:18`, `scripts/mc_joint_signal_replay.py:93` and `scripts/counterfactual_cost_rejudge.py:22`. The door change would make every one of them reach the vendor and read new bytes mid-gate, which breaks their stated determinism. The other obvious fix, back-filling the sidecars, is refused by the loader's own rule (`series/provenance.py` `provenance_from_text`: "a defaulted provenance field is a claim nobody made").
+- run it where I did not write the tests :: `research/data/R-CL1477/bt_export_run.txt` records `git archive` of the base 79915398c (adaptive_apex, scripts, tests, config, conftest.py), extracted outside this tree, with the module and the test file copied in. Result: 13 passed and 1 failed. The failure is the measure_barclose plant, which reads the key this build adds to `scripts/measure_barclose.py`; the export carries the base's copy. This is by absence, not a defect.
+- reproduce on the unchanged code first :: The same export WITHOUT the module, which is the base exactly as it was: 13 failed and 1 passed, the twin (`research/data/R-CL1477/bt_export_run.txt`). The live residue was reproduced on the unchanged census code first: A3's 14 of 3,695 (`research/R-CL1400-stage-rescore.md`, wt-A3), then mine at `research/data/R-CL1477/census_live_2026-12-22.json`.
+- walk it on the AST, not on a string :: NOT PERFORMED. No part of this build reads source code. The census reads JSON sidecars through the loader, and the decline re-read walked the DeclineEvidence objects of the imported modules, not their text (`adaptive_apex/scenarios/decline_staleness.py`, the 2026-12-22 third note).

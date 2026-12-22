@@ -7,7 +7,9 @@ The mechanism is `adaptive_apex/data_vendors/legacy_pairs.py`; this is how it is
     py -3.14 scripts/retire_legacy_pairs.py remove  --cache DIR --dest ARCHIVE_DIR
 
 ORDER. `census` reads only. `archive` writes the NEW folder and removes nothing. Commit the
-archive (through `tools/safe_commit.py`) BEFORE `remove`: the bytes then live off this disk, and
+archive (through `tools/safe_commit.py`) BEFORE `remove`: the bytes then live in the
+repository's object store, out of reach of a wholesale cache delete, and off this disk once the
+commit is pushed; and
 `remove` proves the archive restores and that every pair still equals it before it removes one.
 `--taken-on` is the caller's date (S8); nothing here reads the wall clock.
 """

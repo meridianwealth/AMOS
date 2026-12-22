@@ -1,0 +1,5 @@
+WITH module:
+1 failed, 13 passed in 2.83s
+WITHOUT module (base 79915398 as is):
+13 failed, 1 passed in 1.73s
+(the one failure WITH the module is test_measure_barclose_reads_no_undeclared_sidecar_after_retirement: KeyError 'pairs_the_loader_refuses', because the export carries the base's scripts/measure_barclose.py, which this build changes)

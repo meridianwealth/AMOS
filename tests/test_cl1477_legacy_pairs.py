@@ -185,3 +185,22 @@ def test_a_torn_archive_removes_nothing(cache, tmp_path):
     r = remove_retired(cache, tmp_path / "retired")
     assert r.retired == [] and r.refused[0]["stem"] == "*"
     assert (cache / "OLD_US_daily.csv").exists()
+
+
+def test_a_subfolder_store_with_its_own_sidecar_schema_is_refused(cache, tmp_path):
+    """Break test F353#1: `splits`, `presample`, `fx_candles`, `minutes` and the `binance_ohlcv`
+    companions keep sidecars the provenance loader never reads. Neither census nor removal may
+    touch them."""
+    from adaptive_apex.data_vendors.legacy_pairs import census, remove_retired, retire, NotAProvenanceStore
+    splits = cache / "splits"
+    splits.mkdir()
+    _pair(splits, "000270_KO_splits", {"endpoint": "splits", "symbol": "000270.KO", "records": 1})
+    with pytest.raises(NotAProvenanceStore):
+        census(splits)
+    with pytest.raises(NotAProvenanceStore):
+        retire(splits, tmp_path / "retired", taken_on="2026-12-22", apply=True)
+    retire(cache, tmp_path / "retired", taken_on="2026-12-22", apply=True)
+    with pytest.raises(NotAProvenanceStore):
+        remove_retired(splits, tmp_path / "retired")
+    assert (splits / "000270_KO_splits.csv").exists()
+    assert [p.stem for p in census(cache)] == ["OLD_US_daily"]      # the root ignores its subfolders

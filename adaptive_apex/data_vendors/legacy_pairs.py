@@ -47,6 +47,8 @@ LIMITS, STATED. A pair re-published between the census and its removal is re-rea
 and skipped if the loader now accepts it, and refused if its bytes differ from the archive; a pair
 changed and changed back inside one read is not seen (size and mtime_ns, `store_archive`'s limit).
 The retirement destination must lie outside the cache folder, so no cache glob reads an archive.
+Only a series cache ROOT is served (a folder named `cache`): the subfolder stores keep their own
+sidecar schemas and are refused (break test F353#1).
 """
 from __future__ import annotations
 
@@ -100,9 +102,29 @@ def _loader_refusal(side: pathlib.Path) -> Optional[str]:
     return None
 
 
+class NotAProvenanceStore(sa.Refused):
+    """A folder whose sidecars the provenance loader does not govern."""
+
+
+def _require_store(cache: pathlib.Path) -> None:
+    """REFUSE any folder but a series cache ROOT (`market_data.CACHE`, `data/cache`).
+
+    Break test F353#1 (vary the world size) found it: the live cache's SUBFOLDER stores
+    (`binance_ohlcv` companions, `splits`, `presample`, `fx_candles`, `minutes`) write their own
+    sidecar schemas, which `provenance_from_text` never reads, so all 1,342 of their sidecars read
+    "refused" and a census there would name a whole store as residue. The root is recognised by its
+    own name, the one `market_data.CACHE` carries (`REPO / "data" / "cache"`); a folder of any other
+    name is refused, so no subfolder store can be retired by this module."""
+    if cache.name != "cache":
+        raise NotAProvenanceStore(
+            f"{cache} is not a series cache root (a folder named 'cache', as market_data.CACHE is): "
+            "its sidecars are another store's schema, which the provenance loader does not govern")
+
+
 def census(cache) -> List[LegacyPair]:
-    """Every pair in `cache` (one folder, not recursive) whose sidecar the loader refuses."""
+    """Every pair in the cache ROOT `cache` (not recursive) whose sidecar the loader refuses."""
     cache = pathlib.Path(cache)
+    _require_store(cache)
     out: List[LegacyPair] = []
     for side in sorted(cache.glob("*" + SIDECAR)):
         if os.path.exists(pending_path(side)):
@@ -168,6 +190,7 @@ def remove_retired(cache, dest) -> Retirement:
     the archive is REFUSED and kept, and only a byte-identical pair is removed, the CSV first (a
     sidecar alone is a MISS for every reader)."""
     cache = pathlib.Path(cache)
+    _require_store(cache)
     manifest, frames = sa.load(str(dest))
     bad = sa.verify(manifest, frames)
     result = Retirement(dest=str(dest), applied=True)
