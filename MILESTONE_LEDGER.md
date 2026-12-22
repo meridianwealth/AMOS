@@ -127926,3 +127926,41 @@ LEFTOVERS:
 RULINGS: R-CL1520-1 (re-plant S9 so the gate keeps a RED plant with the step on) is OWED, at step 1 of 4; it will not be presented before READY. CL-1114's own ruling is already given (addendum 1845) and is not re-asked.
 
 FILES. `scripts/mc_f70_data_acts.py` (2ab99502), `research/R-CL1520-s9-plant-two-defences.md`, `research/data/R-CL1520/switch_unlanded.patch`, `artifacts/f70_located_step_2026-12-22/` (946e93fc), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (1779a640), vault `05-build/open-items.md` (ddbe925), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1856 — F182 / CL-1467 BUILT PROVISIONAL, option (a): the alerts loop now samples the machine's commit, commit limit and per-image process counts; the two commit floors page; the leak rule runs in SHADOW, shown in the digest and never paged; CL-1519 carries the leak page to a trial 3 (session A12, worktree wt-A12, 2026-12-22)
+
+*Session A12, worktree wt-A12. amos-assistant ordered a PROVISIONAL build on R-CL1467-1. `tools/fold_claim.py --provisional` refused it, verbatim: "research/R-CL1467-process-commit-watch.md: NOT READY on the ask-readiness check (G1: the gate scripts/mc_cl1467_resource_watch.py as run (658581a1) was not committed after the pre-registration 92187a89)". I reported that and offered (a). amos-assistant answered, 2026-12-22: "go with (a), the narrowest build that doesn't stand on the NOT READY note. Build the observe-and-record watch ... with leak detection recorded, never paged. That's what makes trial 3 possible." The plain claim was admitted at 4e8247f0.*
+
+**The gap (R3).** Nothing in the estate read commit charge against the commit limit or counted processes. The 2026-12-10 leak ran about 6.5 days to an unclean reboot, and only the Windows event log saw it. Since ac14c7cd, `adaptive_apex/health/resource_watch.py` existed with no caller.
+
+**The build (f5c7e957).**
+- `scripts/loop_alerts.py`: `resource_watch.observe` runs beside `disk_watch.observe`, before the rules read. It takes at most one sample every 15 min into `data/health/machine_resources.jsonl` (absent on the live tree today, evidence@ddbaf325ad5c: nothing samples until a release carrying this build is adopted). A failed read is written as a row with its error. A failed observe is a diagnostic of the cycle.
+- `adaptive_apex/alerts/rules.py` `machine_resources`, in `evaluate`: it pages only what `resource_watch.page` releases. The key is `machine:commit:<tier>`, so one episode is one alert and a P1 that worsens to P0 is a new page. Stale, missing and unreadable records are diagnostics, not quiet.
+- `rules.digest`: one `machine:` line every day, paging or not. While the leak rule sees something, the line ends "shadow, not paged: <tier> because <reason>".
+- `resource_watch.py`: `LEAK_SHADOW = True`; `assess` adds `floor_tier` and `floor_reason`, the commit floors alone; `page(res)` returns those while the switch holds. `tier` is unchanged and stays the full rule's verdict, so `scripts/mc_cl1467_resource_watch.py` and a trial 3 read exactly what trials 1 and 2 read. `describe` no longer prints a `proc_parts_rising` key that `assess` never set (it printed "None parts rising"); it names the leak rule's image instead.
+- **What it does that the check does not require:** it keeps the dated record that the 12-10 leak lacked, and that is the record a trial 3 must be judged on. It reads the limit at each sample. It shows the leak rule's verdict every day, so a human sees a named image while nothing is allowed to page on an unadopted rule.
+
+**The two paging figures (R1, as amos-assistant asked; kept out of the leak question).**
+- `COMMIT_P1_PCT` **75**: primary source, graded B. Microsoft PerfGuide, "Out of System Committed Memory": "over 75%, then the system is close to running out of memory". No measurement behind it. Derived from data for context: the healthy peak measured 2026-12-17..22 was 31.6 %.
+- `COMMIT_P0_PCT` **90**: chosen a priori, alone. A round second line well under the vendor's own detector, which fires at 99.99 %. The monitoring products' 90s are physical-memory figures, so they are context and not provenance (research note, addendum-1833 notes).
+- Neither figure rests on trial 1 or trial 2. Both page on one sample, with no trend.
+- **Classification.** A new number in a paging path, carried under R-CL1467-1 PROVISIONAL on amos-assistant's word. It decides no money, no order, no universe and no compliance.
+
+**The residual: CL-1519 (logged through the door, joined F182).** The leak page waits on a trial 3. Only the floors page now. The 12-10 leak's mean rise was about 4.6 GB/h: (549.01 − 112.56) GB over the 95.16 h from boot to the first event 2004. That is derived from data in the research note's step 1. It assumes today's 112.56 GB was the boot-day commit, and the leak's shape before exhaustion is unmeasured. At that mean, the last 25 % of the 549 GB limit takes about 30 h. So this build pages about a day before exhaustion, not on the leak's first day. Trial 3 (a new step 3 and a pre-registration pinning both gates by git blob, judged on at least 14 recorded real days of `machine_resources.jsonl`, chosen a priori) is CL-1519's.
+
+**Proof.**
+- `tests/test_cl1467_resource_watch.py`, 13 nodes. On HEAD 4e8247f0's code (git archive into the scratchpad): 9 failed and 4 passed. The plant (commit at 80 % pages P1) is RED. The twin (the same path at 31.6 %) is GREEN. After the build: 13 passed.
+- With `tests/test_cl717_disk_watch.py` and `tests/test_cl742_disk_watch_redo.py`: 40 collected, 40 passed.
+- Focused (`tools/suite_time.py focused --paths <the four> --run`): 937 collected, 934 passed, 2 failed, 1 skipped. Both failures are ENV, in `tests/test_cl1222_governing_copies.py`: git "Permission denied" writing `.git/objects` under the suite's load. That file passed 6 of 6 when rerun alone. Live lane: 3 collected, 3 passed.
+
+**Step skipped, for the record (drill step 23).** None found. The claim refusal was the readiness check doing its job on a NOT READY note, as recorded at 02:30Z.
+
+RULINGS: R-CL1467-1 PROVISIONAL, under amos-assistant's word, option (a). Ship the record, the floors and a shadow leak line. Hussain confirms or reverts. Recommendation: confirm. The floors stand on a B source and an a-priori line, not on the unadopted trials, and the leak rule pages nothing. Break-test: research note step 3, seven items. The two that bite here are cost differences (none: one GetPerformanceInfo call and one process walk every 15 min) and an existing module it duplicates (none: `disk_watch` reads disks, not commit or processes). The revert is `machine_resources` out of `evaluate` and the observe out of `loop_alerts.cycle`; the record stays.
+
+LEFTOVERS:
+- PROVISIONAL — R-CL1467-1 option (a), floors page and the leak rule in shadow, Hussain confirms or reverts `CL-1467`
+- OPEN — leak paging waits on a trial 3 over at least 14 recorded days `CL-1519`
+- LIMIT — the floors page about a day before exhaustion at the 12-10 leak's rate, not on its first day `CL-1467`
+- LIMIT — the standing loops run the release, so nothing samples until a release carrying this build is adopted `CL-1467`
+
+FILES. `adaptive_apex/health/resource_watch.py`, `adaptive_apex/alerts/rules.py`, `scripts/loop_alerts.py`, `tests/test_cl1467_resource_watch.py` (new) (f5c7e957); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md` (4794ebbc): the CL-1519 row and CL-1467's status cell, `Residual: CL-1519`. CL-1519's door lines (`FAULT_CLASS` in `adaptive_apex/health/benchmark.py`, F182's rows in `tools/fold_clusters.py`) land in a separate commit once A7's F70 claim on those units is released.
