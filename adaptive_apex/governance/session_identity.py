@@ -116,9 +116,9 @@ class Entry:
         the source-less entries measured are daemon spares and NAMED sessions
         moved to the background (amos-assistant's own, 81736, whose job record
         reads "user"), not an older shape. They stay declared and named
-        "source unrecorded", except on the routes, where a source-less BOARD
+        "source unrecorded"~~, except on the routes, where a source-less BOARD
         name outside its bound worktree reads generated (`unbound`, set by
-        `vouch`).*"""
+        `vouch`)~~ (withdrawn the same day: it refused 81736; see `vouch`).*"""
         return (bool(self.name_source) and self.name_source != USER and not self.vouched) or self.unbound
 
     @property
@@ -295,8 +295,12 @@ def vouch(entries: Sequence[Entry], bound: Optional[Mapping[str, str]]) -> List[
         if (e.name_source == PEER and e.kind == "bg" and b and e.cwd
                 and canon(e.cwd) == canon(b)):
             e = replace(e, vouched=True)
-        elif not e.name_source and b and not (e.cwd and canon(e.cwd) == canon(b)):
-            e = replace(e, unbound=True)            # CL-1558 (N0+): a source-less board name, outside its tree
+        # ~~elif not e.name_source and b and not (e.cwd and canon(e.cwd) == canon(b)): e = replace(e, unbound=True)~~
+        # *Dated note, 2026-12-22 about 23:40Z (F252 / CL-1558, session A15): N0+'s guard WITHDRAWN. It refused
+        # amos-assistant moved to the background (81736, no nameSource, cwd the shared tree) because the board binds
+        # amos-assistant to wt-amos-assistant as an ENGINEERING binding, which R-CL1558-1 step 3 wrongly assumed it
+        # did not. A backgrounded session's cwd is where it was first started, not its bound tree. Source-less
+        # entries are back to N0 (declared, named "source unrecorded").*
         out.append(e)
     return out
 

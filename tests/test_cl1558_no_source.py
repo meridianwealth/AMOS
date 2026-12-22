@@ -20,9 +20,14 @@ def route(entries, actor):
 
 
 def test_plant_a_source_less_board_name_outside_its_bound_tree_holds_nothing():
-    stray = E(9, "A7", cwd=SHARED)
-    r = route([stray], stray)
-    assert r.refusal and "no name set" in r.refusal
+    # ~~a source-less board name outside its bound tree is refused (N0+)~~ -- dated 2026-12-22 about 23:40Z: N0+'s
+    # guard WITHDRAWN; it refused amos-assistant in the background (81736: no nameSource, cwd the shared tree, bound
+    # to wt-amos-assistant). Same node, now the regression plant for that live case: it must ACT.
+    bound = dict(BOUND, **{"amos-assistant": "C:/dev/AdaptiveApex/wt-amos-assistant"})
+    ast = E(81736, "amos-assistant", cwd=SHARED)
+    r = SI.reading("amos-assistant", [ast], [ast.pid], lambda e: True, refuse_namesakes=True, bound=bound,
+                   one_tree=True)
+    assert r.refusal is None, r.refusal
 
 
 def test_twin_a_source_less_builder_moved_to_the_background_in_its_own_tree_acts():
