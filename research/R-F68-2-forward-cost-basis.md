@@ -168,11 +168,11 @@ Graded sources. The ADV window and currency are cited from R-CL1192-1 section 3,
 | A | Toth et al. 2011, PRX 1 021006 (R-CL1192-1 section 3) | the V that governs impact is "measured the day the metaorder is executed" | a recent window, cut at the as-of day |
 | A | Hasbrouck 2009; Chen & Velikov 2023 (F68 #1 section 2) | a per-fill cost is one-way | CL-1102's units record |
 | A, NOT READ | Perold 1988, JPM 14(3); Kissell 2006 J. Trading; Wagner & Edwards 1993 | paywalled; no open copy found (research leg, 2026-12-22; ProQuest preview only). CITED AND NOT QUOTED, as in R-CL276 | shapes nothing directly |
-| C | AnalystPrep, CFA Level III notes (sells exam prep), worked example, https://analystprep.com/study-notes/cfa-level-iii/measurement-and-determination-of-cost-of-trade/ | 100,000 ordered, 75,000 filled: delay, trading and fees on FILLED shares in currency, opportunity on UNFILLED; "To convert to basis points, the decision price will again be used", total / (100,000 x 50) = 85 bps | agrees with the build: every part on the order's paper notional, so the parts sum. Not leaned on (C) |
-| C | CFA Institute refresher, Trade Strategy and Execution (summary page only) | "IS compares a portfolio's actual return with its paper return"; opportunity is "not being able to execute all shares of the order" | the paper portfolio is the denominator; no formula |
-| C | Kashyap, arXiv 1603.00984v8 (Physica A 2020) | "Implementation Shortfall = (Σ SₜPₜ) − S̄P₀" over the full order; assumes "there will be no unexecuted shares" and defers partial fills to Kissell 2006 | silent on our case |
-| B | MathWorks Datafeed docs, Kissell Research Group metrics (MathWorks sells the toolbox, KRG sells TCA) | components defined in words; no normalisation stated | none |
-| C — AGAINST | de Witt & Pakkanen, arXiv 2601.22113v2 (unrefereed; sells nothing) | arrival cost per EXECUTED share, the unfilled remainder a separate penalty never summed; the same paper's headline IS divides by the parent size, so it is internally inconsistent | the per-filled-unit reading is legitimate for an execution-quality reader: the build KEEPS it, named `per_filled_unit`, and never sums it with opportunity |
+| NOT USED (C, read through a summariser only; addendum 1833) | AnalystPrep, CFA Level III notes (sells exam prep), worked example, https://analystprep.com/study-notes/cfa-level-iii/measurement-and-determination-of-cost-of-trade/ | 100,000 ordered, 75,000 filled: delay, trading and fees on FILLED shares in currency, opportunity on UNFILLED; "To convert to basis points, the decision price will again be used", total / (100,000 x 50) = 85 bps | agrees with the build: every part on the order's paper notional, so the parts sum. Not leaned on (C) |
+| NOT USED (C, read through a summariser only; addendum 1833) | CFA Institute refresher, Trade Strategy and Execution (summary page only) | "IS compares a portfolio's actual return with its paper return"; opportunity is "not being able to execute all shares of the order" | the paper portfolio is the denominator; no formula |
+| NOT USED (C, read through a summariser only; addendum 1833) | Kashyap, arXiv 1603.00984v8 (Physica A 2020) | "Implementation Shortfall = (Σ SₜPₜ) − S̄P₀" over the full order; assumes "there will be no unexecuted shares" and defers partial fills to Kissell 2006 | silent on our case |
+| NOT USED (B, read through a summariser only; addendum 1833) | MathWorks Datafeed docs, Kissell Research Group metrics (MathWorks sells the toolbox, KRG sells TCA) | components defined in words; no normalisation stated | none |
+| NOT USED (C — AGAINST, read through a summariser only; addendum 1833) | de Witt & Pakkanen, arXiv 2601.22113v2 (unrefereed; sells nothing) | arrival cost per EXECUTED share, the unfilled remainder a separate penalty never summed; the same paper's headline IS divides by the parent size, so it is internally inconsistent | the per-filled-unit reading is legitimate for an execution-quality reader: the build KEEPS it, named `per_filled_unit`, and never sums it with opportunity |
 
 **What CL-1197 stands on.** No A source was readable, so the build decides on no source. It stands on an arithmetic
 identity. Parts that a docstring offers as summing to the shortfall must share one denominator: executed cost in bps of
@@ -345,3 +345,9 @@ figure in section "Measured on this tree's stores" moves. The fix guards the nex
 `C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_methodology_2026-12-22.txt` and
 `C:\Users\info\OneDrive\READING LIST FOR EDGE\Vendor\eodhd_adjusted_close_vs_close_2026-12-22.txt`, out of `PRICE HISTORY`.
 The old path above is struck here: ~~`...\PRICE HISTORY\Vendor\`~~. Checked with a directory listing on 2026-12-22.*
+
+*Dated note, 2026-12-22 (A2), under Hussain's standing rule of addendum 1833 (a0c0dc31): "can we make sure if you need
+access to literature you ask instead of reading abstracts". The five CL-1197 source rows above came only through a fetch
+summariser, so they are marked NOT USED in place. Perold 1988 and Kissell 2006 were already unread. All seven citations
+were sent to amos-assistant to ask Hussain for the full texts. CL-1197's build never rested on them: it rests on the sum
+identity (executed cost in bps of the paper notional = f x bps of the filled notional), which needs no source.*
