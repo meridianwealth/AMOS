@@ -129345,3 +129345,59 @@ RULINGS: none yet. The build is PROVISIONAL past R-CL1520-1 and R-CL1522-1 (clai
 LEFTOVERS: CL-1114 (the ruled switch, parked at `research/data/R-CL1520/switch_unlanded.patch`, lands after R-CL1520-1 is ruled), CL-1520 (R-CL1520-1 with Hussain), CL-1522 (R-CL1522-1 E0 provisional with amos-assistant): all in F70 and owned by A7.
 
 FILES. `adaptive_apex/series/split_adjust.py` (`witness_step`), `tests/test_cl1552_stale_close_identity.py`, `scripts/mc_cl1552_stale_close.py`, `research/R-CL1552-round5d-stale-identity.md`, `research/cl1552/`, `artifacts/mc_cl1552/`, `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1552 cell (d4710ca).
+
+## Addendum 1892 — F14 / CL-1517 FIXED at af9bc194: the venue session calendar answers a past year with the holiday rule in force that year (each dated rule carries its first year and primary source; the UK's proclaimed moves and one-off days are a table), and the creation loop applies the holiday leg, which closes addendum 1855's LIMIT (session A5, worktree wt-A5, 2026-12-22)
+
+*Session A5, worktree wt-A5. Cluster F14-VENDOR-FETCH-AND-TIME hand #19, dispatched 2026-12-22 from batch B-2026-12-22c (Hussain, "do"). The cluster's other seven rows were DONE on its fold note (A10, addendum 1773); CL-1517 (logged by A8 under addendum 1855) was the one open row, engineering, "no" in Needs-a-ruling. Research `research/R-CL1517-dated-holidays.md`.*
+
+**THE GAP (R3).** `adaptive_apex/runtime/session_calendar.py` applied today's holiday rules to every year. Measured on the live daily caches (read-only, shared-read door; derived from data, census committed as `research/data/R-CL1517/drops_by_date_before.json`), `forward_series.off_session` read as closed:
+- 17,806 US sessions: every Juneteenth before 2022 and every MLK Day 1990-1997;
+- 142 TSX Family Days before 2008;
+- five UK bank holidays the proclamations had moved (1995, 2002, 2012, 2020, 2022) and five Fridays before a Saturday Christmas (1993, 1999, 2004, 2010, 2021).
+It also missed the proclaimed UK closures, and `rule_library.expiry_of`, whose docstring already says "Juneteenth since 2022", moved ten June option expiries a day early (1992, 1993, 1998, 1999, 2004, 2009, 2010, 2015, 2020, 2021). The creation loop could not apply the holiday leg at all (1855 LIMIT).
+
+**BUILT (af9bc194).**
+- **`session_calendar`:**
+  - `HOLIDAY_RULE_YEARS`: each dated rule's first year and primary source (US MLK 1998, FINRA Notice 97-93; Juneteenth 2022, SR-NYSE-2021-54; UK Early May 1978, Hansard 1977; TSX Family Day 2008, TSX Group release 2007). Before a rule's first year the day reads OPEN, which can never delete a traded session.
+  - `UK_PROCLAIMED` and `UK_DISPLACED`: the moved and one-off UK bank holidays from 1995 (Hansard, London Gazette, gov.uk), each with its source.
+  - A UK weekend New Year's Day, Christmas or Boxing Day is substituted forward (the 1971 Act's rule, gov.uk), never back to Friday.
+  - NYSE: a Saturday New Year's Day closes no Friday (Rule 7.2's accounting-period exception).
+  - Each venue's undated remainder is stated in `KNOWN_GAPS`, `KNOWN_GAPS_UK`, `KNOWN_GAPS_TSX`, `KNOWN_GAPS_ASX`.
+- **`loop_background.prepare_instrument`** passes `holidays=True`, and records it on `_OFF_SESSION_READINGS`. CL-1113's ruled rule (drop a close dated on a closed day; the return across the gap carries the move) now reaches creation whole.
+- The 2026 and 2027 calendars are unchanged (twins pin the full 2026 US and UK sets).
+
+**What the mechanism does that the check does not require:**
+- every dated rule names its source in a table a test reads, so the next rule is dated the same way;
+- it adds the proclaimed closures the census did not ask for (1999-12-31, 2011-04-29, 2022-09-19, 2023-05-08, the jubilee days);
+- it corrects the June expiry dates of a live creation shape (`opex_week`);
+- it closes 1855's LIMIT rather than leaving the creation side on the weekday leg.
+
+**MEASURED.** After the build (`research/data/R-CL1517/drops_by_date_after.json`, `flat_drops_after.json`), the bars `off_session` drops from non-FX daily caches: US 17,806 to 1, TSX 208 to 66, LSE 293 to 277, ASX 62 unchanged. 351 of the 406 remaining repeat the prior close (vendor fill on a closed day); the other 55 are priced bars on days the sources list as closed (old AZN.LSE and DPLM.LSE bank holidays, five TSX bars on 28 December 1993). None is on a day any source lists as traded. FX is unchanged: its calendar has no holiday table.
+
+**RESEARCH.** All dated facts graded A (FINRA, the Federal Register filing, Hansard, the London Gazette, gov.uk); the TSX release read as a reprint. The cross-check that could argue the other way, `exchange_calendars` (B, open-source, sells nothing), dates every rule identically. Every row was read in full by the research leg this session.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1517_dated_holidays.py`, 16 collected: 10 plants RED on b4d35790, 6 twins GREEN (`research/data/R-CL1517/plants_on_b4d35790.txt`); 16 passed after.
+- **Fixture moved, by function identity:** `test_cl1483_creation_off_session.test_plant_creation_records_what_it_dropped_by_name` now pins `holidays is True`. 7 collected before and after; all pass.
+- **Focused** (`tools/suite_time.py focused`, test-select-5, 158 files for 5 paths, on b4d35790): 2,611 collected, 2,609 passed, 1 skipped, 1 failed. The failure is `test_done_index::test_a_misdated_claim_is_refused_with_the_surviving_commit_named`, which reads another script's git state (`scripts/mc_cost_block_symbol_ns.py`) under load; it passes alone (`research/data/R-CL1517/focused_b4d35790.txt`).
+- **Live lane:** 41 collected, 41 passed.
+- **After the sync to ea796a73** (A9's f8b6a69e landed in `loop_background.py`): plants plus seven neighbour files, 119 collected, 119 passed (`research/data/R-CL1517/neighbours_ea796a73.txt`).
+- **Simulation leg (planted run):** the plant file; no threshold or policy moves.
+
+**Break-test, the seven items.**
+- **Reused holdout:** a US, LSE or TSX cell whose history holds a closed-day bar is cut shorter, so a count-based boundary can move. A re-judged cell is a new trial on a new series fingerprint, recorded, never silently reused, as under 1855.
+- **Hindsight labels:** none; each first year comes from its own time's source.
+- **Small N:** a census.
+- **Uncounted trials:** none.
+- **Cost:** none.
+- **A settled ruling it re-opens:** none; it completes CL-1483's wiring under CL-1113's rule.
+- **An existing module it duplicates:** none; the UK rules reuse the module's own `_sub_monday`, `_xmas_substitute` and `_boxing_substitute`.
+
+**Learn (step 23).** The first census classified every remaining drop as priced, because the classifier read a `close` column and these caches carry `date,value`. The bars were then looked at by hand (ANTO.LSE 1990-12-25 repeats 12.367), and the column fixed. Step 10 (measure on our stores) owed a look at the store's own header before the classifier was trusted.
+
+LEFTOVERS:
+* the calendar answered past years with today's holiday rules: built in af9bc194. `FIXED CL-1517`
+
+RULINGS: none yet. CL-1517 is engineering ("no" in Needs-a-ruling); no ruling is asked.
+
+FILES. af9bc194: `adaptive_apex/runtime/session_calendar.py`, `adaptive_apex/testing/forward_series.py`, `scripts/loop_background.py`, `tests/test_cl1483_creation_off_session.py`, `tests/test_cl1517_dated_holidays.py`, `research/R-CL1517-dated-holidays.md`, `research/measure_cl1517_drops_by_date.py`, `research/measure_cl1517_flat_drops.py`, `research/data/R-CL1517/`. `MILESTONE_LEDGER.md` (this addendum).
