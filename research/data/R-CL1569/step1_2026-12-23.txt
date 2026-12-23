@@ -1,0 +1,50 @@
+M0 baskets 48
+M1 pairs aligned 1128 measured 936 unmeasured 192
+M1 full in [0.0,0.1) n= 139 mean full 0.045 mean tail 0.215 ratio 4.79
+M1 full in [0.1,0.2) n= 188 mean full 0.145 mean tail 0.275 ratio 1.90
+M1 full in [0.2,0.3) n= 191 mean full 0.254 mean tail 0.345 ratio 1.36
+M1 full in [0.3,0.4) n= 206 mean full 0.345 mean tail 0.402 ratio 1.17
+M1 full in [0.4,0.5) n= 121 mean full 0.445 mean tail 0.479 ratio 1.08
+M1 full in [0.5,0.6) n=  66 mean full 0.550 mean tail 0.536 ratio 0.97
+M1 full in [0.6,0.7) n=  17 mean full 0.643 mean tail 0.619 ratio 0.96
+M1 full in [0.7,0.8) n=   8 mean full 0.732 mean tail 0.642 ratio 0.88
+M1 top-full commodity/global/physical-etf | crypto/global/commodity-gold: full 0.799 tail 0.787 joint 118 aligned 1809
+M1 top-full equity/EU/industrials | equity/US/unclassified: full 0.758 tail 0.625 joint 377 aligned 6472
+M1 top-full equity/US/industrials | equity/US/unclassified: full 0.740 tail 0.735 joint 527 aligned 9311
+M1 top-full equity/US/discretionary | equity/US/unclassified: full 0.730 tail 0.719 joint 501 aligned 9311
+M1 top-full equity/EU/semis | equity/US/semis: full 0.718 tail 0.487 joint 469 aligned 7996
+M1 top-full equity/US/tech | equity/US/unclassified: full 0.707 tail 0.553 joint 488 aligned 9311
+M1 top-full equity/US/financials | equity/US/unclassified: full 0.703 tail 0.695 joint 503 aligned 9310
+M1 top-full equity/US/semis | equity/US/unclassified: full 0.703 tail 0.532 joint 484 aligned 9311
+M1 joint obs p10 94 p50 201
+M2 gauss rho 0.5: tail mean 0.275 range [0.174,0.326] joint ~224
+M2 gauss rho 0.6: tail mean 0.344 range [0.209,0.569] joint ~252
+M2 gauss rho 0.7: tail mean 0.469 range [0.426,0.538] joint ~307
+M2 gauss rho 0.8: tail mean 0.575 range [0.530,0.613] joint ~381
+M2 gauss rho 0.9: tail mean 0.725 range [0.694,0.776] joint ~440
+M2 t4 rho 0.5: tail mean 0.513 range [0.341,0.715] joint ~251
+M2 t4 rho 0.6: tail mean 0.482 range [0.349,0.550] joint ~289
+M2 t4 rho 0.7: tail mean 0.598 range [0.378,0.728] joint ~345
+M2 t4 rho 0.8: tail mean 0.701 range [0.648,0.765] joint ~382
+M2 t4 rho 0.9: tail mean 0.810 range [0.771,0.869] joint ~457
+M3 null rep 0: measured 716 p50 -0.010 p99 0.309 max 0.381
+M3 null ONC: 26 blocs of 48; sizes [3, 3, 3, 3, 3]
+M3 null rep 1: measured 724 p50 -0.008 p99 0.317 max 0.573
+M3 null rep 2: measured 715 p50 -0.020 p99 0.333 max 0.583
+M4 same-region pairs 155: mean daily 0.404 mean weekly 0.412; max daily 0.786 max weekly 0.861
+M4 cross-region pairs 973: mean daily 0.219 mean weekly 0.258; max daily 0.758 max weekly 0.811
+M4 weekly full-sample pairs 1128 p99 0.698 max 0.861 n>=0.70 12
+M5 halves cut at 2011-05-11
+M5 O0 tail 0.85: 48 blocs of 48; largest [1, 1, 1, 1]; halves 44 / 46 blocs, patches with unchanged mates 41/44
+M5 O1 tail 0.70: 39 blocs of 48; largest [9, 2, 1, 1]; halves 41 / 23 blocs, patches with unchanged mates 16/44
+M5   0.70 largest ['equity/CA/unclassified', 'equity/EU/energy', 'equity/UK/energy', 'equity/US/defense', 'equity/US/discretionary', 'equity/US/energy', 'equity/US/industrials', 'equity/US/materials', 'equity/US/unclassified']
+M5 O2 tail 0.60: 21 blocs of 48; largest [24, 5, 1, 1]; halves 29 / 7 blocs, patches with unchanged mates 6/44
+M5 O3 ONC (creation default): 2 blocs of 48; largest [32, 16]; halves 2 / 2 blocs, patches with unchanged mates 0/44
+M5   ONC bloc ['commodity/global/spot-metals', 'equity/AU/unclassified', 'equity/BR/materials', 'equity/CA/unclassified', 'equity/CH/unclassified', 'equity/DE/unclassified', 'equity/EU/energy', 'equity/EU/health', 'equity/EU/industrials', 'equity/EU/staples']
+M5   ONC bloc ['commodity/global/physical-etf', 'crypto/global/board-admitted', 'crypto/global/commodity-gold', 'crypto/global/lookthrough-admitted', 'crypto/global/research-only', 'crypto/global/spot-route', 'equity/CN/tech', 'equity/DK/unclassified', 'equity/EU/semis', 'equity/EU/tech']
+M5 Kish design effect over baskets 2.7 (mean tail rho 0.363)
+M6 PR tail tail matrix: 6.86 of 48 (min eigenvalue -0.711)
+M6 PR half1 tail matrix: 9.15 of 44 (min eigenvalue -0.347)
+M6 PR half2 tail matrix: 4.65 of 48 (min eigenvalue -0.864)
+M6 PR null tail matrix: 36.11 of 48 (min eigenvalue -0.135)
+M6 PR full-sample matrix: 9.40 of 48 (min eigenvalue 0.151)
