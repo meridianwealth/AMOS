@@ -155,3 +155,36 @@ only lower it), then the week's BHY (`research/batch_control.py`), then T1 intak
 
 Steps 2 to 4 follow in their own commits. **Step 3 comes in its own commit,
 before the step-4 pre-registration.**
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in full in this session by a read-only research leg (2026-12-23; rule 1833);
+quotes are the leg's, checked against the PDF text it fetched, page as given. The
+R1/V1 refetch runs before this note is presented. Store checked first:
+`research/R-CL1269-split-reliability-and-holdout-design.md` already uses Bailey &
+López de Prado's eq. 13 for holdout sizing, and `research/R-CL774-gate/mintrl_window.json`
+exists; no store held Skol, Harvey & Liu's out-of-sample remarks, or McLean & Pontiff.
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| A (peer-reviewed; replication not checked in this run) | Skol, Scott, Abecasis & Boehnke 2006, "Joint analysis is more efficient than replication-based analysis for two-stage genome-wide association studies", Nature Genetics 38:209, doi 10.1038/ng1706 (author PDF with corrigendum, csg.sph.umich.edu) | Stage 2 tests the forwarded markers at "the Bonferroni-corrected significance level of α_genome/(π_markers × M)" (p.2); joint analysis's threshold, conditional on stage-1 selection, is "approximately α_genome/M" (p.2, eq. 2); power "increased from 26% for replication-based analysis to 74% for joint analysis" (p.2); "Replication-based analysis is preferable only when genetic effects are much larger in the stage 2 than in the stage 1 sample" (p.2). GWAS, 300,000 independent markers, i.i.d. samples, stage-1 threshold fixed in advance | Q2 and Q5: a LIBERAL stage-1 screen is honest if stage 2 is independent and corrects for what was forwarded (replication) or for what was searched (joint). The lane is stage 1; X2 is stage 2 |
+| A (peer-reviewed; the second author's employer then was Tudor Investment Corp., an investment manager) | Bailey & López de Prado, "The Sharpe Ratio Efficient Frontier", Journal of Risk 15(2), 2012 (SSRN version, davidhbailey.com) | MinTRL, eq. 13 (p.11): daily i.i.d. normal returns at 95%, observed Sharpe 1.0 against 0 needs **2.71 years**, observed 0.5 needs **10.83 years** (Fig. 8, p.37); with skew −0.72 and kurtosis 5.78, 3.62 and 12.30 years (Fig. 11). A shorter record means "we do not have enough confidence that the observed SR̂ is above the designated threshold" (p.11). One strategy, no multiple-testing term | Q5: how slow stage 2 is. Our sample_sufficiency door IS this test (step 1) |
+| A for the haircut method; **E** for the two-stage idea it floats | Harvey & Liu 2015, "Backtesting", Journal of Portfolio Management, Fall 2015, pp.12–28 (author PDF, Duke) | "first run the IS tests with a lenient cutoff (e.g., p-value = 0.2) and use the OOS tests to see which strategy survives… We leave the details of this approach to future research" (p.18); "This trial and error approach is not truly OOS" (p.17); a short OOS window "provides too little information to truly discriminate among the factors that are found significant in-sample" (p.18); "true out-of-sample tests… (not a holdout sample of historical data) is a cleaner way" (p.22). US equity factors | Q1, Q2: the lane's shape is named in the literature but untested (E). Re-screening after a forward failure breaks independence |
+| A (97 predictors from 79 studies) — **ARGUES THE OTHER WAY** | McLean & Pontiff 2016, "Does Academic Research Destroy Stock Return Predictability?", Journal of Finance 71(1):5–32, doi 10.1111/jofi.12365 | "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication" (p.5); "The decay in portfolio returns is larger for predictor portfolios with higher in-sample returns and higher in-sample t-statistics" (p.7). US cross-sectional anomalies, CRSP to 2013, before costs | Against reading any lane result at face value: out-of-sample decay is the norm and is largest for the most impressive in-sample results (the winner's curse), so lane entrants' paper Sharpe should be expected below their development Sharpe |
+
+**Derived, not stated in a source (R1: derived from Bailey & López de Prado eq. 13):**
+a Bonferroni bar over k = 10 forwarded strategies multiplies MinTRL by about
+(2.576 / 1.645)² ≈ 2.45, so about 27 years at an observed Sharpe of 0.5. At
+exactly MinTRL the power against that Sharpe is only about 50%.
+
+**No source tests a paper-trading lane for trading strategies with costs** (Harvey
+& Liu leave it "to future research"); the lane's design is grade E: worth
+pre-registering, which step 4 does.
+
+NOT USED (full text not readable this session; DOIs Crossref-checked by the leg):
+Aggarwal & Jorion 2010, "Hidden Survivorship in Hedge Fund Returns", FAJ 66(2),
+doi 10.2469/faj.v66.n2.1 (no free full text); Bailey, Borwein, López de Prado & Zhu
+2014, "Pseudo-Mathematics and Financial Charlatanism", Notices AMS 61(5):458,
+doi 10.1090/noti1105 (HTTP 403); Satagopan et al. 2002, Biometrics 58:163–170,
+doi 10.1111/j.0006-341X.2002.00163.x (not read). No source on paper-trading or
+incubation selection was found.
