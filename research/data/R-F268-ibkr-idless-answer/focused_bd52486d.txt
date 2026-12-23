@@ -1,0 +1,3 @@
+focused set, wt-A3 at bd52486d plus the CL-1254 edit, 2026-12-23: py -3.14 -m pytest <69 files matching live_ibkr_adapter|LiveIBKRAdapter|bar_orders|t2_live_run|venue_errors> -q -p no:cacheprovider -x -n 8
+
+[exited with code 0]

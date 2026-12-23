@@ -1,0 +1,20 @@
+        m = _Market([{"id": "q1", "message": ["size warning"]}], replies=[[{"error": "rejected"}]])
+>       with pytest.raises(ve.VenueError) as info:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'adaptive_apex.execution.venue_errors.VenueError'>
+
+tests\test_cl1254_ibkr_idless_answer.py:109: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_error_body_is_never_booked_as_submitted[error-in-list]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_error_body_is_never_booked_as_submitted[error-bare-dict]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[empty-list]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[empty-dict]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[none]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[empty-item]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[null-id]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[blank-id]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_answer_without_an_id_is_never_booked_as_submitted[status-only]
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_an_orderid_answer_keeps_its_id
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_both_senders_read_the_raised_error_as_may_exist_never_as_decided
+FAILED tests/test_cl1254_ibkr_idless_answer.py::test_plant_a_question_answered_with_an_error_is_not_booked
+12 failed, 2 passed in 3.67s

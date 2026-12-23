@@ -206,6 +206,49 @@ def _side(v) -> str | None:
             "sld": "sell"}.get(s, s or None)
 
 
+def _acknowledged_order(resp) -> tuple:
+    """The acknowledgement and its venue order id, from a confirmation-resolved
+    place-order answer (F268 / CL-1254). It never returns without an id.
+
+    The id is read under `order_id` or `orderId`. These are the two keys
+    `_resolve_order_confirmations` already treats as an answer. A bare `id`
+    is a confirmation QUESTION's reply id in that resolver, never an order's
+    id, so it is not read as one. A list's first item is the acknowledgement,
+    as before.
+
+    An answer with no id is not an acknowledgement. Before CL-1254 it was
+    booked as `order_id` 'UNKNOWN', `status` 'SUBMITTED', so an error body
+    read as a working order under an id nobody can query. It now raises a
+    typed SUBMIT `VenueError` that says the order MAY exist (`order_may_exist`).
+    An `error` text is UNCLASSIFIED: IBKR's place-order error vocabulary is
+    unread (the Client Portal page is HTTP 403, research/R-F268-ibkr-idless-
+    answer.md), so it is recorded by its string and never read as a refusal.
+    Any other id-less body is AMBIGUOUS. Both senders send either one to their
+    client-id lookup, never to SUBMIT_REFUSED: the bar loop (CL-1189) and T2
+    (CL-536).
+    """
+    from adaptive_apex.execution.venue_errors import SUBMIT, VenueError
+    from adaptive_apex.runtime.order_rejection import RejectionClass
+
+    items = resp if isinstance(resp, list) else [resp]
+    first = items[0] if items and isinstance(items[0], dict) else {}
+    oid = first.get("order_id")
+    if oid in (None, ""):
+        oid = first.get("orderId")
+    if oid not in (None, "") and str(oid).strip():
+        return first, str(oid)
+    error = first.get("error") if isinstance(first, dict) else None
+    if error not in (None, ""):
+        raise VenueError(venue="ibkr", operation=SUBMIT, codes=(str(error)[:200],),
+                         rejection_class=RejectionClass.UNCLASSIFIED,
+                         detail="the place-order answer carries an error and no order id; "
+                                "the order may exist: look it up by client id")
+    raise VenueError(venue="ibkr", operation=SUBMIT, codes=("NO_ORDER_ID",),
+                     rejection_class=RejectionClass.AMBIGUOUS,
+                     detail=f"the place-order answer carries no order id: {str(resp)[:160]}; "
+                            "the order may exist: look it up by client id")
+
+
 def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
     """One IBKR order in the estate's status shape (`live_kraken_adapter.
     _normalize_order`'s keys), from EITHER documented row shape — the
@@ -476,8 +519,7 @@ class LiveIBKRAdapter(LiveAdapterBase):
 
         resp = self.market.place_order(account_id=account_id, order=payload)
         resp = self._resolve_order_confirmations(resp)
-        first = resp[0] if isinstance(resp, list) and resp else {}
-        order_id = str(first.get("order_id") or first.get("id") or "UNKNOWN")
+        first, order_id = _acknowledged_order(resp)
         out = {
             "order_id": order_id,
             "status": str(first.get("order_status") or first.get("status") or "SUBMITTED"),
@@ -497,7 +539,8 @@ class LiveIBKRAdapter(LiveAdapterBase):
         # assumed either way.
         # Opt-in: only a caller that asked (the probe) waits; every other
         # caller keeps the immediate acknowledgement it was built against.
-        if order_id != "UNKNOWN" and order_request.get("await_fill"):
+        # CL-1254: `order_id` is always the venue's own here; an id-less answer raised above.
+        if order_request.get("await_fill"):
             out.update(self._await_fill(order_id, wait_s=float(
                 order_request.get("fill_wait_s", 20.0))))
         return out
