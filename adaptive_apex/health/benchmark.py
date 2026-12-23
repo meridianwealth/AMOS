@@ -4225,6 +4225,12 @@ FAULT_CLASS: Dict[str, str] = {
     # tail linkage a priori 0.85 above every patch-basket link: every taxonomy
     # cut is all singletons
     "CL-1569": "K02",
+    # a second writer of the vault register skips the door's lock and erases a
+    # door row in the window
+    "CL-1570": "K05",
+    # a refused vault ruling write leaves its cells in the working copy that
+    # HEAD does not carry
+    "CL-1571": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
