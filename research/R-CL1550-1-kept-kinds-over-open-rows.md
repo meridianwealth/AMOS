@@ -11,7 +11,7 @@ changes what Hussain kept (a cluster-level keep vs a row-level one); if it does,
 `fold_clusters.open_in` lists them (today), or those less the rows a committed fold note disposes and whose
 Status cell no longer reads OPEN (check R's reading, `handoff_check.noted_rows`)?
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Route (R4)
 
@@ -173,3 +173,25 @@ cost of O2's non-informative refusals is not only a wait: it trains bypass. **Wh
 source measures an approval gate's row set, and the inconsistent-owners argument (one meaning of "open" for every
 reader) found no peer-reviewed source; it rests on R4 clause (a), our own rule. Whether O4's file reading keeps
 falsely is E, and is step 4's plant.
+
+## 8. Step 3: options refined, and the recommendation
+
+**Refined.** O2 and O3 are dropped: each refuses the row's own case (F68's CL-1484) on finished work, and O2
+re-opens CL-1626's reading for one consumer (two owners of "open" again). S1 is met not by reading wider but by
+checking the access itself: O4. O4 is refined to read, at the claim, **the build's declared reach**: the files
+and `--fn` units the claim names, and the cluster's own `files` (its declared surface, what `--from-forecast`
+claims); each path on `KEPT_LOCI` keeps by STRUCTURE (never cleared, CL-1083), in both admissions the claim asks
+(`admit`, past a ruling, and `admit_self_resolved`). The dispatcher's offer is left as it is: no claim exists
+when it reads, and the claim re-reads, so a wrong offer costs one refusal that names its file.
+
+**RECOMMENDATION: O1 + O4.** Keep the kept-kind reading over the rows still open, as CL-1626 made it; PIN it on
+the admission (`tools/fold_claim.py` `_open_of` reads a row a committed note disposes, Status not OPEN, as not
+open; an unreadable note subtracts nothing); and add the build's declared reach on the kept paths as a structural
+keep at the claim. **Why:** it reads what 0766b79b keeps (the build), with one owner of "open" (R4 (a)), and it
+puts the check on the access (S1, complete mediation) instead of on finished rows that happen to sit beside it;
+measured, it keeps every cluster kept today by an open row (40 of 40) and adds no keep today (0 clusters with
+open rows declare a kept-loci file and are unkept). **What Hussain kept does not change under it:** a build
+touching Sharia screening, live orders or money, or F203, is kept whether its kind is read from its open rows'
+cells (as before) or from the files it claims (new); what changes is that a BUILT row's cells no longer keep a
+build that touches none of the kinds, which his words never kept. **For his confirm**, routed through
+amos-assistant: R-CL1550-1, PROVISIONAL.
