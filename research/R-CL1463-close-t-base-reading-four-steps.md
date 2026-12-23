@@ -396,3 +396,5 @@ No figure, rate or recommendation in steps 3 and 4 moves. The one correction is 
 - A red that fails only in the close's linked tree reads green at the unlinked submitted head and is named "arrived after the submit". That is the ENV class the ruling's trade accepted; its detail says "green twice at the submitted head", the reading, not a cause.
 - The base runs the test file as it stood at the base: a test the fold changed is read in its old form there. Inherent to W3 as ruled.
 - The 4.5% false-pass figure rests on the model's a-priori 5% flaky share (addendum 1905 LEFTOVERS), not on a measurement.
+
+**Simulation leg:** scripts/mc_cl1463_t_three_point.py (the pre-registered gate of section 4, GREEN on both ranges; the build adds no figure).
