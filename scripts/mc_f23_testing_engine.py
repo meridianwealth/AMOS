@@ -244,6 +244,10 @@ FAULT_RATES = (("timeout_after_accept", 0.03), ("rate_limit", 0.05),
 
 
 def _bot(venue, **kw):
+    # F28 / CL-1085: a simulation harness (scripted venue), measuring the testing engine, not
+    # the live stop; the stop gate is visibly not exercised here.
+    from adaptive_apex.runtime import live_stops
+    kw.setdefault("stop_switch", live_stops.HARNESS_UNGATED)
     return LiveBot(adapter=venue, pipeline=h._AlwaysTradePipeline(),
                    live_risk=LiveRiskManager(live_enabled=True),
                    event_enricher=h._PassThroughEnricher(), recorder=h._NullRecorder(),

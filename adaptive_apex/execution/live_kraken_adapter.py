@@ -291,11 +291,58 @@ class LiveKrakenAdapter(LiveAdapterBase):
         2026-11-20 the map ended `.get(..., "market")`, so any word it did not
         know went out as a MARKET order."""
         try:
-            return {"MKT": "market", "LIMIT": "limit"}[str(order_type).upper()]
+            # F28 / CL-1085 (R-CL1085-1 G, ledger addendum 1911): STOP is the ruled protective
+            # stop, Kraken's `stop-loss` (a market order on trigger), sent only with its trigger
+            # price and the `index` trigger (`_stop_fields`).
+            return {"MKT": "market", "LIMIT": "limit",
+                    "STOP": "stop-loss"}[str(order_type).upper()]
         except KeyError:
             raise ValueError(
                 f"Kraken order type {order_type!r} is not sent by this adapter "
-                f"(MKT and LIMIT are); nothing was sent") from None
+                f"(MKT, LIMIT and STOP are); nothing was sent") from None
+
+    #: Kraken AddOrder `trigger`: "index" or "last", default last (V1, docs.kraken.com
+    #: add-order, read 2026-12-22). The adapter never leaves it to the venue's default.
+    STOP_TRIGGERS = frozenset({"index", "last"})
+
+    def _stop_fields(self, order_request: dict, order_type: str) -> dict:
+        """F28 / CL-1085: a `stop-loss` order's fields, or {} for any other type. Every refusal
+        happens before the payload exists, so a refused stop sends nothing.
+
+        Kraken: `price` is the "Trigger price for `stop-loss` ..." (V1). The trigger price is
+        FLOORED to the pair's tick for a SELL stop, so the stop never rests nearer the market
+        than the strategy's own distance (R-CL1085-1 H1); a BUY stop is refused (spot, long only)."""
+        stop_price = order_request.get("stop_price")
+        if order_type != "stop-loss":
+            if stop_price is not None or order_request.get("trigger") is not None:
+                raise ValueError("stop_price and trigger hold for a STOP order only; "
+                                 "nothing was sent")
+            return {}
+        if str(order_request.get("side", "")).lower() != "sell":
+            raise ValueError("a STOP is the protective SELL of a held position; nothing was sent")
+        if order_request.get("price") is not None:
+            raise ValueError("a STOP carries stop_price, not price; nothing was sent")
+        try:
+            level = float(stop_price)
+        except (TypeError, ValueError):
+            level = float("nan")
+        if not math.isfinite(level) or level <= 0:
+            raise ValueError(f"a STOP needs a positive finite stop_price, got {stop_price!r}; "
+                             "nothing was sent")
+        trigger = order_request.get("trigger")
+        if trigger not in self.STOP_TRIGGERS:
+            raise ValueError(f"a STOP must state its trigger ({sorted(self.STOP_TRIGGERS)}), got "
+                             f"{trigger!r}; nothing was sent")
+        tif = order_request.get("tif")
+        if tif is None or str(tif).upper() != "GTC":
+            raise ValueError("a protective STOP rests until cancelled: timeinforce GTC; "
+                             "nothing was sent")
+        if order_request.get("post_only") or order_request.get("expire_after_s") is not None:
+            raise ValueError("post_only and expire_after_s do not hold for a STOP; nothing was sent")
+        decimals = self._price_decimals(str(order_request["symbol"]))
+        scale = 10 ** decimals
+        floored = math.floor(level * scale + 1e-9) / scale
+        return {"price": f"{floored:.{decimals}f}", "trigger": str(trigger)}
 
     #: Kraken REST AddOrder, `expiretm`: "+<n> = expire <n> seconds from now,
     #: minimum 5 seconds" (primary source, the venue's page, read 2026-11-20).
@@ -423,6 +470,7 @@ class LiveKrakenAdapter(LiveAdapterBase):
         if tif is not None and str(tif).upper() not in {"IOC", "GTC", "GTD"}:
             raise ValueError(f"Kraken timeinforce {tif!r} is not sent by this adapter")
         limit_fields = self._limit_fields(order_request, order_type)
+        stop_fields = self._stop_fields(order_request, order_type)
 
         payload = {
             "pair": pair,
@@ -431,6 +479,7 @@ class LiveKrakenAdapter(LiveAdapterBase):
             "volume": str(quantity),
         }
         payload.update(limit_fields)
+        payload.update(stop_fields)
 
         if validate_only:
             payload["validate"] = "true"

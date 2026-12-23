@@ -27,9 +27,14 @@ H4 (auto-flatten: 2,501-2,524 sells on false alarms). Bainbridge 1983 argues aga
 takeover; the answer is a narrow scripted door, not none, because a frozen position with no exit
 is the worse case.
 
-PROVISIONAL, AND NOT ENABLED. Hussain's word, addendum 1612 item 5. No order path imports this
+~~PROVISIONAL, AND NOT ENABLED.~~ Hussain's word, addendum 1612 item 5. ~~No order path imports this
 module and no command exposes it; `ENABLED_ON_LIVE_BOT` is False. Enabling it is his ruling on
-R-CL809-3.
+R-CL809-3.~~
+
+*Dated note, 2026-12-23 (F28 / CL-1085, session A9): RULED and EXPOSED.* R-CL1085-1 part E, E1 (ledger
+addendum 1911): the separate command `scripts/operator_flatten.py` plans through this module, run with no live
+loop alive under the account lock, dry-run unless `--execute`. `ENABLED_ON_LIVE_BOT` stays False and is read by
+nothing.
 """
 from __future__ import annotations
 

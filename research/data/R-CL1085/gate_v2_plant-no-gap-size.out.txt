@@ -1,0 +1,308 @@
+{
+  "R24": {
+    "green": [
+      "unplanted: no class has a structural crowd level whose wick-minus-control interval lies above 0 (T1), and I2's breach share < 0.05 in every class (T3); exit 0"
+    ],
+    "red": [
+      "--plant-equality: the breach test without its tolerance; a stop filled exactly at its level reads as a breach and crypto's I2 (g = 0) breach share rises over 0.05 -> RED (exit 1)",
+      "--plant-sweep: every crypto swing-low pierce bar is made to close back above the level; T1's interval lies above 0 for crypto -> RED (exit 1)",
+      "--plant-no-gap-size: I2 sizes with g = 0; its breach share rises over 0.05 in US equities -> RED (exit 1)"
+    ],
+    "same_path": "research/cl1085/crowd_levels_step1.py's definitions (section 12), restated; no shipped module decides here",
+    "seeds": {
+      "fixed": [
+        20261226
+      ]
+    }
+  },
+  "classes": {
+    "EU/Asia equities": {
+      "I2_holds": false,
+      "T1": {
+        "orange": null,
+        "prevday": {
+          "diff": -0.029098897150861558,
+          "hi": -0.002816393104278604,
+          "lo": -0.05658884041270367,
+          "n_control": 2355,
+          "n_crowd": 2222
+        },
+        "round": {
+          "diff": -0.04392695597756313,
+          "hi": -0.013381410941155632,
+          "lo": -0.07659451834580444,
+          "n_control": 1898,
+          "n_crowd": 1603
+        },
+        "swing20": {
+          "diff": -0.03972238812847706,
+          "hi": -0.011498798828869282,
+          "lo": -0.07028026366393084,
+          "n_control": 2026,
+          "n_crowd": 1671
+        }
+      },
+      "T1_holds": true,
+      "T2": {
+        "beyond_minus_at": -0.011995150542193023,
+        "hi": 0.01811735307170006,
+        "lo": -0.04025876862319893,
+        "n_at": 1603,
+        "n_beyond": 1573,
+        "provision_kept": false
+      },
+      "T3": {
+        "I3_minus_I1": {
+          "diff": 0.003005218491804823,
+          "hi": 0.11597228412775891,
+          "lo": -0.10986877911665278
+        },
+        "I3_recommended": false,
+        "breach_share": {
+          "I1": 0.12032224532224532,
+          "I2": 0.12032224532224532,
+          "I3": 0.0829002079002079
+        },
+        "entries": 3848,
+        "gap_g": 0.0,
+        "mean_pnl_per_risk": {
+          "I1": 0.1464944085664407,
+          "I2": 0.1464944085664407,
+          "I3": 0.14949962705824552
+        }
+      },
+      "assets": [
+        "IFX_XETRA",
+        "SAP_XETRA",
+        "ISUS_LSE",
+        "SGLN_LSE",
+        "ULVR_LSE",
+        "SU_PA",
+        "ASML_AS",
+        "CFR_SW",
+        "LISP_SW",
+        "LOGN_SW",
+        "NESN_SW",
+        "ROP_SW",
+        "RO_SW",
+        "SCHP_SW",
+        "000270_KO",
+        "000660_KO",
+        "009540_KO",
+        "012330_KO",
+        "068270_KO",
+        "207940_KO",
+        "267260_KO",
+        "1093_HK",
+        "1177_HK",
+        "1530_HK",
+        "2015_HK",
+        "2057_HK",
+        "3606_HK",
+        "3993_HK",
+        "9992_HK"
+      ]
+    },
+    "FX": {
+      "I2_holds": true,
+      "T1": {
+        "orange": null,
+        "prevday": {
+          "diff": -0.004033197129125754,
+          "hi": 0.07135212669108448,
+          "lo": -0.07408909025469476,
+          "n_control": 317,
+          "n_crowd": 298
+        },
+        "round": {
+          "diff": -0.015930063137445383,
+          "hi": 0.045816334790351305,
+          "lo": -0.077337704387243,
+          "n_control": 435,
+          "n_crowd": 426
+        },
+        "swing20": {
+          "diff": -0.04368059227921728,
+          "hi": 0.031872686409307106,
+          "lo": -0.12561706768905337,
+          "n_control": 305,
+          "n_crowd": 248
+        }
+      },
+      "T1_holds": true,
+      "T2": {
+        "beyond_minus_at": 0.004177608021007417,
+        "hi": 0.02317861974104518,
+        "lo": -0.014823403699030346,
+        "n_at": 426,
+        "n_beyond": 413,
+        "provision_kept": false
+      },
+      "T3": {
+        "I3_minus_I1": {
+          "diff": 0.0020624052972352744,
+          "hi": 0.1371570663380327,
+          "lo": -0.1410645475478686
+        },
+        "I3_recommended": false,
+        "breach_share": {
+          "I1": 0.0019880715705765406,
+          "I2": 0.0019880715705765406,
+          "I3": 0.0019880715705765406
+        },
+        "entries": 503,
+        "gap_g": 0.0,
+        "mean_pnl_per_risk": {
+          "I1": 0.04839508816778687,
+          "I2": 0.04839508816778687,
+          "I3": 0.050457493465022145
+        }
+      },
+      "assets": [
+        "CHFSGD",
+        "CHFZAR",
+        "EURUSD",
+        "MXNZAR",
+        "USDCHF",
+        "USDMXN",
+        "USDSGD",
+        "USDZAR"
+      ]
+    },
+    "US equities": {
+      "I2_holds": false,
+      "T1": {
+        "orange": null,
+        "prevday": {
+          "diff": -0.019231455973880207,
+          "hi": 0.030693870523415965,
+          "lo": -0.07224409499030708,
+          "n_control": 648,
+          "n_crowd": 605
+        },
+        "round": {
+          "diff": -0.015388694841175554,
+          "hi": 0.05535792659510261,
+          "lo": -0.08918745313900114,
+          "n_control": 367,
+          "n_crowd": 298
+        },
+        "swing20": {
+          "diff": -0.05540593454239845,
+          "hi": 0.008027366319991567,
+          "lo": -0.1134668462118825,
+          "n_control": 501,
+          "n_crowd": 418
+        }
+      },
+      "T1_holds": true,
+      "T2": {
+        "beyond_minus_at": 0.0036094005858068323,
+        "hi": 0.07824615420097325,
+        "lo": -0.06726804123711341,
+        "n_at": 298,
+        "n_beyond": 291,
+        "provision_kept": false
+      },
+      "T3": {
+        "I3_minus_I1": {
+          "diff": -0.0658767313179765,
+          "hi": 0.11200616972523415,
+          "lo": -0.2448567940198257
+        },
+        "I3_recommended": false,
+        "breach_share": {
+          "I1": 0.08502415458937199,
+          "I2": 0.08502415458937199,
+          "I3": 0.05990338164251208
+        },
+        "entries": 1035,
+        "gap_g": 0.0,
+        "mean_pnl_per_risk": {
+          "I1": 0.22436266631683724,
+          "I2": 0.22436266631683724,
+          "I3": 0.15848593499886074
+        }
+      },
+      "assets": [
+        "GOOGL",
+        "META",
+        "KO",
+        "PG",
+        "UNH",
+        "HD",
+        "JNJ"
+      ]
+    },
+    "crypto": {
+      "I2_holds": true,
+      "T1": {
+        "orange": null,
+        "prevday": {
+          "diff": -0.04916668899290788,
+          "hi": -0.021671910941261602,
+          "lo": -0.07812889911855998,
+          "n_control": 2302,
+          "n_crowd": 1816
+        },
+        "round": {
+          "diff": -0.03126664412714142,
+          "hi": 0.00822093481908935,
+          "lo": -0.07075632650509218,
+          "n_control": 1326,
+          "n_crowd": 977
+        },
+        "swing20": {
+          "diff": -0.023395729003431787,
+          "hi": -0.006165142530431708,
+          "lo": -0.04108710783245246,
+          "n_control": 5626,
+          "n_crowd": 5170
+        }
+      },
+      "T1_holds": true,
+      "T2": {
+        "beyond_minus_at": -0.01575031699231577,
+        "hi": 0.026425537904860845,
+        "lo": -0.057377136833743285,
+        "n_at": 977,
+        "n_beyond": 938,
+        "provision_kept": false
+      },
+      "T3": {
+        "I3_minus_I1": {
+          "diff": -0.0008476807371910165,
+          "hi": 0.0396596008310685,
+          "lo": -0.04050893077491013
+        },
+        "I3_recommended": true,
+        "breach_share": {
+          "I1": 0.000279876854184159,
+          "I2": 0.000279876854184159,
+          "I3": 0.0
+        },
+        "entries": 7146,
+        "gap_g": 0.0,
+        "mean_pnl_per_risk": {
+          "I1": -0.018157646622616545,
+          "I2": -0.018157646622616545,
+          "I3": -0.01900532735980756
+        }
+      },
+      "assets": [
+        "ADA",
+        "LTC",
+        "DOGE",
+        "AVAX",
+        "LINK"
+      ]
+    }
+  },
+  "plants": {
+    "equality": false,
+    "no_gap_size": true,
+    "sweep": false
+  },
+  "prereg": "research/R-CL1085-1-four-steps.md section 15, 1f99a51b",
+  "verdict": "RED"
+}

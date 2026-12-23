@@ -1,0 +1,3 @@
+AFTER: wt-A9 working tree on base e909d204f + the F28 / CL-1085 build, 2026-12-23, A9. Closure set test-select-5, 139 files (code paths only).
+FAILED tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface
+1 failed, 2354 passed, 1 skipped, 1 deselected in 1202.62s (0:20:02)

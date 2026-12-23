@@ -30,6 +30,11 @@ def test_only_a_decision_change_is_an_order_and_an_untaken_decision_moves_nothin
 
 GOOD = dict(live_act=True, t2_status={"status": {"A": {"state": bo.T2_READY}}},
             kill_switch={"enabled": True, "status": "OK"}, live_root={"ok": True})
+# F28 / CL-1085 (2026-12-23, A9): a live ENTRY now also needs the bar loop's live stop switch ON and a
+# stop rule (R-CL1085-1 A1 + F1, ledger addendum 1911); GOOD carries both, so every gate passes.
+from adaptive_apex.runtime import live_stops as _ls  # noqa: E402
+GOOD = dict(GOOD, stop_switch=_ls.Switch(_ls.BAR_LOOP, True, "test: ON, validated"),
+            t2_status={"status": {"A": {"state": bo.T2_READY, "stop_bps": 200.0}}})
 
 
 def test_preflight_passes_only_when_every_gate_passes():

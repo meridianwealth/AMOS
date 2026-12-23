@@ -1411,6 +1411,16 @@ def surface() -> tuple:
 #: market depth and venue availability (order-gated, #54); G4-3's "entry" is a register entry; RG2-2's
 #: "insufficient" is INSUFFICIENT_HISTORY; every "hold" hit is "holds", "HOLD" or "placeholder". None turns on
 #: the account's cash or holdings read before an entry. No decline changes.
+#: **ARRIVAL, 2026-12-23 (F28 / CL-1085, session A9, worktree wt-A9; R-CL1085-1 RULED, ledger addendum 1911):
+#: `runtime/live_stops.py` enters the surface, re-read in the same build. HARVEST NIL:** the module is the live
+#: stop's switch per sender (OFF by default), the no-stop-rule refusal, the per-class trigger, level and size of a
+#: venue-held protective stop, and the predicate the cancel-everything paths read to spare it. It is imported by
+#: runtime/live_bot.py, runtime/tradeability.py, runtime/bar_orders.py, scripts/t2_live_run.py and
+#: scripts/operator_flatten.py, and by no scenario module. Every DeclineEvidence of both harnesses (40, walked as the
+#: 2026-12-22 note did) was searched by word, struck text excluded, for stop, exit, halt, cancel, trigger, protect
+#: and flatten. Hits read in context: D4-3's "exit latency" (sizing reading exit latency; it does not score with no
+#: order, #54) and D5-4's "all trading stopped for one venue outage" (it needs orders at an available venue, #54).
+#: None turns on a protective stop, its switch or its size. No decline changes.
 VERIFIED_ON = "2026-12-23"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1638,6 +1648,7 @@ VERIFIED_SURFACE = (
     "runtime/live_reconcile.py",
     "runtime/live_risk.py",
     "runtime/live_state_store.py",
+    "runtime/live_stops.py",           # arrived 2026-12-23 (F28 / CL-1085), harvest NIL
     "runtime/money_path.py",  # arrived 2026-10-23 (F105), harvest NIL: where the money path's files live and who may send; no decline turns on it
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",

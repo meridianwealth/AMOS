@@ -259,7 +259,11 @@ def test_the_order_path_hands_the_body_the_live_journal(tmp_path, monkeypatch):
         seen.update(k)
         return {"state": "X"}
     monkeypatch.setattr(t2, "_live_order_held", body)
-    assert t2._live_order("BTC-USD.CC", "crypto", 25.0, "S-BG-0001", "2026-11-03") == {"state": "X"}
+    # F28 / CL-1085 (2026-12-23, A9): T2's live stop switch ON and a stop rule (R-CL1085-1 A1 + F1), so the
+    # body is reached and the journal hand-off is what is tested.
+    from adaptive_apex.runtime import live_stops as _ls
+    assert t2._live_order("BTC-USD.CC", "crypto", 25.0, "S-BG-0001", "2026-11-03", stop_bps=200.0,
+                          stop_switch=_ls.Switch(_ls.T2, True, "test: ON")) == {"state": "X"}
     assert isinstance(seen["journal"], oel.OrderEventLog)
     assert pathlib.Path(seen["journal"].path) == jp
 

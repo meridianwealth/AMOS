@@ -30,6 +30,11 @@ class LiveOrder:
     quote_ask: Optional[float] = None
     quote_ts: Optional[str] = None
 
+    # F28 / CL-1085 (R-CL1085-1 B2, ledger addendum 1911): the order's ROLE. A venue-held
+    # protective stop carries `live_stops.ROLE_PROTECTIVE`, which the kill switch, the
+    # suspension response and the dead-man read to SPARE it. None for every other order.
+    role: Optional[str] = None
+
 
 class LiveOrderBook:
     def __init__(self):

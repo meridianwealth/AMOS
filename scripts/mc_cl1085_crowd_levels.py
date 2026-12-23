@@ -6,6 +6,16 @@ before this file.
     py -3.14 scripts/mc_cl1085_crowd_levels.py                     # the record
     py -3.14 scripts/mc_cl1085_crowd_levels.py --plant-sweep       # must go RED (T1, crypto), exit 1
     py -3.14 scripts/mc_cl1085_crowd_levels.py --plant-no-gap-size # must go RED (T3 I2 breach), exit 1
+    py -3.14 scripts/mc_cl1085_crowd_levels.py --plant-equality    # must go RED (T3 crypto I2), exit 1
+
+*Dated correction, 2026-12-23 (F28 / CL-1085, A9; owed by ledger addendum 1911's LEFTOVERS, "the gate's
+breach test counts a stop filled exactly at its level as a breach (float equality); its own plant at the
+budget is owed").* ~~`np.mean(np.array(v) < -1.0)`~~: a stop filled EXACTLY at its level loses exactly the
+1.0-unit budget, and float rounding made it -1.0000001, a breach. `breach_share` now reads a breach as a
+loss beyond the budget by more than `BREACH_TOL`; `--plant-equality` restores the old test and must read
+RED. No criterion moves (BREACH_MAX, the sizes, the data and the seed are section 15's). The record as
+run on 1f99a51b (`artifacts/mc_cl1085_crowd_levels.json`, RED) is KEPT; the corrected gate writes
+`artifacts/mc_cl1085_crowd_levels_v2.json` and its plants beside it.
 
 Definitions are research/cl1085/crowd_levels_step1.py's (section 12), restated here so the gate stands alone; entries
 do NOT overlap (one per horizon). Read-only; bootstrap seeded; no clock.
@@ -27,14 +37,18 @@ sys.path.insert(0, REPO)
 from adaptive_apex.governance.gate_report import write_record  # noqa: E402
 
 R24 = {
-    "red": ["--plant-sweep: every crypto swing-low pierce bar is made to close back above the level; T1's interval lies above 0 for crypto -> RED (exit 1)",
+    "red": ["--plant-equality: the breach test without its tolerance; a stop filled exactly at its level reads as a breach and crypto's I2 (g = 0) breach share rises over 0.05 -> RED (exit 1)",
+            "--plant-sweep: every crypto swing-low pierce bar is made to close back above the level; T1's interval lies above 0 for crypto -> RED (exit 1)",
             "--plant-no-gap-size: I2 sizes with g = 0; its breach share rises over 0.05 in US equities -> RED (exit 1)"],
     "green": ["unplanted: no class has a structural crowd level whose wick-minus-control interval lies above 0 (T1), and I2's breach share < 0.05 in every class (T3); exit 0"],
     "same_path": "research/cl1085/crowd_levels_step1.py's definitions (section 12), restated; no shipped module decides here",
     "seeds": {"fixed": [20261226]},
 }
 LIVE = r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache"
-OUT = os.path.join("artifacts", "mc_cl1085_crowd_levels.json")
+OUT = os.path.join("artifacts", "mc_cl1085_crowd_levels_v2.json")   # 2026-12-23: the corrected gate's record
+#: A loss counts as a breach only past the budget by more than this. Chosen a priori: nine orders above
+#: double rounding on unit-scale P&L (about 1e-16), and far below any loss that matters (1e-9 of the budget).
+BREACH_TOL = 1e-9
 SEED, B = 20261226, 2000
 SWING_N, ATR_N, CTRL, BEYOND = 20, 14, (0.75, 1.25), 0.001
 STOP, I3_STOP, BREACH_MAX, I3_FLOOR = 0.02, 0.04, 0.05, -0.05
@@ -96,6 +110,14 @@ def reclaim_at(h, l, i, L, H, M, P):
     if j is None:
         return None
     return int((h[j:j + M] >= L + 0.5 * (P - L)).any())
+
+
+def breach_share(losses, tol=BREACH_TOL):
+    """Share of trades whose P&L per unit of risk budget is below -1 by more than `tol`. A stop filled
+    exactly at its level loses exactly the budget and is NOT a breach (the 2026-12-23 correction)."""
+    if not losses:
+        return None
+    return float(np.mean(np.array(losses) < -1.0 - tol))
 
 
 def boot(diff_pairs, rng):
@@ -172,7 +194,7 @@ def run_class(cls, series, *, H, M, intraday, plants, rng):
     bt2 = boot([(x, None) for x in t2["beyond"]] + [(None, y) for y in t2["at"]], rng)
     res["T2"] = bt2 and {"beyond_minus_at": bt2[0], "lo": bt2[1], "hi": bt2[2], "n_beyond": bt2[3], "n_at": bt2[4],
                          "provision_kept": bool(bt2[2] < 0)}
-    breach = {k: float(np.mean(np.array(v) < -1.0)) if v else None for k, v in t3.items()}
+    breach = {k: breach_share(v, 0.0 if plants.get("equality") else BREACH_TOL) for k, v in t3.items()}
     mean = {k: float(np.mean(v)) if v else None for k, v in t3.items()}
     i3 = boot([(x, None) for x in t3["I3"]] + [(None, y) for y in t3["I1"]], rng)
     res["T3"] = {"entries": len(t3["I1"]), "breach_share": breach, "mean_pnl_per_risk": mean,
@@ -203,8 +225,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--plant-sweep", action="store_true")
     ap.add_argument("--plant-no-gap-size", action="store_true")
+    ap.add_argument("--plant-equality", action="store_true")
     a = ap.parse_args(argv)
-    plants = {"sweep": a.plant_sweep, "no_gap_size": a.plant_no_gap_size}
+    plants = {"sweep": a.plant_sweep, "no_gap_size": a.plant_no_gap_size, "equality": a.plant_equality}
     rng = np.random.default_rng(SEED)
     res = {"prereg": "research/R-CL1085-1-four-steps.md section 15, 1f99a51b", "plants": plants, "R24": R24, "classes": {}}
     ok = True

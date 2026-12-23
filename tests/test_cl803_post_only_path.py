@@ -48,7 +48,10 @@ def _limit(**over):
 # ------------------------------------------------------------------ CL-901
 def test_plant_an_unknown_order_type_is_refused_and_nothing_is_sent():
     a = _Fake()
-    for word in ("STOP", "LIMIT_POST", "MARKTE", ""):
+    # ~~"STOP"~~ (struck 2026-12-23, F28 / CL-1085, A9): STOP is now the ruled protective stop
+    # (R-CL1085-1 G, ledger addendum 1911), refused on its own terms in
+    # tests/test_cl1085_live_stops.py; every word below is still unknown and sends nothing.
+    for word in ("LIMIT_POST", "MARKTE", ""):
         with pytest.raises(ValueError, match="order type"):
             a.submit_order({"symbol": "BTC-USD", "side": "BUY", "order_type": word,
                             "quantity": 0.0001})

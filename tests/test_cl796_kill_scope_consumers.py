@@ -21,8 +21,21 @@ from adaptive_apex.runtime import kill_switch as ksm
 REPO = Path(__file__).resolve().parents[1]
 UTC = dt.timezone.utc
 CLOSE = dt.datetime(2026, 11, 11, 15, 15, tzinfo=UTC)
-READY = {"status": {"S-X": {"state": "READY_AWAITING_LIVE_FLAG",
+READY = {"status": {"S-X": {"state": "READY_AWAITING_LIVE_FLAG", "stop_bps": 200.0,
                             "dry_order": {"notional_gbp": 25.0}}}}
+
+
+# F28 / CL-1085 (2026-12-23, A9): a live bar-loop ENTRY now needs the bar loop's live stop switch ON and a
+# stop rule (R-CL1085-1 A1 + F1, ledger addendum 1911). These worlds test other gates, so the switch reads
+# ON here and each READY strategy declares a stop; the gate itself is tested in tests/test_cl1085_live_stops.py.
+import pytest as _pytest_cl1085  # noqa: E402
+
+
+@_pytest_cl1085.fixture(autouse=True)
+def _cl1085_live_stop_switch_on(monkeypatch):
+    from adaptive_apex.runtime import live_stops
+    monkeypatch.setattr(live_stops, "read_switch",
+                        lambda sender, path=None: live_stops.Switch(sender, True, "test: ON"))
 
 
 def _root(tmp_path, *, enabled=True, name="root"):
@@ -258,7 +271,9 @@ def _t2_world(tmp_path, monkeypatch):
 
 def test_twin_cl885_t2_sends_when_no_switch_stops(tmp_path, monkeypatch):
     t2, root, calls, cls, venue = _t2_world(tmp_path, monkeypatch)
-    out = t2._live_order("ISUS", cls, 25.0, "S-X", "2026-11-19")
+    # F28 / CL-1085 (2026-12-23, A9): the strategy declares a stop rule (R-CL1085-1 F1); the switch is ON
+    # by this file's fixture, so only the kill switch is being tested here.
+    out = t2._live_order("ISUS", cls, 25.0, "S-X", "2026-11-19", stop_bps=200.0)
     assert out == {"state": "SENT_STUB"} and len(calls) == 1
 
 

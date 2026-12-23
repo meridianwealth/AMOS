@@ -554,7 +554,7 @@ def _resolve_queued(as_of: str) -> dict:
 
 
 def _live_order(instrument: str, cls: str, notional_gbp: float,
-                strategy_id: str, as_of: str) -> dict:
+                strategy_id: str, as_of: str, *, stop_bps=None, stop_switch=None) -> dict:
     """The wired order edge: existing factory -> adapter -> submit_order.
     Fail-closed at every step — missing venue, credentials or price
     REFUSES with the reason; nothing simulates a fill. A submitted
@@ -591,6 +591,14 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
         return {"state": "REFUSED",
                 "why": f"kill switch ({ks.get('scope', 'GLOBAL')}, {ks.get('status')}): "
                        f"{str(ks.get('reason', ''))[:160]}"}
+    # F28 / CL-1085 (R-CL1085-1 A3 + A1 and F1, ledger addendum 1911): a T2 live entry needs T2's
+    # live stop switch ON (config/live_stops.yaml, OFF by default) and the strategy's own stop rule
+    # (its `stop_bps`), before anything is opened or sent. The stop placed after a T2 fill is its
+    # own row: no T2 strategy declares a stop today, so that path is unreachable until one does.
+    from adaptive_apex.runtime import live_stops as _ls
+    _ok, _why = _ls.entry_gate(_ls.T2, stop_bps, switch=stop_switch)
+    if not _ok:
+        return {"state": "REFUSED", "why": f"live stop: {_why}"}
     lock = account_lock.AccountLock(
         venue, lock_dir=str(money_path.paths("live").lock_dir))
     try:
@@ -2032,7 +2040,8 @@ def main() -> int:
         elif args.live:
             status[sid] = _live_order(legs_of(s)[0], cls,
                                       notional_gbp,
-                                      sid, args.as_of)
+                                      sid, args.as_of,
+                                      stop_bps=s.get("stop_bps"))   # F28 / CL-1085, F1
             status[sid]["pool"] = pool_report
             status[sid]["cost"] = cost_report
         else:

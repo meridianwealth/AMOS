@@ -77,6 +77,19 @@ def world(tmp_path, monkeypatch):
     return tmp_path
 
 
+# F28 / CL-1085 (2026-12-23, A9): a live bar-loop ENTRY now needs the bar loop's live stop switch ON and a
+# stop rule (R-CL1085-1 A1 + F1, ledger addendum 1911). These worlds test other gates, so the switch reads
+# ON here and each READY strategy declares a stop; the gate itself is tested in tests/test_cl1085_live_stops.py.
+import pytest as _pytest_cl1085  # noqa: E402
+
+
+@_pytest_cl1085.fixture(autouse=True)
+def _cl1085_live_stop_switch_on(monkeypatch):
+    from adaptive_apex.runtime import live_stops
+    monkeypatch.setattr(live_stops, "read_switch",
+                        lambda sender, path=None: live_stops.Switch(sender, True, "test: ON"))
+
+
 def _j(path, run="r0"):
     return oel.OrderEventLog(str(path / "events.jsonl"), clock=lambda: SEND.timestamp(),
                              run_id=run)
@@ -198,7 +211,7 @@ def test_plant_cl1168_an_unreadable_envelope_sends_nothing(world, monkeypatch):
 # ------------------------------------------------------------------ the bar loop
 
 KEY = "S-BAR|BTC-USD.CC"
-READY = {"status": {"S-BAR": {"state": "READY_AWAITING_LIVE_FLAG",
+READY = {"status": {"S-BAR": {"state": "READY_AWAITING_LIVE_FLAG", "stop_bps": 200.0,
                               "dry_order": {"notional_gbp": 25.0}}}}
 
 

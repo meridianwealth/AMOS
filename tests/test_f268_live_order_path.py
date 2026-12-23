@@ -174,8 +174,18 @@ def test_neither_planner_is_enabled_or_imported_by_any_order_path():
         "mc_cl1085_wiring.py": "R-CL1085-1's gate (pre-registered 3caa8926): reads plan_strategy_exit's "
                                "sequence to score arm B; read-only over the caches, sends nothing",
     }
+    # F28 / CL-1085 (2026-12-23, A9): R-CL1085-1 RULED (ledger addendum 1911, "okay accepted") WIRES the
+    # planners into the live order path, behind one switch per sender that is OFF until Hussain turns it
+    # on. The wired importers are DECLARED here by name, so the census still fails closed on any other.
+    wired = {
+        ("runtime", "live_bot.py"): "E3 wired into LiveBot behind config/live_stops.yaml (A3+A1)",
+        ("runtime", "live_stops.py"): "the switch and the per-class stop the senders read",
+        ("scripts", "operator_flatten.py"): "the H3 operator door, a separate command (E1)",
+    }
     for p in list((REPO / "adaptive_apex").rglob("*.py")) + list((REPO / "scripts").glob("*.py")):
-        if p.name in ("exit_plan.py", "operator_flatten.py"):
+        if p.name in ("exit_plan.py", "operator_flatten.py") and p.parent.name == "runtime":
+            continue
+        if (p.parent.name, p.name) in wired:
             continue
         if p.parent.name == "scripts" and p.name in not_order_paths:
             # the declaration must stay true: the declared gate must not reach an order route

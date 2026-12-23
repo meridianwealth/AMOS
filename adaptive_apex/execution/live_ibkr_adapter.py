@@ -441,6 +441,28 @@ class LiveIBKRAdapter(LiveAdapterBase):
                 }
             ]
         }
+        # F28 / CL-1085 (R-CL1085-1 G, ledger addendum 1911): the protective stop is IBKR's
+        # `STP` (market on trigger), its trigger price in `price`, resting GTC. IBKR's trigger
+        # method is NOT sent: its default (Last for a simulated stock stop, single bid/ask for
+        # forex) is the ruling. Refused here, before anything is sent, unless it is a SELL with
+        # a positive finite level.
+        if str(order_request.get("order_type", "")).upper() == "STOP":
+            try:
+                level = float(order_request.get("stop_price"))
+            except (TypeError, ValueError):
+                level = float("nan")
+            if not math.isfinite(level) or level <= 0:
+                raise ValueError(f"an IBKR STOP needs a positive finite stop_price, got "
+                                 f"{order_request.get('stop_price')!r}; nothing was sent")
+            if str(order_request.get("side", "")).upper() != "SELL":
+                raise ValueError("an IBKR STOP is the protective SELL of a held position; "
+                                 "nothing was sent")
+            if tif != "GTC":
+                raise ValueError("a protective STOP rests until cancelled: tif GTC; nothing was sent")
+            payload["orders"][0]["orderType"] = "STP"
+            payload["orders"][0]["price"] = level
+        elif order_request.get("stop_price") is not None:
+            raise ValueError("stop_price holds for a STOP order only; nothing was sent")
         # F135 / CL-536: the venue's client order id, so an order whose answer
         # was lost can be looked up (`find_order_by_client_id`). IBKR: "must be
         # unique for a 24 hour span ... no longer than 64 characters" (IB REST

@@ -1,0 +1,22 @@
+# THE LIVE STOP SWITCH, one per live sender (F28 / CL-1085, R-CL1085-1 part A, A3 + A1).
+# RULED by Hussain, ledger addendum 1911, 2026-12-23, verbatim "okay accepted".
+#
+# OFF (the default, and every unreadable or malformed reading) refuses EVERY live entry of
+# that sender. ON places the ruled protective stop at the venue on every live entry.
+# Turning a sender ON is Hussain's act alone (A3), and it counts only with
+# `validated_by` naming the order-journal row of a validate-only send of that venue's stop
+# order (`scripts/operator_flatten.py validate-stop`). A switch being built is not a
+# switch turned on: no sender places a stop live until he turns its switch on.
+#
+# Owed before an EQUITY stop is turned on (research/R-CL1085-1-four-steps.md section 16,
+# dated note): IBKR's written answer on a simulated stop through a LULD pause or reopening.
+senders:
+  live_bot:
+    enabled: false
+    validated_by: null
+  t2:
+    enabled: false
+    validated_by: null
+  bar_loop:
+    enabled: false
+    validated_by: null

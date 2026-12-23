@@ -1,0 +1,21 @@
+BEFORE: a git archive of HEAD e909d204f, run 2026-12-23 by A9. Closure set test-select-5, the files that exist at HEAD.
+                f"git {' '.join(args)} failed: {proc.stderr.strip()[:200]}")
+E           adaptive_apex.scenarios.change_ordering.GitUnavailable: git rev-list --reverse HEAD -- adaptive_apex/scenarios/apex_harness.py failed: fatal: not a git repository (or any of the parent directories): .git
+                f"git {' '.join(args)} failed: {proc.stderr.strip()[:200]}")
+E           adaptive_apex.scenarios.change_ordering.GitUnavailable: git log -S no-such-change-id-anywhere-in-history --reverse --format=%H -- adaptive_apex/scenarios/scenario_changes.py failed: fatal: not a git repository (or any of the parent directories): .git
+                f"git {' '.join(args)} failed: {proc.stderr.strip()[:200]}")
+E           adaptive_apex.scenarios.change_ordering.GitUnavailable: git log -S _e_no_mechanism --reverse --format=%H -- adaptive_apex/scenarios/apex_harness.py failed: fatal: not a git repository (or any of the parent directories): .git
+FAILED tests/test_change_ordering.py::test_symbol_landed_commit_finds_the_commit_that_changed_the_builder
+FAILED tests/test_change_ordering.py::test_ancestry_holds_in_one_direction_only
+FAILED tests/test_change_ordering.py::test_a_change_id_that_appears_nowhere_has_no_introducing_commit
+FAILED tests/test_change_ordering.py::test_introducing_commit_finds_a_literal_that_is_in_history
+FAILED tests/test_cl395_void_reach.py::test_the_census_finds_no_reader_that_bypasses_the_void_list
+FAILED tests/test_cl395_void_reach.py::test_every_declared_observer_is_a_real_tracked_reader
+FAILED tests/test_cl869_delay_on_read.py::test_twin_t1_with_no_orders_keeps_the_declared_bound
+FAILED tests/test_cl869_delay_on_read.py::test_twin_the_creation_judge_with_no_orders_prices_at_the_bound
+FAILED tests/test_cost_dial.py::test_resolve_book_splits_the_live_registry_rows_honestly
+FAILED tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface
+FAILED tests/test_f105_money_path_root.py::test_the_anchor_is_the_codes_own_root_whatever_the_cwd
+FAILED tests/test_f105_money_path_root.py::test_with_no_registry_an_order_runner_refuses_naming_the_way_to_register
+FAILED tests/test_release_rows.py::test_release_id_here_reads_this_packages_own_root_once
+13 failed, 2297 passed, 3 skipped in 1169.30s (0:19:29)

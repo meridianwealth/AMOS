@@ -114,8 +114,14 @@ def intents(decisions: Sequence[Mapping], held: Mapping[str, int]) -> List[Inten
 
 
 def preflight(intent: Intent, *, live_act: bool, t2_status: Mapping,
-              kill_switch: Optional[Mapping], live_root: Optional[Mapping]) -> Preflight:
-    """Every gate, every reason; ok only when none fails. Reads no clock."""
+              kill_switch: Optional[Mapping], live_root: Optional[Mapping],
+              stop_switch=None) -> Preflight:
+    """Every gate, every reason; ok only when none fails. Reads no clock.
+
+    F28 / CL-1085 (R-CL1085-1 A3 + A1 and F1, ledger addendum 1911): a LIVE ENTRY also needs the
+    bar loop's live stop switch ON (`stop_switch`, a `live_stops.Switch`; None reads
+    `config/live_stops.yaml`, OFF by default) and the strategy's own stop rule, its T2 record's
+    `stop_bps`. An exit reduces risk and is never held by it."""
     why = []
     if not live_act:
         why.append("SHADOW: the loop was not started with --live (the operator's act)")
@@ -129,6 +135,13 @@ def preflight(intent: Intent, *, live_act: bool, t2_status: Mapping,
                    f"{str((kill_switch or {}).get('reason', ''))[:120]}")
     if not isinstance(live_root, Mapping) or not live_root.get("ok"):
         why.append(f"F105 live root: {(live_root or {}).get('reason', 'UNREAD')}")
+    if live_act and intent.kind == ENTRY:
+        from adaptive_apex.runtime import live_stops
+        ok, reason = live_stops.entry_gate(
+            live_stops.BAR_LOOP, st.get("stop_bps") if isinstance(st, Mapping) else None,
+            switch=stop_switch)
+        if not ok:
+            why.append(f"live stop: {reason}")
     return Preflight(not why, tuple(why))
 
 

@@ -27,10 +27,16 @@ WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The gate scored a policy in simula
 is that policy as code with its own reader, so the wiring (when ruled) carries the rules rather
 than re-deriving them, and any future exit path can be read against `violations`.
 
-PROVISIONAL, AND NOT ENABLED. Built under Hussain's word, ledger addendum 1612 item 5 ("build it
+~~PROVISIONAL, AND NOT ENABLED.~~ Built under Hussain's word, ledger addendum 1612 item 5 ("build it
 provisionally as well but make sure it goes through the two way ratchet and the four step method.
-unpool it"). Nothing in `LiveBot`, `run_live_loop` or any adapter imports this module;
-`ENABLED_ON_LIVE_BOT` is False and enabling it is his ruling on R-CL809-1. Kept breaks: the cascade
+unpool it"). ~~Nothing in `LiveBot`, `run_live_loop` or any adapter imports this module;
+`ENABLED_ON_LIVE_BOT` is False and enabling it is his ruling on R-CL809-1.~~
+
+*Dated note, 2026-12-23 (F28 / CL-1085, session A9): RULED and WIRED.* R-CL1085-1 (ledger addendum 1911,
+"okay accepted") wires this planner into `LiveBot` (book then send the stop, cancel-confirm-sell, the
+dead-man rule) and the operator door (`scripts/operator_flatten.py`), behind one switch PER SENDER in
+`config/live_stops.yaml`, read by `runtime/live_stops.py`, OFF until Hussain turns it on.
+`ENABLED_ON_LIVE_BOT` stays False and is still read by nothing: the switch file is the permission. Kept breaks: the cascade
 tail (GDAX 2017, grade C) is not modelled; no stop executes in Kraken maintenance (K9); whether
 Kraken's switch spares a trigger order is untested (an experiment would be a live order).
 """

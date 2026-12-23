@@ -51,6 +51,7 @@ from adaptive_apex.runtime.inflight_poll import is_answer
 from adaptive_apex.runtime.partial_position import (
     FILL_TOLERANCE as _FILL_TOLERANCE, FillState, assess_fill)
 from adaptive_apex.runtime.venue_guard import ClockCheck, DeadMan, mode_permits
+from adaptive_apex.runtime import exit_plan, live_stops
 from adaptive_apex.runtime.venue_guard import HOLDS_FOR_RECONCILE, classify_outage
 from adaptive_apex.runtime.cash_ledger import CashLedger
 # F63 (CL-197, 2026-10-09): the venue round trip HANDED to the latency
@@ -107,8 +108,13 @@ class LiveBot:
         execution_record=None,
         neutral_probe=None,
         cash_ledger=None,
+        stop_switch=None,
     ):
         self.adapter = adapter
+        # F28 / CL-1085 (R-CL1085-1, ledger addendum 1911): the live stop switch for this sender
+        # (A3 + A1). None reads `config/live_stops.yaml` at each live entry decision, where OFF
+        # refuses the entry; a test or harness may pass a `live_stops.Switch`.
+        self.stop_switch = stop_switch
         # F268 / CL-809 (d), CL-175, 2026-12-04: the neutral endpoint
         # `classify_outage` needs (`venue_guard.tcp_neutral_probe`), passed by
         # the entry points that run. None by default, so no test or harness
@@ -360,6 +366,16 @@ class LiveBot:
         # it is disarmed once.
         self.venue_heartbeat()
 
+        # F28 / CL-1085 (R-CL1085-1): a held position's venue stop is tended every answered tick
+        # (placed when missing, its state read from the venue after a restart, C2), and the
+        # strategy's own exit runs as E3 sequenced: cancel the stop, confirm, then sell.
+        tended = self._tend_protective_stop(market_event)
+        if tended is not None:
+            return tended
+        exited = self._strategy_exit_step(market_event)
+        if exited is not None:
+            return exited
+
         symbol = str(market_event["symbol"])
         venue = str(market_event["venue"])
 
@@ -439,6 +455,32 @@ class LiveBot:
                 "reason": f"position_state={self.lifecycle.position.state}",
             }
 
+        # F28 / CL-1085 (R-CL1085-1 A3 + A1, F1; ledger addendum 1911): a LIVE entry needs this
+        # sender's stop switch ON and the strategy's own stop rule. Either missing refuses the
+        # entry, journaled once per change. A validate-only run sends nothing and is not gated.
+        stop_plan = None
+        entry_quantity = self.quantity
+        if not self.validate_only and self.stop_switch is not live_stops.HARNESS_UNGATED:
+            alpha = getattr(result, "alpha", None)
+            strategy_stop = getattr(alpha, "stop_bps", None)
+            ok, why = live_stops.entry_gate(live_stops.LIVE_BOT, strategy_stop,
+                                            switch=self.stop_switch)
+            if ok:
+                try:
+                    stop_plan = live_stops.plan_stop(live_stops.class_of(symbol, venue),
+                                                     strategy_stop)
+                except ValueError as exc:
+                    ok, why = False, f"no stop plan: {exc}"
+            if not ok:
+                if getattr(self, "_last_stop_refusal", None) != (symbol, why):
+                    self._last_stop_refusal = (symbol, why)
+                    self._journal(oel.DECISION, ts_origin=market_event.get("ts"),
+                                  event="live_stop_refused", symbol=symbol, venue=venue,
+                                  reason=why[:240])
+                return {"status": "BLOCKED_BY_STOP_RULE", "symbol": symbol,
+                        "venue": venue, "reason": why}
+            entry_quantity = self.quantity * stop_plan.size_factor
+
         risk = self.live_risk.pre_submit_check(
             requested_quantity=self.quantity,
             open_order_count=len(self.order_book.open_orders()),
@@ -509,7 +551,7 @@ class LiveBot:
             venue=venue,
             ts=str(market_event.get("ts", "")),
             side="BUY",
-            quantity=self.quantity,
+            quantity=entry_quantity,
         )
         try:
             self.token_registry.consume(execution_token)
@@ -526,7 +568,7 @@ class LiveBot:
         order_request = self.order_router.build_entry_order(
             symbol=symbol,
             venue=venue,
-            quantity=self.quantity,
+            quantity=entry_quantity,
             intent=result.intent,
             session=session,
         )
@@ -562,7 +604,7 @@ class LiveBot:
         written = self._journal(oel.SUBMIT_INTENT, ts_origin=market_event.get("ts"),
                                 decision_id=decision_id, tag=tag,
                                 client_order_id=client_id, symbol=symbol,
-                                quantity=self.quantity, deadline=deadline,
+                                quantity=entry_quantity, deadline=deadline,
                                 # F63: the bar the decision acted on, where the
                                 # caller's event names one (the tick path today
                                 # names none, and None is recorded as none)
@@ -666,7 +708,7 @@ class LiveBot:
             symbol=symbol,
             venue=venue,
             side="BUY",
-            quantity=self.quantity,
+            quantity=entry_quantity,
             status=str(order_response.get("status", "SUBMITTED")),
             submitted_ts=str(order_response.get("submitted_ts", market_event.get("ts", ""))),
             # The quote this order was placed against — family E2-4, added
@@ -693,6 +735,19 @@ class LiveBot:
             }
 
         self.lifecycle.on_entry_submitted(live_order.order_id)
+        if stop_plan is not None:
+            # F28 / CL-1085: the plan the fill's stop is placed from, persisted with the position.
+            alpha = getattr(result, "alpha", None)
+            self.lifecycle.position.metadata["stop_plan"] = {
+                "asset_class": stop_plan.asset_class, "venue": venue, "symbol": symbol,
+                "strategy_stop_bps": stop_plan.strategy_stop_bps,
+                "stop_bps": stop_plan.stop_bps, "size_factor": stop_plan.size_factor,
+                "sizing": stop_plan.sizing, "basis": stop_plan.basis,
+                "target_bps": getattr(alpha, "target_bps", None),
+                "horizon_days": getattr(alpha, "horizon_days", None),
+                "entry_client_order_id": client_id, "version": live_stops.VERSION}
+            self.lifecycle.position.metadata.pop("stop", None)
+            self.lifecycle.position.metadata.pop("exit_reason", None)
         # CL-73: an entry now rests — the venue cancels it if we go dark.
         self.venue_heartbeat()
 
@@ -1615,8 +1670,16 @@ class LiveBot:
         send = getattr(self.adapter, "cancel_all_orders_after", None)
         if send is None or self.validate_only:
             return
-        resting = bool(self.order_book.open_orders()) or bool(self.pending_unknown)
-        timeout = self.dead_man.plan(entry_resting=resting)
+        # F28 / CL-1085 (R-CL1085-1 B2; exit_plan.deadman_timeout, R-CL809-1): the switch is
+        # never armed while a protective stop rests, since Kraken's switch cancels "*all*
+        # client orders" (K1) and would remove the stop at the worst moment.
+        opens = self.order_book.open_orders()
+        stop_resting = any(live_stops.is_protective(o) for o in opens)
+        resting = (any(not live_stops.is_protective(o) for o in opens)
+                   or bool(self.pending_unknown))
+        timeout = exit_plan.deadman_timeout(entry_resting=resting, stop_resting=stop_resting,
+                                            armed=self.dead_man.armed,
+                                            timeout_s=self.dead_man.timeout_s)
         if timeout is None:
             return
         try:
@@ -1759,6 +1822,12 @@ class LiveBot:
 
         self.order_book.apply_order_status(synced_order)
 
+        # F28 / CL-1085: an answer about OUR protective stop moves the stop's own state (and, on
+        # its fill, closes the position); it is never read as an entry or an exit.
+        stop_answer = self._sync_protective_stop(order_id, status)
+        if stop_answer is not None:
+            return stop_answer
+
         broker_status = status.get("status")
         filled_quantity = float(status.get("filled_quantity", 0.0) or 0.0)
         requested_quantity = float(status.get("requested_quantity", 0.0) or 0.0)
@@ -1874,6 +1943,8 @@ class LiveBot:
                     entry_ts=status.get("close_time") or status.get("open_time"))
                 self._journal_fill(order_id, "ENTRY", status, filled_quantity,
                                    avg_fill_price)
+                # F28 / CL-1085: an adopted short entry is a held position: it gets its stop.
+                self._place_protective_stop()
                 return {
                     "status": f"ENTRY_SHORT_{ended}",
                     "reason": f"FILLED {filled_quantity} of {requested_quantity}",
@@ -1916,9 +1987,12 @@ class LiveBot:
                 quantity=filled_quantity,
                 entry_price=avg_fill_price,
                 entry_ts=status.get("close_time") or status.get("open_time"),
+                **self._stop_plan_exit_terms(),
             )
             self._journal_fill(order_id, "ENTRY", status, filled_quantity,
                                avg_fill_price)
+            # F28 / CL-1085 (E3, R-CL809-1): BOOK the protective stop, then SEND it.
+            self._place_protective_stop()
             overfilled = self._hold_on_overfill(order_id, "ENTRY", requested_quantity,
                                                 filled_quantity)
 
@@ -1954,6 +2028,334 @@ class LiveBot:
             "lifecycle_state": self.lifecycle.position.state,
         }
     
+    # ---- F28 / CL-1085: the live stop, wired (R-CL1085-1, ledger addendum 1911) ----------
+    # E3 (R-CL809-1) as `exit_plan` decides it, per tick, through this bot's own journal and
+    # adapter: BOOK then SEND the protective stop after an entry fill; read its state from the
+    # VENUE by our client id after a restart (C2); spare it on every cancel-everything path
+    # (B2, `tradeability.orders_to_cancel` and `venue_heartbeat`); a stop FILL closes the
+    # position; the strategy's own exit CANCELS the stop, waits for the confirmation, then
+    # SELLS. A stop the venue REFUSES halts the bot by name: a held position the bot cannot
+    # protect is a person's to act on (`scripts/operator_flatten.py`), never retried blind.
+
+    #: The stop's own states beyond `exit_plan`'s: in the middle of its send, or asked of the
+    #: venue after a restart or a lost answer.
+    STOP_SENDING, STOP_VERIFY, STOP_UNKNOWN, STOP_REFUSED = "SENDING", "VERIFY", "UNKNOWN", "REFUSED"
+
+    def _stop_plan_exit_terms(self) -> dict:
+        """The plan's distances for the lifecycle: the stop (so `stop_price` is the level the
+        venue holds) and the strategy's own target and horizon (its own exit)."""
+        plan = self.lifecycle.position.metadata.get("stop_plan")
+        if not isinstance(plan, dict):
+            return {}
+        out = {"stop_bps": float(plan["stop_bps"])}
+        try:
+            if plan.get("target_bps") is not None and float(plan["target_bps"]) > 0:
+                out["target_bps"] = float(plan["target_bps"])
+            if plan.get("horizon_days") is not None and float(plan["horizon_days"]) > 0:
+                out["max_hold_seconds"] = float(plan["horizon_days"]) * 86400.0
+        except (TypeError, ValueError):
+            pass
+        return out
+
+    def _stop_record(self) -> dict:
+        stop = self.lifecycle.position.metadata.get("stop")
+        if not isinstance(stop, dict):
+            stop = {"state": exit_plan.NONE, "attempt": 0}
+            self.lifecycle.position.metadata["stop"] = stop
+        return stop
+
+    def _stop_client_id(self, attempt: int) -> str:
+        plan = self.lifecycle.position.metadata.get("stop_plan") or {}
+        anchor = plan.get("entry_client_order_id") or self.lifecycle.position.entry_order_id
+        return venue_client_order_id(f"STOP|{anchor}|{attempt}")
+
+    def _place_protective_stop(self) -> dict | None:
+        """E3: BOOK the protective stop, then SEND it. A no-op unless a live position under a
+        stop plan holds no stop; called after every entry fill and on every tick."""
+        pos = self.lifecycle.position
+        plan = pos.metadata.get("stop_plan")
+        if self.validate_only or not isinstance(plan, dict) or pos.state != "OPEN":
+            return None
+        if pos.metadata.get("exit_reason"):
+            return None                 # an exit in progress cancelled it on purpose
+        stop = self._stop_record()
+        if stop.get("state") != exit_plan.NONE:
+            return None
+        if not (float(pos.quantity or 0.0) > 0 and float(pos.entry_price or 0.0) > 0):
+            return None
+        attempt = int(stop.get("attempt", 0)) + 1
+        cid = self._stop_client_id(attempt)
+        level = live_stops.stop_level(float(pos.entry_price), float(plan["stop_bps"]))
+        symbol = str(plan.get("symbol") or pos.symbol)
+        # the ruled order of acts, read from the planner rather than restated (BOOK, SEND)
+        acts = [a.kind for a in exit_plan.plan_after_entry_fill(
+            quantity=float(pos.quantity), stop_level=level, client_order_id=cid)]
+        assert acts == [exit_plan.BOOK_STOP, exit_plan.SEND_STOP], acts
+        req = live_stops.stop_order_request(
+            asset_class=str(plan["asset_class"]), symbol=symbol, venue=str(plan["venue"]),
+            quantity=float(pos.quantity), stop_price=level, client_order_id=cid)
+        deadline = None
+        if self.clock is not None:
+            deadline = float(self.clock()) + sr.DEADLINE_SECONDS
+            req["deadline_epoch"] = deadline
+        stop.update({"state": self.STOP_SENDING, "attempt": attempt, "client_order_id": cid,
+                     "level": level, "quantity": float(pos.quantity), "order_id": None,
+                     "deadline": deadline, "empty": 0})
+        # BOOK: our own record first, so the stop is never a FOREIGN order to the sync.
+        self.order_book.upsert(LiveOrder(
+            order_id=cid, symbol=symbol, venue=str(plan["venue"]), side="SELL",
+            quantity=float(pos.quantity), status=self.STOP_SENDING,
+            submitted_ts=str(self._now() or ""), role=live_stops.ROLE_PROTECTIVE))
+        written = self._journal(oel.SUBMIT_INTENT, client_order_id=cid, symbol=symbol,
+                                quantity=float(pos.quantity), deadline=deadline,
+                                venue=str(plan["venue"]), path="STOP", side="SELL",
+                                stop_price=level, trigger=req.get("trigger"),
+                                sizing=plan.get("sizing"))
+        if self.event_log is not None and not written:
+            self.order_book.orders.pop(cid, None)
+            stop["state"] = exit_plan.NONE
+            return {"status": "FAIL_CLOSED", "symbol": symbol,
+                    "reason": "the stop's intent could not be journaled; retried next tick"}
+        # SEND
+        sent_at = self._now()
+        try:
+            resp = self.adapter.submit_order(req)
+        except Exception as exc:  # noqa: BLE001 - classified below, never swallowed
+            refusal = refusal_of(exc)
+            self.order_book.orders.pop(cid, None)
+            if refusal.rejection_class is RejectionClass.TRANSIENT:
+                stop["state"] = exit_plan.NONE          # nothing exists; next tick sends again
+                self._journal(oel.SUBMIT_REFUSED, client_order_id=cid, symbol=symbol,
+                              path="STOP", rejection_class=refusal.rejection_class.value,
+                              codes=list(refusal.codes), reason=refusal.detail)
+                return None
+            if refusal.rejection_class is RejectionClass.PERMANENT:
+                stop["state"] = self.STOP_REFUSED
+                self.refusal_halt = (f"the venue REFUSED the protective stop {cid} "
+                                     f"({list(refusal.codes)}): the position is held with no "
+                                     "venue stop; an authorised person acts "
+                                     "(scripts/operator_flatten.py), R-CL1085-1")
+                self._journal(oel.SUBMIT_REFUSED, client_order_id=cid, symbol=symbol,
+                              path="STOP", rejection_class=refusal.rejection_class.value,
+                              codes=list(refusal.codes), reason=refusal.detail)
+                return {"status": "STOP_REFUSED", "symbol": symbol, "reason": refusal.detail}
+            stop["state"] = self.STOP_UNKNOWN           # it MAY exist: asked by client id
+            self._journal(oel.SUBMIT_UNKNOWN, client_order_id=cid, symbol=symbol, path="STOP",
+                          rejection_class=refusal.rejection_class.value, reason=refusal.detail)
+            return {"status": "STOP_SUBMIT_UNKNOWN", "symbol": symbol, "client_order_id": cid}
+        oid = str(resp.get("order_id"))
+        self._journal(oel.SUBMIT_ACK, client_order_id=cid, symbol=symbol, path="STOP",
+                      venue_order_id=oid, status=str(resp.get("status")),
+                      **self._observe_round_trip(sent_at, LatencyPath.ENTRY))
+        self._rekey_stop(cid, oid, "WORKING")
+        stop.update({"state": exit_plan.RESTING, "order_id": oid})
+        return None
+
+    def _rekey_stop(self, cid: str, oid: str, status: str) -> None:
+        """The booked stop under the venue's own order id, as the sync and the poll know it."""
+        stop = self._stop_record()
+        booked = self.order_book.orders.pop(cid, None)
+        self.order_book.upsert(LiveOrder(
+            order_id=oid, symbol=str((booked.symbol if isinstance(booked, LiveOrder) else None)
+                                     or self.lifecycle.position.symbol),
+            venue=str((self.lifecycle.position.metadata.get("stop_plan") or {}).get("venue", "")),
+            side="SELL", quantity=float(stop.get("quantity") or 0.0), status=status,
+            submitted_ts=str(self._now() or ""), role=live_stops.ROLE_PROTECTIVE))
+
+    def _tend_protective_stop(self, market_event: dict) -> dict | None:
+        """Every answered tick: a stop whose state is not known is asked of the VENUE by our
+        client id (C2: the venue wins); a missing stop is placed. Returns a status only when the
+        tick must stop here."""
+        pos = self.lifecycle.position
+        if self.validate_only or not isinstance(pos.metadata.get("stop_plan"), dict):
+            return None
+        if pos.state != "OPEN":
+            return None
+        stop = self._stop_record()
+        if stop.get("state") in (self.STOP_VERIFY, self.STOP_UNKNOWN):
+            finder = getattr(self.adapter, "find_order_by_client_id", None)
+            cid = stop.get("client_order_id")
+            if finder is None or not cid:
+                self.reconciliation_required = True
+                return {"status": "BLOCKED_BY_STOP_STATE", "symbol": pos.symbol,
+                        "reason": "the stop's state cannot be asked of the venue (no client-id "
+                                  "lookup): reconcile before trading (R-CL1085-1 C2)"}
+            try:
+                found = finder(cid)
+            except Exception as exc:  # noqa: BLE001 - could not ask is not absent
+                return {"status": "BLOCKED_BY_STOP_STATE", "symbol": pos.symbol,
+                        "reason": f"the venue could not be asked for stop {cid}: "
+                                  f"{type(exc).__name__}: {str(exc)[:120]}"}
+            if found is None:
+                stop["empty"] = int(stop.get("empty", 0)) + 1
+                res = sr.resolve(found=None, lookup_failed=False, empty_lookups=stop["empty"],
+                                 now=self._now(), deadline=stop.get("deadline"),
+                                 clock_verified=self.clock_check.verified)
+                if res.verdict != sr.ABSENT and stop.get("state") == self.STOP_UNKNOWN:
+                    return {"status": "BLOCKED_BY_STOP_STATE", "symbol": pos.symbol,
+                            "reason": f"stop {cid} not yet found by client id: {res.basis}"}
+                # the venue holds no stop of ours: the position is bare, so it is placed again
+                self._journal(oel.RESOLVED_ABSENT, client_order_id=cid, symbol=pos.symbol,
+                              path="STOP", reason="the venue holds no such stop (C2): placed again")
+                old = stop.get("order_id")
+                if old:
+                    self.order_book.orders.pop(str(old), None)
+                stop.update({"state": exit_plan.NONE, "order_id": None, "empty": 0})
+            else:
+                oid = str(found.get("order_id"))
+                if stop.get("order_id") and str(stop["order_id"]) != oid:
+                    self.order_book.orders.pop(str(stop["order_id"]), None)
+                if self.order_book.get(oid) is None:
+                    self._rekey_stop(cid, oid, str(found.get("status") or "UNKNOWN"))
+                stop.update({"order_id": oid, "state": exit_plan.RESTING, "empty": 0})
+                self._journal(oel.RESOLVED_ADOPTED, client_order_id=cid, symbol=pos.symbol,
+                              path="STOP", venue_order_id=oid,
+                              reason=f"the venue's record of our stop (C2): {found.get('status')}")
+                answer = self._sync_protective_stop(oid, found)
+                if answer is not None and answer.get("status") == "STOP_FILL_APPLIED":
+                    return answer
+        if stop.get("state") == exit_plan.NONE:
+            return self._place_protective_stop()
+        return None
+
+    def _sync_protective_stop(self, order_id: str, status: dict) -> dict | None:
+        """The venue's answer about OUR stop. None when the order is not our stop."""
+        pos = self.lifecycle.position
+        stop = pos.metadata.get("stop")
+        if not isinstance(stop, dict) or str(stop.get("order_id")) != str(order_id):
+            return None
+        broker_status = str((status or {}).get("status") or "")
+        filled = float((status or {}).get("filled_quantity", 0.0) or 0.0)
+        if broker_status in ("FILLED", "CLOSED") or (broker_status in TERMINAL_UNFILLED
+                                                     and filled > 0):
+            # the venue's stop closed the position (E3's protection did its job)
+            stop["state"] = exit_plan.FILLED
+            if pos.state == "OPEN":
+                pos.exit_order_id = str(order_id)
+                pos.set_state("EXIT_SUBMITTED")
+            if pos.state == "EXIT_SUBMITTED" and str(pos.exit_order_id) == str(order_id):
+                self.lifecycle.on_exit_filled()
+            self._journal_fill(order_id, "STOP", status, filled,
+                               float((status or {}).get("avg_fill_price", 0.0) or 0.0))
+            pos.metadata.pop("exit_reason", None)
+            return {"status": "STOP_FILL_APPLIED", "order_id": order_id,
+                    "lifecycle_state": pos.state}
+        if broker_status in TERMINAL_UNFILLED:
+            if stop.get("state") == exit_plan.CANCEL_SENT:
+                stop["state"] = exit_plan.CANCEL_CONFIRMED       # E3: now the sell may go
+                why = "our cancel confirmed by the venue"
+            else:
+                stop["state"] = exit_plan.NONE                   # removed by someone else
+                why = "removed at the venue by something other than this bot: placed again"
+            self.order_book.orders.pop(str(order_id), None)
+            self._journal(oel.CANCEL_RESULT, venue_order_id=order_id, path="STOP",
+                          outcome=broker_status, reason=why)
+            return {"status": "STOP_ENDED", "order_id": order_id, "stop_state": stop["state"]}
+        if broker_status and stop.get("state") not in (exit_plan.CANCEL_SENT,):
+            stop["state"] = exit_plan.RESTING
+        return {"status": "STOP_RESTING", "order_id": order_id, "stop_state": stop.get("state")}
+
+    def _strategy_exit_step(self, market_event: dict) -> dict | None:
+        """The strategy's OWN exit (its target or its horizon; the stop is the venue's), as E3
+        sequences it: CANCEL the stop, wait for the venue's CONFIRMATION, then SELL. One step per
+        tick, never a sell over a resting stop (Kraken K7: a sell over it is refused)."""
+        pos = self.lifecycle.position
+        if self.validate_only or pos.state != "OPEN":
+            return None
+        if not isinstance(pos.metadata.get("stop_plan"), dict):
+            return None
+        if self.refusal_halt or self.reconciliation_required:
+            return None
+        price = next((market_event.get(k) for k in ("last", "close", "price")
+                      if market_event.get(k)), None)
+        reason = pos.metadata.get("exit_reason")
+        if not reason:
+            if not price:
+                return None
+            now = self._epoch(market_event.get("ts"))
+            verdict = self.lifecycle.evaluate_exit(float(price), now_ts=now)
+            if not verdict or verdict.get("reason") == "STOP_LOSS":
+                return None                 # the stop is the venue's; it is never sold here
+            reason = str(verdict["reason"])
+            pos.metadata["exit_reason"] = reason
+            self._journal(oel.DECISION, ts_origin=market_event.get("ts"),
+                          event="strategy_exit", symbol=pos.symbol, reason=reason)
+        stop = self._stop_record()
+        state = stop.get("state")
+        if state in (self.STOP_SENDING, self.STOP_VERIFY, self.STOP_UNKNOWN):
+            return {"status": "EXIT_WAITS_ON_STOP_STATE", "symbol": pos.symbol,
+                    "reason": f"the stop's state is {state}: no cancel or sell until it is known"}
+        if state == self.STOP_REFUSED:
+            state = exit_plan.NONE
+        acts = exit_plan.plan_strategy_exit(stop_state=state, quantity=float(pos.quantity or 0),
+                                            stop_client_order_id=str(stop.get("order_id") or ""))
+        if not acts:
+            return {"status": "EXIT_WAITS_ON_CANCEL", "symbol": pos.symbol,
+                    "reason": f"stop {stop.get('order_id')} cancel sent, not yet confirmed"}
+        act = acts[0]
+        if act.kind == exit_plan.CANCEL_STOP:
+            oid = str(stop.get("order_id"))
+            self._journal(oel.CANCEL_REQUEST, venue_order_id=oid, symbol=pos.symbol,
+                          path="STOP", reason=f"strategy exit {reason}: cancel, confirm, sell")
+            try:
+                self.adapter.cancel_order(oid)
+            except Exception as exc:  # noqa: BLE001 - the stop may have filled first
+                self._journal(oel.CANCEL_RESULT, venue_order_id=oid, path="STOP",
+                              outcome="REFUSED", reason=str(exc)[:160])
+                stop["state"] = self.STOP_VERIFY            # ask the venue what it holds
+                return {"status": "STOP_CANCEL_REFUSED", "symbol": pos.symbol,
+                        "reason": str(exc)[:160]}
+            stop["state"] = exit_plan.CANCEL_SENT
+            return {"status": "STOP_CANCEL_SENT", "symbol": pos.symbol, "order_id": oid}
+        return self._submit_exit_sell(act.quantity, reason, market_event)
+
+    def _submit_exit_sell(self, quantity: float, reason: str, market_event: dict) -> dict:
+        """E3's SELL, after the stop's cancel is CONFIRMED. Journaled first; any outcome but an
+        acknowledgement halts the bot by name, because a held position whose stop was cancelled
+        and whose sell is unknown is a person's to resolve."""
+        pos = self.lifecycle.position
+        plan = pos.metadata.get("stop_plan") or {}
+        symbol, venue = str(plan.get("symbol") or pos.symbol), str(plan.get("venue") or "")
+        session = order_session.resolve(symbol, venue, self._send_time(market_event))
+        req = self.order_router.build_exit_order(symbol, venue, float(quantity), reason,
+                                                 session=session)
+        cid = venue_client_order_id(f"EXIT|{plan.get('entry_client_order_id')}|{reason}")
+        req["client_order_id"] = cid
+        deadline = None
+        if self.clock is not None:
+            deadline = float(self.clock()) + sr.DEADLINE_SECONDS
+            req["deadline_epoch"] = deadline
+        written = self._journal(oel.SUBMIT_INTENT, ts_origin=market_event.get("ts"),
+                                client_order_id=cid, symbol=symbol, quantity=float(quantity),
+                                deadline=deadline, venue=venue, path="EXIT", side="SELL",
+                                reason=reason)
+        if self.event_log is not None and not written:
+            return {"status": "FAIL_CLOSED", "symbol": symbol,
+                    "reason": "the exit's intent could not be journaled"}
+        try:
+            resp = self.adapter.submit_order(req)
+        except Exception as exc:  # noqa: BLE001
+            refusal = refusal_of(exc)
+            self.refusal_halt = (f"the strategy exit sell {cid} was not acknowledged "
+                                 f"({refusal.rejection_class.value}: {refusal.detail[:120]}); "
+                                 "its stop is cancelled: an authorised person acts "
+                                 "(scripts/operator_flatten.py), R-CL1085-1")
+            self._journal(oel.SUBMIT_REFUSED, client_order_id=cid, symbol=symbol, path="EXIT",
+                          rejection_class=refusal.rejection_class.value,
+                          codes=list(refusal.codes), reason=refusal.detail)
+            return {"status": "EXIT_SUBMIT_FAILED", "symbol": symbol, "reason": refusal.detail}
+        oid = str(resp.get("order_id"))
+        self._journal(oel.SUBMIT_ACK, client_order_id=cid, symbol=symbol, path="EXIT",
+                      venue_order_id=oid, status=str(resp.get("status")))
+        self.order_book.upsert(LiveOrder(order_id=oid, symbol=symbol, venue=venue, side="SELL",
+                                         quantity=float(quantity),
+                                         status=str(resp.get("status", "SUBMITTED")),
+                                         submitted_ts=str(resp.get("submitted_ts", ""))))
+        self.lifecycle.on_exit_submitted(oid)
+        self._stop_record()["state"] = exit_plan.NONE
+        return {"status": "EXIT_SUBMITTED", "symbol": symbol, "order_id": oid,
+                "reason": reason, "lifecycle_state": pos.state}
+
     def snapshot_state(self) -> dict:
         position = self.lifecycle.position
 
@@ -2113,6 +2515,8 @@ class LiveBot:
                     "quote_bid": order.quote_bid,
                     "quote_ask": order.quote_ask,
                     "quote_ts": order.quote_ts,
+                    # F28 / CL-1085: B2 and C2 read the role after a restart.
+                    "role": order.role,
                 }
 
         return orders
@@ -2135,6 +2539,17 @@ class LiveBot:
         non_terminal_ids = []
         for order_id, order in self.order_book.orders.items():
             status = order["status"] if isinstance(order, dict) else order.status
+            if live_stops.is_protective(order):
+                # F28 / CL-1085 (R-CL1085-1 C2): a resting protective stop is not an ambiguous
+                # entry. Its state is asked of the VENUE by our client id (`_tend_protective_
+                # stop`, VERIFY), because it lives through our downtime and may have filled or
+                # been removed while we were down.
+                if status not in self._TERMINAL_ORDER_STATUSES:
+                    stop = self.lifecycle.position.metadata.get("stop")
+                    if isinstance(stop, dict) and stop.get("state") in (
+                            exit_plan.RESTING, exit_plan.CANCEL_SENT, "SENDING"):
+                        stop["state"] = "VERIFY"
+                continue
             if status not in self._TERMINAL_ORDER_STATUSES and status != "UNKNOWN":
                 non_terminal_ids.append(order_id)
 

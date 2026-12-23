@@ -212,6 +212,13 @@ def orders_to_cancel(orders, instrument_id: str,
             symbol = getattr(order, "symbol", None)
         if symbol != instrument_id or status not in _CANCELLABLE:
             continue
+        # F28 / CL-1085 (R-CL1085-1 B2, ledger addendum 1911): a resting PROTECTIVE stop is
+        # spared. Its level was fixed at entry and reads none of the data a suspension
+        # guards against, and pulling it on a halt leaves the position bare exactly when
+        # something is wrong. The operator door cancels it deliberately (cancel, confirm, sell).
+        from adaptive_apex.runtime.live_stops import is_protective
+        if is_protective(order):
+            continue
         out.append(CancellationVerdict(order_id=oid, instrument_id=instrument_id,
                                        reason=reason))
     return out

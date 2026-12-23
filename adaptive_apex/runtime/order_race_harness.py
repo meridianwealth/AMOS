@@ -437,6 +437,7 @@ _INSTRUMENT = SimpleNamespace(symbol=SYMBOL)
 
 
 def _new_bot(venue: ScriptedVenue, plants: Plants) -> LiveBot:
+    from adaptive_apex.runtime import live_stops
     reconciler = LiveReconciler() if plants.count_reconciler else PerIdentityReconciler()
     # never_repair: a K no run can reach, so a disagreement is never repaired
     sync = AccountSync(k_misses=10 ** 9) if plants.never_repair else None
@@ -445,7 +446,10 @@ def _new_bot(venue: ScriptedVenue, plants: Plants) -> LiveBot:
                    event_enricher=_PassThroughEnricher(), recorder=_NullRecorder(),
                    lifecycle=LiveLifecycleManager(LivePositionState(symbol=SYMBOL)),
                    reconciler=reconciler, quantity=QUANTITY, validate_only=False,
-                   account_sync=sync)
+                   account_sync=sync,
+                   # F28 / CL-1085: a simulation harness (scripted venue), measuring the order
+                   # race, not the live stop; the stop gate is visibly not exercised here.
+                   stop_switch=live_stops.HARNESS_UNGATED)
 
 
 # ---------------------------------------------------------------- one run

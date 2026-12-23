@@ -295,6 +295,10 @@ class _Venue(h.ScriptedVenue):
 
 
 def _bot(venue, **kw):
+    # F28 / CL-1085 (2026-12-23, A9): a fake venue, testing another mechanism; the live
+    # stop gate (R-CL1085-1 A1, OFF refuses every live entry) is visibly not exercised here.
+    from adaptive_apex.runtime import live_stops
+    kw.setdefault("stop_switch", live_stops.HARNESS_UNGATED)
     return LiveBot(adapter=venue, pipeline=h._AlwaysTradePipeline(),
                    live_risk=LiveRiskManager(live_enabled=True),
                    event_enricher=h._PassThroughEnricher(), recorder=h._NullRecorder(),

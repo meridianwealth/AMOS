@@ -85,6 +85,10 @@ def make_bot():
         lifecycle=lifecycle,
         quantity=0.001,
         validate_only=False,
+        # F28 / CL-1085 (2026-12-23, A9): a fake venue, testing restart discipline; the live
+        # stop gate (R-CL1085-1 A1) is visibly not exercised here.
+        stop_switch=__import__("adaptive_apex.runtime.live_stops",
+                               fromlist=["HARNESS_UNGATED"]).HARNESS_UNGATED,
     )
 
 
