@@ -144,3 +144,38 @@ Records: `research/data/R-CL1565-4/planted_first_run_48b748e2e.json`,
 | panel `mc_cl1565_panel` | GREEN, KP1 0.075 | GREEN, KP1 0.070, KP2 1.00, KP3/KP4 clean |
 
 **Reading:** the power failures (K2 everywhere; K1 for sims 2-3) reproduce on a fresh seed, so they are properties of the techniques at this signal-to-noise, not of one draw. The one disagreement is sim 4's K1: the size of the filter's loss where the edge is unconditional is seed-dependent (−0.29 vs −0.10); its sign is not. The panel statistic's calibration reproduces.
+
+## The real panel measurement, 2026-12-23 (A11) — read once, the verdict by the fixed rule (§3)
+
+**fresh_collapsed:** seed 20261223 = the run-day fresh seed; here it sets ρ̄'s pair
+sample and MP's permutation. Record `artifacts/cl1565_sim4/real_2026-12-23.json`,
+gate 48b748e2e. **N 1,038, skipped 0**; development span only.
+
+| arm | mean (arm − B) | sd | ρ̄ | DE | se_adj | t_adj | reading |
+|---|---|---|---|---|---|---|---|
+| ML | −0.032 | 0.26 | 0.023 | 25.3 | 0.040 | −0.81 | INCONCLUSIVE |
+| MRF | −0.025 | 0.23 | 0.035 | 37.0 | 0.043 | −0.58 | INCONCLUSIVE |
+| MP (control) | −0.036 | 0.25 | 0.019 | 20.8 | 0.035 | −1.02 | — |
+
+- **Against the no-edge control:** ML − MP +0.004 (se_adj 0.046, t 0.08); MRF − MP
+  +0.011 (t 0.23). **The filter carries no information beyond skipping at random.**
+- Take shares of test-span episodes: ML 0.63, MRF 0.78, MP 0.66; median 25 test
+  episodes per series. Per kind every mean is within ±0.08 of B.
+
+**Reading:** INCONCLUSIVE by the rule — the intervals (ML −0.11 to +0.05, MRF
+−0.11 to +0.06) only just exceed the ±0.10 margin, because ρ̄ 0.02-0.035 widens
+se_adj to 0.04, above the 0.027 target. The decisive comparison is the control:
+a meta-labelling filter on B's episodes is indistinguishable from a coin that
+skips a third of B's bets. With the planted K2 RED on both seeds (it could not
+find a conditional edge built for it), **recommend NOT admitting meta-labelling
+in this form**; the survey's expectation (a sixth of the oracle gain, no rescue of
+a no-edge rule) is not contradicted, and the gain, if any, is below what 1,038
+correlated series can see.
+
+**Simulation leg:** scripts/mc_cl1565_meta_label.py
+
+**Agreement:** the literature leg (one B with no costs, one synthetic C/E), both
+seeds' planted gates and the panel measured on this tree (derived from data: 1,038
+cached daily series, registry costs as of 2026-12-23) agree that the filter adds no
+edge; the one disagreement is sim 4's K1 size across seeds, named in the fresh-seed
+block.
