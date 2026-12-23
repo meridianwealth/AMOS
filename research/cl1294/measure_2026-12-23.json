@@ -1,0 +1,28 @@
+{
+ "bg_passes": {
+  "rows": 57,
+  "with_inputs_manifest": 0,
+  "first_manifest_date": null,
+  "last_manifest_date": null
+ },
+ "bg_failures": {
+  "rows": 7163,
+  "with_inputs_manifest": 93,
+  "first_manifest_date": "2026-12-08",
+  "last_manifest_date": "2026-12-22"
+ },
+ "post_test_offline": {
+  "rows": 1369,
+  "kc5": 777,
+  "edge_decay": 1369,
+  "implementation_shortfall": 1041
+ },
+ "live_orders_exists": false,
+ "t2_status_as_of": "2026-12-23",
+ "t2_states": {
+  "HOLDING_AT_T1": 46,
+  "DEMOTED": 1,
+  "VOID": 2
+ },
+ "live_rows_without_shortfall": 0
+}
