@@ -1,0 +1,29 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b91c7aeaf
+  research/data/R-CL1524-build/focused_after.txt  +18 -0  from worktree
+    bytes 0 -> 1,312, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1524-build/head_census.txt  +7 -0  from worktree
+    bytes 0 -> 908, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1524-build/plants_on_head_e1d07393.txt  +138 -0  from worktree
+    bytes 0 -> 8,746, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1524_collision_guard.py  +62 -0  from worktree  touches <docstring>, <imports>, gate, module::FRESH, module::REPO, refuse, test_p1_plant_the_f67_gate_as_written_on_2026_12_21_is_refused_naming_its_collision_days, test_p2_plant_a_new_gate_whose_fixed_seed_is_a_future_run_day_is_refused, test_plant_a_changed_declaration_is_read_like_a_new_one, test_t1_twin_seeds_that_are_no_run_day_are_admitted_on_any_day, test_t2_twin_a_collision_day_before_the_commit_day_is_a_replay_and_admitted, test_twin_an_unchanged_declaration_is_grandfathered_whatever_else_the_commit_changes, test_twin_only_gate_scripts_are_read  [new: <docstring>, <imports>, gate, module::FRESH, module::REPO, refuse, test_p1_plant_the_f67_gate_as_written_on_2026_12_21_is_refused_naming_its_collision_days, test_p2_plant_a_new_gate_whose_fixed_seed_is_a_future_run_day_is_refused, test_plant_a_changed_declaration_is_read_like_a_new_one, test_t1_twin_seeds_that_are_no_run_day_are_admitted_on_any_day, test_t2_twin_a_collision_day_before_the_commit_day_is_a_replay_and_admitted, test_twin_an_unchanged_declaration_is_grandfathered_whatever_else_the_commit_changes, test_twin_only_gate_scripts_are_read]
+    bytes 0 -> 2,970, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/r24_conformance.py  +26 -0  from worktree  touches seed_landing_reasons  [new: seed_landing_reasons]
+    bytes 33,622 -> 35,431, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/safe_commit.py  +5 -0  from worktree  touches _land_in
+    bytes 29,735 -> 30,205, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 8 module(s), 20.1 s
+COMMITTED 021155402447fc5770ad3d686459cda1f1e086b2 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to 021155402
+  shared tree research/data/R-CL1524-build/focused_after.txt: CREATED
+  shared tree research/data/R-CL1524-build/head_census.txt: CREATED
+  shared tree research/data/R-CL1524-build/plants_on_head_e1d07393.txt: CREATED
+  shared tree tests/test_cl1524_collision_guard.py: CREATED
+  shared tree tools/r24_conformance.py: MERGED
+  shared tree tools/safe_commit.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

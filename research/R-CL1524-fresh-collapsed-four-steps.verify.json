@@ -165,6 +165,15 @@
    "run": "bcb78105-4131-4fa4-a511-02815a31a291"
   },
   {
+   "key": "8a5eb8df6ebed5a7",
+   "claim": "Its recommendation (O3 beside O1) was built PROVISIONAL at 021155402 under ledger addendum 1939; the ask goes to Hussain through amos-assistant.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Built PROVISIONAL at 02115540 under 1939; ask via amos-assistant",
+   "run": "cd442d44-c411-46d6-8e70-9e75b684dcaa"
+  },
+  {
    "key": "9f6db19f2ae5b3a2",
    "claim": "What the results add. Most collisions are made at writing: in 78% of the gates that ever carried one, the colliding day was the writing day or after it.",
    "verdict": "VERIFIED",
@@ -210,6 +219,15 @@
    "run": "bcb78105-4131-4fa4-a511-02815a31a291"
   },
   {
+   "key": "ebfdc60225237ff2",
+   "claim": "Dated note, 2026-12-23 (session A6, F236 / CL-1524, appended; the note above is A13's and is unchanged): the ruling ask this note's step 3 answers is R-CL1524-1: should a gate run whose fresh seed collapsed into a fixed one FAIL?",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1939 names R-CL1524-1 deciding not to fail collapsed run",
+   "run": "cd442d44-c411-46d6-8e70-9e75b684dcaa"
+  },
+  {
    "key": "f316c2a5d90eb57a",
    "claim": "O1 alone is dropped. The record shipped on 2026-12-01 and seven gates repeated the pattern after it.",
    "verdict": "VERIFIED",
@@ -236,6 +254,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 24,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "cd442d44-c411-46d6-8e70-9e75b684dcaa",
+   "cost_usd": 0.22145319999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
    "as_of": "2026-12-23"
   }
  ]
