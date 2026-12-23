@@ -75,3 +75,20 @@ Refinements:
 4. **No new number.** The check reads the declaration and the commit date only.
 
 What this does NOT decide: whether R-24 should be read so that a collapsed run fails. Recommended: no. That reading stays Hussain's, and the build above changes no verdict, so it does not need that reading.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1524_collision_guard.py`, committed ALONE after this section and before its results. It replays the recommended guard over the repository's own history and changes nothing.
+
+The candidate guard is `refuse(decl, commit_day) = [d for d in r24_seeds.collision_days(decl) if d >= commit_day]`, non-empty meaning refuse. It lives in the gate only and is not the build.
+
+- **History replayed:** for every `scripts/mc_*.py` at HEAD, each commit that touched it (`git log --format=%H %ad --date=short`). Read at that commit with `git show`, its R24 is parsed by `r24_seeds.r24_of_source`, and the guard is applied with that commit's date as `commit_day`.
+- **P1 (plant, the defect):** `mc_f67_rule_forms.py` at a6f10c97 (2026-12-21) is REFUSED, naming 2026-12-21 to 2026-12-31.
+- **P2 (plant):** a synthetic declaration with fixed `[20270105]`, fresh "the run day as YYYYMMDD", committed 2027-01-01, is REFUSED.
+- **T1 (twin):** fixed `[1459, 14591]`, fresh "the run day as YYYYMMDD", is ADMITTED on any day.
+- **T2 (twin, the replay):** fixed `[20261001]`, same fresh, committed 2026-12-23, is ADMITTED: its only collision day is in the past, which O1 records.
+- **K1 (catch):** each of the 7 gates step 1 named with a collision day on or after 2026-12-01 is refused at the commit that wrote its colliding seeds. Count reported, gates named. PASS when 7 of 7.
+- **K2 (false refusals):** every refusal the replay makes names a collision day that `collision_on(decl, day)` confirms for that day. PASS when every refusal confirms (zero tolerance: the guard must never refuse a declaration that cannot collide).
+- **K3 (reach, reported, not failed):** across the whole history, the number of gate commits the guard would have refused, and the share of the 134 colliding declarations it would have caught at writing time. This decides nothing: the cutover grandfathers them.
+- **Seeds:** the replay is deterministic. A bootstrap over the refused commits reports K3's share with a 95% interval on fixed seeds 1524 and 15241 and one fresh `--seed`, and decides nothing.
+- **Materiality:** K1 or K2 failing on any one gate sends the recommendation back to step 3.
