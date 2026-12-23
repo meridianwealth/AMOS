@@ -254,3 +254,79 @@ bracket a halving inside and outside the ruled window.
 
 **Seeds.** Fixed: 1137 and 2026. Fresh: the run day as YYYYMMDD. Each seed runs 8 worlds per decay
 setting.
+
+## 5. Step 4 results (session A2, 2026-12-23)
+
+The results are read against pre-registration 5c147c103 (section 4). The gate is
+`scripts/mc_r_cl1137_1_window.py` (d3a1613a, committed alone), run on seeds 1137, 2026 and 20261223.
+
+Records:
+- `artifacts/R-CL1137-1/gate_healthy.json`: PASS.
+- `artifacts/R-CL1137-1/gate_red_survivors.json`: RED-AS-EXPECTED.
+
+There were 1,858 creation redraws over the healthy run, as gate 2's world does (counted).
+
+Each cell below gives the bias against T1 and against T2 in bp/day, then credits per patch at years
+3, 5 and 7.
+
+| seed | decay | W0 (ruled) | W1/2 (target 2.0) | W4 (interim) |
+|---|---|---|---|---|
+| 1137 | none | -0.003 / +0.424; 0.45, 3.45, 6.52 | -0.020 / +0.865; 2.48, 5.51, 6.52 | +0.009 / +0.697; 5.47, 8.19, 8.19 |
+| 1137 | H 3y | -0.029 / +0.300; 0.33, 3.37, 6.34 | -0.051 / +0.698; 2.53, 5.29, 6.34 | -0.457 / +0.261; 5.61, 8.13, 8.13 |
+| 1137 | H 1y | +0.040 / +0.326; 0.41, 3.36, 6.64 | +0.079 / +0.818; 2.53, 5.58, 6.64 | +0.183 / +0.896; 5.64, 8.45, 8.45 |
+| 2026 | none | -0.035 / +0.309; 0.34, 3.45, 6.58 | -0.101 / +0.680; 2.40, 5.49, 6.58 | -0.294 / +0.290; 6.04, 8.65, 8.65 |
+| 2026 | H 3y | -0.061 / +0.247; 0.42, 3.80, 7.06 | -0.159 / +0.590; 2.80, 5.92, 7.06 | -0.222 / +0.455; 6.22, 9.00, 9.00 |
+| 2026 | H 1y | -0.033 / +0.256; 0.44, 3.38, 6.53 | -0.004 / +0.715; 2.49, 5.37, 6.53 | -0.094 / +0.578; 5.69, 8.47, 8.47 |
+| 20261223 | none | -0.002 / +0.343; 0.40, 3.59, 6.44 | +0.030 / +0.807; 2.58, 5.53, 6.44 | -0.024 / +0.637; 5.79, 8.26, 8.26 |
+| 20261223 | H 3y | -0.047 / +0.317; 0.44, 3.43, 6.53 | -0.118 / +0.719; 2.43, 5.37, 6.53 | -0.109 / +0.651; 5.67, 8.28, 8.28 |
+| 20261223 | H 1y | -0.041 / +0.232; 0.28, 3.62, 6.54 | -0.046 / +0.655; 2.61, 5.60, 6.54 | +0.022 / +0.728; 5.80, 8.34, 8.34 |
+
+**Criteria.**
+- **(a) PASS, every seed.** W0 is within 0.065 bp/day of T1 in the no-decay world. Gate 2's (b)
+  replicates on this gate's code.
+- **(b) does NOT hold, so the recommendation stands.** W4's bias against T2 is not smaller than W0's
+  by 0.5 bp/day in any decay world on any seed. It is LARGER in 7 of 9 cells (0.26 to 0.90 against
+  0.23 to 0.42).
+- **(c), reported.**
+  - W1/2 is the worst against T2 in every cell, at +0.59 to +0.87. It credits earlier than W0 (2.4 to
+    2.8 credits per patch at year 3, against 0.3 to 0.45), and the same strategies by year 7.
+  - W4 credits most: 5.5 to 6.2 per patch at year 3, and 8.1 to 9.0 at year 7. It stays within 0.5 of
+    T1 everywhere (-0.457 at its worst). So interim credit is not badly biased in this world, but it
+    is not more current either.
+- **RED: caught on every seed.** Survivors-only W0 credits 5 or 6 strategies at +3.8 to +6.4 bp/day.
+
+**What the result says.**
+- Under decay at a one- or three-year half-life, crediting earlier does not give a credit closer to the
+  edge at the moment it is applied. W4's early read is short and noisy. W0's long read averages over
+  the decayed span, but most of its error against T2 comes from strategies stopped out before credit,
+  and that error is common to all rules.
+- What W4 buys is COUNT: about 13 times more credits per patch at year 3. Against CL-1137's tripwire
+  (13 per group) no rule reaches it inside 7 years in this world (W4 at most 9.0).
+- So the binding constraint stays the hand-off rate (step 1). Window length moves timeliness, not
+  accuracy against the current edge.
+
+**Stated limits of the gate.**
+- Gate 2's world is richer than the estate's (hand-offs every 120 days per patch). Its TP legs are short
+  because its creation Sharpe is high (median above 1), unlike step 1's measured judged rows.
+- Almost every strategy stops out before its window ends (survivors-only credits 5 or 6), so
+  intention-to-treat zeros dominate T2 for every rule. That is gate 2's world's property, stated by
+  A13, and it is not changed here (R3).
+- H is a priori.
+
+**Agreement:**
+- The three legs AGREE on keeping W0:
+  - the code: the rule is built and ruled (R-CL1134-1, addendum 1926);
+  - the stores: shortening reaches 4 of 725 judged rows (step 1);
+  - the research and simulation: S1 grounds MinTRL as the credit's question, and the gate finds no rule
+    that is more current against a decaying edge.
+- They DISAGREE on cost: S3 and S4 say a long window credits a stale edge. The gate shows that staleness
+  is real but that early credit does not remove it here: W4 is no closer to T2. Earlier credit buys
+  count, and count, not window, is what the reader needs (CL-1137's tripwire).
+
+**Simulation leg:** scripts/mc_r_cl1137_1_window.py
+
+**Disposition, by section 4's rule: W0 stands.** The ask to Hussain is a confirm with one stated
+alternative: "Keep the ruled maturation window (W0); it is 2.8 years for strong strategies and longer
+for weak ones, and nothing matures before passes resume? The alternative, interim credit (W4), gives
+about 13 times more credits per patch at year 3 at no gain in accuracy against a decaying edge, and
+re-opens Q13." The record's "2.2-3 years" is corrected by dated note when he answers.
