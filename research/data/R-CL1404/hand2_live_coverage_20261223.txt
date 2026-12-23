@@ -1,0 +1,3 @@
+universe universe_u-2026-12-23.json nodes 1187 patches 54 forex nodes 76
+seed_weight {'crypto': 1.5, 'equity': 5.5, 'forex': 1.5, 'commodity': 1.5, 'fx': 0.0}
+coverage {'seeded': {'commodity': 1.5, 'crypto': 1.5, 'equity': 5.5, 'forex': 1.5}, 'unseeded': (), 'unknown': ()}

@@ -1,0 +1,4 @@
+..................                                                       [100%]
+18 passed in 2.01s
+tests/test_cl1404_cold_start_class_key.py 10 tests collected in 0.96s
+tests/test_cl1427_cold_start_seed_recorded.py 8 tests collected in 1.02s

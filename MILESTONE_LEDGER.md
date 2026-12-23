@@ -130578,3 +130578,23 @@ RULINGS: none yet; none taken and none asked.
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, config, test or vault file changed.
 
 LEFTOVERS: none
+
+## Addendum 1934 — F324 / CL-1404, hand #2: the build of addendum 1697 holds on HEAD, every class of today's live universe is seeded through the production seed_coverage, and the running release still predates the fix (session A8, worktree wt-A8, 2026-12-23)
+
+**Why this hand exists.** A11 built CL-1404 at d3a54e72 (addendum 1697) and submitted close F324-20261211T122801Z-488. The 2026-12-22 stale-close sweep cancelled it (`data/governance/close_queue.jsonl`, 2026-12-22T19:25:40Z, by amos-assistant: *"stale close sweep - the cluster has open rows"*), one of the 87 wrongly cancelled closes: the row is FIXED in the vault (2026-12-11) and `handoff_check` reads R (every row folded) and B (board DONE) ok. The dispatcher re-handed the cluster to A8 from batch B-2026-12-22c (Hussain, "do"). No new build is owed. This addendum re-checks the build and re-scores it (R3) so the close has a hand-off on or after the hand.
+
+**The build still holds on HEAD 273c405a8.**
+- `tests/test_cl1404_cold_start_class_key.py` 10 collected and `tests/test_cl1427_cold_start_seed_recorded.py` 8 collected: 18 passed (`research/data/R-CL1404/hand2_plants_on_head_273c405a.txt`). 10 matches addendum 1697's count, so no test was deleted; the 8 are F338's (CL-1427, c3b9fec8), which build on this one.
+- Later commits touching the build's modules: c3b9fec8 (F338, the seed recorded in every patch's basis) and 626e6e32 (F333, presence attempt identity). Both keep `EFFECT_CLASS_MAP`'s `forex` key and `check_class_keys`.
+
+**Re-score on the live universe (derived from data: `data/prospecting/universe_u-2026-12-23.json` in the live tree; stores at evidence@b5c8e23b5851).** `research/data/R-CL1404/hand2_live_coverage.py` loads it through `universe_graph.load` and runs the production `cold_start.seed_coverage`, read-only. Output `research/data/R-CL1404/hand2_live_coverage_20261223.txt`: 1,187 nodes, 54 patches, 76 forex nodes; seeded commodity 1.5, crypto 1.5, equity 5.5, forex 1.5; unseeded none; unknown none. `seed_weight_for_class('fx')` is 0.0, as designed. The figures are P-R28's (a priori, grade E); no figure moved.
+
+**What the re-score says (R3).** The gap (forex looked up under a key no patch carries) is closed in code and on today's universe. **It is not yet closed in what runs.** `tools/release.py status` names current `r20261207-0ba5bb7`; `git merge-base --is-ancestor d3a54e72 0ba5bb7` says NOT in the release, and the release's own `adaptive_apex/prospecting/cold_start.py:59` still reads *`"trend": ("crypto", "equity", "fx", "commodity"),`*. So the standing prospecting loop seeds forex at 0.0 until a release carrying d3a54e72 is adopted. Adoption is not a session's act (`adaptive_apex/governance/adopt_authority.py`); it is carried below, not acted on.
+
+LEFTOVERS:
+* the running release r20261207-0ba5bb7 predates d3a54e72, so live forex patches stay unseeded until a later release is adopted. `LIMIT — adoption is Hussain's act (adopt_authority), F295 owns fixed-not-adopted`
+* whether the seed should stop after the first phase (C-D13 wording against the module's decay design) is not decided. `LIMIT — F338 / CL-1427 owns it (addendum 1781)`
+
+RULINGS: none yet. This hand raises no ruling and self-resolves none.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1404/hand2_live_coverage.py`, `research/data/R-CL1404/hand2_live_coverage_20261223.txt`, `research/data/R-CL1404/hand2_plants_on_head_273c405a.txt`.
