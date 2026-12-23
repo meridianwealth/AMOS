@@ -1,0 +1,10 @@
+# live-tree index re-sync, 2026-12-23 ~18:43Z (session A15, asked by amos-assistant after it removed the stale index.lock on Hussain's 'do it')
+route: safe_commit.sync_index's own act, git reset -q -- <paths> (index entries from HEAD; working files untouched)
+proved first on a COPY of the live index (GIT_INDEX_FILE): 502 code paths re-synced -> status of adaptive_apex scripts tools: 1 untracked only; HEAD unchanged; live index untouched
+live, step 1: 502 status-listed paths under adaptive_apex/ scripts/ tools/ -> 1 '??' left
+live, step 2: 2230 further non-' M' paths repo-wide -> whole status: 15 ' M' (real working-copy edits, none under adaptive_apex/scripts/tools), 350 '??'
+backups of the live index before each step: job scratch tmp/idx/index.live_before_184342, index.live_before_whole_*
+content reader (deploy_gate.uncommitted, CL-1567 code) on the 502 paths BEFORE the re-sync: 0 uncommitted, index_lock None
+runner decisions (data/daemon/deploy_decisions.jsonl, close_queue_runner):
+  2026-12-23T18:33:32+00:00 DEFER_UNCOMMITTED | 15 watched file(s) uncommitted; the running process keeps the code it loaded | head 38e3d4076 | carries index_lock field: False
+  2026-12-23T18:43:48+00:00 RESTART | committed; preflight clean over 37 file(s) | head 0e12914e5 | carries index_lock field: False
