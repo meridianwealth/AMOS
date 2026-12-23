@@ -1,6 +1,6 @@
 # R-CL1540 — should a close's red-cause localisation have a wall-time budget? (F360 / CL-1540, carrier of CL-878's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The question. CL-878's build (addendum 1353, session A13) timed localisation, memoised selection and added turn hints. It left this for Hussain: *"PROPOSED to Hussain through amos-assistant, not built: a wall-time budget on a close's localisation. Beyond a set time, no new red is started and the rest read 'not located: over the time budget'."* Its LEFTOVERS: *"a new number gating CL-611's re-run is Hussain's to set"*, waiting on *"a week of phase lines"*. Those lines now exist: five weeks of them.
 
@@ -35,3 +35,20 @@ Measured on the live store, 2026-12-23, read-only. Derived from data: every `dat
   - BREAKS: it defers the saving. But step 1 says the gap may be misidentified: the proposal targets localisation length, while the record points to individual probe cost (R3: "where a build does not move the verdict, that is the finding").
 
 Steps 2 to 4 follow in their own commits. **Step 3 must come in its own commit, before the step-4 pre-registration**, the ordering slip CL-1535 made.
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in full in this session by a read-only research leg (2026-12-23; rule 1833). "A, unreplicated" means peer-reviewed at one site and not independently replicated. The R1/V1 refetch runs before this note is presented. Store checked first: `research/R-CL878-close-localisation-cost.md` cites Henderson et al. 2023 and Najafi et al. 2019 without quotes; both are re-read or listed below.
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| A, unreplicated | Henderson, Dorward, Nickell, Johnston and Kondareddy, "Flake Aware Culprit Finding", ICST 2023 (Google), https://hackthology.com/flake-aware-culprit-finding.html | "when using k-reruns to deflake the search accuracy plateaus while build cost continues to increase linearly" and a flake cause, "resource exhaustion due to a noisy neighbor resulting in a test exceeding its time limit". 13,600 breakages; cost counted in executions, not wall time | More probes buy little accuracy (O2, O3). A time limit is itself named as a cause of flakes |
+| A, unreplicated | Henderson, Kondareddy, Azad and Nickell, "SafeRevert", ICST 2024 (Google), https://hackthology.com/saferevert-when-can-breaking-changes-be-automatically-reverted.html | "All tests on TAP are required to run in under 15 minutes and exceeding that limit is considered a test failure." A policy, not a measurement | A per-run bound exists in production (O3's form), but there a timeout reads as a FAILURE. Here it would have to read UNKNOWN or ENV, never red |
+| A, unreplicated | Berndt, Baltes and Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", ICSE-SEIP 2024, https://arxiv.org/html/2402.05223. **ARGUES THE OTHER WAY** | "Test timeouts account for 70% of flaky test failures." and "tight timeout values that are too close to the average test execution time may cause timeout flakiness". SAP HANA system tests, not bisection probes | Against a tight O3: a bound near typical runtime manufactures false failures. A loose bound wastes compute |
+| A-candidate | Berndt, Bach and Baltes, "Flaky Tests in a Large Industrial Database Management System", FTW 2026, arXiv 2602.03556v1 (workshop preprint) | "sharp drop after the architectural change towards a global timeout value". Issue reports, not runtime | For a coarse global bound over per-test bounds set near typical runtime |
+| A, unreplicated (simulation) | Fallahzadeh, Bavand and Rigby, "Accelerating Continuous Integration with Parallel Batch Testing", ESEC/FSE 2023, https://ar5iv.labs.arxiv.org/html/2308.13129 | "The total executions range from 2log(n) to 2n+1 when all batch changes are culprits." Simulated; no timeouts | Cost scales with the number of culprits, not with one probe's tail |
+| spec | git-bisect documentation, https://git-scm.com/docs/git-bisect (the tool's own spec; the git project sells nothing) | "if you skip a commit adjacent to the one you are looking for, Git will be unable to tell exactly which of those commits was the first bad one." | A bounded probe with no verdict widens the culprit range. A timed-out probe must read skip or UNKNOWN, never bad |
+
+**No source measures the per-probe wall-time tail in bisection**, our 70 s median against single probes of about an hour. O4's question has no external answer (grade E: worth measuring on our own record).
+
+NOT USED (full text not readable this session): Lampel et al., "When Life Gives You Oranges", ESEC/FSE 2021 (Mozilla; PDF undecodable); Lam et al., ICSE 2020 (undecodable; cited only second-hand through Berndt et al.); Ziftci and Reardon, "Who Broke the Build?", ICSE-SEIP 2017 (not fetched); Najafi, Rigby and Shang, FSE 2019 (not re-fetched); the Henderson PDFs (the HTML versions were used).
