@@ -95,3 +95,15 @@ The gate is `scripts/mc_cl1535_day_trigger.py`, committed ALONE after this secti
 ## 6. Step 4 — re-pre-registration (committed alone, after step 3 is on record)
 
 Section 4's pre-registration landed in the same commit as step 3 (0c539730), so it did not follow a landed step 3 (`tools/ask_readiness.py` O1). It is re-registered here, VERBATIM in substance and unchanged in every criterion: gate `scripts/mc_cl1535_day_trigger.py` as committed at f5133281; P1, T1, K1, K2 and K3 exactly as section 4; seeds 1535 and 15351 fixed, plus one fresh `--seed`; materiality as section 4. Run 2 is scored against this commit, and section 5's run 1 is kept as history.
+
+## 7. Results, run 2 (gate f5133281, pre-registration 90182c79)
+
+**Simulation leg:** scripts/mc_cl1535_day_trigger.py
+
+`py -3.14 scripts/mc_cl1535_day_trigger.py --seed 23122033` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json`.
+- Every deterministic figure equals run 1's: P1 10.45 against 10.00, T1 2.50; K1, 4 runs O3 would cut (USD 5.44); K2, no day over USD 10 under either design; K3, no day over USD 10 and no run over USD 2.00.
+- The bootstrap's worst O1 day overshoot is USD 0.21 and 0.27 on the fixed seeds and 0.06 on the fresh seed; the 95th percentile is 0.00 throughout.
+
+The recommendation stands as section 5 states it, and section 5's Agreement line applies unchanged.
+
+**Agreement:** unchanged from section 5. The code, the record and the research agree on O1. They disagree only on the simulated tail (addendum 1259's 1.09 against this replay's 0.06 to 0.81), because of the assumed cost distribution, which does not move the recommendation.
