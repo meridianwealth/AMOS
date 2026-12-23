@@ -151,3 +151,50 @@ this note before it is presented.
   decay. Step 4 simulates it on gate 2's world with a decay term added.
 - **Unsourced.** No source found measures both costs together. The search was these four only, so that
   absence is not established.
+
+## 3. Step 3 — the options refined, and the recommendation (session A2, 2026-12-23)
+
+**Four-step: step 3 of 4**
+
+**Refined with step 2.**
+- W1 (target 2.0) and W2 (80%) differ only in which constant moves. Both shorten the MinTRL leg alone,
+  so both reach the 4 of 725 rows where MinTRL binds. They are the same option for this question and
+  are carried as **W1/2**.
+- W3 (TP only) drops S1's question entirely. A strategy could mature before its record separates its
+  Sharpe from zero, the one thing S1 exists to stop. Step 1's break stands and S1 confirms it. Dropped.
+- W4 (interim credit) is the only option that moves the first credit materially. It is also the option
+  S3's sliding window resembles, but S3 has no false-credit term, and gate 2 measured an early-credit
+  proxy at +1.8..+3.1 bp/day above the truth. Carried to step 4 as the strongest form of "shorter",
+  so that the staleness side of the trade-off is tested at its best.
+- W5 is engineering's (legs for the 10 legacy strategies), not a window. Recorded, not recommended
+  here: at most 4 outcomes in a patch, under the tripwire's 13.
+
+**Recommendation: W0 — keep the ruled window**, and correct the record's description of it.
+- **Why, from step 1.** Shortening buys nothing for 98% of judged rows, because the triple-penance leg
+  sets their window, and about 30% (704 to 494 days) for the strongest. Nothing matures under any
+  window until passes written after F09 reach paper, and none has since 2026-10-29. The binding
+  constraint is that rate (step 1, differential (B)).
+- **Why, from step 2.** S1 makes MinTRL the right question for a credit. S2 makes the TP leg the
+  horizon in which a falsified strategy is caught, so a shorter window credits strategies whose
+  stop-out could not yet have fired. S3 and S4's staleness is real, but no source measures it against
+  early-credit bias. Step 4 does, and if W4 beats W0 on total error in a world with decay, this
+  recommendation falls.
+- **The correction.** Addendum 1733's "no strategy matures for 2.2-3 years" is the MinTRL leg's floor.
+  The window is at least that only where the dev Sharpe is above about 1. Elsewhere the TP leg makes
+  it years to decades (median 5,392 paper days on 725 judged rows). This goes on the record by dated
+  note when the ask is presented, not before.
+
+**What Hussain is asked.** "Keep the ruled maturation window (W0), knowing it is 2.8 years for strong
+strategies and longer for weak ones, and that nothing matures before passes resume?" The alternative
+put beside it is W4, interim credit, with its measured bias from step 4.
+
+**Break-test of the recommendation (step 14's seven).**
+- **Reused holdout:** none read.
+- **Hindsight labels:** none. The window is fixed at hand-off (R-CL1134-1, F1).
+- **Small N per cell:** 4 rows at a dev Sharpe of 1 or more. The 704-day figure for a pass is thin, and
+  it is stated as such.
+- **Uncounted trials:** six options (W0 to W5), all listed.
+- **Cost differences:** none; paper returns are net.
+- **A settled ruling it re-opens:** none for W0. Every other option re-opens Q13 or R-CL1134-1, which
+  is why the ask is his.
+- **An existing module it duplicates:** none; nothing is built.
