@@ -1,0 +1,42 @@
+{
+ "armed": 1,
+ "targets": {
+  "repo": {
+   "remote_head": "322584e6731b",
+   "local_head": "176cdb49ab34",
+   "outgoing": "232",
+   "err": null,
+   "hits": [
+    {
+     "commit": "04a8a99a8d0592f026da4541f0a209ff235bd1a3",
+     "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+     "line": 132,
+     "kind": "private_id",
+     "sha256_prefix": "df599123ab578e58"
+    },
+    {
+     "commit": "04a8a99a8d0592f026da4541f0a209ff235bd1a3",
+     "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+     "line": 702,
+     "kind": "private_id",
+     "sha256_prefix": "df599123ab578e58"
+    }
+   ]
+  },
+  "vault": {
+   "remote_head": "07361eb62582",
+   "local_head": "3c7c9605e596",
+   "outgoing": "57",
+   "err": null,
+   "hits": [
+    {
+     "commit": "e16543a64f7118c3cb8b1239b4f7d93fc0705b1e",
+     "path": "05-build/open-items.md",
+     "line": 702,
+     "kind": "private_id",
+     "sha256_prefix": "df599123ab578e58"
+    }
+   ]
+  }
+ }
+}

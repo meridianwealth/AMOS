@@ -1,0 +1,20 @@
+{
+ "repo": {
+  "remote_head": "322584e6731b",
+  "occurrences_at_remote_head": 16,
+  "files_at_remote_head": 7,
+  "commits_changing_count_since_first (git log -S)": 16,
+  "first": "2026-08-05T17:24:26+01:00",
+  "last": "2026-12-23T20:22:34Z",
+  "since_2026-12-22T18:37Z": 3
+ },
+ "vault": {
+  "remote_head": "07361eb62582",
+  "occurrences_at_remote_head": 2,
+  "files_at_remote_head": 1,
+  "commits_changing_count_since_first (git log -S)": 2,
+  "first": "2026-10-05T04:13:26+01:00",
+  "last": "2026-10-05T12:07:20+01:00",
+  "since_2026-12-22T18:37Z": 0
+ }
+}
