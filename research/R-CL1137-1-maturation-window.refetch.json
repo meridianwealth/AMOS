@@ -3,38 +3,47 @@
  "note": "research/R-CL1137-1-maturation-window.md",
  "rows": [
   {
-   "key": "3ab63f2689822dfe",
-   "url": "https://arxiv.org/abs/0805.3415v1",
+   "key": "443d4338543bf549",
+   "url": "https://arxiv.org/pdf/0805.3415v1",
    "verdict": "UNFETCHABLE",
-   "why": "Only abstract page read; body quotes not reachable verbatim",
-   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+   "why": "PDF undecodable; abstract page lacks body quote, unread",
+   "run": "5a0c70d7-7c3f-46e9-b061-85739bd1b9fc"
   },
   {
-   "key": "ad87ce454daf5a34",
+   "key": "654a361625ea395b",
    "url": "https://www.davidhbailey.com/dhbpapers/stop-out.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned compressed binary; no verbatim text readable",
-   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+   "why": "429 once, then undecodable compressed PDF; no text read",
+   "run": "5a0c70d7-7c3f-46e9-b061-85739bd1b9fc"
   },
   {
-   "key": "e8e3ebb84a907a0c",
-   "url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
-   "verdict": "UNFETCHABLE",
-   "why": "PDF returned compressed binary; no verbatim text readable",
-   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
-  },
-  {
-   "key": "f32f40af507cf063",
+   "key": "ce50f171dea34f37",
    "url": "https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
    "verdict": "UNFETCHABLE",
-   "why": "PDF returned compressed binary; no verbatim text readable",
-   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+   "why": "HTTP 429 twice; no page text read",
+   "run": "5a0c70d7-7c3f-46e9-b061-85739bd1b9fc"
+  },
+  {
+   "key": "ec34e0910084e0da",
+   "url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF undecodable; tool's 'not present' is not evidence",
+   "run": "5a0c70d7-7c3f-46e9-b061-85739bd1b9fc"
   }
  ],
  "runs": [
   {
    "session_id": "23396bee-394d-4fa5-83f6-ebfe5cf9260f",
    "cost_usd": 0.1600218,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  },
+  {
+   "session_id": "5a0c70d7-7c3f-46e9-b061-85739bd1b9fc",
+   "cost_usd": 0.14165099999999997,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
