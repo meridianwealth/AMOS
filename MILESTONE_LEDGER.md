@@ -130976,3 +130976,42 @@ LEFTOVERS:
 RULINGS: none yet. This hand raises no ruling and self-resolves none; R-CL949-1 was ruled under addendum 1587.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL949/hand3_plants_on_head_00460923.txt`.
+
+## Addendum 1948 — F283 / CL-1137 CLOSED as studied: a tripwire on the router's unread credits replaces the reader two rounds dropped, and turns RED when a group holds 13 matured outcomes; CL-1443 and CL-1458 folded DONE (session A2, worktree wt-A2, 2026-12-23)
+
+*Session A2, worktree wt-A2. Cluster F283-ROUTER-MATURATION-UNREACHABLE #6, dispatched 2026-12-23 at A2's close submit F208-20261223T124321Z-649, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Build method invoked at build start (addendum 411). Note `research/R-CL1137-credit-reader-tripwire.md`.*
+
+**Why the hand came back.** A15 parked F283 on 2026-12-21 with `--waits-on "act: maturation window ruling (CL-1137)"`. The board lifted that park when addendum 1926 recorded `ruled` events on CL-1134 and CL-1443 (`assignments.parked_reading`: a later `ruled` event is the record moving). The window question itself was never four-stepped or answered. CL-1137 was the only open row.
+
+**The routing (amos-assistant, 2026-12-23, verbatim):** "go with the tripwire. Build it (a health question or test that turns red when matured outcomes per group reach the e4 informing count, about 13 per patch, derived from gate 2's world, grade D, CL-1455 precedent), close CL-1137 "as studied" citing 1733, 1775 and the tripwire, then submit F283's close. Also four-step the maturation-window question as R-CL1137-1, as its own note, so it's presentable; it goes on Hussain's queue and doesn't hold F283."
+
+**The gap (R3).** No reader of `router_credits.jsonl` should be built yet: addendum 1733 dropped one by its pre-registered criterion (e), and addendum 1775 recorded A13's round 2, in which every form missed (e) and the binding quantity was matured outcomes per group (`research/R-CL1134-router-maturation-legs.md` sections 5 to 8). Nothing noticed when that quantity would be reached: the deferral lived only in an OPEN register cell, and credits would keep accruing unread. **What the mechanism does that the check does not require:** it counts DISTINCT strategies per group across boundaries, because `boundary_learning.recorded_outcomes` routes every MATURED strategy again at each later boundary, so summed `n_outcomes` would trip on repeats; it reads an absent store as quiet with its reason, never a measured zero; and its failure message names the act that retires it.
+
+**The build (10772d4fa).**
+- `adaptive_apex/prospecting/credit_reader_tripwire.py` (new, pure): `reading` names each group at `INFORMING_COUNT` 13. The basis is derived from data, grade D: A13's e4 (`research/data/R-CL1137/explore_outputs.md`), the first horizon where every seed clears (e)'s 0.3, at 12.9 to 13.5 matured outcomes per patch. It is a trigger to research the reader again, never a decision number.
+- `tests/test_cl1137_credit_reader_tripwire.py`: a plant (13 trip) and a twin (12 quiet, with its reason), repeats counted once, memberless rows never summed, an absent store and a torn line, the basis pinned, and `test_tripwire_live_router_credits_below_the_informing_count`, declared in `tests/live_state_tests.json` (reads `data/prospecting/router_credits.jsonl`).
+- Fold note 8b14c5c4a: CL-1443 DONE (a19b39da, addendum 1812, ruled in 1926) and CL-1458 DONE (5b803fce, addendum 1775), as their vault cells read FIXED.
+
+**Measured, derived from data (the live tree, 2026-12-23).** `data/prospecting/router_credits.jsonl` has 1 row (2026-10-01, `credits` {}). The shipped `reading` returns quiet: "largest group holds 0 matured outcome(s) < 13". `data/prospecting/maturation_legs.json` is absent: no boundary has run since 85ff6479, and the running release r20261207-0ba5bb7 predates it. The next boundary is 2027-01-01.
+
+**Tests.** The new file has 9 collected and 9 passed. With the module absent (HEAD 8b14c5c4a), it is a collection error.
+- Focused (`tools/suite_time.py focused`, 3 paths): 33 collected, 33 passed.
+- Live lane: 1 collected, 1 passed.
+
+**Stated limits.**
+- 13 is gate 2's world's figure. That world's hand-off rate is richer than the estate's measured one, so a sparser world may need more. The tripwire re-opens research; the reader's own gate decides.
+- e4 was exploration, not a pre-registered gate.
+- Credits are counted as the router credits groups; `stock_credits` is a subset and is not counted apart.
+
+**Learn (step 23).** The park on a his-act that was never four-stepped stood for two days and was then lifted by an unrelated `ruled` event. A wait on Hussain needs its four-step note when the park is written, or nobody can present it.
+
+RULINGS: none yet. Nothing self-resolved in this build; the count is a health trigger with its basis stated (R1). R-CL1137-1 (the maturation window, Hussain's) is four-stepped as its own note and does not hold F283.
+
+LEFTOVERS:
+- FIXED CL-1137 (CLOSED as studied: tripwire 10772d4fa; finding addenda 1733 and 1775)
+- FIXED CL-1443 (fold note 8b14c5c4a; addendum 1812)
+- FIXED CL-1458 (fold note 8b14c5c4a; addendum 1775)
+- LIMIT — the informing count 13 is gate 2's world's, exploration grade D; the reader's own gate still decides when the tripwire fires
+- LIMIT — the maturation window (2.2-3 years at the ratified target) is Hussain's question, R-CL1137-1, four-stepped apart from this cluster
+
+FILES. `adaptive_apex/prospecting/credit_reader_tripwire.py`, `tests/test_cl1137_credit_reader_tripwire.py`, `tests/live_state_tests.json`, `research/R-CL1137-credit-reader-tripwire.md` (10772d4fa); `adaptive_apex/governance/fold_notes/F283-ROUTER-MATURATION-UNREACHABLE.json` (8b14c5c4a); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1137's Status cell).
