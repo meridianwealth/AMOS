@@ -130512,3 +130512,25 @@ LEFTOVERS:
 * addendum 1930's untagged LEFTOVERS line (tagged R-CL77-2) is answered by this ruling — `LIMIT — read here, the line itself stays as written`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1932 — R-CL77-2 RULED WHOLE by Hussain: "yes it covers the whole ruling"; W1b (record-only, continuation ON in the nightly job) is no longer PROVISIONAL (session A9, worktree wt-A9, 2026-12-23)
+
+*Session A9, worktree wt-A9.* Addendum 1931 recorded his *"week is accepted"* as ruling the PERIOD only and asked whether it covered R-CL77-2 as a whole. He answered at A9's terminal on 2026-12-23 at about 12:39Z, verbatim: *"yes it covers the whole ruling"*.
+
+**Ruled, therefore, as one ruling.** This is R-CL77-2's recommendation as the note states it (sections 3 and 7, with section 10's period):
+* The creation sweep snapshots each look whose 999-draw p ≤ 0.010.
+* A separate nightly job (`scripts/run_phase_ledger.py`, the standing loop `phase_ledger`, CL-1555) continues each snapshot toward the cap.
+* At each phase end it writes the BHY record over every look, beside the per-look 5% spawns and the judge's weekly promotions.
+* It is RECORD-ONLY: it changes no spawn and no promotion.
+* The continuation is ON.
+* The phase is the ISO week by run date, in `phase_ledger` only (addendum 1931).
+
+The provisional marks of addenda 1890 (W1b, f8b6a69e), 1930 (CL-1555, b3900ff7) and 1931 are lifted by this addendum. Their texts stay as written. Whether the phase-end BHY ever GATES a spawn or a promotion stays a later ruling (R-CL77-2 W2 broke on gating spawns), as addendum 1890's LEFTOVERS says.
+
+RULINGS: R-CL77-2 RULED WHOLE by Hussain 2026-12-23, verbatim "yes it covers the whole ruling" (after "week is accepted", addendum 1931): W1b record-only with the continuation ON in the nightly job, and the ISO-week phase in `phase_ledger` only. No longer PROVISIONAL.
+
+LEFTOVERS:
+* the week key build in `research/phase_ledger.py`, now ruled — `CL-77`
+* the code comments and docstrings that still say PROVISIONAL (`research/phase_ledger.py`, `scripts/run_phase_ledger.py`, the `phase_ledger` entry in `scripts/daemon_manager.py` LOOPS) — `CL-77 — corrected with dated notes in the week-key build`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
