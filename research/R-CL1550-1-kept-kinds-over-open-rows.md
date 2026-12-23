@@ -222,3 +222,34 @@ replacing one decision on the same worlds:
   * C4 (scenario coverage, the research's): S1's fail-safe case: a world whose only kept signal is an OPEN row
     with an UNREADABLE register row (cells None) is KEPT by SHIPPED (counted over a forced 10% of worlds).
 **Kill:** any C fails on either seed, the recommendation is not adopted as stated and the finding is recorded.
+
+## 10. Step 4: results (against the pre-registration 26712fe5): RED on C2
+
+Gate `scripts/mc_cl1550_kept_rows.py` as committed alone at db7af5ba, run on the build (provisional_build.py
+`reach_keeps` and the `touched` argument; tools/fold_claim.py `_reach`), output kept whole at
+`research/data/R-CL1550/gate_run.txt`, exit 1, **GATE RED**.
+
+| seed | worlds | reading | C1 agree | C2 false keep | C3 miss |
+|---|---|---|---|---|---|
+| 1550 (fixed) | 540 | SHIPPED (self-resolved) | 1.0 | 0.0 | 0.0 |
+| | | SHIPPED (ruling-held `admit`) | 1.0 | 0.0 | 0.0 |
+| | | P1 RAW-ROWS | 0.8463 | 0.1074 | 0.0463 |
+| | | P2 STRUCT-CARRY | 0.9093 | **0.037** | 0.0537 |
+| | | P3 ROWS-ONLY | 0.9407 | 0.0 | 0.0593 |
+| 20261223 (fresh) | 518 | SHIPPED (self-resolved) | 1.0 | 0.0 | 0.0 |
+| | | SHIPPED (ruling-held `admit`) | 1.0 | 0.0 | 0.0 |
+| | | P1 RAW-ROWS | 0.8514 | 0.1004 | 0.0483 |
+| | | P2 STRUCT-CARRY | 0.9093 | **0.0328** | 0.0579 |
+| | | P3 ROWS-ONLY | 0.9382 | 0.0 | 0.0618 |
+
+C4: 62 of 62 and 58 of 58 forced unreadable-open-row worlds kept by SHIPPED. Verdicts, both seeds: C1 true, **C2
+false**, C3 true, C4 true.
+
+**What failed, read plainly.** SHIPPED met every part of every criterion on both seeds. C2 failed on its PLANT
+part: P2 (O3) false-keeps on 3.7% and 3.3% of worlds, under the 5% bar. Why: P2 differs from SHIPPED only in a
+world carrying a BUILT row that keeps by structure while nothing open keeps; under the pre-registered shares
+(P(built) 0.4 x P(structure) 0.1 per row) such worlds are about 4% of draws, so the gate's worlds give P2 too
+few chances to be wrong at the bar. That is a weakness of the gate's world design, not a property of O3 that
+was measured: the pre-registered gate does **not** show, at its bar, that O3 false-keeps. **By the
+pre-registered kill rule the recommendation is not adopted as stated.** O3's rejection rests on step 1's store
+reading (F68, kept by CL-1197's built structure, its open work touching no kept kind), not on this gate.
