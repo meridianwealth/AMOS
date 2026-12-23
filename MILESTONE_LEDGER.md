@@ -129847,3 +129847,23 @@ LEFTOVERS:
 RULINGS: none yet. CL-1561 needs no ruling (its cell reads no). No PROVISIONAL.
 
 FILES. `scripts/fix_blast.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_cl1561_fix_blast_record.py`, `research/R-CL1561-fix-blast-record-name.md` (d1a59a9f); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1907 — F333 / PRESENCE-ATTEMPT-IDENTITY RE-HANDED for its close: nothing to build, CL-1414 re-verified at HEAD (both halves, 626e6e32 and 20b129b7), and the stale-sweep cancel of A1's close found to rest on a reading the record does not bear (session A6, worktree wt-A6, 2026-12-23)
+
+**The hand.** F333-PRESENCE-ATTEMPT-IDENTITY#3, row CL-1414, dispatched to A6 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). CL-1414 was built by A1: the record and reader half at 626e6e32 (addendum 1740), the writer half at 20b129b7 (the dated note under addendum 1740, 2f15ff82), fold note 7dbc3d7b disposing 1414 DONE, break test F333#1 performed seven of seven (723cad9d).
+
+**Why the cluster came back.** A1's close F333-20261211T182911Z-505 was cancelled by amos-assistant at 2026-12-22T19:26:24Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, live tree, read-only; held at evidence@688509f8e130, the snapshot under addendum 1901, which carries the event): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F333 that reading does not hold on the record:** at ad82bf06 in wt-A6, `tools/handoff_check.py F333-PRESENCE-ATTEMPT-IDENTITY --session A6 --no-tests` reads `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1900 and 1901 found for F339 and F335; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- Both builds are in this tree: `git merge-base --is-ancestor` holds for 626e6e32 and 20b129b7 at ad82bf06. No commit after 20b129b7 touches `adaptive_apex/prospecting/presence.py`, `adaptive_apex/prospecting/presence_seeding.py`, `scripts/loop_fabric.py` or `tests/test_cl1414_presence_attempt_identity.py` (`git log 20b129b7..HEAD` on them is empty), so no test was deleted. `scripts/loop_background.py` moved under peers' builds since; at HEAD `mark()` still takes `trial_id` and the screen, pilot and judged marks pass `trial_id=probe` (four call sites), and the AST plant that walks every `mark()` call passes.
+- The tests, at ad82bf06 in wt-A6: `tests/test_cl1414_presence_attempt_identity.py` 19 collected, 19 passed (the 17 of addendum 1740 and the 2 writer plants of its dated note). Every other test file that reads `prospecting.presence` or `presence_seeding` (11 files, found by grep over `tests/`): 148 collected, 148 passed.
+- The tree was then synced to af4dde0e (8 commits); none of them touches a file above, so the run stands for that head.
+- The break test: handoff_check reads F333's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+- The build is not yet live: `tools/release.py status` reads current r20261207-0ba5bb7 (commit 0ba5bb7e, 2026-12-05), and neither 626e6e32 nor 20b129b7 is its ancestor, so the standing loops still write presence records without per-attempt identity and progress rows without `trial_id`. Nothing about the fix's live effect is claimed here (R4 clause (c)).
+
+RULINGS: none yet; none taken and none asked. CL-1414 is `eng`, ruling `no`, as addendum 1740 records.
+
+LEFTOVERS:
+- the presence records and progress rows carry no per-attempt identity live until the loops run a release that holds 626e6e32 and 20b129b7; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
