@@ -34,6 +34,14 @@ DAY = re.compile(r'"(?:t|at|ts|run_on|recorded_on|date)"\s*:\s*"(\d{4}-\d{2}-\d{
 
 
 def listed_bases(pairs: dict) -> set:
+    """Run 2 (pre-registered in section 5): every base goes through production's own normaliser,
+    `kraken_listing_feed.KRAKEN_ALIASES` (XBT reads BTC, XDG reads DOGE), never a rule of this gate's own."""
+    from adaptive_apex.prospecting.kraken_listing_feed import KRAKEN_ALIASES
+    raw = _listed_raw(pairs)
+    return raw | {KRAKEN_ALIASES.get(b, b) for b in raw}
+
+
+def _listed_raw(pairs: dict) -> set:
     out = set()
     for v in pairs.values():
         if isinstance(v, dict):
@@ -51,7 +59,7 @@ def listed_bases(pairs: dict) -> set:
 def rule(sym: str, kind: str, listed: set) -> str:
     if kind != "CC":
         return "ADMIT"
-    if sym in listed or sym in {"BTC"} and "XBT" in listed:
+    if sym in listed:
         return "ADMIT"
     if sym in RENAMES and RENAMES[sym] in listed:
         return "MIGRATED"
