@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "research/R-CL1530-unregistered-cell-charge-four-steps.md",
+ "claims": [
+  {
+   "key": "022c3a8b749783d6",
+   "claim": "Run 2 builds the same plant on a per-share schedule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1d5e97246",
+   "why": "Plant rebuilt on per-share schedule",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "0bc951e6c19983d9",
+   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ask_readiness output not run or recorded readably",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "1f1e771c03db0fe5",
+   "claim": "Recommendation: O1 now, the rate as built, ruled as a stated limit rather than left provisional.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger ruling on CL-1530 found; only results commit recommends",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "22dd599c6f516b47",
+   "claim": "My first reading took the median of the three (0) for each row.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Author's earlier reading; no primary source records it",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "35b25ae74744df17",
+   "claim": "There, O1's error at USD 1,000 is 4.715 bps and O5's is 6.32 bps: on the one measured schedule with a flat fee, the imputation does WORSE than the rate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "ISUS_IBKR_MEASURED errors 4.715 and 6.32",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "3ac9d64e3429da4c",
+   "claim": "K1 PASS: median error at USD 1,000 is O1 2.80 bps, O5 0.385 bps; bootstrap median difference 1.785 to 2.715 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "2.8 vs 0.385; bootstrap 1.785-2.715 all seeds",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "3fc17e5e7362dbce",
+   "claim": "K2: O5's median error at USD 5,000 is 0.27 bps, and 31 of 49 schedules come within 5 bps at USD 1,000.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "o5_median_err_5000 0.27; 31 of 49",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "49c58c8d26c6f2ac",
+   "claim": "Derived from data: the 50 current schedules of build_default_registry().",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "current_schedules is 50",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "5554fa73da401f75",
+   "claim": "K3: 49 of 50 schedules have a same-venue, same-class neighbour; METAL_XAUUSD_IBKR_INTERIM_UNMEASURED has none.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "scored 49; K3 lists only METAL_XAUUSD",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "64547cb86f560875",
+   "claim": "That bias is a stated limit, the same one CL-361 fixed for registered cells.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-361 appears as logged fault, not shown fixed",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "74201dd3bc1270eb",
+   "claim": "The recommendation after the gate: O1 alone, ruled as a stated limit. The rate stays for cells the registry cannot price, and its known bias (under-charging small partial steps on flat-fee venues) is named.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:ef17dd055",
+   "why": "Commit recommends O1 alone; 'ruled' unconfirmed in ledger",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "896fd496786003be",
+   "claim": "The pre-registered condition holds on its terms and fails on its premise (\"a MEASURED neighbour\"), and the premise was the load-bearing part (step 3, refinement 2).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Pre-registration text not readable in primary sources",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "904449e75511bc64",
+   "claim": "T1: the twin gap is 0.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "twin_gap is 0.0",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "964cefc6a70077e6",
+   "claim": "Agreement: the code charges a rate for 93% of judged rows (step 1).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "93% judged-row figure not found in primary sources",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "a42cfeed383f4c1c",
+   "claim": "(2) Run 1 errored on P1, because the gate planted a minimum on Kraken's bps-commission schedule, whose fee form takes none.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:1d5e97246",
+   "why": "Run 1 errored on Kraken bps-commission minimum plant",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "a4fd79ae461bc74b",
+   "claim": "Otherwise it is dropped and the limit stands.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Conditional about dropping option; no ruling record found",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "a6f673fdb2d7e0ef",
+   "claim": "But the \"truth\" is mostly not measured, and that decides the reading. Of the 49 scored schedules, 46 are interim and unmeasured by their own ids (..._INTERIM_UNMEASURED). ~~Only three are measured (KRAKEN_BTC_USD_SPOT_TAKER, KRAKEN_XRP_USD_",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "Kraken rows zero error; ISUS row nonzero; 46 uncounted",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "a9c116b1adb6a6bf",
+   "claim": "Simulation leg: scripts/mc_cl1530_imputed_charge.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1530_imputed_charge.py",
+   "why": "Script exists, committed in 9c4790e52",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "bba5e0dd7486cf19",
+   "claim": "The gate checks at least 15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1530_imputed_charge.py",
+   "why": "P1 requires plant minus twin >= 15.0",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "c58cdcfbfc23ba5c",
+   "claim": "py -3.14 scripts/mc_cl1530_imputed_charge.py --seed 23122031 gave VERDICT GREEN on run 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "VERDICT GREEN; seed 23122031 present in bootstrap",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "d103f0ff318781d3",
+   "claim": "P1: the planted USD 2.00 minimum gap is 16.0 bps.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "plant_gap is 16.0",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "ebae68f3f2b3edbd",
+   "claim": "(1) The pre-registration said P1 shows \"about 40 bps\"; the arithmetic is 20 bps a side at USD 1,000 less 4 at USD 5,000, so 16 bps.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:9c4790e52",
+   "why": "Commit discloses 16 bps instead of ~40 slip",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "fbd5d3c796545854",
+   "claim": "Record: artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json",
+   "why": "Record file exists at stated path",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  },
+  {
+   "key": "fcd17bb8108b4d71",
+   "claim": "The re-judge found no verdict difference on its 32 rows, so O2 buys nothing measured.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No re-judge of 32 rows found in readable sources",
+   "run": "fc087f42-ee90-41c6-a290-9bde53f468f8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "21ec8f4f-b06c-4fca-a796-e19ab76e8fed",
+   "cost_usd": 0.3798341,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "fc087f42-ee90-41c6-a290-9bde53f468f8",
+   "cost_usd": 0.30973389999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

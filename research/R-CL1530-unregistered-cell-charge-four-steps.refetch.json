@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1530-unregistered-cell-charge-four-steps.md",
+ "rows": [
+  {
+   "key": "01e6b1f752057363",
+   "url": "https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "6e7021c3-1620-4367-a1ba-fd5b503d783c"
+  },
+  {
+   "key": "19d35c3f324306a2",
+   "url": "https://conference.nber.org/conf_papers/f68262/f68262.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "6e7021c3-1620-4367-a1ba-fd5b503d783c"
+  },
+  {
+   "key": "677066f61a6a854f",
+   "url": "https://arxiv.org/abs/1306.2802",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable; abstract page seen only via summary, quotes unseen",
+   "run": "6e7021c3-1620-4367-a1ba-fd5b503d783c"
+  },
+  {
+   "key": "7b8363e8636095f2",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/individual_investor_performance_final.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "6e7021c3-1620-4367-a1ba-fd5b503d783c"
+  },
+  {
+   "key": "ae9ce8952ba0a373",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2020039pap.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "6e7021c3-1620-4367-a1ba-fd5b503d783c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6e7021c3-1620-4367-a1ba-fd5b503d783c",
+   "cost_usd": 0.1517478,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
