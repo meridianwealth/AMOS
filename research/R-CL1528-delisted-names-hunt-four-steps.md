@@ -57,7 +57,7 @@ Read in this session by a read-only research leg (2026-12-23; rule 1833: no abst
 | B | Aldhahi and Alsamaani, J. Risk Financial Manag. 19(8) 599, 2026, https://www.mdpi.com/1911-8074/19/8/599 (peer-reviewed, not replicated; selling nothing) | "a coin that becomes inactive on Kraken (or Binance) may continue trading elsewhere". 609 Kraken coins | A venue delisting is not a death. O3's refusal is per ROUTE (our spot route is Kraken), never global |
 | B | Borri, Liu, Tsyvinski, Wu, "Cryptocurrency as an Investable Asset Class", arXiv 2510.14435v4, https://arxiv.org/html/2510.14435v4 (working paper; selling nothing). **ARGUES THE OTHER WAY** | "Including inactive coins allows us to avoid survivorship bias." CoinGecko, 29,230 inactive coins | Against dropping dead coins from a RESEARCH sample. Silent on whether to spend new trials on them |
 | B | QuantConnect LEAN docs, "Corporate Actions: Delistings", https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/corporate-actions (sells a backtesting platform) | "The `on_securities_changed` event notifies the algorithm when delisted assets are removed from the universe." US equities | The practitioner pattern closest to O3: history kept, live universe drops the name at delisting |
-| B | Kraken support notices (above; Kraken sells exchange services) | quoted above | Untradeable on our route (15 names), and a ticker change read as a delisting (EOS) |
+| B | Kraken support notices, https://support.kraken.com/articles/asset-delistings-july-2026 and https://support.kraken.com/articles/eos-transition-to-vaulta (Kraken sells exchange services) | quoted above | Untradeable on our route (15 names), and a ticker change read as a delisting (EOS) |
 
 NOT USED (full text not readable this session): Shumway 1997 (403), Brown, Goetzmann, Ibbotson and Ross 1992 (paywalled), Elton, Gruber and Blake 1996 (503), Carhart et al. 2002 (unreadable PDF), Ammann, Liebi, Burdorf and Stöckl 2022, "Survivorship and Delisting Bias in Cryptocurrency Markets" (unreadable PDF; the most relevant source missed, and a human read is owed: ask amos-assistant), Gandal et al. 2021 DEF (403), Renwick and Gleasure, ECIS 2026 (abstract only), and the Nasdaq and CoinDesk index methodologies (403 and unreadable). Second-hand figures, not used as numbers: Lansky's 35%, Ammann et al.'s rates, Elton et al.'s 1.4%, and the CoinSight delisting-day medians.
 
@@ -120,7 +120,7 @@ Run 2 re-scores this with the gate reading `kraken_listing_feed`'s normaliser. I
 - The only change: the rule's "listed" set is built through `kraken_listing_feed.KRAKEN_ALIASES` applied to each pair's base, so XBT reads BTC and XDG reads DOGE, as production does.
 - **K3 read by hand again:** PASS when no refused symbol outside the 21 is on AssetPairs under any spelling.
 
-## 6. Results, run 2 (gate 2d3c06f1, pre-registered in 6c994431)
+## 6. Results, run 2 (gate 2d3c06f1, pre-registration b90fd45a, run 2's amendment pre-registered in 6c994431)
 
 **Simulation leg:** scripts/mc_cl1528_intake_refusal.py
 

@@ -3,53 +3,60 @@
  "note": "research/R-CL1528-delisted-names-hunt-four-steps.md",
  "rows": [
   {
+   "key": "0b7ce51b145b790e",
+   "url": "https://support.kraken.com/articles/asset-delistings-july-2026",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Rests on S01/S02 pages, seen only via summaries",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
+  },
+  {
    "key": "4fc49bb2a027f8d3",
    "url": "https://www.mdpi.com/1911-8074/19/8/599",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote and 609 coins via summary only",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Section 3.4 quote and 609 coins via summarizer only",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   },
   {
    "key": "882e56cac40474fd",
    "url": "https://arxiv.org/html/2510.14435v4",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote and 29,230 count via summary only",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Quote and 29,230 inactive coins via summarizer only",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
+  },
+  {
+   "key": "9ab2a586bcfe7103",
+   "url": "https://support.kraken.com/articles/asset-delistings-july-2026",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool summary only; 15 names and both quotes consistent",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   },
   {
    "key": "b2b6453ea18b6176",
    "url": "https://www.readkong.com/page/the-rise-and-fall-of-cryptocurrencies-3894550",
    "verdict": "SUMMARY-ONLY",
-   "why": "Abstract quote and 1,082 coins via summary only",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Abstract quote and 1,082 coins reported via summarizer only",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   },
   {
    "key": "b305ff69497467ac",
    "url": "https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/corporate-actions",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote reported via summary only, not verbatim text",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
-  },
-  {
-   "key": "b457f9d1e9d60c8b",
-   "url": "https://support.kraken.com/articles/asset-delistings-july-2026",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Quotes seen only via summary; notice lists 21 assets, not 15",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Delistings quote reported by summarizer, not verbatim",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   },
   {
    "key": "ee3b8ad937d94ee4",
    "url": "https://support.kraken.com/articles/eos-transition-to-vaulta",
    "verdict": "SUMMARY-ONLY",
-   "why": "Delisting/1:1 seen via summary; date wording not shown",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Summary wording differs; '2PM UTC' unseen; 1:1 conversion reported",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   },
   {
    "key": "ef82dc0143f1c249",
    "url": "https://www.cambridge.org/core/product/FBA15C0054A0B4A27D983E307A64149F/core-reader",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote reported by summary; page only partly read",
-   "run": "b100d7e2-2e9f-46b6-be6e-1823ef2fef53"
+   "why": "Quote reported in Introduction via summarizer, not verbatim",
+   "run": "54997e21-24ec-4cfb-aa27-23a1c304a471"
   }
  ],
  "runs": [
@@ -61,6 +68,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 7
+  },
+  {
+   "session_id": "54997e21-24ec-4cfb-aa27-23a1c304a471",
+   "cost_usd": 0.1397696,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
   }
  ]
 }
