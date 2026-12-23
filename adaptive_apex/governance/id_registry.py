@@ -3674,6 +3674,13 @@ CL_DISPOSITION: dict = {
     # F119 / CL-1564 (session A15, 2026-12-23, ledger addendum 1929): the merge-forward no longer puts back a row the
     # shared copy received and then edited (the route records delivery; the walk holds there). Build 93547e82
     "1564": FOLDED_DONE,
+    # F70 (session A7, 2026-12-23, ledger addenda 1879, 1889, 1920, 1922): CL-1549 misplaced_prints deletes only what a
+    # stale print can be (93fb4eea); CL-1552 round 5d follows that identity (c0e5c44e); CL-1520 the S9 plant both
+    # defences off as RULED (f6266ddf, 1916); CL-1522 re-diagnosed, E0 as RULED (1921). The switch landed 043a5621.
+    "1549": FOLDED_DONE,
+    "1552": FOLDED_DONE,
+    "1520": FOLDED_DONE,
+    "1522": FOLDED_DONE,
 }
 
 
