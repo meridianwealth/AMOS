@@ -213,3 +213,47 @@ that way.
 reference with like runs) agree that the vote needs a shared reference and comparable runs. They disagree on
 whether any single-ratio vote can attribute per-gate noise (source 7, B). That is why replay R carries the
 overturn rule.
+
+## 5. Step 4 results — the gate run against section 4 (2026-12-23)
+
+**Read against the pre-registration at 3150a3655 and the gate at 3e6c1ce9e.** The gate had one correction before
+any scored seed, at 029324ca5: its synthetic verdict rows carried the day under the wrong key. It was found on the
+unscored smoke seed 1, and no rule moved. Record:
+`artifacts/f257_vote_reference/gate_20261223_seeds_257_1634_fresh_20261223.json`. Console:
+`research/data/R-F257-vote/gate_run.txt`.
+
+- **VERDICT RED. Seed 257 is VOID; seeds 1634 and 20261223 (fresh, the run day) PASS.**
+- **What voided it.** On seed 257, P1 (the machine slowed after the window) reads GATE: the gate is 2.04x and the
+  probe 1.96x CPU and 1.98x FILE. The machine and the gate moved by the same factor, and ±5% jitter decides the
+  strict comparison `max(parts) >= g`. **The rule has no tolerance on its own comparison, so a true machine
+  slowdown reads GATE about half the time.** CL-1087's old vote had the same edge: its plant P1 avoided it only by
+  planting the probe at 2.2x against an overrun of 2.0x.
+- Every other plant read as stated on all three seeds, and today's reader was wrong on every plant on every seed.
+  T1 printed no line, and T2 read STEADY.
+- **Replay R (live record, 2026-12-08..23): no overturn.** No gate flips MACHINE<->GATE.
+  - mc_f12_station, mc_f21_commit_route, mc_f46_register_shape, mc_f102_averaged_trading, mc_hunt_by_shape,
+    mc_executor and mc_f100_vault_readers read STEADY from 12-19 on. Their October figure is printed with no vote
+    word.
+  - mc_f56_done_credit reads GATE (GREEN median 1.30x the window, probe about 1.0x), and so do mc_cl460_label_drift
+    (from 12-21) and mc_f151_hook_upkeep.
+  - mc_f91_session_accountability and five others read NO VOTE by count.
+  - Through 12-13 every gate reads BASELINE FORMING. On 12-14..18 every gate reads NO VOTE, because no after-window
+    GREEN runs exist yet.
+- **Plant tests on the build:** 18 collected, 17 passed. The failure is P1 at seed 257, the same edge
+  (`research/data/R-F257-vote/plants_on_build.txt`). On HEAD all 10 F257 nodes were RED
+  (`research/data/R-F257-vote/plants_on_head.txt`).
+
+**Where a build does not move the verdict, that is the finding (R3):** the same-window reference is right (the
+replay is stable and no plant other than P1 failed), but a vote between two noisy ratios needs a tolerance.
+
+## 6. Repair pre-registration, committed alone before the repair (2026-12-23)
+
+**One change, nothing else:** MACHINE when `max(parts) >= g / BAND`, i.e. the probe explains the gate's move to
+within the same ±10% band. Otherwise GATE. **BAND is reused (1.10), not new.** Everything else in section 4
+stands: the plants, twins, replay, overturn rule and seeds 257 and 1634, plus the run day.
+- **P1 must read MACHINE** on all seeds.
+- **P2 (probe 1.0x, gate 2.0x)** must still read GATE: 1.0 < 2.0/1.1.
+- **P5 (CPU 1.0x, gate 2.0x, FILE n/a)** must still read GATE.
+- **A new plant, P7 (the gate grew a little more than the machine):** probe 1.5x, gate 2.0x, so 1.5 < 2.0/1.1 =
+  1.82. It must read GATE. This keeps the tolerance from swallowing a gate that grew beyond the machine.
+- VOID rule as in section 4.

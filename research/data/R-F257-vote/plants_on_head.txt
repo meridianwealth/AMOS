@@ -1,0 +1,364 @@
+FFFFFFFFFF                                                               [100%]
+================================== FAILURES ===================================
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P1] _________
+
+name = 'P1'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P1'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+        elif name == "T1":
+            prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
+                                                  1000.0, "", False)
+        else:                                                       # T2
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000), 1000.0, MP.STEADY
+>       line = GB.window_vote_line(GATE, vrs, prs, measured, "2026-10-28", R24["RUN_ON"], breached=breached)
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.gate_budgets' has no attribute 'window_vote_line'
+
+scripts\mc_f257_vote_reference.py:110: AttributeError
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P2] _________
+
+name = 'P2'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P2'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+        elif name == "T1":
+            prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
+                                                  1000.0, "", False)
+        else:                                                       # T2
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000), 1000.0, MP.STEADY
+>       line = GB.window_vote_line(GATE, vrs, prs, measured, "2026-10-28", R24["RUN_ON"], breached=breached)
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.gate_budgets' has no attribute 'window_vote_line'
+
+scripts\mc_f257_vote_reference.py:110: AttributeError
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P3] _________
+
+name = 'P3'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P3'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+>                                       1000.0, MP.STEADY)
+                                                ^^^^^^^^^
+E           AttributeError: module 'adaptive_apex.health.machine_probe' has no attribute 'STEADY'
+
+scripts\mc_f257_vote_reference.py:98: AttributeError
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P4] _________
+
+name = 'P4'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P4'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+>           prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+                                                                                                                  ^^^^^^^^^^
+E           AttributeError: module 'adaptive_apex.health.machine_probe' has no attribute 'NO_VOTE'
+
+scripts\mc_f257_vote_reference.py:100: AttributeError
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P5] _________
+
+name = 'P5'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P5'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+        elif name == "T1":
+            prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
+                                                  1000.0, "", False)
+        else:                                                       # T2
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000), 1000.0, MP.STEADY
+>       line = GB.window_vote_line(GATE, vrs, prs, measured, "2026-10-28", R24["RUN_ON"], breached=breached)
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.gate_budgets' has no attribute 'window_vote_line'
+
+scripts\mc_f257_vote_reference.py:110: AttributeError
+________ test_plant_reads_as_pre_registered_and_today_reads_wrong[P6] _________
+
+name = 'P6'
+
+    @pytest.mark.parametrize("name", ["P1", "P2", "P3", "P4", "P5", "P6"])
+    def test_plant_reads_as_pre_registered_and_today_reads_wrong(name):
+>       row = _gate().plant(257, name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P6'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+>           prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+                                                                                                                  ^^^^^^^^^
+E           AttributeError: module 'adaptive_apex.health.machine_probe' has no attribute 'STEADY'
+
+scripts\mc_f257_vote_reference.py:104: AttributeError
+_____________________ test_twin_no_breach_prints_no_line ______________________
+
+    def test_twin_no_breach_prints_no_line():
+>       row = _gate().plant(257, "T1")
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'T1'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+        elif name == "T1":
+            prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
+                                                  1000.0, "", False)
+        else:                                                       # T2
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000), 1000.0, MP.STEADY
+>       line = GB.window_vote_line(GATE, vrs, prs, measured, "2026-10-28", R24["RUN_ON"], breached=breached)
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.gate_budgets' has no attribute 'window_vote_line'
+
+scripts\mc_f257_vote_reference.py:110: AttributeError
+___________________ test_twin_flat_with_breach_reads_steady ___________________
+
+    def test_twin_flat_with_breach_reads_steady():
+>       row = _gate().plant(257, "T2")
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'T2'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+        elif name == "T1":
+            prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
+                                                  1000.0, "", False)
+        else:                                                       # T2
+>           prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000), 1000.0, MP.STEADY
+                                                                                                                  ^^^^^^^^^
+E           AttributeError: module 'adaptive_apex.health.machine_probe' has no attribute 'STEADY'
+
+scripts\mc_f257_vote_reference.py:109: AttributeError
+______________________ test_a_red_never_enters_a_median _______________________
+
+    def test_a_red_never_enters_a_median():
+        from adaptive_apex.health import gate_budgets as GB
+        g = _gate()
+        import random
+        rng = random.Random(1)
+        prs = g.probe_rows(rng, 1.0, 1.0, 0)
+        base = g.verdict_rows(rng, 5, 1000, 5, 1000)
+        with_reds = base + [{"gate": g.GATE, "verdict": "RED", "seconds": 1.0, "run_on": "2026-12-17"}] * 50
+>       a = GB.window_vote_line(g.GATE, base, prs, 1000.0, "2026-10-28", "2026-12-21")
+            ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.gate_budgets' has no attribute 'window_vote_line'
+
+tests\test_f257_vote_reference.py:49: AttributeError
+________________ test_the_october_figure_carries_no_vote_word _________________
+
+    def test_the_october_figure_carries_no_vote_word():
+        from adaptive_apex.health import gate_budgets as GB
+>       line = _gate().plant(257, "P6")["got"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f257_vote_reference.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+seed = 257, name = 'P6'
+
+    def plant(seed: int, name: str) -> dict:
+        rng = random.Random(f"{seed}:{name}")
+        k = R24["RUNS_PER_SIDE"]
+        breached = True
+        if name == "P1":
+            prs, vrs, measured, want = probe_rows(rng, 2.0, 2.0, 0), verdict_rows(rng, k, 1000, k, 2000), 500.0, MP.MACHINE
+        elif name == "P2":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                        500.0, MP.GATE)
+        elif name == "P3":
+            prs, vrs, measured, want = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000, (20.0, 22.0)),
+                                        1000.0, MP.STEADY)
+        elif name == "P4":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, 1, 1000, k, 2000), 1000.0, MP.NO_VOTE
+        elif name == "P5":
+            prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
+        elif name == "P6":
+>           prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+                                                                                                                  ^^^^^^^^^
+E           AttributeError: module 'adaptive_apex.health.machine_probe' has no attribute 'STEADY'
+
+scripts\mc_f257_vote_reference.py:104: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P1]
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P2]
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P3]
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P4]
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P5]
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P6]
+FAILED tests/test_f257_vote_reference.py::test_twin_no_breach_prints_no_line
+FAILED tests/test_f257_vote_reference.py::test_twin_flat_with_breach_reads_steady
+FAILED tests/test_f257_vote_reference.py::test_a_red_never_enters_a_median - ...
+FAILED tests/test_f257_vote_reference.py::test_the_october_figure_carries_no_vote_word
+10 failed in 3.63s

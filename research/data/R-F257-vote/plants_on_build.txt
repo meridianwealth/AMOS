@@ -1,0 +1,3 @@
+=========================== short test summary info ===========================
+FAILED tests/test_f257_vote_reference.py::test_plant_reads_as_pre_registered_and_today_reads_wrong[P1]
+1 failed, 17 passed in 7.18s
