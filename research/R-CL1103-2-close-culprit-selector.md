@@ -16,7 +16,9 @@ carries the research; nothing is built while the hold stands.
 
 ~~**Four-step: step 1 of 4**~~ *(struck 2026-12-23: step 2 landed, section 3)*
 
-**Four-step: step 2 of 4**
+~~**Four-step: step 2 of 4**~~ *(struck 2026-12-23: step 3 landed, section 4)*
+
+**Four-step: step 3 of 4**
 
 ## 1. Route (R4)
 
@@ -148,3 +150,57 @@ consequence; CL-677 widened check T only; 24e394f9 keeps scanners off in the bui
 is right in kind and must see what the test reads. The disagreement is an **unbuilt intent**: CL-599 meant the
 filter to be "what the failing test reaches" (its own source's criterion), and built it as import closure, which
 for a census is not what the test reaches; CL-677 then built the folder reach for T and not for the finder.
+
+## 4. Step 3: options refined, and the recommendation
+
+**The seam already exists.** `red_cause_probe.close_causes` takes `select_tests` as a parameter and defaults it to
+`test_select.select` (lines 174, 210-212). `adaptive_apex/governance/handoff_check.select_tests` (line 1041) is check
+T's own composition: closure, then `test_scanners.scanners` under `SCANNER_RULE` (CL-677), with its own fallbacks.
+The caller, `tools/handoff_check.py:47`, passes no selector. So the fix is a wiring, not a new selector.
+
+**Options, refined and broken.**
+- **C0, keep.** Broken in step 1.
+- **C1, the finder selects with check T's selector:** `tools/handoff_check.py` passes
+  `select_tests=lambda paths: HC.select_tests(list(paths))` to `close_causes`. One selector serves both the run and
+  the search, so a red check T selected by folder scan has the commit that put a file in that folder in its
+  timeline. `red_cause_probe` stays free of `handoff_check` (CL-601's purity: the import stays at the tool's edge).
+  Survives: 6 of 6 known culprits, 11 of 11 replayable windows within 14 probes.
+- **C2, C1 plus the census walks** (`suite_time.STORE_CENSUS` and the loop reach) per commit. Broken on cost: the loop
+  reach is "about a minute" (`suite_time.loop_reach_files` docstring) and the finder runs the selector once per
+  commit, up to several hundred per close. The CL-1104 test's reds (24 UNKNOWN) are the case it would serve; they
+  are named as a leftover, not built.
+- **C3, no filter: bisect every first-parent code commit.** Broken: the merged windows the record names exceed 1,024
+  states ("N commits in the window need N probes, over the budget of N"), and it drops the saving the sources
+  measure (Fonte: 93%).
+- **C4, rank by selection instead of excluding (Henderson's prior).** Broken on scope: it is a Bayesian search in place
+  of the deflaked bisection, which `research/R-CL599-close-results-reach.md` section 6 already carries as an E item.
+  Not this row.
+
+**RECOMMENDATION (CL-1103, CL-1390): C1, PROVISIONAL as R-CL1103-2.** What it does that the check does not require:
+CL-1103 and CL-1390 ask for the BUILDER to select whole-tree tests; C1 does not prevent the first red. It gives every
+file-reading red an owner the moment it lands: the closer whose close runs it is told PEER with the commit, the
+session and its cluster, and `red_cause.peer_draft` drafts the row, so the culprit's session fixes it rather than
+every queued close reading UNKNOWN until someone re-reads it by hand (CL-1380 and CL-1599 were each re-read by hand).
+That is A12's option 1c made concrete, with no read index and no new number. **It does not close CL-1390 by
+itself:** the builder's set still misses `test_decline_staleness`. CL-1390 stays OPEN with C1 as its route-around,
+unless Hussain rules that an owned red on the close is enough (that question is R-CL1103-2's second part, (ii)).
+If Hussain says no to (i), the revert is to drop the one keyword argument.
+
+**Break-test before adopting (addendum 411's seven), on C1.**
+1. *Reused holdout:* the six culprits and eleven windows are the step-1 measurement; the gate scores on the record's
+   other reds (the PEER and OWN ones, located today) as the twin, and on windows the step-1 run did not read.
+2. *Hindsight labels:* the culprits are the commits the record or a fix commit names (CL-1380, CL-1381, CL-1599,
+   c774030d, CL-1091), not read off the tests.
+3. *Small N per cell:* 6 culprits, 11 windows. No rate is claimed beyond the counts.
+4. *Uncounted trials:* C0 to C4 counted here; the gate's arms are fixed in the pre-registration.
+5. *Cost differences:* the wide selector adds `test_scanners.scanners` per commit (cached by `test_index_cache`,
+   CL-754) and can add probes (single_history_channel: 12 against today's 0 located). Measured in the gate, in probes.
+6. *A settled ruling it re-opens:* none. 24e394f9 keeps scanners off in the builder's focused set; this leaves that
+   set unchanged. CL-677 put scanners in check T. CL-599's filter is kept, widened to its own source's criterion.
+7. *An existing module it duplicates:* none; it reuses `handoff_check.select_tests` instead of writing a third
+   selector. `capability_inventory --check culprit` names `red_cause`, `batch_close`, `standing_drafts` and two gates:
+   none selects commits.
+
+**Agreement so far (steps 1 to 3):** the stores (5 of 6 culprits dropped) and the sources (a reach filter must see
+what the test reads; Fonte's stated limit) agree that the finder's filter is the gap. They disagree on one point: no
+source measures glob or listing reads, so that leg rests on our own 6 of 6.
