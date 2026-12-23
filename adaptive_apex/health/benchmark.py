@@ -4352,6 +4352,9 @@ FAULT_CLASS: Dict[str, str] = {
     # test_fix_blast reads newest blast by file name vs newest addendum by
     # rindex; board SKIPPED rows count as moved
     "CL-1628": "K12",
+    # a tool added after CL-853 sets no UTF-8 console before its main prints
+    # (gate_census.py)
+    "CL-1627": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
