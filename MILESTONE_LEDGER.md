@@ -130400,10 +130400,12 @@ FILES:
 RULINGS: none given. R-CL1407-1 (O2c ladder), R-CL1408-1 (record all, feed none) and R-CL1409-1 (who may write a PIN, PARK or LIFT) are READY and asked of Hussain through amos-assistant; this build stands on them PROVISIONALLY (F272 / CL-1043), and the two choices above are routed to amos-assistant with this report.
 
 LEFTOVERS:
-- Each learner feed (gamma, the shrunk ready rate, the screening yield) is a ruling at the phase boundary on the recorded figures. `OPEN - R-CL1408-1, asked`
-- The calibrated detector is blind to most real jumps on three-member yields; a detector on a less coarse signal is not built. `OPEN - R-CL1408-1 section 10, stated limit`
+- Each learner feed (gamma, the shrunk ready rate, the screening yield) is a ruling at the phase boundary on the recorded figures. ~~`OPEN - R-CL1408-1, asked`~~ `LIMIT — a boundary ruling on R-CL1408-1, asked; no row owed`
+- The calibrated detector is blind to most real jumps on three-member yields; a detector on a less coarse signal is not built. ~~`OPEN - R-CL1408-1 section 10, stated limit`~~ `LIMIT — R-CL1408-1 section 10, stated limit`
 - C-D5 is met only vacuously: no availability probe and no L2 machinery exist. `LIMIT - R-CL1407-1 stated limit`
 - The L1 finding feeds nothing until a ruling lets the index read it. `LIMIT - R-CL1407-1 stated limit`
-- The linkage 0.85 cuts nothing on patch baskets. `OPEN - CL-1408 (R-CL1409-taxonomy-importer)`
+- The linkage 0.85 cuts nothing on patch baskets. ~~`OPEN - CL-1408 (R-CL1409-taxonomy-importer)`~~ (CL-1408 is now DONE, so this has no open row; routed to amos-assistant for a door row, 2026-12-23) `LIMIT — measured in research/R-CL1409-taxonomy-importer.md, no row yet`
 
 FILES. Build d855fc84: `tools/manual_lane.py` (new), `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/fabric_ledger.py`, `tests/test_cl1409_lane_writer.py` (new), `research/data/R-CL1409-1/`. Build 1f6945f7: `adaptive_apex/prospecting/attention_ladder.py` (new), `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `tests/test_cl1407_attention_ladder.py` (new), `research/data/R-CL1407-1/`, `research/data/R-F327/focused_all_a14.txt`. Build 5438ef61: `adaptive_apex/prospecting/learner_report.py` (new), `adaptive_apex/prospecting/change_detector.py`, `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `.gitignore`, `tests/test_cl1408_learner_report.py` (new), `research/data/R-CL1408/`. Vault `05-build/open-items.md` (the four Status cells). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated correction, 2026-12-23 (session A14), from `tools/handoff_check.py` leg L:* three LEFTOVERS tags above were written `OPEN - ...`, which is not in the tag grammar (FIXED CL-n, RULING CL-n, CL-n, LIMIT, ROW). Each is struck and re-tagged in place; what each line says is unchanged.
