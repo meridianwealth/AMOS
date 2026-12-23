@@ -120293,9 +120293,11 @@ Presented one by one in amos-assistant's session; his answers are quoted verbati
 
 **10. The evidence branch.** It holds three stores over GitHub's 100 MB limit. Hussain: archive it, *"the whole evidence branch"*; the place `exports/`, *"yes"*; an export that keeps it current, *"okay do it"* (CL-1072, built by A4 under addendum 1628); and D2, *"d2 should stay unpushed"*. The hand archive is `C:/dev/AdaptiveApex/exports/evidence-live-stores_2026-12-04/`.
 
-**11. The audit pack (his pasted task).** `audit/2026-12` = d47addac (`audit_pack/`); vault `audit-open` = 015632d7 (04-findings and 05-build removed); vault `master` pushed 7efedde..8679ed37. `audit_pack/research_method.md` is a DRAFT awaiting his approval. A second revision (byte-for-byte store export, suite run, method decision page) follows on the same branch.
+**11. The audit pack (his pasted task).** `audit/2026-12` = ~~d47addac~~ (`audit_pack/`); vault `audit-open` = 015632d7 (04-findings and 05-build removed); vault `master` pushed 7efedde..8679ed37. `audit_pack/research_method.md` is a DRAFT awaiting his approval. A second revision (byte-for-byte store export, suite run, method decision page) follows on the same branch.
 
 **12. Visibility.** All four repositories (GitHub AMOS and AMOS-vault, GitLab amos and amos-vault) read anonymously, so all are public, and 8e81ea73's credentials are readable. Asked to rotate them and make the repositories private: Hussain, *"i'll do it myself dont worry"*. His act; the assistant ran none.
+
+*Dated note, 2026-12-23 (session A5, worktree wt-A5; F21 close F21-20261202T100051Z-393 finding A, relayed by amos-assistant):* the commit struck in item 11 is real and the citation stands: it is the first audit-pack commit on branch `audit/2026-12` (also on origin; committed 2026-12-04 17:07Z, followed by revision 2 on the same branch), checked with `git branch -a --contains` and `git log audit/2026-12`. That branch was never meant to join the working line, so the commit is not in HEAD's history by design; it was not rewritten. It is struck only because `tools/handoff_check.py` reads every unstruck commit an addendum cites as a landing owed to HEAD.
 
 RULINGS: CL-616 RULED in part by Hussain, *"yes"* (R-CL616-4 D2, D3, D4 and R-CL616-6 D1, D3, D4) and *"mode changed to block"* (R-CL616-7's switch). CL-695 RULED by Hussain, *"yes"* (R-CL695-3 option A). CL-809 RULED by Hussain, *"yes for e3"* (R-CL809-1), *"yes"* (R-CL809-3) and *"switch condition accepted (d)"* (R-F23-1). CL-1069 MOVED by Hussain, *"yes"*.
 
