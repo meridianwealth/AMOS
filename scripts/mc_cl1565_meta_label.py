@@ -128,7 +128,7 @@ def _model(arm: str, seed: int):
     from sklearn.ensemble import RandomForestClassifier
     if arm == "MRF":
         return RandomForestClassifier(n_estimators=100, max_depth=3, min_samples_leaf=20,
-                                      random_state=seed, n_jobs=1)
+                                      random_state=seed % 2 ** 32, n_jobs=1)
     return LogisticRegression(C=1.0, max_iter=2000)  # L2 is the default
 
 
