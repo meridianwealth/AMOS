@@ -1,0 +1,21 @@
+  landing turn WAIT A9 safe_commit: 30 s; held by pid 79636 A15 safe_commit since 2026-12-23T21:15:10Z
+  landing turn WAIT A9 safe_commit: 61 s; held by pid 53740 A3 safe_commit since 2026-12-23T21:16:55Z
+  landing turn TAKEN after 68 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over bb5590742
+  artifacts/gates/mc_cl1633_step_budget_2026-12-23.json  +252 -0  from worktree
+    bytes 0 -> 6,165, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1633-nightly-step-budget.md  +58 -1  from worktree
+    bytes 19,574 -> 23,843, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/gate.out.txt  +4 -0  from worktree
+    bytes 0 -> 4,932, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/safe_commit_gate.out.txt  +7 -0  from worktree
+    bytes 0 -> 1,023, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/safe_commit_prereg.out.txt  +9 -0  from worktree
+    bytes 0 -> 677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 37d25343b5cec0651a9f83cb261b2b4743039334 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 37d25343b
+  shared tree artifacts/gates/mc_cl1633_step_budget_2026-12-23.json: CREATED
+  shared tree research/R-CL1633-nightly-step-budget.md: MERGED
+  shared tree research/data/R-CL1633/gate.out.txt: CREATED
+  shared tree research/data/R-CL1633/safe_commit_gate.out.txt: CREATED
+  shared tree research/data/R-CL1633/safe_commit_prereg.out.txt: CREATED
