@@ -1,0 +1,158 @@
+{
+ "R24": {
+  "red": [
+   "P1: 12 runs of USD 0.95 in a day: O1 admits 11 (10.45, over USD 10), O3 ends at most USD 10"
+  ],
+  "green": [
+   "T1: 5 runs of USD 0.50 read the same under O1 and O3"
+  ],
+  "same_path": "data/alerts/asks.jsonl total_cost_usd, the field adaptive_apex/alerts/ask.py records per run",
+  "seeds": {
+   "fixed": [
+    1535,
+    15351
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "days": 15,
+ "runs": 63,
+ "K1": {
+  "runs_cut_by_o3": 4,
+  "spend_in_cut_runs": 5.443
+ },
+ "K2": {
+  "o1_max_over_10": 0.0,
+  "o3_max_over_10": 0.0
+ },
+ "K3": {
+  "days_over_10": 0,
+  "runs_over_2": 0
+ },
+ "plants": {
+  "P1_o1": 10.45,
+  "P1_o3": 10.0,
+  "T1": [
+   2.5,
+   2.5
+  ]
+ },
+ "bootstrap_14_asks_a_day": {
+  "1535": {
+   "o1_p95_over": 0.0,
+   "o1_max_over": 0.2058,
+   "o3_p95_over": 0.0,
+   "o3_max_over": 0.0
+  },
+  "15351": {
+   "o1_p95_over": 0.0,
+   "o1_max_over": 0.2676,
+   "o3_p95_over": 0.0,
+   "o3_max_over": 0.0
+  },
+  "23122034": {
+   "o1_p95_over": 0.0,
+   "o1_max_over": 0.1521,
+   "o3_p95_over": 0.0,
+   "o3_max_over": 0.0
+  }
+ },
+ "per_day": {
+  "2026-10-04": {
+   "o1": 2.9267,
+   "o3": 2.9267,
+   "o3_cut": 0,
+   "runs": 7
+  },
+  "2026-10-05": {
+   "o1": 9.8169,
+   "o3": 8.3775,
+   "o3_cut": 3,
+   "runs": 10
+  },
+  "2026-10-08": {
+   "o1": 1.0037,
+   "o3": 1.0,
+   "o3_cut": 1,
+   "runs": 1
+  },
+  "2026-10-12": {
+   "o1": 1.2199,
+   "o3": 1.2199,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-10-19": {
+   "o1": 1.5896,
+   "o3": 1.5896,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-10-26": {
+   "o1": 1.1887,
+   "o3": 1.1887,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-11-02": {
+   "o1": 1.3578,
+   "o3": 1.3578,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-11-09": {
+   "o1": 1.3643,
+   "o3": 1.3643,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-11-16": {
+   "o1": 1.5889,
+   "o3": 1.5889,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-11-23": {
+   "o1": 0.7826,
+   "o3": 0.7826,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-11-30": {
+   "o1": 0.7709,
+   "o3": 0.7709,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-12-07": {
+   "o1": 0.7485,
+   "o3": 0.7485,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-12-14": {
+   "o1": 0.6002,
+   "o3": 0.6002,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "2026-12-21": {
+   "o1": 0.6265,
+   "o3": 0.6265,
+   "o3_cut": 0,
+   "runs": 4
+  },
+  "undated": {
+   "o1": 0.2516,
+   "o3": 0.2516,
+   "o3_cut": 0,
+   "runs": 1
+  }
+ },
+ "verdicts": {
+  "P1": true,
+  "T1": true,
+  "K3_no_reopen": true
+ },
+ "VERDICT": "GREEN"
+}

@@ -107,3 +107,17 @@ Section 4's pre-registration landed in the same commit as step 3 (0c539730), so 
 The recommendation stands as section 5 states it, and section 5's Agreement line applies unchanged.
 
 **Agreement:** unchanged from section 5. The code, the record and the research agree on O1. They disagree only on the simulated tail (addendum 1259's 1.09 against this replay's 0.06 to 0.81), because of the assumed cost distribution, which does not move the recommendation.
+
+## 8. Results, run 3 (gate 096c5049, pre-registration 90182c79)
+
+**Simulation leg:** scripts/mc_cl1535_day_trigger.py
+
+The gate was re-committed after the re-registration. Only its docstring changed, to name 90182c79; the logic is byte-identical to f5133281.
+
+`py -3.14 scripts/mc_cl1535_day_trigger.py --seed 23122034` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1535_day_trigger/run3_2026-12-23.json`.
+- Every deterministic figure equals runs 1 and 2: K1, 4 runs cut by O3 (USD 5.44); K2, no day over USD 10; K3, no re-open.
+- The bootstrap's worst O1 day overshoot is USD 0.21 and 0.27 (fixed seeds) and 0.15 (fresh seed).
+
+The recommendation (O1) stands.
+
+**Agreement:** unchanged from section 5. The code, the record and the research agree on O1. They disagree only on the simulated tail, which does not move the recommendation.
