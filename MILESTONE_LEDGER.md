@@ -132618,3 +132618,16 @@ LEFTOVERS:
 - redesign the opening-auction entry bound from each trade's own risk (volatility now, declared stop or target when strategies carry one), four-stepped with its missed-trade cost, and return it as a ruling — `CL-1559`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1996 — R-CL1524-1 (CL-1524) RULED by Hussain: a gate run whose fresh seed collapsed into a fixed one does NOT fail (R-24's reading stands); the commit-time refusal of a colliding seed declaration, built provisionally by A6 at 02115540, is confirmed (F360, session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A13's four-step note `research/R-CL1524-fresh-collapsed-four-steps.md`, READY on `tools/ask_readiness.py`. Put to him in plain words: every gate runs fixed seeds plus one fresh seed from the day's date, and on some days the date gives the same number as a fixed seed, so the fresh try is not new; since 2026-12-01 there were 17 such days across 7 gates, and `mc_f67_rule_forms` collides on every day from 12-21 to 12-31; the recommendation was not to fail such a run (it keeps its result with the collapse recorded, as R-24 reads today) and instead to refuse a gate's seed declaration at commit time when its days collide, as A6 had built provisionally at 02115540 (addendum 1939); worked example: `mc_f67_rule_forms` would have been refused when committed. Asked "Don't fail collapsed runs, and keep A6's commit-time check?" His answer, verbatim: "yes".*
+
+RULINGS: R-CL1524-1 (CL-1524) — RULED by Hussain, 2026-12-23: *"yes"* (a fresh_collapsed run is recorded and not failed, R-24 (a) unchanged; O3, the commit-time refusal of a colliding seed declaration for gates written from the cutover on, as built at 02115540, is confirmed, with O1's run-time record kept beside it.)
+
+**Basis.** No new figure; the collision counts are derived from data (A13's census `research/data/R-CL1524/collision_census_2026-12-23.txt`).
+
+LEFTOVERS:
+- none beyond the row's fold under its own cluster — `CL-1524`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
