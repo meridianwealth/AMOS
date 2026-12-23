@@ -100,3 +100,15 @@ It tests the recommendation's load-bearing claim: that O5 (i) becomes a carrier 
 **What the results add that step 3 did not state.** Fixing the reader carries 20 of 44, not most of them. **15 are asks raised outside any provisional**, in LEFTOVERS, proposals or questions put to him: no reader would present them even with the fix. Under the recommendation's own refinement 3 ("any the re-read finds"), each takes a door row whose Needs-a-ruling cell reads YES, owned by amos-assistant, so the rulings sitting presents it. That follows step 3; it is not a new option, and the recommendation stands.
 
 **READY state:** to be read by `tools/ask_readiness.py` on this note at its results commit. The recommendation and the provisional reading in refinement 1 go to amos-assistant.
+
+## 6. The gate re-read after CL-1523 (2026-12-23, session A13; relayed from A12 by amos-assistant)
+
+**The report.** `scripts/mc_cl1459_ask_carrier.py` reads GREEN with the shipped module and RED with A12's CL-1523 build (c3ad2bd0). Eight K1 rows (CL-1262, 1403, 1198, 1263 and 1142, ratified in addendum 1923; CL-1346 and 1184 in 1926; CL-558 through R-CL733-1 at 1294) are no longer listed unsettled.
+
+**Routed (R4).** Step 6, the ledger, answers it: those provisionals were ratified on 2026-12-23, after this gate measured on 2026-12-22. K1's expectation, "listed unsettled", described the world of 2026-12-22. P1 and P2's "today's reader misses the wording" likewise describes the reader before CL-1523. **Neither A12's build nor the ratifications is a defect: the gate's expectation is stale.** It is a dated research gate, not a regression guard, and nothing about the check was changed to accommodate A12's build (R3).
+
+**The repair (ARCH-06 §46.3's route, a separate act from any build).** The gate now replays the world it was scored on by default: the ledger and `governance_interval` as at its results commit 5ebca047 (`--rev`, default 5ebca047). `--rev live` gives today's reading, which is expected to differ.
+- Measured on this tree: pinned, `--seed 23122030` reads **VERDICT GREEN** (K1 20 of 20 listed unsettled; P1 and P2 as pre-registered), reproducing the recorded results.
+- `--rev live` reads RED on K1 (12 of 20 listed): those eight were ruled.
+
+**What it means for R-CL1459-1's recommendation.** Nothing is weakened. The eight are no longer asks at all, because they were answered, so the settled rows that cite them can now be read `none` with the ratifying addendum as basis.

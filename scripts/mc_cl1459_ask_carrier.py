@@ -42,6 +42,31 @@ T2 = "none yet. R-CL1223-1's grammar (PROVISIONAL, addendum 1782) is used as it 
 
 _TODAY = G.made_provisional
 
+#: Repair, 2026-12-23 (session A13; ARCH-06 §46.3's route, a separate act from any build): the gate is a DATED
+#: research gate. Its K1 expected the 2026-12-22 provisionals to read unsettled, and P1/P2 expected the shipped
+#: reader to miss the ledger's wording; both describe the world before CL-1523 (A12, c3ad2bd0) and before the
+#: blanket confirms of addenda 1923/1926. By default it now replays the world it was scored on, at its results
+#: commit; `--rev live` gives today's reading, which is EXPECTED to differ once the fix ships
+#: (research/R-CL1459-1-ask-carrier-four-steps.md, section 6).
+PINNED_REV = "5ebca047"
+
+
+def _git_show(rev: str, path: str) -> str:
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    return subprocess.run(["git", "-C", str(root), "show", f"{rev}:{path}"], capture_output=True,
+                          check=True).stdout.decode("utf-8", "replace")
+
+
+def _pinned_module(rev: str):
+    import types
+    m = types.ModuleType("adaptive_apex.health.governance_interval_pinned")
+    m.__package__ = "adaptive_apex.health"
+    m.__file__ = f"<{rev}:adaptive_apex/health/governance_interval.py>"
+    sys.modules[m.__name__] = m
+    exec(compile(_git_show(rev, "adaptive_apex/health/governance_interval.py"), m.__file__, "exec"), m.__dict__)
+    return m
+
 
 def candidate_made(line: str) -> bool:
     return _TODAY(line) or bool(_NEAR.search(line))
@@ -68,8 +93,16 @@ def _listed(ledger: str, build_order: str, reader) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--rev", default=PINNED_REV,
+                    help="replay the world the gate was scored on: the ledger and governance_interval as at this "
+                         "commit (default, the results commit); 'live' reads today's ledger and shipped reader")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    global G, _TODAY
+    if a.rev != "live":
+        G = _pinned_module(a.rev)
+        _TODAY = G.made_provisional
+        print(f"world pinned at {a.rev} (ledger and governance_interval as scored); --rev live for today's")
     ok = True
     for name, line, today, cand in (("P1", P1, False, True), ("P2", P2, False, True),
                                     ("T1", T1, False, False), ("T2", T2, False, True)):
@@ -78,7 +111,8 @@ def main(argv=None) -> int:
         ok &= hit
         print(f"{name}: today={t} candidate={c} {'as pre-registered' if hit else 'NOT AS PRE-REGISTERED'}"
               + (" (known over-count, reported)" if name == "T2" else ""))
-    ledger = (LIVE / "MILESTONE_LEDGER.md").read_bytes().decode("utf-8", "replace")
+    ledger = (_git_show(a.rev, "MILESTONE_LEDGER.md") if a.rev != "live"
+              else (LIVE / "MILESTONE_LEDGER.md").read_bytes().decode("utf-8", "replace"))
     from adaptive_apex.alerts.rulings import DEFAULT_VAULT
     bo_p = Path(DEFAULT_VAULT) / G.BUILD_ORDER_REL
     build_order = bo_p.read_bytes().decode("utf-8", "replace") if bo_p.exists() else ""
