@@ -1,0 +1,3 @@
+R-CL1468-2 R1/V1 records (session A4, worktree wt-A4; spend under standing approval addendum 1809): refetch 1 VERIFIED, 6 SUMMARY-ONLY (checker saw extracts only); verify 0 WRONG.
+
+Tests: none run (records).

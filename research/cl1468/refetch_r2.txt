@@ -1,0 +1,9 @@
+S01 SUMMARY-ONLY  https://ar5iv.labs.arxiv.org/html/2001.05811  Both s.4.5 quotes seen only via extract tool
+S02 SUMMARY-ONLY  https://ar5iv.labs.arxiv.org/html/2003.00584  Quotes plausible via extract; no verbatim page text seen
+S03 SUMMARY-ONLY  https://ar5iv.labs.arxiv.org/html/1411.2429  Quotes seen only via extract; tail 1,320 chars unread
+S04 SUMMARY-ONLY  https://ar5iv.labs.arxiv.org/html/2003.04824  Quotes and no-venue seen only via extract
+S05 VERIFIED      https://learn.microsoft.com/en-us/archive/blogs/askcore/windows-performance-monitor-disk-counters-explained  Raw page text holds both quotes; claim fits
+S06 SUMMARY-ONLY  https://bheisler.github.io/post/benchmarking-in-the-cloud  50% quote seen only via extract summary
+S07 SUMMARY-ONLY  https://pythonspeed.com/articles/consistent-benchmarking-in-ci  Sharing-resources quote seen only via extract summary
+wrote R-CL1468-2-j5-moving-level-four-steps.refetch.json: commit it with the note
+refetch exit 0

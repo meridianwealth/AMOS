@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "note": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+ "claims": [
+  {
+   "key": "02dd4c45b8d09f2f",
+   "claim": "Verdict, by the rule fixed in advance: NO WINDOW.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
+   "why": "Gate output: windows 0, NO WINDOW verdict",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "0318a372c098049e",
+   "claim": "Agreement: the census (20 hours, no window), the controls (J5 between 2.8x and 11.5x as the load moved) and the sources (step 2: measure quiet and wait; and the one that argued the other way, that quiet may never come) agree that J5's level",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "20-hour census half rests on note only",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "06090ee0d9716445",
+   "claim": "The 10x bar stands. Reason: the level holds near 13x when the estate is quiet and falls when its own heavy work runs (steps 1b and 3.1); neither CPU busy share nor disk busy can see that work, and a census can.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Recommendation reasoning only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "0e061dee4fa7c497",
+   "claim": "Option: O3 census window: read J5 only when the estate's own heavy jobs are below a bound, with a bounded wait; else UNMEASURED-LOAD, with a count that pages; Our stores (steps 1, 1b, 3.1): the level is near 13x when the estate is quiet (12",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Option table row only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "0f238a08729ba2e2",
+   "claim": "O3 FAILS for want of a window; the recommendation falls back to O1 (keep J5 RED, CL-469's bar standing). Not VOID: every pair published on its build arm.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "Verdict falls back to O1; void false",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "1015604143210f49",
+   "claim": "Round 1 (section 5, VOID) said the same of the night: no window in 10 hours, every printed census above H.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-22.txt",
+   "why": "round 1 crashed; census readings all above 100",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "123302c5ef77aa61",
+   "claim": "The finding that stays open and is NOT this ask: the estate is never quiet for 5 minutes, so any gate that needs an unloaded machine cannot get one in-tree; that is CL-1218's estate-cost row (the release gate's own ~46 gate-hours a night ar",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1218 is retirement route; no estate-cost row found",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "148affd90b720572",
+   "claim": "120 samples.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/estate_census_2026-12-22.jsonl",
+   "why": "File has exactly 120 rows",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "2953c8122c7fa3d4",
+   "claim": "Record artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json; console research/cl1468/gate_run_census_window_2026-12-23_r2.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
+   "why": "record and console both exist",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "3111d3d224479090",
+   "claim": "Minimum 115.2%, 10th percentile 254.6%, median 398.0%, maximum 2,263.6%; only 4 minutes at or under 150%, none at or under 100%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/census_window_r2_2026-12-23.jsonl",
+   "why": "Min 115.2, four rows at or under 150, max 2263.6",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "31ab894112874003",
+   "claim": "The ruled bar (10x, CL-469) is not moved by anything here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-469 kept 10x bar; r2 changes nothing",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "36198058f7bf83b3",
+   "claim": "Share of minutes at or under H: 0.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "share_census_under_H 0.0 in gate output",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "3f4c86e508d78033",
+   "claim": "4.0 h 486.7% -> 400.1%, 8 of 10, 11.53;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "control line matches exactly",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "40e47ba07b1890ef",
+   "claim": "Option: O2 disk-quiet wait; Our stores (steps 1, 1b, 3.1): disk load moves the OTHER arm; the natural level does not follow disk busy; Sources (step 2): Bulej s.4.5: different-bottleneck arms; Standing: broken",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Option table row only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "445d09e53668a31d",
+   "claim": "Recommendation for Hussain's ask: O1, keep J5 RED with CL-469's 10x bar standing. No new number enters a decision path (H and the wait bound are not proposed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
+   "why": "NO WINDOW, fall back to O1; no new numbers",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "4fd49769f58436f8",
+   "claim": "The quiet-day records (2026-10-22: 14.75x; addendum 1015's solo runs: 13.18x) are of the same kind.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1015 shows solo median 13.18; 14.75 not opened",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "53cc898a3299d7a4",
+   "claim": "They disagree only with the step-3 prediction, which the run refuted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
+   "why": "no window refutes the O3 wait prediction",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "651e91a99ccf1eb2",
+   "claim": "research/cl1468/estate_census_sampler.py, record research/cl1468/estate_census_2026-12-22.jsonl: every 30 s for an hour (2026-12-22 16:59-17:59Z), the python processes whose command line names a heavy job (pytest, a scripts/mc_ gate, a clos",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/estate_census_sampler.py",
+   "why": "Sampler code and 120-row jsonl match description and span",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "81b866b52a200a9d",
+   "claim": "Option: O1 keep J5 RED, CL-469's bar standing; Our stores (steps 1, 1b, 3.1): RED on every promotion since 2026-12-02; Sources (step 2): Daly: a static bar on a noisy measurement floods alerts; Standing: the fallback",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Option table row appears only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "8760bb3322d56327",
+   "claim": "Over 20 hours, night and day, the estate's own heavy jobs never once left a 5-minute gap under one core.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "round-1 census unrecoverable; only note supports 20 hours",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "99ab2c48be3f480e",
+   "claim": "Pooled 30 pairs: 66.7% holding, geomean 10.23.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "pooled 30 pairs 0.667, 10.228",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "a5ac31d5e5a9c529",
+   "claim": "R-CL1468-1's three CPU rounds ran that night, and pooled 51 of 54 pairs read at least 10x even with up to 32 CPU burners added.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
+   "why": "Only the research note states 51 of 54 pairs",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ac720097c5f85af2",
+   "claim": "O1 (keep RED) is the fallback if step 4 finds no window or finds J5 below 10x inside windows.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Fallback rule only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ad2deaa2f668a2f7",
+   "claim": "Hindsight labels: \"heavy\" is a list of command-line kinds fixed in the sampler before step 4; the bound on their CPU is fixed in the pre-registration before any step-4 run.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
+   "why": "Artifact records prereg bf201b6d and H=100; kinds fixed in sampler",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "b32812f66cfce34b",
+   "claim": "Uncounted trials: every J5 read so far is listed in R-CL1468-1 and here (3 CPU rounds, the ratio-bound round, the disk and mem samplers); none is scored by O3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Break-test statement only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "b6afdd6486710982",
+   "claim": "Controls (deciding nothing): 1.0 h census 331.4% -> 380.9%, 4 of 10 pairs holding, geomean 8.41;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "Control 331.4 to 380.9, 0.4 holding, geomean 8.412",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ba35ab394212ee0a",
+   "claim": "Simulation leg: scripts/mc_rcl1468_2_census_window.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1468_2_census_window.py",
+   "why": "script exists",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "bcb1a174c34feb65",
+   "claim": "CPU burners alone do not move it (rounds 1-3, step 1b); memory bandwidth does (step 1b).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Burner and memory finding only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "c55aac3c07d609a9",
+   "claim": "O3: J5 is read when a census of the estate's own heavy jobs shows their summed CPU at or under a bound, waiting at most a bound for such a window; if none comes, J5 reads UNMEASURED-LOAD (a named state the promotion carries, never GREEN) an",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "O3 specification only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "c79ad37ef35c9b69",
+   "claim": "Heavy jobs never stopped: 11-25 heavy processes in every sample; their summed CPU never fell below 173% (deciles 264-911%); machine busy share deciles 0.52-0.93.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/estate_census_2026-12-22.jsonl",
+   "why": "Heavy totals 11-25, min summed CPU 173.0",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "d0edb085e3811ba1",
+   "claim": "7.0 h 189.7% -> 375.9%, 8 of 10, 11.03.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "control line matches exactly",
+   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+  },
+  {
+   "key": "d870eaf1813661bc",
+   "claim": "Option: O4 a reference arm measured beside SHARED; Our stores (steps 1, 1b, 3.1): —; Sources (step 2): Bulej: a same-run reference cancels only same-bottleneck load; Standing: broken on CL-469 (1), a settled ruling",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Option table row only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ddfed82803a9e54f",
+   "claim": "Option: O6 (new) read J5 with the ESTATE paused: the gate takes an estate-wide lock that heavy jobs wait on for J5's 30 s; Our stores (steps 1, 1b, 3.1): would make its own window; Sources (step 2): none; Standing: refuted: a gate that stop",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "O6 refutation reasoning only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ebf8d200b55bca23",
+   "claim": "Census (research/cl1468/census_window_r2_2026-12-23.jsonl, 588 samples, one a minute): the estate's heavy work never fell to H = 100%.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/census_window_r2_2026-12-23.jsonl",
+   "why": "588 census rows; none at or under 100",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "f614bed51d12e6c9",
+   "claim": "That is the ask (46.3 route on CL-469's reading); the 10x bar of CL-469 (1) does not move.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "The ask framing appears only in research note",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "fb6e8290cd5f799c",
+   "claim": "But the night of 2026-12-18 was quiet: research/cl1468/busy_samples_2026-12-18.jsonl, 21:16-23:16Z, busy share deciles 0.054-0.216 (median 0.093).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/busy_summary_2026-12-18.txt",
+   "why": "720 samples 21:16-23:16Z, median 0.093, p05-p95 fit",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  },
+  {
+   "key": "ff64c79bee959dbc",
+   "claim": "A settled ruling it re-opens: CL-469 (2) READ SOLO, read as \"solo on the machine\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Ledger ruling 1012 exists; reading as machine-solo is note's",
+   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0",
+   "cost_usd": 0.5160327,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "16edc9cd-f39c-433f-91df-c616f3e65476",
+   "cost_usd": 0.3982581,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

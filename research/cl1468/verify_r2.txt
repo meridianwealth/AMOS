@@ -1,0 +1,39 @@
+VERIFIED     artifacts/mc_rcl1468_2_census_window/run Verdict, by the rule fixed in advance: NO WINDOW.
+LEAD         research/R-CL1468-2-j5-moving-level-four The 10x bar stands. Reason: the level holds near 13x when the estate i
+LEAD         research/R-CL1468-2-j5-moving-level-four Option: O3 census window: read J5 only when the estate's own heavy job
+VERIFIED     research/cl1468/gate_run_census_window_2 O3 FAILS for want of a window; the recommendation falls back to O1 (ke
+VERIFIED     research/cl1468/estate_census_2026-12-22 120 samples.
+VERIFIED     research/cl1468/census_window_r2_2026-12 Minimum 115.2%, 10th percentile 254.6%, median 398.0%, maximum 2,263.6
+VERIFIED     research/cl1468/gate_run_census_window_2 Share of minutes at or under H: 0.0.
+LEAD         research/R-CL1468-2-j5-moving-level-four Option: O2 disk-quiet wait; Our stores (steps 1, 1b, 3.1): disk load m
+VERIFIED     MILESTONE_LEDGER.md                      The quiet-day records (2026-10-22: 14.75x; addendum 1015's solo runs: 
+VERIFIED     research/cl1468/estate_census_sampler.py research/cl1468/estate_census_sampler.py, record research/cl1468/estat
+LEAD         research/R-CL1468-2-j5-moving-level-four Option: O1 keep J5 RED, CL-469's bar standing; Our stores (steps 1, 1b
+LEAD         research/R-CL1468-1-j5-on-a-shared-machi R-CL1468-1's three CPU rounds ran that night, and pooled 51 of 54 pair
+LEAD         research/R-CL1468-2-j5-moving-level-four O1 (keep RED) is the fallback if step 4 finds no window or finds J5 be
+VERIFIED     artifacts/mc_rcl1468_2_census_window/run Hindsight labels: "heavy" is a list of command-line kinds fixed in the
+LEAD         research/R-CL1468-2-j5-moving-level-four Uncounted trials: every J5 read so far is listed in R-CL1468-1 and her
+VERIFIED     research/cl1468/gate_run_census_window_2 Controls (deciding nothing): 1.0 h census 331.4% -> 380.9%, 4 of 10 pa
+LEAD         research/R-CL1468-2-j5-moving-level-four CPU burners alone do not move it (rounds 1-3, step 1b); memory bandwid
+LEAD         research/R-CL1468-2-j5-moving-level-four O3: J5 is read when a census of the estate's own heavy jobs shows thei
+VERIFIED     research/cl1468/estate_census_2026-12-22 Heavy jobs never stopped: 11-25 heavy processes in every sample; their
+LEAD         research/R-CL1468-2-j5-moving-level-four Option: O4 a reference arm measured beside SHARED; Our stores (steps 1
+LEAD         research/R-CL1468-2-j5-moving-level-four Option: O6 (new) read J5 with the ESTATE paused: the gate takes an est
+VERIFIED     research/cl1468/census_window_r2_2026-12 Census (research/cl1468/census_window_r2_2026-12-23.jsonl, 588 samples
+LEAD         research/R-CL1468-2-j5-moving-level-four That is the ask (46.3 route on CL-469's reading); the 10x bar of CL-46
+VERIFIED     research/cl1468/busy_summary_2026-12-18. But the night of 2026-12-18 was quiet: research/cl1468/busy_samples_20
+LEAD         research/R-CL1468-2-j5-moving-level-four A settled ruling it re-opens: CL-469 (2) READ SOLO, read as "solo on t
+LEAD         research/R-CL1468-2-j5-moving-level-four Agreement: the census (20 hours, no window), the controls (J5 between 
+VERIFIED     research/cl1468/gate_run_census_window_2 Round 1 (section 5, VOID) said the same of the night: no window in 10 
+UNVERIFIABLE MILESTONE_LEDGER.md                      The finding that stays open and is NOT this ask: the estate is never q
+VERIFIED     artifacts/mc_rcl1468_2_census_window/run Record artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json; co
+VERIFIED     MILESTONE_LEDGER.md                      The ruled bar (10x, CL-469) is not moved by anything here.
+VERIFIED     research/cl1468/gate_run_census_window_2 4.0 h 486.7% -> 400.1%, 8 of 10, 11.53;
+VERIFIED     artifacts/mc_rcl1468_2_census_window/run Recommendation for Hussain's ask: O1, keep J5 RED with CL-469's 10x ba
+VERIFIED     artifacts/mc_rcl1468_2_census_window/run They disagree only with the step-3 prediction, which the run refuted.
+LEAD         research/R-CL1468-2-j5-moving-level-four Over 20 hours, night and day, the estate's own heavy jobs never once l
+VERIFIED     research/cl1468/gate_run_census_window_2 Pooled 30 pairs: 66.7% holding, geomean 10.23.
+VERIFIED     scripts/mc_rcl1468_2_census_window.py    Simulation leg: scripts/mc_rcl1468_2_census_window.py
+VERIFIED     research/cl1468/gate_run_census_window_2 7.0 h 189.7% -> 375.9%, 8 of 10, 11.03.
+wrote R-CL1468-2-j5-moving-level-four-steps.verify.json: commit it with the note
+verify exit 0

@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+ "rows": [
+  {
+   "key": "285b4989962c6621",
+   "url": "https://ar5iv.labs.arxiv.org/html/2001.05811",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both s.4.5 quotes seen only via extract tool",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "70b930d5cc2341c4",
+   "url": "https://pythonspeed.com/articles/consistent-benchmarking-in-ci",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sharing-resources quote seen only via extract summary",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "b296a535485c9c88",
+   "url": "https://ar5iv.labs.arxiv.org/html/2003.04824",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and no-venue seen only via extract",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "b510675a47f0375b",
+   "url": "https://bheisler.github.io/post/benchmarking-in-the-cloud",
+   "verdict": "SUMMARY-ONLY",
+   "why": "50% quote seen only via extract summary",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "c783146cf6bae742",
+   "url": "https://ar5iv.labs.arxiv.org/html/2003.00584",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes plausible via extract; no verbatim page text seen",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "ddc139a1b8040fee",
+   "url": "https://learn.microsoft.com/en-us/archive/blogs/askcore/windows-performance-monitor-disk-counters-explained",
+   "verdict": "VERIFIED",
+   "why": "Raw page text holds both quotes; claim fits",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  },
+  {
+   "key": "de49eba381384732",
+   "url": "https://ar5iv.labs.arxiv.org/html/1411.2429",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only via extract; tail 1,320 chars unread",
+   "run": "34433ce7-5ba9-4998-9b31-40fff1e090ff"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "34433ce7-5ba9-4998-9b31-40fff1e090ff",
+   "cost_usd": 0.19517500000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
