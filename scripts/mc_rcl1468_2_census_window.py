@@ -15,6 +15,11 @@ unchanged:* the first run (2026-12-22 19:19Z, 10 h) CRASHED in `decide` after it
 pre-registration's own rule that run is VOID. Repaired: the summary's count is `n_pairs` beside the list, and with
 `--stream PATH` every census sample and every trial (its pairs included) is appended to a JSONL file as it happens, so a
 crash can never again lose the night's evidence. Re-run once as repaired.
+
+*Dated note, 2026-12-23 (session A4), no code change:* round 2 (05:35Z-15:25Z) read NO WINDOW, but its gate commit
+86bb2c5c also carried its commit-message file, so `ask_readiness` G1 (a gate committed alone) does not admit it. This
+line is committed ALONE, with no other file, and the same code runs once more as round 3; round 2 stays on the record
+beside it (`research/R-CL1468-2-j5-moving-level-four-steps.md` section 6).
 """
 from __future__ import annotations
 
