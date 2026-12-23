@@ -1,0 +1,8 @@
+HANDOFF CHECK F234-LIVE-LANE-UNCHECKED (session A8, HEAD 7d7546ca2): FAIL
+  ok  R  every row folded
+  ok  B  board DONE
+  BAD T  256 test file(s) selected, NOT RUN
+  BAD A  no addendum at HEAD names the cluster on or after the hand-out
+  BAD L  no addendum to read a LEFTOVERS block from
+  BAD H  no five-section hand-off record from A8 for F234-LIVE-LANE-UNCHECKED on or after 2026-12-23
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F234-LIVE-LANE-UNCHECKED registered NO break test in the lens record; FIX_DRILL step 14 asks for one (tools/breaktest_register.py prescribe)
