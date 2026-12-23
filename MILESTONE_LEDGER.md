@@ -130841,3 +130841,59 @@ LEFTOVERS:
 - the nightly's field wiring (`health/monitors.py` `WIRING`) does not watch the three new fields, carried from the note's section 11 — `LIMIT — carried from addendum 1727, it belongs with the C-O2 contract checker's observable`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). `research/R-CL1417-table-row-provenance.md` (the break-test section appended). No code, test, fold note or vault file.
+
+## Addendum 1944 — CL-1565 / the four techniques re-run at power: a 1,038-series panel for simulations 1 and 3, simulation 4 (meta-labelling) on the same panel, and a fresh-seed leg for every gate; none adds edge, regime selection is now EQUIVALENT within ±0.10, and no admission is recommended (session A11, worktree wt-A11, 2026-12-23)
+
+*Session A11, worktree wt-A11. Row CL-1565 (F04-SHAPE-MAP-COVERAGE), continuing addendum 1927. RESEARCH ONLY: nothing the loops read changed, `config/theme_variants.yaml` is untouched, and the judge is unchanged.*
+
+**Why the re-run.** amos-assistant asked whether 1927's negatives were weak, given that the planted power checks had failed. The survey's dated §10 (`research/R-CL1565-algo-ml-family-set-survey.md`) measured the answer on the three real records. At N = 5 the minimum detectable difference is 0.19–0.60 Sharpe, so simulation 1 could not speak to a small gain. §10 also corrects the N I had sent the assistant (53–181 independent series, not 125–300).
+
+**The panel** (`research/R-CL1565-5-panel-prereg.md`, pre-registered 9b4bb7dd0; gate `scripts/mc_cl1565_panel.py` 273c405a8, GREEN and recorded c3f35886e before the real run):
+- every cached daily series with at least 2,252 bars, excluding CL-18's five: N 1,038 (US 666, FX 155, CC 140, NONUS 77);
+- **only the development span is read**: fit on its first 2/3, test on the last 1/3. The holdout is never read and no reservation is written;
+- cost is the registry's where it prices the series (44 series), else the same-kind registered median;
+- the standard error is widened by the Kish design effect from the MEASURED cross-series correlation ρ̄.
+
+**Results, by the fixed rule** (records `artifacts/cl1565_panel/real_2026-12-23.json`, 6a86c519a; `artifacts/cl1565_sim4/real_2026-12-23.json`, 6336a0031):
+
+| technique | arm − best single family (B) | reading |
+|---|---|---|
+| regime-conditioned selection (sim 3; RS, RSF) | −0.05, se_adj 0.02 | **EQUIVALENT within ±0.10**, now at power |
+| fast-forgetting weighting (sim 1; E95) | −0.34, t_adj −3.1 | **WORSE**; about 0 at zero cost, so the loss is turnover |
+| other sim 1 arms (V, E99, H1, H10, CR) | −0.23 to +0.19 | INCONCLUSIVE: ρ̄ 0.006–0.115 gives design effects of 7–120 |
+| meta-labelling filter (sim 4; ML, MRF) | −0.03, −0.02 | INCONCLUSIVE (intervals just past ±0.10); against the permuted-label control MP, +0.004 and +0.011: **no information beyond random skipping** |
+
+CR's +0.19 is market exposure, not edge: ρ̄ 0.115, and the gain sits in US and NONUS equity. Simulation 4 was pre-registered at 630e73d75 before its gate (4150310a9; crash fix 48b748e2e). Its planted gate was NOT GREEN, with K2 RED, and was recorded at b256686eb before the real run.
+
+**The panel's own finding:** the cached universe is far less independent than its count. Under the measured ρ̄, 1,038 series behave like about 9–150 independent ones for the arms that hold the market. That is why the power target (se_adj ≤ 0.028) was met for the regime arms and missed for the others.
+
+**fresh_collapsed, and its repair.** amos-assistant relayed A6's CL-1524 census: every CL-1565 gate fixes seed 20261223, which is also the 2026-12-23 run-day fresh seed. So no run of this programme dated today has a fresh leg. That was stated, and the deviation disclosed, before anything ran (28e00596). The fresh leg used seed 2026122399, recorded at 32b59752 (`research/data/R-CL1565-fresh/`):
+- every power failure reproduces;
+- the panel gate stays GREEN;
+- simulation 4's K1 loss shrinks from −0.29 to −0.10, the same sign.
+
+The real readings above are therefore fixed-seed only, and are flagged so in each note.
+
+**A neighbouring finding on my own earlier gate.** F67's `scripts/mc_f67_rule_forms.py` had the same collision on its 2026-12-21 run: 20 distinct seeds, not 21, and no fresh leg. A dated correction is in `research/R-CL1131-library-rule-fidelity.md` (a682f2c9d). Its verdict is unmoved, and its pre-registered seed list is unchanged.
+
+**Recommendation for Hussain, through amos-assistant: admit none of the four techniques** in the forms tested. The literature leg, both seeds' planted gates and the panel agree on this. Regime selection's "do not admit" is now an affirmative equivalence, not a lack of power.
+
+RULINGS: none yet. The no-admit recommendations are information for Hussain; none asks him to change anything.
+
+LEFTOVERS:
+- the sim 1 arms' small-gain question stays open at their own power (E99, H1 INCONCLUSIVE; point estimates negative) — `LIMIT — design effect measured, stated in R-CL1565-5`
+- no CL-1565 real reading has a fresh-seed leg (only the gates do) — `LIMIT — fresh_collapsed stated in each note`
+- the F67 gate's fresh-seed repair, needed only if it is re-run — `LIMIT — named in the R-CL1131 dated note`
+- RL and mined-rule techniques were deferred by the survey, and carry is its own row, CL-1568 — `LIMIT — survey §6`
+- the six literature asks are still with amos-assistant — `LIMIT — addendum 1833's route`
+
+FILES:
+- `research/R-CL1565-algo-ml-family-set-survey.md` (§10 and the dated notes)
+- `research/R-CL1565-5-panel-prereg.md`
+- `research/R-CL1565-4-meta-label-prereg.md`
+- `research/R-CL1131-library-rule-fidelity.md` (dated note)
+- `scripts/mc_cl1565_panel.py`
+- `scripts/mc_cl1565_meta_label.py`
+- `research/data/R-CL1565-5/`, `research/data/R-CL1565-4/`, `research/data/R-CL1565-fresh/`
+- `artifacts/cl1565_panel/`, `artifacts/cl1565_sim4/`
+- `MILESTONE_LEDGER.md` (this addendum)

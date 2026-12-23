@@ -179,3 +179,10 @@ seeds' planted gates and the panel measured on this tree (derived from data: 1,0
 cached daily series, registry costs as of 2026-12-23) agree that the filter adds no
 edge; the one disagreement is sim 4's K1 size across seeds, named in the fresh-seed
 block.
+
+### Graded sources this note stands on (grade first; each read in full, survey leg of 2026-12-23)
+
+| grade | source | read |
+|---|---|---|
+| B | Singh & Joubert, Hudson & Thames blog (sells MlFinLab, ArbitrageLab, PortfolioLab, courses) | full text, survey §4.4 S3 |
+| A | Bajgrowicz & Scaillet 2012, J. Financial Economics 106, doi 10.1016/j.jfineco.2012.06.001 | full text, survey §4.1 and §4.5 |

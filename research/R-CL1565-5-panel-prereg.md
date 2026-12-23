@@ -231,3 +231,12 @@ planted gates, and the panel measured on this tree (derived from data: 1,038 cac
 daily series, registry costs as of 2026-12-23) agree that none of the four
 techniques adds edge over the best single family. They DISAGREE only on CR's sign,
 explained in reading 4.
+
+**Simulation leg:** scripts/mc_cl1565_panel.py
+
+### Graded sources this note stands on (grade first; graded where first read, not re-read here)
+
+| grade | source | read |
+|---|---|---|
+| A | Bajgrowicz & Scaillet 2012, J. Financial Economics 106, doi 10.1016/j.jfineco.2012.06.001 | full text, survey §4.1 and §4.5 |
+| A | Novy-Marx & Velikov 2016 (matched cost imputation), as graded in `adaptive_apex/research/cell_cost.py` and `research/R-F10-loop-cost-input.md` | not re-read here; the imputation rule only |
