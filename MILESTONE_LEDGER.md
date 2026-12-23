@@ -130203,3 +130203,19 @@ RULINGS: R-CL1520-1 RULED by Hussain (addendum 1916, "yes"), carried out as rule
 LEFTOVERS: CL-1114 (the ruled switch, parked, waits on R-CL1522-1), CL-1522 (R-CL1522-1 READY with amos-assistant): both in F70 and owned by A7.
 
 FILES. `scripts/mc_f70_data_acts.py` (`_apply_plant`, `R24`), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1520 cell (11e00267).
+
+## Addendum 1921 — R-CL1522-1 (CL-1522) RULED by Hussain: E0, change no check. The F70 gate's positional exactness reading stands, and CL-1522 closes as re-diagnosed (the 20270303 RED is CL-1549's). The first item of his blanket "yes" to four-step-ready provisionals (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A7's four-step note `research/R-CL1522-exactness-by-date.md`, which read READY on `tools/ask_readiness.py` (prereg 32cbb0b5, results 4afbc1a8; refetch 5/5 with 5 rows unread; verify 30/30 with 13 leads and 1 unverifiable; deciding inputs C1-C4). It was put to him in plain words: A7 suspected that a test check compared prices day by day wrongly once a day was removed. Run side by side with a by-date fix on 2 fresh seeds and about 6,000 records, the two gave identical verdicts every time. So change nothing, and close the row as a misdiagnosis: the one RED was CL-1549, already fixed. The assistant also corrected its own earlier statement that the parked split fix waits on this row. The ask closed with "Yes or no?". A7 then reported that the switch and the F70 close wait on this row. His next message, verbatim: "yes to all provisionals which have been through th four step method".*
+
+RULINGS: R-CL1522-1 (CL-1522) — RULED by Hussain, 2026-12-23: *"yes to all provisionals which have been through th four step method"*, given as the answer to this ask, whose note reads READY. E0, as the note's section 4 states it and section 6's results leave it:
+- S1, S4-B', S6 and S9 keep their exactness reading as it is; there is no §46.3 act;
+- CL-1522 closes as re-diagnosed: the gate's 20270303 RED is CL-1549's, and CL-1522's cells are corrected by dated note;
+- the positional pairing's one weakness stands as a limit: a world that plants a true stale print inside `part_s` or `part_s9` would red a correct deletion, failing safe, and no such world exists.
+The rest of the blanket "yes" is recorded in a following addendum, against the exact list of provisionals whose four-step notes read READY and that no ruling has yet confirmed, once that list is checked.
+
+LEFTOVERS:
+- the positional exactness reading would red a correct deletion in a world planting a true stale print inside part_s or part_s9; none exists — `LIMIT — R-CL1522-1 §4`
+- the rest of his blanket yes, against the checked list — `LIMIT — next addendum`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
