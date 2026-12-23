@@ -135,8 +135,9 @@ records fixed seed 1629 and the run day as the fresh seed for the plant order on
 `validate_acknowledged` refuses an entry whose kind is not in `SECRET_RULES` (or `env_file`): *"unknown kind"*.
 `SECRET_RULES` holds `private_key`, `telegram_token`, `aws_key`, `assignment`; `private_id` is not among them,
 and `_range_findings`' docstring says of O3's hits: *"its hits are never acknowledged or registered away"*.
-So the three entries of section 3 would raise `BackupMisuse` and pass nothing. O3 is PROVISIONAL (R-CL1129-1,
-addendum 1862, awaiting his confirm), so "never acknowledged" is a provisional design, not a ruled one.
+So the three entries of section 3 would raise `BackupMisuse` and pass nothing. ~~O3 is PROVISIONAL (R-CL1129-1,
+addendum 1862, awaiting his confirm), so "never acknowledged" is a provisional design, not a ruled one.~~
+*(struck 2026-12-23: O3 was RULED with R-CL1129-1 in addendum 1863, so "never acknowledged" is a ruled design and admitting `private_id` amends it; see the dated correction after section 7.)*
 
 **RECOMMEND (restated): admit `private_id` to the acknowledge route, exactly, and acknowledge the three hits.**
 `validate_acknowledged` accepts kind `private_id` (not `private_id_message`: a commit message has no line, and
