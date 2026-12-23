@@ -132128,3 +132128,25 @@ LEFTOVERS:
 - build the admit, write the three Acknowledged entries, mask the two vault cells forward, add the commit-time refusal, and confirm tonight's push — `CL-1629`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1981 — F275 / CL-1633 LOGGED and its four steps RUN: the health nightly's per-step budget is a ruling, R-CL1633-1, asked with the recommendation F alone (an AMBER at 75% of PT3H) after the gate refused E (a 6za cap from the margin)
+
+Session A9, worktree wt-A9, 2026-12-23. Cluster F275-NIGHTLY-STEP-BUDGET, row CL-1633, handed to A9 by amos-assistant on 2026-12-23 (addendum 1964's dated line).
+
+**Logged.** CL-1633 (K00:design) through the door, vault row at 559764e9 (`05-build/open-items.md`, HEAD plus that row only, one copy in the working copy after the merge), door lines at b534764d (`adaptive_apex/health/benchmark.py` FAULT_CLASS, `tools/fold_clusters.py` CLUSTERS). The claim was taken with `--no-ruling-check` because it names only the door's own lines and the register, a record claim whose cluster is ruling-held by design (the row IS the ruling's subject), and it was released at once on landing, before any wait.
+
+**The four steps**, `research/R-CL1633-nightly-step-budget.md`, each its own commit: step 1 0f6650ea, step 2 99f7383a, step 3 cb5fd2d6, pre-registration 1466847c, gate `scripts/mc_cl1633_step_budget.py` alone at bc22c154, results 37d25343, step-2 locators 68f1c6b6, re-fetch and verify records fe249e6f. `tools/ask_readiness.py` reads READY at fe249e6f.
+- Measured on this tree (derived from data, the live runner.log's 17 stamped nights, snapshot committed): 6za holds 78% of every night, but the TREND is in the other 55 steps (Spearman 0.76 with night order, against 0.23 for 6za); the tightest night left 3284 s of PT3H.
+- Per-step spread alarms (the control-chart shape, NIST grade A) fired on 4 of 17 healthy nights, and 4 to 8 of 17 under planted contention; a share-normalised alarm is blind to 6za by construction; a 6za-only alarm watches the part that is not trending.
+- Gate, seeds 1633, 20261223 and fresh 7741: C1, C3 and the RED check PASS; C2, C4 and C5 FAIL on E. E's reserve is read from past nights and a slow night stretches its own tail the same night. E is dropped as pre-registered. F passes: 0 AMBERs on 360,000 healthy nights, and a warning before the first cut in 99.5 to 100% of trending paths.
+
+**Nothing built.** A budget is a new number in a decision path (FIX_DRILL step 6). CL-434 (A) PT3H and CL-726's exit are unchanged.
+
+RULINGS: R-CL1633-1 ASKED of Hussain through amos-assistant (msg a36aefb4, received and queued): F alone — the nightly's own receipt AMBER when the last stamped night used more than 75% of its task's limit (8100 s; derived from data: the worst night-to-night rise on record, 2244 s, is under the 2700 s that 25% leaves); no budget on any single step. Alternative offered: E as tested, waiving its 99% bar. Not self-resolved, not built provisionally.
+
+LEFTOVERS:
+- R-CL1633-1 awaits Hussain — `RULING — R-CL1633-1, asked 2026-12-23`
+- a 6za reserve scaled by the same night's pace was not tried — `LIMIT — a new option, its own four steps if F alone is ruled insufficient`
+- four step-2 sources re-read only through a summary and Pei (arXiv 2305.08592) only from its abstract page — `LIMIT — listed in the ask by the re-fetch record`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Research `research/R-CL1633-nightly-step-budget.md` with its `.refetch.json` and `.verify.json`, `research/data/R-CL1633/` (snapshot, step-1 scripts, gate output, commit outputs), gate `scripts/mc_cl1633_step_budget.py`, record `artifacts/gates/mc_cl1633_step_budget_2026-12-23.json`. Door lines `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/data/R-CL1029/F275_draft_refreshed.json`; vault `05-build/open-items.md`. Tests: none owed (research, a gate and door lines); the door test files were started at b534764d and are reported in the hand-off.
