@@ -1,0 +1,10 @@
+{
+ "landed": "F330#8 (re-hand after the 2026-12-22 sweep cancelled close F330-20261214T202948Z-522): no new build owed. A14's build of CL-1411 and CL-1435 (c69f5410, addendum 1741) holds on HEAD b82b4862d: tests/test_cl1411_1435_shadow_slice.py 11 collected, 11 passed (count unchanged from 1741). run_prospecting.py:578 seeds the rotation by tick_ordinal; boundary_learning.py:570 re-derives the slice at each boundary. R-CL1411-1 RULED under addendum 1926 (ask_readiness READY). Addendum 1945 records it. No figure moved",
+ "rulings": "none",
+ "provisionals": "none (R-CL1411-1 ruled under addendum 1926)",
+ "still_open": "none in F330 (CL-1411, CL-1435 FIXED); LIMITs: the running release r20261207-0ba5bb7 predates c69f5410 (its run_prospecting.py:411 still reads rotation_seed=sum(ord(c) for c in tick)), so the live shadow rotation keeps the character-sum seed until a later release is adopted - adoption is Hussain's act, F295 owns fixed-not-adopted; nothing draws the table sample the re-derived slice_fraction sizes - CL-1444 (F342) owns it",
+ "suite": "tests/test_cl1411_1435_shadow_slice.py 11 collected, 11 passed on HEAD b82b4862d; no code changed, so no focused set; the closure set is the close's",
+ "tests": [
+  "tests/test_cl1411_1435_shadow_slice.py"
+ ]
+}
