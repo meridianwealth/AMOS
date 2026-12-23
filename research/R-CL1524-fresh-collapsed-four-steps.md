@@ -1,6 +1,6 @@
 # R-CL1524 — should a gate run whose fresh seed collapsed into a fixed one FAIL? (F345 / CL-1524, carrier of CL-1004's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-1004's build (02b1e619, addendum 1467) records `fresh_collapsed` on a gate run whose run day makes the fresh seed equal a fixed one, and changes no verdict. Its LEFTOVERS line: *"whether a fresh_collapsed run should fail — `LIMIT — recorded not failed, and failing it would amend R-24's reading, a question for Hussain through amos-assistant`"*. R-24 (a), addendum 549: *"Every planted-control gate and every detector ... neither direction may regress between runs — and on one fresh seed."* CL-1524 carries that question.
 
@@ -57,3 +57,21 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833:
 NOT USED (full text not readable this session; ask amos-assistant for a text copy if needed): Xu et al., "Early Detection of Configuration Errors to Reduce Failure Damage", OSDI 2016 (PDF unreadable; the most direct source on catching errors early versus at run time); Sadowski et al., "Lessons from Building Static Analysis Tools at Google", CACM 2018 (403); Nosek et al., "The preregistration revolution", PNAS 2018 (403/CAPTCHA); Willroth and Atherton, AMPPS 2024 (403; seen only second-hand in an APS Observer write-up, which is also not used); Shore's IEEE Software column (PDF unreadable); Imtiaz et al., ISSRE 2019 (search results only).
 
 No source measures how often a date-like fixed seed collides with a run-day fresh seed. That figure is our own census (step 1, grade D).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: do not FAIL a collapsed run (R-24's reading stays as it is). Build O3, a commit-time refusal of a colliding seed declaration for gates written from the cutover on, and keep O1's run-time record beside it.**
+
+Reasons, on the step-1 measurements and the step-2 sources:
+- **O2 is dropped.** It fails late, on a correct gate, for eleven days in `mc_f67`'s case. Its fix is an edit to a gate after its results, which the pre-registration discipline treats as a deviation to disclose, not a routine repair (COS, step 2, grade C, shaping only). It also amends R-24's reading.
+- **O1 alone is dropped.** The record shipped on 2026-12-01 and seven gates repeated the pattern after it. A signal nobody must act on is ignored, and alert fatigue is measured (Kószó et al., step 2, B).
+- **O3 catches the defect when the author is still in the session**, on a fact computed from the declaration: `r24_seeds.collision_days`, already built and tested. It cannot be wrong on its own terms, which is the bar a refusing check needs (Error Prone, step 2).
+- **O1 stays** for what O3 cannot see. A run-environment collision, such as a `--seed-fresh` value handed at the CLI or a replay of an old gate on a past day, is caught only at run time (Lian et al., step 2, B, the source arguing the other way).
+
+Refinements:
+1. **The cutover is the declarations at the build commit.** The 134 existing declarations with a collision day are grandfathered by `load_cutover`'s existing pattern, and the ratchet test is not edited. A new or CHANGED declaration is checked.
+2. **What refuses: a collision day on or after the commit day.** A collision day before the commit day can only be a replay, and O1 records it.
+3. **`mc_f67_rule_forms` is NOT edited by this build.** It was pre-registered and committed alone before its results (A11, d11b17df / a6f10c97). Changing its seeds now would be a deviation, and that is A11's call with disclosure. It is reported to amos-assistant as a named collision on 2026-12-23 to 12-31, so any result it records in that window is read with its `fresh_collapsed` flag.
+4. **No new number.** The check reads the declaration and the commit date only.
+
+What this does NOT decide: whether R-24 should be read so that a collapsed run fails. Recommended: no. That reading stays Hussain's, and the build above changes no verdict, so it does not need that reading.
