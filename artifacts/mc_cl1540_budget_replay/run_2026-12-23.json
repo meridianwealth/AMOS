@@ -1,0 +1,76 @@
+{
+ "R24": {
+  "red": [
+   "P1: one 4 h red then three 60 s reds, B = 3600: K2 = 10800/10980 (pre-registered as 1.0, a slip)"
+  ],
+  "green": [
+   "T1: forty 300 s reds, B = 3600: K2 <= 300/8400, nearly all excess saveable"
+  ],
+  "same_path": "the per-red 'red cause: <node> finished in N s, P probe(s): VERDICT' lines adaptive_apex/governance/red_cause_probe.close_causes writes (CL-878)",
+  "seeds": {
+   "fixed": [
+    1540,
+    15401
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "closes": 70,
+ "reds": 230,
+ "by_budget": {
+  "1800": {
+   "seconds_beyond_B": 376606,
+   "K1_saved_share": 0.1361,
+   "K2_unsaveable_share": 0.8639,
+   "K3_not_started_by_verdict": {
+    "UNKNOWN": 48,
+    "PEER": 10,
+    "ENV": 99
+   }
+  },
+  "3600": {
+   "seconds_beyond_B": 254220,
+   "K1_saved_share": 0.1729,
+   "K2_unsaveable_share": 0.8271,
+   "K3_not_started_by_verdict": {
+    "UNKNOWN": 43,
+    "PEER": 8,
+    "ENV": 87
+   }
+  },
+  "7200": {
+   "seconds_beyond_B": 76489,
+   "K1_saved_share": 0.2178,
+   "K2_unsaveable_share": 0.7822,
+   "K3_not_started_by_verdict": {
+    "ENV": 42,
+    "UNKNOWN": 21,
+    "PEER": 2
+   }
+  }
+ },
+ "plants": {
+  "P1_K2": 0.9836,
+  "T1_K2": 0.0
+ },
+ "K2_3600_bootstrap_95": {
+  "1540": [
+   0.7782,
+   0.8664
+  ],
+  "15401": [
+   0.7824,
+   0.8649
+  ],
+  "23122035": [
+   0.7794,
+   0.8641
+  ]
+ },
+ "verdicts": {
+  "P1": true,
+  "T1": true,
+  "K2_claim_holds_at_3600": true
+ },
+ "VERDICT": "GREEN"
+}

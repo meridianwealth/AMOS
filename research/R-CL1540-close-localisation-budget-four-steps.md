@@ -1,6 +1,6 @@
 # R-CL1540 — should a close's red-cause localisation have a wall-time budget? (F360 / CL-1540, carrier of CL-878's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-878's build (addendum 1353, session A13) timed localisation, memoised selection and added turn hints. It left this for Hussain: *"PROPOSED to Hussain through amos-assistant, not built: a wall-time budget on a close's localisation. Beyond a set time, no new red is started and the rest read 'not located: over the time budget'."* Its LEFTOVERS: *"a new number gating CL-611's re-run is Hussain's to set"*, waiting on *"a week of phase lines"*. Those lines now exist: five weeks of them.
 
@@ -42,11 +42,11 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833)
 
 | Grade | Source | Verbatim, scope | Bears on |
 |---|---|---|---|
-| A, unreplicated | Henderson, Dorward, Nickell, Johnston and Kondareddy, "Flake Aware Culprit Finding", ICST 2023 (Google), https://hackthology.com/flake-aware-culprit-finding.html | "when using k-reruns to deflake the search accuracy plateaus while build cost continues to increase linearly" and a flake cause, "resource exhaustion due to a noisy neighbor resulting in a test exceeding its time limit". 13,600 breakages; cost counted in executions, not wall time | More probes buy little accuracy (O2, O3). A time limit is itself named as a cause of flakes |
-| A, unreplicated | Henderson, Kondareddy, Azad and Nickell, "SafeRevert", ICST 2024 (Google), https://hackthology.com/saferevert-when-can-breaking-changes-be-automatically-reverted.html | "All tests on TAP are required to run in under 15 minutes and exceeding that limit is considered a test failure." A policy, not a measurement | A per-run bound exists in production (O3's form), but there a timeout reads as a FAILURE. Here it would have to read UNKNOWN or ENV, never red |
-| A, unreplicated | Berndt, Baltes and Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", ICSE-SEIP 2024, https://arxiv.org/html/2402.05223. **ARGUES THE OTHER WAY** | "Test timeouts account for 70% of flaky test failures." and "tight timeout values that are too close to the average test execution time may cause timeout flakiness". SAP HANA system tests, not bisection probes | Against a tight O3: a bound near typical runtime manufactures false failures. A loose bound wastes compute |
-| A-candidate | Berndt, Bach and Baltes, "Flaky Tests in a Large Industrial Database Management System", FTW 2026, arXiv 2602.03556v1 (workshop preprint) | "sharp drop after the architectural change towards a global timeout value". Issue reports, not runtime | For a coarse global bound over per-test bounds set near typical runtime |
-| A, unreplicated (simulation) | Fallahzadeh, Bavand and Rigby, "Accelerating Continuous Integration with Parallel Batch Testing", ESEC/FSE 2023, https://ar5iv.labs.arxiv.org/html/2308.13129 | "The total executions range from 2log(n) to 2n+1 when all batch changes are culprits." Simulated; no timeouts | Cost scales with the number of culprits, not with one probe's tail |
+| A | (unreplicated) Henderson, Dorward, Nickell, Johnston and Kondareddy, "Flake Aware Culprit Finding", ICST 2023 (Google), https://hackthology.com/flake-aware-culprit-finding.html | "when using k-reruns to deflake the search accuracy plateaus while build cost continues to increase linearly" and a flake cause, "resource exhaustion due to a noisy neighbor resulting in a test exceeding its time limit". 13,600 breakages; cost counted in executions, not wall time | More probes buy little accuracy (O2, O3). A time limit is itself named as a cause of flakes |
+| A | (unreplicated) Henderson, Kondareddy, Azad and Nickell, "SafeRevert", ICST 2024 (Google), https://hackthology.com/saferevert-when-can-breaking-changes-be-automatically-reverted.html | "All tests on TAP are required to run in under 15 minutes and exceeding that limit is considered a test failure." A policy, not a measurement | A per-run bound exists in production (O3's form), but there a timeout reads as a FAILURE. Here it would have to read UNKNOWN or ENV, never red |
+| A | (unreplicated) Berndt, Baltes and Bach, "Taming Timeout Flakiness: An Empirical Study of SAP HANA", ICSE-SEIP 2024, https://arxiv.org/html/2402.05223. **ARGUES THE OTHER WAY** | "Test timeouts account for 70% of flaky test failures." and "tight timeout values that are too close to the average test execution time may cause timeout flakiness". SAP HANA system tests, not bisection probes | Against a tight O3: a bound near typical runtime manufactures false failures. A loose bound wastes compute |
+| A | (workshop preprint, unreplicated) Berndt, Bach and Baltes, "Flaky Tests in a Large Industrial Database Management System", FTW 2026, arXiv 2602.03556v1 (workshop preprint) | "sharp drop after the architectural change towards a global timeout value". Issue reports, not runtime | For a coarse global bound over per-test bounds set near typical runtime |
+| A | (unreplicated; simulation) Fallahzadeh, Bavand and Rigby, "Accelerating Continuous Integration with Parallel Batch Testing", ESEC/FSE 2023, https://ar5iv.labs.arxiv.org/html/2308.13129 | "The total executions range from 2log(n) to 2n+1 when all batch changes are culprits." Simulated; no timeouts | Cost scales with the number of culprits, not with one probe's tail |
 | spec | git-bisect documentation, https://git-scm.com/docs/git-bisect (the tool's own spec; the git project sells nothing) | "if you skip a commit adjacent to the one you are looking for, Git will be unable to tell exactly which of those commits was the first bad one." | A bounded probe with no verdict widens the culprit range. A timed-out probe must read skip or UNKNOWN, never bad |
 
 **No source measures the per-probe wall-time tail in bisection**, our 70 s median against single probes of about an hour. O4's question has no external answer (grade E: worth measuring on our own record).
@@ -79,3 +79,27 @@ The gate is `scripts/mc_cl1540_budget_replay.py`, committed ALONE after this sec
 - **T1 (twin):** a synthetic close of forty 300 s reds: at B = 3600, K2 is at most 300 / 8,400 (the one red running at the crossing), and nearly all the excess is saveable.
 - **Seeds:** the replay is deterministic. A bootstrap over closes reports K2 at B = 3600 with a 95% interval on fixed seeds 1540 and 15401 and one fresh `--seed`, and decides nothing.
 - **Materiality:** if K2 at B = 3600 is at most 0.5, step 3's "mis-aimed" reading fails and O2 returns as a live option at step 3.
+
+## 5. Results (gate c7323cef, pre-registration 3d7ba96c)
+
+**Simulation leg:** scripts/mc_cl1540_budget_replay.py
+
+`py -3.14 scripts/mc_cl1540_budget_replay.py --seed 23122035` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1540_budget_replay/run_2026-12-23.json`. Derived from data: the record's reds in each close's own log order, since 2026-11-19.
+
+**Deviation, disclosed:** the pre-registration said P1's K2 is 1.0, but its own text makes the three short reds (180 s) saveable, so the exact value is 10,800 / 10,980 = 0.984. The gate checks the exact value.
+
+| Budget B | Seconds beyond B | K1, saved by O2 | K2, unsaveable (inside a running red) | K3, reds not started (ENV / UNKNOWN / PEER) |
+|---|---|---|---|---|
+| 1,800 s | 376,606 | 13.6% | 86.4% | 99 / 48 / 10 |
+| 3,600 s | 254,220 | 17.3% | **82.7%** | 87 / 43 / 8 |
+| 7,200 s | 76,489 | 21.8% | 78.2% | 42 / 21 / 2 |
+
+- **P1** reads 0.984 (exact). **T1** reads 0.0.
+- **K2 at B = 3,600 is 0.827, above 0.5, so step 3's claim holds:** 95% interval 0.778 to 0.866 on every seed.
+- **K3:** at one hour, O2 would leave 8 reds unstarted that today read PEER. Those are the only verdicts that name a cause, so O2 also loses real attribution.
+
+**What the results add.** A whole-localisation budget saves 14 to 22% of the time beyond it, at any budget tried, and costs up to 10 PEER attributions. Four-fifths of the excess is inside single reds already running. The recommendation stands: O4 first (time each probe's phases for a week), and no number now.
+
+**Agreement:** the three legs agree that the long tail is single slow probes, not long bisections. The code: CL-878's per-red timing. The record: median 3,964 s a probe on the long reds, and K2 of 0.83. The research: reruns plateau, and timeouts set near typical runtime manufacture failures. They DISAGREE on the remedy's form: the literature's per-test bounds (Google's 15 minutes, read as failure) against our need for a bound that reads UNKNOWN. That is settled by step 3's refinement 3. No source measures the per-probe tail, so O4 is our own measurement to make.
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
