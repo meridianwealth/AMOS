@@ -49,3 +49,28 @@ append-only), G1 (force push refused by design) and CL-167 (no act that rewinds 
 **Common to every option (engineering, not his):** the X03 and CL-102 vault cells are masked forward so a
 row rewrite stops re-adding the value, and a refusal at COMMIT time (CL-1629's own build) finds the next
 addition when it is made rather than at the night's push.
+
+## 2. Step 2 — sources, fetched and quoted from full text
+
+Fetched 2026-12-23 ~20:45Z (full page text read, HTTP 200 for both).
+
+| # | Source | Grade | Full text | Bears on |
+|---|---|---|---|---|
+| S1 | GitHub Docs, "Setting repository visibility", markdown source, https://raw.githubusercontent.com/github/docs/main/content/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility.md | B (GitHub sells Advanced Security / Secret Protection) | yes | what O1 does and does not recall |
+| S2 | GitLab Docs, "Push mirroring", https://docs.gitlab.com/user/project/repository/mirror/push/ | B (GitLab sells its hosted and self-managed tiers) | yes | when a push reaches the downstream mirror |
+
+**S1, verbatim:** *"Current forks will remain public and will be detached from this repository."* and *"Public
+forks are not made private."* The page says nothing about clones or caches made while public. So O1 stops new
+readers through GitHub; it does not recall what was fetched or forked while public (the parent note's S1,
+`research/R-CL1129-account-id-public-tree.md` section 2, says the same of history rewrites).
+
+**S2, verbatim:** push mirrors *"only receive changes when:"* *"Commits are pushed to the upstream GitLab
+repository."* and *"Push mirrors passively receive copies of the commits made to the upstream repository."*
+So the downstream GitHub copy receives exactly what the nightly pushes, on the push itself. With O1 done that
+copy is private; before O1, K1 would have republished there.
+
+**The other way.** S1 argues against leaning on O1 alone: forks made while public stay public and detached, so
+O1 is no recall. That bounds what any option here can do; it does not separate K1 from K2 once O1 holds,
+because the three hits add no value the remote heads do not already carry (step 1).
+
+**Graded leg:** S1 and S2 are both B, both read in full; nothing here is decided on a C or an abstract.
