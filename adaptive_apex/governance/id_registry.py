@@ -3671,6 +3671,9 @@ CL_DISPOSITION: dict = {
     # F347 / CL-1463 (session A12, 2026-12-23, ledger addendum 1925): W3 as RULED (addendum 1905), T re-reads an
     # unexcused red at the fold's base and the submitted head and names what began before or after. Build 9f7ac316
     "1463": FOLDED_DONE,
+    # F119 / CL-1564 (session A15, 2026-12-23, ledger addendum 1929): the merge-forward no longer puts back a row the
+    # shared copy received and then edited (the route records delivery; the walk holds there). Build 93547e82
+    "1564": FOLDED_DONE,
 }
 
 

@@ -3118,6 +3118,7 @@ FOLDED_CL_IDS = frozenset({
     "1557",  # FOLDED_DONE - the fault door asks the break-test lens whether a covering test missed the fault (F231, 67eefe7ad, addendum 1894)
     "1560",  # FOLDED_DONE - the lens record is read through jsonl_rows.lines (F231, 8dace7b1e, addendum 1897)
     "1463",  # FOLDED_DONE - T reads an unexcused red at the fold's base and the submitted head, W3 as RULED (F347, 9f7ac316, addendum 1925)
+    "1564",  # FOLDED_DONE - the merge-forward holds at a delivered landing the copy edited in place (F119, 93547e82, addendum 1929)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
