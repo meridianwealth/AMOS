@@ -1,0 +1,6 @@
+S0 amber_rate 0.0 paths_with_A_cut 0 tail_lost_A 0
+S1 amber_rate 0.0 paths_with_A_cut 0 tail_lost_A 0
+S2 amber_rate 0.0 paths_with_A_cut 0 tail_lost_A 0
+S3 amber_rate 0.0 paths_with_A_cut 0 tail_lost_A 0
+S4 amber_rate 0.0012 paths_with_A_cut 0 tail_lost_A 0
+lead_S2 None lead_S3 None

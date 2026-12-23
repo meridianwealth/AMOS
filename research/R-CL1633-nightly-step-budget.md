@@ -330,3 +330,13 @@ most. **No per-step budget on any step**, 6za included, until a same-night-pace 
 its own gate. CL-434 (A) PT3H and CL-726's exit are unchanged. The alternative he may prefer:
 **E as tested.** It loses about a fifteenth of the tails A loses, and it fails the 99% bar he
 would be waiving.
+
+*Dated note, 2026-12-23 (session A9, worktree wt-A9; asked by amos-assistant after Hussain RULED the nightly's limit up from PT3H to PT5H, ledger addendum 1986, "set th time limit to 5 hours"). Appended; nothing above changed, no criterion re-scored.*
+
+**R-CL1633-1, restated for PT5H.** The recommendation stays F alone, worded against the task's OWN limit: the nightly's receipt goes AMBER when the last stamped night used more than **75% of its task's limit, read from the task** (13500 s under PT5H). It moves with any later change of the limit. No budget on any single step.
+
+**Why 75% still holds.** Derived from data, as before: the worst night-to-night rise on the record, 2244 s (2026-12-11 to 12-12), must fit inside the 25% the line leaves. Under PT5H that is 4500 s, about twice the worst rise. The basis is looser, not broken. On the record the longest night, 7516 s, is 42% of PT5H, so F fires on none of the 17 nights. At the measured OLS slope of 72.1 s a day (step 1), the median night (4992 s) reaches 13500 s in about 118 days: a reading on n = 17, not a forecast.
+
+**What the gate no longer shows.** The gate (bc22c154, pre-registered at 1466847c) was scored at PT3H, and its results stand as recorded. The gate's model was re-run ONCE with only the limit changed to 18000 s, INDICATIVE and not scored: `research/data/R-CL1633/pt5h_indicative.py` (seed 1633, n 500), output `research/data/R-CL1633/pt5h_indicative.out.txt`. **No planted scenario reaches PT5H**: S0 to S4 give 0 paths with a cut. Rest-of-night x3, 6za x2, the 6za x2.2 spike and contention x1.6 all finish inside 5 h. F's AMBER rate is 0 on S0 to S3 and 0.12% on S4, the night after a spike night longer than 13500 s. So C3's "warns before the first cut" cannot be measured at PT5H. That is no evidence against F and no fresh evidence for it: at PT5H the case rests on the margin basis plus the PT3H gate. Gate evidence at PT5H would be a new pre-registered round with plants sized to reach 5 h, run only if Hussain asks.
+
+**The alternative, E as tested,** has even less to do under PT5H: the tightest night on record leaves 10484 s.
