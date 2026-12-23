@@ -861,3 +861,42 @@ re-opened: none (R-CL-27's membership clause kept; T-R21 applied as written). Ex
 **Agreement:** code, vault and research now agree on the object: the judge and the paper twin run one core, the
 ruled 1/N every 21 bars; the remaining disagreement is (6) against the admitted single-name holds, which the
 ruling resolves for the first admitted and which keeps both live baskets out of paper today.
+
+## Re-close — session A12, 2026-12-23 (hand #6, batch B-2026-12-22c)
+
+**Why the cluster came back.** A1's close F115-20261203T191334Z-461 was cancelled by amos-assistant at
+2026-12-22T19:19:11Z in the stale-close sweep, its recorded reason *"the cluster has open rows, so this queued
+close is certain to fail R"*. At 594283e9a `tools/handoff_check.py F115-BASKET-PAPER-ROUTE --no-tests` read
+`ok R every row folded` and `ok B board DONE`, so that reading does not hold for F115.
+
+**Route (R4) of the one defect found.** Claim: the basket members floor has two owners. FILE and QUOTE:
+`adaptive_apex/research/basket_hold.py:66-67`, *"The stage's existing `MIN_BUCKET_MEMBERS` (R1, chosen a
+priori there), not a new number: premium_stage imports it from here."*, against
+`adaptive_apex/research/premium_stage.py:172` at 18692d3f, `MIN_BUCKET_MEMBERS = 3`. Answered at step 2 (the
+failing thing's own docstring) and step 4 (consumers): the stage nominates and gates with its own constant
+(`premium_stage.py:692`, `:706`, `:708`), T1 retires a paper basket with `basket_hold.MIN_MEMBERS`
+(`scripts/t1_paper_run.py:241`, `:357`). Clause (a): the contradiction between two owners is the finding.
+Both read 3, so nothing behaves differently today; a change to either would split nomination from retirement
+silently.
+
+**Gap (R3).** Missing: one owner of the floor. Today: two literals that agree by coincidence. **What the fix
+does that the check does not require:** the number lives in one place, so a later ruling that moves it moves
+nomination and paper retirement together. Classification: no new number (3 stands, R-CL401-1, addendum 1588),
+no money, venue, universe or compliance act.
+
+**Fix.** `premium_stage.MIN_BUCKET_MEMBERS = bh.MIN_MEMBERS`. Plant
+`tests/test_f115_one_members_floor.py::test_plant_the_stage_floor_is_read_from_basket_hold_not_restated` RED
+on 18692d3f, twin `test_twin_the_floor_is_three_in_both_places` GREEN before and after.
+
+### Break test F115-BASKET-PAPER-ROUTE#1
+- attack the check's own claim :: `research/data/R-F115/breaktest_reclose_a12.py` checks (3'') on a group-B coin and a coin in neither group, (7) on an off-Kraken member leaving 2 below 3, and the ruled constants EVERY 21, PHASE 0, BAR 1d
+- include files I did not write :: `scripts/t1_paper_run.py:241` and `:357` (A1's and later peers' consumer) read in step 4 of the route above; the defect was found there
+- vary the world size :: `research/data/R-F115/breaktest_reclose_a12.py` nominates 0, 1, 2, 3, 4, 50 and 400 members and a mixed 4 US / 5 LSE world
+- try the obvious fix and show it is wrong :: the obvious fix, restating 3 in `basket_hold.py:68` beside the stage's literal, is the defect itself: `tests/test_f115_one_members_floor.py` plant fails on any literal
+- run it where I did not write the tests :: `git diff --stat 0ba5bb7e HEAD` over the build files, printed by `research/data/R-F115/breaktest_reclose_a12.py`: basket_hold, premium_stage and multi_slots identical in the running release r20261207-0ba5bb7; t1_paper_run differs by later peers' commits (de7a5f438, 4f34b7039, 5f13c26ff, 41fe3db2f)
+- reproduce on the unchanged code first :: the plant RED on 18692d3f (1 failed, 1 passed) before the edit to `adaptive_apex/research/premium_stage.py:172`
+- walk it on the AST, not on a string :: `research/data/R-F115/breaktest_reclose_a12.py` walks `scripts/loop_background.py` main for `_basket_hold.Requirements` and premium_stage's module body for the MIN_BUCKET_MEMBERS assignment; the second walk found the literal
+
+**Agreement:** code (basket_hold, premium_stage, t1_paper_run), the ruling of record (R-CL401-1, addendum 1588)
+and the build's own note agree on 1/N every 21 daily bars, (7) and (3'') strict; the one disagreement, two
+owners of the floor, is closed by the fix above without moving its value.

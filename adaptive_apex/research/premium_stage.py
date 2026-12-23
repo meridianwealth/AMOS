@@ -169,7 +169,11 @@ VERSION = "premium-stage-1"           # 2026-10-26, F15
 HOLD_INTERVAL = "1d"
 #: R1 — chosen a priori: a leave-one-out reading on two members leaves a
 #: single name as "the rest"; three is the smallest bucket with a rest.
-MIN_BUCKET_MEMBERS = 3
+#: One owner (F115 / CL-401, session A12, 2026-12-23): read from
+#: `basket_hold.MIN_MEMBERS`, whose own comment says the stage imports it
+#: from there, so the floor the stage nominates with is the floor T1 retires
+#: a paper basket with. Was the literal 3 until then; the value is unchanged.
+MIN_BUCKET_MEMBERS = bh.MIN_MEMBERS
 #: R-F15-3 (self-resolved, provisional).
 CUT_BY_CLASS = True
 #: CL-744 (F15, 2026-11-16): a bucket record row for a sweep whose
