@@ -1,0 +1,85 @@
+{
+ "r24": {
+  "red": [
+   "(b) each candidate entry perturbed alone (line+1, path, commit, value sha): its hit must stay"
+  ],
+  "green": [
+   "(a) the three entries, private_id admitted: 0 hits left, exactly three acknowledged"
+  ],
+  "same_path": "backup.scan_range, backup.acknowledged_by, backup.validate_acknowledged, backup._range_findings",
+  "seeds": {
+   "fixed": [
+    1629
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "prereg": "6d155da6",
+ "armed": 1,
+ "ranges": {
+  "repo": {
+   "remote_head": "322584e6731b",
+   "local_head": "0ff77014c243",
+   "err": null,
+   "outgoing": 241
+  },
+  "vault": {
+   "remote_head": "07361eb62582",
+   "local_head": "3c7c9605e596",
+   "err": null,
+   "outgoing": 57
+  }
+ },
+ "hits": {
+  "repo": [
+   {
+    "commit": "04a8a99a8d05",
+    "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+    "line": 132,
+    "kind": "private_id",
+    "sha256_prefix": "df599123ab578e58"
+   },
+   {
+    "commit": "04a8a99a8d05",
+    "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+    "line": 702,
+    "kind": "private_id",
+    "sha256_prefix": "df599123ab578e58"
+   }
+  ],
+  "vault": [
+   {
+    "commit": "e16543a64f71",
+    "path": "05-build/open-items.md",
+    "line": 702,
+    "kind": "private_id",
+    "sha256_prefix": "df599123ab578e58"
+   }
+  ]
+ },
+ "a0_as_written": "BackupMisuse: acknowledged entry for research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md: unknown kind 'private_id'",
+ "a": {
+  "left": {
+   "repo": 0,
+   "vault": 0
+  },
+  "acknowledged": 3,
+  "pass": true
+ },
+ "b": {
+  "plants": 12,
+  "red": 12,
+  "pass": true
+ },
+ "c": {
+  "left": {
+   "repo": 2,
+   "vault": 1
+  },
+  "pass": true
+ },
+ "d": {
+  "pass": true
+ },
+ "verdict": "PASS"
+}

@@ -171,3 +171,21 @@ G1/G5 findings are out of scope and not run.
 
 **Record:** `artifacts/R-CL1629-1/gate_2026-12-23.json`. Deterministic: R24 fixed seed 1629, fresh seed the
 run day, used only to order the plants.
+
+## 7. Results (under the pre-registration 6d155da6; gate 0ff77014 committed alone)
+
+`py -3.14 scripts/mc_r_cl1629_1_ack.py --fresh 20261223`, 2026-12-23 ~21:05Z; record
+`artifacts/R-CL1629-1/gate_2026-12-23.json`. **VERDICT: PASS.**
+
+| Arm | Result |
+|---|---|
+| a0 as written | `BackupMisuse: ... unknown kind 'private_id'`, as section 5 found: today's guard cannot take the entries |
+| a healthy (private_id admitted) | repo 0 hits left, vault 0 left; exactly the three acknowledged. PASS |
+| b red plants | 12 of 12 perturbed entries leave their hit standing. PASS |
+| c disarmed control | repo 2, vault 1 hits stand, as measured in step 1. PASS |
+| d leak | the value occurs nowhere in output or record (0 id-shaped strings in the record). PASS |
+
+**Decision rule applied:** (a)-(d) PASS, so the restated recommendation of section 5 stands. Admit
+`private_id` to `validate_acknowledged` exactly, and add the three entries, both on his yes. The
+alternative is K3, keep refusing. The arm proves the entries pass these three hits and nothing perturbed;
+it does not prove the push then runs, because G1 and G5 were out of scope and not run.
