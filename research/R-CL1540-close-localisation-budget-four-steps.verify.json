@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "note": "research/R-CL1540-close-localisation-budget-four-steps.md",
+ "claims": [
+  {
+   "key": "0bc951e6c19983d9",
+   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/ask_readiness.py",
+   "why": "Claim names no note; referent of 'this note' unidentifiable",
+   "run": "8964e4d0-4077-4b3e-9ffa-f98fd89f9904"
+  },
+  {
+   "key": "0e405cd84204b29c",
+   "claim": "O3 is aimed right, but a number set now would be set blind. The sources say a bound near typical runtime MANUFACTURES failures (Berndt et al.: timeouts are 70% of flaky failures;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Literature citations (Berndt) unverifiable in repository primary sources",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "14d20ffa9495d3ef",
+   "claim": "The recommendation stands: O4 first (time each probe's phases for a week), and no number now.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:184f0e47a",
+   "why": "Commit says Recommendation O4 stands",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "28275b6cfd1a2cbc",
+   "claim": "The time it saves depends on red order.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Order dependence plausible from replay design; prose only in note",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "3be0163fe0f065f8",
+   "claim": "Neither O2 nor O3 is built until that reading exists.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Recommendation O4 first; only commit message and note support",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "44a7e76e72fd5518",
+   "claim": "K2 at B = 3,600 is 0.827, above 0.5, so step 3's claim holds: 95% interval 0.778 to 0.866 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "0.8271 and intervals 0.778-0.866 across seeds",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "4c990c9af6272425",
+   "claim": "Simulation leg: scripts/mc_cl1540_budget_replay.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1540_budget_replay.py",
+   "why": "Script exists and replays budget over close reds",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "561dda28cee36a89",
+   "claim": "Budget B: 7,200 s; Seconds beyond B: 76,489; K1, saved by O2: 21.8%; K2, unsaveable (inside a running red): 78.2%; K3, reds not started (ENV / UNKNOWN / PEER): 42 / 21 / 2",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "76489, 0.2178, 0.7822, 42/21/2 match",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "59cfa652984af67f",
+   "claim": "Deviation, disclosed: the pre-registration said P1's K2 is 1.0, but its own text makes the three short reds (180 s) saveable, so the exact value is 10,800 / 10,980 = 0.984.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1540_budget_replay.py",
+   "why": "Exact 10800/10980 check and disclosure comment present",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "6d95adc75426b445",
+   "claim": "They DISAGREE on the remedy's form: the literature's per-test bounds (Google's 15 minutes, read as failure) against our need for a bound that reads UNKNOWN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Literature versus UNKNOWN-reading disagreement only in note",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "731d41d7773d83f3",
+   "claim": "The record: median 3,964 s a probe on the long reds, and K2 of 0.83.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:184f0e47a",
+   "why": "K2 0.83 matches; 3,964 s median not recomputed",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "7673285e0457ae60",
+   "claim": "K3: at one hour, O2 would leave 8 reds unstarted that today read PEER.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "PEER 8 at B=3600",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "828e2869fd023127",
+   "claim": "What the results add. A whole-localisation budget saves 14 to 22% of the time beyond it, at any budget tried, and costs up to 10 PEER attributions.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "K1 13.6-21.8%, PEER up to 10",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "90fbdd325c51300a",
+   "claim": "Derived from data: the record's reds in each close's own log order, since 2026-11-19.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1540_budget_replay.py",
+   "why": "Reads close_runs from 20261119 in log order",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "942d87ef1c04617a",
+   "claim": "If the node itself dominates, a per-probe bound becomes a numbered proposal with its basis, read as UNKNOWN or ENV and never red (git-bisect's spec;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Commit says later bound reads UNKNOWN or ENV, never red",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "9a8e865d0f77f7f4",
+   "claim": "Budget B: 1,800 s; Seconds beyond B: 376,606; K1, saved by O2: 13.6%; K2, unsaveable (inside a running red): 86.4%; K3, reds not started (ENV / UNKNOWN / PEER): 99 / 48 / 10",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "376606, 0.1361, 0.8639, 99/48/10 match",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "a1f30b4f3f987280",
+   "claim": "That is settled by step 3's refinement 3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Refinement 3 settlement only in note",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "a2ffaecdd81fc47b",
+   "claim": "Record: artifacts/mc_cl1540_budget_replay/run_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "Record exists at claimed path",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "aa7e1b84dcc6d39f",
+   "claim": "O2 is mis-aimed. The long tail is one or two hour-long probes per red (step 1), so a budget on the whole localisation stops the NEXT red, not the slow probe.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Mis-aimed whole-localisation budget stated in commit message only",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "b351c9221ce9281f",
+   "claim": "py -3.14 scripts/mc_cl1540_budget_replay.py --seed 23122035 gave VERDICT GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "Seed 23122035 present, VERDICT GREEN",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "c830770c378f36a5",
+   "claim": "T1 reads 0.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "T1_K2 is 0.0",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "c992854736d905ec",
+   "claim": "A red not started reads the same as UNKNOWN today, which costs no information, but it also saves little where a single probe is the cost.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Prose reasoning; not settled by a primary record",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "ccd7c6a55d7d03b1",
+   "claim": "The code: CL-878's per-red timing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/red_cause_probe.py",
+   "why": "CL-878 writes per-red finished-in-N-s lines",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "e544f2dc758909bf",
+   "claim": "P1 reads 0.984 (exact).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "P1_K2 0.9836 rounds to 0.984",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "e93c0b6559eaf537",
+   "claim": "Whatever bound comes later, a timed-out probe never reads RED (step 2, the git-bisect skip semantics).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:3162dc6da",
+   "why": "Commit message states timed-out probe never reads red",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  },
+  {
+   "key": "eb671b3877ecfcac",
+   "claim": "Budget B: 3,600 s; Seconds beyond B: 254,220; K1, saved by O2: 17.3%; K2, unsaveable (inside a running red): 82.7%; K3, reds not started (ENV / UNKNOWN / PEER): 87 / 43 / 8",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1540_budget_replay/run_2026-12-23.json",
+   "why": "254220, 0.1729, 0.8271, 87/43/8 match",
+   "run": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "3da9c889-1b24-46c6-87bd-9ec90c467598",
+   "cost_usd": 0.2547418,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "4c88bc21-0904-436b-b724-f6907a3b95d4",
+   "cost_usd": 0.1690309,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "fc48f4ed-29b4-44b5-bad2-85e0b2ccef02",
+   "cost_usd": 0.2619101,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "8964e4d0-4077-4b3e-9ffa-f98fd89f9904",
+   "cost_usd": 0.16933289999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

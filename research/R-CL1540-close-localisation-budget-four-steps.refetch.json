@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "note": "research/R-CL1540-close-localisation-budget-four-steps.md",
+ "rows": [
+  {
+   "key": "2503bfa050d52a47",
+   "url": "https://hackthology.com/flake-aware-culprit-finding.html",
+   "verdict": "VERIFIED",
+   "why": "both quotes present; 13600 count matches dataset sentence",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  },
+  {
+   "key": "48826f16b38b37e6",
+   "url": "https://ar5iv.labs.arxiv.org/html/2308.13129",
+   "verdict": "VERIFIED",
+   "why": "executions range sentence present verbatim",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  },
+  {
+   "key": "8fe27619200d1cec",
+   "url": "https://arxiv.org/abs/2602.03556v1",
+   "verdict": "VERIFIED",
+   "why": "sharp-drop sentence found in Section 6.2 full text",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  },
+  {
+   "key": "9ad31d581d286ff8",
+   "url": "https://arxiv.org/html/2402.05223",
+   "verdict": "VERIFIED",
+   "why": "70% and tight-timeout quotes both present",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  },
+  {
+   "key": "c2a7134f2c5ee599",
+   "url": "https://hackthology.com/saferevert-when-can-breaking-changes-be-automatically-reverted.html",
+   "verdict": "VERIFIED",
+   "why": "15-minute failure-policy sentence present verbatim",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  },
+  {
+   "key": "d0555890f8512776",
+   "url": "https://git-scm.com/docs/git-bisect",
+   "verdict": "VERIFIED",
+   "why": "skip-adjacent-commit sentence present verbatim",
+   "run": "4f84942f-f124-4c6e-88e8-7f1be7914842"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "2c60f31e-3a77-4ffb-912e-06fd7c8ed518",
+   "cost_usd": 0.14187090000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  },
+  {
+   "session_id": "4f84942f-f124-4c6e-88e8-7f1be7914842",
+   "cost_usd": 0.13279499999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
