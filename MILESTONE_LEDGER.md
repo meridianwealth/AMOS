@@ -129763,3 +129763,14 @@ LEFTOVERS:
 - the ruled build reaches no live session until a release carrying 00eaccbd is adopted; the build itself is done — `LIMIT — his act, CL-244`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1904 — R-CL1558-1 (CL-1558) RULED by Hussain: N0. A registry entry with no recorded name source stays declared and no guard is added; the N0+ guard built at 31c7713f stays withdrawn (1a16000f) (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A15's four-step note `research/R-CL1558-1-no-source-four-steps.md`, which read READY on `tools/ask_readiness.py` (22517649) after its step 3 was corrected from N0+ to N0 (2026-12-22 about 23:45Z). It was put to him in plain words: "a builder whose name was never recorded as set by you keeps its name, which is how it works today. Yes or no?" His answer, verbatim: "yes".*
+
+RULINGS: R-CL1558-1 (CL-1558) — RULED by Hussain, 2026-12-23: *"yes"*. N0, as the note's step 3 states it after its correction: a source-less registry entry stays declared, no guard is added, and the docstring's reason is corrected (the measured source-less entries are daemon spares and named sessions moved to the background, not "an older registry shape"). The N0+ guard A15 built at 31c7713f refused amos-assistant in the background and was withdrawn at 1a16000f (addendum 1895's dated note); it is not rebuilt. The residual the note states stands: a generated name equal to a board name, starting alone inside that name's bound tree, passes, and the documented generators produce no such name.
+
+LEFTOVERS:
+- the residual: a source-less generated name equal to a board name, starting alone in that name's bound worktree, passes — `LIMIT — no documented generator yields A<k>`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
