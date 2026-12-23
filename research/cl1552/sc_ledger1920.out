@@ -1,0 +1,14 @@
+base: 987526917 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f6266ddf7
+  MILESTONE_LEDGER.md  +27 -0  from worktree
+    bytes 12,857,759 -> 12,861,118, CR 107,131 -> 107,158, 0 unchanged line(s) re-terminated
+COMMITTED 4a82b1f68704d867492b016aa026f59145a0e1c5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 4a82b1f68
+  shared tree MILESTONE_LEDGER.md: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

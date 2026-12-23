@@ -1,0 +1,18 @@
+base: 7cc66656f (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7cc66656f
+  adaptive_apex/governance/id_registry.py  +7 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 269,106 -> 269,556, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +4 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 405,279 -> 405,747, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 27.9 s
+COMMITTED 311f21a30a23095ec8287ee40b7bec88eaa9bad0 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 311f21a30
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree tests/test_one_register.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

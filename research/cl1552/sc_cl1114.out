@@ -1,0 +1,42 @@
+base: 6c27b7ab5 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 322584e67
+  adaptive_apex/series/split_adjust.py  +8 -4  from worktree  touches module::DECIDED_BY, module::LOCATED_STEP
+    bytes 51,734 -> 52,090, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/collect_after.txt  +1 -0  from worktree
+    bytes 0 -> 46, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/collect_before.txt  +1 -0  from worktree
+    bytes 0 -> 46, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/fix_blast.json  +83 -0  from worktree
+    bytes 0 -> 3,850, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/fix_blast.txt  +39 -0  from worktree
+    bytes 0 -> 4,005, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/focused.txt  +14 -0  from worktree
+    bytes 0 -> 1,123, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1114/gate_step_on.txt  +4 -0  from worktree
+    bytes 0 -> 454, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1114_located_step.py  +6 -4  from worktree  touches test_default_serves_the_raw_split_as_before, test_the_located_step_is_off_by_default_and_named_provisional
+    bytes 7,961 -> 8,193, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1437_young_seam.py  +3 -2  from worktree  touches test_twin_while_the_step_is_off_the_young_seam_still_decides
+    bytes 2,097 -> 2,260, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl243_split_window.py  +9 -3  from worktree  touches test_no_hold_off_the_witness_path, test_the_verdict_and_reading_names_are_declared
+    bytes 20,959 -> 21,528, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 21.5 s
+COMMITTED 043a56215487953852aa1a61c25ed4c249ef5be5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 043a56215
+  shared tree adaptive_apex/series/split_adjust.py: MERGED
+  shared tree research/cl1114/collect_after.txt: CREATED
+  shared tree research/cl1114/collect_before.txt: CREATED
+  shared tree research/cl1114/fix_blast.json: CREATED
+  shared tree research/cl1114/fix_blast.txt: CREATED
+  shared tree research/cl1114/focused.txt: CREATED
+  shared tree research/cl1114/gate_step_on.txt: CREATED
+  shared tree tests/test_cl1114_located_step.py: MERGED
+  shared tree tests/test_cl1437_young_seam.py: MERGED
+  shared tree tests/test_cl243_split_window.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
