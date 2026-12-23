@@ -1,0 +1,7 @@
+1d judged rows with both legs computable: 725 of 1544 performance-bearing rows; from passes: 0
+dev sharpe computable: 725 | holdout sharpe_annualised >= 1.0: 8
+band | n | TP leg q25/med/q75 | MinTRL@1.0 med | W0 med | W1 med | W2 med | W3 med | share of W0 set by TP
+SR<0.5 | 596 | (4108, 6512, 10608) | 712 | 6512 | 6512 | 6512 | 6512 | 1.00
+0.5<=SR<1 | 125 | (1392, 1720, 2116) | 710 | 1720 | 1720 | 1720 | 1720 | 0.94
+SR>=1 | 4 | (380, 494, 640) | 704 | 704 | 494 | 494 | 494 | 0.00
+all | 725 | (3132, 5392, 9364) | 712 | 5392 | 5392 | 5392 | 5392 | 0.98
