@@ -2,7 +2,7 @@
 
 Session A14, worktree wt-A14, cluster F359-FABRIC-TAXONOMY-LINKAGE-SCOPE (handed by amos-assistant 2026-12-23). The row carries ruling YES: `FABRIC_TAIL_LINKAGE` is an a-priori figure in a decision path (the taxonomy cut and P-R15's effective patch count), and moving it is Hussain's call. This note brings that ruling to him READY. Nothing is built before he rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Ruling asked here:
 - **R-CL1569-1**: what may the fabric's return taxonomy and P-R15's effective patch count be cut with on PATCH baskets, now that the stated linkage 0.85 cuts nothing?
@@ -156,3 +156,48 @@ What it says:
 - **O3 (ONC)**: no full text read, so nothing in the literature rescues it. On our stores it splits noise into 26 blocs.
 - **O4 (a spectral count)**: supported for P-R15's denominator by two A sources, on the FULL-SAMPLE matrix (PSD, null-unbiased). The formula is contested (Li & Ji against Nyholt), and the transfer from SNP tests to patch baskets is out of the sources' scope (R4 step 3). The tail matrix needs Higham's repair before any spectrum is read, and even then its null floor is about 35 of 48.
 - **P-R20's drift record needs a PARTITION, not a count**, and no source read here supplies one that is stable on our data. Step 3 has to keep the two apart.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 leave standing
+
+The one constant serves TWO uses, and steps 1 and 2 separate them:
+- **P-R15's COUNT** (the winner's-curse denominator: how many independent chances the fabric holds). A threshold-free spectral count answers it, and two A sources support it. Today it is read as "number of blocs".
+- **P-R20's PARTITION** (which patches move together, so drift is a recorded version change). It needs blocs. No source read supplies a stable partition on our data, and every threshold cut measured in step 1 is either vacuous or unstable.
+
+Today `effective_patch_count(snapshot)` couples the two: the count IS the number of blocs. That coupling is why a vacuous partition makes a vacuous count.
+
+### 3.2 The refined options
+
+**For the count (P-R15):**
+- **C0**: blocs at 0.85, today. Always 48 on our data.
+- **C1 Li & Ji on the full-sample matrix**, repaired to the nearest correlation matrix (Higham's Algorithm 3.3) where it is not PSD. Reads 32.0 on our data, with halves 30.6 and 29.0, and the null 48.0. Threshold-free.
+- **C2 Li & Ji on the TAIL matrix**, Higham-repaired. Reads 31.2 on our data (before repair), with halves 31.6 and 26.4, and the null 46.9. It keeps R-CL-17's downside measure.
+- **C3 Nyholt on the full-sample matrix**, repaired. Reads 43.9. Li & Ji argue it overcounts on this shape.
+- **C4 PR (CL-18's `participation_ratio`)** on the full-sample matrix. Reads 9.4. It answers "directions", not "chances". It is carried as the comparison because it is the estate's existing figure.
+- **C5 ONC blocs** (P-R15's literal "the creation loop's clustering"). Reads 2, and 26 on pure noise.
+
+**For the partition (P-R20):**
+- **P0**: keep the tail cut at 0.85 with its `linkage_above_every_link` flag. That is honest that it groups nothing.
+- **P1**: full-sample single linkage at 0.70 through `compliance/shortlist.clusters`, the existing module. It applies the figure on the scale it was chosen on (*"0.70 is the point at which a pair shares about half its variance"*). It was not measured in step 1. The gate measures it.
+- **P2**: ONC's partition.
+- **P3**: the tail cut at 0.70. Step 1 measured it unstable (16/44); it is carried as the measured comparison.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout.** No holdout decides anything here. The measured matrix was read in steps 1 and 2, so in the gate it is a calibration world, not a test. The decision rests on planted worlds with known truth (4.1).
+- **Hindsight labels.** The real data has no labels. Truth in the gate is planted, and the true effective count is computed from the planted correlation (the max-statistic false-positive rate inverted through Šidák, the way Nyholt and Li & Ji validate against permutation). It is never read off an estimator.
+- **Small N per cell.** 48 patches. The true count comes from 20,000 multivariate-normal draws per world, and each estimator from 8 sampled histories per world per seed. Both are stated, and the spread is printed beside every median.
+- **Uncounted trials.** Every option above is scored and printed, including C4, C5, P2 and P3, which are not expected to win. Nothing is dropped after seeing results.
+- **Cost differences.** No trading cost. Compute is a 48x48 eigensolve and a projection loop per tick, against today's 1,128-pair tail scan.
+- **A settled ruling it re-opens.** (a) **R-CL-17** rules clustering on DOWNSIDE correlation. C1, C3, C4 and P1 read the full sample and re-open it for this use; C2 does not. (b) **P-R15's** *"reusing the creation loop's clustering ("no fourth copy")"*: any spectral count (C1 to C4) departs from that wording, and C5 is its literal reading. Both are named for Hussain. Neither is resolved here.
+- **An existing module it duplicates.** The eigensolve and PR are `research/family_collinearity.py` (reused, not copied). P1 is `compliance/shortlist.clusters`. The Li & Ji and Nyholt formulas and the nearest-correlation repair do not exist in the estate (inventory `--check` for "nearest correlation", "semidefinite", "Higham", "Meff": no module). They would be added beside `participation_ratio` in `family_collinearity.py`, the one eigenspectrum home, not as a fourth copy.
+
+### 3.4 The recommendation
+
+**Recommended: decouple the count from the partition.**
+1. **P-R15's effective patch count = Li & Ji's effective number on the Higham-repaired TAIL matrix (C2)**, with C1 (full-sample) as the fallback if C2 fails the gate. The tail version is preferred because it keeps R-CL-17's downside measure and needs no linkage. Li & Ji is preferred to Nyholt because our matrix is the "substantial number of moderately correlated tests" case on which they show Nyholt overcounts. The shuffled-null count is printed beside the figure every tick, so a count near the null reads as "no structure found", not as "48 independent chances proven".
+2. **P-R20's partition: adopt P1 (full-sample 0.70 via `shortlist.clusters`) only if the gate finds it recovers planted blocs AND returns singletons on independent patches.** Otherwise keep P0 (0.85 with its flag), with the constant's derivation struck and the flag read as "no partition", since a partition that cannot be made honest is dropped (addendum 411).
+3. **`FABRIC_TAIL_LINKAGE`'s comment is corrected either way**: its "~double" derivation is out of scope at the source (Route, step 3; Boyer et al. Theorem 1).
+
+Reason: the count is what a decision will read (P-R15, once CL-1408's learners feed it), and a threshold-free count with a null beside it removes the new-number problem from that path entirely. The partition only feeds a record, so it can wait for an estimator that passes. **This is a recommendation, not a ruling.** C2 vs C1 is R-CL-17's question, and replacing "reuse the creation loop's clustering" with a spectral count re-reads P-R15. Both are Hussain's. Step 4 tests the recommendation against its alternatives before it reaches him.
