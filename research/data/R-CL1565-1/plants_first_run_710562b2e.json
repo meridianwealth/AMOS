@@ -1,0 +1,142 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead-weights: every weighted arm's weights read family net returns through bar t+1 when setting position t. K4 RED - the positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted-trials: the SPA is handed the arm with the best holdout mean with a pool of that arm alone, so the search over six arms is not deflated. K3 RED - the null rejection rate exceeds 0.05 + 3 binomial se.",
+   "--plant-cost-free-ensemble: the weighted and vote arms are charged nothing whatever the cost. K5 RED - net differs from gross minus (c/2)*sum|dp|."
+  ],
+  "same_path": "`_weights_input_index` is the one function naming the last family-net bar a weight may read; `_spa_pool` the one building the SPA pool; `_charge` the one charging a position path. A plant rebinds exactly one of them at module level and restores it in a finally block.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  },
+  "spa_resamples_on_worlds": 300
+ },
+ "plants": [
+  {
+   "invariants": {
+    "K1": {
+     "beats_B_by_1se": [
+      "E99",
+      "E95",
+      "H1",
+      "H10"
+     ],
+     "ok": false
+    },
+    "K2": {
+     "arm": "E95",
+     "ok": true,
+     "t": 44.85033476312636
+    },
+    "K3": {
+     "bound": 0.09623310502226733,
+     "ok": false,
+     "rate": 1.0,
+     "worlds": 200
+    },
+    "K4": {
+     "moved": [
+      "P:E95",
+      "P:H1",
+      "P:H10",
+      "R:E99",
+      "R:H1",
+      "R:H10",
+      "N:E99",
+      "N:E95",
+      "N:H1",
+      "N:H10"
+     ],
+     "ok": false
+    },
+    "K5": {
+     "broken": [],
+     "ok": true
+    }
+   },
+   "plant": "lookahead-weights",
+   "red": true,
+   "target": "K4"
+  },
+  {
+   "invariants": {
+    "K1": {
+     "beats_B_by_1se": [],
+     "ok": true
+    },
+    "K2": {
+     "arm": "E95",
+     "ok": false,
+     "t": 1.2897663178375058
+    },
+    "K3": {
+     "bound": 0.09623310502226733,
+     "ok": false,
+     "rate": 0.13,
+     "worlds": 200
+    },
+    "K4": {
+     "moved": [],
+     "ok": true
+    },
+    "K5": {
+     "broken": [],
+     "ok": true
+    }
+   },
+   "plant": "uncounted-trials",
+   "red": true,
+   "target": "K3"
+  },
+  {
+   "invariants": {
+    "K1": {
+     "beats_B_by_1se": [],
+     "ok": true
+    },
+    "K2": {
+     "arm": "E95",
+     "ok": true,
+     "t": 2.084974047871145
+    },
+    "K3": {
+     "bound": 0.09623310502226733,
+     "ok": true,
+     "rate": 0.095,
+     "worlds": 200
+    },
+    "K4": {
+     "moved": [],
+     "ok": true
+    },
+    "K5": {
+     "broken": [
+      "N:CR@0.00025",
+      "N:E95@0.00025",
+      "N:E99@0.00025",
+      "N:H10@0.00025",
+      "N:H1@0.00025",
+      "N:V@0.00025",
+      "P:CR@0.00025",
+      "P:E95@0.00025",
+      "P:E99@0.00025",
+      "P:H10@0.00025",
+      "P:H1@0.00025",
+      "P:V@0.00025"
+     ],
+     "ok": false
+    }
+   },
+   "plant": "cost-free-ensemble",
+   "red": true,
+   "target": "K5"
+  }
+ ],
+ "seed": 20261223
+}

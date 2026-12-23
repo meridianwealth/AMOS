@@ -1,0 +1,127 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead-weights: every weighted arm's weights read family net returns through bar t+1 when setting position t. K4 RED - the positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted-trials: the SPA is handed the arm with the best holdout mean with a pool of that arm alone, so the search over six arms is not deflated. K3 RED - the null rejection rate exceeds 0.05 + 3 binomial se.",
+   "--plant-cost-free-ensemble: the weighted and vote arms are charged nothing whatever the cost. K5 RED - net differs from gross minus (c/2)*sum|dp|."
+  ],
+  "same_path": "`_weights_input_index` is the one function naming the last family-net bar a weight may read; `_spa_pool` the one building the SPA pool; `_charge` the one charging a position path. A plant rebinds exactly one of them at module level and restores it in a finally block.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  },
+  "spa_resamples_on_worlds": 300
+ },
+ "planted": {
+  "green": false,
+  "invariants": {
+   "K1": {
+    "beats_B_by_1se": [],
+    "ok": true
+   },
+   "K2": {
+    "arm": "E95",
+    "ok": false,
+    "t": 1.2897663178375058
+   },
+   "K3": {
+    "bound": 0.09623310502226733,
+    "ok": true,
+    "rate": 0.095,
+    "worlds": 200
+   },
+   "K4": {
+    "moved": [],
+    "ok": true
+   },
+   "K5": {
+    "broken": [],
+    "ok": true
+   }
+  },
+  "paired_vs_B": {
+   "P": {
+    "CR": {
+     "mean": -1.1808938476534085,
+     "n": 30,
+     "se": 0.08998072170933924,
+     "t": -13.1238539235993
+    },
+    "E95": {
+     "mean": -0.8903692301728142,
+     "n": 30,
+     "se": 0.08234912399098156,
+     "t": -10.812127525124891
+    },
+    "E99": {
+     "mean": -0.7506535070630281,
+     "n": 30,
+     "se": 0.08255549666340642,
+     "t": -9.09271383980133
+    },
+    "H1": {
+     "mean": -0.9574769045066864,
+     "n": 30,
+     "se": 0.08340577176236418,
+     "t": -11.479743958663734
+    },
+    "H10": {
+     "mean": -0.7468824477760598,
+     "n": 30,
+     "se": 0.08152052220116296,
+     "t": -9.161894791755945
+    },
+    "V": {
+     "mean": -1.1450573770616141,
+     "n": 30,
+     "se": 0.0870251787796632,
+     "t": -13.157771039583329
+    }
+   },
+   "R": {
+    "CR": {
+     "mean": -0.1518080054540514,
+     "n": 30,
+     "se": 0.08450224902375358,
+     "t": -1.796496628289481
+    },
+    "E95": {
+     "mean": 0.1037283931636602,
+     "n": 30,
+     "se": 0.08042417585968364,
+     "t": 1.2897663178375058
+    },
+    "E99": {
+     "mean": 0.017858491422617775,
+     "n": 30,
+     "se": 0.08382459067360652,
+     "t": 0.21304597229892347
+    },
+    "H1": {
+     "mean": -0.06569177134512653,
+     "n": 30,
+     "se": 0.07577840252192744,
+     "t": -0.8668930613325847
+    },
+    "H10": {
+     "mean": -0.09066488543597416,
+     "n": 30,
+     "se": 0.09991590078431406,
+     "t": -0.9074119807185662
+    },
+    "V": {
+     "mean": -0.11908062225498653,
+     "n": 30,
+     "se": 0.07426151187846519,
+     "t": -1.6035308094706089
+    }
+   }
+  }
+ },
+ "seed": 20261223
+}

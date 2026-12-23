@@ -156,3 +156,37 @@ RULINGS: none taken.
    - The cost-free plant targets K5, its expected RED.
 
 The arms, the spans, the verdict and the other invariants and plants are unchanged.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+The gate is `scripts/mc_cl1565_weighted_ensemble.py` at 710562b2e, run with seed 20261223. Records:
+- `research/data/R-CL1565-1/planted_first_run_710562b2e.json`
+- `research/data/R-CL1565-1/plants_first_run_710562b2e.json`
+- diagnostics `research/data/R-CL1565-1/diag_k2_k3.py` and `diag_block_length.py`, with their dated outputs.
+
+**Planted gate: NOT GREEN. K2 is RED.**
+
+| invariant | result |
+|---|---|
+| K1 P-worlds, no arm beats B by 1 se | OK. Every weighted arm LOSES to B by 0.75–1.18 Sharpe (t −9 to −13) |
+| K2 R-worlds, the better forgetting arm beats B with t ≥ 2 | **RED**: E95 +0.104, se 0.080, t 1.29 |
+| K3 N-worlds, SPA rejection ≤ 0.05 + 3 se | OK at its edge: 0.095 against a bound of 0.0962 |
+| K4 causality | OK |
+| K5 charge identity | OK |
+
+**Plants: all three RED on their target.** Lookahead turns K4 RED (and K3 goes to 1.0). Uncounted trials turns K3 RED at 0.13. Cost-free turns K5 RED.
+
+**The diagnostics, and what they show:**
+- **D2: forgetting does not find the working rule at this signal strength.** The planted families run at a population Sharpe of 1.12 while active (persistent world) or about 0.3 each (rotating world, oracle 1.33).
+  - Re-drawn at the 56-bar rotation, E95 gains +0.235 (se 0.125, t 1.88), so it again misses t 2.
+  - At a 276-bar rotation (4 × E99's half-life), every forgetting or Hedge arm is within one se of B (E99 +0.064, t 0.67), and V and CR LOSE to B (t −2.4, −2.5).
+  - Slower rotation does not help. With 22 families, the forgotten sums are dominated by the 18–21 families that carry no edge.
+  - This is Bajgrowicz & Scaillet's out-of-sample finding reproduced in a world built to favour weighting, verbatim §5: *"investors could not have reasonably anticipated which rules would generate positive returns"*.
+- **D1/D3: K3's 0.095 is not a defect in the judge.**
+  - It reads 0.095 at zero cost too, so cost savings do not explain it, although V trades 20 times a year against B's 57.
+  - The arm-minus-B differential has autocorrelation ≈ 0 at lags 1, 5, 10 and 20 (−0.003 to −0.006). That is expected: null returns are i.i.d., so a persistent position does not make the product persistent.
+  - On a fresh draw of 200 null worlds, KC4's block length 5 rejects 0.025. Longer blocks reject MORE (20: 0.05; 50: 0.08), so a short block is not the cause.
+  - Pooled over the three null draws, the rate is 43/600 = 0.072.
+  - R4 routing, step 5 (the store of what happened) answered: sampling variation across world draws, at a 300-resample p-value resolution. **No fault is logged.**
+
+**What this does to the verdict rule (§3).** ADDS EDGE requires the gate GREEN, and the gate is not GREEN on K2, its POWER invariant. A real-data reading therefore cannot return ADDS EDGE. An EQUIVALENT reading would be uninformative about a rotating edge, because the planted gate shows the arms cannot find one even where it exists. A WORSE reading stays informative, as K1 shows weighted arms can lose to B by a lot. The real measurement is still run as pre-registered, because the K1 direction is a real question on our series. The verdict is read with this paragraph attached. The gate is NOT re-tuned, the world is not re-planted, and the K2 bar is not moved (R3).
