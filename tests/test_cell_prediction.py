@@ -329,7 +329,9 @@ def test_the_loop_registers_after_the_budget_check_and_before_the_first_computat
     # test holds did not move and is asserted unchanged below.
     # dated 2026-11-13 (F17 / CL-671): the candidate is read with the cell's scope
     # (`fs.cell_convention`). The anchor's spelling followed it again; the order did not move.
-    i_cand = src.index("candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions()).candidate")
+    # dated 2026-12-23 (F17 / CL-1624): the candidate is the version in force on the run day.
+    # The anchor's spelling followed it once more; the order did not move.
+    i_cand = src.index("candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions(run_on), on=run_on).candidate")
     assert i_run < i_reg < i_cand
     assert src.index("_PRED_SEAM = cp.CellPredictionSeam(") < i_run
     assert "judged=row)" in src and "_PRED_SEAM.sweep_summary(" in src

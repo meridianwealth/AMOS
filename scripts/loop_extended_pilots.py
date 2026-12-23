@@ -115,7 +115,10 @@ def main() -> None:
             "(holdout_is_lab_unseen false, fraction stated in batch 4)")
 
     for pred_id, family, shape, inst, params, trips0 in CASES:
-        params = params or rs.GRIDS[family][1]
+        # F17 / CL-1625: a case without params runs the convention in force on the run day
+        if not params:
+            import scripts.loop_background as lb
+            params = lb.spawn_candidate(family, inst, "1d", run_on)
         series, labels, cost = prep[inst]
         net = rs.single_returns({inst: series}, family, params, cost)
         dated = [(series[i][0], net[i - rs.WARMUP])
@@ -133,7 +136,7 @@ def main() -> None:
             instrument=inst, bar_size="1d", origin=_origin,
             origin_reference=f"see the {pred_id} row in the pool",
             tier=tier, w_form="flat",
-            e_fields={**kq.E_COMMON, **kq.E_FIELDS[family]},
+            e_fields={**kq.E_COMMON, **kq.e_fields_for(family, params)},
             has_silent_e_field=False, respawn_of=None,
             route="sweep")      # F05: born by the sweep (creation_route)
         sid = kq._next_id(pool_ids)

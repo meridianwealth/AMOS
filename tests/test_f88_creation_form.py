@@ -122,11 +122,13 @@ def test_gates_stays_false_and_a_record_claiming_otherwise_does_not_build(monkey
 def test_plant_the_judged_row_carries_the_form():
     i = LOOP_SRC.index("def judge_survivor(")
     src = LOOP_SRC[i:LOOP_SRC.index("\ndef ", i + 10)]
-    assert '"form": form_record(family),' in src
+    # dated 2026-12-23 (F17 / CL-1624): the form of the version in force on the judged day
+    assert '"form": form_record(family, run_on),' in src
 
 
 def test_plant_the_loop_assesses_in_shadow_before_the_spawn_pilot_and_judge():
-    i = LOOP_SRC.index("_form_rec = form_record(family)")
+    # dated 2026-12-23 (F17 / CL-1624): the anchor names the run day; the order is unchanged
+    i = LOOP_SRC.index("_form_rec = form_record(family, run_on)")
     j = LOOP_SRC.index("strategy = spawn(", i)
     k = LOOP_SRC.index("form=_form_rec)", j)
     assert i < j < k < LOOP_SRC.index("pilot = run_pilot(", k)

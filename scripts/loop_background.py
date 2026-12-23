@@ -317,11 +317,18 @@ def hunt_plan(queues, run_on):
     return plan, cap, pending, bucket_of
 
 
-def _conventions():
+def _conventions(on=None):
     """F17 / CL-50: the versions the record holds, read once per process. A record
     that cannot be read is logged and reads as the book, version 1: every later
-    version exists only by Hussain's ruling, so the book is the safe reading."""
+    version exists only by Hussain's ruling, so the book is the safe reading.
+
+    `on` (F17 / CL-1624): the run day. The record AS IT STOOD that day
+    (`family_convention.in_force`), so a ruled version takes effect on its
+    `effective` date, the day the forward and the mechanism check read, and not
+    at the next process start. Every creation path passes its `run_on`."""
     global _CONVENTIONS
+    if on:
+        return _fc_record.in_force(_conventions(), on)
     if _CONVENTIONS is None:
         try:
             _CONVENTIONS = _fc_record.read_versions(REPO)
@@ -1966,11 +1973,24 @@ def e_fields_for(family: str, candidate) -> dict:
     return {**E_FIELDS.get(family, {}), **(ruled_form(family, candidate) or {})}
 
 
-def form_record(family: str) -> dict:
+def spawn_candidate(family: str, sym: str, interval: str, run_on: str) -> dict:
+    """The candidate a spawn or re-judge of `family` on the cell (sym, interval) runs on
+    `run_on`: the convention version IN FORCE that day with the cell's scope
+    (`family_scope.cell_convention`). F17 / CL-1625: the one reading for every creation
+    path outside the hub, which before took the book's candidate (`GRIDS`, entry 1) and so ran
+    the rule a ruled version had replaced. Pair it with `e_fields_for` for the §E fields."""
+    from adaptive_apex.research import family_scope as fs
+    return fs.cell_convention(rs, family, sym, interval, _conventions(run_on),
+                              on=run_on).candidate
+
+
+def form_record(family: str, run_on=None) -> dict:
     """F88 / CL-298: this family's §E form as the loop runs it, and its
     shadow assessment (`research/creation_form.py`). Recorded on every judged
     row and, by digest, on the spawn trial's basis; read by no decision.
-    Never raises: an unbuildable form is a record that says so."""
+    Never raises: an unbuildable form is a record that says so.
+
+    `run_on` (F17 / CL-1624): the form of the version in force that day."""
     from adaptive_apex.research import creation_form as _cf
     from adaptive_apex.research import known_knowns as _kk
     effect = next((e for e, f in EFFECTS if f == family), family)
@@ -1982,7 +2002,7 @@ def form_record(family: str) -> dict:
             return None
     fb = FORM_BASIS.get(family, {})
     try:
-        _conv = _fc_record.convention(family, rs.GRIDS, _conventions())
+        _conv = _fc_record.convention(family, rs.GRIDS, _conventions(run_on), on=run_on)
         grid, cand = list(_conv.grid), _conv.candidate
     except _fc_record.FamilyConventionMisuse:
         grid, cand = [], {}
@@ -2859,7 +2879,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # CL-671 (F17): the version in force WITH this cell's scope, never a ruled
     # version read without it
     from adaptive_apex.research import family_scope as fs
-    _conv = fs.cell_convention(rs, family, inst_key, interval, _conventions())
+    # F17 / CL-1624: the version in force on the judged day
+    _conv = fs.cell_convention(rs, family, inst_key, interval, _conventions(run_on), on=run_on)
     grid = list(_conv.grid)
     resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
     # CL-476 (R-CL476-1): the plan every return below is priced at; `_fpath`
@@ -3159,7 +3180,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         station_record=(_sb.station.record() if _sb is not None else None),
         # F199 / CL-59 R1 (RULED, addendum 1316): the label reads the family's last fix,
         # the convention version in force included
-        conventions=_conventions(),
+        conventions=_conventions(run_on),     # F17 / CL-1624: never a version not yet in force
         # F199 / CL-58 (b): the point-in-time companion reads the live breadth cache, never fetches
         companion_provider=_pit_companion.live_provider(),
         # F199 / CL-972 (R-CL972-1, ledger 1445): the served file and digest, so the replay's
@@ -3659,7 +3680,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # F88 / CL-298 (RULED, addendum 799): the §E form this verdict was
         # judged under, every field with its value, source and R1 basis, and
         # its shadow assessment. RECORDED; nothing below reads it.
-        "form": form_record(family),
+        "form": form_record(family, run_on),
         # F05 / CL-143, CL-47: the candidate's RULED structural mechanism as
         # the judge read it from `family_mechanism` (F24, CL-99) — on the row,
         # where before it reached no store (0 of 5,486 judged rows carried the
@@ -3970,7 +3991,7 @@ def main() -> None:
             repo=REPO, run_on=run_on, grids=rs.GRIDS, single=rs.SINGLE,
             warmup=rs.WARMUP, pool_path=POOL,
             record_path=STATE / _fc_record.RECORD_NAME, fade=_fade_report(),
-            versions=_conventions(), skip=_conv_skip)
+            versions=_conventions(run_on), skip=_conv_skip)
         if _cv_row:
             log(f"convention check: {_cv_row['family']} ({_cv_row['trigger']}) "
                 f"{_cv_row.get('state')} t={_cv_row.get('t')}")
@@ -4679,7 +4700,8 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
         try:
             # CL-671 (F17): the version in force with the cell's scope, for
             # every rule (the scoped book alone ignored a ruled version)
-            cand = fs.cell_convention(rs, fam, sym, interval, _conventions()).candidate
+            # F17 / CL-1624: the version in force on the run day
+            cand = fs.cell_convention(rs, fam, sym, interval, _conventions(run_on), on=run_on).candidate
         except Exception as exc:                        # noqa: BLE001
             unseen.append((fam, f"no candidate: {type(exc).__name__}: {str(exc)[:120]}"))
             continue
@@ -5060,7 +5082,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                     f"{type(exc).__name__}: {exc}")
         # CL-671 (F17): the version in force with the cell's scope
         from adaptive_apex.research import family_scope as fs
-        candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions()).candidate
+        # F17 / CL-1624: the version in force on the run day
+        candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions(run_on), on=run_on).candidate
         net = rs.single_returns({sym: series}, family, candidate,
                                 cost)
         dated = [(series[i][0], net[i - rs.WARMUP])
@@ -5412,7 +5435,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         _f20_values = cf.regime_weights(
             cf.regime_returns_from(labels, dated[:dev_n]),
             window_kind="in_sample")
-        _form_rec = form_record(family)
+        _form_rec = form_record(family, run_on)
         if _form_rec.get("verdict") != "COMPLETE":
             log(f"  §E form {_form_rec.get('verdict')} for {family} (shadow, "
                 f"gates nothing): " + ", ".join(

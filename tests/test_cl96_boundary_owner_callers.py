@@ -144,7 +144,8 @@ def test_twin_the_reservation_is_read_after_it_is_written():
 def test_plant_the_one_shot_screens_state_their_span():
     kk = _calls(ast.parse(KK.read_text(encoding="utf-8")), "ScreenRecord")
     # the per-instrument screen; the pair screen's raw-bar boundary is CL-185's, not this row's
-    per_instrument = [c for c in kk if "E_FIELDS[family]" in ast.unparse(c)]
+    # dated 2026-12-23 (F17 / CL-1625): the screen reads its position through `e_fields_for`
+    per_instrument = [c for c in kk if "e_fields_for(family" in ast.unparse(c)]
     assert per_instrument and all(_kw(c, "development_bars") is not None for c in per_instrument)
     fp = _calls(ast.parse(FIRST.read_text(encoding="utf-8")), "ScreenRecord")
     assert fp and all(_kw(c, "development_bars") is not None for c in fp)

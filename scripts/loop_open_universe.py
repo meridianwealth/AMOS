@@ -138,7 +138,9 @@ def _measured_respawns(record, run_on, pool_ids):
                 [{"ts": d, "close": px} for d, px in series])
             cost = cfg["cost"]([d for d, _ in series],
                                known_by=run_on).round_trip_bps / 1e4   # CL-222
-            params = rs.GRIDS[fam][1]
+            # F17 / CL-1625: the convention in force on the run day, not the book
+            import scripts.loop_background as lb
+            params = lb.spawn_candidate(fam, inst, "1d", run_on)
             net = rs.single_returns({inst: series}, fam, params, cost)
             dated = [(series[i][0], net[i - rs.WARMUP])
                      for i in range(rs.WARMUP, len(series))]
@@ -159,7 +161,7 @@ def _measured_respawns(record, run_on, pool_ids):
                 tier="known_known" if eff in KK_EFFECTS
                 else "known_unknown",
                 w_form="flat",
-                e_fields={**kq.E_COMMON, **kq.E_FIELDS[fam]},
+                e_fields={**kq.E_COMMON, **kq.e_fields_for(fam, params)},
                 has_silent_e_field=False, respawn_of=None,
                 route="sweep")      # F05: born by the sweep (creation_route)
             sid2 = kq._next_id(pool_ids)
@@ -222,8 +224,11 @@ def main() -> None:
         print(f"[{eff_name}] -> {FAM_OF[eff_name]}")
         for cfg in INSTRUMENTS:
             rec = erec.setdefault(cfg["instrument"], {})
+            # F17 / CL-1625: the convention in force on the run day, not the book
+            import scripts.loop_background as lb
             kq._screen_single(cfg, effect, FAM_OF[eff_name],
-                              rs.GRIDS[FAM_OF[eff_name]][1],
+                              lb.spawn_candidate(FAM_OF[eff_name], cfg["instrument"],
+                                                 cfg.get("bar_size") or "1d", args.run_on),
                               args.run_on, pool_ids, rec)
             p = rec.get("pilot")
             if p and p.get("outcome") == "continue":

@@ -1,0 +1,48 @@
+{
+ "record_families": [
+  "breakout",
+  "stoch_rsi"
+ ],
+ "readings": [
+  {
+   "family": "breakout",
+   "day": "2026-12-23",
+   "creation_before": 2,
+   "creation_after": 1,
+   "forward_cl663": 1,
+   "agree_before": false,
+   "agree_after": true
+  },
+  {
+   "family": "breakout",
+   "day": "2026-12-24",
+   "creation_before": 2,
+   "creation_after": 2,
+   "forward_cl663": 2,
+   "agree_before": true,
+   "agree_after": true
+  },
+  {
+   "family": "stoch_rsi",
+   "day": "2026-12-23",
+   "creation_before": 2,
+   "creation_after": 1,
+   "forward_cl663": 1,
+   "agree_before": false,
+   "agree_after": true
+  },
+  {
+   "family": "stoch_rsi",
+   "day": "2026-12-24",
+   "creation_before": 2,
+   "creation_after": 2,
+   "forward_cl663": 2,
+   "agree_before": true,
+   "agree_after": true
+  }
+ ],
+ "undated_conventions_calls_in_loop_background": {
+  "head": 4,
+  "tree": 0
+ }
+}

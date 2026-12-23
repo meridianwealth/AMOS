@@ -238,7 +238,9 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
                                   ).origin_for(ident[0], fam),
                 origin_reference=(f"CL-814 re-check of {sid} at {at}, "
                                   f"R-CL814-1 and R-CL814-2 (A)"),
-                mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS.get(fam, {})},
+                mechanism_stated=True,
+                # F17 / CL-1625: the §E fields of the params this look runs
+                e_fields={**lb.E_COMMON, **lb.e_fields_for(fam, dict(params))},
                 route="sweep", family=fam)
             pool_ids.add(strategy.strategy_id)
             dec = hd.HoldoutDecision(

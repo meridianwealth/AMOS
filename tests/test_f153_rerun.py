@@ -95,6 +95,10 @@ def _fake_loop(tmp, pool, *, computes_pass, series=SERIES, priced=DERIVED):
         rs=types.SimpleNamespace(GRIDS={"ts_momentum": [{"N": 20}, {"N": 50}]}),
         _fc_record=types.SimpleNamespace(convention=lambda f, g, c: types.SimpleNamespace(
             candidate={"N": 50})),
+        # F17 / CL-1625 (2026-12-23): the script reads the candidate through the loop's
+        # `spawn_candidate`, the version in force on its day; the same point as above
+        spawn_candidate=lambda f, s, i, d: {"N": 50},
+        e_fields_for=lambda f, c: {},
         _conventions=lambda: {}, spawn=spawn, E_COMMON={}, E_FIELDS={"ts_momentum": {}},
         _judge_fill_plan=lambda sym, s, iv, run_on: _plan(priced, 60.0),
         cross_rule_pool=lambda **kw: None, judge_survivor=judge_survivor,

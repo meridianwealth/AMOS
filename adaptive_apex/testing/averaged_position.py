@@ -121,12 +121,10 @@ def convention_as_of(family: str, on: Optional[str] = None,
     from adaptive_apex.research import family_convention as fc
     from adaptive_apex.research import family_scope as _fs
     vs = _convention_versions() if versions is None else versions
-    entries = list((vs or {}).get(family) or [])
-    if on:
-        entries = [e for e in entries if str(e.get("effective") or "") <= str(on)[:10]]
     book = {family: (_fs._PRISTINE[family] if family in _fs._PRISTINE
                      else rs.GRIDS[family])} if family in rs.GRIDS else {}
-    return fc.convention(family, book, {family: entries} if entries else {})
+    # F17 / CL-1624: the day filter is `family_convention.in_force`, the one creation reads
+    return fc.convention(family, book, vs, on=on)
 
 
 def station_spec(family: str, judged_object: Mapping,

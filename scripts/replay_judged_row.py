@@ -90,7 +90,8 @@ def child(root: str, arm: str, spec: dict) -> dict:
     digest = fp.judged_data_block(series, source=None,
                                   prior_rows=None)["consumed"]["digest"]
     labels = W["labels"]([{"ts": d, "close": p} for d, p in series])
-    candidate = spec.get("candidate") or rs.GRIDS[family][1]
+    # F17 / CL-1625: without a stored candidate, the convention in force on the row's day
+    candidate = spec.get("candidate") or lb.spawn_candidate(family, sym, iv, run_on)
     trips = spec.get("trips")
     stepping = None
     if trips is None:
@@ -140,7 +141,7 @@ def child(root: str, arm: str, spec: dict) -> dict:
                  origin_reference=f"CL-827 replay arm {arm} of "
                                   f"{spec['strategy_id']} (scratch, never counted)",
                  mechanism_stated=True, route="harness",
-                 e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+                 e_fields={**lb.E_COMMON, **lb.e_fields_for(family, candidate)})
         W["pool_ids"].add(sid)
         final, row = lb.judge_survivor(sid, family, sym, series, labels, cost,
                                        trips, candidate, run_on, W["pool_ids"],

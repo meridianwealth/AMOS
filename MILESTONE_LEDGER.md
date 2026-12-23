@@ -131781,3 +131781,56 @@ LEFTOVERS:
 - the start of a vanished hand-holder, built under F252 beside the agent_missing flag — `F252`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1968 — F17 / CL-1624 and CL-1625 FIXED: creation reads the convention version IN FORCE on its run day, and every spawn and re-judge path reads it through the one owner (session A10, worktree wt-A10, 2026-12-23)
+
+**The rows.** Both were logged by A1 (F67, R-CL1131-1 applied) at bc6d96f76 into F17-CREATION-FEEDBACK-CIRCUIT, owner A10, eng, needs_ruling no. They joined F17 after its close F17-20261223T012617Z-636 was queued, and amos-assistant cancelled that close under the join rule.
+- CL-1624: `family_convention.convention` took `entries[-1]` with no date, and every creation site read `_conventions()` undated. The forward (`averaged_position.convention_as_of`, CL-663) and the mechanism check read the version in force on the row's date, so two owners of "which version applies on day D" disagreed.
+- CL-1625: eight scripts outside the hub took the book's candidate (`rs.GRIDS[family][1]`) and `E_FIELDS[family]` directly.
+
+**Measured** (`research/data/R-CL1624/measure.py`, output `measure_2026-12-23.json`, over `config/family_conventions.yaml`): on 2026-12-23, creation at base e52f3c115 read version 2 of stoch_rsi and breakout (ADD-1926, effective 2026-12-24), while the forward read version 1. With the build, all four (family, day) readings agree. **Not live:** the record is not in the adopted release r20261207-0ba5bb7 (CL-244), so no standing loop spawned version 2 early.
+
+**What was built:**
+- `family_convention.in_force(versions, on)` is the one filter on the record as it stood on day D. `convention(..., on=)` reads it. `averaged_position.convention_as_of` now delegates to it, which removes its private copy of the filter. `family_convention.step` (the yearly check) reads the version in force on its own `run_on`.
+- `family_scope.cell_convention(..., on=)`.
+- `scripts/loop_background.py`: `_conventions(on)` returns the dated record. Its six creation sites pass `run_on`: `judge_survivor`'s sweep and its label conventions, `form_record(family, run_on)`, the yearly check in `main`, `cross_rule_pool` and `run_cell_pipeline`. The new `spawn_candidate(family, sym, interval, run_on)` is the one reading for paths outside the hub.
+- `scripts/loop_kk_queue.py` gains `e_fields_for`: its own book with `loop_background.ruled_form` over it.
+- `loop_kk_queue`, `loop_open_universe`, `loop_extended_pilots`, `counterfactual_cost_rejudge`, `run_bound_rejudge`, `run_convention_recheck`, `replay_judged_row` and `run_presample_rejudge` read the candidate through `spawn_candidate` and the §E fields through `e_fields_for`. The structural plant found two sites the fault draft did not name: `loop_open_universe` main and `loop_kk_queue`'s carry spawn.
+
+**Plants and twins.** `tests/test_cl1624_convention_in_force.py`, 28 collected.
+- On the base the plants are RED. The resolver has no day. The AST scans name the undated reads (loop_background six lines, run_bound_rejudge, run_presample_rejudge) and the book reads (seven of eight scripts).
+- The twins pin the other side: the effective day reads version 2; undated still reads the newest (CL-663's pin); forward and creation agree on every day; a family with no versions reads the book.
+- `adaptive_apex/research/pit_replay.py` `replay_judged` also resolved undated with `run_on` in hand. The break test's AST walk found it, and it is dated and planted here.
+- On a `git archive` of the base, 16 plants are RED (`research/data/R-CL1624/plants_on_base_e52f3c115.out`).
+- With the build, 28 of 28 pass.
+
+**Tests edited** (by function, collected counts unchanged):
+- The fakes of `loop_background` in `tests/test_f153_rerun.py` (25), `tests/test_cl814_convention_recheck.py` (19) and `tests/test_cl814_2_attributable_pair.py` (7) gained the interface's two new members.
+- Dated anchors followed the new spelling in `tests/test_f88_creation_form.py` (12), `tests/test_cell_prediction.py` (48) and `tests/test_cl96_boundary_owner_callers.py` (10). The order or property each asserts did not move.
+
+**Focused set** (49 files that read these owners): 832 collected, 827 passed, 4 deselected, 1 failed.
+- The failure is `tests/test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory`, a PEER red. It names `scripts/mc_cl1530_imputed_charge.py` (A13, F360 / CL-1530, 1d5e97246), a file this build does not touch.
+
+**Closure set:** `tools/suite_time.py select --paths <the 13 build files> --run` (test-select-5, 1,386 of 1,503 files): 19,498 collected, 19,426 passed, 29 skipped, 8 failed, 35 errors. None is this build's:
+- `tests/test_cl486_forward_aux_replay.py::test_an_unscoped_family_runs_exactly_what_it_always_ran` is RED on base e52f3c115 too. Since ADD-1926's record landed, an undated intake read of breakout returns version 2 (CL-663's undated pin), and the test expects the book. Routed to amos-assistant as a PEER red of F67's record.
+- `test_cost_registry_conformance` (A13's `scripts/mc_cl1530_imputed_charge.py`), `test_cl853_tool_console_utf8` (`gate_census.py`, CL-1627, A4), `test_fault_intake::test_nothing_unattended_can_call_the_door` (`adaptive_apex/governance/ruling_record.py`, a peer's) and `test_fix_blast` (a peer's blast record f236_de09df2b) are PEER reds in files this build does not touch.
+- The other three failures and all 35 errors (32 in `test_cl616_szz_challenges.py`, `fatal: failed to write commit object`) pass on a rerun in this tree: ENV.
+- `adaptive_apex/research/pit_replay.py` was dated after the closure run started. The plant file and every test file naming it ran after: 200 passed, 1 failed (the same cost-registry peer red).
+
+**Live lane:** 179 collected, 178 passed, 1 failed (`tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`, RED before this change too, at e52f3c115).
+
+**Break test F17-CREATION-FEEDBACK-CIRCUIT#2:** prescribed and performed, 7 evidenced, 0 skipped (`research/R-CL1624-convention-in-force.md`).
+
+**Unmoved:**
+- An undated read is the newest version, as CL-663 pinned.
+- A family with no ruled version reads the book on every day.
+- Rows admitted with stored params run them, as before.
+
+RULINGS: none yet. CL-1624 and CL-1625 are eng, needs_ruling no. No number in a decision path moves: the day is each site's existing `run_on` or `as_of`, and the effective dates are ADD-1926's.
+
+FILES. `adaptive_apex/research/family_convention.py`, `adaptive_apex/research/family_scope.py`, `adaptive_apex/testing/averaged_position.py`, `adaptive_apex/research/pit_replay.py`, `scripts/loop_background.py`, `scripts/loop_kk_queue.py`, `scripts/loop_open_universe.py`, `scripts/loop_extended_pilots.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/run_bound_rejudge.py`, `scripts/run_convention_recheck.py`, `scripts/replay_judged_row.py`, `scripts/run_presample_rejudge.py`, `tests/test_cl1624_convention_in_force.py`, `tests/test_f153_rerun.py`, `tests/test_cl814_convention_recheck.py`, `tests/test_cl814_2_attributable_pair.py`, `tests/test_f88_creation_form.py`, `tests/test_cell_prediction.py`, `tests/test_cl96_boundary_owner_callers.py`, `research/R-CL1624-convention-in-force.md`, `research/data/R-CL1624/measure.py`, `research/data/R-CL1624/measure_2026-12-23.json`, `research/data/R-CL1624/bt_world.py`, `research/data/R-CL1624/bt_world.out`, `research/data/R-CL1624/bt_ast_walk.py`, `research/data/R-CL1624/bt_ast_walk.out`, `research/data/R-CL1624/plants_on_base_e52f3c115.out`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- a re-judge of a row judged before a version change, re-run after it, reads the new version (the judge's own run day), so run_bound_rejudge's "only the delay changed" does not hold across a version change; no worse than the base, which read the newest `LIMIT — needs the judge to take a convention day apart from its run day`
+- scripts/replay_cl219_passes.py and scripts/replay_decisions.py replay past decisions on the book's candidate (named by the AST walk); they spawn nothing, and a registry leg's replay should read the row's own derivation (CL-663) `LIMIT — another row's question`
+- the structural plant scans the hub and eight named scripts; a new spawn script written with the book's candidate is outside it `LIMIT — per-file scan`

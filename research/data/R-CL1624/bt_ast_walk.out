@@ -1,0 +1,433 @@
+{
+ "readers": {
+  "scripts/break_t1_paper.py": [
+   [
+    "GRIDS[..][1]",
+    161
+   ]
+  ],
+  "scripts/loop_background.py": [
+   [
+    "_conventions()",
+    331
+   ]
+  ],
+  "scripts/mc_bar_latency_edge.py": [
+   [
+    "GRIDS[..][1]",
+    257
+   ],
+   [
+    "GRIDS[..][1]",
+    477
+   ],
+   [
+    "GRIDS[..][1]",
+    478
+   ],
+   [
+    "GRIDS[..][1]",
+    227
+   ]
+  ],
+  "scripts/mc_cl1057_subday_basket_cost.py": [
+   [
+    "GRIDS[..][1]",
+    171
+   ]
+  ],
+  "scripts/mc_cl172_retire_option.py": [
+   [
+    "GRIDS[..][1]",
+    127
+   ]
+  ],
+  "scripts/mc_cl285_presample_seam.py": [
+   [
+    "GRIDS[..][1]",
+    225
+   ]
+  ],
+  "scripts/mc_cl39_data_gate_breaktest.py": [
+   [
+    "GRIDS[..][1]",
+    328
+   ]
+  ],
+  "scripts/mc_cl41_required_depth.py": [
+   [
+    "GRIDS[..][1]",
+    336
+   ]
+  ],
+  "scripts/mc_cl473_swing_families.py": [
+   [
+    "GRIDS[..][1]",
+    168
+   ],
+   [
+    "GRIDS[..][1]",
+    223
+   ]
+  ],
+  "scripts/mc_cl482_forward_trusted_prefix.py": [
+   [
+    "GRIDS[..][1]",
+    89
+   ]
+  ],
+  "scripts/mc_cl486_forward_aux_replay.py": [
+   [
+    "GRIDS[..][1]",
+    213
+   ],
+   [
+    "GRIDS[..][1]",
+    183
+   ]
+  ],
+  "scripts/mc_cl490_whole_window.py": [
+   [
+    "GRIDS[..][1]",
+    87
+   ],
+   [
+    "GRIDS[..][1]",
+    135
+   ]
+  ],
+  "scripts/mc_cl517_intraday_family.py": [
+   [
+    "GRIDS[..][1]",
+    147
+   ]
+  ],
+  "scripts/mc_cl584_one_point_station.py": [
+   [
+    "GRIDS[..][1]",
+    97
+   ]
+  ],
+  "scripts/mc_cl721_replay_gate.py": [
+   [
+    "GRIDS[..][1]",
+    111
+   ]
+  ],
+  "scripts/mc_cl895_1_gate_prior.py": [
+   [
+    "GRIDS[..][1]",
+    186
+   ]
+  ],
+  "scripts/mc_cl955_turnover_basis.py": [
+   [
+    "GRIDS[..][1]",
+    111
+   ],
+   [
+    "GRIDS[..][1]",
+    384
+   ],
+   [
+    "GRIDS[..][1]",
+    311
+   ]
+  ],
+  "scripts/mc_cost_wiring_proposal.py": [
+   [
+    "GRIDS[..][1]",
+    202
+   ]
+  ],
+  "scripts/mc_data_thresholds.py": [
+   [
+    "GRIDS[..][1]",
+    394
+   ]
+  ],
+  "scripts/mc_f04_provisional.py": [
+   [
+    "GRIDS[..][1]",
+    297
+   ],
+   [
+    "GRIDS[..][1]",
+    146
+   ],
+   [
+    "GRIDS[..][1]",
+    156
+   ]
+  ],
+  "scripts/mc_f04_shape_map.py": [
+   [
+    "GRIDS[..][1]",
+    342
+   ],
+   [
+    "GRIDS[..][1]",
+    417
+   ]
+  ],
+  "scripts/mc_f102_averaged_trading.py": [
+   [
+    "GRIDS[..][1]",
+    132
+   ],
+   [
+    "GRIDS[..][1]",
+    440
+   ]
+  ],
+  "scripts/mc_f12_station_rejudge.py": [
+   [
+    "GRIDS[..][1]",
+    171
+   ]
+  ],
+  "scripts/mc_f13_breadth.py": [
+   [
+    "GRIDS[..][1]",
+    396
+   ]
+  ],
+  "scripts/mc_f16_holder_restatement.py": [
+   [
+    "GRIDS[..][1]",
+    159
+   ]
+  ],
+  "scripts/mc_f29_restated_caches.py": [
+   [
+    "GRIDS[..][1]",
+    328
+   ]
+  ],
+  "scripts/mc_f67_rule_fidelity.py": [
+   [
+    "GRIDS[..][1]",
+    256
+   ]
+  ],
+  "scripts/mc_hunt_by_shape.py": [
+   [
+    "GRIDS[..][1]",
+    145
+   ]
+  ],
+  "scripts/mc_joint_signal_replay.py": [
+   [
+    "GRIDS[..][1]",
+    164
+   ]
+  ],
+  "scripts/mc_joint_signal_replay_v2.py": [
+   [
+    "GRIDS[..][1]",
+    194
+   ]
+  ],
+  "scripts/mc_judge_fill_cost_configs.py": [
+   [
+    "GRIDS[..][1]",
+    329
+   ]
+  ],
+  "scripts/mc_net_metric.py": [
+   [
+    "GRIDS[..][1]",
+    62
+   ]
+  ],
+  "scripts/mc_per_strategy_limits.py": [
+   [
+    "GRIDS[..][1]",
+    102
+   ]
+  ],
+  "scripts/mc_pit_replay.py": [
+   [
+    "GRIDS[..][1]",
+    187
+   ]
+  ],
+  "scripts/mc_r_cl1366_1_companion_scope.py": [
+   [
+    "cell_convention undated",
+    154
+   ],
+   [
+    "cell_convention undated",
+    168
+   ]
+  ],
+  "scripts/mc_r_cl1366_1_rep.py": [
+   [
+    "cell_convention undated",
+    61
+   ]
+  ],
+  "scripts/mc_r_cl1366_1_rep3.py": [
+   [
+    "cell_convention undated",
+    61
+   ]
+  ],
+  "scripts/mc_rcl696_1_reversion_exits.py": [
+   [
+    "GRIDS[..][1]",
+    50
+   ]
+  ],
+  "scripts/mc_sharpe_serial.py": [
+   [
+    "GRIDS[..][1]",
+    102
+   ],
+   [
+    "GRIDS[..][1]",
+    112
+   ]
+  ],
+  "scripts/mc_sign_aware_flip.py": [
+   [
+    "GRIDS[..][1]",
+    393
+   ]
+  ],
+  "scripts/mc_strategy_risk_fit.py": [
+   [
+    "GRIDS[..][1]",
+    238
+   ]
+  ],
+  "scripts/measure_cl279_before_after.py": [
+   [
+    "GRIDS[..][1]",
+    188
+   ]
+  ],
+  "scripts/measure_cl473_cutoff.py": [
+   [
+    "GRIDS[..][1]",
+    70
+   ]
+  ],
+  "scripts/measure_cl517_breadth.py": [
+   [
+    "GRIDS[..][1]",
+    65
+   ],
+   [
+    "GRIDS[..][1]",
+    62
+   ]
+  ],
+  "scripts/measure_cl517_mechanics.py": [
+   [
+    "GRIDS[..][1]",
+    71
+   ],
+   [
+    "GRIDS[..][1]",
+    94
+   ],
+   [
+    "GRIDS[..][1]",
+    87
+   ]
+  ],
+  "scripts/measure_cl696_reversion_exits.py": [
+   [
+    "GRIDS[..][1]",
+    180
+   ]
+  ],
+  "scripts/measure_cl777_wave4_overlap.py": [
+   [
+    "GRIDS[..][1]",
+    63
+   ]
+  ],
+  "scripts/measure_pilot_trade_unit.py": [
+   [
+    "GRIDS[..][1]",
+    214
+   ]
+  ],
+  "scripts/measure_pit_replay.py": [
+   [
+    "GRIDS[..][1]",
+    120
+   ]
+  ],
+  "scripts/measure_proxy_fidelity.py": [
+   [
+    "GRIDS[..][1]",
+    135
+   ]
+  ],
+  "scripts/measure_turnover_table.py": [
+   [
+    "GRIDS[..][1]",
+    75
+   ]
+  ],
+  "scripts/probe_intraday_50.py": [
+   [
+    "GRIDS[..][1]",
+    81
+   ]
+  ],
+  "scripts/replay_cl219_passes.py": [
+   [
+    "GRIDS[..][1]",
+    113
+   ]
+  ],
+  "scripts/replay_decisions.py": [
+   [
+    "GRIDS[..][1]",
+    80
+   ]
+  ],
+  "scripts/run_rule_bench.py": [
+   [
+    "GRIDS[..][1]",
+    122
+   ],
+   [
+    "GRIDS[..][1]",
+    308
+   ],
+   [
+    "GRIDS[..][1]",
+    183
+   ]
+  ],
+  "adaptive_apex/research/family_scope.py": [
+   [
+    "GRIDS[..][1]",
+    512
+   ]
+  ],
+  "adaptive_apex/research/pit_replay.py": [
+   [
+    "cell_convention undated",
+    782
+   ]
+  ],
+  "adaptive_apex/testing/averaged_position.py": [
+   [
+    "GRIDS[..][1]",
+    346
+   ]
+  ]
+ },
+ "attack_spellings_caught": {
+  "alias": false,
+  "getattr": false,
+  "tuple_unpack": false
+ }
+}

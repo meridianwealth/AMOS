@@ -194,6 +194,8 @@ def _fake_loop(tmp, pool, *, computes_pass, venue_conv=fc.NEXT_OPEN, computes_cl
         rs=types.SimpleNamespace(SINGLE={"breakout": lambda s, i, p, pos: 1 if i % 5 else 0},
                                  WARMUP=100),
         spawn=spawn, E_COMMON={}, E_FIELDS={},
+        # F17 / CL-1625 (2026-12-23): the §E fields of the params a look runs
+        e_fields_for=lambda f, c: {},
         _judge_fill_plan=lambda sym, s, iv, run_on: venue_plan,
         cross_rule_pool=lambda **kw: None, judge_survivor=judge_survivor,
         TURNOVER={}, BARS_PER_YEAR={"1d": 252})

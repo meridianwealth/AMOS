@@ -258,7 +258,7 @@ def _one_cell_judged(cell):
     labels = _W["labels"]([{"ts": d, "close": p} for d, p in series])
     if not labels:
         return "short", None
-    candidate = rs.GRIDS[family][1]
+    candidate = lb.spawn_candidate(family, sym, iv, run_on)     # F17 / CL-1625
     try:
         net = rs.single_returns({sym: series}, family, candidate, cost)
         dated = [(series[i][0], net[i - rs.WARMUP]) for i in range(rs.WARMUP, len(series))]
@@ -322,7 +322,7 @@ def _one_cell_judged(cell):
             origin_reference=(f"COUNTERFACTUAL re-judge at {_W['cost_bps']} bps rt "
                               f"(scratch pool, never counted); {cite}"),
             mechanism_stated=True, route="harness",   # F05: a scratch re-judge
-            e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]})
+            e_fields={**lb.E_COMMON, **lb.e_fields_for(family, candidate)})
         pool_ids = _W["pool_ids"]
         pool_ids.add(sid)
         in_sample = dated[:dev_n]

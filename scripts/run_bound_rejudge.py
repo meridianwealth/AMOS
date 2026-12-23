@@ -246,7 +246,9 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
             refuse("RESTATED", why)
             continue
         labels = lb.filtered_labels([{"ts": d, "close": p} for d, p in series])
-        candidate = lb._fc_record.convention(family, lb.rs.GRIDS, lb._conventions()).candidate
+        # F17 / CL-1624, CL-1625: the version in force on the day the judge sweeps (`as_of`),
+        # with the cell's scope, so the candidate is always in the judge's own grid
+        candidate = lb.spawn_candidate(family, sym, iv, as_of)
         sid, n = t["strategy_id"] + SUFFIX, 2
         while sid in pool_ids:
             sid, n = f"{t['strategy_id']}{SUFFIX}{n}", n + 1
@@ -259,7 +261,7 @@ def run(as_of: str, *, root=None, limit: int = 0, lb=None, universe=None,
             origin_reference=(f"CL-520 {t['kind']} re-run of {t['strategy_id']} on "
                               "its consumed window, only the delay changed ("
                               + str(t["figure"].get("basis"))[:120] + ")"),
-            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]},
+            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.e_fields_for(family, candidate)},
             route=str(orig.get("route") or "sweep"), family=family)
         pool_ids.add(strategy.strategy_id)
         plan = lb._judge_fill_plan(sym, series, iv, as_of)

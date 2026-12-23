@@ -110,12 +110,37 @@ def read_versions(repo) -> dict:
     return load_versions(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+def in_force(versions: Optional[Mapping], on: Optional[str]) -> dict:
+    """The record as it stood on day `on`: every entry whose `effective` is on or before
+    `on` (F17 / CL-1624). None reads the whole record, the newest version, as before.
+
+    THE GAP. `convention` took `entries[-1]` with no date and every creation call site
+    read the record undated, while the forward (`averaged_position.convention_as_of`,
+    CL-663: "a version whose effective date is after `on` was not what the judge ran")
+    and the mechanism check read the version in force on the row's date. A ruled
+    version therefore took effect at the next process start, not on its ruled day. This
+    is the one filter both sides now read, so the two owners cannot disagree."""
+    if not on:
+        return dict(versions or {})
+    day = str(on)[:10]
+    out = {}
+    for family, entries in (versions or {}).items():
+        kept = [e for e in (entries or []) if str(e.get("effective") or "") <= day]
+        if kept:
+            out[family] = kept
+    return out
+
+
 def convention(family: str, grids: Mapping, versions: Optional[Mapping] = None,
-               over: Optional[Mapping] = None) -> Convention:
+               over: Optional[Mapping] = None, on: Optional[str] = None) -> Convention:
     """The convention the next spawn of `family` carries.
 
     `grids` is `run_specifications.GRIDS`, the one copy of the book, passed so that
     this library imports no script. `versions` is `read_versions`, empty today.
+
+    `on` (F17 / CL-1624) is the run day: the version IN FORCE on it (`in_force`), so a
+    ruled version takes effect on its `effective` date and not before. Without `on` the
+    newest version, exactly as before (CL-663's undated pin).
 
     `over` is a CELL's scope (`family_scope.cell_params`), merged into the candidate
     and every grid point of whichever convention is in force. CL-671 (F17): before
@@ -123,7 +148,7 @@ def convention(family: str, grids: Mapping, versions: Optional[Mapping] = None,
     only the book, was dropped, so a scoped family's v2 would have been judged on
     the library's baked instrument. Use `family_scope.cell_convention` for a cell;
     without `over` the result is exactly what it always was."""
-    entries = (versions or {}).get(family)
+    entries = in_force(versions, on).get(family)
     if entries:
         e = entries[-1]
         conv = Convention(family, int(e["version"]), dict(e["candidate"]),
@@ -325,7 +350,9 @@ def step(*, repo, run_on: str, grids: Mapping, single: Mapping, warmup: int, poo
     if choice is None:
         return None
     family, trigger = choice
-    conv = convention(family, grids, versions if versions is not None else read_versions(repo))
+    # F17 / CL-1624: the version in force on the check's own day
+    conv = convention(family, grids, versions if versions is not None else read_versions(repo),
+                      on=run_on)
     row = {"family": family, "year": year, "run_on": run_on, "trigger": trigger,
            "version": conv.version, "applied": False}
     try:

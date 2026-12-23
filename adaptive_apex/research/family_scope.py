@@ -514,7 +514,7 @@ def scoped_candidate(rs, family: str, params: Optional[Mapping]) -> dict:
 
 
 def cell_convention(rs, family: str, sym: str, interval: str,
-                    versions: Optional[Mapping] = None):
+                    versions: Optional[Mapping] = None, on: Optional[str] = None):
     """The convention the cell (sym, interval) is JUDGED on: the version in force
     for `family` with the cell's scope (`cell_params`) merged into its candidate
     and every grid point. CL-671 (F17, 2026-11-12).
@@ -526,7 +526,10 @@ def cell_convention(rs, family: str, sym: str, interval: str,
     pristine copy where one exists, so a scope `apply_grid` left on `rs.GRIDS`
     for another cell cannot reach this one. Composes the two owners and copies
     neither: `cell_params` for the scope, `family_convention.convention` for the
-    version."""
+    version.
+
+    `on` (F17 / CL-1624): the run day, so the version is the one IN FORCE on it, the
+    day the forward and the mechanism check read; None is the newest, as before."""
     from adaptive_apex.research import family_convention as fc
     if family in _PRISTINE:
         book = {family: _PRISTINE[family]}
@@ -534,7 +537,7 @@ def cell_convention(rs, family: str, sym: str, interval: str,
         book = {family: rs.GRIDS[family]}
     else:
         book = {}
-    return fc.convention(family, book, versions, over=cell_params(family, sym, interval))
+    return fc.convention(family, book, versions, over=cell_params(family, sym, interval), on=on)
 
 
 def scoped_grid(rs, family: str, params: Optional[Mapping]) -> List[dict]:

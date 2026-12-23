@@ -779,8 +779,9 @@ def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
         # literal is kept as `declared_basis` for the audit and decides nothing
         if convention_candidate is None:
             from adaptive_apex.research import family_scope as _fs
+            # F17 / CL-1624: the version in force on the replayed row's day
             convention_candidate = _fs.cell_convention(rs, family, instrument, bar_size,
-                                                       conventions).candidate
+                                                       conventions, on=run_on).candidate
         candidate_basis = derive_basis(params, station_record=station_record,
                                        convention_candidate=convention_candidate)
         block["candidate_basis"] = candidate_basis

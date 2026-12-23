@@ -146,6 +146,16 @@ E_FIELDS = {
                         "candidate; sweep pre-registered, not run",
     },
 }
+def e_fields_for(family: str, candidate) -> dict:
+    """F17 / CL-1625: the family's §E fields AS RUN at `candidate`: this module's book
+    (`E_FIELDS`) with a ruled form's statement over it (`loop_background.ruled_form`,
+    F67 / R-CL1131-1), so a spawn on a ruled convention version never records the
+    book's rule as its own. The one reading of `E_FIELDS` here and in the scripts that
+    borrow it (`loop_open_universe`, `loop_extended_pilots`)."""
+    import scripts.loop_background as lb
+    return {**E_FIELDS.get(family, {}), **(lb.ruled_form(family, candidate) or {})}
+
+
 E_COMMON = {
     "E11_holding": "while the entry condition holds; re-evaluated each "
                    "daily bar",
@@ -221,7 +231,7 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
     screen_rec = ScreenRecord(
         instrument=f"{name} {cfg['bar_size']}"
                    + (f" (proxy {cfg['proxy']})" if cfg["proxy"] else ""),
-        position=E_FIELDS[family]["E9_entry"],
+        position=e_fields_for(family, params)["E9_entry"],
         window_bars=int(params.get("N") or params.get("n")
                         or params.get("d") or params.get("look") or 1),
         direction="positive", shape=effect.shape, tier="known_known",
@@ -280,7 +290,7 @@ def _screen_single(cfg, effect, family, params, run_on, pool_ids, rec):
         origin=origin_for(effect.shape),     # F05 / CL-80
         origin_reference=f"{effect.citation}; screen {trial.trial_id}",
         mechanism_stated=True, route="sweep",     # F05 (creation_route)
-        e_fields={**E_COMMON, **E_FIELDS[family]})
+        e_fields={**E_COMMON, **e_fields_for(family, params)})
     pool_ids.add(sid)
     print(f"   [{name}] spawned {sid} ({effect.shape} -> {family})")
 
@@ -338,7 +348,7 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
 
     screen_rec = ScreenRecord(
         instrument="ISUS/BTC-USD 1d (proxies SPY, BTCUSDT)",
-        position=E_FIELDS["ratio"]["E9_entry"], window_bars=252,
+        position=e_fields_for("ratio", None)["E9_entry"], window_bars=252,
         direction="positive", shape=effect.shape, tier="known_known",
         effect=effect.name)
     probe = (f"SCREEN-{screen_rec.instrument}-{screen_rec.shape}-"
@@ -441,7 +451,7 @@ def _screen_carry(effects_rec, effect, run_on, pool_ids):
         bar_size="1d", origin=origin_for(effect.shape),     # F05 / CL-80
         origin_reference=f"{effect.citation}; screen {trial.trial_id}",
         mechanism_stated=True, route="sweep",     # F05 (creation_route)
-        e_fields={**E_COMMON, **E_FIELDS["ratio"]})
+        e_fields={**E_COMMON, **e_fields_for("ratio", None)})
     pool_ids.add(sid)
     in_sample = dated[:dev_n]
     pilot = run_pilot(
@@ -499,9 +509,13 @@ def main() -> None:
             _screen_carry(erec, effect, args.run_on, pool_ids)
             continue
         family = fam_of[effect.name]
-        params = rs.GRIDS[family][1]
         for cfg in singles:
             rec = erec.setdefault(cfg["instrument"], {})
+            # F17 / CL-1624, CL-1625: the convention IN FORCE on the run day for this
+            # cell, never the book's `rs.GRIDS[family][1]` once a version is ruled
+            import scripts.loop_background as lb
+            params = lb.spawn_candidate(family, cfg["instrument"], cfg["bar_size"],
+                                        args.run_on)
             _screen_single(cfg, effect, family, params, args.run_on,
                            pool_ids, rec)
 
