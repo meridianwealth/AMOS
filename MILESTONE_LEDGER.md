@@ -132457,3 +132457,5 @@ LEFTOVERS:
 - the close records the live-state tests as not run — `LIMIT — the close's design since CL-648, stated in addenda 1387 and 1460`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); `research/data/R-CL837/hand3_plants_on_head_7d7546ca.txt`, `research/data/R-CL837/hand3_handoff_check_before.txt`, `research/data/R-CL837/hand3_prior_reds_on_head_7d7546ca.txt`. No code, test, research note or vault file.
+
+*Dated line, 2026-12-23 (session A8, worktree wt-A8):* R-CL837-1, named above as RATIFIED (ledger note 618e2c53), carries its four steps in `research/R-CL837-1-live-leg-four-steps.md` (prereg 102d089c, results ed57429d, gate `scripts/mc_r_cl837_1_live_leg.py`); `tools/ask_readiness.py` reads it READY at d52cb77b. Cited here because `tools/handoff_check.py` check A (F272 / CL-1043) read addendum 1988 as resting on R-CL837-1 with no note carrying it. Nothing else changes.
