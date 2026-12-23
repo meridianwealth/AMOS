@@ -129750,3 +129750,14 @@ RULINGS: none yet; none taken and none asked. The row is `eng`, ruling `no`, as 
 LEFTOVERS: none
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1902 — R-CL643-1 (CL-1553) RULED by Hussain: O2 + C3. A background session's "peer" name holds a hand only in the worktree the board binds to it, and claim, commit and close refuse while two live non-spare sessions share a bound worktree. Recorded with his CL-1553 requirement (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A15's four-step note `research/R-CL643-1-peer-name-four-steps.md`, which read READY on `tools/ask_readiness.py` (results 60f7f7e8; raw source pass dated note 1e18faf7). It was put to him first in full, then in plain words: "trust a builder's name only when it's working in its own folder. And, as you asked, block any commit or claim when two builders are working in the same folder." The options were the full version (O2 + C3), the background-only version (C1), or no. Before the ask, on 2026-12-22, he set the requirement that C3 carries, verbatim: "can w atleast have it so there's one builder in one worktree at one time at the time of claim? i dont want a situation where our project gets jeopardized". It had not been written into the ledger before this addendum. His ruling, verbatim: "yes to the ruling and send it to a builder to build it now".*
+
+RULINGS: R-CL643-1 (CL-1553) — RULED by Hussain, 2026-12-23: *"yes to the ruling and send it to a builder to build it now"*. The full version, O2 + C3 as the note's section 7 states it, is ruled; C1 is not. A15 built it PROVISIONAL at 00eaccbd (addendum 1893), and it now stands RULED as built. It reaches the standing loops only when a release carrying 00eaccbd is adopted, which is his act (CL-244). R-CL1558-1 (CL-1558) is NOT ruled by these words, and it stays in the queue.
+
+LEFTOVERS:
+- the ruled build reaches no live session until a release carrying 00eaccbd is adopted; the build itself is done — `LIMIT — his act, CL-244`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
