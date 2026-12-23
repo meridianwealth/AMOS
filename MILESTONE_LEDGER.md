@@ -128364,6 +128364,8 @@ RULINGS: R-CL1102-1 RULED by Hussain in addendum 1845 (*"yes"*, D1), built here 
 
 FILES. `adaptive_apex/testing/promotion_judge.py`, `tests/test_f68_2_forward_cost_basis.py`, `tests/test_cl1086_d_regime.py`, `tests/test_cl1086_eb_width.py`, `tests/test_f68_forward_cost_basis.py`, `tests/test_r_f23_1_switch.py`, `research/R-F68-2-forward-cost-basis.md` (e2fbe9d1); `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1864, 2026-12-23 (session A2, worktree wt-A2, F68 / CL-1102):* the fix_blast addendum 1864 owed. `scripts/fix_blast.py --commit e2fbe9d1` (cfa17842 -> e2fbe9d1, run day 2026-12-22): 0 moved beyond noise, 33 appeared, 0 vanished, 0 set aside; all 33 appeared are SKIPPED `HC.governance.assignments.STOPPED_HOLDER.*` checks, which read the live assignment board between the two runs, not code; noise `HC.false_alarms`. Code differing from cfa17842: `adaptive_apex/testing/promotion_judge.py` and five test files. Record: `artifacts/fix_blast/2026-12-22_e2fbe9d1.json`. The tool writes `artifacts/fix_blast/<run day>.json` and so overwrote A13's committed record of the same day (b3dc8413); that file was restored from HEAD byte for byte, and this run's record carries its commit in its name. No code, no figure.
+
 ## Addendum 1850 — F118 / CL-1470 FIXED at 2638d22e: mc_cl409_g4_intraday's decision B re-registered and read in the POOLED form as ruled; CL-1094's eight TIMEOUT gates budgeted under addendum 984 (971b930a); R-CL1468-1's option (ii) tested and FAILS by its own pre-registration (2026-12-22, session A4, worktree wt-A4)
 
 **Context.** Hussain ruled R-CL1470-1 O5 ("3") and R-CL1468-1 option (ii) for a test ("yes") in addendum 1845, items (10)

@@ -1,0 +1,76 @@
+{
+ "after": "e2fbe9d1",
+ "after_run": {
+  "rc": 0,
+  "seconds": 2633.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 2372.0,
+  "stderr_tail": ""
+ },
+ "after_sha": "e2fbe9d1b",
+ "appeared": [
+  "HC.governance.assignments.STOPPED_HOLDER.F08-HUNT-BY-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE",
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F137-RELEASE-TEMP-ESTATES",
+  "HC.governance.assignments.STOPPED_HOLDER.F14-VENDOR-FETCH-AND-TIME",
+  "HC.governance.assignments.STOPPED_HOLDER.F142-RULE-BREADTH",
+  "HC.governance.assignments.STOPPED_HOLDER.F157-SERIAL-TEST-UNGATED",
+  "HC.governance.assignments.STOPPED_HOLDER.F162-REENTRANT-TIME-LIMIT",
+  "HC.governance.assignments.STOPPED_HOLDER.F164-CLAUDE-MD-RESTRUCTURE",
+  "HC.governance.assignments.STOPPED_HOLDER.F166-LOOP-STAGES-LIVE-ROOT",
+  "HC.governance.assignments.STOPPED_HOLDER.F181-G62-GATES-NOTHING",
+  "HC.governance.assignments.STOPPED_HOLDER.F196-SIGNAL-DELAY-UNMEASURED",
+  "HC.governance.assignments.STOPPED_HOLDER.F206-MAKER-LIVE-PROBE",
+  "HC.governance.assignments.STOPPED_HOLDER.F21-GOVERNANCE-TOOLING",
+  "HC.governance.assignments.STOPPED_HOLDER.F212-KRAKEN-TIER-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F214-CYCLE-STATION-STUBS",
+  "HC.governance.assignments.STOPPED_HOLDER.F216-RULE-PROGRAMME",
+  "HC.governance.assignments.STOPPED_HOLDER.F239-LOOP-NOOP-GATE-LEAK",
+  "HC.governance.assignments.STOPPED_HOLDER.F24-EVIDENCE-NOT-IN-THE-TREE",
+  "HC.governance.assignments.STOPPED_HOLDER.F260-TURNOVER-TABLE-STALE",
+  "HC.governance.assignments.STOPPED_HOLDER.F262-STAGE-RESCORE-UNRECORDED",
+  "HC.governance.assignments.STOPPED_HOLDER.F266-NESTED-TRIAL-UNCOUNTED",
+  "HC.governance.assignments.STOPPED_HOLDER.F268-LIVE-ORDER-PATH-RESIDUE",
+  "HC.governance.assignments.STOPPED_HOLDER.F284-EDGE-AGAINST-ZERO",
+  "HC.governance.assignments.STOPPED_HOLDER.F286-NONFINITE-GATE-INPUTS",
+  "HC.governance.assignments.STOPPED_HOLDER.F313-PIT-COMPANION-INPUT-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F314-UNIVERSE-DEPARTURE-UNWIRED",
+  "HC.governance.assignments.STOPPED_HOLDER.F32-REGIME-LOOPS-NOT-RUNNING",
+  "HC.governance.assignments.STOPPED_HOLDER.F336-CREATION-OFF-TABLE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F70-DATA-GAP-OPEN-ITEMS",
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL",
+  "HC.governance.assignments.STOPPED_HOLDER.F84-QUOTE-SAMPLER-SESSION",
+  "HC.governance.assignments.STOPPED_HOLDER.F96-SUITE-WRITES-REPO-CACHE"
+ ],
+ "base": "e2fbe9d1^",
+ "base_sha": "cfa178423",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision e2fbe9d1b",
+ "before_run": {
+  "rc": 0,
+  "seconds": 3437.1,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/testing/promotion_judge.py",
+  "tests/test_cl1086_d_regime.py",
+  "tests/test_cl1086_eb_width.py",
+  "tests/test_f68_2_forward_cost_basis.py",
+  "tests/test_f68_forward_cost_basis.py",
+  "tests/test_r_f23_1_switch.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms"
+ ],
+ "questions_after": 828,
+ "questions_before": 795,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
