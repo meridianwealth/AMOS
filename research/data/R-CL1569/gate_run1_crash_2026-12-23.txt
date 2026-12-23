@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_cl1569_patch_count.py", line 305, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_cl1569_patch_count.py", line 261, in main
+    by_seed = {s: run_seed(s, worlds, a.draws, lines) for s in (R24["FIXED_SEED"], fresh)}
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_cl1569_patch_count.py", line 212, in run_seed
+    mt = m_true(sigma, rng)
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_cl1569_patch_count.py", line 107, in m_true
+    L = np.linalg.cholesky(sigma + 1e-12 * np.eye(M))
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\linalg\_linalg.py", line 876, in cholesky
+    r = gufunc(a, signature=signature)
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\linalg\_linalg.py", line 148, in _raise_linalgerror_nonposdef
+    raise LinAlgError("Matrix is not positive definite")
+numpy.linalg.LinAlgError: Matrix is not positive definite
+exit 1

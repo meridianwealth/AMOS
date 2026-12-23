@@ -275,3 +275,32 @@ The count error of an estimator on a world is the median over its 8 draws of |ln
 - That M_true by this definition is the only right denominator for P-R15. It is the multiplicity definition the two A sources validate against, chosen here and put to Hussain with the rest.
 - That a planted world with fixed blocs resembles the live fabric beyond the measured range it was drawn to span.
 - Anything about the creation loop's own use of ONC on TRIALS. Step 1's 26-blocs-on-noise reading is on patch baskets of 2,600 to 11,000 days. Whether it holds for trial series is a separate routing (R4), outside this row.
+
+## 5. Step 4 results, against the pre-registration at 692650c31 (gate alone at 40c930f61, corrected alone at bab6e4b2f): VOID
+
+Record: `research/data/R-CL1569/gate_2026-12-23.txt` (sha256 prefix 855c6ab11628fb67). Fixed seed 20261223, fresh seed 2353043341. The first invocation (`research/data/R-CL1569/gate_run1_crash_2026-12-23.txt`) died before printing any result line: Cholesky refused the Higham-repaired live matrix, which is PSD but singular, as Higham's Theorem 2.5 says it generally is. The correction at bab6e4b2f changed only the factorisation.
+
+**VERDICT: VOID.** The RED plant failed: C0 did NOT fail D1 on W-B12. The other three plants held. By the pre-registered rule, D2 and D4 below are printed but are NOT a recommendation.
+
+| world | M_true (seed 1 / seed 2) | C0 err | C1 err | C2 err | C3 err | C4 err | C5 err |
+|---|---|---|---|---|---|---|---|
+| W-IND | 48.02 / 48.38 | 0.001 / 0.008 | 0.022 / 0.029 | 0.001 / 0.008 | 0.003 / 0.011 | 0.110 / 0.135 | 2.262 / 2.213 |
+| W-B4 | 33.40 / 33.75 | 0.363 / 0.352 | 0.330 / 0.341 | 0.142 / 0.085 | 0.267 / 0.254 | 1.317 / 1.348 | 2.122 / 2.021 |
+| W-B12 | 32.45 / 32.74 | 0.293 / 0.351 | 0.261 / 0.270 | 0.147 / 0.212 | 0.329 / 0.318 | 0.974 / 1.004 | 1.038 / 1.004 |
+| W-B24 | 39.46 / 40.07 | 0.185 / 0.170 | 0.051 / 0.053 | 0.134 / 0.179 | 0.142 / 0.129 | 1.063 / 1.043 | 0.905 / 2.998 |
+| W-FAC | 37.52 / 37.70 | 0.246 / 0.231 | 0.084 / 0.089 | 0.128 / 0.196 | 0.155 / 0.149 | 1.402 / 1.412 | 2.932 / 2.937 |
+| W-OURS | 37.37 / 37.55 | 0.240 / 0.235 | 0.187 / 0.176 | 0.140 / 0.144 | 0.156 / 0.151 | 1.421 / 1.429 | 2.234 / 2.128 |
+
+The band is ln 1.5 = 0.405. The partition's exact-mates medians for P1 (seed 1 / seed 2): W-IND 1.000 / 1.000, W-B4 0.000 / 0.000, W-B12 1.000 / 1.000, W-B24 0.542 / 0.562. So P1 fails D3. Live (reported): C0 48, C1 32.0, C2 29.0, C3 43.87, C4 9.36, C5 2. P1 on the live baskets: 40 blocs, the largest of 8 US/EU equity patches.
+
+### 5.1 Why the plant failed, and what that says
+
+The plant's premise, written before the run, was that a world of 12 tight blocs holds far fewer than 48 independent chances. **Under the pre-registered truth it does not.** At α_p = 0.05/48, the max-statistic of 12 blocs of four at within 0.80 behaves like 32 to 33 independent tests, not 12. At the extreme quantile a Bonferroni level reads, correlations below about 0.9 leave the max nearly as free as independence. So today's 48 is within 1.5× of the truth on every world tested, and it errs in the SAFE direction (more chances, a harsher deflation). The plant was mis-specified, not the scorer: the ORACLE and CONSTANT plants held.
+
+What the void run shows, as reading only:
+- **The count harm of 0.85 is modest and conservative** at the multiplicity level. The row's defect stands for the PARTITION (no bloc can ever be recorded) and for the coupling. It does not stand as a large count error.
+- **P-R15's literal reading (C5, ONC) and the estate's PR (C4) are anti-conservative by a factor of 2.5 to 20 on every world with structure.** If either fed the winner's-curse denominator it would under-deflate. That is the unsafe direction, and the opposite of what step 3 feared from C0.
+- **C2 (Li & Ji on the repaired tail matrix) has the smallest worst-world error** (0.212), then C3 (0.329), C1 (0.341) and C0 (0.363).
+- **P1 cannot be the partition:** it cannot join a 0.60 bloc at 0.70, and it halves the pairs.
+
+The run decides nothing. An amendment follows (section 6), pre-registered before its gate.

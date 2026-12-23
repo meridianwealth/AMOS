@@ -1,0 +1,105 @@
+R-CL1569-1 step 4 gate, pre-registration 692650c31
+R24 = {'PREREG': '692650c31', 'M': 48, 'N_DAYS': 2600, 'LATE_FROM': 36, 'LATE_START': 1300, 'T_DF': 4, 'SCALE': 0.01, 'WORLDS': {'W-IND': None, 'W-B4': (4, 12, 0.6, 0.1), 'W-B12': (12, 4, 0.8, 0.15), 'W-B24': (24, 2, 0.7, 0.2), 'W-FAC': ('equi', 0.3), 'W-OURS': 'live'}, 'PARTITION_WORLDS': ('W-IND', 'W-B4', 'W-B12', 'W-B24'), 'TRUTH_DRAWS': 200000, 'ALPHA_P': 0.0010416666666666667, 'FIXED_SEED': 20261223, 'DRAWS': 8, 'COUNT_BAND': 0.4054651081081644, 'P_IND': 0.9, 'P_BLOC': 0.8, 'HIGHAM_TOL': 1e-09, 'HIGHAM_MAXIT': 1000, 'C0_LINKAGE': 0.85, 'P3_LINKAGE': 0.7}
+live baskets 48; W-OURS Sigma repaired: min eigenvalue -0.072 -> -4.009e-10
+fixed seed 20261223, fresh seed 2353043341
+seed 20261223 W-IND: M_true 48.02 (142s)
+  C0: median  48.00 [ 48.00,  48.00]  count error 0.001  PASS
+  C1: median  47.00 [ 46.00,  48.00]  count error 0.022  PASS
+  C2: median  48.00 [ 48.00,  48.00]  count error 0.001  PASS
+  C3: median  47.88 [ 47.81,  47.93]  count error 0.003  PASS
+  C4: median  43.02 [ 40.47,  44.68]  count error 0.110  PASS
+  C5: median   5.00 [  2.00,  48.00]  count error 2.262  fail
+  partition exact-mates median: P0 1.000, P1 1.000, P2 0.042, P3 1.000
+seed 20261223 W-B4: M_true 33.40 (136s)
+  C0: median  48.00 [ 39.00,  48.00]  count error 0.363  PASS
+  C1: median  24.00 [ 23.00,  24.00]  count error 0.330  PASS
+  C2: median  29.00 [ 25.00,  35.00]  count error 0.142  PASS
+  C3: median  43.64 [ 43.06,  44.04]  count error 0.267  PASS
+  C4: median   8.95 [  8.08,   9.67]  count error 1.317  fail
+  C5: median   4.00 [  4.00,   8.00]  count error 2.122  fail
+  partition exact-mates median: P0 0.000, P1 0.000, P2 1.000, P3 0.000
+seed 20261223 W-B12: M_true 32.45 (151s)
+  C0: median  43.50 [ 30.00,  46.00]  count error 0.293  PASS
+  C1: median  25.00 [ 24.00,  26.00]  count error 0.261  PASS
+  C2: median  28.00 [ 24.00,  29.00]  count error 0.147  PASS
+  C3: median  45.08 [ 44.63,  45.28]  count error 0.329  PASS
+  C4: median  12.25 [ 10.98,  12.92]  count error 0.974  fail
+  C5: median  11.50 [  8.00,  12.00]  count error 1.038  fail
+  partition exact-mates median: P0 0.000, P1 1.000, P2 0.917, P3 0.125
+seed 20261223 W-B24: M_true 39.46 (143s)
+  C0: median  47.50 [ 39.00,  48.00]  count error 0.185  PASS
+  C1: median  37.50 [ 36.00,  39.00]  count error 0.051  PASS
+  C2: median  34.50 [ 31.00,  39.00]  count error 0.134  PASS
+  C3: median  45.48 [ 45.17,  45.82]  count error 0.142  PASS
+  C4: median  13.63 [ 12.55,  15.11]  count error 1.063  fail
+  C5: median  16.00 [  2.00,  20.00]  count error 0.905  fail
+  partition exact-mates median: P0 0.000, P1 0.542, P2 0.271, P3 0.083
+seed 20261223 W-FAC: M_true 37.52 (111s)
+  C0: median  48.00 [ 43.00,  48.00]  count error 0.246  PASS
+  C1: median  34.50 [ 33.00,  35.00]  count error 0.084  PASS
+  C2: median  33.00 [ 30.00,  35.00]  count error 0.128  PASS
+  C3: median  43.79 [ 42.93,  44.35]  count error 0.155  PASS
+  C4: median   9.24 [  7.91,  10.32]  count error 1.402  fail
+  C5: median   2.00 [  2.00,   2.00]  count error 2.932  fail
+seed 20261223 W-OURS: M_true 37.37 (132s)
+  C0: median  47.50 [ 40.00,  48.00]  count error 0.240  PASS
+  C1: median  31.00 [ 30.00,  32.00]  count error 0.187  PASS
+  C2: median  32.50 [ 29.00,  36.00]  count error 0.140  PASS
+  C3: median  43.68 [ 43.00,  43.94]  count error 0.156  PASS
+  C4: median   9.03 [  8.00,   9.49]  count error 1.421  fail
+  C5: median   4.00 [  2.00,  16.00]  count error 2.234  fail
+seed 2353043341 W-IND: M_true 48.38 (102s)
+  C0: median  48.00 [ 48.00,  48.00]  count error 0.008  PASS
+  C1: median  47.00 [ 46.00,  48.00]  count error 0.029  PASS
+  C2: median  48.00 [ 48.00,  48.00]  count error 0.008  PASS
+  C3: median  47.86 [ 47.76,  47.93]  count error 0.011  PASS
+  C4: median  42.29 [ 38.64,  44.78]  count error 0.135  PASS
+  C5: median   5.50 [  2.00,  48.00]  count error 2.213  fail
+  partition exact-mates median: P0 1.000, P1 1.000, P2 0.042, P3 1.000
+seed 2353043341 W-B4: M_true 33.75 (129s)
+  C0: median  48.00 [ 48.00,  48.00]  count error 0.352  PASS
+  C1: median  24.00 [ 23.00,  24.00]  count error 0.341  PASS
+  C2: median  31.00 [ 28.00,  31.00]  count error 0.085  PASS
+  C3: median  43.53 [ 43.43,  43.83]  count error 0.254  PASS
+  C4: median   8.77 [  8.62,   9.28]  count error 1.348  fail
+  C5: median   4.50 [  4.00,   8.00]  count error 2.021  fail
+  partition exact-mates median: P0 0.000, P1 0.000, P2 0.875, P3 0.000
+seed 2353043341 W-B12: M_true 32.74 (139s)
+  C0: median  46.50 [ 29.00,  48.00]  count error 0.351  PASS
+  C1: median  25.00 [ 23.00,  26.00]  count error 0.270  PASS
+  C2: median  26.50 [ 22.00,  28.00]  count error 0.212  PASS
+  C3: median  45.00 [ 44.67,  45.30]  count error 0.318  PASS
+  C4: median  11.99 [ 11.08,  12.97]  count error 1.004  fail
+  C5: median  12.00 [  2.00,  13.00]  count error 1.004  fail
+  partition exact-mates median: P0 0.000, P1 1.000, P2 0.958, P3 0.250
+seed 2353043341 W-B24: M_true 40.07 (151s)
+  C0: median  47.50 [ 44.00,  48.00]  count error 0.170  PASS
+  C1: median  38.00 [ 34.00,  39.00]  count error 0.053  PASS
+  C2: median  33.50 [ 31.00,  37.00]  count error 0.179  PASS
+  C3: median  45.60 [ 44.56,  45.95]  count error 0.129  PASS
+  C4: median  14.13 [ 10.81,  15.75]  count error 1.043  fail
+  C5: median   2.00 [  2.00,  22.00]  count error 2.998  fail
+  partition exact-mates median: P0 0.000, P1 0.562, P2 0.000, P3 0.104
+seed 2353043341 W-FAC: M_true 37.70 (137s)
+  C0: median  47.50 [ 39.00,  48.00]  count error 0.231  PASS
+  C1: median  34.50 [ 34.00,  36.00]  count error 0.089  PASS
+  C2: median  31.00 [ 28.00,  34.00]  count error 0.196  PASS
+  C3: median  43.77 [ 43.45,  44.36]  count error 0.149  PASS
+  C4: median   9.18 [  8.65,  10.34]  count error 1.412  fail
+  C5: median   2.00 [  2.00,   2.00]  count error 2.937  fail
+seed 2353043341 W-OURS: M_true 37.55 (215s)
+  C0: median  47.50 [ 37.00,  48.00]  count error 0.235  PASS
+  C1: median  31.50 [ 30.00,  32.00]  count error 0.176  PASS
+  C2: median  32.50 [ 31.00,  37.00]  count error 0.144  PASS
+  C3: median  43.66 [ 42.64,  44.20]  count error 0.151  PASS
+  C4: median   8.99 [  7.54,   9.99]  count error 1.429  fail
+  C5: median   4.50 [  3.00,   9.00]  count error 2.128  fail
+PLANTS: RED C0 fails D1 on W-B12 FAILED; GREEN C0 within band on W-IND ok; ORACLE passes D1 ok; CONSTANT 2 fails D1 ok
+D1 count passes: C0 PASS, C1 PASS, C2 PASS, C3 PASS, C4 fail, C5 fail
+D2: RECOMMEND C2
+D3 P1 partition: fail
+D4: P0 stays, its flag read as no partition
+LIVE (reported): C0 48.00, C1 32.00, C2 29.00, C3 43.87, C4 9.36, C5 2.00
+LIVE P1 partition: 40 blocs; largest 8: ['equity/EU/industrials', 'equity/EU/semis', 'equity/US/discretionary', 'equity/US/financials', 'equity/US/industrials', 'equity/US/semis', 'equity/US/tech', 'equity/US/unclassified']
+VERDICT: VOID (a plant failed)
+exit 2
