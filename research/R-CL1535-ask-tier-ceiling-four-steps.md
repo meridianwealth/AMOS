@@ -91,3 +91,7 @@ The gate is `scripts/mc_cl1535_day_trigger.py`, committed ALONE after this secti
 **Deviation, disclosed:** step 3 and the step-4 pre-registration were committed together (0c539730), not in two commits. The pre-registration still preceded the gate code (f5133281).
 
 **READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
+
+## 6. Step 4 — re-pre-registration (committed alone, after step 3 is on record)
+
+Section 4's pre-registration landed in the same commit as step 3 (0c539730), so it did not follow a landed step 3 (`tools/ask_readiness.py` O1). It is re-registered here, VERBATIM in substance and unchanged in every criterion: gate `scripts/mc_cl1535_day_trigger.py` as committed at f5133281; P1, T1, K1, K2 and K3 exactly as section 4; seeds 1535 and 15351 fixed, plus one fresh `--seed`; materiality as section 4. Run 2 is scored against this commit, and section 5's run 1 is kept as history.
