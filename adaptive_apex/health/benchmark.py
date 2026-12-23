@@ -4337,6 +4337,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1572": "K05",
     # CL-1573: the session uuid passed where the CLI takes the short job id
     "CL-1573": "K14",
+    # creation spawns the newest convention version, ignoring its effective
+    # date that the forward and the check honour
+    "CL-1624": "K05",
+    # spawn paths outside the hub read the book candidate and E_FIELDS, not
+    # the ruled convention
+    "CL-1625": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

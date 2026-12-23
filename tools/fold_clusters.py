@@ -414,7 +414,7 @@ CLUSTERS = (
                   "and there is no closed circuit from a failed strategy to "
                   "the next spawn's convention (the pieces exist and nothing "
                   "joins them)",
-        rows=("07", "50", "555", "671", "1138", "1146", "1211"),
+        rows=("07", "50", "555", "671", "1138", "1146", "1211", "1624", "1625"),
         founded_on=("07", "50"),
         files=("adaptive_apex/research/creation_score.py",
                "Strategy-Intake-Feasibility-Checklist.md"),
