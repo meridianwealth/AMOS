@@ -3124,6 +3124,7 @@ FOLDED_CL_IDS = frozenset({
     "1552",  # FOLDED_DONE - round 5d's stale-close skip follows misplaced_prints' identity (F70, c0e5c44e, addendum 1889)
     "1520",  # FOLDED_DONE - the F70 gate's S9 plant takes both defences off, as RULED (F70, f6266ddf, addendum 1920)
     "1522",  # FOLDED_DONE - re-diagnosed, E0 as RULED in addendum 1921; no check changed (F70, addendum 1922)
+    "1601",  # FOLDED_DONE - the CL-1442 break reading reads lock-free, no .rwlock beside the live store (F70, 8f1e6847, addendum 1941)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

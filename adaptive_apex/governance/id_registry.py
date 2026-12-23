@@ -3682,6 +3682,7 @@ CL_DISPOSITION: dict = {
     "1552": FOLDED_DONE,
     "1520": FOLDED_DONE,
     "1522": FOLDED_DONE,
+    "1601": FOLDED_DONE,
 }
 
 

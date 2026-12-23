@@ -1,0 +1,24 @@
+base: de67e9eda (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over cdbd60e05
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 288,071 -> 288,212, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/sc_id.out  +24 -0  from worktree
+    bytes 0 -> 1,659, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/sc_vault.out  +5 -0  from worktree
+    bytes 0 -> 439, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 441,331 -> 441,339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 36.4 s
+COMMITTED 4c47e2b383c1456fd10def6e06737982fb1b69a4 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 4c47e2b38
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/cl1570/sc_id.out: CREATED
+  shared tree research/cl1570/sc_vault.out: CREATED
+  shared tree tools/fold_clusters.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
