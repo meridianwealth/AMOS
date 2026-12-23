@@ -119,6 +119,17 @@ def _row_cost(r: Mapping) -> Tuple[Optional[float], str]:
                       + (f": {why}" if why else ""))
     if _num(r.get("reference_px")) is None:
         return None, "no reference quote was recorded at submission"
+    # F268 / CL-1202: the reference must be the quote AT SUBMISSION (CL-276).
+    # A venue that grades its quotes (IBKR field 6509, recorded as
+    # `reference_grade`) and graded this one anything but REALTIME gave a
+    # quote from another time, or one it would not vouch for: the move since
+    # would enter the cost as if it were spread. It is a gap with its reason,
+    # never a cost. No grade on the row (a venue with no grade field, or a
+    # row from before the grade was recorded) reads as before.
+    grade = r.get("reference_grade")
+    if grade not in (None, "REALTIME"):
+        return None, (f"the reference quote was graded {grade} by the venue "
+                      "(IBKR field 6509), so it is not the quote at submission")
     try:
         c = realised_fill_cost(side=str(r.get("side") or "buy"),
                                fill_px=fill.get("avg_fill_price"),
@@ -152,7 +163,8 @@ def fold_settlements(live_rows: Sequence[Mapping]) -> List[Mapping]:
                        "outcome": s.get("outcome"), "settled_as_of": s.get("as_of")})
         # the settlement's benchmark governs where it states one (an
         # auction fill is benchmarked at its own print, t2_live_run)
-        for k in ("reference_px", "reference_basis", "submission_reference_px"):
+        for k in ("reference_px", "reference_basis", "submission_reference_px",
+                  "reference_grade"):
             if k in s:
                 merged[k] = s[k]
         out.append(merged)

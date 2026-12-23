@@ -146,6 +146,66 @@ def _sizing_price(event: dict) -> tuple:
     return (float(px), basis) if px and basis == "mid" else (0.0, "none")
 
 
+def _bounded_sizing(quote_px: float, quote_basis: str, decision_px) -> tuple:
+    """F268 / CL-1372 (research/R-F268-quote-grade-and-collar.md): the price a
+    pilot's quantity is divided by is the HIGHER of the venue's quote and the
+    decision bar's price, so neither price's error can grant size: a quote
+    82% below the decision price no longer sends 5.6 times the notional, and
+    a market that has fallen since the bar sends a little less, never more.
+    No new number: the bound is the two prices the path already reads. With
+    no decision bar the quote alone sizes it, and the basis says so.
+    Both prices are in the venue's unit (`_decision_bar`, CL-1343: pence on
+    an LSE line, as IBKR quotes it)."""
+    q = float(quote_px)
+    try:
+        d = float(decision_px) if decision_px is not None else None
+    except (TypeError, ValueError):
+        d = None
+    if d is None or d <= 0:
+        return q, f"quote ({quote_basis}); no decision price to bound it"
+    if d > q:
+        return d, f"decision_price (above the quote's {quote_basis})"
+    return q, f"quote ({quote_basis})"
+
+
+def _quote_read(event: dict, venue: str, send_epoch) -> dict:
+    """F268 / CL-1202: what the order record must say about its quote. The
+    venue's grade as sent (`quote_mode`, IBKR field 6509) and as read by the
+    estate's one reader of it (`ibkr_entitlement.verdict_of`, first letter;
+    absent is NO_ANSWER, never realtime); None where the venue's event has no
+    grade field at all (Kraken). The quote's age at the send, from the
+    event's ORIGIN time (`ts`, CL-72) and the threaded send time, never a
+    clock read (S8). The venue's own delay for the grade, from the one
+    registered table (`spread_estimate.QUOTE_GRADE_DELAY_MINUTES`: IBKR US
+    delayed, 15 minutes), None where none is on the record."""
+    from adaptive_apex.connectors.ibkr_entitlement import verdict_of
+    from adaptive_apex.execution.spread_estimate import QUOTE_GRADE_DELAY_MINUTES
+    graded = "quote_mode" in event
+    mode = event.get("quote_mode") if graded else None
+    grade = verdict_of(mode) if graded else None
+    origin = _epoch(event.get("ts"))
+    age = (round(float(send_epoch) - origin, 3)
+           if origin is not None and send_epoch is not None else None)
+    delay = None
+    if graded:
+        by_venue = QUOTE_GRADE_DELAY_MINUTES.get(str(mode or "")[:1], {})
+        delay = by_venue.get(venue, by_venue.get(None))
+    return {"quote_mode": mode, "reference_grade": grade, "quote_ts": event.get("ts"),
+            "quote_age_s": age, "quote_delay_min": delay}
+
+
+def _graded(quote: dict) -> dict:
+    """What the cost row (`live_orders.jsonl`, `exchange_rate_wire.live_costs`'
+    one input) carries of `_quote_read`: the grade and the raw value, and only
+    where the venue graded its quote. The reader reads an absent grade as no
+    grade, exactly as before; the age, the delay and the sizing basis are the
+    ORDER's, and stay on its SUBMIT_INTENT."""
+    if quote.get("reference_grade") is None:
+        return {}
+    return {"quote_mode": quote.get("quote_mode"),
+            "reference_grade": quote.get("reference_grade")}
+
+
 def _fill_block(st: dict):
     """The fill a venue status carries, or None when it carries none."""
     filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
@@ -600,11 +660,18 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         event = adapter.get_latest_market_event(vsym)
         # CL-1330 (Kraken names its last trade `price`) and CL-1375 (a two-sided
         # IBKR quote with no last trade): the last trade, else the quote's mid
-        price, _px_basis = _sizing_price(event)
-        if price <= 0:
+        quote_px, _px_basis = _sizing_price(event)
+        if quote_px <= 0:
             return {"state": "REFUSED",
                     "why": f"{venue}: no live price for {instrument}"}
         ref_px, ref_basis = _reference_quote(event)
+        send_epoch = send_time.timestamp() if send_time is not None else None
+        # F268 / CL-1202: the quote's grade and age travel on every record of
+        # this order; CL-1372: the decision bar is read BEFORE sizing, and the
+        # pilot is sized by the higher of the quote and the decision price.
+        quote = _quote_read(event, venue, send_epoch)
+        bar_day, bar_px, bar_close = _decision_bar(instrument, as_of, at_epoch=send_epoch)
+        price, sizing_basis = _bounded_sizing(quote_px, _px_basis, bar_px)
         qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative
         order = LiveOrderRouter().build_entry_order(
             instrument, venue, qty,
@@ -659,9 +726,6 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                  f"no entry is sent uncapped: {exc}")
                 if _book_why:
                     return {"state": "REFUSED", "why": _book_why}
-            send_epoch = send_time.timestamp() if send_time is not None else None
-            bar_day, bar_px, bar_close = _decision_bar(instrument, as_of,
-                                                       at_epoch=send_epoch)
             try:
                 tag, client_id = _order_identity(strategy_id, bar_close, send_epoch)
             except Exception as exc:         # CL-680: refused, never re-tagged
@@ -690,6 +754,8 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                session=session.session, bar_close=bar_close,
                                decision_bar=bar_day, decision_price=bar_px,
                                reference_px=ref_px, reference_basis=ref_basis,
+                               quote_price=quote_px, sizing_price=price,
+                               sizing_basis=sizing_basis, **quote,
                                clock_skew_s=None, strategy_id=strategy_id,
                                notional_gbp=notional_gbp, sender="t2_live_run",
                                **_decision_price_time(instrument, bar_day))
@@ -752,6 +818,7 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                  "notional_gbp": notional_gbp,
                                  "reference_px": ref_px,
                                  "reference_basis": ref_basis,
+                                 **_graded(quote),
                                  "fill": fill, "fill_why": fill_why},
                                 default=str) + "\n")
         return {"state": "LIVE_ORDER_SUBMITTED", "order": order,
@@ -810,7 +877,11 @@ def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
             pending.append((oid, f"the venue still holds it: {word or 'no status'}"))
             continue
         ref_px, ref_basis = r.get("reference_px"), r.get("reference_basis")
+        # F268 / CL-1202: the reference's grade travels with it; a print is
+        # the venue's own trade, not a graded quote, so it carries none
+        ref_grade = r.get("reference_grade")
         if blk and (r.get("order") or {}).get("session") == "NEXT_OPEN_AUCTION":
+            ref_grade = None
             # A market-on-open order fills at the opening cross's ONE price,
             # so it pays no spread: its benchmark is that print and its cost
             # is its fee. The quote recorded before the close is kept beside
@@ -823,6 +894,7 @@ def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
                "strategy_id": r.get("strategy_id"), "side": r.get("side"),
                "order": r.get("order"), "notional_gbp": r.get("notional_gbp"),
                "reference_px": ref_px, "reference_basis": ref_basis,
+               "reference_grade": ref_grade,
                "submission_reference_px": r.get("reference_px"),
                "settled_of": r.get("as_of"), "fill": blk, "fill_why": why}
         with open_append(LIVE_ORDERS, "a", encoding="utf-8") as fh:

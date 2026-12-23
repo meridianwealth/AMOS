@@ -445,6 +445,18 @@ def order_world(rng, tmp, plant, head):
                        tzinfo=dt.timezone.utc)
     as_of = send.date().isoformat()
     venue = FakeVenue(rng, jp, outcome, send.timestamp())
+    # Dated note, 2026-12-22 (F268 / CL-1372, session A3,
+    # research/R-F268-quote-grade-and-collar.md): the world's venue quoted
+    # 70,000 +/- 1% while every decision bar of the frozen slice reads 75,700
+    # to 80,400, so every order world planted a quote about 10% BELOW its
+    # decision price, CL-1372's defect, and J6 compared the row with code that
+    # sized from that quote. The quote is now drawn from the same +/- 1% at or
+    # ABOVE the world's own decision bar (no extra draw, so every world's
+    # other draws are unchanged); with no bar it stays as drawn. A world, not
+    # a criterion: J1-J7 and every plant are unchanged.
+    _wb = oracle_bar(INSTRUMENT, as_of, send.timestamp())[1]
+    if _wb:
+        venue.price = float(_wb) * (1 + abs(venue.price / 70000.0 - 1))
     journal = _BrokenJournal() if broken else oel.OrderEventLog(str(jp), clock=lambda: 1793750000.0,
                                                                run_id="mc")
     if plant == "send-before-intent" and not broken:

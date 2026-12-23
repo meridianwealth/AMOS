@@ -356,7 +356,8 @@ def _verify_registered_conid(session, base: str, symbol: str, bare: str,
 #: API v1.0 market data fields, 31 "may contain one of the following prefixes:
 #: C - Previous day's closing price. H - Trading has halted." A letter outside
 #: this table is not dropped and not read as a price.
-PRICE_PREFIX_KIND = {"C": "previous_close", "H": "halted"}
+# F268 / CL-1333: moved verbatim to adaptive_apex/connectors/ibkr_price.py, re-exported here
+from adaptive_apex.connectors.ibkr_price import PRICE_PREFIX_KIND, parse_price  # noqa: E402,F401
 
 #: The kinds a snapshot price may SIZE an order by, on the fallback route only
 #: (the main route sizes from the venue's own money price and needs no quote).
@@ -390,34 +391,6 @@ UNIT_BAND = (0.5, 2.0)
 #: against venue; note §1). What it must catch is 10x and 100x.
 SIZE_TOLERANCE = 0.01
 QUANTITY_DECIMALS = 4
-
-
-def parse_price(v: Any) -> Tuple[Optional[float], str]:
-    """`(value, kind)` of one snapshot price field, the prefix KEPT as the kind.
-
-    '8308.00' -> (8308.0, 'last'); 'C8308.00' -> (8308.0, 'previous_close');
-    'H8308.00' -> (8308.0, 'halted'). An absent field is (None, 'absent'); a
-    prefix `PRICE_PREFIX_KIND` does not declare, or text that is not one
-    number, is (None, 'unknown ...') and is never read as a price. `_num`
-    stays the commission reader: it takes the upper of a range and ignores
-    letters, which is right for 'USD 0.35' and wrong for a quote.
-    """
-    if v is None or isinstance(v, bool):
-        return None, "absent"
-    if isinstance(v, (int, float)):
-        return (float(v), "last") if v > 0 else (None, "absent")
-    s = str(v).strip().replace(",", "")
-    if not s:
-        return None, "absent"
-    m = re.fullmatch(r"([A-Za-z]?)(\d+(?:\.\d+)?)", s)
-    if not m:
-        return None, f"unknown text {str(v)[:20]!r}"
-    prefix, value = m.group(1), float(m.group(2))
-    if prefix and prefix not in PRICE_PREFIX_KIND:
-        return None, f"unknown prefix {prefix!r}"
-    if value <= 0:
-        return None, "absent"
-    return value, PRICE_PREFIX_KIND.get(prefix, "last")
 
 
 def snapshot_price(session, base: str, conid: str, timeout: int,

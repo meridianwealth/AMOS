@@ -109,30 +109,29 @@ class IBKRAdapter:
         if conid is None:
             raise ValueError(f"IBKR get_market_event requires a conid for symbol={symbol}")
 
-        snap = self.snapshot([conid], fields="31,84,86")
+        # F268 / CL-1202: field 6509 (the quote's grade) is asked for, so the
+        # live adapter's `quote_mode` is the venue's answer, never a None the
+        # request made certain.
+        snap = self.snapshot([conid], fields="31,84,86,6509")
         if not snap:
             raise ValueError(f"No snapshot data returned for symbol={symbol}, conid={conid}")
 
         row = snap[0]
 
-        def _to_float(v):
-            if v is None:
-                return None
-            if isinstance(v, (int, float)):
-                return float(v)
-            s = str(v).replace(",", "").strip()
-            if not s:
-                return None
-            return float(s)
-
-        last = _to_float(row.get("31"))
-        bid = _to_float(row.get("84"))
-        ask = _to_float(row.get("86"))
-
-        if bid is None:
-            bid = last
-        if ask is None:
-            ask = last
+        # F268 / CL-1333, CL-1332 (research/R-F268-ibkr-quote-parse.md): each
+        # field read by the ONE IBKR price rule (`connectors/ibkr_price`), the
+        # prefix kept as the kind: a last of 'C38.27' (previous close) or
+        # 'N/A' is no live trade and no longer discards a two-sided quote. A
+        # missing bid or ask stays MISSING: it is never made up from the last
+        # trade, so a last-only snapshot is no zero-width two-sided quote.
+        from adaptive_apex.connectors.ibkr_price import parse_price
+        last, last_kind = parse_price(row.get("31"))
+        if last_kind != "last":
+            last = None
+        bid, bid_kind = parse_price(row.get("84"))
+        ask, ask_kind = parse_price(row.get("86"))
+        bid = bid if bid_kind == "last" else None
+        ask = ask if ask_kind == "last" else None
 
         ts = row.get("_updated") or row.get("timestamp") or str(time.time())
 
@@ -153,6 +152,7 @@ class IBKRAdapter:
                 "ask": quote["ask"],
                 "mid": quote["mid"],
                 "last": quote["last"],
+                "last_kind": last_kind,
             },
             "spread_bps": quote["spread_bps"],
             "raw_snapshot": row,

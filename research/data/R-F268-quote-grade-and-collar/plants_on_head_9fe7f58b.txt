@@ -1,0 +1,209 @@
+FF..FFFFFFFFF....F                                                       [100%]
+================================== FAILURES ===================================
+__ test_plant_cl1372_a_quote_far_below_the_decision_price_does_not_oversize ___
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1372_a_quote_far_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B2512060>
+
+    def test_plant_cl1372_a_quote_far_below_the_decision_price_does_not_oversize(world, monkeypatch):
+        """A14's fixture: a quote 82% off the decision price. Before, qty was
+        NOTIONAL / quote, 5.6 times the notional at the decision price."""
+        _bar(monkeypatch, 70000.0)
+        v = Venue({"price": 70000.0 * 0.18})
+        st = _send(world, v)
+        assert st["state"] == "LIVE_ORDER_SUBMITTED", st
+>       assert v.sent[0]["quantity"] * 70000.0 <= NOTIONAL * (1 + 1e-9)
+E       assert (0.001984126984126984 * 70000.0) <= (25.0 * (1 + 1e-09))
+
+tests\test_f268_quote_grade_and_collar.py:94: AssertionError
+_____ test_plant_cl1372_the_intent_names_the_price_the_pilot_was_sized_by _____
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1372_the_intent_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B2512190>
+
+    def test_plant_cl1372_the_intent_names_the_price_the_pilot_was_sized_by(world, monkeypatch):
+        _bar(monkeypatch, 70000.0)
+        _send(world, Venue({"price": 12600.0}))
+        it = _intent(world)
+>       assert it["sizing_price"] == pytest.approx(70000.0)
+               ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sizing_price'
+
+tests\test_f268_quote_grade_and_collar.py:101: KeyError
+_ test_plant_cl1372_the_basis_names_which_price_sized_it[70000.0-71000.0-quote] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1372_the_basis_na0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B3568AF0>
+bar = 70000.0, quote = 71000.0, basis = 'quote'
+
+    @pytest.mark.parametrize("bar, quote, basis", [(70000.0, 71000.0, "quote"),
+                                                   (None, 12600.0, "no decision price")])
+    def test_plant_cl1372_the_basis_names_which_price_sized_it(world, monkeypatch, bar, quote, basis):
+        _bar(monkeypatch, bar)
+        _send(world, Venue({"price": quote}))
+>       assert basis in _intent(world)["sizing_basis"]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sizing_basis'
+
+tests\test_f268_quote_grade_and_collar.py:125: KeyError
+_ test_plant_cl1372_the_basis_names_which_price_sized_it[None-12600.0-no decision price] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1372_the_basis_na1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B3579550>
+bar = None, quote = 12600.0, basis = 'no decision price'
+
+    @pytest.mark.parametrize("bar, quote, basis", [(70000.0, 71000.0, "quote"),
+                                                   (None, 12600.0, "no decision price")])
+    def test_plant_cl1372_the_basis_names_which_price_sized_it(world, monkeypatch, bar, quote, basis):
+        _bar(monkeypatch, bar)
+        _send(world, Venue({"price": quote}))
+>       assert basis in _intent(world)["sizing_basis"]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sizing_basis'
+
+tests\test_f268_quote_grade_and_collar.py:125: KeyError
+___________ test_plant_cl1372_the_bounded_sizing_never_grants_size ____________
+
+    def test_plant_cl1372_the_bounded_sizing_never_grants_size():
+        """Pure: the sizing price is never below either reference."""
+        for q, b in ((1.0, 2.0), (2.0, 1.0), (5.0, None), (3.0, 3.0)):
+>           px, basis = t2._bounded_sizing(q, "last", b)
+                        ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 't2_live_run' has no attribute '_bounded_sizing'
+
+tests\test_f268_quote_grade_and_collar.py:131: AttributeError
+__ test_plant_cl1202_the_grade_and_age_of_the_quote_are_on_the_order_record ___
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1202_the_grade_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B3578950>
+
+    def test_plant_cl1202_the_grade_and_age_of_the_quote_are_on_the_order_record(world, monkeypatch):
+        _bar(monkeypatch, None)
+        origin = SEND.timestamp() - 7.0
+        v = Venue({"close": 7650.0, "bid": 7640.0, "ask": 7660.0, "quote_mode": "DPB",
+                   "ts": origin})
+        _send(world, v, venue="ibkr", inst="ISUS")
+        it, row = _intent(world), _row(world)
+>       assert it["quote_mode"] == "DPB" and it["reference_grade"] == "DELAYED"
+               ^^^^^^^^^^^^^^^^
+E       KeyError: 'quote_mode'
+
+tests\test_f268_quote_grade_and_collar.py:145: KeyError
+___ test_plant_cl1202_a_venue_with_no_grade_field_records_none_not_a_guess ____
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1202_a_venue_with0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000217B35CDD60>
+
+    def test_plant_cl1202_a_venue_with_no_grade_field_records_none_not_a_guess(world, monkeypatch):
+        _bar(monkeypatch, None)
+        _send(world, Venue({"price": 70000.0, "bid": 69990.0, "ask": 70010.0}))
+>       assert _intent(world)["reference_grade"] is None and _intent(world)["quote_mode"] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'reference_grade'
+
+tests\test_f268_quote_grade_and_collar.py:155: KeyError
+__ test_plant_cl1202_a_delayed_reference_gives_no_realised_cost_and_says_why __
+
+    def test_plant_cl1202_a_delayed_reference_gives_no_realised_cost_and_says_why():
+        out, without = erw.live_costs([_filled("DELAYED")])
+>       assert out == {}
+E       AssertionError: assert {'S-1202': [50.0]} == {}
+E         
+E         Left contains 1 more item:
+E         {'S-1202': [50.0]}
+E         Use -v to get more diff
+
+tests\test_f268_quote_grade_and_collar.py:172: AssertionError
+_____ test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[FROZEN] _____
+
+grade = 'FROZEN'
+
+    @pytest.mark.parametrize("grade", ["FROZEN", "NOT_SUBSCRIBED", "NO_ANSWER"])
+    def test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost(grade):
+        out, without = erw.live_costs([_filled(grade)])
+>       assert out == {} and grade in without[0][1]
+E       AssertionError: assert ({'S-1202': [50.0]} == {}
+E         
+E         Left contains 1 more item:
+E         {'S-1202': [50.0]}
+E         Use -v to get more diff)
+
+tests\test_f268_quote_grade_and_collar.py:179: AssertionError
+_ test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[NOT_SUBSCRIBED] _
+
+grade = 'NOT_SUBSCRIBED'
+
+    @pytest.mark.parametrize("grade", ["FROZEN", "NOT_SUBSCRIBED", "NO_ANSWER"])
+    def test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost(grade):
+        out, without = erw.live_costs([_filled(grade)])
+>       assert out == {} and grade in without[0][1]
+E       AssertionError: assert ({'S-1202': [50.0]} == {}
+E         
+E         Left contains 1 more item:
+E         {'S-1202': [50.0]}
+E         Use -v to get more diff)
+
+tests\test_f268_quote_grade_and_collar.py:179: AssertionError
+___ test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[NO_ANSWER] ____
+
+grade = 'NO_ANSWER'
+
+    @pytest.mark.parametrize("grade", ["FROZEN", "NOT_SUBSCRIBED", "NO_ANSWER"])
+    def test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost(grade):
+        out, without = erw.live_costs([_filled(grade)])
+>       assert out == {} and grade in without[0][1]
+E       AssertionError: assert ({'S-1202': [50.0]} == {}
+E         
+E         Left contains 1 more item:
+E         {'S-1202': [50.0]}
+E         Use -v to get more diff)
+
+tests\test_f268_quote_grade_and_collar.py:179: AssertionError
+_____ test_plant_cl1202_a_settled_continuous_fill_keeps_its_delayed_grade _____
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dcvjk2s3/pt1inlj3gc/pytest-of-info/pytest-0/test_plant_cl1202_a_settled_co0')
+
+    def test_plant_cl1202_a_settled_continuous_fill_keeps_its_delayed_grade(world):
+        order_row = {"as_of": "2026-12-21", "strategy_id": "S-1202", "side": "buy",
+                     "order": {"session": "CONTINUOUS", "client_order_id": "c2", "venue": "ibkr"},
+                     "result": {"order_id": "O2"}, "reference_px": 100.0,
+                     "reference_basis": "mid", "reference_grade": "DELAYED", "fill": None}
+    
+        class A:
+            def get_order_status(self, oid):
+                return {"status": "Filled", "filled": True, "avg_fill_price": 101.0,
+                        "filled_quantity": 1.0, "fee": 0.0}
+    
+        t2._settle_held(A(), [order_row], "2026-12-22")
+        rows = [order_row] + [json.loads(x) for x in (world / "live_orders.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        out, without = erw.live_costs(rows)
+>       assert out == {} and "DELAYED" in without[0][1]
+E       AssertionError: assert ({'S-1202': [100.0]} == {}
+E         
+E         Left contains 1 more item:
+E         {'S-1202': [100.0]}
+E         Use -v to get more diff)
+
+tests\test_f268_quote_grade_and_collar.py:224: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1372_a_quote_above_the_decision_price_sizes_from_the_quote
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1372_no_decision_bar_sizes_from_the_quote
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1202_a_realtime_or_ungraded_reference_still_costs[REALTIME]
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1202_a_realtime_or_ungraded_reference_still_costs[None]
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1202_a_realtime_or_ungraded_reference_still_costs[absent]
+PASSED tests/test_f268_quote_grade_and_collar.py::test_twin_cl1202_an_auction_fill_benchmarked_at_its_print_still_costs
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1372_a_quote_far_below_the_decision_price_does_not_oversize
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1372_the_intent_names_the_price_the_pilot_was_sized_by
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1372_the_basis_names_which_price_sized_it[70000.0-71000.0-quote]
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1372_the_basis_names_which_price_sized_it[None-12600.0-no decision price]
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1372_the_bounded_sizing_never_grants_size
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_the_grade_and_age_of_the_quote_are_on_the_order_record
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_a_venue_with_no_grade_field_records_none_not_a_guess
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_a_delayed_reference_gives_no_realised_cost_and_says_why
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[FROZEN]
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[NOT_SUBSCRIBED]
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_any_ibkr_grade_but_realtime_gives_no_cost[NO_ANSWER]
+FAILED tests/test_f268_quote_grade_and_collar.py::test_plant_cl1202_a_settled_continuous_fill_keeps_its_delayed_grade
+12 failed, 6 passed in 2.01s

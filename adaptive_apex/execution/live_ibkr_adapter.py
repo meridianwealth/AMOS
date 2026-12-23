@@ -369,7 +369,10 @@ class LiveIBKRAdapter(LiveAdapterBase):
             "quote_mode": raw.get("6509"),
             "close": last,
             "close_4h": last,
-            "spread_bps": float(event.get("spread_bps", 0.0) or 0.0),
+            # F268 / CL-1332: a spread the connector could not compute (one side
+            # or both missing) stays None, never a 0.0 read as a free quote
+            "spread_bps": (float(event["spread_bps"])
+                           if event.get("spread_bps") is not None else None),
             "slippage_bps": 5.0,
             "fees_bps": 5.0,
             "raw_event": event,

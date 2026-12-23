@@ -1,0 +1,120 @@
+FFFFFFF...                                                               [100%]
+================================== FAILURES ===================================
+______ test_plant_cl1333_a_prior_close_prefix_keeps_the_two_sided_quote _______
+
+    def test_plant_cl1333_a_prior_close_prefix_keeps_the_two_sided_quote():
+        """The audit's real row: AIQUY.US 2026-09-30, last 'C38.27', bid 38.66, ask 38.68."""
+>       ev = _connector({"31": "C38.27", "84": "38.66", "86": "38.68"}).get_market_event("AIQUY", "1")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f268_ibkr_quote_parse.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\connectors\ibkr_adapter.py:128: in get_market_event
+    last = _to_float(row.get("31"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+v = 'C38.27'
+
+    def _to_float(v):
+        if v is None:
+            return None
+        if isinstance(v, (int, float)):
+            return float(v)
+        s = str(v).replace(",", "").strip()
+        if not s:
+            return None
+>       return float(s)
+               ^^^^^^^^
+E       ValueError: could not convert string to float: 'C38.27'
+
+adaptive_apex\connectors\ibkr_adapter.py:126: ValueError
+____________ test_plant_cl1333_na_last_is_absent_not_an_exception _____________
+
+    def test_plant_cl1333_na_last_is_absent_not_an_exception():
+>       ev = _connector({"31": "N/A", "84": "1.5", "86": "1.6"}).get_market_event("X", "1")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f268_ibkr_quote_parse.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\connectors\ibkr_adapter.py:128: in get_market_event
+    last = _to_float(row.get("31"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+v = 'N/A'
+
+    def _to_float(v):
+        if v is None:
+            return None
+        if isinstance(v, (int, float)):
+            return float(v)
+        s = str(v).replace(",", "").strip()
+        if not s:
+            return None
+>       return float(s)
+               ^^^^^^^^
+E       ValueError: could not convert string to float: 'N/A'
+
+adaptive_apex\connectors\ibkr_adapter.py:126: ValueError
+______ test_plant_cl1332_a_last_only_snapshot_is_not_a_zero_width_quote _______
+
+    def test_plant_cl1332_a_last_only_snapshot_is_not_a_zero_width_quote():
+        ev = _connector({"31": "100"}).get_market_event("X", "1")
+        q = ev["quote"]
+>       assert q["bid"] is None and q["ask"] is None and q["last"] == 100.0
+E       assert (100.0 is None)
+
+tests\test_f268_ibkr_quote_parse.py:60: AssertionError
+________ test_plant_cl1332_a_one_sided_snapshot_keeps_its_missing_side ________
+
+    def test_plant_cl1332_a_one_sided_snapshot_keeps_its_missing_side():
+        ev = _connector({"31": "100", "86": "101"}).get_market_event("X", "1")
+>       assert ev["quote"]["bid"] is None and ev["quote"]["ask"] == 101.0
+E       assert (100.0 is None)
+
+tests\test_f268_ibkr_quote_parse.py:66: AssertionError
+_ test_plant_cl1332_the_live_adapter_does_not_turn_a_missing_spread_into_zero _
+
+    def test_plant_cl1332_the_live_adapter_does_not_turn_a_missing_spread_into_zero():
+        ev = _live({"31": "100"})
+>       assert ev["spread_bps"] is None and ev["bid"] is None and ev["ask"] is None
+E       assert (0.0 is None)
+
+tests\test_f268_ibkr_quote_parse.py:72: AssertionError
+_________ test_plant_cl1332_t2_reads_no_mid_from_a_last_only_snapshot _________
+
+    def test_plant_cl1332_t2_reads_no_mid_from_a_last_only_snapshot():
+        import t2_live_run as t2
+        ev = _live({"31": "100"})
+>       assert t2._reference_quote(ev) == (100.0, "last")
+E       AssertionError: assert (100.0, 'mid') == (100.0, 'last')
+E         
+E         At index 1 diff: 'mid' != 'last'
+E         Use -v to get more diff
+
+tests\test_f268_ibkr_quote_parse.py:78: AssertionError
+__________ test_plant_cl1202_the_connector_asks_for_the_quote_grade ___________
+
+    def test_plant_cl1202_the_connector_asks_for_the_quote_grade():
+        asked = []
+        ev = _connector({"31": "100", "84": "99", "86": "101", "6509": "DPB"}, asked).get_market_event("X", "1")
+>       assert "6509" in asked[0].split(",")
+E       AssertionError: assert '6509' in ['31', '84', '86']
+E        +  where ['31', '84', '86'] = <built-in method split of str object at 0x0000022241E25330>(',')
+E        +    where <built-in method split of str object at 0x0000022241E25330> = '31,84,86'.split
+
+tests\test_f268_ibkr_quote_parse.py:84: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_f268_ibkr_quote_parse.py::test_twin_a_plain_two_sided_quote_reads_as_before
+PASSED tests/test_f268_ibkr_quote_parse.py::test_twin_the_live_adapter_passes_a_full_quote_through
+PASSED tests/test_f268_ibkr_quote_parse.py::test_twin_the_preview_script_still_parses_prices
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1333_a_prior_close_prefix_keeps_the_two_sided_quote
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1333_na_last_is_absent_not_an_exception
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1332_a_last_only_snapshot_is_not_a_zero_width_quote
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1332_a_one_sided_snapshot_keeps_its_missing_side
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1332_the_live_adapter_does_not_turn_a_missing_spread_into_zero
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1332_t2_reads_no_mid_from_a_last_only_snapshot
+FAILED tests/test_f268_ibkr_quote_parse.py::test_plant_cl1202_the_connector_asks_for_the_quote_grade
+7 failed, 3 passed in 3.43s
