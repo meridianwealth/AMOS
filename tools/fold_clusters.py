@@ -2535,7 +2535,7 @@ CLUSTERS = (
     Cluster(
         key="F252-HANDSOFF-LAUNCHER",
         mechanism="a session that finished its cluster cannot begin the next hand until Hussain types /clear, because nothing starts a fresh context for it; a launcher that does so changes who starts work and is a design with a cost, to be ruled",
-        rows=("935", "1553", "1558", "1572", "1573", "1623"),
+        rows=("935", "1553", "1558", "1572", "1573", "1623", "1630", "1631", "1632"),
         founded_on=("935",),
         files=("adaptive_apex/governance/dispatcher.py", "tools/dispatch.py", "adaptive_apex/governance/clear_rule.py"),
         tier=2,

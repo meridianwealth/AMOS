@@ -1,0 +1,5 @@
+SAFE COMMIT on refs/heads/master over 9910cfc4f
+  05-build/open-items.md  +6 -3  from blob:C:\Users\info\.claude\jobs\20f98ada/tmp/oi_blob6.md
+    bytes 4,716,602 -> 4,724,651, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED ecceaaadfd52a69eabfc458f8dbbbe372e0a9c21 on refs/heads/master
+  working tree 05-build/open-items.md: CONFLICT - 2 conflicting hunk(s) that are not insertions on both sides; the working copy is left as it was

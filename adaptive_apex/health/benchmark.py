@@ -4355,6 +4355,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a tool added after CL-853 sets no UTF-8 console before its main prints
     # (gate_census.py)
     "CL-1627": "K09",
+    # an act's return code read as the state it should produce (a stop's exit
+    # as the job's exit)
+    "CL-1630": "K05",
+    # a pass that reads every waiting state acts on one and leaves the others
+    # to a human relay
+    "CL-1631": "K05",
+    # a notice keyed on one kind of blocker (a holder) misses the other kind
+    # (a reservation)
+    "CL-1632": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
