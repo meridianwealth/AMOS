@@ -132605,3 +132605,16 @@ LEFTOVERS:
 - the learning-efficacy measurement: does credit from paper results measurably improve what creation proposes (a pre-registered test with a no-learning control) — `CL-1137`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1995 — R-CL1559-1 (CL-1559) RULED by Hussain: NOT O1' as stated. The opening-auction entry is bounded by each TRADE'S OWN RISK, not by a flat 20% of the decision price; the 20% band stays only as the outer catastrophe limit; A3 redesigns and tests it, and nothing changes on the live order path until he rules the design (F268, session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A3's four-step note `research/R-CL1559-1-open-auction-fill-bound.md`, READY on `tools/ask_readiness.py`: O1', a buy limit-on-open at decision price x (1 + `QUOTE_DECISION_BAND`) = 1.20, exits unchanged; gate `artifacts/mc_cl1559_1_loo_band.json` GREEN (O1' missed 1 / 0 / 1 real buys of 13,500 / 13,500 / 5,000; O0 filled the 2 gaps above 20%, LRCX +26.1%, AMD +37.5%); it changes item 1 of R-CL479-2 for BUY entries. Put to him in plain words with the example of a £50 share capped at £60. His answer, verbatim: "it shouldnt be tied to of the expected price but more to the risk part bc maybe it was a trade with tighter margin and coulve caused us losses". He was told: 20% is a catastrophe bound and says nothing about whether the trade still makes sense at its fill; a cap from the trade's own risk would use the strategy's stop or target where declared (the gap may not use more than a set share of it) and the instrument's normal daily move (volatility) where not, with 20% kept as the outer net; today's T2 strategies declare no stop (A9's reading of R-CL1085-1, CL-1622), so the volatility form would come first; a tighter cap misses more trades, some of them winners, and that cost is to be measured. Asked "Shall I send A3 to redesign the cap around each trade's risk (volatility now, stops once declared, with 20% kept as the outer limit), test it, and bring it back to you? Nothing changes in live orders until then." His answer, verbatim: "yes".*
+
+RULINGS: R-CL1559-1 (CL-1559) — RULED by Hussain, 2026-12-23: *"yes"* (O1' at a flat 20% is not adopted as the entry bound. Direction: a buy at the opening auction is bounded by the trade's own risk, from the strategy's declared stop or target where it has one and from the instrument's own volatility where it does not, with `QUOTE_DECISION_BAND` 0.20 kept only as the outer catastrophe limit; exits unchanged. The design, its numbers and its measured cost in missed trades and returns return to him as their own ruling. Live-order class: nothing is built on the order path before that ruling, and O0 stands meanwhile.)
+
+**Basis.** No figure is ruled here. The 0.20 outer limit is R-CL1510-1's (addendum 1949). The risk-relative bound's share and volatility measure are to be derived from data by A3 and stated with their provenance when the design is presented.
+
+LEFTOVERS:
+- redesign the opening-auction entry bound from each trade's own risk (volatility now, declared stop or target when strategies carry one), four-stepped with its missed-trade cost, and return it as a ruling — `CL-1559`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
