@@ -198,3 +198,59 @@ put beside it is W4, interim credit, with its measured bias from step 4.
 - **A settled ruling it re-opens:** none for W0. Every other option re-opens Q13 or R-CL1134-1, which
   is why the ask is his.
 - **An existing module it duplicates:** none; nothing is built.
+
+## 4. Step 4 — pre-registration, committed alone before the gate and before any run (session A2, 2026-12-23)
+
+**Gate:** `scripts/mc_r_cl1137_1_window.py`, committed alone after this section and before any scored run.
+
+**World.** It is gate 2's world (`scripts/mc_r_cl1134_1b_maturation.py`), unchanged except for the
+decay term:
+- 20 patches. Hand-offs arrive at one per 120 days per patch for 4 years, over a 7-year horizon.
+- Patch quality q is drawn from U(0.1, 0.9). A strategy is real with probability q.
+- A real strategy's true annual Sharpe is U(0.5, 1.5); a false one's is -0.2.
+- The creation-time dev series is 504 days long, put through the shipped `drawdown_limit.calculate`.
+  That gives the TP leg and the stop-out loss. A refused series is redrawn and counted.
+- The MinTRL leg is `mintrl_at_target(252, 0, 3, target)`.
+- Daily SD is 0.01. Half of strategies are buy-and-hold.
+
+**What this gate adds: the decay term.** From hand-off, a strategy's daily mean is
+mu(age) = mu0 x 2^(-age / H). It runs in three decay worlds:
+- H = infinity (no decay);
+- H = 3 years;
+- H = 1 year.
+
+H is **chosen a priori**: S4 measures 26-58% lower returns after discovery and gives no half-life
+(its words: "We are unaware of theories on how long the decay should take"). One year and three years
+bracket a halving inside and outside the ruled window.
+
+**Rules compared.**
+- **W0**, the ruled rule: window = max(TP, MinTRL at 1.0). The credit is the mean of the window's
+  returns, intention to treat, with days after a stop-out counting 0.
+- **W1/2:** the same at MinTRL target 2.0 annual.
+- **W4**, interim credit: at the first quarterly boundary on or after 63 paper days, the credit is the
+  mean of the returns seen so far, intention to treat.
+
+**Two truths per credit.**
+- **T1:** the mean of the strategy's true daily mean over the credited span, with 0 after a stop-out.
+  This is what the credit estimates.
+- **T2:** the strategy's true daily mean on the day the credit is applied, 0 if stopped out. This is
+  what a decision made at that moment needs.
+
+**Metrics, per rule and world.**
+- The credited mean minus T1's mean, and minus T2's mean, in bp/day.
+- Credits per patch at years 3, 5 and 7.
+
+**Criteria, fixed now.**
+- **(a)** In the no-decay world, W0 is within 0.5 bp/day of T1 on every seed. This replicates gate 2's
+  (b) on this gate's code.
+- **(b) The recommendation falls if** W4's |bias vs T2| is smaller than W0's by more than 0.5 bp/day in
+  BOTH decay worlds on every seed, AND W4 is within 0.5 bp/day of T1 in the no-decay world on every
+  seed. If (b) holds, W4 is put to Hussain as the recommendation in place of W0. Otherwise W0 stands.
+- **(c)** W1/2 and W4: bias vs T1 and T2, and credits per patch at years 3, 5 and 7, reported on every
+  seed with no bar. They inform the ask; they do not decide it.
+
+**RED.** `--plant-survivors`: W0 credits only strategies not stopped out before their window ends
+(gate 2's O2 bias). Criterion (a) must FAIL on at least one seed.
+
+**Seeds.** Fixed: 1137 and 2026. Fresh: the run day as YYYYMMDD. Each seed runs 8 worlds per decay
+setting.
