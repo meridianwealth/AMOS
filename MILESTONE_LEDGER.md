@@ -131745,3 +131745,26 @@ LEFTOVERS:
 - the re-based J5 bar (absolute freshness bound from loop cadence, plus a regression margin over the plain way), measured on the busy machine, four-stepped and returned as a ruling — `CL-1468`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1974 — F91 / SESSION-ACCOUNTABILITY RE-HANDED for its close: nothing to build. CL-908, CL-982, CL-983, CL-985, CL-1000 and CL-1002 re-verified at HEAD, and the stale-sweep cancel of A14's close found to rest on a reading the record does not bear (session A12, worktree wt-A12, 2026-12-23)
+
+**The hand.** F91-SESSION-ACCOUNTABILITY, rows CL-908, CL-982, CL-983, CL-985, CL-1000 and CL-1002, dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The dispatcher's line reads "RESEARCH ONLY to station 3". All six rows were BUILT by A14 in addendum 1461: build c499d622 (CL-1000, CL-982, CL-983, CL-985, CL-908) and build 3c93e365 (CL-1002, joined, with the fold note `adaptive_apex/governance/fold_notes/F91-SESSION-ACCOUNTABILITY.json`). The note is `research/R-CL1000-close-verifier-five-rows.md`. Nothing is left to research or build, so this hand only re-verifies and closes.
+
+**Why the cluster came back.** A14's close F91-20261221T170928Z-550 was cancelled by amos-assistant at 2026-12-22T19:18:07Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id, evidence@f52c0df8b8ff:data/governance/close_queue.jsonl, blob 176b329f, which holds the event): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F91 that reading does not hold on the record:** at 207fedd5a, `tools/handoff_check.py F91-SESSION-ACCOUNTABILITY --no-tests` read `ok R every row folded` and `ok B board DONE`. Addenda 1969, 1970 and 1971 found the same for F233, F319 and F200.
+
+**What was checked, and how (no code changed).**
+- Both builds are in this tree: `git merge-base --is-ancestor` holds for c499d622 and 3c93e365 against HEAD. **Both are live**, because both are ancestors of 0ba5bb7, the commit of the running release r20261207-0ba5bb7.
+- No commit after 3c93e365 touches the six plant files, `scripts/backfill_external_discoveries.py`, `scripts/rescore_fault_log.py`, `adaptive_apex/health/assignment_health.py` or the fold note. Three of the build's files were edited later by other rows: `adaptive_apex/governance/handoff_check.py` (10 commits), `adaptive_apex/governance/fold_claims.py` (3) and `tools/assignments.py` (3). So the test set run is not only the row's own: it is the six plant files plus every test file that imports or invokes those three modules or `assignment_health`. That is 78 files, listed in `research/data/R-F91-reclose/files.txt`.
+- Result at 207fedd5a under `-n 8`: 1250 collected, 1250 passed (`research/data/R-F91-reclose/f91_tests_at_207fedd5.txt`). An earlier run of the same 78 files in this session also read 1250 collected, 1250 passed.
+- **After syncing onto 14921c06f**, one new commit touches a build file: 86cc60f23 (F252 / CL-1632) edits `adaptive_apex/governance/fold_claims.py`. Every test file that names `fold_claims` was re-run there, with CL-985's plant `tests/test_cl985_reserved_commit.py` among them (20 files, listed in `research/data/R-F91-reclose/fold_claims_files.txt`): 458 collected, 458 passed under `-n 8` (`research/data/R-F91-reclose/fold_claims_tests_at_14921c06.txt`).
+- Break test: none is registered for the cluster in the lens record. `tools/handoff_check.py` reports this as advisory (R-CL881-1, PROVISIONAL). Nothing was built in this hand, so there is no proposal to break.
+
+**Peer red answered in this hand (not F91's).** amos-assistant reported a shared red at c5213cd7b that was blocking A8's F153 close: `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door` (HC-39d) named `adaptive_apex/governance/ruling_record.py`. **Cause: OWN.** It was A12's a1d0339e (CL-1570), which imported `fault_intake` inside `ruling_record._door_lock`. **The cure, f1e1b147 (addendum 1966), had already landed:** c5213cd7b (15:31Z) is not a descendant of f1e1b147 (19:07Z), while HEAD 207fedd5a and `m14/kc4-spa-and-library-backtesting` both are. At 207fedd5a that test together with `tests/test_f35_door_lock_owner.py` gives 5 collected, 5 passed. Reported to amos-assistant, which relayed it to A8.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- no consumer prints `misshaped_open_rows` yet (carried from addendum 1461) `LIMIT — a reader with no caller; the nightly's register-shape alert (CL-788) already pages on a mis-shaped fault row`
+- an ALONE wait reserves for commits only the units it wants (carried from addendum 1461) `LIMIT — wider reach would stop every unclaimed commit while one waits, which no ruling asked`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F91-reclose/files.txt`, `research/data/R-F91-reclose/f91_tests_at_207fedd5.txt`, `research/data/R-F91-reclose/fold_claims_files.txt`, `research/data/R-F91-reclose/fold_claims_tests_at_14921c06.txt`. No code, test or vault file.
