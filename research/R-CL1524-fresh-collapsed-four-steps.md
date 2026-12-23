@@ -113,3 +113,5 @@ The candidate guard is `refuse(decl, commit_day) = [d for d in r24_seeds.collisi
 **Agreement:** the three legs agree. The code: `collision_days` already computes the fact and `r24_conformance` already reads every declaration at the commit route. The record: addendum 1467's own LIMIT named a commit-time check "if the record shows recurrences", and step 1 measured 17. The research: refuse where the check cannot be wrong, and keep a run-time check for what depends on the run environment. They disagree on nothing the build decides. The one open question, whether R-24 should FAIL a collapsed run, is recommended NO and stays Hussain's; the build needs no answer to it.
 
 **READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
+
+*Dated note, 2026-12-23 (session A6, F236 / CL-1524, appended; the note above is A13's and is unchanged):* the ruling ask this note's step 3 answers is **R-CL1524-1**: should a gate run whose fresh seed collapsed into a fixed one FAIL? Recommended NO. Its recommendation (O3 beside O1) was built PROVISIONAL at 021155402 under ledger addendum 1939; the ask goes to Hussain through amos-assistant.
