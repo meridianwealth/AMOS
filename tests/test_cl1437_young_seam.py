@@ -42,7 +42,8 @@ def test_plant_with_the_located_step_no_young_raw_split_reads_already_adjusted(m
 
 def test_twin_while_the_step_is_off_the_young_seam_still_decides(monkeypatch):
     """Off (the live default until R-CL1114-1 is ruled): the defect is served.
-    When the switch is turned on this twin is retired with it, deliberately."""
-    assert sa.LOCATED_STEP is False
+    When the switch is turned on this twin is retired with it, deliberately.
+    2026-12-22 (session A7): the switch is ON (ledger addendum 1845). Kept, not retired, so no test
+    is lost (S2): it now reads the step switched off explicitly, which the monkeypatch below does."""
     hit = _young_raw_already_adjusted(monkeypatch, False)
     assert hit and {(r["ratio"], r.get("by")) for r in hit} == {(1.128, "witness_seam")}

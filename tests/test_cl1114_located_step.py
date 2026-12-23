@@ -84,14 +84,16 @@ def _exact(a, true, skip=()):
 
 # ---------------------------------------------------------------- the switch
 def test_the_located_step_is_off_by_default_and_named_provisional():
-    assert SA.LOCATED_STEP is False
-    # joins the default deciders only with the ruling that turns the step on
-    assert SA.BY_WITNESS_STEP == "witness_step" and SA.BY_WITNESS_STEP not in SA.DECIDED_BY
+    # 2026-12-22 (session A7): R-CL1114-1 RULED (ledger addendum 1845); the step is ON by default
+    # and joins the default deciders with that ruling. The name is kept so no test is lost (S2).
+    assert SA.LOCATED_STEP is True
+    assert SA.BY_WITNESS_STEP == "witness_step" and SA.BY_WITNESS_STEP in SA.DECIDED_BY
 
 
 def test_default_serves_the_raw_split_as_before():
+    # 2026-12-22: the default is ON (addendum 1845); the step switched off still serves as before.
     bars, wit, recs, _ = _world(11, 1.05)
-    r = _reading(SA.adjust("PLANT.XX", bars, recs, witness=wit))
+    r = _reading(SA.adjust("PLANT.XX", bars, recs, witness=wit, located_step=False))
     assert r.verdict != SA.APPLIED and r.by != SA.BY_WITNESS_STEP
 
 

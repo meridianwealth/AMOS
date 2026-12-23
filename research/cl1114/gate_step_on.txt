@@ -1,0 +1,4 @@
+VERDICT GREEN (11 of 11 invariants; seed 20261013; plant none; digest 88a10fb6b43397d7)
+  {'S1': True, 'S2': True, 'S3': True, 'S4': True, 'S6': True, 'S7': True, 'S8': True, 'S9': True, 'S5': True, 'P1': True, 'P2': True}
+VERDICT RED (10 of 11 invariants; seed 20261013; plant trust_witness; digest a6c68c75bb69c04f)
+  {'S1': True, 'S2': True, 'S3': True, 'S4': True, 'S6': True, 'S7': True, 'S8': True, 'S9': False, 'S5': True, 'P1': True, 'P2': True}

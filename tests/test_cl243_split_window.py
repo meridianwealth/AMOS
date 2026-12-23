@@ -207,12 +207,17 @@ def test_an_adjusted_series_is_never_applied_or_changed_and_held_only_while_the_
 
 def test_no_hold_off_the_witness_path():
     """No witness (non-US daily), or a factor under the witness floor: the
-    noise rule decides as on HEAD and nothing is held."""
+    noise rule decides as on HEAD and nothing is held.
+    2026-12-22 (session A7): with LOCATED_STEP on (R-CL1114-1 RULED, ledger addendum 1845) a young
+    record under the floor is HELD by the step, by design (research/R-CL1114-1-located-witness.md,
+    the young hold: "the size limit was dropped"); the step switched off still holds nothing."""
     dates, clean, wit = _world()
     raw = _raw(clean, E, 1.05)                         # |log| < WITNESS_MIN_LOG
     s, w = _asof(dates, raw, wit, E, 1, lag=2)
     assert sa.adjust("PLANT.US", s, [_rec(dates, E, 1.05)],
-                     witness=w).readings[0].verdict != sa.PENDING
+                     witness=w, located_step=False).readings[0].verdict != sa.PENDING
+    on = sa.adjust("PLANT.US", s, [_rec(dates, E, 1.05)], witness=w).readings[0]
+    assert (on.verdict, on.by) == (sa.PENDING, sa.BY_WITNESS_STEP)
     s, _ = _asof(dates, _raw(clean, E, 5.0), wit, E, 1)
     assert sa.adjust("PLANT.US", s, [_rec(dates, E, 5.0)],
                      witness=None).readings[0].verdict != sa.PENDING
@@ -230,8 +235,9 @@ def test_a_hold_must_end_by_itself():
 
 def test_the_verdict_and_reading_names_are_declared():
     assert sa.PENDING in sa.RECORD_VERDICTS
+    # 2026-12-22: BY_WITNESS_STEP joined with R-CL1114-1's ruling (ledger addendum 1845)
     assert sa.DECIDED_BY == (sa.BY_NOISE, sa.BY_WITNESS, sa.BY_WITNESS_SEAM,
-                             sa.BY_WITNESS_UNRESCALED)
+                             sa.BY_WITNESS_UNRESCALED, sa.BY_WITNESS_STEP)
 
 
 # ------------------------------------- the print from the other side (F70)

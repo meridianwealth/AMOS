@@ -1,0 +1,83 @@
+{
+ "after": "working tree",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4593.4,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4250.6,
+  "stderr_tail": ""
+ },
+ "after_sha": null,
+ "appeared": [
+  "HC.governance.assignments.SECOND_LOOK.F123-SIZE-VERDICT-PREREG",
+  "HC.governance.assignments.SECOND_LOOK.F197-ASK-FOUR-STEP-UNCHECKED",
+  "HC.governance.assignments.SECOND_LOOK.F245-AUTHORITY-LADDER-NEVER-STEPS",
+  "HC.governance.assignments.STOPPED_HOLDER.F04-SHAPE-MAP-COVERAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F10-LOOP-COST-INPUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F137-RELEASE-TEMP-ESTATES",
+  "HC.governance.assignments.STOPPED_HOLDER.F142-RULE-BREADTH",
+  "HC.governance.assignments.STOPPED_HOLDER.F162-REENTRANT-TIME-LIMIT",
+  "HC.governance.assignments.STOPPED_HOLDER.F174-SWING-OVERLAY-SIZING",
+  "HC.governance.assignments.STOPPED_HOLDER.F181-G62-GATES-NOTHING",
+  "HC.governance.assignments.STOPPED_HOLDER.F207-TRADED-UNIVERSE-ONE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F212-KRAKEN-TIER-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F213-PRICEABLE-SPAN",
+  "HC.governance.assignments.STOPPED_HOLDER.F216-RULE-PROGRAMME",
+  "HC.governance.assignments.STOPPED_HOLDER.F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F218-GICS-MAP-VINTAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F230-REJECTED-CELL-OUTCOMES",
+  "HC.governance.assignments.STOPPED_HOLDER.F231-BREAKTEST-LENS-UNWRITTEN",
+  "HC.governance.assignments.STOPPED_HOLDER.F235-EXECUTION-DELAY-REFRESH",
+  "HC.governance.assignments.STOPPED_HOLDER.F239-LOOP-NOOP-GATE-LEAK",
+  "HC.governance.assignments.STOPPED_HOLDER.F262-STAGE-RESCORE-UNRECORDED",
+  "HC.governance.assignments.STOPPED_HOLDER.F266-NESTED-TRIAL-UNCOUNTED",
+  "HC.governance.assignments.STOPPED_HOLDER.F268-LIVE-ORDER-PATH-RESIDUE",
+  "HC.governance.assignments.STOPPED_HOLDER.F314-UNIVERSE-DEPARTURE-UNWIRED",
+  "HC.governance.assignments.STOPPED_HOLDER.F32-REGIME-LOOPS-NOT-RUNNING",
+  "HC.governance.assignments.STOPPED_HOLDER.F335-HANDOFF-SPAWN-DATE",
+  "HC.governance.assignments.STOPPED_HOLDER.F337-DAILY-FIELD-READ",
+  "HC.governance.assignments.STOPPED_HOLDER.F347-CLOSE-T-BASE-READING",
+  "HC.governance.assignments.STOPPED_HOLDER.F348-CROWDING-SWITCH-RULING",
+  "HC.governance.assignments.STOPPED_HOLDER.F355-VERIFICATION-GATE-REACH",
+  "HC.governance.assignments.STOPPED_HOLDER.F62-BOUNDARY-OWNER-CALLERS",
+  "HC.governance.assignments.STOPPED_HOLDER.F96-SUITE-WRITES-REPO-CACHE"
+ ],
+ "base": "HEAD",
+ "base_sha": "6c27b7ab5",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5273.1,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/series/split_adjust.py",
+  "tests/test_cl1114_located_step.py",
+  "tests/test_cl1437_young_seam.py",
+  "tests/test_cl243_split_window.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.governance.assignments.STOPPED_HOLDER.F156-DISCOVERED-BASIS-MISATTRIBUTED",
+  "HC.governance.assignments.STOPPED_HOLDER.F184-FORWARD-EXPECTATION-BASIS",
+  "HC.governance.assignments.STOPPED_HOLDER.F197-ASK-FOUR-STEP-UNCHECKED",
+  "HC.governance.assignments.STOPPED_HOLDER.F236-R24-SIM-LEG-FROM-WORDS",
+  "HC.governance.assignments.STOPPED_HOLDER.F319-REPEATED-BAR-STAMPS",
+  "HC.governance.assignments.STOPPED_HOLDER.F333-PRESENCE-ATTEMPT-IDENTITY",
+  "HC.governance.assignments.STOPPED_HOLDER.F74-STANDING-REDS-UNOWNED"
+ ],
+ "questions_after": 765,
+ "questions_before": 736,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.STALL.F123-SIZE-VERDICT-PREREG",
+  "HC.governance.assignments.STALL.F197-ASK-FOUR-STEP-UNCHECKED",
+  "HC.governance.assignments.STALL.F245-AUTHORITY-LADDER-NEVER-STEPS"
+ ]
+}

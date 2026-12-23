@@ -252,10 +252,14 @@ BY_WITNESS_STEP = "witness_step"
 #: split under the noise line from being applied, and the located step applies exactly those, every
 #: one exact (research/R-CL1114-1-located-witness.md sections 22-29; results 9c84b49b). Turning it on
 #: is that ruling's act, never a build's (R3). A caller may pass `located_step=True` to read it.
-LOCATED_STEP = False
-#: the readings that decide by default. `BY_WITNESS_STEP` joins them with the ruling that turns
-#: `LOCATED_STEP` on (while it is off the step decides nothing unless a caller asks for it).
-DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED)
+#: *Dated note, 2026-12-22 (session A7, F70): RULED by Hussain, ledger addendum 1845 (R-CL1114-1 and
+#: the S4-B' §46.3 repair, "YES FOR 8"); S4-B' landed alone at 2ab99502. Landed 2026-12-23 after
+#: the S9 re-plant (R-CL1520-1, addendum 1916, f6266ddf) and R-CL1522-1 (E0, addendum 1921). ON by default.
+#: A caller may still pass `located_step=False` to read the series as before.*
+LOCATED_STEP = True
+#: the readings that decide by default. `BY_WITNESS_STEP` joined them with the ruling that turned
+#: `LOCATED_STEP` on (ledger addendum 1845).
+DECIDED_BY = (BY_NOISE, BY_WITNESS, BY_WITNESS_SEAM, BY_WITNESS_UNRESCALED, BY_WITNESS_STEP)
 
 BASIS = ("F70 split adjustment: the ruled CL-40 match (+-3 bars, 25%), the "
          "likeliest bar in its own noise, then the adjusted-daily witness "
