@@ -5,7 +5,7 @@ row (an ARCH-06 ratification he kept) and touches a venue-order path, so it is a
 steps, READY on `tools/ask_readiness.py`, and NOT built provisionally (`adaptive_apex/governance/provisional_build.py`
 `KEPT_CLUSTERS = ("F203-",)`). Engineering builds the mechanism once he rules.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. The question
 
@@ -85,3 +85,62 @@ minutes).
 
 **Agreement:** O0 and O3 break on the record, and O1 breaks on the stores and on a settled ruling. O2 survives. Its
 residual question is whether a crash restart, and not only a boot, counts as recovery.
+
+## 3. Step 2 — graded sources, full text, at each break
+
+Read in full on 2026-12-23 by a research leg. The two EUR-Lex texts came through the fetch tool's extractor, which
+returned them in segments it states are verbatim. They were not viewed as pages, so quote them against the Official
+Journal before citing them outside engineering.
+
+| Grade | Source | At which break |
+|---|---|---|
+| A (binding statutory text) | Directive 2006/42/EC, Annex I, 1.2.3, 1.2.4.3, 1.2.6, read at https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006L0042 | O0 and O1: restart conditioned on hazard, not on component |
+| A (binding statutory text) | Commission Delegated Regulation (EU) 2017/589 (RTS 6), Art. 12(1), 14(2), 15(3), read at https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0589 | O1 (arguing for resumption) and O2 (re-enable by a person) |
+| A | Candea & Fox, *Crash-Only Software*, HotOS IX 2003, pp. 67-72, read at https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf | **arguing the other way**: restart is the recovery path |
+| A (same group as above, not an independent replication) | Candea, Kawamoto, Fujiki, Friedman, Fox, *Microreboot — A Technique for Cheap Recovery*, OSDI 2004, pp. 31-44, read at https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea.pdf | O1 and O2: where automatic restart stops |
+| B (FIA is a trade association representing clearing firms, exchanges, trading firms and technology vendors, p. 22; it measures nothing) | FIA, *Best Practices for Automated Trading Risk Controls and System Safeguards*, July 2024, read at https://fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%20CONTROLS_FINAL_0.pdf | O2: re-enable by an authorised person |
+
+- **Directive 2006/42/EC, 1.2.3**: *"It must be possible to start machinery only by voluntary actuation of a
+  control device provided for the purpose. The same requirement applies: when restarting the machinery after a
+  stoppage, whatever the cause"*. And the carve-out: *"For machinery functioning in automatic mode, the starting of
+  the machinery, restarting after a stoppage, or a change in operating conditions may be possible without
+  intervention, provided this does not lead to a hazardous situation."* 1.2.6: *"The interruption, the
+  re-establishment after an interruption or the fluctuation in whatever manner of the power supply to the machinery
+  must not lead to dangerous situations ... the machinery must not start unexpectedly"*. Scope: physical machinery
+  and physical harm. It transfers by analogy only. What transfers is its SHAPE: the rule is keyed on hazard, not on
+  every component. That breaks O1's "every loop" and supports O2's split.
+- **RTS 6, Art. 14(2)**, which argues for resuming: business continuity arrangements *"shall effectively deal with
+  disruptive incidents and, where appropriate, ensure a timely resumption of the algorithmic trading."* **Art.
+  15(3)**: *"After a pre-determined number of repeated executions, the trading system shall be automatically
+  disabled until re-enabled by a designated staff member."* Scope: EU investment firms. Whether it binds us is a
+  compliance question not assessed here. The leg found no general rule on restart after a crash or power loss;
+  the "designated staff member" re-enable is the throttle's alone. So RTS 6 argues for *timely* resumption, and
+  for a PERSON's re-enable once a safety trip has fired.
+- **Candea & Fox 2003, arguing the other way**, s1: *"a crash-only system is defined by the equations stop=crash
+  and start=recover."* s2: *"recovery code is exercised every time the system starts up, which should ultimately
+  improve its reliability."* Its own limits, s5: *"In order for the restart/retry architecture to be highly
+  available and correct, most requests it serves must be idempotent. This requirement might be inappropriate for
+  some applications"*. s1: *"We restrict our attention to single installations that reside inside one data center
+  and do not span administrative domains"*. This is the case FOR O0 and against O1: automatic restart is the right
+  default for a component with no external side effect. A venue order is not idempotent and crosses an
+  administrative domain, which the paper itself puts out of its scope.
+- **Microreboot 2004**, s4: *"if none of these actions cure the failure symptoms, RM notifies a human
+  administrator. In order to avoid endless cycles of rebooting, RM also notifies a human whenever it notices
+  recurring failure patterns."* s7, on interaction with external resources: *"If a component circumvents JBoss and
+  acquires an external resource that the application server is not aware of, then microrebooting it may leak the
+  resource."* Scope: stateless components with state in a separate store. The paper restores SERVICE; it never
+  hands back authority over an external act.
+- **FIA 2024**, s3.2, p. 15: *"After a configurable number of repeated executions, the strategy should be disabled
+  until an authorized person re-enables it."* s1.5, p. 8: *"the automated trader should not be able to override a
+  kill switch invoked by the broker."* It says nothing on restart after a power loss. Grade B, so it shapes and
+  does not decide.
+
+**Not read, stated:** Regulation (EU) 2023/1230 (the machinery regulation replacing 2006/42/EC from 2027) and the
+2012 and 2015 FIA papers. Nothing here leans on them.
+
+**Agreement:** no source says to restore prior authority automatically after a restart. The sources that endorse
+automatic restart (Candea & Fox; Microreboot; RTS 6 Art. 14(2)) condition it on no hazard, idempotency, or no
+external side effect. Every source that requires a person (2006/42/EC 1.2.3; RTS 6 Art. 15(3); FIA s3.2) requires
+one for the path that acts outside the system. Read together, they draw O2's line: restart what has no external
+effect, and hold what does until a person re-grants. No source states that split in one sentence. It is the
+reconciled reading.
