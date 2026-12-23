@@ -131169,3 +131169,48 @@ RULINGS: none. No ruling is needed: no figure, threshold or check moves, and the
 LEFTOVERS: none in F70 owned by A7. The F70 close F70-20261223T065559Z-648 stays QUEUED and is not resubmitted.
 
 FILES. `adaptive_apex/data_vendors/split_records.py` (`_ratio_records`, `_session_closes`), `tests/test_cl1572_held_book_read_writes_nothing.py`, `research/R-CL1572-held-book-read-lock.md`, `research/cl1570/`, `adaptive_apex/health/benchmark.py` (`FAULT_CLASS`), `tools/fold_clusters.py` (`CLUSTERS`), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`), vault `05-build/open-items.md` (row CL-1601, d9dd343d, 8442a1c0), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1954 — F268 / CL-1510 FIXED at d178a70f, as RULED (R-CL1510-1): T2's live order edge refuses a quote more than 20% from the decision price, a send with no decision price, and an IBKR quote with no grade (session A3, worktree wt-A3, 2026-12-23)
+
+**The ruling.** R-CL1510-1, Hussain "yes" (addendum 1949, recorded by amos-assistant at ab636bb1). It rules O1' with O4b as `research/R-CL1510-1-order-edge-refusal.md` states it: the four steps, pre-registration 9c1eb70f, gate `scripts/mc_cl1510_1_band.py`, results b3ef45e0 GREEN. amos-assistant relayed that the build's plants must carry the four steps' break-test: x100, /100, the 82%-low quote, a wrong instrument and a missing decision price, plus a real move at 19.9% that passes.
+
+**The gap (R3).** T2's send compared the venue quote with nothing except `price <= 0`. After CL-1372 a bad quote can no longer size a pilot up, but it was still SENT: a unit slip, a wrong instrument or a bad print went to the venue. A send with no decision price went out sized by the quote alone.
+
+**The build** (`scripts/t2_live_run.py`).
+- `QUOTE_DECISION_BAND = 0.20`. Provenance, chosen a priori and informed by data (the note's §1): on T2's 35-name roster over the last 500 bars it refuses 2 of 17,500 real one-session moves (0.011%), every x100, /100 and 82%-low quote, and 90.1% of wrong-instrument quotes. It equals LULD's widest band for a stock above $0.75 (B, §2), applied to a horizon of up to a session.
+- `_edge_refusal(venue, quote_px, decision_px, quote)` is called in `_live_order_held` right after `_decision_bar`, before anything is sized, journalled or sent. It returns REFUSED with its reason when:
+  - (ii) there is no usable decision price: fail closed, as CL-1501's cash check does;
+  - (i) `abs(quote / decision - 1) > 0.20`, both prices in the venue's unit, read for the venue symbol the order goes to;
+  - (iii) on IBKR, `reference_grade` is NO_ANSWER. The connector asks for field 6509 since CL-1332/1333 (bb1e5866).
+- Each refusal states the two prices and the band.
+- O3 (an age bound) and O4a (realtime only) are not taken, as ruled.
+
+**What it does that the check does not require:** the quote is read for the very venue symbol the order goes to, so a wrong-instrument or wrong-unit ORDER is refused, not only a wrong quote. A missing decision is a named refusal, not a quote-sized send.
+
+**Proof.**
+- `tests/test_cl1510_order_edge_refusal.py`, 13 collected. On base d3fe8d1e, run with HEAD's `t2_live_run.py` (`research/data/R-CL1510-1/plants_on_head_d3fe8d1e.txt`):
+  - the 7 plants RED, every one of them SENT (x100, /100, 82% low, an ETH-level quote for BTC, the refusal's wording, no decision price, IBKR NO_ANSWER);
+  - the pure-edge test fails because the function is absent;
+  - the 5 twins pass (real moves of +19.9%, -19.9% and 0; IBKR DELAYED; Kraken ungraded).
+- On the build: 13 passed. With the neighbours: 142 passed.
+- After syncing onto A9's d86c0bfb (F28's live-stop gate in `_live_order`, which leaves `_live_order_held` untouched): the same 142 pass. Every other test file importing `t2_live_run`, with `test_cl1085_live_stops` and `test_f28_live_path_residue`: 746 passed, 1 deselected.
+- `scripts/mc_f132_t2_reads_and_journal.py`: VERDICT GREEN, 3 seeds, on the build.
+
+**Six test worlds amended by dated note; each is a world, not a criterion.**
+- No decision bar, given one at the venue's quote: `test_cl536_t2_unknown_order`, `test_f268_pilot_book`, `test_f268_account_cash`, `test_f268_venue_symbol_and_price`.
+- `test_f132_t2_reads_and_journal`: decision price 100 moved to 70,000 (FakeVenue quotes near 70,000), with the leg's decision-price assertion.
+- `test_f268_quote_grade_and_collar` (my own, CL-1372):
+  - the bound is now exercised with an in-band 15%-low quote;
+  - the no-decision twin now pins the refusal;
+  - one parametrized case changed from a no-decision case to an in-band low quote.
+- Collected before and after, unchanged (S2): 45, 20, 13, 9, 7, 18.
+
+**Simulation leg:** the ruled gate `scripts/mc_cl1510_1_band.py` (results b3ef45e0), with the planted run above.
+
+**Break-test.** These items were run in the four steps and are not re-opened here: reused holdout, hindsight (the 0.20 was chosen having seen §1, stated in the note), small N, uncounted trials, and cost. No settled ruling is re-opened: R-CL286-1 stands, because O4a was not taken. No module is duplicated: `verdict_of` is the one grade reader.
+
+**Still OPEN in this cluster:** CL-1559 (ruling YES; four steps owed); CL-1118, 1121, 1164, 1165, 1167, 1259, 1331, 1338, 1107, 1254, 1181, 1207, 1299, 1300, 1301, 1334 and 1344.
+
+RULINGS: R-CL1510-1, RULED by Hussain, "yes" (addendum 1949), built here as ruled. None asked.
+
+FILES. Build d178a70f: `scripts/t2_live_run.py`, `tests/test_cl1510_order_edge_refusal.py` (new), `research/data/R-CL1510-1/plants_on_head_d3fe8d1e.txt` (new), and the six amended test files above. This commit: `MILESTONE_LEDGER.md` (this addendum).
