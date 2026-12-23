@@ -1,0 +1,7 @@
+S01 SUMMARY-ONLY  https://sre.google/sre-book/monitoring-distributed-systems/  All five quotes reported present, only via tool summary
+S02 SUMMARY-ONLY  https://sre.google/workbook/alerting-on-slos/  All five quotes reported present, only via tool summary
+S03 SUMMARY-ONLY  https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm  Quotes found on pmc32 via summary; pmc31 'absent' not evidence
+S04 SUMMARY-ONLY  https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/  Both quotes reported after redirect, via summary only
+S05 UNFETCHABLE   https://arxiv.org/abs/2305.08592  Only abstract page read; paper body with quote unread
+wrote R-CL1633-nightly-step-budget.refetch.json: commit it with the note
+REFETCH_EXIT=0

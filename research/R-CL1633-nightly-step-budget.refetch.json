@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1633-nightly-step-budget.md",
+ "rows": [
+  {
+   "key": "106966e7c6b02a4c",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All five quotes reported present, only via tool summary",
+   "run": "beb21fa7-bced-405b-9f2d-c4332407eef6"
+  },
+  {
+   "key": "19d6fef314e94c5f",
+   "url": "https://sre.google/workbook/alerting-on-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All five quotes reported present, only via tool summary",
+   "run": "beb21fa7-bced-405b-9f2d-c4332407eef6"
+  },
+  {
+   "key": "696e2238a8d9bf01",
+   "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported after redirect, via summary only",
+   "run": "beb21fa7-bced-405b-9f2d-c4332407eef6"
+  },
+  {
+   "key": "efdfbf101722dead",
+   "url": "https://arxiv.org/abs/2305.08592",
+   "verdict": "UNFETCHABLE",
+   "why": "Only abstract page read; paper body with quote unread",
+   "run": "beb21fa7-bced-405b-9f2d-c4332407eef6"
+  },
+  {
+   "key": "fd9de5de36dec0d0",
+   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes found on pmc32 via summary; pmc31 'absent' not evidence",
+   "run": "beb21fa7-bced-405b-9f2d-c4332407eef6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "beb21fa7-bced-405b-9f2d-c4332407eef6",
+   "cost_usd": 0.13899409999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

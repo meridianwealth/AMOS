@@ -1,0 +1,46 @@
+LEAD         adaptive_apex/health/forward_separation. an existing module it duplicates: none; nightly_budget's shape and the
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Output: research/data/R-CL1633/gate.out.txt; record artifacts/gates/mc
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: C1 healthy: E caps 0.0%, F AMBER 0.0%, tail lost 0; 1633: P
+LEAD         research/R-CL1633-nightly-step-budget.md RECOMMENDATION (R-CL1633-1): E and F together. A per-step budget on on
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: C5 contention: E loses no fitting tail; 1633: lost 152; 202
+VERIFIED     research/data/R-CL1633/safe_commit_gate. Gate scripts/mc_cl1633_step_budget.py, committed alone at bc22c154 and
+LEAD         research/R-CL1633-nightly-step-budget.md Rejected: A (no protection of the tail), B and B' (false alarms on 4 o
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: C2 spike: E keeps the tail on >= 99% of A's cuts; 1633: 717
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: C3 rest trend: F warns before A's first cut, >= 90%; 1633: 
+VERIFIED     research/data/R-CL1633/runner_log_phase_ Max on the record: 7516 s (70%), so 0 of 17 nights trip it.
+LEAD         research/R-CL1633-nightly-step-budget.md The reason: the record shows the night is set by one step (6za, 78%) b
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: C4 6za trend: F >= 90% AND E loses no fitting tail; 1633: F
+LEAD         research/R-CL1633-nightly-step-budget.md CL-434 (A) is untouched: PT3H stays the bound and CL-726 its exit.
+VERIFIED     research/data/R-CL1633/runner_log_phase_ On the record that is 2408 s, so 6za could run to 8392 s of elapsed ti
+VERIFIED     research/data/R-CL1633/runner_log_phase_ tail_reserve = 2 x the largest after-6za stretch over the stamped nigh
+LEAD         research/R-CL1633-nightly-step-budget.md The trend projection is DROPPED: on 17 nights a projection is led by o
+LEAD         research/R-CL1633-nightly-step-budget.md CL-434 (A) PT3H and CL-726's exit stand;
+VERIFIED     research/data/R-CL1633/runner_log_phase_ Derived from data: the largest night-to-night rise on the record is 22
+LEAD         research/R-CL1633-nightly-step-budget.md The AMBER names the night's longest steps and the step that grew most 
+VERIFIED     scripts/mc_cl1633_step_budget.py         reused holdout / hindsight labels: the figures are read from the same 
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Run on 2026-12-23 with seeds 1633, 20261223 and fresh 7741, --n 2000 (
+VERIFIED     adaptive_apex/health/forward_separation. The 600 s floor is LIMIT_RESERVE_S (B7, chosen a priori there, ten min
+VERIFIED     research/data/R-CL1633/runner_log_phase_ small N per cell: n = 17, no Sunday-heavy tier distinguished; stated.
+LEAD         research/R-CL1633-nightly-step-budget.md F, refined: a night-margin AMBER on the nightly's own receipt, no stop
+LEAD         research/R-CL1633-nightly-step-budget.md E, refined: a 6za cap from the margin, rotated. 6za stops taking new c
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 It warns at least one night before the first cut in 99.5 to 100% of th
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 S3: 226 against 4,659;
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Criterion: RED: A loses the tail on a spike night; 1633: 728; 20261223
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 Its rate under contention (S1, about 17% of nights) is not a false ala
+LEAD         research/R-CL1633-nightly-step-budget.md Why E fails (diagnosed after the verdict, nothing re-scored). Nights E
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 F stands on its own criteria. It is quiet on healthy nights (C1: 0 AMB
+LEAD         research/R-CL1633-nightly-step-budget.md The 14-night window also lets the record's two long tails (1154 and 12
+UNVERIFIABLE artifacts/gates/mc_cl1633_step_budget_20 Not tried here, and a candidate for its own four steps: a reserve scal
+LEAD         research/R-CL1633-nightly-step-budget.md Agreement: the code (stamps on every step; one PT3H bound), the record
+LEAD         research/R-CL1633-nightly-step-budget.md They DISAGREE on E: the research (#4: derive a stop from measured hist
+UNVERIFIABLE artifacts/gates/mc_cl1633_step_budget_20 What stands, criterion by criterion:
+LEAD         research/R-CL1633-nightly-step-budget.md R-CL1633-1, for Hussain (via amos-assistant). Recommendation: F alone.
+LEAD         research/R-CL1633-nightly-step-budget.md 6za holds the night, the rest of it trends, and contention moves every
+LEAD         research/R-CL1633-nightly-step-budget.md The alternative he may prefer: E as tested. It loses about a fifteenth
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 E does better than A but misses the bar. It cuts tail losses by a fact
+VERIFIED     artifacts/gates/mc_cl1633_step_budget_20 S4: 11 against 728) and changes no healthy night, but it fails C2, C4 
+LEAD         research/R-CL1633-nightly-step-budget.md Basis: derived from data, since the worst night-to-night rise on the r
+LEAD         research/R-CL1633-nightly-step-budget.md No per-step budget on any step, 6za included, until a same-night-pace 
+LEAD         research/R-CL1633-nightly-step-budget.md CL-434 (A) PT3H and CL-726's exit are unchanged.
+wrote R-CL1633-nightly-step-budget.verify.json: commit it with the note
+VERIFY_EXIT=0
