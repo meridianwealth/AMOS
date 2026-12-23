@@ -4367,6 +4367,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a notice keyed on one kind of blocker (a holder) misses the other kind
     # (a reservation)
     "CL-1632": "K05",
+    # CL-1129's private id re-added after O3: G4 refuses only at push, nothing
+    # at commit
+    "CL-1629": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
