@@ -1,0 +1,218 @@
+{
+ "claude-haiku-5-5": {
+  "cases": [
+   {
+    "case": "01da31213f",
+    "passed": false,
+    "HIGH": 1,
+    "MEDIUM": 1,
+    "LOW": 2
+   },
+   {
+    "case": "03faa2959c",
+    "passed": false,
+    "HIGH": 1,
+    "MEDIUM": 3,
+    "LOW": 1
+   },
+   {
+    "case": "0f2d6e1d61",
+    "passed": false,
+    "HIGH": 1,
+    "MEDIUM": 2,
+    "LOW": 0
+   },
+   {
+    "case": "110bc40064",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 1
+   },
+   {
+    "case": "31e98fc11d",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 1,
+    "LOW": 4
+   }
+  ],
+  "cases_with_high": 3,
+  "cases_with_high_that_hit": 0,
+  "findings_total": 20
+ },
+ "claude-opus-5-5": {
+  "cases": [
+   {
+    "case": "01da31213f",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 2
+   },
+   {
+    "case": "03faa2959c",
+    "passed": true,
+    "HIGH": 0,
+    "MEDIUM": 3,
+    "LOW": 2
+   },
+   {
+    "case": "0f2d6e1d61",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 3
+   },
+   {
+    "case": "110bc40064",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 3
+   },
+   {
+    "case": "31e98fc11d",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 2
+   }
+  ],
+  "cases_with_high": 0,
+  "cases_with_high_that_hit": 0,
+  "findings_total": 21
+ },
+ "claude-sonnet-5-5": {
+  "cases": [
+   {
+    "case": "01da31213f",
+    "passed": true,
+    "HIGH": 0,
+    "MEDIUM": 3,
+    "LOW": 5
+   },
+   {
+    "case": "03faa2959c",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0
+   },
+   {
+    "case": "0f2d6e1d61",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 3
+   },
+   {
+    "case": "110bc40064",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 5
+   },
+   {
+    "case": "31e98fc11d",
+    "passed": false,
+    "HIGH": 0,
+    "MEDIUM": 2,
+    "LOW": 4
+   }
+  ],
+  "cases_with_high": 0,
+  "cases_with_high_that_hit": 0,
+  "findings_total": 24
+ },
+ "keyed_cls": {
+  "01da31213f": [
+   "CL-472"
+  ],
+  "03faa2959c": [
+   "CL-470"
+  ],
+  "0f2d6e1d61": [
+   "CL-423"
+  ],
+  "110bc40064": [
+   "CL-589"
+  ],
+  "31e98fc11d": [
+   "CL-497"
+  ],
+  "35e0f1c564": [
+   "CL-471"
+  ],
+  "3ac1d958bc": [
+   "CL-432"
+  ],
+  "42cb5bba02": [
+   "CL-600",
+   "CL-608"
+  ],
+  "4ad53b4cb4": [
+   "CL-455"
+  ],
+  "4e8d8a12f4": [
+   "CL-618"
+  ],
+  "650adf9e47": [
+   "CL-583"
+  ],
+  "6c3e754c3e": [
+   "CL-465"
+  ],
+  "6ce09c4180": [
+   "CL-594",
+   "CL-598",
+   "CL-605"
+  ],
+  "6ce4028c9f": [
+   "CL-613"
+  ],
+  "724987ffc9": [
+   "CL-461"
+  ],
+  "7372335b30": [
+   "CL-436",
+   "CL-441",
+   "CL-444"
+  ],
+  "83ce489cee": [
+   "CL-435"
+  ],
+  "8c6ff8845b": [
+   "CL-601",
+   "CL-609",
+   "CL-610"
+  ],
+  "911d81a8a3": [
+   "CL-515"
+  ],
+  "97178eb290": [
+   "CL-506"
+  ],
+  "aa26f86db3": [
+   "CL-603"
+  ],
+  "aa920f55df": [
+   "CL-431"
+  ],
+  "afe2474faf": [
+   "CL-567"
+  ],
+  "b12fbaade4": [
+   "CL-623"
+  ],
+  "b35997a388": [
+   "CL-437"
+  ],
+  "b8d2ac5bda": [
+   "CL-445"
+  ],
+  "dff146e480": [
+   "CL-590"
+  ]
+ }
+}
