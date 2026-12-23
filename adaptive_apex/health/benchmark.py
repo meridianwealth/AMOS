@@ -4199,6 +4199,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1559": "K09",
     # standing-loop reader added without its CL-544 census declaration
     "CL-1560": "K07",
+    # fix_blast names its record by run day and truncates it, so a same-day
+    # run replaces a committed record (measured, A13's b3dc8413)
+    "CL-1561": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

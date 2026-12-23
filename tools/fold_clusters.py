@@ -1054,7 +1054,7 @@ CLUSTERS = (
     Cluster(
         key="F66-ARTIFACT-RECORDS-UNGUARDED",
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
-        rows=("205", "232", "235", "255", "262", "263", "303", "390", "1237"),
+        rows=("205", "232", "235", "255", "262", "263", "303", "390", "1237", "1561"),
         founded_on=("205",),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
         tier=2,
