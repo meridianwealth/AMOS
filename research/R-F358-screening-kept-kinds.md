@@ -6,7 +6,7 @@ Hussain READY, through amos-assistant. CL-1441, the cluster's fourth row, is FIX
 addendum 1877) and not touched. AMOS is Sharia-SCREENED, never compliant; nothing here asserts
 otherwise (S13, G1-CERT). Data and scripts: `research/data/R-F358/`.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Route (R4)
 
@@ -237,3 +237,113 @@ answered by any window. (4) The sanctions prohibitions bind the individual (G5),
 the lists name entities, not securities, and ownership extends past the names (G8): an automated
 match (E3) is an input to a review, never the status. (5) G6 makes the RECORD the thing that matters:
 due diligence mitigates only if it can be demonstrated — the gap CL-1206 names.
+
+## 8. Step 3: options refined, and the recommendation
+
+New measurement for this step: `research/data/R-F358/measure_member_dates.py` ->
+`member_dates.json` (2026-12-23, live tree): of the 46 distinct forward members, 10 have a dated
+register row and 35 a dated prospecting-bucket verdict (all screened 2026-10-01, window to
+2026-12-31, re-screened each quarter by F325's sweep); 1 (BTC-USD.CC) has no dated answer anywhere.
+So the "36 universe-only" of 6.3 are mostly screened and DATED — in the buckets, which `resolve`
+never reads. The fall-through goes to the one undated shelf while a dated one exists.
+
+### 8.1 R-CL1205-1 — RECOMMENDATION: V6
+
+**V6: section 29's 120 days is the MAXIMUM age of any Sharia screening answer a decision reads,
+counted from that screen's own date, on every shelf; a lapsed answer reads LAPSED and never falls
+through to an older or undated one; LAPSED is held WAITING ON SCREENING for testing and stays
+allowed for creation (addendum 665's column for an unscreened instrument); each lapse files the
+screening request 665 already rules (fix class I). The appointed authority may set a shorter cadence
+(DR02 carried item 5); nothing here sets one.**
+
+Refinements, each tried against step 1's breaks:
+- V1's fall-through break -> the "never falls through" clause: DR02 S2 (*"treated as eligibility
+  unknown"*) and MSCI s2 (missing data non-compliant) say the same.
+- V2's "binds only the screened" break -> every shelf is dated and read: the register by
+  `screened_on`, the buckets by `screened_on` (their own `valid_until` already sits inside 120 at
+  91 days, so V6 moves NOTHING there), the registry by `assessed_on` (its `expires_on` becomes the
+  earlier of its own and assessed_on + 120). An undated universe string is no answer for testing:
+  on today's book that is 1 member (BTC-USD.CC).
+- V2's "no re-screen route" break -> the route exists twice already: 665's filed screening request,
+  and F325's sweep for the buckets. A register row that lapses is re-screened by the same
+  instrument's dated bucket verdict where one exists (the newest in-date answer wins, 8.2), and
+  otherwise held and filed. Pre-mortem 3 (the rubber stamp) is refused: re-running `screen()`'s
+  class table under a new date reads nothing new and is NOT a re-screen.
+- V5 (quarter boundary everywhere) dropped: a new number on stores it was never chosen for, and the
+  register's August rows would have lapsed in 31 days.
+
+Consequence, measured: on 2026-12-29 the register's 10 forward members lapse (6.3's strict count:
+10 of 49 strategies) UNLESS their newest dated answer is in date; registry records: BTC-USD already
+EXPIRED; ISUS and SPUS lapse retroactively from 2026-11-28 and XRP-USD from 2026-12-18 — new
+exposure blocked on all four. No real order is reachable today (T2 has no transport; IBKR
+NOT_AUTHENTICATED), so the registry change moves no live position. DR02 R3's handling applies to the
+forward book: positions held under lapsed eligibility are marked and Stage-1 edge is reported both
+ways.
+
+### 8.2 R-CL1255-1 — RECOMMENDATION: S-E
+
+**S-E: the eligibility registry is section 29's one Sharia eligibility source — as addenda 130 and
+665 already rule (*"remains the deployment authority"*) — and the screening register and the
+prospecting buckets are its screening EVIDENCE, not further sources. One answerer gives every reader
+the same answer for (instrument, venue, as_of), in one written order: (1) a registry record covering
+the date governs, and an EXPIRED or blocking registry record is never rescued by a screening PASS;
+(2) without a registry record, the NEWEST in-date screening answer across the register and the
+buckets (V6's 120 days) — SCREENED, good for creation and testing, never for an order; (3) else
+NO_RECORD, held. A real order (T2 with a transport, live) needs a registry record (CL-1167's door).**
+
+Refinements: S-A's break (the registry holds 4 records) is met by step (2): testing keeps its 45
+dated members, orders do not. S-B's break (re-opens 665) is avoided: the registry stays the
+authority. S-C (most restrictive) is kept only inside step (1)'s "never rescued" clause; across the
+two screening shelves the NEWEST answer wins, not the most restrictive, because a later screen of
+the same instrument is the record that supersedes (the register's own fold already reads a
+ratification over a screen). S-D's fourth owner is named in the answer, so the buckets cannot drift
+apart unseen. Duplication check: the answerer is `research/screening_stage.resolve` extended (one
+function, already the one reader of the screening status), not a new module; the registry's
+`resolve` is called, not copied.
+
+### 8.3 R-CL1206-1 — RECOMMENDATION: E5
+
+**E5: an ethical and sanctions status is required per instrument only where a real order can be
+placed (T2 with a transport wired, and live), for those instruments: Hussain's light-touch review
+(the fast-path table names it his), recorded per instrument in one append-only store with the
+reviewer, the date, the lists checked and the issuer identity checked, valid 30 days (section 29),
+and READ by the order door that CL-1167 builds, so a missing or lapsed status refuses the order.
+The review is aided by an automated match of the issuer against the UK Sanctions List and the OFAC
+SDN and NS-CMIC lists, an INPUT that names hits and never sets the status; the record states its
+limit (ownership past 50 percent is not on the lists, G8). T1 paper needs none: DR02 R3's basis (*"A
+paper position holds no asset"*), and nothing is dealt (G5's prohibition is on dealing). The ethical
+half has no list and is Hussain's to define in the review; the Sharia business screen is not a
+substitute (section 29 names them apart).**
+
+Refinements: E1's load break (about 1,279 instruments every 30 days) is met by scope: the
+instruments with a real order path today number 0 (no transport), and at go-live they are the T2
+nominations, not the universe. E2's break stands (G5, G6, G9). E3 is kept as an input only. E4's
+"record with no reader" break is met by binding the record to CL-1167's door, which that row's own
+build owes; until it lands, the record is kept and its absence is surfaced, not enforced.
+
+### 8.4 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** none; no fitted figure. The measurements are censuses on today's stores.
+- **Hindsight labels:** the "lapse" counts are computed from screen dates only, as a decision on
+  the day would see them; no outcome is used.
+- **Small N per cell:** 46 forward members, 4 registry records, 92 overlaps; stated as censuses.
+  The 10-of-49 hold is exact for today's book and moves with it.
+- **Uncounted trials:** five validity options, four source options, four sanctions options, each
+  reported; nothing dropped silently.
+- **Cost differences:** V6 holds up to 10 forward strategies from 2026-12-29 until re-screened (a
+  testing delay, no money); S-E costs nothing today (no disagreement measured); E5 costs one review
+  per order-path instrument per 30 days, 0 today.
+- **A settled ruling it re-opens:** V6 meets addendum 130's *"never searched twice"*: that rule
+  bounds repeated searches INSIDE a valid screen; section 29 (ARCH-06, G1) bounds the validity, and
+  130 does not say a screen is valid forever. Stated for Hussain as the one place two of his rules
+  touch. S-E re-opens nothing (it writes down 130 and 665). E5 re-opens nothing.
+- **An existing module it duplicates:** V6 and S-E extend `screening_stage.resolve` and the registry's
+  `resolve`; F325's sweep is reused for the buckets; 665's screening request is reused for the
+  filing. E5's store is new (the census of 6.5 finds no owner) and is written through
+  `governance/locked_append`.
+
+**Recommendation, stated with its reason:** V6, S-E and E5 together. V6 because section 29 governs
+(G1) and DR02 S2 forbids a lapse falling through; S-E because addenda 130 and 665 already name the
+registry the authority and only the order of the screening shelves was unwritten; E5 because the
+sanctions duty binds Hussain personally and only a dated record of his review demonstrates it (G6),
+while T1 paper deals nothing. **Simulation leg:** `scripts/mc_r_f358_screening_validity.py` (step 4).

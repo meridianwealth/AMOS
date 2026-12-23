@@ -1,0 +1,379 @@
+{
+ "date": "2026-12-23",
+ "members": 46,
+ "tally": {
+  "buckets in 120": 35,
+  "register in 120": 10,
+  "universe only undated": 1
+ },
+ "rows": [
+  {
+   "member": "005930.KO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "009150.KO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "1308.HK",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AAPL.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ABBN.SW",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ADI.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AI.PA",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AIQUY.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AMD.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ASML.AS",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ATEYY.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AVGO.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "AZO.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "BHP.AU",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "BTC-USD.CC",
+   "source": "universe only",
+   "screened_on": null,
+   "age": null,
+   "bucket": null,
+   "valid_until": null
+  },
+  {
+   "member": "CAH.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "CAT.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "CHFSGD.FOREX",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "CHFZAR.FOREX",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "CHRW.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "COR.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "COST.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "CTAS.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "DE.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "DOL.TO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "DPLM.LSE",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "EXPD.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "FAST.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "GWW.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "IMO.TO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ISUS",
+   "source": "register",
+   "screened_on": "2026-11-19",
+   "age": 34,
+   "bucket": null,
+   "valid_until": null
+  },
+  {
+   "member": "LIN.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "LRCX.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "MCK.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "MSFT.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "MXNZAR.FOREX",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "ORLY.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "PME.AU",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "PSO.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "RSG.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "SCCO.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "STN.TO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "TIH.TO",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "TJX.US",
+   "source": "register",
+   "screened_on": "2026-08-30",
+   "age": 115,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "TT.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "member": "WM.US",
+   "source": "buckets",
+   "screened_on": "2026-10-01",
+   "age": 83,
+   "bucket": "approved",
+   "valid_until": "2026-12-31"
+  }
+ ]
+}
