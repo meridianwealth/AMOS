@@ -2,7 +2,7 @@
 
 Session A9, worktree wt-A9, 2026-12-23.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Register row CL-1633 (vault
 `05-build/open-items.md`), cluster F275-NIGHTLY-STEP-BUDGET, handed to A9 by
@@ -124,3 +124,41 @@ and D each break on our own nights (false alarms or blindness to the trending
 part). E and F each survive the record with 0/17 fires, and each has a
 weakness the other covers: E protects the tail without telling anyone, F tells
 without protecting.
+
+## 2. Step 2 — the sources, fetched, quoted from FULL TEXT, and graded
+
+Fetched 2026-12-23 ~21:15Z, each read in full (HTTP 200) by a fetch leg of
+this session. Quotes are verbatim. Sources #5 and #6 were fetched for
+R-CL1029 on 2026-12-02 and are carried from that note's table, not re-read.
+
+| # | Source | Grade | Quoted, verbatim | Bears on |
+|---|---|---|---|---|
+| 1 | Ewaschuk (ed. Beyer), "Monitoring Distributed Systems", *Site Reliability Engineering*, O'Reilly, 2017, https://sre.google/sre-book/monitoring-distributed-systems/ | B (Google, selling cloud services and its SRE practice) | "it's better to spend much more effort on catching symptoms than causes; when it comes to causes, only worry about very definite, very imminent causes." · "Every page should be actionable." · "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts" · "The rules that catch real incidents most often should be as simple, predictable, and reliable as possible." · on saturation: "It looks like your database will fill its hard drive in 4 hours." | the night's margin is the symptom, a step's time a cause: F over B; one simple rule over 55 |
+| 2 | Thurgood et al., "Alerting on SLOs", *The Site Reliability Workbook*, O'Reilly, 2018, https://sre.google/workbook/alerting-on-slos/ | B (Google, as #1) | precision: "The proportion of events detected that were significant." · of a raw short-window threshold: "Precision is low: The alert fires on many events that do not threaten the SLO." · "Burn rate is how fast, relative to the SLO, the service consumes the error budget." · "Your goal is to be notified for a significant event: an event that consumes a large fraction of the error budget." · "In most cases, we believe that the multiwindow, multi-burn-rate alerting technique is the most appropriate approach to defending your application's SLOs." | alarm on consumption of the PT3H budget (F), not on each step's raw time (B) |
+| 3 | NIST/SEMATECH e-Handbook of Statistical Methods, 6.3.1 "What are Control Charts?" and 6.3.2 "What are Variables Control Charts?", https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm and pmc32.htm | A for the method (Shewhart charts, replicated over decades; the handbook is a secondary statement of it, by a body that sells nothing) | "When k is set to 3, we speak of 3-sigma control charts." · "We know that, for a normal distribution, the probability of encountering a point outside ±3σ is 0.3%." · "you will have 'false alarms' every 371 points on the average" · limits from "a sequence of not less than twenty five samples of size four that are in control" · "Adding the WECO rules increases the frequency of false alarms to about once in every 91.75 points, on the average" (citing Champ and Woodall 1987) | **ARGUES THE OTHER WAY**: per-step limits from each step's own in-control spread (option B) are the textbook method. It also states its own conditions, which our record does not meet: 17 nights, not 25 samples of four; a skewed step-time distribution; and more rules raise the false-alarm rate |
+| 4 | Brooker, "Timeouts, retries, and backoff with jitter", AWS Builders' Library, 2019 (carried from R-CL1029 #1) | B (AWS, selling cloud services) | "start with the latency metrics of the downstream service" · pick "an acceptable rate of false timeouts" | a stop is derived from measured history, with its false-stop rate stated |
+| 5 | Pei, Sohn, Habchi, Papadakis, arXiv 2305.08592, 2023 (carried from R-CL1029 #8) | C (preprint, peer review not checked) | "it is challenging to choose a proper timeout" | **AGAINST** any stop set from little data: false failures are then widened by hand |
+| 6 | Our own 17 stamped nights (step 1) | E | — | worth pre-registering: what each option would have done on resampled and planted nights |
+
+**By grade** (the form `tools/r24_conformance.py` reads):
+
+| Grade | Rows | Seller named |
+|---|---|---|
+| A | #3 | none (NIST, a standards body) |
+| B | #1, #2, #4 | Google (#1, #2) and AWS (#4), each selling cloud services |
+| C | #5 | a preprint |
+| E | #6 | none: our record, to pre-register |
+
+No source was read from an abstract only.
+
+**What the sources decide and what they do not.** The A source (#3) backs
+option B's SHAPE and, in the same text, the conditions that make it unsafe
+here: it presumes a stable in-control process estimated from at least 25
+subgroups, and it warns that adding rules multiplies false alarms; a chart per
+step is 55 rules a night. On its own figure (0.27% per point for normal data),
+55 independent charts give 1 - 0.9973^55 = 13.8% of nights with a false alarm,
+and step 1 measured worse (4 of 17) because the step times are skewed and move
+together. The B sources (#1, #2) shape the alternative: alarm on the symptom
+(the margin of the PT3H budget being consumed) and keep page rules simple. #4
+and #5 bear on E's reserve: a stop derived from measured history with its
+false-stop rate stated, never a figure picked from little data.

@@ -1,0 +1,15 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3f57e3f82
+  research/R-CL1633-nightly-step-budget.md  +126 -0  from worktree
+    bytes 0 -> 7,177, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/runner_log_phase_lines_2026-12-23.txt  +1854 -0  from worktree
+    bytes 0 -> 101,343, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/step1_break.py  +94 -0  from worktree  touches <docstring>, <imports>, mad, main, module::LIMIT_S, module::SRC, module::__main__, nights, opt_B, opt_Bmax, opt_D, share  [new: <docstring>, <imports>, mad, main, module::LIMIT_S, module::SRC, module::__main__, nights, opt_B, opt_Bmax, opt_D, share]
+    bytes 0 -> 4,567, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/step1_margin.py  +48 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIMIT, module::SRC, module::b, module::d, module::days, module::i, module::order, module::rows, module::sl, rank, spear, ts  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIMIT, module::SRC, module::b, module::d, module::days, module::i, module::order, module::rows, module::sl, rank, spear, ts]
+    bytes 0 -> 2,897, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 0f6650ea9cc342549bf9126e7096fc5b635ab03c on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 0f6650ea9
+  shared tree research/R-CL1633-nightly-step-budget.md: CREATED
+  shared tree research/data/R-CL1633/runner_log_phase_lines_2026-12-23.txt: CREATED
+  shared tree research/data/R-CL1633/step1_break.py: CREATED
+  shared tree research/data/R-CL1633/step1_margin.py: CREATED
