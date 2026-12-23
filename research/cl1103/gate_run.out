@@ -1,0 +1,7 @@
+K1 {"wide": 6, "narrow": 1, "pass": true}
+K2 {"pairs": 26, "narrow": 17, "wide": 20, "unknown_commit": 0, "lost": [], "pass": true}
+K3 {"windows": 0, "step1_dropped": 11, "within": 0, "share": null, "bar": 0.9, "pass": false}
+K4 {"commits": 6, "median_s": 2.032900399994105, "bar_s": 5.0, "pass": true}
+VERDICT RED
+record: C:\dev\AdaptiveApex\wt-A7\artifacts\mc_r_cl1103_2\run_20261224.json
+exit 1

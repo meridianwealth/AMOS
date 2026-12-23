@@ -18,7 +18,7 @@ carries the research; nothing is built while the hold stands.
 
 ~~**Four-step: step 2 of 4**~~ *(struck 2026-12-23: step 3 landed, section 4)*
 
-**Four-step: step 3 of 4** (step 4's pre-registration is section 5; the line is struck when its results land)
+**Four-step: step 3 of 4** *(2026-12-24: step 4's first gate ran RED on an empty held-out population, section 6; the note stays declared at step 3 until the K3' gate, pre-registered on its own, lands. The first gate's R24 literal declares no fixed seed, so it does not satisfy R-24 (c) as a ratchet; the K3' gate will. Not edited after its run.)*
 
 ## 1. Route (R4)
 
@@ -207,7 +207,7 @@ source measures glob or listing reads, so that leg rests on our own 6 of 6.
 
 ## 5. Step 4: pre-registration (committed alone, before the gate)
 
-**Simulation leg:** scripts/mc_r_cl1103_2_culprit_selector.py (the gate below, committed alone; results in section 6)
+Simulation leg: scripts/mc_r_cl1103_2_culprit_selector.py (the gate below, committed alone; results in section 6)
 
 **Gate:** `scripts/mc_r_cl1103_2_culprit_selector.py`, committed ALONE after this pre-registration and before any
 scored run. It imports nothing from the build (the build is one keyword argument in `tools/handoff_check.py`); it
@@ -246,3 +246,33 @@ the regex retired. Inputs: `git show --name-only` of each commit; the close reco
 **Randomness.** None: every population is the record or git, read in file order. So there is no seed to vary; the
 fresh-seed requirement is met by K3's held-out population (windows the step-1 run did not read). A failed K1, K2 or
 K3 is recorded as found and C1 does not land on it; a failed K4 is recorded and the build is reconsidered for cost.
+
+## 6. Step 4: results (against the pre-registration 38f540eb)
+
+Simulation leg, first gate: scripts/mc_r_cl1103_2_culprit_selector.py (gate fbf28262, committed alone after 38f540eb), run
+once, 2026-12-24, at fbf28262 over the close record as it stood (335 run files). Exit 1. **Verdict: RED.** Record
+`artifacts/mc_r_cl1103_2/run_20261224.json`; console `research/cl1103/gate_run.out`.
+
+| Criterion | Result |
+|---|---|
+| K1 plants | **held.** WIDE 6 of 6, NARROW 1 of 6. |
+| K2 located twin | **held.** 26 distinct (red file, located code commit) pairs; WIDE selects the red file at the named commit in 20, NARROW in 17; none lost. The 9 NARROW misses were located today only through CL-609's refinement. |
+| K3 held-out windows | **FAILED: empty population.** Every candidate-bearing RED CAUSE record of the close record is one of the eleven step-1 windows (11 dropped, 0 left). The record writes a candidate list only for the refined "turned red by one of N" UNKNOWN; the over-budget UNKNOWNs carry none. The share is undefined, which the pre-registration reads as a fail. |
+| K4 selector cost | **held.** Median 2.03 s per commit over 6 commits (the sample came only from PLANTS, as WINDOWS was empty), bar 5 s. |
+
+**What the RED says (R3: where the result does not move the verdict, that is the finding).** The pre-registration
+was mis-specified in the same way as the first round's twin: it assumed a held-out population the record does not
+hold. C1 selects every known culprit and loses nothing it sees today, but whether it stays within the probe budget
+on windows it was not designed on is NOT MEASURED. **Nothing is built for CL-1103 or CL-1390 on this note**, and K3
+is not redefined here: redefining it in this act would change the check to admit the build.
+
+**Next, for its own pre-registration (not this one):** reconstruct held-out windows from git rather than the record.
+For each record UNKNOWN red of a file-reading test without a candidate list, the window is the closer's hand-out day
+(board) to the close's pinned head (run file), and the gate counts WIDE's selection over its first-parent code
+commits. That is a new population and a new criterion (K3'), pre-registered and committed before its run, and the
+results go in a section of their own.
+
+**Agreement:** the stores (5 of 6 culprits dropped, file-reading reds UNKNOWN), the sources (a reach filter must see
+what the test reads; Fonte's limit) and the gate's K1, K2 and K4 agree that C1 closes the selection gap at a cost of
+about 2 s per commit. They DISAGREE on readiness: the budget leg (K3) had no held-out data, so the recommendation
+stands untested on its cost in probes, and R-CL1103-2 is not READY to build or present.

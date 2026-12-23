@@ -1,0 +1,71 @@
+{
+ "pre_registration": "38f540eb",
+ "head": "fbf282628346a1dd3d54fdc7e8cc9f5f319bdfde",
+ "K1": {
+  "plants": [
+   {
+    "commit": "20bcb62f",
+    "red": "tests/test_decline_staleness.py",
+    "narrow": false,
+    "wide": true
+   },
+   {
+    "commit": "93347e49",
+    "red": "tests/test_decline_staleness.py",
+    "narrow": false,
+    "wide": true
+   },
+   {
+    "commit": "ecb017c3",
+    "red": "tests/test_single_history_channel.py",
+    "narrow": false,
+    "wide": true
+   },
+   {
+    "commit": "d69aa54f",
+    "red": "tests/test_cl807_cache_pair_and_staleness.py",
+    "narrow": true,
+    "wide": true
+   },
+   {
+    "commit": "867cf91e",
+    "red": "tests/test_f200_append_census.py",
+    "narrow": false,
+    "wide": true
+   },
+   {
+    "commit": "245af6d6",
+    "red": "tests/test_f200_append_census.py",
+    "narrow": false,
+    "wide": true
+   }
+  ],
+  "wide": 6,
+  "narrow": 1,
+  "pass": true
+ },
+ "K2": {
+  "pairs": 26,
+  "narrow": 17,
+  "wide": 20,
+  "unknown_commit": 0,
+  "lost": [],
+  "pass": true
+ },
+ "K3": {
+  "windows": 0,
+  "step1_dropped": 11,
+  "within": 0,
+  "share": null,
+  "bar": 0.9,
+  "pass": false,
+  "rows": []
+ },
+ "K4": {
+  "commits": 6,
+  "median_s": 2.032900399994105,
+  "bar_s": 5.0,
+  "pass": true
+ },
+ "verdict": "RED"
+}
