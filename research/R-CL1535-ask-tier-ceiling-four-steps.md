@@ -1,6 +1,6 @@
 # R-CL1535 — should the ask tier's run cap (USD 1.00) and day cap (USD 10) become true ceilings? (F360 / CL-1535, carrier of CL-728's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-728's build (addendum 1259) made each real ask record its own overshoot and left this for Hussain: *"Should either cap become a true ceiling? Today a run can end past USD 1.00 by one response, and a day past USD 10 by one run's spend."* Its simulation's policy leg (2,000 days, 14 asks a day) gives the size: today's pre-run day gate ends a day over by at most USD 1.09 (p95 0.86), and a day trigger of the smaller of USD 1.00 and what is left of the day would end it over by at most 0.53 (p95 0.41). *"That is money in a decision path, so it is not built here."* No later ruling is in the ledger (grep "true ceiling", 2026-12-23).
 
@@ -71,3 +71,23 @@ The gate is `scripts/mc_cl1535_day_trigger.py`, committed ALONE after this secti
 - **T1 (twin):** a synthetic day of 5 runs at USD 0.50 reads the same under both.
 - **Seeds:** the replay is deterministic. A bootstrap that resamples the real runs into 14-ask days (the simulation's rate) reports the worst-day overshoot under O1 and O3, with a 95% interval on fixed seeds 1535 and 15351 and one fresh `--seed`. It decides nothing.
 - **Materiality:** if K3 is non-zero on the real store, the recommendation is not O1 as stated: it goes back to step 3.
+
+## 5. Results (gate f5133281, pre-registration 0c539730)
+
+**Simulation leg:** scripts/mc_cl1535_day_trigger.py
+
+`py -3.14 scripts/mc_cl1535_day_trigger.py --seed 23122032` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1535_day_trigger/run_2026-12-23.json`. Derived from data: `data/alerts/asks.jsonl`, 63 costed runs on 15 days.
+
+- **P1:** 12 runs at USD 0.95 end at USD 10.45 under O1 and 10.00 under O3. **T1:** 5 runs at USD 0.50 read 2.50 under both.
+- **K1, O3's cost:** O3 would have cut **4 real runs** short, the four that overshot USD 1.00 (A-4, A-9, A-10, A-17), whose answers total USD 5.44 of recorded spend. The gate credits O3 with stopping exactly at its trigger, the most generous reading.
+- **K2, O3's benefit:** **no real day passed USD 10 under either design**, so the benefit on the store is USD 0.00.
+- **K3 PASS:** no day over USD 10 and no run over USD 2.00, so the re-open trigger does not fire.
+- **Bootstrap (real runs resampled into 14-ask days):** the 95th percentile of the day overshoot is USD 0.00 under both designs. The worst case under O1 is USD 0.21, 0.27 and 0.81 on seeds 1535, 15351 and 23122032, and under O3 it is 0.00.
+
+**What the results add.** On the record, O3's only effect would have been to cut four answers that were paid for, and it would have saved nothing, because no day came near the cap. The simulated burst (14 asks a day) shows O1 can end a day up to about USD 0.81 over, and only in the tail. The recommendation stands: O1, the caps as triggers with stated headroom, plus the a-priori re-open trigger.
+
+**Agreement:** the three legs agree. The code (CL-728's build) records the overshoot; the record and the store show no day over the cap and no run over USD 2.00; the research shows the vendor's own caps, the platform's included, are triggers that overshoot by one request, and hard stops cause harm without guaranteeing the cap. They DISAGREE only on the simulated tail: addendum 1259's policy leg gives a worst day of USD 1.09 at 14 asks a day, and this gate's resample of real runs gives 0.21 to 0.81. The difference is the cost distribution: the policy leg assumed a heavier one than the store shows. Neither moves the recommendation.
+
+**Deviation, disclosed:** step 3 and the step-4 pre-registration were committed together (0c539730), not in two commits. The pre-registration still preceded the gate code (f5133281).
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
