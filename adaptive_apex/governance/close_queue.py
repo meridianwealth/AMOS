@@ -203,6 +203,8 @@ class Job:
     #: F265 / CL-1001: the cluster's rows the runner last found OPEN while this close waited (its `staled` event),
     #: [] when none or after an `unstaled` event. A close with open rows is certain to fail R, so it is not started.
     stale: List[str] = field(default_factory=list)
+    #: F347 / CL-1463 (W3): the reds the close NAMED, never blocking (`t_three_point.parse` of its output)
+    named: List[dict] = field(default_factory=list)
     #: F265 / CL-1001 R3 (R-CL1001-1 option A, PROVISIONAL): the cancelled stale close whose queue place this close
     #: keeps (`submit`), None when it took its own. `tick` orders by `place_t`.
     place_of: Optional[str] = None
@@ -262,6 +264,7 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         elif ev == "finished":
             j.outcome, j.lines, j.finished = r.get("outcome"), r.get("lines") or [], r.get("t")
             j.causes = r.get("causes") or []
+            j.named = r.get("named") or []
             env = j.outcome == DIED and r.get("env") == MACHINE_STOP
             j.env_deaths += int(env)
             j.state = QUEUED if j.outcome == DIED and (env or j.attempts - j.env_deaths < MAX_ATTEMPTS) else DONE
@@ -423,6 +426,30 @@ def read_outcome(text: str) -> Tuple[str, List[str]]:
     return DIED, keep
 
 
+def read_named(text: str) -> List[dict]:
+    """F347 / CL-1463: the NAMED RED lines a close printed (`t_three_point.parse`); [] when it printed none."""
+    from adaptive_apex.governance import t_three_point as TP
+    return TP.parse(text)
+
+
+def submitted_point(rows: Iterable[dict], job_id: str) -> Optional[Tuple[str, str]]:
+    """F347 / CL-1463 (R-CL1463-1 W3): (the commit, the instant) the SESSION submitted for `job_id`: the original
+    `submitted` row's own `at_head` and `t`, never a `repinned` tip (CL-861), and for a ruled re-run (CL-611) the
+    original close's, since the re-run's own row is the runner's act, not the session's. None when the record
+    carries no such row."""
+    subs = {r.get("id"): r for r in rows if r.get("event") == "submitted"}
+    seen = set()
+    r = subs.get(job_id)
+    while r is not None and r.get("rerun_of"):
+        if r.get("id") in seen:
+            return None                     # a loop in the record is not a submit
+        seen.add(r.get("id"))
+        r = subs.get(r.get("rerun_of"))     # an original missing from the record: None, the close fails closed
+    if r is None or not r.get("at_head"):
+        return None
+    return str(r["at_head"]), str(r.get("t") or "")
+
+
 def read_causes(text: str) -> List[dict]:
     """The RED CAUSE lines a close printed (`red_cause.parse`); [] when it printed none."""
     from adaptive_apex.governance import red_cause as RC
@@ -484,6 +511,9 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
             outcome, lines = read_outcome(text)
             row = {"event": "finished", "id": j.id, "outcome": outcome, "lines": lines,
                    "causes": read_causes(text), "attempt": j.attempts, "t": now()}
+            named = read_named(text)
+            if named:
+                row["named"] = named
             env = _machine_stop(j, boot_time) if outcome == DIED else None
             if env:
                 row["env"], row["boot_time"] = env, float(boot_time)

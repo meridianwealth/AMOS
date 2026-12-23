@@ -1,0 +1,14 @@
+sweep seed 1: 20000 worlds, violations 4271
+sweep seed 2: 20000 worlds, violations 4370
+sweep seed 3: 20000 worlds, violations 4277
+sweep seed 20261223: 20000 worlds, violations 4395
+obvious fix B (base only) on a red that arrived after the submit: blocks=True; W3 names it: {'t::a': {'reading': 'AFTER_SUBMIT', 'detail': 'green twice at the submitted head'}}
+obvious fix 'one green re-run at the submitted head' on a flaky own red (q=0.3): passes 0.702; W3's second run passes 0.490 (model (1-q)^2 = 0.490)
+AST _check_tests: _judge_reds calls 2, _three_point calls 2
+three_points on the real repo and vault: base ['a169eae487', 'a1ef58d21f'], submit ['b00d378894', '01a0f1b315'], why []
+real probe base a169eae487 tests/test_cl1393_repeated_stamps.py: state=False reason=''
+real probe submit b00d378894 tests/test_cl1393_repeated_stamps.py: state=False reason=''
+real probe base a169eae487 tests/test_health_freshness_wire.py: state=False reason=''
+real probe submit b00d378894 tests/test_health_freshness_wire.py: state=False reason=''
+real probe base a169eae487 tests/test_cl1463_t_three_point.py::test_twin_without_a_submitted_head_an_unowned_red_blocks_as_before: state='absent' reason=''
+real probe submit b00d378894 tests/test_cl1463_t_three_point.py::test_twin_without_a_submitted_head_an_unowned_red_blocks_as_before: state='absent' reason=''

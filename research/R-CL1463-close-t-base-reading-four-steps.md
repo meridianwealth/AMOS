@@ -363,3 +363,36 @@ icefrac{{1}}{{3}}`), the words around it are exact |
 **The last 20,152 characters of Chromium's file, read now.** They hold the Skylab suite's run. Its without-patch pass re-runs exactly the with-patch failures (`runtime_override_tests = [... for t in failures]` under `if suffix == 'without patch'`), and is never retried (`runtime_no_retry=is_without_patch`). This agrees with step 2's reading: Chromium excuses a red by re-running it at the same tip without the patch. Nothing in the tail changes step 3's recommendation. X stays refused on our stores (0 of 28 folds revert cleanly), whatever Chromium does with its own.
 
 No figure, rate or recommendation in steps 3 and 4 moves. The one correction is the S01 quote's ending, struck above.
+
+## 6. The build (F347 hand #3, session A12, 2026-12-23): W3 as RULED
+
+*R-CL1463-1 RULED by Hussain, 2026-12-23, "yes", ledger addendum 1905 (02db3b6a): W3, steps (1) to (5) as section 3 states them. G's base reading against CL-861 is NOT ruled and nothing here builds on it.*
+
+**The gap (R3), as built.** T read one point in time, the tip (CL-861), and failed a close on every red no exact-node OPEN row owns. Nothing read when a red began. **What the mechanism does that the check does not require:** it names on the verdict when each red began (older than the fold, or arrived after the submit), with the reading that says so, and prints each as a `NAMED RED` line the close queue keeps (`finished` row `named`), where CL-1457's drafter counts it as a close's reading of a standing red (`tools/standing_drafts.py` `close_reads`).
+
+**Where each step lives.**
+- (1)-(4): `adaptive_apex/governance/t_three_point.py` `judge` (pure). Same failure = pytest's reason equal after `normalise` masks only the tree roots and object addresses; an unrecorded reason is never the same. Cap = `red_cause.MAX_REDS` (4), reused.
+- The two points: `red_cause_probe.three_points`. Base = the newest first-parent code and vault commits before the hand-out day (the window start `close_causes` already reads). Submitted head = the commit the SESSION submitted (`close_queue.submitted_point`: the original `submitted` row's `at_head`, never a `repinned` tip, and for a ruled re-run the original's), with the vault's newest commit before the submit's instant.
+- The probe: `red_cause_probe.reason_probe`, a clean UNLINKED worktree (`HeadWorktree(link=False)`) over a committed vault copy at the point's vault commit; ABSENT when the commit lacks the node (CL-1348).
+- The wiring: `handoff_check._check_tests` calls `_three_point` after `_judge_reds` on both of T's paths (the HEAD-worktree path and the CL-325 path); R-F91-7 is applied first and unchanged. `verify(submitted_at=, submitted_t=)` builds `default_three_point`; without a submitted head (a close off the queue, a planted run) T reads exactly as before. `tools/handoff_check.py --submitted-at/--submitted-t`; `tools/close_queue.py`'s runner passes them.
+- Fails closed: over the cap, an unknown submitted head, or a point that cannot be run, blocks.
+
+**Proof.**
+- `tests/test_cl1463_t_three_point.py`: 13 collected, 13 passed. On HEAD b00d3788 (with only the new pure module added, so the reds are the wiring's): 11 failed, 2 passed (the twin, which calls `_check_tests` as every caller before W3 did, and the normaliser). Output: the scratchpad run, recorded in the addendum.
+- Neighbours on the synced tree (b0067bbba plus this build): `test_cl1463_t_three_point`, `test_cl1563_noted_reader_line`, `test_f91_session_accountability`, `test_cl891_close_phase_split`: 161 collected, 161 passed.
+- Focused: `research/cl1463/focused_build.txt`.
+
+### Break test F347-CLOSE-T-BASE-READING#1
+- attack the check's own claim :: `research/cl1463/break_test_w3_sweep2_out.txt` (W3's claim "a red not older than the fold passes only green twice or absent at the submitted head; every red is named or blocks; over the cap all block", attacked on 80,000 seeded worlds over every probe state: 0 violations; the first run's 4,271-4,395 were the checker reading the probe list after judge had consumed it, kept in `research/cl1463/break_test_w3_out.txt`)
+- include files I did not write :: `research/cl1463/break_test_w3_out.txt` (real `reason_probe` runs on `tests/test_cl1393_repeated_stamps.py` and `tests/test_health_freshness_wire.py` at the real base a169eae487 and submitted head b00d378894: green at both, unlinked; the latter is the file measured ENV-red in 28 closes)
+- vary the world size :: `research/cl1463/break_test_w3.py` (worlds of 0 to MAX_REDS+3 reds; over the cap every red blocks and no probe is made, also `tests/test_cl1463_t_three_point.py::test_plant_more_reds_than_the_cap_block_without_a_probe`)
+- try the obvious fix and show it is wrong :: `research/cl1463/break_test_w3_sweep2_out.txt` (B, base only: a red arrived after the submit blocks; one green re-run at the submitted head passes a flaky own red at q=0.3 70.2% of the time, W3's second run 49.0% = (1-q)^2)
+- run it where I did not write the tests :: `research/cl1463/break_test_w3_out.txt` (three_points on the real repository and the real vault for this hand: base a169eae487 / vault a1ef58d21f, submit b00d378894 / vault 01a0f1b315; the probe on the real tree, not a stub)
+- reproduce on the unchanged code first :: `tests/test_cl1463_t_three_point.py` (11 RED on HEAD b00d3788 with the pure module added, the twin green there)
+- walk it on the AST, not on a string :: `research/cl1463/break_test_w3.py` (the AST of `_check_tests`: 2 calls to `_judge_reds`, 2 to `_three_point`, so no path judges reds without the three points)
+
+**Stated limits.**
+- No real red reached the probe in the break test, so the same-failure comparison on a REAL reason is proved only on planted reasons. The first live closes will be its first real reading.
+- A red that fails only in the close's linked tree reads green at the unlinked submitted head and is named "arrived after the submit". That is the ENV class the ruling's trade accepted; its detail says "green twice at the submitted head", the reading, not a cause.
+- The base runs the test file as it stood at the base: a test the fold changed is read in its old form there. Inherent to W3 as ruled.
+- The 4.5% false-pass figure rests on the model's a-priori 5% flaky share (addendum 1905 LEFTOVERS), not on a measurement.

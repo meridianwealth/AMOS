@@ -60,6 +60,13 @@ def close_reads(live: Path):
             red.add(n)
             if c.get("label") == "UNKNOWN":
                 unknown[n] = unknown.get(n, 0) + 1
+        # F347 / CL-1463 (R-CL1463-1 W3, step 5): a red a close NAMED (older than the fold, or arrived after the
+        # submit) is a close's reading of a red no row owns, counted as an UNKNOWN reading is
+        for d in (getattr(j, "named", None) or []):
+            n = SD.norm(str(d.get("red") or ""))
+            if n:
+                red.add(n)
+                unknown[n] = unknown.get(n, 0) + 1
         if red and j.finished:
             reads.append((str(j.finished), red))
     return unknown, reads

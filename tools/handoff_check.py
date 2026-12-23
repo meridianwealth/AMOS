@@ -76,6 +76,9 @@ def main(argv=None) -> int:
     ap.add_argument("--no-tests", action="store_true")
     ap.add_argument("--gates-at", help="F140: the commit check G reads as the fold's head; the close queue "
                                        "fixes it at submission (ignored and said so if the fold has moved past it)")
+    ap.add_argument("--submitted-at", help="F347 / CL-1463 (W3): the commit the session SUBMITTED; T re-reads an "
+                                           "unexcused red there and at the fold's base. The close queue passes it")
+    ap.add_argument("--submitted-t", help="F347 / CL-1463: the submit's instant (ISO), for the vault at the submit")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     # F118 / CL-535: line-buffered, so a close redirected to a file shows its lines as they happen
@@ -103,10 +106,15 @@ def main(argv=None) -> int:
         phase("verify started")
     v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests,
                   run_gates=bool(a.close) and not a.no_tests, gates_at=a.gates_at,
+                  submitted_at=a.submitted_at, submitted_t=a.submitted_t,
                   phase_f=phase if (a.close and not a.json) else None)     # CL-891: T and G stamped apart
     if a.close and not a.json:
         phase("verify finished")
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
+    if not a.json:      # F347 / CL-1463 (W3): each named red, one line the queue keeps for CL-1457's drafter
+        from adaptive_apex.governance import t_three_point as TP
+        for n, d in (v.get("named_reds") or {}).items():
+            print(TP.line(n, d["reading"], d["detail"]), flush=True)
     if not a.json:      # F231 / CL-881 (R-CL881-1, PROVISIONAL): told, never refused, while provisional
         try:
             from tools.breaktest_register import status_line, store_path

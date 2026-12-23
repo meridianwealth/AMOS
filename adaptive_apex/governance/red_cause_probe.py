@@ -275,3 +275,74 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
         out += gate_causes(g, closer=closer, commits=facts, cluster_of=cluster_of,
                            selects=lambda paths, gate: gate in RG.select(list(paths), index)["gates"])
     return out
+
+
+# ------------------------------------------------------------------ T's three points (F347 / CL-1463, W3)
+def reason_probe(repo, vault, link: bool = False) -> Callable[[str, str, str], Tuple[object, str]]:
+    """`default_probe`, also returning pytest's reason for a red (normalised: the probe's own tree masked), for W3's
+    same-failure rule. Unlinked by default, as the ruling reads both points (R-CL1463-1 (1), addendum 1905).
+    (True, reason) red; (False, "") green; (None, why) could not run; (ABSENT, "") the commit lacks the node."""
+    from pathlib import Path
+    from adaptive_apex.governance import handoff_check as HC
+    from adaptive_apex.governance import t_three_point as TP
+    from adaptive_apex.governance import vault_path as VP
+
+    def probe(node: str, code: str, vsha: str) -> Tuple[object, str]:
+        if node_absent_at(repo, code, node):
+            return ABSENT, ""
+        try:
+            with HC.HeadWorktree(Path(repo), code, link=link) as wt:
+                if wt is None:
+                    return None, f"a worktree at {code[:10]} could not be made"
+                with VP.gate_environment(source=vault, rev=vsha) as env:
+                    ok, _tail, failed = HC.run_pytest([node], wt, env=env)
+                why = HC.red_reasons(failed)
+                f = node.split("::")[0]
+                hit = next((x for x in failed if x == node or x == f), None)
+                reason = TP.normalise(why.get(hit or node, ""), [str(wt), str(repo)])
+        except Exception as exc:                            # noqa: BLE001 - a probe that cannot run says so
+            return None, f"{type(exc).__name__}: {str(exc)[:160]}"
+        if ok:
+            return False, ""
+        return (True, reason) if hit is not None else (None, "the run named no red for this node")
+    return probe
+
+
+def three_points(repo, *, handed_on: str, submitted_at: Optional[str], submitted_t: Optional[str],
+                 vault=None, vault_head: Optional[str] = None) -> dict:
+    """W3's two points, as commits: {"base": (code, vault) or None, "submit": (code, vault) or None, "why": [...]}.
+    The base is the newest first-parent commit before the hand-out day, of the code and of the vault, the window
+    start `close_causes` already reads. The submitted head is the code commit the session submitted, with the vault
+    as it stood at the submit (its newest first-parent commit before the submit's instant). An unreadable point is
+    None with the reason; the caller then fails closed (`t_three_point.judge`)."""
+    import datetime as _dt
+    from adaptive_apex.governance import vault_path as VP
+    out = {"base": None, "submit": None, "why": []}
+    try:
+        vroot = vault if vault is not None else VP.vault_root()
+        vhead = vault_head or _git(vroot, "rev-parse", "HEAD").strip()
+        head = _git(repo, "rev-parse", "HEAD").strip()
+    except Exception as exc:                                # noqa: BLE001
+        out["why"].append(f"the repository or the vault could not be read ({type(exc).__name__})")
+        return out
+    t0 = day_start(handed_on)
+    cb, _ = history(repo, head, t0, "code")
+    vb, _ = history(vroot, vhead, t0, "vault")
+    if cb and vb:
+        out["base"] = (cb, vb)
+    else:
+        out["why"].append("no code or vault commit before the hand-out day")
+    if not submitted_at:
+        out["why"].append("no submitted head was given")
+        return out
+    code = _git(repo, "rev-parse", "--verify", f"{submitted_at}^{{commit}}").strip()
+    try:
+        ts = int(_dt.datetime.fromisoformat(str(submitted_t).replace("Z", "+00:00")).timestamp())
+    except (TypeError, ValueError):
+        ts = None
+    vs = history(vroot, vhead, ts, "vault")[0] if ts is not None else None
+    if code and vs:
+        out["submit"] = (code, vs)
+    else:
+        out["why"].append("the submitted head or the vault at the submit could not be read")
+    return out

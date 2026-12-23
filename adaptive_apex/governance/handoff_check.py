@@ -1611,7 +1611,59 @@ READING_WORDS = {
     "LIVE_ONLY": "red only in the live tree, green at HEAD",
     "HEAD_WORKTREE": "read only in a worktree of HEAD",
     "LIVE_NOT_RERUN": "red in the live tree, not re-run at HEAD",
+    # F347 / CL-1463 (R-CL1463-1 RULED W3, addendum 1905): a red NAMED, never blocking, with when it began
+    "OLDER_THAN_FOLD": "red at the fold's base with the same failure: older than the fold, named, not blocking",
+    "AFTER_SUBMIT": "green at the submitted head: arrived after the submit, named, not blocking",
 }
+
+
+def _three_point(unowned, why_red, three_point_f, reds_out, named_out, repo):
+    """F347 / CL-1463, W3 (`t_three_point`): the unowned reds that still BLOCK, after each is read at the fold's
+    base and at the submitted head; the named ones go to `reds_out` (their reading) and `named_out`. Without a
+    `three_point_f` (no submitted head: a close off the queue, or a planted run) every unowned red blocks, as
+    before. Returns (blocking, {node: why it blocks})."""
+    if three_point_f is None or not unowned:
+        return list(unowned), {}
+    from adaptive_apex.governance import t_three_point as TP
+    reasons = {n: TP.normalise(why_red.get(n, ""), [str(repo)]) for n in unowned}
+    v = three_point_f(list(unowned), reasons)
+    for n, d in v.named.items():
+        reds_out[n] = d["reading"]
+        named_out[n] = d
+    return list(v.blocking), dict(v.why)
+
+
+def default_three_point(repo: Path, *, handed_on: str, submitted_at: Optional[str],
+                        submitted_t: Optional[str], vault=None, probe=None):
+    """The close's W3 reader: `(unowned, reasons) -> t_three_point.Verdict`, probing each red in a clean UNLINKED
+    worktree at the fold's base and at the submitted head (`red_cause_probe.three_points`, `reason_probe`). The
+    points are read only when a red needs them; a point that cannot be read fails closed in `judge`."""
+    from adaptive_apex.governance import red_cause_probe as RCP
+    from adaptive_apex.governance import t_three_point as TP
+
+    def judge(unowned, reasons):
+        pts = RCP.three_points(repo, handed_on=handed_on, submitted_at=submitted_at, submitted_t=submitted_t,
+                               vault=vault)
+        if vault is None:
+            from adaptive_apex.governance import vault_path as VP
+            vroot = VP.vault_root()
+        else:
+            vroot = vault
+        run = probe or RCP.reason_probe(repo, vroot)
+        base, sub = pts["base"], pts["submit"]
+        for w in pts["why"]:
+            print(f"  T three points: {w}", flush=True)
+        return TP.judge(unowned, reasons=reasons,
+                        at_base=(lambda n: run(n, base[0], base[1])) if base else None,
+                        at_submit=(lambda n: run(n, sub[0], sub[1])) if sub else None)
+    return judge
+
+
+def _named_note(named_out) -> str:
+    if not named_out:
+        return ""
+    return ("; named, not blocking (R-CL1463-1, W3): "
+            + "; ".join(f"{n} [{d['reading']}: {d['detail']}]" for n, d in named_out.items()))
 
 
 def _named_reds(ids, reds, reasons=None) -> str:
@@ -1681,9 +1733,10 @@ def _phase(phase_f, name: str):
 def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
                  head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
                  head_run_f=None, state=None, clusters=None, excused_out=None,
-                 reds_out=None, phase_f=None) -> Tuple[bool, str]:
+                 reds_out=None, phase_f=None, three_point_f=None, named_out=None) -> Tuple[bool, str]:
     excused_out = excused_out if excused_out is not None else {}
     reds_out = reds_out if reds_out is not None else {}
+    named_out = named_out if named_out is not None else {}
     failed_static, peer_files = _tests_static(files, sel, a, repo=repo, at_head_f=at_head_f, exists_f=exists_f,
                                               claims_f=claims_f, head_text_f=head_text_f,
                                               work_text_f=work_text_f, with_head_blobs=tests_f is None)
@@ -1704,11 +1757,18 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
         excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
                                                 state=state, clusters=clusters)
         excused_out.update(excused)
+        with _phase(phase_f, "T three points"):                 # F347 / CL-1463, W3
+            unowned, tp_why = _three_point(unowned, why_red, three_point_f, reds_out, named_out, repo)
+        note += _named_note(named_out)
         if unowned:
             why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
             return False, (f"{len(unowned)} failing test(s) at HEAD: "
                            f"{_named_reds(unowned, reds_out, why_red)}{note}"
-                           + (f"; excuse REFUSED - {why}" if why else ""))
+                           + (f"; excuse REFUSED - {why}" if why else "")
+                           + (f"; three points: {'; '.join(f'{n}: {w}' for n, w in tp_why.items())}"
+                              if tp_why else ""))
+        if not excused:
+            return True, f"{len(sel)} file(s) pass at HEAD but for named red(s){note}"
         return True, (f"{len(sel)} file(s) pass at HEAD but for {len(excused)} red(s) another "
                       f"OPEN fault owns (R-F91-7): "
                       + "; ".join(f"{n} [{READING_WORDS[reds_out[n]]}] -> {x['row']} "
@@ -1760,11 +1820,18 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
     excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
                                             state=state, clusters=clusters)
     excused_out.update(excused)
+    with _phase(phase_f, "T three points"):                     # F347 / CL-1463, W3
+        unowned, tp_why = _three_point(unowned, why_red, three_point_f, reds_out, named_out, repo)
+    note += _named_note(named_out)
     if unowned:
         why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
         return False, (f"{len(unowned)} failing test(s) of this cluster's selection: "
                        f"{_named_reds(unowned, reds_out, why_red)}{note}"
-                       + (f"; excuse REFUSED - {why}" if why else ""))
+                       + (f"; excuse REFUSED - {why}" if why else "")
+                       + (f"; three points: {'; '.join(f'{n}: {w}' for n, w in tp_why.items())}"
+                          if tp_why else ""))
+    if not excused:
+        return True, f"{len(sel)} file(s) pass but for named red(s){note}"
     return True, (f"{len(sel)} file(s) pass but for {len(excused)} red(s) another OPEN fault "
                   f"owns (R-F91-7): "
                   + "; ".join(f"{n} [{READING_WORDS[reds_out[n]]}] -> {x['row']} "
@@ -2373,7 +2440,9 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
            gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None,
-           copies_f=None, orphans_f=None, fold_f=None, book_f=None) -> dict:
+           copies_f=None, orphans_f=None, fold_f=None, book_f=None,
+           submitted_at: Optional[str] = None, submitted_t: Optional[str] = None,
+           three_point_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
 
@@ -2529,6 +2598,10 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     out["debt"] = debt
     excused: Dict[str, dict] = {}
     reds: Dict[str, str] = {}
+    named: Dict[str, dict] = {}                      # F347 / CL-1463: W3's named reds
+    if three_point_f is None and submitted_at and tests_f is None and head_run_f is None:
+        three_point_f = default_three_point(repo, handed_on=a.handed_on, submitted_at=submitted_at,
+                                            submitted_t=submitted_t)
     if fold_unread:
         checks["T"] = (False, f"the fold's changed paths could not be read ({fold_unread}): T would select from "
                               "the cluster's declared files alone, which misses what the fold changed outside "
@@ -2559,7 +2632,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                        claims_f=claims_f, head_text_f=head_text_f,
                                        work_text_f=work_text_f, head_run_f=head_run_f,
                                        state=state, clusters=clusters, excused_out=excused,
-                                       reds_out=reds, phase_f=phase_f)
+                                       reds_out=reds, phase_f=phase_f, three_point_f=three_point_f,
+                                       named_out=named)
     if scope and scope["fold_only"] and checks["T"][0] is not None:
         ok_t, why_t = checks["T"]
         shown = ", ".join(scope["fold_only"][:5]) + (f" and {len(scope['fold_only']) - 5} more"
@@ -2591,6 +2665,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         checks["G"] = (g_ok, g_why)
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}
+    out["named_reds"] = named                       # F347 / CL-1463: carried to CL-1457's drafter
     ran = CLOSE_CHECKS if "G" in checks else CHECKS
     out["checks"] = {k: checks[k] for k in ran}
     out["missing"] = [f"{k}: {checks[k][1]}" for k in ran if not checks[k][0]]

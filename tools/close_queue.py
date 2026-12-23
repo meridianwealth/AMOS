@@ -433,9 +433,12 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
                 sink.write(f"a clean worktree at {pin or 'HEAD'} could not be made\n".encode("utf-8"))
             return {"pid": None, "create_time": None, "output": str(out), "tree": None}
         where = Path(tree) if tree else REPO
+        # F347 / CL-1463 (R-CL1463-1 W3): T re-reads an unexcused red at the head the SESSION submitted, never the tip
+        sub = None if argv_for else _quiet(lambda: CQ.submitted_point(CQ.read(path), job.id))
         argv = (argv_for(job) if argv_for else
                 [sys.executable, "-u", str(where / "tools" / "handoff_check.py"), job.cluster, "--close",
-                 "--session", job.session] + (["--gates-at", pin] if pin else []))
+                 "--session", job.session] + (["--gates-at", pin] if pin else [])
+                + (["--submitted-at", sub[0], "--submitted-t", sub[1]] if sub else []))
         with open(out, "ab") as sink:
             child = subprocess.Popen(argv, cwd=str(where), stdin=subprocess.DEVNULL, stdout=sink,
                                      stderr=subprocess.STDOUT,

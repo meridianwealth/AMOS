@@ -1,0 +1,4 @@
+=========================== short test summary info ===========================
+ERROR tests/test_f48_cited_evidence_unstaged.py::test_ignored_missing_and_outside_files_are_not_this_checks_to_refuse[`scripts/never_written.py`]
+30 passed, 1 error in 145.64s (0:02:25)
+24 passed in 35.57s

@@ -95,6 +95,8 @@ DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
         'one whole provenance sidecar per candidate path (pending, then committed), not a line of a store (CL-672)',
     ('adaptive_apex/governance/red_cause.py', 'parse', 'json.loads(ln[len(CAUSE_PREFIX):])'):
         'parses the CAUSE lines a close printed to its own output text, not a store on disk (CL-672)',
+    ('adaptive_apex/governance/t_three_point.py', 'parse', 'json.loads(ln[len(NAMED_PREFIX):])'):
+        'parses the NAMED RED lines a close printed to its own output text, not a store on disk (F347 / CL-1463)',
     ('adaptive_apex/governance/jsonl_rows.py', 'parse_lines', 'json.loads(body)'):
         'the crash-tolerant reader itself: each piece is already split off its NUL run (CL-544)',
     ('adaptive_apex/governance/jsonl_rows.py', 'lines', 'json.loads(body)'):

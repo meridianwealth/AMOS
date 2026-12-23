@@ -1,0 +1,467 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+.........................................................F.............. [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+.....FF....................F............................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................F............................................E.. [ 74%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+.........EE............................................................. [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+.........................................................                [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_a_wrong_earlier_turn_costs_at_most_hint_probes_and_names_the_true_one _
+[gw9] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw9/test_a_wrong_earlier_turn_cost0')
+
+    @pytest.fixture()
+    def history(tmp_path):
+        """A code repo of 1 commit before the hand-out day and 40 after; a vault of 1 before and 0 after."""
+        t0 = RP.day_start("2026-11-19")
+        code, vault = tmp_path / "code", tmp_path / "vault"
+        before = _repo(code, 1, t0 - 7200)
+        shas = []
+        for i in range(40):
+            (code / f"g{i}.txt").write_text(str(i))
+            _git(code, "add", "-A")
+            when = f"{t0 + 60 * (i + 1)} +0000"
+>           _git(code, "commit", "-q", "-m", f"g{i}\n\nCommit-Session: {'PEERX' if i != 25 else 'PEERY'}",
+                 env={"GIT_COMMITTER_DATE": when, "GIT_AUTHOR_DATE": when})
+
+tests\test_cl878_close_localisation_cost.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw9/test_a_wrong_earlier_turn_cost0/code')
+env = {'GIT_AUTHOR_DATE': '1795048620 +0000', 'GIT_COMMITTER_DATE': '1795048620 +0000'}
+a = ('commit', '-q', '-m', 'g36\n\nCommit-Session: PEERX')
+git_env = <module 'adaptive_apex.governance.git_env' from 'C:\\dev\\AdaptiveApex\\wt-A12\\adaptive_apex\\governance\\git_env.py'>
+e = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+
+    def _git(repo, *a, env=None):
+        from adaptive_apex.governance import git_env
+        e = git_env.scratch_env(repo, **(env or {}))
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, env=e)
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: error: unable to write file .git/objects/21/b24d3404ed561451879b4dc38e2ef8b314b997: Permission denied
+E         fatal: failed to write commit object
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...ile .git/objects/21/b24d3404ed561451879b4dc38e2ef8b314b997: Permission denied\nfatal: failed to write commit object\n').returncode
+
+tests\test_cl878_close_localisation_cost.py:79: AssertionError
+___ ERROR at setup of test_plant_each_red_carries_its_time_and_probe_count ____
+[gw9] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw9/test_plant_each_red_carries_it0')
+
+    @pytest.fixture()
+    def history(tmp_path):
+        """A code repo of 1 commit before the hand-out day and 40 after; a vault of 1 before and 0 after."""
+        t0 = RP.day_start("2026-11-19")
+        code, vault = tmp_path / "code", tmp_path / "vault"
+        before = _repo(code, 1, t0 - 7200)
+        shas = []
+        for i in range(40):
+            (code / f"g{i}.txt").write_text(str(i))
+>           _git(code, "add", "-A")
+
+tests\test_cl878_close_localisation_cost.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw9/test_plant_each_red_carries_it0/code')
+env = None, a = ('add', '-A')
+git_env = <module 'adaptive_apex.governance.git_env' from 'C:\\dev\\AdaptiveApex\\wt-A12\\adaptive_apex\\governance\\git_env.py'>
+e = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+
+    def _git(repo, *a, env=None):
+        from adaptive_apex.governance import git_env
+        e = git_env.scratch_env(repo, **(env or {}))
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, env=e)
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: error: unable to write file .git/objects/2e/deafb09db0093bae6ff060e2dcd2166f5c9387: Permission denied
+E         error: g20.txt: failed to insert into database
+E         error: unable to index file 'g20.txt'
+E         fatal: adding files failed
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...\nerror: g20.txt: failed to insert into database\nerror: unable to index file 'g20.txt'\nfatal: adding files failed\n").returncode
+
+tests\test_cl878_close_localisation_cost.py:79: AssertionError
+_ ERROR at setup of test_ignored_missing_and_outside_files_are_not_this_checks_to_refuse[`scripts/never_written.py`] _
+[gw10] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_ignored_missing_and_outsi4')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        root = tmp_path / "r"
+        root.mkdir()
+        _git(root, "init", "-q")
+        _git(root, "config", "user.email", "t@t")
+        _git(root, "config", "user.name", "t")
+        _put(root, ".gitignore", "data/\n*.local.py\n")
+        _put(root, "scripts/old.py")
+        _put(root, "MILESTONE_LEDGER.md", HEAD_LEDGER)
+        _git(root, "add", ".")
+>       _git(root, "commit", "-q", "-m", "head")
+
+tests\test_f48_cited_evidence_unstaged.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f48_cited_evidence_unstaged.py:27: in _git
+    return subprocess.run(["git", "-C", str(root), *args], check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\pytest-0\\popen-gw10\\test_ignored_missing_and_outsi4\\r', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b'error: unable to write file .git/objects/85/503826214e962c545e47217dbc365d615158cf: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\pytest-0\\popen-gw10\\test_ignored_missing_and_outsi4\\r', 'commit', '-q', '-m', 'head']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+_ test_a_pin_holds_while_it_covers_the_fold_and_is_ignored_and_said_when_it_does_not _
+[gw3] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = (WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw3/test_a_pin_holds_while_it_cove0/r'), <function repo.<locals>.commit at 0x000001D16BE2FB60>)
+
+    def test_a_pin_holds_while_it_covers_the_fold_and_is_ignored_and_said_when_it_does_not(repo):
+        r, commit = repo
+>       commit("seed.py", "seed", session="peer")
+
+tests\test_cl573_close_gate_cost.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl573_close_gate_cost.py:121: in commit
+    _git(r, "commit", "-q", "-m", f"{message}\n\nCommit-Session: {session}")
+tests\test_cl573_close_gate_cost.py:106: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\pytest-0\\popen-gw3\\test_a_pin_holds_while_it_cove0\\r', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/ab/365c780158a883db70a276bdd39c409f32ee75: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\pytest-0\\popen-gw3\\test_a_pin_holds_while_it_cove0\\r', 'commit', '-q', '-m', 'seed\n\nCommit-Session: peer']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+____ test_cl360_two_commits_sharing_the_prefix_read_ambiguous_naming_both _____
+[gw10] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl360_two_commits_sharing0')
+
+    def test_cl360_two_commits_sharing_the_prefix_read_ambiguous_naming_both(tmp_path):
+        repo = fresh_repo(tmp_path)
+>       a, b = (plumbing_commit(repo, m) for m in COMMIT_PAIR)
+        ^^^^
+
+tests\test_f21_ninth_fold.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f21_ninth_fold.py:82: in <genexpr>
+    a, b = (plumbing_commit(repo, m) for m in COMMIT_PAIR)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_f21_ninth_fold.py:54: in plumbing_commit
+    return git(repo, "commit-tree", EMPTY_TREE, "-m", msg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl360_two_commits_sharing0/repo')
+input = None, env_extra = None
+args = ('commit-tree', '4b825dc642cb6eb9a060e54bf8d69288fbee4904', '-m', 'cl360 plant commit 10721')
+env = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+
+    def git(repo, *args, input=None, env_extra=None):
+        env = git_env.scratch_env(repo, GIT_AUTHOR_NAME="A U Thor", GIT_AUTHOR_EMAIL="a@example.invalid",
+                                  GIT_COMMITTER_NAME="A U Thor", GIT_COMMITTER_EMAIL="a@example.invalid",
+                                  GIT_AUTHOR_DATE="1700000000 +0000", GIT_COMMITTER_DATE="1700000000 +0000",
+                                  **(env_extra or {}))
+        # bytes on stdin: a text-mode pipe writes os.linesep on Windows, which
+        # would change every planted blob's id
+        r = subprocess.run(["git", "-C", str(repo), *args],
+                           input=None if input is None else input.encode("utf-8"),
+                           capture_output=True, env=env)
+>       assert r.returncode == 0, (args, r.stderr)
+E       AssertionError: (('commit-tree', '4b825dc642cb6eb9a060e54bf8d69288fbee4904', '-m', 'cl360 plant commit 10721'), b'error: unable to write file .git/objects/21/a6f406cfbefc214d626468f2f8e884fd39887f: Permission denied
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...b'', stderr=b'error: unable to write file .git/objects/21/a6f406cfbefc214d626468f2f8e884fd39887f: Permission denied\n').returncode
+
+tests\test_f21_ninth_fold.py:42: AssertionError
+__________ test_cl360_a_hash_this_repository_never_held_reads_absent __________
+[gw10] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl360_a_hash_this_reposit0')
+
+    def test_cl360_a_hash_this_repository_never_held_reads_absent(tmp_path):
+        """A vault commit cited in the register: ABSENT, skipped as before."""
+>       repo = fresh_repo(tmp_path)
+               ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f21_ninth_fold.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f21_ninth_fold.py:49: in fresh_repo
+    git(repo, "init", "-q")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl360_a_hash_this_reposit0/repo')
+input = None, env_extra = None, args = ('init', '-q')
+env = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+
+    def git(repo, *args, input=None, env_extra=None):
+        env = git_env.scratch_env(repo, GIT_AUTHOR_NAME="A U Thor", GIT_AUTHOR_EMAIL="a@example.invalid",
+                                  GIT_COMMITTER_NAME="A U Thor", GIT_COMMITTER_EMAIL="a@example.invalid",
+                                  GIT_AUTHOR_DATE="1700000000 +0000", GIT_COMMITTER_DATE="1700000000 +0000",
+                                  **(env_extra or {}))
+        # bytes on stdin: a text-mode pipe writes os.linesep on Windows, which
+        # would change every planted blob's id
+        r = subprocess.run(["git", "-C", str(repo), *args],
+                           input=None if input is None else input.encode("utf-8"),
+                           capture_output=True, env=env)
+>       assert r.returncode == 0, (args, r.stderr)
+E       AssertionError: (('init', '-q'), b"warning: unable to access 'C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/p..._reposit0/repo/.git/config': Permission denied
+E         fatal: unknown error occurred while reading the configuration files
+E         ")
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p..._reposit0/repo/.git/config': Permission denied\nfatal: unknown error occurred while reading the configuration files\n").returncode
+
+tests\test_f21_ninth_fold.py:42: AssertionError
+____ test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused ____
+[gw10] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl533_a_generated_keyword0')
+
+    def test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused(tmp_path):
+        """PLANT, the 0cd79a38 shape: a generator's output carries a keyword the
+        HEAD definition lacks. Pre-fix, nothing on the route imported anything."""
+        repo, head = _land_world(tmp_path, HEAD_FILES)
+        bad = HEAD_FILES["tools/gen.py"].replace("Cluster(name='g')", "Cluster(name='g', founded_on='x')")
+>       rd = LI.check(repo, head, _planned(repo, {"tools/gen.py": bad}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f21_ninth_fold.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\landed_imports.py:435: in check
+    tree = would_be_tree(repo, expected, planned)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+adaptive_apex\governance\landed_imports.py:158: in would_be_tree
+    return _git(repo, "write-tree", env=env).stdout.strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw10/test_cl533_a_generated_keyword0/repo')
+env = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+check = True, args = ('write-tree',)
+r = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...t/objects/f0/387d1382c8ccc0138f4fbd5728956995b0052d: Permission denied\nfatal: git-write-tree: error building trees\n')
+
+    def _git(repo, *args, env=None, check=True) -> subprocess.CompletedProcess:
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
+                           env=env if env is not None else git_env.scrubbed())
+        if check and r.returncode != 0:
+>           raise RuntimeError(f"git {args[0]} exited {r.returncode}: {r.stderr.strip()[:200]}")
+E           RuntimeError: git write-tree exited 128: error: unable to write file .git/objects/f0/387d1382c8ccc0138f4fbd5728956995b0052d: Permission denied
+E           fatal: git-write-tree: error building trees
+
+adaptive_apex\governance\landed_imports.py:141: RuntimeError
+__ test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree ___
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw2/test_a_snapshot_cuts_at_the_la0/r')
+
+    def test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree(repo):
+        with open(repo / STORE, "ab") as fh:
+            fh.write(b'{"torn":')
+        head = git(repo, "rev-parse", "HEAD").stdout
+        s = ES.take(str(repo), "2026-10-12", paths=[STORE])
+        data = git(repo, "show", f"{s.commit}:{ES.PREFIX}{STORE}").stdout
+        assert data.endswith("\n") and '"torn"' not in data
+        assert ES.manifest(str(repo), s.commit)[STORE]["rows"] == 10
+        assert git(repo, "rev-parse", "HEAD").stdout == head
+>       assert git(repo, "status", "--porcelain").stdout.strip() == "?? data/trials/kc4_pool.jsonl" or \
+            STORE in git(repo, "status", "--porcelain").stdout
+E       AssertionError: assert ('?? code.py\n?? data/' == '?? data/tria...c4_pool.jsonl'
+E         
+E         - ?? data/trials/kc4_pool.jsonl
+E         + ?? code.py
+E         + ?? data/ or 'data/trials/kc4_pool.jsonl' in '?? code.py\n?? data/\n')
+E        +  where '?? code.py\n?? data/\n' = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...est_a_snapshot_cuts_at_the_la0\\r', 'status', '--porcelain'], returncode=0, stdout='?? code.py\n?? data/\n', stderr='').stdout
+E        +    where CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-_iq26c0p\\ptap91kxmh\\pytest-of-info\\p...est_a_snapshot_cuts_at_the_la0\\r', 'status', '--porcelain'], returncode=0, stdout='?? code.py\n?? data/\n', stderr='') = git(WindowsPath('C:/Users/info/AppData/Local/Temp/as-_iq26c0p/ptap91kxmh/pytest-of-info/pytest-0/popen-gw2/test_a_snapshot_cuts_at_the_la0/r'), 'status', '--porcelain')
+
+tests\test_f58_live_stores.py:107: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl573_close_gate_cost.py::test_a_pin_holds_while_it_covers_the_fold_and_is_ignored_and_said_when_it_does_not
+FAILED tests/test_f21_ninth_fold.py::test_cl360_two_commits_sharing_the_prefix_read_ambiguous_naming_both
+FAILED tests/test_f21_ninth_fold.py::test_cl360_a_hash_this_repository_never_held_reads_absent
+FAILED tests/test_f21_ninth_fold.py::test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused
+FAILED tests/test_f58_live_stores.py::test_a_snapshot_cuts_at_the_last_complete_row_and_never_touches_the_tree
+ERROR tests/test_cl878_close_localisation_cost.py::test_a_wrong_earlier_turn_costs_at_most_hint_probes_and_names_the_true_one
+ERROR tests/test_cl878_close_localisation_cost.py::test_plant_each_red_carries_its_time_and_probe_count
+ERROR tests/test_f48_cited_evidence_unstaged.py::test_ignored_missing_and_outside_files_are_not_this_checks_to_refuse[`scripts/never_written.py`]
+5 failed, 1921 passed, 3 errors in 1100.27s (0:18:20)
+focused (test-select-5 direct, with scanners): 129 test file(s) for 9 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/close_queue.py, adaptive_apex/governance/t_three_point.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/close_queue.py, adaptive_apex/governance/handoff_check.py, adaptive_apex/governance/red_cause_probe.py, adaptive_apex/governance/store_read_census.py, adaptive_apex/governance/t_three_point.py, tools/close_queue.py, tools/handoff_check.py, tools/standing_drafts.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot d378141e799a, 14.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

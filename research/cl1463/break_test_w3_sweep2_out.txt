@@ -1,0 +1,7 @@
+sweep seed 1: 20000 worlds, violations 0
+sweep seed 2: 20000 worlds, violations 0
+sweep seed 3: 20000 worlds, violations 0
+sweep seed 20261223: 20000 worlds, violations 0
+obvious fix B (base only) on a red that arrived after the submit: blocks=True; W3 names it: {'t::a': {'reading': 'AFTER_SUBMIT', 'detail': 'green twice at the submitted head'}}
+obvious fix 'one green re-run at the submitted head' on a flaky own red (q=0.3): passes 0.702; W3's second run passes 0.490 (model (1-q)^2 = 0.490)
+AST _check_tests: _judge_reds calls 2, _three_point calls 2
