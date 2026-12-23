@@ -3396,6 +3396,15 @@ CLUSTERS = (
         tier=2,
         note="moved on 2026-12-22 by session A8 out of F03-DATA-GATE-GATES-NOTHING under the standing rule of ledger addendum 1798 (Hussain, 2026-12-21, \"ys for both\": a kept-kind row may be moved out of its cluster into its own parked cluster without asking him each time; it still waits for his ruling); amos-assistant's word to A8 the same day; CL-1205, CL-1206 and CL-1255 carry the [COMPLIANCE] tag and need his ruling; CL-1441 carries the [COMPLIANCE] tag (a structural keep under provisional_build.KEPT_TAGS) and needs no ruling, its fix put to him as 'may it be built' (research/R-F03-11-bare-key-and-fx-session.md, plants tests/test_cl1441_bare_key.py at eb2c668d); re-cluster only, no row, cell or ruling changes",
     ),
+    Cluster(
+        key="F359-FABRIC-TAXONOMY-LINKAGE-SCOPE",
+        mechanism="an a-priori instrument-level tail-linkage threshold applied to patch baskets, so the return taxonomy cuts nothing",
+        rows=("1569",),
+        founded_on=("1569",),
+        files=("adaptive_apex/prospecting/taxonomy.py", "scripts/run_prospecting.py"),
+        tier=3,
+        note="logged by A14 on amos-assistant's routing (2026-12-23); ruling-held: the linkage is his number DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: F156's mechanism is a discovered instrument's basis attributed to the wrong source; this is a tail-linkage threshold applied outside its scope, sharing only the tick file; F170-SHADOW-PROMOTION-NOT-APPLIED: F170's mechanism is a shadow promotion the allocator did not apply; this is the taxonomy cut's threshold, sharing only the tick file; F327-ATTENTION-LADDER-UNWIRED: F327's mechanism is built-but-unwired code on the tick's path; this is a wired cut whose a-priori threshold lies outside its provenance's scope, and F327's close is queued with every row DONE.",
+    ),
 )
 
 

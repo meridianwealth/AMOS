@@ -4222,6 +4222,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the search space lacks a replicated family (carry) and the feed it needs
     # (CL-1565 survey)
     "CL-1568": "K00:design",
+    # tail linkage a priori 0.85 above every patch-basket link: every taxonomy
+    # cut is all singletons
+    "CL-1569": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
