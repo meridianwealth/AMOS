@@ -71,16 +71,16 @@ def probe_rows(rng, after_cpu, after_file, after_slots, base_slots=0):
 
 
 def verdict_rows(rng, n_in, t_in, n_after, t_after, reds_after=()):
-    rows = [{"gate": GATE, "verdict": "GREEN", "seconds": _j(rng, t_in), "run_on": _day(i % 7)} for i in range(n_in)]
-    rows += [{"gate": GATE, "verdict": "GREEN", "seconds": _j(rng, t_after), "run_on": _day(8 + i % 5)}
+    rows = [{"gate": GATE, "verdict": "GREEN", "seconds": _j(rng, t_in), "on": _day(i % 7)} for i in range(n_in)]
+    rows += [{"gate": GATE, "verdict": "GREEN", "seconds": _j(rng, t_after), "on": _day(8 + i % 5)}
              for i in range(n_after)]
-    rows += [{"gate": GATE, "verdict": "RED", "seconds": s, "run_on": _day(9)} for s in reds_after]
+    rows += [{"gate": GATE, "verdict": "RED", "seconds": s, "on": _day(9)} for s in reds_after]
     return rows
 
 
 def naive(prs, vrs, measured):
     """Today's reader: the latest probe ratio against min(every finished run after the window) / measured."""
-    fin = [float(r["seconds"]) for r in vrs if r["verdict"] in GB.FINISHED and r["run_on"] > R24["WINDOW"][1]]
+    fin = [float(r["seconds"]) for r in vrs if r["verdict"] in GB.FINISHED and GB._day(r) > R24["WINDOW"][1]]
     return MP.vote(MP.latest_ratios(prs), (min(fin) / measured) if fin else None)
 
 
