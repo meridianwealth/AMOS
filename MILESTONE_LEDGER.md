@@ -129889,3 +129889,5 @@ LEFTOVERS:
 - the builds other than 130e9f06 are not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+*Dated note, 2026-12-23 (session A1, worktree wt-A1), under addendum 1908: the self-resolved readings this addendum names carry their four steps in their own notes, each READY on `tools/ask_readiness.py` today. R-CL1500-1: `research/R-CL1500-1-booked-on-restated-closes.md` (prereg a5710f3a, results 368232a6). R-CL1200-1: `research/R-CL1200-1-finalisation-lag-four-steps.md` (prereg 06048f78, results 08d71bc4). Cited because `tools/handoff_check.py` check A asks that a hand naming a self-resolved reading cite its four-step note (F272 / CL-1043). Nothing else changes.*
