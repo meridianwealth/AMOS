@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The Stop and turn-state hooks name a background builder as GENERATED and record nothing for it: `shell_law.declared_session` reads the session registry and calls `session_identity.declared` without first applying `session_identity.vouch` (CL-1553, O2), so an entry whose `nameSource` is \"peer\" (every board-named background builder, in its bound worktree) is never declared on that path, although the claim, commit and close routes, which go through `reading`, do vouch it",
+ "where": "`adaptive_apex/governance/shell_law.py` (`declared_session`, lines 995-1025: `SI.read_registry(...)` then `SI.declared(event, env, entries)`, no `SI.vouch(entries, SI.board_bindings(...))`) `adaptive_apex/governance/session_identity.py` (`vouch`, applied only inside `reading`, line 429) `tools/hooks/turn_state.py` (line 49, the Stop hook's one call)",
+ "today": "For a peer-named builder declared_session returns (None, 'generated (A12)'), so `turn_state` hands `session_state.on_stop` no session and no turn state is written. The launcher reads such a builder as not a declared WAITING-CLEAR, and the stall reader and coordinator miss its states; nothing says why.",
+ "evidence": "measured 2026-12-23 ~14:15Z by A12 (reported by amos-assistant): the live registry `~/.claude/sessions/*.json` holds A1, A11, A12, A13, A14 and A15 with nameSource \"peer\" and cwd their own wt-Ax; `data/governance/session_states.jsonl`'s newest row for A12 is 2026-12-22T23:55:59Z, A13 2026-12-23T00:50:54Z, A15 2026-12-22T23:58:54Z, while amos-assistant's is 14:12:14Z, and A12 worked through the day (commits a1d0339e, c3ad2bd0, ebba331e). Code on this tree: `grep vouch( adaptive_apex/governance/*.py` finds one call, session_identity.py:429 inside `reading`; shell_law.declared_session calls `SI.declared` on the raw entries.",
+ "why": "CL-1553 (O2, PROVISIONAL R-CL643-1 extension) made a peer-named builder in its bound tree a declared session; the turn-state record is how the launcher, the stall reader and the coordinator know a builder's state, so the ruling-applied identity reaching the routes and not the hooks leaves every background builder invisible to them since the registry began writing peer.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a declared-identity rule applied on the routes is missing on the hook path that records a session's state",
+ "owner_module": "adaptive_apex/governance/shell_law.py",
+ "cluster": "F252-HANDSOFF-LAUNCHER"
+}
