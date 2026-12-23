@@ -130666,3 +130666,27 @@ Research notes: `research/R-F268-ibkr-quote-parse.md` and `research/R-F268-quote
 RULINGS: none yet. All four rows are within the delegation interval, and nothing was self-resolved.
 
 FILES. Build bb1e5866: `adaptive_apex/connectors/ibkr_adapter.py`, `adaptive_apex/connectors/ibkr_price.py` (new), `adaptive_apex/execution/live_ibkr_adapter.py`, `adaptive_apex/testing/exchange_rate_wire.py`, `scripts/ibkr_cost_preview.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `scripts/t2_live_run.py`, `tests/test_f268_ibkr_quote_parse.py` (new), `tests/test_f268_quote_grade_and_collar.py` (new), the two research notes (new) and their `research/data/` plant records (new). Fault CL-1566: vault 4233d9ef, door 7070d56a. This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1937 — F35 / CL-1570, CL-1571 BUILT at a1d0339e: record_ruling writes the vault register's working copy under the fault door's lock with a compare before the replace, checks vault HEAD before writing anything, and restores what it wrote when the landing is refused (session A12, worktree wt-A12, 2026-12-23)
+
+Session A12, worktree wt-A12. Cluster F35-SITTING-RULING-ROUTE#13, handed by amos-assistant on 2026-12-23. Rows CL-1570 and CL-1571, both logged through the door by A12 (door lines 7e397d52, vault rows f2d0c110), owner eng, ruling no. Note `research/R-CL1570-1571-ruling-record-wc-write.md`. Build a1d0339e.
+
+**The gap (R3).** `adaptive_apex/governance/ruling_record.py` `write_working_copy` read the register, built the ruled cells, proved them, and replaced the whole file, holding no lock and making no compare. Its read-to-replace window measured 2.526 s median on the 4,289,398-byte register (`research/cl_f35_wc/measure_wc_window.out`). The door, `tools/register_order.py` and `tools/residual_backlog.py` all write the same file under `fault_intake.door_lock`; this writer did not, and the CL-1567 row was erased from the working copy at 03:17:11Z. Separately, `commit` wrote the working copy before it checked vault HEAD, so a `vault HEAD moved` refusal left the ruled cells of CL-100, CL-894 and CL-1154 in the working copy without HEAD (committed by hand at vault 07e9d0ff). **What the mechanism does that the check does not require:** every write record_ruling makes to the register's working copy, including the route's own merge-forward during its landing, now runs inside the door's one lock, so the door and record_ruling can never interleave. Any refusal before the ref moves leaves the file as it was found, whatever caused the refusal.
+
+**The build (a1d0339e).**
+- `_door_lock` (the door's lock, read at call time) wraps `write_working_copy`. `_write_working_copy_locked` re-reads the bytes just before `replace`, rebuilds onto a move by a writer outside the lock, and does so at most `WC_REBUILDS = 3` times. That figure is chosen a priori: every shipped writer takes the lock, so a rebuild only covers a stray save, and a file still moving after three tries is refused by name.
+- `commit` checks HEAD inside the lock before writing anything, then writes the working copy, plans and lands through the commit route. If the route refuses, or anything raises while HEAD is still the plan's, `_restore_wc` puts back the bytes this write replaced: the whole file if it is untouched since, otherwise only the named rows' own lines.
+- The working copy is still written BEFORE the landing. The first form of this fix wrote it after, and the route refused that form: *"the blob drops 1 line(s) that HEAD AND the working tree both carry"*.
+- `tools/record_ruling.py` prints `p.wc_note`.
+
+**Tests.** `tests/test_cl1570_1571_ruling_record_wc.py`: 8 collected, 8 passed. On HEAD 7e397d52, before the build, 7 collected: 5 failed, each for its planted reason (`research/cl_f35_wc/plants_on_head_7e397d52.txt`), and the 2 twins passed. The eighth test, the restore after an outside write, was added after the build. Focused (`tools/suite_time.py focused --paths`, 3 paths, 29 files, the loop census and the store-write census added): focused: 430 collected, 430 passed (`research/cl_f35_wc/focused_build.txt`).
+
+**Stated limits.** A writer that skips the lock (an editor save, git, a peer's merge-forward) can still land between the compare and the replace. That window is two reads and a rename, the same one `commit_guard._sync_once` carries. The lock is now held across a vault landing, which took seconds in the tests; the door waits up to 60 s and then refuses by name, never unlocked. Residual: none.
+
+**Environment, reported.** The live tree's `.git/index.lock` (CL-1567) still stands, so the shared index re-sync after each landing is refused. The commits landed.
+
+**Learn (step 23).** The commit-first form of CL-1571's fix was refused by the route's own guard. That guard is why the original order wrote the working copy first. The lesson: read the route's guards before reordering a write around a landing.
+
+RULINGS: none outstanding; none asked; one figure chosen a priori (WC_REBUILDS = 3, basis above); none self-resolved.
+
+FILES. `adaptive_apex/governance/ruling_record.py`, `tools/record_ruling.py`, `tests/test_cl1570_1571_ruling_record_wc.py`, `research/R-CL1570-1571-ruling-record-wc-write.md`, `research/cl_f35_wc/` (door drafts, measurement, plant runs, focused run), `MILESTONE_LEDGER.md` (this addendum).
