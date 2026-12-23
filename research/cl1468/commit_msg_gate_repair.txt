@@ -1,0 +1,3 @@
+F118 / CL-1468 R-CL1468-2 step 4 gate REPAIR (session A4, worktree wt-A4), committed alone after round 1's VOID record 65713800 and before round 2: scripts/mc_rcl1468_2_census_window.py keeps the summary count as n_pairs beside the pairs list (it clobbered the list and decide crashed), and --stream PATH appends each census sample and trial to a JSONL as it happens. Pre-registration bf201b6d, H, window, arms, controls and decide unchanged. Smoke-checked unscored (VOID, NO WINDOW branches; a 2-minute streamed run).
+
+Tests: none run (a gate; its round-2 run is next).

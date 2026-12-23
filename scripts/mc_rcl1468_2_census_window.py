@@ -8,6 +8,13 @@ F118 / CL-1468 (session A4, 2026-12-22). Pre-registered in `research/R-CL1468-2-
 The census is `research/cl1468/estate_census_sampler.py`'s `census()` (e406d02f), unchanged, with this gate's own process
 tree excluded. The J5 arms are the shipped gate's own, 15 s each: `kill_trial.arm_contend_journal(d, 15.0, "defer")` and
 `mc_cl351_cache_pair_journal.arm_shared(d, 15.0)`. Writes only with --record, through `gate_report.write_record`.
+
+*Dated repair, 2026-12-23 (session A4), harness only; the pre-registration, H, the window, the arms and `decide` are
+unchanged:* the first run (2026-12-22 19:19Z, 10 h) CRASHED in `decide` after its last sample and wrote no record:
+`{**_summary(pairs)}` overwrote each trial's `"pairs"` list with its count, so `decide` iterated an int. By the
+pre-registration's own rule that run is VOID. Repaired: the summary's count is `n_pairs` beside the list, and with
+`--stream PATH` every census sample and every trial (its pairs included) is appended to a JSONL file as it happens, so a
+crash can never again lose the night's evidence. Re-run once as repaired.
 """
 from __future__ import annotations
 
@@ -93,9 +100,10 @@ def _holds(p):
 
 
 def _summary(pairs):
+    """Counts beside a trial's pair list: `n_pairs`, never `pairs` (2026-12-23 repair: `pairs` clobbered the list)."""
     if not pairs:
-        return {"pairs": 0, "share_holding": None, "geomean": None}
-    return {"pairs": len(pairs), "share_holding": round(sum(_holds(p) for p in pairs) / len(pairs), 3),
+        return {"n_pairs": 0, "share_holding": None, "geomean": None}
+    return {"n_pairs": len(pairs), "share_holding": round(sum(_holds(p) for p in pairs) / len(pairs), 3),
             "geomean": round(math.exp(statistics.mean(math.log(max(p["ratio"], 1e-9)) for p in pairs)), 3)}
 
 
@@ -124,7 +132,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--hours", type=float, default=10.0)
     ap.add_argument("--record", help="a NEW record under artifacts/ (gate_report.write_record)")
+    ap.add_argument("--stream", help="append each census sample and trial to this JSONL as it happens (crash-safe)")
     a = ap.parse_args(argv)
+
+    def stream(row):
+        if a.stream:
+            with open(a.stream, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(row) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
     m = _load("_mc_cl351", "scripts/mc_cl351_cache_pair_journal.py")
     C = _load("_census", "research/cl1468/estate_census_sampler.py")
     from adaptive_apex.runtime import kill_trial as K
@@ -137,6 +153,7 @@ def main(argv=None) -> int:
         c = _census(C)
         c["at_h"] = round((s0 - t0) / 3600, 3)
         census_log.append(c)
+        stream({"row": "census", **c})
         run = run + 1 if c["heavy_cpu"] <= H else 0
         kind = None
         if controls and time.time() >= controls[0]:
@@ -151,6 +168,7 @@ def main(argv=None) -> int:
             t = {"kind": kind, "at_h": at, "census_before": c["heavy_cpu"], "census_after": after["heavy_cpu"],
                  "window_broken": kind == "window" and after["heavy_cpu"] > H, "pairs": pairs, **_summary(pairs)}
             trials.append(t)
+            stream({"row": "trial", **t})
             print(json.dumps({k: v for k, v in t.items() if k != "pairs"}), flush=True)
             run = 0
             continue
