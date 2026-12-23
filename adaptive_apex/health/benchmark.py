@@ -4216,6 +4216,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-24 ratchet counts an admitted empty-leg note against the nonconforming
     # pin (four-step counted apart, empty leg not)
     "CL-1566": "K05",
+    # the live tree's index disagrees with HEAD and a gate reads the index's
+    # view as the committed state
+    "CL-1567": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
