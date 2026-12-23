@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1550-1-kept-kinds-over-open-rows.md",
+ "rows": [
+  {
+   "key": "4e136e6c1bb703c1",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12181921/fullTextXML",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and metadata reported via tool summary, not verbatim text",
+   "run": "7c53b0f0-6efe-4760-944b-321ea4a02345"
+  },
+  {
+   "key": "7a2264eb1bb65b25",
+   "url": "https://www.cs.virginia.edu/~evans/cs551/saltzer/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Tool extraction only; two quotes returned truncated, never verbatim page text",
+   "run": "7c53b0f0-6efe-4760-944b-321ea4a02345"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7c53b0f0-6efe-4760-944b-321ea4a02345",
+   "cost_usd": 0.1410108,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

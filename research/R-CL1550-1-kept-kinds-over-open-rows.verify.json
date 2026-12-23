@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "note": "research/R-CL1550-1-kept-kinds-over-open-rows.md",
+ "claims": [
+  {
+   "key": "049c5387a634635e",
+   "claim": "Wrapper scripts/mc_cl1550_kept_rows_rep.py, committed alone at 122f7669, importing the pinned gate (blob cf0e5bff, unchanged) and run on the same build; output kept whole at research/data/R-CL1550/gate_rep_run.txt, exit 0, GATE GREEN, no di",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1550/gate_rep_run.txt",
+   "why": "GATE GREEN, empty small_sets, wrapper imports pinned gate",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "2b253348b979aceb",
+   "claim": "PIN it on the admission (tools/fold_claim.py _open_of reads a row a committed note disposes, Status not OPEN, as not open; an unreadable note subtracts nothing); and add the build's declared reach on the kept paths as a structural keep at t",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/fold_claim.py",
+   "why": "_open_of currently reads only FC.open_in; pin is proposed",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "4824ce3485329afa",
+   "claim": "The first gate's RED (section 10) stands on the record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1550/gate_run.txt",
+   "why": "First gate record ends GATE RED",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "5d3ac0fd0063b3a8",
+   "claim": "RECOMMENDATION: O1 + O4. Keep the kept-kind reading over the rows still open, as CL-1626 made it;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation only; no ruling recorded",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "64b831e370a32ce8",
+   "claim": "seed: 1550; SHIPPED (both admissions): C1 1.0, 0 false keep, 0 miss; P1 RAW-ROWS: set, false keep in set: 83, 0.6988; P2 STRUCT-CARRY: set, false keep in set: 49, 0.4082; P3 miss (all worlds): 0.0593; C4: 62/62",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1550/gate_rep_run.txt",
+   "why": "All seed 1550 figures match exactly",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "6a4253f8cf478b02",
+   "claim": "Why: it reads what 0766b79b keeps (the build), with one owner of \"open\" (R4 (a)), and it puts the check on the access (S1, complete mediation) instead of on finished rows that happen to sit beside it; measured, it keeps every cluster kept t",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/fold_claim.py",
+   "why": "40-of-40 measurement not found in any readable source",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "a2cfd85cce1ed07b",
+   "claim": "seed: 20261223; SHIPPED (both admissions): C1 1.0, 0 false keep, 0 miss; P1 RAW-ROWS: set, false keep in set: 77, 0.6753; P2 STRUCT-CARRY: set, false keep in set: 47, 0.3617; P3 miss (all worlds): 0.0618; C4: 58/58",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1550/gate_rep_run.txt",
+   "why": "All seed 20261223 figures match exactly",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "ae3e639724930521",
+   "claim": "That is his confirm, and why this is PROVISIONAL.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Limit statement; no Hussain confirm recorded in ledger",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "b1ee73887826c24e",
+   "claim": "What Hussain kept does not change under it: a build touching Sharia screening, live orders or money, or F203, is kept whether its kind is read from its open rows' cells (as before) or from the files it claims (new); what changes is that a B",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/provisional_build.py",
+   "why": "Behavioural claim; only KEPT_LOCI existence checkable",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "bfe6dfa0a661dabf",
+   "claim": "O4 is refined to read, at the claim, the build's declared reach: the files and --fn units the claim names, and the cluster's own files (its declared surface, what --from-forecast claims); each path on KEPT_LOCI keeps by STRUCTURE (never cle",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "tools/fold_claim.py",
+   "why": "Proposed design; not present in current code",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "dc521efc51d5b3e3",
+   "claim": "What it shows: where O2 or O3 decides differently from the shipped reading, it is wrong toward a false keep in 36-70% of those worlds (the rest of its differences are the reach misses P3 also shows); the shipped reading is exact against the",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1550/gate_rep_run.txt",
+   "why": "36-70% range and exact SHIPPED match; truth source unchecked",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "f7a7a7df325dfedf",
+   "claim": "Refined. O2 and O3 are dropped: each refuses the row's own case (F68's CL-1484) on finished work, and O2 re-opens CL-1626's reading for one consumer (two owners of \"open\" again).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Recommendation text; no ledger record of CL-1550 ruling",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  },
+  {
+   "key": "fde1dbce9713edf6",
+   "claim": "For his confirm, routed through amos-assistant: R-CL1550-1, PROVISIONAL.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No CL-1550 ledger entry; routing not checkable",
+   "run": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "4f84b0f4-dca2-4bf5-bc03-c006a6a1cdc4",
+   "cost_usd": 0.2724757,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-23"
+  }
+ ]
+}
