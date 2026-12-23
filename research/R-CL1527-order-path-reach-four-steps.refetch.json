@@ -6,36 +6,43 @@
    "key": "2457ac1f92283d33",
    "url": "https://arxiv.org/abs/2103.00587",
    "verdict": "SUMMARY-ONLY",
-   "why": "Both fragments seen only via extractor output",
-   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+   "why": "both quotes only via ar5iv fetch summary, not raw text",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
   },
   {
    "key": "2f4e8eb39b152264",
    "url": "https://arxiv.org/abs/2012.01198",
    "verdict": "UNFETCHABLE",
-   "why": "Only abstract page returned; full text unreadable",
-   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+   "why": "abstract lacks quotes; PDF body unreadable binary",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
   },
   {
    "key": "3602719050747616",
    "url": "https://peps.python.org/pep-0669/",
    "verdict": "SUMMARY-ONLY",
-   "why": "Both fragments seen only via extractor output",
-   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+   "why": "quotes returned only as summarizer excerpts",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
   },
   {
    "key": "40f2befa2d9a681d",
    "url": "https://arxiv.org/html/2403.00539v1",
    "verdict": "SUMMARY-ONLY",
-   "why": "Quote and 39-project context seen only via fetch summary",
-   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+   "why": "51% sentence seen only via tool summary; 39 of 50 consistent",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
+  },
+  {
+   "key": "55ab7d57eef2b8da",
+   "url": "https://nedbatchelder.com/blog/202312/coveragepy_with_sysmonitoring.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quotes returned only as summarizer excerpts",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
   },
   {
    "key": "c5f9c6ddad5dcb60",
    "url": "https://arxiv.org/html/2305.02886v4",
    "verdict": "SUMMARY-ONLY",
-   "why": "Both fragments seen only via extractor output",
-   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+   "why": "abstract fragments quoted by summarizer; full sentences not seen",
+   "run": "9e25fc28-f8ad-44aa-8799-12c60e173867"
   }
  ],
  "runs": [
@@ -47,6 +54,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 5
+  },
+  {
+   "session_id": "9e25fc28-f8ad-44aa-8799-12c60e173867",
+   "cost_usd": 0.15038870000000004,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
   }
  ]
 }
