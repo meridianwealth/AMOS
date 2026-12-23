@@ -135,3 +135,51 @@ agree that the register had one lock and one writer outside it. The leg that
 disagreed was the commit route: it refused the commit-first form of the CL-1571 fix,
 and that refusal is why the shipped form writes and then restores inside one hold
 of the lock.
+
+## Follow-up, 2026-12-23 18:50Z (session A12): HC-39d red, the lock moved to its own owner
+
+**Route.** The defect claim: `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door`
+is RED since a1d0339e3. FILE `adaptive_apex/governance/ruling_record.py`, QUOTE (line 1417 at
+b676cc8e): `from adaptive_apex.governance import fault_intake as FI`. Step 2 answered: the
+test's own docstring, "nothing under `adaptive_apex/` and no loop or runner in `scripts/`
+imports it". A15's focused run at e78ccc08 recorded the same red as PEER on this build.
+
+**Differential.** (a) The test is too broad: a module that only takes the door's lock is not
+an emitter, so the check should allow it. (b) The lock is in the wrong module: the lock is
+shared infrastructure that four writers take, and it lived inside the door, so reaching it
+meant importing the door's row writers too. (b) is the reading built. It needs no change to
+the check (R3: nothing about the check changes in the same act as a build). It also takes the
+door's writers out of ruling_record's reach, which (a) would not.
+
+**Gap.** The lock has no owner of its own. Today any writer that must serialise with the door
+imports the whole door, and HC-39d cannot tell that writer from an emitter.
+
+**Classification.** Engineering only. No money, venue, universe, compliance, amendment,
+append-only rewrite, external send or new number. No ruling.
+
+**Pre-mortem.** If this fix has failed in a month, the likely cause is a split lock: the move
+leaves two DOOR_LOCK names (`fault_intake.DOOR_LOCK` and `door_lock.DOOR_LOCK`), and a test or
+caller that patches only one gets a second lock file, which brings CL-1567's lost row back. It
+is guarded twice. First, fault_intake re-exports the owner's objects by name
+(`FI.door_lock is DL.door_lock`). Second, a twin test shows that the door holding the lock
+blocks ruling_record's default lock. The world fixture patches both names. Remaining
+exposure: `door_lock(path=DOOR_LOCK)` binds its default when the module is defined. Every
+caller in tools/ and scripts/ passes the path explicitly (grep at b676cc8e: log_fault,
+register_order, residual_backlog, mc_fault_intake), and ruling_record reads the owner's name
+when it is called.
+
+**Measurement.** Plant on HEAD b676cc8e bytes (`git show`, no checkout):
+research/cl1570_hc39d/plant_on_head.txt names the import. The built tree is in
+research/cl1570_hc39d/focused.txt.
+
+**Simulation leg:** none. No figure, threshold or policy moves; the planted run is the leg
+(tests/test_f35_door_lock_owner.py: plant RED on HEAD, twins green).
+
+**Break test (seven items).** Reused holdout, hindsight labels, small N, uncounted trials and
+cost differences do not apply: no statistic. Settled ruling re-opened: none, because
+CL-1570's lock and hold are unchanged. Existing module duplicated: none. The primitive moved;
+it was not copied (fault_intake's copy is deleted and re-exported).
+`append_census.DECLARED_SITES` follows the move.
+
+**Agreement:** the test's docstring, A15's PEER attribution and the AST read of HEAD agree on
+the one import. Nothing disagreed. Residual: none.

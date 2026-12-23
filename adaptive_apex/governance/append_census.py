@@ -109,8 +109,9 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
         ("OWN_LOCK", "inside its own msvcrt lock on str(LEDGER) + '.lock', the sidecar append_line "
                      "and open_append take"),
     # ---- NO_WRITE: opened to hold an OS lock or to fsync; no row is written
-    ("adaptive_apex/governance/fault_intake.py", "door_lock", 'with open(path, "a+b") as lk:'):
-        ("NO_WRITE", "the door's lock handle (DOOR_LOCK); _lock(lk) on it, nothing written"),
+    ("adaptive_apex/governance/door_lock.py", "door_lock", 'with open(path, "a+b") as lk:'):
+        ("NO_WRITE", "the door's lock handle (DOOR_LOCK, owned here since the F35 follow-up; "
+                     "fault_intake re-exports it); _lock(lk) on it, nothing written"),
     ("adaptive_apex/governance/close_queue.py", "waiter_alive", 'fh = open(p, "a+b")'):
         ("NO_WRITE", "probes the waiter lock (WAITER_LOCK_REL) with _lock; nothing written"),
     ("tools/close_queue.py", "_try_runner_lock", 'fh = open(p, "a+b")'):

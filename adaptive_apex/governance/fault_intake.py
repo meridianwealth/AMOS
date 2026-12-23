@@ -201,50 +201,14 @@ class Problem:
 
 # --------------------------------------------------------------------- lock
 
-#: The door's lock lives in the REPO, so the vault gains no stray file, and it
-#: ends `.md.lock` so `.gitignore`'s `*.md.lock` (the locked-append sidecars,
-#: I53) keeps it out of every commit. It serialises door against door; a writer
-#: that skips the door is caught by the mtime guard, which refuses.
-#: CL-657 (F27, 2026-11-11): the lock lives under the LIVE root, never the
-#: running tree's — since ARCH-06 §28.F every session works in its own
-#: worktree, a worktree's `data/` is its own folder, and a LockFileEx lock is a
-#: lock on ONE file, so a repo-relative lock was one lock per tree and two
-#: doors in two trees never waited on each other.
-DOOR_LOCK_REL = Path("data") / "fault_intake" / "fault_log.md.lock"
-
-
-def door_lock_path(repo: Path = REPO) -> Path:
-    """The one door lock every tree shares: under the live root (a linked
-    worktree answers its repository's main tree; `live_root` is the one
-    resolver)."""
-    from adaptive_apex.governance import live_root as _LR
-    return _LR.live_root(repo) / DOOR_LOCK_REL
-
-
-DOOR_LOCK = door_lock_path()
-
-
-@__import__("contextlib").contextmanager
-def door_lock(path: Path = DOOR_LOCK, timeout: float = 60.0):
-    import time
-    from adaptive_apex.governance.locked_append import (AppendLockTimeout,
-                                                        _lock, _unlock)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    deadline = time.monotonic() + timeout
-    with open(path, "a+b") as lk:
-        while True:
-            try:
-                _lock(lk)
-                break
-            except OSError:
-                if time.monotonic() > deadline:
-                    raise AppendLockTimeout(f"no fault-log door lock in "
-                                            f"{timeout}s; nothing written")
-                time.sleep(0.005)
-        try:
-            yield
-        finally:
-            _unlock(lk)
+#: F35 / CL-1570 follow-up (2026-12-23): the door's lock is OWNED by
+#: `adaptive_apex/governance/door_lock.py` (read its docstring: CL-657's live-root
+#: placement and the `.md.lock` ignore rule moved with it), so a writer that must
+#: serialise with the door (`ruling_record`) takes the lock without importing the
+#: door, which HC-39d forbids. Re-exported by name: every `FI.door_lock` /
+#: `FI.DOOR_LOCK` caller takes the same file, `FI.door_lock is door_lock.door_lock`.
+from adaptive_apex.governance.door_lock import (DOOR_LOCK, DOOR_LOCK_REL,  # noqa: E402,F401
+                                                door_lock, door_lock_path)
 
 
 # ---------------------------------------------------------------- encoding

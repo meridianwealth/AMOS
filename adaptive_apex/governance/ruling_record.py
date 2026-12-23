@@ -1410,12 +1410,15 @@ WC_REBUILDS = 3
 
 
 def _door_lock(lock=None):
-    """CL-1570: the fault door's own lock (`fault_intake.door_lock`, under the LIVE root, CL-657),
-    the one the door, `tools/register_order.py` and `tools/residual_backlog.py` already take
-    around every write of the register's working copy. Read at call time, so a test's
-    `monkeypatch` of `fault_intake.DOOR_LOCK` is honoured."""
-    from adaptive_apex.governance import fault_intake as FI
-    return FI.door_lock(lock if lock is not None else FI.DOOR_LOCK)
+    """CL-1570: the fault door's own lock (under the LIVE root, CL-657), the one the door,
+    `tools/register_order.py` and `tools/residual_backlog.py` already take around every write
+    of the register's working copy. Taken from its owner, `adaptive_apex/governance/door_lock.py`,
+    never through the door module: HC-39d (`tests/test_fault_intake.py`
+    `test_nothing_unattended_can_call_the_door`) forbids this package importing the door, and
+    the door re-exports the same lock (F35 follow-up, 2026-12-23). Read at call time, so a
+    test's `monkeypatch` of `door_lock.DOOR_LOCK` is honoured."""
+    from adaptive_apex.governance import door_lock as DL
+    return DL.door_lock(lock if lock is not None else DL.DOOR_LOCK)
 
 
 def _build_wc(now: str, p: Plan) -> str:

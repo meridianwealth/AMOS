@@ -77,6 +77,8 @@ def world(register, tmp_path, monkeypatch):
     (repo / "MILESTONE_LEDGER.md").write_text(led + "\n\n" + BLOCK.replace("CL-279", row), encoding="utf-8")
     lock = tmp_path / "door" / "fault_log.md.lock"
     monkeypatch.setattr(FI, "DOOR_LOCK", lock)          # never the live door lock
+    from adaptive_apex.governance import door_lock as DL
+    monkeypatch.setattr(DL, "DOOR_LOCK", lock)          # its owner, which ruling_record reads
     p = RR.plan(str(repo), str(vault), 99001, [row], on="2026-10-17", by="t")
     assert p.changed == [row]
     return {"vault": vault, "repo": repo, "row": row, "text": text, "plan": p, "lock": lock,
