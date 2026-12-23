@@ -1,0 +1,8 @@
+fetched 2026-12-23 by session A2 with curl; quotes checked by exact substring after whitespace collapse
+S1 bytes 10163 sha256 e5745174bf35c9c5eb16c76385ed21543989b33de0e9e957a2616b5cb31bde93
+S2 bytes 52744 sha256 d034e50ee4a0b29458668ad513e26799a323b4725c169717eb7b97335a330d2c
+S1 FOUND 'Current forks will remain public and will be detached from this repository.'
+S1 FOUND 'Public forks are not made private.'
+S2 FOUND 'only receive changes when:'
+S2 FOUND 'Commits are pushed to the upstream GitLab repository.'
+S2 FOUND 'Push mirrors passively receive copies of the commits made to the upstream repository.'

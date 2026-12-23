@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "note": "research/R-CL1629-1-acknowledge-private-id-hits.md",
+ "claims": [
+  {
+   "key": "08b2c13ac3afbb58",
+   "claim": "O1 done;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "O1 is his GitHub act; no record of completion",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "12145317da3a6bdd",
+   "claim": "Two lines of code plus the entries, built on his yes; the reasons of section 3 stand (the remote already holds the value;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Fragmentary plan; only history retaining the value is recorded",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "1e600c8addede009",
+   "claim": "O3 is PROVISIONAL (R-CL1129-1, addendum 1862, awaiting his confirm), so \"never acknowledged\" is a provisional design, not a ruled one.",
+   "verdict": "STALE",
+   "said": "STALE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1863 records R-CL1129-1 RULED 2026-12-22, O1 and O2",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "31f3bb8d4bc05cd0",
+   "claim": "py -3.14 scripts/mc_r_cl1629_1_ack.py --fresh 20261223, 2026-12-23 ~21:05Z; record artifacts/R-CL1629-1/gate_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "Script and record exist; run time not recorded",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "592b8448a1b37db0",
+   "claim": "Arm: b red plants; Result: 12 of 12 perturbed entries leave their hit standing. PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "Arm b: plants 12, red 12, pass",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "6c1d46136cbc4468",
+   "claim": "Decision rule applied: (a)-(d) PASS, so the restated recommendation of section 5 stands.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "All arms pass; verdict PASS",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "8c9e355d54859e90",
+   "claim": "Arm: d leak; Result: the value occurs nowhere in output or record (0 id-shaped strings in the record). PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "Arm d pass true; id-string count not itself recorded",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "d5e0126ccf284030",
+   "claim": "RECOMMEND (restated): admit private_id to the acknowledge route, exactly, and acknowledge the three hits. validate_acknowledged accepts kind private_id (not private_id_message: a commit message has no line, and none is in this range); ackno",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "private_id rejected as unknown kind; exact-tuple match in acknowledged_by",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "dc8a5ef37d85e089",
+   "claim": "Arm: c disarmed control; Result: repo 2, vault 1 hits stand, as measured in step 1. PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "Arm c: repo 2, vault 1 left, pass",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  },
+  {
+   "key": "e6391f0542fcc659",
+   "claim": "Arm: a healthy (private_id admitted); Result: repo 0 hits left, vault 0 left; exactly the three acknowledged. PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "Arm a: left 0/0, acknowledged 3, pass",
+   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4",
+   "cost_usd": 0.38493270000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

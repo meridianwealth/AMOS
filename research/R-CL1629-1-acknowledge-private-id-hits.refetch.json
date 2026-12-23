@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-CL1629-1-acknowledge-private-id-hits.md",
+ "rows": [
+  {
+   "key": "8a7a8d957f3126f2",
+   "url": "https://docs.gitlab.com/user/project/repository/mirror/push/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Timing seen only via summary; no verbatim text, row has no quote",
+   "run": "713007eb-a44c-4fb2-ad5b-fa53af87f9a0"
+  },
+  {
+   "key": "fc024e97baada309",
+   "url": "https://raw.githubusercontent.com/github/docs/main/content/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only a tool summary seen; no verbatim text, row has no quote",
+   "run": "713007eb-a44c-4fb2-ad5b-fa53af87f9a0"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "713007eb-a44c-4fb2-ad5b-fa53af87f9a0",
+   "cost_usd": 0.12653740000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

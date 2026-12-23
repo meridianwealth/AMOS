@@ -189,3 +189,13 @@ run day, used only to order the plants.
 `private_id` to `validate_acknowledged` exactly, and add the three entries, both on his yes. The
 alternative is K3, keep refusing. The arm proves the entries pass these three hits and nothing perturbed;
 it does not prove the push then runs, because G1 and G5 were out of scope and not run.
+
+*Dated correction, 2026-12-23 ~21:20Z (V1 run e2bd2da3 found it STALE, checked against the ledger):* section 5
+says O3 is *"PROVISIONAL (R-CL1129-1, addendum 1862, awaiting his confirm)"*. That is stale. Addendum 1863
+records R-CL1129-1 RULED on 2026-12-22, its recommendation being O1 + O3 now, O2 at his word. So "never
+acknowledged" is part of a RULED design, and admitting `private_id` to the acknowledge route amends it. The
+recommendation is unchanged, and it is his to make for that reason too. *Quotes checked:* the R1 re-fetch saw
+only summaries (SUMMARY-ONLY, both rows). Both pages were fetched with curl the same evening (HTTP 200) and all
+five quotes of step 2 were found verbatim: `research/data/R-CL1629-1/quote_check.out`, which carries each
+page's sha256. *O1 done* rests on Hussain's answer relayed by amos-assistant (2026-12-23 ~20:40Z), which no
+record yet carries (V1 UNVERIFIABLE, listed in the ask).
