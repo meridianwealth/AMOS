@@ -1,0 +1,81 @@
+CL-36	VERIFIED	register quote found; f33d2db7 is an ancestor; L05 reads DONE
+CL-106	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-686	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-716	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-784	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-962	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1108	VERIFIED	addenda 1778 and 1863 quotes and the LIMIT trigger found; 3c869d23 is cited as the build, not claimed as an ancestor (it is not an ancestor of 0ba5bb7e)
+CL-59	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-743	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1411	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-266	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-301	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-335	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-357	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-410	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-632	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-746	VERIFIED	addendum 1276 LEFTOVERS quote found; carrier CL-286 reads OPEN; the 2026-11-17 triage note (ledger line 104875) sends 1276's P1-P5 (F53) to the four steps; no later ratification found
+CL-780	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-920	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1153	FAILED	carrier CL-1218 does not read OPEN: register CL-1218 last cell reads 'FIXED 2026-12-23 (session A4, F118, build b676cc8e ...)'. The addendum 1863 ruling quote was found, and scripts/mc_rcl616_7_tracker.py and _v2.py exist (_v3 too)
+CL-1293	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-33	VERIFIED	register and ledger quotes found; L62 reads DONE; carrier CL-221 reads OPEN
+CL-528	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-960	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1066	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1154	VERIFIED	register and 1924 quotes found; c4353c67 confirmed NOT an ancestor of 0ba5bb7e, as stated
+CL-03	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-38	VERIFIED	register and ledger quotes found; CL-895 FIXED with 84ef5d7c; L01 reads DONE
+CL-72	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-364	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-415	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-536	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-560	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-692	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-717	VERIFIED	ledger and register quotes found; CL-742 cell quotes found; carrier CL-1586 reads OPEN
+CL-850	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1073	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-39	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-311	VERIFIED	quotes found in the ledger and register; tools/fold_clusters.py:291 rows include "311"; benchmark.py:810 "CL-311": "K01" confirmed
+CL-449	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-537	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-604	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-637	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-821	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-852	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1424	VERIFIED	register reads FIXED PROVISIONAL under addendum 1709, whose heading names CL-1424 BUILT PROVISIONAL under R-CL1142-1; the 1924 ratification quote found; 1709's other LEFTOVERS are a LIMIT and RULING CL-1142
+CL-41	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-186	VERIFIED	tests/test_f47_held_book_series.py:162 SHRUNK TO EMPTY note and :166 HAND_READERS: set = set() confirmed; bd1f25b0f exists (F47, L33 (b) finished); L33 reads DONE
+CL-219	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-278	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-669	VERIFIED	ledger quote found; bc799c877 subject matches; dispatcher.py:704 comment confirmed
+CL-694	VERIFIED	ledger quotes found; id_registry.py:2853 "694": FOLDED_DONE; CL-503 FIXED in 91ff6263; d6118f40 is an ancestor of 0ba5bb7e
+CL-187	VERIFIED	quotes found; e99e9427 is an ancestor; L41 reads DONE
+CL-376	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-486	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-569	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-608	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-643	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-732	VERIFIED	ledger quotes found; id_registry.py:2573 line confirmed; d702ec8c is an ancestor; d3a3a2e is a vault-repo commit for CL-732
+CL-770	VERIFIED	ledger quotes found; of the 14 rows, CL-19 and CL-77 read OPEN and the other 12 read FIXED/FOLDED/BUILT (CL-15 and CL-97 BUILT PROVISIONAL, CL-92 PARTLY BUILT); id_registry.py:2586 "770": FOLDED_DONE; carriers CL-19 and CL-77 read OPEN
+CL-972	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1082	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-224	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-282	VERIFIED	ledger quotes found; addenda 838, 839 and 841 each read 'CL-330 ruling 1/2/3 (F93, R-CL282-2) RULED by Hussain'; 375f919 is an ancestor; L79 reads DONE
+CL-772	VERIFIED	ledger quotes found; id_registry.py:2587 line confirmed; eabcf28 is a vault-repo commit; register CL-772 reads FIXED
+CL-1012	FAILED	the basis says CL-1524 (OPEN) carries the fresh_collapsed question, but register CL-1524 reads '~~OPEN~~ BUILT PROVISIONAL 2026-12-23 (F236, session A6 ...)'. The addendum 1467 quotes were found in the ledger
+CL-51	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-901	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-290	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-379	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-464	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-574	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-703	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-874	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-193	VERIFIED	pbo.py:300 RETIRED 2026-11-18 (CL-775) confirmed; id_registry "775": FOLDED_DONE confirmed; L32 reads DONE
+CL-242	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-328	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-523	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-777	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-836	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
+CL-1451	VERIFIED	all quoted text found in the ledger or register (normalised for markup and struck text); every named sha is an ancestor of 0ba5bb7e; every referenced CL row reads as stated in the register
