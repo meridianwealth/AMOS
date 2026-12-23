@@ -1,0 +1,3 @@
+fetched 2026-12-23 pairs 1441 usd bases 670 False True
+kraken crypto nodes 556 absent from AssetPairs 21
+['ACX-USD', 'AI3-USD', 'CKB-USD', 'CLV-USD', 'EOS-USD', 'ESX-USD', 'HOUSE-USD', 'IOTA-USD', 'KEY-USD', 'KIN-USD', 'KOBAN-USD', 'KP3R-USD', 'NTRN-USD', 'OMNI-USD', 'SIDEKICK-USD', 'SLAY-USD', 'THETA-USD', 'U2U-USD', 'VELODROME-USD', 'XION-USD', 'YALA-USD']

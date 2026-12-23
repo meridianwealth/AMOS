@@ -270,6 +270,69 @@ def read_listing(route: str, cache_dir) -> Tuple[VendorListing, str]:
                          note=f"{path.name} fetched {on}"), on
 
 
+# ==========================================================================
+# F314 / CL-1604 — A TOKEN MIGRATION IS NOT AN EXIT.
+# ==========================================================================
+#
+# THE GAP, NAMED (R3). The status is matched to the venue listing by
+# symbol, and nothing knew a rename: EOS, which Kraken migrated one-to-one
+# to Vaulta (A), read as a plain departure the day it left AssetPairs, with
+# no link to A-USD, so a departure count read the rename as an exit and the
+# point-in-time record lost the link between the two tickers.
+#
+# WHAT THIS DOES. The STATUS is unchanged: `delisted` is the venue's own
+# word ("we delisted all EOS spot markets"), and a breadth build as of a
+# date must still see the old ticker leave. What changes is the RECORD:
+#   * a departure of a declared migration's old ticker, on or after the
+#     migration date, on the migration's own route, carries `migrated_to`,
+#     `migrated_on` and `migration_source`, and its reason says so;
+#   * the snapshot carries `migrations`: each declared migration whose old
+#     ticker is a node, with whether the successor is a node and listed;
+#   * `exits` is the departure list less migrations: the one count of
+#     names that left without a successor.
+# WHAT IT DOES NOT DO. It does not infer a rename (no symbol similarity, no
+# vendor field: Kraken's AssetPairs carries none). Each migration is
+# DECLARED below from the venue's own notice, quoted; an undeclared rename
+# still reads as an exit, which is the conservative direction.
+
+
+@dataclass(frozen=True)
+class Migration:
+    old: str          # the node's instrument before
+    new: str          # its successor's instrument
+    route: str        # the listing route that speaks for both
+    on: str           # ISO date the venue delisted the old ticker
+    ratio: str        # conversion, as the venue states it
+    source: str       # the venue's own notice
+    quote: str        # the notice's words, verbatim
+
+
+#: Declared venue migrations. Each is the venue's own notice, read whole.
+MIGRATIONS: Tuple[Migration, ...] = (
+    Migration(
+        old="EOS-USD", new="A-USD", route=ROUTE_KRAKEN, on="2025-07-14", ratio="1 EOS : 1 A",
+        source="https://support.kraken.com/articles/eos-transition-to-vaulta",
+        quote=("on July 14, 2025 at 2PM UTC, we delisted all EOS spot markets (EOS/USD, "
+               "EOS/EUR, EOS/USDT, EOS/USDC) ... We worked with the EOS Network to migrate "
+               "the balance of eligible users who held EOS at the time of the delisting. A was "
+               "distributed to users by July 21, 2025, at the conversion rate of 1 EOS : 1 A.")),
+)
+
+
+def migration_of(instrument: str, route: Optional[str], on: str) -> Optional[Migration]:
+    """The declared migration that explains `instrument` leaving `route` on
+    `on`, or None. A departure dated before the migration is not it."""
+    for m in MIGRATIONS:
+        if m.old == instrument and m.route == route and str(on) >= m.on:
+            return m
+    return None
+
+
+def exits(records: Iterable[Mapping]) -> List[Mapping]:
+    """Departure records less those that are declared migrations."""
+    return [r for r in records if not r.get("migrated_to")]
+
+
 def _snapshot_files(out_dir) -> List[Tuple[str, _Path]]:
     out = []
     for p in sorted(_Path(out_dir).glob("universe_u-*.json")):
@@ -379,6 +442,23 @@ def write_snapshot(snapshot, *, out_dir, cache_dir) -> _Path:
             r["reason"] += (f"; first derived reading of the {route} "
                             "listing: the venue stopped listing it on or "
                             f"before {r['on']}, date unknown")
+        # CL-1604: a declared migration's old ticker leaving is recorded
+        # with its successor, so no reader counts it as an exit.
+        mig = (migration_of(r["instrument"], route, r["on"])
+               if r["status"] == DELISTED else None)
+        if mig is not None:
+            r["migrated_to"] = mig.new
+            r["migrated_on"] = mig.on
+            r["migration_source"] = mig.source
+            r["reason"] += (f"; a token migration, not an exit: the venue migrated it "
+                            f"{mig.ratio} to {mig.new} on {mig.on} ({mig.source})")
+    listed_now = {str(n.get("instrument")) for n in today["nodes"]
+                  if n.get("status") == LISTED}
+    migrations = [{"old": m.old, "new": m.new, "route": m.route, "on": m.on,
+                   "ratio": m.ratio, "source": m.source,
+                   "successor_in_universe": m.new in by_name,
+                   "successor_listed": m.new in listed_now}
+                  for m in MIGRATIONS if m.old in by_name]
     nodes = tuple(InstrumentNode(**{k: v for k, v in n.items()
                                     if k in ("instrument", "venue",
                                              "asset_class", "market",
@@ -390,6 +470,7 @@ def write_snapshot(snapshot, *, out_dir, cache_dir) -> _Path:
     path = _Path(out_dir) / f"universe_u-{on}.json"
     save(record, path, extra={"departures": past + new,
                               "listing_basis": basis,
+                              "migrations": migrations,
                               "relisted": sorted(
                                   str(n["instrument"]) for n in today["nodes"]
                                   if n.get("relisted"))})
