@@ -462,6 +462,32 @@ def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[s
     return out
 
 
+def seed_landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[str]], commit_day) -> List[str]:
+    """F236 / CL-1524, PROVISIONAL R-CL1524-1 (A13's four-step note research/R-CL1524-fresh-collapsed-four-steps.md,
+    READY; gate scripts/mc_cl1524_collision_guard.py, 7 of 7 post-12-01 collisions caught at writing, 0 false
+    refusals). A NEW or CHANGED `scripts/mc_*.py` R24 declaration whose fresh seed equals a fixed seed on a run
+    day ON OR AFTER `commit_day` is refused, naming the days, while its author is still in the session. An
+    unchanged declaration is never read here: the declarations at the build are grandfathered (the cutover),
+    and a collision day before the commit day can only be a replay, which the run-time `fresh_collapsed`
+    record (CL-1004) keeps. It changes no verdict and adds no number. `commit_day` is a parameter (S8)."""
+    from adaptive_apex.governance import r24_seeds as RS
+    day = str(commit_day)[:10]
+    out = []
+    for path, text in sorted(texts.items()):
+        name = path.replace("\\", "/")
+        if text is None or not (name.startswith("scripts/mc_") and name.endswith(".py") and name.count("/") == 1):
+            continue
+        decl = RS.r24_of_source(text)
+        if decl is None or decl == (RS.r24_of_source(heads.get(path) or "") if heads.get(path) else None):
+            continue
+        days = [d for d in RS.collision_days(decl) if d >= day]
+        if days:
+            out.append(f"{path}: its R24 fresh seed collapses into a fixed seed on {', '.join(days)} (on or after "
+                       f"this commit's day {day}): the fresh leg would not run on those days (R-24, addendum 549). "
+                       f"Pick fixed seeds that are no run day, or a fresh seed of another kind (CL-1524)")
+    return out
+
+
 _CITED_NOTE = re.compile(r"research/(R-[A-Za-z0-9_.\-]+\.md)")
 
 

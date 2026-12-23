@@ -1,0 +1,7 @@
+scripts/mc_cl1565_learned_linear.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23 (on or after this commit's day 2026-12-23)
+scripts/mc_cl1565_meta_label.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23 (on or after this commit's day 2026-12-23): th
+scripts/mc_cl1565_panel.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23 (on or after this commit's day 2026-12-23): the fre
+scripts/mc_cl1565_regime_selection.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23 (on or after this commit's day 2026-12-2
+scripts/mc_cl1565_weighted_ensemble.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23 (on or after this commit's day 2026-12-
+scripts/mc_f67_rule_forms.py: its R24 fresh seed collapses into a fixed seed on 2026-12-23, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-27, 
+gates at HEAD that would be refused IF newly written today: 6

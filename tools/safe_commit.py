@@ -428,6 +428,11 @@ def _land_in(a, repo, estate, message, blobs, ledger, base, in_turn, tmpdir) -> 
         # LANDS: its own files first (landing_reasons does that), then HEAD's
         read_landed = lambda path: CG.show(repo, p.expected, path)    # noqa: E731
         p.reasons.extend(R24C.landing_reasons(heads, texts, read_landed))
+        # F236 / CL-1524 (PROVISIONAL R-CL1524-1): a new or changed gate seed declaration that collapses its
+        # fresh seed into a fixed one on a run day from this commit's day on is refused while its author is
+        # here. The commit's day is the clock the commit itself carries (UTC); the guard takes it as a parameter
+        import datetime as _dt
+        p.reasons.extend(R24C.seed_landing_reasons(heads, texts, _dt.datetime.now(_dt.timezone.utc).date()))
         # F249 / CL-923: the ask-readiness reading of a research note's step headings, printed at the
         # commit that lands them, while a heading is still cheap to write readably. It refuses nothing.
         from adaptive_apex.governance import ask_readiness as AR
