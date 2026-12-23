@@ -183,3 +183,22 @@ pools every fit bar regardless of date: K4 RED on the two-series panel).
 One seed (20261223) for worlds and pairs; MG's seeds as §2; `--run-on` recorded;
 no clock in any path. Heavy run (MG over 1,038 series) is scheduled for the
 off-peak hours, as addendum 1958 directs, with `--workers` stated in the record.
+
+## Dated note, 2026-12-23 (session A11), BEFORE the gate is written or any world is run: K3 has no bite for its uncounted plant, so K3b is added
+
+Found by reading §4 against §2 while designing the gate, not from any run. K3
+runs SPA on the TEST span for a winner chosen on the FIT span, so on the test
+span the winner is an unselected rule: its size is controlled even with no pool,
+and `--plant-uncounted` (pool = one rule) cannot turn K3 RED. §4's prediction
+that it would is wrong. Added, not substituted (K3 stays as written):
+
+- **K3b (the judge counts the search where it happened):** in N-worlds, SPA on
+  the FIT span with candidate = MS's winner and pool = the other 2,169 rules;
+  the pass share ≤ 0.05 + 3 binomial se (100 worlds, 300 resamples).
+  `--plant-uncounted` (pool = the second-best fit rule alone) must turn **K3b**
+  RED; K3 is reported under the plant, not gated.
+
+Two details fixed now, before the gate: in the WORLDS the SPA benchmark is cash
+(the method's stated default, `hansen_spa.spa_test`), because the worlds carry
+no family set; on the real panel it is B as §2 says. The zero-cost sensitivity
+(§5) is computed for MS and B only (MQ and MG are not re-run at zero cost).
