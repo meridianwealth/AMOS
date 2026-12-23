@@ -347,3 +347,60 @@ build owes; until it lands, the record is kept and its absence is surfaced, not 
 registry the authority and only the order of the screening shelves was unwritten; E5 because the
 sanctions duty binds Hussain personally and only a dated record of his review demonstrates it (G6),
 while T1 paper deals nothing. **Simulation leg:** `scripts/mc_r_f358_screening_validity.py` (step 4).
+
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+**Gate:** `scripts/mc_r_f358_screening_validity.py`, to be committed ALONE after this section, printing
+one JSON object to stdout and writing nothing; the results commit saves that output under
+`artifacts/mc_r_f358/`. Seeds: fixed 358 and 20261224, and one fresh 32-bit seed drawn from the OS at
+run time and printed. Every number below is fixed before the gate exists.
+
+**Leg A — R-CL1205-1, validity on a changing screen (simulation).** N = 2,000 synthetic instruments,
+horizon 730 days. Each has a true status (eligible / not) that flips as a Poisson process at rate
+lambda per year, lambda in {0.08, 0.20, 0.40} (chosen a priori: from one flip in twelve years to one
+in two and a half; no source measures a per-instrument flip rate for our classes — G4 says verdicts
+"fluctuate", G2/G3 re-screen quarterly — so lambda is a grid, not an estimate). Every instrument is
+screened correctly on day 0. Policies:
+- NONE: the day-0 verdict stands forever (the register today).
+- V1: 120-day window, a lapsed answer falls through to an undated answer equal to the day-0 verdict
+  (6.3's fall-through). RED plant.
+- RUBBER: 120-day window, the re-screen restamps the old verdict without reading the truth (pre-mortem 3). RED plant.
+- V6: 120-day window; at lapse, testing is held D days, then a true re-screen reads the current status
+  and opens a new 120-day window. D = 14 days (the approval pack's 10-business-day target resolution,
+  `eligibility_registry.HOLD_TARGET_RESOLUTION_DAYS`, primary source cited there). GREEN twin of V1
+  and RUBBER: same path, the one difference being a true re-screen at lapse.
+- W184: as V6 with a 184-day window (the registry's provisional six months).
+Metrics per instrument-year: WRONG = days testing is allowed while the true status is not eligible;
+HELD = days held at a lapse.
+Criteria (all on every seed):
+- K1: V6 WRONG <= 0.5 x NONE WRONG at every lambda.
+- K2 (plants RED): V1 WRONG and RUBBER WRONG each >= 0.95 x NONE WRONG at every lambda (the gate sees
+  them as no expiry at all).
+- K3: V6 WRONG <= W184 WRONG at every lambda.
+- K4: V6 HELD <= 45 days per instrument-year (derived: D / (120 + D) x 365 = 38.1; 45 allows sampling).
+**Prediction:** K1-K4 hold; V6 WRONG is about 1/4 to 1/3 of NONE's at lambda 0.20.
+
+**Leg B — R-CL1255-1, the one answerer, replayed on the frozen measured state.** Inputs, committed
+before this section: `research/data/R-F358/member_dates.json` (46 forward members, their newest dated
+answer and shelf) and `stores_2026-12-23.json` (the 4 registry records). The gate implements S-E's
+order: (1) a registry record covering the date governs and is never rescued; (2) else the newest
+in-date (120-day) screening answer across register and buckets, testing only; (3) else NO_RECORD.
+Plants: P-RESCUE (a planted register PASS for BTC-USD rescues its EXPIRED registry record for an
+order) and P-FALLTHROUGH (a lapsed answer falls through to the undated universe) — each must change
+the answer the gate's checker expects, i.e. RED. GREEN twin: S-E on the unplanted state.
+Criteria: B1 the twin gives an order answer of BLOCKED for BTC-USD/kraken on 2026-12-23; B2 both
+plants RED; B3 the twin's held member count on 2026-12-23 is exactly 1 (BTC-USD.CC).
+**Prediction:** B1-B3 hold; on 2026-12-29 the twin holds between 1 and 11 members (the 10 register
+members can lapse; bucket answers screened 2026-10-01 stay in date to 2027-01-29).
+
+**Leg C — R-CL1206-1, the order door's reading of a status (planted run, no figure moves; 30 days is
+ARCH-06's).** A deterministic door over a synthetic record set: P-NOREADER (a status store exists and
+the door does not read it: an order on a lapsed or missing status passes) and P-LISTSTATUS (a clean
+list match sets the status, so an issuer owned over 50 percent by a designated person passes) RED;
+GREEN twin: E5's door (an in-date reviewed status required; a list match is an input only).
+Criteria: C1 both plants RED; C2 the twin refuses every lapsed, missing or unreviewed status and
+admits every in-date reviewed one.
+
+The gate exits 0 only when every criterion holds on every seed. Results are written against this
+section's commit; a criterion that fails is reported as failed, and the recommendation is restated,
+not the criterion.
