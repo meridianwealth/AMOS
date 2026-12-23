@@ -24,5 +24,13 @@
   "F120-NIGHTLY-OVER-ITS-LIMIT": "F120 is the whole-run bound and the step record, both built; this is a per-step budget that cannot be derived until the record has run for a week",
   "F107-CODE-IDENTITY": "F107 is which code a run used and where it came from; this is how long each nightly step may take, a time budget, not code identity",
   "F118-RELEASE-GATE-CLEARING": "F118 clears release gates and their own run budgets (GATE_BUDGETS_S); this is a budget per step of the health nightly, which no release gate runs"
+ },
+ "assign_to": {
+  "session": "A9",
+  "handed_by": "amos-assistant"
+ },
+ "break_tests": {
+  "F120-NIGHTLY-OVER-ITS-LIMIT": "unrelated: F120#2 tested CL-1490's emit lock (seq mint and write serialised); this row is a missing per-step time budget, a design gap no lock test could catch",
+  "F245-AUTHORITY-LADDER-NEVER-STEPS": "unrelated: F245#1 tested the authority ladder stepping once a night; this row is how long each nightly step may take, which the ladder neither reads nor sets"
  }
 }

@@ -3414,6 +3414,15 @@ CLUSTERS = (
         tier=3,
         note="logged by A14 on amos-assistant's routing (2026-12-23); ruling-held: the linkage is his number DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: F156's mechanism is a discovered instrument's basis attributed to the wrong source; this is a tail-linkage threshold applied outside its scope, sharing only the tick file; F170-SHADOW-PROMOTION-NOT-APPLIED: F170's mechanism is a shadow promotion the allocator did not apply; this is the taxonomy cut's threshold, sharing only the tick file; F327-ATTENTION-LADDER-UNWIRED: F327's mechanism is built-but-unwired code on the tick's path; this is a wired cut whose a-priori threshold lies outside its provenance's scope, and F327's close is queued with every row DONE.",
     ),
+    Cluster(
+        key="F275-NIGHTLY-STEP-BUDGET",
+        mechanism="the health nightly's steps are timed (CL-1029) but held to no budget of their own; the whole-run bound is the only limit",
+        rows=("1633",),
+        founded_on=("1633",),
+        files=("scripts/run_health_checker.py", "adaptive_apex/health/nightly_phases.py", "adaptive_apex/health/nightly_task.py"),
+        tier=3,
+        note="split from F120 / CL-1029 by A6 on 2026-12-03 at amos-assistant's route (1): F120 closes on the record half; 7 stamped nights now exist (17 on 2026-12-23), so its four steps can run DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: F107 is which code a run used and where it came from; this is how long each nightly step may take, a time budget, not code identity; F118-RELEASE-GATE-CLEARING: F118 clears release gates and their own run budgets (GATE_BUDGETS_S); this is a budget per step of the health nightly, which no release gate runs; F120-NIGHTLY-OVER-ITS-LIMIT: F120 is the whole-run bound and the step record, both built; this is a per-step budget that cannot be derived until the record has run for a week.",
+    ),
 )
 
 
