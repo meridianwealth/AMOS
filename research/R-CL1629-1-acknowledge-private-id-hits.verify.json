@@ -8,26 +8,26 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "O1 is his GitHub act; no record of completion",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "no record shows O1 done; only ruled",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "12145317da3a6bdd",
    "claim": "Two lines of code plus the entries, built on his yes; the reasons of section 3 stand (the remote already holds the value;",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Fragmentary plan; only history retaining the value is recorded",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "fragment; no source settles it",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
-   "key": "1e600c8addede009",
-   "claim": "O3 is PROVISIONAL (R-CL1129-1, addendum 1862, awaiting his confirm), so \"never acknowledged\" is a provisional design, not a ruled one.",
-   "verdict": "STALE",
-   "said": "STALE",
+   "key": "24da9cc306403949",
+   "claim": "Dated correction, 2026-12-23 ~21:20Z (V1 run e2bd2da3 found it STALE, checked against the ledger): section 5 says O3 is \"PROVISIONAL (R-CL1129-1, addendum 1862, awaiting his confirm)\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1863 records R-CL1129-1 RULED 2026-12-22, O1 and O2",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "describes a document I cannot see; 1862 provisional confirmed",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "31f3bb8d4bc05cd0",
@@ -35,8 +35,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "Script and record exist; run time not recorded",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "record exists at path; run time not recorded",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
+  },
+  {
+   "key": "4d8cb86fbaf1478a",
+   "claim": "Both pages were fetched with curl the same evening (HTTP 200) and all five quotes of step 2 were found verbatim: research/data/R-CL1629-1/quote_check.out, which carries each page's sha256.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1629-1/quote_check.out",
+   "why": "five quotes FOUND with sha256; no HTTP status; research file only",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "592b8448a1b37db0",
@@ -44,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "Arm b: plants 12, red 12, pass",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "b: plants 12, red 12, pass",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "6c1d46136cbc4468",
@@ -53,8 +62,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "All arms pass; verdict PASS",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "verdict PASS with arms a-d passing",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
+  },
+  {
+   "key": "7ffd8f0d6aecd5d6",
+   "claim": "O1 done rests on Hussain's answer relayed by amos-assistant (2026-12-23 ~20:40Z), which no record yet carries (V1 UNVERIFIABLE, listed in the ask).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "relayed answer in no record, as the claim itself says",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
+  },
+  {
+   "key": "80dfe71a61f34755",
+   "claim": "So the three entries of section 3 would raise BackupMisuse and pass nothing. ~~O3 is PROVISIONAL (R-CL1129-1, addendum 1862, awaiting his confirm), so \"never acknowledged\" is a provisional design, not a ruled one.~~ (struck 2026-12-23: O3 w",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "a0_as_written shows unknown kind refusal; SECRET_RULES lacks private_id",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
+  },
+  {
+   "key": "8affcec9dc4fc348",
+   "claim": "Addendum 1863 records R-CL1129-1 RULED on 2026-12-22, its recommendation being O1 + O3 now, O2 at his word.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1863 rules O1,O2 on 12-22; O1+O3 recommendation not found",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "8c9e355d54859e90",
@@ -62,17 +98,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "Arm d pass true; id-string count not itself recorded",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "d pass true; leak detail not itemised",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "d5e0126ccf284030",
    "claim": "RECOMMEND (restated): admit private_id to the acknowledge route, exactly, and acknowledge the three hits. validate_acknowledged accepts kind private_id (not private_id_message: a commit message has no line, and none is in this range); ackno",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "adaptive_apex/governance/backup.py",
-   "why": "private_id rejected as unknown kind; exact-tuple match in acknowledged_by",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
+   "why": "arm a with private_id admitted: 0 left, 3 acknowledged",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "dc8a5ef37d85e089",
@@ -80,8 +116,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "Arm c: repo 2, vault 1 left, pass",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "c: left repo 2, vault 1, pass",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
+  },
+  {
+   "key": "e0064e28ae906d63",
+   "claim": "So \"never acknowledged\" is part of a RULED design, and admitting private_id to the acknowledge route amends it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1863 text rules O1 and O2; O3 ruling not shown",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   },
   {
    "key": "e6391f0542fcc659",
@@ -89,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/R-CL1629-1/gate_2026-12-23.json",
-   "why": "Arm a: left 0/0, acknowledged 3, pass",
-   "run": "e2bd2da3-a9cb-4917-b78d-ab1f3c4816c4"
+   "why": "a: left 0/0, acknowledged 3, pass true",
+   "run": "56abb512-68c9-48ea-b8ee-b97e6e7902cc"
   }
  ],
  "runs": [
@@ -101,6 +146,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 10,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "56abb512-68c9-48ea-b8ee-b97e6e7902cc",
+   "cost_usd": 0.3259274,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
    "as_of": "2026-12-23"
   }
  ]
