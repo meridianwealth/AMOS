@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The hands-off launcher never launches a waiting builder: `decide` skips every session whose registry `status` is not \"idle\" as BUSY, but a builder that has declared WAITING-CLEAR reads \"busy\" (or \"shell\") in its `~/.claude/sessions` entry while it waits, so BUSY never clears and the launcher's first real run started nobody",
+ "where": "`adaptive_apex/governance/launcher.py` (`decide`, line 194-195: `if agent.get(\"status\") != \"idle\": return Decision(session, False, BUSY, aid)`; `BUSY` line 86) `data/governance/launches.jsonl` (the launcher's record)",
+ "today": "`decide` reaches the BUSY test only after the session's newest state row is a DECLARED WAITING_CLEAR older than IDLE_S, a single background agent bears its name, so every BUSY skip is a builder that has said it is waiting. It then reads the agent registry's `status` and skips unless it is exactly \"idle\". Waiting builders read \"busy\" (A12-A15) or \"shell\" (A11), so each tick records `skipped` with \"the live agent is not idle\" and no fresh context starts; the sessions wait for a human /clear, which is what the launcher exists to remove.",
+ "evidence": "measured 2026-12-23 12:56Z by A8 on amos-assistant's finding: `data/governance/launches.jsonl` in the live tree holds 13 rows, the first ever, all at 2026-12-23T12:55:02Z (the scheduled task had failed every run until Hussain made \"AMOS Launcher Tick 2\"): A1, A5, A6, A7, A8, A11, A12, A13, A14, A15 `\"verb\": \"skipped\"`, `\"reason\": \"the live agent is not idle\"`; A10 \"no live agent bears the name\"; A2 `\"verb\": \"failed\"` (\"No session matching '29ca02ec-...'\"). A11-A15 had declared WAITING-CLEAR (amos-assistant; and `decide` reaches BUSY only past the WAITING_CLEAR and IDLE_S tests). `~/.claude/sessions/*.json` read the same minute: A11 status \"shell\", A12 \"busy\", A13 \"busy\", A14 \"busy\", A15 \"busy\", all kind bg. Cause of the \"busy\" reading NOT confirmed: the likely one is each builder's blocking Stop hooks (timers, close notices) keeping the session busy. A8's own skip was correct (A8 was mid-turn).",
+ "why": "The launcher (F252) is the mechanism that replaces Hussain's /clear for a finished builder. If its idleness test reads a field a waiting builder never shows, it never launches, every finished session waits on a human, and the launcher's record reads as caution (\"not idle\") rather than as a launcher that cannot act.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "launcher BUSY reads registry status busy/shell while the session's own record says WAITING-CLEAR; first real run launched nobody",
+ "owner_module": "adaptive_apex/governance/launcher.py",
+ "cluster": "F252-HANDSOFF-LAUNCHER"
+}

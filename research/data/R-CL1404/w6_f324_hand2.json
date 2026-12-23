@@ -1,0 +1,11 @@
+{
+ "landed": "F324#2 (re-hand after the 2026-12-22 sweep wrongly cancelled A11's close -488): no new build owed. CL-1404's build (d3a54e72, addendum 1697) holds on HEAD 273c405a8: test_cl1404 10 collected + test_cl1427 8 collected, 18 passed. Addendum 1934 (798d098d0, evidence@b5c8e23b5851, verify_citations VERIFIED) re-scores on the live universe 2026-12-23 through the production seed_coverage: 1,187 nodes, 54 patches, 76 forex; seeded commodity 1.5, crypto 1.5, equity 5.5, forex 1.5; unseeded none; unknown none. No figure moved",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in F324 (CL-1404 FIXED); LIMITs: the running release r20261207-0ba5bb7 predates d3a54e72 (its cold_start.py:59 still keys fx), so live forex stays unseeded until a later release is adopted - adoption is Hussain's act, F295 owns fixed-not-adopted; the seed-after-first-phase question is F338 / CL-1427's (addendum 1781)",
+ "suite": "tests/test_cl1404_cold_start_class_key.py 10 collected + tests/test_cl1427_cold_start_seed_recorded.py 8 collected: 18 passed on HEAD 273c405a8; no code changed, so no focused set; closure set is the close's",
+ "tests": [
+  "tests/test_cl1404_cold_start_class_key.py",
+  "tests/test_cl1427_cold_start_seed_recorded.py"
+ ]
+}
