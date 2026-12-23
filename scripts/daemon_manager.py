@@ -237,6 +237,21 @@ LOOPS = {
     "shared_watch": (["scripts/loop_shared_watch.py", "--continuous",
                       "--interval-seconds", "1"],
                      "data/governance/shared_watch/run.log"),
+    # F08 / CL-1555 (2026-12-23, session A9): the phase ledger's job (R-CL77-2 W1b,
+    # PROVISIONAL; research/R-CL1555-phase-ledger-scheduled.md). The creation sweep
+    # indexes every registered look and snapshots each capped stream; this job
+    # continues the snapshots and, the first cycle after a phase ends, writes
+    # the phase-end BHY record. RECORD-ONLY: no spawn or promotion reads it.
+    # The PHASE is `prospecting/phase_calendar` (calendar quarter today), NOT
+    # set here and PROVISIONAL: Hussain on R-CL77-2, "three months is too much
+    # time", period not yet given. This loop runs whatever phase that sets.
+    # 86400 s is W1b's asked "nightly"; a missed day is closed by the next cycle
+    # (open_phases). A second job beside this one is refused, never run (the
+    # close is append-only). Registered per R-CL780-1 D1 (addendum 1609 item 2):
+    # registration IS the alarm (daemons_down), not a scheduled task.
+    "phase_ledger": (["scripts/run_phase_ledger.py", "--run-on", LAUNCH_DATE,
+                      "--continuous", "--interval-seconds", "86400"],
+                     "data/loop_state/phase_ledger_run.log"),
 }
 
 
@@ -815,7 +830,7 @@ def _cim_python_read():
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py|loop_bars\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py|loop_bars\\.py|run_phase_ledger\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

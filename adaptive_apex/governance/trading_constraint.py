@@ -135,6 +135,7 @@ STAGE_PATHS: Dict[str, Tuple[int, ...]] = {
     "scripts/measure_kraken_kappa.py": (3,),            # execution/kappa_estimate.py
     "scripts/cost_sensitivity_weekly.py": (1,),         # research/cost_sensitivity.py: the creation judge's costs
     "scripts/loop_fabric.py": (1,),                     # prospecting/: screening and the learning inputs
+    "scripts/run_phase_ledger.py": (1,),                # research/phase_ledger.py (F08 / CL-1555, A9)
     # standing runners that are estate, BY DECISION (each listed so it is not read as forgotten):
     "scripts/loop_alerts.py": (),                       # alerts and the weekly record's writer
     "scripts/loop_shared_watch.py": (),                 # the shared-file watcher

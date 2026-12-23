@@ -1,0 +1,8 @@
+........................                                                 [100%]
+24 passed in 6.31s
+E         fatal: failed to write commit object
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-3y5br6ai\\pte4its7ju\\pytest-of-info\\p...ile .git/objects/36/5fe4b212a23073dfda024c025fcf09ecc74dce: Permission denied\nfatal: failed to write commit object
+ERROR tests/test_cl878_close_localisation_cost.py::test_plant_selection_runs_once_per_commit_across_reds
+9 passed, 1 error in 112.74s (0:01:52)
+
+[exited with code 0]

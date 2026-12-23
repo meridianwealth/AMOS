@@ -312,6 +312,11 @@ AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
      "(F150 / CL-621): a compressed copy of the ledger and each vault register on every change, "
      "their index, the loss events `alerts/rules.py` shared_file_loss pages on, and a heartbeat - "
      "a memory a person restores from"),
+    ("data/loop_state/phase_snapshots/", M,
+     "F08 / CL-1555 (2026-12-23, A9): written by `research/phase_ledger.py` save_snapshot (the creation "
+     "sweep's capped look, one .npz per trial under its RUN-date phase) and rewritten by the job "
+     "`scripts/run_phase_ledger.py` as it continues each stream; read back by load_snapshot to resume "
+     "the SAME stream - a memory the continuation reads (a lost one enters BHY at its capped p)"),
     ("data/health/release_inventory/", L,
      "the path inventory's raw event lines and loop logs, one folder per release run "
      "(`tools/release.py inventory`, CL-244); the summary is the write-once record under "
