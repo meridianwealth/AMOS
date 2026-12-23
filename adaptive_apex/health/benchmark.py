@@ -4378,6 +4378,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1635": "K05",
     # a pass that observes a stalled state records it once and tells nobody
     "CL-1636": "K05",
+    # CL-1087's vote compares operands from two reference machines; inverts on
+    # the gate it was built for
+    "CL-1637": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
