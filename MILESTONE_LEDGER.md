@@ -132163,3 +132163,38 @@ LEFTOVERS:
 - the R-CL1548-1 gate run under the cap, its results, and the reviewer-team ask once READY — `CL-1548`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1983 — F252 / CL-1630, CL-1631, CL-1632, CL-1635, CL-1636 BUILT: the launcher confirms a stop before it starts, nudges every waiting builder each pass, tells the claims behind a released wait, reads a hand the assistant made, and flags and (RULED, addendum 1975) restarts a vanished builder that holds a hand (session A15, worktree wt-A15, 2026-12-23)
+
+**The hand.** F252-HANDSOFF-LAUNCHER, continued after addendum 1959 as amos-assistant relayed each finding from the live launch record and Hussain's directions. No new number: the nudge's 10 minutes is Hussain's (*"10 mins per nudge is okay"*), the stop's 20 reads 3 s apart are an edge wait chosen a priori that fails closed, and the caps and `IDLE_S` are R-CL935-1's. Note: `research/R-F252-launcher-context.md`, its dated additions of ~18:55Z, ~19:05Z, ~20:50Z and ~21:15Z.
+
+**The defects, with their files and quotes.**
+* CL-1630 (amos-assistant, ~18:45Z): `tools/launcher.py` `act`, `rc, words = run(d.stop_argv())` then `if rc == 0: rc, w2 = run(d.start_argv(), cwd=d.tree)`: the stop's exit code was read as the job's exit. At 17:55Z "stopped cb940102" was recorded and 7513a9c3 started beside it; cb940102 was alive and idle at 18:40Z, two A12s in wt-A12, and CL-1553 refused A12's claims.
+* CL-1631 (Hussain, verbatim via amos-assistant: *"along with the dispatcher can we have a nudge setup created as well so whichever agent shows state as waiting on somthing the dispatcher gives them a nudge and th ones waiting for a clear get swapped"*, then *"let's keep it lean by design the dispatcher should be doing it when it checks for sessions ready to clear. 10 mins per nudge is okay"*): the pass read every declaration and acted only on WAITING-CLEAR. Measured (`research/data/R-nudge/waits_measure_20261223.txt`): 3,066 WAITING-EVENT waits, p90 55 minutes, 251 over an hour.
+* CL-1632: `adaptive_apex/governance/fold_claims.py` `release`, *"if k in st.active and live"*: a WAITING claim's release told nobody, though the claims behind it list it among their `holders`. A3 released its waiting F268 claim at 19:11:30Z and A4 sat at the head of the queue untold.
+* CL-1635 (A11, Hussain: *"A11 is dead for two hours?"*): `adaptive_apex/governance/dispatcher.py` `dispatched_hands`, *"if row is not None and DISPATCH_TAG in (row.get("why") or "")"*: the launcher's hand reader saw only dispatcher-made hands, and A11's F04 hand, made by amos-assistant, read "no hand" (18:45Z).
+* CL-1636: the launcher skipped a vanished A11 as `NO_AGENT` every tick from 19:35Z and told nobody.
+
+**The build.** bd362479: `launcher.still_listed`, `tools/launcher._wait_gone` (the stopped job by id or sessionId, or any live agent bearing the name, still listed or the list unread: nothing starts, the launch is FAILED and its pick given back). 52e53f94: `launcher.nudge_due`, `tools/launcher.nudge` (one `nudge` notice per pass to a builder whose newest declaration is WAITING-EVENT or WAITING-HUSSAIN of its live context, at least 10 minutes old, idle, never stacked; the assistant excluded; no daily cap). 86cc60f2: `fold_claims.release` tells for a WAITING key too. bd52486d: `launcher.held_hand` (the session's first hand still its work, `assignments.busy_hands`) and `launcher.missing_agent_due` / `tools/launcher.flag_missing` (one `agent_missing` notice to amos-assistant per newest state row). cbc4e4f8: `launcher.revive` / `tools/launcher.act_start`, the start RULED in addendum 1975. Door lines f18fbdb5 and f2e79e66; vault ecceaaad and 4d568a89.
+
+**Live.** The tick runs from the main tree's working files, so each landing ran at the next pass. Nudges on the notices record: N2031 (A2, 18:55Z), N2061-N2063 (19:25Z), then every ten minutes to each waiting builder, one at a time; this session was woken by its own nudges while it queued for these files. The close-queue runner handed over after the live index was re-synced (CL-1567, dated note under addendum 1938, 05bb9310).
+
+**Corrections.** (1) bd362479's commit message and the note call the stop-confirm row "provisional CL-1626"; the door issued CL-1626 to A8 and this row is **CL-1630**. (2) CL-1632 was logged naming `session_state.waiters_on` as the gap; measured wrong (A4's wait rows list A3 among their holders); the locus is `fold_claims.release`. The register row carries the dated correction (4d568a89).
+
+**What the mechanism does that the check does not require (R3).** The stop-confirm also refuses a namesake and an unreadable list; the nudge never stacks and never wakes a busy session or an earlier context's wait; the flag fires once per state row, not once per tick; revive never starts twice on one row and is HELD after a failure.
+
+**Tests.** `tests/test_f252_launcher_context.py`: 34 collected after cbc4e4f8 (14 at e78ccc08; new tests added, none removed, the edge helper `_act` given the injected agents reader); each group RED on its HEAD (`research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt`, `nudge_plants_on_head_05bb9310.txt`, `a11_plants_on_head.txt`, `revive_plants_on_head.txt`); `tests/test_cl1632_reservation_notice.py` 3 collected (plant RED on f18fbdb5, `cl1632_plants_on_head.txt`). Focused: stop-confirm 45/45, nudge 51/51, CL-1632 500/500, A11 57/57, revive 61/61 (`research/data/R-F252-busy/focused_*.txt`).
+
+**Learn (step 23).** Humans found these (amos-assistant reading the live records; Hussain asking after A11). K05 planter shapes: an act's return code read as its effect; a pass that observes a stalled state and tells nobody; a reader keyed on who wrote a record.
+
+RULINGS: addendum 1975 (Hussain, "yes": the launcher starts a vanished builder that holds a hand, within the same caps) BUILT at cbc4e4f8. None outstanding.
+
+LEFTOVERS:
+* the launcher started a fresh context beside a stopped job still alive: built bd362479 (tools/launcher.py). `FIXED CL-1630`
+* waiting builders were never nudged: built 52e53f94 (launcher.py, tools/launcher.py). `FIXED CL-1631`
+* a released WAITING claim told nobody behind it: built 86cc60f2 (fold_claims.py). `FIXED CL-1632`
+* a hand made by the assistant read as no hand: built bd52486d (launcher.py, tools/launcher.py). `FIXED CL-1635`
+* a vanished builder holding a hand was never flagged or restarted: built bd52486d and cbc4e4f8. `FIXED CL-1636`
+* no daily cap on nudges; each waiting builder is woken about six times an hour `LIMIT — by design, his 10 minutes; a cap would be his number`
+
+FILES. bd362479, 52e53f94, bd52486d, cbc4e4f8: `adaptive_apex/governance/launcher.py`, `tools/launcher.py`, `tests/test_f252_launcher_context.py`, `research/R-F252-launcher-context.md`, `research/data/R-F252-busy/`, `research/data/R-nudge/`. 86cc60f2: `adaptive_apex/governance/fold_claims.py`, `tests/test_cl1632_reservation_notice.py` (new). Door lines f18fbdb5, f2e79e66: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. Vault ecceaaad, 4d568a89: `05-build/open-items.md`. This addendum: `MILESTONE_LEDGER.md`.
