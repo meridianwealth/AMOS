@@ -419,6 +419,10 @@ def _land_in(a, repo, estate, message, blobs, ledger, base, in_turn, tmpdir) -> 
                          f"({f['why']}) — take the env from git_env.scratch_env or "
                          f"git_env.scrubbed, or declare a planted setter in "
                          f"{GE.PLANTED_REL} in this same commit")
+    # F280 / CL-1629 (R-CL1629-1, addendum 1980): the live account id is refused when it is ADDED, at landing,
+    # not only by G4 at the night's push. Values from the CODE repository's home; never printed
+    from adaptive_apex.governance import backup as _BK
+    p.reasons.extend(_BK.private_landing_reasons(heads, texts, message, _BK.private_values(str(REPO))))
     # F74 / CL-863: a NEW research note R-24 (c) does not admit is refused at landing; the refusal itself
     # carries the four-step marker and its rule, so no session has to learn them from a message
     if estate:

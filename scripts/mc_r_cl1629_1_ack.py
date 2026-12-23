@@ -78,7 +78,8 @@ def main(argv=None) -> int:
     rb = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rb)
     live = str(live_root(ROOT))
-    vault = os.path.expanduser("~/Documents/AMOS-vault")
+    from adaptive_apex.governance.vault_path import vault_root   # CL-1629: never a hand-spelled vault path
+    vault = str(vault_root())
     private = B.private_values(live)
     sha = {hashlib.sha256(v.encode("utf-8")).hexdigest() for v in private}
 

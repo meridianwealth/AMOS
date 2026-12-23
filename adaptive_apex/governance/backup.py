@@ -78,6 +78,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import collections
 import re
 import shutil
 import subprocess
@@ -488,6 +489,42 @@ def private_values(repo: str, *, env: Optional[Dict[str, str]] = None,
         if len(v) >= PRIVATE_ID_MIN_LEN and v not in out:
             out.append(v)
     return tuple(out)
+
+
+def private_landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[str]],
+                            message: str = "", private: Sequence[str] = ()) -> List[str]:
+    """F280 / CL-1629 (R-CL1629-1, RULED by Hussain 2026-12-23, ledger addendum 1980): the COMMIT-TIME twin of
+    G4's `private_id` rule. G4 reads a range at the night's push, after the commit is history, where a later
+    mask cannot pass it and only a ruled `Acknowledged` entry can (two such re-additions on 2026-12-23, a vault
+    row rewritten in place and a kept blob of that row). This refuses at landing instead: a path whose new text
+    carries MORE lines holding a private value than its HEAD text did (a row rewritten in place counts, since
+    the rewritten line is a new line), and a commit message carrying one. A line HEAD already carried, kept
+    as it was, is never refused, so a record that already holds the value can still be appended to.
+    `private` is `private_values` of the CODE repository (the vault has no config or `.env` of its own).
+    Reasons name the path and the new line numbers only, never the value or its hash (S11; a hash of a short
+    id is reversible by search)."""
+    out: List[str] = []
+    if not private:
+        return out
+    for path, new in sorted(texts.items()):
+        if new is None:
+            continue
+        old = heads.get(path) or ""
+        have = collections.Counter(l for l in old.splitlines() if any(v in l for v in private))
+        added = []
+        for i, l in enumerate(new.splitlines(), 1):
+            if any(v in l for v in private):
+                if have[l] > 0:
+                    have[l] -= 1
+                else:
+                    added.append(i)
+        if added:
+            out.append(f"{path}: adds the live IBKR account id on line(s) {added[:10]} (value withheld): mask it "
+                       f"(the first letter, four stars, the last four digits) before landing; G4 would refuse "
+                       f"tonight's push and only a ruled acknowledgement passes it after the fact (CL-1629)")
+    if message and any(v in message for v in private):
+        out.append("the commit message carries the live IBKR account id (value withheld): mask it (CL-1629)")
+    return out
 
 
 def scan_message_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
