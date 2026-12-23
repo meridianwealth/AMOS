@@ -1,6 +1,6 @@
 # R-CL1528 — should a name its venue stopped listing leave the hunt? (F345 / CL-1528, carrier of CL-1367's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-1367's build (d69aa54f, addendum 1680) derives each universe node's listing status and records departures, and changes no membership. Its RULINGS line: *"One question for Hussain, through amos-assistant, not built: should a name its venue stopped listing (today the 21 crypto nodes) leave the hunt? That is a universe act."* No answer is on the ledger (grep "stopped listing", 2026-12-23).
 
@@ -67,3 +67,21 @@ No source measures how often a Kraken delisting reverses, so O4's N has no basis
 - CKB, IOTA (and MIOTA), THETA, XION and VELODROME have **no pair** (`VELOEUR` and `VELOUSD` are Velo, a different coin). Their delisted status is right on the venue's own listing. The leg simply did not find their notices.
 - EOS has no pair, but its successor A trades (`AEUR`, `AUSD`).
 - So the claim **narrows to one name**: the status derivation reads a token migration (EOS to A) as a delisting, because it matches by symbol and knows no rename. That is a real gap, but it does not move the step-1 counts (20 genuine delistings, 1 migration). It is carried into step 3 as a refinement, not a separate build.
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O3. Keep every node in the universe and its history. Refuse a name at creation intake while its ROUTE's venue does not list it, as a FAIL-screened name is refused, and say why on the refusal.**
+
+Reasons:
+- **O2 is dropped.** Removing a node loses history, which every source on survivorship keeps (Schwarz et al., A; Borri et al., B), and abandonment often reverses (Feder et al., A: 71% of abandoned coins resurrected). P-R19 already retains delisted nodes, and O2 would fight it.
+- **O1 is dropped.** The 15 names on Kraken's July 2026 notice cannot be traded on our only crypto route: trading stopped on 2026-08-10 and balances were liquidated by 2026-11-13. Only stale data has kept them from a pass, and no gate reads the listing.
+- **O4 is dropped.** No source and no store measures how often a Kraken delisting reverses, so N would be a new number with no basis.
+- **O3 matches the practitioner pattern** (QuantConnect: history kept, the live universe drops the name) and is reversible with no act: a relisted name reads `listed` on the next snapshot and is admitted again.
+
+Refinements:
+1. **Per route, never global.** The refusal is "not listed on <venue> for <route>". A coin delisted on Kraken but listed elsewhere is not refused on a route that reaches the other venue (Aldhahi and Alsamaani, B). Today crypto has one spot route.
+2. **A known rename is not a delisting.** EOS → A is a migration (Kraken's own notice). The refusal names it ("migrated to A"), and A is hunted as its own node. A rename map belongs in the departures module, seeded from the venue's notice; the first and only entry today is EOS → A.
+3. **The refusal reads the derived status only where the listing is current** (addendum 1680's LIMIT: US 2026-11-06, FOREX 2026-09-09). Today that is Kraken only.
+4. **It takes effect only at the next adopted release.** The live release writes no status at all (step 1).
+
+What this does NOT decide: whether keeping or refusing names is a universe act. That classification is Hussain's. This note recommends O3 and treats it as his to rule, because it changes which instruments are hunted.
