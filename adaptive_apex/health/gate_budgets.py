@@ -46,6 +46,7 @@ import json
 import math
 import os
 import re
+import statistics
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -244,29 +245,78 @@ def budget_breach_receipt(run_on: str, repo_root: str = ".", shadow: bool = Fals
         if source is None:
             with open(os.path.join(repo_root, GATES_REL), encoding="utf-8") as fh:
                 source = fh.read()
-        readings, undated = read(entries(budgets, source, first_day), load_rows(path), run_on)
+        rows = load_rows(path)
+        readings, undated = read(entries(budgets, source, first_day), rows, run_on)
     except (OSError, ValueError, KeyError, TypeError) as e:
         return _receipt(run_on, "ERROR", RECORD_REL, f"the budgets or the verdict store could not be read: {e}"), []
     import dataclasses
     rec = receipt_from(run_on, readings, undated, shadow)
-    rec = dataclasses.replace(rec, detail=rec.detail + machine_vote_tail(readings, repo_root))
+    rec = dataclasses.replace(rec, detail=rec.detail + machine_vote_tail(readings, repo_root, rows, run_on))
     return rec, readings
 
 
-def machine_vote_tail(readings: Sequence[Reading], repo_root: str = ".") -> str:
-    """F257 / CL-1087 (PROVISIONAL R-CL1087-1): the machine probe's latest reading against its baseline and, per
-    BREACHED gate, a MACHINE / GATE vote. A reading for a person: it changes no outcome, budget or alarm, and a
-    probe that cannot be read says so and is never an error of this question."""
+def machine_vote_tail(readings: Sequence[Reading], repo_root: str = ".", rows: Optional[Sequence[Mapping]] = None,
+                      run_on: Optional[str] = None) -> str:
+    """F257 / CL-1087 (PROVISIONAL R-CL1087-1), corrected by R-F257-V-1 (PROVISIONAL): the machine probe's latest
+    reading against its baseline and, per BREACHED gate, `window_vote_line`. A reading for a person: it changes no
+    outcome, budget or alarm, and a probe that cannot be read says so and is never an error of this question.
+    Without `rows` (the verdict store) a breached gate reads NO VOTE by count. The old vote, a probe ratio against
+    an overrun on the budget's own measurement, compared two machine states
+    (research/R-F257-vote-reference-four-steps.md section 1) and is no longer printed."""
     try:
         from adaptive_apex.health import machine_probe as MP
         probe = MP.read(os.path.join(repo_root, MP.RECORD_REL))
         tail = " || " + MP.summary_line(probe)
-        r = MP.latest_ratios(probe)
         for x in readings:
             if x.state == BREACHED:
-                over = (x.min_after / x.entry.measured if x.min_after is not None and x.entry.measured
-                        else float(MULTIPLE))
-                tail += f"; {x.entry.gate}: {MP.vote(r, over)} (overrun {over:.2f}x)"
+                tail += "; " + window_vote_line(x.entry.gate, rows or [], probe, x.entry.measured,
+                                                x.entry.recorded_on, run_on or "9999-12-31")
         return tail
     except Exception as exc:                                    # noqa: BLE001 - a vote never breaks the question
         return f" || machine probe: not read ({type(exc).__name__})"
+
+
+def window_vote_line(gate: str, rows: Sequence[Mapping], probe: Sequence[Mapping], measured: Optional[float],
+                     measured_on: str, run_on: str, breached: bool = True) -> str:
+    """F257 / R-F257-V-1 (PROVISIONAL): one breached gate's line, both operands on the probe's baseline window.
+
+    `since baseline`: the gate's GREEN median after the window against its GREEN median inside it, with n per
+    side, beside the probe's CPU and FILE ratios; the word is `machine_probe.window_vote`'s. A RED never enters a
+    median. `vs measured`: the gate's GREEN median against the budget's recorded measurement, with its date and NO
+    vote word, because no probe reading exists on the machine that measurement was taken on. "" when not breached."""
+    from adaptive_apex.health import machine_probe as MP
+    if not breached:
+        return ""
+    same = [p for p in probe if p.get("work") == MP.WORK_VERSION and p.get("cpu_s") and p.get("file_s")
+            and str(p.get("run_on", "")) <= run_on]
+    base = MP.baseline(same)
+    green = [(_day(r), float(r["seconds"])) for r in rows if r.get("gate") == gate and r.get("verdict") == "GREEN"
+             and r.get("seconds") is not None and _day(r) and _day(r) <= run_on]
+    allg = [s for _, s in green]
+    vs = (f"vs measured {statistics.median(allg) / measured:.2f}x ({measured:.0f} s, recorded {measured_on})"
+          if allg and measured else "vs measured n/a")
+    if base is None:
+        return f"{gate}: {MP.FORMING}; {vs}"
+    lo, hi = str(same[0].get("run_on")), str(base["through"])
+    g_in = [s for d, s in green if lo <= d <= hi]
+    g_after = [s for d, s in green if d > hi]
+    last = same[-1]
+    r = MP.ratios(last, base)
+    slots = lambda p: int((p.get("load") or {}).get("slots_held") or 0)          # noqa: E731
+    file_counts = slots(last) == statistics.median(slots(p) for p in same[:MP.BASELINE_N])
+    word, g = MP.window_vote(g_in, g_after, r, file_counts)
+    fpart = f"FILE {r['file']:.2f}x" if file_counts else f"FILE n/a (load {slots(last)} slots)"
+    gpart = f"gate {g:.2f}x" if g is not None else "gate n/a"
+    return (f"{gate}: {word} (since baseline {lo}..{hi}: {gpart}, GREEN n {len(g_in)}/{len(g_after)}; "
+            f"CPU {r['cpu']:.2f}x, {fpart}); {vs}")
+
+
+def vote_word(line: str) -> str:
+    """The vote word of a `window_vote_line` ("" for no line)."""
+    if not line or ": " not in line:
+        return ""
+    head = line.split(": ", 1)[1]
+    for w in ("BASELINE FORMING", "NO VOTE", "STEADY", "MACHINE", "GATE"):
+        if head.startswith(w):
+            return w
+    return ""

@@ -39,6 +39,13 @@ FILE_COUNT = 300                 # files of FILE_BYTES each: written, fsynced, r
 FILE_BYTES = 64 * 1024
 WORK_VERSION = 1
 MACHINE, GATE, FORMING = "MACHINE", "GATE", "BASELINE FORMING"
+#: F257 / R-F257-V-1 (PROVISIONAL; research/R-F257-vote-reference-four-steps.md). STEADY: the gate did not move
+#: against the probe's own baseline window. NO VOTE: too few GREEN runs on a side to take a median.
+STEADY, NO_VOTE = "STEADY", "NO VOTE"
+#: A gate ratio at or under this reads STEADY: CL-1087's own +-10% materiality band (its note section 4), reused.
+BAND = 1.10
+#: The fewest GREEN runs per side whose median is not one run (chosen a priori: Kalibera & Jones 2013, repetition).
+MIN_RUNS = 3
 
 
 def run(tmpdir: str, clock: Callable[[], float]) -> dict:
@@ -88,6 +95,29 @@ def vote(r: Optional[Mapping], overrun: Optional[float]) -> str:
     if overrun is None:
         return GATE
     return MACHINE if max(r["cpu"], r["file"]) >= overrun else GATE
+
+
+def window_vote(gate_in: Sequence[float], gate_after: Sequence[float], r: Optional[Mapping],
+                file_counts: bool) -> tuple:
+    """F257 / R-F257-V-1: (word, g). The gate and the probe on ONE reference, the probe's baseline window.
+
+    `gate_in` / `gate_after`: the gate's GREEN run seconds inside the window and after it (never a RED: a run that
+    stopped early is not a repetition of the measured run). `g` is median(after) / median(in). STEADY when g is
+    within BAND; else MACHINE when a counted probe part moved at least g / BAND, else GATE. FILE counts
+    only when the night's load matches the baseline's (`file_counts`): its reading tracks gate slots held
+    (research/R-CL1087-machine-speed-baseline.md section 6). `vote` above compares a probe ratio with an overrun on
+    the budget's own measurement, another machine state; it is kept for its readers and this one is the attribution."""
+    if r is None:
+        return FORMING, None
+    if len(gate_in) < MIN_RUNS or len(gate_after) < MIN_RUNS:
+        return NO_VOTE, None
+    g = statistics.median(gate_after) / statistics.median(gate_in)
+    if g <= BAND:
+        return STEADY, g
+    parts = [r["cpu"]] + ([r["file"]] if file_counts else [])
+    # The repair of section 6 (pre-registered at d313aaf09): two noisy ratios are compared within the same BAND,
+    # so a machine that moved as much as the gate is not called GATE by jitter (seed 257, section 5).
+    return (MACHINE if max(parts) >= g / BAND else GATE), g
 
 
 def read(path: str) -> List[dict]:
