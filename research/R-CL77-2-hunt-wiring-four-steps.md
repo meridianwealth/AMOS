@@ -363,3 +363,80 @@ Plants, at seed 20261224, each RED on its own criterion:
 
 The recommendation (section 7) stands. *(The pinned module's working copy was rewritten to its blob's LF bytes for
 the pin check and restored to CRLF after the run; git saw no content change either way.)*
+
+## 10. A shorter phase, broken on our stores (2026-12-23, A9) — after Hussain's "three months is too much time"
+
+*Dated return, 2026-12-23.* amos-assistant put R-CL77-2 to Hussain in plain words, and his answer was
+*"three months is too much time"*. That is not a yes, and he gave no period. This section breaks three
+shorter phases against the quarter on the same live pool step 3 read. The measurement is
+`research/cl77_2/measure_phase_length.py`, with its output beside it, derived from data:
+`data/trials/kc4_pool.jsonl`, 1,898 calibrated looks with a run date, 2026-12-07 to 2026-12-23, so
+111.6 looks a day. q = 0.05 throughout.
+
+| Phase | Families a year | m a phase | `draws_needed(1.5 m)` | CPU per floor look to it | Floor-look CPU a day | Per-look p a lone discovery needs | BHY discoveries a year (upper bound) | First record readable after |
+|---|---|---|---|---|---|---|---|---|
+| quarter (today) | 4 | 10,160 | 3,111,681 | 8.6 min | 37.0 min | 5.0e-07 | 1,567 | 91 days |
+| month | 12 | 3,394 | 928,041 | 2.6 min | 11.0 min | 1.7e-06 | 1,567 | 30 days |
+| ISO week | 52 | 782 | 179,350 | 0.5 min | 2.1 min | 8.8e-06 | 1,567 | 7 days |
+
+The discoveries column enters each 999-draw floor look at the floor its topped-up stream reaches,
+1/(draws_needed + 1). That is an upper bound, since the look's true p is unknown above that floor. Every
+other look enters at its own 999-draw p.
+
+**What each length does, broken.**
+
+* **Reach: no change on our data.** Every discovery at every length is a floor look run to its cap. No look
+  with a 999-draw p in (0.001, 0.010] reaches even the weekly per-look bar of 8.8e-06. A shorter phase
+  loosens the bar (by m·c_m) but does not move which looks are discovered.
+* **Compute falls about as fast as m does.** `draws_needed` is about m·c_m/q, so floor-look CPU is 37
+  min/day at a quarter, 11 at a month and 2.1 at a week. Step 3's quarterly upper bound (every continuing
+  look run to cap) falls in proportion. The boundary-day load W1c broke on shrinks by the same factor.
+* **Families a year rise from 4 to 12 to 52.** BHY controls the expected false fraction within each phase
+  at q. Across phases, each phase's expected false fraction is still at most q, so the guarantee holds
+  phase by phase. What grows with the number of phases is the COUNT of false discoveries, in proportion to
+  the discoveries made, not their proportion. This is the honest cost. A year read as one pooled ratio is
+  not what any single phase bounds.
+* **Delay falls: 91, then 30, then 7 days to the first readable record.** This is what Hussain's words go
+  to.
+* **A rolling window (30 days, closed daily) is broken outright.** Each look sits in 30 overlapping
+  families, so it is tested 30 times against shifting neighbours. A look can be discovered on one day and
+  undiscovered the next, and no family's BHY bounds anything across the overlap. Controlling FDR over a
+  stream is a different, online procedure (LORD and SAFFRON: Javanmard & Montanari 2018; Ramdas et al.
+  2018). Those are **NOT USED**: their full text has not been read here. They are graded **E**, worth
+  pre-registering if an always-on reading is ever wanted. Asked through amos-assistant by DOI with this
+  section.
+
+**What a shorter phase must NOT touch: `prospecting/phase_calendar`.** Its quarter is shared. `PHASE_BASIS`
+says it *"matches run_prospecting's quarterly valid_until and the §41 rebalance boundary"*. Its
+`phase_of`, `is_boundary` and `phase_started_on` are read by `health/allocator_learning.py`,
+`health/authority.py` and `prospecting/boundary_learning.py`, and allocator_learning parses the `YYYY-Qn`
+shape (`[:4]`, `[-1]`). Changing the calendar to set the screen's phase would move the universe's
+rebalance and the allocator's learning boundary in the same act. So the screen's phase becomes **its own
+key in `research/phase_ledger.py`** (a `SCREEN_PHASE_BASIS` and a `screen_phase_of`), and
+`phase_calendar` stays quarterly.
+
+**Reconciliation with what already runs.** The judge's false-discovery control is already WEEKLY
+(`research/batch_control.py`, ruled f5c169cc under addendum 1231). A weekly screen phase puts both
+controls on one cadence, and the phase-end record's comparison of *"which of the phase's spawns a
+phase-wide control would keep, against the judge's weekly promotions"* (the `phase_ledger` docstring)
+then lines up week for week. Under a quarter, the record compares 13 judge weeks against one screen
+quarter.
+
+**Break-test.** Small N per cell: 17 days of looks, all inside one month and one quarter. The equal
+discoveries column is therefore one sample, not a measured invariance. A **LIMIT** carried with the
+recommendation: re-measure it at the first month-end and quarter-end the live job closes. Uncounted
+trials: none, since continuation is the same trial's stream. A settled ruling it re-opens: none. The
+quarter was chosen a priori and never ruled for the screen. An existing module it duplicates: none, since
+the key lives beside `phase_ledger`'s own index. Cost differences: CPU only, lower.
+
+**Recommendation: the ISO WEEK, by RUN date, as the screen's phase (`phase_ledger` only).** First record
+after 7 days, not 91. Floor-look CPU about 2 min a day, not 37. The same discoveries on our data. One
+cadence with the judge's weekly BHY. **Its trade:** 52 phase-end records a year instead of 4, and a
+false-discovery count that grows with the discoveries made, while each week's false fraction stays
+bounded at q. **The alternative, if he wants fewer records:** the calendar MONTH, readable after 30 days
+at 11 min a day, with 12 records a year. **Not recommended:** a rolling window (no FDR bound), and
+moving `phase_calendar` (it moves the universe's rebalance).
+
+If he rules a length, the build is small: `screen_phase_of` in `phase_ledger.py` (the index's `phase`
+key, `open_phases`, `pro_rata_m`'s phase length), plus plants that a week's looks close after its
+Sunday and that `phase_calendar` is unchanged. The job and its loop (CL-1555, b3900ff7) need no change.
