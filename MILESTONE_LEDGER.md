@@ -131834,3 +131834,81 @@ LEFTOVERS:
 - a re-judge of a row judged before a version change, re-run after it, reads the new version (the judge's own run day), so run_bound_rejudge's "only the delay changed" does not hold across a version change; no worse than the base, which read the newest `LIMIT — needs the judge to take a convention day apart from its run day`
 - scripts/replay_cl219_passes.py and scripts/replay_decisions.py replay past decisions on the book's candidate (named by the AST walk); they spawn nothing, and a registry leg's replay should read the row's own derivation (CL-663) `LIMIT — another row's question`
 - the structural plant scans the hub and eight named scripts; a new spawn script written with the book's candidate is outside it `LIMIT — per-file scan`
+
+## Addendum 1976 — F268 / CL-1254 FIXED at aed094e8: an IBKR place-order answer with no order id is never booked as a working order; it raises a typed submit error that both senders already send to their client-id lookup (session A3, worktree wt-A3, 2026-12-23)
+
+**The gap (R3).** `live_ibkr_adapter.submit_order` read the acknowledgement as
+`str(first.get("order_id") or first.get("id") or "UNKNOWN")`, with status defaulting to
+'SUBMITTED'. So an error body, an empty body or a status-only body was returned as a working
+order under a sentinel id. The bar loop already reads the sentinel as "no venue id" (CL-1189). T2,
+the only IBKR strategy sender, did not: it journaled SUBMIT_ACK with `venue_order_id` 'UNKNOWN'
+and polled it. An `orderId` answer, which `_resolve_order_confirmations` itself admits as an
+answer, lost its real id. A bare `id` (in that resolver, a confirmation question's reply id) was
+read as an order id.
+
+**The build** (`adaptive_apex/execution/live_ibkr_adapter.py`).
+- New `_acknowledged_order(resp)` reads the id under `order_id` or `orderId` only.
+- An answer without one raises `venue_errors.VenueError(venue="ibkr", operation=SUBMIT)`, with
+  `order_may_exist` True:
+  - an `error` text is UNCLASSIFIED, recorded by its string;
+  - any other id-less body is AMBIGUOUS, code `NO_ORDER_ID`.
+- `submit_order` uses it. The `await_fill` sentinel guard is gone, because the id is always the
+  venue's own.
+- Both senders already route such an exception to their client-id lookup, never to SUBMIT_REFUSED:
+  `bar_orders.send_all_then_poll` (CL-1189, CL-1335) and `t2_live_run._live_order` (CL-536).
+  Neither sender is edited.
+- No number, no clock, no ruling.
+
+**Why UNCLASSIFIED and not PERMANENT for an error text.** IBKR's place-order error vocabulary is
+unread: the Client Portal page returned HTTP 403, and two other documentation URLs returned 404,
+on 2026-12-23. Reading an error as a decided refusal would be a guess. The cost of the safe
+direction is one lookup per refused order, the cost `venue_errors` already accepts for Kraken's
+unnamed codes.
+
+**What it does that the check does not require:**
+- `orderId` acknowledgements keep their id.
+- A question's reply id is never taken for an order id.
+- The journal row carries IBKR's own error text.
+- Every IBKR caller meets the same typed error, not only the two senders: `live_bot`,
+  `operator_flatten` and `execution_probe` included.
+
+**Proof.**
+- `tests/test_cl1254_ibkr_idless_answer.py`, 14 collected. On bd52486d, 12 plants RED and 2 twins
+  GREEN (`research/data/R-F268-ibkr-idless-answer/plants_on_head_bd52486d.txt`). The plants: an
+  error body as a list and as a bare dict; empty list, empty dict, None, an empty item, a null or
+  blank id, a status-only body; an `orderId` answer; both senders' decided test; a question
+  answered with an error. After the build, 14 passed.
+- Focused: the 69 test files naming the IBKR adapter, bar_orders, t2_live_run or venue_errors,
+  1176 collected, 1176 passed (`research/data/R-F268-ibkr-idless-answer/focused_bd52486d.txt`).
+- After syncing to 3eb80f11, the five core files: 72 passed.
+- No test file was edited (S2). Every IBKR `place_order` fake already returns an `order_id`.
+
+**Note.** `research/R-F268-ibkr-idless-answer.md`: route steps 2, 4 and 5, with clause (a) at
+step 4. The graded leg is declared empty under CL-1518's form: one B row, NOT USED (HTTP 403),
+the same page already on Hussain's request file under addendum 1833. The build is made not to
+lean on that page. **Named residual:** if IBKR acknowledges a real order under a third key, the
+adapter raises on an order that exists. That holds the strategy behind the client-id lookup
+(CL-536) and never doubles the order. The page, when read, settles it.
+
+**Simulation leg:** the planted run above. No figure, threshold or policy moves, so no `mc_`
+gate is owed.
+
+**Break-test.**
+- No fitted figure, holdout, label, trial or cost difference.
+- No ruling re-opened: CL-1189's and CL-536's routing is used as built.
+- No module duplicated: the rule lives once, in the adapter, on the existing `VenueError`.
+
+**Claim.** Taken with `--no-ruling-check`: F268 carries an open ruling row (CL-1559,
+R-CL1559-1 with Hussain), and CL-1254 is `Needs a ruling: no`. Nothing here touches CL-1559's
+units.
+
+**Still OPEN in this cluster:** CL-1559 (R-CL1559-1 READY and with Hussain); CL-1118, 1121,
+1164, 1165, 1167, 1259, 1331, 1338, 1107, 1181, 1207, 1299, 1300, 1301, 1334 and 1344.
+
+RULINGS: none asked; none outstanding for CL-1254.
+
+FILES. Build aed094e8: `adaptive_apex/execution/live_ibkr_adapter.py`,
+`tests/test_cl1254_ibkr_idless_answer.py` (new), `research/R-F268-ibkr-idless-answer.md` (new),
+`research/data/R-F268-ibkr-idless-answer/plants_on_head_bd52486d.txt` (new),
+`research/data/R-F268-ibkr-idless-answer/focused_bd52486d.txt` (new). This commit:
+`MILESTONE_LEDGER.md` (this addendum).
