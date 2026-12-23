@@ -130034,3 +130034,22 @@ LEFTOVERS:
 - bb3a9cf9 is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1914 — Hussain's direction on strategy rules and learning techniques: research algorithmic-trading and machine-learning techniques extensively, starting from the rule-ensemble paper on his reading list, compare by simulation, and ask him for any literature that cannot be read; R-CL77-2's quarterly phase answered "too much time" (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant.*
+
+**R-CL77-2.** It was put to him in plain words: the sweep snapshots promising looks, a separate overnight job continues them, and every three months a phase-end record corrected for luck is written, changing no spawn and no promotion, with the first readable record after March 2027. His answer, verbatim: *"three months is too much time"*. This is NOT a yes, and it names no period. A9 confirms that CL-1555 closes whatever phase `prospecting/phase_calendar` sets (calendar quarter today, a priori and unruled), so the period is one setting. A9 adds a shorter-phase section (monthly, weekly, rolling) to `research/R-CL77-2-hunt-wiring-four-steps.md`, with one recommendation and its trade, and it goes back to him.
+
+**His reading list.** He asked the assistant to read the articles in his OneDrive folder `READING LIST FOR EDGE\ALGO` and say whether they help "transform our current rule checker for strategis". Both PDFs were read in full, as text extracted locally:
+- Huang, Li, Mei & Gong 2023, *Applied Soft Computing* 147:110802, doi 10.1016/j.asoc.2023.110802 (CR-DQN): 140 moving-average and breakout rules, weighted by recent profit into a vote vector, with an LSTM deep Q-network on top. The idea worth testing is a weighted ensemble of simple rules, judged as a team. Its evidence fails our own bar: a single train/test split, baselines brute-force tuned on income, no data-snooping control over 140 rules plus grids, and 96-98% of stocks profitable.
+- Li, Liu & Ning 2022, *Physical Communication* 54:101845: dynamic spectrum access in cognitive radio. NOT about trading; it looks misfiled; nothing taken.
+Neither paper changes the checker. The assistant recommended researching a rule-ensemble family for the creation loop, judged by the existing checker.
+
+RULINGS: none taken as a row ruling. DIRECTION from Hussain, 2026-12-23, verbatim: *"yes and itsone of the most important pieces of the estate so make sure we research algo tradin and machine learning techniques extensively to see what we can adopt and run simulations to compare. if you cant access certain litrature, tell m so i can get access for you"*. Engineering carries it as a research programme under the four steps: a door row owns it; its literature is read in full or marked NOT USED and asked of him through amos-assistant with a Crossref-checked DOI (addendum 1833); and each candidate technique is compared by pre-registered simulation against the creation loop's existing families under the existing judge, its costs and its luck control. Which "rule checker" he meant is asked next (deferred ask D20).
+
+LEFTOVERS:
+- the research programme on algorithmic-trading and machine-learning techniques, owner to be named through the door — `LIMIT — row to be logged`
+- R-CL77-2's phase period, returned with "three months is too much time" — `LIMIT — A9 re-asks`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
