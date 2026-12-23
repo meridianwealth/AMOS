@@ -146,3 +146,13 @@ One seed, threaded (`--seed`, fixed 20261223). `--run-on` is the recorded day,
 and no clock is read in any path.
 
 RULINGS: none taken.
+
+## Dated correction, 2026-12-23 (A11), written BEFORE the gate was written or run — two design defects found by reasoning the arms through, no data read
+
+1. **CR's update rule.** §2 said eq. 15's reward branch is "the only reading under which the stated invariant holds". ~~the only reading under which the stated invariant (weights sum to a constant) holds~~ That was wrong. With the influence factors N−/N and N+/N, no reading keeps the sum exactly constant. Read literally, eq. 13's sign (*"wi=wi− (Ri,t−¯Rt)/(max Ri,t−min Ri,t)"* for R < 0) RAISES the weight of a losing rule that is below the mean, which contradicts the paper's own words in §4.2: *"It is appropriate to reward a good rule by increasing its weight and penalize a bad rule by reducing its weight"*. The gate implements the stated intent: Δw_i = (R_i − R̄)/(max R − min R) × (N−/N if R_i < 0, N+/N if R_i > 0), no update when every rule shares one sign (*"the weight updating would not be triggered if all rules were profitable or non-profitable"*), and no update when the range is 0. Basis: the paper's own text, quoted; chosen a priori.
+2. **The cost-free plant's target.** §4 said `--plant-cost-free-ensemble` turns K1 RED. On a P-world at a high cost, a weighted arm can legitimately beat B by trading less, so K1 at high cost is not a property the truth guarantees, and a plant aimed at it would be RED for the wrong reason. Corrected:
+   - K1 is read at the low cost (2.5 bps) only.
+   - A new invariant **K5**: every arm's net stream equals its gross stream minus (c/2)·Σ|Δp| on every world, to 1e-12.
+   - The cost-free plant targets K5, its expected RED.
+
+The arms, the spans, the verdict and the other invariants and plants are unchanged.
