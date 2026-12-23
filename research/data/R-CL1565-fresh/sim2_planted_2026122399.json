@@ -1,0 +1,107 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead-labels: training at bar s admits row s, whose label r_{s+1} is not known at s. K4 RED - positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted-trials: the SPA pool is the arm with the best holdout mean alone, so the search over four learned arms is not deflated. K3 RED.",
+   "--plant-cost-free: the learned arms are charged nothing. K5 RED."
+  ],
+  "same_path": "`_train_end`, `_spa_pool` and `_learned_charge` are the one function each; a plant rebinds exactly one and restores it.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  },
+  "spa_resamples_on_worlds": 300
+ },
+ "planted": {
+  "green": false,
+  "invariants": {
+   "K1": {
+    "ok": false,
+    "trails_B_by_2se": [
+     "L1s",
+     "L1w",
+     "EN"
+    ]
+   },
+   "K2": {
+    "arm": "L1w",
+    "ok": false,
+    "t": 1.174268687658561
+   },
+   "K3": {
+    "bound": 0.1153834841531101,
+    "ok": true,
+    "rate": 0.04,
+    "worlds": 100
+   },
+   "K4": {
+    "moved": [],
+    "ok": true
+   },
+   "K5": {
+    "broken": [],
+    "ok": true
+   }
+  },
+  "paired_vs_B": {
+   "C": {
+    "EN": {
+     "mean": -0.007718509195761625,
+     "n": 20,
+     "se": 0.08798453824157088,
+     "t": -0.08772574534141032
+    },
+    "L1s": {
+     "mean": -0.5429376933014207,
+     "n": 20,
+     "se": 0.08367181654101677,
+     "t": -6.4888957327138606
+    },
+    "L1w": {
+     "mean": 0.09791368902739858,
+     "n": 20,
+     "se": 0.0833826960187741,
+     "t": 1.174268687658561
+    },
+    "RF": {
+     "mean": -0.22246421433576655,
+     "n": 20,
+     "se": 0.08809138341476534,
+     "t": -2.5253799601298854
+    }
+   },
+   "P": {
+    "EN": {
+     "mean": -0.5501320056194576,
+     "n": 20,
+     "se": 0.09050383060869702,
+     "t": -6.078549404146352
+    },
+    "L1s": {
+     "mean": -0.9223206392906885,
+     "n": 20,
+     "se": 0.1444898775384531,
+     "t": -6.3832889542399345
+    },
+    "L1w": {
+     "mean": -0.5580493123722696,
+     "n": 20,
+     "se": 0.08877370013529039,
+     "t": -6.286200885192429
+    },
+    "RF": {
+     "mean": -0.6377525176590313,
+     "n": 20,
+     "se": 0.09994960430667206,
+     "t": -6.380740795153489
+    }
+   }
+  }
+ },
+ "seed": 2026122399
+}

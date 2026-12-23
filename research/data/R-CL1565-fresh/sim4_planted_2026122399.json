@@ -1,0 +1,66 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead-labels: a refit at s trains on every episode that has STARTED before s, its label read from returns not yet seen. K4 RED.",
+   "--plant-cost-free: the filtered arms are charged nothing. K5 RED.",
+   "--plant-label-free: the label ignores cost (reported, not gated)."
+  ],
+  "same_path": "`_label_known` names the last bar whose label a refit at s may read; `_meta_charge` charges a filtered arm; `_label_cost` the cost inside a label. A plant rebinds one, restored in finally.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  }
+ },
+ "planted": {
+  "K1": {
+   "P_ML_minus_B": {
+    "mean": -0.09798074317645569,
+    "n": 30,
+    "se": 0.10095933523134255,
+    "t": -0.9704971110590062
+   },
+   "ok": true
+  },
+  "K2": {
+   "C_ML_minus_B": {
+    "mean": -0.04641899866272398,
+    "n": 30,
+    "se": 0.0886609061931294,
+    "t": -0.5235565555985839
+   },
+   "C_MP_minus_B": {
+    "mean": -0.04893006228106613,
+    "n": 30,
+    "se": 0.08020961479245786,
+    "t": -0.6100273939436378
+   },
+   "C_MRF_minus_B": {
+    "mean": -0.010718016181104335,
+    "n": 30,
+    "se": 0.08456222699770012,
+    "t": -0.12674708982529326
+   },
+   "ok": false
+  },
+  "K3": {
+   "bar": 0.1034,
+   "ok": true,
+   "rate": 0.05333333333333334
+  },
+  "K4": {
+   "arms_moved": 0,
+   "ok": true
+  },
+  "K5": {
+   "max_abs_gap": 6.661338147750939e-16,
+   "ok": true
+  },
+  "green": false
+ },
+ "seed": 2026122399
+}
