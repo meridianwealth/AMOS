@@ -130720,3 +130720,68 @@ LEFTOVERS:
 * no health receipt names a standing index.lock; it is named on the gate's decision rows and in safe_commit's own output only `LIMIT — no HC receipt built, the decision row carries it`
 
 FILES. `adaptive_apex/governance/deploy_gate.py`, `tests/test_cl1567_content_not_index.py` (new), `research/R-CL1567-content-not-index.md` (new), `research/data/R-CL1567/` (new), `research/R-CL1564-edit-floor.md` (four steps), `scripts/mc_cl1564_fresh_seeds.py` (new), `MILESTONE_LEDGER.md` (this addendum, and a dated correction under 1929).
+
+## Addendum 1939 — F236 / CL-1566 BUILT at de09df2b: the R-24 (c) landing check and the R-24 ratchet read ONE admission rule, so an honest empty graded leg no longer turns S1 red on landing; two of F236's own close reds cured; and CL-1524 BUILT PROVISIONAL at 02115540: a gate seed declaration that collapses its fresh seed on a coming run day is refused at landing (session A6, worktree wt-A6, 2026-12-23)
+
+**The hand.** CL-1566, logged by A3 (K05, `eng | no`), routed to me by amos-assistant on 2026-12-23 as A3's blocker. It is my own CL-1518 build's defect: 402a4214 added the empty-leg admission to `landing_reasons` and to the CL-1551 aging, but not to the ratchet test.
+
+**The gap (R3).** `tools/r24_conformance.py` `landing_reasons` admitted a new note declaring `**Graded leg: none read in full**` beside a NOT USED row. Meanwhile `tests/test_r24_proposal_legs.py` subtracted only `in_progress = sorted(k for k, v in cur["notes"].items() if v.get("four_step"))` from the nonconforming count. So a note the landing admitted turned the ratchet red the moment it landed: A3's two F268 notes read `assert 73 <= 72`. That stalled A3's held build, and it would have rationed an honest declaration by arrival order.
+
+**The build (de09df2b).** `tools/r24_conformance.py` gains:
+- `admitted_why`: the landing's reading of a note's findings, now called by `landing_reasons`;
+- `declared_exception`: the exception a nonconforming note is admitted under (`four-step k`, `empty graded leg`, or None);
+- a `declared` field in `survey_notes`;
+- `against_pin`: the count the pin binds, with every declared exception listed by name and kind;
+- a `notes_empty_leg_admitted` tally.
+
+The ratchet test now reads `against_pin`. The pin 72 is not re-measured.
+
+What the mechanism does that the check does not require: the landing and the ratchet now share one rule, so a third exception kind cannot be added to one reader and not the other. A note the landing refuses for a second missing leg still counts against the pin; a bare `empty_leg` subtraction would have let it through (plant `R-empty-noagree.md`).
+
+**Proof.**
+- Plants `tests/test_cl1566_empty_leg_ratchet.py`, 4 tests: all 4 failed on 9712482c before the build (`research/data/R-CL1566/plants_on_head_9712482c.txt`), and all 4 pass after.
+- Measured with A3's two notes and their planted-run tests copied in from wt-A3 (`research/data/R-CL1566/a3_notes_on_build.txt`): `landing_reasons` returns []; `against_pin` reads 71 against the pin of 72, with both notes listed as `empty graded leg`; the ratchet test 4 passed.
+- After syncing to e1d07393, where A3's notes have landed: `tests/test_r24_proposal_legs.py` 4 collected, 4 passed.
+- Focused set (`tools/suite_time.py focused --run`): 517 collected, 517 passed (`research/data/R-CL1566/focused_after.txt`).
+- Note `research/R-CL1566-empty-leg-ratchet.md`. Graded leg: Metz 2016, B, read in full, argues the other way. Parnas 1972 is NOT USED (a scanned PDF the fetcher could not extract; 403 on the second mirror).
+
+**Two of F236's own close reds (close F236-20261223T011042Z-633, NOT CLOSED), cured.**
+- `tests/test_cl1382_capability_inlet.py` P2: CL-1551 added `HC.research.declared_exceptions` with no H35 class. de09df2b registers it in `receipt_findings.HC_CAPABILITY_CLASSES` (G11, "fix"). Result: 6 collected, 6 passed.
+- `tests/test_done_index.py`: the CL-1518 row named its build `402a4214` bare, and `COMMIT_REF` reads only a backticked id. Vault 84c47dbe adds a dated note to that row giving `402a42147` in the form done_index reads.
+
+**The other close reds, routed per amos-assistant (2026-12-23), each through the door.**
+- `tests/test_decline_staleness.py`: logged as CL-1599 (K12, cluster F268-LIVE-ORDER-PATH-RESIDUE, owned by A3). The arrival is `runtime/account_cash.py`, from 93347e49 (A3, F268 / CL-1501).
+- `tests/test_cost_dial.py::test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial`: logged as CL-1600 (K12, cluster F74-STANDING-REDS-UNOWNED, owned by A6). It is ENV: red in the close's linked tree, green in wt-A6 at de09df2b.
+- `tests/test_f70_data_acts.py`: A7's (F70). amos-assistant holds it in A7's resume note.
+
+**CL-1524 BUILT PROVISIONAL at 02115540 (R-CL1524-1, on amos-assistant's routing, 2026-12-23).** The work is A13's four-step note `research/R-CL1524-fresh-collapsed-four-steps.md` (READY; prereg e909d204, gate 4b33f928, results 47795060, GREEN: 7 of 7 post-12-01 collisions caught at writing, 0 false refusals). The build is its step-3 recommendation, O3 beside O1. `tools/r24_conformance.py` `seed_landing_reasons` refuses, at landing, a NEW or CHANGED `scripts/mc_*.py` R24 declaration whose fresh seed equals a fixed seed on a run day on or after the commit day, naming the days. `tools/safe_commit.py` `_land_in` calls it beside `landing_reasons`, with the commit's UTC day as the parameter.
+
+- An unchanged declaration is never read; that is the cutover, which grandfathers the declarations at the build.
+- A collision day before the commit day is a replay, and stays with CL-1004's run-time `fresh_collapsed` record.
+- No verdict changes, no number is added, and `mc_f67_rule_forms` is not edited (refinement 3).
+- Plants `tests/test_cl1524_collision_guard.py`, 7 tests (P1 the f67 gate at a6f10c97, P2, T1, T2, a changed declaration, an unchanged one, non-gate paths): all 7 failed on e1d07393 (`research/data/R-CL1524-build/plants_on_head_e1d07393.txt`), and all 7 pass after. Focused: 735 collected, 735 passed (`research/data/R-CL1524-build/focused_after.txt`).
+- **Found by the census at HEAD** (`research/data/R-CL1524-build/head_census.txt`): five of A11's CL-1565 gates (`mc_cl1565_learned_linear`, `_meta_label`, `_panel`, `_regime_selection`, `_weighted_ensemble`) collide on 2026-12-23, so a run of any of them today has no fresh leg, and `mc_f67_rule_forms` collides on 12-23 to 12-31. All are grandfathered; this was relayed to A11 through amos-assistant.
+- Whether R-24 should be read so that a collapsed run FAILS stays Hussain's, as the note says; this build does not need that reading.
+
+**What the fix_blast records moved.**
+- The record of 402a4214 (`artifacts/fix_blast/f236_402a4214_2026-12-23.json`, cited under addendum 1899) reported "moved none". That covered only its `moved` key: its `appeared` and `vanished` keys list assignment-board rows, which `tests/test_fix_blast.py` counts as moved. Every one is an `HC.governance.assignments` board-state check on a cluster's hand, none a research or R-24 question. They are named here, as the test requires:
+
+APPEARED (49): HC.governance.assignments.SECOND_LOOK.F123-SIZE-VERDICT-PREREG, HC.governance.assignments.SECOND_LOOK.F197-ASK-FOUR-STEP-UNCHECKED, HC.governance.assignments.SECOND_LOOK.F239-LOOP-NOOP-GATE-LEAK, HC.governance.assignments.SECOND_LOOK.F242-REGISTER-ORDER-STARTABLE-BLOCKER, HC.governance.assignments.SECOND_LOOK.F245-AUTHORITY-LADDER-NEVER-STEPS, HC.governance.assignments.SECOND_LOOK.F25-GOV-CITED-RULINGS, HC.governance.assignments.STOPPED_HOLDER.F03-DATA-GATE-GATES-NOTHING, HC.governance.assignments.STOPPED_HOLDER.F09-LOOP-RECORD-UNTIMED, HC.governance.assignments.STOPPED_HOLDER.F112-RELEASE-INTERPRETER-ISOLATION, HC.governance.assignments.STOPPED_HOLDER.F117-STAGE-CENSUS-RECEIPTS, HC.governance.assignments.STOPPED_HOLDER.F122-SIZE-BY-EVIDENCE-RULING, HC.governance.assignments.STOPPED_HOLDER.F123-SIZE-VERDICT-PREREG, HC.governance.assignments.STOPPED_HOLDER.F128-UNPRICED-T2-REGISTRATIONS, HC.governance.assignments.STOPPED_HOLDER.F131-INTRADAY-HORIZON, HC.governance.assignments.STOPPED_HOLDER.F132-LOOP-SCHEDULER, HC.governance.assignments.STOPPED_HOLDER.F137-RELEASE-TEMP-ESTATES, HC.governance.assignments.STOPPED_HOLDER.F142-RULE-BREADTH, HC.governance.assignments.STOPPED_HOLDER.F150-SHARED-FILE-INTEGRITY, HC.governance.assignments.STOPPED_HOLDER.F153-BROKER-BAR-CUTOVER, HC.governance.assignments.STOPPED_HOLDER.F158-VRP-PATH-CACHE-KEY, HC.governance.assignments.STOPPED_HOLDER.F162-REENTRANT-TIME-LIMIT, HC.governance.assignments.STOPPED_HOLDER.F169-VINTAGE-LEDGER-RESIDUE, HC.governance.assignments.STOPPED_HOLDER.F17-CREATION-FEEDBACK-CIRCUIT, HC.governance.assignments.STOPPED_HOLDER.F170-SHADOW-PROMOTION-NOT-APPLIED, HC.governance.assignments.STOPPED_HOLDER.F181-G62-GATES-NOTHING, HC.governance.assignments.STOPPED_HOLDER.F190-ASK-BUDGET-NOT-A-CEILING, HC.governance.assignments.STOPPED_HOLDER.F194-SCREEN-KNOWN-CASES, HC.governance.assignments.STOPPED_HOLDER.F212-KRAKEN-TIER-ROUTE, HC.governance.assignments.STOPPED_HOLDER.F216-RULE-PROGRAMME, HC.governance.assignments.STOPPED_HOLDER.F237-CLOSE-PHASE-SPLIT, HC.governance.assignments.STOPPED_HOLDER.F238-WC-HEAD-DISAGREE, HC.governance.assignments.STOPPED_HOLDER.F239-LOOP-NOOP-GATE-LEAK, HC.governance.assignments.STOPPED_HOLDER.F245-AUTHORITY-LADDER-NEVER-STEPS, HC.governance.assignments.STOPPED_HOLDER.F255-RUNTIME-ATTRIBUTION-DEAD-IMPORT, HC.governance.assignments.STOPPED_HOLDER.F262-STAGE-RESCORE-UNRECORDED, HC.governance.assignments.STOPPED_HOLDER.F266-NESTED-TRIAL-UNCOUNTED, HC.governance.assignments.STOPPED_HOLDER.F268-LIVE-ORDER-PATH-RESIDUE, HC.governance.assignments.STOPPED_HOLDER.F269-KRAKEN-AOP-RUNG, HC.governance.assignments.STOPPED_HOLDER.F281-PROVENANCE-VENUE-LABEL, HC.governance.assignments.STOPPED_HOLDER.F314-UNIVERSE-DEPARTURE-UNWIRED, HC.governance.assignments.STOPPED_HOLDER.F32-REGIME-LOOPS-NOT-RUNNING, HC.governance.assignments.STOPPED_HOLDER.F322-TABLE-CUT-BY-VOLATILITY, HC.governance.assignments.STOPPED_HOLDER.F38-REJUDGE-DIAL-RACE, HC.governance.assignments.STOPPED_HOLDER.F45-CITATION-ARTIFACTS-PATH, HC.governance.assignments.STOPPED_HOLDER.F48-CITED-EVIDENCE-UNSTAGED, HC.governance.assignments.STOPPED_HOLDER.F53-MILESTONE-UNSCORED, HC.governance.assignments.STOPPED_HOLDER.F66-ARTIFACT-RECORDS-UNGUARDED, HC.governance.assignments.STOPPED_HOLDER.F87-OCCASION-STALE-EVIDENCE, HC.governance.assignments.STOPPED_HOLDER.F96-SUITE-WRITES-REPO-CACHE
+VANISHED (6): HC.governance.assignments.STALL.F123-SIZE-VERDICT-PREREG, HC.governance.assignments.STALL.F197-ASK-FOUR-STEP-UNCHECKED, HC.governance.assignments.STALL.F239-LOOP-NOOP-GATE-LEAK, HC.governance.assignments.STALL.F242-REGISTER-ORDER-STARTABLE-BLOCKER, HC.governance.assignments.STALL.F245-AUTHORITY-LADDER-NEVER-STEPS, HC.governance.assignments.STALL.F25-GOV-CITED-RULINGS
+
+- fix_blast for de09df2b (CL-1566) and for 02115540 (CL-1524): running at this addendum. Each is cited in a dated note under it when it ends, naming any question it moved.
+
+RULINGS:
+- R-CL1524-1, PROVISIONAL, self-resolved under addendum 718 on A13's READY four-step note research/R-CL1524-fresh-collapsed-four-steps.md, built at 02115540; the ask goes to Hussain through amos-assistant in parallel. It decides: build O3 (a commit-time refusal) beside O1, and do NOT fail a collapsed run.
+- CL-1566 is `eng | no`; none taken and none asked for it. R-CL1518-1 stays PROVISIONAL as addendum 1899 records; this build neither re-opens nor widens it.
+
+LEFTOVERS:
+- the door lines for CL-1599 and CL-1600 (FAULT_CLASS, CLUSTERS) and their vault rows — `LIMIT — written by the door, uncommitted: the register is claimed whole by A13 (F345), and the two constants are reserved by A7's and A8's waiting claims. They land when those claims release; saved at research/data/R-CL1566/door_lines.diff`
+- test_decline_staleness on runtime/account_cash.py — `ROW CL-1599`
+- test_cost_dial red in the close's linked layout — `ROW CL-1600`
+- CL-1524's register cell and its move from F345 to F236 in CLUSTERS — `LIMIT — the register is claimed whole by A13 and CLUSTERS is reserved by waiting claims; they land with the CL-1599/1600 door lines`
+- R-24's reading of a collapsed run — `RULING CL-1524`
+- fix_blast for de09df2b and 02115540 — `LIMIT — running at this addendum, cited in a later dated note under it`
+- test_f70_data_acts presample rejudge — `LIMIT — A7's (F70), routed by amos-assistant`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). The build: `tools/r24_conformance.py`, `tests/test_r24_proposal_legs.py`, `tests/test_cl1566_empty_leg_ratchet.py`, `adaptive_apex/health/receipt_findings.py`, `research/R-CL1566-empty-leg-ratchet.md`, `research/data/R-CL1566/`; for CL-1524, `tools/safe_commit.py`, `tests/test_cl1524_collision_guard.py`, `research/data/R-CL1524-build/`. Vault `05-build/open-items.md` rows CL-1566 and CL-1518 (84c47dbe).
