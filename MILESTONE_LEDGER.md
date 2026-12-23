@@ -132631,3 +132631,16 @@ LEFTOVERS:
 - none beyond the row's fold under its own cluster — `CL-1524`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1997 — R-CL1527-1 (CL-1527) RULED by Hussain: O3. The runtime reach watcher arms the executor and the bar loop when it runs without `--live`; the `--live` order-sending act stays unarmed and named (F360, session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A13's four-step note `research/R-CL1527-order-path-reach-four-steps.md`, READY on `tools/ask_readiness.py`. Put to him in plain words: the health check records which functions actually run in 16 of 18 live processes; CL-1339 left the executor and the bar loop unarmed because they sit near order sending (`UNARMED_BY_DECISION = ("executor", "bar_loop")`); read in code, neither registered process sends orders (the bar loop sends only with `--live`, his act, and runs in shadow as registered); about 174 census-uncalled functions in the two closures cannot be told used from dead without a runtime record, since the static scan misses about half of real call edges; the recommendation, O3, arms the executor and the shadow bar loop once at start (about +2.2% cost, fail-open), never the `--live` act, which stays named unarmed and his to decide; it takes effect at the next adopted release. Asked "Watch the executor and the shadow bar loop, never the live order-sending one?" His answer, verbatim: "ys".*
+
+RULINGS: R-CL1527-1 (CL-1527) — RULED by Hussain, 2026-12-23: *"ys"* (O3 with its refinements: the executor and the bar loop without `--live` are armed once at process start, the bar loop's root row carries mode shadow, `UNARMED_BY_DECISION` becomes the one act `bar_loop --live`, which the nightly names; whether the `--live` act is ever armed stays his under FIX_DRILL step 6.)
+
+**Basis.** The +2.2% recorder cost is derived from data (grade D, our own measurement, note step 1); no new threshold enters a decision path.
+
+LEFTOVERS:
+- build O3 in `adaptive_apex/health/runtime_reach.py` and the two processes' start, live from the next adopted release — `CL-1527`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
