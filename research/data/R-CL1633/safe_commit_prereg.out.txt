@@ -1,0 +1,9 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over cb5fd2d62
+  research/R-CL1633-nightly-step-budget.md  +46 -0  from worktree
+    bytes 16,378 -> 19,574, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1633/safe_commit_step3.out.txt  +9 -0  from worktree
+    bytes 0 -> 677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 1466847c3de09b0d004c032b9af9d956386cc28a on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 1466847c3
+  shared tree research/R-CL1633-nightly-step-budget.md: MERGED
+  shared tree research/data/R-CL1633/safe_commit_step3.out.txt: CREATED

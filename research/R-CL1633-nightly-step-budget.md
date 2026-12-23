@@ -2,7 +2,6 @@
 
 Session A9, worktree wt-A9, 2026-12-23.
 
-**Four-step: step 3 of 4**
 
 Register row CL-1633 (vault
 `05-build/open-items.md`), cluster F275-NIGHTLY-STEP-BUDGET, handed to A9 by
@@ -273,3 +272,61 @@ night ahead on a 60-night trend, where a miss is a cut the bound already handles
 (9.8 to 18.4 s on the record, step 1); the rotation's staleness (reported, not scored); whether
 75% and the factor 2 are right (Hussain's, R-CL1633-1); per-step timing below the three-stretch
 grain.
+
+## 5. Step 4c — results, against the pre-registration 1466847c
+
+Gate `scripts/mc_cl1633_step_budget.py`, committed alone at bc22c154 and not edited since. Run on
+2026-12-23 with seeds 1633, 20261223 and fresh 7741, `--n 2000` (120,000 nights per scenario per
+seed). Output: `research/data/R-CL1633/gate.out.txt`; record
+`artifacts/gates/mc_cl1633_step_budget_2026-12-23.json`. **VERDICT: E+F is NOT recommended as
+pre-registered.** The figures are the same on every seed to within a few nights:
+
+| Criterion | 1633 | 20261223 | 7741 | Result |
+|---|---|---|---|---|
+| C1 healthy: E caps 0.0%, F AMBER 0.0%, tail lost 0 | PASS | PASS | PASS | **PASS** |
+| C2 spike: E keeps the tail on >= 99% of A's cuts | 717/728 (98.5%) | 717/731 (98.1%) | 709/720 (98.5%) | **FAIL** |
+| C3 rest trend: F warns before A's first cut, >= 90% | 99.5% | 99.9% | 99.7% | **PASS** |
+| C4 6za trend: F >= 90% AND E loses no fitting tail | F 100%, E lost 226 | F 99.9%, E lost 237 | F 99.9%, E lost 241 | **FAIL (E's half)** |
+| C5 contention: E loses no fitting tail | lost 152 | lost 159 | lost 143 | **FAIL** |
+| RED: A loses the tail on a spike night | 728 | 731 | 720 | **PASS** |
+
+**Why E fails (diagnosed after the verdict, nothing re-scored).** Nights E lost under S1 read,
+for example, before 1973 s, 6za 7886 s, after 1881 s, against a **reserve of 1852 s**, and
+another against 1288 s. The reserve is read from PAST nights' tails, and a slow night stretches
+its own tail on the SAME night. The 14-night window also lets the record's two long tails (1154
+and 1204 s) drop out, so the reserve falls to about 2 x 650 s. This is H2 (contention) again: a
+guard set from history cannot cover a same-night surge. It is the finding step 1 and step 3
+recorded for the spread-based alarms, and it holds for E's reserve too. The gate is not wrong:
+E did what was pre-registered, and that is not enough.
+
+**What stands, criterion by criterion:**
+- **F stands on its own criteria.** It is quiet on healthy nights (C1: 0 AMBERs in 360,000
+  nights). It warns at least one night before the first cut in 99.5 to 100% of the paths where
+  either part of the night trends (C3, and the F half of C4). Its rate under contention (S1,
+  about 17% of nights) is not a false alarm: those are nights the margin really is being used,
+  and A cut 1,974 to 2,007 tails in the same draws.
+- **E does better than A but misses the bar.** It cuts tail losses by a factor of about 15
+  (S1: 152 against 2,007; S3: 226 against 4,659; S4: 11 against 728) and changes no healthy night,
+  but it fails C2, C4 and C5 as pre-registered. **It is dropped as set** (C2's stated
+  consequence).
+- **Not tried here, and a candidate for its own four steps:** a reserve scaled by TONIGHT's
+  pace (this night's before-6za stretch against its median), which reads contention on the
+  night it happens. That would be a new option, so it is not adopted on this evidence
+  (FIX_DRILL step 14: "drop the fix if it cannot be made honest").
+
+**Agreement:** the code (stamps on every step; one PT3H bound), the record (17 nights; 6za
+holds the night, the rest of it trends, and contention moves everything together) and the
+research (#1 and #2: alarm on the budget being consumed; #3: per-step limits only under
+conditions we fail) agree on F: one alarm on the night's share of PT3H. They also agree against
+every spread-based per-step budget. **They DISAGREE on E:** the research (#4: derive a stop from
+measured history) and step 3 expected a history-derived reserve to protect the tail, and the
+gate shows contention defeats it. That disagreement is the reason E is dropped.
+
+**R-CL1633-1, for Hussain (via amos-assistant).** Recommendation: **F alone.** The nightly's own
+receipt goes AMBER when the last stamped night used more than 75% of its task's limit (8100 s
+of PT3H). Basis: derived from data, since the worst night-to-night rise on the record is 2244 s,
+under the 2700 s that 25% leaves. The AMBER names the longest steps and the step that grew
+most. **No per-step budget on any step**, 6za included, until a same-night-pace reserve passes
+its own gate. CL-434 (A) PT3H and CL-726's exit are unchanged. The alternative he may prefer:
+**E as tested.** It loses about a fifteenth of the tails A loses, and it fails the 99% bar he
+would be waiving.

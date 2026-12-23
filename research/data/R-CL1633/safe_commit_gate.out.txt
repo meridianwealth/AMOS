@@ -1,0 +1,7 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 1466847c3
+  scripts/mc_cl1633_step_budget.py  +185 -0  from worktree  touches <docstring>, <imports>, main, module::AMBER_SHARE, module::FIXED_SEEDS, module::FLOOR, module::LIMIT, module::PATH, module::R24, module::SRC, module::TAIL_FACTOR, module::WINDOW, module::__main__, night_A, night_E, path, record, reserve_of, run_seed  [new: <docstring>, <imports>, main, module::AMBER_SHARE, module::FIXED_SEEDS, module::FLOOR, module::LIMIT, module::PATH, module::R24, module::SRC, module::TAIL_FACTOR, module::WINDOW, module::__main__, night_A, night_E, path, record, reserve_of, run_seed]
+    bytes 0 -> 9,119, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 50.7 s
+COMMITTED bc22c1546e8f3475959f860fe29e0419150d43ed on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to bc22c1546
+  shared tree scripts/mc_cl1633_step_budget.py: CREATED
