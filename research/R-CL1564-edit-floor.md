@@ -253,3 +253,26 @@ control: *"Lakens (2024) does not consider this forking paths problem in his app
 sample-based deviations."* And on how O3 must be run: *"First, the researcher may prohibit any
 further sample-based validity-enhancing deviations during E2's implementation."* — the corrected
 specification is fixed before the new run and not changed again.
+
+## Step 3 — R-CL1564-1: options refined, the recommendation and its reason
+
+*Added 2026-12-23 (session A15).*
+
+**Recommendation: O3.** Keep the build (93547e82) on the record PROVISIONALLY, keep the v1 RED and
+the v2 in-sample GREEN on the record as they are, and settle the question by a fresh test: the v2
+decision clauses, exactly as committed at a92ec028, pinned by blob before the run; seeds never run
+by either version; nothing in the clauses, arms, scenarios or trial counts changed after this
+pre-registration (Rubin's "prohibit any further ... deviations"). GREEN on the fresh seeds confirms
+the correction on new data, which is what Lakens and Nosek each say only new data can do; RED sends
+the build back (revert or redesign), with no further rescoring.
+
+**Why not O1:** the v1 clauses failed the unchanged OLD arm (Step 1), so a RED from them says
+nothing about the build, and reverting restores a doubling measured 40 of 40 and seen live
+(Lakens: the claim "should be based on an analysis that deviates from the preregistration").
+**Why not O2 alone:** its GREEN is postdiction on reused seeds (Nosek); it stands on the record but
+does not decide.
+
+**Refinement from the opposing source:** Rubin's point is that a post-data correction leaves the
+error rate unknown. O3 does not claim to recover it for v1's seeds; it claims only that the frozen
+v2 rule, run once on unseen seeds, either holds or does not. The hindsight in choosing the v2
+clauses is declared, bounded by v1's own stated intent ("no CL-737 case lost"), and not cured.
