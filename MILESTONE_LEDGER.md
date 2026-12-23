@@ -132409,3 +132409,31 @@ FILES. `config/family_conventions.yaml`, `scripts/loop_background.py` (`RULED_FO
 LEFTOVERS:
 - CL-1624 and CL-1625, logged OPEN in F17-CREATION-FEEDBACK-CIRCUIT (owner A10) `LIMIT — F17's build`
 - the first recorded run of scripts/run_rule_mechanism.py into data/research/rule_mechanism.jsonl, from the live tree after a release carries 0bf468f3 and 756b4be3 `CL-1295`
+
+## Addendum 1987 — F284 / CL-1554 FIXED at be834314: the runner's comment on a benchmark hole now says what the sizing owner does, the record stays sized against cash (session A7, worktree wt-A7, 2026-12-23)
+
+*Session A7, worktree wt-A7. Cluster F284-EDGE-AGAINST-ZERO, row CL-1554 ([DOC], logged by A8 under F03 / CL-1506, addendum 1896).*
+
+**The claim, with its file and quote (R4).** `scripts/t2_live_run.py` `_budget_for`, the F284 comment above `_timing = ...`, read: "A hole in any leg's closes leaves the benchmark UNMEASURED, which `evidence_sizing` sizes zero on a timing route". The owner does the opposite. `adaptive_apex/testing/evidence_sizing.py` `_against_the_hold`: `if benchmark is None:` returns the record with basis "timing edge UNMEASURED: no instrument-held series over these steps, so the record stands as sized against cash (R-CL1135-1, addendum 1834)". Its docstring says the same, and so does addendum 1844: "A timing route whose instrument series is not cached over every step KEEPS today's record". Step 2 of the routing answered. By clause (a), the contradiction is the finding. The code and its record stand, and the comment was stale. I wrote that comment in my own build f787926b. Ruling 1834 item (4) is silent on a hole, so nothing is re-opened.
+
+**What changed.**
+- **be834314:** the comment now names `_against_the_hold`, the cash-sized record and the "timing edge UNMEASURED" basis, with a dated note saying what it used to say.
+- **The pin:** `tests/test_cl1135_edge_benchmark.py::test_cl1554_runner_comment_says_a_benchmark_hole_keeps_the_cash_sized_record` reads the comment block above `_timing =`. It is RED on the old bytes, which read "sizes zero on a timing route", and GREEN now. Its twin, `test_plant_timing_route_without_a_benchmark_says_the_edge_is_unmeasured`, pins the behaviour.
+- **No behaviour changed:** the runner's AST is identical before and after (`research/data/R-CL1554/ast_identical.txt`).
+- **Fold:** c3e39e85 (`CL_DISPOSITION`, `FOLDED_CL_IDS`).
+- **Vault:** 3c7c9605, CL-1554 FIXED, Residual: none.
+- **Note:** `research/R-CL1554-benchmark-hole-comment.md`.
+
+**Evidence.**
+- `tests/test_cl1135_edge_benchmark.py`: 10 collected, 10 passed before; 11 collected, 11 passed after.
+- Focused (test-select-5, 54 files for 2 paths): 844 passed, 1 live-state test deselected. Live lane: 1 collected, 1 passed, sealed and read-only (`research/data/R-CL1554/focused.txt`).
+- `tests/test_one_register.py`: 20 collected, 20 passed.
+- **fix_blast: NOT RUN to completion, said plainly.** I started it at 18:39Z and stopped it, my own task only, at amos-assistant's ask after 4 h with no output, before it overlapped the 02:30 nightly. The last blast took 4272 s + 4896 s (addendum 1941). The change moves no executable line, and the AST-equality proof above stands in for it. The nightly promotion is the full-suite proof.
+
+**A step skipped, named (drill step 23).** When I built F284 at f787926b I wrote the runner's comment before settling, at the plant, which way a hole moves a size. I did not re-read the comment against the owner once the plant settled it. That is R4 step 2 (the owner's own docstring), skipped on my own text.
+
+RULINGS: none yet. No ruling is needed: a comment and a pin, no figure, threshold or check moves.
+
+LEFTOVERS: none in F284 owned by A7. The F284 close F284-20261222T165841Z-593 stays QUEUED and is not resubmitted.
+
+FILES. `scripts/t2_live_run.py` (`_budget_for`, a comment), `tests/test_cl1135_edge_benchmark.py` (`_runner_comment_above_timing`, `test_cl1554_runner_comment_says_a_benchmark_hole_keeps_the_cash_sized_record`), `research/R-CL1554-benchmark-hole-comment.md`, `research/data/R-CL1554/`, `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`), vault `05-build/open-items.md` (row CL-1554, 3c7c9605), `MILESTONE_LEDGER.md` (this addendum).
