@@ -255,3 +255,70 @@ Refinements:
 
 The questions put to Hussain, in order: (1) the two-stage form; (2) α1 = 0.20 (or
 0.10); (3) BHY off in the lane; (4) X2-joint as the only crossing.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1565_lane.py`, committed ALONE after this section and
+before its results. It simulates step 3's two-stage lane on synthetic strategy
+populations and decides whether the recommendation stands, needs its look
+schedule refined, or fails. It reads no store and changes nothing.
+
+**World (all chosen a priori unless cited).** Each week W = 400 candidates are
+judged (derived from data: 6,993 judged rows over about 17 weeks of
+Aug–Dec 2026, step 1). Each candidate is a grid of G = 9 variants with pairwise
+correlation ρ = 0.8 (a priori; the cells' grids are neighbouring parameters).
+True annual Sharpe θ = 0 with probability 1 − π, else θ ~ Uniform(0.3, 1.0), with
+π = 0.02 (a priori; the creation record has 57 passes in 7,163 rows, under 1%, so
+2% is generous to the lane). Development record 4 years of daily bars (a priori).
+Returns are i.i.d. normal; statistics are computed from sufficient statistics (the
+grid's mean vector is multivariate normal), so a variant's t is exact under the
+model. Stage-2 decay: θ_fwd = θ·(1 − δ), δ ∈ {0, 0.26} (0.26: McLean & Pontiff's
+26% out-of-sample decline, cited in step 2). Cohort: 52 weeks of entrants, each
+followed 5 years forward. Seeds 1565 and 15657 fixed, plus one fresh `--seed`.
+
+**Stage 1 (the lane).** Selected variant = the grid's best t. KC4 is modelled as
+the grid-max p (the null distribution of the max of G correlated z's, 200,000
+draws); MinTRL as the one-sided z of the selected variant. Enter when KC4 p ≤ α1
+and z ≥ z_{1−α1}, α1 ∈ {0.10, 0.20}. **Status quo E0:** pass at development when
+KC4 p ≤ 0.05 and z ≥ z_0.95 (today's statistical doors). BHY is NOT modelled; it
+only makes the real gates stricter, so the false-crossing readings here are upper
+bounds.
+
+**Stage 2 (crossing), the arms.**
+- **X3:** cross after 6 months of paper if the forward mean is > 0 (T2's
+  execution gates check no edge; this models "no edge check"). Expected RED.
+- **XR:** replication — forward record alone, one-sided z ≥ z_{1−0.05/k}, k = the
+  cohort's lane entrants, one look at 3 years.
+- **XJm:** joint — the unchanged statistical doors (KC4 ≤ 0.05 over the grid,
+  MinTRL z ≥ z_0.95) on development + forward, looked at MONTHLY for 5 years.
+- **XJa:** joint, looked at once a year (5 looks).
+- **XJs:** joint, once a year, each look at 0.05/5 (Bonferroni over the looks).
+
+**Measures, per arm and α1, over the cohort.** M1 false crossings per null lane
+entrant within 5 years (and per null CANDIDATE, for comparison with E0's false
+pass rate per null candidate); M2 share of true-edge candidates that reach live
+within 5 years (E0 counts its development passes; an arm counts E0's passes plus
+its own crossings), and the median years to cross; M3 lane size at week 52.
+
+**Invariants (the gate's own checks).**
+- **K1 generator:** a single-variant null z at 0.05 rejects at 0.05 ± 3 binomial se
+  over 20,000 draws.
+- **K2 independence:** replacing every forward return leaves every stage-1
+  decision unchanged.
+- **P1 plant, X3 (RED as expected):** M1 for X3 > 0.2 per null entrant.
+- **T1 twin:** with π = 0 (no edge anywhere) E0's false pass rate per null candidate
+  is ≤ 0.05 + 3 se.
+
+**Verdict rule, fixed now.** The recommendation STANDS for a look schedule if,
+at α1 = 0.20 and δ = 0.26 on both fixed seeds, (i) that joint arm's M1 per null
+CANDIDATE is ≤ E0's false pass rate per null candidate + 3 se (the lane adds no
+false live strategies beyond today's rate), and (ii) its M2 exceeds E0's by more
+than 3 se (the lane finds true edge today's gates miss). If XJm fails (i) and XJa
+or XJs passes, the recommendation is REFINED to the passing schedule (annual
+looks first, spent looks second). If every joint arm fails (i), the
+recommendation FAILS and step 3 returns to the options. (ii) failing alone is
+reported as "the lane is safe but adds nothing": a reading for Hussain, not a
+failure.
+
+**Materiality:** a difference in M1 smaller than 1 false live strategy per year
+of cohort is reported as immaterial whatever its t.
