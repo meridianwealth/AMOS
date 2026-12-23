@@ -1073,6 +1073,13 @@
     "data/health/impact_measurements.jsonl"
    ],
    "reason": "without live content it reads SKIPPED: no impact measurement store in this environment"
+  },
+  "tests/test_cl1137_credit_reader_tripwire.py::test_tripwire_live_router_credits_below_the_informing_count": {
+   "basis": "read",
+   "reads": [
+    "data/prospecting/router_credits.jsonl"
+   ],
+   "reason": "without live content the store is absent and the tripwire reads quiet by its reason; on the live store it turns RED when a group reaches 13 matured outcomes (CL-1137, F283)"
   }
  }
 }
