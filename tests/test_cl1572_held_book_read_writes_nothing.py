@@ -1,4 +1,7 @@
-"""F70 / CL-1572: the CL-1442 break reading writes nothing beside the cache it reads.
+"""F70 / CL-1601: the CL-1442 break reading writes nothing beside the cache it reads.
+
+(The file name carries the door's PROVISIONAL id at the dry run, CL-1572; the
+door issued CL-1601 at --write, 2026-12-23. The name is kept as committed.)
 
 `split_records.adjusted_break_reading` (CL-1442) is read on every held-book
 series (`held_book.load_research_series` -> `adjusted_source.resolve`). Its

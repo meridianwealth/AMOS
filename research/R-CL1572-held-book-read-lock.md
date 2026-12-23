@@ -153,3 +153,12 @@ real test green against the live cache. Code: the read path's every other
 reader is share-delete. Rulings: CL-566's hermetic claim now holds in the
 live tree. Where they disagreed before (my two locked readers), the fix
 brings the code to the rulings.
+
+## Dated note, 2026-12-23 (same session): the fault's id is CL-1601
+
+This note, its test file and the build commit 8f1e6847 carry CL-1572, the
+door's PROVISIONAL id at the dry run ("id is provisional until --write takes
+the lock"). The door issued **CL-1601** at `--write` (vault
+`05-build/open-items.md`, row CL-1601). Every "CL-1572" above means CL-1601.
+The file names are kept as committed; the code comments and the test's
+docstring were corrected to CL-1601 in the same act.

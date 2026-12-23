@@ -1,0 +1,33 @@
+base: d8e256794 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a1d0339e3
+  adaptive_apex/data_vendors/split_records.py  +21 -2  from worktree  touches _ratio_records, _session_closes
+    bytes 13,812 -> 14,845, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1572-held-book-read-lock.md  +155 -0  from worktree
+    bytes 0 -> 8,959, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/fault_draft.json  +9 -0  from worktree
+    bytes 0 -> 2,546, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/focused.txt  +14 -0  from worktree
+    bytes 0 -> 1,137, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/measure_live.out.json  +1 -0  from worktree
+    bytes 0 -> 84, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570/measure_live.py  +32 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::cache, module::files, module::locks_after, module::locks_before, module::n, module::raised, module::same  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::cache, module::files, module::locks_after, module::locks_before, module::n, module::raised, module::same]
+    bytes 0 -> 1,401, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1572_held_book_read_writes_nothing.py  +95 -0  from worktree  touches <docstring>, <imports>, _cache, _daily, _fenced, module::STEM, module::SYM, test_plant_the_break_reading_writes_no_lock_beside_the_cache, test_twin_absent_files_read_as_before, test_twin_the_reading_is_the_locked_readers_reading  [new: <docstring>, <imports>, _cache, _daily, _fenced, module::STEM, module::SYM, test_plant_the_break_reading_writes_no_lock_beside_the_cache, test_twin_absent_files_read_as_before, test_twin_the_reading_is_the_locked_readers_reading]
+    bytes 0 -> 4,193, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 15.4 s
+COMMITTED 8f1e684710fa2845dd81634d2ee6743e1b0e0a90 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 8f1e68471
+  shared tree adaptive_apex/data_vendors/split_records.py: MERGED
+  shared tree research/R-CL1572-held-book-read-lock.md: CREATED
+  shared tree research/cl1570/fault_draft.json: CREATED
+  shared tree research/cl1570/focused.txt: CREATED
+  shared tree research/cl1570/measure_live.out.json: CREATED
+  shared tree research/cl1570/measure_live.py: CREATED
+  shared tree tests/test_cl1572_held_book_read_writes_nothing.py: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

@@ -214,7 +214,7 @@ def _ratio_records(symbol: str, cache) -> List[Tuple[str, float]]:
     p = pathlib.Path(cache) / "splits" / f"{_safe(symbol)}_splits.csv"
     if not p.exists():
         return []
-    # F70 / CL-1572 (dated note, 2026-12-23): read share-delete and lock-free,
+    # F70 / CL-1601 (dated note, 2026-12-23): read share-delete and lock-free,
     # as the rest of this read path reads (`adjusted_source._rows`,
     # `_read_sidecar`, `_kept_vintages` below). `md._read_cached` takes the
     # writer's pair lock, which opens `<file>.rwlock` and makes the folder:
@@ -250,7 +250,7 @@ def _session_closes(symbol: str, cache) -> Optional[Dict[str, float]]:
                 if v > 0 and math.isfinite(v):
                     out[str(r.get("date") or "")[:10]] = v   # ascending: last wins
             return out
-        # F70 / CL-1572: share-delete and lock-free, as `_ratio_records`.
+        # F70 / CL-1601: share-delete and lock-free, as `_ratio_records`.
         from adaptive_apex.runtime.durable_replace import read_shared_text
         try:
             text = read_shared_text(p, encoding="utf-8")
