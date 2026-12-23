@@ -202,3 +202,40 @@ Two details fixed now, before the gate: in the WORLDS the SPA benchmark is cash
 (the method's stated default, `hansen_spa.spa_test`), because the worlds carry
 no family set; on the real panel it is B as §2 says. The zero-cost sensitivity
 (§5) is computed for MS and B only (MQ and MG are not re-run at zero cost).
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+Gate `scripts/mc_cl1565_mined_rules.py` at e29ff0c07, seed 20261223, 10 workers.
+Records: `research/data/R-CL1565-6/planted_first_run_e29ff0c07.json`,
+`research/data/R-CL1565-6/plants_first_run_e29ff0c07.json`.
+
+**Planted gate: NOT GREEN — K1 RED.**
+- **K1 RED:** in 30 E-worlds, MS's winner contains the planted MOM60 primitive in
+  **30%** of worlds (bar 80%). The planted rule's Sharpe over a whole world is
+  about 2.3 (seed 6, checked while debugging the harness, disclosed in the gate
+  commit), but on a 1,000-bar fit span its sampling se is about 0.5, and the best
+  of 2,170 rules on noise reaches a fit Sharpe near it.
+- **K2 OK:** in 100 N-worlds the winner's fit Sharpe exceeds its test Sharpe by
+  **1.29** on average (t 17.4): the snooping the literature describes is visible
+  and large.
+- **K3 OK** (test-span SPA pass share 0.00); **K3b OK** (fit-span SPA with the full
+  pool, 0.02); **K4 OK** (rules, MG and MQ causal); **K5 OK** (max error 0.0);
+  **K6 OK** (K = 2,170 counted).
+
+**Plants: all four RED** — lookahead K4 (rules through t0 move), uncounted K3b
+(fit-span pass share **0.72** with a one-rule pool, against 0.02 with the counted
+pool; K3 under the plant 0.01, as the dated note predicted), cost-free K5, and
+calendar-leak K4 (MQ's choice moves).
+
+**What K1 RED means, stated before the real run, not after.** It is a finding
+about the procedure, not a defect to tune away (the gate is not changed): **a
+per-series search over 2,170 rules on a few years of daily data cannot reliably
+find even a strong planted rule**, because its own noise ceiling (K2) is about as
+high as the signal. On the real panel MS therefore has low power to add edge even
+where an edge exists in G; a WORSE or INCONCLUSIVE reading is the expected one,
+and an ADDS EDGE reading would be surprising. MQ (pooled across 1,038 series)
+does not have this limit in the same way, because its search is scored on far
+more bars; MG searches a larger space with the same per-series data, so it shares
+MS's limit. And K3b's 0.02 against the plant's 0.72 is the measured value of
+counting the search: without the pool, 72% of noise winners pass the judge's
+method.

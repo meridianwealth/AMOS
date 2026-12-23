@@ -1,0 +1,58 @@
+{
+ "K": 2170,
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K6 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead: primitives read close[t+1]. K4 RED - positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted: the fit-span SPA pool is the second-best rule alone. K3b RED - the null pass share exceeds 0.05 + 3 binomial se.",
+   "--plant-cost-free: arms are charged nothing. K5 RED - net differs from gross - (c/2)|dp|.",
+   "--plant-calendar-leak: MQ pools every fit bar whatever its date. K4 RED on the two-series panel."
+  ],
+  "same_path": "`_close_view` (what a primitive may read), `_spa_pool` (the search counted), `_rule_charge` (the charge), `_pool_years` (the calendar cutoff): one function each, rebound by the plant and restored."
+ },
+ "planted": {
+  "green": false,
+  "invariants": {
+   "K1": {
+    "ok": false,
+    "share_contains_plant": 0.3,
+    "worlds": 30
+   },
+   "K2": {
+    "mean_overstatement": 1.2875217088672528,
+    "ok": true,
+    "t": 17.36328990195933
+   },
+   "K3": {
+    "ok": true,
+    "pass_share_test": 0.0
+   },
+   "K3b": {
+    "ok": true,
+    "pass_share_fit": 0.02
+   },
+   "K4": {
+    "MG_through_t0": true,
+    "MQ_choice_unmoved": true,
+    "ok": true,
+    "rules_through_t0": true
+   },
+   "K5": {
+    "max_err": 0.0,
+    "ok": true
+   },
+   "K6": {
+    "K": 2170,
+    "ok": true
+   }
+  },
+  "worlds": {
+   "E": 30,
+   "N": 100
+  }
+ },
+ "seed": 20261223,
+ "workers": 10
+}
