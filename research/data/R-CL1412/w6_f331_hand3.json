@@ -1,0 +1,11 @@
+{
+ "landed": "F331#3 (re-hand after the 2026-12-22 sweep wrongly cancelled A13's close -495): no new build owed. CL-1412's build (bc1f2997, f1ca449a, addendum 1716) holds on HEAD: plants 7+1 collected, 8 passed. Addendum 1917 records a read-only preview of the 2027-01-01 boundary through the production functions on live stores: table 2/428, shadow 3/151, N_FLOOR 384 met so the step no longer defers; every class HOLDS under comparator d (bar 0.8). Stores unmoved since 2026-10-01 because a phase is a calendar quarter (next boundary 2027-01-01), not a defect",
+ "rulings": "none",
+ "provisionals": "R-CL1412-1 stays PROVISIONAL as recorded in addendum 1716 (A13's, routed then); nothing new",
+ "still_open": "none in F331 (CL-1412 FIXED); LIMITs: first live step is the 2027-01-01 tick; 239 of 428 table attempts carry no stamp class (pre-marker hand-downs); P-R39 has no input until a multi-instrument lane exists (R-CL-27)",
+ "suite": "tests/test_cl1412_vindication_inputs.py 7 collected + tests/test_cl1412_handoff_class.py 1 collected: 8 passed on HEAD 987526917; no code changed, so no focused set; closure set is the close's",
+ "tests": [
+  "tests/test_cl1412_vindication_inputs.py",
+  "tests/test_cl1412_handoff_class.py"
+ ]
+}

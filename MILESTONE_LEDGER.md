@@ -130219,3 +130219,31 @@ LEFTOVERS:
 - the rest of his blanket yes, against the checked list — `LIMIT — next addendum`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1917 — F331 / CL-1412, hand #3: the build of addendum 1716 holds on HEAD, and a read-only preview of the 2027-01-01 boundary shows the P-R40 step now computes on live stores and holds every class (session A8, worktree wt-A8, 2026-12-23)
+
+**Why this hand exists.** A13 built CL-1412 at bc1f2997 and f1ca449a (addendum 1716) and submitted close F331-20261211T150300Z-495. The 2026-12-22 stale-close sweep cancelled it (close_queue.jsonl, 2026-12-22T19:26:09Z, "the cluster has open rows"), one of the 87 wrongly cancelled closes: the row is fold-noted DONE. The dispatcher re-handed the cluster to A8 as F331#3 at A8's F238 close submit. No new build is owed. This addendum re-checks the build and re-scores it (R3) so the close has a hand-off on or after the hand.
+
+**The build still holds on HEAD 987526917.**
+- `tests/test_cl1412_vindication_inputs.py` 7 collected and `tests/test_cl1412_handoff_class.py` 1 collected: 8 passed. The counts match bc1f2997 (7) and f1ca449a (1), so no test was deleted.
+- Later commits touching the build's modules (303ea795 F336, a19b39da F283, 5b803fce F283, c69f5410 F330, 9015c46d F336, 85ff6479 F283, aee879f1 F17) keep the arms path. c69f5410's `build_slice` keeps `arms` byte for byte.
+- `handoff_check --no-tests` at HEAD: R (every row folded) and B (board DONE) ok.
+
+**Why the live stores have not moved since the build, routed (R4 step 2, the docstring).** `data/prospecting/stamp_weights.json` still reads `stepped_on` 2026-10-01, and `exploration_slice.json` reads `as_of` 2026-09-04 with no `arms`. This is not a defect. `phase_calendar.phase_of` reads "'2026-Q3' for any date in July–September 2026", so a phase is a calendar quarter, and `is_boundary` is "True when `on` is the first tick of a new phase". The last boundary was 2026-10-01. The next is the first fabric tick of 2027-01-01. The step runs inside `run_prospecting`'s `boundary_run` call (scripts/run_prospecting.py, `learning["boundary"] = boundary_run(...)`).
+
+**Re-score: what that boundary would compute today.** `research/data/R-CL1412/preview_q4_boundary.py` runs the production functions (`vindication_arms.measure`, then `boundary_learning.step_weights`) on the live stores, read-only, for 2026-10-01..2026-12-23. Output: `research/data/R-CL1412/preview_q4_boundary_20261223.txt` (stores at evidence@03e1ef056ff6; derived from data: `data/trials/kc4_pool.jsonl`, `data/loop_state/`, `data/prospecting/fabric_ledger.jsonl`, `targeting_table.json`).
+- Table arm 2 passes of 428 attempts (0.0047), shadow arm 3 of 151 (0.0199). 428 is at least N_FLOOR 384, so the step no longer defers. Before the build it deferred with "table arm 0 attempts".
+- Each class is tested by comparator d (R-CL1412-1, PROVISIONAL, 13089836's constants) and every one HOLDS: tier1 0/75 (P(shadow > class) 0.752), tier2 0/48 (0.726), tier3 0/5 (0.678), unvetted 0/61 (0.739), all below the 0.8 bar. tier4 had no table attempt. Weights stay at 1.0 by a decision, not by a missing input.
+- 239 of the 428 table attempts are "class unrecorded" (handed down before f1ca449a's marker and no longer on today's table). They count toward the pooled floor and are tested in no class, counted on the record as A13 designed.
+- P-R39 stays empty. `creation_feedback.simplicity_for_row` writes `simplicity_verdicts.jsonl` only for a multi-instrument strategy, and the loop spawns singles (R-CL-27). That is already recorded in `research/R-CL1412-vindication-inputs.md` ("P-R39 stays empty because no multi lane exists").
+
+**What the re-score says (R3).** The gap was inputs that never arrived. On today's data the boundary now computes and records an undecided result per class, so that gap is closed. The weights would still not move, but the reason now is the evidence: a 0.47% table yield against a 1.99% shadow yield, which is not decisive at these counts. That is a finding about the arms, not a gap in the mechanism. The first real step is the 2027-01-01 tick, and its record will be `stamp_weights.json` `report.classes`.
+
+LEFTOVERS:
+* the P-R40 step's first live run is the 2027-01-01 boundary tick, and today's preview holds every class. `LIMIT — the preview is not the boundary's record`
+* 239 table attempts carry no stamp class (handed down before the marker), so they are pooled and tested in no class. `LIMIT — class unrecorded before f1ca449a (CL-1412)`
+* P-R39's bucket vindication has no input until a multi-instrument lane exists. `LIMIT — R-CL-27 singles first`
+
+RULINGS: none yet. R-CL1412-1 stays PROVISIONAL as recorded in addendum 1716. This hand raises no new ruling.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1412/preview_q4_boundary.py`, `research/data/R-CL1412/preview_q4_boundary_20261223.txt`.
