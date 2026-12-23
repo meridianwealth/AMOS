@@ -126,3 +126,8 @@ Records: `research/data/R-CL1565-4/planted_first_run_48b748e2e.json`,
   B. Consistent with the survey's synthetic E source (≈1/6 of the oracle gain).
   **Not re-tuned.** The real panel run goes ahead as pre-registered, and its
   reading is weighed against this RED.
+
+
+## Dated note, 2026-12-23 (session A11): NO FRESH-SEED LEG yet — fresh_collapsed, and the disclosed deviation that repairs it
+
+*Raised by amos-assistant, relaying A6's CL-1524 census (wt-A6 `research/data/R-CL1524-build/head_census.txt`); checked against this programme's scripts: each `R24["seeds"]` is `{"fixed": [20261223], "fresh": "--seed, run on the day"}`, and every run so far used the default `--seed` 20261223.* On 2026-12-23 the run-day fresh seed IS the fixed seed, so **every CL-1565 gate and real run recorded on 2026-12-23 (sims 1-4 and the panel) has no fresh leg**; none is fresh-seed evidence and none is cited as such. **Deviation, disclosed before it runs:** the fresh leg for this programme is seed **2026122399** (the run day x 100 + 99, outside every fixed seed of these gates), run on the planted/synthetic gates only — the real measurements read no random draw except ρ̄'s pair sample and sim 4's label permutation, which the fresh run of the panel statistic does not change in kind. Results are recorded below as their own block, beside the fixed-seed block, and the fixed-seed readings are not edited.
