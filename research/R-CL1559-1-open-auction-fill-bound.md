@@ -178,3 +178,57 @@ entry never fills more than 20% above the price it was decided at; exits stay ma
 On the last 500 days of T2's names that limit binds on 1 entry in 13,500 (AMD's +37.5% open on
 2025-10-06 on the declared names); an unfilled entry is recorded as a miss."*
 **Default if unanswered:** O0, today's market-on-open, unchanged.
+
+## 4. Step 4: pre-registration of the R-CL1559-1 gate (before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration.** Written and committed before
+**scripts/mc_cl1559_1_loo_band.py** exists. The gate is committed alone after this section and run
+once.
+
+**The arms, each a pure function of (side, decision price d, opening price o, tick t):**
+* O1' (recommended): a BUY fills at o iff o <= L, where L = floor(d x 1.20 / t) x t; a SELL fills
+  at o always (MOO).
+* O0: every order fills at o (MOO both sides).
+* O2-5: as O1' at 5%.
+* O3-20: as O1' for buys, and a SELL fills iff o >= ceil(d x 0.80 / t) x t.
+
+**The store:** the cached daily OHLCV of T2's roster (the 34 equity names of step 1; those with an
+OHLCV cache are used, the rest named) and of the five declared auction listings, in the live
+tree, on the adjusted basis of step 1. W = the last 500 gaps per roster series (step 1 read it,
+so the fit was SEEN); H = the 500 before W (step 1 printed its totals, so H is not unseen either,
+and is not called a holdout); D = the declared set's last 1,000.
+
+**Plants, on seeds 1559, 20261223 and one fresh seed recorded at the run:** 3,000 rows drawn per
+seed from W; each row's open replaced by d x (1 + p) for p in {+25%, +50%, +100%} (catastrophe
+up-gaps) and {-25%, -50%} (crashes), on ticks t in {0.01, 0.005, 0.0001}.
+
+**Hypotheses, on O1':**
+* **H1 (missed entries):** O1' misses at most 0.05% of real BUY entries in W, in H and in D,
+  each. **Materiality, chosen a priori:** the same one-in-2,000 bar as R-CL1510-1's H1, so the two
+  halves of the invariant are held to one false-refusal bar.
+* **H2 (the bound):** on every real row and every plant, no O1' BUY fills above d x 1.20, and
+  every +25%, +50% and +100% plant is a miss; the limit L lies in (d x 1.20 - t, d x 1.20] on every
+  tick.
+* **H3 (exits fill):** O1' fills 100% of SELLs, real and planted (-25%, -50% included).
+* **H4 (same trade set):** on the real rows, O1' and O0 fill the same BUY rows at the same price
+  on at least 99.95% of rows in W, H and D (the complement of H1, stated as the claim "it does not
+  change what the strategy trades").
+
+**Each competing arm must turn ITS hypothesis red:** O0 reds H2 (it fills the plants); O2-5 reds
+H1 (step 1 read 0.59% in W); O3-20 reds H3 (it misses the -25% and -50% plants).
+
+**Decision rule, fixed now:** GREEN iff O1' holds H1 (W, H and D), H2 (every seed and tick), H3
+and H4, AND each competing arm reds its named hypothesis. Then O1' is presented as recommended.
+Any failure: RED, and the recommendation returns to step 3 with the failing figure.
+
+**Counted trials:** step 1's measurement (5 bands x 2 sides, read once on W, H and D) was
+exploratory and is counted as those 10 trials. This gate's run is its counted run 1.
+
+**What the gate cannot test, stated now:** whether IBKR accepts LMT + OPG on each contract, and
+on which increment, is a live-venue fact (the `tifTypes` and increment reads at the send, which
+refuse when unread); the gate models the venue's documented rule (B, NYSE 13(c)(3); B, IBKR) and
+not the venue. The opening price is the vendor's daily open, a proxy for the official opening
+cross print (B, IBKR: *"The Official Market Center Opening price may differ from the 09:30:00 EST
+opening print"*).
+
+**Record:** `artifacts/mc_cl1559_1_loo_band.json`, through `gate_report.write_record`.
