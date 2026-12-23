@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "note": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+ "claims": [
+  {
+   "key": "0bc951e6c19983d9",
+   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Note asserts the readiness read; tool not run",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "0c3d316419f7a585",
+   "claim": "Simulation leg: scripts/mc_cl1528_intake_refusal.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1528_intake_refusal.py",
+   "why": "Script exists in repository",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "24cf99cb65b1c2ff",
+   "claim": "py -3.14 scripts/mc_cl1528_intake_refusal.py --seed 23122029 gave VERDICT GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
+   "why": "Seed 23122029 present in record, VERDICT GREEN",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "261b2a359dbd71fd",
+   "claim": "Agreement: the three legs agree that history is kept, refusal is per route, and the 20 genuine delistings are untradeable on our only crypto route.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Synthesis statement appears only in the research note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "31976d2cbbf32b6d",
+   "claim": "O1 is dropped. The 15 names on Kraken's July 2026 notice cannot be traded on our only crypto route: trading stopped on 2026-08-10 and balances were liquidated by 2026-11-13.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Kraken notice dates found only in the research note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "48f99f127c2c7a7d",
+   "claim": "The record: Kraken's July 2026 notice and the cached AssetPairs.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Source description appears only in the research note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "5e423d3307742290",
+   "claim": "K3 PASS, read by hand: of 366 .CC symbols hunted since 2026-12-10, 12 are refused, and all 12 are among the 21.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
+   "why": "366 seen, 12 refused, none outside the 21",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "71b344a2b3caf1fd",
+   "claim": "They DISAGREE on one point the gate settled: the research suggests delistings often reverse (Feder et al.: 71% of abandoned coins resurrected, by volume), while Kraken's notices give no relisting path.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Feder 71% and Kraken no-relisting only in note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "7bb55c6d520d8ece",
+   "claim": "The refusal reads the derived status only where the listing is current (addendum 1680's LIMIT: US 2026-11-06, FOREX 2026-09-09).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Ledger 1680 confirms dates; design claim is only in note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "8efbb54cdcf4f7ca",
+   "claim": "Run 2 shows that reading production's normaliser removes that.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1528_intake_refusal.py",
+   "why": "Gate now uses KRAKEN_ALIASES; run 2 refuses no DOGE",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "93718caddee8f0a0",
+   "claim": "Borri et al., B), and abandonment often reverses (Feder et al., A: 71% of abandoned coins resurrected).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Literature citation found only in the research note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "988ae90dd174f7e1",
+   "claim": "K1 PASS: 384 rows on the 21 since 2026-12-10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
+   "why": "K1 rows 384 and verdict K1 true",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "a2e086b3f1454075",
+   "claim": "The only migration in the set (EOS → A) needs the rename map, which is logged as its own door row (draft 9f5e9ae8, F314).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Rename map in script; door row draft only in note",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "ae728a1beffe58f1",
+   "claim": "Record: artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
+   "why": "Record file exists, committed at 0ab2e3188",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "af1347972312f8dc",
+   "claim": "321 refused (the 20 genuinely delisted names) and 63 EOS rows read MIGRATED, none wrong; bootstrap share 1.0 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
+   "why": "321 refused, 63 migrated, wrong empty, bootstrap 1.0",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "e578dec2220faeb4",
+   "claim": "What the two runs add. Run 1 showed that a refusal built on its own symbol match would have refused DOGE, a live and listed coin.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1528_intake_refusal/run_2026-12-23.json",
+   "why": "Run 1 refused DOGE outside the 21",
+   "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "408643ee-e99f-4b4a-9f94-29d930c419f2",
+   "cost_usd": 0.28558290000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-23"
+  }
+ ]
+}
