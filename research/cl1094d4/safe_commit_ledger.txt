@@ -1,0 +1,15 @@
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on 97852bd00, re-applied onto the line's 9b71e7504 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 9b71e7504
+  MILESTONE_LEDGER.md  +56 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-tkgwdb3h\ledger-rebased
+    bytes 12,672,792 -> 12,677,836, CR 106,811 -> 106,867, 0 unchanged line(s) re-terminated
+COMMITTED f3038ce9a517208f4022980b51c219a2874ef0f4 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to f3038ce9a
+  shared tree MILESTONE_LEDGER.md: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

@@ -1,0 +1,1 @@
+F118 / CL-1094 register cell (session A4): D4 BUILT 97852bd0, addendum 1878 (mc_cl964_1 SystemExit argument refusal reads NEEDS_ARGS). Status cell appended; row stays OPEN, PARTLY BUILT.

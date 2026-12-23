@@ -128917,6 +128917,8 @@ FILES. `adaptive_apex/governance/release_gates.py`; `tests/test_cl1094_exit_refu
 `research/cl1094/census_systemexit_refusal_2026-12-22.txt`; `research/cl1094d4/` (plants on head and after, the listing,
 the NO_SIGNAL census, the focused run, the commit message and its landing); `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 1878, 2026-12-23 (session A4, worktree wt-A4, F118 / CL-1094 D4):* the blast at 97852bd0 came back clean, exit 0, before and after rc 0 (5,976 s and 6,142 s): nothing moved beyond noise (`HC.false_alarms` only), nothing vanished, nothing set aside. The 41 that appeared are all `HC.governance.assignments` board rows read SKIPPED (who holds which hand), which a release-gate reader cannot reach. Code differing from b9198ff9: `adaptive_apex/governance/release_gates.py` and `tests/test_cl1094_exit_refusal.py` only. Evidence: `research/cl1094d4/fix_blast.txt`, `artifacts/fix_blast/cl1094_d4_2026-12-22.json`.
+
 ## Addendum 1875 — F247 / CL-1521 BUILT at 9754ad4d: the claims board reads when each holder and waiter last ACTED, from the heartbeat and turn-end records the estate already kept, and every claims row now carries its time of day (session A14, worktree wt-A14, 2026-12-22)
 
 **The row.** CL-1521 (F247-CLAIM-RULING-CHECK-NEW-CLUSTER, eng, needs ruling no, K00:design), logged through the door on 2026-12-22 (vault row 530aba6, door lines 920599e9). The claims ledger could not tell a live holder or waiter from a dead one. `fold_claims.claim` wrote `"on": on`, a date, and `tools/fold_claim.py status` printed HELD and WAITING with no reading of when either had last acted.
