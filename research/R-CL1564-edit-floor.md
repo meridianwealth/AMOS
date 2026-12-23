@@ -189,3 +189,30 @@ disagree is only the deletion: content cannot tell a peer's deletion from a stal
 and the record cannot either (both follow a delivered landing), so the deletion is still restored, by
 design and pinned. Residuals: that deletion; and a landing inserted beside an edited row now reads
 CONFLICT (honest, recorded) instead of a silent doubling.
+
+## Step 1 — R-CL1564-1 (the gate's v2 scoring): each option broken alone on our stores
+
+*Added 2026-12-23 (session A15), because `tools/ask_readiness.py` read this note NOT READY (C1: the
+results cite no pre-registration; no pre-registration heading). The question R-CL1564-1 puts:
+may CL-1564's build (93547e82) stand on a gate whose decision clauses were corrected (v2, a92ec028)
+after its pre-registered run (v1, d61de90c) read RED?*
+
+- **O1 — the v1 RED governs: the build is not adopted (revert 93547e82).** Broken on our stores:
+  v1's clause "NEW equals OLD on S2-S5" read RED only on S4, where NEW CONFLICTed on fewer trials
+  than OLD (four S4 trials: OLD CONFLICT, NEW MERGED with X and Y held), and its "a landed row Y is
+  missing" clause fails the OLD arm itself on 20 of 20 S6 trials
+  (`research/data/R-CL1564/mc_cl1564_v1_seed1564.txt`, `..._v1_seed20261223.txt`). A clause the
+  shipped code fails on its own unchanged scenarios does not discriminate the build. Reverting
+  also restores a measured fault: OLD doubled the edited row on 40 of 40 S1 trials, and the live
+  vault carried exactly that doubling (CL-1560, replay `research/data/R-CL-dup-row/`).
+- **O2 — the v2 correction stands on its own re-run (the state today).** Broken on our stores: the
+  v2 clauses were written after the v1 results were seen (hindsight in the clause choice), and the
+  v2 run re-used v1's two seeds, 1564 and 20261223 (`mc_cl1564_v2_seed*.txt`): a reused holdout.
+  Its GREEN is in-sample for the clauses it was written against.
+- **O3 — pre-register the v2 clauses now, as written, and run them on seeds never run before.**
+  Broken on our stores: the clause choice is still made after v1 was seen. What bounds that: v1's
+  own pre-registered decision text states the intent the v2 clauses score, *"(no CL-737 case lost,
+  the residual unchanged)"* (`scripts/mc_cl1564_edit_floor.py` R24, committed d61de90c before any
+  run), and the arms, the scenarios, R24's red and green and the trial counts do not move. The
+  fresh seeds remove the reused holdout; nothing removes the hindsight, which is why it is
+  declared, not cured.
