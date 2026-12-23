@@ -227,3 +227,49 @@ left. CL-434 (A) is untouched: PT3H stays the bound and CL-726 its exit.
   B7's `LIMIT_RESERVE_S` is reused as a floor, not moved.
 - an existing module it duplicates: none; `nightly_budget`'s shape and the
   CL-1029 reader are reused.
+
+## 4. Step 4a — pre-registration (committed before the gate script and before any code)
+
+**Simulation leg:** scripts/mc_cl1633_step_budget.py
+
+**Gate:** `scripts/mc_cl1633_step_budget.py`, committed ALONE after this section and before any
+code, with an `R24` literal. It has not been run. Seeds: fixed 1633 and 20261223, and one fresh
+seed passed as `--seed`, distinct from both; `--n 2000` paths per scenario per seed.
+
+**Model, fixed now.** A night is three stretches, (before 6za, 6za, after 6za), resampled WHOLE
+from the 17 stamped nights of `research/data/R-CL1633/runner_log_phase_lines_2026-12-23.txt`, so a
+slow night stays slow everywhere (H2 is kept). A path is 60 nights. Scenarios: **S0** healthy (no
+plant); **S1** contention, each night x U(1.0, 1.6) on all three stretches; **S2** the rest of the
+night (before and after) grows linearly to x3 over the path; **S3** 6za grows linearly to x2 over
+the path; **S4** one night per path at random has 6za x2.2 (the 2026-12-01 shape). Policies on the
+same night: **A** PT3H alone (the tail is kept only if the whole night fits); **E** 6za stops once
+`before + 6za` reaches `10800 - reserve`, reserve = max(600, 2 x the largest after-6za stretch of
+the last 14 nights read), then the tail runs, and PT3H still bounds the night; **F** AMBER on a
+night when the previous night's total passed 75% of 10800 s. The tail counts as kept only when the
+WHOLE after-6za stretch fits (conservative for 9-page, which sits near its end).
+
+**Criteria. Each is PASS or FAIL, on EVERY seed, and each says what a FAIL does to R-CL1633-1:**
+
+- **C1, healthy (S0).** E caps on at most 1% of nights, F is AMBER on at most 2%, and no tail is
+  lost under E. *FAIL: the pair disturbs healthy nights; not recommended as set.*
+- **C2, spike (S4).** On the spike nights A cuts, E keeps the tail on at least 99%. *FAIL: E does
+  not protect the tail it exists for; E is dropped.*
+- **C3, rest-of-night trend (S2).** In at least 90% of the paths where A is ever cut, F's first
+  AMBER comes on an earlier night than A's first cut. *FAIL: F does not warn in time; F is not
+  recommended at 75%.*
+- **C4, 6za trend (S3).** As C3 for S3, AND E loses no tail on any night whose before + after +
+  reserve fits within 10800 s. *FAIL: as C2 and C3.*
+- **C5, contention (S1).** E loses no tail on any night whose before + after fits within 10800 s.
+  *FAIL: as C2.*
+- **RED check.** A loses the tail on at least one S4 spike night. *FAIL: the plant does not plant,
+  and the gate says nothing.*
+
+**Materiality.** C1's 1% and 2% are chosen a priori: under one night a quarter (90 nights) of
+healthy running, at most one cap and two AMBERs. C2's 99% and C3/C4's 90% are chosen a priori:
+E is a mechanical stop and should almost never fail on its own design case; F is a warning one
+night ahead on a 60-night trend, where a miss is a cut the bound already handles cleanly.
+
+**What is NOT tested, stays a stated limit:** the soft overshoot of up to one cluster's pytest run
+(9.8 to 18.4 s on the record, step 1); the rotation's staleness (reported, not scored); whether
+75% and the factor 2 are right (Hussain's, R-CL1633-1); per-step timing below the three-stretch
+grain.
