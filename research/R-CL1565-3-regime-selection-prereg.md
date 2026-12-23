@@ -146,3 +146,33 @@ The gate is `scripts/mc_cl1565_regime_selection.py` at cb19dc074, run with seed 
 - Each state's choice is the maximum of 29 noisy Sharpes over a third of the bars.
 - In the switching world the right family exists in each state, yet RS does not beat B. Where the edge does not depend on the regime (the P-world), RS LOSES 0.41 to the noise of choosing per state.
 - This is the break-test's "small N per cell" made concrete. It also agrees with our own R-CL04, where even hindsight tiers beat only 72% of placebos.
+
+## The real measurement, 2026-12-23 (A11) — read once, and the verdict by the fixed rule
+
+The run is at the commit after cb19dc074, which recorded the planted results. Record: `artifacts/cl1565_sim3/real_2026-12-23.json`. Reservations are recorded on all five series, and no state fell back to B's family.
+
+Holdout net Sharpe, B against RS (RSF is identical to RS on all five, because no state's best FIT Sharpe was ≤ 0), with turnover per year in brackets:
+
+| series | B (family) | RS | RS's state map (low vol / volatile advance / volatile drawdown) |
+|---|---|---|---|
+| AMD | 0.50 (rsi2_trend) [16] | 0.09 [16] | bollinger_squeeze / stoch_rsi / hull_ma |
+| BTC | 0.50 (breakout) [10] | 0.64 [11] | breakout / dead_cat / volume_spike |
+| EURUSD | −0.33 (breakout) [11] | −0.56 [13] | ts_momentum / rsi2_trend / breakout |
+| SPY | 0.68 (rsi2_trend) [18] | 0.80 [7] | ts_momentum / rsi2_trend / rsi2_trend |
+| XAUUSD | 0.67 (ma_crossover) [1.5] | 0.92 [14] | ts_momentum / log_corridor / vcp |
+
+**Results:**
+- Paired over the 5 series, RS − B is −0.03 (se 0.125, t −0.24).
+- The SPA rejects nowhere: best p 0.093 on SPY, 0.12 on BTC.
+- RS beats all 20 circular-shift placebos.
+
+**The verdict by §3: the applicable sentence is 2, EQUIVALENT.**
+
+**Reading.**
+- The placebo rank says the causal labels' TIMING carries information: the same procedure on misaligned labels does worse on every shift. But the gain is absorbed by the noise of choosing per state, and RS lands level with B (t −0.24).
+- The planted gate's K2 RED means this EQUIVALENT cannot rule out a regime edge that per-state best-of-29 selection lacks the power to find. Its K1 RED means that, where the edge is not regime-dependent, the procedure costs Sharpe.
+- **Agreement:** literature (none tests family selection; timing evidence is E-grade only), the planted worlds (no power, a cost when the edge is persistent), our series (level with B), and our R-CL04 (weak). **Disagreement:** the placebo rank, the one positive signal. It is carried as a LEFTOVER, not a recommendation.
+
+**Recommendation (for Hussain, through amos-assistant): do NOT admit regime-conditioned family selection in this form.**
+- **The open question it leaves:** a form that does not split the sample, such as a shrunk per-state choice or fewer candidate families per state, is a different arm and would need its own pre-registration.
+- It is not proposed until something gives a reason to expect it to clear the per-state noise.

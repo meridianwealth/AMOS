@@ -1,0 +1,315 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-hindsight-labels: smoothed_labels (whole-series quantile) replace the filtered labels. K4 RED - RS positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted-trials: the SPA pool is the chosen arm alone. K3 RED.",
+   "--plant-cost-free: RS and RSF are charged nothing. K5 RED."
+  ],
+  "same_path": "`_labels`, `_spa_pool`, `_regime_charge`: one function each, rebound and restored.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  },
+  "spa_resamples_on_worlds": 300
+ },
+ "real": {
+  "across_vs_B": {
+   "RS": {
+    "mean": -0.02941999999999999,
+    "n": 5,
+    "se": 0.12518465321276406,
+    "t": -0.235012833002762
+   },
+   "RSF": {
+    "mean": -0.02941999999999999,
+    "n": 5,
+    "se": 0.12518465321276406,
+    "t": -0.235012833002762
+   }
+  },
+  "excluded": {},
+  "instruments": {
+   "AMD": {
+    "B_family": "rsi2_trend",
+    "cost_bps": 13.7055,
+    "fallback_states": [],
+    "first_holdout_date": "2017-12-15",
+    "holdout_bars": 2265,
+    "holdout_sr": {
+     "B": 0.4999,
+     "RS": 0.0884,
+     "RSF": 0.0884
+    },
+    "placebo_RS_sr": [
+     0.5873,
+     0.6106,
+     0.4389,
+     0.4695,
+     0.5514,
+     0.7838,
+     0.1683,
+     0.5097,
+     0.6148,
+     0.4429,
+     0.5269,
+     0.7726,
+     0.5568,
+     0.6182,
+     0.392,
+     0.2309,
+     0.3326,
+     0.4568,
+     0.7719,
+     0.4283
+    ],
+    "reservation": "recorded=True boundary=2017-12-15",
+    "spa": {
+     "candidate": "RSF",
+     "p_consistent": 1.0,
+     "reject": false
+    },
+    "state_map": {
+     "LOW_VOLATILITY_RANGE": "bollinger_squeeze",
+     "VOLATILE_ADVANCE": "stoch_rsi",
+     "VOLATILE_DRAWDOWN": "hull_ma"
+    },
+    "turnover_per_year": {
+     "B": 15.8,
+     "RS": 16.2,
+     "RSF": 16.2
+    }
+   },
+   "BTC": {
+    "B_family": "breakout",
+    "cost_bps": 180.0,
+    "fallback_states": [],
+    "first_holdout_date": "2023-01-13",
+    "holdout_bars": 1439,
+    "holdout_sr": {
+     "B": 0.5036,
+     "RS": 0.6449,
+     "RSF": 0.6449
+    },
+    "placebo_RS_sr": [
+     -0.3774,
+     0.5374,
+     0.1938,
+     0.3958,
+     0.4161,
+     0.4375,
+     0.4517,
+     0.4839,
+     0.3576,
+     0.0692,
+     0.4812,
+     0.5036,
+     0.2634,
+     0.2192,
+     0.0832,
+     0.3347,
+     0.512,
+     0.2208,
+     0.2855,
+     0.2681
+    ],
+    "reservation": "recorded=True boundary=2023-01-13",
+    "spa": {
+     "candidate": "RSF",
+     "p_consistent": 0.1225,
+     "reject": false
+    },
+    "state_map": {
+     "LOW_VOLATILITY_RANGE": "breakout",
+     "VOLATILE_ADVANCE": "dead_cat",
+     "VOLATILE_DRAWDOWN": "volume_spike"
+    },
+    "turnover_per_year": {
+     "B": 10.2,
+     "RS": 11.2,
+     "RSF": 11.2
+    }
+   },
+   "EURUSD": {
+    "B_family": "breakout",
+    "cost_bps": 8.4,
+    "fallback_states": [],
+    "first_holdout_date": "2018-05-07",
+    "holdout_bars": 2378,
+    "holdout_sr": {
+     "B": -0.3261,
+     "RS": -0.561,
+     "RSF": -0.561
+    },
+    "placebo_RS_sr": [
+     -0.4383,
+     -0.637,
+     -0.4222,
+     -0.1356,
+     -0.7203,
+     -0.6764,
+     -0.3379,
+     -0.0748,
+     -0.0511,
+     -0.4852,
+     -0.5124,
+     -0.6472,
+     -0.8181,
+     -0.5231,
+     -0.4124,
+     -0.282,
+     -0.5259,
+     -0.3613,
+     -0.2361,
+     -0.4852
+    ],
+    "reservation": "recorded=True boundary=2018-05-07",
+    "spa": {
+     "candidate": "RSF",
+     "p_consistent": 1.0,
+     "reject": false
+    },
+    "state_map": {
+     "LOW_VOLATILITY_RANGE": "ts_momentum",
+     "VOLATILE_ADVANCE": "rsi2_trend",
+     "VOLATILE_DRAWDOWN": "breakout"
+    },
+    "turnover_per_year": {
+     "B": 10.6,
+     "RS": 12.7,
+     "RSF": 12.7
+    }
+   },
+   "SPY": {
+    "B_family": "rsi2_trend",
+    "cost_bps": 11.6755,
+    "fallback_states": [],
+    "first_holdout_date": "2018-09-26",
+    "holdout_bars": 2070,
+    "holdout_sr": {
+     "B": 0.6838,
+     "RS": 0.795,
+     "RSF": 0.795
+    },
+    "placebo_RS_sr": [
+     0.0257,
+     0.6182,
+     0.3498,
+     0.4874,
+     0.7117,
+     0.644,
+     0.6041,
+     0.5048,
+     0.4126,
+     0.766,
+     0.3311,
+     0.4336,
+     0.8439,
+     0.5394,
+     0.7983,
+     0.9808,
+     0.4664,
+     0.2996,
+     0.3614,
+     0.421
+    ],
+    "reservation": "recorded=True boundary=2018-09-26",
+    "spa": {
+     "candidate": "RSF",
+     "p_consistent": 0.0929,
+     "reject": false
+    },
+    "state_map": {
+     "LOW_VOLATILITY_RANGE": "ts_momentum",
+     "VOLATILE_ADVANCE": "rsi2_trend",
+     "VOLATILE_DRAWDOWN": "rsi2_trend"
+    },
+    "turnover_per_year": {
+     "B": 17.8,
+     "RS": 7.1,
+     "RSF": 7.1
+    }
+   },
+   "XAUUSD": {
+    "B_family": "ma_crossover",
+    "cost_bps": 13.48,
+    "fallback_states": [],
+    "first_holdout_date": "2017-12-29",
+    "holdout_bars": 2346,
+    "holdout_sr": {
+     "B": 0.6726,
+     "RS": 0.9194,
+     "RSF": 0.9194
+    },
+    "placebo_RS_sr": [
+     0.611,
+     0.4329,
+     0.5191,
+     -0.036,
+     0.3336,
+     0.0196,
+     0.5884,
+     -0.001,
+     0.3889,
+     0.1648,
+     -0.1484,
+     0.5122,
+     0.16,
+     0.5859,
+     0.3497,
+     0.1999,
+     0.5778,
+     0.1167,
+     0.3772,
+     0.0267
+    ],
+    "reservation": "recorded=True boundary=2017-12-29",
+    "spa": {
+     "candidate": "RSF",
+     "p_consistent": 1.0,
+     "reject": false
+    },
+    "state_map": {
+     "LOW_VOLATILITY_RANGE": "ts_momentum",
+     "VOLATILE_ADVANCE": "log_corridor",
+     "VOLATILE_DRAWDOWN": "vcp"
+    },
+    "turnover_per_year": {
+     "B": 1.5,
+     "RS": 14.3,
+     "RSF": 14.3
+    }
+   }
+  },
+  "placebos_beaten_by_RS": 20,
+  "run_on": "2026-12-23",
+  "skipped": [
+   [
+    "nr7_close|AMD",
+    "no candidate or <2 members"
+   ],
+   [
+    "nr7_close|BTC",
+    "no candidate or <2 members"
+   ],
+   [
+    "nr7_close|EURUSD",
+    "no candidate or <2 members"
+   ],
+   [
+    "nr7_close|SPY",
+    "no candidate or <2 members"
+   ],
+   [
+    "nr7_close|XAUUSD",
+    "no candidate or <2 members"
+   ]
+  ],
+  "verdict": "EQUIVALENT"
+ },
+ "seed": 20261223
+}
