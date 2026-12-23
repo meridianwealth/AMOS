@@ -106,3 +106,25 @@ privately. The cost is no off-machine backup until he says otherwise.
 
 **What this does not do (S1):** it recalls nothing published while the mirror was public; forks made then
 stay public.
+
+## 4. Pre-registration (committed before any gate code)
+
+**Gate:** `scripts/mc_r_cl1629_1_ack.py`, committed ALONE after this section and not edited before the results.
+It runs `backup._range_findings` (the guard's own G4 path, with `private` armed from `private_values` of the
+live tree) over each target's REAL outgoing range (remote head by ls-remote .. local ref), as
+`scripts/run_backup.py` does, three ways:
+
+- **(a) healthy (the recommendation):** with the three candidate `Acknowledged` entries of step 3. PASS iff
+  both targets give 0 G4 findings and the acknowledged list is exactly the three (commit, path, line, kind).
+- **(b) red plants (exactness):** each candidate perturbed alone, four ways (line + 1, another path, another
+  commit, a wrong value sha256): 12 plants. PASS iff every plant leaves a G4 finding on its target.
+- **(c) disarmed control:** no entries. PASS iff both targets refuse with G4, as measured in step 1.
+- **(d) leak:** PASS iff the value occurs nowhere in the gate's output or record.
+
+**Decision rule.** If (a), (b), (c) and (d) all PASS, the recommendation stands as stated. If (a) fails (a hit
+beyond the three, or a G5/G1 finding the three do not explain), the ask is NOT sent as written: the extra
+finding is reported and step 3 restated. (b) or (c) failing means the gate cannot tell; the ask is held.
+Other guard findings (G1, G5) are reported either way; they are not this ask's.
+
+**Record:** `artifacts/R-CL1629-1/gate_2026-12-23.json`. Seeds: deterministic (no draw); the R24 literal
+records fixed seed 1629 and the run day as the fresh seed for the plant order only.
