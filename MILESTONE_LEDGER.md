@@ -131331,3 +131331,88 @@ LEFTOVERS:
 - addendum 1739's P-R33 cut leftover (creation-refused IEF.US alone in ebkt-000) is carried by its own row — `CL-1582`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F332/tests_d4ad0f4a.out`, `research/data/R-F332/replay_d4ad0f4a.out`, `research/data/R-F332/live_plans.out`. No code, test or vault file.
+
+## Addendum 1961 — F118 / CL-1218 BUILT at b676cc8e: the gate estate's census and its governed retirement route; R-CL1153-1's two ruled retirements carried out; CL-1602 door lines landed; R-CL1468-2 READY and asked (2026-12-23)
+
+**Context.** Session A4, worktree wt-A4, F118-RELEASE-GATE-CLEARING. The register row's own cell: *"no for the census
+and the retirement route; retiring any gate that stands on a ruled pre-registration stays Hussain's per gate, through
+that route"*. Claim on F118 taken narrowly (release_gates `gate_index`, accepted_reds `ACCEPTED`, the two edited test
+functions/files, the new files), released after landing.
+
+**THE GAP (R3).** Every `scripts/mc_*.py` entered `release_gates.gate_index`, and all four selectors (the release
+build and nightly promotion through `gate_release`, the close through `handoff_check`, `tools/batch_close.py`,
+`red_cause_probe`) select through it. Nothing took a gate out with a recorded authority, and nothing measured the
+estate. In its absence the two R-CL616-7 tracker gates Hussain RULED retired (R-CL1153-1, addendum 1863: *"retire the
+old checks"*) still ran every night as accepted REDs (RED 26 of 26 each on the head side, last 2026-12-23).
+
+**BUILT (b676cc8e).** `adaptive_apex/governance/gate_retirement.py`: ONE list, `RETIRED`, that `gate_index` drops on
+both its paths; the gate's file stays (a four-step note's gate leg and history still read). `refusals()` refuses an
+entry without its file, without a REASON (SUPERSEDED, ANSWERED, NO_VERDICT), with a successor missing or retired, or
+also accepted RED; and its authority must be a ruling id RULED by Hussain in the RULINGS seam of the addendum it
+names (read through `ruling_record.addendum_block` / `ruled_segments`), or a register row only for a gate whose
+source cites no ruling id and no pre-registration, which puts the row's "Hussain's per gate" line into code.
+`census()` classes every gate NEVER_VERDICT / NEVER_GREEN / ALWAYS_GREEN / MIXED / UNSEEN / RETIRED with gate-hours
+and the modules a retirement leaves uncovered; it names and retires nothing. `tools/gate_census.py` prints it and
+exits 1 on any refusal. First entries: `scripts/mc_rcl616_7_tracker.py` and `scripts/mc_rcl616_7_tracker_v2.py`, R-CL1153-1, addendum 1863, SUPERSEDED,
+successor `_v3` (GREEN 22 of 22, still selected); their interim A' entries leave `accepted_reds.ACCEPTED` with a
+dated note, as the ruling's "A' meanwhile" said.
+
+**What the mechanism does that the check does not require.** The check is the two trackers no longer selected. The
+mechanism governs every future retirement through one list read by every selector, enforces the authority split,
+keeps the evidence, forbids one list accepting what another retires, and counts the whole estate with its cost.
+
+**Measured** (derived from data; live store read-only, 2026-12-23; evidence@9acae8aae006): 836 gates on disk at
+00460923; head side over 42 run days (2026-11-06 to 2026-12-23): NEVER_VERDICT 190 (0.1 h), NEVER_GREEN 90 (238.7 h),
+ALWAYS_GREEN 371 (560.2 h), MIXED 163 (2,745.2 h), UNSEEN 20, RETIRED 2; 3,544.2 gate-hours in all; refusals none;
+the real index 834 of 836 (`research/cl1218/gate_census_2026-12-23.txt`, `gate_index_after.txt`).
+
+**Research** (graded, read in full by a research leg; quotes verbatim-pending R1/V1): A, Graves et al. TOSEM 2001 and
+Shi et al. FSE 2014, both arguing against removing tests (fault detection lost), so the route deselects, keeps the
+file and retires nothing automatically; B, Kim et al. ESEC/FSE 2021 (untracked disabled tests rot: every entry
+carries its record), Luo et al. FSE 2014 (failing is no retirement reason), Memon et al. ICSE-SEIP 2017 (always-pass
+is run less often, not removed). E, not decided: whether repaired NEVER_VERDICT gates would give verdicts; no source
+measures that class.
+
+**PROOF.**
+- `tests/test_cl1218_gate_retirement.py`: 12 collected (8 plants, 4 twins). Before wiring, the two wiring plants
+  FAILED (`research/cl1218/plants_prewire_00460923.txt`); the module is absent on the base, so every test errors there.
+  12 passed after.
+- `tests/test_cl1153_1274_f149.py` and `tests/test_cl474_accepted_reds.py`, edited by function identity (the A' tests
+  now carry the interim entries explicitly; the restated map loses the two retired entries): 50 collected, 50 passed
+  before and after (`research/cl1218/s2_counts_before.txt`, `s2_counts_after.txt`).
+- Focused (`tools/suite_time.py focused --run`): 609 collected, 609 passed (`research/cl1218/focused_build.txt`).
+- fix_blast `--commit b676cc8e`: RUNNING when this addendum landed; its result follows as a dated line under this addendum (record `artifacts/fix_blast/cl1218_2026-12-23.json`, its console under research/cl1218, committed with that line).
+- Note: `research/R-CL1218-gate-retirement-route.md` (route, differential, gap, classification, pre-mortem, graded
+  research, reconciliation, own measurement, simulation leg (planted run), break-test, agreement, contract).
+
+**Contract** (written in the note; `fix_loop.py diagnose` refuses CL-1218 as not a live queue row): by 2026-12-30 no
+head verdict for the two trackers after the first release built on b676cc8e; every other gate stays indexed,
+`tools/gate_census.py` reads refusals none, `_v3` stays selected and GREEN.
+
+**LIMITS.** The close imports the list from the running code, as it does `accepted_reds`: a retirement applies from
+the commit whose code carries it. The census store begins 2026-11-06. The research measures tests on code, not Monte
+Carlo gates; the transfer is unmeasured.
+
+**Candidates named, not retired** (each cites a ruling or pre-registration, so each is Hussain's per gate; NOT
+asked yet: each needs its own four-step note, READY, before it goes to him through amos-assistant): the CL-1094 note's D3 set, superseded or answered research gates: mc_cl780_regime_stall
+(RED 45; successor _r2 GREEN), mc_rcl978_1_walk_forward_basis (RED 31), mc_rf193_readings (RED 25; v2 GREEN),
+mc_r_cl1021_1_s1_break (RED 25), mc_cl993_reach_two_tiers (RED 34), mc_cl994_nested_count (RED 31).
+
+**Also this window.** CL-1602's door lines landed 9a4b83cf (FAULT_CLASS K00:design; F249 rows) and its vault row
+d45fd23a. R-CL1468-2: round 3 had died at 17:23:55Z with the clearing session and wrote no record; recorded VOID in
+the note's s.6.2 (5ca2cc34, two figures corrected after V1 at a5ab243e); on A11's CL-1602 fix (9647b333) the note
+reads READY on round-2 results cccd34fd, and the ask went to amos-assistant recommending O1. cl880 is D2 (R-CL880-1,
+with Hussain through CL-1541): no build owed here.
+
+**Classification.** Engineering, by the row's own cell. No money, venue order, universe or compliance; no §51/§46.3
+amendment (no gate's criterion, bar or bytes change); no new number in a decision path. The one retirement carried is
+ruled (R-CL1153-1).
+
+RULINGS: none yet. No ruling asked for the build (the row says none is needed); the two retirements carry out
+R-CL1153-1 as ruled in addendum 1863; the six D3 candidates are carried as leftovers, to be asked per gate once a four-step note on each is READY.
+
+FILES. `adaptive_apex/governance/gate_retirement.py`; `adaptive_apex/governance/release_gates.py`;
+`adaptive_apex/governance/accepted_reds.py`; `tools/gate_census.py`; `tests/test_cl1218_gate_retirement.py`;
+`tests/test_cl1153_1274_f149.py`; `tests/test_cl474_accepted_reds.py`; `research/R-CL1218-gate-retirement-route.md`;
+`research/cl1218/` (census, plants, S2 counts, focused run, fix_blast, commit output); `artifacts/fix_blast/cl1218_2026-12-23.json`;
+`MILESTONE_LEDGER.md` (this addendum).

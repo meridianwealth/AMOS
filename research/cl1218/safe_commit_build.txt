@@ -1,0 +1,66 @@
+base: 9a4b83cf5 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 1fb69bc29
+  adaptive_apex/governance/accepted_reds.py  +5 -4  from worktree  touches module::ACCEPTED
+    bytes 46,141 -> 46,316, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/gate_retirement.py  +189 -0  from worktree  touches <docstring>, <imports>, Retirement, _ruled_in, census, classify, module::<assign>, module::REASONS, module::RETIRED, module::_CITES_RULING, module::_NO_VERDICT, module::_ROW_ID, module::_RULING_ID, refusals, retire  [new: <docstring>, <imports>, Retirement, _ruled_in, census, classify, module::<assign>, module::REASONS, module::RETIRED, module::_CITES_RULING, module::_NO_VERDICT, module::_ROW_ID, module::_RULING_ID, refusals, retire]
+    bytes 0 -> 10,188, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/release_gates.py  +7 -3  from worktree  touches gate_index
+    bytes 61,704 -> 62,009, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1218-gate-retirement-route.md  +194 -0  from worktree
+    bytes 0 -> 18,444, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/census_2026-12-23.txt  +17 -0  from worktree
+    bytes 0 -> 991, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/census_measure.py  +24 -0  from worktree  touches <imports>, module::<expr>, module::<for>, module::by, module::cls, module::days, module::disk, module::head, module::rows  [new: <imports>, module::<expr>, module::<for>, module::by, module::cls, module::days, module::disk, module::head, module::rows]
+    bytes 0 -> 1,403, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/focused_build.txt  +17 -0  from worktree
+    bytes 0 -> 1,262, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/gate_census_2026-12-23.txt  +12 -0  from worktree
+    bytes 0 -> 707, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/gate_index_after.txt  +1 -0  from worktree
+    bytes 0 -> 42, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/plants_after.txt  +1 -0  from worktree
+    bytes 0 -> 19, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/plants_prewire_00460923.txt  +37 -0  from worktree
+    bytes 0 -> 2,379, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/s2_counts_after.txt  +1 -0  from worktree
+    bytes 0 -> 19, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/s2_counts_before.txt  +3 -0  from worktree
+    bytes 0 -> 127, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1218/safe_commit_note_a.txt  +9 -0  from worktree
+    bytes 0 -> 1,612, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1153_1274_f149.py  +18 -8  from worktree  touches _judge, module::A_PRIME, test_the_entries_stand_on_the_ruled_ask_not_on_a_class_entry, test_twin_a_verdict_that_disagrees_with_its_criteria_is_unreadable  [new: module::A_PRIME]
+    bytes 3,440 -> 4,157, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1218_gate_retirement.py  +170 -0  from worktree  touches <docstring>, <imports>, _GR, _tree, module::LEDGER, module::PLAIN_GATE, module::REPO, module::RULED_GATE, test_plant_a_row_authority_on_a_gate_that_cites_a_ruling_is_refused, test_plant_a_ruling_not_ruled_in_its_addendum_is_refused, test_plant_accepted_and_retired_at_once_is_refused, test_plant_census_classes_hours_and_orphans, test_plant_gate_index_drops_a_retired_gate, test_plant_missing_file_bad_reason_bad_successor_are_refused, test_plant_the_committed_list_stands_against_the_committed_ledger, test_plant_the_ruled_trackers_are_not_selected_on_this_tree, test_twin_a_row_authority_on_an_unruled_gate_is_admitted, test_twin_a_ruled_authority_in_its_addendum_is_admitted, test_twin_an_empty_list_leaves_the_index_whole, test_twin_the_successor_stays_selectable  [new: <docstring>, <imports>, _GR, _tree, module::LEDGER, module::PLAIN_GATE, module::REPO, module::RULED_GATE, test_plant_a_row_authority_on_a_gate_that_cites_a_ruling_is_refused, test_plant_a_ruling_not_ruled_in_its_addendum_is_refused, test_plant_accepted_and_retired_at_once_is_refused, test_plant_census_classes_hours_and_orphans, test_plant_gate_index_drops_a_retired_gate, test_plant_missing_file_bad_reason_bad_successor_are_refused, test_plant_the_committed_list_stands_against_the_committed_ledger, test_plant_the_ruled_trackers_are_not_selected_on_this_tree, test_twin_a_row_authority_on_an_unruled_gate_is_admitted, test_twin_a_ruled_authority_in_its_addendum_is_admitted, test_twin_an_empty_list_leaves_the_index_whole, test_twin_the_successor_stays_selectable]
+    bytes 0 -> 8,326, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl474_accepted_reds.py  +1 -2  from worktree  touches test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept
+    bytes 29,268 -> 29,169, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/gate_census.py  +58 -0  from worktree  touches <docstring>, <imports>, main, module::ROOT, module::__main__  [new: <docstring>, <imports>, main, module::ROOT, module::__main__]
+    bytes 0 -> 2,811, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 14 module(s), 19.9 s
+COMMITTED b676cc8e1723413006e38abed2ff1afede89f396 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to b676cc8e1
+  shared tree adaptive_apex/governance/accepted_reds.py: MERGED
+  shared tree adaptive_apex/governance/gate_retirement.py: CREATED
+  shared tree adaptive_apex/governance/release_gates.py: MERGED
+  shared tree research/R-CL1218-gate-retirement-route.md: CREATED
+  shared tree research/cl1218/census_2026-12-23.txt: CREATED
+  shared tree research/cl1218/census_measure.py: CREATED
+  shared tree research/cl1218/focused_build.txt: CREATED
+  shared tree research/cl1218/gate_census_2026-12-23.txt: CREATED
+  shared tree research/cl1218/gate_index_after.txt: CREATED
+  shared tree research/cl1218/plants_after.txt: CREATED
+  shared tree research/cl1218/plants_prewire_00460923.txt: CREATED
+  shared tree research/cl1218/s2_counts_after.txt: CREATED
+  shared tree research/cl1218/s2_counts_before.txt: CREATED
+  shared tree research/cl1218/safe_commit_note_a.txt: CREATED
+  shared tree tests/test_cl1153_1274_f149.py: MERGED
+  shared tree tests/test_cl1218_gate_retirement.py: CREATED
+  shared tree tests/test_cl474_accepted_reds.py: MERGED
+  shared tree tools/gate_census.py: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

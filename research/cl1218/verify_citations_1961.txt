@@ -1,0 +1,32 @@
+
+Addendum 1961 — VERIFIED
+  ## Addendum 1961 — F118 / CL-1218 BUILT at b676cc8e: the gate estate's census and its governed retir
+  code files named (10):
+      tools/batch_close.py
+      adaptive_apex/governance/gate_retirement.py
+      tools/gate_census.py
+      scripts/mc_rcl616_7_tracker.py
+      scripts/mc_rcl616_7_tracker_v2.py
+      tests/test_cl1218_gate_retirement.py
+      tests/test_cl1153_1274_f149.py
+      tests/test_cl474_accepted_reds.py
+      adaptive_apex/governance/release_gates.py
+      adaptive_apex/governance/accepted_reds.py
+  quoted spans considered: 37
+  VERIFIED (15):
+      adaptive_apex/governance/gate_retirement.py
+        retire the old checks
+      adaptive_apex/governance/gate_retirement.py
+        Hussain's per gate
+      adaptive_apex/governance/gate_retirement.py
+        A' meanwhile
+      adaptive_apex/governance/gate_retirement.py
+        scripts/mc_*.py
+      adaptive_apex/governance/gate_retirement.py
+        release_gates.gate_index
+      adaptive_apex/governance/release_gates.py
+        gate_release
+      tools/batch_close.py
+        handoff_check
+      tools/batch_close.py
+        tools/batch_close.py
