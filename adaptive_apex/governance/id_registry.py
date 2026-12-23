@@ -3668,6 +3668,9 @@ CL_DISPOSITION: dict = {
     # F231 / CL-1560 (session A12, 2026-12-22, ledger addendum 1897): the lens record is read through
     # jsonl_rows.lines, so a row appended onto a NUL run is kept; CL-544 census clean. Build 8dace7b1e
     "1560": FOLDED_DONE,
+    # F347 / CL-1463 (session A12, 2026-12-23, ledger addendum 1925): W3 as RULED (addendum 1905), T re-reads an
+    # unexcused red at the fold's base and the submitted head and names what began before or after. Build 9f7ac316
+    "1463": FOLDED_DONE,
 }
 
 
