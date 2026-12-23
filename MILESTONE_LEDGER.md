@@ -131214,3 +131214,27 @@ FILES. `adaptive_apex/data_vendors/split_records.py` (`_ratio_records`, `_sessio
 RULINGS: R-CL1510-1, RULED by Hussain, "yes" (addendum 1949), built here as ruled. None asked.
 
 FILES. Build d178a70f: `scripts/t2_live_run.py`, `tests/test_cl1510_order_edge_refusal.py` (new), `research/data/R-CL1510-1/plants_on_head_d3fe8d1e.txt` (new), and the six amended test files above. This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1955 — F115 / CL-401 RE-HANDED for its close: A1's build holds at HEAD and in the running release, and the re-close's break test found and closed one second owner of the basket members floor (session A12, worktree wt-A12, 2026-12-23)
+
+**The hand.** F115-BASKET-PAPER-ROUTE, row CL-401, dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). CL-401 was BUILT and WIRED by A1 on R-CL401-1 as RULED (*"yes to both"*, addendum 1588) in addendum 1598: build 8301cb28, wiring 4d1862cc, door lines 58d0bd18.
+
+**Why the cluster came back.** A1's close F115-20261203T191334Z-461 was cancelled by amos-assistant at 2026-12-22T19:19:11Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id): *"the cluster has open rows, so this queued close is certain to fail R"*. For F115 that reading does not hold: at 594283e9a `tools/handoff_check.py F115-BASKET-PAPER-ROUTE --no-tests` read `ok R every row folded` and `ok B board DONE`, the same finding addenda 1913, 1919 and 1946 made for F322, F321 and F326.
+
+**What was checked, and how.**
+- The build is in this tree: `git merge-base --is-ancestor` holds for 8301cb28, 4d1862cc, e553a369, e9253a1e and 58d0bd18 against HEAD, and for 8301cb28 and 4d1862cc against the running release's commit 0ba5bb7e (`tools/release.py status`: current r20261207-0ba5bb7). basket_hold, premium_stage and multi_slots are byte-identical between 0ba5bb7e and 18692d3f; t1_paper_run differs only by later peers' commits (de7a5f438, 4f34b7039, 5f13c26ff, 41fe3db2f).
+- The build's tests at 594283e9a in wt-A12: `tests/test_cl401_basket_hold.py`, `test_cl765_basket_member_cost.py`, `test_cl484_premium_data_block.py`, `test_f15_premium_bucket_route.py`: 68 collected, 68 passed.
+- No ruling on CL-401 since addendum 1588: the ledger's `R-CL401` mentions end at addendum 1598 and its dated notes (grep).
+- Break test F115-BASKET-PAPER-ROUTE#1, prescribed and performed on the lens record (7 evidenced, 0 skipped), section "Re-close" of `research/R-F115-basket-paper-route.md`, script `research/data/R-F115/breaktest_reclose_a12.py`: (3'') excludes a group-B coin and a coin in neither group; (7) keeps the largest tradeable group and refuses one below 3; worlds of 0 to 400 members and a mixed US/LSE world nominate as ruled; `loop_background.main` reaches `basket_hold.Requirements`.
+
+**The one defect found, routed and closed under CL-401 itself.** FILE and QUOTE: `adaptive_apex/research/basket_hold.py:66-67`, *"The stage's existing `MIN_BUCKET_MEMBERS` (R1, chosen a priori there), not a new number: premium_stage imports it from here."*, against `adaptive_apex/research/premium_stage.py:172` at 18692d3f, `MIN_BUCKET_MEMBERS = 3`. R4 answered at step 2 (the docstring) and step 4 (consumers: the stage nominates with its constant, `premium_stage.py:692`, `:706`, `:708`; T1 retires a paper basket with `basket_hold.MIN_MEMBERS`, `scripts/t1_paper_run.py:241`, `:357`); clause (a), two owners. Both read 3, so nothing behaved differently; a later change to either would have split nomination from retirement silently. Build d602a8be2: `premium_stage.MIN_BUCKET_MEMBERS = bh.MIN_MEMBERS`, the value unchanged. It is CL-401's own build claim finished, so its disposition is CL-401, not a new door row. Caught in test by the AST walk, recorded with `breaktest_register.py caught --found in_test`.
+
+**Tests.** `tests/test_f115_one_members_floor.py`: plant RED on 18692d3f (1 failed, 1 passed), 2 collected, 2 passed after. Focused (test-select-5, 16 files): 196 collected, 196 passed. Live lane: 1 collected, 1 passed.
+
+RULINGS: none yet; none taken and none asked. No new number (3 stands under R-CL401-1).
+
+LEFTOVERS:
+- safe_commit landed d602a8be2 but could not re-sync the shared tree's index (an index.lock held by another git process at the time) — `LIMIT — the live tree's index, not this hand's; the next git act there re-reads it`
+- A1's own leftovers of addendum 1598 stand as written, CL-1057 and CL-1058 owned there — `LIMIT — carried, not re-opened`
+
+FILES. Build d602a8be2: `adaptive_apex/research/premium_stage.py`, `tests/test_f115_one_members_floor.py` (new), `research/R-F115-basket-paper-route.md`, `research/data/R-F115/breaktest_reclose_a12.py` (new). `MILESTONE_LEDGER.md` (this addendum).
