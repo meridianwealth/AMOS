@@ -2,7 +2,7 @@
 
 Session A9, worktree wt-A9, 2026-12-23.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Register row CL-1633 (vault
 `05-build/open-items.md`), cluster F275-NIGHTLY-STEP-BUDGET, handed to A9 by
@@ -162,3 +162,68 @@ together. The B sources (#1, #2) shape the alternative: alarm on the symptom
 (the margin of the PT3H budget being consumed) and keep page rules simple. #4
 and #5 bear on E's reserve: a stop derived from measured history with its
 false-stop rate stated, never a figure picked from little data.
+
+## 3. Step 3 — refine, and the recommendation with its reason (BEFORE any pre-registration)
+
+**Refined.** Step 1 left E and F standing, each covering the other's gap;
+step 2's A source backs B's shape only under conditions our record fails, and
+the B sources back alarming on the budget being consumed. The options are
+refined as follows, each figure with its basis (R1):
+
+- **E, refined: a 6za cap from the margin, rotated.** 6za stops taking new
+  clusters once `elapsed >= LIMIT - tail_reserve`, records each cluster it did
+  not reach as UNCHECKED (never as passed), and the night runs on to 9-page and
+  10. Next night it walks the unreached clusters first (the B7 stalest-first
+  answer to step 1's break (ii)). The stop reuses
+  `forward_separation.nightly_budget`'s shape (break (iv) of an existing
+  module: reused, not duplicated).
+  - `tail_reserve` = **2 x the largest after-6za stretch over the stamped
+    nights read that night, floor 600 s.** Derived from data (the tail's own
+    stamps, re-read each night so the reserve rises with the trend step 1
+    found); the factor 2 is chosen a priori: the tail went from 307 s to 1204 s
+    inside 19 days on the record, and 2 covers one such doubling between reads.
+    The 600 s floor is `LIMIT_RESERVE_S` (B7, chosen a priori there, ten
+    minutes), reused. On the record that is 2408 s, so 6za could run to 8392 s
+    of elapsed time on the tightest night, against 6312 s (1263 + 5049)
+    reached: no healthy night is touched.
+- **F, refined: a night-margin AMBER on the nightly's own receipt, no stop.**
+  AMBER when the last stamped night used more than **75% of the task's limit**
+  (8100 s of PT3H). Derived from data: the largest night-to-night rise on the
+  record is 2244 s (12-11 to 12-12), and 25% of PT3H is 2700 s, so a night
+  just under the line plus the worst rise observed still finishes; the line
+  trips one night ahead of the record's worst jump. Max on the record: 7516 s
+  (70%), so 0 of 17 nights trip it. The trend projection is DROPPED: on 17
+  nights a projection is led by one slow night (step 1, F break (iv)), and
+  source #2's multiwindow machinery answers a paging problem this one-run-a-
+  night estate does not have. The AMBER names the night's longest steps and
+  the step that grew most (the CL-1029 reader, already built), so it carries
+  the "why" source #1 asks for.
+- **Rejected:** A (no protection of the tail), B and B' (false alarms on 4 of
+  17 healthy nights, 4 to 8 of 17 on contention; the A source's own
+  conditions unmet), B as a stop (drops receipts that never threatened the
+  night), C (watches the one part not trending), D (blind to 6za by
+  construction).
+
+**RECOMMENDATION (R-CL1633-1): E and F together.** A per-step budget on one
+step only, 6za, derived from the night's MARGIN and not from 6za's spread, as a
+cut-and-continue that protects the 16 steps after it (9-page among them); and
+one AMBER on the night's share of PT3H. No budget on any other step. **The
+reason:** the record shows the night is set by one step (6za, 78%) but the
+trend is in the other 55 (rho 0.76 against 0.23), so a guard on 6za's own
+spread watches the wrong thing, and per-step spread alarms fire on 4 of 17
+healthy nights. Guarding the margin answers both: whatever grows, the tail
+survives a long night, and a human is told while a night's worth of room is
+left. CL-434 (A) is untouched: PT3H stays the bound and CL-726 its exit.
+
+**Pre-adoption break test (FIX_DRILL step 14), on the recommendation:**
+- reused holdout / hindsight labels: the figures are read from the same 17
+  nights the options were broken on. The gate (step 4) therefore resamples
+  and plants rather than replays, and states that limit.
+- small N per cell: n = 17, no Sunday-heavy tier distinguished; stated.
+- uncounted trials: six options and one dropped sub-option (F's projection)
+  are all named above.
+- cost differences: none (no venue, no money).
+- a settled ruling it re-opens: none. CL-434 (A) PT3H and CL-726's exit stand;
+  B7's `LIMIT_RESERVE_S` is reused as a floor, not moved.
+- an existing module it duplicates: none; `nightly_budget`'s shape and the
+  CL-1029 reader are reused.
