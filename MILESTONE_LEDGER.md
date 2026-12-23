@@ -130598,3 +130598,25 @@ LEFTOVERS:
 RULINGS: none yet. This hand raises no ruling and self-resolves none.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1404/hand2_live_coverage.py`, `research/data/R-CL1404/hand2_live_coverage_20261223.txt`, `research/data/R-CL1404/hand2_plants_on_head_273c405a.txt`.
+
+## Addendum 1935 — F281 / PROVENANCE-VENUE-LABEL RE-HANDED for its close: nothing to build, CL-1154 and CL-1381 re-verified at HEAD, R-CL1154-1 confirmed under addendum 1926, and A9's close, cancelled in the stale sweep, resubmitted (session A1, worktree wt-A1, 2026-12-23)
+
+**The hand.** F281-PROVENANCE-VENUE-LABEL, rows CL-1154 and CL-1381, dispatched to A1 on 2026-12-23 at A1's close submit F43-20261223T013229Z-637, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built and disposed before this hand: CL-1381 at e38c7619 (addendum 1661, A9) and CL-1154 at c4353c67 (addendum 1698, A9; gate `scripts/mc_cl1154_data_venue.py`, ecb017c3). The fold note `adaptive_apex/governance/fold_notes/F281-PROVENANCE-VENUE-LABEL.json` (addendum 1698, A9) disposes both DONE.
+
+**Why the cluster came back.** A9's close F281-20261211T123336Z-489 was cancelled by amos-assistant at 2026-12-22T19:24:53Z in the stale-close sweep, its recorded reason (the `canceled` event for that id in the live store `data/governance/close_queue.jsonl`, which is not in the evidence branch's store set, so it is cited by its id and quoted): *"the cluster has open rows, so this queued close is certain to fail R"*. At the time, CL-1154 was built PROVISIONAL on R-CL1154-1 and awaited Hussain's confirm. That confirm has since landed: R-CL1154-1 is RULED under addendum 1926 (Hussain, 2026-12-23: *"yes to all provisionals which have been through th four step method"*; confirmed as built, addendum 1698), and the board records it (evidence@9b1bc04bb94e:data/governance/assignments/assignments.jsonl, event `ruled`, addendum 1926, row CL-1154). At 630e73d75 `tools/handoff_check.py F281-PROVENANCE-VENUE-LABEL --no-tests` read `ok R every row folded` and `ok B board DONE`.
+
+**What was checked, and how (no code changed).**
+- The builds are in this tree: `git merge-base --is-ancestor` holds for c4353c67, e38c7619 and ecb017c3 against 630e73d75. No later commit touches `adaptive_apex/series/provenance.py`, `adaptive_apex/replay/csv_replay_adapter.py`, `scripts/mc_cl1154_data_venue.py`, `tests/test_cl1154_data_venue.py` or `tests/test_single_history_channel.py` (`git log c4353c67..HEAD` over those paths is empty).
+- The tests, at 630e73d75 in wt-A1: `tests/test_cl1154_data_venue.py` (10) and `tests/test_single_history_channel.py` (7): 17 collected, 17 passed.
+- The self-resolved reading's four-step note, `research/R-CL1154-data-venue.md` (prereg a03213c4, results cb33ed59), reads READY on `tools/ask_readiness.py` today.
+- The builds are not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, and none of c4353c67, e38c7619 or ecb017c3 is an ancestor of 0ba5bb7e. Nothing about their live effect is claimed here (R4 clause (c)). They reach the standing loops when a release carrying them is adopted, which is Hussain's act (CL-244).
+- The break test: handoff_check reads F281's one registered break test performed. Nothing is built in this hand, so no new break test is owed.
+
+**A correction to addendum 1908 (mine).** It cites the F43 cancel as `evidence@c19986790492:data/governance/close_queue.jsonl`. That path is not in that commit (`git show` refuses it), and `tools/evidence_snapshot.py take --path data/governance/close_queue.jsonl` at this addendum captured nothing, because the close queue is not a snapshotted store. The quote in 1908 stands, read from the live store; only the evidence token is wrong. A dated note under 1908 records it.
+
+RULINGS: none yet; none taken and none asked. R-CL1154-1 was RULED under addendum 1926 before this hand.
+
+LEFTOVERS:
+- c4353c67 and e38c7619 are not in the running release r20261207-0ba5bb7, so the standing loops do not yet read data_venue — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
