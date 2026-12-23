@@ -1,0 +1,10 @@
+{
+ "landed": "F273#2 (re-hand after the 2026-12-22 sweep cancelled close F273-20261203T011144Z-435): no new build owed. A12's build of CL-1045 (a232bc13, addendum 1557, fold note f3a89abc) holds on HEAD a898b0357 and is in the running release r20261207-0ba5bb7. tests/test_cl1045_ruled_acts.py 14 collected, 14 passed. tools/ruled_acts.py: 0 of 9 declared switches owe an act; the four of 1542's switches 1557 found held now read APPLIED. Addendum 1962 (7d887e2e, evidence@f30280c2b602, VERIFIED) records it. No figure moved",
+ "rulings": "none",
+ "provisionals": "none (CL-1045 is eng | no)",
+ "still_open": "none in F273 (CL-1045 FIXED); the residual, handoff_check not refusing a close while ruled_acts --cluster exits 1, is CL-1576 under F345-SETTLED-RESIDUAL-BACKLOG",
+ "suite": "tests/test_cl1045_ruled_acts.py 14 collected, 14 passed on HEAD a898b0357; no code changed, so no focused set; the closure set is the close's",
+ "tests": [
+  "tests/test_cl1045_ruled_acts.py"
+ ]
+}
