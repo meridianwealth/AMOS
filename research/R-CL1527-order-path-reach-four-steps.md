@@ -1,0 +1,47 @@
+# R-CL1527 — should the runtime reach watcher arm the executor and the bar loop? (F345 / CL-1527, carrier of CL-1339's remaining work; session A13, 2026-12-23)
+
+**Four-step: step 1 of 4**
+
+The question. CL-1339's build (b2d2b915, addendum 1725) declared 18 roots in `adaptive_apex/health/runtime_reach.py` and armed every one except `UNARMED_BY_DECISION = ("executor", "bar_loop")`. The source comment says: *"Arming them is a change inside the loop that places venue orders, which the fix drill's step 6 parks for the sitting; asked as a provisional"*. The provisional (`research/R-CL1339-runtime-reach-coverage.md`, Classification): *"Provisional ask to Hussain (via amos-assistant): arm them too. My recommendation is yes."* No answer is on the ledger (grep `UNARMED_BY_DECISION`, 2026-12-23).
+
+## 1. Step 1 — each option broken ALONE on our stores
+
+Measured on this tree, 2026-12-23. Derived from data: the live static census `data/health/reach.json` (run_on 2026-12-22), the live runtime store `data/health/runtime_reach.jsonl` and `releases/current/RELEASE.json`. The script is `research/data/R-CL1527/order_path_reach.py` and its output `research/data/R-CL1527/order_path_reach_2026-12-23.txt`.
+
+- **What arming would reveal.**
+  - The executor's `adaptive_apex` import closure is 220 modules. None is statically UNREACHED, but **67 carry 110 functions the static census calls uncalled**: `governance/agent_roles.py` 6, `execution/spread_estimate.py` 5, `research/trial_registry.py` 5, `execution/cost_registry.py` 4, and others.
+  - The bar loop's closure is 158 modules, **37 of them carrying 64 uncalled functions**.
+  - These are what a runtime record would split into "called by a path the tracer cannot follow" and "dead".
+
+- **Neither registered process places a venue order** (read 2026-12-23 in code). This is the step-6 classification the park rests on:
+  - **The executor** (`scripts/loop_executor.py` → `adaptive_apex/runtime/command_executor.py`) walks signed command envelopes. Its runner table maps commands only to `run_prospecting.py`, `fetch_crypto_universe.py`, `run_specifications.py`, `run_full_assurance.py`, `run_component_check.py`, `run_module_selftest.py` and `run_learner_measurement.py`, each run as a child process. No venue client appears in the module (grep `kraken|ibkr|venue|order` finds only a reconciler note and ledger ordering).
+  - **The bar loop** is registered in `scripts/daemon_manager.py` as `["scripts/loop_bars.py", "--continuous"]`. Its `--live` flag reads: *"the operator's act: send orders that pass every preflight (never in the registered loop, which runs in shadow)"*. Without `--live`, `send` is None and no live sender is built.
+  - So step 6's *"a change inside the loop that places venue orders"* applies to the bar loop's `--live` act only. It does not apply to the registered bar loop or to the executor.
+
+- **The arming is not live anywhere yet.**
+  - `releases/current` → `r20261207-0ba5bb7` (commit 0ba5bb7e), and its `runtime_reach.py` has no `UNARMED_BY_DECISION`. The CL-1339 build is b2d2b915 of 2026-12-11.
+  - The live store has rows from six roots only: tester 1,888, prospecting 1,838, creation 203, watcher 43, nightly 10, backup 4. **Ten of the twelve roots CL-1339 armed have recorded nothing**, because the standing loops run the release.
+  - Every option below takes effect only at the next adopted release, which is Hussain's act (CL-244). The scheduled watcher and backup appear to run code that carries the arming.
+
+- **O1, leave both unarmed (today).**
+  - BREAKS: 174 uncalled-by-census functions in the two closures stay unsplittable, and the nightly names the two roots every night as unarmed "by decision". That decision has not been made: it is a provisional with no answer since 2026-12-11, so the record describes a decision that does not exist.
+  - Not fixable within the option.
+
+- **O2, arm both unconditionally (the provisional's recommendation).**
+  - BREAKS: an operator's `loop_bars.py --live` run would also carry the recorder. That is a change inside a process that sends orders, which is exactly what step 6 parks.
+    - The recorder is fail-open and costs +2.2% per call path (`runtime_reach.py` docstring, 200 runs x 10,000 calls).
+    - A fail-open recorder can still slow an order path, and that is the sitting's to weigh.
+  - Fixable: arm only when the act is not live (O3).
+
+- **O3, arm the executor, and the bar loop only when it runs without `--live`.**
+  - This covers every registered (shadow) run and leaves the one order-sending act unarmed, named as such.
+  - BREAKS:
+    - **(a) the live act's own reach stays unrecorded.** This is the one path where a static miss costs money, and it is named LIMIT, not hidden.
+    - **(b) a shadow run's reach is not the live act's reach.** `send` and `reconcile` are None in shadow, so the code behind `_live_sender` and `_live_reconciler` is never traced. The record must say "shadow" on its root, or a reader will take the shadow trace as the live path's.
+    - **(c) it re-reads A10's classification.** A10 parked both roots as order path, and this option says only the `--live` act is. That is an R4 (a) contradiction between the code's own `--live` help text and the park comment, recorded and resolved by reading the code, not by preference.
+  - (b) is fixable by recording the shadow flag on the root's row. (a) stays a LIMIT.
+
+- **O4, record the order path's reach from the test suite instead** (the live sender exercised under plants).
+  - BREAKS: `arm_process` is refused under pytest by design (*"refused under pytest, so a test never claims a loop's root"*, addendum 1725), so a test run would need a second recorder. That duplicates a module, which is addendum 411's named failure. Test reach is also not standing-loop reach, which is the thing R-9's overturn asked for. **Dropped.**
+
+Steps 2 to 4 follow in their own commits.

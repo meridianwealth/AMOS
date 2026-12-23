@@ -1,0 +1,28 @@
+census run_on 2026-12-22 unreached 123 uncalled 326
+executor: closure 220 modules; statically UNREACHED in it 0; with uncalled functions 67 (110 functions)
+   uncalled 6: adaptive_apex/governance/agent_roles.py
+   uncalled 5: adaptive_apex/execution/spread_estimate.py
+   uncalled 5: adaptive_apex/research/trial_registry.py
+   uncalled 4: adaptive_apex/governance/role_cases.py
+   uncalled 4: adaptive_apex/research/fill_convention.py
+   uncalled 4: adaptive_apex/governance/session_state.py
+   uncalled 4: adaptive_apex/execution/cost_registry.py
+   uncalled 3: adaptive_apex/governance/citation_check.py
+   uncalled 2: adaptive_apex/data_vendors/response_taxonomy.py
+   uncalled 2: adaptive_apex/testing/intake.py
+   uncalled 2: adaptive_apex/research/detectability.py
+   uncalled 2: adaptive_apex/config.py
+bar_loop: closure 158 modules; statically UNREACHED in it 0; with uncalled functions 37 (64 functions)
+   uncalled 5: adaptive_apex/execution/spread_estimate.py
+   uncalled 5: adaptive_apex/research/trial_registry.py
+   uncalled 4: adaptive_apex/research/fill_convention.py
+   uncalled 4: adaptive_apex/execution/cost_registry.py
+   uncalled 4: adaptive_apex/testing/t2_live_gate.py
+   uncalled 2: adaptive_apex/data_vendors/response_taxonomy.py
+   uncalled 2: adaptive_apex/testing/intake.py
+   uncalled 2: adaptive_apex/config.py
+   uncalled 2: adaptive_apex/data_vendors/market_data.py
+   uncalled 2: adaptive_apex/data_vendors/routing.py
+   uncalled 2: adaptive_apex/prospecting/universe_files.py
+   uncalled 2: adaptive_apex/execution/kappa_estimate.py
+runtime store rows by root: {'prospecting': 1838, 'tester': 1888, 'creation': 203, 'watcher': 43, 'nightly': 10, 'backup': 4}
