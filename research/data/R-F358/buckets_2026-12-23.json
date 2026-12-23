@@ -1,0 +1,18 @@
+{
+ "as_of": "2026-12-23",
+ "bucket_rows": 1279,
+ "by_bucket": {
+  "approved": 1234,
+  "pending_screen": 29,
+  "rejected_permanent": 16
+ },
+ "approved_window_days": {
+  "21": 74,
+  "91": 1160
+ },
+ "approved_past_window": 74,
+ "instruments_in_both_one_spelling": 92,
+ "agree": 92,
+ "disagree_n": 0,
+ "disagree": []
+}

@@ -1,0 +1,50 @@
+{
+ "strategies": 49,
+ "by": {
+  "2026-12-23 window=None": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2026-12-23 window=120": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2026-12-23 window=184": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2026-12-29 window=None": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2026-12-29 window=120": {
+   "register_instruments_in_date": 1,
+   "pass_in_date": 1,
+   "strategies_held": 0
+  },
+  "2026-12-29 window=184": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2027-03-05 window=None": {
+   "register_instruments_in_date": 177,
+   "pass_in_date": 119,
+   "strategies_held": 0
+  },
+  "2027-03-05 window=120": {
+   "register_instruments_in_date": 1,
+   "pass_in_date": 1,
+   "strategies_held": 0
+  },
+  "2027-03-05 window=184": {
+   "register_instruments_in_date": 1,
+   "pass_in_date": 1,
+   "strategies_held": 0
+  }
+ }
+}

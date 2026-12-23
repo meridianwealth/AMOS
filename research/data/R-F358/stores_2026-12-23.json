@@ -1,0 +1,355 @@
+{
+ "as_of": "2026-12-23",
+ "register_rows": 188,
+ "register_instruments": 177,
+ "standing_verdicts": {
+  "PASS": 119,
+  "FAIL": 42,
+  "NEEDS_LOOKTHROUGH": 16
+ },
+ "past_120": {
+  "all": 0,
+  "PASS": 0
+ },
+ "past_184": {
+  "all": 0,
+  "PASS": 0
+ },
+ "standing_by_date_verdict": {
+  "2026-08-28 FAIL": 5,
+  "2026-08-28 PASS": 5,
+  "2026-08-30 FAIL": 37,
+  "2026-08-30 NEEDS_LOOKTHROUGH": 16,
+  "2026-08-30 PASS": 113,
+  "2026-11-19 PASS": 1
+ },
+ "basis_kind": {
+  "FAIL class rule": 42,
+  "NEEDS_LOOKTHROUGH class rule": 16,
+  "PASS certification": 58,
+  "PASS class rule": 51,
+  "PASS ratified": 10
+ },
+ "rescreened": {
+  "ISUS": [
+   [
+    "2026-08-28",
+    "FAIL",
+    "screen"
+   ],
+   [
+    "2026-11-19",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "EURUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "GBPUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDJPY.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDCHF.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "AUDUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "NZDUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDCAD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "EURGBP.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDSGD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDZAR.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ]
+ },
+ "verdict_moved_on_rescreen": {
+  "ISUS": [
+   [
+    "2026-08-28",
+    "FAIL",
+    "screen"
+   ],
+   [
+    "2026-11-19",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "EURUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "GBPUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDJPY.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDCHF.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "AUDUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "NZDUSD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDCAD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "EURGBP.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDSGD.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ],
+  "USDZAR.FOREX": [
+   [
+    "2026-08-30",
+    "NEEDS_LOOKTHROUGH",
+    "screen"
+   ],
+   [
+    "2026-08-30",
+    "PASS",
+    "ratified"
+   ]
+  ]
+ },
+ "registry": [
+  {
+   "asset": "BTC-USD",
+   "venue": "kraken",
+   "status": "CONDITIONAL",
+   "assessed_on": "2026-05-31",
+   "expires_on": "2026-11-30",
+   "window_days": 183,
+   "day_120": "2026-09-28",
+   "effective_at_as_of": "EXPIRED",
+   "may_open_new": false,
+   "register_standing": null,
+   "register_screened_on": null
+  },
+  {
+   "asset": "ISUS",
+   "venue": "ibkr",
+   "status": "CONDITIONAL",
+   "assessed_on": "2026-07-31",
+   "expires_on": "2027-01-31",
+   "window_days": 184,
+   "day_120": "2026-11-28",
+   "effective_at_as_of": "CONDITIONAL",
+   "may_open_new": true,
+   "register_standing": "PASS",
+   "register_screened_on": "2026-11-19"
+  },
+  {
+   "asset": "SPUS",
+   "venue": "ibkr",
+   "status": "CONDITIONAL",
+   "assessed_on": "2026-07-31",
+   "expires_on": "2027-01-31",
+   "window_days": 184,
+   "day_120": "2026-11-28",
+   "effective_at_as_of": "CONDITIONAL",
+   "may_open_new": true,
+   "register_standing": "PASS",
+   "register_screened_on": "2026-08-28"
+  },
+  {
+   "asset": "XRP-USD",
+   "venue": "kraken",
+   "status": "CONDITIONAL",
+   "assessed_on": "2026-08-20",
+   "expires_on": "2027-02-20",
+   "window_days": 184,
+   "day_120": "2026-12-18",
+   "effective_at_as_of": "CONDITIONAL",
+   "may_open_new": true,
+   "register_standing": null,
+   "register_screened_on": null
+  }
+ ]
+}

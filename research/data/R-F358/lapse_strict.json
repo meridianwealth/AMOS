@@ -1,0 +1,15 @@
+{
+ "strategies": 49,
+ "distinct_members": 46,
+ "member_source": {
+  "register_exact": 10,
+  "register_base": 0,
+  "universe_only": 36
+ },
+ "2026-12-23 window=120": 0,
+ "2026-12-23 window=184": 0,
+ "2026-12-29 window=120": 10,
+ "2026-12-29 window=184": 0,
+ "2027-03-05 window=120": 10,
+ "2027-03-05 window=184": 10
+}
