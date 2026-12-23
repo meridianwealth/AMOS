@@ -1,0 +1,41 @@
+{
+ "after": "3fd05a99",
+ "after_run": {
+  "rc": 0,
+  "seconds": 6888.6,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 6002.0,
+  "stderr_tail": ""
+ },
+ "after_sha": "3fd05a99e",
+ "appeared": [
+  "HC.governance.assignments.ORPHAN.F182-LIVE-DISK-UNWATCHED",
+  "HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE"
+ ],
+ "base": "3fd05a99^",
+ "base_sha": "bac26ecaf",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 3fd05a99e",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5211.0,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/reporting/l_emitter.py",
+  "tests/test_cl1490_emit_lock_scope.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms"
+ ],
+ "questions_after": 769,
+ "questions_before": 767,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
