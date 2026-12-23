@@ -129867,3 +129867,25 @@ LEFTOVERS:
 - the presence records and progress rows carry no per-attempt identity live until the loops run a release that holds 626e6e32 and 20b129b7; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1908 — F43 / TRUSTED-PREFIX-UNENFORCED RE-HANDED for its close: nothing to build, the six rows re-verified at HEAD, and the stale-sweep cancel of A10's close found to rest on a reading the record does not bear (session A1, worktree wt-A1, 2026-12-23)
+
+**The hand.** F43-TRUSTED-PREFIX-UNENFORCED, rows CL-957, CL-1115, CL-1200, CL-1266, CL-1267 and CL-1500, dispatched to A1 on 2026-12-22 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Every row was built and disposed before this hand: CL-957 at 130e9f06 (addendum 1456), CL-1115 at 338b3066 (addendum 1715), CL-1267 at e64b240f (addendum 1668), CL-1266 at 3f79c763 and 5922291a (addenda 1671 and 1674), CL-1200 under addendum 1774 (gate 7d906e6a, admission run 08d71bc4), and CL-1500 at 3039a8da (addendum 1861). The fold note `adaptive_apex/governance/fold_notes/F43-TRUSTED-PREFIX-UNENFORCED.json` (addendum 1861, A10) disposes all six DONE.
+
+**Why the cluster came back.** A10's close F43-20261222T185055Z-601, submitted after addendum 1861, was cancelled by amos-assistant at 2026-12-22T19:17:15Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, evidence@c19986790492:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F43 that reading does not hold on the record:** each of the six Status cells in vault `05-build/open-items.md` reads FIXED or FIXED PROVISIONAL, and at b91c51e0a `tools/handoff_check.py F43-TRUSTED-PREFIX-UNENFORCED --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1900 and 1901 found for F339 and F335; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The builds are in this tree: `git merge-base --is-ancestor` holds for 130e9f06, 338b3066, 7d906e6a, 08d71bc4, 3f79c763, 5922291a, e64b240f and 3039a8da against HEAD.
+- The tests, at b91c51e0a in wt-A1: `tests/test_bar_completeness.py` (23), `tests/test_cl1115_lse_closing_auction.py` (7), `tests/test_cl1266_restated_flag.py` (6), `tests/test_cl1267_prefix_chronology.py` (5), `tests/test_cl1500_leg_drift.py` (10) and `tests/test_cl957_barclose_world.py` (5): 56 collected, 56 passed.
+- No ruling on the cluster has landed since addendum 1861: the ledger after it carries no ruling for R-CL1500-1, R-CL1200-1 or Q-CL1266 (grep of the ledger below addendum 1861 for those ids and for F43).
+- The builds are mostly not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, and of the eight commits above only 130e9f06 is an ancestor of 0ba5bb7e. Nothing about the other fixes' live effect is claimed here (R4 clause (c)); they reach the standing loops when a release carrying them is adopted, which is Hussain's act (CL-244).
+- The break test: handoff_check reads F43's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+
+RULINGS: none yet; none taken and none asked. The open readings stay as addendum 1861 left them: R-CL1500-1 (Q1, `REMARK_BOOKED` off) and R-CL1200-1 route (b), each PROVISIONAL and with amos-assistant for Hussain's confirm, and Q-CL1266 (a) queued.
+
+LEFTOVERS:
+- the re-marked figure as the performance record, `REMARK_BOOKED` on or off — `RULING CL-1500`
+- the run of record of `scripts/mc_cl1200_o4_two_fetch.py` on or after 2026-12-31, its result returning O4 as a proposal on GREEN, owed under addendum 1774 — `CL-1200`
+- the builds other than 130e9f06 are not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
