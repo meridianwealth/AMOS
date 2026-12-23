@@ -131569,6 +131569,11 @@ FILES. `adaptive_apex/governance/door_lock.py` (new), `adaptive_apex/governance/
 
 **Drill steps not run:** `fix_loop.py take CL-1604` REFUSED ("not a live row in the queue; only the checker opens rows"), so the take, diagnose, contract and prove verbs do not apply to this row.
 
+LEFTOVERS:
+- a reader that counts departures must count `exits(...)`, not the raw list; R-CL1528's intake refusal is not built yet — `LIMIT — named for R-CL1528's builder, no row of mine reads the count`
+- an undeclared rename still reads as an exit — `LIMIT — by design, each rename is one MIGRATIONS line with the venue's notice`
+- the defect is latent until a release carrying CL-1367's write_snapshot is adopted — `LIMIT — adopting a release is his act (CL-244)`
+
 RULINGS: none needed (the row reads `Needs a ruling: no`). None asked.
 
 FILES. Build 854acd08: `adaptive_apex/prospecting/departures.py`, `tests/test_cl1604_migration_not_exit.py` (new), `research/R-CL1604-token-migration.md` (new), `research/data/R-CL1604/measure.txt`, `research/data/R-CL1604/focused.txt` and `research/data/R-CL1604/plants_on_head_5cc1c3ac.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
