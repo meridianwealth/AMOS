@@ -3125,6 +3125,10 @@ FOLDED_CL_IDS = frozenset({
     "1520",  # FOLDED_DONE - the F70 gate's S9 plant takes both defences off, as RULED (F70, f6266ddf, addendum 1920)
     "1522",  # FOLDED_DONE - re-diagnosed, E0 as RULED in addendum 1921; no check changed (F70, addendum 1922)
     "1601",  # FOLDED_DONE - the CL-1442 break reading reads lock-free, no .rwlock beside the live store (F70, 8f1e6847, addendum 1941)
+    "1333",  # FOLDED_DONE - IBKR field 31 parsed by parse_price, a prefixed or N/A last no longer loses the event (F268, bb1e5866, addendum 1936)
+    "1332",  # FOLDED_DONE - a missing bid or ask stays None, no zero-width quote, spread None not 0.0 (F268, bb1e5866, addendum 1936)
+    "1372",  # FOLDED_DONE - a pilot sized by the higher of quote and decision price, basis named (F268, bb1e5866, addendum 1936)
+    "1202",  # FOLDED_DONE - the quote's grade and age on the record, a delayed reference gives no cost (F268, bb1e5866, addendum 1936)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
