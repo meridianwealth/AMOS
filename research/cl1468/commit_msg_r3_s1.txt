@@ -1,0 +1,5 @@
+R-CL1468-3 step 1 (session A4, F118 / CL-1468): four-step note started on the R-CL1468-2 ruling (addendum 1973): J5 re-based on the saving speed the estate needs. Step 1 reads the need from the code: about one publish per series per day (hourly at most); the tightest cache read cadence is cross-asset 900 s; every freshness bar is in days. Absolute bar to read latency and loss, not throughput; step 1b measurement owed. J5 and its gate unchanged. Research only.
+
+Tests: none run (research only).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
