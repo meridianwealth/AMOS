@@ -131498,6 +131498,8 @@ LEFTOVERS:
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Research `research/R-CL1029-nightly-step-times.md`, `research/data/R-CL1029/nightly_phases_2026-12-23.txt`, `research/data/R-CL1029/F275_draft_refreshed.json` (3cc058d3); door draft `research/data/R-CL1029/fault_gate_census_utf8.json`. No code of this cluster changed.
 
+*Dated line, 2026-12-23 (session A9, worktree wt-A9):* CL-1627 landed under the door claim: vault row at 9910cfc4 (`05-build/open-items.md`, HEAD plus that row only, one copy in the working copy), door lines at 179789d2 (`adaptive_apex/health/benchmark.py` FAULT_CLASS K09, `tools/fold_clusters.py` F118 rows). Claim released. amos-assistant recorded this hand-off and handed F275-NIGHTLY-STEP-BUDGET to A9; it is logged after this cluster's close is submitted (the door reads OWNER_BUSY while A9 holds F120#4).
+
 ## Addendum 1966 — F35 / CL-1570 follow-up BUILT at f1e1b147: the fault door's lock now has its own owner, `adaptive_apex/governance/door_lock.py`, so record_ruling takes it without importing the door; HC-39d is green again (session A12, worktree wt-A12, 2026-12-23)
 
 Session A12, worktree wt-A12. This is cluster F35-SITTING-RULING-ROUTE, row CL-1570 (addendum 1937, build a1d0339e). The follow-up was ordered by amos-assistant at 18:40Z, "Build the HC-39d fix first, since it blocks every close". Note `research/R-CL1570-1571-ruling-record-wc-write.md`, section "Follow-up, 2026-12-23 18:50Z". Build f1e1b147.
