@@ -1,0 +1,12 @@
+store C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\governance\gate_verdicts.jsonl (43379 rows); 836 gates on disk; head gate-hours 3544.2
+  ALWAYS_GREEN   371 gates     560.2 h
+  MIXED          163 gates    2745.2 h
+  NEVER_GREEN     90 gates     238.7 h
+  NEVER_VERDICT  190 gates       0.1 h
+  RETIRED          2 gates       0.0 h
+  UNSEEN          20 gates       0.0 h
+  rows for gates no longer on disk: 0
+retired: 2
+  scripts/mc_rcl616_7_tracker.py  SUPERSEDED  R-CL1153-1 (addendum 1863, 2026-12-23)  successor scripts/mc_rcl616_7_tracker_v3.py
+  scripts/mc_rcl616_7_tracker_v2.py  SUPERSEDED  R-CL1153-1 (addendum 1863, 2026-12-23)  successor scripts/mc_rcl616_7_tracker_v3.py
+refusals: none

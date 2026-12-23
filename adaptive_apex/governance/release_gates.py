@@ -358,15 +358,19 @@ def gate_index(root: Path) -> Dict[str, Set[str]]:
 
     F140 / CL-591 (R-CL591-1, self-resolved): the closure is `gate_closure`'s import closure, which reads
     `import scripts.x`, `from scripts import x`, `tools.x`, a sibling gate and a relative import as edges;
-    `gate_closure.SELECTION = "legacy"` reverts it to the reader below."""
+    `gate_closure.SELECTION = "legacy"` reverts it to the reader below.
+
+    F118 / CL-1218: a gate on `gate_retirement.RETIRED` leaves the index on both paths, so no selector (the
+    release build, the promotion, the close, the batch close, the red-cause probe) selects it; its file stays."""
     from adaptive_apex.governance import gate_closure as GC
+    from adaptive_apex.governance import gate_retirement as GR
     if GC.SELECTION == "imports":
-        return _with_boot(root, GC.gate_indices(root)["imports"])
+        return GR.retire(_with_boot(root, GC.gate_indices(root)["imports"]))
     graph = module_graph(root)
     idx = {}
     for p in sorted((root / "scripts").glob(GATE_GLOB)):
         idx[f"scripts/{p.name}"] = closure(gate_modules(root, p.read_text(encoding="utf-8", errors="replace")), graph)
-    return _with_boot(root, idx)
+    return GR.retire(_with_boot(root, idx))
 
 
 #: F139 / CL-1504: the package's root marker, which `gate_modules` drops from every closure.

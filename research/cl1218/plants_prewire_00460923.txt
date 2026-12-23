@@ -1,0 +1,37 @@
+F.F.........                                                             [100%]
+================================== FAILURES ===================================
+_________________ test_plant_gate_index_drops_a_retired_gate __________________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kblqgcq2/pttc_6c976/pytest-of-info/pytest-0/test_plant_gate_index_drops_a_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000220A9EE5480>
+
+    def test_plant_gate_index_drops_a_retired_gate(tmp_path, monkeypatch):
+        """PLANT: a retired gate leaves the ONE index every selector uses."""
+        GR = _GR()
+        from adaptive_apex.governance import release_gates as RG
+        root = _tree(tmp_path, {"scripts/mc_old.py": PLAIN_GATE, "scripts/mc_new.py": PLAIN_GATE})
+        monkeypatch.setattr(GR, "RETIRED", {"scripts/mc_old.py": GR.Retirement("CL-1", 1, "2026-12-23", "SUPERSEDED",
+                                                                               "scripts/mc_new.py")})
+        idx = RG.gate_index(root)
+>       assert "scripts/mc_old.py" not in idx
+E       AssertionError: assert 'scripts/mc_old.py' not in {'scripts/mc_new.py': set(), 'scripts/mc_old.py': set()}
+
+tests\test_cl1218_gate_retirement.py:47: AssertionError
+______ test_plant_the_committed_list_stands_against_the_committed_ledger ______
+
+    def test_plant_the_committed_list_stands_against_the_committed_ledger():
+        """PLANT: every entry of the real list has its authority on the real ledger, its file, its successor, and is
+        not also accepted RED."""
+        GR = _GR()
+        ledger = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
+>       assert GR.refusals(REPO, ledger) == []
+E       AssertionError: assert ['scripts/mc_...ther retires'] == []
+E         
+E         Left contains 2 more items, first extra item: 'scripts/mc_rcl616_7_tracker.py: also in accepted_reds.ACCEPTED: one list may not accept what another retires'
+E         Use -v to get more diff
+
+tests\test_cl1218_gate_retirement.py:67: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1218_gate_retirement.py::test_plant_gate_index_drops_a_retired_gate
+FAILED tests/test_cl1218_gate_retirement.py::test_plant_the_committed_list_stands_against_the_committed_ledger
+2 failed, 10 passed in 2.94s

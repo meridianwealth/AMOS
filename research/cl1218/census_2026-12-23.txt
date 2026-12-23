@@ -1,0 +1,17 @@
+rows 43379 head 41180 days 2026-11-06 2026-12-23 42 disk 836 seen 816
+{'NEVER_VERDICT': 190, 'ALWAYS_GREEN': 371, 'MIXED': 163, 'NEVER_GREEN': 92}
+unseen on disk 20
+never-green hours 238.4 total head hours 3544.2
+  scripts/mc_rcl616_7_tracker.py {'RED': 26} 2026-12-23
+  scripts/mc_rcl616_7_tracker_v2.py {'RED': 26} 2026-12-23
+  scripts/mc_rcl616_7_tracker_v3.py {'GREEN': 22} 2026-12-23
+  scripts/mc_cl780_2_panel_alarm.py {'GREEN': 26} 2026-12-23
+  scripts/mc_cl780_regime_stall.py {'RED': 45} 2026-12-23
+  scripts/mc_cl780_regime_stall_r2.py {'GREEN': 38} 2026-12-23
+  scripts/mc_rcl978_1_round2.py {'NEEDS_ARGS': 32} 2026-12-23
+  scripts/mc_rcl978_1_walk_forward_basis.py {'RED': 31} 2026-12-23
+  scripts/mc_rf193_readings.py {'RED': 25} 2026-12-23
+  scripts/mc_rf193_readings_v2.py {'GREEN': 23} 2026-12-23
+  scripts/mc_r_cl1021_1_s1_break.py {'RED': 25} 2026-12-23
+  scripts/mc_cl993_reach_two_tiers.py {'RED': 34} 2026-12-23
+  scripts/mc_cl994_nested_count.py {'RED': 31} 2026-12-23

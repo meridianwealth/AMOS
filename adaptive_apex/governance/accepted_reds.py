@@ -636,10 +636,11 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # tracker kept and "mode changed to block"), its build standing on v3's GREEN; v1 and v2 are its superseded
     # step-4 results, replaying a hash-pinned store prefix, and read exactly these clauses RED. CL-616 stays OPEN
     # on its other sub-asks, so R-CL958-1's class cannot carry them. Any other criterion RED still FAILS
-    "scripts/mc_rcl616_7_tracker.py": AcceptedRed("R-CL616-7", 1630, "2026-12-14",
-                                                  frozenset({"K5"}), "rcl616_7_tracker_json"),
-    "scripts/mc_rcl616_7_tracker_v2.py": AcceptedRed("R-CL616-7", 1630, "2026-12-14",
-                                                     frozenset({"K1", "K4", "K5"}), "rcl616_7_tracker_json"),
+    # *(Dated note, 2026-12-23, F118 / CL-1218, session A4:)* the two entries this comment introduced
+    # (mc_rcl616_7_tracker.py {K5} and mc_rcl616_7_tracker_v2.py {K1, K4, K5}, R-CL616-7, addendum 1630) are
+    # REMOVED: R-CL1153-1 was RULED by Hussain in addendum 1863 as option D, "retire the old checks", with A' only
+    # "meanwhile", and both gates are now on `gate_retirement.RETIRED`, which takes them out of every selection.
+    # One list may not accept what another retires (`gate_retirement.refusals`). The reader stays in READERS.
     # R-CL797-1, F85 / CL-797 RULED by Hussain in addendum 1612 ("recommendation taken for 1"; entry by session A14,
     # 2026-12-21, curing F219's close red F219-20261120T140358Z-330). The ruled recommendation stands on this gate's
     # Part Q result (research/R-F85-four-steps-CL286-3-CL797-1.md section 4.4, results c11bc198): Q-GREEN fails on

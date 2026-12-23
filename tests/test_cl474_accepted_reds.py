@@ -113,8 +113,7 @@ def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
         "scripts/mc_r_cl995_1_misshape_excusal.py": ("R-CL958-1", 1542, ["G1"]),          # CL-1151 (F35)
         "scripts/mc_r_cl1082_1_answered_later.py": ("R-CL958-1", 1542, ["P3"]),           # CL-1152 (F35)
         "scripts/mc_r_cl1007_1_cue_and_dispositions.py": ("R-CL958-1", 1542, ["C4"]),     # CL-1451 (F35)
-        "scripts/mc_rcl616_7_tracker.py": ("R-CL616-7", 1630, ["K5"]),                    # CL-1153 (F149)
-        "scripts/mc_rcl616_7_tracker_v2.py": ("R-CL616-7", 1630, ["K1", "K4", "K5"]),     # CL-1153 (F149)
+        # the two R-CL616-7 tracker entries (CL-1153, F149) left on 2026-12-23: retired under R-CL1153-1 (CL-1218)
         GF85: ("R-CL797-1", 1612, ["Q-GREEN"]),                                         # CL-797 (F85)
         # F118 / CL-1094 (session A4, 2026-12-21): five never-GREEN step-4 result gates on settled rows
         "scripts/mc_cl1006_calibration_bytes.py": ("R-CL958-1", 1542, [
