@@ -348,6 +348,18 @@ ACKNOWLEDGED: Tuple[Acknowledged, ...] = (
                  "8a95994d858c0bc8d474119cd909f229761cee996bbb22467aadd53561bc39d2", "2026-11-16", "CL-727, Hussain '1', ledger note e0247061",
                  "STAMP_KEY, the generated-file marker label the renderer writes and checks; "
                  "not a credential; respelled forward with the same runtime value"),
+    Acknowledged("e16543a64f7118c3cb8b1239b4f7d93fc0705b1e", "05-build/open-items.md", 702, "private_id",
+                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
+                 "vault CL-102 row rewritten in place by a residual batch; the value already stood at the remote head in that row; masked forward in vault b1cab4b5"),
+    Acknowledged("04a8a99a8d0592f026da4541f0a209ff235bd1a3", "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md", 132, "private_id",
+                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
+                 "CL-1626 kept blob of the vault register, row X03; the value already stood at the remote head; the vault cell masked forward in b1cab4b5"),
+    Acknowledged("04a8a99a8d0592f026da4541f0a209ff235bd1a3", "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md", 702, "private_id",
+                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
+                 "CL-1626 kept blob of the vault register, row CL-102; the value already stood at the remote head; the vault cell masked forward in b1cab4b5"),
 )
 
 _HEX40 = re.compile(r"[0-9a-f]{40}")
@@ -363,7 +375,10 @@ def validate_acknowledged(entries: Sequence[Acknowledged]) -> None:
             raise BackupMisuse(f"acknowledged entry for {a.path}: the commit must be a full 40-hex id")
         if not _HEX64.fullmatch(a.value_sha256 or ""):
             raise BackupMisuse(f"acknowledged entry for {a.path}: value_sha256 must be a sha256 hex digest")
-        if a.kind not in SECRET_RULES and a.kind != "env_file":
+        # F280 / CL-1629 (R-CL1629-1, RULED by Hussain 2026-12-23, ledger addendum 1980, "yes for tonights back up";
+        # amends O3 of addendum 1863): a `private_id` hit may be acknowledged, EXACTLY, like any other kind.
+        # `private_id_message` stays unacknowledgeable (a commit message has no line to pin).
+        if a.kind not in SECRET_RULES and a.kind not in ("env_file", PRIVATE_ID_KIND):
             raise BackupMisuse(f"acknowledged entry for {a.path}: unknown kind {a.kind!r}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.ruled or ""):
             raise BackupMisuse(f"acknowledged entry for {a.path}: `ruled` must be a date")
