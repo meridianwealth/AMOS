@@ -1,0 +1,18 @@
+{"kind": "control", "at_h": 1.001, "census_before": 152.9, "census_after": 267.2, "window_broken": false, "share_holding": 0.0, "geomean": 4.514}
+{"kind": "control", "at_h": 4.005, "census_before": 330.9, "census_after": 480.9, "window_broken": false, "share_holding": 0.0, "geomean": 2.833}
+{"kind": "control", "at_h": 7.01, "census_before": 619.1, "census_after": 761.2, "window_broken": false, "share_holding": 0.0, "geomean": 5.071}
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_rcl1468_2_census_window.py", line 172, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_rcl1468_2_census_window.py", line 159, in main
+    "trials": trials, "census": census_log, **decide(trials, census_log, a.hours)}
+                                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_rcl1468_2_census_window.py", line 103, in decide
+    void = any(p["build"] == 0 for t in trials for p in t["pairs"])
+           ^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_rcl1468_2_census_window.py", line 103, in <genexpr>
+    void = any(p["build"] == 0 for t in trials for p in t["pairs"])
+                                                        ~^^^^^^^^^
+TypeError: 'int' object is not iterable
+exit 1

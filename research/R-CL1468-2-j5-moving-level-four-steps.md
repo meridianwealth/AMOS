@@ -248,3 +248,28 @@ first window.
 **Prediction, written now:** at least one window opens after midnight UTC, when the builders' sessions are quieter; the
 in-window pairs hold (90%+ at or above 10x, geometric mean near 13); the controls read lower when they land on heavy
 work. The risk, carried: the nightly promotion and the close queue run at night, so the estate may never fall under H.
+
+## 5. Step 4 results, round 1 (2026-12-22 19:19Z to 2026-12-23 05:19Z): VOID — the gate crashed
+
+**VOID by the pre-registration's own rule** (*"VOID: any pair with 0 build publishes, or the gate's own run crashes"*).
+The gate ran its full 10 hours and then raised in `decide` (`TypeError: 'int' object is not iterable`): `{**_summary(pairs)}`
+overwrote each trial's `"pairs"` list with its count, so `decide` iterated an int and no record was written. My defect,
+in the gate's harness, not in its decision rule. Console: `research/cl1468/gate_run_census_window_2026-12-22.txt`.
+
+**What survived, reported and deciding nothing** (the console prints each trial's summary as it ends):
+- **No census window opened in 10 hours**: no in-window trial was ever printed, and a window depends on the census
+  alone, not on the lost pair lists. The prediction (*"at least one window opens after midnight UTC"*) was FALSE; the
+  carried risk (*"the estate may never fall under H"*) is what happened.
+- The three controls: at 1.0 h census 152.9% -> 267.2%, 0 of 10 pairs holding, geomean 4.514; at 4.0 h 330.9% -> 480.9%,
+  0 holding, 2.833; at 7.0 h 619.1% -> 761.2%, 0 holding, 5.071. Every census reading printed is above H = 100%, and the
+  heavy load ROSE through the night (the nightly promotion and the close queue).
+- Not recoverable: the per-minute census (so the share of minutes at or under H) and the per-pair readings (so the VOID
+  clause on build publishes cannot be evaluated either way).
+
+**Repair (harness only):** `scripts/mc_rcl1468_2_census_window.py` keeps the count as `n_pairs` beside the list and, with
+`--stream PATH`, appends every census sample and trial (pairs included) to a JSONL as it happens, so a crash cannot lose
+the evidence again. The pre-registration, H, the window, the arms, the controls and `decide` are unchanged. Smoke-checked
+unscored: `decide` reads a built trial, a zero-build pair reads VOID, no trials reads NO WINDOW; a 2-minute run streams.
+**Round 2:** the repaired gate re-run once as committed, 10 hours, from 2026-12-23; record
+`artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json`, stream `research/cl1468/census_window_r2_2026-12-23.jsonl`,
+console `research/cl1468/gate_run_census_window_2026-12-23_r2.txt`. Its result is section 6.
