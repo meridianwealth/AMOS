@@ -131594,3 +131594,24 @@ LEFTOVERS:
 - addendum 1791's grade-E follow-on (transplanting a test to older states to find the commit that broke the behaviour it checks, Maes-Bermejo et al. EMSE 2024) is proposed and not built — `LIMIT — grade E, worth pre-registering, no row asks for it`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F233-reclose/tests_at_4b030d1b.txt`, `research/data/R-F233-reclose/gates_at_4b030d1b.txt`, `research/data/R-F233-reclose/cl878_rerun_at_4b030d1b.txt`. No code, test or vault file.
+
+## Addendum 1970 — F319 / REPEATED-BAR-STAMPS RE-HANDED for its close: nothing to build, CL-1393 re-verified at HEAD after two later edits of `market_data.py`, and the stale-sweep cancel of A9's close found to rest on a reading the record does not bear (session A6, worktree wt-A6, 2026-12-23)
+
+**The hand.** F319-REPEATED-BAR-STAMPS#4, row CL-1393, dispatched to A6 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). CL-1393 was built by A9 at 1c1100e7 (addendum 1731, 963bcaf4), fold note 428dca48 disposing 1393 DONE; break test F319#1 registered and performed.
+
+**Why the cluster came back.** A9's close F319-20261211T164725Z-500 was cancelled by amos-assistant at 2026-12-22T19:25:08Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, read from the live store `data/governance/close_queue.jsonl`, read-only; held at evidence@f52c0df8b8ff:data/governance/close_queue.jsonl, taken for this addendum with --path): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F319 the record does not bear that reading:** `tools/handoff_check.py F319-REPEATED-BAR-STAMPS --no-tests` at d7f6df936 reads `R every row folded` and `B board DONE`. What it reads BAD is only what a close-only hand owes: T (not run under `--no-tests`), and A, L and H (no addendum, LEFTOVERS block or hand-off record from this hand yet), which this addendum and its W6 report supply.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for 1c1100e7, 963bcaf4 and 428dca48 at bf5172f0a (wt-A6 after `tools/worktree.py sync`).
+- Two later commits touch `adaptive_apex/data_vendors/market_data.py`: c02ff031 (F70 / CL-1442, A7) and e9145acd (F14 / CL-1201, A10). None touches `adaptive_apex/series/repeated_stamps.py` or `tests/test_cl1393_repeated_stamps.py` (`git log 428dca48..HEAD` on the three paths), so no test of the build was deleted. The tests were therefore re-run at bf5172f0a, not taken from addendum 1731.
+- The tests, at bf5172f0a in wt-A6, one file at a time: `tests/test_cl1393_repeated_stamps.py` (6), `tests/test_market_data_eodhd_intraday.py` (5), `tests/test_cl963_precut_15m.py` (3), `tests/test_cl518_clock_bars.py` (14), `tests/test_cl1267_prefix_chronology.py` (5), `tests/test_vendor_refusal_record.py` (18), `tests/test_fetch_memory.py` (17), `tests/test_cl1201_verification_scope.py` (8) and `tests/test_cl1442_adjusted_breaks.py` (18): 94 collected, 94 passed.
+- No ruling on the cluster has landed since addendum 1731; its RULINGS line raised none (row `eng`, ruling `no`).
+- The build is not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, and 1c1100e7 is not an ancestor of 0ba5bb7e. The standing loops' EODHD intraday writes still publish repeated stamps as served. Nothing about the fix's live effect is claimed here (R4 clause (c)).
+- The break test: handoff_check reads F319's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+
+RULINGS: none yet; none taken and none asked. CL-1393 is `eng`, ruling `no`, as addendum 1731 records.
+
+LEFTOVERS:
+- the EODHD intraday writer keeps repeated bar stamps as served live until the loops run a release that holds 1c1100e7; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
