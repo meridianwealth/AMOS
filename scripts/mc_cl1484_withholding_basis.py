@@ -99,6 +99,14 @@ def _world(rng: random.Random, n: int = 500, dividend: bool = True):
 
 
 def planted(seed: int) -> dict:
+    """F230 / CL-1556: the plants are synthetic breakout worlds and register no aux input, so they run
+    under `t0_parity.hermetic_aux` and read the same in a worktree and in the live tree."""
+    from adaptive_apex.testing import t0_parity as T0
+    with T0.hermetic_aux():
+        return _planted(seed)
+
+
+def _planted(seed: int) -> dict:
     from adaptive_apex.testing import withholding as w
     rng = random.Random(seed)
     out = {}
@@ -131,6 +139,19 @@ def planted(seed: int) -> dict:
 # ------------------------------------------------------------------ store leg
 
 def store(live: pathlib.Path) -> dict:
+    """F230 / CL-1556: the legs' families come from the live registry, so an aux-fed US leg is possible;
+    every aux read is bound to `live` (`t0_parity.bound_aux`, CL-1016), never to the tree this script
+    sits in, and the aux files actually read are recorded on the result."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.testing import t0_parity as T0
+    with T0.bound_aux(live) as bound:
+        out = _store(live)
+        out["aux_root"] = bound
+        out["aux_paths"] = [str(x) for x in rs._aux_paths()]
+    return out
+
+
+def _store(live: pathlib.Path) -> dict:
     from adaptive_apex.data_vendors import market_data as md
     md.CACHE = live / "data" / "cache"
     from adaptive_apex.governance import jsonl_rows as jr

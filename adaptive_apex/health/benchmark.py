@@ -4187,6 +4187,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1554": "K00:prose",
     # phase ledger nightly job built, not scheduled (R-CL77-2 W1b)
     "CL-1555": "K03",
+    # R-CL1484-1 gate store leg reads the hosting tree's aux (CL-1016's
+    # mechanism)
+    "CL-1556": "K05",
     # the later-catch writer exists; the fault door, where later finds arrive,
     # never calls it
     "CL-1557": "K03",
