@@ -193,7 +193,7 @@ The gate is `scripts/mc_cl1565_weighted_ensemble.py` at 710562b2e, run with seed
 
 ## The real measurement, 2026-12-23 (A11) — read once, and the verdict by the fixed rule
 
-The run is `scripts/mc_cl1565_weighted_ensemble.py --real --run-on 2026-12-23` at a278c2aa0+ (the reservation-recording edit committed before it). Record: `artifacts/cl1565_sim1/real_2026-12-23.json`. The look is recorded in the live `data/trials/holdout_reservations.jsonl`: every instrument shows `recorded=True` at its boundary.
+The run is `scripts/mc_cl1565_weighted_ensemble.py --real --run-on 2026-12-23` at ~~a278c2aa0+~~ 6c27b7ab5 (the reservation-recording edit, committed before it; SHA corrected 2026-12-23 by git log on the script). Record: `artifacts/cl1565_sim1/real_2026-12-23.json`. The look is recorded in the live `data/trials/holdout_reservations.jsonl`: every instrument shows `recorded=True` at its boundary.
 
 **Departures from §1, stated:**
 - `EFFECTS` now holds **29** families, not the 22 §1 named. §1 named the tuple as it stands on the run day, so all 29 were used.
