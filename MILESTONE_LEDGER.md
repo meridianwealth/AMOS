@@ -131641,3 +131641,87 @@ LEFTOVERS:
 - CL-1396's build 610df7e0 is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F200-reclose/cl1396_tests_at_bf5172f0.txt`, `research/data/R-F200-reclose/leak_mix_xdist_at_bf5172f0.txt`. No code, test or vault file.
+
+## Addendum 1972 — F280 / CL-1129 O2 BUILT at cc75ecd8 on Hussain's word (addendum 1863): the live IBKR account id leaves the tracked config for IBKR_ACCOUNT_ID, every reader and the one writer follow it, the value was moved into the live tree's .env before landing; CL-1629 logged (G4 refuses tonight's push of both repositories) (session A2, worktree wt-A2, 2026-12-23)
+
+**The row (R4, with file and quote).** CL-1129: `config/system.yaml` line 263, `account_id: "<ID>"` (the
+value withheld; S11), a tracked file of a repository mirrored in public. Step 2 answered: the key's own
+comment says the id was *"WRITTEN FROM THE LIVE SESSION ... by scripts/ibkr_probe_prepare.py"*, so the writer
+is where the fix goes; step 6 gives the ruling. **Authority:** R-CL1129-1 option O2, RULED by Hussain on
+2026-12-22 (addendum 1863), verbatim *"yes"*, to *"ibkr.account_id moved from the tracked config to the
+environment variable IBKR_ACCOUNT_ID, with scripts/ibkr_probe_prepare.py writing the untracked home (a kept
+kind, built on this word)"*. Not re-asked (R2). O1 (*"make it private"*) is his act on his GitHub account.
+
+**What was built (cc75ecd8).**
+* `adaptive_apex/connectors/ibkr_account.py` (new): the one resolver. Home first (`secret_env.get`: the
+  process environment, then the live tree's `.env`), a caller's explicit section value second, else None,
+  so the order path's own refusal stands. Never a default.
+* `adaptive_apex/secret_env.py` `set_value`: the one `.env` writer. Exact key (a prefix key is untouched),
+  every other line byte-identical, the file's line ending kept, read-back checked, the value never in an
+  exception, and the live file REFUSED under a test. Declared in `gate_report.NON_RECORD_SITES`.
+* `live_factory._build_live_adapter` and `tools/ibkr_backfill.py::_account` read through the resolver.
+* `backup.private_values` reads the live tree's `.env` when `env` is None. O3 read only the process
+  environment, which the scheduled backup does not carry, so G4 would have armed nothing the night the value
+  left the config. That is the four-step note's own coupling sentence (1.2) made true.
+* `scripts/ibkr_probe_prepare.py`: the id to `.env`, the conid to the config (config first, so a refused edit
+  writes nothing); `--from-commit REV` moves the id a tracked config carried, without a gateway login; an
+  ambiguous account list prints a count, not the ids.
+* `config/system.yaml`: `account_id: null`, `account_id_env_var: IBKR_ACCOUNT_ID`, and comments say why.
+
+**What it does that the check does not require (R3).** It keeps G4 armed on the scheduled run. It gives the
+estate a `.env` writer that cannot damage a neighbouring credential. It moves the existing value without a
+gateway login, so the order path is never blind between landing and the next probe.
+
+**The migration, done before landing.** `py -3.14 scripts/ibkr_probe_prepare.py --from-commit d58b83b22`
+from wt-A2 wrote the live tree's `.env`, printing only the masked form and the length (9). Verified in memory
+against `git show d58b83b22:config/system.yaml`: the home equals it, one line names the key, 11 keys; the
+resolver returns it; `backup.private_values` arms 1 value from wt-A2 and from the live tree. The commit adds
+0 lines carrying the value and removes 1.
+
+**Incident (found by the focused run and repaired the same hour).** The existing test
+`test_yaml_scalar_edit.py::test_the_probe_writes_its_two_values_and_nothing_else` called the probe without a
+path. Under this build it appended a synthetic id (`U12345678`) to the LIVE tree's `.env`. Measured: 11 keys,
+one `IBKR_ACCOUNT_ID` line equal to the synthetic, other keys intact, CRLF kept, nothing on the live code
+reading that key yet. Repaired: `set_value` refuses the live file under a test (plant
+`test_plant_a_test_cannot_write_the_live_dotenv`, checked by `stat` only), the test names its own path (edited
+by function identity, 19 collected before and after), and the migration replaced the line.
+`suite_store_guard` guards `data/` and `artifacts/` only, so the live `.env` is outside it.
+
+**Found while measuring: CL-1629, logged through the door (F280, owned by A2, ruling needed).** Run on
+d58b83b22, `scripts/run_backup.py --dry-run` gives repo `REFUSED G4 ['private_id']` at 04a8a99a8d and vault
+`REFUSED G4 ['private_id']` at e16543a64f. Vault `05-build/open-items.md` rows X03 (line 132) and CL-102
+(line 702) carry the id; A13's batch commit e16543a6 rewrote the CL-102 row, and A8's 04a8a99a8 (CL-1626)
+committed a whole copy of the file as `research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md`
+(18:52Z, after O3). A later mask does not pass an added line already in the range; only an ACKNOWLEDGED entry
+(CL-727, his ruling per entry) does. The door lines (`benchmark.FAULT_CLASS`, `fold_clusters.CLUSTERS`) and
+the vault row are written and land when the claim is granted (it waits behind A15 and A8).
+
+**Claims.** Taken with `--no-ruling-check` after CL-1629 made F280 ruling-held: O2 itself is ruled (1863),
+and the blocking row is the one this build logged, whose ruling (acknowledge or not) changes nothing built
+here.
+
+**Tests.**
+* `tests/test_cl1129_o2_account_home.py`: 13 collected, 13 passed. On a `git archive` of d58b83b22 the first
+  12 failed, with 0 non-synthetic ids in the output. One test first printed the real id when failing on HEAD
+  (the backfill reader); it now asserts a bool.
+* Focused set (`tools/suite_time.py focused --scanners --run -n 8 --paths <the build's files>`): 2,115
+  collected; 2,109 passed, 2 skipped, 3 failed, 1 error. OWN: the probe test above, fixed (32 passed with it
+  after). PEER: `test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory`
+  (`scripts/mc_cl1530_imputed_charge.py`) and `test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print`
+  (`tools/gate_census.py`), neither touched here. ENV: `test_cl907_import_check_blind_spot.py` setup, *"unable
+  to write file .git/objects/...: Permission denied"*. Live lane: 18 collected, 18 passed.
+* `fix_loop.py prove` refuses CL-1129 (*"not a live row in the queue"*): a register row, as under 1862.
+
+LEFTOVERS:
+* the 17 remaining occurrences in records, the dated handover and CL-1629's blob, and every historical commit, keep the value: `LIMIT — published history and records keep the account id, CL-1129`
+* the live .env is outside suite_store_guard; only the one writer refuses a test: `LIMIT — the live .env is guarded by its writer only, CL-1129`
+* G4 refuses tonight's push of both repositories until the two hits are acknowledged or otherwise passed: `RULING CL-1629`
+* the GitHub mirror's visibility (O1) is his act: `RULING CL-1129`
+
+RULINGS: none asked by this build. O2 was RULED (addendum 1863, "yes") and is built as worded. CL-1629 needs his ruling (whether to acknowledge e16543a6's CL-102 row and 04a8a99a8's two blob lines, which publishes the id to the GitLab remote); asked through amos-assistant.
+
+FILES. `adaptive_apex/connectors/ibkr_account.py`, `adaptive_apex/secret_env.py`,
+`adaptive_apex/execution/live_factory.py`, `adaptive_apex/governance/backup.py`,
+`adaptive_apex/governance/gate_report.py`, `scripts/ibkr_probe_prepare.py`, `tools/ibkr_backfill.py`,
+`config/system.yaml`, `tests/test_cl1129_o2_account_home.py`, `tests/test_yaml_scalar_edit.py`,
+`research/R-CL1129-O2-account-home.md`, `MILESTONE_LEDGER.md` (this addendum).
