@@ -6,6 +6,7 @@ r"""CLAIM what a build edits, at function level on the hub — and release it.
     py -3.14 tools/fold_claim.py release CLUSTER --session ID
     py -3.14 tools/fold_claim.py reverify CLUSTER --session ID
     py -3.14 tools/fold_claim.py status
+    py -3.14 tools/fold_claim.py drop-gone --by ID      # F247 / CL-1603: drop stopped waiters
 
 The sibling of `scripts/fix_loop.py take`: `take` records that a session took
 a ROW and has no surface; this records which FILES — and which functions of
@@ -233,9 +234,28 @@ def _print_reverify(repo: str, units, since: str) -> None:
             print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
 
 
+def registry_reading(sessions_dir: str = None) -> dict:
+    """F247 / CL-1603: the session registry's word on which sessions RUN, read at this edge for
+    `fold_claims.gone_waiters`: the names and the Claude Code session ids of every entry whose process is running
+    and is the same process (`session_identity.is_alive`: its creation time equals the entry's `procStart`, so a
+    reused pid is not the session). `complete` is False when any registry file could not be read (a file read for
+    its first object counts as read): then nothing is read as stopped."""
+    from adaptive_apex.governance import session_identity as SI
+    entries, unread = SI.read_registry(sessions_dir or SI.SESSIONS_DIR)
+    live = [e for e in entries if SI.is_alive(e)]
+    hard = [u for u in unread if "the object read" not in u]
+    return {"names": sorted({e.name for e in live if e.name}),
+            "windows": sorted({e.session_id for e in live if e.session_id}),
+            "complete": not hard and bool(entries),
+            "source": f"session registry, {len(entries)} entries, {len(live)} running"
+                      + (f", {len(hard)} unreadable" if hard else "")}
+
+
 def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None,
-         clears_path: str = None, now: str = None) -> int:
-    """`now` (F247 / CL-1521): the UTC time, ISO-8601, written as `at` on a claim or release row and read by
+         clears_path: str = None, now: str = None, gone_reading: dict = None) -> int:
+    """`gone_reading` (F247 / CL-1603): the session registry's reading (`registry_reading`). Read live when the
+    command goes to the live ledger; a caller passing its own ledger passes this too, or no waiter is dropped.
+    `now` (F247 / CL-1521): the UTC time, ISO-8601, written as `at` on a claim or release row and read by
     `status` against each key's last act; read from the clock here, at the edge, when None.
     `clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
     when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off.
@@ -265,6 +285,9 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             s.add_argument("--alone", action="store_true",
                            help="(set automatically for a cluster marked alone)")
     sub.add_parser("status")
+    # F247 / CL-1603: drop every pure waiter the registry shows stopped, for a caller that neither claims nor releases
+    dg = sub.add_parser("drop-gone")
+    dg.add_argument("--by", required=True, help="who drops (a session name); written on each drop row")
     # F272 / CL-1083 (R-CL1083-1, PROVISIONAL): another session's recorded reading that a row whose kept-kind
     # reading rests on WORDS ONLY is not a kept kind; bound to the row's cells as read now
     ck = sub.add_parser("clear-kind")
@@ -280,6 +303,12 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     live_ledger = ledger is None
     ledger = ledger or os.path.join(str(_LR.live_root(repo)), FCL.LEDGER_REL)
     today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
+    # F247 / CL-1603: the registry's word on which sessions run, read at this edge (S8), for the live ledger only
+    if gone_reading is None and live_ledger:
+        try:
+            gone_reading = registry_reading()
+        except Exception:                          # noqa: BLE001 - an unread registry drops nothing
+            gone_reading = None
     # F247 / CL-1521: the time of day, read at the same edge (S8), for the row's `at` and the status reading
     now = now or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     from adaptive_apex.governance import provisional_build as _PB
@@ -287,6 +316,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
 
     if a.cmd == "status":
         st = FCL.fold(FCL.load(ledger))
+        gone = FCL.gone_waiters(st, gone_reading)
         print(f"CLAIMS — {len(st.active)} held, {len(st.waiting)} waiting "
               f"({ledger})")
         for (s, c), h in sorted(st.active.items(), key=lambda kv: kv[1].seq):
@@ -303,6 +333,11 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                      "re-run its claim")
                   + (f" [ruling check {w['ruling_check']}]" if w.get("ruling_check") else "")
                   + (" [PROVISIONAL]" if w.get("provisional") else ""))
+            ev = gone.get((s, c))
+            if ev:
+                print(f"      GONE: the session registry shows no running process for {s} or its window "
+                      f"{ev['window']} ({ev['source']}); the next claim or release drops this wait and tells "
+                      "the claims behind it (CL-1603)")
         # F247 / CL-1521: when each holder and waiter last ACTED, read from the heartbeat, the turn ends and the
         # timed claims rows of the live root the ledger sits in; it decides nothing (claim_liveness docstring)
         live = FCL.live_of_ledger(ledger)
@@ -314,6 +349,15 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                 print(f"  {r.role:8s} {r.session:16s} {r.cluster:32s} {CLV.words(r)}")
             print("  (whether a holder's PROCESS still runs: py -3.14 scripts/fix_loop.py dead-holders, F148 / "
                   "CL-615; nothing here releases a claim)")
+        return 0
+
+    if a.cmd == "drop-gone":
+        dropped = FCL.drop_gone(ledger, gone_reading, by=a.by, on=today, at=now)
+        for s, c in dropped:
+            print(f"DROPPED the wait of {s}/{c}: the session registry shows it not running (CL-1603)")
+        print(f"{len(dropped)} stopped waiter(s) dropped"
+              + ("" if (gone_reading or {}).get("complete") else
+                 "; the registry was not read whole, so none was read as stopped"))
         return 0
 
     if not a.session:
@@ -361,7 +405,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             return 1
 
     if a.cmd == "release":
-        ok = FCL.release(ledger, a.session, a.cluster, on=today, at=now)
+        ok = FCL.release(ledger, a.session, a.cluster, on=today, at=now, gone=gone_reading)
         print("RELEASED" if ok else f"nothing held or waiting for "
               f"{a.session}/{a.cluster}")
         return 0 if ok else 1
@@ -584,7 +628,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
         d = FCL.claim(ledger, a.session, key, want, on=today, at=now, head=head,
                       researched_at=a.researched_at or "", alone=alone,
                       deferred=deferred, context=context, ruling_check=ruling_check,
-                      provisional=provisional)
+                      provisional=provisional, gone=gone_reading)
     except ValueError as exc:
         print(f"REFUSED: {exc}")
         return 1

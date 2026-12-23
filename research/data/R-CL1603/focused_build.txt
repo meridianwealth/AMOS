@@ -1,0 +1,17 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+..........................................................               [100%]
+634 passed in 474.94s (0:07:54)
+focused (test-select-5 direct): 32 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/fold_claims.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/build_progress.py, adaptive_apex/governance/fold_claims.py, scripts/fix_loop.py, tools/fold_claim.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

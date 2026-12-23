@@ -91,21 +91,27 @@ def registry_names(sessions_dir: str, alive_f: Callable[[dict], Optional[bool]])
     return out
 
 
-def dead_holders(claims: Iterable[dict], registry: Dict[str, str]) -> List[dict]:
+def dead_holders(claims: Iterable[dict], registry: Dict[str, str], waiting=None) -> List[dict]:
     """Every HELD claim (`fold_claim`'s fold, one dict per claim with `session`,
     `cluster`, `units`; a dict or `fold_claims.Holding`) whose session the registry does not show LIVE.
     `state` is DEAD when the registry has no live entry for the name, UNREAD
-    when it could not tell. Nothing is released."""
+    when it could not tell. Nothing is released.
+
+    F247 / CL-1603: `waiting` (the fold's `waiting`, {(session, cluster): {"want": [...], ...}}) adds every
+    WAITING claim read the same way, `role` WAITING and `units` the units it wants; until then a stopped waiter,
+    which holds the queue behind it, was never read here. Each entry carries `role` (HELD or WAITING). This
+    report releases nothing; `fold_claims.drop_gone` is the act, on the registry's creation-time reading."""
     def get(c, k):
         return c.get(k) if isinstance(c, dict) else getattr(c, k, None)
     out = []
-    for c in claims:
-        s = get(c, "session")
+    items = [(c, "HELD", get(c, "session"), get(c, "cluster"), get(c, "units")) for c in claims]
+    items += [(w, "WAITING", k[0], k[1], w.get("want")) for k, w in (waiting or {}).items()]
+    for c, role, s, cl, units in items:
         st = registry.get(s)
         if st == "LIVE":
             continue
-        out.append({"session": s, "cluster": get(c, "cluster"),
-                    "units": sorted(get(c, "units") or []),
+        out.append({"session": s, "cluster": cl, "role": role,
+                    "units": sorted(units or []),
                     "state": "UNREAD" if st == "UNREAD" else "DEAD"})
     return out
 

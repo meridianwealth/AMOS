@@ -165,3 +165,33 @@ that commit, whichever way they go.
 the queue and the claim behind it be told (ZooKeeper's recipe; the queue's own sources; the row); they disagree
 on holders, where this estate keeps a dead holder's units (CL-615) and ZooKeeper frees them, for the worktree
 reason stated; and the store disagrees with any silence rule, since live waiters were as silent as the dead one.
+
+## Results, against the pre-registration committed with the gate at 5a407789 (one run, both fixed seeds)
+
+Output `research/data/R-CL1603/gate_2026-12-23.txt`, exit 1. **Verdict as registered: FAIL, on G2 alone.**
+
+| Clause | Seed 1603 | Seed 1604 | As registered |
+|---|---|---|---|
+| G1 safety (both arms) | 0 unsafe | 0 unsafe | PASS |
+| G2 no false drop (SHIPPED, read at the END of the tick) | 4 of 2,172 drops | 3 of 2,160 drops | **FAIL** |
+| G3 live-waiter-ticks behind a dead waiter, mean SHIPPED vs PLANT | 44.8 vs 504.9; paired diff 460.1, se 8.0 | 47.0 vs 529.1; paired diff 482.1, se 8.0 | PASS (57x, 60x 2 se) |
+| G4 the plant bites (PLANT mean above 0) | 504.9 | 529.1 | PASS |
+
+Reported: stranded ticks 19,193 / 19,433 SHIPPED vs 33,273 / 33,733 PLANT; mean live wait ticks 115,209 /
+115,455 vs 157,809 / 159,266 (totals over 200 worlds); notices 17,227 / 16,844 vs 13,533 / 13,300.
+
+**What the seven G2 counts are (diagnosed, not re-gated).** `research/data/R-CL1603/diag_g2.py` re-ran seed 1603's
+200 SHIPPED worlds and read each drop AT THE MOMENT IT WAS WRITTEN: 2,172 drops, **0** naming a session the
+reading showed running (`diag_g2_2026-12-23.txt`); the gate's G2 reads liveness at the END of the tick, and the
+4 it counts are sessions that were stopped when dropped and resumed later in the same tick. That is the
+restart race of pre-mortem (b), the A13 case to the second (a claim at 17:06:00Z would have dropped a wait that
+the process resumed at 17:06:21Z to find gone), and it costs the waiter its place only: G1 is 0 in both arms, so
+no unit was ever granted twice. No point-in-time reading can close that race; the pre-registration's G2 words
+("alive at that tick") counted it, which is the mis-specification, stated here and not amended (no second run).
+
+**Decision (FIX_DRILL step 14).** Adopted, with the G2 failure carried in the addendum as registered: the clause
+that failed measures a race whose only cost is the waiter's queue place, which the resumed session regains by
+re-claiming, while G3 cuts the time live claims spend queued behind stopped ones by about 91% on both seeds
+(derived from the gate's own output above). Stranded ticks remain (about 58% of PLANT's): those are queues
+where no live session claims or releases, which only an outside caller can clear (`drop-gone`); reported, not
+built further here.

@@ -167,11 +167,14 @@ def _spine(a, today: str, at: str) -> int:
         from adaptive_apex.governance import fold_claims as FC
         from adaptive_apex.governance import shell_law as SL
         st = FC.fold(FC.load(os.path.join(str(live), FC.LEDGER_REL)))
-        found = BP.dead_holders(st.active.values(), BP.registry_names(SL.SESSIONS_DIR, BP.pid_alive))
+        # F247 / CL-1603: waiters are read too; a stopped waiter holds the queue behind it
+        found = BP.dead_holders(st.active.values(), BP.registry_names(SL.SESSIONS_DIR, BP.pid_alive),
+                                waiting=st.waiting)
         for d in found:
-            print(f"{d['state']:6} {d['session']:40} {d['cluster']:34} {len(d['units'])} unit(s)")
-        print(f"{len(found)} claim(s) whose holder the session registry does not show running; "
-              "nothing was released")
+            print(f"{d['state']:6} {d['role']:7} {d['session']:40} {d['cluster']:34} {len(d['units'])} unit(s)")
+        print(f"{len(found)} claim(s), held or waiting, whose session the session registry does not show running; "
+              "nothing was released (a stopped WAITER is dropped by the next claim or release, or by "
+              "py -3.14 tools/fold_claim.py drop-gone --by NAME, CL-1603)")
         return 0
     if not a.session:
         print("REFUSED: no session (pass --session or set AMOS_SESSION)"); return 2

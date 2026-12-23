@@ -1,0 +1,1 @@
+seed 1603 SHIPPED, 200 worlds: {'drops': 2172, 'dropped_while_in_live_names': 0} end-of-tick false_drop (gate G2 reading): 4

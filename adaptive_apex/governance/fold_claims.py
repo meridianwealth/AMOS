@@ -412,12 +412,102 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
     return Decision("wait", union, holders + reserved, "; ".join(why))
 
 
+#: F247 / CL-1603: the reason written on the row that drops a stopped waiter's place
+GONE_KIND = "the waiting session is not running: the session registry shows no live process for its name or window"
+
+
+def gone_waiters(st: State, reading: Optional[dict], besides: Optional[str] = None) -> Dict[Tuple[str, str], dict]:
+    """F247 / CL-1603. Pure: {key: evidence} for each PURE waiter (waiting, holding nothing for the key) whose
+    session the registry `reading` shows STOPPED. `reading` is taken at the CLI edge (`tools/fold_claim.py`,
+    `session_identity.read_registry` + `is_alive`, the creation time checked so a reused pid is not the session):
+    {"names": the names of every live entry, "windows": the session ids of every live entry, "complete": False when
+    any registry file could not be read}.
+
+    STOPPED is the operating system's word, never silence: the key's recorded window (`acted[k]["context"]`, the
+    Claude Code session the wait was made in) has no live entry, AND no live entry carries the session's name. A
+    session that cleared runs under its name in a new window, and reads live. Nothing is read as stopped when the
+    reading is absent or incomplete, when the wait recorded no window (a row before CL-692, or a claim made
+    outside Claude Code: no process ties it), or for `besides` (the claimant itself, running by definition).
+
+    A waiter that also HOLDS for the key is never returned: its holding is a dead HOLDER's, which
+    `scripts/fix_loop.py dead-holders` reports and nothing releases (CL-615), because a holder may have work in its
+    worktree; a pure waiter holds nothing, and dropping it costs only its place (research/R-CL1603-dead-waiter.md:
+    the asymmetry Hunt et al. 2010 do not need, since a crashed ZooKeeper client loses both)."""
+    if not reading or not reading.get("complete"):
+        return {}
+    names = set(reading.get("names") or ())
+    windows = set(reading.get("windows") or ())
+    out: Dict[Tuple[str, str], dict] = {}
+    for k in st.waiting:
+        if k in st.active or k[0] == besides or k[0] in names:
+            continue
+        win = (st.acted.get(k) or {}).get("context") or ""
+        if not win or win in windows:
+            continue
+        out[k] = {"window": win, "source": reading.get("source", "")}
+    return out
+
+
+def _drop_gone_rows(ledger: str, st: State, reading: Optional[dict], *, by: str, on: str, at: str,
+                    notices_live: Optional[str], besides: Optional[str] = None) -> List[List[str]]:
+    """F247 / CL-1603: append one drop row per gone waiter of `st` and tell every claim queued behind it. The
+    CALLER holds the ledger's lock. A drop is a `release` row of the waiter's key, so every reader of the
+    ledger folds it as before, carrying `dropped` {by, why, window, source}: who dropped it, on what reading.
+    Telling never blocks the drop (`release`'s own rule)."""
+    gone = gone_waiters(st, reading, besides=besides)
+    dropped = []
+    live = notices_live if notices_live is not None else live_of_ledger(ledger)
+    for k, ev in gone.items():
+        row = {"verb": "release", "session": k[0], "cluster": k[1], "units": [], "on": on,
+               "dropped": {"by": by, "why": GONE_KIND, "window": ev["window"], "source": ev["source"]}}
+        if at:
+            row["at"] = at
+        if live:
+            try:
+                from adaptive_apex.governance import session_state as SS
+                told = []
+                for ws, wc in SS.waiters_on(st, k[0], k[1]):
+                    if (ws, wc) in gone:
+                        continue
+                    SS.post_notice(live, to=ws, frm=by, kind="claim_wait_dropped", on=on, at=at,
+                                   ref=f"{k[0]}/{k[1]}",
+                                   text=(f"{k[0]}'s waiting claim for {k[1]}, which your claim for {wc} queued "
+                                         f"behind, was dropped: the session registry shows {k[0]} not running "
+                                         f"(window {ev['window']}). Claim again now: py -3.14 tools/fold_claim.py "
+                                         f"claim {wc} --session {ws} (with the same units). F247 / CL-1603."))
+                    told.append([ws, wc])
+                if told:
+                    row["told"] = told
+            except Exception as exc:                  # noqa: BLE001 - telling must never block the drop
+                row["told_error"] = f"{type(exc).__name__}: {exc}"[:200]
+        append_line(ledger, json.dumps(row, sort_keys=True))
+        dropped.append([k[0], k[1]])
+    return dropped
+
+
+def drop_gone(ledger: str, reading: Optional[dict], *, by: str, on: str, at: str = "",
+              notices_live: Optional[str] = None) -> List[List[str]]:
+    """F247 / CL-1603: drop every pure waiter the registry `reading` shows stopped, under the ledger's lock, and
+    tell the claims queued behind each. Returns the dropped keys. `claim` and `release` do the same before they
+    decide, so a queue with any live member clears itself; this is the same act for a caller that neither claims
+    nor releases (`tools/fold_claim.py drop-gone`)."""
+    with pair_lock(ledger):
+        st = fold(load(ledger))
+        return _drop_gone_rows(ledger, st, reading, by=by, on=on, at=at, notices_live=notices_live)
+
+
 def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
           on: str, head: str = "", researched_at: str = "",
           alone: bool = False, deferred: Optional[Dict[str, str]] = None,
           context: Optional[str] = None, ruling_check: Optional[str] = None,
-          provisional: Optional[dict] = None, at: str = "") -> Decision:
+          provisional: Optional[dict] = None, at: str = "", gone: Optional[dict] = None,
+          notices_live: Optional[str] = None) -> Decision:
     """Read-decide-append under one lock. Returns what was recorded.
+
+    `gone` (F247 / CL-1603): the session registry's reading, taken at the CLI edge. Before deciding, every PURE
+    waiter it shows stopped is dropped (`gone_waiters`, `_drop_gone_rows`) under the same lock, and the claims
+    queued behind it are told, so one stopped session no longer holds the queue behind it. None drops nothing,
+    as before. `decide` itself is unchanged and reads no registry.
 
     `at` (F247 / CL-1521): the UTC time of day the act was made, ISO-8601, passed in from the CLI edge (S8: no
     clock is read here) and written on the row beside the date `on`, so the record says WHEN within a day a
@@ -441,6 +531,9 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
         raise ValueError("; ".join(bad))
     with pair_lock(ledger):
         st = fold(load(ledger))
+        if gone is not None and _drop_gone_rows(ledger, st, gone, by=session, on=on, at=at,
+                                                notices_live=notices_live, besides=session):
+            st = fold(load(ledger))           # F247 / CL-1603: decide on the queue without the stopped waiters
         d = decide(st, session, cluster, want, alone=alone)
         k = (session, cluster)
         row = {"verb": d.verb, "session": session, "cluster": cluster,
@@ -484,12 +577,14 @@ def live_of_ledger(ledger: str) -> Optional[str]:
 
 
 def release(ledger: str, session: str, cluster: str, *, on: str,
-            notices_live: Optional[str] = None, at: str = "") -> bool:
+            notices_live: Optional[str] = None, at: str = "", gone: Optional[dict] = None) -> bool:
     """Release a holding (or a wait). F250 / CL-926 part (4), ruled (R), ledger 199f1283: a release of an ACTIVE
     holding TELLS every session the fold records as waiting on it (`session_state.notify_release`), and the release
     row names them in `told`. The notices go to the live root the ledger sits in (`live_of_ledger`) or to
     `notices_live`; a ledger elsewhere tells nobody. Telling never blocks the release: a failure to post is
-    recorded on the row as `told_error` and the release stands. `at` (F247 / CL-1521): as in `claim`."""
+    recorded on the row as `told_error` and the release stands. `at` (F247 / CL-1521): as in `claim`.
+    `gone` (F247 / CL-1603): as in `claim`, applied AFTER the release row, so a waiter told here whose session has
+    stopped is dropped and the claims behind it are told in the same act."""
     with pair_lock(ledger):
         st = fold(load(ledger))
         k = (session, cluster)
@@ -510,6 +605,11 @@ def release(ledger: str, session: str, cluster: str, *, on: str,
             except Exception as exc:                  # noqa: BLE001 - telling must never block a release
                 row["told_error"] = f"{type(exc).__name__}: {exc}"[:200]
         append_line(ledger, json.dumps(row, sort_keys=True))
+        # F247 / CL-1603: a release is the moment a stopped waiter it told becomes the head of the queue; with the
+        # registry's reading, every pure waiter it shows stopped is dropped here and the claims behind it told
+        if gone is not None:
+            _drop_gone_rows(ledger, fold(load(ledger)), gone, by=session, on=on, at=at,
+                            notices_live=live, besides=session)
         return True
 
 

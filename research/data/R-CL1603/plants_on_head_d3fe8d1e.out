@@ -1,0 +1,16 @@
+E       TypeError: claim() got an unexpected keyword argument 'gone'. Did you mean 'alone'?
+
+tests\test_cl1603_dead_waiter.py:170: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1603_dead_waiter.py::test_plant_a_dead_waiter_no_longer_reserves_and_its_drop_is_recorded
+FAILED tests/test_cl1603_dead_waiter.py::test_plant_drop_gone_tells_the_claims_queued_behind_the_dropped_wait
+FAILED tests/test_cl1603_dead_waiter.py::test_plant_a_release_drops_a_told_waiter_that_is_gone
+FAILED tests/test_cl1603_dead_waiter.py::test_plant_dead_holders_reads_waiters_too
+FAILED tests/test_cl1603_dead_waiter.py::test_plant_status_names_a_gone_waiter
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_a_live_waiter_keeps_its_place
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_a_live_window_under_another_name_keeps_its_place
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_an_incomplete_registry_read_drops_nothing
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_a_waiter_that_also_holds_is_never_dropped
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_a_waiter_with_no_recorded_window_is_never_dropped
+FAILED tests/test_cl1603_dead_waiter.py::test_twin_the_claimant_is_never_dropped_by_its_own_claim
+11 failed, 2 passed in 2.66s

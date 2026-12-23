@@ -1,0 +1,9 @@
+seeds [1603, 1604], worlds 200 per seed; R24 {'red': ['plant: fold_claims.claim / release with gone=None (HEAD before CL-1603): a stopped waiter keeps its place and reserves (G4 above 0, G3)'], 'green': ["shipped fold_claims.claim / release with the world's exact registry reading"], 'same_path': 'fold_claims.claim / release / fold, session_state notices', 'seeds': {'fixed': [1603, 1604], 'fresh': '--seed'}}
+seed 1603 SHIPPED: unsafe 0, false_drop 4, behind_dead 8959, stranded 19193, drops 2172, notices 17227, wait_ticks 115209
+seed 1603 PLANT (gone=None): unsafe 0, false_drop 0, behind_dead 100985, stranded 33273, drops 0, notices 13533, wait_ticks 157809
+seed 1603: live-waiter-ticks-behind-a-dead-waiter mean SHIPPED 44.795, PLANT 504.925; paired PLANT - SHIPPED 460.130 (se 7.985, n 200)
+seed 1604 SHIPPED: unsafe 0, false_drop 3, behind_dead 9404, stranded 19433, drops 2160, notices 16844, wait_ticks 115455
+seed 1604 PLANT (gone=None): unsafe 0, false_drop 0, behind_dead 105814, stranded 33733, drops 0, notices 13300, wait_ticks 159266
+seed 1604: live-waiter-ticks-behind-a-dead-waiter mean SHIPPED 47.020, PLANT 529.070; paired PLANT - SHIPPED 482.050 (se 8.019, n 200)
+FAIL: G2 seed 1603: 4 false drop(s); G2 seed 1604: 3 false drop(s)
+exit 1
