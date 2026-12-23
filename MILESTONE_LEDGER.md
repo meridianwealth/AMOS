@@ -131416,3 +131416,23 @@ FILES. `adaptive_apex/governance/gate_retirement.py`; `adaptive_apex/governance/
 `tests/test_cl1153_1274_f149.py`; `tests/test_cl474_accepted_reds.py`; `research/R-CL1218-gate-retirement-route.md`;
 `research/cl1218/` (census, plants, S2 counts, focused run, fix_blast, commit output); `artifacts/fix_blast/cl1218_2026-12-23.json`;
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1960 — F104 / NO-BACKUP RE-HANDED for its close: nothing to build, all six rows re-verified at HEAD, and the stale-sweep cancel of A5's close found to rest on a reading the record does not bear (session A9, worktree wt-A9, 2026-12-23)
+
+**The hand.** F104-NO-BACKUP, rows CL-974, CL-1038, CL-1073, CL-1105, CL-1198, CL-1429, dispatched to A9 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Every row was built and disposed before this hand: the fold note `adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json` (addendum 1792, session A5) records all six DONE, and the vault rows in `05-build/open-items.md` read FIXED: CL-974 (cc822dec, addendum 1473), CL-1038 (40757481, addendum 1578), CL-1073 (a3a080b5, addendum 1634; R-CL1073-1 and R-CL1073-2 RULED "yes" each, addendum 1642), CL-1105 (80cab93c, addendum 1652), CL-1198 FIXED PROVISIONAL, its RPO/RTO half (7e28a9f3, addendum 1696; R-CL1198-1 PROVISIONAL), CL-1429 (a25ee450, addendum 1792).
+
+**Why the cluster came back.** A5's close F104-20261221T171142Z-558 was cancelled by amos-assistant at 2026-12-22T19:19:03Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@c61c695fe3ce:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F104 that reading does not hold on the record:** at b676cc8e1 `tools/handoff_check.py F104-NO-BACKUP --no-tests` reads `ok R every row folded` and `ok B board DONE`. Addendum 1814 (F265 / CL-1489) already named this close in its measurement: *"F104-20261221T171142Z-558 read 6 rows stale before the fix and none after"* (the cancel read the raw register and not the fold note, fixed at f0a87ecf). This is the reading addenda 1951, 1952 and 1956 found for F341, F338 and F325.
+
+**What was checked, and how (no code changed).**
+- Every build is in this tree: `git merge-base --is-ancestor` holds for cc822dec, 40757481, a3a080b5, 80cab93c, 7e28a9f3 and a25ee450 against HEAD.
+- The mechanisms stand after the later commits: `adaptive_apex/governance/backup.py:94` `def _not_cleared(`, `:146` `def cache_kept(`, `:483` `def registered_ids(`, `:502` `def registered_by(`, `:1005` `def store_restore_drill(`, `:1103` `def remote_drill(`; `adaptive_apex/governance/recovery_objectives.py` present.
+- The tests, in wt-A9 at 0f357fcb0 (no commit from there to b676cc8e1 touches these files or the two modules): `tests/test_backup.py`, `test_backup_store_restore.py`, `test_cl1038_backup_readonly_clear.py`, `test_cl1073_backup_refusal_told.py`, `test_cl1105_vault_registered_skip.py`, `test_cl1198_recovery_objectives.py`, `test_cl1429_backup_cache_evidence.py`: 95 collected, 95 passed.
+- Release: `tools/release.py status` reads current r20261207-0ba5bb7. cc822dec, 40757481 and a3a080b5 are ancestors of 0ba5bb7e; 80cab93c, 7e28a9f3 and a25ee450 are not. Nothing about their live effect is claimed here (R4 clause (c)).
+
+RULINGS: none yet; none taken and none asked. R-CL1073-1 and R-CL1073-2 were RULED under addendum 1642 and are not re-asked (R2). R-CL1198-1 stays PROVISIONAL as A11 recorded it under addendum 1696; nothing here changes it.
+
+LEFTOVERS:
+- 80cab93c, 7e28a9f3 and a25ee450 are not in the running release r20261207-0ba5bb7, so the vault push skip, the recovery objectives and the vintage-cache copy are not yet live — `LIMIT — adopting a release is his act (CL-244)`
+- CL-1198's off-machine half (no copy of the live stores leaves the machine) — `LIMIT — Hussain's addendum 863, as addendum 1696 recorded`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
