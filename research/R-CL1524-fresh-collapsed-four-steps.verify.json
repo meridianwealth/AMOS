@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "research/R-CL1524-fresh-collapsed-four-steps.md",
+ "claims": [
+  {
+   "key": "0bc951e6c19983d9",
+   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "ask_readiness output not readable without Bash",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "113ba917de5fbd4e",
+   "claim": "O3 catches the defect when the author is still in the session, on a fact computed from the declaration: r24_seeds.collision_days, already built and tested.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/r24_seeds.py",
+   "why": "collision_days exists and computes from the declaration",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "161d02b712bd6142",
+   "claim": "What this does NOT decide: whether R-24 should be read so that a collapsed run fails.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Scope statement; ledger says question is Hussain's",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "225255902194b83b",
+   "claim": "The record: addendum 1467's own LIMIT named a commit-time check \"if the record shows recurrences\", and step 1 measured 17.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1467 LIMIT quoted; record shows 17 collision days",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "24a5a9092dcc6e5c",
+   "claim": "The code: collision_days already computes the fact and r24_conformance already reads every declaration at the commit route.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/r24_seeds.py",
+   "why": "collision_days exists; ledger says r24_conformance uses it",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "30b43cddf117f382",
+   "claim": "py -3.14 scripts/mc_cl1524_collision_guard.py --seed 23122026 gave VERDICT GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "Seed 23122026 bootstrap present; GREEN per commit 47795060a",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "3857b12c812b66c6",
+   "claim": "mc_f67_rule_forms is NOT edited by this build. It was pre-registered and committed alone before its results (A11, d11b17df / a6f10c97).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Build-scope statement; ledger confirms A11 gate commits only",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "3ec172066fd814bd",
+   "claim": "The other 31 collide only on days before their commit, which only a replay reaches, and O1's record covers them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "142 minus 111 equals 31",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "4112ded93f18ad44",
+   "claim": "K1 PASS, 7 of 7: each gate with a collision day on or after 2026-12-01 is refused at the commit that wrote its seeds: mc_cl106_cited_owners, mc_cl1348_absent_node, mc_cl946_batched_close, mc_cl946_window_batch, mc_f67_rule_forms, mc_r_cl109",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "K1 caught lists exactly those seven gates, of 7",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "5277846c9d9040e3",
+   "claim": "It also amends R-24's reading.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1467 says failing a run amends R-24's reading",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "5a066498ba33b086",
+   "claim": "K3, reach (decides nothing): 619 new or changed declarations replayed and 111 refused. ~~Of the 142 declarations that ever carried a collision day, 0.782 would have been caught at writing; bootstrap 95% 0.711 to 0.852 on every seed.~~ (Corr",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "619 scanned, 111/142, intervals match corrected text",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "5c4567c3cc14ce7f",
+   "claim": "O2 is dropped. It fails late, on a correct gate, for eleven days in mc_f67's case.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "mc_f67 collision days span eleven days 12-21 to 12-31",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "60b78704978afb14",
+   "claim": "The cutover is the declarations at the build commit. The 134 existing declarations with a collision day are grandfathered by load_cutover's existing pattern, and the ratchet test is not edited.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Build plan only; load_cutover exists, cutover not yet built",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "6e53f7c6a679772f",
+   "claim": "Recommendation: do not FAIL a collapsed run (R-24's reading stays as it is).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Recommendation appears only in the research note",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "6f50e8e7acefd796",
+   "claim": "Changing its seeds now would be a deviation, and that is A11's call with disclosure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Judgement about deviation and A11's call; note only",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "6fdcb45b43e97330",
+   "claim": "Simulation leg: scripts/mc_cl1524_collision_guard.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1524_collision_guard.py",
+   "why": "Script exists in scripts directory",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "7d2ec20bf07d05eb",
+   "claim": "P1 REFUSED: mc_f67_rule_forms at a6f10c97, collision days 2026-12-21 to 12-31.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "P1 refused, a6f10c97, days 12-21..12-31",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "7e694a278370b079",
+   "claim": "Reasons, on the step-1 measurements and the step-2 sources:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Section header, not a checkable claim",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "9f6db19f2ae5b3a2",
+   "claim": "What the results add. Most collisions are made at writing: in 78% of the gates that ever carried one, the colliding day was the writing day or after it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "0.782 caught at writing equals 78%",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "a24a35aa4dc75bca",
+   "claim": "The one open question, whether R-24 should FAIL a collapsed run, is recommended NO and stays Hussain's; the build needs no answer to it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Recommendation NO only in note; ledger says Hussain's",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "be46bea5600f76cb",
+   "claim": "The recommendation stands as written in step 3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Recommendation status only in research note",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "d6fffaec3ce8f035",
+   "claim": "Record: artifacts/mc_cl1524_collision_guard/run_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1524_collision_guard/run_2026-12-23.json",
+   "why": "Record file exists at that path",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "ebaad5896d1926f1",
+   "claim": "It is reported to amos-assistant as a named collision on 2026-12-23 to 12-31, so any result it records in that window is read with its fresh_collapsed flag.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1524-fresh-collapsed-four-steps.md",
+   "why": "Report to amos-assistant not verifiable from record",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  },
+  {
+   "key": "f316c2a5d90eb57a",
+   "claim": "O1 alone is dropped. The record shipped on 2026-12-01 and seven gates repeated the pattern after it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1467 dated 12-01; record shows seven later gates",
+   "run": "bcb78105-4131-4fa4-a511-02815a31a291"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6fc9c610-39c3-4ec5-88b0-5ba81111315b",
+   "cost_usd": 0.3272966,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "bcb78105-4131-4fa4-a511-02815a31a291",
+   "cost_usd": 0.34903619999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 24,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

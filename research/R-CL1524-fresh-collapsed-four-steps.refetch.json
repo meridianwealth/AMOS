@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1524-fresh-collapsed-four-steps.md",
+ "rows": [
+  {
+   "key": "0996a80087bcf13d",
+   "url": "https://www.cos.io/initiatives/prereg",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "2568137d64f3d633",
+   "url": "https://arxiv.org/html/2310.09690",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "41836d987fbcec99",
+   "url": "https://errorprone.info/docs/criteria",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "59243b2f20285d4a",
+   "url": "https://arxiv.org/html/2109.08203",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "652298e897137e4d",
+   "url": "https://arxiv.org/html/2108.13264",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary suggests N=3-20 scope wrong; read stopped at 100,000",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "82db3f2e8dfb4944",
+   "url": "https://arxiv.org/html/2511.10323v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and 86.52% reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "89f7c398f486855a",
+   "url": "https://arxiv.org/html/1709.06560v3",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and 5/5 split reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  },
+  {
+   "key": "a408574d8d9dd237",
+   "url": "https://www.jamesshore.com/v2/blog/2004/fail-fast",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote reported only via tool summary",
+   "run": "a18ce26f-2fab-48f0-b828-2c4d9e792d88"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a18ce26f-2fab-48f0-b828-2c4d9e792d88",
+   "cost_usd": 0.1749865,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
