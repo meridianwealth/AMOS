@@ -276,3 +276,14 @@ does not decide.
 error rate unknown. O3 does not claim to recover it for v1's seeds; it claims only that the frozen
 v2 rule, run once on unseen seeds, either holds or does not. The hindsight in choosing the v2
 clauses is declared, bounded by v1's own stated intent ("no CL-737 case lost"), and not cured.
+
+## Pre-registration — R-CL1564-1, step 4: the v2 clauses on unseen seeds
+
+*Committed 2026-12-23 (session A15) BEFORE its gate wrapper is written and before any run.*
+
+- **Gate under test:** `scripts/mc_cl1564_edit_floor.py` at blob `73d2a63d889a39b5a9964d219004b078809eee1f` (as committed at a92ec028; not edited before the results).
+- **The test's own gate:** `scripts/mc_cl1564_fresh_seeds.py`, committed ALONE after this pre-registration: it runs the gate under test once per seed below, unchanged, and writes `artifacts/mc_cl1564_fresh_seeds.json` with each seed's v1 and v2 verdict lines and exit code.
+- **Seeds:** 271828 and 314159 (chosen a priori: never run by v1 or v2, which ran 1564 and 20261223 only; `research/data/R-CL1564/`). TRIALS 20 per scenario per seed, as the gate fixes.
+- **Decision (frozen):** GREEN iff the gate's "VERDICT v2" line reads GREEN (exit 0) on BOTH seeds. Then O3 holds and R-CL1564-1 is presented READY with the build kept. RED on either seed: the build goes back (revert or redesign), and the clauses are NOT rescored. The v1 line is printed and recorded but decides nothing here.
+- **Materiality:** one RED seed is enough to send it back; no tolerance is set, because the v2 clauses are per-trial absolutes (H1-H4).
+- **Nothing else moves:** arms, scenarios, R24, trial counts and the v2 clauses are as at a92ec028.
