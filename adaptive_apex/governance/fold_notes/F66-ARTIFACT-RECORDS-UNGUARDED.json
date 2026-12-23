@@ -1,7 +1,8 @@
 {
- "addendum": 1906,
+ "addendum": 1910,
  "cluster": "F66-ARTIFACT-RECORDS-UNGUARDED",
  "dispositions": {
+  "1237": "DONE",
   "1561": "DONE"
  },
  "schema": "fold-note-1",
