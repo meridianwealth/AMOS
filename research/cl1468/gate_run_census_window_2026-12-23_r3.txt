@@ -1,0 +1,1 @@
+{"kind": "control", "at_h": 1.001, "census_before": 520.5, "census_after": 176.2, "window_broken": false, "n_pairs": 10, "share_holding": 0.0, "geomean": 4.984}

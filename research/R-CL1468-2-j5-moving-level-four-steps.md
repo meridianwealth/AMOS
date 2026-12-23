@@ -316,3 +316,13 @@ prediction, which the run refuted. The ruled bar (10x, CL-469) is not moved by a
 | A | Leitner & Cito, "Patterns in the Chaos", TOIT 2016 (peer-reviewed, not replicated) | shared machines show no stable quiet period to wait for: the side that argued the other way, and what the 20 hours found |
 | B | Duplyakin, Uta, Maricq & Ricci, "In Datacenter Performance, The Only Constant Is Change" (self-published preprint as read; sells nothing) | the level itself moves over time on shared hardware |
 | B | Google Benchmark, "Reducing Variance" (the tool's own docs, carried from R-CL1468-1) | measure whether the machine is quiet rather than assume it: the census, which found it never is |
+
+### 6.2 Round 3 stopped as unneeded (dated addition, 2026-12-23, session A4)
+
+Round 3 (gate c5213cd7, the same pre-registration bf201b6d) was started at 16:36Z only to give ask_readiness G1 a
+gate commit that carried no other file. It is not needed: A11's CL-1602 fix (9647b333, F249) makes G1 admit a gate
+commit's own message file, and on that code `tools/ask_readiness.py` reads this note READY on the round-2 results
+cccd34fd (re-run by A4 at 18:03Z on 86c21ef7). The round-3 process was no longer running when this was checked: its
+stream `research/cl1468/census_window_r3_2026-12-23.jsonl` ends at 17:23:55Z (110 rows, two control rows, no window
+trial), the moment the session that started it cleared, and it wrote no record. It is VOID, never read as a result,
+and its partial stream is kept as evidence only. Section 6's result (NO WINDOW; recommendation O1) stands unchanged.
