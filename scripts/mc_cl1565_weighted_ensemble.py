@@ -478,15 +478,21 @@ def real_measurement(run_on: str, cache_dir: str, seed: int, reservation_path: O
         fam_pos = [m.pos[:n] for m in members]
         ret = members[0].logret[:n]
         dated = list(zip(dates[:n], ret))
+        reservation = "not requested"
         if reservation_path:
-            ho.reserve_dated(reservation_path, dated, instrument=inst, bar_size="1d",
-                             reserved_on=run_on)
+            try:
+                _b, r = ho.reserve_dated(reservation_path, dated, instrument=inst, bar_size="1d",
+                                         reserved_on=run_on)
+                reservation = f"recorded={r is not None} boundary={_b.boundary_label}"
+            except Exception as exc:                        # noqa: BLE001
+                reservation = f"REFUSED {type(exc).__name__}: {exc}"
         bnd = ho.boundary_for_dated(dated)
         dev = bnd.index
         sp = {"fit": (0, int(dev * FIT_SHARE)), "validate": (int(dev * FIT_SHARE), dev),
               "holdout": (dev, n)}
         row = {"cost_bps": cinfo["round_trip_bps"], "families": [c.family for c in cs],
-               "bars": n, "holdout_bars": n - dev, "first_holdout_date": dates[dev]}
+               "bars": n, "holdout_bars": n - dev, "first_holdout_date": dates[dev],
+               "reservation": reservation}
         for label, c in (("registered", cost), ("zero", 0.0), ("bps160", 0.016)):
             pos = arm_positions(fam_pos, ret, c, sp["fit"])
             nets = arm_nets(pos, ret, c)
