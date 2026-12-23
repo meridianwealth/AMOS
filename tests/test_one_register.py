@@ -3131,6 +3131,8 @@ FOLDED_CL_IDS = frozenset({
     "1372",  # FOLDED_DONE - a pilot sized by the higher of quote and decision price, basis named (F268, bb1e5866, addendum 1936)
     "1202",  # FOLDED_DONE - the quote's grade and age on the record, a delayed reference gives no cost (F268, bb1e5866, addendum 1936)
     "1604",  # FOLDED_DONE - a declared token migration recorded with its successor, not as an exit (F314, 854acd08, addendum 1967)
+    "1510",  # FOLDED_DONE - T2's order edge refuses a quote over 20% from the decision price (F268, d178a70f, addendum 1954)
+    "1254",  # FOLDED_DONE - an IBKR answer with no order id raises a may-exist submit error (F268, aed094e8, addendum 1976)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

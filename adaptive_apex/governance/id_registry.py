@@ -3696,6 +3696,12 @@ CL_DISPOSITION: dict = {
     # F314 (session A3, 2026-12-23, ledger addendum 1967): CL-1604 a declared token migration
     # (EOS-USD to A-USD) recorded with its successor, not as an exit. Build 854acd08, vault 41f31b2
     "1604": FOLDED_DONE,
+    # F268 (session A3, 2026-12-23): CL-1510 T2's order edge refuses a quote over 20% from the decision
+    # price, no decision price, or an IBKR NO_ANSWER grade (RULED R-CL1510-1; build d178a70f, addendum
+    # 1954, vault a2e9cb5); CL-1254 an IBKR answer with no order id raises a may-exist submit error, never
+    # UNKNOWN/SUBMITTED (build aed094e8, addendum 1976, vault 586a4db)
+    "1510": FOLDED_DONE,
+    "1254": FOLDED_DONE,
 }
 
 
