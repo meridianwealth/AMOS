@@ -128,3 +128,21 @@ Other guard findings (G1, G5) are reported either way; they are not this ask's.
 
 **Record:** `artifacts/R-CL1629-1/gate_2026-12-23.json`. Seeds: deterministic (no draw); the R24 literal
 records fixed seed 1629 and the run day as the fresh seed for the plant order only.
+
+## 5. Step 3 (restated) — the acknowledge route does not admit `private_id` today
+
+**Found while writing the gate, before any gate code ran.** `adaptive_apex/governance/backup.py`
+`validate_acknowledged` refuses an entry whose kind is not in `SECRET_RULES` (or `env_file`): *"unknown kind"*.
+`SECRET_RULES` holds `private_key`, `telegram_token`, `aws_key`, `assignment`; `private_id` is not among them,
+and `_range_findings`' docstring says of O3's hits: *"its hits are never acknowledged or registered away"*.
+So the three entries of section 3 would raise `BackupMisuse` and pass nothing. O3 is PROVISIONAL (R-CL1129-1,
+addendum 1862, awaiting his confirm), so "never acknowledged" is a provisional design, not a ruled one.
+
+**RECOMMEND (restated): admit `private_id` to the acknowledge route, exactly, and acknowledge the three hits.**
+`validate_acknowledged` accepts kind `private_id` (not `private_id_message`: a commit message has no line, and
+none is in this range); `acknowledged_by` already matches on the exact (commit, path, line, kind, value
+sha256), so nothing else moves. Then the three entries of section 3. Two lines of code plus the entries,
+built on his yes; the reasons of section 3 stand (the remote already holds the value; O1 done; K3 stops the
+backup; an exact entry passes nothing else).
+
+**Alternative: K3, keep refusing** (no code change, no backup until he says otherwise).
