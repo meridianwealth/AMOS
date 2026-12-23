@@ -130176,3 +130176,30 @@ LEFTOVERS:
 - 7e7461ab and 74304d27 are not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); `research/R-F321-breaktest-1.md` (new). The lens record `data/research/break_tests.jsonl` (live store, prescribe and perform rows for F321#1). No code, test, fold note or vault file.
+
+## Addendum 1920 — F70 / CL-1520 FIXED at f6266ddf: the F70 gate's S9 plant `trust_witness` plants both defences off, as RULED in R-CL1520-1 (addendum 1916). A §46.3 repair landed alone; no invariant, threshold, seed or scope moved (session A7, worktree wt-A7, 2026-12-23)
+
+*Session A7, worktree wt-A7. Cluster F70-DATA-GAP-OPEN-ITEMS. Claim PROVISIONAL past CL-1522 on `research/R-CL1522-exactness-by-date.md` (READY): CL-1520 itself is ruled, and the cluster is still held by R-CL1522-1.*
+
+**The ruling carried out.** Hussain, addendum 1916, R-CL1520-1: *"yes"*. That is O1 with O3's reporting, as section 7 of `research/R-CL1520-s9-plant-two-defences.md` states it.
+
+**What changed, and only this (f6266ddf).** In `scripts/mc_f70_data_acts.py`:
+- `_apply_plant("trust_witness")` now sets `split_adjust.witness_unrescaled` False AND `split_adjust._young_seam` False, under a dated comment citing 1916.
+- Its R24 red line reads, as ruled: *"neither the witness's rescale check nor the step's young hold stands: a young raw split reads ALREADY_ADJUSTED (S9)"*.
+
+Each defence keeps its own unit plants in the suite: `tests/test_cl1437_young_seam.py` for the young hold, and `tests/test_cl243_split_window.py` for CL-261's check. `LOCATED_STEP` stays off in this commit. The module's usage docstring still carries the plant's old one-line gloss (*"the witness's own split never checked"*), because the docstring region is shared and cannot be claimed (fold_claim). It describes the plant's target, not a criterion, and decides nothing.
+
+**Evidence.**
+- **Gate**, seed 20261013:
+  - plant none: VERDICT GREEN, 11 of 11, digest 11eee6f6c5ce957a. This is the same digest as at 2ab99502, so nothing the gate decides moved.
+  - plant `trust_witness`: VERDICT RED, with S9 False and every other invariant True. `s9a_young_read_already_adjusted` is 224 of 224 and `s9a_young_raw_jump_served` is 224, so S9 is red by the fault and not by starvation.
+- **The single-defence GREEN** (with the step on, one defence off leaves S9 True) is reported in the note, sections 9 and 11: pre-registration 3 at b7b066d3, seeds 20270305/06. It decides nothing, as ruled.
+- **Tests**, run at the built bytes: `tests/test_cl1437_young_seam.py`, `tests/test_cl1442_adjusted_breaks.py`, `tests/test_cl1485_f70_s4_plant.py`, `tests/test_cl243_split_window.py`, `tests/test_cl255_census_reach.py`. 93 collected, 91 passed, 2 deselected (the live lane). This covers the focused set for the path (`tools/suite_time.py focused`, test-select-5: 4 files, all inside these 5).
+
+**A step skipped, named (drill step 23).** None. The usage docstring edit was dropped at the commit route, not before it. Next time the claimable regions should be checked first.
+
+RULINGS: R-CL1520-1 RULED by Hussain (addendum 1916, "yes"), carried out as ruled. R-CL1522-1 (CL-1522) is READY on `tools/ask_readiness.py` and with amos-assistant to present. The parked LOCATED_STEP switch (CL-1114, `research/data/R-CL1520/switch_unlanded.patch`) lands only after that ruling.
+
+LEFTOVERS: CL-1114 (the ruled switch, parked, waits on R-CL1522-1), CL-1522 (R-CL1522-1 READY with amos-assistant): both in F70 and owned by A7.
+
+FILES. `scripts/mc_f70_data_acts.py` (`_apply_plant`, `R24`), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1520 cell (11e00267).
