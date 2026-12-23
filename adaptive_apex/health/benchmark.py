@@ -4385,6 +4385,30 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1087's vote compares operands from two reference machines; inverts on
     # the gate it was built for
     "CL-1637": "K00:design",
+    # provisional of settled CL-1024 invisible to the list (CL-1459)
+    "CL-1639": "K07",
+    # provisional of settled CL-154 invisible to the list (CL-1459)
+    "CL-1640": "K07",
+    # provisional of settled CL-683 invisible to the list (CL-1459)
+    "CL-1641": "K07",
+    # provisional of settled CL-799 invisible to the list (CL-1459)
+    "CL-1642": "K07",
+    # provisional of settled CL-825 invisible to the list (CL-1459)
+    "CL-1643": "K07",
+    # provisional of settled CL-859 invisible to the list (CL-1459)
+    "CL-1644": "K07",
+    # provisional of settled CL-872 invisible to the list (CL-1459)
+    "CL-1645": "K07",
+    # provisional of settled CL-890 invisible to the list (CL-1459)
+    "CL-1646": "K07",
+    # provisional of settled CL-926 invisible to the list (CL-1459)
+    "CL-1647": "K07",
+    # provisional of settled CL-932 invisible to the list (CL-1459)
+    "CL-1648": "K07",
+    # provisional of settled CL-948 invisible to the list (CL-1459)
+    "CL-1649": "K07",
+    # provisional of settled CL-981 invisible to the list (CL-1459)
+    "CL-1650": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
