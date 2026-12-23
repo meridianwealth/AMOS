@@ -131141,3 +131141,31 @@ LEFTOVERS:
 * equities and FX crowd-level reads are daily-grain — `LIMIT — four-step note section 12.2`
 
 FILES. `adaptive_apex/runtime/live_stops.py` (new), `config/live_stops.yaml` (new), `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/runtime/live_order_state.py`, `adaptive_apex/runtime/tradeability.py`, `adaptive_apex/runtime/bar_orders.py`, `adaptive_apex/runtime/exit_plan.py`, `adaptive_apex/runtime/operator_flatten.py`, `adaptive_apex/runtime/order_race_harness.py`, `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/execution/live_ibkr_adapter.py`, `adaptive_apex/scenarios/decline_staleness.py`, `scripts/operator_flatten.py` (new), `scripts/t2_live_run.py`, `scripts/mc_cl1085_crowd_levels.py`, `scripts/mc_f23_testing_engine.py`, `tests/test_cl1085_live_stops.py` (new) and twelve edited test files, `artifacts/mc_cl1085_crowd_levels_v2*.json` (new), `research/R-CL1085-build.md` (new), `research/data/R-CL1085/` (new) (d86c0bfb). Vault `05-build/open-items.md`: CL-1085's status cell. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1941 — F70 / CL-1601 FIXED at 8f1e6847: the CL-1442 break reading no longer takes the writer's pair lock on a held-book read, which turned the presample rejudge test RED in the live tree only (session A7, worktree wt-A7, 2026-12-23)
+
+*Session A7, worktree wt-A7. Cluster F70-DATA-GAP-OPEN-ITEMS. Found from amos-assistant's relay: closes F236 -633, F184 -388 and F239 -389 read `tests/test_f70_data_acts.py::test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_writes` RED "at HEAD and in the live tree", `AssertionError: {'allowed': 217, 'bytecode': 0, 'coordinated': 0, 'hermetic': False, ...}`.*
+
+**The cause was mine (OWN).** I built CL-1442 at c02ff031 (2026-12-21). It added `split_records._ratio_records` and `_session_closes`, and both read through `market_data._read_cached`. That path takes `locked_append.pair_lock`, which opens `<file>.rwlock` in `a+b` and makes the folder. So every held-book series read wrote lock sidecars beside the live store. The stack, captured in the live tree, runs `loop_background._held_book` -> `held_book.load_research_series` -> `adjusted_source.resolve` -> `_read_breaks` -> `split_records.adjusted_break_reading` -> `_ratio_records` -> `pair_lock`. The test's strict fence refused 196 writes: 98 `os.mkdir` of `data/cache` and 98 `.rwlock` opens under `data/cache/splits`. A worktree has no `data/cache/splits`, so the test is GREEN in every worktree, and no worktree build could see it.
+- **Not the CL-1114 switch:** the red reproduces at 322584e6, which predates 043a5621.
+- **Not the S9 re-plant:** f6266ddf touched only `scripts/mc_f70_data_acts.py`.
+
+**What changed (8f1e6847, id corrected at de67e9ed).** The two readers now read share-delete and lock-free with `durable_replace.read_shared_text`, as the rest of the same read path reads (`adjusted_source._rows`, `_read_sidecar`, `split_records._kept_vintages`). The rationale is in a dated code note. A torn read is bounded: a bad row raises, and `cut_adjusted` never does, so it serves the series whole, which is the pre-CL-1442 behaviour.
+- **Fault row:** CL-1601, K05, F70; vault d9dd343d, door lines 4c47e2b3.
+- **Provisional id:** the door's dry run showed CL-1572, so the note and test file carry that name. A dated note in each records that the door issued CL-1601.
+
+**Evidence.**
+- **Plant:** `tests/test_cl1572_held_book_read_writes_nothing.py` has 3 tests (1 plant, 2 twins). The plant was RED on the base: `PermissionError: write fence (CL-85): open outside the allowed roots refused: ...plnt_us_splits.csv.rwlock`. All 3 pass after the fix.
+- **Live tree:** the real failing test, run in the live tree with wt-A7's package first on `sys.path`: 1 passed.
+- **Live stores**, read-only (`research/cl1570/measure_live.py`, `measure_live.out.json`): 826 of 826 live split files read identically, 0 raised. The `.rwlock` count was 826 before and after; the standing loops made those, and this run made none.
+- **Blast:** `scripts/fix_blast.py --commit 8f1e6847` (a1d0339e -> 8f1e6847): 0 moved beyond noise, 18 appeared, 1 vanished, 0 set aside. Every appeared or vanished row is an `HC.governance.assignments` board-state check reading SKIPPED, not code (`research/cl1570/fix_blast.json`, `fix_blast.txt`).
+- **Focused:** test-select-5, 12 files for 2 paths: 178 collected, 176 passed, 2 deselected. Live lane: 2 collected, 2 passed, sealed and read-only (`research/cl1570/focused.txt`).
+- **Fold:** `tests/test_one_register.py` + `tests/test_id_registry.py`: 38 collected, 38 passed.
+
+**A step skipped, named (drill step 23).** At CL-1442 I measured the readings on the live cache but never ran the strict-fence harnesses in the live tree. A worktree build proves nothing about a write that happens only where the live store exists. That is R4 step 5, the store that records what actually happened: here, the fence record of a live-tree run.
+
+RULINGS: none. No ruling is needed: no figure, threshold or check moves, and the readings are measured identical.
+
+LEFTOVERS: none in F70 owned by A7. The F70 close F70-20261223T065559Z-648 stays QUEUED and is not resubmitted.
+
+FILES. `adaptive_apex/data_vendors/split_records.py` (`_ratio_records`, `_session_closes`), `tests/test_cl1572_held_book_read_writes_nothing.py`, `research/R-CL1572-held-book-read-lock.md`, `research/cl1570/`, `adaptive_apex/health/benchmark.py` (`FAULT_CLASS`), `tools/fold_clusters.py` (`CLUSTERS`), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`), vault `05-build/open-items.md` (row CL-1601, d9dd343d, 8442a1c0), `MILESTONE_LEDGER.md` (this addendum).

@@ -1,0 +1,59 @@
+{
+ "after": "8f1e6847",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4895.9,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4578.1,
+  "stderr_tail": ""
+ },
+ "after_sha": "8f1e68471",
+ "appeared": [
+  "HC.governance.assignments.RELEASED_OPEN.F70-DATA-GAP-OPEN-ITEMS",
+  "HC.governance.assignments.STOPPED_HOLDER.F04-SHAPE-MAP-COVERAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F10-LOOP-COST-INPUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F201-FREEZE-BOARD-UNREAD",
+  "HC.governance.assignments.STOPPED_HOLDER.F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F218-GICS-MAP-VINTAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F219-OUTSIDE-REPAIR-PREDICTION",
+  "HC.governance.assignments.STOPPED_HOLDER.F230-REJECTED-CELL-OUTCOMES",
+  "HC.governance.assignments.STOPPED_HOLDER.F235-EXECUTION-DELAY-REFRESH",
+  "HC.governance.assignments.STOPPED_HOLDER.F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
+  "HC.governance.assignments.STOPPED_HOLDER.F254-DATA-GATE-TURNOVER-PRIOR",
+  "HC.governance.assignments.STOPPED_HOLDER.F327-ATTENTION-LADDER-UNWIRED",
+  "HC.governance.assignments.STOPPED_HOLDER.F335-HANDOFF-SPAWN-DATE",
+  "HC.governance.assignments.STOPPED_HOLDER.F337-DAILY-FIELD-READ",
+  "HC.governance.assignments.STOPPED_HOLDER.F348-CROWDING-SWITCH-RULING",
+  "HC.governance.assignments.STOPPED_HOLDER.F355-VERIFICATION-GATE-REACH",
+  "HC.governance.assignments.STOPPED_HOLDER.F359-FABRIC-TAXONOMY-LINKAGE-SCOPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F62-BOUNDARY-OWNER-CALLERS"
+ ],
+ "base": "8f1e6847^",
+ "base_sha": "a1d0339e3",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 8f1e68471",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4271.8,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/data_vendors/split_records.py",
+  "tests/test_cl1572_held_book_read_writes_nothing.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl"
+ ],
+ "questions_after": 796,
+ "questions_before": 779,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.REOPENED.F34-LIVENESS-SCOPE"
+ ]
+}
