@@ -1,0 +1,28 @@
+{
+ "fault": "**[HEALTH]** The health nightly has no per-step budget: a step that grows is caught only by the whole-run PT3H bound (CL-726), which cuts the night wherever it happens to be, and no step is held to a time of its own.",
+ "where": "`scripts/run_health_checker.py` main (the nightly's numbered steps; each stamped since f68850b1 by `adaptive_apex/health/nightly_phases.py`); the bound is CL-726's",
+ "today": "Since f68850b1 (F120 / CL-1029), adopted in the running release, every step is stamped start and finish, a cut night names its open step, and HC.nightly.task_result names where the hours went. Nothing compares a step against a budget, because none exists; the whole-run PT3H bound (CL-726) is the only limit.",
+ "evidence": "measured 2026-12-23 by A9 on the live tree's data/health/runner.log with tools/nightly_phases.py --last 30 (research/R-CL1029-nightly-step-times.md, dated section 2026-12-23): 17 stamped nights 2026-12-04 to 2026-12-23 (none 12-15 to 12-17, the CL-1467 reboot), 63 to 125 min each; step 6za (assignment_health.assignments_receipts) is the longest step on all 17, median 3885 s, range 2965 to 5049 s, median 78% of the night; its Spearman rank correlation with the clusters on the board (229 to 308) is 0.23 and with the rest of the night 0.59; the longest night, 2026-12-23, used 125 of 180 min.",
+ "why": "A budget set without measured history fails healthy-but-slow work (Brooker, AWS Builders' Library, B; Google SRE Book, B; against: Pei et al. 2023, C). So the budget waits on at least 7 stamped nights (one week, chosen a priori so each weekday and the Sunday weekly-heavy tier appear), then goes through its own four steps; a per-step budget is a new number in a decision path.",
+ "owner": "eng",
+ "needs_ruling": "**YES** - a per-step budget is a new number in a decision path; its four steps can run now (17 stamped nights exist)",
+ "fault_class": "K00:design",
+ "class_comment": "a budget the record now makes measurable and nobody has set: a design gap, not a fault a planter class names",
+ "owner_module": "scripts/run_health_checker.py",
+ "new_cluster": {
+  "key": "F275-NIGHTLY-STEP-BUDGET",
+  "mechanism": "the health nightly's steps are timed (CL-1029) but held to no budget of their own; the whole-run bound is the only limit",
+  "files": [
+   "scripts/run_health_checker.py",
+   "adaptive_apex/health/nightly_phases.py",
+   "adaptive_apex/health/nightly_task.py"
+  ],
+  "tier": 3,
+  "note": "split from F120 / CL-1029 by A6 on 2026-12-03 at amos-assistant's route (1): F120 closes on the record half; 7 stamped nights now exist (17 on 2026-12-23), so its four steps can run"
+ },
+ "not_joined": {
+  "F120-NIGHTLY-OVER-ITS-LIMIT": "F120 is the whole-run bound and the step record, both built; this is a per-step budget that cannot be derived until the record has run for a week",
+  "F107-CODE-IDENTITY": "F107 is which code a run used and where it came from; this is how long each nightly step may take, a time budget, not code identity",
+  "F118-RELEASE-GATE-CLEARING": "F118 clears release gates and their own run budgets (GATE_BUDGETS_S); this is a budget per step of the health nightly, which no release gate runs"
+ }
+}

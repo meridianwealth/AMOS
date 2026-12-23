@@ -258,3 +258,66 @@ steps.** The basis for 7 is chosen a priori: one week, so each weekday's load
 and the Sunday weekly-heavy tier each appear at least once. The break-test is
 the research above (#1, #2, #8: a budget set without data fails healthy-but-slow
 steps). Nothing is built for it.
+
+## Dated section, 2026-12-23 (session A9, worktree wt-A9, F120 hand #4): the stamped nights now exist, and the differential is read from them
+
+*Appended, nothing above changed. Hand #4 re-handed F120 for its close
+(batch B-2026-12-22c); CL-1029 is DONE on the fold note and the board. The
+hand was held by the build order (F21 ALONE), so this is research only.*
+
+**Measured on this tree.** Derived from data: the live tree's
+`data/health/runner.log`, read with `py -3.14 tools/nightly_phases.py --last 30
+--top 60` on 2026-12-23 ~19:00Z; the full output is committed at
+`research/data/R-CL1029/nightly_phases_2026-12-23.txt`. f68850b1 is an ancestor
+of the running release r20261207-0ba5bb7, so the stamps reach the nightly.
+
+- **17 stamped nights**, 2026-12-04 to 2026-12-23, all FINISHED, 63 to 125 min
+  (none cut). No stamped night for 12-15 to 12-17: `task_results.jsonl` has no
+  row for 12-15 or 12-16 and reads "non-zero result 0x1" for 12-17, the
+  window of the unclean reboot that CL-1467 owns. 53 to 55 steps marked a night.
+- **Step 6za** (`assignment_health.assignments_receipts`) is the longest step
+  on **all 17** nights: median 3885 s, range 2965 to 5049 s, median **78%** of
+  the night. The next are 8 (218 to 858 s), 6g and 6j.
+- **The longest night**, 2026-12-23, took 125 of PT3H's 180 min; its 6za took
+  5049 s.
+
+**The differential of 2026-12-02, read against the stamps.** H1 said one step
+grows with the estate; H2 said contention stretches everything; H3 said the
+longest step moves night to night.
+
+- H3 is **refuted**: the longest step is 6za on every night.
+- H1's **locus** holds (6za carries the night), but its **mechanism** is weak
+  on this record: Spearman rank correlation of 6za's seconds with the clusters
+  on the board before each night (229 to 308, counted from
+  `data/governance/assignments/assignments.jsonl`, a proxy for 6za's
+  "checked", which only the newest night records: 305 on 12-23) is **0.23**.
+  The per-cluster cost ranges 9.8 to 18.4 s at almost the same count (12-21:
+  304 clusters, 2981 s; 12-23: 308, 5049 s).
+- H2 is **supported**: 6za's seconds rank-correlate **0.59** with the rest of
+  the same night. Long nights are long everywhere (12-23: step 8 at 858 s,
+  its median about 290 s).
+- The honest limit: n = 17, one proxy count, wall time only. The record
+  separates the three hypotheses better than the 12-02 mtimes did; it does
+  not prove H2.
+
+**What this changes.** R-CL1029-1's own precondition, "at least 7 stamped
+nights", is met (17). Its successor row, the door draft for
+F275-NIGHTLY-STEP-BUDGET held by amos-assistant since 2026-12-03
+(`C:/dev/AdaptiveApex/_drafts/A6_fault_nightly_step_budget.json`), was never
+logged. A dry run on 2026-12-23 of a refreshed copy
+(`research/data/R-CL1029/F275_draft_refreshed.json`, its evidence and its
+"today" cell updated to the figures above, nothing else) is refused by the
+door for three fixable reasons: no owner (`assign_to`), and two break-test
+questions (F120#2, F245#1). The owner is amos-assistant's to name; it is
+asked, not decided here. Two readings for the budget's own four steps,
+recorded and not decided: (a) the night's margin is set by one step, so a
+per-step budget is in practice a 6za budget; (b) since 6za's spread follows
+the rest of the night more than its own count, a budget derived from its
+spread would fire on contention, which is the false-failure mode #1, #2 and
+#8 above warn of.
+
+**Agreement:** the code (stamps on every step), the record (17 nights, 6za
+dominant, no cut since 12-01) and the research (measure, then derive) agree
+that the record half is done and that the budget is now measurable. They
+disagree with the 12-02 expectation that 6za grows with the cluster count;
+on this record it does so only weakly.
