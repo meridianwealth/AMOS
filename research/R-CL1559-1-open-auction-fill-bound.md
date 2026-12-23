@@ -92,3 +92,38 @@ and the open: news, earnings, a deal. AMD's +37.5% on 2025-10-06 is that kind, a
 **What step 1 leaves standing:** O0 (today) and O1 (buy LOO at the ruled 20% band, exits MOO).
 They differ on 1 entry in 13,500 to 5,000. The choice between them is not decided by frequency;
 it is whether a bound that almost never binds is worth a new order type on every US and LSE entry.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| B | Interactive Brokers, "Order Types" page, sections "Limit on Open" and "Market on Open", https://www.interactivebrokers.com/en/trading/orders/loo.php, fetched 2026-12-23 (IBKR sells the brokerage that would carry the order) | LOO: *"A Limit-on-Open (LOO) order combines a limit order with the OPG time in force to create an order that is submitted at the market's open, and that will only execute at the specified limit price or better."* Regions: *"US and Non-US Products"*. *"Nasdaq LOO (and MOO) orders generally must be submitted prior to 09:28 ET."* Example: *"If the order does not execute the next morning at the limit price or better, the order is canceled."* MOO: *"combines a market order with the OPG time in force to create an order that is automatically submitted at the market's open and fills at the market price."* | O1 exists at the venue as LMT + OPG, for US and non-US stocks and ETFs, with the same pre-09:28 ET cutoff our `LAST_SUBMIT` (09:20 ET) already meets; an unfilled LOO is CANCELLED, which is the MISS CL-493's re-read records |
+| B | NYSE Rules, the CCH / Wolters Kluwer compilation (copyright 2019), https://www.nyse.com/publicdocs/nyse/regulation/nyse/NYSE_Rules.pdf (the exchange sells the auction) | Rule 13(c)(3): *"A LOO Order, or part thereof, will be immediately and automatically cancelled if by its terms it is not marketable at the opening price, it is not executed on the opening trade of the security on the Exchange, or if the security opens on a quote."* Rule 13(c)(5): *"A MOO Order is a Market Order in a security that is to be executed in its entirety on the opening or reopening trade."* Rule 15(b)(1): a DMM *"will publish a pre-opening indication ... if the opening transaction on the Exchange is anticipated to be at a price that represents a change of more than the 'Applicable Price Range'"*; 15(d)(1): *"5% for securities with a Reference Price over $3.00"*; 15(c)(1)(A): the Reference Price is *"the security's Official Closing Price on the Exchange, adjusted as applicable based on the publicly disclosed terms of a corporate action"*; 15(e)(4)(A): *"a minimum of three minutes must elapse between publication of the first indication and a security's opening"* | ARGUES THE OTHER WAY. The exchange does not bound the opening price: a move beyond 5% of the prior close is PUBLISHED and DELAYED so that orders can respond, then the open prints wherever it clears. A gap at the cross is therefore a discovered price, not an error to refuse; and a LOO can simply not trade (13(c)(3)). It also shows the venue already treats >5% as unusual, so a 20% bound is far outside the venue's own normal range |
+| — | IBKR "precautionary settings" / market-order price caps; IBKR Client Portal API order reference (cpapi-v1) | not read: interactivebrokers.com/campus returns 403 to automated fetches (as for CL-1202 and CL-1510) | **NOT USED.** Whether IBKR caps a MOO itself, and the exact Web API fields for an LMT + OPG order, are unknown here. The fields the adapter would send (`orderType` "LMT", `price`, `tif` "OPG") are the same fields it already sends for its STP order (CL-1085: `orderType` and `price`) and its OPG order (CL-479: `tif`), with one new value, "LMT", so the build would not rest on an unread field name; the contract's `tifTypes` answer (`"OPG/LIMIT,MARKET,a"`, quoted in `ibkr_adapter.contract_info_and_rules`'s docstring) is the live check |
+| — | London Stock Exchange auction rules (ISUS, SGLN) | not read | **NOT USED.** Whether the LSE's opening auction carries a price-monitoring extension is not established here; nothing below rests on it |
+
+**Read depth (addendum 1833).** IBKR page: the page is every order type on one page (818,989
+bytes of HTML, sha256 prefix `4d837a0c4529`, 4,909 text lines). **Read in PART:** the two sections
+"Limit on Open" and "Market on Open" whole (text lines 2803-3010), and the "At Auction" section
+(lines 1509-1521). The rest of the page (other order types) was not read, and nothing rests on it.
+NYSE Rules PDF (27,898,206 bytes, `b57592941c62`; text `274c48f69d21`, 416,375 lines): **read in
+PART:** Rule 13(c) (the auction-only order definitions, lines 9080-9105), Rule 7.31(c) (lines
+3290-3305) and Rule 15 whole (lines 9520-9660). The compilation is dated 2019, before NYSE's move
+of its auctions to the Pillar rule 7.35A; whether the current 7.35A adds an opening collar is NOT
+established here, and a stale document is named as the risk.
+
+**Graded leg: the two B rows above were read in the parts stated; no A source was read in full.**
+R-CL479's A-grade literature on the open (McInish & Wood 1992; Berkman et al. 2012; Gao et al.
+2018) was read by a research agent at abstract or summary depth on 2026-11-02; under addendum 1833
+it is NOT USED here and nothing below rests on it.
+
+**What the sources change in step 1.**
+* O1 is a standard venue order (B, IBKR), with the cutoff our session code already meets, and its
+  non-fill is a cancellation the estate already records (CL-493).
+* They argue the other way on WHY to bound: the exchange's own open does not refuse a gap. It
+  publishes and delays it, then prints (B, NYSE Rule 15). A gap at the cross is the market's
+  price, so a LOO's only job here is a catastrophe bound, not a better price.
+* Neither source supplies a band. NYSE's 5% is an indication trigger, not a refusal, and on our
+  roster 5% would miss 0.6% of entries (step 1, O2), which is the gap logic R-CL479-2 ruled out.
