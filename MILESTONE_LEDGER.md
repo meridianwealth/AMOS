@@ -130153,3 +130153,26 @@ RULINGS: none yet; none taken and none asked.
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, config, test or vault file changed.
 
 LEFTOVERS: none
+
+## Addendum 1919 — F321 / INDEX-EXTRACTABILITY-UNMEASURED RE-HANDED for its close: nothing to build, CL-1440 re-verified at HEAD, its missing break test registered and performed, and the stale-sweep cancel of A5's close found to rest on a reading the record does not bear (session A10, worktree wt-A10, 2026-12-23)
+
+**The hand.** F321-INDEX-EXTRACTABILITY-UNMEASURED, row CL-1440, dispatched to A10 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: CL-1440 BUILT PROVISIONAL by A5 in addendum 1800 (parts 7e7461ab, 3a99532b, 74304d27; four-step note `research/R-CL1440-1-edge-life-four-steps.md`, R1/V1 at af316b35, 21036ebf, 50c5a813). The cluster's earlier rows CL-1402 and CL-1433 were folded by A8 (9d2f8104, addendum 1735). `tools/ask_readiness.py` reads R-CL1440-1's note READY at this HEAD.
+
+**Why the cluster came back.** A5's close F321-20261221T181014Z-570 was cancelled by amos-assistant at 2026-12-22T19:25:23Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@c669c7fb989b:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F321 that reading does not hold on the record:** at 98752691 `tools/handoff_check.py F321-INDEX-EXTRACTABILITY-UNMEASURED --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1900, 1903, 1907, 1908 and 1913 found for F339, F62, F333, F43 and F322.
+
+**What was checked, and how (no code changed).**
+- The builds are in this tree: `git merge-base --is-ancestor` holds for 7e7461ab, 3a99532b, 74304d27, 868497fe, af316b35, 21036ebf, 50c5a813, 9d2f8104, 68ac5a92, 9dd2bd18, f05e6bcb, f1a1aef6 and 1ed2983e against HEAD.
+- The fix still stands after the later commits on the same files (5438ef61c and 1f6945f73 for F327, ec2f82279 for F06, 05e789baa for F348): `life_remaining.forward_fold` and `NOT_APPLIED` are in place, `scripts/run_prospecting.py` reads `forward_fold(REPO)` once per tick and hands it to `life_basis`, and an `ast.walk` of `run_prospecting.py` finds no call passing `life_remaining=` and no life term in its one `PatchEvidence(...)` call. The index keeps C-O9 on its 1.0 prior, as addendum 1800 built it.
+- The tests, at 98752691 in wt-A10: every test file naming `edge_life`, `life_remaining`, `readback_census`, `prospecting.diversification`, `cl1433` or `cl1440` (6 files, `tests/test_cl1440_edge_life.py` among them): 55 collected, 55 passed.
+- No ruling on the cluster has landed since addendum 1800: the ledger after it carries no ruling for R-CL1440-1, CL-1440 or F321 (grep of the ledger below addendum 1800 for those ids).
+- The builds are not live: `tools/release.py status` reads current r20261207-0ba5bb7, and neither 7e7461ab nor 74304d27 is an ancestor of 0ba5bb7e. Nothing about the build's live effect is claimed here (R4 clause (c)); it reaches the standing loops when a release carrying it is adopted, which is Hussain's act (CL-244).
+
+**The break test, owed and now registered.** handoff_check's advisory (R-CL881-1, PROVISIONAL) read that F321 registered NO break test in the lens record. `tools/breaktest_register.py prescribe` wrote F321-INDEX-EXTRACTABILITY-UNMEASURED#1 (claim type BUILD) and `perform` read it 7 evidenced, 0 skipped from `research/R-F321-breaktest-1.md`. The seven pre-adoption items stay in the four-step note's section 3.1; the new note carries the lens items. It attacks the claim that no index value takes C-O9 from the forward fold, and it does not attack the fold's value.
+
+RULINGS: none yet; none taken and none asked. R-CL1440-1 stays as addendum 1800 left it: PROVISIONAL, self-resolved, note READY, with amos-assistant for Hussain's confirm.
+
+LEFTOVERS:
+- R-CL1440-1, the READY ask to keep the factor dropped and report the fold, awaits his confirm — `RULING CL-1440`
+- 7e7461ab and 74304d27 are not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `research/R-F321-breaktest-1.md` (new). The lens record `data/research/break_tests.jsonl` (live store, prescribe and perform rows for F321#1). No code, test, fold note or vault file.
