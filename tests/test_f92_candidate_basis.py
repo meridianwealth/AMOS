@@ -44,7 +44,11 @@ def test_plant_the_librarys_false_spec_label_is_recorded_on_every_row():
     # of another kind, its ENTRY form (S226 "oversold cross-up" against the level rule as run).
     oc = lb.form_record("stoch_rsi")["owner_contradictions"]
     assert not any("precedence SPEC" in c and "names no values" in c for c in oc)
-    assert len(oc) == 1 and "oversold cross-up" in oc[0] and "level form" in oc[0]
+    # ~~assert len(oc) == 1 and "oversold cross-up" in oc[0] and "level form" in oc[0]~~
+    # *(dated note, 2026-12-23, F67 / R-CL1131-1 RULED in ledger addendum 1926, session A1:)* the
+    # live record's version 2 runs the cross-up form, so a row on it carries no entry-form
+    # contradiction; the book form still carries it, pinned in tests/test_cl1131_ruled_versions.py.
+    assert oc == []
 
 
 def test_twin_the_numbers_are_the_librarys_own(tmp_path):

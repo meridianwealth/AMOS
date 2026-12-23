@@ -11,5 +11,40 @@
 #     - {version: 2, candidate: {...}, grid: [{...}, ...], ruling: ADD-n, effective: YYYY-MM-DD}
 # decided: a proposal he has answered either way, so it stops paging.
 #   - {proposal_id: CONVENTION-PROPOSAL-..., ruling: ADD-n, decision: adopted | declined}
-versions: {}
+#
+# R-CL1131-1, RULED by Hussain 2026-12-23 (ledger addendum 1926, "yes to all provisionals which
+# have been through th four step method"; four-step note research/R-CL1131-library-rule-fidelity.md
+# section 3b, which drafted these two entries). Each is the book's candidate and every grid member,
+# unchanged, plus the form the family's own words state: stoch_rsi enters on the cross UP through
+# the lower line (S226, KU_HYPS "oversold cross-up"), breakout on a close EXCEEDING the N-bar high
+# (the Turtle rules E15a cites). Effective the day after the ruling, so every row admitted before it
+# keeps the legacy form (averaged_position.admitted_on). Written by session A1 (F67).
+versions:
+  stoch_rsi:
+    - version: 2
+      candidate: {n: 14, lower: 0.2, upper: 0.8, entry: cross_up}
+      grid:
+        - {n: 14, lower: 0.2, upper: 0.8, entry: cross_up}
+        - {n: 14, lower: 0.1, upper: 0.9, entry: cross_up}
+        - {n: 21, lower: 0.2, upper: 0.8, entry: cross_up}
+        - {n: 21, lower: 0.1, upper: 0.9, entry: cross_up}
+      ruling: ADD-1926
+      effective: '2026-12-24'
+  breakout:
+    - version: 2
+      candidate: {N: 20, M: 10, tie: strict}
+      grid:
+        - {N: 20, M: 10, tie: strict}
+        - {N: 20, M: 20, tie: strict}
+        - {N: 40, M: 10, tie: strict}
+        - {N: 40, M: 20, tie: strict}
+        - {N: 40, M: 40, tie: strict}
+        - {N: 55, M: 10, tie: strict}
+        - {N: 55, M: 20, tie: strict}
+        - {N: 55, M: 40, tie: strict}
+        - {N: 100, M: 10, tie: strict}
+        - {N: 100, M: 20, tie: strict}
+        - {N: 100, M: 40, tie: strict}
+      ruling: ADD-1926
+      effective: '2026-12-24'
 decided: []

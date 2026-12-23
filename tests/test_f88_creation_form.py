@@ -76,7 +76,12 @@ def test_twin_the_common_hold_beside_a_time_exit_is_still_named():
 def test_plant_e15_is_on_the_form_and_the_candidate_is_in_its_sweep():
     for fam in _fams():
         rec = lb.form_record(fam)
-        grid, cand = lb.rs.GRIDS[fam]
+        # ~~grid, cand = lb.rs.GRIDS[fam]~~ *(dated note, 2026-12-23, F67 / R-CL1131-1 RULED in
+        # ledger addendum 1926, session A1:)* the record states the convention IN FORCE, which
+        # `form_record` has always read; the book and it were equal until the record held a
+        # version. stoch_rsi and breakout now carry version 2.
+        conv = lb._fc_record.convention(fam, lb.rs.GRIDS, lb._conventions())
+        grid, cand = list(conv.grid), conv.candidate
         assert rec["fields"]["E15_candidate"]["value"] == cc.canonical(cand)
         assert rec["fields"]["E15_sweep"]["value"] == cc.sweep_text(grid)
         assert not any(x["kind"] == "CANDIDATE_NOT_IN_SWEEP" for x in rec["findings"])

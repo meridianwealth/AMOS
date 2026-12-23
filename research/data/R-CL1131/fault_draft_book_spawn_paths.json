@@ -1,0 +1,16 @@
+{
+ "fault": "**[CREATION]** Spawn and re-judge paths outside the hub still take the family's candidate from the BOOK (`rs.GRIDS[family][1]`) and its §E fields from `E_FIELDS`, so a ruled convention version reaches the hub's sweep but not them",
+ "where": "`scripts/loop_kk_queue.py` (line 502 `params = rs.GRIDS[family][1]`, 283 `e_fields`) `scripts/loop_open_universe.py` (141, 162) `scripts/loop_extended_pilots.py` (118, 136) `scripts/counterfactual_cost_rejudge.py` (261, 325) `scripts/run_bound_rejudge.py` (262) `scripts/run_convention_recheck.py` (241) `scripts/replay_judged_row.py` (93, 143)",
+ "today": "The hub reads the convention record through `family_scope.cell_convention(..., _conventions())` (CL-50, CL-671), and since F67 its spawn, screen and form records read `loop_background.e_fields_for`. These scripts read `rs.GRIDS[family][1]` and `E_FIELDS[family]` directly, so on a ruled version (stoch_rsi and breakout, ADD-1926, effective 2026-12-24) they spawn or re-judge the legacy form and record the book's E9.",
+ "evidence": "measured 2026-12-23 at c5213cd7b (session A1, F67): grep for `GRIDS[family][1]`-shaped reads and `E_FIELDS[` over scripts/ and adaptive_apex/ (mc_ and measure_ scripts excluded as measurements of the book). `scripts/run_presample_rejudge.py` had the same reading and CRASHED under the ruled record (`tests/test_f70_data_acts.py` StopIteration at `loop_background.py:2936`, the book candidate not in the version-2 sweep); it is fixed in F67. The others do not call `judge_survivor` with the hub's sweep, so they do not crash: they run the unruled form.",
+ "why": "A ruling on a convention is meant to reach every spawn; these paths keep spawning, and recording, the rule the ruling replaced, so a family's trials split between two rules with nothing marking which.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "spawn paths outside the hub read the book candidate and E_FIELDS, not the ruled convention",
+ "owner_module": "scripts/loop_kk_queue.py",
+ "cluster": "F17-CREATION-FEEDBACK-CIRCUIT",
+ "break_tests": {
+  "F62-BOUNDARY-OWNER-CALLERS": "unrelated: F62 cuts stages at the holdout boundary; this fault is which convention candidate a spawn reads, not where a stage is cut"
+ }
+}

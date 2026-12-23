@@ -153,4 +153,9 @@ def test_twin_a_stale_scope_left_on_the_grids_does_not_reach_another_cell():
 
 
 def test_twin_the_live_record_has_no_version_so_nothing_moves_today():
-    assert fc.read_versions(REPO) == {}
+    # ~~assert fc.read_versions(REPO) == {}~~ *(dated note, 2026-12-23, F67 / R-CL1131-1, session
+    # A1:)* the record now carries the two versions Hussain RULED in ledger addendum 1926
+    # (stoch_rsi, breakout), neither a scoped family, so no scoped cell's convention moves.
+    live = fc.read_versions(REPO)
+    assert set(live) == {"stoch_rsi", "breakout"}
+    assert not set(live) & set(SCOPED)

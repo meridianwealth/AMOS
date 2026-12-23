@@ -196,7 +196,11 @@ def _run(as_of, lb, *, limit, targets, pool, passes, failures, state_dir,
             continue
         series = list(blk.series)
         labels = lb.filtered_labels([{"ts": d, "close": p} for d, p in series])
-        candidate = lb.rs.GRIDS[family][1]
+        # F67 (R-CL1131-1, addendum 1926): the convention IN FORCE for the cell, as the loop's judge
+        # sweeps it; ~~`lb.rs.GRIDS[family][1]`~~ (the book) was not in a ruled version's sweep, and
+        # `judge_survivor` raised StopIteration looking for it.
+        from adaptive_apex.research import family_scope as _fs
+        candidate = _fs.cell_convention(lb.rs, family, sym, "1d", lb._conventions()).candidate
         # F240 / CL-895: completed round trips per bar over the block's
         # development span; ~~`lb.TURNOVER.get(family, 0.02)`~~ (flips) no
         # longer fills a zero
@@ -218,7 +222,7 @@ def _run(as_of, lb, *, limit, targets, pool, passes, failures, state_dir,
             origin_reference=(f"CL-41 (i) frozen pre-sample re-judgement of "
                               f"{t['strategy_id']} on {blk.first}..{blk.last} "
                               f"(boundary {blk.boundary}); {cite}"),
-            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.E_FIELDS[family]},
+            mechanism_stated=True, e_fields={**lb.E_COMMON, **lb.e_fields_for(family, candidate)},
             # F05: a counted re-judgement of a SWEEP-born cell on its pre-sample
             # block; the birth route is the original's (creation_route).
             route="sweep",

@@ -661,3 +661,48 @@ CL-1133's strict tie: both corrected forms reach a spawn only as ruled
 convention versions (addendum 1075 (iv)).
 
 *Dated note, 2026-12-23 (session A11; raised by amos-assistant from A13's CL-1524 collision census, `research/data/R-CL1524/collision_census_2026-12-23.txt`; checked by reading this note's own run record and `scripts/mc_f67_rule_forms.py` lines 43-44 and 459):* **the 2026-12-21 run had NO fresh leg.** The gate's fresh seed is the run day as YYYYMMDD and its fixed seeds are 20261221-20261240, so on every run day from 2026-12-21 to 2026-12-31 the "fresh" seed is one of the fixed seeds. The run recorded above as "21 seeds (... 20261221 fresh = the run day)" ran fixed seed 20261221 twice: **20 distinct seeds, not 21, and no fresh seed.** Every "21 of 21" in the results table reads "20 distinct of 20". The verdict is not moved by this (FAIL on I4 for bollinger_squeeze stands, on fixed seeds 20261224, 20261233, 20261234, 20261236), but no figure from a run of this gate dated 2026-12-21 to 2026-12-31 may be cited as fresh-seed evidence. The seed list is pre-registered, so it is NOT changed here. The repair, if this gate is run again, is a fresh seed outside the fixed range (for example the run day x 100), made and disclosed as a deviation from the pre-registration in its own dated note before that run.
+
+## 3c. The ruling applied (2026-12-23, session A1; R-CL1131-1 RULED by Hussain, ledger addendum 1926)
+
+**The ruling.** Hussain, 2026-12-23: *"yes to all provisionals which have been through th four step method"*. Addendum 1926 names R-CL1131-1 in the segment the register reads, "confirmed as built, addendum 1815". **The reading taken here:** section 3b's ask was the two version-2 entries ("If R-CL1131-1 is ruled yes, the act is two NEW hand-written entries"), and this note is READY, so a yes to the provisional is a yes to them. Addendum 1923 excludes R-CL859-1 because "the built option is not the recommendation". R-CL1131-1 is not such a case: the build and the recommendation are the same route. The act reverts by deleting the two entries.
+
+**The gap (R3), named before the build.** Two things were missing.
+- `config/family_conventions.yaml` held `versions: {}`. So every spawn still ran the level entry and the tie, and `scripts/run_rule_mechanism.py` read both families FAIL.
+- `loop_background.form_record`, written on every judged row, takes E9 from `E_FIELDS` and the owner contradiction from `FORM_BASIS`, and both describe the BOOK. A row run on the ruled form would have recorded the legacy rule as its rule and a contradiction the ruling had settled. That is CL-1131's own defect (a formalisation recording a rule other than the one run) reproduced in the record.
+
+**Built.**
+1. Two hand-written entries in `config/family_conventions.yaml`, exactly section 3b's drafts:
+   - version 2, the book's candidate and every grid member plus `entry: cross_up` (stoch_rsi, 4 members) or `tie: strict` (breakout, 11 members);
+   - `ruling: ADD-1926`, `effective: '2026-12-24'` (the day after the ruling, chosen in 3b so that a row admitted before it keeps the legacy form through `averaged_position.admitted_on`).
+   - No number moves. R1: every value is the book's own.
+2. `loop_background.RULED_FORMS` and `ruled_form`. A candidate carrying the exact (family, key, value) a ruling named records that form's E9, quoting its owner, and no owner contradiction. `E_FIELDS` and `FORM_BASIS` are unchanged, because rows judged on the book still exist.
+   - What this does that the check does not require: the record states what ran for any row on a ruled form, and only the exact ruled value is read as ruled. The legacy value, an absent key or another family's key reads the book (guard test).
+
+**Measured on this tree (derived from data).**
+- Turnover of the ruled candidates, by `turnover_basis.flips_per_bar` on each entry's own basis:
+  - stoch_rsi (live cache, 6 names, 45,356 bars): 0.074291 → 0.073869 flips/bar, −0.6%;
+  - breakout (frozen ETF basket, 24,000 bars): 0.047833 → 0.047583, −0.5%.
+  - Both are inside the table's own stated data drift (R-CL955 E3 D1, 2.64% a year). So `TURNOVER` and `TURNOVER_TRACE` are NOT re-pinned. They are keyed to the book candidate (`stale_traces` reads `GRIDS`), stated here as a limit.
+- The mechanism check at `--run-on 2026-12-24`, seed 20261221: stoch_rsi and breakout read version 2, PASS (`tests/test_cl1131_ruled_versions.py`).
+- The five live legs (S-BG-0238, -7903, -10385, -10924, -14325) re-derive the same params under the live record as under none.
+
+**Break test (the seven items, on this act).**
+- Reused holdout: none. No figure is fitted.
+- Hindsight labels: none. Both forms are the owners' own words, written before any data: S226 (2026-08-25) and the Turtle rules E15a cites.
+- Small N per cell: not applicable. No per-cell figure is produced.
+- Uncounted trials: none. The ruled candidates carry a key the book lacks, so `family_convention.key_of` differs and a spawn is a new trial id.
+- Cost differences: the turnover above. Cost per trade is unchanged.
+- A settled ruling it re-opens: none.
+  - Addendum 1075 (iv)'s route is followed: a hand-written entry naming the ruling.
+  - CL-663's undated-row behaviour is untouched.
+  - CL-671's scope merge applies, and neither family is scoped.
+- An existing module it duplicates: none. `creation_form` has no version-aware statement (grep `convention|version` in `adaptive_apex/research/creation_form.py`: only its own FORM_VERSION).
+
+**Found while routing, logged, not built.** The creation loop spawns on the NEWEST version whatever its `effective` date:
+- `family_convention.convention` takes `entries[-1]`;
+- `scripts/loop_background.py:2855` passes no `run_on`;
+- the forward and the check honour the date.
+
+It is drafted at `research/data/R-CL1131/fault_draft_spawn_effective.json` for F17-CREATION-FEEDBACK-CIRCUIT (K05). Rows admitted since CL-663 store their judged params, so no live leg moves. A release adopted before 2026-12-24 would spawn version 2 a day early.
+
+**Agreement:** the three legs agree. The code now runs what the owners' words state (S226, the Turtle rules), the vault's ruled route is followed (addendum 1075 (iv), ADD-1926), and the measured cost of the switch is within the turnover table's own drift. They DISAGREE in one place, logged and not resolved here: on which day a ruled version applies, creation and the forward read the record differently.

@@ -24,8 +24,16 @@ def pooled(diffs, *, first=2021):
 def test_version_one_is_the_book_for_every_family():
     import scripts.run_specifications as rs
     versions = fc.read_versions(REPO)
-    assert versions == {}, "a later version needs Hussain's ruling and this pin's dated note"
+    # ~~assert versions == {}~~ *(dated note, 2026-12-23, F67 / R-CL1131-1, session A1:)* Hussain
+    # RULED R-CL1131-1 (ledger addendum 1926), and its two hand-written version-2 entries are the
+    # record's only versions; tests/test_cl1131_ruled_versions.py pins their contents. Every other
+    # family is still version 1, the book.
+    ruled = {"stoch_rsi", "breakout"}
+    assert set(versions) == ruled, "a later version needs Hussain's ruling and this pin's dated note"
+    assert all(e["ruling"] == "ADD-1926" for f in ruled for e in versions[f])
     for fam, (grid, cand) in rs.GRIDS.items():
+        if fam in ruled:
+            continue
         c = fc.convention(fam, rs.GRIDS, versions)
         assert (c.version, c.candidate, list(c.grid)) == (1, cand, list(grid))
 

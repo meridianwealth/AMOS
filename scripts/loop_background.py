@@ -1930,6 +1930,42 @@ FORM_BASIS = {
 }
 
 
+#: F67 / CL-1131, CL-1133 (R-CL1131-1, RULED by Hussain 2026-12-23, ledger addendum 1926): the
+#: statement a RULED rule form carries on the form record, keyed by the exact (family, key, value)
+#: a ruled convention version in `config/family_conventions.yaml` puts on the candidate. `E_FIELDS`
+#: and `FORM_BASIS` describe the book (version 1) and stay as written, because rows judged on it
+#: still exist; a row run on the ruled form records THIS E9 and no owner contradiction, since the
+#: ruling settled the disagreement for it. Without this the record named the legacy rule as the one
+#: the row was judged on. Each value quotes the owner whose words the form implements.
+RULED_FORMS = {
+    ("stoch_rsi", "entry", "cross_up"): {
+        "E9_entry": ("StochRSI(14) K crosses up through 0.2: K[i-1] < 0.2 <= K[i] "
+                     "(S226 'oversold cross-up'; R-CL1131-1, addendum 1926)")},
+    ("breakout", "tie", "strict"): {
+        "E9_entry": ("close > 20-bar high, a tie does not enter (the Turtle rules "
+                     "E15a cites enter on the price EXCEEDING the high; "
+                     "R-CL1131-1, addendum 1926)")},
+}
+
+
+def ruled_form(family: str, candidate) -> Optional[dict]:
+    """The `RULED_FORMS` entry the candidate carries, or None: only the exact value a ruling
+    named is ruled, so the legacy value, an absent key or another family's key reads the book."""
+    if not isinstance(candidate, dict):
+        return None
+    for (fam, key, value), entry in RULED_FORMS.items():
+        if fam == family and candidate.get(key) == value:
+            return entry
+    return None
+
+
+def e_fields_for(family: str, candidate) -> dict:
+    """The family's §E fields AS RUN at `candidate`: `E_FIELDS` (the book), with a ruled form's
+    statement over it (F67, R-CL1131-1). The one reading every spawn, screen and form record
+    writes, so a row on a ruled form never records the book's rule as its own."""
+    return {**E_FIELDS.get(family, {}), **(ruled_form(family, candidate) or {})}
+
+
 def form_record(family: str) -> dict:
     """F88 / CL-298: this family's §E form as the loop runs it, and its
     shadow assessment (`research/creation_form.py`). Recorded on every judged
@@ -1950,16 +1986,18 @@ def form_record(family: str) -> dict:
         grid, cand = list(_conv.grid), _conv.candidate
     except _fc_record.FamilyConventionMisuse:
         grid, cand = [], {}
+    # F67 (R-CL1131-1, addendum 1926): a candidate on a ruled form states that form, not the book's.
+    ruled = ruled_form(family, cand)
     return _cf.record(family=family, effect=effect, e_common=E_COMMON,
-                      e_fields=E_FIELDS.get(family, {}),
+                      e_fields=e_fields_for(family, cand),
                       candidate_basis=fb.get("candidate"),
                       e11_basis=fb.get("E11"),
                       grid=grid if isinstance(grid, list) else [],
                       candidate=cand if isinstance(cand, dict) else {},
                       ku_hyps=KU_HYPS, kk_citation=_cit,
                       owner_contradictions=(
-                          [fb["contradiction"]] if fb.get("contradiction")
-                          else []))
+                          [fb["contradiction"]]
+                          if fb.get("contradiction") and not ruled else []))
 
 
 #: F09 / CL-69: the run's record — one `run_id` per process and one `seq`
@@ -5200,7 +5238,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 ku_shape, ku_window, ku_hyp = KU_HYPS[eff_name]
                 srec = ScreenRecord(
                     instrument=f"{sym} {hunt_iv}",
-                    position=E_FIELDS[family]["E9_entry"],
+                    position=e_fields_for(family, candidate)["E9_entry"],
                     window_bars=ku_window, direction="positive",
                     shape=ku_shape, tier="known_unknown",
                     hypothesis=ku_hyp, rule=eff_name,
@@ -5209,7 +5247,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 effect = known_knowns.by_name(eff_name)
                 srec = ScreenRecord(
                     instrument=f"{sym} {hunt_iv}",
-                    position=E_FIELDS[family]["E9_entry"],
+                    position=e_fields_for(family, candidate)["E9_entry"],
                     window_bars=int(candidate.get("N")
                                     or candidate.get("n")
                                     or candidate.get("d")
@@ -5388,7 +5426,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             origin_reference=(f"background sweep; screen {probe}; "
                               + basis),
             mechanism_stated=True,
-            e_fields={**E_COMMON, **E_FIELDS[family]},
+            e_fields={**E_COMMON, **e_fields_for(family, candidate)},
             regime_label=_dev_label,
             # F04 / CL-30 (`shape-family-map-2`): the RULE's family, so the
             # KC4 trial row files `macd` as `macd`, never as `ma_cross`.
