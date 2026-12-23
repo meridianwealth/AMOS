@@ -131,7 +131,10 @@ def test_no_closed_bar_or_no_cache_records_no_bar(tmp_path, monkeypatch):
 def test_the_fill_block_carries_a_venue_time_only_where_the_venue_gave_one():
     base = {"filled": True, "filled_quantity": 1.0, "avg_fill_price": 2.0, "fee": 0.1, "status": "X"}
     plain = t2._fill_block(base)
-    assert set(plain) == {"filled", "avg_fill_price", "filled_quantity", "fee", "status"}
+    # Dated note, 2026-12-23 (F268 / CL-1331, session A3): the block also says
+    # whether it is the order's whole fill (`complete`); no venue time is added
+    assert set(plain) == {"filled", "avg_fill_price", "filled_quantity", "fee", "status",
+                          "complete"}
     assert t2._fill_block({**base, "close_time": 5.0})["close_time"] == 5.0
     assert t2._fill_block({"status": "OPEN"}) is None
 

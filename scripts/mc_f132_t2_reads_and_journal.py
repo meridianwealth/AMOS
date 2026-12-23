@@ -588,7 +588,10 @@ def order_world(rng, tmp, plant, head):
         a = json.loads(t2_rows(tmp / "live_orders.jsonl")[0])
         b = json.loads(t2_rows(tmp / "live_orders_head.jsonl")[0])
         a["order"].pop("client_order_id", None)
-        for k in ("close_time", "fill_ts", "fill_time_basis"):
+        # Dated note, 2026-12-23 (F268 / CL-1331, session A3): `complete`
+        # (whether the fill is the order's whole fill) is added by CL-1331,
+        # after F132, so it is set aside here as the venue times are.
+        for k in ("close_time", "fill_ts", "fill_time_basis", "complete"):
             (a.get("fill") or {}).pop(k, None)
         a["result"].pop("order_id", None)
         b["result"].pop("order_id", None)

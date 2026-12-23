@@ -1,0 +1,1 @@
+focused at base 830becc2c, build in WC, 2026-12-23: every tests/test_*.py naming t2_live_run, fold_settlements or live_costs (56 files) + tests/test_artifact_records.py: 924/925 collected (1 deselected), 924 passed in 397.78s. After sync to c81166363: test_cl1331, test_f132, test_cl479, test_cl276, test_artifact_records: 114 passed.

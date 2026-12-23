@@ -269,14 +269,50 @@ def _graded(quote: dict) -> dict:
             "reference_grade": quote.get("reference_grade")}
 
 
+#: F268 / CL-1331: the venue words for an order that may still trade (Kraken
+#: through `live_kraken_adapter._normalize_order`; IBKR's own words through
+#: `live_ibkr_adapter.IBKR_STATUS_WORDS`, which its `get_order_status` returns
+#: verbatim beside `lifecycle`). A fill read under one of these is PART of the
+#: order's fill: Kraken's `vol_exec` is cumulative while the order is 'open'.
+_WORKING = frozenset({"OPEN", "PENDING", "PENDING_CANCEL", "SUBMITTED", "PRESUBMITTED",
+                      "PENDINGSUBMIT", "PENDINGCANCEL", "PARTIALLY_FILLED", "PARTIAL",
+                      "PENDING_LOOKUP", "UNKNOWN", "LOOKUP_FAILED"})
+
+
+def _fill_complete(st: dict) -> bool:
+    """F268 / CL-1331: whether the fill a status carries is the order's WHOLE
+    fill, i.e. the order will not trade again. The venue's own branch decides
+    where it gives one (IBKR's `lifecycle`); else its word: a WORKING word
+    (`_WORKING`: each adapter's own words for an order that may still trade,
+    and UNKNOWN) is not final, and any other word is (FILLED, CLOSED, an end
+    word with part filled), as every fill was read before CL-1331. With no
+    word, a status that says `filled` (a submit result the adapter polled to
+    Filled, or a row written before CL-1331) is final; a bare quantity is not,
+    so it is read again rather than closed on a guess."""
+    life = st.get("lifecycle")
+    if life == "terminal":
+        return True
+    if life == "live":
+        return False
+    word = str(st.get("status") or "").strip().upper()
+    if word in _WORKING:
+        return False
+    if word:
+        return True
+    return bool(st.get("filled"))
+
+
 def _fill_block(st: dict):
-    """The fill a venue status carries, or None when it carries none."""
+    """The fill a venue status carries, or None when it carries none.
+    F268 / CL-1331: `complete` says whether it is the order's whole fill
+    (`_fill_complete`); a partial is kept, and read again until it is."""
     filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
     if not filled:
         return None
     blk = {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
            "filled_quantity": st.get("filled_quantity"),
-           "fee": st.get("fee"), "status": st.get("status")}
+           "fee": st.get("fee"), "status": st.get("status"),
+           "complete": _fill_complete(st)}
     # F132 / CL-524: the VENUE's fill time where its status carries one
     # (Kraken `closetm` as `close_time`; IBKR's last execution as `close_time`
     # or `fill_ts`), kept for the order journal's FILL row. Absent, nothing
@@ -456,25 +492,43 @@ def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
     clock = clock or _t.monotonic
     _block = _fill_block
     blk = _block(result or {})
-    if blk:
+    if blk and _settled_fill(blk):
         return blk, "from the submit result"
     oid = (result or {}).get("order_id")
     if not oid or not hasattr(adapter, "get_order_status"):
+        if blk:
+            return blk, _partial_why(blk, "the submit result")
         return None, "no order id or no status read to find the fill with"
     deadline = clock() + wait_s
     last = "not looked up"
+    # F268 / CL-1331: a PART fill does not end the wait. The latest part read
+    # is kept, so a wait that ends on one records what the venue has filled,
+    # says it is partial, and leaves the rest to `_settle_held`'s re-read.
+    part = blk
     while True:
         try:
             st = adapter.get_order_status(oid)
             blk = _block(st)
-            if blk:
+            if blk and _settled_fill(blk):
                 return blk, "from the venue's order status"
+            if blk:
+                part = blk
             last = str(st.get("status") or "no status")
         except Exception as exc:                            # noqa: BLE001
             last = f"status read failed: {type(exc).__name__}"
         if clock() >= deadline:
+            if part:
+                return part, _partial_why(part, f"the venue's order status at {wait_s:.0f} s")
             return None, f"no fill within {wait_s:.0f} s (last: {last})"
         sleep(poll_s)
+
+
+def _partial_why(blk: dict, where: str) -> str:
+    """F268 / CL-1331: the reason a row carries for a fill that is not yet the
+    order's whole fill — the rest is read by `_settle_held`, never assumed."""
+    return (f"partial fill from {where}: {blk.get('filled_quantity')} filled while the "
+            f"venue still holds the order ({blk.get('status') or 'no status'}); "
+            "the rest is read again by the settlement pass")
 
 
 def _venue_clock(adapter, clock) -> tuple:
@@ -910,17 +964,47 @@ _ENDED_UNFILLED = frozenset({"CANCELLED", "CANCELED", "INACTIVE", "REJECTED",
 def _unsettled(rows: list) -> list:
     """The order rows whose outcome is not yet known: submitted, carrying a
     venue order id, with no fill on the row and no SETTLEMENT row naming it
-    (CL-493). A settlement row names the order it settles in `settles`."""
+    (CL-493). A settlement row names the order it settles in `settles`.
+    F268 / CL-1331: a fill that is only PART of the order's (`complete`
+    False) does not settle it."""
     settled = {str(r["settles"]) for r in rows if r.get("settles")}
     out = []
     for r in rows:
-        if r.get("settles") or r.get("fill"):
+        # F268 / CL-1331: a row carrying a PART fill is not settled: the order
+        # may still trade, so it is read again until the venue ends it
+        if r.get("settles") or (r.get("fill") and _settled_fill(r["fill"])):
             continue
         res = r.get("result") if isinstance(r.get("result"), dict) else {}
         oid = res.get("order_id")
         if oid and str(oid) not in settled:
             out.append(r)
     return out
+
+
+def _ended_part_filled(st: dict, word: str) -> bool:
+    """F268 / CL-1331: an ended order whose fill is less than the order: an
+    end word, an IBKR terminal word other than Filled, or (Kraken's 'closed',
+    which its QueryOrders page defines only as "closed order", with `misc`
+    able to say "partial fill") an executed volume below the requested one."""
+    w = str(word or "").upper()
+    if w in _ENDED_UNFILLED or (st.get("lifecycle") == "terminal" and w != "FILLED"):
+        return True
+    try:
+        req, got = float(st.get("requested_quantity")), float(st.get("filled_quantity"))
+    except (TypeError, ValueError):
+        return False
+    return got < req
+
+
+def _settled_fill(fill) -> bool:
+    """F268 / CL-1331: whether a recorded fill block is the order's whole
+    fill. A block written since carries `complete`; one written before is read
+    by the same rule from the status it kept (`_fill_complete`)."""
+    if not isinstance(fill, dict):
+        return bool(fill)
+    if "complete" in fill:
+        return bool(fill["complete"])
+    return _fill_complete(fill)
 
 
 def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
@@ -941,9 +1025,19 @@ def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
             continue
         blk = _fill_block(st)
         word = str(st.get("status") or "")
+        if blk and not _settled_fill(blk):
+            # F268 / CL-1331: the venue still holds an order it has PART filled:
+            # nothing is booked, and it is read again next cycle
+            pending.append((oid, f"partial fill {blk.get('filled_quantity')}, the venue "
+                                 f"still holds the rest: {word or 'no status'}"))
+            continue
         if blk:
             why = ("from the venue's order status, re-read after the wait "
                    f"(the order's session: {(r.get('order') or {}).get('session') or 'unstated'})")
+            if _ended_part_filled(st, word):
+                # F268 / CL-1331: ended with part filled: the part is the fill
+                why = (f"the venue ended the order with part filled: {word or st.get('lifecycle')}"
+                       f" ({blk.get('filled_quantity')} filled); " + why)
             outcome = "FILLED"
         elif st.get("lifecycle") in ("terminal", "never_existed") or word.upper() in _ENDED_UNFILLED:
             why = f"the venue ended the order unfilled: {word or st.get('lifecycle')}"
