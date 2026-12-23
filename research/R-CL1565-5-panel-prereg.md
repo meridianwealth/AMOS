@@ -1,0 +1,139 @@
+# R-CL1565-5 — Step 1: pre-registration of the PANEL re-run of simulations 1 and 3, so that a gain of 0.1 Sharpe can be seen or ruled out
+
+**Four-step: step 1 of 4**
+
+*Session A11, worktree wt-A11, 2026-12-23. Row CL-1565 (F04-SHAPE-MAP-COVERAGE).
+Why this exists: `research/R-CL1565-algo-ml-family-set-survey.md` §10 (dated
+2026-12-23) — at N = 5 the minimum detectable difference is 0.19-0.60 Sharpe, so
+simulation 1's reading cannot rule out a small gain. RESEARCH ONLY: this note is
+committed BEFORE the gate `scripts/mc_cl1565_panel.py` is written and before any
+panel series' returns are read. Nothing is admitted and the judge is unchanged.*
+
+## 0. The question
+
+Do the arms of simulation 1 (performance-weighted ensembles) and simulation 3
+(regime-conditioned selection) beat the best single family, chosen on fit, by
+**0.1 Sharpe or more**, measured on enough series that the answer is either a
+detection, a rejection, or an interval inside ±0.1 — and say INCONCLUSIVE when it
+is none of these, rather than reading a non-detection as equivalence.
+
+## 1. The panel: fixed by rule, before any return is read
+
+**Rule (chosen a priori):** every series in the live cache
+(`C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/cache`) with a
+`<stem>_ohlcv.csv` or `<stem>_daily.csv`, read through
+`scripts/mc_fit_arms._cached_series` (the loader sims 1-3 used), with **at least
+2,252 bars** (`run_specifications.WARMUP` 252 + 2,000), **excluding CL-18's five**
+(AMD, BTC-USD, EURUSD, SPY, XAUUSD — their validate spans were read in sims 1-3).
+
+- Basis of 2,000: with §46.9's `HOLDOUT_FRACTION` 0.25 and sims 1-3's fit share
+  2/3, it leaves a test span of 500 bars (two years daily), chosen a priori so a
+  per-series Sharpe is not dominated by its own sampling error.
+- Counted 2026-12-23 from bar counts only (no return read): **≈1,038 series**
+  (US 668, FX 157, crypto 141, non-US equity 77, less the five). The run records
+  the exact list and its count; a series whose families cannot be computed is
+  named in `skipped`, never dropped silently.
+- **Kinds** by suffix: `.US` → US; `.FOREX` → FX; `_CC` → CC; any other → NONUS.
+
+## 2. Spans: the HOLDOUT IS NOT READ
+
+`dev = holdout.boundary_for_dated(rows).index` (§46.9's one owner).
+**fit = [0, ⌊2/3·dev⌋)**, **test = [⌊2/3·dev⌋, dev)**. The holdout `[dev, n)` is
+never read and **no reservation is written** — 1,000 instruments' holdouts are not
+spent on a research question (break-test item "reused holdout", §5). Every
+selection (B's family, weights' warm-up, regime map) uses fit only, as in sims 1/3.
+
+## 3. Costs
+
+- **Primary:** `research/cell_cost.registry_cost(sym, as_of=run_on,
+  share_price_usd=last close)` at the creation notional (USD 1,000) — T2's own
+  oracle, the all-in round trip. Measured 2026-12-23: **49 of 1,341** cached daily
+  series are registry-priced.
+- **Every other series:** the **median registry round trip of the priced series of
+  the same kind**, computed in the run (derived from data: the registry on
+  `run_on`). Basis: the matched-imputation rule `cell_cost` already rules on
+  (Novy-Marx & Velikov 2016, graded A there). Measured 2026-12-23 the priced
+  medians are: US 21.2 bps (29 priced), FX 17.0 (5), CC 180.0 (2: BTC, XRP),
+  NONUS 33.8 (13). FX and CC rest on few schedules; the registry-subset
+  sensitivity below is the check. The
+  creation loop's own `price_cell` was tried first and rejected for this run: from a
+  worktree its fabric loader fails (`class_interim_loader_failed`) and its class
+  interim charged crypto 11 bps, below Kraken's published fee.
+- **Sensitivity (reported, not the verdict):** the registry-priced subset alone
+  (≈44 series), and the whole panel at zero cost.
+
+## 4. Arms and statistic
+
+**Arms:** B, V, E99, E95, H1, H10, CR (simulation 1's code, unchanged:
+`mc_cl1565_weighted_ensemble.arm_positions`) and RS, RSF (simulation 3's code,
+unchanged: `mc_cl1565_regime_selection.positions` with `label_seq`). B is the
+same family in both (best fit net Sharpe). **Trials counted: 8 arms against B.**
+
+**Per series i and arm k:** d_ik = Sharpe_test(k) − Sharpe_test(B), annualised at
+252.
+
+**Across the panel:**
+- mean, sd, and the i.i.d. se = sd/√N;
+- **ρ̄_k**: the mean Pearson correlation of the daily (net_k − net_B) test streams
+  over overlapping dates, for **4,000 seeded random pairs** with ≥ 250 overlapping
+  dates (chosen a priori: enough pairs for ρ̄ to ±0.005);
+- **design effect DE_k = 1 + (N − 1)·max(ρ̄_k, 0)** (Kish 1965), **se_adj =
+  se·√DE**, **t_adj = mean / se_adj**.
+
+## 5. The verdict, fixed, per arm
+
+The multiplicity bar for 8 arms is **|t_adj| ≥ 2.73** (Bonferroni, two-sided 0.05/8).
+
+| reading | rule |
+|---|---|
+| ADDS EDGE | t_adj ≥ 2.73 AND mean > 0 in at least 3 of the kinds that have ≥ 20 series |
+| WORSE | t_adj ≤ −2.73 |
+| EQUIVALENT | |t_adj| < 2.73 AND |mean| + 2·se_adj ≤ 0.10 |
+| INCONCLUSIVE | anything else |
+
+**Power stated in advance:** target MDE 0.10 Sharpe at 80% power needs
+se_adj ≤ 0.10 / (2.73 + 0.84) = **0.028**. With N ≈ 1,038 and sd 0.26-0.48 the
+i.i.d. se is 0.008-0.015, so the target holds while DE ≤ 3.5-12, i.e. **ρ̄ up to
+~0.002-0.01**. If ρ̄ is larger the run reports INCONCLUSIVE where it must, and the
+measured DE is itself the finding (the panel is less independent than its count).
+
+**Regime arms' placebos** (sim 3's 20 label shifts) are NOT re-run on the panel
+(cost); an ADDS EDGE on RS/RSF would owe them before any recommendation.
+
+## 6. The gate: synthetic panels first (numpy, seeded)
+
+- **KP1 null calibration:** 200 panels of 300 series x 500 test bars; per series,
+  B and arm streams = common factor + idiosyncratic noise, zero mean, with the
+  common share set so the pairwise diff-stream correlation is 0.05 (a priori: the
+  order expected among same-kind equities). Rejection rate of |t_adj| ≥ 1.96 must
+  be ≤ 0.05 + 3 binomial se (= 0.096).
+- **KP2 power:** the same panels with ρ = 0.002 and a planted arm gain of 0.10
+  annual Sharpe per series: detection (t_adj ≥ 2.73) rate ≥ 0.80.
+- **KP3 holdout untouched:** on every real series, test end ≤ dev (counted; must be 0
+  violations).
+- **KP4 cost floor:** every series is charged > 0, with its source (registry or
+  same-kind median) recorded.
+
+**Plants (each RED, identical seed):** `--plant-iid-se` (DE forced to 1 → KP1 RED),
+`--plant-read-holdout` (test span = [dev, n) → KP3 RED), `--plant-zero-imputed`
+(unpriced series charged 0 → KP4 RED).
+
+## 7. Break-test before running (addendum 411)
+
+- **Reused holdout:** none read (§2). The validate spans of the five CL-18 series were
+  read before; they are excluded.
+- **Hindsight labels:** the labeller is the causal one (CL-171) with a one-bar delay,
+  as sim 3; no new label.
+- **Small N per cell:** this note exists to fix it; ρ̄ makes the effective N explicit.
+- **Uncounted trials:** 8 arms counted in the bar; the cost sensitivity and the
+  registry subset are reported, not voted.
+- **Cost differences:** imputed costs are named per series; the registry subset is the
+  check that imputation does not drive the verdict.
+- **A settled ruling it re-opens:** none; no admission follows from this run alone.
+- **An existing module it duplicates:** none — it imports sims 1 and 3's arm code,
+  `cell_cost.registry_cost`, `holdout.boundary_for_dated` and the cache loader.
+
+## 8. Determinism
+
+One seed (`--seed`, fixed 20261223) for pair sampling and synthetic panels;
+`--run-on` is the recorded day; no clock in any path.

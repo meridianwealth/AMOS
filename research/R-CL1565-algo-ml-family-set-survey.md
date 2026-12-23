@@ -420,3 +420,17 @@ Highest value first; each DOI Crossref-checked by the leg that listed it:
 | A | Sullivan, Timmermann & White 1999, J. Finance, doi 10.1111/0022-1082.00163 | full text (relayed), survey §4.5 |
 | A | Henderson et al. 2018, arXiv 1709.06560v3 (seed variance; replicated) | full text, survey §4.3 |
 | A | Krauss, Do & Huck, EJOR 2017 (working paper FAU DP 03/2016) | full text, survey §4.2 |
+
+## 10. Dated note, 2026-12-23 ~13:00Z (session A11): what N = 5 can and cannot say — the power of simulations 1-3, and a correction of the figure sent to amos-assistant
+
+*Raised by amos-assistant (ask 2 of 2026-12-23 ~06:00Z, "negatives may be weak — planted power checks failed"). Checked by reading the three committed real records, not from memory.*
+
+**The measurement (derived from data: `artifacts/cl1565_sim1/real_2026-12-23.json`, `artifacts/cl1565_sim2/real_2026-12-23.json`, `artifacts/cl1565_sim3/real_2026-12-23.json`, field `across_vs_B`).** Over CL-18's five series the paired standard error of (arm holdout Sharpe − B holdout Sharpe) is 0.067 (CR) to 0.215 (E95); sim 2 0.147-0.212; sim 3 0.125. The per-series standard deviation of the difference is se x sqrt(5): 0.15 (CR), 0.26 (H1) to 0.48 (E95); sim 2 0.33-0.47; sim 3 0.28.
+
+**What that can detect.** At a two-sided 5% test with 80% power the minimum detectable mean difference is (1.96 + 0.84) x se = 2.8 x se: **0.19 to 0.60 Sharpe at N = 5**. So:
+- **Sims 2 and 3 are not weak in the way asked.** Sim 2's learners lost by 0.35-0.65 (t -2.3 to -3.4), and both sims 2 and 3 lost to B INSIDE planted worlds where B could see the edge (sim 2: K1/K2 RED; sim 3: K1/K2 RED) — evidence about the technique, not about the sample.
+- **Sim 1 cannot speak to a small gain.** In its own favourable (rotating) world forgetting gained only +0.10 to +0.24 Sharpe, below the 0.19-0.60 the five-series test can see. "MIXED / worse" at N = 5 does not rule out a gain of that size. **NOT TESTABLE AT N = 5** is the honest reading of sim 1 for small effects.
+
+**Correction of the figure sent to amos-assistant at ~06:00Z.** That answer said N ~125-300 series are needed for a minimum detectable difference of 0.1 Sharpe. Recomputed from the formula N = (2.8 x sd / 0.1)^2 with the per-series sd above (excluding CR and V, which no reading turns on): **N ≈ 53 (sd 0.26) to 181 (sd 0.48) if the series were independent**, and more by the design effect 1 + (N − 1)ρ̄ where ρ̄ is the mean cross-series correlation of the arm-minus-B streams, which was not measured then. The 125-300 range assumed sd 0.4-0.6 and is superseded by this line; the order of magnitude, a panel of hundreds rather than five, stands.
+
+**What follows (next on this hand, before simulation 4):** a pre-registered PANEL re-run of simulations 1 and 3 on a fixed, a-priori panel of the estate's cached daily series, with ρ̄ MEASURED and the standard error widened by it, and a verdict that can say INCONCLUSIVE when the adjusted interval still spans ±0.1: `research/R-CL1565-5-panel-prereg.md`. Simulation 4's pre-registration will state its power target (MDE 0.1 Sharpe at 80%) and its N.
