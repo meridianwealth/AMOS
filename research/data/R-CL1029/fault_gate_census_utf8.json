@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** A tool landed after CL-853 does not set the console to UTF-8 before its main can print: `tools/gate_census.py` (F118 / CL-1218, b676cc8e) calls neither `console.utf8_stdio` nor the stdlib-only inline form, so the ruled census reds on every tree that carries it (the CL-1056 defect, a third tool)",
+ "where": "`tools/gate_census.py` main (no `utf8_stdio()` before the first print); `tests/test_cl853_tool_console_utf8.py` test_plant_every_tool_sets_utf8_before_its_main_can_print (the census that names it)",
+ "today": "The census fails at HEAD 3cc058d3 with `AssertionError: 1 of 83 tools: ['gate_census.py']`, so every focused set or close that selects it carries a red that is not its own (F120's close selects it, through CL-1056); the tool itself would raise UnicodeEncodeError on a cp1252 console the first time it prints a non-ASCII character",
+ "evidence": "measured 2026-12-23 by A9 in wt-A9 at 3cc058d3: `py -3.14 -m pytest tests/test_cl1029_nightly_phases.py tests/test_cl853_tool_console_utf8.py tests/test_health_freshness_wire.py tests/test_cl1104_scheduled_store_writes.py -q`: 1 failed, 27 passed, the failure naming only gate_census.py; `git log -- tools/gate_census.py` names b676cc8e1 as its only commit; `grep -c utf8 tools/gate_census.py` is 0 in wt-A9 and in the live tree",
+ "why": "CL-853's rule holds only while every new tool follows it; one that does not reds a shared census for every session's closure set and close, which reads as each session's own red until routed (CL-1056 and CL-1064 were the same defect in two earlier tools)",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K09",
+ "class_comment": "a tool added after CL-853 sets no UTF-8 console before its main prints (gate_census.py)",
+ "owner_module": "tools/gate_census.py",
+ "cluster": "F118-RELEASE-GATE-CLEARING"
+}
