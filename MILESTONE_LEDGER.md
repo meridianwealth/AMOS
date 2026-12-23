@@ -130467,3 +130467,29 @@ RULINGS: none outstanding in F70. R-CL1114-1 (1845), R-CL1520-1 (1916) and R-CL1
 LEFTOVERS: none in F70 owned by A7.
 
 FILES. `adaptive_apex/series/split_adjust.py` (`LOCATED_STEP`, `DECIDED_BY`), `tests/test_cl1114_located_step.py`, `tests/test_cl1437_young_seam.py`, `tests/test_cl243_split_window.py`, `research/cl1114/`, `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1114 and CL-1522 cells (e656ed46).
+
+## Addendum 1930 — F08 / CL-1555 BUILT at b3900ff7: the phase ledger's job is the standing loop `phase_ledger`, one job at a time, a failed cycle recorded, its snapshot store classed (session A9, worktree wt-A9, 2026-12-23)
+
+THE GAP (R3). `scripts/run_phase_ledger.py` (R-CL77-2 W1b, f8b6a69e, addendum 1890) was a one-shot that nothing ran: the creation sweep's capped looks would never be continued, and no phase-end BHY record would be written when a phase ends. The note's differential (`research/R-CL1555-phase-ledger-scheduled.md`) found that registering it needs more than the entry. `data/loop_state/phase_snapshots/` was U-UNCLASSIFIED and the `phase_*` stores were not ignored in the live tree (measured with `git check-ignore`), so `git clean -fd` or `git stash -u` would delete the snapshots. `close_phase` checks for a close and then appends one, so two jobs could double-close a phase. The runner was unclassed (`stages_of` gave `()` against its library's `(1,)`). A fifth part was found by the closure set: CL-1339 requires every LOOPS key to be a `runtime_reach` root armed in its `__main__`.
+
+LANDED (b3900ff7).
+* `scripts/run_phase_ledger.py`: `--continuous` reads the run date at the edge each cycle (orchestration; `phase_ledger` reads no clock), and a missed day is closed by the next cycle (`open_phases`). `run_cycle` holds `pair_lock(JOB_LOCK)` for the whole cycle: a second job is REFUSED and writes a `refused` row. `LOCK_TIMEOUT_S` = 1.0 s is chosen a priori: a cycle holds the lock for minutes to hours, and the OS frees a killed job's lock (Microsoft LockFileEx documentation, B). A cycle that raises writes an `error` row and the loop goes on. Every row is release-stamped (`stamp_row`). The script arms `runtime_reach` in `__main__`.
+* `scripts/daemon_manager.py`: LOOPS `phase_ledger` (86400 s, W1b's asked "nightly"; registered per R-CL780-1 D1, addendum 1609 item 2, so registration is the `daemons_down` alarm) and the ghost pattern.
+* `adaptive_apex/governance/trading_constraint.py` STAGE_PATHS `scripts/run_phase_ledger.py: (1,)`. `adaptive_apex/health/runtime_reach.py` ROOTS `phase_ledger`.
+* **Also classes `data/loop_state/phase_snapshots/`, previously U-UNCLASSIFIED**, as M (`live_stores.AFTER_CENSUS_PREFIX`): a memory the continuation reads, so the nightly local exclude takes it at birth. This is W1b residue, folded into CL-1555 and not logged as its own row, as amos-assistant agreed on 2026-12-23.
+* `tests/test_release_rows.py`: the loop's record writer is declared.
+* Live only from Hussain's adopt of a release after r20261207-0ba5bb7 that carries f8b6a69e. Until then, no snapshot is written and the job has nothing to continue.
+
+THE PHASE IS NOT SET HERE. The job closes whatever `prospecting/phase_calendar` sets (the calendar quarter today, chosen a priori and unruled). Hussain on R-CL77-2, relayed by amos-assistant on 2026-12-23: "three months is too much time". No period has been given. The LOOPS comment marks the period PROVISIONAL. A shorter phase (monthly, weekly, rolling) is broken on our stores as a new section of the R-CL77-2 note, which is this session's next act.
+
+PROOF. `tests/test_cl1555_phase_ledger_scheduled.py` has 11 tests (8 plants and 3 twins). On d8fd3436 the plants are RED (`research/data/R-CL1555/plants_on_head_d8fd3436.txt`, run before the CL-1339 plant was added). `tests/test_release_rows.py` was 6 collected and 6 passed before the edit, and 6 and 6 after. The closure set (`tools/suite_time.py select --base d8fd34369 --run`, 575 files): 8272 passed, 6 failed, 5 errors (`research/data/R-CL1555/closure_after.txt`). The one red of mine was CL-1339's roots plant: fixed, and the new and adjacent set then passed 24 of 24. The ten others were re-run singly: 9 passed and 1 errored on an environmental temp-repository `Permission denied` (`test_cl878_close_localisation_cost`), so none is attributable to this change (`research/data/R-CL1555/closure_reds_rerun_singly.txt`). Live lane: 86 collected, 85 passed; the one red, `test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`, was also red at d8fd3436. `scripts/fix_blast.py`: 0 moved beyond noise; the 31 appeared and 1 vanished are assignment-board SKIPPED checks (`research/data/R-CL1555/fix_blast.json`).
+
+LEARN. The differential missed G5 (runtime reach). The skipped step is R4 step 4, who CONSUMES the value: a LOOPS key is consumed by every reader of LOOPS, about 40 files, and the build read four of them.
+
+RULINGS: none yet. The row is eng. It rests on R-CL77-2 (PROVISIONAL, asked; "three months is too much time", no period) and changes no figure.
+
+LEFTOVERS:
+* the phase length Hussain finds too long — `R-CL77-2 — shorter-phase section owed by A9 next, then asked again by amos-assistant`
+* the live tree's index was not re-synced after b3900ff7 because a peer held `.git/index.lock` — `LIMIT — not this session's lock`
+
+FILES. `scripts/run_phase_ledger.py`, `scripts/daemon_manager.py`, `adaptive_apex/governance/trading_constraint.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/health/runtime_reach.py`, `tests/test_release_rows.py`, `tests/test_cl1555_phase_ledger_scheduled.py` (new), `research/R-CL1555-phase-ledger-scheduled.md` (new), `research/data/R-CL1555/` (new) (b3900ff7). Vault `05-build/open-items.md`: CL-1555's status cell. `MILESTONE_LEDGER.md` (this addendum).
