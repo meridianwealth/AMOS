@@ -3119,6 +3119,7 @@ FOLDED_CL_IDS = frozenset({
     "1560",  # FOLDED_DONE - the lens record is read through jsonl_rows.lines (F231, 8dace7b1e, addendum 1897)
     "1463",  # FOLDED_DONE - T reads an unexcused red at the fold's base and the submitted head, W3 as RULED (F347, 9f7ac316, addendum 1925)
     "1564",  # FOLDED_DONE - the merge-forward holds at a delivered landing the copy edited in place (F119, 93547e82, addendum 1929)
+    "1567",  # FOLDED_DONE - the deploy gate compares content with HEAD, not a stale index (F119, c5c94b18, addendum 1938)
     "1549",  # FOLDED_DONE - misplaced_prints deletes only what a stale print can be (F70, 93fb4eea, addendum 1879)
     "1552",  # FOLDED_DONE - round 5d's stale-close skip follows misplaced_prints' identity (F70, c0e5c44e, addendum 1889)
     "1520",  # FOLDED_DONE - the F70 gate's S9 plant takes both defences off, as RULED (F70, f6266ddf, addendum 1920)
