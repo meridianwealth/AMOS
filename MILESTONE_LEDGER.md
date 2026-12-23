@@ -129914,3 +129914,43 @@ LEFTOVERS:
 - 42efc530 is not in the running release r20261207-0ba5bb7, so the live aux sidecars still carry no verification state — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1910 — F66 / CL-1237 FIXED at cdf95b97: HC.arch.artifact_records reads a loss git itself repaired as REPAIRED, so one repaired incident no longer saturates it, and its receipt now names the 9 unrepaired rewrites instead of 2,357 (session A2, worktree wt-A2, 2026-12-23)
+
+Cluster F66-ARTIFACT-RECORDS-UNGUARDED #4. CL-1237 (audit R12 W02.01, measured by A15 on 2026-12-09) was open in the hand beside CL-1561 (addendum 1906). The drill note is `research/R-CL1237-artifact-records-repaired.md`. Needs-a-ruling: no (the row's own cell).
+
+**Built at cdf95b97.** `adaptive_apex/health/artifact_records.py`: `Change.repaired`, `_touches` (one `git log --topo-order --reverse` pass per run), and `mark_repaired`, read from git alone with no hand list. A committed loss is REPAIRED when:
+1. a LATER committed state of the record keeps every word it had before the loss (`record_change`, the ledger monitor's own rule);
+2. it is the undo of the loss just before it on that record;
+3. it deletes what an incident added, in the commit that repaired every loss of that incident.
+
+`receipt_from` raises only unrepaired post-cut losses. Repaired ones are counted in the counts line ("N after it REPAIRED in git"), with the first three named.
+
+**The gap (R3).** The watcher had no reading for a restoration. What the mechanism does that the check does not require:
+* it reads every future revert or restore with no edit;
+* rule 3's incident condition keeps a genuine deletion of a real record raised;
+* the repaired losses stay visible in the counts;
+* unsaturating the receipt surfaced a rewrite nobody had seen (9fe7f58b, below).
+
+**Differential.** Moving `CENSUS_CUT` past dd25f057 was rejected: it changes a chosen-a-priori figure in a check (R3), and it would bury the genuine 2026-10-28/29 rewrites. A hand list of excused commits was rejected because it can mask a loss.
+
+**Measured** (`research/cl1237/measure_cl1237_repairs.py`, git only, output `.out` beside it, at f262bffa8). Losses after the cut go from 2,358 to 9. The 2,349 repaired are exactly fb81af0c: 1,735 restored by dd25f057 (rule 1) and 614 junk files removed by dd25f057 (rule 3). The 9 left are A15's 8 genuine rewrites (cd93f6e2, 0e2b34a8, 7663578d, a389fcfe, 496c862f, aae23b25, 130e9f06, 4abfcd5d) and ONE NEW, 9fe7f58b (2026-12-22, `artifacts/mc_cl409_g4_intraday/prereg_sha1.txt`). Cost: 3.7 s -> 6.2 s on this history.
+
+**Tests.**
+* `tests/test_cl1237_artifact_records_repaired.py`, 7 nodes on real throwaway git repositories. Run with f262bffa8's module, the plant `test_plant_a_repaired_incident_reads_green_not_amber_forever` is RED for the defect's own reason (`assert 'AMBER' == 'GREEN'`). The other six fail there, because `repaired` and `repairs=` do not exist. With the fix: 7 collected, 7 passed on three clean runs.
+* `tests/test_artifact_records.py`: 23 collected, 23 passed, unchanged.
+* Focused (`tools/suite_time.py focused --paths`, 2 paths, 5 files): focused: 55 collected, 53 passed, 1 failed (`tests/test_artifact_records.py::test_the_census_is_counted_and_not_raised_and_a_later_loss_is`), 1 error (`tests/test_cl931_copy_scope.py::test_twin_a_live_deletion_inside_the_copied_folders_still_reads_deleted`). Both are git refusing to write an object in a tmp repo (*"unable to write file .git/objects/..."*, ENV), and both pass on rerun (2 collected, 2 passed). The same refusal hit one run of the new file.
+* `scripts/fix_loop.py` refuses CL-1237 as a door row. The drill record is this addendum and the note.
+
+**Break-test (drill step 14).** No holdout, labels, trials, N or cost are involved. No settled ruling is re-opened: `CENSUS_CUT` is unchanged, and adoption out of shadow is unchanged (the detector gate's, H68). Nothing is duplicated: `record_change` is reused.
+
+**Learn (step 23).** The row asked for a "route to record a restoration". Read as a hand list, that would have been option (b). The module already says *"Git is the snapshot"*, and R4 step 2 (its own docstring) is what pointed the build at git.
+
+LEFTOVERS:
+* the artifact-records watcher counted a repaired incident forever: the repair reading was built in cdf95b97. `FIXED CL-1237`
+* 7663578d and 9fe7f58b are `prereg_sha1.txt` pin updates. 9fe7f58b (A4, F118 / CL-1470 amendment 8) carries the replaced sha forward in its new line. Whether a sha-pin file is a record the watcher should judge line by line is a question about the check, not this build's. Routed to amos-assistant. `OPEN QUESTION — pin-file shape in HC.arch.artifact_records, for the watcher's owner`
+* the 9 unrepaired committed rewrites are true findings for their writers' owners. Adoption out of shadow is the detector gate's call, and its `prospective_by_hand` evidence can now name a post-cut loss. `HANDED — detector gate adoption of HC.arch.artifact_records, amos-assistant`
+
+RULINGS: none yet. CL-1237 needs no ruling (its cell reads no). No PROVISIONAL.
+
+FILES. `adaptive_apex/health/artifact_records.py`, `tests/test_cl1237_artifact_records_repaired.py`, `research/R-CL1237-artifact-records-repaired.md`, `research/cl1237/measure_cl1237_repairs.py`, `research/cl1237/measure_cl1237_repairs.out` (cdf95b97); `MILESTONE_LEDGER.md` (this addendum).
