@@ -3693,6 +3693,9 @@ CL_DISPOSITION: dict = {
     "1332": FOLDED_DONE,
     "1372": FOLDED_DONE,
     "1202": FOLDED_DONE,
+    # F314 (session A3, 2026-12-23, ledger addendum 1967): CL-1604 a declared token migration
+    # (EOS-USD to A-USD) recorded with its successor, not as an exit. Build 854acd08, vault 41f31b2
+    "1604": FOLDED_DONE,
 }
 
 
