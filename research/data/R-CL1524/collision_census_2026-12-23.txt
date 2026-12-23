@@ -1,0 +1,20 @@
+declarations 599 with collision day 134
+[('2026-09', 19), ('2026-10', 90), ('2026-11', 34), ('2026-12', 17)]
+on/after 2026-12-01: 17
+  ('scripts\\mc_cl106_cited_owners.py', '2026-12-02')
+  ('scripts\\mc_cl1348_absent_node.py', '2026-12-21')
+  ('scripts\\mc_cl946_batched_close.py', '2026-12-04')
+  ('scripts\\mc_cl946_window_batch.py', '2026-12-07')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-21')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-22')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-23')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-24')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-25')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-26')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-27')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-28')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-29')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-30')
+  ('scripts\\mc_f67_rule_forms.py', '2026-12-31')
+  ('scripts\\mc_r_cl1091_1_census_trigger.py', '2026-12-05')
+  ('scripts\\mc_rcl616_7_stop_switch.py', '2026-12-04')
