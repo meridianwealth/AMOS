@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1569-1-fabric-linkage-scope.md",
+ "rows": [
+  {
+   "key": "b0c9beccb67d1571",
+   "url": "https://www.nature.com/articles/6800717",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract seen only via tool extraction; Nyholt-opposition claim unconfirmed",
+   "run": "722bbc9f-d384-4d9c-835d-980f97476eca"
+  },
+  {
+   "key": "b7f74a673210e87c",
+   "url": "https://eprints.maths.manchester.ac.uk/232/1/paper3.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable binary; only search summary of abstract seen",
+   "run": "722bbc9f-d384-4d9c-835d-980f97476eca"
+  },
+  {
+   "key": "c957a59d2ece4be3",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1181954/",
+   "verdict": "UNFETCHABLE",
+   "why": "PMC returned only a browser-verification wall; no article text",
+   "run": "722bbc9f-d384-4d9c-835d-980f97476eca"
+  },
+  {
+   "key": "eceaf84f40839ca0",
+   "url": "https://www.federalreserve.gov/pubs/ifdp/1997/597/ifdp597.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable binary; landing page shows only abstract, no theorem",
+   "run": "722bbc9f-d384-4d9c-835d-980f97476eca"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "722bbc9f-d384-4d9c-835d-980f97476eca",
+   "cost_usd": 0.1705624,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

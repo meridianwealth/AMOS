@@ -187,7 +187,7 @@ Today `effective_patch_count(snapshot)` couples the two: the count IS the number
 
 - **Reused holdout.** No holdout decides anything here. The measured matrix was read in steps 1 and 2, so in the gate it is a calibration world, not a test. The decision rests on planted worlds with known truth (4.1).
 - **Hindsight labels.** The real data has no labels. Truth in the gate is planted, and the true effective count is computed from the planted correlation (the max-statistic false-positive rate inverted through Šidák, the way Nyholt and Li & Ji validate against permutation). It is never read off an estimator.
-- **Small N per cell.** 48 patches. The true count comes from 20,000 multivariate-normal draws per world, and each estimator from 8 sampled histories per world per seed. Both are stated, and the spread is printed beside every median.
+- **Small N per cell.** 48 patches. The true count comes from ~~20,000~~ 200,000 multivariate-normal draws per world *(corrected 2026-12-23 after V1: the gate's TRUTH_DRAWS and section 4.2 say 200,000)*, and each estimator from 8 sampled histories per world per seed. Both are stated, and the spread is printed beside every median.
 - **Uncounted trials.** Every option above is scored and printed, including C4, C5, P2 and P3, which are not expected to win. Nothing is dropped after seeing results.
 - **Cost differences.** No trading cost. Compute is a 48x48 eigensolve and a projection loop per tick, against today's 1,128-pair tail scan.
 - **A settled ruling it re-opens.** (a) **R-CL-17** rules clustering on DOWNSIDE correlation. C1, C3, C4 and P1 read the full sample and re-open it for this use; C2 does not. (b) **P-R15's** *"reusing the creation loop's clustering ("no fourth copy")"*: any spectral count (C1 to C4) departs from that wording, and C5 is its literal reading. Both are named for Hussain. Neither is resolved here.
@@ -299,7 +299,7 @@ The plant's premise, written before the run, was that a world of 12 tight blocs 
 
 What the void run shows, as reading only:
 - **The count harm of 0.85 is modest and conservative** at the multiplicity level. The row's defect stands for the PARTITION (no bloc can ever be recorded) and for the coupling. It does not stand as a large count error.
-- **P-R15's literal reading (C5, ONC) and the estate's PR (C4) are anti-conservative by a factor of 2.5 to 20 on every world with structure.** If either fed the winner's-curse denominator it would under-deflate. That is the unsafe direction, and the opposite of what step 3 feared from C0.
+- **P-R15's literal reading (C5, ONC) and the estate's PR (C4) are anti-conservative by a factor of ~~2.5 to 20~~ about 2.2 to 19 (medians over draws, W-FAC included) on every world with structure *(corrected 2026-12-23 after V1)*.** If either fed the winner's-curse denominator it would under-deflate. That is the unsafe direction, and the opposite of what step 3 feared from C0.
 - **C2 (Li & Ji on the repaired tail matrix) has the smallest worst-world error** (0.212), then C3 (0.329), C1 (0.341) and C0 (0.363).
 - **P1 cannot be the partition:** it cannot join a 0.60 bloc at 0.70, and it halves the pairs.
 
@@ -332,8 +332,8 @@ Read only: D1 over seven worlds passes C0, C1 and C2, and fails C3 (0.537 on W-B
 
 **No third amendment is made in this note.** Re-deriving a plant until it fails would be moving the check toward a result (R3: nothing about the check may change to accommodate a build). What both runs agree on, as reading only:
 
-1. **The row's COUNT defect could not be planted at the multiplicity truth.** Across eight planted structures and the live matrix, today's 0.85 count is within 1.5× of M_true and always ABOVE it (the conservative direction). Where blocs are tight enough to cut M_true a lot, single linkage begins to join them. That window may not exist at α_p = 0.05/48. The row's defect stands for the PARTITION (P0's exact-mates are 0.000 on every bloc world but the tightest) and for the coupling. It does not stand as a large count error.
-2. **The dangerous candidates are the alternatives, not 0.85.** P-R15's literal reading (C5, ONC) and the estate's PR (C4) undercount by 2.5× to 24× on structured worlds. Fed to a winner's-curse denominator, either would under-deflate.
+1. **The row's COUNT defect could not be planted at the multiplicity truth.** Across ~~eight planted structures and the live matrix~~ seven worlds (six planted and the live matrix), today's 0.85 count is within 1.5× of M_true and ~~always ABOVE it~~ at or above it (on W-IND, 48 against M_true 48.02 to 48.38; above it on every other world), the conservative direction *(corrected 2026-12-23 after V1)*. Where blocs are tight enough to cut M_true a lot, single linkage begins to join them. That window may not exist at α_p = 0.05/48. The row's defect stands for the PARTITION (P0's exact-mates are ~~0.000 on every bloc world but the tightest~~ 0.000 to 0.083 on every bloc world but the tightest, and 0.167 / 0.250 there *(corrected 2026-12-23 after V1)*) and for the coupling. It does not stand as a large count error.
+2. **The dangerous candidates are the alternatives, not 0.85.** P-R15's literal reading (C5, ONC) and the estate's PR (C4) undercount by ~~2.5× to 24×~~ about 2.2× to 19× (medians over draws, W-FAC included) on structured worlds *(corrected 2026-12-23 after V1: 24× was not a structured world)*. Fed to a winner's-curse denominator, either would under-deflate.
 3. **C2 is the most accurate count in every run** (worst 0.248), but its margin over C0 is a matter of accuracy, not safety.
 4. **No partition passes.** P1 fails on loose blocs (0.000 at 0.60) and pairs (about 0.5).
 

@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "note": "research/R-CL1569-1-fabric-linkage-scope.md",
+ "claims": [
+  {
+   "key": "0172883cc147660e",
+   "claim": "The true count comes from ~~20,000~~ 200,000 multivariate-normal draws per world (corrected 2026-12-23 after V1: the gate's TRUTH_DRAWS and section 4.2 say 200,000), and each estimator from 8 sampled histories per world per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "TRUTH_DRAWS 200000, DRAWS 8 in R24",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "02a8256897a7ff3c",
+   "claim": "Worst-world count error over both seeds: C2 0.248, C0 0.363, C1 0.395, C3 0.537, C4 1.421, C5 3.181.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "Line 118 lists exactly these worst-world errors",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "0e7e68524083bb91",
+   "claim": "Status: NOT READY. The step-3 recommendation (C2) is not confirmed by a valid gate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "Gate VOID, so C2 recommendation unconfirmed by valid gate",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "13e1b1d5a8ba9295",
+   "claim": "Reads 2, and 26 on pure noise.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "ONC 2 blocs live; null ONC 26 blocs",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "15404bc9f206e6ab",
+   "claim": "It keeps R-CL-17's downside measure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "design claim; uses tail matrix, only the note states it",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "1581933a3cb04641",
+   "claim": "Compute is a 48x48 eigensolve and a projection loop per tick, against today's 1,128-pair tail scan.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "1128 pairs aligned, 48 baskets",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "222afac4f5492be7",
+   "claim": "Reads 43.9.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step2_2026-12-23.txt",
+   "why": "full-sample Nyholt 43.90",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "2af191a7cec9b25d",
+   "claim": "Which denominator P-R15 means (multiplicity at the Bonferroni level, or \"directions\" as CL-18's PR measures) is the open question, and it is Hussain's.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "Open-question framing exists only in the note",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "2ead73f1220a7551",
+   "claim": "The derivation in section 6 used M2's MEAN tail reading for a 0.90 pair (0.725 to 0.81).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "M2 gauss rho 0.9 tail mean 0.725; t4 0.81 cited",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "31b0b7bb6a1ab586",
+   "claim": "P3: the tail cut at 0.70.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1569_patch_count.py",
+   "why": "P3_LINKAGE 0.70 defined; tail_clusters used",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "398bf9d5cc7c27a6",
+   "claim": "This is a recommendation, not a ruling. C2 vs C1 is R-CL-17's question, and replacing \"reuse the creation loop's clustering\" with a spectral count re-reads P-R15.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "stated as recommendation in note only",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "3c755a12b30f71c9",
+   "claim": "It applies the figure on the scale it was chosen on (\"0.70 is the point at which a pair shares about half its variance\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/compliance/shortlist.py",
+   "why": "line 269 comment: 0.70 shares about half variance",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "46c47a9367788f4b",
+   "claim": "That window may not exist at α_p = 0.05/48.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "Hedged inference, stated only in the note",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "5274f8838de5770f",
+   "claim": "The dangerous candidates are the alternatives, not 0.85. P-R15's literal reading (C5, ONC) and the estate's PR (C4) undercount by ~~2.5× to 24×~~ about 2.2× to 19× (medians over draws, W-FAC included) on structured worlds (corrected 2026-12",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "M_true/median for C4,C5 ranges 2.2x to 19x",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "52a5d4d85f806140",
+   "claim": "The shuffled-null count is printed beside the figure every tick, so a count near the null reads as \"no structure found\", not as \"48 independent chances proven\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "proposed print behaviour, only in the note",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "537389a5b753fa49",
+   "claim": "Record: research/data/R-CL1569/gate_a1_2026-12-23.txt (sha256 prefix badc64ba2f5c182a).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "file exists; sha256 could not be computed, Bash denied",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "66fcb175485f589e",
+   "claim": "P0: keep the tail cut at 0.85 with its linkage_above_every_link flag.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/taxonomy.py",
+   "why": "FABRIC_TAIL_LINKAGE 0.85 and linkage_above_every_link flag exist",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "6c06b872778ddd3b",
+   "claim": "Agreement: the three legs agree that 0.85 cuts nothing on patch baskets and that its \"~double\" derivation is out of scope (code and record in step 1, Boyer et al. in step 2, the gate's P0 readings).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "Cross-leg agreement stated only in the note",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "73c25f60e0e05d1e",
+   "claim": "C4 PR (CL-18's participation_ratio) on the full-sample matrix.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/family_collinearity.py",
+   "why": "participation_ratio exists; step1 M6 gives PR 9.40 full",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "73e34102f79eeebf",
+   "claim": "The row's COUNT defect could not be planted at the multiplicity truth. Across ~~eight planted structures and the live matrix~~ seven worlds (six planted and the live matrix), today's 0.85 count is within 1.5× of M_true and ~~always ABOVE it",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "C0/M_true max 1.44; at or above everywhere",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "79a91d2f6c98a289",
+   "claim": "C1, C3, C4 and P1 read the full sample and re-open it for this use;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "options' full-sample basis stated only in the note",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "804f1e5705c88561",
+   "claim": "Reason: the count is what a decision will read (P-R15, once CL-1408's learners feed it), and a threshold-free count with a null beside it removes the new-number problem from that path entirely.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "reasoning appears only in the note",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "93f16de077132bb0",
+   "claim": "The tail version is preferred because it keeps R-CL-17's downside measure and needs no linkage.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "recommendation rationale found only in the note",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "a5a12bd12a20ff2b",
+   "claim": "The row's defect stands for the PARTITION (P0's exact-mates are 0.000 on every bloc world but the tightest) and for the coupling.",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "P0 exact-mates 0.083 on fresh-seed W-B12, not 0.000",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "a6836525ddb8d62d",
+   "claim": "Small N per cell. 48 patches.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "M0 baskets 48",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "a8baeb6bea10f969",
+   "claim": "Reads 9.4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "M6 PR full-sample matrix 9.40 of 48",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "b1729dfc47ef0efa",
+   "claim": "Reads 31.2 on our data (before repair), with halves 31.6 and 26.4, and the null 46.9.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step2_2026-12-23.txt",
+   "why": "tail Li-Ji 31.23, halves 31.61/26.44, null 46.94",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "b2290d82feec7820",
+   "claim": "Fixed seed 20261223, fresh seed 1070351902.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "Line 4 states both seeds exactly",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "bbbbb3ee80694774",
+   "claim": "Reads 32.0 on our data, with halves 30.6 and 29.0, and the null 48.0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step2_2026-12-23.txt",
+   "why": "full Li-Ji 32.00, halves 30.61/29.00, null 48.00",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "c3c54d37555a78e8",
+   "claim": "Single linkage joins a bloc on its MAXIMUM pair, and among the six pairs of a four-patch bloc the maximum crosses 0.85 often enough to cut C0 to 36.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "Mechanism only in note; gate range 28-45 consistent",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "cd348d43b11ef900",
+   "claim": "On W-B12T (M_true 26.52 / 25.98), C0's median is 36 (range 28 to 45), count error 0.305, inside the band.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "Median 36.00 [28,45], error 0.305, M_true 26.52/25.98",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "d5ffc15375b2dfa2",
+   "claim": "Theorem 1).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "bare fragment; Boyer Theorem 1 not checkable",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "da862adf635a6901",
+   "claim": "The six original worlds reproduce section 5 on the fixed seed, line for line.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "Fixed-seed lines identical to original gate_2026-12-23.txt",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "dcf2491b0cb09fec",
+   "claim": "P-R20's partition: adopt P1 (full-sample 0.70 via shortlist.clusters) only if the gate finds it recovers planted blocs AND returns singletons on independent patches. Otherwise keep P0 (0.85 with its flag), with the constant's derivation str",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "recommendation text only in the note",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "deb0121eaeb68f3a",
+   "claim": "They also agree that no fixed linkage gives a stable partition.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1569-1-fabric-linkage-scope.md",
+   "why": "No-stable-linkage agreement only in note",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "e0067fc6aa420a2a",
+   "claim": "VERDICT: VOID. The RED plant failed again.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "VERDICT VOID; RED C0 fails D1 on W-B12T FAILED",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "e24b9539622746eb",
+   "claim": "P1: full-sample single linkage at 0.70 through compliance/shortlist.clusters, the existing module.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/compliance/shortlist.py",
+   "why": "clusters() exists with 0.70 CLUSTER_LINKAGE default",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "eb84df570a42528a",
+   "claim": "The plant was mis-derived a second time, and the scorer did not fail: the GREEN, ORACLE and CONSTANT plants held.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
+   "why": "GREEN, ORACLE, CONSTANT ok; only RED failed",
+   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+  },
+  {
+   "key": "f49ab6624576b594",
+   "claim": "A settled ruling it re-opens. (a) R-CL-17 rules clustering on DOWNSIDE correlation.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL-17 rules lower-tail downside correlation clustering",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "f7c403ea3bd925bd",
+   "claim": "Step 1 measured it unstable (16/44); it is carried as the measured comparison.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "O1 tail 0.70 patches unchanged mates 16/44",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  },
+  {
+   "key": "f8a32f5aab5c12d0",
+   "claim": "Always 48 on our data.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1569/step1_2026-12-23.txt",
+   "why": "M5 O0 tail 0.85 gives 48 blocs of 48",
+   "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "5feb7bc7-0c1f-4259-8759-af63c0ea6cd1",
+   "cost_usd": 0.37456480000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "4b06a4fb-c11c-47a0-8dc6-1cc54f5407aa",
+   "cost_usd": 0.3145679,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8",
+   "cost_usd": 0.34996350000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "a7f1f750-464e-4b6d-af83-bb7df8a7e475",
+   "cost_usd": 0.32972640000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-23"
+  }
+ ]
+}
