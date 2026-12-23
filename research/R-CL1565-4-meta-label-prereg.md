@@ -104,3 +104,25 @@ ignores cost → reported; expected to raise ML's turnover, not gated).
 
 One seed (20261223) for worlds, permutation and pairs; `--run-on` recorded; no
 clock in any path.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+Gate at 4150310a9 crashed before writing output (MRF `random_state` overflow at
+world seeds ≥ 2^32); fixed at 48b748e2e, no figure or arm changed, nothing read.
+Records: `research/data/R-CL1565-4/planted_first_run_48b748e2e.json`,
+`research/data/R-CL1565-4/plants_first_run_48b748e2e.json`.
+
+- **NOT GREEN.** K1 **RED**: in P-worlds ML − B = −0.29 (se 0.085, t −3.4): the
+  filter skips good bets when the edge is unconditional. K2 **RED**: in C-worlds,
+  built for the filter, ML − B = −0.05 (t −0.68); MRF +0.06 (t 0.99); the no-edge
+  control MP −0.12 (t −1.5). K3 OK (null one-sided rejection 0.033 ≤ 0.103), K4 OK
+  (0 arms moved), K5 OK (gap 3e-16).
+- **Plants:** lookahead-labels RED (9 arm-world positions moved, K4); cost-free RED
+  (gap 0.039, K5); label-free (not gated) C-world ML 0.12 vs B 0.02.
+- **Reading:** the same pattern as sims 2 and 3: at this signal-to-noise, with
+  about 100-200 episodes per fit, a learned filter cannot recover a planted
+  conditional edge and pays for its errors where there is no condition to learn.
+  MRF − MP ≈ +0.18 in C-worlds says the trees learn something; it does not reach
+  B. Consistent with the survey's synthetic E source (≈1/6 of the oracle gain).
+  **Not re-tuned.** The real panel run goes ahead as pre-registered, and its
+  reading is weighed against this RED.
