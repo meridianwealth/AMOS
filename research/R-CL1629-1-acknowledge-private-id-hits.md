@@ -146,3 +146,28 @@ built on his yes; the reasons of section 3 stand (the remote already holds the v
 backup; an exact entry passes nothing else).
 
 **Alternative: K3, keep refusing** (no code change, no backup until he says otherwise).
+
+## 6. Pre-registration (re-registered after the restated step 3, before any gate code)
+
+Supersedes section 4, whose gate was never written. **Gate:** `scripts/mc_r_cl1629_1_ack.py`, committed ALONE
+after this section and not edited before the results. Over each target's REAL outgoing range (remote head by
+ls-remote .. local ref, as `scripts/run_backup.py` reads it), with `private` armed from `private_values` of
+the live tree, it collects the G4 hits once (`backup.scan_range`) and judges them:
+
+- **(a0) as written:** the three section-3 entries through the guard's own `_range_findings`. Expected
+  (reported, not a pass condition): `BackupMisuse` (unknown kind), the finding of section 5.
+- **(a) healthy, the restated recommendation:** the entries validated by `validate_acknowledged` with
+  `private_id` admitted (the proposed two-line change, applied in the gate only, to a copy of the kind set),
+  hits matched by the guard's own `acknowledged_by`. PASS iff both targets are left with 0 G4 hits and the
+  acknowledged list is exactly the three (commit, path, line, kind).
+- **(b) red plants (exactness):** each entry perturbed alone four ways (line + 1, another path, another
+  commit, a wrong value sha256): 12 plants. PASS iff every plant leaves its hit unacknowledged.
+- **(c) disarmed control:** no entries. PASS iff both targets keep their hits (2 repo, 1 vault).
+- **(d) leak:** PASS iff the value occurs nowhere in the gate's output or record.
+
+**Decision rule.** (a), (b), (c), (d) all PASS: the restated recommendation stands. (a) fails: the ask is not
+sent as written; the extra hit is reported. (b) or (c) fails: the gate cannot tell; the ask is held.
+G1/G5 findings are out of scope and not run.
+
+**Record:** `artifacts/R-CL1629-1/gate_2026-12-23.json`. Deterministic: R24 fixed seed 1629, fresh seed the
+run day, used only to order the plants.
