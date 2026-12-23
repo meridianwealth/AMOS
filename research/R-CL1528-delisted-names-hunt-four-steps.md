@@ -85,3 +85,17 @@ Refinements:
 4. **It takes effect only at the next adopted release.** The live release writes no status at all (step 1).
 
 What this does NOT decide: whether keeping or refusing names is a universe act. That classification is Hussain's. This note recommends O3 and treats it as his to rule, because it changes which instruments are hunted.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1528_intake_refusal.py`, committed ALONE after this section and before its results. It replays O3's intake refusal over the live hunt stores and changes nothing. The candidate rule lives in the gate only: a cell `<SYM>-<QUOTE>.CC` is refused when SYM has no pair in the cached Kraken AssetPairs (by base or altname), unless SYM is in the rename map ({EOS: A}), in which case it reads "migrated to A".
+
+- **P1 (plant):** `ACX-USD.CC` (on the July 2026 notice) is REFUSED.
+- **P2 (plant, the rename):** `EOS-USD.CC` reads MIGRATED (to A), not REFUSED. Without the map it would read REFUSED, and that counterfactual is reported.
+- **T1 (twin):** `BTC-USD.CC` is admitted.
+- **T2 (twin, the freshness guard):** a `.US` or `.FOREX` cell is never refused by this rule (its listing is not current).
+- **K1 (reach):** of the hunt rows on the 21 names since 2026-12-10 (`bg_progress.jsonl` dated rows and `bg_parked.jsonl`), the count the rule would refuse at intake. PASS when every row on the 20 genuinely delisted names is refused, and every EOS row reads MIGRATED.
+- **K2 (no loss):** passes (`bg_passes.jsonl`) and paper-registry rows (`data/tester/registry.jsonl`) on any `.CC` name the rule would refuse. PASS when 0: the rule takes nothing the hunt ever passed.
+- **K3 (false refusals on the live crypto set):** of every distinct `.CC` symbol in `bg_progress.jsonl` since 2026-12-10, the count refused, each named. Reported, and FAIL if any refused symbol is on Kraken's AssetPairs under another spelling (read by hand from the list).
+- **Seeds:** deterministic. A bootstrap over the K1 rows reports the refused share with a 95% interval on fixed seeds 1528 and 15281 and one fresh `--seed`, and decides nothing.
+- **Materiality:** K1, K2 or K3 failing on any one name sends the recommendation back to step 3.
