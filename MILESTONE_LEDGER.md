@@ -131260,3 +131260,17 @@ LEFTOVERS:
 - ec6ff710 is not in the running release r20261207-0ba5bb7, so the 74 lapsed approvals still reach creation live — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
+
+## Addendum 1958 — Hussain's direction on exploration: test reinforcement-learning agents and mined (computer-generated) rules under CL-1565, and an exploratory paper lane where the luck correction is not the bar; the lane's exact terms are to be formulated and put to him (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. CL-1565's survey (A11, addenda 1927 and 1944) deferred RL agents and mined rules, because the A-grade literature is against both after costs. He was asked whether to test them anyway, and was told the costs: compute on an overloaded machine, builder time, and the multiple-testing ("luck") problem, under which every counted trial raises the bar for all. He asked "no harm in tsting it though isn't it? adoption can be a choice or we can have both running to compare results?". He was offered testing with every configuration counted, paper-only running beside the current families, nothing live without him, and heavy runs scheduled when the machine is quieter. His answer, verbatim: "we are at a stage where we have now built a powerful machine and need to find the right balance between being too strict and lenient. we have been strict throughout im happy to over look the luck problem because worst coms worst a strategy wouldt perform well on paper its not costing me real money still but atleast we're trying different things".*
+
+RULINGS: none taken as a row ruling. DIRECTION from Hussain, 2026-12-23, verbatim as quoted above. It is carried in two parts:
+(1) CL-1565 continues: A11 tests reinforcement-learning agents and mined rules, each configuration counted and recorded as a trial, with the existing judge run and reported as the comparator, paper only, nothing live without him, and heavy runs scheduled off-peak.
+(2) "Overlook the luck problem" for paper exploration is a change to how candidates reach paper. It touches ruled gates (KC4, BHY, the weekly judge) and §43's separation of paper from live, so its exact terms are NOT read from these words alone. Engineering formulates an "exploratory paper lane" and puts it to him through the four steps: which candidates enter, what bar replaces the luck correction there, the lane's paper capital (none, or notional), how its results are labelled so that no lane result is ever read as edge, and how a lane strategy would ever cross to the ruled live gates, which stay unchanged. Until he rules that formulation, candidates reach paper by the existing gates.
+
+LEFTOVERS:
+- the exploratory paper lane's exact terms, to be formulated and ruled — `LIMIT — ask to be raised`
+- RL and mined-rule tests under CL-1565, each trial counted — `CL-1565`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
