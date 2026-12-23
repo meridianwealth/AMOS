@@ -1,0 +1,10 @@
+{
+ "landed": "CL-1506 FIXED d1709e87 (F284's benchmark_over_bars reads a step across data_defects.seam_indices as UNMEASURED, as ruling 1834 reads a hole), addendum 1896 (19893553, evidence@5086026ef60b), vault ecfab8ca; CL-1554 logged (F284 / A7, door lines 9b7441fc); F03 fold note 9b7441fc marks 1506 DONE. Route: the row's wider claim did not hold on the stores (creation parks MXNZAR 1d on splice_seam, held book drops it under CL-308, the +38.47 is S-BG-7900's own x1001 path step, CL-1397)",
+ "rulings": "none",
+ "provisionals": "CL-1506: an UPWARD unit step in a benchmark window now reads UNMEASURED, so the ruled cash-sized record stands (1834) where today it gave a spurious NO_TIMING_EDGE size 0; never a size above the cash-sized record. Recommendation: keep. Break-test: live census 49 T1 strategies, 0 moved (research/data/R-CL1506/census_live_2026-12-22.txt)",
+ "still_open": "none in F03 (CL-1205, CL-1206, CL-1255 are in F358, not this cluster)",
+ "suite": "closure test-select-5 732 files base 05782aed: 10777 passed, 3 skipped, 5 failed, 6 errors; 11 rerun serially: 10 pass (ENV: git Permission denied in temp repos), 1 test_cl699 fails on A2's mc_cl1484_withholding_basis.py (PEER, CL-1556); live lane 123/123; plants 9 collected (new), 5 RED on HEAD 99d3cc2d, 9/9 with fix",
+ "tests": [
+  "tests/test_cl1506_benchmark_seam.py"
+ ]
+}

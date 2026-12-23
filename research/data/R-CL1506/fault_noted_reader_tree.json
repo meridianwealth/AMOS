@@ -1,0 +1,17 @@
+{
+ "fault": "**[DISPATCH]** The dispatcher's REOPENED reading (and the runner's stale reader) subtract the rows a cluster's fold note disposes by reading that note from the CALLER's own tree, not the working line: `handoff_check.noted_reader()` passes `repo=None`, so `noted_rows` -> `fold_note.check(cluster, root=REPO)` reads the file on the disk of whichever worktree runs the tool. A session whose tree is behind the line reads a just-landed fold as undone, and a cluster whose close is QUEUED reads REOPENED with a fold-noted row named open",
+ "where": "`adaptive_apex/governance/handoff_check.py` (`noted_reader(repo=None)` -> `noted_rows` -> `fold_note.check(cluster, root=repo or REPO)`) `adaptive_apex/governance/dispatcher.py` (`open_rows_reader`: \"less the rows its committed fold note disposes\") `adaptive_apex/governance/fold_note.py` (`check`: `p.read_text`, the tree's working file)",
+ "today": "A hand attempt or stale reading run from a worktree behind the working line reports a finished, fold-noted, close-queued cluster as REOPENED (certain to fail R) and names its fold-noted rows open; the record is right and the reading is wrong, so the assistant and the owner chase a phantom reopen",
+ "evidence": "measured 2026-12-23 by session A8 (F03 / CL-1506): F03's fold note marking 1506 DONE landed at 9b7441fc on the working line 2026-12-22 23:50:43Z, before close F03-20261222T235456Z-629 was submitted; amos-assistant then relayed a hand attempt reading \"REOPENED: its close F03-20261222T235456Z-629 is QUEUED while CL-1506 is open\". noted_rows('F03-DATA-GATE-GATES-NOTHING', {1171,1483,1506}, repo=tree): wt-amos-assistant (HEAD d1709e87) -> ['1171','1483']; wt-A12 (a1d93a1f) -> ['1171','1483']; the live tree -> ['1171','1483','1506']. 15 of 19 worktrees carry the stale note (git worktree list, 2026-12-23). From the live tree the same reader reads F03 open rows [] (CLOSING); LIVE INSTANCE 2026-12-23 (relayed by amos-assistant): its first hand of F238 to A8 was REFUSED as \"F03 REOPENED\" because its tree wt-amos-assistant (HEAD d1709e87) held the fold note without 1506; after `tools/worktree.py sync` the same hand went through",
+ "why": "The reading the dispatcher hands work on depends on which tree asked, not on the record: a fold that has landed reads undone from every tree not yet synced, which re-creates CL-1019's phantom REOPENED by another route",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "design: a committed-record reader reads the caller's worktree file, not the working line",
+ "owner_module": "adaptive_apex/governance/handoff_check.py",
+ "cluster": "F238-WC-HEAD-DISAGREE",
+ "break_tests": {
+  "F233-CLOSE-LOCALISATION-COST": "unrelated: F233#1 attacked locating a red test absent at the window start; this fault is which tree's fold note the open-row reader reads",
+  "F238-WC-HEAD-DISAGREE": "unrelated: F238#1 compared the VAULT governing text across its two copies; this is the REPO fold note read from the caller's worktree, a copy that break test's world never held"
+ }
+}

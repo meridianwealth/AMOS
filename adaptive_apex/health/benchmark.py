@@ -4204,6 +4204,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1561": "K05",
     # the provisionals confirm reader binds by addendum number only
     "CL-1562": "K00:design",
+    # design: a committed-record reader reads the caller's worktree file, not
+    # the working line
+    "CL-1563": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
