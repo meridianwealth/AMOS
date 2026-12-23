@@ -4210,6 +4210,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the shared copy's merge base is chosen older than the copy because an
     # in-place edit scores as a missed landing
     "CL-1564": "K05",
+    # the search space's own shape: which techniques the pre-registered family
+    # set should contain (addendum 1914)
+    "CL-1565": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
