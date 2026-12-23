@@ -80,7 +80,31 @@ def _release(cluster, *, by, on, why, root=None):
     return AS.release(cluster, by=by, on=on, why=why, root=root)
 
 
-def act(d, *, live, now, run=None, dispatch=None, release=None, record=None) -> str:
+def _live_agents():
+    rc, out = _run(["claude", "agents", "--json"])
+    if rc != 0:
+        raise RuntimeError(f"claude agents --json exit {rc}: {out[-200:]}")
+    return L.json_agents(out)
+
+
+def _wait_gone(d, agents, sleep):
+    """F252, 2026-12-23: the stopped job's exit CONFIRMED before the start. [] when nothing that keeps the launch
+    from starting is listed; else what is still listed after `STOP_POLLS` reads (an unreadable list counts as still
+    listed: nothing is started on a reading we do not have)."""
+    left = ["(not yet read)"]
+    for i in range(L.STOP_POLLS):
+        try:
+            left = L.still_listed(agents(), d)
+        except Exception as exc:                                # noqa: BLE001 - unread is not gone
+            left = [f"the agents list unread: {exc}"[:200]]
+        if not left:
+            return []
+        if i + 1 < L.STOP_POLLS:
+            sleep(L.STOP_POLL_S)
+    return left
+
+
+def act(d, *, live, now, run=None, dispatch=None, release=None, record=None, agents=None, sleep=None) -> str:
     """One LAUNCH decision acted on: the hand if owed, `claude stop <job id>`, `claude --bg -n <name>
     "/build-method"`, one row of the launch record. Returns the verb recorded.
 
@@ -88,8 +112,15 @@ def act(d, *, live, now, run=None, dispatch=None, release=None, record=None) -> 
     `assignments.release` (CL-756: ends the hand without claiming a finish), so the session is not left holding a
     cluster it never started and the one-hand rule does not refuse its next hand (F330 stayed with A11 after the
     14:25Z failure). A `handed` hand was the dispatcher's before this launch and is kept. The release is recorded
-    on the row (`hand_released`); a refused release is named there too, never swallowed."""
+    on the row (`hand_released`); a refused release is named there too, never swallowed.
+
+    F252, 2026-12-23 ~18:50Z (session A15; amos-assistant: "stopped cb940102" at 17:55Z, alive and idle at 18:40Z,
+    two A12s in wt-A12): the stop is CONFIRMED before the start (`_wait_gone`): the live agents are read up to
+    `launcher.STOP_POLLS` times, and while the stopped job or any live agent bearing the session's name is listed,
+    or the list cannot be read, nothing is started and the launch is FAILED (its pick given back, as above)."""
     run = run or _run
+    agents = agents or _live_agents
+    sleep = sleep or time.sleep
     dispatch = dispatch or _dispatch
     release = release or _release
     record = record or L.record
@@ -105,6 +136,12 @@ def act(d, *, live, now, run=None, dispatch=None, release=None, record=None) -> 
         print(f"  hand refused, nothing launched: {exc}")
         return L.SKIPPED
     rc, words = run(d.stop_argv())
+    if rc == 0:
+        left = _wait_gone(d, agents, sleep)
+        if left:
+            rc, words = 1, words + (f"\nNOT STARTED: {d.session} still listed by claude agents after the stop "
+                                    f"({', '.join(left)}; {L.STOP_POLLS} reads {L.STOP_POLL_S:g} s apart): a second "
+                                    f"session in one tree is refused (CL-1553), so nothing was started")
     if rc == 0:
         rc, w2 = run(d.start_argv(), cwd=d.tree)
         words += "\n" + w2

@@ -132,9 +132,16 @@ def _edge():
 
 
 class _World:
-    def __init__(self, stop_rc=0, start_rc=0):
-        self.calls, self.rows, self.released = [], [], []
+    def __init__(self, stop_rc=0, start_rc=0, listed=()):
+        self.calls, self.rows, self.released, self.sleeps = [], [], [], []
         self.stop_rc, self.start_rc = stop_rc, start_rc
+        self.listed = list(listed)          # one agents list per read after the stop; [] once exhausted
+
+    def agents(self):
+        return self.listed.pop(0) if self.listed else []
+
+    def sleep(self, s):
+        self.sleeps.append(s)
 
     def run(self, argv, cwd=None, timeout=120):
         self.calls.append(argv)
@@ -162,7 +169,7 @@ def _launch(kind):
 def _act(w, d):
     T = _edge()
     return T.act(d, live="LIVE", now=ts("2026-12-23T14:25:02Z"), run=w.run, dispatch=w.dispatch,
-                 release=w.release, record=w.record)
+                 release=w.release, record=w.record, agents=w.agents, sleep=w.sleep)
 
 
 def test_plant_a_failed_launch_gives_back_the_hand_it_made():
@@ -205,3 +212,41 @@ def test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line():
 def test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id():
     assert L.new_job_id("  claude stop 58455ce6      stop this session\n") == ""
     assert L.new_job_id("") == ""
+
+
+# ------------------------------------------------------------------ the stop is confirmed before the start (18:40Z)
+OLD_A11 = {"name": "A11", "id": "86b94658", "sessionId": "uuid-a11", "kind": "background", "status": "idle"}
+
+
+def test_plant_a_stopped_job_still_listed_is_never_joined_by_a_second_session():
+    """amos-assistant, 2026-12-23: 'stopped cb940102' was printed at 17:55Z and the job was alive and idle at 18:40Z;
+    the launcher had started 7513a9c3 beside it, two A12s in wt-A12. Still listed on every read: nothing starts."""
+    w = _World(listed=[[OLD_A11]] * L.STOP_POLLS)
+    _act(w, _launch("pick"))
+    assert not any(c[:2] == ["claude", "--bg"] for c in w.calls), w.calls
+    assert [r["verb"] for r in w.rows] == [L.FAILED] and "NOT STARTED" in w.rows[0]["words"]
+    assert len(w.released) == 1                     # the pick it made is given back
+    assert len(w.sleeps) == L.STOP_POLLS - 1
+
+
+def test_plant_a_namesake_still_listed_after_the_stop_starts_nothing():
+    other = dict(OLD_A11, id="ffff0000", sessionId="uuid-other")
+    w = _World(listed=[[other]] * L.STOP_POLLS)
+    _act(w, _launch("handed"))
+    assert [r["verb"] for r in w.rows] == [L.FAILED] and w.released == []
+
+
+def test_twin_a_job_that_exits_on_the_third_read_is_started():
+    w = _World(listed=[[OLD_A11], [OLD_A11]])
+    _act(w, _launch("pick"))
+    assert [r["verb"] for r in w.rows] == [L.STARTED] and w.released == []
+    assert len(w.sleeps) == 2 and any(c[:2] == ["claude", "--bg"] for c in w.calls)
+
+
+def test_twin_an_unreadable_agents_list_is_not_read_as_gone():
+    w = _World()
+    def boom():
+        raise RuntimeError("claude agents --json exit 1")
+    w.agents = boom
+    _act(w, _launch("handed"))
+    assert [r["verb"] for r in w.rows] == [L.FAILED] and "unread" in w.rows[0]["words"]

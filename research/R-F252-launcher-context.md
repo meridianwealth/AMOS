@@ -137,3 +137,25 @@ from the "backgrounded" line, "" when none was printed. Plant
 `test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line` RED on HEAD 4d941364 (HEAD's source loaded,
 no checkout: `research/data/R-F252-busy/new_id_plant_on_head_5405b6e3.txt`), twin
 `test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id`; 30/30 on the two launcher test files.
+
+## Dated addition, 2026-12-23 ~18:55Z: the stop confirmed before the start
+
+amos-assistant: at 17:55Z the launch record shows *"stopped cb940102"* for A12 and a start of 7513a9c3, but job
+cb940102 (sessionId a116de7c) was alive and idle at 18:40Z: two A12s in wt-A12, so CL-1553's one-tree rule refused
+A12's claims until the assistant ran `claude stop cb940102` by hand. FILE and QUOTE: `tools/launcher.py` `act`,
+`rc, words = run(d.stop_argv())` then `if rc == 0: rc, w2 = run(d.start_argv(), cwd=d.tree)`: the stop's exit code
+was read as the job's exit. Measured at ~18:45Z (`claude agents --json`): no duplicate left (A8, A10, A12 one
+each); A8 and A10 were launched a second time at 18:15Z, each on a WAITING-CLEAR its fresh context declared at
+18:03-18:04Z, which is the ruled behaviour (reported, not built on). `claude agents --help`: *"--all With --json:
+also include completed background sessions"*, so a job listed without `--all` is live.
+
+Differential: (a) `claude stop` returns before the job exits (asynchronous); (b) the stop failed silently. Either
+way the mechanism is the same: the start must wait on the job's ABSENCE, never on the stop's exit code. Built:
+`launcher.still_listed` (the stopped job by id or sessionId, or any live agent bearing the name) and
+`tools/launcher._wait_gone` (up to `STOP_POLLS` = 20 reads, `STOP_POLL_S` = 3 s apart, chosen a priori: a minute
+covers a session finishing its last tool call; on running out nothing starts and the launch is FAILED, so the number
+moves only a tick's wait, never what is decided). An unreadable list is not read as gone. Plants
+`test_plant_a_stopped_job_still_listed_is_never_joined_by_a_second_session`,
+`test_plant_a_namesake_still_listed_after_the_stop_starts_nothing`; twins `..._exits_on_the_third_read_is_started`,
+`..._unreadable_agents_list_is_not_read_as_gone`. On HEAD a898b035 HEAD's `act` started a second session beside a
+job listed on every read (`research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt`); 34/34 after.

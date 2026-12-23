@@ -264,6 +264,27 @@ def skip_worth_recording(d: Decision, launches: Sequence[Mapping]) -> bool:
     return not mine or mine[-1].get("reason") != d.reason or mine[-1].get("verb") != SKIPPED
 
 
+#: F252, 2026-12-23 (session A15; amos-assistant's finding: at 17:55Z `claude stop cb940102` printed "stopped
+#: cb940102" and the job was still alive and idle at 18:40Z, so two A12s ran in wt-A12 and CL-1553 refused A12's
+#: claims). After the stop the edge reads the live agents up to STOP_POLLS times, STOP_POLL_S apart, and starts
+#: nothing while the stopped job, or any live agent bearing the session's name, is still listed. CHOSEN A PRIORI
+#: (R1): 20 polls 3 s apart (a minute) covers a session finishing its last tool call; NOT a decision-path number in
+#: the sense of FIX_DRILL step 6: on running out, nothing is started, the launch is recorded FAILED (held, and its
+#: hand given back), so the number moves only how long a tick waits, never what is decided.
+STOP_POLLS, STOP_POLL_S = 20, 3.0
+
+
+def still_listed(agents: Sequence[Mapping], d: "Decision") -> List[str]:
+    """The live agents that keep a launch from starting: the stopped job itself (its job `id` or its `sessionId`),
+    or ANY live agent bearing the session's name. `claude agents --json` without `--all` lists live jobs only."""
+    out = []
+    for a in agents:
+        if (d.agent_id and a.get("id") == d.agent_id) or (d.session_id and a.get("sessionId") == d.session_id) \
+                or a.get("name") == d.session:
+            out.append(str(a.get("id") or a.get("sessionId") or a.get("pid")))
+    return out
+
+
 _BACKGROUNDED = re.compile(r"^\s*backgrounded\s*·\s*([0-9a-f]{6,})\b", re.M)
 
 

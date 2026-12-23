@@ -1,0 +1,21 @@
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on e78ccc085, re-applied onto the line's 9a4b83cf5 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 9a4b83cf5
+  MILESTONE_LEDGER.md  +32 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-jbo1r5tr\ledger-rebased
+    bytes 13,074,385 -> 13,081,484, CR 107,746 -> 107,746, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/launches_rows_20261223.jsonl  +18 -0  from worktree
+    bytes 0 -> 8,695, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/safe_commit_door.out  +45 -0  from worktree
+    bytes 0 -> 3,457, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED a898b0357ab6e64ba32f8bc6f5520acbbf711444 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to a898b0357
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-F252-busy/launches_rows_20261223.jsonl: CREATED
+  shared tree research/data/R-F252-busy/safe_commit_door.out: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

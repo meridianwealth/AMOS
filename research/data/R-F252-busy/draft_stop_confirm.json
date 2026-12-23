@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The hands-off launcher starts a session's fresh context beside its old one: `tools/launcher.py` `act` reads `claude stop`'s exit code as the stopped job's exit and starts at once, so a job still alive after the stop leaves two sessions of one name in one worktree, and CL-1553's one-tree rule then refuses that builder's claims, commits and closes",
+ "where": "`tools/launcher.py` (`act`: `rc, words = run(d.stop_argv())` then `if rc == 0: rc, w2 = run(d.start_argv(), cwd=d.tree)`, no read of the live agents between) `adaptive_apex/governance/launcher.py` (`argv_stop`, `argv_start`)",
+ "today": "The launch is recorded STARTED and the old job keeps running idle in the same worktree; the new context cannot claim (CL-1553 refuses: one builder in one worktree) and nothing says why until someone stops the old job by hand.",
+ "evidence": "reported by amos-assistant 2026-12-23 ~18:45Z: the live launch record holds A12 at 17:55:01Z verb started, words 'stopped cb940102' then 'backgrounded · 7513a9c3 · A12'; job cb940102 (sessionId a116de7c) was still alive and idle at 18:40Z, two A12s in wt-A12; the assistant ran claude stop cb940102 by hand. A12's state row 18:34:03Z declares WAITING-EVENT on that stop. Copied rows: research/data/R-F252-busy/launches_rows_20261223.jsonl. On HEAD a898b035 act started a second session beside a job listed on every read (research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt).",
+ "why": "The launcher exists to replace Hussain's /clear; a launch that leaves the old context alive in the same tree blocks the very builder it restarted (its claims refused) and can run two contexts on one hand.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "an act's return code read as the state it should produce (a stop's exit as the job's exit)",
+ "owner_module": "tools/launcher.py",
+ "cluster": "F252-HANDSOFF-LAUNCHER"
+}
