@@ -3702,6 +3702,9 @@ CL_DISPOSITION: dict = {
     # UNKNOWN/SUBMITTED (build aed094e8, addendum 1976, vault 586a4db)
     "1510": FOLDED_DONE,
     "1254": FOLDED_DONE,
+    # F268 (session A3, 2026-12-23, ledger addendum 1978): CL-1344 the broker bar reader refuses a
+    # non-finite, inconsistent, duplicated or wrong-pair read by name. Build a4ab09a6, vault 3f4174b
+    "1344": FOLDED_DONE,
 }
 
 

@@ -3133,6 +3133,7 @@ FOLDED_CL_IDS = frozenset({
     "1604",  # FOLDED_DONE - a declared token migration recorded with its successor, not as an exit (F314, 854acd08, addendum 1967)
     "1510",  # FOLDED_DONE - T2's order edge refuses a quote over 20% from the decision price (F268, d178a70f, addendum 1954)
     "1254",  # FOLDED_DONE - an IBKR answer with no order id raises a may-exist submit error (F268, aed094e8, addendum 1976)
+    "1344",  # FOLDED_DONE - the broker bar reader refuses a non-finite, inconsistent, duplicated or wrong-pair read (F268, a4ab09a6, addendum 1978)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
