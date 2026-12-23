@@ -1,0 +1,8 @@
+all   full: M 48  PR   9.40  Nyholt  43.90  Li-Ji  32.00  top eig 14.39  min eig 0.151  negatives 0
+all   tail: M 48  PR   6.86  Nyholt  42.00  Li-Ji  31.23  top eig 17.19  min eig -0.711  negatives 3
+half1 full: M 44  PR   8.97  Nyholt  40.10  Li-Ji  30.61  top eig 13.56  min eig -0.307  negatives 1
+half1 tail: M 44  PR   9.15  Nyholt  40.19  Li-Ji  31.61  top eig 13.13  min eig -0.347  negatives 3
+half2 full: M 48  PR   7.62  Nyholt  42.70  Li-Ji  29.00  top eig 16.25  min eig 0.107  negatives 0
+half2 tail: M 48  PR   4.65  Nyholt  38.68  Li-Ji  26.44  top eig 21.40  min eig -0.864  negatives 4
+null  full: M 48  PR  47.69  Nyholt  47.99  Li-Ji  48.00  top eig 1.23  min eig 0.804  negatives 0
+null  tail: M 48  PR  35.35  Nyholt  47.64  Li-Ji  46.94  top eig 2.36  min eig -0.285  negatives 3

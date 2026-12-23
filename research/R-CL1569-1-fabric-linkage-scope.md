@@ -2,7 +2,7 @@
 
 Session A14, worktree wt-A14, cluster F359-FABRIC-TAXONOMY-LINKAGE-SCOPE (handed by amos-assistant 2026-12-23). The row carries ruling YES: `FABRIC_TAIL_LINKAGE` is an a-priori figure in a decision path (the taxonomy cut and P-R15's effective patch count), and moving it is Hussain's call. This note brings that ruling to him READY. Nothing is built before he rules.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Ruling asked here:
 - **R-CL1569-1**: what may the fabric's return taxonomy and P-R15's effective patch count be cut with on PATCH baskets, now that the stated linkage 0.85 cuts nothing?
@@ -108,3 +108,51 @@ Stability is read on two calendar halves cut at one date for every basket (2011-
 No fixed single-linkage threshold is both outside the noise band and below the strongest real link. The noise max reaches 0.58, the real max is 0.787, the real chain forms at 0.70, and the halves disagree at every level that groups anything. ONC finds structure in noise. The one estimator with no threshold, PR, is stable in sign (far below its null 36) and differs between halves by a factor of two on the tail matrix.
 
 The question that step 2 has to answer from sources: is there a published route to an effective count for correlated series that is (a) threshold-free or noise-calibrated, and (b) separate from the PARTITION that P-R20's drift record needs?
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Each source was fetched to the job scratchpad and read in full. Each is cited by URL and the sha256 prefix of the bytes read. The texts are not committed. Grades are on addendum 411's scale.
+
+| source | what it is | grade | bytes read |
+|---|---|---|---|
+| Boyer, Gibson & Loretan, "Pitfalls in tests for changes in correlations", Fed IFDP 597 (1997, rev. 1999), https://www.federalreserve.gov/pubs/ifdp/1997/597/ifdp597.pdf | a theorem with proof (App. A), tables, an FX illustration | **B**: an unrefereed discussion paper; sells nothing (central-bank staff); its Theorem 1 is reproduced by step 1's M2 | f70113bb0713bf72 |
+| Nyholt, "A simple correction for multiple testing for SNPs in linkage disequilibrium with each other", Am J Hum Genet 74:765-769 (2004), https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1181954/ | eigenvalue-variance effective number, checked against 50,000 permutations | **A**: peer-reviewed; replicated on the same eigenvalues by Li & Ji (2005) Table 1 | 35dc41071d42f1e9 |
+| Li & Ji, "Adjusting multiple testing in multilocus analyses using the eigenvalues of a correlation matrix", Heredity 95:221-227 (2005), https://www.nature.com/articles/6800717 | a corrected effective number, checked against permutation | **A**: peer-reviewed, permutation-validated. **Argues the other way** against Nyholt/Cheverud | 1ec24051a80d7551 |
+| Higham, "Computing the nearest correlation matrix: a problem from finance", IMA J Numer Anal 22:329-343 (2002); preprint MIMS EPrint 2006.70, https://eprints.maths.manchester.ac.uk/232/1/paper3.pdf | why a pairwise-built matrix is not a correlation matrix, and the repair | **A**: peer-reviewed, with proofs | 65f31d5557693fb7 |
+| Longin & Solnik, "Extreme correlation of international equity markets", J Finance 56 (2001) | the tail-correlation asymmetry `tail_correlation.py` cites | **NOT USED**: not read in full this session | — |
+| López de Prado & Lewis, "Detection of false investment strategies using unsupervised learning methods", Quantitative Finance 19 (2019) | ONC, the creation loop's default | **NOT USED**: full text not obtained (asked of amos-assistant). ONC's behaviour is measured on our stores in step 1 instead | — |
+| Burns, Engle & Mezrich, "Correlations and volatilities of asynchronous data", J Derivatives (1998) | cross-market clock attenuation | **NOT USED**: paywalled, not read. The clock effect is measured in step 1 (M4) | — |
+
+**Boyer, Gibson & Loretan, against O0 and O2 (a linkage read off the tail estimator).** Their Theorem 1: for a bivariate normal pair, the correlation conditional on `x` lying in a set A is *"ρ_A = ρ (ρ² + (1 − ρ²) Var(x)/Var(x | x ∈ A))^(−1/2)"*, so |ρ_A| is below |ρ| whenever the conditioning set narrows x's variance. Their Table 1 puts a true 0.95 at **.781** conditional on x in its lowest decile, and a true 0.50 at **.231**. Their conclusion: *"This result is a direct consequence of the (implicit) selection bias that occurs when a sample is split according to the realized or observed values alone."* Footnote 3 states that they do not treat the JOINT event (both legs below), which is the one our estimator uses. Step 1's M2 measured that case: a Gaussian 0.70 reads 0.47 and a 0.9 reads 0.725. **What this does to the options:** a tail figure is not on the full-sample scale, and no fixed mapping between the two exists without a model of the joint distribution. The 0.85's derivation ("0.70 full maps to ~0.85 tail") assumed such a mapping, and the theorem gives it the opposite sign for any ρ that would matter. This is the analytic reason behind step 1's finding.
+
+**Nyholt (2004), toward O4 (a count without a threshold).** *"if no correlation exists among variables, all of the λs will be equal to one, and the set of λs will have no variance"*. Hence *"the ratio of observed eigenvalue variance, Var(λobs), to its maximum (M) gives the proportional reduction in the number of variables in a set"*. Checked against 50,000 permutations: *"the Meff-Šidák rate, although slightly conservative in the presence of higher order intermarker LD (i.e., very strong LD across >2 SNPs) provides a good approximation to the permuted rate."* (Keavney data: thresholds .005 Šidák, .011 Meff, .015 permutation.) **This is a published effective number of independent CHANCES for multiplicity control.** It is the object P-R15's winner's-curse denominator names, and it needs no linkage.
+
+**Li & Ji (2005), arguing against Nyholt on our shape of data.** *"our experience suggests that Cheverud's (2001) estimate of Meff is overly large, especially when there are a substantial number of moderately correlated tests."* Their Equation 5 counts each eigenvalue's integral part as whole tests and its fractional part as a partial test. Checked against permutation, it held the error rate where Equation 1 (Nyholt's) did not in multilocus data. Our baskets are exactly that shape: 936 pairs, median tail 0.366, most in 0.1-0.5. **What it does to O4:** the choice of formula is not neutral. The two disagree by about 40% on our matrix (below).
+
+**Higham (2002), against O4 on the tail matrix.** *"One way to deal with this problem is to compute the sample correlations of pairs of stocks using data drawn only from the days on which both stocks have data available. The resulting matrix of correlations will be only an approximate correlation matrix, because it has been built from inconsistent data sets."* That is exactly how `tail_correlations` builds its pairs (pairwise-aligned days, and a different joint-exceedance subset per pair). Higham's remedy is the nearest correlation matrix by Dykstra-corrected alternating projections (his Algorithm 3.3). **What it does to O4:** a spectrum read off the raw pairwise matrix is not a spectrum of any joint distribution. On the tail matrix it is badly so (3 to 4 negative eigenvalues, min −0.71 to −0.86). On the full-sample matrix it is mild (min +0.151 on all dates; one negative, −0.307, in the first calendar half).
+
+### 2.1 What the sources' formulas read on our matrices
+
+Driver `research/data/R-CL1569/step2.py`, record `research/data/R-CL1569/step2_2026-12-23.txt` (sha256 prefix 764ac8293082a28f). Same baskets, same calendar halves (cut 2011-05-11), the shuffled null at seed 20261223.
+
+| matrix | PR (CL-18) | Nyholt | Li & Ji | negative eigenvalues |
+|---|---|---|---|---|
+| full-sample, all dates | 9.40 | 43.90 | 32.00 | 0 |
+| full-sample, half 1 / half 2 | 8.97 / 7.62 | 40.10 / 42.70 | 30.61 / 29.00 | 1 / 0 |
+| tail, all dates | 6.86 | 42.00 | 31.23 | 3 |
+| tail, half 1 / half 2 | 9.15 / 4.65 | 40.19 / 38.68 | 31.61 / 26.44 | 3 / 4 |
+| full-sample, shuffled null | 47.69 | 47.99 | 48.00 | 0 |
+| tail, shuffled null | 35.35 | 47.64 | 46.94 | 3 |
+
+What it says:
+- On the null, the full-sample matrix gives every formula its right answer, about 48. The tail matrix's PR drops to 35 on pure noise, so **the tail matrix carries its own noise floor into any count read off it**.
+- PR answers a different question from the multiplicity formulas: CL-18 uses it for *"how many directions matter"*, and it reads 9.4. The two published multiplicity formulas read 32 (Li & Ji) and 44 (Nyholt). Li & Ji's argument applies to our shape.
+- The full-sample Li & Ji count is stable across halves (30.6, 29.0). The tail-matrix PR is not (9.15, 4.65).
+
+### 2.2 What step 2 does to the step-1 options
+
+- **O0 (0.85)** is refuted analytically, not only measured: Boyer et al. show the tail figure sits below the full-sample one for any ρ that matters, so the "~double" mapping cannot hold where the threshold lives.
+- **O1, O2 (a lower fixed linkage)**: no source supplies a mapping from full-sample to tail at the top. A number chosen between the noise max (0.58) and the real max (0.787) would be grade E with a measured instability (step 1).
+- **O3 (ONC)**: no full text read, so nothing in the literature rescues it. On our stores it splits noise into 26 blocs.
+- **O4 (a spectral count)**: supported for P-R15's denominator by two A sources, on the FULL-SAMPLE matrix (PSD, null-unbiased). The formula is contested (Li & Ji against Nyholt), and the transfer from SNP tests to patch baskets is out of the sources' scope (R4 step 3). The tail matrix needs Higham's repair before any spectrum is read, and even then its null floor is about 35 of 48.
+- **P-R20's drift record needs a PARTITION, not a count**, and no source read here supplies one that is stable on our data. Step 3 has to keep the two apart.
