@@ -131052,3 +131052,41 @@ LEFTOVERS:
 - F341 carries no lens-record break test; A1's seven items stand in the note only — `LIMIT — not prescribed after the fact, R-CL881-1 advisory`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
+
+## Addendum 1950 — F249 / CL-1602, CL-1079 FIXED at 9647b333: ask_readiness G1 admits, beside a gate in its own commit, a path PROVEN unable to change what the gate runs (the commit's own message file; the gate's own NON_RECORD_SITES entry the commit guard requires), by an allow-list shown in the verdict; every other path stays a finding (session A11, worktree wt-A11, 2026-12-23)
+
+Session A11, worktree wt-A11, 2026-12-23. CL-1602 was logged by A4 (F118 / CL-1468) into F249-ASK-READINESS-UNREADABLE-NO-CURE, assigned to A11 by amos-assistant; CL-1079 (A6, F104 / CL-1073, OPEN since 2026-12-04) is the same code and the same gap and is built with it. Both are register rows, so `scripts/fix_loop.py take` refuses them; the drill's sections are kept in the note `research/R-CL1602-g1-inert-admission.md`, as for CL-1042 and CL-1060 (addenda 1579, 1607).
+
+**The gap (R3).**
+- **Missing:** a reading, from git, of which extra paths in a gate's commit are PROVEN unable to change what the gate runs.
+- **What the system does today in its absence:** G1 (`alone = re.compile(r"scripts/mc_[A-Za-z0-9_]+\.py")`) read every other path as a breach. R-CL1468-2's complete round-2 result (cccd34fd) read NOT READY with the sole finding *"G1: the gate scripts/mc_rcl1468_2_census_window.py's commit 86bb2c5c also carries research/cl1468/commit_msg_gate_repair.txt; the gate is committed alone"*; A4's cure was a docstring-only re-commit (c5213cd7) and a third 10-hour run. For CL-1079 two owners contradict (R4 clause a): `commit_guard.py` requires *"declare it in NON_RECORD_SITES in this same commit"* and G1 forbids it.
+
+**What was built (9647b333).**
+- `adaptive_apex/governance/ask_readiness.py`: `judge(..., admit=)` asks, for each other path, why it is proven inert, and shows each admission as `admitted`. `admission_reader(root)` is an ALLOW-LIST of two classes read from git: (1) the commit's own message file: `is_message_file`, its lines are the message less trailer lines the commit route adds within the final paragraph (safe_commit inserts `Commit-Route: safe_commit` before a closing `Tests:` line and appends its session trailers); not a .py, not under a code root, not named by the gate's source; (2) the gate's own `NON_RECORD_SITES` entry: `table_entry_only`, the module text outside the table identical, no entry removed, only keys of gates this commit carries added or changed; the gate's source does not name `NON_RECORD_SITES`. Unreadable means not admitted.
+- **What it does that the check does not require:** every admission is shown with its reason and commit, so the assistant sees what rode with the gate; it is tied to the commit guard's own requirement rather than a path pattern; without the reader `judge` reads exactly as before (fails closed).
+
+**Measured (derived from data: every `research/R-*.md` at c5213cd7b, read by `AR.check` with the shipped and the fixed module; `research/data/R-CL1602/census_g1_other.py`, rows `research/data/R-CL1602/census_before_c5213cd7b.jsonl` and `census_after_c5213cd7b.jsonl`).**
+- Before: 1,010 notes, 0 errors, 204 READY; 25 notes carry a G1 "also carries" finding, sole for one.
+- After: 1,010 notes, 0 errors, 205 READY. Two notes moved, none READY to NOT READY: `research/R-CL1468-2-j5-moving-level-four-steps.md` NOT READY -> READY (A4's round-2 result stands; round 3 was not needed for G1); `research/R-CL780-2-panel-alarm-four-steps.md` loses its gate_report.py finding (81050ecf, the CL-1079 shape) and stays NOT READY on V1 alone (no verify record), not this row's. The other 24 notes keep their findings: code, the note itself, artifacts or tests beside the gate.
+
+**Research (graded, note section "Research").** Saltzer & Schroeder 1975, Proc. IEEE (A, full text): *"Base access decisions on permission rather than exclusion."* Sandve et al. 2013, PLoS Comput Biol (A, full text): *"Even the slightest change to a computer program can have large intended or unintended consequences."* AGAINST, the strict side: SLSA v1.2 "Verifying artifacts" (B, OpenSSF specification, sells nothing): *"Any unrecognized `externalParameters` SHOULD cause verification to fail."*, which also permits *"an approved list"*. Nosek et al. 2018 PNAS: NOT USED (full text unreachable). None addresses commit hygiene; the inertness proofs are ours.
+
+**Tests.**
+- `tests/test_cl1602_g1_admits_inert_files.py` (new): 14 collected, 14 passed. On c5213cd7b, before the fix: 4 failed (the four RED plants, incl. the live R-CL1468-2 at cccd34fd), 10 passed (every twin green).
+- Obvious fix refuted: "admit any non-.py path outside the code roots" fails 3 of the 9 twins (`research/data/R-CL1602/obvious_fix.txt`).
+- Focused (`tools/suite_time.py focused --paths` ask_readiness.py and the new test `--run`; selector test-select-5, 11 test files): 147 passed, 0 failed; pytest printed no collected figure.
+- Break test F249-ASK-READINESS-UNREADABLE-NO-CURE#2 performed (note): the check's own claim attacked, each way a co-committed file could change the run keeps its finding.
+
+RULINGS: none yet; none needed. No figure, threshold or ruling moves.
+
+LEFTOVERS:
+- a LEGACY-set removal the commit guard requires in a gate's commit is not admitted, no instance measured — `LIMIT — no instance on our stores`
+- a gate that builds a file name at run time could read a message file it does not name; equality to the commit message is the guard — `LIMIT — stated in the note`
+- CL-1602's door lines and vault row are A4's to land; its fold disposition follows them — `PEER — A4 holds the CL-1602 door record`
+
+FILES:
+- `adaptive_apex/governance/ask_readiness.py`;
+- `tests/test_cl1602_g1_admits_inert_files.py` (new);
+- `research/R-CL1602-g1-inert-admission.md` (new);
+- `research/data/R-CL1602/` (census script and rows, obvious-fix run, new);
+- `MILESTONE_LEDGER.md` (this addendum).

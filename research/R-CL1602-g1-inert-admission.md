@@ -114,8 +114,19 @@ No source addresses git commit hygiene directly; none says how to prove a class 
 ## Measured on this tree
 
 Derived from data: every `research/R-*.md` at c5213cd7b, read by `AR.check` with the shipped module
-(before) and the fixed module (after), `research/data/R-CL1602/census_g1_other.py`. Results are recorded
-below when both runs finish.
+(before) and the fixed module (after), `research/data/R-CL1602/census_g1_other.py`; rows in
+`research/data/R-CL1602/census_before_c5213cd7b.jsonl` and `census_after_c5213cd7b.jsonl`.
+
+- **Before:** 1,010 notes, 0 errors, 204 READY. 25 notes carry a G1 "also carries" finding; for one,
+  R-CL1468-2 (86bb2c5c, the message file), it is the sole finding. The other 24 carry code, the note itself,
+  artifacts or tests beside the gate, which the fix leaves as findings.
+- **After:** 1,010 notes, 0 errors, 205 READY. **Two notes moved, none READY to NOT READY:**
+  R-CL1468-2 NOT READY -> READY (the message-file finding gone; A4's round-2 result cccd34fd stands);
+  R-CL780-2 loses *"G1: the gate scripts/mc_cl780_2_panel_alarm.py's commit 81050ecf also carries
+  adaptive_apex/governance/gate_report.py"* (the CL-1079 shape, the gate's own NON_RECORD_SITES entry) and
+  stays NOT READY on its V1 finding alone (no verify record), which is not this row's.
+- CL-1079's own instance (8157d7a5, CL-1073) is not read at any rev today: the gate was re-committed alone
+  at 5aeeae78, so its newest commit by the results is that one. The scratch plant carries the shape.
 
 ## Simulation
 
