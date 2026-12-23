@@ -48,6 +48,7 @@ import argparse
 import datetime as _dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -242,27 +243,79 @@ def receipts_for(work: str, run_on: str) -> Dict[str, str]:
 #: line on every blast since the copies carried the live stores (2026-12-02).
 STATE_COUPLED = ("HC.daemon_code", "WATCH.heartbeat")
 
+#: F74 / CL-1628 (2026-12-23): question FAMILIES coupled to live state, by
+#: prefix. `HC.governance.assignments.*` reads the dispatch board: one question
+#: per held cluster (`STALL.F123-...`, `SECOND_LOOK.F197-...`), so the question
+#: SET itself changes with the board between the two copies' nightlies, not
+#: with the commit. Measured: f236_402a4214_2026-12-23 had 55 such rows in
+#: appeared/vanished and `moved` empty; every one SKIPPED on both sides. They
+#: stay on the record under `set_aside`, never dropped; they are not the
+#: change's to name.
+STATE_COUPLED_PREFIXES = ("HC.governance.assignments.",)
+
+
+def state_coupled(q: str) -> bool:
+    """True for a question coupled to live state rather than to the code."""
+    return q in STATE_COUPLED or q.startswith(STATE_COUPLED_PREFIXES)
+
 
 def blast(before: Dict[str, str], after: Dict[str, str],
           after2: Optional[Dict[str, str]] = None) -> dict:
     """The diff before -> after, less the NOISE: questions that differ between
     two runs of the SAME code (after vs after2) move on their own and are
-    listed apart; state-coupled questions likewise."""
+    listed apart; state-coupled questions likewise, whether they moved,
+    appeared or vanished (F74 / CL-1628)."""
     noise = set()
     if after2 is not None:
         noise = {q for q in set(after) | set(after2) if after.get(q) != after2.get(q)}
     moved_all = {q: {"before": before[q], "after": after[q]}
                  for q in sorted(set(before) & set(after)) if before[q] != after[q]}
-    moved = {q: v for q, v in moved_all.items() if q not in noise and q not in STATE_COUPLED}
+    moved = {q: v for q, v in moved_all.items() if q not in noise and not state_coupled(q)}
     set_aside = {q: dict(v, why=("flaps between two runs of the same code" if q in noise
                                  else "coupled to live state, not to the code"))
-                 for q, v in moved_all.items() if q in noise or q in STATE_COUPLED}
-    appeared = sorted(q for q in set(after) - set(before) if q not in noise)
-    vanished = sorted(q for q in set(before) - set(after) if q not in noise)
+                 for q, v in moved_all.items() if q in noise or state_coupled(q)}
+    for q in sorted(set(after) ^ set(before)):
+        if q not in noise and state_coupled(q):
+            set_aside[q] = {"before": before.get(q, "ABSENT"), "after": after.get(q, "ABSENT"),
+                            "why": "coupled to live state, not to the code"}
+    appeared = sorted(q for q in set(after) - set(before)
+                      if q not in noise and not state_coupled(q))
+    vanished = sorted(q for q in set(before) - set(after)
+                      if q not in noise and not state_coupled(q))
     return {"moved": moved, "set_aside": set_aside, "noise": sorted(noise),
             "appeared": appeared, "vanished": vanished,
             "questions_before": len(before), "questions_after": len(after),
             "reading": reading(before, after)}
+
+
+def unnamed_in_ledger(ledger_text: str, record_name: str, record: dict) -> Optional[List[str]]:
+    """R-24 (b), read per record (F74 / CL-1628): the questions `record` moved,
+    made appear or made vanish, less the state-coupled ones, that NO ledger
+    section citing `record_name` names. A section is one `## Addendum` heading
+    to the next, so a dated note appended at the ledger's end is read under the
+    addendum it sits in. None when no section cites the record at all.
+
+    Replaces the reading "the newest record by FILE NAME against the NEWEST
+    addendum": that made whichever session wrote the next addendum inherit
+    another session's blast rows, curable only by being the ledger's last
+    writer (b82b4862 did so for 402a4214, and held until addendum 1940)."""
+    rows = [q for q in (list(record.get("moved", {})) + list(record.get("appeared", []))
+                        + list(record.get("vanished", []))) if not state_coupled(q)]
+    heads = [m.start() for m in re.finditer(r"\n## Addendum ", ledger_text)]
+    sections = []
+    start = 0
+    while True:
+        i = ledger_text.find(record_name, start)
+        if i < 0:
+            break
+        s = max([h for h in heads if h < i], default=0)
+        e = min([h for h in heads if h > i], default=len(ledger_text))
+        sections.append(ledger_text[s:e])
+        start = e
+    if not sections:
+        return None if rows else []
+    body = "".join(sections)
+    return [q for q in rows if q not in body]
 
 
 def reading(before: Dict[str, str], after: Dict[str, str], rcs=(0, 0)) -> str:

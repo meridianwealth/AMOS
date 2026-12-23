@@ -1,0 +1,7 @@
+E       assert 1280.0 == 1600.0 ± 0.0016
+E         comparison failed
+PASSED ::test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial
+PASSED ::test_planted_twin_a_tree_with_no_cross_cached_gives_the_same_pass
+FAILED ::test_planted_a_tree_whose_cache_holds_gbpusd_does_not_reach_the_planted_pass
+FAILED ::test_the_gbp_usd_conversion_reads_the_cache_seam_and_names_its_basis
+2 failed, 2 passed, 10 deselected in 1.26s

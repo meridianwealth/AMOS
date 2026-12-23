@@ -41,4 +41,13 @@ def screened_world(monkeypatch, mod, tmp_path, registry, *, measured=True):
         for i in instruments})
     monkeypatch.setattr(mod, "SCREENING_ROOT", root)
     monkeypatch.setattr(mod, "SPREAD_ROOT", root)
+    # F74 / CL-1600: the series/fx cache and the order journal are the world's
+    # own too (empty unless the plant writes them), so no plant reads the live
+    # cache through the link: GBPUSD there is the a-priori 1:1, NAMED UNMEASURED.
+    (root / "data" / "cache").mkdir(parents=True, exist_ok=True)
+    (root / "data" / "live").mkdir(parents=True, exist_ok=True)
+    if hasattr(mod, "CACHE_DIR"):
+        monkeypatch.setattr(mod, "CACHE_DIR", root / "data" / "cache")
+    if hasattr(mod, "LIVE_DIR"):
+        monkeypatch.setattr(mod, "LIVE_DIR", root / "data" / "live")
     return root

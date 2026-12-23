@@ -78,6 +78,24 @@ SPREAD_ROOT = REPO
 #: F03 / CL-814 (R-CL814-1): where the convention re-check store is read.
 RECHECK_ROOT = REPO
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
+#: F74 / CL-1600 (2026-12-23): the two stores the runner reads beyond its named
+#: files, as SEAMS a planted world points at its own copy (`tests/t2_screened_world.py`),
+#: as it points `SCREENING_ROOT`. Before this, seven reads named these paths literally,
+#: so a plant read the tree's live fx and series cache through the link in the linked
+#: tree and nothing in an unlinked worktree: `test_cost_dial`'s planted pass read
+#: 1194.48 there (GBPUSD 1.3395 cached) and 1600.0 here (the a-priori 1:1).
+#: None means "under REPO, read at call time", so a plant that repoints `REPO` (the
+#: F68 and CL-869 plants) still moves these reads; a planted world sets them directly.
+CACHE_DIR = None
+LIVE_DIR = None
+
+
+def _cache_dir():
+    return CACHE_DIR if CACHE_DIR is not None else REPO / "data" / "cache"
+
+
+def _live_dir():
+    return LIVE_DIR if LIVE_DIR is not None else REPO / "data" / "live"
 
 #: Execution venue per asset class — the registry's own rule: Kraken is
 #: crypto's TRADING venue (never its data vendor); IBKR carries equities
@@ -323,7 +341,7 @@ def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
     from adaptive_apex.testing.t0_parity import held_series
     instrument = held_series(instrument)[0]
     safe = instrument.replace("/", "-").replace(".", "_")
-    path = REPO / "data" / "cache" / f"{safe}_daily.csv"
+    path = _cache_dir() / f"{safe}_daily.csv"
     if not path.exists():
         return None, None, None
     day = str(on)[:10]
@@ -1072,7 +1090,7 @@ def _gbp_usd(as_of) -> tuple:
     cached, NAMED on the record (F68 / CL-1185)."""
     from adaptive_apex.testing.budget_estimator import cached_gbp_rate
     day = str(as_of or READING_DAY)[:10]
-    fx, why = cached_gbp_rate("USD", on=day, cache_dir=REPO / "data" / "cache")
+    fx, why = cached_gbp_rate("USD", on=day, cache_dir=_cache_dir())
     if fx is None:
         return GBP_USD_A_PRIORI, {"usd_per_gbp": GBP_USD_A_PRIORI, "as_of": None,
                                   "basis": (f"UNMEASURED: {why}; the a-priori 1:1 stands in "
@@ -1198,7 +1216,7 @@ def _pass_row_and_delay_record(sid: str):
         # the run's --as-of (`READING_DAY`); never the hand-run snapshot
         from adaptive_apex.runtime import execution_delay as _ed
         try:
-            rec = _ed.reading(REPO / "data" / "live", as_of=READING_DAY)
+            rec = _ed.reading(_live_dir(), as_of=READING_DAY)
         except (OSError, ValueError):
             rec = None
     return row, rec
@@ -1326,7 +1344,7 @@ def _price_of(instrument: str, on) -> "float | None":
     from adaptive_apex.testing.t0_parity import held_series
     symbol, to_account = held_series(instrument)
     safe = symbol.replace("/", "-").replace(".", "_")
-    path = REPO / "data" / "cache" / f"{safe}_daily.csv"
+    path = _cache_dir() / f"{safe}_daily.csv"
     if not path.exists():
         return None
     day = str(on)[:10]
@@ -1361,7 +1379,7 @@ def _median_dollar_volume(instrument: str, as_of: "str | None" = None,
     from adaptive_apex.testing.t0_parity import held_series
     symbol, to_account = held_series(instrument)
     safe = symbol.replace("/", "-").replace(".", "_")
-    ohlcv = REPO / "data" / "cache" / f"{safe}_ohlcv.csv"
+    ohlcv = _cache_dir() / f"{safe}_ohlcv.csv"
     if not ohlcv.exists():
         return None
     import csv as _csv
@@ -1404,7 +1422,7 @@ def _adv_gbp(instrument: str, as_of) -> tuple:
         return None, "no OHLCV cache or no usable bar on or before " + day
     ccy, ccy_basis = (("GBP", "the held series in pence, to pounds") if to_account != 1.0
                       else listing_currency(symbol))
-    fx, why = cached_gbp_rate(ccy, on=day, cache_dir=REPO / "data" / "cache")
+    fx, why = cached_gbp_rate(ccy, on=day, cache_dir=_cache_dir())
     if fx is None:
         return None, f"ADV {med:.6g} {ccy or '?'} not converted: {why}; ceiling UNMEASURED"
     return med * fx.rate, (f"median daily notional of the last {ADV_WINDOW_BARS} bars to {day} "
@@ -1539,7 +1557,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         _closes = {}
         for _leg in legs_of(s):
             _sym, _ = held_series(_leg)
-            _f = REPO / "data" / "cache" / f"{_sym.replace('/', '-').replace('.', '_')}_daily.csv"
+            _f = _cache_dir() / f"{_sym.replace('/', '-').replace('.', '_')}_daily.csv"
             _cl = {}
             if _f.exists():
                 # CL-351: through the shared-read door `_price_of` uses on this same file, never a plain open

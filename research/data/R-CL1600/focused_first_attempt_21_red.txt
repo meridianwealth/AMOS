@@ -1,0 +1,391 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+.........................F.........F.......FFF.F........................ [ 37%]
+...................................FF................................... [ 44%]
+........................................................................ [ 52%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 74%]
+................................................F.................F..... [ 82%]
+...F............F.FFFF.FFF.F............................................ [ 89%]
+.......................................................F................ [ 97%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+______ test_plant_t2_decision_bar_reads_the_held_route_on_its_own_close _______
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_t2_decision_bar_reads_the_held_route_on_its_own_close(t2):
+        day, px, close = t2._decision_bar("ISUS", "2026-12-09", at_epoch=_epoch("2026-12-09T18:00:00+00:00"))
+>       assert (day, px) == ("2026-12-07", 7369.0)        # pence: the unit the venue fills in
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert (None, None) == ('2026-12-07', 7369.0)
+E         
+E         At index 0 diff: None != '2026-12-07'
+E         Use -v to get more diff
+
+tests\test_cl1343_held_series.py:139: AssertionError
+_________ test_twin_t2_decision_bar_of_an_undeclared_leg_is_unchanged _________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_twin_t2_decision_bar_of_an_undeclared_leg_is_unchanged(t2):
+        day, px, _ = t2._decision_bar("AMD.US", "2026-12-09", at_epoch=_epoch("2026-12-09T18:00:00+00:00"))
+>       assert (day, px) == ("2026-12-08", 418.96)
+E       AssertionError: assert (None, None) == ('2026-12-08', 418.96)
+E         
+E         At index 0 diff: None != '2026-12-08'
+E         Use -v to get more diff
+
+tests\test_cl1343_held_series.py:152: AssertionError
+_______ test_plant_t2_share_price_is_the_held_route_in_the_account_unit _______
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_t2_share_price_is_the_held_route_in_the_account_unit(t2):
+>       assert t2._price_of("ISUS", "2026-12-09") == pytest.approx(73.69)
+E       assert None == 73.69 ± 7.4e-05
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 73.69 ± 7.4e-05
+
+tests\test_cl1343_held_series.py:156: AssertionError
+_________ test_twin_t2_share_price_of_an_undeclared_leg_is_unchanged __________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_twin_t2_share_price_of_an_undeclared_leg_is_unchanged(t2):
+>       assert t2._price_of("AMD.US", "2026-12-09") == pytest.approx(418.96)
+E       assert None == 418.96 ± 4.2e-04
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 418.96 ± 4.2e-04
+
+tests\test_cl1343_held_series.py:160: AssertionError
+___________ test_plant_t2_adv_is_the_held_route_in_the_account_unit ___________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_t2_adv_is_the_held_route_in_the_account_unit(t2):
+        # median of 7500x1000, 7400x1200, 7300x1100 pence = 8,030,000 pence = GBP 80,300
+>       assert t2._median_dollar_volume("ISUS") == pytest.approx(80300.0)
+E       assert None == 80300.0 ± 0.0803
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 80300.0 ± 0.0803
+
+tests\test_cl1343_held_series.py:165: AssertionError
+_______________ test_t2_adv_of_an_undeclared_leg_keeps_its_unit _______________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_t2_adv_of_an_undeclared_leg_keeps_its_unit(t2):
+>       assert t2._median_dollar_volume("AMD.US") == pytest.approx(8200.0)
+E       assert None == 8200.0 ± 0.0082
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 8200.0 ± 0.0082
+
+tests\test_cl1343_held_series.py:169: AssertionError
+_____________________ test_the_order_worlds_hold_as_built _____________________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw2/test_the_order_worlds_hold_as_0')
+
+    def test_the_order_worlds_hold_as_built(tmp_path):
+        head = gate._head_module()
+        for s in range(40):
+            ok, _ = gate.order_world(random.Random(s), tmp_path, None, head)
+>           assert all(ok.values()), (s, ok)
+E           AssertionError: (0, {'J1': True, 'J2': True, 'J3': False, 'J4': True, ...})
+E           assert False
+E            +  where False = all(dict_values([True, True, False, True, True, True, True]))
+E            +    where dict_values([True, True, False, True, True, True, True]) = <built-in method values of dict object at 0x000001D2E36D7A40>()
+E            +      where <built-in method values of dict object at 0x000001D2E36D7A40> = {'J1': True, 'J2': True, 'J3': False, 'J4': True, ...}.values
+
+tests\test_f132_t2_reads_and_journal.py:291: AssertionError
+_________ test_the_order_world_needs_no_live_cache_and_no_git_history _________
+[gw2] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw2/test_the_order_world_needs_no_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001D2E54284B0>
+
+    def test_the_order_world_needs_no_live_cache_and_no_git_history(tmp_path, monkeypatch):
+        """THE PLANT: no repository cache in reach and git unable to answer. On the
+        commit before CL-595 this raised FileNotFoundError (the cache) or compiled
+        an empty head module (the history)."""
+        def no_git(*a, **k):
+            raise AssertionError("the gate asked git")
+        monkeypatch.setattr(gate.subprocess, "run", no_git)
+        monkeypatch.setattr(gate, "REPO", tmp_path / "no-such-repo")
+        head = gate._head_module()
+        assert hasattr(head, "_await_fill")
+        ok, _ = gate.order_world(random.Random(3), tmp_path, None, head)
+>       assert all(ok.values()), ok
+E       AssertionError: {'J1': True, 'J2': True, 'J3': False, 'J4': False, ...}
+E       assert False
+E        +  where False = all(dict_values([True, True, False, False, True, True, True]))
+E        +    where dict_values([True, True, False, False, True, True, True]) = <built-in method values of dict object at 0x000001D2E5451080>()
+E        +      where <built-in method values of dict object at 0x000001D2E5451080> = {'J1': True, 'J2': True, 'J3': False, 'J4': False, ...}.values
+
+tests\test_f132_t2_reads_and_journal.py:311: AssertionError
+______________ test_the_decision_bar_is_never_one_still_forming _______________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw7/test_the_decision_bar_is_never0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000128C774DD50>
+
+    def test_the_decision_bar_is_never_one_still_forming(tmp_path, monkeypatch):
+        _cache(tmp_path, monkeypatch, "BTC-USD_CC",
+               [("2026-11-01", 100.0), ("2026-11-02", 101.0), ("2026-11-03", 102.0)])
+        day, px, close = t2._decision_bar("BTC-USD.CC", "2026-11-03", at_epoch=SEND.timestamp())
+>       assert (day, px) == ("2026-11-02", 101.0)
+E       AssertionError: assert (None, None) == ('2026-11-02', 101.0)
+E         
+E         At index 0 diff: None != '2026-11-02'
+E         Use -v to get more diff
+
+tests\test_f132_t2_reads_and_journal.py:121: AssertionError
+_______ test_the_order_plants_turn_their_clause_red[send-before-intent] _______
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw7/test_the_order_plants_turn_the0')
+plant = 'send-before-intent'
+
+    @pytest.mark.parametrize("plant", ["send-before-intent", "no-bar", "drop-fill", "forming-bar",
+                                       "silent-journal", "unknown-as-refused", "miss-as-fill",
+                                       "cost-row", "double-send"])
+    def test_the_order_plants_turn_their_clause_red(tmp_path, plant):
+        clause = {"send-before-intent": "J1", "silent-journal": "J2", "unknown-as-refused": "J3",
+                  "miss-as-fill": "J5", "cost-row": "J6", "double-send": "J7"}.get(plant, "J4")
+        head = gate._head_module()
+        res = [gate.order_world(random.Random(s), tmp_path, plant, head)[0] for s in range(40)]
+>       assert not all(r[clause] for r in res)
+E       assert not True
+E        +  where True = all(<generator object test_the_order_plants_turn_their_clause_red.<locals>.<genexpr> at 0x00000128C483FAE0>)
+
+tests\test_f132_t2_reads_and_journal.py:284: AssertionError
+_________ test_the_order_plants_turn_their_clause_red[silent-journal] _________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw7/test_the_order_plants_turn_the4')
+plant = 'silent-journal'
+
+    @pytest.mark.parametrize("plant", ["send-before-intent", "no-bar", "drop-fill", "forming-bar",
+                                       "silent-journal", "unknown-as-refused", "miss-as-fill",
+                                       "cost-row", "double-send"])
+    def test_the_order_plants_turn_their_clause_red(tmp_path, plant):
+        clause = {"send-before-intent": "J1", "silent-journal": "J2", "unknown-as-refused": "J3",
+                  "miss-as-fill": "J5", "cost-row": "J6", "double-send": "J7"}.get(plant, "J4")
+        head = gate._head_module()
+        res = [gate.order_world(random.Random(s), tmp_path, plant, head)[0] for s in range(40)]
+>       assert not all(r[clause] for r in res)
+E       assert not True
+E        +  where True = all(<generator object test_the_order_plants_turn_their_clause_red.<locals>.<genexpr> at 0x00000128C63091C0>)
+
+tests\test_f132_t2_reads_and_journal.py:284: AssertionError
+____________ test_the_order_plants_turn_their_clause_red[cost-row] ____________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw7/test_the_order_plants_turn_the7')
+plant = 'cost-row'
+
+    @pytest.mark.parametrize("plant", ["send-before-intent", "no-bar", "drop-fill", "forming-bar",
+                                       "silent-journal", "unknown-as-refused", "miss-as-fill",
+                                       "cost-row", "double-send"])
+    def test_the_order_plants_turn_their_clause_red(tmp_path, plant):
+        clause = {"send-before-intent": "J1", "silent-journal": "J2", "unknown-as-refused": "J3",
+                  "miss-as-fill": "J5", "cost-row": "J6", "double-send": "J7"}.get(plant, "J4")
+        head = gate._head_module()
+        res = [gate.order_world(random.Random(s), tmp_path, plant, head)[0] for s in range(40)]
+>       assert not all(r[clause] for r in res)
+E       assert not True
+E        +  where True = all(<generator object test_the_order_plants_turn_their_clause_red.<locals>.<genexpr> at 0x00000128C630A180>)
+
+tests\test_f132_t2_reads_and_journal.py:284: AssertionError
+_________ test_plant_cl1192_ceiling_adv_reads_the_last_20_bars_in_gbp _________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1192_ceiling_adv_reads_the_last_20_bars_in_gbp(t2):
+        adv, basis = t2._adv_gbp("AMD.US", t2._test_last_day)
+        # the last 20 bars only (not the whole-history median of 1,000), USD to GBP at 1.25
+>       assert adv == pytest.approx(100000.0 / 1.25)
+E       assert None == 80000.0 ± 0.08
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 80000.0 ± 0.08
+
+tests\test_f68_2_forward_cost_basis.py:65: AssertionError
+___ test_plant_cl1192_no_cross_cached_is_unmeasured_never_a_wrong_currency ____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1192_no_cross_cached_is_unmeasured_never_a_wrong_currency(t2):
+        adv, basis = t2._adv_gbp("PME.AU", t2._test_last_day)
+>       assert adv is None and "UNMEASURED" in basis and "AUD" in basis
+E       AssertionError: assert (None is None and 'UNMEASURED' in 'no OHLCV cache or no usable bar on or before 2026-08-09')
+
+tests\test_f68_2_forward_cost_basis.py:71: AssertionError
+______ test_plant_cl1192_crypto_quote_volume_is_not_multiplied_by_price _______
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1192_crypto_quote_volume_is_not_multiplied_by_price(t2):
+        # BTC's volume column is USD turnover already (impact_estimate.daily_notional)
+>       assert t2._median_dollar_volume("BTC-USD.CC") == pytest.approx(1.0e9)
+E       assert None == 1000000000.0 ± 1.0e+03
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 1000000000.0 ± 1.0e+03
+
+tests\test_f68_2_forward_cost_basis.py:76: AssertionError
+___________ test_plant_cl1192_a_bar_after_the_as_of_day_is_not_read ___________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1192_a_bar_after_the_as_of_day_is_not_read(t2):
+        # as of the last OLD bar, none of the 20 big recent bars may be read
+>       assert t2._median_dollar_volume("AMD.US", as_of=_days(200)[-1], window=20) == pytest.approx(1000.0)
+E       assert None == 1000.0 ± 0.001
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 1000.0 ± 0.001
+
+tests\test_f68_2_forward_cost_basis.py:81: AssertionError
+_____ test_twin_cl1192_whole_history_reader_of_a_share_count_is_unchanged _____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_twin_cl1192_whole_history_reader_of_a_share_count_is_unchanged(t2):
+        # 200 bars at 1,000 and 20 at 100,000: the whole-history median is 1,000, as before the build
+>       assert t2._median_dollar_volume("AMD.US") == pytest.approx(1000.0)
+E       assert None == 1000.0 ± 0.001
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 1000.0 ± 0.001
+
+tests\test_f68_2_forward_cost_basis.py:86: AssertionError
+_____ test_plant_cl1192_volume_is_split_adjusted_so_the_close_must_be_too _____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1192_volume_is_split_adjusted_so_the_close_must_be_too(t2):
+        last = _split_window(t2, with_record=True)
+        out = []
+>       assert t2._median_dollar_volume("SPL.US", as_of=last, window=20,
+                                        basis_out=out) == pytest.approx(40000.0)
+E       assert None == 40000.0 ± 0.04
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 40000.0 ± 0.04
+
+tests\test_f68_2_forward_cost_basis.py:106: AssertionError
+___________ test_twin_cl1192_no_split_record_reads_raw_and_says_so ____________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_twin_cl1192_no_split_record_reads_raw_and_says_so(t2):
+        last = _split_window(t2, with_record=False)
+        out = []
+        # no record cached: the raw close is used (160,000 is the upper median), and the basis says so
+>       assert t2._median_dollar_volume("SPL.US", as_of=last, window=20,
+                                        basis_out=out) == pytest.approx(160000.0)
+E       assert None == 160000.0 ± 0.16
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 160000.0 ± 0.16
+
+tests\test_f68_2_forward_cost_basis.py:115: AssertionError
+_________ test_plant_cl1185_the_cycle_rate_is_the_cached_gbpusd_dated _________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+t2 = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>
+
+    def test_plant_cl1185_the_cycle_rate_is_the_cached_gbpusd_dated(t2):
+        rate, rec = t2._gbp_usd("2026-12-21")
+>       assert rate == pytest.approx(1.25) and rec["as_of"] == "2026-06-01"
+E       assert (1.0 == 1.25 ± 1.2e-06
+E         
+E         comparison failed
+E         Obtained: 1.0
+E         Expected: 1.25 ± 1.2e-06)
+
+tests\test_f68_2_forward_cost_basis.py:124: AssertionError
+___________ test_plant_t2_reads_the_journal_not_the_hand_run_record ___________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-qkzhgf85/ptbwyuu7ns/pytest-of-info/pytest-0/popen-gw1/test_plant_t2_reads_the_journa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020F54244290>
+
+    def test_plant_t2_reads_the_journal_not_the_hand_run_record(tmp_path, monkeypatch):
+        """RED before CL-869: T2's (g) read the 2026-11-03 snapshot and held a 1h
+        Kraken cell WAITING ON FASTER EXECUTION after Kraken measured FAST."""
+        live = tmp_path / "data" / "live"
+        _stale_record(live)
+        _fast_journal(live)
+        t2 = _t2(monkeypatch, tmp_path)
+>       assert t2._horizon_wait_reason("S-X") is None
+E       assert "WAITS ON FASTER EXECUTION (addendum 665): a 1h cell on kraken, whose declared-horizon verdict reads WAITS_ON_EXECUTION (legs {'ENTRY': 'UNMEASURED', 'EXIT': 'UNMEASURED'}); record as of journal holds no stamped row" is None
+E        +  where "WAITS ON FASTER EXECUTION (addendum 665): a 1h cell on kraken, whose declared-horizon verdict reads WAITS_ON_EXECUTION (legs {'ENTRY': 'UNMEASURED', 'EXIT': 'UNMEASURED'}); record as of journal holds no stamped row" = <function _horizon_wait_reason at 0x0000020F56368250>('S-X')
+E        +    where <function _horizon_wait_reason at 0x0000020F56368250> = <module 't2_live_run' from 'C:\\dev\\AdaptiveApex\\wt-A6\\scripts\\t2_live_run.py'>._horizon_wait_reason
+
+tests\test_cl869_delay_on_read.py:140: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1343_held_series.py::test_plant_t2_decision_bar_reads_the_held_route_on_its_own_close
+FAILED tests/test_cl1343_held_series.py::test_twin_t2_decision_bar_of_an_undeclared_leg_is_unchanged
+FAILED tests/test_cl1343_held_series.py::test_plant_t2_share_price_is_the_held_route_in_the_account_unit
+FAILED tests/test_cl1343_held_series.py::test_twin_t2_share_price_of_an_undeclared_leg_is_unchanged
+FAILED tests/test_cl1343_held_series.py::test_plant_t2_adv_is_the_held_route_in_the_account_unit
+FAILED tests/test_cl1343_held_series.py::test_t2_adv_of_an_undeclared_leg_keeps_its_unit
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_worlds_hold_as_built
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_world_needs_no_live_cache_and_no_git_history
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_decision_bar_is_never_one_still_forming
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[send-before-intent]
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[silent-journal]
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[cost-row]
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1192_ceiling_adv_reads_the_last_20_bars_in_gbp
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1192_no_cross_cached_is_unmeasured_never_a_wrong_currency
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1192_crypto_quote_volume_is_not_multiplied_by_price
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1192_a_bar_after_the_as_of_day_is_not_read
+FAILED tests/test_f68_2_forward_cost_basis.py::test_twin_cl1192_whole_history_reader_of_a_share_count_is_unchanged
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1192_volume_is_split_adjusted_so_the_close_must_be_too
+FAILED tests/test_f68_2_forward_cost_basis.py::test_twin_cl1192_no_split_record_reads_raw_and_says_so
+FAILED tests/test_f68_2_forward_cost_basis.py::test_plant_cl1185_the_cycle_rate_is_the_cached_gbpusd_dated
+FAILED tests/test_cl869_delay_on_read.py::test_plant_t2_reads_the_journal_not_the_hand_run_record
+21 failed, 941 passed in 720.02s (0:12:00)
+focused (test-select-5 direct): 61 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): scripts/t2_live_run.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads scripts/fix_blast.py, scripts/t2_live_run.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 1 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 1 collected, 1 passed (sealed, read-only, snapshot 8c8a1d1956ae, 6.1 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

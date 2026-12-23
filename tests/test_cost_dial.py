@@ -263,3 +263,57 @@ def test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
     assert "no cost dial" not in er["basis"]
     assert er["paper_n"] == 30
     capsys.readouterr()
+
+
+# ------------------------------------------- F74 / CL-1600: a sealed world
+
+def _runner_in_a_tree(tmp_path, monkeypatch, gbpusd=None):
+    """The runner as the close queue's LINKED tree loads it: its REPO holds a
+    data/cache, carrying a GBPUSD cross when `gbpusd` is given (the live one
+    read 1.3395 on 2026-12-23). The planted pass below is then run unchanged."""
+    tree = tmp_path / "linked_tree"
+    (tree / "data" / "cache").mkdir(parents=True)
+    if gbpusd is not None:
+        (tree / "data" / "cache" / "GBPUSD_FOREX_daily.csv").write_text(
+            f"date,close\n2026-09-01,{gbpusd}\n", encoding="utf-8")
+    mod = _load_runner()
+    monkeypatch.setattr(mod, "REPO", tree)
+    monkeypatch.setattr(sys.modules[__name__], "_load_runner", lambda: mod)
+    return mod
+
+
+def test_planted_a_tree_whose_cache_holds_gbpusd_does_not_reach_the_planted_pass(
+        tmp_path, monkeypatch, capsys):
+    """RED plant (CL-1600): the planted pass in a tree whose cache holds
+    GBPUSD 1.25. Before the seam the runner read it through the literal
+    `REPO / "data" / "cache"` and priced the £25 pilot at USD 31.25, so the
+    flat round trip read 1280.0, not 1600.0: the test's verdict depended on
+    the tree it ran in. The planted world now carries its own cache."""
+    _runner_in_a_tree(tmp_path, monkeypatch, gbpusd=1.25)
+    test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
+        tmp_path, monkeypatch, capsys)
+
+
+def test_planted_twin_a_tree_with_no_cross_cached_gives_the_same_pass(
+        tmp_path, monkeypatch, capsys):
+    """GREEN twin, same path: a tree with an empty cache (an unlinked
+    worktree) gives the planted pass's 1600.0, on HEAD as after the seam."""
+    _runner_in_a_tree(tmp_path, monkeypatch, gbpusd=None)
+    test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial(
+        tmp_path, monkeypatch, capsys)
+
+
+def test_the_gbp_usd_conversion_reads_the_cache_seam_and_names_its_basis(
+        tmp_path, monkeypatch):
+    """The seam is the read, not a bypass: a cross in CACHE_DIR is used and
+    dated; an empty CACHE_DIR gives the a-priori 1:1 NAMED UNMEASURED."""
+    mod = _load_runner()
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    monkeypatch.setattr(mod, "CACHE_DIR", cache)
+    rate, rec = mod._gbp_usd(ON)
+    assert rate == 1.0 and rec["basis"].startswith("UNMEASURED")
+    (cache / "GBPUSD_FOREX_daily.csv").write_text(
+        "date,close\n2026-09-01,1.25\n", encoding="utf-8")
+    rate, rec = mod._gbp_usd(ON)
+    assert rate == pytest.approx(1.25) and rec["as_of"] == "2026-09-01"

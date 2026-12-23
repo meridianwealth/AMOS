@@ -1,0 +1,7 @@
+PASSED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_a_moved_question_is_listed_and_noise_and_state_are_set_aside
+PASSED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_without_a_noise_pair_nothing_is_subtracted
+PASSED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_the_code_dirs_exclude_config_and_data_by_default
+FAILED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_planted_a_peers_later_addendum_does_not_unname_a_cited_blast
+FAILED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_planted_board_rows_are_set_aside_and_a_real_row_is_not
+FAILED ..\..\..\Users\info\.claude\jobs\86f171ec\tmp\head_test_fix_blast.py::test_every_blast_reading_since_the_cutover_is_named_where_its_record_is_cited
+3 failed, 3 passed in 0.45s
