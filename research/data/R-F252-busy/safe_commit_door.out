@@ -1,0 +1,45 @@
+base: 18692d3f9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d4ad0f4af
+  adaptive_apex/governance/launcher.py  +13 -0  from worktree  touches <imports>, module::_BACKGROUNDED, new_job_id  [new: module::_BACKGROUNDED, new_job_id]
+    bytes 14,823 -> 15,434, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/benchmark.py  +8 -0  from worktree  touches module::FAULT_CLASS
+    bytes 290,000 -> 290,417, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F252-launcher-context.md  +12 -0  from worktree
+    bytes 9,712 -> 10,728, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/door_write_gap3.out  +7 -0  from worktree
+    bytes 0 -> 3,000, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/focused_door.txt  +110 -0  from worktree
+    bytes 0 -> 6,520, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/new_id_plant_on_head_5405b6e3.txt  +4 -0  from worktree
+    bytes 0 -> 338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/safe_commit_build.out  +42 -0  from worktree
+    bytes 0 -> 4,855, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/safe_commit_vault_1623.out  +5 -0  from worktree
+    bytes 0 -> 440, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f252_launcher_context.py  +20 -0  from worktree  touches module::START_WORDS, test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line, test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id  [new: module::START_WORDS, test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line, test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id]
+    bytes 8,233 -> 9,317, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 441,498 -> 441,522, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/launcher.py  +1 -1  from worktree  touches act
+    bytes 8,346 -> 8,335, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 13 module(s), 18.3 s
+COMMITTED e78ccc085f49d02a0d4940900c0906f3305946fa on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to e78ccc085
+  shared tree adaptive_apex/governance/launcher.py: MERGED
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/R-F252-launcher-context.md: MERGED
+  shared tree research/data/R-F252-busy/door_write_gap3.out: CREATED
+  shared tree research/data/R-F252-busy/focused_door.txt: CREATED
+  shared tree research/data/R-F252-busy/new_id_plant_on_head_5405b6e3.txt: CREATED
+  shared tree research/data/R-F252-busy/safe_commit_build.out: CREATED
+  shared tree research/data/R-F252-busy/safe_commit_vault_1623.out: CREATED
+  shared tree tests/test_f252_launcher_context.py: MERGED
+  shared tree tools/fold_clusters.py: MERGED
+  shared tree tools/launcher.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
