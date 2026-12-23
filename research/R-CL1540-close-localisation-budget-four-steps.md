@@ -66,3 +66,16 @@ Refinements:
 1. **The ruling asked of Hussain is narrow:** decline the whole-localisation budget (O2) as mis-aimed by the record; no number is asked now.
 2. **Engineering's O4 is a measurement, not a build of a gate:** time each probe's phases (worktree made, vault copy, pytest start, the node itself) on the existing `Cause.seconds` path, for one week of closes. If one phase dominates, the fix is to THAT phase, for example a worktree pool. If the node itself dominates, a per-probe bound becomes a numbered proposal with its basis, read as UNKNOWN or ENV and never red (git-bisect's spec; SafeRevert's reading as failure is the case to avoid).
 3. **Whatever bound comes later, a timed-out probe never reads RED** (step 2, the git-bisect skip semantics).
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1540_budget_replay.py`, committed ALONE after this section and before its results. It replays O2 (a whole-localisation budget B) over the record's reds, in each close's own log order (`data/governance/close_runs/*run*.txt` since 2026-11-19, the per-red `finished in N s` lines), and changes nothing. It tests step 3's load-bearing claim: that O2 saves little, because the time is inside single running reds.
+
+- **For each budget B in {1800, 3600, 7200} s** (candidate values only, never adopted here), O2 lets a red start while the close's cumulative localisation is under B. A red started under B runs to its end, as today; a red not started reads "not located".
+- **K1 (O2's saving):** total seconds O2 removes (reds not started), as a share of all localisation seconds beyond B.
+- **K2 (the unsaveable share):** seconds beyond B spent inside reds ALREADY RUNNING when B was crossed, as a share of all seconds beyond B. **Step 3's claim holds when K2 exceeds 0.5 at B = 3600.**
+- **K3 (information lost):** reds O2 would not start, by today's verdict. Reds that read ENV or UNKNOWN cost no attribution; any that read PEER cost one.
+- **P1 (plant):** a synthetic close of one 4-hour red then three 60 s reds: at B = 3600, K2 = 1.0 (only the 180 s of the three short reds is saveable, and they start after B is crossed). The gate must read this case as unsaveable.
+- **T1 (twin):** a synthetic close of forty 300 s reds: at B = 3600, K2 is at most 300 / 8,400 (the one red running at the crossing), and nearly all the excess is saveable.
+- **Seeds:** the replay is deterministic. A bootstrap over closes reports K2 at B = 3600 with a 95% interval on fixed seeds 1540 and 15401 and one fresh `--seed`, and decides nothing.
+- **Materiality:** if K2 at B = 3600 is at most 0.5, step 3's "mis-aimed" reading fails and O2 returns as a live option at step 3.
