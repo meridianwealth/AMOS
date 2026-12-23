@@ -3683,6 +3683,9 @@ CL_DISPOSITION: dict = {
     "1520": FOLDED_DONE,
     "1522": FOLDED_DONE,
     "1601": FOLDED_DONE,
+    # F284 (session A7, 2026-12-23): CL-1554 the runner's comment on a benchmark hole says the record stays
+    # sized against cash, as the owner does (addendum 1844). Build be834314
+    "1554": FOLDED_DONE,
     # F268 (session A3, 2026-12-23, ledger addendum 1936): CL-1333/1332 the IBKR snapshot parsed by parse_price, a
     # missing side stays None; CL-1372 a pilot sized by the higher of quote and decision price; CL-1202 the quote's
     # grade and age on the record, a delayed reference no cost. Build bb1e5866, vault 48a8fd73

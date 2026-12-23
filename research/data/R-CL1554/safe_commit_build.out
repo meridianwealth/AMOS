@@ -1,0 +1,16 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over fcd452240
+  research/R-CL1554-benchmark-hole-comment.md  +101 -0  from worktree
+    bytes 0 -> 5,653, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1554/focused.txt  +23 -0  from worktree
+    bytes 0 -> 1,815, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +3 -1  from worktree  touches _budget_for
+    bytes 117,919 -> 118,144, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1135_edge_benchmark.py  +22 -0  from worktree  touches _runner_comment_above_timing, test_cl1554_runner_comment_says_a_benchmark_hole_keeps_the_cash_sized_record  [new: _runner_comment_above_timing, test_cl1554_runner_comment_says_a_benchmark_hole_keeps_the_cash_sized_record]
+    bytes 6,460 -> 7,643, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 4 module(s), 19.4 s
+COMMITTED be83431410f84133c2b1cd36023645a1fcd4b53a on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to be8343141
+  shared tree research/R-CL1554-benchmark-hole-comment.md: CREATED
+  shared tree research/data/R-CL1554/focused.txt: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1135_edge_benchmark.py: MERGED
