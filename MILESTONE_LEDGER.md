@@ -130495,3 +130495,20 @@ LEFTOVERS:
 * the live tree's index was not re-synced after b3900ff7 because a peer held `.git/index.lock` — `LIMIT — not this session's lock`
 
 FILES. `scripts/run_phase_ledger.py`, `scripts/daemon_manager.py`, `adaptive_apex/governance/trading_constraint.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/health/runtime_reach.py`, `tests/test_release_rows.py`, `tests/test_cl1555_phase_ledger_scheduled.py` (new), `research/R-CL1555-phase-ledger-scheduled.md` (new), `research/data/R-CL1555/` (new) (b3900ff7). Vault `05-build/open-items.md`: CL-1555's status cell. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1931 — R-CL77-2's phase period RULED by Hussain: the ISO WEEK, "week is accepted"; the screen's phase becomes `phase_ledger`'s own key and `phase_calendar` stays quarterly (session A9, worktree wt-A9, 2026-12-23)
+
+*Session A9, worktree wt-A9.* Hussain answered at A9's terminal on 2026-12-23 at about 12:35Z, verbatim: *"week is accepted"*. It answers the recommendation of `research/R-CL77-2-hunt-wiring-four-steps.md` section 10 (2981c8d4), which amos-assistant had been sent (msg 1e3a0e49). That section asked again after his *"three months is too much time"* (addendum 1914). The recommendation was **the ISO week, by run date, as the screen's phase in `research/phase_ledger.py` only**, with `prospecting/phase_calendar` left quarterly, because its quarter is shared with `run_prospecting`'s §41 rebalance and `health/allocator_learning.py`. Section 10 states the trade: a first record readable after 7 days rather than 91, floor-look CPU of about 2.1 rather than 37 min a day (measured on 1,898 live looks), the same discoveries on our data (LIMIT: 17 days, one month), and 52 phase-end records a year rather than 4, each week's false fraction bounded at q = 0.05.
+
+What is ruled and what is not. **Ruled: the period**, the ISO week keyed by the look's RUN date, in `phase_ledger` only. **Not ruled by these words:** whether R-CL77-2 W1b as a whole (record-only; continuation ON in the nightly job) is ratified. His only objection to the plain-words ask was the period, and that is now answered, but one yes does not answer two. amos-assistant is asked to confirm W1b as a whole with him. Until then W1b stays PROVISIONAL.
+
+The build it calls for (F08 / CL-77, recorded here and NOT built in this act): a `SCREEN_PHASE_BASIS` and a `screen_phase_of` (ISO week) in `research/phase_ledger.py`, used for the index's `phase` key, `open_phases`, `close_phase`'s ended check and `pro_rata_m`'s phase length. Plants: a week's looks close on the first run after its Sunday, and `phase_calendar.phase_of` is unchanged. The CL-1555 job and its loop (b3900ff7) need no change. No live store has a phase row yet: the current release r20261207-0ba5bb7 predates W1b, so nothing is re-keyed.
+
+RULINGS: R-CL77-2 (the phase period) RULED by Hussain 2026-12-23, verbatim "week is accepted": the ISO week by run date, `phase_ledger` only; `phase_calendar` unchanged. R-CL77-2 W1b as a whole is still PROVISIONAL, and its confirmation is asked through amos-assistant.
+
+LEFTOVERS:
+* the week key build in `research/phase_ledger.py` — `CL-77`
+* R-CL77-2 W1b as a whole (record-only, continuation ON) — `LIMIT — confirm asked through amos-assistant`
+* addendum 1930's untagged LEFTOVERS line (tagged R-CL77-2) is answered by this ruling — `LIMIT — read here, the line itself stays as written`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
