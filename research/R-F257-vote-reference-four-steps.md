@@ -1,6 +1,6 @@
 # R-F257 vote reference — the machine probe's MACHINE/GATE vote compares two reference machines (four steps)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A12, worktree wt-A12, F257-CLOSE-QUEUE-BACKLOG hand #12. The row is drafted for the door at
 `research/data/R-F257-reclose/fault_draft_vote_reference.json` (provisional id CL-1634; the door issues the real id
@@ -56,3 +56,34 @@ reader is `research/data/R-F257-reclose/read_cl1087_trial.py`, and its output is
 `research/data/R-F257-reclose/cl1087_trial_read.txt`.
 
 Steps 2 (graded sources), 3 (options broken, recommendation) and 4 (pre-registration, then the gate) are owed.
+
+## 2. Step 2 — graded sources (2026-12-23)
+
+**No new external source was fetched.** The question is the one `research/R-CL1087-machine-speed-baseline.md`
+section 2 graded: how a fixed probe may attribute a slowdown. That note's rows were re-read in FULL TEXT on
+2026-12-22 under addendum 1833 (its dated note, with sha256 prefixes). They are cited here by that note's row number
+and depth, and they are not re-graded. Where a row was not read in full, it is marked so here.
+
+| # (CL-1087 s2) | Source | Depth (per the 12-22 re-read) | What it says about THIS gap | Grade |
+|---|---|---|---|---|
+| 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 | full text (`3b8c18d3fc1e`) | without rigour, "prevalent methods ... can even lead to incorrect conclusions"; a comparison is only as sound as the like-for-like of its two sides | A |
+| 3 | Kalibera & Jones, ISMM 2013 | full text (`b50fb85079cb`) | repeat where the uncertainty arises, and compare like runs. A single minimum mixes run kinds; a fast RED is not a repetition of the measured run | A |
+| 4 | Bulej et al., Duet Benchmarking, ICPE 2020 | primary | the reference and the measured run must share one time and one machine for the ratio to cancel the machine's noise; it fails when the two stress different resources | A |
+| 6 | Ingo & Daly, MongoDB blog | primary | the canary runs BESIDE every task, so canary and task share one reference; a moved canary triggers a rerun, not a correction | B (MongoDB sells the database the tests serve, and the post markets its CI) |
+| 7 | Vuetify PR #749 | primary | **argues the other way:** 87 to 99.9% of noise is per-benchmark, so no single machine scalar can attribute a per-gate slowdown, whatever its reference | B (Vuetify sells a UI framework; the PR tunes its own CI) |
+| 9 | load conditioning | none found | E: our own measurement (CL-1087 s6) shows the FILE part tracking gate slots held (0.83x at 0 slots, 1.12x at 4) | E |
+
+**Graded leg.** Rows 2, 3 and 4 are A and were read in full. Row 6 is B and shapes the design. Row 7 is B and
+argues the other way.
+
+**What they settle.**
+- **Decide on A (2, 4):** the vote is unsound as built, because its two operands are not taken on a shared
+  reference. A canary is read against a measured run from the SAME time window (4, and 6 as B), never against a
+  measurement from another machine state.
+- **Decide on A (3):** the overrun must come from runs comparable to the measurement. A finished GREEN of the same
+  gate is comparable; a RED that stopped early is not.
+- **Arguing the other way (7):** even with one reference, a single probe ratio may not attribute a per-gate
+  slowdown, because most noise is per gate. So a fixed vote may be the wrong form, and a "no vote" option must be
+  broken in step 3.
+- **E, own measurement:** the FILE part is load-confounded (CL-1087 s6). Any vote that uses FILE must carry the
+  load beside it, or leave FILE out.
