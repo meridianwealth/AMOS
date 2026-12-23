@@ -1,0 +1,521 @@
+{
+ "version": 1,
+ "note": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+ "claims": [
+  {
+   "key": "002653bb2bad05cc",
+   "claim": "T1 E0's false pass rate with no edge anywhere 0.049 / 0.051 / 0.050;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed2026122320.json",
+   "why": "T1 0.0490/0.0514/0.0504 match",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "007ef20756d53295",
+   "claim": "The questions put to Hussain, in order: (1) the two-stage form;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Question list appears only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "012e92741fb2f2c8",
+   "claim": "The deciding cell (α1 = 0.20, δ = 0.26), per 20,800-candidate cohort, three seeds:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "a1=0.2,delta=0.26 cell, 20,800 candidates",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "113211b31470d55c",
+   "claim": "P1 RED as expected — X3 (cross on a positive 6-month paper record, no edge check) sends 49–50% of null lane entrants to live.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "X3 per null entrant 0.501/0.492/0.499, red true",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "15bd50e94ae81ae2",
+   "claim": "arm: XJa (annual joint looks); false live per null candidate (lane only): 0.040 / 0.042 / 0.043; true-edge reach added to E0's 0.38–0.39: ~~+0.16~~ +0.15 / +0.21 / +0.18; median years to a true crossing: 2.0; rule (i): passes; rule (ii): pa",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "XJa 0.040/0.042/0.043; reach 0.155 corrected to .15",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "1f5ada14a6a5a1f5",
+   "claim": "The forward record is dated after lane entry, which is what makes it independent (Harvey & Liu p.22).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Harvey & Liu citation unchecked; note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "2bbe6e6c07425d2c",
+   "claim": "Crossing X2-joint, not X2-replication, not X3. X3 is ruled out (step 1: T2 checks execution, not edge).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Reasoning in research note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "316232396caf5c9a",
+   "claim": "MinTRL's threshold scales by (z_{1−α1} / z_0.95)², eq.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Formula fragment; scale values match but formula unchecked",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "4042cc706dec9cbb",
+   "claim": "107) rows failing sample_sufficiency carry no door values and are skipped.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step3_volume_2026-12-23.json",
+   "why": "ss_failed_without_values_skipped 149/107 confirmed",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "4126e29d4b2fd4a4",
+   "claim": "Measured volume on the store (research/data/R-CL1565-lane/measure_step3.py, output step3_volume_2026-12-23.json): at α1 = 0.20 at least 54 entrants over the four months (Sep 27, Oct 9, Nov 10, Dec 7; one 2023 row), at 0.10 at least 19;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step3_volume_2026-12-23.json",
+   "why": "54 and 19 admitted; monthly split matches",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "48e8587ff923bb1e",
+   "claim": "arm: E0 (today, for comparison); false live per null candidate (lane only): 0.049 / 0.051 / 0.051 (its own false pass rate); true-edge reach added to E0's 0.38–0.39: —; median years to a true crossing: at development; rule (i): —; rule (ii)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed2026122320.json",
+   "why": "E0 false pass 0.0489/0.0514/0.0506 rounds to claim",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "4de679efa97a5b52",
+   "claim": "So stage 1 loosens BOTH statistical doors — KC4 at p ≤ α1 (the search stays in the statistic, B2) and MinTRL at confidence 1 − α1 — and BHY does not run in the lane.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Design recommendation, only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "4fe5b276632216b6",
+   "claim": "α1 = 0.20: primary source cited — Harvey & Liu 2015 p.18 name \"a lenient cutoff (e.g., p-value = 0.2)\" for exactly this stage-1 screen.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Harvey & Liu quote unchecked; only note carries it",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "616ac61bd8fd08db",
+   "claim": "The lane would roughly double the 49-strategy paper book in four months at 0.20; that is the compute cost he was told of, and it is bounded.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step1_counts_2026-12-23.json",
+   "why": "49 registry rows; 54 entrants is about double",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "62af9e282e84a664",
+   "claim": "Mined rules and RL agents (addendum 1958 part 1) enter the lane only through the creation loop's judged rows, never from a simulation's record directly.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Proposed rule, note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "66cbee2cb1185069",
+   "claim": "Between the two X2 forms, Skol et al. find joint analysis far more powerful unless the effect is LARGER at stage 2, and McLean & Pontiff find it is usually SMALLER out of sample — so replication-only would be the weaker test here.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Literature claims unchecked; only note carries them",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "6abe040224f5a346",
+   "claim": "Stated plainly for the ruling, because the rule's bar is \"no worse than today's rate\", not \"no added false live strategies\": under XJa the lane roughly doubles the model's false-live rate (0.05 today plus about 0.04 from the lane), for abou",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "XJa about 0.04 added; reach mean about 0.18",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "6c395cfc11b7e2a0",
+   "claim": "Stage 2 is the only way out: X2 in its JOINT form — a lane strategy crosses only by passing the UNCHANGED creation gates on its development record plus its forward paper record, with its search counted exactly as today.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Proposal text only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "70e0f9c0c08b24bd",
+   "claim": "Gate GREEN on all three seeds: K1 generator size 0.048 / 0.050 / 0.052;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "K1 0.048/0.050/0.052, gate_green true each",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "7735f819bab9b98b",
+   "claim": "Stage 1 is the lane: E2's entry with B2's bar at one liberal level, α1 = 0.20, applied to the two statistical doors only; capital C1 (none); label L1 (CL-520's pattern).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Proposal text only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "7cb070b11f51f375",
+   "claim": "arm: XR (replication, forward only, Bonferroni over k); false live per null candidate (lane only): 0; true-edge reach added to E0's 0.38–0.39: 0; median years to a true crossing: none crosses; rule (i): —; rule (ii): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "XR zero crossings, median null",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "8827c48f138ccc5b",
+   "claim": "arm: X3 (no edge check); false live per null candidate (lane only): 0.076 / 0.074 / 0.077; true-edge reach added to E0's 0.38–0.39: +0.16 / +0.17 / +0.19; median years to a true crossing: 0.5; rule (i): plant; rule (ii): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "X3 0.076/0.074/0.077, reach .16/.17/.19, 0.5 yr",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "90458e686b31aab0",
+   "claim": "MinTRL at an observed Sharpe of 0.5 is about 11 years (Bailey & López de Prado Fig.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Bailey figure unchecked; note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "935c144b9388ed75",
+   "claim": "Verdict by the fixed rule: REFINED. XJm fails (i) at α1 = 0.20 on every seed;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "XJm 0.0615 exceeds E0 0.0489 plus 3 se",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "93ff17d6fc783033",
+   "claim": "The words \"overlook the luck problem\" are met where the luck problem actually binds. Step 1: the multiple-testing corrections bind on 18 rows; the single-test MinTRL door binds on far more.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step1_counts_2026-12-23.json",
+   "why": "18 kc4-fail rows; 170 single-door sample_sufficiency fails",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "96b02a2c39dc00dd",
+   "claim": "Recommendation (PROVISIONAL, Hussain's to rule): a two-stage lane.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Only the research note carries it; no ledger ruling found",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "9b1e5349ae85e147",
+   "claim": "13's own dependence on z: 0.262 at 0.20, 0.607 at 0.10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step3_volume_2026-12-23.json",
+   "why": "mintrl_scale 0.2618 and 0.607",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "9be6b664d9962efe",
+   "claim": "(3) BHY off in the lane;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Question list appears only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "9f93d3e6a43cf8c1",
+   "claim": "What the model leaves out, each making the real figures LOWER than these: BHY across the week's judged rows (not modelled, step 4), and the economic G1 doors (on the store only 22 of 6,993 judged rows pass them all).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step1_counts_2026-12-23.json",
+   "why": "judged 6993, g1_all_doors_pass 22",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "a2b77e0835767861",
+   "claim": "Dated correction, 2026-12-23 (session A11): the XJa row of section 5's table said \"+0.16\" for seed 1565's added true-edge reach; the record (gate_559741e9b_seed1565.json, a1=0.2,delta=0.26, XJa M2_added) reads 0.1546, which is +0.15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "XJa M2_added at a1=0.2,delta=0.26 is 0.1546, so +0.15",
+   "run": "80592d54-261a-4b65-91cc-e85592c27c2a"
+  },
+  {
+   "key": "ae0ea03588d61899",
+   "claim": "(4) crossing only by the unchanged creation gates on development plus forward record, looked at once a year (XJa: more reach, about double today's false-live rate in the model) or once a year at 0.05/5 a look (XJs: about an eighth more fals",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "question four wording only in research note",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "b3402e176c1d7f0a",
+   "claim": "\"at least\" because 149 (resp.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/step3_volume_2026-12-23.json",
+   "why": "Skipped counts 149 and 107 appear in output",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "b4cd325eb138015a",
+   "claim": "Joint analysis needs a threshold near α over everything SEARCHED (Skol p.2): that is what our unchanged creation gates already apply, so the crossing needs no new number — the strategy simply meets today's bar on more data.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Skol citation unchecked; note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "b988d83226a2d191",
+   "claim": "Harvey & Liu p.18) says a lenient stage 1 is sound when stage 2 corrects properly, and joint analysis beats replication — reproduced here (XR never crosses).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "literature page citations only in research note",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "c74b56be2fe4f540",
+   "claim": "Revised questions for Hussain, in order: (1) the two-stage form;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "question list exists only in research note",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "cbc96638ba9503a6",
+   "claim": "Records research/data/R-CL1565-lane/gate_559741e9b_seed{1565,15657,2026122320}.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "all three record files present",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "cdfffae25a6313ae",
+   "claim": "XJs adds about an eighth of today's false-live rate (0.006) for about +0.07 of reach, three years later.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "XJs 0.006 is about an eighth of 0.05; reach ~0.07",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "ce65ebf6e9f1baf6",
+   "claim": "arm: XJs (annual, each look at 0.05/5); false live per null candidate (lane only): 0.006 / 0.006 / 0.006; true-edge reach added to E0's 0.38–0.39: +0.07 / +0.06 / +0.08; median years to a true crossing: 3.0; rule (i): passes; rule (ii): pas",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed2026122320.json",
+   "why": "XJs 0.006 each; reach .067/.064/.076; median 3",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "d1a4ac2274ac28b2",
+   "claim": "8), and lane entrants' paper Sharpe should be expected BELOW their development Sharpe (McLean & Pontiff: decay is largest for the best in-sample results).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "McLean & Pontiff claim unchecked; note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "d49475f283ccf209",
+   "claim": "Simulation leg: scripts/mc_cl1565_lane.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1565_lane.py",
+   "why": "script exists; gate records cite it",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "d76e5d2c7bd13345",
+   "claim": "Label L1. CL-520 already solved \"on paper but never a pass\" in code (testing/reentry.py): an own admission record, a registry status that is never \"passed\", the verdict of record untouched.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/testing/reentry.py",
+   "why": "Own admission record; REENTRY_STATUS never passed",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "d95effd64b7390eb",
+   "claim": "The \"about +0.18\" mean over the three seeds stands (0.155, 0.213, 0.176).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "Three seeds 0.1546, 0.2133, 0.1756 average 0.181",
+   "run": "80592d54-261a-4b65-91cc-e85592c27c2a"
+  },
+  {
+   "key": "d994bcbe6596e241",
+   "claim": "(2) α1 = 0.20 (or 0.10);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Question list appears only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "dbdbbed14f164c90",
+   "claim": "(2) α1 = 0.20 or 0.10;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "question list exists only in research note",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "dc13676d52873d6f",
+   "claim": "No re-screening. A lane strategy retired by T-R14 does not re-enter the lane on the same cell (Harvey & Liu p.17: trial-and-error after a forward failure is not out of sample).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Proposed rule, note only",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "e0a0a8a35a2b0d2a",
+   "claim": "(4) X2-joint as the only crossing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Question list appears only in research note",
+   "run": "136ce997-b9b9-4b58-9062-a98cc4989223"
+  },
+  {
+   "key": "e131c201c9c197db",
+   "claim": "Run 2026-12-23 on seeds 1565 and 15657 (fixed) and 2026122320 (fresh, the run hour).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed2026122320.json",
+   "why": "records exist for all three seeds",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "e859c3d0c98b8d74",
+   "claim": "PROVISIONAL engineering recommendation: XJs, because the addendum says the live gates \"stay unchanged\", and XJs is the schedule under which the lane adds least to what reaches them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "recommendation only in note; ledger has 'stay unchanged'",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "eb660f1476d35e70",
+   "claim": "K2 stage-1 decisions unmoved by the forward stream;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed1565.json",
+   "why": "K2 ok true on all seeds",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "f0a05359a57c0ee4",
+   "claim": "arm: XJm (monthly joint looks); false live per null candidate (lane only): 0.061 / 0.063 / 0.064; true-edge reach added to E0's 0.38–0.39: +0.19 / +0.24 / +0.22; median years to a true crossing: 0.6–1.0; rule (i): FAILS; rule (ii): passes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed15657.json",
+   "why": "XJm figures match; fails rule (i) on all seeds",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "fbdbed81f972d84e",
+   "claim": "They DISAGREE on one point the literature does not settle: Skol's joint threshold is conditional on selection over everything SEARCHED, while our unchanged gates correct over the cell's grid and, through BHY, the week; the sim omits BHY, so",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+   "why": "Skol/BHY reading only in research note",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  },
+  {
+   "key": "fcf5efb7b8a94f81",
+   "claim": "Lane size at week 52: 3,206–3,288 entrants at α1 = 0.20 (1,057–1,117 at 0.10). α1 = 0.10 passes (i) and (ii) for all three joint schedules on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1565-lane/gate_559741e9b_seed2026122320.json",
+   "why": "lane sizes match; a1=0.1 joint arms pass both rules",
+   "run": "29fe7932-e4ac-4dbb-bf08-3265442f0594"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0c0cf71d-1549-4a9f-991e-ce3753e5dac1",
+   "cost_usd": 0.33739779999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "8f212b3a-00a6-4b7f-99a2-32c755a073c0",
+   "cost_usd": 0.35809620000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "136ce997-b9b9-4b58-9062-a98cc4989223",
+   "cost_usd": 0.2932614,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "29fe7932-e4ac-4dbb-bf08-3265442f0594",
+   "cost_usd": 0.41738460000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "80592d54-261a-4b65-91cc-e85592c27c2a",
+   "cost_usd": 0.2490889,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1565-7-exploratory-paper-lane-four-steps.md",
+ "rows": [
+  {
+   "key": "55358c5aa496d2ee",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "0fef2f8d-179c-4f3f-92e3-6d018eba4b1d"
+  },
+  {
+   "key": "7cc955904edc2db8",
+   "url": "https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "0fef2f8d-179c-4f3f-92e3-6d018eba4b1d"
+  },
+  {
+   "key": "b64af6be18f94961",
+   "url": "https://doi.org/10.1111/jofi.12365",
+   "verdict": "UNFETCHABLE",
+   "why": "Wiley returned HTTP 403 after DOI redirect",
+   "run": "0fef2f8d-179c-4f3f-92e3-6d018eba4b1d"
+  },
+  {
+   "key": "cd19faa6da6fbd2c",
+   "url": "https://csg.sph.umich.edu/abecasis/publications/pdf/Nat.Genet.vol.38-pp.209.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "0fef2f8d-179c-4f3f-92e3-6d018eba4b1d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0fef2f8d-179c-4f3f-92e3-6d018eba4b1d",
+   "cost_usd": 0.131897,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
