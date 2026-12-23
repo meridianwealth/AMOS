@@ -1,0 +1,52 @@
+series used 27 of 34; absent or short: ['005930.KO', '1308.HK', 'AI.PA', 'BHP.AU', 'DOL.TO', 'DPLM.LSE', 'IMO.TO']
+newest date / max |gap| in W per series: {'ISUS.LSE': ('2026-12-22', 8.6), 'AAPL.US': ('2026-12-22', 8.6), 'ADI.US': ('2026-12-22', 13.4), 'ASML.AS': ('2026-12-22', 12.4), 'AVGO.US': ('2026-12-22', 16.2), 'AZO.US': ('2026-12-22', 6.0), 'CAH.US': ('2026-12-22', 10.6), 'CAT.US': ('2026-12-22', 11.1), 'COR.US': ('2026-12-22', 12.4), 'COST.US': ('2026-12-22', 3.5), 'CTAS.US': ('2026-12-22', 5.7), 'DE.US': ('2026-12-22', 6.8), 'EXPD.US': ('2026-12-22', 6.6), 'FAST.US': ('2026-12-22', 7.6), 'GWW.US': ('2026-12-22', 9.9), 'LIN.US': ('2026-12-22', 6.6), 'LRCX.US': ('2026-12-22', 26.1), 'MSFT.US': ('2026-12-22', 12.1), 'ORLY.US': ('2026-12-22', 6.2), 'PME.AU': ('2026-12-22', 14.6), 'RSG.US': ('2026-12-22', 5.0), 'SCCO.US': ('2026-12-22', 8.7), 'STN.TO': ('2026-12-22', 9.9), 'TIH.TO': ('2026-12-22', 5.8), 'TJX.US': ('2026-12-22', 6.6), 'TT.US': ('2026-12-22', 7.7), 'WM.US': ('2026-12-22', 6.9)}
+share of exactly-zero gaps in W (open copied from the close): {}
+
+[W: last 500 per series] gaps 13500
+  |gap| median 0.45%  p99 5.25%  p99.9 10.80%  max 26.13%
+  k=  2%: buy-LOO misses   606 (4.489%)  sell-LOO misses   505 (3.741%)  MOO buy pays beyond k 6.771 bp/entry
+  k=  5%: buy-LOO misses    80 (0.593%)  sell-LOO misses    69 (0.511%)  MOO buy pays beyond k 1.522 bp/entry
+  k= 10%: buy-LOO misses    11 (0.081%)  sell-LOO misses     9 (0.067%)  MOO buy pays beyond k 0.333 bp/entry
+  k= 20%: buy-LOO misses     1 (0.007%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.045 bp/entry
+  k= 50%: buy-LOO misses     0 (0.000%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.000 bp/entry
+
+[H: the 500 before W] gaps 13500
+  |gap| median 0.36%  p99 3.65%  p99.9 6.95%  max 18.40%
+  k=  2%: buy-LOO misses   275 (2.037%)  sell-LOO misses   239 (1.770%)  MOO buy pays beyond k 2.730 bp/entry
+  k=  5%: buy-LOO misses    32 (0.237%)  sell-LOO misses    20 (0.148%)  MOO buy pays beyond k 0.422 bp/entry
+  k= 10%: buy-LOO misses     3 (0.022%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.102 bp/entry
+  k= 20%: buy-LOO misses     0 (0.000%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.000 bp/entry
+  k= 50%: buy-LOO misses     0 (0.000%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.000 bp/entry
+declared ISUS.LSE: 1000 gaps to 2026-12-22
+declared SGLN.LSE: 1000 gaps to 2026-12-22
+declared AMD.US: 1000 gaps to 2026-12-22
+declared CHRW.US: 1000 gaps to 2026-12-22
+declared SPY.US: 1000 gaps to 2026-12-22
+
+[DECLARED auction listings: last 1000 per series] gaps 5000
+  |gap| median 0.40%  p99 5.73%  p99.9 12.36%  max 37.51%
+  k=  2%: buy-LOO misses   188 (3.760%)  sell-LOO misses   156 (3.120%)  MOO buy pays beyond k 7.186 bp/entry
+  k=  5%: buy-LOO misses    28 (0.560%)  sell-LOO misses    41 (0.820%)  MOO buy pays beyond k 2.407 bp/entry
+  k= 10%: buy-LOO misses     8 (0.160%)  sell-LOO misses     3 (0.060%)  MOO buy pays beyond k 0.952 bp/entry
+  k= 20%: buy-LOO misses     1 (0.020%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.350 bp/entry
+  k= 50%: buy-LOO misses     0 (0.000%)  sell-LOO misses     0 (0.000%)  MOO buy pays beyond k 0.000 bp/entry
+
+largest gaps in W+H:
+  LRCX.US    2026-07-30 +26.1%
+  LRCX.US    2026-11-23 +18.5%
+  AVGO.US    2024-12-13 +18.4%
+  AVGO.US    2025-09-05 +16.2%
+  AVGO.US    2026-06-04 -14.7%
+  PME.AU     2025-04-07 -14.6%
+  AVGO.US    2024-06-13 +14.3%
+  ADI.US     2026-11-24 -13.4%
+  PME.AU     2025-04-10 +13.3%
+  AVGO.US    2025-01-27 -12.8%
+  LRCX.US    2026-11-06 +12.7%
+  ASML.AS    2025-04-10 +12.4%
+largest gaps per declared listing (last 1000):
+  ISUS.LSE [('2025-04-10', 8.6), ('2025-04-07', -6.2), ('2025-05-01', 4.0)]
+  SGLN.LSE [('2026-03-23', -7.7), ('2026-02-02', -7.0), ('2026-02-03', 5.0)]
+  AMD.US [('2025-10-06', 37.5), ('2026-05-06', 15.3), ('2026-11-23', 12.4)]
+  CHRW.US [('2025-10-30', 15.6), ('2025-07-31', 13.1), ('2024-05-02', 12.4)]
+  SPY.US [('2026-11-23', 5.0), ('2024-08-05', -4.0), ('2025-04-08', 3.5)]
