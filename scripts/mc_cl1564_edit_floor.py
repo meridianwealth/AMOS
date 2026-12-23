@@ -56,8 +56,10 @@ R24 = {
 
 
 def git(d, *a, data=None):
-    r = subprocess.run(["git", "-C", d, *a], input=data, capture_output=True,
-                       env=git_env.scratch_env(d))
+    # run_scratch retries git's "Permission denied" on a held temp file (the
+    # first two runs, 2026-12-23, died there in git init and commit-tree: ENV)
+    r = git_env.run_scratch(["git", "-C", d, *a], input=data, check=False,
+                            env=git_env.scratch_env(d))
     if r.returncode != 0:
         raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace')[:200]}")
     return r.stdout.decode("utf-8", "replace").strip()
@@ -71,8 +73,8 @@ def row(n, rng, state="OPEN"):
 
 def land(d, text, sync=True):
     parent = git(d, "rev-parse", "HEAD")
-    ptxt = subprocess.run(["git", "-C", d, "show", f"{parent}:{PATH}"], capture_output=True,
-                          env=git_env.scratch_env(d)).stdout.decode("utf-8")
+    ptxt = git_env.run_scratch(["git", "-C", d, "show", f"{parent}:{PATH}"],
+                               env=git_env.scratch_env(d)).stdout.decode("utf-8")
     blob = git(d, "hash-object", "-w", "--stdin", data=text.encode("utf-8"))
     git(d, "update-index", "--cacheinfo", f"100644,{blob},{PATH}")
     new = git(d, "commit-tree", git(d, "write-tree"), "-p", parent, "-m", "landing")

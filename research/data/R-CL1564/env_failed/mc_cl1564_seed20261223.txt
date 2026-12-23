@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 173, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 148, in main
+    out[(scen, arm)].append(trial(scen, rng, arm, root))
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 102, in trial
+    land(d, c_txt, sync=scen not in ("S2", "S3"))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 78, in land
+    new = git(d, "commit-tree", git(d, "write-tree"), "-p", parent, "-m", "landing")
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 62, in git
+    raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace')[:200]}")
+RuntimeError: git commit-tree: error: unable to write file .git/objects/18/3892f5898cfb1b39d92e8ecfb68c9f25d1d064: Permission denied
+
+rc=1

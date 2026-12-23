@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 173, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 148, in main
+    out[(scen, arm)].append(trial(scen, rng, arm, root))
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 90, in trial
+    git(d, *a)
+    ~~~^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A15\scripts\mc_cl1564_edit_floor.py", line 62, in git
+    raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace')[:200]}")
+RuntimeError: git init: error: could not write config file C:/Users/info/AppData/Local/Temp/mc1564root_38evrep7/mc1564_nv9imqer/.git/config: Permission denied
+fatal: could not set 'core.ignorecase' to 'true'
+
+rc=1
