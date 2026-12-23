@@ -130721,6 +130721,8 @@ LEFTOVERS:
 
 FILES. `adaptive_apex/governance/deploy_gate.py`, `tests/test_cl1567_content_not_index.py` (new), `research/R-CL1567-content-not-index.md` (new), `research/data/R-CL1567/` (new), `research/R-CL1564-edit-floor.md` (four steps), `scripts/mc_cl1564_fresh_seeds.py` (new), `MILESTONE_LEDGER.md` (this addendum, and a dated correction under 1929).
 
+*Dated note, 2026-12-23 ~17:30Z (F119 / CL-1567, session A15): the fix blast this addendum owed is RUN. `scripts/fix_blast.py` e1d073932 -> c5c94b184, run day 2026-12-23: **0 moved beyond noise, 26 appeared, 0 vanished, 0 set aside** (before rc=0 4598.5 s, after rc=0 4224.2 s). All 26 that appeared are `HC.governance.assignments.STOPPED_HOLDER.<cluster>` board questions reading SKIPPED, not moved verdicts; the one noise line is `ARCH.append_only.launches.jsonl` (flaps run to run). Code differing: `adaptive_apex/governance/deploy_gate.py`, `tests/test_cl1567_content_not_index.py`, as built. Evidence: `research/data/R-CL1567/fix_blast.txt`, `research/data/R-CL1567/fix_blast_c5c94b18.json`.*
+
 ## Addendum 1939 — F236 / CL-1566 BUILT at de09df2b: the R-24 (c) landing check and the R-24 ratchet read ONE admission rule, so an honest empty graded leg no longer turns S1 red on landing; two of F236's own close reds cured; and CL-1524 BUILT PROVISIONAL at 02115540: a gate seed declaration that collapses its fresh seed on a coming run day is refused at landing (session A6, worktree wt-A6, 2026-12-23)
 
 **The hand.** CL-1566, logged by A3 (K05, `eng | no`), routed to me by amos-assistant on 2026-12-23 as A3's blocker. It is my own CL-1518 build's defect: 402a4214 added the empty-leg admission to `landing_reasons` and to the CL-1551 aging, but not to the ratchet test.
