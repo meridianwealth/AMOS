@@ -129650,3 +129650,53 @@ FILES. `scripts/mc_cl1484_withholding_basis.py`, `tests/test_cl1556_cl1484_gate_
 - the real nightly ran on two estate copies, base bac26eca and after 3fd05a99, both rc 0;
 - **moved: none; vanished: none**; questions 767 to 769; noise HC.false_alarms;
 - **appeared, 2:** `HC.governance.assignments.ORPHAN.F182-LIVE-DISK-UNWATCHED` and `HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE`. Both are readings of the live assignment board, which changed between the before run and the after runs (5,211 s, then 6,889 s and 6,002 s). The commit changed only `adaptive_apex/reporting/l_emitter.py` and its test, and neither reads the board. They are not attributed to the build.
+
+## Addendum 1899 — F236 / CL-1518 and CL-1551 BUILT PROVISIONAL at 402a4214: a graded leg stands on a source read in full, and every declared landing exception ends (session A6, worktree wt-A6, 2026-12-22)
+
+**Build 402a4214** (`tools/r24_conformance.py`, `adaptive_apex/health/declared_exceptions.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `amos_health_checker_v10.yaml`, `tests/test_cl1518_graded_leg.py`). Four-step note `research/R-CL1518-graded-leg-full-text.md` (READY at f7f5e38a). Gate `scripts/mc_cl1518_graded_leg.py`, pre-registered at 996149a8.
+
+**The gap (R3).**
+- **CL-1518:** R-24 (c)'s landing check took the graded leg from the PRESENCE of an A/B table row (`_GRADE_ROW`). A row recording that its source was NOT read, which addendum 1833 requires, still counted. Measured: 5 notes stood on such rows alone. A3's note, whose only source returned 403, had no honest way to land.
+- **CL-1551** (logged by A6 through the door, vault cc51774f, door f0f1f3d4): CL-863's four-step declaration admits a note missing a leg, with no end and no reader. Measured: 24 of 56 declaring notes still missing a leg were more than 14 days old.
+
+**What it does now.**
+- A row whose own words say NOT USED, UNFETCHABLE, SUMMARY-ONLY, abstract only or paywalled is not the graded leg. This applies to notes first committed after the CL-888 cutover. The 5 earlier notes keep the word reading, are listed by name (`GRADED_LEG_BEFORE`), and the list only shrinks.
+- `**Graded leg: none read in full**`, on a line of its own, is admitted at landing beside the unread row of the source it awaits. Without that row it is refused, and the refusal quotes the form.
+- `HC.research.declared_exceptions` (nightly, SHADOW) names every declared note, four-step or empty-leg, that still lacks a leg more than 30 days after its first commit. Live reading 2026-12-22: 76 declared notes lack a leg, and 7 are past the line.
+
+**What it does that the check does not require.** It stops crediting unread rows in every new note, not only A3's. It gives CL-863's four-step exception the end it never had. It lists the earlier notes by name rather than leaving them unseen.
+
+**Three errors of my own, each caught before landing, and each naming the step skipped (drill step 23).**
+- (i) Step 3 reused CL-888's cutover record. The 5 notes were committed after it. Step skipped: 10, I did not measure the premise on the store.
+- (ii) O4 (a refetch UNREAD verdict overriding the author's words) is refuted and not built. The checker writes UNFETCHABLE when IT cannot decode a PDF, so 55 notes would have lost a leg the author read in full. It would also re-open `refetch_record`'s ruled list-never-hold (R-CL616-4 D2). Step skipped: 14, item 6, broken only at the build.
+- (iii) The declaration matched when merely quoted in prose. It is now line-anchored and pinned by a test.
+- The gate also first landed together with its results (ask_readiness G1). This was cured by an alone-commit (9b71e750) and a re-score on a fresh seed. Step skipped: 13's order.
+
+**Simulated.** Gate, built reader, seeds 1518 and 1551:
+- C1 PASS on every kind except K6. K6 planted O4's truth; the gate is unchanged (R3) and K6 stays as the record of the dropped option.
+- C3 PASS on the real store: no ratchet note regresses, and the old list is exactly the five.
+- C4 PASS.
+- Spec arm GREEN on fixed seeds and fresh seeds 1970868468 and 165590486. Every plant was RED where pre-registered.
+
+**Sources** (read in full under addendum 1833, cited by URL and sha256 prefix in the note):
+- A: Bicchieri et al. 2025, JEBO 239:107264. Visible violations breed violations.
+- C: Campbell 1976, not leaned on.
+- E: Simkin & Roychowdhury 2003.
+- NOT USED and asked of Hussain through amos-assistant: Banja 2010 and Koppel 2008 (reCAPTCHA or 403).
+- No full-text source measures whether a declared exception becomes routine. Our own store does (CL-1551).
+
+**Tests.**
+- `tests/test_cl1518_graded_leg.py`: 11 collected, 11 passed. On the base reader the plants failed and the twins passed.
+- `tests/test_r24_proposal_legs.py`: 4 of 4. It read 110 non-conforming notes against the pin of 72 with O4, which is why O4 was dropped.
+- `tests/test_cl1054_shadow_exit.py`: 20 of 20.
+- Closure set (`suite_time.py select --base f7f5e38a`, 498 files): 7,327 passed, 2 skipped, 6 failed, 5 errors. One failure was mine (the new shadow question lacked its registration day) and is fixed. 9 passed when re-run alone (load). `test_cl878_close_localisation_cost` is ENV: git "Permission denied" writing an object in a pytest temp repository, and it imports none of these files.
+- Live lane: 73 collected, 73 passed.
+- fix_blast `--commit 402a4214` is RUNNING and is cited in a dated note under this addendum when it ends.
+
+RULINGS:
+- R-CL1518-1, PROVISIONAL, self-resolved under addendum 718, built at 402a4214 and routed to amos-assistant with its four-step note. It decides:
+  - O3′ (an unread row is not a leg; an honest empty leg declared beside its awaited source; earlier notes listed by name);
+  - that O4 is dropped as refuted;
+  - the one new number, DECLARED_MAX_AGE_DAYS = 30, chosen a priori.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); the build files above; vault register cells CL-1518 and CL-1551.
