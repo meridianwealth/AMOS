@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The hands-off launcher stops a session by the wrong id: `decide` takes the agent's full `sessionId` before its short `id`, and `claude stop` accepts only the short id, so every LAUNCH fails at the stop with \"No session matching\" and is then HELD until the session declares again",
+ "where": "`adaptive_apex/governance/launcher.py` (`decide`, line 192: `aid = str(agent.get(\"sessionId\") or agent.get(\"id\") or \"\")`; `argv_stop` line 122-123: `[\"claude\", \"stop\", agent_id]`; the HELD test after a FAILED row) `tools/launcher.py` (the `--run` edge that runs `claude stop`)",
+ "today": "`claude agents --json` gives each live agent a short `id` (e.g. 43e3eacb) and a `sessionId` uuid. `decide` stores the uuid as the agent id, `argv_stop` passes it to `claude stop`, and the CLI answers \"No session matching '<uuid>'\". The launch is recorded `failed`, and the next tick skips the session as HELD because no declaration follows the failure, so a session that reaches LAUNCH never launches.",
+ "evidence": "measured 2026-12-23 13:00Z by A8 on amos-assistant's word: `data/governance/launches.jsonl` (live tree) row at 2026-12-23T12:55:02Z: `\"session\": \"A2\"`, `\"old_id\": \"29ca02ec-4dac-49ff-bcdf-258e33725624\"`, `\"verb\": \"failed\"`, `\"words\": \"No session matching '29ca02ec-4dac-49ff-bcdf-258e33725624'. Run 'claude agents' to list running sessions.\"`. The same minute `claude agents --json` (saved `research/data/R-F252-busy/claude_agents_20261223.json`) lists A2 alive: `'pid': 73760, 'id': '43e3eacb', 'kind': 'background', 'sessionId': '29ca02ec-4dac-49ff-bcdf-258e33725624', 'status': 'idle'`, so the session existed and only the id form was refused. Every non-empty `old_id` in the 13 rows is a uuid. The estate's own note on stopping a background session (2026-11-17) reads \"`claude stop <short id>` ... the full session uuid is NOT accepted\".",
+ "why": "The stop is the launcher's first act on a LAUNCH. With the wrong id every launch fails, the session is then HELD, and the launcher can never replace a /clear even once CL-1572's idleness test is fixed. The failure is recorded, but as a launch that failed rather than as a key the CLI never accepts.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K14",
+ "class_comment": "launcher passes the sessionId uuid to claude stop, which accepts only the short agent id; every launch fails then HELD",
+ "owner_module": "adaptive_apex/governance/launcher.py",
+ "cluster": "F252-HANDSOFF-LAUNCHER"
+}

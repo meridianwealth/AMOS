@@ -1,0 +1,174 @@
+[
+  {
+    "pid": 42364,
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A4",
+    "kind": "interactive",
+    "startedAt": 1797613546551,
+    "sessionId": "4f043114-2ccb-4a10-b933-e52bcecb72c2",
+    "name": "A4",
+    "status": "busy"
+  },
+  {
+    "pid": 28808,
+    "cwd": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+    "kind": "interactive",
+    "startedAt": 1797613811601,
+    "sessionId": "bafbbb6e-8db3-4045-8d15-8fb165a4c8f7",
+    "name": "live-review",
+    "status": "idle"
+  },
+  {
+    "pid": 81736,
+    "id": "53c69fa0",
+    "cwd": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+    "kind": "background",
+    "startedAt": 1797976746504,
+    "sessionId": "b93eceaa-284d-4090-9afe-ad56215067ae",
+    "name": "amos-assistant",
+    "status": "idle",
+    "state": "working"
+  },
+  {
+    "pid": 43192,
+    "id": "fd4e95a2",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A5",
+    "kind": "background",
+    "startedAt": 1797987694295,
+    "sessionId": "b6f3bb74-b9e4-451d-82fc-b0cc7c5d482b",
+    "name": "A5",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 71772,
+    "id": "20f98ada",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A15",
+    "kind": "background",
+    "startedAt": 1797989406539,
+    "sessionId": "f78a2a96-27e9-4d39-bfb9-373caa2cfc25",
+    "name": "A15",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 77268,
+    "id": "2ae3a4a5",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A14",
+    "kind": "background",
+    "startedAt": 1798029368403,
+    "sessionId": "50235ec2-6a7b-4820-871c-73d7d99b8ef5",
+    "name": "A14",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 57564,
+    "id": "f4a6d54d",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A7",
+    "kind": "background",
+    "startedAt": 1798029377910,
+    "sessionId": "0e5263ed-1c1f-49fb-bdd3-1c7a1e7d9adf",
+    "name": "A7",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 80736,
+    "id": "04657f3e",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A9",
+    "kind": "background",
+    "startedAt": 1798029388027,
+    "sessionId": "4a1b7c2c-95ff-4413-9468-83ca831cdc97",
+    "name": "A9",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 73760,
+    "id": "43e3eacb",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A2",
+    "kind": "background",
+    "startedAt": 1798029433846,
+    "sessionId": "29ca02ec-4dac-49ff-bcdf-258e33725624",
+    "name": "A2",
+    "status": "idle",
+    "state": "working"
+  },
+  {
+    "pid": 24472,
+    "id": "cb940102",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A12",
+    "kind": "background",
+    "startedAt": 1798029483172,
+    "sessionId": "9757f280-6876-486f-aefb-1207e97ea6df",
+    "name": "A12",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 58336,
+    "id": "86b94658",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A11",
+    "kind": "background",
+    "startedAt": 1798029493752,
+    "sessionId": "8e8a2a17-e5ee-412c-b53d-b3cdd720fa73",
+    "name": "A11",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 29376,
+    "id": "8cbb6fc3",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A6",
+    "kind": "background",
+    "startedAt": 1798029508995,
+    "sessionId": "94d5996c-a7ea-4a1a-894f-bb2a7ffca04e",
+    "name": "A6",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 77152,
+    "id": "f2e52687",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A13",
+    "kind": "background",
+    "startedAt": 1798029594121,
+    "sessionId": "f2e52687-45d3-4ec1-ba89-8bed3a59ba1b",
+    "name": "A13",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 71156,
+    "id": "e56f9d32",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A3",
+    "kind": "background",
+    "startedAt": 1798030003474,
+    "sessionId": "4f1ff723-31c9-48fa-aaa4-16ed276294f6",
+    "name": "A3",
+    "status": "idle",
+    "state": "working"
+  },
+  {
+    "pid": 12692,
+    "id": "b6b0452b",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A8",
+    "kind": "background",
+    "startedAt": 1798030014305,
+    "sessionId": "178a050d-857f-42ae-bb76-8429bc1d2a0f",
+    "name": "A8",
+    "status": "busy",
+    "state": "working"
+  },
+  {
+    "pid": 42908,
+    "id": "7bfe8183",
+    "cwd": "C:\\dev\\AdaptiveApex\\wt-A1",
+    "kind": "background",
+    "startedAt": 1798030118834,
+    "sessionId": "83ee1125-cf37-4610-be29-a7d90bfa5d30",
+    "name": "A1",
+    "status": "idle",
+    "state": "working"
+  }
+]
