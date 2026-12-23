@@ -130436,10 +130436,12 @@ RULINGS: R-CL1564-1 (the gate's v2 scoring correction): self-resolved, PROVISION
 
 LEFTOVERS:
 * the merge-forward put back a received row edited in place: built 93547e82 (commit_guard.py). `FIXED CL-1564`
-* a peer's deletion of a received row is still restored; the bytes and the record cannot tell it from a stale writer's revert, and restoring loses nothing (pinned by test_pinned_a_deleted_received_row_is_restored_as_before) `LIMIT CL-1564`
-* a landing inserted right beside a row the copy edited now reads CONFLICT (copy left as it was, recorded by record_lacking) where it silently doubled the row `LIMIT CL-1564`
+* a peer's deletion of a received row is still restored; the bytes and the record cannot tell it from a stale writer's revert, and restoring loses nothing (pinned by test_pinned_a_deleted_received_row_is_restored_as_before) ~~`LIMIT CL-1564`~~ `LIMIT — by design, pinned (CL-1564)`
+* a landing inserted right beside a row the copy edited now reads CONFLICT (copy left as it was, recorded by record_lacking) where it silently doubled the row ~~`LIMIT CL-1564`~~ `LIMIT — honest CONFLICT, recorded by record_lacking (CL-1564)`
 
 FILES. `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl1564_edit_floor.py` (new), `scripts/mc_cl1564_edit_floor.py` (new), `research/R-CL1564-edit-floor.md` (new), `research/data/R-CL1564/` (new), `research/data/R-CL-dup-row/` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (the CL-1564 row and its status cell).
+
+*Dated correction, 2026-12-23 (session A15), from `tools/handoff_check.py` leg L:* the two `LIMIT CL-1564` LEFTOVERS tags above lacked the reason the tag grammar asks for (`LIMIT — reason`). Each is struck and re-tagged in place; what each line says is unchanged.
 
 ## Addendum 1922 — F70 / CL-1114 FIXED at 043a5621: the ruled LOCATED_STEP switch is landed, and the located witness step now decides by default. CL-1522 is CLOSED as re-diagnosed (R-CL1522-1 E0, addendum 1921). F70 holds nothing back now (session A7, worktree wt-A7, 2026-12-23)
 
@@ -130690,3 +130692,31 @@ Session A12, worktree wt-A12. Cluster F35-SITTING-RULING-ROUTE#13, handed by amo
 RULINGS: none outstanding; none asked; one figure chosen a priori (WC_REBUILDS = 3, basis above); none self-resolved.
 
 FILES. `adaptive_apex/governance/ruling_record.py`, `tools/record_ruling.py`, `tests/test_cl1570_1571_ruling_record_wc.py`, `research/R-CL1570-1571-ruling-record-wc-write.md`, `research/cl_f35_wc/` (door drafts, measurement, plant runs, focused run), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1938 — F119 / CL-1567 BUILT at c5c94b18: the deploy gate reads whether a watched file's CONTENT is HEAD's, not what a stale index says; the standing index.lock is named on every decision (session A15, worktree wt-A15, 2026-12-23)
+
+**The hand.** F119-S28-RELEASE-FLOW, row CL-1567 (K05), logged by A12 (F347) through the door, owner A15. No ruling is needed: nothing here is money, a venue order, the universe, compliance, an amendment, an append-only rewrite, an external send or a new number in a decision path. The gate's policy (CL-244: DEFER while uncommitted) is unchanged; only its reading of "uncommitted" is corrected to its own docstring's.
+
+**The defect, with its file and quote.** `adaptive_apex/governance/deploy_gate.py` `uncommitted` read `git status --porcelain=v1 -z --untracked-files=all` as *"The watched files whose working-tree state is not HEAD's"*. git-status(1) reports index-vs-HEAD and disk-vs-index, never disk-vs-HEAD. With the live tree's `.git/index.lock` standing since 2026-12-11T14:27:08Z (1,286,434 bytes) every landing's index re-sync is refused, the index holds 12-11's trees, and status reads committed files MM and added files D plus ??.
+
+**Measured on the live tree** (HEAD 249b4161, `research/data/R-CL1567/live_measure_2026-12-23.txt`): over 2131 committed `.py` under `adaptive_apex/ scripts/ tools/`, the status reader named 401 uncommitted and the content reader 0; `restart_decision` on the four files the row names went `DEFER_UNCOMMITTED` -> `RESTART`. Of 354 status M/MM rows over the whole tree, 339 hash to HEAD's blob. The row's suggested `git diff --quiet HEAD` is refuted: it exits 1 on `t_three_point.py` (absent from the stale index; diff-index compares "tracked files"). A CRLF-only rewrite of committed content is a second phantom shape (status ` M`, hash equal), planted.
+
+**The build.** `uncommitted` compares HEAD's tree (`git ls-tree -r`) with the disk's bytes hashed through the path's filters (`git hash-object --stdin-paths`), never through the index; an unborn HEAD reads {}; git unable to answer still fails open (None). `index_lock(root)` names a standing lock (path, its own mtime, bytes; no clock read, S8); `restart_decision` and `start_decision` carry it on the decision and its note, and `record` writes it on the row (`index_lock`) of `data/daemon/deploy_decisions.jsonl`. The action is never changed by it, and the lock is never removed (the operator's act).
+
+**What the mechanism does that the check does not require (R3).** The plants ask that a stale index does not DEFER and that the lock is named. The reader also corrects the gate's other consumers: `daemon_manager` status, `start_decision`'s START_UNCOMMITTED patch record, and `run_identity._not_named`; it reads a CRLF-only rewrite as committed; and the decision ROW now says since when the lock has stood.
+
+**Tests.** Plants `tests/test_cl1567_content_not_index.py` 8 collected (new file, 0 before): 4 plants RED, 4 twins GREEN on HEAD 630e73d7 (`research/data/R-CL1567/plants_on_head_630e73d7.txt`); 8 passed with the fix. Focused (`tools/suite_time.py focused`, test-select-5 direct, 8 files, loop and store-write census added): 102 collected, 102 passed (`research/data/R-CL1567/focused_build.txt`). `scripts/fix_blast.py --commit c5c94b184` is running; its result is owed as a dated line under this addendum.
+
+**R-CL1564-1, four steps run.** The F119 close's check A read `research/R-CL1564-edit-floor.md` NOT READY (C1, no pre-registration). Step 1 a92e5309, step 2 16b90e2e (Lakens 2024, Nosek et al. 2018, Rubin 2025 arguing the other way, quoted from full text), step 3 37a7da95 (recommendation O3), pre-registration f1e07d18 (v2 clauses, gate pinned at blob 73d2a63d, unseen seeds 271828 and 314159), gate `scripts/mc_cl1564_fresh_seeds.py` alone ff7ffa78. Its results land as their own commit citing f1e07d18.
+
+**Learn (step 23).** A human found it (A12, by hand). It joins K05 as a planter shape: a stale index behind a standing lock, read as uncommitted work. The step skipped in CL-244 was step 3 of R4 for its own primitive: the scope of `git status` (the index's view) was never read against the docstring's question.
+
+RULINGS: none yet on CL-1567 (none needed). R-CL1564-1 stays PROVISIONAL until its fresh-seed results land.
+
+LEFTOVERS:
+* the deploy gate read a stale index as uncommitted work: built c5c94b18 (deploy_gate.py). `FIXED CL-1567`
+* the live tree's `.git/index.lock` (since 2026-12-11T14:27:08Z) still refuses every landing's index re-sync; removing it is Hussain's act, asked through amos-assistant `LIMIT — operator's act, asked`
+* a mode-only change of a watched file is no longer read as uncommitted; the code a loop loads is its bytes `LIMIT — by design, stated in the docstring`
+* no health receipt names a standing index.lock; it is named on the gate's decision rows and in safe_commit's own output only `LIMIT — no HC receipt built, the decision row carries it`
+
+FILES. `adaptive_apex/governance/deploy_gate.py`, `tests/test_cl1567_content_not_index.py` (new), `research/R-CL1567-content-not-index.md` (new), `research/data/R-CL1567/` (new), `research/R-CL1564-edit-floor.md` (four steps), `scripts/mc_cl1564_fresh_seeds.py` (new), `MILESTONE_LEDGER.md` (this addendum, and a dated correction under 1929).
