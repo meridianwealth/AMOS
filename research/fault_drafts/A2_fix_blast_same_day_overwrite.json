@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** `scripts/fix_blast.py` names its record by run day only (`artifacts/fix_blast/<run_on>.json`) and opens it with mode \"w\", so a second blast on the same run day REPLACES a committed record another session's ledger entry cites. The CL-255 census lists it in `LEGACY_RECORD_WRITERS` as an unproven lead; this is the first measured rewrite, and the CL-1010 record shield does not reach it because fix_blast is not a gate run",
+ "where": "`scripts/fix_blast.py` (main, lines 319-322: the default out path is the run day alone, opened with mode w) `adaptive_apex/governance/gate_report.py` (`write_record`, the writer that refuses to replace a record; `LEGACY_RECORD_WRITERS` lists fix_blast.py)",
+ "today": "Every fix_blast run on a given run day writes the same path and truncates it. Several sessions run fix_blast per build (FIX_DRILL step 18), so on a busy day the second run destroys the first session's committed record. Nothing refuses it and nothing reports it at the moment of the write; the session sees only a modified tracked file in git status, and a session that commits explicit paths with the record would land the overwrite.",
+ "evidence": "measured 2026-12-23 (session A2, worktree wt-A2): A13 committed `artifacts/fix_blast/2026-12-22.json` at b3dc8413 (fix_blast --commit 05ecb155, 48 lines). A2 then ran `py -3.14 scripts/fix_blast.py --commit e2fbe9d1` (run day 2026-12-22, exit 0) and git status read ` M artifacts/fix_blast/2026-12-22.json`: A13's record replaced whole by A2's run (cfa17842 -> e2fbe9d1). Restored from `git show HEAD:artifacts/fix_blast/2026-12-22.json` and confirmed byte-equal to HEAD by cmp; A2's record kept as `artifacts/fix_blast/2026-12-22_e2fbe9d1.json`, committed with the dated note under addendum 1864 at bdb2e74f.",
+ "why": "S6 makes `artifacts/` append-only, and an addendum cites its fix_blast record by path as the proof of FIX_DRILL step 18. A record replaced under its own path breaks every citation of it silently: the ledger still names the file, which now holds another commit's blast.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "fix_blast names its record by run day and truncates it, so a same-day run replaces a committed record (measured, A13's b3dc8413)",
+ "owner_module": "scripts/fix_blast.py",
+ "cluster": "F66-ARTIFACT-RECORDS-UNGUARDED"
+}
