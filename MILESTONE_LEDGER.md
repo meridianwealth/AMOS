@@ -132459,3 +132459,86 @@ LEFTOVERS:
 FILES. `MILESTONE_LEDGER.md` (this addendum); `research/data/R-CL837/hand3_plants_on_head_7d7546ca.txt`, `research/data/R-CL837/hand3_handoff_check_before.txt`, `research/data/R-CL837/hand3_prior_reds_on_head_7d7546ca.txt`. No code, test, research note or vault file.
 
 *Dated line, 2026-12-23 (session A8, worktree wt-A8):* R-CL837-1, named above as RATIFIED (ledger note 618e2c53), carries its four steps in `research/R-CL837-1-live-leg-four-steps.md` (prereg 102d089c, results ed57429d, gate `scripts/mc_r_cl837_1_live_leg.py`); `tools/ask_readiness.py` reads it READY at d52cb77b. Cited here because `tools/handoff_check.py` check A (F272 / CL-1043) read addendum 1988 as resting on R-CL837-1 with no note carrying it. Nothing else changes.
+
+## Addendum 1989 — F268 / CL-1331 FIXED at 6efc3063: T2 reads a fill as the order's whole fill only when the venue says the order will not trade again; a part fill is kept, read again, and booked when the order ends (session A3, worktree wt-A3, 2026-12-23)
+
+**The gap (R3).** `scripts/t2_live_run.py` had no reading of whether a fill is the order's
+WHOLE fill. `_fill_block` counted any `filled_quantity > 0` whatever the venue's word,
+`_await_fill` returned at the first such read, `_unsettled` skipped every row carrying a fill,
+and `_settle_held` wrote `outcome = "FILLED"` for any block. So the first part of a fill that
+arrives in pieces was the order's fill for good: the rest of its quantity and fee were never
+recorded, and the order journal never got an ended row, so `runtime/pilot_book.orders` held the
+order WORKING for ever. Latent: no T2 order row exists in the live tree.
+
+**Route (R4), answered at step 2, clause (a).** `_settle_held`'s own docstring (CL-493, ruled in
+addendum 1028) says *"An order the venue still holds ... writes nothing and is read again next
+cycle"*; for an order the venue holds part-filled the code booked it instead. The cause is an
+**unbuilt intent**: CL-493's rule was not extended to a part fill.
+
+**The build** (`scripts/t2_live_run.py`).
+- New `_fill_complete(st)`: the venue's own `lifecycle` decides first (IBKR `terminal` /
+  `live`); else its word: a working word (`_WORKING`, each adapter's words for an order that may
+  still trade, and UNKNOWN) is not final, any other word is, as every fill was read before. With
+  no word, `filled` is final and a bare quantity is not.
+- `_fill_block` carries `complete`. `_await_fill` reads on past a part fill until the wait ends
+  (same `FILL_WAIT_S` / `FILL_POLL_S`) and keeps the latest part with a reason that says partial
+  (`_partial_why`).
+- `_unsettled` keeps a row whose fill is only part (`_settled_fill`, which reads a row written
+  before this build by the same rule).
+- `_settle_held`: an order the venue still holds part-filled books nothing (pending, with its
+  quantity). An order that ENDED short of its volume (`_ended_part_filled`: an end word, an IBKR
+  terminal word other than Filled, or Kraken 'closed' with `vol_exec` below `vol`) is recorded
+  with the part, and its reason says so. The journal's last FILL carries the cumulative quantity
+  and the end word.
+
+**What it does that the check does not require:** one rule for all four readers and for rows
+written before it; the ended-short case, which the cell did not name, recorded and said; the
+pilot book sees the order end; the IBKR path reads its `lifecycle`, not only Kraken's words.
+
+**Research.** `research/R-CL1331-partial-fill.md`. B: Kraken's QueryOrders page, read in full
+(sha256 4f031883c1c0): `vol_exec` *"Volume executed"*, `fee` *"Total fee"*, `status`
+*"closed = closed order"*, `misc` *"partial fill"*. The same page's TWAP section defines `closed`
+as *"the full `volume` was filled"*: the source that argues the other way, which is why
+part-filled-ness is read from the quantities, never from the word.
+
+**Own measurement.** `data/forward/fills_unattributed.jsonl` (live tree, sha256 2cfd3b1a78a4,
+evidence@ff0a207aa69a; the same snapshot records `data/tester/live_orders.jsonl` ABSENT):
+the one two-trade Kraken order, TO5R5G 0.00013389 BTC and TCEZRQ 0.00002081 BTC, **2.17 s
+apart**, against T2's 2.0 s poll. So a read between the two trades is the expected case.
+
+**Proof.**
+- `tests/test_cl1331_partial_fill.py`, 12 collected. Against HEAD 830becc2c, 8 plants RED and 4
+  twins GREEN (`research/data/R-CL1331/plants_on_head.txt`). After the build, 12 passed.
+- Focused: every test file naming `t2_live_run`, `fold_settlements` or `live_costs` (56 files)
+  plus `tests/test_artifact_records.py`, 924 collected, 924 passed, 1 deselected
+  (`research/data/R-CL1331/focused.txt`). After sync to c81166363, the five core files: 114
+  passed.
+
+**Two worlds amended by dated note, counts unchanged (S2).**
+`tests/test_f132_t2_reads_and_journal.py::test_the_fill_block_carries_a_venue_time_only_where_the_venue_gave_one`
+pinned the block's key set, which gains `complete` (45 collected before and after).
+`scripts/mc_f132_t2_reads_and_journal.py::order_world` J6 now sets `complete` aside, as it sets
+the F132 venue times aside. Neither is a criterion.
+
+**Simulation leg:** the planted run above. No figure, threshold or policy moves, so no `mc_`
+gate is owed.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. No ruling re-opened:
+it carries CL-493's rule to the case it missed. No module duplicated: `pilot_book.ENDED` and
+the IBKR adapter's `_TERMINAL_WORDS` are per-reader vocabularies, and the adapter's `lifecycle`
+is read first.
+
+**Claim.** Taken with `--no-ruling-check`: F268 carries an open ruling row (CL-1559,
+R-CL1559-1 with Hussain), and CL-1331 is `Needs a ruling: no`. Nothing here touches CL-1559's
+units. `fix_loop.py take CL-1331` refuses (not a checker row), so the proof is this addendum's.
+
+**Still OPEN in this cluster:** CL-1559 (R-CL1559-1 READY and with Hussain); CL-1118, 1121,
+1164, 1165, 1167, 1259, 1338, 1107, 1181, 1207, 1299, 1300, 1301 and 1334 (routed, four steps
+owed: a timing figure).
+
+RULINGS: none asked; none outstanding for CL-1331.
+
+FILES. Build 6efc3063: `scripts/t2_live_run.py`, `scripts/mc_f132_t2_reads_and_journal.py`,
+`tests/test_f132_t2_reads_and_journal.py`, `tests/test_cl1331_partial_fill.py` (new),
+`research/R-CL1331-partial-fill.md` (new), `research/data/R-CL1331/plants_on_head.txt` and
+`focused.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
