@@ -1,0 +1,10 @@
+{
+ "landed": "CL-1563 FIXED 3666a884: the dispatcher's REOPENED reading, the close runner's stale reader and the board judge a cluster's fold note as COMMITTED at the working line (handoff_check.line_notes, read in the live tree, one snapshot per reader at one commit), never the caller's worktree; a line that cannot be read is raised and named; check R unchanged. Addendum 1915 (6a269cc2, VERIFIED), vault 3764b208, F238 fold note 6a269cc2 (890, 1222, 1563 DONE). Census: 19 of 32 worktrees read F03 differently from the line before, 32 of 32 alike after",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in F238 (CL-890, CL-1222 were already FIXED)",
+ "suite": "plants tests/test_cl1563_noted_reader_line.py 9 collected (new), 7 RED + 2 twins green on HEAD 5fe02409, 9/9 with fix; focused base 5fe024097: 901 collected, 3 red (test_cl609_cl610_label_accuracy 1, test_f91_session_accountability 2: git Permission denied / unable to write index in temp repos), rerun serially 3/3 passed (ENV); closure set is the close's",
+ "tests": [
+  "tests/test_cl1563_noted_reader_line.py"
+ ]
+}
