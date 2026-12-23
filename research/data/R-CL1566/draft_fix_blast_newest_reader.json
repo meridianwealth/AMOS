@@ -1,0 +1,13 @@
+{
+ "fault": "**[TESTS]** The R-24 (b) blast-naming test reads the newest blast record by FILE NAME against the NEWEST addendum's text, so whichever session writes the next addendum inherits another session's blast rows and its close goes red; and assignment-board rows that read SKIPPED on both sides of a blast count as moved although they change with the board, not with the build",
+ "where": "`tests/test_fix_blast.py` (`_newest_addendum_text`, line 44: `return text[text.rindex(\"\n## Addendum \"):]`; `test_the_newest_blast_readings_moved_questions_are_named_in_the_newest_addendum`, line 49: `arts = sorted(folder.glob(\"*.json\"))`, `moved = list(res.get(\"moved\", {})) + list(res.get(\"appeared\", [])) + list(res.get(\"vanished\", []))`) `scripts/fix_blast.py` (the record's appeared / vanished keys, and its --out naming)",
+ "today": "The test takes `sorted(folder.glob(\"*.json\"))[-1]`, the last blast record by file name and not the newest by commit, and asserts every name in its moved, appeared and vanished keys appears in the text after the LAST `## Addendum` heading, whoever wrote it. A blast's appeared and vanished keys are mostly `HC.governance.assignments.*` board-state rows marked SKIPPED on both sides: they move with the dispatch board between the two runs, not with the commit. So a session that names its blast correctly in its own addendum turns red the moment any other session appends an addendum, and every queued close then fails check T on it.",
+ "evidence": "measured 2026-12-23 by session A6: `artifacts/fix_blast/f236_402a4214_2026-12-23.json` has `moved` empty and 55 assignment-board rows in appeared/vanished (49 + 6), all SKIPPED on both sides. Addendum 1939 (f810a7d8) named all 55, then addenda 1940-1944 by other sessions became the newest, and the test went red on every close (amos-assistant, 2026-12-23: 'the LAST shared red failing every close'; A8 re-ran F122's seven tests and six passed). Cured only by a dated note at the ledger's end repeating the 55 names, b82b4862. That cure holds until the next addendum.",
+ "why": "A check that a session can satisfy only by being the last writer of the ledger fails every peer's close in turn, and the names it demands are board noise rather than the questions R-24 (b) exists to surface, so a real moved question would be lost among them.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K12",
+ "class_comment": "test_fix_blast reads newest blast by file name vs newest addendum by rindex; board SKIPPED rows count as moved",
+ "owner_module": "tests/test_fix_blast.py",
+ "cluster": "F74-STANDING-REDS-UNOWNED"
+}
