@@ -132059,3 +132059,59 @@ FILES. Build a4ab09a6: `adaptive_apex/runtime/broker_bars.py`,
 `tests/test_f153_bar_loop.py`, `research/R-F268-broker-bar-checks.md` (new),
 `research/data/R-F268-broker-bar-checks/plants_on_head_0d523c3c.txt`, `focused_0d523c3c.txt`
 and `kraken_replay_2026-12-23.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1979 — F238 / CL-1626 FIXED at 433c603e: the board reads a row folded when its cluster's committed fold note disposes it, check R's own rule, so the "to do" count stops carrying clusters that only wait for their close (session A8, worktree wt-A8, 2026-12-23)
+
+*Session A8, worktree wt-A8. Asked for by Hussain through amos-assistant: "fix it so i can track progress".*
+
+**The row.** CL-1626 (logged by A8 through the door; vault 219e653c, door lines 5bc27906, draft and evidence 78e16b30). `tools/fold_clusters.py` `open_rows` read a row open when `i.local not in CL_DISPOSITION or status_reads_open(i)`. Since CL-676 a builder records the fold in the cluster's fold note, and the close runner writes `CL_DISPOSITION` only after the close passes. So a built, fold-noted, close-queued row whose Status reads FIXED read as open work to `open_rows`, `open_in`, `done_keys`, `register_copies` and `--status`, while check R read the same cluster "every row folded".
+
+**Route (R4), answered at steps 3 and 4** (`research/R-CL1626-fold-note-read.md`). `fold_runner.py` says the runner applies the note *"after a close is written CLOSED"*, so `CL_DISPOSITION` is the APPLIED fold and the note is the builder's record. Check R already subtracts the note (`noted_rows`), and the board did not. Clause (a): two owners of "is this row finished" disagree. The cause is an **unbuilt intent**: CL-676 moved the record of the fold and moved check R with it, but not the board module.
+
+**Built (433c603e).**
+- `open_rows` and `register_copies`' `_open_by_rule` (one rule, both copies) read a row folded when a committed fold note that `fold_note.check` accepts disposes it and its Status cell does not read OPEN. Without both copies, the dispatcher's CL-890 union with `open_committed` would re-add the rows.
+- New readers: `noted_folded`, `_noted_ids` and `_view_notes`. The notes are read ONCE per `one_read` view at the working line. An explicit or planted index reads no live notes.
+- `notes_unread()`, and a `!!` line in `--status`, name a line that cannot be read. Its rows then read as before.
+- The git reader `line_notes` MOVED to `adaptive_apex/governance/fold_note.py` (body unchanged), and `handoff_check.line_notes` returns it. `fold_clusters` therefore never imports the close. `fold_note`, `live_root` and `worktrees` were already in the alerts and executor loops' closure (measured 2026-12-23 with `store_write_census.loop_reach`), so CL-731's reach is unchanged.
+- CL-770 is kept: a Status-OPEN row never folds.
+
+**What the mechanism does that the check does not require.**
+- It judges each note exactly as the close does, so a refused note disposes nothing.
+- It applies the rule to BOTH register copies.
+- It reads the whole board at one commit per view.
+- It says how many rows rest on a note alone, with the close's fold still to land: `--status` printed 334.
+- It names an unread line instead of reading it as "no notes".
+
+**Classification.** Engineering, `needs_ruling: no`. No new number and no money, venue, universe or compliance act.
+
+**Proof.**
+- Plants `tests/test_cl1626_fold_note_read.py`: 9 collected (new file, 0 before). On HEAD e01aabc9, 8 plants FAIL and 1 twin PASSES (`research/data/R-CL1626/plants_on_head_e01aabc95.txt`). With the fix, 9/9. Committed WITH the fix.
+- Focused (`tools/suite_time.py focused`, base e01aabc9): 1380 collected, 1378 passed, 1 failed, 1 error (`research/data/R-CL1626/focused_e01aabc9.txt`).
+  - `test_vault_path::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand` is PEER. It names A2's `scripts/mc_r_cl1629_1_ack.py:81` (0ff77014) and fails alone too.
+  - `test_cl1563_noted_reader_line` twin setup is ENV: git *"index.lock': Invalid argument"* in a temp repo. 10/10 on rerun (`focused_reruns.txt`).
+- Live board, measured on this tree at e01aabc9 (`count_before_e01aabc9.txt`, `count_after_fix.txt`, `status_header_before.txt`, `status_header_after.txt`):
+  - open faults 598 -> 264;
+  - clusters DONE 153 -> 250;
+  - to do 174 -> 77;
+  - disposition-only to-do 97 -> 0;
+  - Status-OPEN to-do 77 -> 77 (no row the register calls OPEN moved).
+- Notes census (`notes_census.txt`): 119 committed notes, 115 accepted, 4 refused (F140, F249, F272, F72: rows outside the current hand), exactly as check R refuses them.
+- Simulation leg: no figure, threshold or policy moves. The planted run and the census stand in.
+
+**Break-test, the seven items.**
+- No holdout, no hindsight labels, no cell N, no fitted trial.
+- Cost: no cost figure. Runtime is one extra `line_notes` read and `assignments.load` per view.
+- A settled ruling it re-opens: none. CL-676's runner and close are untouched, CL-770 is kept and CL-1563 is reused.
+- A duplicate module: none. The reader was moved, not copied (plant `test_plant_handoff_check_line_notes_is_the_one_reader`).
+- Broke in the build and fixed: the first `--status` line counted rows already in `CL_DISPOSITION` (339). It now counts rows that rest on the note alone (334).
+
+**Drill record.** CL-1626 is a door row, so `fix_loop.py take` is not the route, as with CL-1563. The diagnosis, the differential, the pre-mortem and the contract are in the note. Progress was recorded on H-F238-WC-HEAD-DISAGREE at step 17.
+
+LEFTOVERS:
+* the board read a fold-noted, Status-FIXED row as open work, and the count overstated open clusters by 97: built in 433c603e. `FIXED CL-1626`
+* a cluster whose close comes back RED keeps its noted rows read folded on the board, exactly as check R reads them; the red returns through the close queue. `LIMIT — a red close does not reopen noted rows on the board (CL-1626)`
+* three callers that hand `one_read` a live-built index (the door's cluster scorer, assignment_health's and noted_reader's index) read no notes there, which is the reading of before. `LIMIT — a caller-built index reads no fold notes (CL-1626)`
+
+RULINGS: none yet. CL-1626 is engineering with no ruling, and there is no provisional.
+
+FILES. `tools/fold_clusters.py`, `adaptive_apex/governance/fold_note.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1626_fold_note_read.py`, `research/R-CL1626-fold-note-read.md`, `research/data/R-CL1626/` (plants on head, focused, reruns, before and after counts, status headers, notes census), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1626 DONE), vault `05-build/open-items.md` (CL-1626 FIXED; lands under its own claim, which waits behind A13/F345), `MILESTONE_LEDGER.md` (this addendum).
