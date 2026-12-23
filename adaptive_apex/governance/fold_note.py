@@ -118,12 +118,17 @@ def refusals(note: FoldNote, *, filed_as: str, cluster_rows: Iterable[str], disp
     return why
 
 
-def check(cluster: str, root=REPO, *, state=None) -> Tuple[Optional[FoldNote], List[str]]:
-    """Read `cluster`'s note under `root` and judge it against the assignments ledger and `CL_DISPOSITION`."""
-    p = note_path(cluster, root)
-    if not p.is_file():
-        return None, [f"no fold note at {p.relative_to(Path(root)).as_posix()}"]
-    note, why = parse(p.read_text(encoding="utf-8"))
+def check(cluster: str, root=REPO, *, state=None, text: Optional[str] = None) -> Tuple[Optional[FoldNote], List[str]]:
+    """Read `cluster`'s note under `root` and judge it against the assignments ledger and `CL_DISPOSITION`.
+
+    F238 / CL-1563: `text` is the note's bytes read elsewhere (the blob committed at the working line's tip,
+    `handoff_check.line_note_text`); given, the file under `root` is not read and the judgement is the same."""
+    if text is None:
+        p = note_path(cluster, root)
+        if not p.is_file():
+            return None, [f"no fold note at {p.relative_to(Path(root)).as_posix()}"]
+        text = p.read_text(encoding="utf-8")
+    note, why = parse(text)
     if note is None:
         return None, why
     from adaptive_apex.governance import assignments as AS

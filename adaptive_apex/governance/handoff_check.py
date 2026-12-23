@@ -141,16 +141,80 @@ def register_copy_notes() -> Tuple[Dict[str, str], str]:
     return {d.row: d.line(copies.commit) for d in copies.disagreements}, copies.unread
 
 
-def noted_rows(cluster: str, live: set, repo=None) -> set:
+def line_notes(repo=None) -> Dict[str, str]:
+    """F238 / CL-1563: every fold note COMMITTED at the working line's tip, cluster key -> its text, read from git in
+    the live tree (`live_root.live_root`: a linked worktree answers its main tree, a release the tree its stamp
+    names; the line is `worktrees.working_line`'s, read at one commit), never the caller's files. Two git processes for the whole board (`ls-tree`, `cat-file --batch`), so a
+    reader that asks about every cluster pays once. Raises when no line can be read (not a tree, a detached main
+    tree, an unreadable tip), so a reader names the unread note rather than reading every row open (R4 (b)).
+
+    Why: the readers outside the close read the file on the disk of whichever tree ran them, and a tree behind the
+    line read a landed fold as undone (2026-12-23, F03's queued close read REOPENED from a tree at d1709e87)."""
+    from adaptive_apex.governance import fold_note as FN
+    from adaptive_apex.governance import live_root as LR
+    live = str(LR.live_root(repo if repo is not None else REPO))
+    if not (Path(live) / ".git").exists():
+        raise LookupError(f"{live}: not a git working tree, so no working line to read fold notes from")
+    from adaptive_apex.governance import worktrees as W
+    _ref, tip = W.working_line(live)                    # raises on a detached or unreadable line; both reads at one tip
+    env = git_env.scrubbed()
+    ls = subprocess.run(["git", "-C", live, "ls-tree", "-z", tip, "--", FN.NOTES_REL + "/"], capture_output=True,
+                        env=env)
+    if ls.returncode != 0:
+        raise LookupError(f"{live}: the working line {tip} cannot be read: "
+                          f"{ls.stderr.decode('utf-8', 'replace').strip()}")
+    blobs: List[Tuple[str, str]] = []
+    for ent in ls.stdout.split(b"\0"):
+        if not ent:
+            continue
+        meta, _, path = ent.decode("utf-8", "replace").partition("\t")
+        parts = meta.split()
+        name = path.rsplit("/", 1)[-1]
+        if len(parts) == 3 and parts[1] == "blob" and name.endswith(".json"):
+            blobs.append((parts[2], name[:-len(".json")]))
+    if not blobs:
+        return {}
+    cat = subprocess.run(["git", "-C", live, "cat-file", "--batch"], capture_output=True, env=env,
+                         input="".join(sha + "\n" for sha, _ in blobs).encode("ascii"))
+    if cat.returncode != 0:
+        raise LookupError(f"{live}: the fold notes at {tip} cannot be read")
+    out, pos, notes = cat.stdout, 0, {}
+    for sha, key in blobs:
+        nl = out.index(b"\n", pos)
+        head = out[pos:nl].split()
+        if len(head) != 3 or head[1] != b"blob":
+            raise LookupError(f"{live}: {key}'s fold note at {tip} reads {out[pos:nl]!r}")
+        size = int(head[2])
+        notes[key] = out[nl + 1:nl + 1 + size].decode("utf-8")
+        pos = nl + 1 + size + 1
+    return notes
+
+
+def line_note_text(cluster: str, repo=None) -> Optional[str]:
+    """F238 / CL-1563: `cluster`'s fold note as committed at the working line's tip (`line_notes`), or None."""
+    return line_notes(repo).get(cluster)
+
+
+def noted_rows(cluster: str, live: set, repo=None, *, line_notes_read: Optional[Dict[str, str]] = None) -> set:
     """F140 / CL-676 (RULED 1493bd2b: "the close runner folds a PASSED cluster"): the open rows of `live` that the
     cluster's committed fold note disposes, with no refusal, and whose register Status cell no longer reads OPEN.
     The close counts them as folded, so a cluster can PASS before its fold; the close runner then applies the note
     (`fold_runner`). Without this, checks R and B refused every close whose rows were not yet hand-folded, and the
     runner's fold could never fire. A row whose Status still reads OPEN is never counted: a note records a fold, the
-    cell says whether the row is finished (CL-770)."""
+    cell says whether the row is finished (CL-770).
+
+    F238 / CL-1563: `line_notes_read` (the readers outside the close, `noted_reader`, give `line_notes()`) judges
+    the note committed at the working line's tip; a cluster it does not carry has no note. None, the default, reads
+    the file under `repo`: check R judges the tree it was handed."""
     from adaptive_apex.governance import fold_note as FN
+    text = None
+    if line_notes_read is not None:
+        text = line_notes_read.get(cluster)
+        if text is None:
+            return set()
     try:
-        note, why = FN.check(cluster, root=repo or REPO)
+        note, why = (FN.check(cluster, root=repo or REPO) if text is None
+                     else FN.check(cluster, root=repo or REPO, text=text))
         if note is None or why:
             return set()
         fc = _tools_module("fold_clusters")
@@ -163,16 +227,23 @@ def noted_rows(cluster: str, live: set, repo=None) -> set:
 def noted_reader(repo=None):
     """F265 / CL-1019: `noted(cluster, rows)` -> `noted_rows(cluster, rows, repo)`, the register indexed ONCE, at the
     first call, for every later call (the nightly's reading, CL-1002). For the readers outside the close that must
-    read "is this row open" as check R does: the runner's stale test and the dispatcher's REOPENED reading."""
+    read "is this row open" as check R does: the runner's stale test and the dispatcher's REOPENED reading.
+
+    F238 / CL-1563: these readers judge the notes COMMITTED at the working line (`line_notes`, read once per
+    reader, as the register is), so every tree asking reads the same record; `repo` only says which estate's line
+    (default: this code's)."""
     idx: list = []
+    notes: list = []
 
     def noted(cluster: str, rows: set) -> set:
         fc = _tools_module("fold_clusters")
+        if not notes:
+            notes.append(line_notes(repo))                  # raises when the line cannot be read: named, not nothing
         if not idx:
             from adaptive_apex.governance.id_registry import build_index
             idx.append(build_index())
         with fc.one_read(idx[0]):
-            return noted_rows(cluster, set(rows), repo)
+            return noted_rows(cluster, set(rows), repo, line_notes_read=notes[0])
     return noted
 
 

@@ -1,0 +1,2 @@
+clusters on the board=325 with a note on the line=115 whole-board line read=151.71s per read=467ms
+clusters on the board=325 notes on the line=115 one snapshot=0.72s

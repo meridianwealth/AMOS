@@ -1,0 +1,146 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+.......................................................................F [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 87%]
+........................................................................ [ 95%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+______ test_an_unlinked_head_worktree_checks_out_data_and_links_nothing _______
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-0b0o_qi9/pt5n_33dfs/pytest-of-info/pytest-0/popen-gw4/test_an_unlinked_head_worktree0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000290F853A120>
+
+    def test_an_unlinked_head_worktree_checks_out_data_and_links_nothing(tmp_path, monkeypatch):
+        from adaptive_apex.governance import handoff_check as HC
+        from adaptive_apex.governance import release as RL
+        for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+            monkeypatch.delenv(k, raising=False)
+        repo = tmp_path / "r"
+        (repo / "data").mkdir(parents=True)
+        _g(repo, "init", "-q", "-b", "work")
+        for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("commit.gpgsign", "false"),
+                     ("core.autocrlf", "false")):
+            _g(repo, "config", k, v)
+        (repo / "data" / "fixture.txt").write_text("tracked\n", encoding="utf-8", newline="\n")
+        (repo / "a.py").write_text("X = 1\n", encoding="utf-8", newline="\n")
+>       _g(repo, "add", ".")
+
+tests\test_cl609_cl610_label_accuracy.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-0b0o_qi9/pt5n_33dfs/pytest-of-info/pytest-0/popen-gw4/test_an_unlinked_head_worktree0/r')
+args = ('add', '.')
+r = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-0b0o_qi9\\pt5n_33dfs\\pytest-of-info\\p..._unlinked_head_worktree0\\r', 'add', '.'], returncode=128, stdout='', stderr='fatal: unable to write new index file\n')
+@py_assert1 = 128, @py_assert4 = 0
+
+    def _g(repo, *args):
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                           env=git_env.scratch_env(repo))
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: fatal: unable to write new index file
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-0b0o_qi9\\pt5n_33dfs\\pytest-of-info\\p..._unlinked_head_worktree0\\r', 'add', '.'], returncode=128, stdout='', stderr='fatal: unable to write new index file\n').returncode
+
+tests\test_cl609_cl610_label_accuracy.py:104: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl609_cl610_label_accuracy.py::test_an_unlinked_head_worktree_checks_out_data_and_links_nothing
+1 failed, 900 passed in 1067.69s (0:17:47)
+focused (test-select-5 direct): 57 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/fold_note.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/fold_note.py, adaptive_apex/governance/handoff_check.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+ther arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'init', '-q']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+_____________ test_q12b_a_fold_undone_is_still_caught_at_the_pin ______________
+[gw9] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dnx3k2g3/ptqkhgnkct/pytest-of-info/pytest-0/popen-gw9/test_q12b_a_fold_undone_is_sti0')
+
+    def test_q12b_a_fold_undone_is_still_caught_at_the_pin(tmp_path):
+>       v, pin = _q12_vault(tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_f91_session_accountability.py:831: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f91_session_accountability.py:797: in _q12_vault
+    _q12_git(v, "init", "-q")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+v = WindowsPath('C:/Users/info/AppData/Local/Temp/as-dnx3k2g3/ptqkhgnkct/pytest-of-info/pytest-0/popen-gw9/test_q12b_a_fold_undone_is_sti0/vault')
+a = ('init', '-q')
+sp = <module 'subprocess' from 'C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\subprocess.py'>
+r = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-dnx3k2g3\\ptqkhgnkct\\pytest-of-info\\p..._is_sti0/vault/.git/config': Permission denied\nfatal: unknown error occurred while reading the configuration files\n")
+@py_assert1 = 128
+
+    def _q12_git(v, *a):
+        import subprocess as sp
+        r = sp.run(["git", "-C", str(v), "-c", "user.name=t", "-c", "user.email=t@t",
+                    "-c", "core.autocrlf=false", *a], capture_output=True, text=True, env=git_env.scrubbed())
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: warning: unable to access 'C:/Users/info/AppData/Local/Temp/as-dnx3k2g3/ptqkhgnkct/pytest-of-info/pytest-0/popen-gw9/test_q12b_a_fold_undone_is_sti0/vault/.git/config': Permission denied
+E         fatal: unknown error occurred while reading the configuration files
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-dnx3k2g3\\ptqkhgnkct\\pytest-of-info\\p..._is_sti0/vault/.git/config': Permission denied\nfatal: unknown error occurred while reading the configuration files\n").returncode
+
+tests\test_f91_session_accountability.py:789: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_f91_session_accountability.py::test_cl400_a_ruled_live_store_out_of_git_is_left_out_and_named
+FAILED tests/test_f91_session_accountability.py::test_q12b_a_fold_undone_is_still_caught_at_the_pin
+2 failed, 899 passed in 1094.26s (0:18:14)
+focused (test-select-5 direct): 57 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/fold_note.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/fold_note.py, adaptive_apex/governance/handoff_check.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
