@@ -130928,3 +130928,27 @@ LEFTOVERS:
 RULINGS: none yet. This hand raises no ruling and self-resolves none; R-CL1411-1 was ruled under addendum 1926.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL1411/hand8_plants_on_head_b82b4862.txt`.
+
+## Addendum 1946 — F326 / UNMETERED-COST-AS-ZERO RE-HANDED for its close: nothing to build, CL-1406 re-verified at HEAD, and the stale-sweep cancel of A3's close found to rest on a reading the record does not bear (session A10, worktree wt-A10, 2026-12-23)
+
+**The hand.** F326-UNMETERED-COST-AS-ZERO, row CL-1406, dispatched to A10 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: CL-1406 FIXED by A3 in addendum 1714 (build 7b995fcb on base a3716893; note `research/R-CL1406-unmetered-cost.md`). No self-resolved reading is declared on the row.
+
+**Why the cluster came back.** A3's close F326-20261211T150003Z-494 was cancelled by amos-assistant at 2026-12-22T19:25:54Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@954939e7fbb9:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F326 that reading does not hold on the record:** at 58ab82a40 `tools/handoff_check.py F326-UNMETERED-COST-AS-ZERO --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1913 and 1919 found for F322 and F321.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for 7b995fcb and a3716893 against HEAD.
+- The fix still stands after the later commits on the same files (34158ec9e F323, 2de4ca168 and a5c0b858e and d855fc84b F327, 83493cdee and 303ea7955 F336): `fabric_ledger.UNMETERED_TYPES = ("compute",)` and `LOOK_COST` writing None for it are in place (`fabric_ledger.py:123`, `:127`), and the governor's fold names UNMETERED (`budget_governor.py:151`).
+- The tests, at 58ab82a40 and again at 004609230 after a worktree sync, in wt-A10: `tests/test_cl1406_unmetered_cost.py`, `test_budget_governor.py`, `test_fabric_ledger.py`, `test_prospecting_sentinel_and_emission.py`, `test_governed_acquisition_fetch.py`, `test_cl1142_dual_price_by_period.py`, `test_cl1425_failed_fetch_charged.py`, `test_prospecting_allocation.py`: 70 collected, 70 passed, both times.
+- The break test is on the lens record already: `data/research/break_tests.jsonl` carries F326's prescribe and perform rows (7 lens items), and handoff_check reads "registered 1 test(s), each performed".
+- No ruling on the cluster has landed since addendum 1714: the ledger carries no `R-CL1406` id at all (grep).
+- The build is not live: `tools/release.py status` reads current r20261207-0ba5bb7, and 7b995fcb is not an ancestor of 0ba5bb7e. Nothing about the build's live effect is claimed here (R4 clause (c)); it reaches the standing loops when a release carrying it is adopted, which is Hussain's act (CL-244).
+
+**Also in this sitting (F45).** F45-CITATION-ARTIFACTS-PATH's close F45-20261201T112514Z-377 came back NOT_CLOSED on 47 tests red at its head, every red cause UNKNOWN (over the localiser's probe budget), none the cluster's own. At 58ab82a40 in wt-A10 the seven files carrying those reds (`test_cl1441_bare_key.py`, `test_cost_dial.py`, `test_cl616_szz_challenges.py`, `test_cl616_robust_szz.py`, `test_emit_seq.py`, `test_promotion.py`, `test_cl397_cl581_citation_reading.py`) ran 133 collected, 131 passed, 1 deselected (live lane), 1 error: `test_promotion.py::test_a_broken_partition_refuses`, a temp-repo `git commit` exit 128, which passed alone on rerun (1 passed). handoff_check read R B A L H ok, and the close was resubmitted: F45-20261223T173403Z-653, QUEUED.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- 7b995fcb is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+- test_promotion.py::test_a_broken_partition_refuses errored once in a seven-file run and passed alone — `LIMIT — one transient, not reproduced, not logged as a fault`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
