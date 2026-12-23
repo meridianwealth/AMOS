@@ -328,11 +328,15 @@ def test_the_declared_roots_are_the_three_standing_loops_plus_the_nightly():
     """If a loop is added, this fails and the roots are extended on purpose.
 
     Extended on purpose 2026-12-11 (F20 / CL-1339, session A10): every other standing loop by its
-    daemon_manager.LOOPS key and the two other scheduled processes; the first four are unchanged."""
+    daemon_manager.LOOPS key and the two other scheduled processes; the first four are unchanged.
+
+    Extended on purpose 2026-12-23 (F08 / CL-1555, session A9, committed under F28's claim): the
+    standing loop phase_ledger (scripts/run_phase_ledger.py, daemon_manager LOOPS, R-CL780-1 D1)
+    became a root in b3900ff7 and this pin was not moved with it; it is moved here."""
     assert rr.ROOTS[:4] == ("creation", "tester", "prospecting", "nightly")
     assert rr.ROOTS[4:] == ("cost_sensitivity", "venue_fees", "executor", "alerts", "regime",
                             "cross_asset", "bar_loop", "fill_capture", "kappa_collector", "major_cost",
-                            "probe_weekly", "shared_watch", "watcher", "backup")
+                            "probe_weekly", "shared_watch", "phase_ledger", "watcher", "backup")
 
 
 # ------------------------------------------- the loop-side contract (FAIL-OPEN)
