@@ -129812,3 +129812,38 @@ LEFTOVERS:
 - the 5% flaky share behind the 4.5% false-pass figure is chosen a priori, not measured — `LIMIT — model figure`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1906 — F66 / CL-1561 FIXED at d1a59a9f: fix_blast names its record by run day AND both sides and writes it through write_record, so a same-day blast never replaces another session's committed record; fix_blast leaves the census backlog (session A2, worktree wt-A2, 2026-12-23)
+
+Cluster F66-ARTIFACT-RECORDS-UNGUARDED #4, handed by amos-assistant. CL-1561 was logged by A2 through the door (5d42af43, vault 3a870751), after the measured replacement of A13's `artifacts/fix_blast/2026-12-22.json` (b3dc8413) under addendum 1864 (bdb2e74f). The drill note is `research/R-CL1561-fix-blast-record-name.md`. Needs-a-ruling: no (the row's own cell).
+
+**Built at d1a59a9f:**
+* `scripts/fix_blast.py`: the new `record_name(run_on, base_sha, after_sha)` returns `<day>_<base8>-<after8|wt>.json`. The new `write_result(result, out)` writes through `gate_report.write_record`. ~~`open(out, "w")` on `artifacts/fix_blast/<run_on>.json`~~ is gone from `main`.
+* `adaptive_apex/governance/gate_report.py`: `scripts/fix_blast.py` LEAVES `LEGACY_RECORD_WRITERS` (the set shrinks, as `tests/test_cl255_census_reach.py` requires). Its one other write site, the git-archive tarball inside the blast's own `tempfile.mkdtemp` copy, is declared in `NON_RECORD_SITES`.
+
+**The gap (R3).** No record name told one blast from another, and no write refused to replace a record. Today a second same-day blast truncates the first record silently. What the mechanism does that the check does not require:
+* an identical re-run writes nothing;
+* a differing re-run of the SAME pair goes to scratch, with the `keep` route printed;
+* an explicit `--out` under `artifacts/` is guarded too;
+* the census now holds fix_blast to `write_record`, so a new unguarded site reads "grown".
+
+**Differential.** `write_record` alone would keep the record, but every session's second blast of a day would then go to scratch. Measured at ad1423ee8: 23 of 26 records under `artifacts/fix_blast/` were named by hand with `--out` (`cl<row>_<day>.json`, `_r2`, `_noop`), so sessions blast several commits a day. The name is the larger half of the fix. `record_shield` was rejected: it is for runners executing gates (CL-1010), and fix_blast owns its one site.
+
+**Tests.**
+* `tests/test_cl1561_fix_blast_record.py`, 5 nodes, driving `main()` end to end with the nightly stubbed. Run with ad1423ee's `scripts/fix_blast.py`: the plant `test_plant_a_second_blast_the_same_day_does_not_replace_the_first_record` is RED for the defect's own reason (`assert len(recs) == 2`, one record left). The twin `test_twin_an_identical_rerun_of_one_commit_leaves_one_record_unchanged` is green. The other three are RED: two for the missing guard, one for the missing `record_name`. With the fix: 5 collected, 5 passed.
+* With `tests/test_cl255_census_reach.py` and `tests/test_fix_blast.py`: 49 collected, 49 passed.
+* Focused (`tools/suite_time.py focused --paths`, 3 paths, 22 files, loop and store-write censuses added): focused: 386 collected, 386 passed.
+* `fix_loop.py take/diagnose/prove` refuse CL-1561 (*"not a live row in the queue"*). It is a door row, so its drill record is this addendum and the note, as for CL-1507 under addendum 1882.
+* `scripts/fix_blast.py` on d1a59a9f was not run. The build changes the blast tool's own record path, not any question the nightly answers.
+
+**Break-test (drill step 14).** No holdout, labels, trials, N or cost are involved. No settled ruling is re-opened. Nothing is duplicated: `write_record` is reused as it stands, and CL-1010's shield is left to runners.
+
+**Learn (step 23).** The row named the overwrite. Reading the folder (R4 step 5) showed that the default NAME was the larger half: 23 hand-named records were a workaround nobody had logged.
+
+LEFTOVERS:
+* fix_blast replaced a same-day committed record: name by both sides, write through write_record, built in d1a59a9f. `FIXED CL-1561`
+* `tests/test_fix_blast.py::test_the_newest_blast_readings_moved_questions_are_named_in_the_newest_addendum` picks "newest" by NAME sort, and hand names `cl...` sort after every date-named record. The pin can read an older blast. True at HEAD before this build and not made worse by it. It is a check, never changed in a build (R3). `LIMIT — the pin's newest-by-name, a check for its owner`
+
+RULINGS: none yet. CL-1561 needs no ruling (its cell reads no). No PROVISIONAL.
+
+FILES. `scripts/fix_blast.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_cl1561_fix_blast_record.py`, `research/R-CL1561-fix-blast-record-name.md` (d1a59a9f); `MILESTONE_LEDGER.md` (this addendum).
