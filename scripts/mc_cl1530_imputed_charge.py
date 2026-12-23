@@ -70,20 +70,23 @@ def main(argv=None) -> int:
     k2 = {"o5_median_err_5000": statistics.median(r["o5_err_5000"] for r in rows) if rows else None,
           "o5_within_5bps_at_1000": sum(r["o5_err_1000"] <= 5 for r in rows), "of": len(rows)}
     # plants
-    base = next((s for s in current if not (s.commission_flat_usd or s.commission_min_usd)), None)
+    # Run 2 fix (run 1 errored: a minimum was planted on Kraken's bps-commission schedule, whose fee form takes
+    # none). The pre-registered plant, a USD 2.00 minimum against its twin without one, is built on a per-share
+    # schedule that already carries a minimum field: plant min 2.00, twin min 0.
+    base = next((s for s in current if s.commission_per_share_usd and s.commission_min_usd is not None), None)
     plant = twin = None
     if base is not None:
-        planted = dataclasses.replace(base, commission_min_usd=2.00, commission_per_share_usd=None) \
-            if hasattr(base, "commission_min_usd") else base
         try:
-            twin = abs(total_bps(base, NOTIONAL) - total_bps(base, STEP))
-            plant = abs(total_bps(planted, NOTIONAL) - total_bps(planted, STEP))
+            pl = dataclasses.replace(base, commission_min_usd=2.00)
+            tw = dataclasses.replace(base, commission_min_usd=0.0)
+            plant = total_bps(pl, STEP) - total_bps(pl, NOTIONAL)
+            twin = total_bps(tw, STEP) - total_bps(tw, NOTIONAL)
         except Exception as exc:
             plant = f"refused: {type(exc).__name__}: {exc}"[:160]
     # Pre-registration said "~40 bps"; the arithmetic is 20 bps a side at USD 1,000 less 4 at USD 5,000 = 16 bps.
     # Deviation disclosed in the results section: the plant must show >= 15 bps.
     p1 = isinstance(plant, float) and isinstance(twin, float) and plant - twin >= 15.0
-    t1 = isinstance(twin, float) and twin <= 1.0 + 1e-9
+    t1 = isinstance(twin, float) and abs(twin) <= 1.0 + 1e-9
     boot = {}
     seeds = R24["seeds"]["fixed"] + ([a.seed] if a.seed is not None and a.seed not in R24["seeds"]["fixed"] else [])
     for sd in seeds:
