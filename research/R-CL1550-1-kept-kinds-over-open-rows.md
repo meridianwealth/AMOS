@@ -11,7 +11,7 @@ changes what Hussain kept (a cluster-level keep vs a row-level one); if it does,
 `fold_clusters.open_in` lists them (today), or those less the rows a committed fold note disposes and whose
 Status cell no longer reads OPEN (check R's reading, `handoff_check.noted_rows`)?
 
-**Four-step: step 3 of 4**
+**Simulation leg:** scripts/mc_cl1550_kept_rows.py (the pinned gate, R24 literal), run through its replication wrapper scripts/mc_cl1550_kept_rows_rep.py (sections 9-12).
 
 ## 1. Route (R4)
 
@@ -272,3 +272,57 @@ SAME worlds (same seeds 1550 and 20261223, same N 600, the pinned gate's `world`
     disagreement set fails it.
 **Kill:** as before; and if R-C2 passes only because the disagreement sets are tiny (under 20 worlds per seed),
 that is recorded as not shown.
+
+## 12. Step 4: results, replication (against the pre-registration 8b9016e9): GREEN
+
+Wrapper `scripts/mc_cl1550_kept_rows_rep.py`, committed alone at 122f7669, importing the pinned gate (blob
+cf0e5bff, unchanged) and run on the same build; output kept whole at `research/data/R-CL1550/gate_rep_run.txt`,
+exit 0, **GATE GREEN**, no disagreement set under 20.
+
+| seed | SHIPPED (both admissions) | P1 RAW-ROWS: set, false keep in set | P2 STRUCT-CARRY: set, false keep in set | P3 miss (all worlds) | C4 |
+|---|---|---|---|---|---|
+| 1550 | C1 1.0, 0 false keep, 0 miss | 83, 0.6988 | 49, 0.4082 | 0.0593 | 62/62 |
+| 20261223 | C1 1.0, 0 false keep, 0 miss | 77, 0.6753 | 47, 0.3617 | 0.0618 | 58/58 |
+
+R-C1, R-C2, R-C3, R-C4: true on both seeds. **What it shows:** where O2 or O3 decides differently from the
+shipped reading, it is wrong toward a false keep in 36-70% of those worlds (the rest of its differences are the
+reach misses P3 also shows); the shipped reading is exact against the planted truth taken from 0766b79b's words,
+in both the ruling-held and the self-resolved admission. **What it does not show:** the planted truth IS the
+reading recommended, so the gate proves the code does what the reading says and that the alternatives differ
+from it; it cannot prove the reading is what Hussain meant. That is his confirm, and why this is PROVISIONAL.
+The first gate's RED (section 10) stands on the record.
+
+## 13. Reconciliation (code, vault, research)
+
+- **Code** (what runs): since 433c603e0 both admissions read the rows check R reads; before this build nothing
+  read the build's reach. **Vault** (what was ruled): 0766b79b keeps a BUILD by what it touches; CL-1083's clears
+  and the kept-kind words stand (ruled, addendum 1926). **Research** (what is known): S1's complete mediation
+  puts the check on the access; S1's fail-safe default puts the burden on the narrower reading, met by step 1
+  and by O4 widening where the build actually reaches.
+- **Where they disagreed, and why:** the row (vault) says the dispatcher subtracts noted rows and the claim does
+  not; the code at 5d66ecbf had both reading the same `open_in` already, because CL-1626 landed after the row was
+  logged (a stale document, cause 1). CL-1626's note (research) lists `fold_claim.py` as a consumer but never
+  asked the kept-kind question (an unbuilt intent, cause 2: the question was the row's, not CL-1626's).
+- **Duplication check:** `tools/capability_inventory.py --check "kept kind"` (run 2026-12-23 on this tree)
+  lists this note's own gate and two scripts matching on unrelated words (`mc_f349_signoff_contract.py`,
+  `mc_r_cl1199_floor_unit.py`); `--check KEPT_LOCI` lists nothing: no second reader of kept code at the claim; the commit route's claim check reads which
+  files a commit touches against claims, not against the kinds, and is not duplicated.
+
+**Agreement:** the store (step 1: five clusters freed by CL-1626, none whose files are kept code), the sources
+(S1: check the access itself; S2: refusals carrying no information train bypass) and the simulation (the
+replication: the alternatives err toward false keeps where they differ; the shipped reading exact) agree on O1 +
+O4. They DISAGREE in one place: the first pre-registered gate could not show O3 false-keeps at its bar (RED,
+section 10); O3's rejection rests on the store and the replication, the latter decided after that RED.
+
+### Break test F272#1 (drill step 14, the seven items)
+
+- **Reused holdout:** no fitted figure; the gate's worlds are generated, both seeds fixed before the run. None.
+- **Hindsight labels:** the planted truth is written from 0766b79b's words, before the gate (section 9); the
+  replication's scoring change was chosen after the RED, stated in section 11. Named, not hidden.
+- **Small N per cell:** disagreement sets 47-83 per seed, above the pre-registered 20; the store measurement is
+  177 clusters, 5 flips, a small N stated as such (it shows the hole is empty today, nothing more).
+- **Uncounted trials:** two gate runs, both recorded (RED then GREEN); no other run was made.
+- **Cost differences:** none (no money path); the cost is refusals, measured at 0 new keeps today.
+- **A settled ruling it re-opens:** none: CL-1626's reading is kept, CL-1083's clears are untouched (a reach keep
+  is structure, as CL-1083 made structure), 0766b79b's kinds and words unchanged.
+- **An existing module it duplicates:** none (reconciliation above).

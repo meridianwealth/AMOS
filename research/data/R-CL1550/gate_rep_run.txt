@@ -1,0 +1,89 @@
+{
+ "seed": 1550,
+ "worlds": 540,
+ "SHIPPED": {
+  "C1_agree": 1.0,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0
+ },
+ "SHIPPED_ADMIT": {
+  "C1_agree": 1.0,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0
+ },
+ "P1": {
+  "C1_agree": 0.8463,
+  "C2_false_keep": 0.1074,
+  "C3_miss": 0.0463,
+  "disagreement_set": 83,
+  "R_C2_false_keep_in_set": 0.6988
+ },
+ "P2": {
+  "C1_agree": 0.9093,
+  "C2_false_keep": 0.037,
+  "C3_miss": 0.0537,
+  "disagreement_set": 49,
+  "R_C2_false_keep_in_set": 0.4082
+ },
+ "P3": {
+  "C1_agree": 0.9407,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0593
+ },
+ "C4": {
+  "forced_unread_worlds": 62,
+  "kept_by_shipped": 62
+ },
+ "verdict": {
+  "R-C1": true,
+  "R-C2": true,
+  "R-C3": true,
+  "R-C4": true
+ },
+ "small_sets": []
+}
+{
+ "seed": 20261223,
+ "worlds": 518,
+ "SHIPPED": {
+  "C1_agree": 1.0,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0
+ },
+ "SHIPPED_ADMIT": {
+  "C1_agree": 1.0,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0
+ },
+ "P1": {
+  "C1_agree": 0.8514,
+  "C2_false_keep": 0.1004,
+  "C3_miss": 0.0483,
+  "disagreement_set": 77,
+  "R_C2_false_keep_in_set": 0.6753
+ },
+ "P2": {
+  "C1_agree": 0.9093,
+  "C2_false_keep": 0.0328,
+  "C3_miss": 0.0579,
+  "disagreement_set": 47,
+  "R_C2_false_keep_in_set": 0.3617
+ },
+ "P3": {
+  "C1_agree": 0.9382,
+  "C2_false_keep": 0.0,
+  "C3_miss": 0.0618
+ },
+ "C4": {
+  "forced_unread_worlds": 58,
+  "kept_by_shipped": 58
+ },
+ "verdict": {
+  "R-C1": true,
+  "R-C2": true,
+  "R-C3": true,
+  "R-C4": true
+ },
+ "small_sets": []
+}
+GATE GREEN 
