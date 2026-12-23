@@ -131768,3 +131768,16 @@ LEFTOVERS:
 - an ALONE wait reserves for commits only the units it wants (carried from addendum 1461) `LIMIT — wider reach would stop every unclaimed commit while one waits, which no ruling asked`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F91-reclose/files.txt`, `research/data/R-F91-reclose/f91_tests_at_207fedd5.txt`, `research/data/R-F91-reclose/fold_claims_files.txt`, `research/data/R-F91-reclose/fold_claims_tests_at_14921c06.txt`. No code, test or vault file.
+
+## Addendum 1975 — RULED by Hussain: the launcher STARTS a vanished builder that still holds a hand, within the existing day and night caps (F252, extending R-CL935-1; session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Context: at about 20:20Z Hussain asked "A11 is dead for two hours?". The record showed A11 declared WAITING-CLEAR at 18:27Z, the launcher skipped it at 18:45Z on "no hand" although A11 held F04-SHAPE-MAP-COVERAGE#7, and from 19:35Z every tick read "no live agent bears the name" with nobody told; the assistant restarted it by hand at 20:28Z (`claude --bg -n A11 /build-method` in wt-A11, job 6682922d). A15 (F252) then landed both gaps (bd52486d: the hand reader takes the session's first busy hand; a builder with a hand, no live agent and a newest state row at least 10 minutes old is FLAGGED to amos-assistant as agent_missing, nothing started), and asked whether the launcher should also START such a session, noting the risk that an interactive session Hussain closed on purpose would come back as a background one, a move R-CL935-1 left to him. Put to him: "should the launcher restart a vanished builder that still holds work, within the existing day and night launch limits? If you say no, it keeps only alerting me." His answer, verbatim: "yes".*
+
+RULINGS: launcher start of a vanished builder (F252) — RULED by Hussain, 2026-12-23: *"yes"* (a bound builder session that holds an open hand and has no live agent is started by the launcher with `claude --bg -n <name> /build-method` in its bound tree, counted against the same day and night caps as any launch, with the agent_missing notice still sent; the assistant and sessions with no bound tree stay excluded.)
+
+**Basis.** No new figure: the caps are R-CL935-1's as raised by addendum 1881 (5 a night, 5 a day); the 10-minute staleness floor is A15's flag as built (bd52486d), chosen a priori. The risk A15 named (a session he closed on purpose coming back in the background) was stated to him in the question.
+
+LEFTOVERS:
+- the start of a vanished hand-holder, built under F252 beside the agent_missing flag — `F252`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
