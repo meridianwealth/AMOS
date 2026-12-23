@@ -1,0 +1,598 @@
+{
+ "R24": {
+  "red": [
+   "P1: a held-out schedule with a planted USD 2.00 flat minimum: O1's error at USD 1,000 is ~40 bps larger than on its twin without it"
+  ],
+  "green": [
+   "T1: a schedule with no flat component reads O1 error at USD 1,000 within 1 bp of 0, impact aside"
+  ],
+  "same_path": "adaptive_apex/execution/cost_registry.py CostSchedule.price, the function RegistryCharge resolves",
+  "seeds": {
+   "fixed": [
+    1530,
+    15301
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "current_schedules": 50,
+ "scored": 49,
+ "K3_no_neighbour_or_refused": [
+  "METAL_XAUUSD_IBKR_INTERIM_UNMEASURED"
+ ],
+ "K1": {
+  "o1_median_err_1000": 2.8,
+  "o5_median_err_1000": 0.385
+ },
+ "K2": {
+  "o5_median_err_5000": 0.27,
+  "o5_within_5bps_at_1000": 31,
+  "of": 49
+ },
+ "plant": {
+  "plant_gap": 16.0,
+  "twin_gap": 0.0,
+  "base": "USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED"
+ },
+ "bootstrap_median_o1_minus_o5": {
+  "1530": [
+   1.785,
+   2.715
+  ],
+  "15301": [
+   1.785,
+   2.715
+  ],
+  "23122031": [
+   1.785,
+   2.715
+  ]
+ },
+ "verdicts": {
+  "P1": true,
+  "T1": true,
+  "K1_o5_better": true
+ },
+ "rows": [
+  {
+   "schedule": "KRAKEN_BTC_USD_SPOT_TAKER",
+   "neighbour": "KRAKEN_XRP_USD_SPOT_TAKER",
+   "venue": "kraken",
+   "class": "crypto",
+   "truth_1000": 80.0,
+   "truth_5000": 80.0,
+   "o1_err_1000": 0.0,
+   "o5_err_1000": 0.0,
+   "o5_err_5000": 0.0
+  },
+  {
+   "schedule": "KRAKEN_XRP_USD_SPOT_TAKER",
+   "neighbour": "KRAKEN_BTC_USD_SPOT_TAKER",
+   "venue": "kraken",
+   "class": "crypto",
+   "truth_1000": 80.0,
+   "truth_5000": 80.0,
+   "o1_err_1000": 0.0,
+   "o5_err_1000": 0.0,
+   "o5_err_5000": 0.0
+  },
+  {
+   "schedule": "ISUS_IBKR_MEASURED",
+   "neighbour": "USEQ_FAST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 20.0,
+   "truth_5000": 15.285,
+   "o1_err_1000": 4.715,
+   "o5_err_1000": 6.32,
+   "o5_err_5000": 4.405
+  },
+  {
+   "schedule": "FX_CHFSGD_IBKR_INTERIM_UNMEASURED",
+   "neighbour": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "fx",
+   "truth_1000": 40.276,
+   "truth_5000": 8.276,
+   "o1_err_1000": 32.0,
+   "o5_err_1000": 19.622,
+   "o5_err_5000": 3.622
+  },
+  {
+   "schedule": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED",
+   "neighbour": "FX_EURUSD_IBKR_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "fx",
+   "truth_1000": 20.654,
+   "truth_5000": 4.654,
+   "o1_err_1000": 16.0,
+   "o5_err_1000": 0.046,
+   "o5_err_5000": 0.046
+  },
+  {
+   "schedule": "FX_MXNZAR_IBKR_INTERIM_UNMEASURED",
+   "neighbour": "FX_EURUSD_IBKR_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "fx",
+   "truth_1000": 23.0,
+   "truth_5000": 7.0,
+   "o1_err_1000": 16.0,
+   "o5_err_1000": 2.3,
+   "o5_err_5000": 2.3
+  },
+  {
+   "schedule": "USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_LIN_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 8.39,
+   "truth_5000": 5.59,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.75,
+   "o5_err_5000": 0.75
+  },
+  {
+   "schedule": "USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CTAS_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 11.875,
+   "truth_5000": 9.075,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.195,
+   "o5_err_5000": 0.195
+  },
+  {
+   "schedule": "USEQ_AIQUY_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_TT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 11.275,
+   "truth_5000": 8.475,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.025,
+   "o5_err_5000": 0.025
+  },
+  {
+   "schedule": "USEQ_ATEYY_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_009150_KO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 31.82,
+   "truth_5000": 29.02,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 43.675,
+   "o5_err_5000": 23.475
+  },
+  {
+   "schedule": "USEQ_SPY_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_AMD_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 7.375,
+   "truth_5000": 4.575,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 1.015,
+   "o5_err_5000": 1.015
+  },
+  {
+   "schedule": "FX_EURUSD_IBKR_INTERIM_UNMEASURED",
+   "neighbour": "FX_CHFZAR_IBKR_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "fx",
+   "truth_1000": 20.7,
+   "truth_5000": 4.7,
+   "o1_err_1000": 16.0,
+   "o5_err_1000": 0.046,
+   "o5_err_5000": 0.046
+  },
+  {
+   "schedule": "USEQ_MCK_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_PSO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 13.285,
+   "truth_5000": 10.485,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.035,
+   "o5_err_5000": 0.035
+  },
+  {
+   "schedule": "USEQ_PSO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_EXPD_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 13.25,
+   "truth_5000": 10.45,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.005,
+   "o5_err_5000": 0.005
+  },
+  {
+   "schedule": "EQ_ABBN_SW_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_MSFT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 24.61,
+   "truth_5000": 11.11,
+   "o1_err_1000": 13.5,
+   "o5_err_1000": 14.53,
+   "o5_err_5000": 3.83
+  },
+  {
+   "schedule": "EQ_DPLM_LSE_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_TIH_TO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 25.14,
+   "truth_5000": 16.925,
+   "o1_err_1000": 8.215,
+   "o5_err_1000": 5.96,
+   "o5_err_5000": 3.425
+  },
+  {
+   "schedule": "EQ_009150_KO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_LRCX_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 75.495,
+   "truth_5000": 52.495,
+   "o1_err_1000": 23.0,
+   "o5_err_1000": 46.1,
+   "o5_err_5000": 25.9
+  },
+  {
+   "schedule": "EQ_005930_KO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_LRCX_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 73.76,
+   "truth_5000": 50.76,
+   "o1_err_1000": 23.0,
+   "o5_err_1000": 44.365,
+   "o5_err_5000": 24.165
+  },
+  {
+   "schedule": "EQ_1308_HK_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CAT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 52.585,
+   "truth_5000": 34.285,
+   "o1_err_1000": 18.3,
+   "o5_err_1000": 34.195,
+   "o5_err_5000": 18.695
+  },
+  {
+   "schedule": "USEQ_AAPL_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_AI_PA_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 10.355,
+   "truth_5000": 7.555,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 9.945,
+   "o5_err_5000": 3.945
+  },
+  {
+   "schedule": "USEQ_ADI_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CAH_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 17.555,
+   "truth_5000": 14.755,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.385,
+   "o5_err_5000": 0.385
+  },
+  {
+   "schedule": "EQ_AI_PA_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_AAPL_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 20.3,
+   "truth_5000": 11.5,
+   "o1_err_1000": 8.8,
+   "o5_err_1000": 9.945,
+   "o5_err_5000": 3.945
+  },
+  {
+   "schedule": "EQ_ASML_AS_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_COR_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 24.175,
+   "truth_5000": 15.375,
+   "o1_err_1000": 8.8,
+   "o5_err_1000": 9.725,
+   "o5_err_5000": 3.725
+  },
+  {
+   "schedule": "USEQ_AVGO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CAT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 18.12,
+   "truth_5000": 15.32,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.27,
+   "o5_err_5000": 0.27
+  },
+  {
+   "schedule": "USEQ_AZO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_FAST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 13.515,
+   "truth_5000": 10.715,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.165,
+   "o5_err_5000": 0.165
+  },
+  {
+   "schedule": "EQ_BHP_AU_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_COST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 39.57,
+   "truth_5000": 13.67,
+   "o1_err_1000": 25.9,
+   "o5_err_1000": 29.945,
+   "o5_err_5000": 6.845
+  },
+  {
+   "schedule": "USEQ_CAH_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_SCCO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 17.17,
+   "truth_5000": 14.37,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.02,
+   "o5_err_5000": 0.02
+  },
+  {
+   "schedule": "USEQ_CAT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_AVGO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 18.39,
+   "truth_5000": 15.59,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.27,
+   "o5_err_5000": 0.27
+  },
+  {
+   "schedule": "USEQ_COR_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_ASML_AS_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 14.45,
+   "truth_5000": 11.65,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 9.725,
+   "o5_err_5000": 3.725
+  },
+  {
+   "schedule": "USEQ_COST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_DE_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 9.625,
+   "truth_5000": 6.825,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.13,
+   "o5_err_5000": 0.13
+  },
+  {
+   "schedule": "USEQ_CTAS_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 11.68,
+   "truth_5000": 8.88,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.195,
+   "o5_err_5000": 0.195
+  },
+  {
+   "schedule": "USEQ_DE_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_COST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 9.755,
+   "truth_5000": 6.955,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.13,
+   "o5_err_5000": 0.13
+  },
+  {
+   "schedule": "EQ_DOL_TO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_EXPD_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 16.13,
+   "truth_5000": 10.45,
+   "o1_err_1000": 5.68,
+   "o5_err_1000": 2.885,
+   "o5_err_5000": 0.005
+  },
+  {
+   "schedule": "USEQ_EXPD_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_PSO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 13.245,
+   "truth_5000": 10.445,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.005,
+   "o5_err_5000": 0.005
+  },
+  {
+   "schedule": "USEQ_FAST_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "ISUS_IBKR_MEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 13.68,
+   "truth_5000": 10.88,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 6.32,
+   "o5_err_5000": 4.405
+  },
+  {
+   "schedule": "USEQ_GWW_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CHRW_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 12.08,
+   "truth_5000": 9.28,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.205,
+   "o5_err_5000": 0.205
+  },
+  {
+   "schedule": "EQ_IMO_TO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_COR_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 18.165,
+   "truth_5000": 12.485,
+   "o1_err_1000": 5.68,
+   "o5_err_1000": 3.715,
+   "o5_err_5000": 0.835
+  },
+  {
+   "schedule": "USEQ_LIN_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_BHP_AU_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 9.14,
+   "truth_5000": 6.34,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 30.43,
+   "o5_err_5000": 7.33
+  },
+  {
+   "schedule": "USEQ_LRCX_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_005930_KO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 29.395,
+   "truth_5000": 26.595,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 44.365,
+   "o5_err_5000": 24.165
+  },
+  {
+   "schedule": "USEQ_MSFT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_TJX_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 10.08,
+   "truth_5000": 7.28,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.015,
+   "o5_err_5000": 0.015
+  },
+  {
+   "schedule": "USEQ_ORLY_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_TT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 11.225,
+   "truth_5000": 8.425,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.025,
+   "o5_err_5000": 0.025
+  },
+  {
+   "schedule": "EQ_PME_AU_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_005930_KO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 56.3,
+   "truth_5000": 30.4,
+   "o1_err_1000": 25.9,
+   "o5_err_1000": 17.46,
+   "o5_err_5000": 20.36
+  },
+  {
+   "schedule": "USEQ_RSG_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_WM_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 10.645,
+   "truth_5000": 7.845,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.205,
+   "o5_err_5000": 0.205
+  },
+  {
+   "schedule": "USEQ_SCCO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_CAH_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 17.15,
+   "truth_5000": 14.35,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.02,
+   "o5_err_5000": 0.02
+  },
+  {
+   "schedule": "EQ_STN_TO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_SCCO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 20.03,
+   "truth_5000": 14.35,
+   "o1_err_1000": 5.68,
+   "o5_err_1000": 2.88,
+   "o5_err_5000": 0.0
+  },
+  {
+   "schedule": "EQ_TIH_TO_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "EQ_DPLM_LSE_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 19.18,
+   "truth_5000": 13.5,
+   "o1_err_1000": 5.68,
+   "o5_err_1000": 5.96,
+   "o5_err_5000": 3.425
+  },
+  {
+   "schedule": "USEQ_TJX_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_MSFT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 10.095,
+   "truth_5000": 7.295,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.015,
+   "o5_err_5000": 0.015
+  },
+  {
+   "schedule": "USEQ_TT_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_ORLY_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 11.25,
+   "truth_5000": 8.45,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.025,
+   "o5_err_5000": 0.025
+  },
+  {
+   "schedule": "USEQ_WM_IBKR_TIERED_INTERIM_UNMEASURED",
+   "neighbour": "USEQ_AAPL_IBKR_TIERED_INTERIM_UNMEASURED",
+   "venue": "ibkr",
+   "class": "equity",
+   "truth_1000": 10.44,
+   "truth_5000": 7.64,
+   "o1_err_1000": 2.8,
+   "o5_err_1000": 0.085,
+   "o5_err_5000": 0.085
+  }
+ ],
+ "VERDICT": "GREEN"
+}

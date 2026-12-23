@@ -1,6 +1,6 @@
 # R-CL1530 — how should the creation station charge a cell the cost registry cannot price? (F360 / CL-1530, carrier of CL-361's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-361's build (addendum 1291, 2026-11-17) charges a registry-priced cell per order (`cell_cost.RegistryCharge`). For every other cell it uses `spec_ensemble.ProportionalCharge`, the cell's scalar round trip charged as a rate with no flat minimum. The build recorded this as **"Provisional (S10), for Hussain through amos-assistant ... Recommendation: keep it. A minimum on an unregistered instrument would be a new number in a decision path, and the interim is declared UNMEASURED (R4 clause (c))."** The pre-registered re-judge then landed in a dated note under 1291, whose LEFTOVERS line reads: *"the S10 reading for unregistered cells (charged as a rate) is provisional with Hussain, the re-judge recommends the interim re-derived per order"*. **Two recommendations stand on the record, one at the build and one after the re-judge, and neither has been ruled.** That contradiction is the first finding (R4 (a)).
 
@@ -76,3 +76,27 @@ The gate is `scripts/mc_cl1530_imputed_charge.py`, committed ALONE after this se
 - **T1 (twin):** a schedule with no flat component reads the same O1 error at both sizes, within 1 bp, apart from impact.
 - **Seeds:** the replay is deterministic. A bootstrap over schedules reports K1's median difference with a 95% interval on fixed seeds 1530 and 15301 and one fresh `--seed`, and decides nothing.
 - **Materiality:** if K1 fails (O5 no better than O1 at USD 1,000), O5 is dropped and the recommendation is O1 alone, a stated limit.
+
+## 5. Results (gate 9c4790e5 with run-2 fix 1d5e9724, pre-registration 92cb7aca)
+
+**Simulation leg:** scripts/mc_cl1530_imputed_charge.py
+
+`py -3.14 scripts/mc_cl1530_imputed_charge.py --seed 23122031` gave **VERDICT GREEN** on run 2. Record: `artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json`. Derived from data: the 50 current schedules of `build_default_registry()`.
+
+**Deviations, disclosed:**
+- (1) The pre-registration said P1 shows "about 40 bps"; the arithmetic is 20 bps a side at USD 1,000 less 4 at USD 5,000, so 16 bps. The gate checks at least 15.
+- (2) Run 1 errored on P1, because the gate planted a minimum on Kraken's bps-commission schedule, whose fee form takes none. Run 2 builds the same plant on a per-share schedule. K1's logic is unchanged.
+
+**The scored legs:**
+- P1: the planted USD 2.00 minimum gap is **16.0 bps**. T1: the twin gap is 0.0.
+- K3: 49 of 50 schedules have a same-venue, same-class neighbour; `METAL_XAUUSD_IBKR_INTERIM_UNMEASURED` has none.
+- K1 PASS: median error at USD 1,000 is **O1 2.80 bps, O5 0.385 bps**; bootstrap median difference 1.785 to 2.715 on every seed.
+- K2: O5's median error at USD 5,000 is 0.27 bps, and 31 of 49 schedules come within 5 bps at USD 1,000.
+
+**But the "truth" is mostly not measured, and that decides the reading.** Of the 49 scored schedules, **46 are interim and unmeasured by their own ids** (`..._INTERIM_UNMEASURED`). Only three are measured (`KRAKEN_BTC_USD_SPOT_TAKER`, `KRAKEN_XRP_USD_SPOT_TAKER`, `ISUS_IBKR_MEASURED`), and none carries a flat minimum, so both errors are 0 there. K1 therefore shows that **O5 reproduces the registry's own interim fee FORM, not that it tracks real costs.** R4 clause (c) applies exactly: a declared gap explains the absence of a measurement, never the value of one. Imputing a per-order minimum from an interim neighbour is O2's defect at one remove. The pre-registered condition holds on its terms and fails on its premise ("a MEASURED neighbour"), and the premise was the load-bearing part (step 3, refinement 2).
+
+**The recommendation after the gate: O1 alone, ruled as a stated limit.** The rate stays for cells the registry cannot price, and its known bias (under-charging small partial steps on flat-fee venues) is named. **O5 is dropped for now**, to be revisited when measured schedules carry flat minimums (`execution/per_instrument_cost.py` measures costs without placing orders). The re-judge's O2 stays superseded for the same reason.
+
+**Agreement:** the code charges a rate for 93% of judged rows (step 1). The record holds two unruled recommendations (the build's O1, the re-judge's O2). The research says minimum costs dominate small notionals (Barber and Odean; Altarovici et al.) and that missing costs should be imputed from MEASURED neighbours (Novy-Marx and Velikov). The three agree that the rate under-charges small steps. They DISAGREE on the remedy, and the gate settles it on our store: no measured neighbour with a flat minimum exists yet, so every remedy available today rests on unmeasured figures. O1, named as a limit, is the honest state until a measurement exists.
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
