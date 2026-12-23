@@ -13,7 +13,7 @@ of builders and testers making sure AMOS is working securely, seamlessly, modula
 Sharia/compliance); (2) how reviewers are handed work and report, W6-style; (3) independence, a second model
 vendor for some or all reviewers (R-CL1274-1's open half); (4) cost; (5) how a review blocks or passes a close.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -131,3 +131,56 @@ The same grades, keyed by grade:
   comments marked "Won't Fix" and merge time up 42%. S5 and S2 put true-defect findings at about 13-15% of what
   reviewers raise. Together with step 1's O5 break, the evidence argues against a severity-word gate.
 
+## 3. Step 3: the options refined, and the recommendation
+
+### 3.1 Where defects actually land (own measurement)
+
+Derived from data: the vault register `05-build/open-items.md` at the vault's HEAD (sha256 0eb9f1144f50),
+1,523 CL rows by their bracketed domain tag (`research/data/R-CL1548/step3_domains.py`, output
+`step3_domains.json`). Top tags: GOVERNANCE 440, HEALTH 150, CREATION 92, DATA 78, LIVE 64, COST 61, TESTING 60,
+HARNESS 52, TESTS 49, GATES 38, RESEARCH 38, FABRIC 32, LIVE PATH 30, RELEASE 26, FORWARD 19, COMPLIANCE 15.
+**No row carries a SECURITY or PERFORMANCE tag.** Performance defects exist (CL-423 is tagged GOVERNANCE), so a
+tag is not a domain census; but it says the row's five names do not match where this estate's defects are filed.
+
+### 3.2 The refined set
+
+- **R1. Two reviewers on two different models, each with a different brief, per hand.** S2 and S3 put the gain
+  at the second reviewer, and step 1's pilot found two disjoint defects with two models. A third adds cost the
+  sources do not support (S2: four no better than two).
+- **R2. The briefs are by DOMAIN, read from the register, not a fixed five.** S1: a reviewer pointed at a fault
+  class finds more of it and no fewer of the rest; a shared checklist adds nothing. The domain for a hand is
+  read from its rows' tags, grouped as: trading path (CREATION, DATA, LIVE, LIVE PATH, COST, FORWARD, REGIME,
+  TESTER), governance and tooling (GOVERNANCE, RELEASE, FABRIC, HARNESS, RULINGS, EVIDENCE), assurance (HEALTH,
+  TESTING, TESTS, GATES, SCENARIO), and compliance (COMPLIANCE, and any Sharia touch, S13). Every hand also gets
+  one cross-cutting brief: correctness and side effects (today's `REVIEWER_BRIEF`) with security (S11, secrets,
+  external sends) and performance (time budgets, as CL-423) added to it, because neither has its own tag.
+- **R3. A review blocks only through EVIDENCE, never through a severity word.** Step 1's O5 break (no HIGH on a
+  real hit) and S7 (21.3% "Won't Fix", merge time up 42%) rule out a severity gate. Instead a reviewer's finding
+  becomes a RED plant (a failing test naming the defect). A plant the owner accepts runs in the close like any
+  test, so a real defect stops the close through the existing NOT_CLOSED route, and a wrong finding costs the
+  owner one read, not a stall.
+- **R4. When: once per hand, at the hand's FIRST submit,** on the hand's commits. Not every resubmit (21.9 a day,
+  most come back NOT_CLOSED for other reasons), and not after CLOSED (too late to prevent). About 232 clusters in
+  47 days, ~5 a day: at the pilot's ~USD 1.56 for two reviewers, about **USD 8 a day**.
+- **R5. Hand-out and report, W6-style:** the assistant hands the review as it hands a build
+  (`assignments.py hand` with a reviewer session), and the reviewer reports LANDED (findings with file, quote,
+  mechanism, fix), PLANTS (the red tests offered), and NONE where empty. The findings are recorded beside the
+  close, as `reviewer_at_submit`'s record says.
+- **R6. A second vendor: not built now, pre-registered.** S6 argues errors correlate across vendors too; S8 shows
+  two vendors erring oppositely. Whether a second vendor finds our three shared misses is the measurement. It
+  needs a provider account and its key handling (S11), an operator act.
+
+### 3.3 The recommendation
+
+**Adopt R1 + R2 + R3 + R4 + R5 as the reviewer team, and run R6 as a pre-registered trial.**
+
+- **What it does that today's registry does not:** a review actually runs on every hand (today none does),
+  with two independent readers, and a real defect can stop a close.
+- **What it costs:** about USD 8 a day at R4's rate.
+- **What it does not claim:** step 1's N is five. The pilot cannot say a domain brief finds CL-423, CL-589 or
+  CL-497, only that general briefs on Claude did not. That is step 4's test.
+- **What it does not re-open:** `reviewer_at_submit`'s ruled purpose ("inform the owner and never change a
+  verdict") is kept for the finding. Only an ACCEPTED plant changes a verdict, through the tests the close
+  already runs.
+- **Hussain's calls** (the row's YES): the team's shape; R3's evidence route in place of a severity gate; the
+  spend; and whether to fund R6's second vendor.
