@@ -1,0 +1,994 @@
+{
+ "R24": {
+  "red": [
+   "P1: mc_f67_rule_forms.py at a6f10c97 (2026-12-21) refused, naming 2026-12-21..2026-12-31",
+   "P2: fixed [20270105], fresh run day YYYYMMDD, committed 2027-01-01, refused"
+  ],
+  "green": [
+   "T1: fixed [1459, 14591], fresh run day, admitted on any day",
+   "T2: fixed [20261001], fresh run day, committed 2026-12-23, admitted (past collision = a replay, O1's)"
+  ],
+  "same_path": "adaptive_apex/governance/r24_seeds.py collision_days / collision_on / r24_of_source, the functions release_gates and r24_conformance already call",
+  "seeds": {
+   "fixed": [
+    1524,
+    15241
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "run_on": "2026-12-23",
+ "plants": {
+  "P1": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "P2": [
+   "2027-01-05"
+  ],
+  "T1": [],
+  "T2": []
+ },
+ "plant_verdicts": {
+  "P1": true,
+  "P2": true,
+  "T1": true,
+  "T2": true
+ },
+ "scanned_declaration_versions": 619,
+ "refusals": 111,
+ "K1": {
+  "caught": [
+   "mc_cl106_cited_owners.py",
+   "mc_cl1348_absent_node.py",
+   "mc_cl946_batched_close.py",
+   "mc_cl946_window_batch.py",
+   "mc_f67_rule_forms.py",
+   "mc_r_cl1091_1_census_trigger.py",
+   "mc_rcl616_7_stop_switch.py"
+  ],
+  "of": 7,
+  "missed": []
+ },
+ "K2_false_refusals": [],
+ "K3": {
+  "gates_refused": 111,
+  "colliding_declarations_ever": 142,
+  "share_caught_at_writing": 0.782,
+  "bootstrap_95": {
+   "1524": [
+    0.718,
+    0.845
+   ],
+   "15241": [
+    0.711,
+    0.852
+   ],
+   "23122026": [
+    0.711,
+    0.852
+   ]
+  }
+ },
+ "refusal_rows": [
+  {
+   "gate": "scripts/mc_ai_governance_compare.py",
+   "commit": "64295d08e5",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_append_only_monitor.py",
+   "commit": "e947fb0696",
+   "day": "2026-10-06",
+   "days": [
+    "2026-10-06"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl106_cited_owners.py",
+   "commit": "c1bed4b553",
+   "day": "2026-12-02",
+   "days": [
+    "2026-12-02"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl114_freeze_read.py",
+   "commit": "a177b6112d",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1348_absent_node.py",
+   "commit": "87b8201cec",
+   "day": "2026-12-21",
+   "days": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1565_learned_linear.py",
+   "commit": "c585ddb3aa",
+   "day": "2026-12-23",
+   "days": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1565_meta_label.py",
+   "commit": "4150310a9c",
+   "day": "2026-12-23",
+   "days": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1565_panel.py",
+   "commit": "273c405a80",
+   "day": "2026-12-23",
+   "days": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1565_regime_selection.py",
+   "commit": "cb19dc0743",
+   "day": "2026-12-23",
+   "days": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl1565_weighted_ensemble.py",
+   "commit": "710562b2ef",
+   "day": "2026-12-23",
+   "days": [
+    "2026-12-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl163_promotion_judge_check.py",
+   "commit": "8482b47ffb",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl216_cost_notional_basis.py",
+   "commit": "7712531fcb",
+   "day": "2026-10-13",
+   "days": [
+    "2026-10-13"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl226_inflight_poll.py",
+   "commit": "89636323df",
+   "day": "2026-10-14",
+   "days": [
+    "2026-10-14"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl307_ruling_record.py",
+   "commit": "22618f2421",
+   "day": "2026-10-17",
+   "days": [
+    "2026-10-17"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl313_ruling_anchor.py",
+   "commit": "d86eb2c680",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl329_fx_floor_form.py",
+   "commit": "afaa89b9cb",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl349_station_footprint.py",
+   "commit": "fb81af0c17",
+   "day": "2026-10-22",
+   "days": [
+    "2026-10-22"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl390_census_key.py",
+   "commit": "8589d91fc3",
+   "day": "2026-10-26",
+   "days": [
+    "2026-10-26"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl404_receipt_chain_anchor.py",
+   "commit": "954b3e71f9",
+   "day": "2026-10-27",
+   "days": [
+    "2026-10-27"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl405_receipt_chain_watch.py",
+   "commit": "7dc222f2ef",
+   "day": "2026-10-28",
+   "days": [
+    "2026-10-28"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl481_hold_selection.py",
+   "commit": "1150491676",
+   "day": "2026-11-02",
+   "days": [
+    "2026-11-02"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl48_tier_rerule.py",
+   "commit": "4590c949b6",
+   "day": "2026-10-16",
+   "days": [
+    "2026-10-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl491_baseline_reach.py",
+   "commit": "97178eb290",
+   "day": "2026-11-03",
+   "days": [
+    "2026-11-03"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl537_release_temp_estates.py",
+   "commit": "1a2f26db55",
+   "day": "2026-11-13",
+   "days": [
+    "2026-11-13"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl544_nul_tail_readers.py",
+   "commit": "0ed2d5ce8a",
+   "day": "2026-11-11",
+   "days": [
+    "2026-11-11"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl556_grounded_unreadable.py",
+   "commit": "847a9cf75f",
+   "day": "2026-11-11",
+   "days": [
+    "2026-11-11"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl622_hunted_coverage.py",
+   "commit": "0d095cbd8d",
+   "day": "2026-11-11",
+   "days": [
+    "2026-11-11"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl655_vrp_path_key.py",
+   "commit": "74b4e29d0f",
+   "day": "2026-11-11",
+   "days": [
+    "2026-11-11"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl662_breadth_pause.py",
+   "commit": "12856a7f2d",
+   "day": "2026-11-11",
+   "days": [
+    "2026-11-11"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl664_scratch_root.py",
+   "commit": "c60a0de9e6",
+   "day": "2026-11-13",
+   "days": [
+    "2026-11-13"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl697_basket_net_cost.py",
+   "commit": "1b8c545f2d",
+   "day": "2026-11-17",
+   "days": [
+    "2026-11-17"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl697_basket_r_legs.py",
+   "commit": "be87b8c650",
+   "day": "2026-11-17",
+   "days": [
+    "2026-11-17"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl697_fold_refit.py",
+   "commit": "8e499361d4",
+   "day": "2026-11-16",
+   "days": [
+    "2026-11-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl697_late_row_family.py",
+   "commit": "1841b51557",
+   "day": "2026-11-17",
+   "days": [
+    "2026-11-17"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl697_sample_size_basket.py",
+   "commit": "64353fa14c",
+   "day": "2026-11-16",
+   "days": [
+    "2026-11-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl717_disk_watch.py",
+   "commit": "0070d78b77",
+   "day": "2026-11-13",
+   "days": [
+    "2026-11-13"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl762_redo.py",
+   "commit": "9a147b8fee",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-20"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl796_kill_scope.py",
+   "commit": "bb58804b02",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl807_staleness_sessions.py",
+   "commit": "ff0b42ea7d",
+   "day": "2026-11-29",
+   "days": [
+    "2026-11-29"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl807_staleness_sessions_v2.py",
+   "commit": "23ae1a747f",
+   "day": "2026-11-29",
+   "days": [
+    "2026-11-29"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl807_staleness_sessions_v3.py",
+   "commit": "6539a1c9c6",
+   "day": "2026-11-29",
+   "days": [
+    "2026-11-29"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl815_horizon_wait.py",
+   "commit": "95c907323b",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19",
+    "2026-11-20"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl825_rule_a_open_proposals.py",
+   "commit": "8c03cd6b89",
+   "day": "2026-12-02",
+   "days": [
+    "2026-12-02",
+    "2026-12-03"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl856_aux_availability.py",
+   "commit": "ceadecfff9",
+   "day": "2026-11-30",
+   "days": [
+    "2026-11-30"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl874_landing_turn.py",
+   "commit": "1bc0c13b7f",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl878_turn_hint.py",
+   "commit": "a271164477",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl88_pool_witness.py",
+   "commit": "bdd881a25d",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl946_batched_close.py",
+   "commit": "df520e273a",
+   "day": "2026-12-04",
+   "days": [
+    "2026-12-04"
+   ]
+  },
+  {
+   "gate": "scripts/mc_cl946_window_batch.py",
+   "commit": "0e6cad87dc",
+   "day": "2026-12-07",
+   "days": [
+    "2026-12-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_component_vetting.py",
+   "commit": "47b6b5c918",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_design_absence.py",
+   "commit": "a01186de19",
+   "day": "2026-10-03",
+   "days": [
+    "2026-10-03"
+   ]
+  },
+  {
+   "gate": "scripts/mc_drill_compliance.py",
+   "commit": "8d3644f111",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_effective_n_floor.py",
+   "commit": "1b5491fa3c",
+   "day": "2026-10-06",
+   "days": [
+    "2026-10-06",
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f01_selection_overfit.py",
+   "commit": "346b10c364",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f02_gates.py",
+   "commit": "9440a34e74",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08",
+    "2026-10-09"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f101_sizer_fixed_fee.py",
+   "commit": "421d9e6221",
+   "day": "2026-10-20",
+   "days": [
+    "2026-10-20"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f102_averaged_trading.py",
+   "commit": "32aa74d416",
+   "day": "2026-10-22",
+   "days": [
+    "2026-10-22"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f105_money_path_root.py",
+   "commit": "a44f3f78cd",
+   "day": "2026-10-23",
+   "days": [
+    "2026-10-23"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f10_cost_input.py",
+   "commit": "9f8f39e246",
+   "day": "2026-10-12",
+   "days": [
+    "2026-10-12"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f10_cost_knowledge_and_bounds.py",
+   "commit": "b1624f6f9f",
+   "day": "2026-10-16",
+   "days": [
+    "2026-10-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f12_ensemble_rule.py",
+   "commit": "f8ca958fd5",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f12_station.py",
+   "commit": "4c2c6d8de1",
+   "day": "2026-10-20",
+   "days": [
+    "2026-10-20"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f14_fetch_and_time.py",
+   "commit": "2c2c6f8e03",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f14_fx_candle.py",
+   "commit": "b9638dcc15",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f14_lookahead_latency.py",
+   "commit": "1dd85e6df8",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f15_premium_bucket_route.py",
+   "commit": "98b81884ec",
+   "day": "2026-10-26",
+   "days": [
+    "2026-10-26"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f18_statistical_policy.py",
+   "commit": "1d1db11fe4",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07",
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f190_budget_trigger.py",
+   "commit": "93c2667757",
+   "day": "2026-11-16",
+   "days": [
+    "2026-11-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f200_append_lock.py",
+   "commit": "afb6ac1497",
+   "day": "2026-11-19",
+   "days": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f21_governance_tooling.py",
+   "commit": "8b6cf39d58",
+   "day": "2026-10-06",
+   "days": [
+    "2026-10-06"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f22_harness_hygiene.py",
+   "commit": "4e1a40aa58",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f25_cited_rulings.py",
+   "commit": "fb8922139c",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f36_stage_report_notes.py",
+   "commit": "af3bcbb341",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f41_struck_heading_parse.py",
+   "commit": "3a4da3fbc4",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f44_merged_correction.py",
+   "commit": "8b758efc78",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f45_citation_paths.py",
+   "commit": "aa26f86db3",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f45_root_and_struck.py",
+   "commit": "527707693d",
+   "day": "2026-11-16",
+   "days": [
+    "2026-11-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f46_register_shape.py",
+   "commit": "3ac1d958bc",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09",
+    "2026-10-10"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f48_cited_evidence.py",
+   "commit": "039917348d",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f53_milestone_score.py",
+   "commit": "599f5217f2",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f55_order_admission.py",
+   "commit": "03ca1d391e",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f56_done_credit.py",
+   "commit": "93c3304031",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f63_execution_delay.py",
+   "commit": "fa611d66ee",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09",
+    "2026-10-10"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f64_return_units.py",
+   "commit": "f47efb82ee",
+   "day": "2026-10-13",
+   "days": [
+    "2026-10-13"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f66_artifact_records.py",
+   "commit": "b57b2ced69",
+   "day": "2026-10-12",
+   "days": [
+    "2026-10-12"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f66b_scratch_and_sites.py",
+   "commit": "56a62aea43",
+   "day": "2026-10-14",
+   "days": [
+    "2026-10-14"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f67_rule_forms.py",
+   "commit": "a6f10c97f6",
+   "day": "2026-12-21",
+   "days": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f68_forward_cost_basis.py",
+   "commit": "d61e279349",
+   "day": "2026-10-13",
+   "days": [
+    "2026-10-13",
+    "2026-10-14"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f81_us_equity_spread_point.py",
+   "commit": "023cf515dd",
+   "day": "2026-10-16",
+   "days": [
+    "2026-10-16"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f82_non_us_equity_cost.py",
+   "commit": "db4617f9ab",
+   "day": "2026-10-19",
+   "days": [
+    "2026-10-19"
+   ]
+  },
+  {
+   "gate": "scripts/mc_f95_paper_fx_notional.py",
+   "commit": "a9887eefc5",
+   "day": "2026-10-20",
+   "days": [
+    "2026-10-20"
+   ]
+  },
+  {
+   "gate": "scripts/mc_family_collinearity.py",
+   "commit": "346b10c364",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_fault_fix_loop.py",
+   "commit": "a01186de19",
+   "day": "2026-10-03",
+   "days": [
+    "2026-10-03"
+   ]
+  },
+  {
+   "gate": "scripts/mc_fault_intake.py",
+   "commit": "323739ed8a",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_fault_to_fix_loop.py",
+   "commit": "29503fa3a6",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_fit_arms.py",
+   "commit": "346b10c364",
+   "day": "2026-10-08",
+   "days": [
+    "2026-10-08"
+   ]
+  },
+  {
+   "gate": "scripts/mc_fix_loop_detector.py",
+   "commit": "a53b5b34ed",
+   "day": "2026-10-06",
+   "days": [
+    "2026-10-06"
+   ]
+  },
+  {
+   "gate": "scripts/mc_forgets_correctly.py",
+   "commit": "e947fb0696",
+   "day": "2026-10-06",
+   "days": [
+    "2026-10-06"
+   ]
+  },
+  {
+   "gate": "scripts/mc_forward_exposure.py",
+   "commit": "2b56a7602f",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_gate_power_ceiling.py",
+   "commit": "8d33c53b61",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_governance_balance.py",
+   "commit": "3caef7f91c",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_governance_interval.py",
+   "commit": "8763d07adb",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_judgement_audit.py",
+   "commit": "2d92449ab9",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_per_strategy_limits.py",
+   "commit": "2bf40be4b5",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09",
+    "2026-10-10"
+   ]
+  },
+  {
+   "gate": "scripts/mc_question_proof.py",
+   "commit": "bdd881a25d",
+   "day": "2026-10-07",
+   "days": [
+    "2026-10-07"
+   ]
+  },
+  {
+   "gate": "scripts/mc_r_cl1091_1_census_trigger.py",
+   "commit": "0466401c53",
+   "day": "2026-12-05",
+   "days": [
+    "2026-12-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_rcl616_7_stop_switch.py",
+   "commit": "0b228558ae",
+   "day": "2026-12-04",
+   "days": [
+    "2026-12-04"
+   ]
+  },
+  {
+   "gate": "scripts/mc_regime_lag_statistic.py",
+   "commit": "64f583d95a",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  },
+  {
+   "gate": "scripts/mc_strategy_risk_fit.py",
+   "commit": "2bf40be4b5",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09",
+    "2026-10-10"
+   ]
+  },
+  {
+   "gate": "scripts/mc_throttle_reliability.py",
+   "commit": "2bf40be4b5",
+   "day": "2026-10-09",
+   "days": [
+    "2026-10-09",
+    "2026-10-10"
+   ]
+  },
+  {
+   "gate": "scripts/mc_two_log_register.py",
+   "commit": "e9eec589d4",
+   "day": "2026-10-05",
+   "days": [
+    "2026-10-05"
+   ]
+  }
+ ],
+ "VERDICT": "GREEN"
+}

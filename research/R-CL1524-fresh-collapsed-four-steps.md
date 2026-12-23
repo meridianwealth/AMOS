@@ -1,6 +1,6 @@
 # R-CL1524 — should a gate run whose fresh seed collapsed into a fixed one FAIL? (F345 / CL-1524, carrier of CL-1004's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-1004's build (02b1e619, addendum 1467) records `fresh_collapsed` on a gate run whose run day makes the fresh seed equal a fixed one, and changes no verdict. Its LEFTOVERS line: *"whether a fresh_collapsed run should fail — `LIMIT — recorded not failed, and failing it would amend R-24's reading, a question for Hussain through amos-assistant`"*. R-24 (a), addendum 549: *"Every planted-control gate and every detector ... neither direction may regress between runs — and on one fresh seed."* CL-1524 carries that question.
 
@@ -92,3 +92,24 @@ The candidate guard is `refuse(decl, commit_day) = [d for d in r24_seeds.collisi
 - **K3 (reach, reported, not failed):** across the whole history, the number of gate commits the guard would have refused, and the share of the 134 colliding declarations it would have caught at writing time. This decides nothing: the cutover grandfathers them.
 - **Seeds:** the replay is deterministic. A bootstrap over the refused commits reports K3's share with a 95% interval on fixed seeds 1524 and 15241 and one fresh `--seed`, and decides nothing.
 - **Materiality:** K1 or K2 failing on any one gate sends the recommendation back to step 3.
+
+## 5. Results (gate 4b33f928, pre-registration e909d204)
+
+**Simulation leg:** scripts/mc_cl1524_collision_guard.py
+
+`py -3.14 scripts/mc_cl1524_collision_guard.py --seed 23122026` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1524_collision_guard/run_2026-12-23.json`. Derived from data: every commit of every `scripts/mc_*.py` in this repository's history.
+
+- **Plants and twins:**
+  - P1 REFUSED: `mc_f67_rule_forms` at a6f10c97, collision days 2026-12-21 to 12-31.
+  - P2 REFUSED.
+  - T1 admitted on every day tried.
+  - T2 (a past collision only) admitted.
+- **K1 PASS, 7 of 7:** each gate with a collision day on or after 2026-12-01 is refused at the commit that wrote its seeds: `mc_cl106_cited_owners`, `mc_cl1348_absent_node`, `mc_cl946_batched_close`, `mc_cl946_window_batch`, `mc_f67_rule_forms`, `mc_r_cl1091_1_census_trigger` and `mc_rcl616_7_stop_switch`.
+- **K2 PASS:** zero false refusals. Every refusal names a day `collision_on` confirms.
+- **K3, reach (decides nothing):** 619 new or changed declarations replayed and 111 refused. Of the 142 declarations that ever carried a collision day, **0.782** would have been caught at writing; bootstrap 95% 0.711 to 0.852 on every seed. The other 31 collide only on days before their commit, which only a replay reaches, and O1's record covers them.
+
+**What the results add.** Most collisions are made at writing: in 78% of the gates that ever carried one, the colliding day was the writing day or after it. So a commit-time refusal removes most of the defect where it is made, and the run-time record is left with the replays. The recommendation stands as written in step 3.
+
+**Agreement:** the three legs agree. The code: `collision_days` already computes the fact and `r24_conformance` already reads every declaration at the commit route. The record: addendum 1467's own LIMIT named a commit-time check "if the record shows recurrences", and step 1 measured 17. The research: refuse where the check cannot be wrong, and keep a run-time check for what depends on the run environment. They disagree on nothing the build decides. The one open question, whether R-24 should FAIL a collapsed run, is recommended NO and stays Hussain's; the build needs no answer to it.
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.
