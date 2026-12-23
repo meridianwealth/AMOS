@@ -1,0 +1,4 @@
+  264 open faults | 327 clusters | 250 DONE | 77 to do
+========================================================================
+  (334 rows read folded by their cluster's committed fold note alone, the close's fold still to land: CL-1626)
+

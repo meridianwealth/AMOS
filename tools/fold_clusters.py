@@ -3426,7 +3426,7 @@ _ONE_READ = contextvars.ContextVar("fold_clusters_one_read", default=None)
 
 
 @contextlib.contextmanager
-def one_read(index=None):
+def one_read(index=None, *, notes=None, state=None):
     """Read the register at most ONCE for everything inside the block.
 
     **CL-363.** Every helper here called `build_index()` itself, so a view
@@ -3444,11 +3444,17 @@ def one_read(index=None):
     stubbed reads nothing. SCOPED: the index lives for the block and no
     longer — `build_index` itself still caches nothing, as its docstring
     promises. A nested block reuses the outer one unless handed its own.
+
+    **CL-1626 (F238).** The block holds the committed fold notes too, read
+    once (`_view_notes`): `notes` (cluster key -> note text) and `state` (an
+    assignments state, `assignments.load()`'s shape) plant them. A block
+    handed a planted `index` and no `notes` reads NO live notes, so a planted
+    world stays the world it planted.
     """
-    if index is None and _ONE_READ.get() is not None:
+    if index is None and notes is None and _ONE_READ.get() is not None:
         yield
         return
-    token = _ONE_READ.set([index])
+    token = _ONE_READ.set([index, {"notes": notes, "state": state, "planted": index is not None}])
     try:
         yield
     finally:
@@ -3494,19 +3500,116 @@ def status_reads_open(issuance) -> bool:
     return live.startswith("OPEN")
 
 
-def open_rows(index=None) -> set:
-    """The fault rows still OPEN: no disposition, OR a Status cell reading OPEN.
+#: CL-1626: why the last LIVE reading could not read the committed fold
+#: notes, "" when it could. Said by `--status`; never read as "no notes".
+_NOTES_UNREAD = [""]
+
+
+def notes_unread() -> str:
+    """CL-1626: why the last live reading of the fold notes failed, or ""."""
+    return _NOTES_UNREAD[0]
+
+
+def _read_live_notes() -> dict:
+    """The fold notes COMMITTED at the working line (`fold_note.line_notes`,
+    CL-1563's reader, moved there so this module need not import the close,
+    CL-731). Unread: {} and the reason kept in `notes_unread()` - the rows
+    then read as they did before this reader existed, and are said to."""
+    from adaptive_apex.governance import fold_note as FN
+    try:
+        notes = FN.line_notes()
+    except Exception as exc:          # noqa: BLE001 - named by notes_unread(), never read as "no note"
+        _NOTES_UNREAD[0] = (f"the fold notes at the working line are UNREAD ({type(exc).__name__}: "
+                            f"{str(exc)[:200]}): rows a note disposes read open")
+        return {}
+    _NOTES_UNREAD[0] = ""
+    return notes
+
+
+def _view_notes(index=None):
+    """(notes, state) for one reading (CL-1626). An explicit `index` is a
+    planted world: no live notes. Inside `one_read`, the block's planted
+    notes, else none for a planted block, else the live notes read ONCE for
+    the block. Outside a view: the live notes, read now."""
+    if index is not None:
+        return {}, None
+    held = _ONE_READ.get()
+    if held is None:
+        return _read_live_notes(), None
+    view = held[1] if len(held) > 1 else {"planted": held[0] is not None}
+    if view.get("notes") is not None:
+        return view["notes"], view.get("state")
+    if view.get("planted"):
+        return {}, None
+    if "live" not in view:
+        view["live"] = _read_live_notes()
+    return view["live"], None
+
+
+def _noted_ids(index=None, notes=None, state=None) -> frozenset:
+    """The ids the committed fold notes dispose, each note judged as check R
+    judges it (`fold_note.check`: a note any refusal names disposes nothing,
+    `handoff_check.noted_rows`'s rule). `notes` None: `_view_notes`."""
+    if notes is None:
+        notes, vstate = _view_notes(index)
+        state = state if state is not None else vstate
+    if not notes:
+        return frozenset()
+    from adaptive_apex.governance import fold_note as FN
+    if state is None:
+        from adaptive_apex.governance import assignments as AS
+        state = AS.load()
+    out: set = set()
+    for key, text in notes.items():
+        try:
+            note, why = FN.check(key, state=state, text=text)
+        except Exception:             # noqa: BLE001 - a note that cannot be judged disposes nothing
+            continue
+        if note is not None and not why:
+            out |= set(note.dispositions)
+    return frozenset(out)
+
+
+def noted_folded(index=None, notes=None, *, state=None) -> frozenset:
+    """**CL-1626 (F238).** The active fault rows a committed fold note
+    disposes whose Status cell no longer reads OPEN: check R's own reading
+    (`handoff_check.noted_rows`, CL-676) over every cluster at once. These
+    rows are BUILT and noted; the close runner writes their `CL_DISPOSITION`
+    line only after the close passes, so until then they are not open work.
+    A row whose Status reads OPEN is never in it (CL-770)."""
+    idx = _index(index)
+    ids = _noted_ids(index, notes, state)
+    if not ids:
+        return frozenset()
+    return frozenset(i.local for i in idx.issuances
+                     if i.prefix == "CL" and i.is_active and i.local in ids
+                     and not status_reads_open(i))
+
+
+def open_rows(index=None, *, notes=None, state=None) -> set:
+    """The fault rows still OPEN: a Status cell reading OPEN, OR neither a
+    disposition nor a committed fold note disposing it.
 
     ~~`i.local not in CL_DISPOSITION` alone~~ (CL-770): a disposition says a
     fold was RECORDED; the Status cell says whether the row is finished. A
     row is open when either says so, so a row reading OPEN can never count
     as folded, whatever `CL_DISPOSITION` carries.
+
+    **CL-1626 (F238).** ~~a disposition alone records a fold~~: since CL-676
+    a builder records the fold in the cluster's fold note and the close
+    runner writes `CL_DISPOSITION` after the close passes, so a built,
+    noted, close-queued row read open here while check R read it folded (98
+    clusters' "to do" on 2026-12-23). A row a committed note disposes now
+    reads folded too, by `noted_folded`'s rule. `notes`/`state` plant them;
+    default: `_view_notes` (none for an explicit `index`).
     """
     from adaptive_apex.governance.id_registry import CL_DISPOSITION
     idx = _index(index)
+    noted = _noted_ids(index, notes, state)
     return {i.local for i in idx.issuances
             if i.prefix == "CL" and i.is_active
-            and (i.local not in CL_DISPOSITION or status_reads_open(i))}
+            and (status_reads_open(i)
+                 or (i.local not in CL_DISPOSITION and i.local not in noted))}
 
 
 #: **CL-890 (F238).** What a fault row reads in ONE copy of the register.
@@ -3573,12 +3676,15 @@ def _copy_states(index) -> dict:
             for i in index.issuances if i.prefix == "CL" and i.is_active}
 
 
-def _open_by_rule(states: dict, disposition=None) -> frozenset:
-    """`open_rows`'s own rule over one copy's cell readings: no disposition,
-    OR a cell reading OPEN. One rule, so the two cannot be two filters."""
+def _open_by_rule(states: dict, disposition=None, noted=frozenset()) -> frozenset:
+    """`open_rows`'s own rule over one copy's cell readings: a cell reading
+    OPEN, OR neither a disposition nor a committed fold note (`noted`, the
+    ids `_noted_ids` returns; CL-1626). One rule, so the two cannot be two
+    filters."""
     from adaptive_apex.governance.id_registry import CL_DISPOSITION
     disp = CL_DISPOSITION if disposition is None else disposition
-    return frozenset(k for k, v in states.items() if k not in disp or v == COPY_OPEN)
+    return frozenset(k for k, v in states.items()
+                     if v == COPY_OPEN or (k not in disp and k not in noted))
 
 
 def vault_head_index(vault=None, rev: str = "HEAD"):
@@ -3599,7 +3705,7 @@ def vault_head_index(vault=None, rev: str = "HEAD"):
 
 
 def register_copies(index=None, committed=None, *, commit: str = "", vault=None,
-                    disposition=None) -> RegisterCopies:
+                    disposition=None, notes=None, state=None) -> RegisterCopies:
     """Read the register's fault rows in BOTH copies and name every row whose
     reading differs (**CL-890, F238**).
 
@@ -3631,9 +3737,14 @@ def register_copies(index=None, committed=None, *, commit: str = "", vault=None,
     machine with no vault repository the readers keep today's reading and say
     it is unverified. Determinism: no clock; the inputs are the working
     copy's bytes and git objects.
+
+    CL-1626: both copies read the committed fold notes by `open_rows`'s rule
+    (`notes`/`state` plant them; default `_view_notes`), or the dispatcher's
+    union with `open_committed` put every noted row back.
     """
     working = _copy_states(_index(index))
-    open_w = _open_by_rule(working, disposition)
+    noted = _noted_ids(index, notes, state)
+    open_w = _open_by_rule(working, disposition, noted)
     if committed is None:
         try:
             commit, committed = vault_head_index(vault)
@@ -3641,7 +3752,7 @@ def register_copies(index=None, committed=None, *, commit: str = "", vault=None,
             return RegisterCopies(open_w, None, "", (),
                                   f"the committed register ({type(exc).__name__}: {str(exc)[:200]})")
     head = _copy_states(committed)
-    open_h = _open_by_rule(head, disposition)
+    open_h = _open_by_rule(head, disposition, noted)
     out = []
     for row in sorted(set(working) | set(head),
                       key=lambda s: (not s.isdigit(), int(s) if s.isdigit() else 0, s)):
@@ -4604,6 +4715,15 @@ def main(argv=None) -> int:
         print(f"  {cov['n_open']} open faults | {cov['n_clusters']} clusters "
               f"| {len(finished)} DONE | {len(live)} to do")
         print("=" * 72)
+        # CL-1626: a row its committed fold note disposes reads folded; say how
+        # many, and say it loudly when the notes could not be read
+        if notes_unread():
+            print(f"!! {notes_unread()}")
+        else:
+            from adaptive_apex.governance.id_registry import CL_DISPOSITION as _disp
+            pending = sorted(noted_folded() - set(_disp), key=int)
+            print(f"  ({len(pending)} rows read folded by their cluster's committed fold "
+                  "note alone, the close's fold still to land: CL-1626)")
         print()
         print("DONE — do not start a window on these:")
         for k in sorted(finished):

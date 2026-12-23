@@ -142,52 +142,14 @@ def register_copy_notes() -> Tuple[Dict[str, str], str]:
 
 
 def line_notes(repo=None) -> Dict[str, str]:
-    """F238 / CL-1563: every fold note COMMITTED at the working line's tip, cluster key -> its text, read from git in
-    the live tree (`live_root.live_root`: a linked worktree answers its main tree, a release the tree its stamp
-    names; the line is `worktrees.working_line`'s, read at one commit), never the caller's files. Two git processes for the whole board (`ls-tree`, `cat-file --batch`), so a
-    reader that asks about every cluster pays once. Raises when no line can be read (not a tree, a detached main
-    tree, an unreadable tip), so a reader names the unread note rather than reading every row open (R4 (b)).
+    """F238 / CL-1563: every fold note COMMITTED at the working line's tip, cluster key -> its text, never the
+    caller's files; raises when no line can be read (R4 (b)).
 
-    Why: the readers outside the close read the file on the disk of whichever tree ran them, and a tree behind the
-    line read a landed fold as undone (2026-12-23, F03's queued close read REOPENED from a tree at d1709e87)."""
+    F238 / CL-1626: the reader is `fold_note.line_notes` (moved there, body unchanged), so `tools/fold_clusters.py`
+    reads the same notes without importing this module, which the standing loops must not reach (CL-731). This
+    name stays for its callers and tests; `repo` defaults to this code's estate as before."""
     from adaptive_apex.governance import fold_note as FN
-    from adaptive_apex.governance import live_root as LR
-    live = str(LR.live_root(repo if repo is not None else REPO))
-    if not (Path(live) / ".git").exists():
-        raise LookupError(f"{live}: not a git working tree, so no working line to read fold notes from")
-    from adaptive_apex.governance import worktrees as W
-    _ref, tip = W.working_line(live)                    # raises on a detached or unreadable line; both reads at one tip
-    env = git_env.scrubbed()
-    ls = subprocess.run(["git", "-C", live, "ls-tree", "-z", tip, "--", FN.NOTES_REL + "/"], capture_output=True,
-                        env=env)
-    if ls.returncode != 0:
-        raise LookupError(f"{live}: the working line {tip} cannot be read: "
-                          f"{ls.stderr.decode('utf-8', 'replace').strip()}")
-    blobs: List[Tuple[str, str]] = []
-    for ent in ls.stdout.split(b"\0"):
-        if not ent:
-            continue
-        meta, _, path = ent.decode("utf-8", "replace").partition("\t")
-        parts = meta.split()
-        name = path.rsplit("/", 1)[-1]
-        if len(parts) == 3 and parts[1] == "blob" and name.endswith(".json"):
-            blobs.append((parts[2], name[:-len(".json")]))
-    if not blobs:
-        return {}
-    cat = subprocess.run(["git", "-C", live, "cat-file", "--batch"], capture_output=True, env=env,
-                         input="".join(sha + "\n" for sha, _ in blobs).encode("ascii"))
-    if cat.returncode != 0:
-        raise LookupError(f"{live}: the fold notes at {tip} cannot be read")
-    out, pos, notes = cat.stdout, 0, {}
-    for sha, key in blobs:
-        nl = out.index(b"\n", pos)
-        head = out[pos:nl].split()
-        if len(head) != 3 or head[1] != b"blob":
-            raise LookupError(f"{live}: {key}'s fold note at {tip} reads {out[pos:nl]!r}")
-        size = int(head[2])
-        notes[key] = out[nl + 1:nl + 1 + size].decode("utf-8")
-        pos = nl + 1 + size + 1
-    return notes
+    return FN.line_notes(repo if repo is not None else REPO)
 
 
 def line_note_text(cluster: str, repo=None) -> Optional[str]:

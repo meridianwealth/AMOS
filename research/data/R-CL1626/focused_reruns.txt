@@ -1,0 +1,5 @@
+tests\test_vault_path.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+1 failed, 9 passed in 36.06s
+0ff77014c Hussain Chinikamwala R-CL1629-1 gate committed ALONE (session A2, F280 / CL-1629): scripts/mc_r_cl1629_1_ack.p

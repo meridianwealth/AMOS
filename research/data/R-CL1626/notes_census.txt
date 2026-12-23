@@ -1,0 +1,5 @@
+notes 119 accepted 115 refused 4
+  F140-CLOSE-COST ["CL-676 is not a row of F140-CLOSE-COST's current hand", "CL-689 is not a row of F140-CLOSE-COST's current hand"]
+  F249-ASK-READINESS-UNREADABLE-NO-CURE ["CL-1079 is not a row of F249-ASK-READINESS-UNREADABLE-NO-CURE's current hand"]
+  F272-FOUR-STEP-ENFORCEMENT-GAP ["CL-1043 is not a row of F272-FOUR-STEP-ENFORCEMENT-GAP's current hand", "CL-1051 is not a row of F272-FOUR-STEP-ENFORCEMENT-GAP's current hand"]
+  F72-FILL-CAPTURE-UNSCHEDULED ["CL-992 is not a row of F72-FILL-CAPTURE-UNSCHEDULED's current hand", "CL-1036 is not a row of F72-FILL-CAPTURE-UNSCHEDULED's current hand"]

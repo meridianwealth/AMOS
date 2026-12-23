@@ -118,6 +118,61 @@ def refusals(note: FoldNote, *, filed_as: str, cluster_rows: Iterable[str], disp
     return why
 
 
+def line_notes(repo=None) -> Dict[str, str]:
+    """F238 / CL-1563: every fold note COMMITTED at the working line's tip, cluster key -> its text, read from git in
+    the live tree (`live_root.live_root`: a linked worktree answers its main tree, a release the tree its stamp
+    names; the line is `worktrees.working_line`'s, read at one commit), never the caller's files. Two git processes
+    for the whole board (`ls-tree`, `cat-file --batch`), so a reader that asks about every cluster pays once. Raises
+    when no line can be read (not a tree, a detached main tree, an unreadable tip), so a reader names the unread
+    note rather than reading every row open (R4 (b)).
+
+    Why: the readers outside the close read the file on the disk of whichever tree ran them, and a tree behind the
+    line read a landed fold as undone (2026-12-23, F03's queued close read REOPENED from a tree at d1709e87).
+
+    F238 / CL-1626: moved here from `handoff_check.line_notes` (which now returns this), so `tools/fold_clusters.py`
+    can read the notes without importing the close: this module, `live_root`, `worktrees` and `git_env` were already
+    in the standing loops' import closure; `handoff_check` must not be (CL-731)."""
+    import subprocess
+    from adaptive_apex.governance import git_env
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.governance import worktrees as W
+    live = str(LR.live_root(repo if repo is not None else REPO))
+    if not (Path(live) / ".git").exists():
+        raise LookupError(f"{live}: not a git working tree, so no working line to read fold notes from")
+    _ref, tip = W.working_line(live)                    # raises on a detached or unreadable line; both reads at one tip
+    env = git_env.scrubbed()
+    ls = subprocess.run(["git", "-C", live, "ls-tree", "-z", tip, "--", NOTES_REL + "/"], capture_output=True,
+                        env=env)
+    if ls.returncode != 0:
+        raise LookupError(f"{live}: the working line {tip} cannot be read: "
+                          f"{ls.stderr.decode('utf-8', 'replace').strip()}")
+    blobs: List[Tuple[str, str]] = []
+    for ent in ls.stdout.split(b"\0"):
+        if not ent:
+            continue
+        meta, _, path = ent.decode("utf-8", "replace").partition("\t")
+        parts = meta.split()
+        name = path.rsplit("/", 1)[-1]
+        if len(parts) == 3 and parts[1] == "blob" and name.endswith(".json"):
+            blobs.append((parts[2], name[:-len(".json")]))
+    if not blobs:
+        return {}
+    cat = subprocess.run(["git", "-C", live, "cat-file", "--batch"], capture_output=True, env=env,
+                         input="".join(sha + "\n" for sha, _ in blobs).encode("ascii"))
+    if cat.returncode != 0:
+        raise LookupError(f"{live}: the fold notes at {tip} cannot be read")
+    out, pos, notes = cat.stdout, 0, {}
+    for sha, key in blobs:
+        nl = out.index(b"\n", pos)
+        head = out[pos:nl].split()
+        if len(head) != 3 or head[1] != b"blob":
+            raise LookupError(f"{live}: {key}'s fold note at {tip} reads {out[pos:nl]!r}")
+        size = int(head[2])
+        notes[key] = out[nl + 1:nl + 1 + size].decode("utf-8")
+        pos = nl + 1 + size + 1
+    return notes
+
+
 def check(cluster: str, root=REPO, *, state=None, text: Optional[str] = None) -> Tuple[Optional[FoldNote], List[str]]:
     """Read `cluster`'s note under `root` and judge it against the assignments ledger and `CL_DISPOSITION`.
 

@@ -1,0 +1,168 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+...................................................E.................... [ 46%]
+........................................................................ [ 52%]
+.........................F.............................................. [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+............                                                             [100%]
+=================================== ERRORS ====================================
+______ ERROR at setup of test_twin_the_close_reads_the_tree_it_is_given _______
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-vumwqqfn/ptrkbqpyel/pytest-of-info/pytest-0/popen-gw0/test_twin_the_close_reads_the_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023F3E5C5780>
+
+    @pytest.fixture
+    def world(tmp_path, monkeypatch):
+        """main/ on branch `line` carries the note with 1506; wt/ is a linked worktree one commit behind (no 1506)."""
+        main = tmp_path / "main"
+        main.mkdir()
+        _git(main, "init", "-q", "-b", "line")
+        _git(main, "config", "user.email", "t@example.invalid")
+        _git(main, "config", "user.name", "t")
+        _write_note(main, {"1171", "1483"})
+        _git(main, "add", "-A")
+        _git(main, "commit", "-q", "-m", "hand 11 fold note")
+        old = subprocess.run(["git", "-C", str(main), "rev-parse", "HEAD"], capture_output=True, text=True,
+                             env=git_env.scratch_env(tmp_path)).stdout.strip()
+        _write_note(main, ROWS)
+>       _git(main, "add", "-A")
+
+tests\test_cl1563_noted_reader_line.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl1563_noted_reader_line.py:32: in _git
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-vumwqqfn\\ptrkbqpyel\\pytest-of-info\\pytest-0\\popen-gw0\\test_twin_the_close_reads_the_0\\main', 'add', '-A'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b"warning: in the working copy of 'adaptive_apex/governance/fold_notes/F03-DATA-GATE-GATES-NOTHING.json', LF will be r...n-gw0/test_twin_the_close_reads_the_0/main/.git/index.lock': Invalid argument\nfatal: unable to write new index file\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-vumwqqfn\\ptrkbqpyel\\pytest-of-info\\pytest-0\\popen-gw0\\test_twin_the_close_reads_the_0\\main', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+_____ test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand _____
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand():
+        offenders, used = [], set()
+        for rel, p in _census_files():
+            try:
+                src = p.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if VAULT_DIR_NAME not in src and not any(s in src for s in SETTINGS):
+                continue
+            for line, v in hand_spellings(src):
+                if (rel, v) in EXEMPT:
+                    used.add((rel, v))
+                    continue
+                offenders.append(f"{rel}:{line} {v!r}")
+>       assert offenders == [], (
+            "a vault path or setting spelled by hand - route it through "
+            "adaptive_apex/governance/vault_path.py (vault_root / vault_file):\n  "
+            + "\n  ".join(offenders))
+E       AssertionError: a vault path or setting spelled by hand - route it through adaptive_apex/governance/vault_path.py (vault_root / vault_file):
+E           scripts/mc_r_cl1629_1_ack.py:81 '~/Documents/AMOS-vault'
+E       assert ["scripts/mc_.../AMOS-vault'"] == []
+E         
+E         Left contains one more item: \x1b[0m\x1b[33m"\x1b[39;49;00m\x1b[33mscripts/mc_r_cl1629_1_ack.py:81 \x1b[39;49;00m\x1b[33m'\x1b[39;49;00m\x1b[33m~/Documents/AMOS-vault\x1b[39;49;00m\x1b[33m'\x1b[39;49;00m\x1b[33m"\x1b[39;49;00m\x1b[90m\x1b[39;49;00m
+E         Use -v to get more diff
+
+tests\test_vault_path.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+ERROR tests/test_cl1563_noted_reader_line.py::test_twin_the_close_reads_the_tree_it_is_given
+1 failed, 1378 passed, 1 error in 1416.24s (0:23:36)
+focused (test-select-5 direct): 86 test file(s) for 4 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/fold_note.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/fold_note.py, adaptive_apex/governance/handoff_check.py, tools/fold_clusters.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
