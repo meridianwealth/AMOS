@@ -11,7 +11,7 @@ nothing is built and nothing about the gate is changed (R3).
 
 ~~Four-step: step 2 of 4~~ (struck 2026-12-22 at step 3)
 
-**Four-step: step 3 of 4**
+~~Four-step: step 3 of 4~~ (struck 2026-12-23 at step 4: all four steps done; see section 6)
 
 ## 1. Step 1 — the claim routed, measured on our stores, and every option broken alone
 
@@ -273,3 +273,46 @@ unscored: `decide` reads a built trial, a zero-build pair reads VOID, no trials 
 **Round 2:** the repaired gate re-run once as committed, 10 hours, from 2026-12-23; record
 `artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json`, stream `research/cl1468/census_window_r2_2026-12-23.jsonl`,
 console `research/cl1468/gate_run_census_window_2026-12-23_r2.txt`. Its result is section 6.
+
+## 6. Step 4 results, round 2 (2026-12-23 05:35Z to 15:25Z), against the pre-registration bf201b6d, gate as repaired 86bb2c5c
+
+**Verdict, by the rule fixed in advance: NO WINDOW. O3 FAILS for want of a window; the recommendation falls back to O1
+(keep J5 RED, CL-469's bar standing).** Not VOID: every pair published on its build arm.
+
+- **Census** (`research/cl1468/census_window_r2_2026-12-23.jsonl`, 588 samples, one a minute): the estate's heavy work
+  never fell to H = 100%. Minimum 115.2%, 10th percentile 254.6%, median 398.0%, maximum 2,263.6%; only 4 minutes at or
+  under 150%, none at or under 100%. Share of minutes at or under H: 0.0. First window: none.
+- **Controls** (deciding nothing): 1.0 h census 331.4% -> 380.9%, 4 of 10 pairs holding, geomean 8.41; 4.0 h 486.7% ->
+  400.1%, 8 of 10, 11.53; 7.0 h 189.7% -> 375.9%, 8 of 10, 11.03. Pooled 30 pairs: 66.7% holding, geomean 10.23. In-window
+  pairs: none, so the separation (c) cannot be read.
+- Round 1 (section 5, VOID) said the same of the night: no window in 10 hours, every printed census above H. **Over 20
+  hours, night and day, the estate's own heavy jobs never once left a 5-minute gap under one core.**
+- Record `artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json`; console
+  `research/cl1468/gate_run_census_window_2026-12-23_r2.txt`.
+
+**What this finds.** O3's premise holds (J5's level rides on the estate's own load, and a census can see that load), but
+its remedy needs quiet that this estate does not have: a wait bound would have to be longer than a day, so
+UNMEASURED-LOAD would be J5's state almost always, which is O1 under another name. The prediction (a window after midnight)
+was false both times; the carried risk is what happened.
+
+**Recommendation for Hussain's ask: O1, keep J5 RED with CL-469's 10x bar standing.** No new number enters a decision
+path (H and the wait bound are not proposed). The finding that stays open and is NOT this ask: the estate is never quiet
+for 5 minutes, so any gate that needs an unloaded machine cannot get one in-tree; that is CL-1218's estate-cost row
+(the release gate's own ~46 gate-hours a night are part of the load), routed there, not built here.
+
+**Simulation leg:** scripts/mc_rcl1468_2_census_window.py
+
+**Agreement:** the census (20 hours, no window), the controls (J5 between 2.8x and 11.5x as the load moved) and the
+sources (step 2: measure quiet and wait; and the one that argued the other way, that quiet may never come) agree that J5's
+level is set by the estate's own load and that the estate does not go quiet. They disagree only with the step-3
+prediction, which the run refuted. The ruled bar (10x, CL-469) is not moved by anything here.
+
+### 6.1 The graded legs, in the grade-first form R-24 (c) reads (dated addition, 2026-12-23; the sources of section 2, restated, none new)
+
+| Grade | Source (read in full in section 2; bytes and sha256 there) | Bears on the result |
+|---|---|---|
+| A | Bulej et al., "Duet Benchmarking", ICPE '20 (peer-reviewed, not replicated) | running both arms together cancels shared noise only when their bottlenecks match; J5's two arms do not, so the census route was tried instead |
+| A | Daly et al., change-point detection in CI, ICPE '20 (peer-reviewed, not replicated) | a static bar on a noisy reading floods alerts: the cost O1 carries, stated with the recommendation |
+| A | Leitner & Cito, "Patterns in the Chaos", TOIT 2016 (peer-reviewed, not replicated) | shared machines show no stable quiet period to wait for: the side that argued the other way, and what the 20 hours found |
+| B | Duplyakin, Uta, Maricq & Ricci, "In Datacenter Performance, The Only Constant Is Change" (self-published preprint as read; sells nothing) | the level itself moves over time on shared hardware |
+| B | Google Benchmark, "Reducing Variance" (the tool's own docs, carried from R-CL1468-1) | measure whether the machine is quiet rather than assume it: the census, which found it never is |

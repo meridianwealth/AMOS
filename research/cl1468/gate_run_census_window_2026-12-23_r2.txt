@@ -1,0 +1,23 @@
+{"kind": "control", "at_h": 1.001, "census_before": 331.4, "census_after": 380.9, "window_broken": false, "n_pairs": 10, "share_holding": 0.4, "geomean": 8.412}
+{"kind": "control", "at_h": 4.004, "census_before": 486.7, "census_after": 400.1, "window_broken": false, "n_pairs": 10, "share_holding": 0.8, "geomean": 11.534}
+{"kind": "control", "at_h": 7.006, "census_before": 189.7, "census_after": 375.9, "window_broken": false, "n_pairs": 10, "share_holding": 0.8, "geomean": 11.027}
+record C:\dev\AdaptiveApex\wt-A4\artifacts\mc_rcl1468_2_census_window\run_2026-12-23_r2.json
+{
+ "windows": 0,
+ "in_window": {
+  "n_pairs": 0,
+  "share_holding": null,
+  "geomean": null
+ },
+ "controls": {
+  "n_pairs": 30,
+  "share_holding": 0.667,
+  "geomean": 10.228
+ },
+ "first_window_h": null,
+ "share_census_under_H": 0.0,
+ "void": false,
+ "verdict": "NO WINDOW: O3 fails for want of a window; fall back to O1"
+}
+RED: NO WINDOW: O3 fails for want of a window; fall back to O1
+exit 1
