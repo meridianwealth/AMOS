@@ -3134,6 +3134,14 @@ FOLDED_CL_IDS = frozenset({
     "1510",  # FOLDED_DONE - T2's order edge refuses a quote over 20% from the decision price (F268, d178a70f, addendum 1954)
     "1254",  # FOLDED_DONE - an IBKR answer with no order id raises a may-exist submit error (F268, aed094e8, addendum 1976)
     "1344",  # FOLDED_DONE - the broker bar reader refuses a non-finite, inconsistent, duplicated or wrong-pair read (F268, a4ab09a6, addendum 1978)
+    "1572",  # FOLDED_DONE - a WAITING-CLEAR from an earlier context launches nothing, RECAST (F252, 5405b6e3, addendum 1959)
+    "1573",  # FOLDED_DONE - claude stop is given the short job id (F252, 5405b6e3, addendum 1959)
+    "1623",  # FOLDED_DONE - the hook path vouches a peer-named builder in its bound tree (F252, 5405b6e3, addendum 1959)
+    "1630",  # FOLDED_DONE - the stop is confirmed before the start (F252, bd362479, addendum 1983)
+    "1631",  # FOLDED_DONE - the launcher's pass nudges waiting builders every 10 minutes (F252, 52e53f94, addendum 1983)
+    "1632",  # FOLDED_DONE - a released WAITING claim tells the claims behind it (F252, 86cc60f2, addendum 1983)
+    "1635",  # FOLDED_DONE - a hand made by the assistant is a hand to launch onto (F252, bd52486d, addendum 1983)
+    "1636",  # FOLDED_DONE - a vanished builder holding a hand is flagged and restarted (F252, bd52486d + cbc4e4f8, addendum 1983)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
