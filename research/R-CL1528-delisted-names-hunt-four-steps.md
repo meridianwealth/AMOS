@@ -99,3 +99,23 @@ The gate is `scripts/mc_cl1528_intake_refusal.py`, committed ALONE after this se
 - **K3 (false refusals on the live crypto set):** of every distinct `.CC` symbol in `bg_progress.jsonl` since 2026-12-10, the count refused, each named. Reported, and FAIL if any refused symbol is on Kraken's AssetPairs under another spelling (read by hand from the list).
 - **Seeds:** deterministic. A bootstrap over the K1 rows reports the refused share with a 95% interval on fixed seeds 1528 and 15281 and one fresh `--seed`, and decides nothing.
 - **Materiality:** K1, K2 or K3 failing on any one name sends the recommendation back to step 3.
+
+## 5. Results, run 1 (gate cf24ef58, pre-registration b90fd45a): K3 FAILS, so back to step 3
+
+`py -3.14 scripts/mc_cl1528_intake_refusal.py --seed 23122028`, record `artifacts/mc_cl1528_intake_refusal/run_2026-12-23.json`. The scored legs read GREEN:
+- P1 refused; P2 EOS MIGRATED (and without the map it would be REFUSED); T1 and T2 admitted.
+- K1: 384 rows on the 21 since 2026-12-10, 321 refused and 63 EOS rows migrated, none wrong.
+- K2: no pass or paper row lost.
+
+**But K3, read by hand as pre-registered, FAILS.** Of 366 `.CC` symbols in the hunt since 2026-12-10, the candidate rule refuses one outside the 21: **DOGE**. Kraken lists it as `XDG` (base `XXDG`, pairs `XDGEUR`, `XDGGBP` and others), so DOGE is a false refusal. By the materiality clause, the recommendation goes back to step 3.
+
+**Why, and what it changes.** The estate already normalises Kraken's legacy names: `adaptive_apex/prospecting/kraken_listing_feed.py` `KRAKEN_ALIASES = {"XBT": "BTC", "XDG": "DOGE"}`. My candidate rule matched symbols itself and so duplicated that module badly: the pre-adoption checklist's "an existing module it duplicates", caught by the gate. Refinements to step 3, as a dated amendment:
+- **O3 reads the derived status that `departures` writes** (which reads the listing through `kraken_listing_feed`'s normaliser), and **never re-matches symbols itself**.
+- **The rename map sits beside `KRAKEN_ALIASES`**, in the same module, as a migration (EOS → A), not as an alias. An alias is the same coin under another name; a migration is a new coin that replaces it, and the record links the two.
+
+Run 2 re-scores this with the gate reading `kraken_listing_feed`'s normaliser. It is pre-registered below, before the gate changes.
+
+### Run 2 pre-registration (committed before the gate changes)
+- Same P1, P2, T1, T2, K1, K2 and seeds as section 4.
+- The only change: the rule's "listed" set is built through `kraken_listing_feed.KRAKEN_ALIASES` applied to each pair's base, so XBT reads BTC and XDG reads DOGE, as production does.
+- **K3 read by hand again:** PASS when no refused symbol outside the 21 is on AssetPairs under any spelling.
