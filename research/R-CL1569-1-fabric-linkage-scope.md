@@ -319,3 +319,24 @@ The run decides nothing. An amendment follows (section 6), pre-registered before
 **The gate under test** is `scripts/mc_cl1569_patch_count.py` at git blob 9e15a6988bcbb6918e7c2eafb441628fed55577f (the corrected file at bab6e4b2f). The amendment's own gate is a wrapper that imports it unchanged, adds W-B12T and applies the plants above. Section 5's void run is NOT pooled with this one. Every world is re-run on both seeds.
 
 **What this does not cure, stated now:** whether the multiplicity truth at the Bonferroni level is the right denominator for P-R15 (4.6). Section 5.1 shows it makes moderate correlation nearly free. That is a question for Hussain, not for this gate.
+
+## 7. Step 4 amendment 1 results, against the pre-registration at ac42bdb96 (wrapper gate alone at 683520056): VOID
+
+Record: `research/data/R-CL1569/gate_a1_2026-12-23.txt` (sha256 prefix badc64ba2f5c182a). Fixed seed 20261223, fresh seed 1070351902. The six original worlds reproduce section 5 on the fixed seed, line for line.
+
+**VERDICT: VOID.** The RED plant failed again. On W-B12T (M_true 26.52 / 25.98), C0's median is 36 (range 28 to 45), count error 0.305, inside the band. The derivation in section 6 used M2's MEAN tail reading for a 0.90 pair (0.725 to 0.81). Single linkage joins a bloc on its MAXIMUM pair, and among the six pairs of a four-patch bloc the maximum crosses 0.85 often enough to cut C0 to 36. The plant was mis-derived a second time, and the scorer did not fail: the GREEN, ORACLE and CONSTANT plants held.
+
+Read only: D1 over seven worlds passes C0, C1 and C2, and fails C3 (0.537 on W-B12T), C4 and C5. Worst-world count error over both seeds: **C2 0.248**, C0 0.363, C1 0.395, C3 0.537, C4 1.421, C5 3.181. P1 fails D3 again. On W-B12T, P1 and P2 recover the blocs (1.000) and P0 does not (0.167 / 0.250).
+
+### 7.1 What two void runs establish, and what they do not
+
+**No third amendment is made in this note.** Re-deriving a plant until it fails would be moving the check toward a result (R3: nothing about the check may change to accommodate a build). What both runs agree on, as reading only:
+
+1. **The row's COUNT defect could not be planted at the multiplicity truth.** Across eight planted structures and the live matrix, today's 0.85 count is within 1.5× of M_true and always ABOVE it (the conservative direction). Where blocs are tight enough to cut M_true a lot, single linkage begins to join them. That window may not exist at α_p = 0.05/48. The row's defect stands for the PARTITION (P0's exact-mates are 0.000 on every bloc world but the tightest) and for the coupling. It does not stand as a large count error.
+2. **The dangerous candidates are the alternatives, not 0.85.** P-R15's literal reading (C5, ONC) and the estate's PR (C4) undercount by 2.5× to 24× on structured worlds. Fed to a winner's-curse denominator, either would under-deflate.
+3. **C2 is the most accurate count in every run** (worst 0.248), but its margin over C0 is a matter of accuracy, not safety.
+4. **No partition passes.** P1 fails on loose blocs (0.000 at 0.60) and pairs (about 0.5).
+
+**Agreement:** the three legs agree that 0.85 cuts nothing on patch baskets and that its "~double" derivation is out of scope (code and record in step 1, Boyer et al. in step 2, the gate's P0 readings). They also agree that no fixed linkage gives a stable partition. They DISAGREE on harm. Step 3 read the vacuous cut as a vacuous COUNT. The gate, at the multiplicity truth, reads that count as conservative and close, and the sources' own spectral counts as accurate but not safer. Which denominator P-R15 means (multiplicity at the Bonferroni level, or "directions" as CL-18's PR measures) is the open question, and it is Hussain's.
+
+**Status: NOT READY.** The step-3 recommendation (C2) is not confirmed by a valid gate. Routing goes to amos-assistant with this note.
