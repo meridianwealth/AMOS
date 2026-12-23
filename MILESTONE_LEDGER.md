@@ -132272,3 +132272,57 @@ LEFTOVERS:
 - R-CL1633-1 (Option F, AMBER at a share of the limit), re-read against PT5H, still before him — `CL-1633`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1984 — F257 / CLOSE-QUEUE-BACKLOG re-handed: CL-1087's overdue trial READ (H1 FAIL, H2 VOID, materiality NOT MET), the vote it fed found wrong by construction and logged as CL-1637, and CL-1637 BUILT PROVISIONAL (R-F257-V-1): the machine probe votes on one reference, from GREEN runs, with a tolerance (session A12, worktree wt-A12, 2026-12-23)
+
+**The hand.** F257-CLOSE-QUEUE-BACKLOG, rows CL-946, CL-1081, CL-1087 and CL-1223, was dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). All four rows were settled by A9 (addenda 1637, 1648 and 1782). `tools/handoff_check.py F257-CLOSE-QUEUE-BACKLOG --no-tests` read `ok R` and `ok B` at bd9927edb. So the hand began as a re-close, like F91 (addendum 1974).
+
+**What the re-close found.** Addendum 1648 left CL-1087's 14-night trial as `LIMIT — by design`. Its floor passed on 2026-12-21, and no session or row read it. It is read in `research/R-CL1087-machine-speed-baseline.md` section 6 (4b16a7dae), against the pre-registration 2590bb04:
+- **H1 FAIL:** 11 of 14 nights carry a probe line. The nightly did not finish on 12-15, 12-16 or 12-17.
+- **H2 VOID by count:** no duet re-time was made in the window.
+- **Materiality NOT MET:** CPU stayed within 3% on every night, but FILE was outside 10% on 4 of 11 nights and tracks the gate slots held.
+
+**The defect, logged through the door as CL-1637** (vault b4968b34; door lines 29d60e7db). `machine_probe.vote` compared a probe ratio taken against the probe's own baseline (2026-12-08..14) with an overrun taken against each budget's 2026-10-28 measurement, two different machine states. It also took the minimum over every FINISHED run, and FINISHED includes RED. On every night 2026-12-18..23 it therefore voted GATE on mc_f12_station, which CL-1087's own evidence cell attributes to the machine, and MACHINE on gates whose fast REDs read as 0.01x to 0.37x. R4's route answered at step 3 under clause (a): two owners contradicted.
+
+**The build: four steps, then the change** (`research/R-F257-vote-reference-four-steps.md`, step 4 of 4).
+- Commits in order: step 1 b975adce3, step 2 d1211bd45, step 3 90fabff5e, pre-registration 3150a3655, gate 3e6c1ce9e committed alone, a gate-key correction 029324ca5 before any scored seed, results d313aaf09, the gate's P7 e2f9fc6f6 committed alone, repair results a94bbad18, build 1e1cc15ba.
+- `machine_probe.window_vote` compares the gate's GREEN median after the probe's baseline window against its median inside it, with at least 3 runs a side, else NO VOTE.
+  - STEADY when the gate is within BAND 1.10. This is CL-1087's own ±10% band, reused, not new.
+  - MACHINE when a counted probe part is at least g / BAND, else GATE.
+- `gate_budgets.window_vote_line` counts FILE only under the baseline's load. It prints the October figure with its date and no vote word.
+- `machine_vote_tail` now reads the verdict rows. It changes no outcome, budget or alarm.
+
+**The gate's first scored run was RED, and that is recorded, not repaired in place.** Seed 257 VOID: P1 read GATE because machine and gate both moved about 2x and the strict comparison had no tolerance. The tolerance was pre-registered alone (d313aaf09, note section 6), with a new plant P7 (probe 1.5x against gate 2x must read GATE). After the repair the gate is GREEN on seeds 257, 1634 and the fresh 20261223. Replay of 2026-12-08..23 on the live stores: no overturn. Records under `artifacts/f257_vote_reference/`.
+
+**Proof.**
+- `tests/test_f257_vote_reference.py`: 10 RED on HEAD (`research/data/R-F257-vote/plants_on_head.txt`).
+- With `tests/test_cl1087_machine_probe.py` on the build: 19 collected, 19 passed.
+- Focused (`tools/suite_time.py focused`, 3 paths, 6 files including the F200 store-write census): 61 collected, 61 passed (`research/data/R-F257-vote/focused_build.txt`).
+- The earlier re-verify run of 93 files at bd9927edb (pre-build code) hung at about 96% under machine load and was stopped. Its partial output, with one `E` not attributed, is `research/data/R-F257-reclose/f257_tests_at_bd9927edb.txt`. It is not counted.
+
+**Break test** (seven items, note section 3):
+- Reused holdout: the trial nights that exposed the defect are not the gate's test.
+- Hindsight labels: mc_f12_station's truth comes from code identity.
+- Small N: NO VOTE by count.
+- Uncounted trials: five options, all counted.
+- Cost: none, it only reads.
+- Ruling re-opened: none. R-CL1087-1's "votes, never divides" stands, and no budget moves.
+- Duplicate module: none.
+
+**Vault.** 27b1b829: CL-1637 is FIXED PROVISIONAL with `Residual: none`, and CL-1087 carries a dated note of the trial read. The fold note marks CL-1637 DONE.
+
+RULINGS: R-F257-V-1 (the same-window vote with a ±10% tolerance, CL-1637) is PROVISIONAL. It was self-resolved under addendum 718, with its four steps READY and its break test in the note, and goes to amos-assistant for Hussain's confirm. R-CL1087-1 stays PROVISIONAL. Recommendation: keep the probe; its vote is now R-F257-V-1's; the trial's FILE load-confounding is recorded as its materiality finding.
+
+LEFTOVERS:
+- the gate's fresh leg on a run day other than 20261223 — `LIMIT — the fresh seed was the run day itself, as pre-registered; a later run day re-reads it`
+- FILE votes only under baseline-like load, so on loaded nights it is out — `LIMIT — by design, CL-1087 section 6 measured FILE tracking slots held`
+
+FILES.
+- Code and tests: `adaptive_apex/health/machine_probe.py`, `adaptive_apex/health/gate_budgets.py` and `tests/test_f257_vote_reference.py` (1e1cc15ba).
+- Gate: `scripts/mc_f257_vote_reference.py` (3e6c1ce9e, 029324ca5, e2f9fc6f6).
+- Door lines (29d60e7db): `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`.
+- Research notes: `research/R-F257-vote-reference-four-steps.md`, `research/R-CL1087-machine-speed-baseline.md` (section 6).
+- Records: `research/data/R-F257-reclose/` and `research/data/R-F257-vote/`; `artifacts/f257_vote_reference/` (two gate records).
+- Fold note: `adaptive_apex/governance/fold_notes/F257-CLOSE-QUEUE-BACKLOG.json`.
+- Vault: b4968b34 and 27b1b829 (`05-build/open-items.md`).
+- This addendum: `MILESTONE_LEDGER.md`.
