@@ -111,3 +111,26 @@ Invariants:
 Seeds: worlds 20261223; QT seeds 1-5 + 1000 × series index; PPO seeds 1-3 + 100 ×
 test year; `torch` threads fixed at 1 per worker; `--run-on` recorded; no clock in
 any path. PPO's training runs off-peak (addendum 1958), with `--workers` stated.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+Gate `scripts/mc_cl1565_rl_agents.py` at 02ffffd2b, seed 20261223, 8 workers.
+Records `research/data/R-CL1565-8/planted_first_run_02ffffd2b.json` and
+`plants_first_run_02ffffd2b.json`.
+
+**Planted gate GREEN:** K1 QT's test Sharpe in 30 E-worlds 0.40, t 2.47; K1b PPO on
+the 20-series planted panel, mean test Sharpe by seed 0.03 / 0.24 / 0.23 (positive
+on 3 of 3 — note the seed spread, Henderson et al.'s point); K2 QT's null rejection
+0.033 over 150 N-worlds; K3, K4, K5 OK.
+
+**Plants: two of three RED** (calendar-leak K3, cost-free K4). **`--plant-lookahead`
+is NOT RED — a gate defect, found by running it.** K3 replaces returns after ONE cut
+bar t0 and compares positions through t0; under the plant only the state AT t0
+reads the replaced return, and a replacement of the same sign leaves the action
+unchanged, so the check has about even odds of missing a look-ahead.
+
+**Correction, made in a dated commit before any real series is read (the sim 2
+K4 precedent, 77f40d8ee):** K3's QT check is run at **20 cut bars** spread evenly
+over the test span (each cut replaces every return after it), and passes only if
+positions through every cut are unchanged. Nothing else in the gate changes; the
+plants and K1-K5 are re-run and recorded beside the first run.

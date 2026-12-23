@@ -476,23 +476,33 @@ def k1b_ppo(seed: int, steps: int) -> dict:
             "steps": steps}
 
 
+K3_CUTS = 20
+
+
 def k3_causal(seed: int) -> dict:
+    """QT: positions through each of K3_CUTS cut bars unchanged when every return
+    after that cut is replaced (dated note, prereg: one cut had no bite)."""
     rng = np.random.default_rng(seed)
     c = world(rng, "E")
     ret, a, b = _w_arrays(c)
-    t0 = a + (b - a) // 2
-    c2 = c.copy()
-    shock = np.exp(rng.normal(0, 0.02, size=len(c) - (WARMUP + t0 + 1)))
-    c2[WARMUP + t0 + 1:] = c[WARMUP + t0] * np.cumprod(shock)
-    ret2, _a, _b = _w_arrays(c2)
     p1, _ = qt_arm(c, WARMUP, ret, LOW_COST, a, seed)
-    p2, _ = qt_arm(c2, WARMUP, ret2, LOW_COST, a, seed)
-    qt_same = bool(np.array_equal(p1[:t0 + 1], p2[:t0 + 1]))
+    qt_same = True
+    cuts = [a + int((b - a) * (k + 0.5) / K3_CUTS) for k in range(K3_CUTS)]
+    for t0 in cuts:
+        c2 = c.copy()
+        shock = np.exp(rng.normal(0, 0.02, size=len(c) - (WARMUP + t0 + 1)))
+        c2[WARMUP + t0 + 1:] = c[WARMUP + t0] * np.cumprod(shock)
+        ret2, _a, _b = _w_arrays(c2)
+        p2, _ = qt_arm(c2, WARMUP, ret2, LOW_COST, a, seed)
+        if not np.array_equal(p1[:t0 + 1], p2[:t0 + 1]):
+            qt_same = False
+            break
     years = 2000 + np.arange(len(ret)) // 252
     s = {"a": a, "years": years}
     cutoff = int(years[a // 2])
     rng_ok = all(int(years[e - 1]) < cutoff for _k, _f, e in train_ranges([s], cutoff))
-    return {"ok": qt_same and rng_ok, "QT_through_t0": qt_same, "selector_before_cutoff": rng_ok}
+    return {"ok": qt_same and rng_ok, "QT_through_t0": qt_same, "cuts": K3_CUTS,
+            "selector_before_cutoff": rng_ok}
 
 
 def k4_charge(seed: int) -> dict:
