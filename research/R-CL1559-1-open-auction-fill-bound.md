@@ -232,3 +232,76 @@ cross print (B, IBKR: *"The Official Market Center Opening price may differ from
 opening print"*).
 
 **Record:** `artifacts/mc_cl1559_1_loo_band.json`, through `gate_report.write_record`.
+
+## 5. Step 4: results of the R-CL1559-1 gate against the pre-registration at d772b46d (gate a8bfa91a)
+
+**Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1559_1_loo_band.py` (the gate's
+counted run 1), seeds 1559, 20261223 and the fresh 166920756, on the live tree's store. Record
+`artifacts/mc_cl1559_1_loo_band.json`; output `research/data/R-CL1559-1/gate_run_1.txt`. Legs:
+W 13,500 and H 13,500 gaps (27 of 34 roster series; the seven without an OHLCV cache named in
+step 1), D 5,000. **Verdict GREEN.**
+
+| arm | H1 buys missed, W / H / D (tick 0.01) | H2: real buys filled above 1.20 d; +25/50/100% plants filled (of 81,000) | H3 sells missed (of 150,000) | holds |
+|---|---|---|---|---|
+| O1' (recommended) | 1 / 0 / 1 (0.007% / 0 / 0.020%) | 0; 0 | 0 | H1 H2 H3 H4 |
+| O0 | 0 / 0 / 0 | **6; 81,000, RED as registered** | 0 | H1 H3 H4 |
+| O2-5 | **80 / 32 / 28 (0.59% / 0.24% / 0.56%), RED as registered** | 0; 0 | 0 | H2 H3 |
+| O3-20 | 1 / 0 / 1 | 0; 0 | **54,000, RED as registered** | H1 H2 H4 |
+
+The same counts hold on ticks 0.005 and 0.0001 (the record carries each). No O1' limit lay off the
+grid (L in (1.20 d - t, 1.20 d] on all 27,000 plant rows x 3 ticks). H4: O1' fills the same real
+buys at the same price as O0 on 99.993% (W), 100% (H) and 99.98% (D).
+
+O0's 6 real buys filled above the band are the 3 gaps above 20% (LRCX.US +26.1% in W; AMD.US
++37.5% in D) counted once per tick.
+
+**Decision, by the rule of §4:** O1' is presented as recommended.
+
+**Break-test, the method's seven items (addendum 411):**
+* **Reused holdout:** W and H were both totalled in step 1 before the band was confirmed, and
+  §4 says so: neither is called a holdout. The band was not fitted here; it was ruled under
+  R-CL1510-1 on a different object (the close-to-close move), and this gate only checks it on the
+  open.
+* **Hindsight labels:** none. A gap is two prices on two dates.
+* **Small N per cell:** the misses are 1, 0 and 1. The rate is uncertain in its digits, but the
+  bar is 7 in 13,500 (W, H) and 2.5 in 5,000 (D). The thin cell is named: no LSE name gapped
+  beyond 8.6% in D, so the LSE side of the bound is untested by a binding case.
+* **Uncounted trials:** step 1's 10 exploratory reads are counted (§4). This is the gate's run 1.
+* **Cost differences:** a missed LOO costs no fee (the venue cancels it). Its cost is the
+  forgone entry on a gap above 20%; the one in W (LRCX +26.1%) and the one in D (AMD +37.5%) were
+  real news opens. Against that, O0 paid 6.1 and 17.5 points above the band on those two fills.
+* **A settled ruling it re-opens:** R-CL479-2 item 1 (*"market-on-open, unchanged"*), for BUY
+  entries only. Named in §3 and in the ask; not resolved here. R-CL1510-1's band is re-used, not
+  re-opened. R-CL286-1 (the realtime feed) is untouched: O1' reads no pre-market price.
+* **An existing module it duplicates:** none. `order_session` decides the session and
+  `auction_capacity` the size; nothing bounds the auction price (`resolve` returns MKT/OPG, the
+  router builds MKT). CL-493's re-read already records a venue cancellation as a MISS, so the
+  build re-uses it rather than adding a resolver.
+
+**Does it miss a scenario the research covered?**
+* NYSE Rule 15's delayed open (indication beyond 5%): a LOO waits for the open like a MOO, so a
+  delayed open changes nothing.
+* NYSE 13(c)(3)'s *"opens on a quote"*: both a LOO and a MOO are cancelled; CL-493 records the MISS
+  either way. Not new.
+* IBKR's Nasdaq 09:28 ET cutoff: `LAST_SUBMIT` is 09:20 ET; unchanged.
+* A halted open: CL-492's INACTIVE as terminal applies to both.
+* Not covered, named: whether IBKR accepts LMT + OPG on an LSE contract. The send reads the
+  contract's `tifTypes` and refuses unless OPG lists LIMIT, so an unaccepted contract sends
+  nothing (no order), and the miss is visible.
+
+**Simulation leg (planted run):** scripts/mc_cl1559_1_loo_band.py. Plants +25%, +50% and +100%
+opens RED O0 (all 81,000 filled above the band); -25% and -50% opens RED O3-20 (54,000 exits
+missed); the real gaps of W, H and D GREEN on O1' (1, 0 and 1 missed).
+
+**Own measurement:** derived from data on the live tree's `data/cache/*_ohlcv.csv` for T2's
+roster as `data/tester/t2_status.json` names it and for the five instruments
+`order_session.LISTINGS` declares with an opening auction (§1, and this run).
+
+**Agreement:** the store (1 binding open in 13,500 roster gaps, 0 in 13,500, 1 in 5,000), the
+venue's documented rule (B, IBKR and NYSE: a LOO executes at the limit or better or is cancelled)
+and the code (the session is decided in one place; a cancellation is already recorded as a MISS)
+agree that O1' bounds the entry's fill at almost no cost to the trade set. **They disagree on
+whether a bound is wanted.** NYSE Rule 15 treats a large gap as a price to be discovered and
+published, not refused, and R-CL479-2 ruled market-on-open for US names; the store says the bound
+almost never binds, which is the case for it (it costs little) and against it (it protects
+little). That disagreement is the ruling Hussain is asked for.

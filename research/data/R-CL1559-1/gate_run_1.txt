@@ -1,0 +1,594 @@
+{
+  "absent_or_short": [
+    "005930.KO",
+    "1308.HK",
+    "AI.PA",
+    "BHP.AU",
+    "DOL.TO",
+    "DPLM.LSE",
+    "IMO.TO"
+  ],
+  "arms": {
+    "O0": {
+      "H1": {
+        "D@0.0001": {
+          "holds": true,
+          "missed": 0,
+          "n": 5000,
+          "rate": 0.0
+        },
+        "D@0.005": {
+          "holds": true,
+          "missed": 0,
+          "n": 5000,
+          "rate": 0.0
+        },
+        "D@0.01": {
+          "holds": true,
+          "missed": 0,
+          "n": 5000,
+          "rate": 0.0
+        },
+        "H@0.0001": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "W@0.005": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "W@0.01": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        }
+      },
+      "H2": {
+        "holds": false,
+        "limits_off_grid": 0,
+        "real_buys_filled_above_band": 6,
+        "up_plants": 81000,
+        "up_plants_filled": 81000
+      },
+      "H3": {
+        "holds": true,
+        "n": 150000,
+        "sells_missed": 0
+      },
+      "H4": {
+        "D@0.0001": {
+          "holds": true,
+          "same": 5000,
+          "share": 1.0
+        },
+        "D@0.005": {
+          "holds": true,
+          "same": 5000,
+          "share": 1.0
+        },
+        "D@0.01": {
+          "holds": true,
+          "same": 5000,
+          "share": 1.0
+        },
+        "H@0.0001": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "W@0.005": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "W@0.01": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        }
+      },
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": true
+      }
+    },
+    "O1'": {
+      "H1": {
+        "D@0.0001": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "D@0.005": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "D@0.01": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "H@0.0001": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        },
+        "W@0.005": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        },
+        "W@0.01": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        }
+      },
+      "H2": {
+        "holds": true,
+        "limits_off_grid": 0,
+        "real_buys_filled_above_band": 0,
+        "up_plants": 81000,
+        "up_plants_filled": 0
+      },
+      "H3": {
+        "holds": true,
+        "n": 150000,
+        "sells_missed": 0
+      },
+      "H4": {
+        "D@0.0001": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "D@0.005": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "D@0.01": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "H@0.0001": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        },
+        "W@0.005": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        },
+        "W@0.01": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        }
+      },
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      }
+    },
+    "O2-5": {
+      "H1": {
+        "D@0.0001": {
+          "holds": false,
+          "missed": 28,
+          "n": 5000,
+          "rate": 0.0056
+        },
+        "D@0.005": {
+          "holds": false,
+          "missed": 28,
+          "n": 5000,
+          "rate": 0.0056
+        },
+        "D@0.01": {
+          "holds": false,
+          "missed": 28,
+          "n": 5000,
+          "rate": 0.0056
+        },
+        "H@0.0001": {
+          "holds": false,
+          "missed": 32,
+          "n": 13500,
+          "rate": 0.0023703703703703703
+        },
+        "H@0.005": {
+          "holds": false,
+          "missed": 32,
+          "n": 13500,
+          "rate": 0.0023703703703703703
+        },
+        "H@0.01": {
+          "holds": false,
+          "missed": 32,
+          "n": 13500,
+          "rate": 0.0023703703703703703
+        },
+        "W@0.0001": {
+          "holds": false,
+          "missed": 80,
+          "n": 13500,
+          "rate": 0.005925925925925926
+        },
+        "W@0.005": {
+          "holds": false,
+          "missed": 80,
+          "n": 13500,
+          "rate": 0.005925925925925926
+        },
+        "W@0.01": {
+          "holds": false,
+          "missed": 80,
+          "n": 13500,
+          "rate": 0.005925925925925926
+        }
+      },
+      "H2": {
+        "holds": true,
+        "limits_off_grid": 0,
+        "real_buys_filled_above_band": 0,
+        "up_plants": 81000,
+        "up_plants_filled": 0
+      },
+      "H3": {
+        "holds": true,
+        "n": 150000,
+        "sells_missed": 0
+      },
+      "H4": {
+        "D@0.0001": {
+          "holds": false,
+          "same": 4972,
+          "share": 0.9944
+        },
+        "D@0.005": {
+          "holds": false,
+          "same": 4972,
+          "share": 0.9944
+        },
+        "D@0.01": {
+          "holds": false,
+          "same": 4972,
+          "share": 0.9944
+        },
+        "H@0.0001": {
+          "holds": false,
+          "same": 13468,
+          "share": 0.9976296296296296
+        },
+        "H@0.005": {
+          "holds": false,
+          "same": 13468,
+          "share": 0.9976296296296296
+        },
+        "H@0.01": {
+          "holds": false,
+          "same": 13468,
+          "share": 0.9976296296296296
+        },
+        "W@0.0001": {
+          "holds": false,
+          "same": 13420,
+          "share": 0.9940740740740741
+        },
+        "W@0.005": {
+          "holds": false,
+          "same": 13420,
+          "share": 0.9940740740740741
+        },
+        "W@0.01": {
+          "holds": false,
+          "same": 13420,
+          "share": 0.9940740740740741
+        }
+      },
+      "holds": {
+        "H1": false,
+        "H2": true,
+        "H3": true,
+        "H4": false
+      }
+    },
+    "O3-20": {
+      "H1": {
+        "D@0.0001": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "D@0.005": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "D@0.01": {
+          "holds": true,
+          "missed": 1,
+          "n": 5000,
+          "rate": 0.0002
+        },
+        "H@0.0001": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "missed": 0,
+          "n": 13500,
+          "rate": 0.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        },
+        "W@0.005": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        },
+        "W@0.01": {
+          "holds": true,
+          "missed": 1,
+          "n": 13500,
+          "rate": 7.407407407407407e-05
+        }
+      },
+      "H2": {
+        "holds": true,
+        "limits_off_grid": 0,
+        "real_buys_filled_above_band": 0,
+        "up_plants": 81000,
+        "up_plants_filled": 0
+      },
+      "H3": {
+        "holds": false,
+        "n": 150000,
+        "sells_missed": 54000
+      },
+      "H4": {
+        "D@0.0001": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "D@0.005": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "D@0.01": {
+          "holds": true,
+          "same": 4999,
+          "share": 0.9998
+        },
+        "H@0.0001": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.005": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "H@0.01": {
+          "holds": true,
+          "same": 13500,
+          "share": 1.0
+        },
+        "W@0.0001": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        },
+        "W@0.005": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        },
+        "W@0.01": {
+          "holds": true,
+          "same": 13499,
+          "share": 0.9999259259259259
+        }
+      },
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": false,
+        "H4": true
+      }
+    }
+  },
+  "competing_arms_red": {
+    "O0 reds H2": true,
+    "O2-5 reds H1": true,
+    "O3-20 reds H3": true
+  },
+  "gate": "mc_cl1559_1_loo_band",
+  "legs_n": {
+    "D": 5000,
+    "H": 13500,
+    "W": 13500
+  },
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "roster": [
+    "005930.KO",
+    "1308.HK",
+    "AAPL.US",
+    "ADI.US",
+    "AI.PA",
+    "ASML.AS",
+    "AVGO.US",
+    "AZO.US",
+    "BHP.AU",
+    "CAH.US",
+    "CAT.US",
+    "COR.US",
+    "COST.US",
+    "CTAS.US",
+    "DE.US",
+    "DOL.TO",
+    "DPLM.LSE",
+    "EXPD.US",
+    "FAST.US",
+    "GWW.US",
+    "IMO.TO",
+    "ISUS.LSE",
+    "LIN.US",
+    "LRCX.US",
+    "MSFT.US",
+    "ORLY.US",
+    "PME.AU",
+    "RSG.US",
+    "SCCO.US",
+    "STN.TO",
+    "TIH.TO",
+    "TJX.US",
+    "TT.US",
+    "WM.US"
+  ],
+  "seeds": [
+    1559,
+    20261223,
+    166920756
+  ],
+  "used": [
+    "AAPL.US",
+    "ADI.US",
+    "ASML.AS",
+    "AVGO.US",
+    "AZO.US",
+    "CAH.US",
+    "CAT.US",
+    "COR.US",
+    "COST.US",
+    "CTAS.US",
+    "DE.US",
+    "EXPD.US",
+    "FAST.US",
+    "GWW.US",
+    "ISUS.LSE",
+    "LIN.US",
+    "LRCX.US",
+    "MSFT.US",
+    "ORLY.US",
+    "PME.AU",
+    "RSG.US",
+    "SCCO.US",
+    "STN.TO",
+    "TIH.TO",
+    "TJX.US",
+    "TT.US",
+    "WM.US"
+  ],
+  "verdict": "GREEN"
+}
+record: C:\dev\AdaptiveApex\wt-A3\artifacts\mc_cl1559_1_loo_band.json
