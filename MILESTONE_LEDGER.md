@@ -131615,3 +131615,27 @@ LEFTOVERS:
 - the EODHD intraday writer keeps repeated bar stamps as served live until the loops run a release that holds 1c1100e7; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1971 — F200 / MULTI-WRITER-APPEND-CENSUS RE-HANDED for its close: nothing to build. CL-1396 re-verified at HEAD, including the cross-test leak mix under -n 8 that produced it, and the stale-sweep cancel of A15's close found to rest on a reading the record does not bear (session A12, worktree wt-A12, 2026-12-23)
+
+**The hand.** F200-MULTI-WRITER-APPEND-CENSUS, row CL-1396, dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The cluster's rows are CL-100, CL-893 and CL-1396 (`tools/fold_clusters.py`, key F200-MULTI-WRITER-APPEND-CENSUS). Their state before this hand:
+- CL-1396 was BUILT by A15 in addendum 1681 (build 610df7e0, note `research/R-CL1396-spawn-path-leak.md`). Its fold note 0e7228f9 (`adaptive_apex/governance/fold_notes/F200-MULTI-WRITER-APPEND-CENSUS.json`) is for the close runner to apply.
+- CL-100 maps to HC-APPEND-ATOMIC and CL-893 is FOLDED_DONE in `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION`.
+No self-resolved reading is open on the cluster.
+
+**Why the cluster came back.** A15's close F200-20261210T222433Z-483 was cancelled by amos-assistant at 2026-12-22T19:20:40Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id, evidence@f52c0df8b8ff:data/governance/close_queue.jsonl, the snapshot taken for addendum 1970, which holds the event): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F200 that reading does not hold on the record:** at bf5172f0a, `tools/handoff_check.py F200-MULTI-WRITER-APPEND-CENSUS --no-tests --session A12` read `ok R every row folded` and `ok B board DONE`. Addenda 1969 and 1970 found the same for F233 and F319.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for 610df7e0 and its plant base 70ace5ca against HEAD. No commit after 610df7e0 touches `scripts/run_module_selftest.py`, `tests/test_cl1396_spawn_path_leak.py`, `tests/test_f200_append_census.py` or `tests/test_locked_append.py` (`git log 610df7e03..HEAD` on those paths is empty). The fix is still in place: `tests_reaching` saves `sys.path` and restores it with `sys.path[:] = saved` (`scripts/run_module_selftest.py` lines 67-80).
+- The row's own tests at bf5172f0a: 19 collected, 19 passed (`research/data/R-F200-reclose/cl1396_tests_at_bf5172f0.txt`). That is 4 + 11 + 4, the counts addendum 1681 recorded.
+- **The failure as it was found, re-run.** CL-1396 was an xdist worker resolving `adaptive_apex` from a planted tmp tree, after `tests/test_cl554_suite_time.py` and `tests/test_component_check_scripts.py` selftest nodes. Those two files and the three census files were run together under `-n 8` at bf5172f0a: 59 collected, 59 passed (`research/data/R-F200-reclose/leak_mix_xdist_at_bf5172f0.txt`).
+- **Not live (R4 clause (c): no live row is claimed to carry it).** 610df7e0 is not an ancestor of the running release r20261207-0ba5bb7. The census writers' fix reaches the standing runner only when a release carrying it is adopted, which is Hussain's act (CL-244). It is test-harness code, so no standing loop's behaviour waits on it.
+- Break test: none is registered for the cluster in the lens record. `tools/handoff_check.py` reports this as advisory (R-CL881-1, PROVISIONAL). Nothing was built in this hand, so there is no proposal to break.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- addendum 1681's suite-wide sys.path leak guard (an autouse check in the shared conftest) is not built — `LIMIT — named for the register by addendum 1681, not built, no row asks for it`
+- CL-1396's build 610df7e0 is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F200-reclose/cl1396_tests_at_bf5172f0.txt`, `research/data/R-F200-reclose/leak_mix_xdist_at_bf5172f0.txt`. No code, test or vault file.
