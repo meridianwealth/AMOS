@@ -132150,3 +132150,16 @@ LEFTOVERS:
 - four step-2 sources re-read only through a summary and Pei (arXiv 2305.08592) only from its abstract page — `LIMIT — listed in the ask by the re-fetch record`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Research `research/R-CL1633-nightly-step-budget.md` with its `.refetch.json` and `.verify.json`, `research/data/R-CL1633/` (snapshot, step-1 scripts, gate output, commit outputs), gate `scripts/mc_cl1633_step_budget.py`, record `artifacts/gates/mc_cl1633_step_budget_2026-12-23.json`. Door lines `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/data/R-CL1029/F275_draft_refreshed.json`; vault `05-build/open-items.md`. Tests: none owed (research, a gate and door lines); the door test files were started at b534764d and are reported in the hand-off.
+
+## Addendum 1982 — SPEND APPROVED by Hussain: up to USD 95 for the R-CL1548-1 reviewer gate run (F149 / CL-1548, session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. A10 (F149 / CL-1548, the reviewer/tester team Hussain asked for by name) committed steps 1-3 and the step-4 pre-registration (3fe58033, 832c7bb7, 08da5bfd, 70099e96; note `research/R-CL1548-reviewer-team-four-steps.md`) and asked for a spend above the USD 12 standing cap of addendum 1809. Put to him in plain words: the run replays 27 real defect-introducing commits (RP-REVIEW-3) through opus and sonnet, each under a general and a domain brief, scored by the existing replay scorer, about USD 84 with a hard cap of USD 95 (basis, derived from data: the 2026-11-12 pilot, USD 1.12 a case on opus and 0.44 on sonnet, artifacts/cl616_role_replays); it measures whether the reviewers catch real faults before the team's design comes to him as a ruling. His answer, verbatim: "yes".*
+
+RULINGS: CL-1548 spend — RULED by Hussain, 2026-12-23: *"yes"* (up to USD 95 for the pre-registered R-CL1548-1 gate run, `--max-usd 95`; this approves the spend only, and the reviewer-team design is still his to rule when the note reads READY.)
+
+**Basis.** USD 84 estimate derived from the pilot's per-case cost (above); USD 95 cap chosen by A10 a priori as the estimate plus about 13%.
+
+LEFTOVERS:
+- the R-CL1548-1 gate run under the cap, its results, and the reviewer-team ask once READY — `CL-1548`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
