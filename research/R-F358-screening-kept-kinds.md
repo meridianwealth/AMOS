@@ -6,7 +6,7 @@ Hussain READY, through amos-assistant. CL-1441, the cluster's fourth row, is FIX
 addendum 1877) and not touched. AMOS is Sharia-SCREENED, never compliant; nothing here asserts
 otherwise (S13, G1-CERT). Data and scripts: `research/data/R-F358/`.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Route (R4)
 
@@ -190,3 +190,50 @@ such field). Real-order reach today: T2 walks to the order edge and stops unless
 - **E4. Required only where a real order can be placed (T2 transport wired, live), for those
   instruments, 30 days.** Broken alone: nothing records the review, and no order path reads it
   (CL-1167: the senders ask only the class sign-off), so a record with no reader is decorative.
+
+## 7. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-23 by two research legs (`research-leg` agents; full texts saved in the session's
+tool-results). Scale: A peer-reviewed and replicated; B practitioner-measured, self-published by
+someone selling something (named); C marketing or anecdote; E worth pre-registering. Regulator and
+our own governing texts are PRIMARY: they are what the rule IS, not evidence about what works, so
+they sit outside the A/B/C/E scale and are marked so. **Graded leg:** two B sources read in full
+(G2, G3); no A source exists for a cache-validity period on a Sharia screen (E: step 4's gate).
+
+| # | Source | Read | Grade | What it says, verbatim | Scope |
+|---|---|---|---|---|---|
+| G1 | ARCH-06 section 29 (vault `01-architecture/S29-integration-architecture.md`) | full | primary (governs, G1) | *"A check may be verified once and its result reused only where the thing it checks changes on a SCHEDULE."* *"Cacheable, with validity: Sharia eligibility 120 days; ethical and sanctions status 30 days"*. *"One active cost source, Sharia eligibility source, authority model and execution state model."* | every reader of a Sharia or sanctions answer |
+| G1b | vault `06-reference/fast-path-verified-shortcuts.md` | full | primary (Hussain's own table) | *"Sharia eligibility \| 120 days (your four-month review)"*; *"Ethical and sanctions status \| 30 days (your light-touch review)"* | names the reviewer: Hussain |
+| G1c | DR02, vault `03-decisions/DR02-interim-sharia-screening-framework.md`, countersigned 2026-08-06 | full | primary (ratified) | S2: *"The list carries an assessment date and an expiry ... Past expiry, every name is treated as eligibility **unknown** rather than eligible"*. R3: *"No maximum unverified-hold period applies before Stage 2. Basis for R3: no capital is deployed before Stage 2. A paper position holds no asset"*. Carried item 5: *"Ratify the screening basis: which standard, which ratios, which thresholds."* | the interim framework; the cadence stays the appointed authority's to set |
+| G1d | ledger addendum 665 (sub-ruling 2), quoted in `research/screening_stage.py` | full | primary (ruled) | *"'Held' means the pass is recorded as WAITING ON SCREENING and is not nominated. A screening request is filed to Hussain's task list (fix class I) ... The eligibility registry remains the deployment authority. The status reads 'screened', never 'compliant'."* | testing column; deployment authority |
+| G1e | ledger addendum 130, quoted in `compliance/instrument_screening.py` | full | primary (ruled) | *"the register is consulted before any screen so the same instrument is never searched twice"*; *"the eligibility registry remains the deployment-time authority and nothing here writes to it"* | the creation loop's screening station |
+| G2 | MSCI, *MSCI Islamic Index Series Methodology*, July 2025, https://www.msci.com/documents/10199/11c651fc-44a0-2740-be99-2163f074fcce | full | B — MSCI sells index licensing (*"MSCI Inc.'s revenue includes fees based on assets in Index Linked Investments"*) | s3.1: *"MSCI will fully reassess the composition of the Islamic Indexes by applying the Business Activity Screening in Section 2.1 and the Financial Ratio Screening in Section 2.2 to all the applicable securities on a quarterly basis at the Quarterly Index Review."* s2: securities without sufficient financial information *"are considered non-compliant."* | listed equities in an index; no cache-validity period stated |
+| G3 | FTSE Russell, *FTSE Yasaar Global Equity Shariah Index Series Ground Rules* v4.6, Feb 2026, https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf | full | B — LSEG sells index licensing; Yasaar is the paid screener | r4.3: *"Yasaar will ensure that all constituents and potential constituents are screened quarterly to determine their Shariah status."* r6.2.2: a constituent that *"ceases to meet the eligibility criteria ... will be removed ... at the quarterly Shariah screening review."* | listed equities; no cache-validity period stated |
+| G4 | Yildirim, R. & Ilhan, B., "Shari'ah Screening Methodology — New Shari'ah Compliant Approach", *J. Islamic Economics, Banking and Finance* 14(1), 2018, 168-190, https://mpra.ub.uni-muenchen.de/90277/1/MPRA_paper_90277.pdf | full | C as evidence of divergence (single conceptual paper, its divergence figures second-hand; lead author's affiliation a consultancy) — ARGUES THE OTHER WAY | p.175: *"Consequently, the number of Shari'ah compliant companies fluctuates even within the same index provider over the short period of time."* p.173: *"most of the companies that are screened as SC in accordance with the Shari'ah Advisory Council of Bursa Malaysia (SAC) did not meet DJIMI criteria."* | argues verdicts move with PRICE (market-cap denominators), not with time, and that providers disagree: a calendar window bounds staleness but does not make two screens agree |
+| G5 | OFSI, *UK Financial Sanctions General Guidance*, https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance | full | primary regulator text | s1.4: *"UK financial sanctions apply to all persons within the territory and territorial sea of the UK"*; s3.1.1: you must not *"deal with the frozen funds or economic resources, belonging to or owned, held or controlled by a designated person"*; "funds" includes *"publicly- and privately-traded securities and debt instruments, including stocks and shares"*; s2: *"FCDO aims to update the sanctions list within one working day for all new UN and UK listings"* | binds Hussain personally; names no screening frequency |
+| G6 | OFSI, *Enforcement and Monetary Penalties Guidance*, gov.uk | first ~100k of ~117.5k chars | primary regulator text | s5.7G: *"OFSI does not prescribe the level or type of due diligence to be undertaken"*; the onus *"for demonstrating that reasonable and appropriate due diligence"* sits with the person; s2.2 (s.146(1A) PACA 2017): *"for the person to have known, suspected or believed any matter is to be ignored"* (breaches from 15 June 2022) | civil penalties need no knowledge; due diligence mitigates, and must be shown — a RECORD is what shows it |
+| G7 | OFAC FAQs, Chinese Military Companies (EO 13959/14032), https://ofac.treasury.gov/faqs/topic/5671 | full | primary regulator text | FAQ 861: the bar applies to funds and ETFs *"regardless of such securities' share of the underlying index fund, ETF, or derivative thereof"* | US persons only; an ETF can carry a barred security |
+| G8 | OFAC 50 Percent Rule FAQs, https://ofac.treasury.gov/faqs/topic/1521 — ARGUES AGAINST a list-only check | full | primary regulator text | FAQ 402: *"entities are considered blocked if they are owned 50 percent or more (directly or indirectly) in the aggregate"* | a blocked entity need not be on the list by name; OFSI s4.1 holds the same at *"more than 50%"* |
+| G9 | OFAC recent actions, 15 July 2025, https://ofac.treasury.gov/recent-actions/20250715 — ARGUES AGAINST relying on the broker | full | primary regulator text | *"an $11,832,136 settlement with Interactive Brokers LLC (IB)"*, the apparent violations including *"processing of trades in securities subject to the Chinese Military-Industrial Complex program"* | IBKR's own screen let barred trades through; says nothing of customer liability |
+| G10 | Kraken Global Terms of Service, https://www.kraken.com/legal/global-terms | first ~100k of ~173k chars | primary (the venue's contract) | s7: users are *"solely responsible for monitoring which Digital Assets and Fiat Currency are supported."* | screens the customer and jurisdictions; nothing read on screening assets |
+| — | UK Sanctions List (FCDO), https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml; OFAC SDN list | the pages | primary | the UK list holds *"people, entities and ships"*; SDN *"the names of individuals, entities and groups"* | neither names securities: a match needs the issuer |
+
+NOT USED:
+- AAOIFI Shari'ah Standard No. 21 (Financial Papers): *"The full text of this standard is available exclusively to AAOIFI members and licensed subscribers"* (https://cis.aaoifi.com/ar/?p=1714). Full text not retrieved; NOT USED. To be asked of amos-assistant if wanted (addendum 1833).
+- S&P Shariah Indices Methodology and DJIM Methodology (spglobal.com): HTTP 403 on every URL; a search snippet only; NOT USED.
+- Derigs & Marzban (2008), IJIMEFM 1(4):285-303, DOI 10.1108/17538390810919600: subscriber-only, abstract-only, NOT USED (seen only second-hand through G4).
+- OFAC, *A Framework for OFAC Compliance Commitments* (2019): the PDF did not render; NOT USED.
+- IBKR help pages on sanctioned securities: HTTP 403; a search summary only; NOT USED.
+
+**What the sources change against step 1.** (1) No source sets a cache-validity period in days: the
+index providers re-screen QUARTERLY at fixed reviews (G2, G3), which is shorter than 120 days, so
+section 29's 120 is a maximum the practice sits inside, not a figure any of them validates; the
+prospecting buckets' 91-day quarter window already sits on that practice. (2) G2 treats missing data
+as non-compliant and DR02 S2 treats a lapsed list as unknown: both say a lapse must NOT fall through
+to an older or undated answer — which is exactly V1's break (6.3). (3) G4 argues a calendar window
+cannot reconcile two screens; it bounds staleness only, so the one-source question (CL-1255) is not
+answered by any window. (4) The sanctions prohibitions bind the individual (G5), without knowledge
+(G6), and the broker's screen has failed before (G9): E2 (rely on the venue) does not survive. But
+the lists name entities, not securities, and ownership extends past the names (G8): an automated
+match (E3) is an input to a review, never the status. (5) G6 makes the RECORD the thing that matters:
+due diligence mitigates only if it can be demonstrated — the gap CL-1206 names.
