@@ -164,6 +164,24 @@ def act(d, *, live, now, run=None, dispatch=None, release=None, record=None, age
     return verb
 
 
+def nudge(session, *, live, now, agents, states, notices, tree, post: bool, poster=None):
+    """F252, 2026-12-23 (Hussain: *"the dispatcher should be doing it when it checks for sessions ready to clear. 10
+    mins per nudge is okay"*): in the same pass, a session `launcher.nudge_due` names is sent one `nudge` notice
+    through `session_state.post_notice`, which its `notice_wait` hook delivers and which wakes it. Read-only
+    (`post` False) prints what it would send. Returns the posted row, or None."""
+    due = L.nudge_due(session, now=now, agents=agents, states=states, notices=notices, tree=tree)
+    if due is None:
+        return None
+    text, ref = due
+    if not post:
+        print(f"  would NUDGE {session}: {text[:140]}")
+        return None
+    row = (poster or SS.post_notice)(live, to=session, frm=L.LAUNCHER, kind=L.NUDGE_KIND, text=text,
+                                     on=L.iso(now)[:10], at=L.iso(now), ref=ref)
+    print(f"  NUDGED {session} ({row.get('id')}): {text[:140]}")
+    return row
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
@@ -182,6 +200,7 @@ def main(argv=None) -> int:
     states = SS._rows(SS.states_path(live))
     launches = L.read_launches(live)
     pending = {s: len(SS.pending(live, s)) for s in trees}
+    notices = SS._rows(SS.notices_path(live))
     probe = {s: L.Hand("handed", "(probe)") for s in trees}    # the hand is read only where all else holds
     first = L.plan(sorted(trees), now=now, agents=agents, states=states, launches=launches, pending=pending,
                    trees=trees, hands=probe)
@@ -191,6 +210,9 @@ def main(argv=None) -> int:
             d = L.decide(d.session, now=now, agents=agents, states=states, launches=launches,
                          pending=pending.get(d.session, 0), tree=trees[d.session], hand=_hand(d.session, live))
         print(f"{d.session}: {'LAUNCH' if d.launch else 'skip'} - {d.reason}")
+        if not d.launch:
+            nudge(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
+                  tree=trees.get(d.session, ""), post=a.run)
         if not a.run:
             continue
         if not d.launch:

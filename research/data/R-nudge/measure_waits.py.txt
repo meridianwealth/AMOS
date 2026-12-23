@@ -1,0 +1,21 @@
+# Read-only measurement of WAITING-EVENT / WAITING-HUSSAIN wait lengths on the live states record (A15, 2026-12-23).
+# Kept as .txt (a .py under research/data trips record_writers). Output: waits_measure_20261223.txt.
+import json, datetime as dt, collections
+P = r"C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/governance/session_states.jsonl"
+rows = [json.loads(l) for l in open(P, encoding="utf-8") if l.strip()]
+ep = lambda s: dt.datetime.strptime(s[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc).timestamp()
+by = collections.defaultdict(list)
+for r in rows:
+    if r.get("session_id"): by[r["session_id"]].append(r)
+waits = collections.defaultdict(list); open_now = collections.Counter(); last = max(ep(r["at"]) for r in rows)
+for sid, rs in by.items():
+    for i, r in enumerate(rs):
+        if r.get("act") != "declared" or r.get("state") not in ("WAITING-EVENT", "WAITING-HUSSAIN"): continue
+        nxt = next((x for x in rs[i+1:] if x.get("act") in ("declared", "refused_undeclared")), None)
+        if nxt is None: open_now[r["state"]] += 1; continue
+        waits[r["state"]].append((ep(nxt["at"]) - ep(r["at"])) / 60)
+print("measured", dt.datetime.fromtimestamp(last, dt.timezone.utc).isoformat(), "rows", len(rows), "contexts", len(by))
+for k, v in waits.items():
+    v.sort(); q = lambda p: v[min(len(v)-1, int(p*len(v)))]
+    print(f"{k}: n={len(v)} closed by a later row in the SAME context; minutes p50 {q(.5):.1f} p75 {q(.75):.1f} p90 {q(.9):.1f} p95 {q(.95):.1f} max {v[-1]:.1f}; >30m {sum(x>30 for x in v)} >60m {sum(x>60 for x in v)} >120m {sum(x>120 for x in v)}")
+print("still the newest row of their context (never followed):", dict(open_now))

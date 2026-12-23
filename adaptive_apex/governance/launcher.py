@@ -70,7 +70,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Optional, Sequence
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import session_state as SS
 
@@ -283,6 +283,62 @@ def still_listed(agents: Sequence[Mapping], d: "Decision") -> List[str]:
                 or a.get("name") == d.session:
             out.append(str(a.get("id") or a.get("sessionId") or a.get("pid")))
     return out
+
+
+# ------------------------------------------------------------------------------------------------------ the nudge
+# Hussain, 2026-12-23, relayed verbatim by amos-assistant: *"along with the dispatcher can we have a nudge setup
+# created as well so whichever agent shows state as waiting on somthing the dispatcher gives them a nudge and th ones
+# waiting for a clear get swapped"*, then narrowed: *"let's keep it lean by design the dispatcher should be doing it
+# when it checks for sessions ready to clear. 10 mins per nudge is okay"*. So: no new loop. The launcher's own pass
+# (every 10 minutes) posts one `nudge` notice, through the notices record every session's `notice_wait` hook already
+# delivers, to a session whose newest declaration is a WAITING-EVENT or WAITING-HUSSAIN of its LIVE context.
+
+#: Hussain's figure (above): "10 mins per nudge is okay". A declaration this old is nudged, and no session is
+#: nudged twice inside it.
+NUDGE_S = 10 * 60
+NUDGE_STATES = (SS.WAITING_EVENT, SS.WAITING_HUSSAIN)
+NUDGE_KIND = "nudge"
+
+
+def nudge_due(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+              notices: Sequence[Mapping], tree: str) -> Optional[Tuple[str, str]]:
+    """(the notice's text, its ref) when `session` is owed a nudge now, else None. Pure: every input is given.
+
+    Owed only when ALL hold: a builder with a bound tree (never amos-assistant, which has its own ruled timer); its
+    newest states row is a `declared` WAITING-EVENT or WAITING-HUSSAIN at least `NUDGE_S` old; exactly one live
+    agent bears the name, it reads `idle` (a busy one is already awake) and its `sessionId` is that declaration's
+    `session_id` (an earlier context's wait is not the live one's, as for the swap, CL-1572); no nudge to it was
+    posted in the last `NUDGE_S`; and no nudge to it is still undelivered (they never stack: a session that does not
+    wake is nudged once, not six times an hour). WAITING-CLEAR is the swap's (`decide`), not the nudge's."""
+    if session == SS.ASSISTANT or not tree:
+        return None
+    mine = [r for r in states if r.get("session") == session]
+    newest = mine[-1] if mine else None
+    if newest is None or newest.get("act") != SS.DECLARED or newest.get("state") not in NUDGE_STATES:
+        return None
+    at = str(newest.get("at") or "")
+    if not at or now - epoch(at) < NUDGE_S:
+        return None
+    named = [a for a in agents if a.get("name") == session]
+    if len(named) != 1 or named[0].get("status") != "idle":
+        return None
+    sid = str(named[0].get("sessionId") or "")
+    if not sid or str(newest.get("session_id") or "") != sid:
+        return None
+    delivered = {r.get("id") for r in notices if r.get("verb") == "delivered"}
+    for r in notices:
+        if r.get("verb") != "notice" or r.get("to") != session or r.get("kind") != NUDGE_KIND:
+            continue
+        if r.get("id") not in delivered:
+            return None
+        if r.get("at") and now - epoch(str(r["at"])) < NUDGE_S:
+            return None
+    detail = str(newest.get("detail") or "").strip()
+    text = (f"NUDGE from the launcher (every {NUDGE_S // 60} minutes, Hussain 2026-12-23): you declared "
+            f"{newest.get('state')}{' ' + detail if detail else ''} at {at}; re-check now whether it has happened "
+            f"(a background task finished, a ruling on the ledger, a claim released, a reply in). If it has, "
+            f"continue; if not, end the turn declaring your state again.")
+    return text, f"{sid}@{at}"
 
 
 _BACKGROUNDED = re.compile(r"^\s*backgrounded\s*·\s*([0-9a-f]{6,})\b", re.M)

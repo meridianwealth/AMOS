@@ -1,0 +1,4 @@
+measured 2026-12-23T18:39:52+00:00 rows 7887 contexts 629
+WAITING-HUSSAIN: n=2976 closed by a later row in the SAME context; minutes p50 2.9 p75 23.1 p90 30.9 p95 55.2 max 9760.3; >30m 705 >60m 54 >120m 37
+WAITING-EVENT: n=3066 closed by a later row in the SAME context; minutes p50 7.6 p75 24.1 p90 55.1 p95 94.6 max 3005.6; >30m 629 >60m 251 >120m 119
+still the newest row of their context (never followed): {'WAITING-HUSSAIN': 33, 'WAITING-EVENT': 57}

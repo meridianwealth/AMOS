@@ -250,3 +250,63 @@ def test_twin_an_unreadable_agents_list_is_not_read_as_gone():
     w.agents = boom
     _act(w, _launch("handed"))
     assert [r["verb"] for r in w.rows] == [L.FAILED] and "unread" in w.rows[0]["words"]
+
+
+# ------------------------------------------------------------------ the nudge (Hussain, 2026-12-23, relayed by amos-assistant)
+# "the dispatcher should be doing it when it checks for sessions ready to clear. 10 mins per nudge is okay"
+def _nudge(states, agents, notices=(), now="2026-12-23T19:00:00Z", session="A15", tree=WT.format("A15")):
+    return L.nudge_due(session, now=ts(now), agents=agents, states=states, notices=list(notices), tree=tree)
+
+
+def test_plant_a_current_context_waiting_event_past_ten_minutes_is_nudged():
+    n = _nudge([declared("A15", "2026-12-23T18:45:00Z", "uuid-live", state="WAITING-EVENT")], [agent("A15")])
+    assert n is not None
+    text, ref = n
+    assert "WAITING-EVENT" in text and "re-check" in text and ref == "uuid-live@2026-12-23T18:45:00Z"
+
+
+def test_plant_waiting_hussain_is_nudged_too():
+    assert _nudge([declared("A15", "2026-12-23T18:45:00Z", "uuid-live", state="WAITING-HUSSAIN")],
+                  [agent("A15")]) is not None
+
+
+def test_twin_under_ten_minutes_no_nudge():
+    assert _nudge([declared("A15", "2026-12-23T18:55:00Z", "uuid-live", state="WAITING-EVENT")],
+                  [agent("A15")]) is None
+
+
+def test_twin_one_nudge_per_ten_minutes_and_never_two_undelivered():
+    st = [declared("A15", "2026-12-23T18:00:00Z", "uuid-live", state="WAITING-EVENT")]
+    recent = {"verb": "notice", "id": "N9-A15", "to": "A15", "from": L.LAUNCHER, "kind": L.NUDGE_KIND,
+              "at": "2026-12-23T18:55:00Z"}
+    assert _nudge(st, [agent("A15")], [recent]) is None                       # 5 minutes ago
+    old = dict(recent, at="2026-12-23T18:40:00Z")
+    assert _nudge(st, [agent("A15")], [old]) is None                          # 20 minutes ago, still undelivered
+    done = {"verb": "delivered", "id": "N9-A15", "by": "A15", "at": "2026-12-23T18:41:00Z"}
+    assert _nudge(st, [agent("A15")], [old, done]) is not None                # delivered, 20 minutes ago
+
+
+def test_twin_no_nudge_for_an_earlier_context_a_busy_agent_a_clear_or_the_assistant():
+    ev = [declared("A15", "2026-12-23T18:00:00Z", "uuid-earlier", state="WAITING-EVENT")]
+    assert _nudge(ev, [agent("A15")]) is None                                  # an earlier context's declaration
+    ev = [declared("A15", "2026-12-23T18:00:00Z", "uuid-live", state="WAITING-EVENT")]
+    assert _nudge(ev, [agent("A15", status="busy")]) is None                   # awake already
+    clr = [declared("A15", "2026-12-23T18:00:00Z", "uuid-live", state="WAITING-CLEAR")]
+    assert _nudge(clr, [agent("A15")]) is None                                 # the swap's, not the nudge's
+    asst = [declared("amos-assistant", "2026-12-23T18:00:00Z", "uuid-live", state="WAITING-HUSSAIN")]
+    assert _nudge(asst, [agent("amos-assistant")], session="amos-assistant") is None   # it has its timer
+
+
+def test_plant_the_pass_posts_the_nudge_through_the_notices_record_and_read_only_posts_nothing():
+    T = _edge()
+    posted = []
+    def poster(live, **kw):
+        posted.append(kw)
+        return {"id": "N1-A15", **kw}
+    st = [declared("A15", "2026-12-23T18:45:00Z", "uuid-live", state="WAITING-EVENT")]
+    args = dict(live="LIVE", now=ts("2026-12-23T19:00:00Z"), agents=[agent("A15")], states=st, notices=[],
+                tree=WT.format("A15"), poster=poster)
+    assert T.nudge("A15", post=False, **args) is None and posted == []
+    row = T.nudge("A15", post=True, **args)
+    assert row and posted[0]["to"] == "A15" and posted[0]["kind"] == L.NUDGE_KIND and posted[0]["frm"] == L.LAUNCHER
+    assert posted[0]["ref"] == "uuid-live@2026-12-23T18:45:00Z"

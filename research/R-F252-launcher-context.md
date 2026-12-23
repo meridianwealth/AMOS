@@ -159,3 +159,44 @@ moves only a tick's wait, never what is decided). An unreadable list is not read
 `test_plant_a_namesake_still_listed_after_the_stop_starts_nothing`; twins `..._exits_on_the_third_read_is_started`,
 `..._unreadable_agents_list_is_not_read_as_gone`. On HEAD a898b035 HEAD's `act` started a second session beside a
 job listed on every read (`research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt`); 34/34 after.
+
+## Dated addition, 2026-12-23 ~19:05Z: the nudge, in the launcher's own pass
+
+**The direction, verbatim (Hussain, relayed by amos-assistant):** *"along with the dispatcher can we have a nudge
+setup created as well so whichever agent shows state as waiting on somthing the dispatcher gives them a nudge and th
+ones waiting for a clear get swapped"*, narrowed the same hour: *"let's keep it lean by design the dispatcher should
+be doing it when it checks for sessions ready to clear. 10 mins per nudge is okay"*. The swap is what this note built
+above; the nudge is new. The 10 minutes is his figure (primary source: the message above), so no four-step is owed
+for it; no other number is added.
+
+**Gap (R3).** Nothing told a session waiting on an event or on Hussain to re-check: a WAITING-EVENT wait ends only
+when the session's own background task notifies it, a claim release posts a notice (`fold_claims.release`, 253
+`claim_released` notices on the record, each delivered), or someone relays by hand. **Measured on this tree**
+(`research/data/R-nudge/waits_measure_20261223.txt`, script `measure_waits.py.txt` beside it, the live states
+record, 7,887 rows, 629 contexts): 3,066 WAITING-EVENT waits closed in the same context, minutes p50 7.6, p90 55.1,
+p95 94.6; 251 lasted over 60 minutes and 119 over 120; 57 more are still each context's newest row. WAITING-HUSSAIN:
+2,976, p50 2.9, p90 30.9 (the assistant's own 30/55-minute timer shows in that tail).
+
+**What exists and is reused (S3).** `session_state.post_notice` / `pending`; `tools/hooks/notice_wait.py` is WIRED
+for every tree in the tracked `.claude/settings.json` (Stop and SessionStart, asyncRewake) and delivers any notice
+kind; this session received N1965, N1990 and N2010 through it today. (c), the claim waiters, is covered by that release
+notice: verified on the record and by receipt.
+
+**Built.** `launcher.nudge_due` (pure) and `tools/launcher.nudge`, called in the same pass for every session the pass
+does not launch. A nudge is owed only for a builder's newest declaration that is WAITING-EVENT or WAITING-HUSSAIN of
+its LIVE context (the same session_id check as the swap), at least `NUDGE_S` old, the agent idle, no nudge to it in
+the last `NUDGE_S`, and none of its nudges undelivered. **Daily cap: none added.** The churn guard is structural:
+nudges never stack (one undelivered at a time) and are 10 minutes apart, so a session waiting two hours is woken
+about 12 times, each a short turn. If that cost shows up, a cap is a new number for his ruling, not this build's.
+Dropped as the assistant allowed: a separate watcher posting when an ask is RULED (`provisional_build.his_ruled_ids`
+could read it, but it would need the 13 MB ledger read every pass; the nudge's re-check covers it within 10 minutes).
+amos-assistant is never nudged (its ruled timer, R-CL926-3).
+
+**Plants.** Five nudge tests and one edge test, RED on HEAD 05bb9310
+(`research/data/R-F252-busy/nudge_plants_on_head_05bb9310.txt`); 40/40 on the two launcher files after. A read-only
+run on the live stores (`research/data/R-F252-busy/nudge_readonly_live.txt`) would nudge A2 and A6, both waiting on
+a claim, and no one else.
+
+**Agreement:** the store (long WAITING-EVENT tails), the code (notices already delivered and waking sessions) and
+the ruling (his 10 minutes, inside this pass) agree; the one disagreement is cost, which the record cannot yet measure
+because no nudge has run. It is named here, not capped.

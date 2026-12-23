@@ -1,0 +1,19 @@
+A1: skip - newest record is not a declared WAITING-CLEAR
+A10: LAUNCH - LAUNCH onto F17-CREATION-FEEDBACK-CIRCUIT (handed)
+A11: skip - no hand: no YOUR NEXT CLUSTER and not free with a pick
+A12: skip - newest record is not a declared WAITING-CLEAR
+A13: skip - newest record is not a declared WAITING-CLEAR
+A14: skip - newest record is not a declared WAITING-CLEAR
+A15: skip - newest record is not a declared WAITING-CLEAR
+A2: skip - newest record is not a declared WAITING-CLEAR
+  would NUDGE A2: NUDGE from the launcher (every 10 minutes, Hussain 2026-12-23): you declared WAITING-EVENT (vault register claim behind A6) at 2026-12-23T18
+A3: skip - newest record is not a declared WAITING-CLEAR
+A4: skip - newest record is not a declared WAITING-CLEAR
+A5: skip - the live agent is not idle
+A6: skip - newest record is not a declared WAITING-CLEAR
+  would NUDGE A6: NUDGE from the launcher (every 10 minutes, Hussain 2026-12-23): you declared WAITING-EVENT claim grant on 05-build/open-items.md and FAULT_C
+A7: skip - declared in an earlier context: the newest declaration's session_id is not the live agent's
+A8: skip - newest record is not a declared WAITING-CLEAR
+A9: skip - declared WAITING-CLEAR under 10 minutes ago
+amos-assistant: skip - never launched: the assistant, or no bound tree
+read-only: nothing stopped, started or recorded (--run acts)
