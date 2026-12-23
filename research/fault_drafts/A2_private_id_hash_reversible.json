@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The estate carries the live IBKR account id as its sha256 and calls that withheld, but a sha256 of a 9-character id of known shape (U and 8 digits, 10^8 candidates) is reversed by exhaustive search in seconds: G4's Hit and Acknowledged rows, three ACKNOWLEDGED entries in backup.py, and a 16-hex prefix written into research notes, a ledger addendum and a vault row all disclose the value to anyone who searches",
+ "where": "`adaptive_apex/governance/backup.py` (Hit.value_sha256, Acknowledged.value_sha256, the three CL-1629 ACKNOWLEDGED entries) `research/R-CL1129-O2-account-home.md` `research/R-CL1629-1-acknowledge-private-id-hits.md` `research/data/R-CL1629-1/hits_2026-12-23.json` `MILESTONE_LEDGER.md` (addendum 1972) vault `05-build/open-items.md` (row CL-1629)",
+ "today": "backup.py's own docstrings say the value is carried 'only as a sha256' and is 'never printed'; validate_acknowledged requires the full 64-hex sha256 of the value, so every acknowledgement of a private_id hit writes it into tracked code; session A2 wrote a 16-hex prefix of it into four tracked files on 2026-12-23 treating it as a mask.",
+ "evidence": "measured 2026-12-23 ~22:50Z by session A2 (no search run, the arithmetic only): the id space is 'U' followed by 8 digits = 10^8 candidates; one sha256 per candidate at the order of 10^7 hashes per second on one CPU core in Python's hashlib (an order, not measured here) is about 10 seconds, and a 64-bit prefix is as decisive as the full hash at this space size. The tracked carriers today: backup.py 3 ACKNOWLEDGED entries (03841242), 16-hex prefix in research/R-CL1129-O2-account-home.md, research/R-CL1629-1-acknowledge-private-id-hits.md, research/data/R-CL1629-1/*.json, MILESTONE_LEDGER.md addendum 1972 and vault row CL-1629. The value itself already stood at both remote heads (R-CL1629-1 step 1) and the GitHub mirror is now private (O1), so this adds no exposure beyond what the remote holds; it does defeat every future masking of the value.",
+ "why": "A hash that reads as withheld but is reversible means a future clean-up (masking the records, a new public mirror of a cleaned tree) would still leave the id recoverable from code and notes; the estate's S11 practice is applied to a value whose entropy it cannot protect.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "a sha256 of a low-entropy id treated as a mask (reversible by search)",
+ "owner_module": "adaptive_apex/governance/backup.py",
+ "cluster": "F280-ACCOUNT-ID-IN-PUBLIC-TREE"
+}

@@ -2706,7 +2706,7 @@ CLUSTERS = (
     Cluster(
         key="F280-ACCOUNT-ID-IN-PUBLIC-TREE",
         mechanism="a live broker account identifier is committed in clear text across tracked files of a repository mirrored publicly, and no check (the backup's G4 scans secret patterns only) looks for account identifiers",
-        rows=("1129", "1629"),
+        rows=("1129", "1629", "1638"),
         founded_on=("1129",),
         files=("config/system.yaml", "config/config_loader.py"),
         tier=2,

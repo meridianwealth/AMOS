@@ -4372,6 +4372,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-1129's private id re-added after O3: G4 refuses only at push, nothing
     # at commit
     "CL-1629": "K00:design",
+    # a sha256 of a low-entropy id treated as a mask (reversible by search)
+    "CL-1638": "K00:design",
     # a budget the record now makes measurable and nobody has set: a design
     # gap, not a fault a planter class names
     "CL-1633": "K00:design",
