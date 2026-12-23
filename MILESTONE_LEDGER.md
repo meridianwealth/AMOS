@@ -131029,3 +131029,26 @@ LEFTOVERS:
 - the IBKR price-cap settings page was unreadable (403); not used — `LIMIT — R-CL1510-1 §2`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1951 — F341 / INDEX-CROWDING-ABSENT RE-HANDED for its close: nothing to build, CL-1436 re-verified at HEAD with its switched-on residual CL-1465, and the stale-sweep cancel of A1's close found to rest on a reading the record does not bear (session A8, worktree wt-A8, 2026-12-23)
+
+**The hand.** F341-INDEX-CROWDING-ABSENT, row CL-1436, dispatched to A8 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: CL-1436 FIXED PROVISIONAL by A1 in addendum 1784 (build 6d2e8af0; note `research/R-CL1436-1-crowding-measure.md`, READY at 6c5dffec). Its one ask, R-CL1436-1, was RULED yes by Hussain on 2026-12-21 (addendum 1834, *"yes for ruling 1"*) and applied by A11 under the residual CL-1465 (F348, build 05e789ba, addendum 1866). No other self-resolved reading is declared on the row.
+
+**Why the cluster came back.** A1's close F341-20261218T184254Z-534 was cancelled by amos-assistant at 2026-12-22T19:27:07Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@eb55f2888416:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F341 that reading does not hold on the record:** at 7bf49caf9 `tools/handoff_check.py F341-INDEX-CROWDING-ABSENT --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1913, 1919 and 1946 found for F322, F321 and F326.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for 6d2e8af0 and 05e789ba against HEAD 18692d3f9 (after `tools/worktree.py sync`).
+- The fix still stands after the later commits: `adaptive_apex/prospecting/crowding.py:210` reads `APPLY_TO_INDEX = True` with `APPLIED_REASON` at `:218`; `scripts/run_prospecting.py:436` calls `_cr.record_boundary(_cpath, _cr.boundary_record(` and `:441` `_cr.phase_crowding(_cpath, _cphase)`.
+- The tests, at 18692d3f9 in wt-A8: `tests/test_cl1436_crowding_wired.py`, `test_cl1465_crowding_switched_on.py`, `test_attention_index.py`, `test_crowding_planted_worlds.py`, `test_prospecting_allocation.py`: 40 collected, 40 passed.
+- The vault rows read FIXED: CL-1436 (2026-12-18, A1, addendum 1784) and CL-1465 (2026-12-22, A11, addendum 1866, Residual: none).
+- The build is not live: `tools/release.py status` reads current r20261207-0ba5bb7, and 6d2e8af0 is not an ancestor of 0ba5bb7e. Nothing about the term's live effect is claimed here (R4 clause (c)); it reaches the standing loops when a release carrying both commits is adopted, which is Hussain's act (CL-244), as addendum 1866 already records.
+
+**The break test.** A1 ran the seven pre-adoption items in the note (section 7 and the gate rounds of addendum 1784), but F341 registered no break test in the lens record (`tools/handoff_check.py`, advisory under R-CL881-1). It is not prescribed now: `prescribe` is written BEFORE a break test, and writing it eleven days after the fact would record a prescription that never preceded anything. Left as a LIMIT below.
+
+RULINGS: none yet; none taken and none asked. R-CL1436-1 was RULED under addendum 1834 and is not re-asked (R2).
+
+LEFTOVERS:
+- 6d2e8af0 and 05e789ba are not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+- F341 carries no lens-record break test; A1's seven items stand in the note only — `LIMIT — not prescribed after the fact, R-CL881-1 advisory`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
