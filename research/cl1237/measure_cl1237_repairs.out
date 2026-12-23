@@ -1,0 +1,15 @@
+committed changes read: 2419
+losses after the cut, before the repair reading: 2358 (3.7s)
+after: 2349 repaired, 9 unrepaired (6.2s)
+repaired by rule: {'removes': 614, 'restored': 1735}
+repaired by commit: {'dd25f057b': 614, 'fb81af0c1': 1735}
+UNREPAIRED:
+   0e2b34a8c (2026-10-28): artifacts/mc_cl88_pool_witness.json REWRITE (the committed 5935 bytes are not a prefix of the new 5935)
+   130e9f069 (2026-11-30): artifacts/mc_barclose.json REWRITE (the committed 4000 bytes are not a prefix of the new 4200)
+   496c862f9 (2026-11-16): artifacts/mc_f49_windowed_rho.json REWRITE (the committed 19218 bytes are not a prefix of the new 21320)
+   4abfcd5dd (2026-12-02): artifacts/mc_f59_regime_proposals.json REWRITE (the committed 12329 bytes are not a prefix of the new 10804)
+   7663578dd (2026-10-29): artifacts/mc_cl416_clock_joins/prereg_sha1.txt REWRITE (the committed 220 bytes are not a prefix of the new 266)
+   9fe7f58b1 (2026-12-22): artifacts/mc_cl409_g4_intraday/prereg_sha1.txt REWRITE (the committed 241 bytes are not a prefix of the new 302)
+   a389fcfe3 (2026-10-29): artifacts/mc_f44_merged_correction.json REWRITE (the committed 7417 bytes are not a prefix of the new 7824)
+   aae23b25d (2026-11-30): artifacts/mc_barclose.json REWRITE (the committed 4002 bytes are not a prefix of the new 4000)
+   cd93f6e20 (2026-10-28): artifacts/mc_barclose.json REWRITE (the committed 3983 bytes are not a prefix of the new 4002)

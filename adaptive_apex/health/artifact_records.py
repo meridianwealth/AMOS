@@ -48,13 +48,39 @@ it reads every record under the folder, not the one CL-204 named.
 has no commitment to be checked against and is not read — 201 files on
 2026-10-12. A merge commit's own resolution is not graded (`--no-merges`).
 No wall clock: `run_on` is passed in.
+
+**F66 / CL-1237 (2026-12-23, session A2): a REPAIRED loss is not a loss now.**
+*The gap (R3):* the watcher had no reading for a restoration, so a loss that
+git itself had undone stayed counted every night. Measured 2026-12-09 (audit
+R12, A15): 2,344 of the 2,357 losses it counted were ONE incident, the
+2026-10-22 commit fb81af0c (1,735 records deleted, 614 junk files added),
+which dd25f057 repaired the same day; the 8 genuine committed rewrites and the
+working-tree rewrites sat inside the same capped receipt, raised to no one.
+*What this does* (`mark_repaired`, read from git alone, no hand-kept list that
+could mask a loss): a committed loss is REPAIRED when
+  (1) a LATER committed state of the same record keeps every word of the
+      record as it stood before the loss (`record_change` reads it SAME,
+      APPEND or CORRECTED) — the word came back;
+  (2) the loss is itself a RESTORATION: the commit just before it on that
+      record was a loss, and this commit puts back what that loss took — the
+      undo of a loss is not a second loss;
+  (3) it DELETES a record that the commit just before it on that path ADDED,
+      and that adding commit is an incident whose every loss this same commit
+      repaired — the junk of an incident, removed by the incident's repair.
+A repaired loss is counted and named in the receipt's counts, never raised.
+A later loss of the same record is its own change and is judged on its own.
+*What it does that the check does not require:* it reads every future revert
+the same way with no edit, and it keeps a genuine deletion of a real record
+raised (rule 3 needs the adding commit to be a repaired incident).
+*Limit, stated:* a record rewritten and then rewritten BACK by hand to the same
+words reads repaired; that is the word back, which is what the rule protects.
 """
 from __future__ import annotations
 
 import os
 import subprocess
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from .checkers.architecture import RECORD_LOST, record_change
@@ -78,6 +104,7 @@ class Change:
     verdict: str          # record_change's verdict
     detail: str
     census: bool = False  # a committed loss at or before CENSUS_CUT
+    repaired: str = ""    # F66 / CL-1237: why a committed loss is repaired, "" if it is not
 
 
 def _git(repo: str, *args: str, binary: bool = False):
@@ -157,7 +184,7 @@ def census_shas(repo: str, cut: Optional[str] = CENSUS_CUT) -> Set[str]:
 
 
 def committed_changes(repo: str = ".", ref: str = "HEAD", folder: str = FOLDER,
-                      cut: Optional[str] = CENSUS_CUT) -> List[Change]:
+                      cut: Optional[str] = CENSUS_CUT, repairs: bool = True) -> List[Change]:
     """Every modification or deletion of a committed record under `folder` in
     `ref`'s non-merge history, newest first, each judged by `record_change`."""
     out = _git(repo, "log", "--no-merges", "--no-renames", "--diff-filter=MD",
@@ -176,7 +203,86 @@ def committed_changes(repo: str = ".", ref: str = "HEAD", folder: str = FOLDER,
                 new = None if status.startswith("D") else (blobs.read(sha, path) or b"")
                 verdict, detail = record_change(old, new, path)
                 changes.append(Change(sha, day, path, verdict, detail, sha in known))
+        if repairs:
+            changes = mark_repaired(repo, changes, ref, folder, blobs)
     return changes
+
+
+def _touches(repo: str, ref: str, folder: str) -> Dict[str, List[Tuple[str, str]]]:
+    """{path: [(sha, status), ...] oldest first}: every non-merge commit in `ref`'s
+    history that added, modified or deleted the path under `folder` (one git pass)."""
+    out = _git(repo, "log", "--no-merges", "--no-renames", "--diff-filter=AMD", "--topo-order", "--reverse",
+               "--name-status", f"--format={_RS}%H", ref, "--", folder)
+    by: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    for block in out.split(_RS):
+        lines = [l for l in block.split("\n") if l.strip()]
+        if not lines:
+            continue
+        sha = lines[0].strip()
+        for l in lines[1:]:
+            status, path = l.split("\t", 1)
+            by[path].append((sha, status[:1]))
+    return by
+
+
+def mark_repaired(repo: str, changes: List[Change], ref: str = "HEAD", folder: str = FOLDER,
+                  blobs: Optional["_Blobs"] = None) -> List[Change]:
+    """F66 / CL-1237: each committed loss with its `repaired` reason set by the
+    module docstring's three rules, read from `ref`'s history; every other
+    change as it was. Pure over git: no list, no clock."""
+    lost = [c for c in changes if c.verdict in RECORD_LOST]
+    if not lost:
+        return changes
+    own = blobs is None
+    blobs = blobs or _Blobs(repo)
+    try:
+        touches = _touches(repo, ref, folder)
+        why: Dict[Tuple[str, str], str] = {}
+        back_at: Dict[Tuple[str, str], str] = {}
+        for c in lost:                                     # rule 1: the word came back
+            seq = touches.get(c.path, [])
+            idx = next((i for i, (s, _) in enumerate(seq) if s == c.where), None)
+            if idx is None:
+                continue
+            before = blobs.read(f"{c.where}^", c.path) or b""
+            for s, st in seq[idx + 1:]:
+                later = None if st == "D" else (blobs.read(s, c.path) or b"")
+                if later is not None and record_change(before, later, c.path)[0] not in RECORD_LOST:
+                    why[(c.where, c.path)] = f"restored by {s[:9]}"
+                    back_at[(c.where, c.path)] = s
+                    break
+        lost_at = {(c.where, c.path) for c in lost}
+        for c in lost:                                     # rule 2: the undo of a loss
+            if (c.where, c.path) in why:
+                continue
+            seq = touches.get(c.path, [])
+            idx = next((i for i, (s, _) in enumerate(seq) if s == c.where), None)
+            if not idx:
+                continue
+            prev = seq[idx - 1][0]
+            if back_at.get((prev, c.path)) == c.where and (prev, c.path) in lost_at:
+                why[(c.where, c.path)] = f"restores the loss in {prev[:9]}"
+        by_commit: Dict[str, List[Change]] = defaultdict(list)
+        for c in lost:
+            by_commit[c.where].append(c)
+        for c in lost:                                     # rule 3: an incident's junk removed by its repair
+            if (c.where, c.path) in why or c.verdict != "DELETED":
+                continue
+            seq = touches.get(c.path, [])
+            idx = next((i for i, (s, _) in enumerate(seq) if s == c.where), None)
+            if not idx or seq[idx - 1][1] != "A":
+                continue
+            adder = seq[idx - 1][0]
+            inc = by_commit.get(adder, [])
+            if inc and all(back_at.get((x.where, x.path)) == c.where for x in inc):
+                why[(c.where, c.path)] = f"removes what {adder[:9]} added; {c.where[:9]} repaired {adder[:9]}"
+        if not why:
+            return changes
+        return [replace(c, repaired=why[(c.where, c.path)]) if (c.where, c.path) in why else c
+                for c in changes]
+    finally:
+        if own:
+            blobs.__exit__(None, None, None)
 
 
 def working_changes(repo: str = ".", folder: str = FOLDER) -> List[Change]:
@@ -224,11 +330,14 @@ def grouped(changes: Sequence[Change], min_group: int = 3) -> List[str]:
 def receipt_from(run_on: str, committed: Sequence[Change], working: Sequence[Change],
                  shadow: bool = False) -> CheckReceipt:
     lost_c = losses(committed)
-    new_c = [c for c in lost_c if not c.census]
+    fixed_c = [c for c in lost_c if not c.census and c.repaired]       # F66 / CL-1237
+    new_c = [c for c in lost_c if not c.census and not c.repaired]
     lost_w = losses(working)
     kept = sum(1 for c in list(committed) + list(working) if c.verdict not in RECORD_LOST)
-    counts = (f"{len(committed)} committed change(s) read, {len(lost_c) - len(new_c)} loss(es) in the "
-              f"census to {CENSUS_CUT}, {len(new_c)} after it; {len(working)} record(s) differ on disk, "
+    counts = (f"{len(committed)} committed change(s) read, {len(lost_c) - len(new_c) - len(fixed_c)} loss(es) in the "
+              f"census to {CENSUS_CUT}, {len(new_c)} after it unrepaired, {len(fixed_c)} after it REPAIRED in git"
+              + (f" ({'; '.join(grouped(fixed_c)[:3])})" if fixed_c else "")
+              + f"; {len(working)} record(s) differ on disk, "
               f"{len(lost_w)} losing a word; {kept} change(s) kept the record (same / append / corrected)")
     parts = []
     if new_c:
