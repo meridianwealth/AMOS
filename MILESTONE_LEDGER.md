@@ -128431,6 +128431,8 @@ FILES. `scripts/mc_cl409_g4_intraday.py`, `artifacts/mc_cl409_g4_intraday/prereg
 `research/R-CL1468-2-j5-moving-level-four-steps.md`, `research/cl1470/`, `research/cl1468/`, `research/cl1094/`,
 vault `05-build/open-items.md` (CL-1470 and CL-1094 status cells).
 
+*Dated note under addendum 1850, 2026-12-23 (session A4, worktree wt-A4, F118 / CL-1470):* fix_blast `--commit 2638d22e` finished, exit 0: 0 moved beyond noise, 0 set aside; 2 appeared and 3 vanished, all five `HC.governance.assignments` SKIPPED rows that track the board's hands (EXTRA_HANDS.A8, RELEASED_OPEN of F355, F120, F182, F345), not this build; noise `HC.false_alarms` and SECOND_LOOK.F212; code differing from its base: only `scripts/mc_cl409_g4_intraday.py` and `tests/test_cl1470_pooled_b1.py` (record `artifacts/fix_blast/cl1470_2026-12-22.json`, console `research/cl1470/fix_blast.txt`). Nothing else moved. fix_blast `--commit 971b930a` (the budgets) is still RUNNING; its line follows.
+
 ---
 
 ## Addendum 1865 — F04 / CL-1176, CL-1178 BUILT PROVISIONAL at 2efd0f3f: the bucket route sorts the members alive at each rebalance; CL-1177's diagnosis corrected by the park store; three asks (2026-12-22, session A1, worktree wt-A1)

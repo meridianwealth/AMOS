@@ -1,0 +1,10 @@
+FIX BLAST e5580ffbd -> 2638d22e5, run day 2026-12-22: 0 moved beyond noise, 2 appeared, 3 vanished, 0 set aside (before rc=0 5546.9s, after rc=0 5346.8s)
+  APPEARED  HC.governance.assignments.EXTRA_HANDS.A8: SKIPPED
+  APPEARED  HC.governance.assignments.RELEASED_OPEN.F355-VERIFICATION-GATE-REACH: SKIPPED
+  VANISHED  HC.governance.assignments.RELEASED_OPEN.F120-NIGHTLY-OVER-ITS-LIMIT: was SKIPPED
+  VANISHED  HC.governance.assignments.RELEASED_OPEN.F182-LIVE-DISK-UNWATCHED: was SKIPPED
+  VANISHED  HC.governance.assignments.RELEASED_OPEN.F345-SETTLED-RESIDUAL-BACKLOG: was SKIPPED
+  noise (flaps run to run): HC.false_alarms, HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE
+  code differing from e5580ffbd: scripts/mc_cl409_g4_intraday.py, tests/test_cl1470_pooled_b1.py
+written: artifacts/fix_blast/cl1470_2026-12-22.json
+exit 0

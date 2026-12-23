@@ -1,0 +1,46 @@
+{
+ "after": "2638d22e",
+ "after_run": {
+  "rc": 0,
+  "seconds": 5346.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5905.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "2638d22e5",
+ "appeared": [
+  "HC.governance.assignments.EXTRA_HANDS.A8",
+  "HC.governance.assignments.RELEASED_OPEN.F355-VERIFICATION-GATE-REACH"
+ ],
+ "base": "2638d22e^",
+ "base_sha": "e5580ffbd",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 2638d22e5",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5546.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "scripts/mc_cl409_g4_intraday.py",
+  "tests/test_cl1470_pooled_b1.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms",
+  "HC.governance.assignments.SECOND_LOOK.F212-KRAKEN-TIER-ROUTE"
+ ],
+ "questions_after": 759,
+ "questions_before": 760,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.RELEASED_OPEN.F120-NIGHTLY-OVER-ITS-LIMIT",
+  "HC.governance.assignments.RELEASED_OPEN.F182-LIVE-DISK-UNWATCHED",
+  "HC.governance.assignments.RELEASED_OPEN.F345-SETTLED-RESIDUAL-BACKLOG"
+ ]
+}
