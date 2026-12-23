@@ -4349,6 +4349,9 @@ FAULT_CLASS: Dict[str, str] = {
     # test_cost_dial planted pass red only in the close's linked layout (ENV),
     # green unlinked; no row names it
     "CL-1600": "K12",
+    # fold_clusters reads finished-ness from CL_DISPOSITION and Status only,
+    # never the fold note
+    "CL-1626": "K00:design",
     # test_fix_blast reads newest blast by file name vs newest addendum by
     # rindex; board SKIPPED rows count as moved
     "CL-1628": "K12",
