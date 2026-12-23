@@ -18,7 +18,7 @@ carries the research; nothing is built while the hold stands.
 
 ~~**Four-step: step 2 of 4**~~ *(struck 2026-12-23: step 3 landed, section 4)*
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4's pre-registration is section 5; the line is struck when its results land)
 
 ## 1. Route (R4)
 
@@ -126,8 +126,8 @@ what does it miss when the filter cannot see a dependency?**
 
 | Grade | Source | Finding (verbatim excerpt) | Scope |
 |---|---|---|---|
-| A (unreplicated, one group) | An, Hong, Kim, Yoo, "Fonte", ICSE 2023, https://arxiv.org/html/2212.06376v3 (PRIMARY, full text) | Filter: "filtering out any commit that is not related to the evolution of code elements covered by the failing tests." Saving: "the size of search space can be reduced to 7% of its original size using only the coverage of the failing tests". Limit: "Fonte does not generalise to bugs that are caused by non-executable files, such as configuration changes." | Java, Defects4J, run-time coverage. No count of true culprits the filter dropped. Says nothing of files read by glob or listing. |
-| A (unreplicated, industry track, one site) | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023, doi 10.1109/ICST57152.2023.00041, https://hackthology.com/flake-aware-culprit-finding.html (PRIMARY, author's full text) | "That set is filtered to remove tests that haven't been affected by a change to themselves or a build level dependency"; distance is a prior, not an exclusion: "the suspects with files closer to the test have a higher probability of being the culprit". | Google. Filters which TESTS run; not shown to drop versions from the bisection range. Data files not mentioned. |
+| A | An, Hong, Kim, Yoo, "Fonte", ICSE 2023, https://arxiv.org/html/2212.06376v3 (PRIMARY, full text) | Filter: "filtering out any commit that is not related to the evolution of code elements covered by the failing tests." Saving: "the size of search space can be reduced to 7% of its original size using only the coverage of the failing tests". Limit: "Fonte does not generalise to bugs that are caused by non-executable files, such as configuration changes." | Unreplicated, one group. Java, Defects4J, run-time coverage. No count of true culprits the filter dropped. Says nothing of files read by glob or listing. |
+| A | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023, doi 10.1109/ICST57152.2023.00041, https://hackthology.com/flake-aware-culprit-finding.html (PRIMARY, author's full text) | "That set is filtered to remove tests that haven't been affected by a change to themselves or a build level dependency"; distance is a prior, not an exclusion: "the suspects with files closer to the test have a higher probability of being the culprit". | Unreplicated, industry track, one site (Google). Filters which TESTS run; not shown to drop versions from the bisection range. Data files not mentioned. |
 | E (preprint, not peer-reviewed; argues the other way on static safety) | Wang, Pradel, Liu, "Names Are All You Need: Effective and Safe RTS for Python", arXiv 2605.25356 (2026), https://arxiv.org/html/2605.25356v1 (PRIMARY, first 100,000 of 106,214 characters read) | "BabelRTS is safe for 76.6% of commits"; cause: "runtime plugin loading via importlib, which BabelRTS's static-only analysis cannot capture." | Python, 500 commits, 10 projects. Ground truth is modified functions only, so a data file or a new file in a folder cannot register as a miss: an upper bound on safety for our case. Test selection, not culprit finding. |
 
 **NOT USED (full text not readable this session; asked for through amos-assistant):** An & Yoo, ESEC/FSE 2021,
@@ -201,6 +201,48 @@ If Hussain says no to (i), the revert is to drop the one keyword argument.
    selector. `capability_inventory --check culprit` names `red_cause`, `batch_close`, `standing_drafts` and two gates:
    none selects commits.
 
-**Agreement so far (steps 1 to 3):** the stores (5 of 6 culprits dropped) and the sources (a reach filter must see
+**Agreement:** (steps 1 to 3; re-read against the gate in section 6) the stores (5 of 6 culprits dropped) and the sources (a reach filter must see
 what the test reads; Fonte's stated limit) agree that the finder's filter is the gap. They disagree on one point: no
 source measures glob or listing reads, so that leg rests on our own 6 of 6.
+
+## 5. Step 4: pre-registration (committed alone, before the gate)
+
+**Simulation leg:** scripts/mc_r_cl1103_2_culprit_selector.py (the gate below, committed alone; results in section 6)
+
+**Gate:** `scripts/mc_r_cl1103_2_culprit_selector.py`, committed ALONE after this pre-registration and before any
+scored run. It imports nothing from the build (the build is one keyword argument in `tools/handoff_check.py`); it
+composes the two selectors itself from the modules pinned here:
+- `adaptive_apex/governance/test_select.py` at blob 495d3cda7421920efdf5ee840620d4f6245f96d5
+- `adaptive_apex/governance/test_scanners.py` at blob 70c25fcb69b3f8a948e845243b4ab65398bbb6af
+- `adaptive_apex/governance/red_cause.py` at blob 808d8a75edb40ad3972470874ccbfbe71e66c414
+- `adaptive_apex/governance/handoff_check.py` at blob 5c021c62d4fb84aae8a84c67d3b8c2e5ebab8e02
+
+The gate refuses to score if any pinned blob differs from the tree it runs on.
+
+**Arms on the same path (R-24).** NARROW (RED, today's finder): `test_select.select(paths)["tests"]`. WIDE (GREEN,
+C1): NARROW plus `test_scanners.scanners(paths)`, which is `handoff_check.select_tests` with `SCANNER_RULE` True and
+the regex retired. Inputs: `git show --name-only` of each commit; the close record
+`data/governance/close_runs/*-run*.txt` (live tree, read-only), every `RED CAUSE` JSON line.
+
+**Populations, fixed now.**
+- PLANTS: the six culprit commits of section 2 (ii), with the red each turned.
+- LOCATED: every distinct (red file, named commit) of a RED CAUSE record labelled PEER or OWN whose `commit` is a
+  code commit (the twin: reds today's finder already locates).
+- WINDOWS: every distinct (red file, candidate list) of a RED CAUSE record of ANY label carrying a non-empty
+  candidate list, EXCLUDING the eleven step-1 windows (their keys are printed and dropped by the gate).
+
+**Criteria, fixed now (each with its materiality):**
+- **K1 (plants).** WIDE selects the red file at 6 of 6 plants; NARROW at most 1 of 6 (materiality: the arms must
+  differ on at least 5).
+- **K2 (twin, no loss).** For every LOCATED pair, WIDE selects the red file at the named commit wherever NARROW does
+  (a superset, so 100%); and WIDE selects it at least as often as NARROW over all LOCATED pairs. Any loss fails.
+- **K3 (budget).** Over WINDOWS, the share whose WIDE selection for the red file needs at most `MAX_PROBES` = 14
+  probes (`red_cause.probes_needed`; 0 selected counts as within) is at least 0.90. The 0.90 is a priori: below it
+  C1 would trade UNKNOWN for over-budget on more than one red in ten.
+- **K4 (selector cost).** The median wall seconds of one WIDE selection per commit over PLANTS and a fixed sample
+  (the first 50 distinct commits of WINDOWS in file order) is at most 5 s. A priori: the finder selects once per
+  commit, hundreds per close, so 5 s at 300 commits is 25 minutes, the order of one probe budget.
+
+**Randomness.** None: every population is the record or git, read in file order. So there is no seed to vary; the
+fresh-seed requirement is met by K3's held-out population (windows the step-1 run did not read). A failed K1, K2 or
+K3 is recorded as found and C1 does not land on it; a failed K4 is recorded and the build is reconsidered for cost.
