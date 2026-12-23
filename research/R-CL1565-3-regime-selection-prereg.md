@@ -1,0 +1,122 @@
+# R-CL1565-3 — Step 1: pre-registration of simulation 3, regime-conditioned selection among the hunted families, against the best single family held unconditionally
+
+**Four-step: step 1 of 4**
+
+*Session A11, worktree wt-A11, 2026-12-23. Row CL-1565 (F04-SHAPE-MAP-COVERAGE).
+Survey `research/R-CL1565-algo-ml-family-set-survey.md` §6, item 3. RESEARCH ONLY:
+this note is committed BEFORE the gate `scripts/mc_cl1565_regime_selection.py` is
+written. Nothing is admitted and the judge is unchanged.*
+
+## 0. The question and why
+
+The survey found that no source tests regime-based SELECTION AMONG rule families
+against the same families held unconditionally. Every source read timed one
+asset's exposure instead (survey §4.4). The estate has a causal labeller, so it
+can measure this directly. Our own prior is weak: R-CL04 found that even
+HINDSIGHT regime tiers beat only 72% of placebo rotations.
+
+## 1. Objects
+
+The five series, the families, the spans, the `_charge` and the registered costs
+are as in simulations 1 and 2.
+
+**Labels:** `runtime/regime_estimator.filtered_labels` at its defaults:
+- `vol_quantile` 0.70;
+- `min_history` 252;
+- `depth` = `THRESHOLD_DEPTH_BARS` (1008), the ruled causal labeller (CL-171).
+
+It emits three states: `LOW_VOLATILITY_RANGE`, `VOLATILE_DRAWDOWN` and
+`VOLATILE_ADVANCE`. **Delay:** position t uses the label of bar t−1 (the survey's
+≥ 1-bar delay). A bar with no label (inside `min_history`) takes B's family.
+
+## 2. The arms: THREE, a priori
+
+| arm | position at t | basis |
+|---|---|---|
+| **B** | the best single family on FIT net Sharpe, held unconditionally | the comparator |
+| **RS** | the family with the best FIT net Sharpe among the FIT bars whose lagged label equals the state of t−1. A state with fewer than 60 FIT bars falls back to B's family | the selection the survey asked about; 60 bars ≈ a quarter, chosen a priori so that no state is judged on a handful of bars |
+| **RSF** | as RS, but FLAT in a state whose best FIT Sharpe is ≤ 0 | the "stand aside" variant, which is the form regime timing takes in Shu, Yu & Mulvey |
+
+**Placebo:**
+- RS is recomputed with the label sequence CIRCULARLY SHIFTED by 20 offsets.
+- The offsets are drawn from the seed and lie in [n/10, 9n/10].
+- A shift keeps each state's durations and frequencies but destroys their timing.
+- This placebo is reported, never counted as a trial. Its basis is the placebo
+  rotation of R-CL04.
+
+**Trials:** RS and RSF on each of 5 instruments, all in the SPA pool.
+
+## 3. The verdict (read ONCE on the HOLDOUT, at registered cost)
+
+- **Per instrument:** KC4's SPA. The candidate is the better of RS and RSF on
+  the holdout mean, the pool is {RS, RSF}, and the benchmark is B.
+- **Across instruments:** the paired mean of (arm − B) holdout net Sharpe, and
+  the share of the 20 placebos whose paired mean RS beats.
+
+The sentences:
+1. **ADDS EDGE:** RS or RSF beats B by ≥ 1 paired se, AND the SPA rejects on at
+   least one instrument, AND RS beats ≥ 19 of 20 placebos, AND the gate is GREEN.
+2. **EQUIVALENT:** neither arm differs from B by ≥ 1 se.
+3. **WORSE:** both arms are below B by ≥ 1 se.
+4. **MIXED:** any other pattern.
+
+## 4. The gate: planted worlds first
+
+The families are as in simulation 1. Returns are given volatility REGIMES:
+- the bar sd is 0.006 in a calm block and 0.015 in a volatile block;
+- block lengths are geometric with mean 120 bars;
+- closes are built from the returns, so the labeller reads them.
+
+The worlds:
+- **S-world (switching):** family 0's drive carries the edge in volatile blocks,
+  and family 1's in calm blocks. MU is scaled with each block's sd, so the
+  per-bar signal-to-noise matches simulation 1. Truth: RS should beat B.
+- **P-world:** family 0's drive in every block. Truth: RS should not lose by
+  much.
+- **N-world:** no edge.
+
+The invariants, all read at 2.5 bps:
+- **K1:** on P-worlds RS does not trail B by ≥ 2 paired se.
+- **K2:** on S-worlds RS beats B with paired t ≥ 2. This is the power invariant.
+- **K3:** on N-worlds the SPA rejection rate is ≤ 0.05 + 3 binomial se, with 300
+  resamples on the worlds.
+- **K4:** causality. Replacing returns after t0 leaves RS's positions through
+  t0 unchanged.
+- **K5:** the charge identity.
+
+Plants (RED):
+- `--plant-hindsight-labels`: `smoothed_labels` (the whole-series quantile)
+  replaces the filtered labels. Expected: K4 RED.
+- `--plant-uncounted-trials`: the SPA pool is the chosen arm alone. Expected:
+  K3 RED.
+- `--plant-cost-free`: RS and RSF are charged nothing. Expected: K5 RED.
+
+**World counts:** 20 S, 20 P and 150 N worlds of 3000 bars.
+
+## 5. Break-test before running
+
+- **Reused holdout:** this is the fourth look at these five holdouts, all
+  recorded. ADDS EDGE needs the SPA AND the placebo rank, not the paired mean
+  alone.
+- **Hindsight labels:** filtered labels only, with a one-bar delay. The plant
+  proves the gate sees a hindsight labeller.
+- **Small N per cell:** per-state FIT samples can be thin, so the 60-bar
+  fallback applies. The count of states on fallback is reported per instrument.
+- **Uncounted trials:** 2 arms × 5 instruments, and the placebos are not
+  trials.
+- **Cost differences:** every switch of family is charged by `_charge`, and
+  turnover is reported.
+- **A settled ruling it re-opens:** `shape_family_map`'s *"MECHANISM DECIDES —
+  NEVER SCORE, NEVER REGIME"* governs which family a SHAPE binds to. RS chooses
+  WHICH family's position to hold by regime, a different object, stated so the
+  simulation is not read as re-opening it. Whether a regime-switched family is
+  admissible at all is Hussain's call if this ever reaches ADDS EDGE.
+- **An existing module it duplicates:** `filtered_labels` is reused, never
+  copied. R-CL04's regime sizing multipliers scale size, not family choice.
+
+## 6. Determinism
+
+Seed 20261223. Placebo offsets come from `random.Random(seed + instrument index)`.
+No clock is read.
+
+RULINGS: none taken.
