@@ -131436,3 +131436,19 @@ LEFTOVERS:
 - CL-1198's off-machine half (no copy of the live stores leaves the machine) — `LIMIT — Hussain's addendum 863, as addendum 1696 recorded`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
+
+## Addendum 1963 — Hussain's directions of the afternoon: a nudge for waiting sessions inside the launcher's own 10-minute pass; and, on his word, the live tree's stale .git/index.lock removed (CL-1567's act) (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant.*
+
+**The nudge.** After the launcher's first automatic restarts (17:55Z: A10 onto F338, A12 onto F115, A8 onto F03; A15's F252 build 5405b6e3 and addendum 1959), he asked, verbatim: *"along with the dispatcher can we have a nudge setup created as well so whichever agent shows state as waiting on somthing the dispatcher gives them a nudge and th ones waiting for a clear get swapped"*. Then he narrowed it, verbatim: *"let's keep it lean by design the dispatcher should be doing it when it checks for sessions ready to clear. 10 mins per nudge is okay"*. So, by his direction: no new loop or tick. The launcher's existing pass, while it reads each session's current-context declaration for WAITING-CLEAR, also posts a nudge notice (`session_state` notices, delivered by the session's `notice_wait` hook) to a session declaring WAITING-EVENT, WAITING-HUSSAIN or WAITING-CLAIM, once per pass. The interval is 10 minutes, his figure. A15 owns the build under F252, after the stop-before-start fix (provisional CL-1626).
+
+**The stale lock.** The live tree's `.git/index.lock` (dated 2026-12-11 14:27, 1,286,434 bytes) had blocked every safe_commit's shared-index re-sync since then. Through the stale index it made `deploy_gate.restart_decision` DEFER every change to the close-queue runner's code, so the close-check fix W3 (CL-1463, R-CL1463-1, addendum 1905) could not reach the runner (CL-1567). He was asked several times to remove it. His answer, verbatim: *"do it"*. The assistant checked that the file was the 2026-12-11 lock, copied it to its job scratch, and deleted it. No git command was run against the live tree's index or working files: no reset, read-tree or checkout (CL-167 standing rule). The index is re-synced by the next safe_commit landing, of which this addendum is one.
+
+RULINGS: none taken as a row ruling. DIRECTIONS from Hussain, 2026-12-23, verbatim as quoted above: the nudge, carried by A15 under F252; and the removal of the stale lock, done.
+
+LEFTOVERS:
+- the nudge inside the launcher pass, 10 minutes by his figure — `LIMIT — A15, F252, to be logged`
+- confirm, after this landing, that the live tree's git status is clean on the runner's watched files and that the close-queue runner hands over to W3 — `CL-1567`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
