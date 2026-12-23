@@ -239,3 +239,42 @@ more bars; MG searches a larger space with the same per-series data, so it share
 MS's limit. And K3b's 0.02 against the plant's 0.72 is the measured value of
 counting the search: without the pool, 72% of noise winners pass the judge's
 method.
+
+## The real panel measurement, 2026-12-23 (A11) — read once, the verdict by the fixed rule (§3)
+
+Gate e29ff0c07 (planted NOT GREEN on K1, recorded 3924bbe76 before this run).
+`--real --run-on 2026-12-23`, live cache, 10 workers, 1,000 SPA resamples. Record
+`artifacts/cl1565_sim6/real_2026-12-23.json`. N = 1,038, none skipped, no MQ fallback.
+Trials counted: 2,170 rules per series (MS), 2,170 pooled (MQ), 2,178,043 GP
+evaluations in all (MG).
+
+| arm | mean d (Sharpe vs B) | ρ̄ | se_adj | t_adj | kind means CC / FX / NONUS / US | reading (bar 2.94) | uncorrected 1.645 |
+|---|---|---|---|---|---|---|---|
+| MS (per series) | −0.018 | 0.008 | 0.051 | −0.35 | −0.03 / +0.08 / +0.02 / −0.04 | **INCONCLUSIVE** | below |
+| MQ (pooled, calendar-causal) | +0.080 | 0.058 | 0.133 | +0.60 | −0.27 / −0.07 / +0.19 / +0.18 | **INCONCLUSIVE** | below |
+| MG (genetic programming) | +0.035 | 0.005 | 0.043 | +0.81 | +0.03 / +0.11 / +0.02 / +0.02 | **INCONCLUSIVE** | below |
+
+No arm is EQUIVALENT under the fixed rule, because |mean| + 2 se_adj exceeds 0.10 for
+each; no arm is ADDS EDGE or WORSE. **None clears even the uncorrected bar**: the
+exploratory paper lane, had it existed, would have admitted none of the three
+arms on this evidence. MQ's pooled winner is mostly one rule ("MA20>200 OR
+REV5x0.05", 465 series), with a ρ̄ seven times MS's: one rule across the panel,
+so a design effect of 61 and an se of 0.13 — the panel cannot resolve it.
+
+**The judge, beside the statistic.** The MS winner's median FIT Sharpe is 0.75. Its
+fit Sharpe overstated its test Sharpe by 0.68 on average, the snooping that K2
+measured in the worlds (1.29 there). KC4's method on the test span, over the full
+2,169-rule pool, passed **2 of 1,038** series: MXNZAR.FOREX ("NOT CHN20b0.0") and
+SUPER-USD.CC ("REV5x0.1"), both with positive test Sharpe. MXNZAR is a
+research-only instrument with no live route (G26). The cross-tab (pass n 2, fail
+n 1,036) is too thin to say whether the luck correction predicts the test outcome;
+reported, not read.
+
+**Zero-cost sensitivity (MS only):** mean +0.029, t_adj 0.54. Costs do not explain
+the null.
+
+**Reading.** The literature's prediction held (survey §4.5: STW, Allen &
+Karjalainen, Bajgrowicz & Scaillet, Wei et al.). On this panel, mined rules add
+nothing measurable over the best pre-registered family, and the per-series search
+cannot recover even a planted strong rule (K1). **Nothing is recommended for
+admission.**
