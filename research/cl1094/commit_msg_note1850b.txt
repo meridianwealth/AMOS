@@ -1,0 +1,3 @@
+Ledger note under addendum 1850 (session A4, worktree wt-A4, F118 / CL-1094): fix_blast 971b930a (budgets) exit 0, nothing moved beyond board-tracking SKIPPED rows; record and console committed.
+
+Tests: none run (record only).

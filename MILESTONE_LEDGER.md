@@ -128433,6 +128433,8 @@ vault `05-build/open-items.md` (CL-1470 and CL-1094 status cells).
 
 *Dated note under addendum 1850, 2026-12-23 (session A4, worktree wt-A4, F118 / CL-1470):* fix_blast `--commit 2638d22e` finished, exit 0: 0 moved beyond noise, 0 set aside; 2 appeared and 3 vanished, all five `HC.governance.assignments` SKIPPED rows that track the board's hands (EXTRA_HANDS.A8, RELEASED_OPEN of F355, F120, F182, F345), not this build; noise `HC.false_alarms` and SECOND_LOOK.F212; code differing from its base: only `scripts/mc_cl409_g4_intraday.py` and `tests/test_cl1470_pooled_b1.py` (record `artifacts/fix_blast/cl1470_2026-12-22.json`, console `research/cl1470/fix_blast.txt`). Nothing else moved. fix_blast `--commit 971b930a` (the budgets) is still RUNNING; its line follows.
 
+*Second dated note under addendum 1850, 2026-12-23 (A4, F118 / CL-1094 budgets):* the budgets blast at 971b930a is clean: before and after both rc 0 (4,470 s and 3,862 s); no check moved and none vanished. Thirty-three checks appeared, every one a STOPPED_HOLDER board row read SKIPPED, a reading of who holds which hand that the budget table cannot touch. Only the budget table and its test differ from fee2174a. Evidence: `research/cl1094/fix_blast_budgets.txt` and `artifacts/fix_blast/cl1094_budgets_2026-12-22.json`.
+
 ---
 
 ## Addendum 1865 — F04 / CL-1176, CL-1178 BUILT PROVISIONAL at 2efd0f3f: the bucket route sorts the members alive at each rebalance; CL-1177's diagnosis corrected by the park store; three asks (2026-12-22, session A1, worktree wt-A1)
