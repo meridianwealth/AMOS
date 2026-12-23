@@ -1,6 +1,6 @@
 # R-F257 vote reference — the machine probe's MACHINE/GATE vote compares two reference machines (four steps)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 Session A12, worktree wt-A12, F257-CLOSE-QUEUE-BACKLOG hand #12. The row is drafted for the door at
 `research/data/R-F257-reclose/fault_draft_vote_reference.json` (provisional id CL-1634; the door issues the real id
@@ -257,3 +257,29 @@ stands: the plants, twins, replay, overturn rule and seeds 257 and 1634, plus th
 - **A new plant, P7 (the gate grew a little more than the machine):** probe 1.5x, gate 2.0x, so 1.5 < 2.0/1.1 =
   1.82. It must read GATE. This keeps the tolerance from swallowing a gate that grew beyond the machine.
 - VOID rule as in section 4.
+
+## 7. Step 4 results after the repair (2026-12-23)
+
+**Simulation leg:** scripts/mc_f257_vote_reference.py
+
+**Read against the repair pre-registration at d313aaf09 (section 6) and the gate at e2f9fc6f6.** Record:
+`artifacts/f257_vote_reference/gate_20261223_repair_seeds_257_1634_fresh_20261223.json`. Console:
+`research/data/R-F257-vote/gate_run_repair.txt`.
+- **VERDICT GREEN. Seeds 257, 1634 and 20261223 (fresh) all PASS.**
+  - P1 reads MACHINE on every seed, the edge that voided section 5.
+  - P7 (probe 1.5x, gate 2x) reads GATE on every seed, so the tolerance does not swallow a gate that grew beyond
+    the machine.
+  - P2-P6 read as before, and today's reader is wrong on every plant on every seed. T1 prints no line, and T2
+    reads STEADY.
+- **Replay R: no overturn.** The words are unchanged from section 5 on the live record: no gate's ratio sat in
+  the new tolerance zone.
+- **Plants on the build:** `tests/test_f257_vote_reference.py` together with `tests/test_cl1087_machine_probe.py`:
+  19 collected, 19 passed (`research/data/R-F257-vote/plants_on_repair.txt`).
+
+**Agreement (final):** the code, record and research legs agree that the vote needs one reference, GREEN runs
+only, and a tolerance on its comparison (section 5 found the tolerance empirically; it is the band CL-1087
+already used). The legs still disagree on source 7 (B): whether any single-ratio vote can attribute per-gate
+noise. On our record the replay shows no flips, so the vote stands, and the overturn rule keeps watching through
+the 14-night read of the CL-1087 trial.
+
+**RULINGS:** R-F257-V-1 is PROVISIONAL, self-resolved under addendum 718, and is Hussain's to confirm.

@@ -1,0 +1,1076 @@
+{
+ "R24": {
+  "PREREG": "3150a3655",
+  "JITTER": 0.05,
+  "BAND": 1.1,
+  "MIN_RUNS": 3,
+  "RUNS_PER_SIDE": 5
+ },
+ "seeds": [
+  {
+   "seed": 257,
+   "rows": [
+    {
+     "plant": "P1",
+     "got": "scripts/mc_plant.py: MACHINE (since baseline 2026-12-08..2026-12-14: gate 2.04x, GREEN n 5/5; CPU 1.96x, FILE 1.98x); vs measured 2.99x (500 s, recorded 2026-10-28)",
+     "word": "MACHINE",
+     "want": "MACHINE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P2",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.05x, GREEN n 5/5; CPU 0.97x, FILE 1.00x); vs measured 3.05x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P3",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.00x, GREEN n 5/5; CPU 1.02x, FILE 1.00x); vs measured 0.99x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P4",
+     "got": "scripts/mc_plant.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 1/5; CPU 0.98x, FILE 1.00x); vs measured 1.95x (1000 s, recorded 2026-10-28)",
+     "word": "NO VOTE",
+     "want": "NO VOTE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P5",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.08x, GREEN n 5/5; CPU 0.98x, FILE n/a (load 4 slots)); vs measured 1.48x (1000 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P6",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.03x, GREEN n 5/5; CPU 0.99x, FILE 1.01x); vs measured 2.62x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P7",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.01x, GREEN n 5/5; CPU 1.49x, FILE 1.51x); vs measured 2.94x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "T1",
+     "got": "",
+     "word": "",
+     "want": "",
+     "right": true
+    },
+    {
+     "plant": "T2",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.99x, GREEN n 5/5; CPU 0.99x, FILE 1.00x); vs measured 0.98x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "seed": 1634,
+   "rows": [
+    {
+     "plant": "P1",
+     "got": "scripts/mc_plant.py: MACHINE (since baseline 2026-12-08..2026-12-14: gate 1.90x, GREEN n 5/5; CPU 1.97x, FILE 2.04x); vs measured 2.97x (500 s, recorded 2026-10-28)",
+     "word": "MACHINE",
+     "want": "MACHINE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P2",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.02x, GREEN n 5/5; CPU 0.99x, FILE 1.02x); vs measured 2.98x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P3",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.01x, GREEN n 5/5; CPU 1.01x, FILE 1.02x); vs measured 1.01x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P4",
+     "got": "scripts/mc_plant.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 1/5; CPU 1.00x, FILE 1.01x); vs measured 1.97x (1000 s, recorded 2026-10-28)",
+     "word": "NO VOTE",
+     "want": "NO VOTE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P5",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.00x, GREEN n 5/5; CPU 1.00x, FILE n/a (load 4 slots)); vs measured 1.50x (1000 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P6",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.00x, GREEN n 5/5; CPU 1.01x, FILE 0.99x); vs measured 2.55x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P7",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 1.91x, GREEN n 5/5; CPU 1.46x, FILE 1.48x); vs measured 2.97x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "T1",
+     "got": "",
+     "word": "",
+     "want": "",
+     "right": true
+    },
+    {
+     "plant": "T2",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.99x, GREEN n 5/5; CPU 0.98x, FILE 0.98x); vs measured 1.00x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "seed": 20261223,
+   "rows": [
+    {
+     "plant": "P1",
+     "got": "scripts/mc_plant.py: MACHINE (since baseline 2026-12-08..2026-12-14: gate 2.01x, GREEN n 5/5; CPU 1.97x, FILE 2.03x); vs measured 2.95x (500 s, recorded 2026-10-28)",
+     "word": "MACHINE",
+     "want": "MACHINE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P2",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 2.04x, GREEN n 5/5; CPU 1.00x, FILE 1.02x); vs measured 2.96x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P3",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.97x, GREEN n 5/5; CPU 0.98x, FILE 1.02x); vs measured 1.00x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P4",
+     "got": "scripts/mc_plant.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 1/5; CPU 1.00x, FILE 1.00x); vs measured 2.01x (1000 s, recorded 2026-10-28)",
+     "word": "NO VOTE",
+     "want": "NO VOTE",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P5",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 1.98x, GREEN n 5/5; CPU 0.99x, FILE n/a (load 4 slots)); vs measured 1.48x (1000 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P6",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.00x, GREEN n 5/5; CPU 1.01x, FILE 0.99x); vs measured 2.64x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true,
+     "naive": "GATE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "P7",
+     "got": "scripts/mc_plant.py: GATE (since baseline 2026-12-08..2026-12-14: gate 1.98x, GREEN n 5/5; CPU 1.45x, FILE 1.54x); vs measured 2.96x (500 s, recorded 2026-10-28)",
+     "word": "GATE",
+     "want": "GATE",
+     "right": true,
+     "naive": "MACHINE",
+     "naive_wrong": true
+    },
+    {
+     "plant": "T1",
+     "got": "",
+     "word": "",
+     "want": "",
+     "right": true
+    },
+    {
+     "plant": "T2",
+     "got": "scripts/mc_plant.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.97x, GREEN n 5/5; CPU 0.98x, FILE 1.00x); vs measured 1.01x (1000 s, recorded 2026-10-28)",
+     "word": "STEADY",
+     "want": "STEADY",
+     "right": true
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "replay": {
+  "gates": {
+   "scripts/mc_cl242_sitting_reach.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-20",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-21",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ],
+   "scripts/mc_cl460_label_drift.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-20",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-21",
+     "GATE"
+    ],
+    [
+     "2026-12-22",
+     "GATE"
+    ],
+    [
+     "2026-12-23",
+     "GATE"
+    ]
+   ],
+   "scripts/mc_executor.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f100_vault_readers.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f102_averaged_trading.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f12_station.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f21_commit_route.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f46_register_shape.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_f56_done_credit.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "GATE"
+    ],
+    [
+     "2026-12-20",
+     "GATE"
+    ],
+    [
+     "2026-12-21",
+     "GATE"
+    ],
+    [
+     "2026-12-22",
+     "GATE"
+    ],
+    [
+     "2026-12-23",
+     "GATE"
+    ]
+   ],
+   "scripts/mc_f91_session_accountability.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-20",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-21",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ],
+   "scripts/mc_hunt_by_shape.py": [
+    [
+     "2026-12-08",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-09",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-10",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-11",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-12",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-13",
+     "BASELINE FORMING"
+    ],
+    [
+     "2026-12-14",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-15",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-16",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-17",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-18",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-19",
+     "STEADY"
+    ],
+    [
+     "2026-12-20",
+     "STEADY"
+    ],
+    [
+     "2026-12-21",
+     "STEADY"
+    ],
+    [
+     "2026-12-22",
+     "STEADY"
+    ],
+    [
+     "2026-12-23",
+     "STEADY"
+    ]
+   ],
+   "scripts/mc_cl730_one_hand.py": [
+    [
+     "2026-12-19",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-20",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-21",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ],
+   "scripts/mc_cl405_receipt_chain_watch.py": [
+    [
+     "2026-12-21",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ],
+   "scripts/mc_cl607_heavy_gates.py": [
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ],
+   "scripts/mc_f151_hook_upkeep.py": [
+    [
+     "2026-12-22",
+     "GATE"
+    ],
+    [
+     "2026-12-23",
+     "GATE"
+    ]
+   ],
+   "scripts/mc_f247_wait_reserves.py": [
+    [
+     "2026-12-22",
+     "NO VOTE"
+    ],
+    [
+     "2026-12-23",
+     "NO VOTE"
+    ]
+   ]
+  },
+  "last_lines": {
+   "scripts/mc_cl242_sitting_reach.py": "scripts/mc_cl242_sitting_reach.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 0/0; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 1.10x (1021 s, recorded 2026-10-28)",
+   "scripts/mc_cl460_label_drift.py": "scripts/mc_cl460_label_drift.py: GATE (since baseline 2026-12-08..2026-12-14: gate 3.11x, GREEN n 40/6; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.75x (1892 s, recorded 2026-11-19)",
+   "scripts/mc_executor.py": "scripts/mc_executor.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.02x, GREEN n 9/9; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 1.13x (1116 s, recorded 2026-10-28)",
+   "scripts/mc_f100_vault_readers.py": "scripts/mc_f100_vault_readers.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.96x, GREEN n 11/8; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 2.13x (2410 s, recorded 2026-11-16)",
+   "scripts/mc_f102_averaged_trading.py": "scripts/mc_f102_averaged_trading.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.02x, GREEN n 10/5; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 2.02x (4335 s, recorded 2026-10-28)",
+   "scripts/mc_f12_station.py": "scripts/mc_f12_station.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.95x, GREEN n 9/7; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 2.18x (3142 s, recorded 2026-10-28)",
+   "scripts/mc_f21_commit_route.py": "scripts/mc_f21_commit_route.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 0.96x, GREEN n 12/7; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 1.20x (867 s, recorded 2026-10-28)",
+   "scripts/mc_f46_register_shape.py": "scripts/mc_f46_register_shape.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.07x, GREEN n 11/6; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.79x (1072 s, recorded 2026-10-28)",
+   "scripts/mc_f56_done_credit.py": "scripts/mc_f56_done_credit.py: GATE (since baseline 2026-12-08..2026-12-14: gate 1.30x, GREEN n 11/5; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.55x (1898 s, recorded 2026-10-28)",
+   "scripts/mc_f91_session_accountability.py": "scripts/mc_f91_session_accountability.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 1/45; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.86x (936 s, recorded 2026-11-18)",
+   "scripts/mc_hunt_by_shape.py": "scripts/mc_hunt_by_shape.py: STEADY (since baseline 2026-12-08..2026-12-14: gate 1.05x, GREEN n 9/7; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 1.78x (1723 s, recorded 2026-10-28)",
+   "scripts/mc_cl730_one_hand.py": "scripts/mc_cl730_one_hand.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 0/27; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 2.00x (589 s, recorded 2026-12-18)",
+   "scripts/mc_cl405_receipt_chain_watch.py": "scripts/mc_cl405_receipt_chain_watch.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 2/49; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.58x (1015 s, recorded 2026-12-07)",
+   "scripts/mc_cl607_heavy_gates.py": "scripts/mc_cl607_heavy_gates.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 0/6; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.05x (1603 s, recorded 2026-12-07)",
+   "scripts/mc_f151_hook_upkeep.py": "scripts/mc_f151_hook_upkeep.py: GATE (since baseline 2026-12-08..2026-12-14: gate 1.20x, GREEN n 29/7; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.85x (849 s, recorded 2026-12-07)",
+   "scripts/mc_f247_wait_reserves.py": "scripts/mc_f247_wait_reserves.py: NO VOTE (since baseline 2026-12-08..2026-12-14: gate n/a, GREEN n 0/5; CPU 1.03x, FILE n/a (load 4 slots)); vs measured 0.61x (1402 s, recorded 2026-12-07)"
+  },
+  "overturn": []
+ },
+ "verdict": "GREEN"
+}
