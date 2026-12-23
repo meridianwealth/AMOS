@@ -1,0 +1,8 @@
+# batch 16: the last settled rows, read whole by hand 2026-12-23 (session A13)
+CL-675	none	read whole: the cell records the build done and nothing owed: FIXED 2026-11-12, ledger addendum 1171, 86a323c8, verified by tests/test_cl673_rerun_pin_and_env.py
+CL-738	none	read whole: the cell records the build done (mc_f06 GREEN 16 checks) and nothing owed in its own scope; basket and bucket-screen labels are CL-758's, research/R-CL738-hold-f06-slots.md
+CL-1012	none	read whole: FIXED 2026-12-01, build 02b1e619, ledger addendum 1467; nothing owed in its own scope
+CL-1029	CL-1633	the budget half (R-CL1029-1, a per-step budget after 7 stamped nights) is carried by CL-1633 (OPEN, F275-NIGHTLY-STEP-BUDGET); the adoption wait is the release route's (ARCH-06 §28.D, CL-244)
+CL-1153	none	the remaining work is the provisional R-CL1153-1 (A'), carried by the presentation list: ADD-1779 reads unsettled in alerts/rulings.provisionals (run_on 2026-12-23) after CL-1523 (c3ad2bd0, addendum 1940); R-CL1459-1 refinement 1, PROVISIONAL
+CL-902	none	the provisional R-CL902-1 sits under ledger addendum 1390, whose presentation-list item ADD-1390 now reads SETTLED in alerts/rulings.provisionals (run_on 2026-12-23) after CL-1523 (c3ad2bd0, addendum 1940)
+CL-1247	none	the remaining work is the provisional R-CL1247-2 ("Hussain confirms or reverts"), carried by the presentation list: ADD-1825 reads unsettled in alerts/rulings.provisionals (run_on 2026-12-23) after CL-1523 (c3ad2bd0, addendum 1940); R-CL1459-1 refinement 1, PROVISIONAL
