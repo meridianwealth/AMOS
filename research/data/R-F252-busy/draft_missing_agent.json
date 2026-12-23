@@ -1,0 +1,13 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "cluster": "F252-HANDSOFF-LAUNCHER",
+ "fault": "**[GOVERNANCE]** A builder holding an open hand whose Claude session has vanished is never restarted or flagged: the launcher's pass skips it as 'no live agent bears the name' every tick and tells nobody, so the hand sits until a human notices",
+ "where": "`adaptive_apex/governance/launcher.py` (`decide`: `NO_AGENT`, recorded once per reason by `skip_worth_recording`) `tools/launcher.py` (`main`: a skip posts nothing)",
+ "today": "The session's hand is held by nobody working; the launch record carries one skip row and the board shows the hand OPEN.",
+ "evidence": "reported by amos-assistant 2026-12-23 ~20:30Z: A11's agent vanished before 19:35:02Z (the live launch record's skip row 'no live agent bears the name'); no notice was posted to anyone until Hussain asked 'A11 is dead for two hours?'; the assistant restarted it by hand at 20:28Z (job 6682922d). Measured on the live launch record ~20:35Z: no-agent skip rows also for A1, A2, A8, A10, A12, A13 (one row per reason change, so lower bounds), each recovered. Built bd52486d: launcher.missing_agent_due + tools/launcher.flag_missing, one agent_missing notice to amos-assistant per newest state row; nothing started.",
+ "why": "A vanished builder holding a hand blocks that hand's rows and its one-hand slot; the launcher's pass sees it every 10 minutes and is the natural place to say so.",
+ "class_comment": "a pass that observes a stalled state records it once and tells nobody",
+ "owner_module": "adaptive_apex/governance/launcher.py"
+}

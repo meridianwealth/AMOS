@@ -82,6 +82,19 @@ def _busy(session, live):
     return AS.busy_hands(session, jobs=jobs, open_of=open_of)
 
 
+def act_start(d, *, live, now, run=None, record=None) -> str:
+    """Addendum 1975 (RULED, "yes"): START a vanished builder holding a hand (`launcher.revive`): `claude --bg -n
+    <name> /build-method` in its bound tree, no stop (there is no agent), one row of the launch record counted
+    against the same caps. Its hand was already its own, so nothing is handed and nothing is given back."""
+    run = run or _run
+    record = record or L.record
+    rc, words = run(d.start_argv(), cwd=d.tree)
+    verb = L.STARTED if rc == 0 else L.FAILED
+    record(live, L.row_for(d, verb=verb, now=now, new_id=L.new_job_id(words) if rc == 0 else "", words=words))
+    print(f"  {verb.upper()} (revive): {d.session} in {d.tree}" + ("" if rc == 0 else f"; {words[-200:]}"))
+    return verb
+
+
 def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None):
     """F252 (A11, 2026-12-23): a builder holding a hand with NO live agent is flagged once to amos-assistant
     (`launcher.missing_agent_due`); nothing is started. Read-only (`post` False) prints what it would send."""
@@ -250,8 +263,16 @@ def main(argv=None) -> int:
             nudge(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
                   tree=trees.get(d.session, ""), post=a.run)
             if d.reason == L.NO_AGENT:
+                busy = _busy(d.session, live)
                 flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
-                             tree=trees.get(d.session, ""), post=a.run)
+                             tree=trees.get(d.session, ""), post=a.run, busy=busy)
+                r = L.revive(d.session, now=now, agents=agents, states=states, launches=launches, busy=busy,
+                             tree=trees.get(d.session, ""))
+                print(f"  revive: {'START' if r.launch else 'no'} - {r.reason}")
+                if r.launch and a.run:
+                    act_start(r, live=live, now=now)
+                    acted += 1
+                    continue
         if not a.run:
             continue
         if not d.launch:

@@ -224,3 +224,15 @@ states row at least `IDLE_S` old, is flagged ONCE per newest row to amos-assista
 starts nothing**: R-CL935-1 rules the stop and start of a declared, idle, LIVE session; starting one that has no
 agent is put to amos-assistant as a question, not built. Plants RED on HEAD 86cc60f2
 (`research/data/R-F252-busy/a11_plants_on_head.txt`); 46/46 on the two launcher files.
+
+## Dated addition, 2026-12-23 ~21:15Z: the start of a vanished hand-holder (RULED, addendum 1975)
+
+Hussain, "yes" (addendum 1975, relayed by amos-assistant): *"a bound builder session that holds an open hand and has
+no live agent is started by the launcher with `claude --bg -n <name> /build-method` in its bound tree, counted
+against the same day and night caps as any launch, with the agent_missing notice still sent"*. Built:
+`launcher.revive` (pure) and `tools/launcher.act_start`, called in the same pass for a NO_AGENT skip after the flag.
+No stop (there is no agent), no hand made or given back (the hand was already its own). Never twice on one newest
+state row; HELD after a failed start until a newer row; the same `NIGHT_CAP` / `DAY_CAP` count of attempts. No new
+number: the 10-minute floor is `IDLE_S`, the caps are R-CL935-1's as raised by addendum 1881. Plants RED on HEAD
+f5e4315f (`research/data/R-F252-busy/revive_plants_on_head.txt`); 50/50 on the two launcher files; read-only on the
+live stores no session is without an agent now (`revive_readonly_live.txt`).

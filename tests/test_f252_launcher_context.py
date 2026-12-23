@@ -368,3 +368,50 @@ def test_plant_the_pass_flags_a_missing_agent_to_the_assistant_and_read_only_pos
     assert T.flag_missing("A11", post=False, **args) is None and posted == []
     assert T.flag_missing("A11", post=True, **args)
     assert posted[0]["to"] == "amos-assistant" and posted[0]["kind"] == L.MISSING_KIND
+
+
+# ------------------------------------------------------------------ the start of a vanished hand-holder (addendum 1975)
+# RULED by Hussain, 2026-12-23, "yes": a bound builder holding an open hand with no live agent is started with
+# `claude --bg -n <name> /build-method` in its bound tree, counted against the same day and night caps.
+def _revive(states, agents=(), busy=BUSY_F04, launches=(), now="2026-12-23T19:35:02Z", session="A11", tree=None):
+    return L.revive(session, now=ts(now), agents=list(agents), states=states, launches=list(launches),
+                    busy=busy, tree=WT.format(session) if tree is None else tree)
+
+
+A11_ROW = declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")
+
+
+def test_plant_a_vanished_builder_holding_a_hand_is_started_without_a_stop():
+    d = _revive([A11_ROW])
+    assert d.launch and d.hand.cluster == "F04-SHAPE-MAP-COVERAGE" and d.reason.startswith(L.REVIVE)
+    assert d.start_argv() == ["claude", "--bg", "-n", "A11", "/build-method"]
+
+
+def test_twin_not_started_alive_handless_fresh_unbound_or_the_assistant():
+    assert not _revive([A11_ROW], agents=[agent("A11")]).launch                         # alive: decide's
+    assert not _revive([A11_ROW], busy=[]).launch                                       # no work held
+    assert not _revive([declared("A11", "2026-12-23T19:30:00Z", "u")]).launch           # under IDLE_S
+    assert not _revive([A11_ROW], tree="").launch                                       # no bound tree
+    asst = [declared("amos-assistant", "2026-12-23T18:00:00Z", "u")]
+    assert not _revive(asst, session="amos-assistant").launch
+
+
+def test_twin_the_same_caps_and_never_twice_on_one_newest_row():
+    started = {"session": "A11", "verb": L.STARTED, "at": "2026-12-23T19:00:00Z"}
+    assert not _revive([A11_ROW], launches=[started]).launch                            # already, after 18:27Z
+    day = [{"session": "A11", "verb": L.STARTED, "at": f"2026-12-23T1{h}:00:00Z"} for h in range(1, 6)]
+    old = declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")
+    d = _revive([old], launches=[dict(r, at=r["at"].replace("T1", "T0")) for r in day[:0]] + day[:5],
+                now="2026-12-23T19:35:02Z")
+    assert not d.launch and d.reason in (L.DAY_BOUND, L.LAUNCHED_ALREADY)
+    fail = {"session": "A11", "verb": L.FAILED, "at": "2026-12-23T19:00:00Z"}
+    assert not _revive([A11_ROW], launches=[fail]).launch and _revive([A11_ROW], launches=[fail]).reason == L.HELD
+
+
+def test_plant_the_edge_starts_a_revived_session_in_its_tree_and_records_it():
+    T = _edge()
+    w = _World()
+    d = _revive([A11_ROW])
+    T.act_start(d, live="LIVE", now=ts("2026-12-23T19:35:02Z"), run=w.run, record=w.record)
+    assert w.calls == [["claude", "--bg", "-n", "A11", "/build-method"]]
+    assert w.rows[0]["verb"] == L.STARTED and w.rows[0]["reason"].startswith(L.REVIVE)

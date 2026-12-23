@@ -385,6 +385,48 @@ def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], st
     return text, ref
 
 
+#: Addendum 1975, RULED by Hussain 2026-12-23, "yes": *"a bound builder session that holds an open hand and has no
+#: live agent is started by the launcher with `claude --bg -n <name> /build-method` in its bound tree, counted
+#: against the same day and night caps as any launch, with the agent_missing notice still sent"*.
+REVIVE = "REVIVE: no live agent and a held hand"
+
+
+def revive(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+           launches: Sequence[Mapping], busy: Sequence[Tuple[str, str]], tree: str) -> Decision:
+    """The START (no stop: there is no agent to stop) of a vanished builder holding a hand, or a SKIP with its
+    reason. Pure. Owed only when ALL hold: a builder with a bound tree (never amos-assistant); NO live agent bears
+    its name; it holds a hand still its work (`held_hand(busy)`); its newest states row is at least `IDLE_S` old; no
+    launch of it was STARTED after that row (never twice on one row); not HELD by a failed launch since that row;
+    and inside the same night or day cap as every launch (`NIGHT_CAP`, `DAY_CAP`)."""
+    if session == SS.ASSISTANT or not tree:
+        return Decision(session, False, EXCLUDED)
+    if any(a.get("name") == session for a in agents):
+        return Decision(session, False, "a live agent bears the name: decide's, not revive's")
+    hand = held_hand(busy)
+    if hand.kind != "handed":
+        return Decision(session, False, NO_HAND)
+    mine = [r for r in states if r.get("session") == session]
+    at = str((mine[-1] if mine else {}).get("at") or "")
+    if not at or now - epoch(at) < IDLE_S:
+        return Decision(session, False, NOT_IDLE_LONG)
+    since = epoch(at)
+    tries = _attempts(launches, session)
+    if any(epoch(str(r.get("at"))) >= since for r in tries if r.get("verb") == STARTED):
+        return Decision(session, False, LAUNCHED_ALREADY)
+    if any(epoch(str(r.get("at"))) >= since for r in tries if r.get("verb") == FAILED):
+        return Decision(session, False, HELD)
+    night = night_of(now)
+    if night is not None:
+        if sum(1 for r in tries if night_of(epoch(str(r.get("at")))) == night) >= NIGHT_CAP:
+            return Decision(session, False, NIGHT_BOUND)
+    elif DAY_CAP is not None:
+        day = day_of(now)
+        if sum(1 for r in tries if day_of(epoch(str(r.get("at")))) == day) >= DAY_CAP:
+            return Decision(session, False, DAY_BOUND)
+    return Decision(session, True, f"{REVIVE} onto {hand.cluster}", "", tree, hand,
+                    detail={"idle_s": now - since, "night": night})
+
+
 _BACKGROUNDED = re.compile(r"^\s*backgrounded\s*·\s*([0-9a-f]{6,})\b", re.M)
 
 

@@ -1,0 +1,6 @@
+on HEAD f5e4315f0:
+FAILED tests/test_f252_launcher_context.py::test_plant_a_vanished_builder_holding_a_hand_is_started_without_a_stop
+FAILED tests/test_f252_launcher_context.py::test_twin_not_started_alive_handless_fresh_unbound_or_the_assistant
+FAILED tests/test_f252_launcher_context.py::test_twin_the_same_caps_and_never_twice_on_one_newest_row
+FAILED tests/test_f252_launcher_context.py::test_plant_the_edge_starts_a_revived_session_in_its_tree_and_records_it
+4 failed, 30 passed in 4.37s
