@@ -304,3 +304,18 @@ What the void run shows, as reading only:
 - **P1 cannot be the partition:** it cannot join a 0.60 bloc at 0.70, and it halves the pairs.
 
 The run decides nothing. An amendment follows (section 6), pre-registered before its gate.
+
+## 6. Step 4 amendment 1: pre-registration (committed BEFORE its gate `scripts/mc_cl1569_patch_count_a1.py` exists)
+
+**Simulation leg:** scripts/mc_cl1569_patch_count_a1.py
+
+**What changes, and only this.** One world is added, and the RED plant moves to it.
+- **W-B12T**: 12 blocs of 4, within **0.90**, between 0.15. R1 basis: **derived from data**. Step 1's M2 measured the tail estimator at 0.725 (Gaussian) and 0.81 (t4) for a true 0.90, both below 0.85, so this is the tightest within-value from M2 at which today's cut still joins nothing. It is the world in which the row's defect, a bloc 0.85 cannot see, is planted.
+- **RED plant (replaces section 4.5's):** C0 must FAIL D1 on W-B12T, on both seeds.
+- **Partition truth on W-B12T:** the 12 blocs. It is scored and REPORTED. D3 stays as pre-registered on W-IND, W-B4, W-B12 and W-B24.
+
+**What does NOT change:** the truth (4.2, α_p = 0.05/48, 200,000 draws), the band ln 1.5, D1 to D4 (D1 now over SEVEN worlds, the added one included), the estimators and partitions, 8 draws per world per seed, fixed seed 20261223 and a fresh seed. The GREEN, ORACLE and CONSTANT plants are unchanged.
+
+**The gate under test** is `scripts/mc_cl1569_patch_count.py` at git blob 9e15a6988bcbb6918e7c2eafb441628fed55577f (the corrected file at bab6e4b2f). The amendment's own gate is a wrapper that imports it unchanged, adds W-B12T and applies the plants above. Section 5's void run is NOT pooled with this one. Every world is re-run on both seeds.
+
+**What this does not cure, stated now:** whether the multiplicity truth at the Bonferroni level is the right denominator for P-R15 (4.6). Section 5.1 shows it makes moderate correlation nearly free. That is a question for Hussain, not for this gate.
