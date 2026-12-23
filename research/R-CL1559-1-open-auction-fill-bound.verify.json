@@ -1,0 +1,557 @@
+{
+ "version": 1,
+ "note": "research/R-CL1559-1-open-auction-fill-bound.md",
+ "claims": [
+  {
+   "key": "02caaa45cac53b5a",
+   "claim": "On the last 500 days of T2's names that limit binds on 1 entry in 13,500 (AMD's +37.5% open on 2025-10-06 on the declared names); an unfilled entry is recorded as a miss.\" Default if unanswered: O0, today's market-on-open, unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1559-1/step1_run.txt",
+   "why": "1 in 13,500 binding; AMD +37.5% on 2025-10-06",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "03a339699ed68a5c",
+   "claim": "Agreement: the store (1 binding open in 13,500 roster gaps, 0 in 13,500, 1 in 5,000), the venue's documented rule (B, IBKR and NYSE: a LOO executes at the limit or better or is cancelled) and the code (the session is decided in one place; a",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O1' misses 1/13500 W, 0 H, 1/5000 D match",
+   "run": "b11e7c50-f483-4064-87a6-22a34a11209b"
+  },
+  {
+   "key": "0862d281bdad5136",
+   "claim": "CL-493 records the MISS either way.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "CL-493 records MISS; only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "09db251ce0f73c50",
+   "claim": "R-CL286-1 (the realtime feed) is untouched: O1' reads no pre-market price.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "R-CL286-1 untouched stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "0fa1801cdb903b01",
+   "claim": "The rate is uncertain in its digits, but the bar is 7 in 13,500 (W, H) and 2.5 in 5,000 (D).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "0.05% of 13,500 and 5,000 gives 6.75 and 2.5",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "210bb3268d59d4ef",
+   "claim": "Against that, O0 paid 6.1 and 17.5 points above the band on those two fills.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/cache/AMD_US_ohlcv.csv",
+   "why": "26.1-20=6.1 and 37.5-20=17.5 points",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "29b8b3e951f56c4a",
+   "claim": "A settled ruling it re-opens: R-CL479-2 item 1 (\"market-on-open, unchanged\"), for BUY entries only.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "R-CL479-2 re-open stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "2b1ecc2003118ea8",
+   "claim": "O1' is recommended over it because the bound costs one order-type field on auction entries only, fails closed, re-uses a ruled number, and turns the one unbounded price on T2's entry path into a bounded one;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Argumentative rationale, only in the note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "2bdc57d575144bcb",
+   "claim": "NYSE 13(c)(3)'s \"opens on a quote\": both a LOO and a MOO are cancelled;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "NYSE 13(c)(3) reading only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "2c7a086fe155ac19",
+   "claim": "Verdict GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "verdict field is GREEN",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "366b287e7993faff",
+   "claim": "Record artifacts/mc_cl1559_1_loo_band.json; output research/data/R-CL1559-1/gate_run_1.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "Record and gate_run_1.txt both exist",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "3ca3f0916fd63e37",
+   "claim": "an open above the limit is cancelled by the venue (B, NYSE Rule 13(c)(3);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "NYSE rule cited only inside research note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "4664c82e1dfe4124",
+   "claim": "B, IBKR), and CL-493's re-read records it as a MISS with the venue's word, never a dropped signal;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "CL-493 MISS recording not confirmed in code",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Step-3 label only in research note; step 4 appended later",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "595d474d5f6f76de",
+   "claim": "Uncounted trials: step 1's 10 exploratory reads are counted (§4).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Step-1 trial counting stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "5c9a7c5e737d7db9",
+   "claim": "Four-step: step 4 of 4, results. One run of scripts/mc_cl1559_1_loo_band.py (the gate's counted run 1), seeds 1559, 20261223 and the fresh 166920756, on the live tree's store.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "Seeds 1559, 20261223, 166920756 recorded in gate record",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "5d67d6428aea2d64",
+   "claim": "A halted open: CL-492's INACTIVE as terminal applies to both.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "CL-492 INACTIVE terminal only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "5fd818c31f059e60",
+   "claim": "arm: O3-20; H1 buys missed, W / H / D (tick 0.01): 1 / 0 / 1; H2: real buys filled above 1.20 d; +25/50/100% plants filled (of 81,000): 0; 0; H3 sells missed (of 150,000): 54,000, RED as registered; holds: H1 H2 H4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O3-20 H1 1/0/1, H2 0/0, H3 54000 red",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "60c1f036ed4abc07",
+   "claim": "Simulation leg (planted run): scripts/mc_cl1559_1_loo_band.py.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1559_1_loo_band.py",
+   "why": "Script exists; docstring describes seeded plant simulation",
+   "run": "b11e7c50-f483-4064-87a6-22a34a11209b"
+  },
+  {
+   "key": "638a00d3ef6f98cc",
+   "claim": "The same counts hold on ticks 0.005 and 0.0001 (the record carries each).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "Same counts at @0.005 and @0.0001 keys",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "643a5e7e43c43d54",
+   "claim": "Plants +25%, +50% and +100% opens RED O0 (all 81,000 filled above the band); -25% and -50% opens RED O3-20 (54,000 exits missed); the real gaps of W, H and D GREEN on O1' (1, 0 and 1 missed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O0 81000 filled; O3-20 54000 sells missed; O1' 1/0/1",
+   "run": "b11e7c50-f483-4064-87a6-22a34a11209b"
+  },
+  {
+   "key": "69ef8af1863f53cb",
+   "claim": "Small N per cell: the misses are 1, 0 and 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O1' misses 1, 0, 1 across W, H, D",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "6c8ff1b4a2c34a59",
+   "claim": "IBKR's Nasdaq 09:28 ET cutoff: LAST_SUBMIT is 09:20 ET; unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "LAST_SUBMIT 09:20 ET not checked in code",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "6ce2fa45e7ba759b",
+   "claim": "arm: O2-5; H1 buys missed, W / H / D (tick 0.01): 80 / 32 / 28 (0.59% / 0.24% / 0.56%), RED as registered; H2: real buys filled above 1.20 d; +25/50/100% plants filled (of 81,000): 0; 0; H3 sells missed (of 150,000): 0; holds: H2 H3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O2-5 misses 80/32/28; H1 and H4 red",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "6cedee4a31f2093d",
+   "claim": "Hussain is asked the question below; nothing is built before he answers.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Ledger says four steps owed; wording only in note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "804ac409d9130b2b",
+   "claim": "It leaves the trade set as R-CL479-2 ruled it: at this band the strategy's entries are the same on 13,499 of 13,500 days, so it is a catastrophe bound, not the gap logic that ruling excluded.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "W same-trades 13,499 of 13,500 on O1'",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "8425704cc19e9f4b",
+   "claim": "NYSE Rule 15's delayed open (indication beyond 5%): a LOO waits for the open like a MOO, so a delayed open changes nothing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "NYSE Rule 15 reading only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "852c5454ee13dc77",
+   "claim": "Why not O0 (today), the honest case for it: the exchange itself does not refuse a gap (B, NYSE Rule 15); the expected cost beyond 20% is 0.045 to 0.35 bp per entry; the size is already bounded (CL-1372); and the one missed entry in the stor",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Bp figures in step1 output; NYSE, CL-1372 unchecked",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "8caebaa30621d559",
+   "claim": "It does not re-open that ruling's question: R-CL479-2 asked whether gap logic at 0.5-2% improves execution and found no evidence; this asks for a bound that binds once in thousands of entries.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "R-CL479-2's question characterisation only in note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "8eb83f7cfd73e559",
+   "claim": "Send it instead as a limit-on-open at 20% above the decision price, the band you ruled for the send (CL-1510), so an entry never fills more than 20% above the price it was decided at; exits stay market-on-open?",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Ask text exists only in the research note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "90497d98d6fb9c82",
+   "claim": "Legs: W 13,500 and H 13,500 gaps (27 of 34 roster series; the seven without an OHLCV cache named in step 1), D 5,000.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "legs_n 13500/13500/5000; 27 used, 7 absent",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "9599d9f12db7b160",
+   "claim": "AMD.US +37.5% in D) counted once per tick.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/cache/AMD_US_ohlcv.csv",
+   "why": "AMD open 226.445 vs 164.67 = +37.5%; LRCX +26.1%",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "96cf06799699be16",
+   "claim": "This is the gate's run 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Run-1 status stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "9b241d7810e36082",
+   "claim": "CL-493's re-read already records a venue cancellation as a MISS, so the build re-uses it rather than adding a resolver.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "CL-493 MISS behaviour stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "a0a5adaf167b4c6d",
+   "claim": "The band was not fitted here; it was ruled under R-CL1510-1 on a different object (the close-to-close move), and this gate only checks it on the open.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "R-CL1510-1 ruling stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "a19a902d8ac6f5b7",
+   "claim": "Its cost is the forgone entry on a gap above 20%; the one in W (LRCX +26.1%) and the one in D (AMD +37.5%) were real news opens.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/cache/AMD_US_ohlcv.csv",
+   "why": "LRCX and AMD gaps above 20% confirmed in cache",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "a1b1d7632b454531",
+   "claim": "R-CL1510-1's band is re-used, not re-opened.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Band reuse stated only in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "b4256db3e8f9c299",
+   "claim": "0.20 is QUOTE_DECISION_BAND, RULED under R-CL1510-1 (addendum 1949) for the same object, the distance between a T2 entry's price and its decision price.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addenda 1949/1954: band 0.20 ruled under R-CL1510-1",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "be039022764c4179",
+   "claim": "an open at or below the limit fills at the opening price, as a MOO would (the limit only binds above it);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Venue behaviour quoted from external docs in note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "bee35674452a69ab",
+   "claim": "No O1' limit lay off the grid (L in (1.20 d - t, 1.20 d] on all ~~27,000 plant rows x 3 ticks~~ 9,000 plant rows (3 seeds x 3,000) x 3 ticks, 27,000 limits).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1559_1_loo_band.py",
+   "why": "3x3000 rows x3 ticks=27,000; off_grid 0",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "c04ed58d6d4260c3",
+   "claim": "Break-test, the method's seven items (addendum 411):",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Section heading in note; addendum 411 not read",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "c16e8d4f9116f217",
+   "claim": "The thin cell is named: no LSE name gapped beyond 8.6% in D, so the LSE side of the bound is untested by a binding case.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "8.6% LSE max gap only stated in note",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "c5501e603753efe3",
+   "claim": "The settled ruling, named: O1' changes item 1 of R-CL479-2 (\"market-on-open, unchanged\") for BUY entries.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL479-2 item 1 market-on-open unchanged is in ledger",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "c72fcabaa00a41a1",
+   "claim": "Its fit to this use is derived from data: on the open, it binds on 1 of 13,500 roster gaps in W, 0 of 13,500 in H, and 1 of 5,000 on the five declared auction listings (step 1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O1' misses 1/0 of 13,500 and 1 of 5,000",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "ca251eec79a41b2b",
+   "claim": "Own measurement: derived from data on the live tree's data/cache/_ohlcv.csv for T2's roster as data/tester/t2_status.json names it and for the five instruments order_session.LISTINGS declares with an opening auction (§1, and this run).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1559_1_loo_band.py",
+   "why": "Docstring names the store; roster and LISTINGS not checked",
+   "run": "b11e7c50-f483-4064-87a6-22a34a11209b"
+  },
+  {
+   "key": "cceb4fb74c39853e",
+   "claim": "27,000 is rows x ticks\".) H4: O1' fills the same real buys at the same price as O0 on 99.993% (W), 100% (H) and 99.98% (D).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "H4 shares 0.99993, 1.0, 0.9998 match O0",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "da430907eb563151",
+   "claim": "The ask for Hussain (one question): \"A T2 entry sent after the close goes to the opening auction as a market-on-open order, which fills at whatever the open prints.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Ask text exists only in the research note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "dc90620c486c7fc9",
+   "claim": "Recommendation: O1', a buy limit-on-open at the RULED 20% band, exits unchanged. When order_session.resolve returns NEXT_OPEN_AUCTION for an ENTRY (a BUY), the order goes as order_type LMT with tif OPG and a limit of the decision price x (1",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Recommendation text only in note; code still MKT/OPG",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "e42ce5df7fb62368",
+   "claim": "O0's 6 real buys filled above the band are the ~~3~~ 2 gaps above 20% (corrected 2026-12-23, session A3, on re-reading the record: W 1, H 0, D 1, so two gaps x three ticks) (LRCX.US +26.1% in W;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O0 six buys above band; W1 H0 D1 misses",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "e98e22e00bd5d665",
+   "claim": "It makes ONE invariant hold on the whole T2 entry path: no entry executes more than 20% from its decision price, whether the price is read at the send (CL-1510) or printed at the cross (here).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Invariant claim about unbuilt mechanism, gate H2 supports",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "ef27cc2113deee57",
+   "claim": "(Corrected 2026-12-23, session A3, after V1 read it WRONG: \"9,000 plant rows (3 seeds x 3000);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1559_1_loo_band.py",
+   "why": "N_PLANT 3000, 3 seeds; 27,000 is rows x ticks",
+   "run": "edff547f-75f4-427e-ad27-c378f0d8d86f"
+  },
+  {
+   "key": "f09a91a9970ff12c",
+   "claim": "They disagree on whether a bound is wanted. NYSE Rule 15 treats a large gap as a price to be discovered and published, not refused, and R-CL479-2 ruled market-on-open for US names; the store says the bound almost never binds, which is the c",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL479-2 MOO ruling confirmed; Rule 15 and weighing are interpretation",
+   "run": "b11e7c50-f483-4064-87a6-22a34a11209b"
+  },
+  {
+   "key": "f4871b311b5cc254",
+   "claim": "arm: O1' (recommended); H1 buys missed, W / H / D (tick 0.01): 1 / 0 / 1 (0.007% / 0 / 0.020%); H2: real buys filled above 1.20 d; +25/50/100% plants filled (of 81,000): 0; 0; H3 sells missed (of 150,000): 0; holds: H1 H2 H3 H4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O1' misses 1/0/1; H2 and H3 zero; all hold",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "f5a8c6ab5f47f017",
+   "claim": "O3 rejected), and so do IN_SESSION and CONTINUOUS orders: those fill at a live price that CL-1510's band already checked at the send;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-1-open-auction-fill-bound.md",
+   "why": "Design statement only in note",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  },
+  {
+   "key": "f620dfb13b68e776",
+   "claim": "arm: O0; H1 buys missed, W / H / D (tick 0.01): 0 / 0 / 0; H2: real buys filled above 1.20 d; +25/50/100% plants filled (of 81,000): 6; 81,000, RED as registered; H3 sells missed (of 150,000): 0; holds: H1 H3 H4",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_1_loo_band.json",
+   "why": "O0 H2: 6 real, 81,000 plants filled; red",
+   "run": "9270b973-5982-4c20-a6d1-14a2bce9e509"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "69f787ed-c3f7-4ab4-b2b0-397d9d267b82",
+   "cost_usd": 0.39443300000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "a87c36b9-33f8-4698-9dab-d8fc2f083b11",
+   "cost_usd": 0.3398914,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "11e3ef64-f8d5-4dea-9d38-f679b1b243d8",
+   "cost_usd": 0.2541954,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 4,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "9270b973-5982-4c20-a6d1-14a2bce9e509",
+   "cost_usd": 0.405863,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "edff547f-75f4-427e-ad27-c378f0d8d86f",
+   "cost_usd": 0.3548921,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "b11e7c50-f483-4064-87a6-22a34a11209b",
+   "cost_usd": 0.2523574,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

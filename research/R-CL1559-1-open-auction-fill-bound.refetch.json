@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "note": "research/R-CL1559-1-open-auction-fill-bound.md",
+ "rows": [
+  {
+   "key": "1f72faaa6241e711",
+   "url": "https://www.nyse.com/publicdocs/nyse/regulation/nyse/NYSE_Rules.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "NYSE PDF exceeds 10MB fetch limit; no text read",
+   "run": "1c497bc6-f499-43c2-b240-b972f18da632"
+  },
+  {
+   "key": "8148f2dc219aedfd",
+   "url": "https://www.interactivebrokers.com/en/trading/orders/loo.php",
+   "verdict": "UNFETCHABLE",
+   "why": "IBKR page returned HTTP 403 Forbidden",
+   "run": "1c497bc6-f499-43c2-b240-b972f18da632"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1c497bc6-f499-43c2-b240-b972f18da632",
+   "cost_usd": 0.0897714,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

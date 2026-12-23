@@ -249,10 +249,10 @@ step 1), D 5,000. **Verdict GREEN.**
 | O3-20 | 1 / 0 / 1 | 0; 0 | **54,000, RED as registered** | H1 H2 H4 |
 
 The same counts hold on ticks 0.005 and 0.0001 (the record carries each). No O1' limit lay off the
-grid (L in (1.20 d - t, 1.20 d] on all 27,000 plant rows x 3 ticks). H4: O1' fills the same real
+grid (L in (1.20 d - t, 1.20 d] on all ~~27,000 plant rows x 3 ticks~~ 9,000 plant rows (3 seeds x 3,000) x 3 ticks, 27,000 limits). *(Corrected 2026-12-23, session A3, after V1 read it WRONG: "9,000 plant rows (3 seeds x 3000); 27,000 is rows x ticks".)* H4: O1' fills the same real
 buys at the same price as O0 on 99.993% (W), 100% (H) and 99.98% (D).
 
-O0's 6 real buys filled above the band are the 3 gaps above 20% (LRCX.US +26.1% in W; AMD.US
+O0's 6 real buys filled above the band are the ~~3~~ 2 gaps above 20% *(corrected 2026-12-23, session A3, on re-reading the record: W 1, H 0, D 1, so two gaps x three ticks)* (LRCX.US +26.1% in W; AMD.US
 +37.5% in D) counted once per tick.
 
 **Decision, by the rule of §4:** O1' is presented as recommended.
