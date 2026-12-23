@@ -60,3 +60,19 @@ Refinements:
 1. **The ruling asked of Hussain is narrow:** confirm the rate for unregistered cells as a stated limit (O1). The build stays as it is.
 2. **O5 is engineering's to build only if step 4's gate shows the imputation tracks registered cells** (a leave-one-out on the registered schedules). Otherwise it is dropped and the limit stands.
 3. **The record's two recommendations are reconciled here.** The re-judge's "interim re-derived per order" is superseded, for the reason above (R4 clause (c)), and that supersession is itself part of the ask.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1530_imputed_charge.py`, committed ALONE after this section and before its results. It reads `execution/cost_registry.build_default_registry()` and changes nothing. It tests step 3's condition for O5: does a per-order cost imputed from a measured neighbour track the truth better than the rate does, on schedules where the truth is KNOWN?
+
+- **The world:** every registered schedule current on 2026-12-23 (`effective_to` open or later) whose venue and `asset_class` have at least one OTHER current schedule. The truth for a schedule is its own `price(side, size)` total, in bps per side.
+- **Leave-one-out:** each such schedule is held out. Its **O5 imputation** is the per-side bps of the nearest other current schedule of the same venue and asset class at the same size, where nearest means the smallest absolute difference in `spread_bps`. Ties take the lower `schedule_id`.
+- **Its O1 rate** is the held-out schedule's own per-side bps at USD 5,000 (the creation notional), applied unchanged at the smaller size: a rate charged at a size it was not computed at.
+- **Sizes:** USD 5,000 (the creation notional) and USD 1,000 (a 0.2 partial step of a 5-member station, CL-361's case), buy side.
+- **K1 (the condition):** median absolute error, in bps, at USD 1,000. O5 PASSES when its median is below O1's.
+- **K2 (reported):** the same at USD 5,000, where O1 is exact by construction, and the share of schedules O5 leaves within 5 bps.
+- **K3 (coverage, reported):** how many current schedules have a same venue and class neighbour at all. O5 cannot impute where none exists.
+- **P1 (plant):** a held-out schedule with a planted USD 2.00 flat minimum and its twin without: O1's error at USD 1,000 must be about 40 bps larger on the plant (2.00 / 1,000 is 20 bps a side, charged against a rate set at 5,000). That shows the metric sees the minimum.
+- **T1 (twin):** a schedule with no flat component reads the same O1 error at both sizes, within 1 bp, apart from impact.
+- **Seeds:** the replay is deterministic. A bootstrap over schedules reports K1's median difference with a 95% interval on fixed seeds 1530 and 15301 and one fresh `--seed`, and decides nothing.
+- **Materiality:** if K1 fails (O5 no better than O1 at USD 1,000), O5 is dropped and the recommendation is O1 alone, a stated limit.
