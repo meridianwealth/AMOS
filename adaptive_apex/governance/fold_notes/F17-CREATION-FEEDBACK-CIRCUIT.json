@@ -1,11 +1,13 @@
 {
- "addendum": 1719,
+ "addendum": 1968,
  "cluster": "F17-CREATION-FEEDBACK-CIRCUIT",
  "dispositions": {
   "1138": "DONE",
   "1146": "DONE",
-  "1211": "DONE"
+  "1211": "DONE",
+  "1624": "DONE",
+  "1625": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A9"
+ "session": "A10"
 }
