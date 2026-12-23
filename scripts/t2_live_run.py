@@ -1527,7 +1527,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     # instruments HELD, read from the series the leg is priced on (`t0_parity.held_series`, the cache file
     # `_price_of` reads) on the path's own bar dates and over the SAME steps as `rets` (the a > 0 filter). Never
     # `consumed_bars.jsonl`, whose closed bars the vendor restates (CL-1500). A hole in any leg's closes leaves the
-    # benchmark UNMEASURED, which `evidence_sizing` sizes zero on a timing route: no number stands in.
+    # benchmark UNMEASURED: no number stands in, and `evidence_sizing._against_the_hold` KEEPS the record as sized
+    # against cash, its basis saying "timing edge UNMEASURED" (addendum 1844; a hole never sizes zero). CL-1554,
+    # 2026-12-23: this line said a hole sized the record ZERO, the opposite of what the owner does.
     _timing = str(s.get("family") or "") != "buy_and_hold"
     _bench = None
     if _timing:

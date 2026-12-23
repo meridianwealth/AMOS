@@ -147,3 +147,25 @@ def test_benchmark_over_bars_reads_each_step_and_refuses_a_gap():
     assert got == pytest.approx([(0.10 + 0.0) / 2, (-0.10 + 0.10) / 2])
     closes["B"].pop("2026-01-02")
     assert ES.benchmark_over_bars(dates, closes) is None
+
+
+def _runner_comment_above_timing(text: str) -> str:
+    """The F284 comment block directly above `_timing = ...` in `_budget_for`, joined into one line."""
+    lines = text.splitlines()
+    i = next(k for k, ln in enumerate(lines) if ln.strip().startswith("_timing = "))
+    block = []
+    while i > 0 and lines[i - 1].strip().startswith("#"):
+        i -= 1
+        block.insert(0, lines[i].strip().lstrip("#").strip())
+    return " ".join(block)
+
+
+def test_cl1554_runner_comment_says_a_benchmark_hole_keeps_the_cash_sized_record():
+    """CL-1554 (2026-12-23, session A7): the runner said a benchmark hole is one "which `evidence_sizing` sizes
+    zero on a timing route"; the owner (`_against_the_hold`, addendum 1844) keeps the record sized against cash.
+    The twin is `test_plant_timing_route_without_a_benchmark_says_the_edge_is_unmeasured` (the behaviour)."""
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "scripts" / "t2_live_run.py").read_text(encoding="utf-8")
+    said = _runner_comment_above_timing(src)
+    assert "sizes zero on a timing route" not in said
+    assert "sized against cash" in said and "timing edge UNMEASURED" in said
