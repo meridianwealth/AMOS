@@ -1,0 +1,73 @@
+{
+ "failure_rows": 7163,
+ "counts": {
+  "judged": 6993,
+  "g1_all_doors_pass": 22,
+  "g1_pass_and_kc4_fail": 18,
+  "g1_pass_and_p<=0.1": 10,
+  "g1_pass_and_p<=0.2": 18,
+  "g1_pass_and_p<=0.5": 22,
+  "any_p<=0.10": 2088,
+  "final_pass_in_failures (BHY-refused or other)": 0
+ },
+ "judged_by_month": {
+  "2022-01": 9,
+  "2022-02": 1,
+  "2022-05": 1,
+  "2022-06": 1,
+  "2022-07": 1,
+  "2022-09": 1,
+  "2022-10": 3,
+  "2023-01": 1,
+  "2023-06": 3,
+  "2023-09": 1,
+  "2024-02": 2,
+  "2024-09": 1,
+  "2024-10": 1,
+  "2024-12": 7,
+  "2025-03": 1,
+  "2025-04": 5,
+  "2025-07": 1,
+  "2025-11": 1,
+  "2025-12": 2,
+  "2026-03": 1,
+  "2026-04": 13,
+  "2026-05": 1,
+  "2026-08": 380,
+  "2026-09": 4521,
+  "2026-10": 672,
+  "2026-11": 1216,
+  "2026-12": 146
+ },
+ "pending_rows": 2,
+ "pass_rows": 57,
+ "tester_registry_rows": 49,
+ "registry_status": {
+  "None": 49
+ },
+ "t1_distinct_strategies": 49,
+ "t1_last_day": ""
+}
+{
+ "p<=0.10_rows_door_failed": {
+  "sample_sufficiency": 1878,
+  "kc3_fragility": 1705,
+  "kc1_risk_gate": 1403,
+  "kc2_return_floor": 1282,
+  "cost_speed_limit": 524,
+  "parameter_plateau": 123
+ },
+ "p<=0.10_rows_failing_exactly_one_door": {
+  "sample_sufficiency": 170,
+  "kc3_fragility": 23,
+  "cost_speed_limit": 9
+ },
+ "sample_sufficiency_value_over_threshold_quartiles": [
+  0.0,
+  0.06495670918286718,
+  0.24767845803748115,
+  0.5841730796358217,
+  6.729645708842632
+ ],
+ "n_with_ss_values": 902
+}
