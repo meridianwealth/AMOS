@@ -132578,3 +132578,16 @@ LEFTOVERS:
 - R-CL1459-1 refinement 1 (none read as list-carried) awaits Hussain — `LIMIT — provisional with Hussain via amos-assistant`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the batches above); `research/R-CL1459-settled-residual-backlog.md`, `research/data/R-CL1459/` (reads, batches, drafts, helpers).
+
+## Addendum 1991 — R-CL1633-1 (CL-1633) RULED by Hussain: Option F. The health nightly's receipt goes AMBER when the last stamped night used more than 75% of its task's own limit, read from the task; no budget on any single step (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A9's four-step note `research/R-CL1633-nightly-step-budget.md` (gate `scripts/mc_cl1633_step_budget.py`, pre-registered 1466847c, committed alone bc22c154, results 37d25343; restated for PT5H by dated note 0f5c9d96; READY on `tools/ask_readiness.py` at cef55bc2 and again at the moment of recording). First put to him at PT3H: 17 stamped nights 2026-12-04 to 12-23, step 6za 78% of every night, growth in the other 55 steps; E (a 6za cap) failed C2, C4 and C5 and was dropped as pre-registered; F (AMBER above 75% of the limit) passed, 0 AMBERs on 360,000 healthy nights and a warning before the first cut in 99.5-100% of trending paths. He asked "what is the set time limit?" and "why do we have a time limit?", then raised the limit to PT5H (addendum 1986). A9 restated F against the task's own limit (13500 s under PT5H): the basis, the worst night-to-night rise on record (2244 s) inside the 25% the line leaves, now has 4500 s; the longest night (7516 s) is 42% of PT5H, so F would have fired on none of the 17 nights; the gate's scored evidence was at PT3H, and an indicative PT5H re-run (not scored) found no planted scenario reaching 5 h, so the case rests on the margin basis plus the PT3H gate. His answer, verbatim: "option f approved".*
+
+RULINGS: R-CL1633-1 (CL-1633) — RULED by Hussain, 2026-12-23: *"option f approved"* (F as restated: the nightly's own receipt reads AMBER when the last stamped night used more than 75% of the scheduled task's own ExecutionTimeLimit, read from the task, 13500 s under PT5H and moving with any later change to the limit; no per-step budget; CL-434 (A)'s whole-run bound, now PT5H, unchanged.)
+
+**Basis.** 75% derived from data: the worst night-to-night rise on record, 2244 s (n = 17 stamped nights), must fit inside the remaining 25% of the limit; the limit itself is his figure (addendum 1986).
+
+LEFTOVERS:
+- build F in the nightly's receipt (read the task's limit, AMBER above 75% of it, the night's own length and the limit named on the line) — `CL-1633`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
