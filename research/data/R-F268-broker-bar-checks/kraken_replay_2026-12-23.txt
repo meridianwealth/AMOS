@@ -1,0 +1,6 @@
+Real Kraken public OHLC answers (interval 60, fetched 2026-12-23 ~21:30Z, default keys), replayed through the CL-1344 reader
+BTC-USD.CC asked XBTUSD key XXBTZUSD sha256 377f80181c7b rows 721 kept 720 dropped_open 1
+ETH-USD.CC asked ETHUSD key XETHZUSD sha256 51b3ac0dc2bd rows 721 kept 720 dropped_open 1
+XRP-USD.CC asked XRPUSD key XXRPZUSD sha256 06cc89701ce3 rows 721 kept 720 dropped_open 1
+SOL-USD.CC asked SOLUSD key SOLUSD sha256 6547884e50f8 rows 721 kept 720 dropped_open 1
+assetVersion=1 keys measured the same session: BTC/USD ETH/USD XRP/USD SOL/USD (not used by the build)

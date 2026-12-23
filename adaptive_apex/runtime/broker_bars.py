@@ -34,6 +34,7 @@ order, no account, no key.
 from __future__ import annotations
 
 import datetime as _dt
+import math
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple
 
@@ -139,6 +140,23 @@ def kraken_pair(symbol: str) -> str:
     return KRAKEN_BASE.get(base, base) + quote
 
 
+def kraken_series_key(symbol: str) -> str:
+    """The key Kraken gives the one OHLC series for `symbol` (F268 / CL-1344).
+
+    Kraken's OHLC page (docs.kraken.com, get-ohlc-data, read whole 2026-12-23):
+    *"Pair keys use the internal format (`XXBTZUSD`)"*. No rule rebuilds that
+    legacy X/Z form from the symbol, so it is DECLARED, in the one place the
+    estate already declares it: `kraken_depth_adapter.PAIR_CODES`. A pair listed
+    there answers under its code. Any other pair answers under the name it was
+    asked by. Measured the same day on the public endpoint: XBTUSD, ETHUSD and
+    XRPUSD answered under XXBTZUSD, XETHZUSD and XXRPZUSD, and SOLUSD under
+    SOLUSD. A legacy pair not yet declared there is refused, by name, until it is.
+    """
+    from adaptive_apex.data_vendors.kraken_depth_adapter import PAIR_CODES
+    pair = kraken_pair(symbol)
+    return PAIR_CODES.get(symbol[:-3], pair)
+
+
 def _closed(rows: Sequence[Bar], now: _dt.datetime) -> Tuple[Tuple[Bar, ...], int]:
     """The bars the venue has FINISHED: never its last entry, which Kraken
     documents as "the current, not-yet-committed timeframe" and IBKR returns
@@ -151,9 +169,38 @@ def _closed(rows: Sequence[Bar], now: _dt.datetime) -> Tuple[Tuple[Bar, ...], in
 
 def _num(x: Any, what: str) -> float:
     try:
-        return float(x)
+        v = float(x)
     except (TypeError, ValueError):
         raise BrokerBarsUnavailable(f"malformed {what}: {x!r}")
+    # F268 / CL-1344: `float()` accepts 'NaN' and 'inf'; neither is a reading.
+    if not math.isfinite(v):
+        raise BrokerBarsUnavailable(f"{what} {x!r} is not finite")
+    return v
+
+
+def _vouched(bars: list, label: str) -> list:
+    """The bars sorted by start, or a named refusal of the WHOLE read (F268 /
+    CL-1344). The rule runs on every close a read returns, so one bar it cannot
+    stand on is a read it cannot stand on. A refusal is recorded by the bar loop
+    as a MISSING tick and decides nothing (`scripts/loop_bars.run_firing`).
+
+    * Each price is positive and low <= open, close <= high. A no-trade interval
+      (Kraken: O = H = L = C = the previous close, volume 0) passes.
+    * No two bars share a start: which one is the venue's bar cannot be told.
+    Volume is only required finite (`_num`); it is no input to a rule, and a
+    sign convention for "no volume" is not read here.
+    """
+    for b in bars:
+        if not (0 < b.low <= min(b.open, b.close) and max(b.open, b.close) <= b.high):
+            raise BrokerBarsUnavailable(
+                f"{label}: bar {b.start.isoformat()} is inconsistent "
+                f"(o {b.open!r} h {b.high!r} l {b.low!r} c {b.close!r})")
+    bars = sorted(bars, key=lambda b: b.start)
+    for a, b in zip(bars, bars[1:]):
+        if a.start == b.start:
+            raise BrokerBarsUnavailable(f"{label}: two bars have the same start "
+                                        f"{a.start.isoformat()}")
+    return bars
 
 
 def kraken_bars(symbol: str, interval: str, now: _dt.datetime, fetch: Fetch) -> BarRead:
@@ -175,9 +222,15 @@ def kraken_bars(symbol: str, interval: str, now: _dt.datetime, fetch: Fetch) -> 
     result = body.get("result")
     if not isinstance(result, Mapping):
         raise BrokerBarsUnavailable("kraken OHLC: no result")
-    series = [v for k, v in result.items() if k != "last"]
+    keys = [k for k in result if k != "last"]
+    series = [result[k] for k in keys]
     if len(series) != 1 or not isinstance(series[0], list):
         raise BrokerBarsUnavailable(f"kraken OHLC {pair}: expected one series, got {len(series)}")
+    # F268 / CL-1344: the one series must be the pair asked for, never whichever came back
+    want = kraken_series_key(symbol)
+    if keys[0] != want:
+        raise BrokerBarsUnavailable(f"kraken OHLC {pair}: the series is keyed {keys[0]!r}, "
+                                    f"not the pair asked for ({want!r})")
     step = _dt.timedelta(minutes=mins)
     bars = []
     for row in series[0]:
@@ -187,7 +240,7 @@ def kraken_bars(symbol: str, interval: str, now: _dt.datetime, fetch: Fetch) -> 
         start = _dt.datetime.fromtimestamp(int(_num(row[0], "time")), UTC)
         bars.append(Bar(start, start + step, _num(row[1], "open"), _num(row[2], "high"),
                         _num(row[3], "low"), _num(row[4], "close"), _num(row[6], "volume")))
-    bars.sort(key=lambda b: b.start)
+    bars = _vouched(bars, f"kraken OHLC {pair}")
     keep, dropped = _closed(bars, now)
     return BarRead(KRAKEN, SOURCE[KRAKEN], symbol, interval, now, keep, dropped)
 
@@ -232,7 +285,7 @@ def ibkr_bars(symbol: str, interval: str, now: _dt.datetime, fetch: Fetch,
         start = _dt.datetime.fromtimestamp(_num(row["t"], "t") / 1000.0, UTC)   # bar START, ms
         bars.append(Bar(start, start + step, _num(row.get("o"), "o"), _num(row.get("h"), "h"),
                         _num(row.get("l"), "l"), _num(row["c"], "c"), _num(row.get("v", 0), "v")))
-    bars.sort(key=lambda b: b.start)
+    bars = _vouched(bars, f"ibkr history {symbol}")
     keep, dropped = _closed(bars, now)
     return BarRead(IBKR, SOURCE[IBKR], symbol, interval, now, keep, dropped)
 

@@ -20,7 +20,12 @@ NOW = dt.datetime(2026, 11, 11, 15, 0, 30, tzinfo=UTC)
 
 
 def _kraken_body(starts):
-    rows = [[s, "100", "101", "99", str(100 + i), "100", "2.5", 7] for i, s in enumerate(starts)]
+    # Dated note, 2026-12-23 (F268 / CL-1344, session A3, research/R-F268-broker-bar-checks.md):
+    # the reader now refuses a bar whose close lies above its high. This world closed at 100+i
+    # under a high of 101; the high is now at least the close. The closes, the key and the timing
+    # are unchanged. A world, not a criterion.
+    rows = [[s, "100", str(max(101, 100 + i)), "99", str(100 + i), "100", "2.5", 7]
+            for i, s in enumerate(starts)]
     return {"error": [], "result": {"XXBTZUSD": rows, "last": starts[-1]}}
 
 

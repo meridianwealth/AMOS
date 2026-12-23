@@ -70,7 +70,11 @@ class _Clock:
 
 def _kraken(newest_close, n=300, step=15):
     starts = [int((newest_close - dt.timedelta(minutes=step * (n - k))).timestamp()) for k in range(n + 1)]
-    rows = [[s, "1", "1", "1", str(100 + (k % 7)), "1", "1", 1] for k, s in enumerate(starts)]
+    # Dated note, 2026-12-23 (F268 / CL-1344, session A3, research/R-F268-broker-bar-checks.md):
+    # the reader now refuses a bar whose close lies outside its low-high range. This world gave
+    # every bar o = h = l = 1 under a close of 100+; each bar is now flat at its close. The closes
+    # the rule reads, the key and the timing are unchanged. A world, not a criterion.
+    rows = [[s, c, c, c, c, "1", "1", 1] for k, s in enumerate(starts) for c in [str(100 + (k % 7))]]
     return {"error": [], "result": {"XXBTZUSD": rows, "last": starts[-1]}}
 
 

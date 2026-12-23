@@ -1,0 +1,2 @@
+focused set, wt-A3 at 0d523c3c plus the CL-1344 edit, 2026-12-23: py -3.14 -m pytest <17 files matching broker_bars|loop_bars> -q -p no:cacheprovider -n 8
+259 passed in 96.17s (0:01:36)
