@@ -1,0 +1,6 @@
+reading: session registry, 18 entries, 17 running complete True
+live names: ['A1', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'amos-assistant', 'live-review']
+held 5 waiting 6
+gone waiters now: {}
+claim names since 12-16 not in live registry names: []
+wait rows since 12-16: 156 with context: 152

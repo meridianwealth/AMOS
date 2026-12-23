@@ -1,0 +1,8 @@
+wait episodes: 609; with both ends timed (CL-1521 at): 27; still open: 5
+timed episodes that some later waiter waited behind: 15
+  A8     F252-HANDSOFF-LAUNCHER             2026-12-23T12:57:21Z -> 2026-12-23T14:16:15Z   1.3h end=release behind=3 ctx=yes quiet_window=False
+  A13    F345-SETTLED-RESIDUAL-BACKLOG      2026-12-23T13:32:26Z -> 2026-12-23T17:06:50Z   3.6h end=claim   behind=4 ctx=yes quiet_window=True
+  A6     F236-R24-SIM-LEG-FROM-WORDS        2026-12-23T13:36:44Z -> 2026-12-23T17:19:22Z   3.7h end=claim   behind=6 ctx=yes quiet_window=False
+  A3     F268-LIVE-ORDER-PATH-RESIDUE       2026-12-23T13:38:19Z -> 2026-12-23T17:36:33Z   4.0h end=claim   behind=4 ctx=yes quiet_window=True
+  A9     F28-LIVE-PATH-RESIDUE              2026-12-23T13:57:19Z -> 2026-12-23T17:36:34Z   3.7h end=claim   behind=4 ctx=yes quiet_window=False
+  A12    F35-SITTING-RULING-ROUTE           2026-12-23T14:16:38Z -> 2026-12-23T17:38:06Z   3.4h end=claim   behind=4 ctx=yes quiet_window=True
