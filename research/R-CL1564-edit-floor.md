@@ -216,3 +216,40 @@ after its pre-registered run (v1, d61de90c) read RED?*
   run), and the arms, the scenarios, R24's red and green and the trial counts do not move. The
   fresh seeds remove the reused holdout; nothing removes the hindsight, which is why it is
   declared, not cured.
+
+## Step 2 — R-CL1564-1: the sources, fetched and quoted from full text
+
+*Added 2026-12-23 (session A15). Fetched by a research leg and each quote below re-found by this
+session in the fetched PDF's extracted text (line numbers and hyphenation stripped). None of the
+three speaks to a clause that fails the unchanged baseline arm, or to Monte Carlo seeds: reading
+fresh seeds as "new data" is this note's mapping, not theirs.*
+
+| Source | Read from (full text) | Grade |
+|---|---|---|
+| Lakens, D. (2024). When and How to Deviate From a Preregistration. *Collabra: Psychology* 10(1), 117094. doi:10.1525/collabra.117094 | https://osf.io/ha29k/download (the in-press manuscript; the journal page refused, 403) | A (peer-reviewed; conceptual, nothing to replicate) |
+| Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *PNAS* 115(11), 2600-2606. doi:10.1073/pnas.1708274114 | https://errorstatistics.com/wp-content/uploads/2017/07/nosek-et-al-preregistration-revolution.pdf (pre-publication manuscript; PNAS refused, 403) | A (peer-reviewed; the authors run the OSF registry the paper promotes) |
+| Rubin, M. (2025). Preregistration does not improve the transparent evaluation of severity in Popper's philosophy of science or when deviations are allowed. *Synthese* 206, 111. doi:10.1007/s11229-025-05191-4 | https://arxiv.org/pdf/2408.12347 | A (peer-reviewed; **argues the other way**) |
+| Szollosi et al. (2020), Is preregistration worthwhile?, *Trends in Cognitive Sciences* 24(2) | not fetched | NOT USED |
+
+**Lakens 2024**, "Mistake in the preregistration or study" — against O1: *"In such cases there
+might be a substantial reduction in the severity of the test, especially when researchers have
+already seen the data. Nevertheless, peers might still agree that the scientific claim should be
+based on an analysis that deviates from the preregistration, and not on the preregistered analysis
+plan."* Same section: *"After a single study there can remain considerable uncertainty about which
+analysis is most valid, and future replication and extension studies should be performed to
+examine this question."* Discussion, toward O3: *"If deviations increase the validity of an
+inference at the expense of the severity of the test, then subsequent replication and extension
+studies should corroborate predictions when the updated analysis plan is used on new data."*
+
+**Nosek et al. 2018**, against O2 alone: *"There is certainly increased risk of bias with
+deviations from analysis plans after observing the data, even when changes are reported
+transparently."* and *"Formally speaking, analyses conducted on the data that are not part of the
+preregistration inform postdiction."* Toward O3: *"Sealing a holdout dataset and preregistering the
+outcomes of the discovery process before unsealing converts postdictions from the initial dataset
+to predictions for the holdout dataset."*
+
+**Rubin 2025** (the other way), against treating a post-data correction as restoring error
+control: *"Lakens (2024) does not consider this forking paths problem in his approach to
+sample-based deviations."* And on how O3 must be run: *"First, the researcher may prohibit any
+further sample-based validity-enhancing deviations during E2's implementation."* — the corrected
+specification is fixed before the new run and not changed again.
