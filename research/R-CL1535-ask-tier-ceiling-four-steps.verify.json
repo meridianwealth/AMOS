@@ -3,13 +3,13 @@
  "note": "research/R-CL1535-ask-tier-ceiling-four-steps.md",
  "claims": [
   {
-   "key": "0bc951e6c19983d9",
-   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "No readable record of ask_readiness run at results commit",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "key": "05c71f2fd25ed3d5",
+   "claim": "Record: artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "Record file exists",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "1abe2530c9e98a15",
@@ -17,35 +17,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1259 gives 1.09 and 0.53; per_day max 9.82; last overshoot 10-08",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "why": "1.09/0.53 in addendum 1259; max real day 9.8169; A-17 overshoot Oct 8",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "24566ba683e50092",
-   "claim": "Deviation, disclosed: step 3 and the step-4 pre-registration were committed together (0c539730), not in two commits.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:0c539730b",
-   "why": "One commit holds step 3 and step-4 pre-registration",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "2ea7382555b11dff",
-   "claim": "Derived from data: data/alerts/asks.jsonl, 63 costed runs on 15 days.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "key": "3a5e02424c1cd1ab",
+   "claim": "They disagree only on the simulated tail (addendum 1259's 1.09 against this replay's 0.06 to 0.81), because of the assumed cost distribution, which does not move the recommendation.",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "runs 63, days 15 incl. undated; asks.jsonl has 63 rows",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "32da612548d4129b",
-   "claim": "K3 PASS: no day over USD 10 and no run over USD 2.00, so the re-open trigger does not fire.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "K3 days_over_10 0, runs_over_2 0",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "why": "Figures 1.09, 0.81, 0.06 match; agreement rests on note",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "41f2f5b7c1df9259",
@@ -53,17 +35,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "adaptive_apex/alerts/ask.py",
-   "why": "CL-728 docstring keeps triggers and records over_trigger_usd",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "why": "Docstring states run budget is a trigger, with headroom",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "4eadbfc1afa78df9",
-   "claim": "py -3.14 scripts/mc_cl1535_day_trigger.py --seed 23122032 gave VERDICT GREEN.",
+   "key": "4a3df6b831119626",
+   "claim": "K2, no day over USD 10 under either design;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "Record has seed 23122032 and VERDICT GREEN",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "K2 o1 and o3 over-10 both 0.0",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "591aaaba2f9e00b7",
@@ -71,143 +53,89 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1535_day_trigger.py",
-   "why": "Script exists and replays asks under O1 and O3",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "why": "Script exists with the stated purpose",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "5b770cd5fa1ca800",
-   "claim": "Record: artifacts/mc_cl1535_day_trigger/run_2026-12-23.json.",
+   "key": "6482741694e0811d",
+   "claim": "K3, no day over USD 10 and no run over USD 2.00.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "Record file exists at the stated path",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "63e0e7bdb8918265",
-   "claim": "K2, O3's benefit: no real day passed USD 10 under either design, so the benefit on the store is USD 0.00.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "K2 o1 and o3 max over 10 both 0.0",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "K3 days_over_10 0, runs_over_2 0",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "6f12871d5b1e6894",
    "claim": "Keep both caps as triggers, ruled as the design rather than left as a question, with the headroom stated where the caps are declared.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/alerts/ask.py",
-   "why": "Recommendation only; no ruling recorded, no headroom wording at declarations",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1535-ask-tier-ceiling-four-steps.md",
+   "why": "Proposal only; no ledger ruling or code change found",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "7614430b66f4dcaf",
    "claim": "Re-open trigger, stated a priori: if any day's recorded ask spend passes USD 10, or any run passes USD 2.00 (twice the run cap, chosen a priori as a clear break of the one-response headroom), the question returns to Hussain with that day's ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1535_day_trigger.py",
+   "why": "Thresholds 10 and 2.00 coded; no ruling recorded",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
+  },
+  {
+   "key": "78313d267abdddc8",
+   "claim": "py -3.14 scripts/mc_cl1535_day_trigger.py --seed 23122033 gave VERDICT GREEN.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1535_day_trigger.py",
-   "why": "REOPEN_RUN 2.00 and DAY 10.00 implement the stated trigger",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "Seed 23122033 key present, VERDICT GREEN",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
    "key": "7a92f361d075e435",
    "claim": "No figure moves. The ruling asked is that USD 1.00 and USD 10 are TRIGGERS with stated headroom (one response, plus any running subagents, per the vendor), not ceilings.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/alerts/ask.py",
-   "why": "Caps still 1.00 and 10.00; docstring calls them triggers",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "7f2c0d62b6e9e3cb",
-   "claim": "They DISAGREE only on the simulated tail: addendum 1259's policy leg gives a worst day of USD 1.09 at 14 asks a day, and this gate's resample of real runs gives 0.21 to 0.81.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1259 worst day 1.09 at 14 asks; gate gives 0.21-0.81",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "7ff5693b3f6e65ab",
-   "claim": "K1, O3's cost: O3 would have cut 4 real runs short, the four that overshot USD 1.00 (A-4, A-9, A-10, A-17), whose answers total USD 5.44 of recorded spend.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "K1 4 runs, 5.443; matches asks.jsonl costs",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "822650818df56b7a",
-   "claim": "The simulated burst (14 asks a day) shows O1 can end a day up to about USD 0.81 over, and only in the tail.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "Max 0.8062 with p95 0.0 means tail only",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "b11c91a3657a7b72",
-   "claim": "The code (CL-728's build) records the overshoot; the record and the store show no day over the cap and no run over USD 2.00; the research shows the vendor's own caps, the platform's included, are triggers that overshoot by one request, and ",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-F190-budget-trigger.md",
-   "why": "Vendor-cap research only in notes; code and store parts check out",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "research/R-CL1535-ask-tier-ceiling-four-steps.md",
+   "why": "Ruling request exists only in research note",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "bc5716cb67ef0d8e",
-   "claim": "P1: 12 runs at USD 0.95 end at USD 10.45 under O1 and 10.00 under O3.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "P1_o1 10.45, P1_o3 10.0",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "key": "7be1c8c397e1e5a1",
+   "claim": "The recommendation stands as section 5 states it, and section 5's Agreement line applies unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1535-ask-tier-ceiling-four-steps.md",
+   "why": "Section 5 recommendation lives only in research note",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "c71aec4d7ace8f54",
-   "claim": "T1: 5 runs at USD 0.50 read 2.50 under both.",
+   "key": "b43f4f9bf7ea6548",
+   "claim": "The bootstrap's worst O1 day overshoot is USD 0.21 and 0.27 on the fixed seeds and 0.06 on the fresh seed; the 95th percentile is 0.00 throughout.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "T1 reads 2.5 under both",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "0.2058, 0.2676, 0.0614; p95 0.0",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "da96afcaac3bdbea",
-   "claim": "The pre-registration still preceded the gate code (f5133281).",
+   "key": "bf67ce032e82974e",
+   "claim": "Every deterministic figure equals run 1's: P1 10.45 against 10.00, T1 2.50;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "git:f5133281a",
-   "why": "Gate code commit follows 0c539730b in history",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "P1 10.45 vs 10.00, T1 2.5; equal to run 1",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   },
   {
-   "key": "e371a5bbf2b992a1",
-   "claim": "The worst case under O1 is USD 0.21, 0.27 and 0.81 on seeds 1535, 15351 and 23122032, and under O3 it is 0.00.",
+   "key": "c594a4d8db7025f2",
+   "claim": "K1, 4 runs O3 would cut (USD 5.44);",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "o1 max 0.2058, 0.2676, 0.8062; o3 max 0.0",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "ecbb5a630ad64954",
-   "claim": "The recommendation stands: O1, the caps as triggers with stated headroom, plus the a-priori re-open trigger.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "git:bf75c9eda",
-   "why": "Results commit states recommendation O1 stands",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
-  },
-  {
-   "key": "eff36c8aea9fef3f",
-   "claim": "Bootstrap (real runs resampled into 14-ask days): the 95th percentile of the day overshoot is USD 0.00 under both designs.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1535_day_trigger/run_2026-12-23.json",
-   "why": "p95 over 0.0 for o1 and o3 on all seeds",
-   "run": "5ce5c76c-9752-4caf-8fd0-9163a764b496"
+   "file": "artifacts/mc_cl1535_day_trigger/run2_2026-12-23.json",
+   "why": "K1: 4 runs, spend 5.443",
+   "run": "8c0ed8a9-795c-454b-8671-8bb73bd1c000"
   }
  ],
  "runs": [
@@ -218,6 +146,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 23,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "8c0ed8a9-795c-454b-8671-8bb73bd1c000",
+   "cost_usd": 0.34307090000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
    "as_of": "2026-12-23"
   }
  ]
