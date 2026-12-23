@@ -1,0 +1,7 @@
+seed 271828: exit 0
+  VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+  VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds
+seed 314159: exit 0
+  VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+  VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds
+VERDICT: GREEN -> artifacts\mc_cl1564_fresh_seeds.json

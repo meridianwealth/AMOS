@@ -287,3 +287,18 @@ clauses is declared, bounded by v1's own stated intent ("no CL-737 case lost"), 
 - **Decision (frozen):** GREEN iff the gate's "VERDICT v2" line reads GREEN (exit 0) on BOTH seeds. Then O3 holds and R-CL1564-1 is presented READY with the build kept. RED on either seed: the build goes back (revert or redesign), and the clauses are NOT rescored. The v1 line is printed and recorded but decides nothing here.
 - **Materiality:** one RED seed is enough to send it back; no tolerance is set, because the v2 clauses are per-trial absolutes (H1-H4).
 - **Nothing else moves:** arms, scenarios, R24, trial counts and the v2 clauses are as at a92ec028.
+
+## Results — R-CL1564-1, step 4 (against pre-registration f1e07d18)
+
+*Run 2026-12-23 (session A15), by `scripts/mc_cl1564_fresh_seeds.py` (ff7ffa78) on the gate under
+test at the pinned blob 73d2a63d (the wrapper checked it). Record `artifacts/mc_cl1564_fresh_seeds.json`,
+output `research/data/R-CL1564/mc_cl1564_fresh_seeds.txt`.*
+
+- Seed 271828: exit 0. VERDICT v2 **GREEN** ("every clause holds"); VERDICT v1 RED, on the same two
+  misscored clauses as before (S4 identity; Y missing).
+- Seed 314159: exit 0. VERDICT v2 **GREEN**; VERDICT v1 RED, the same two clauses.
+
+**Decision, as pre-registered at f1e07d18: GREEN.** The v2 clauses, frozen, hold on two seeds
+neither version had run. O3 holds: the build (93547e82) is kept, and R-CL1564-1 goes to Hussain
+READY with recommendation O3. That v1 reads RED again on the fresh seeds, on the same clauses only,
+is consistent with Step 1's reading that those clauses misscore the unchanged arm, not the build.

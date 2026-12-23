@@ -1,0 +1,36 @@
+{
+ "R24": {
+  "decision": "GREEN keeps the build and presents R-CL1564-1 READY; RED sends the build back, the clauses not rescored",
+  "green": "VERDICT v2 GREEN (exit 0) on both unseen seeds, the gate at the pinned blob",
+  "red": [
+   "the gate under test's VERDICT v2 reads RED on either unseen seed"
+  ]
+ },
+ "blob": "73d2a63d889a39b5a9964d219004b078809eee1f",
+ "gate": "scripts/mc_cl1564_edit_floor.py",
+ "runs": [
+  {
+   "exit": 0,
+   "seed": 271828,
+   "stderr_tail": "0f98ada\\\\tmp\\\\mc1564root_cblwac79\\\\mc1564_q74j3myf', 'commit-tree', '56209e2ec94b7befaeab6fc54d2853c87fdcbd28', '-p', 'e8b519e5b3245d604caf20ae8f9cf3525b753ec2', '-m', 'landing'] exited 1 on a held file; waiting 0.5 s: warning: unable to unlink '.git/objects/f5/tmp_obj_CUpbik': Invalid argument | error: unable to write file .git/objects/f5/c98f0566ecf61ea7454383c6d145af090fb32d: Permission denied\n",
+   "verdicts": [
+    "VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled",
+    "VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds"
+   ]
+  },
+  {
+   "exit": 0,
+   "seed": 314159,
+   "stderr_tail": "",
+   "verdicts": [
+    "VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled",
+    "VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds"
+   ]
+  }
+ ],
+ "seeds": [
+  271828,
+  314159
+ ],
+ "verdict": "GREEN"
+}
