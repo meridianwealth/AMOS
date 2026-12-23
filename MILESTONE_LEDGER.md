@@ -132544,3 +132544,37 @@ FILES. Build 6efc3063: `scripts/t2_live_run.py`, `scripts/mc_f132_t2_reads_and_j
 `tests/test_f132_t2_reads_and_journal.py`, `tests/test_cl1331_partial_fill.py` (new),
 `research/R-CL1331-partial-fill.md` (new), `research/data/R-CL1331/plants_on_head.txt` and
 `focused.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1990 — F345 / CL-1459 DONE: every settled fault-log row now declares its residual: 1,410 of 1,410 on vault HEAD ffe41762, from 1,216 undeclared when the cluster opened; carriers logged for every owed item found (session A13, worktree wt-A13, 2026-12-23)
+
+**The gap (R3), as logged by A9 (CL-1459, 2026-12-18):** rows settled before CL-1223's guard carried remaining work in cells that no open-row reader counts, and nothing read the historical settled cells for it. **What was built** (CL-1459's own mechanism, `tools/residual_backlog.py`, earlier in this hand): `census` counts the backlog, and `declare` appends one dated, signed declaration in the guard's own grammar, read back through the guard's reader, and lands a HEAD-plus-mine blob.
+
+**This hand's work, 2026-12-22 to 2026-12-23.**
+- **Read and declared:** 16 batches in all (research/data/R-CL1459/batch*.tsv), every landing a single attempt, each claim released straight after. Batches 6 to 16 landed today: e16543a6 (863), 41616521 (99), 3104f131 and 57f79ee6 (29), 3bffb230 (18), 9fdb1587 (7), 0c1b0e4f (5), 32cc89b9 (12), ffe41762 (7).
+- **How rows were read:**
+  - 548 rows were screened N by calibrated blind labellers. 12 of 12 calibration residuals were caught. Every screened N that names a residual word was held for reading whole, after a spot check found the screen missing a provisional (CL-879). These are declared "screened, not read whole".
+  - 456 held rows were read whole by 12 readers (research/data/R-CL1459/wave1/). Every quote was verified against the ledger, the register, git or the code, and 79 file-quoted rows were re-verified by a separate checker.
+  - The last 7 were read by hand.
+- **Carriers logged through the door for every owed item no OPEN row carried:**
+  - CL-1524..1547 (R-CL1459-1 O5);
+  - CL-1574..1598 and CL-1605..1621 (the CL-1515 and CL-1516 slices and wave 1);
+  - CL-1639..1650 (provisionals with no R-id, which the presentation list cannot see, F360);
+  - CL-1562 (the provisionals confirm reader) and CL-1604 (EOS read as a delisting, F314, A3: built at 854acd08);
+  - CL-1634 (the commit guard's per-hunk blame holds the landing turn, related to F232).
+- **Asks split out:** the 11 ask rows that made F345 block itself moved to F360-SETTLED-RESIDUAL-ASKS (249b4161), on Hussain's word that rulings must not block builds. Four-step notes READY and sent to amos-assistant: R-CL1524, R-CL1527, R-CL1528, R-CL1530, R-CL1535, R-CL1540. CL-1546 was a record fix (ruled at addendum 665), vault 129322c4.
+- **Provisional-only rows** are declared none where the presentation list now carries them (after CL-1523, c3ad2bd0) or reads them settled, under R-CL1459-1 refinement 1.
+
+**Measured (derived from data):** `py -3.14 tools/residual_backlog.py census --rev HEAD` reads "fault log: 1645 CL rows; settled 1410, declared 1410, undeclared 0 (HEAD)".
+
+**Stated limits.**
+- 548 declarations rest on a blind screen plus a residual-word filter, not a whole reading. A residual written in none of those words and missed by the screen would read none (spot samples: 1 miss in 8 before the filter, 0 in 10 after).
+- Refinement 1's use of none ("no fault-log carrier, the presentation list carries it") is PROVISIONAL with Hussain.
+- New settlings are the CL-1223 guard's; this hand's census is the backlog only.
+
+RULINGS: none taken here. PROVISIONAL R-CL1459-1 refinement 1, the reading of none as list-carried, is with amos-assistant for Hussain. The six F360 asks above are READY and sent.
+
+LEFTOVERS:
+- the F345 engineering carriers CL-1575..1621 and CL-1634 are OPEN in F345 and are built by its later hands — `LIMIT — carriers logged, not built in this hand`
+- R-CL1459-1 refinement 1 (none read as list-carried) awaits Hussain — `LIMIT — provisional with Hussain via amos-assistant`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (the batches above); `research/R-CL1459-settled-residual-backlog.md`, `research/data/R-CL1459/` (reads, batches, drafts, helpers).
