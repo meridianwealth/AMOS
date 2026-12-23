@@ -4284,6 +4284,45 @@ FAULT_CLASS: Dict[str, str] = {
     # a research read path writes lock sidecars beside live stores (CL-1442
     # readers via the locked _read_cached)
     "CL-1601": "K05",
+    # a waiting claim whose session stopped is still read as a live
+    # reservation by the claim decision
+    "CL-1603": "K04",
+    # the listing-status derivation knows no rename (EOS to A)
+    "CL-1604": "K00:design",
+    # residual of settled CL-1141 carried by no row (CL-1459)
+    "CL-1605": "K07",
+    # residual of settled CL-1200 carried by no row (CL-1459)
+    "CL-1606": "K07",
+    # residual of settled CL-1222 carried by no row (CL-1459)
+    "CL-1607": "K07",
+    # residual of settled CL-1427 carried by no row (CL-1459)
+    "CL-1608": "K07",
+    # residual of settled CL-1438 carried by no row (CL-1459)
+    "CL-1609": "K07",
+    # residual of settled CL-1457 carried by no row (CL-1459)
+    "CL-1610": "K07",
+    # residual of settled CL-199 carried by no row (CL-1459)
+    "CL-1611": "K07",
+    # residual of settled CL-213 carried by no row (CL-1459)
+    "CL-1612": "K07",
+    # residual of settled CL-253 carried by no row (CL-1459)
+    "CL-1613": "K07",
+    # residual of settled CL-298 carried by no row (CL-1459)
+    "CL-1614": "K07",
+    # residual of settled CL-352 carried by no row (CL-1459)
+    "CL-1615": "K07",
+    # residual of settled CL-403 carried by no row (CL-1459)
+    "CL-1616": "K07",
+    # residual of settled CL-65 carried by no row (CL-1459)
+    "CL-1617": "K07",
+    # residual of settled CL-696 carried by no row (CL-1459)
+    "CL-1618": "K07",
+    # residual of settled CL-774 carried by no row (CL-1459)
+    "CL-1619": "K07",
+    # residual of settled CL-847 carried by no row (CL-1459)
+    "CL-1620": "K07",
+    # residual of settled CL-964 carried by no row (CL-1459)
+    "CL-1621": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -2490,7 +2490,7 @@ CLUSTERS = (
     Cluster(
         key="F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
         mechanism="the claim tool reads the rulings queue only for a cluster already in the cluster table, so a ruling-blocked row in a cluster that does not exist yet is granted the shared claim that the same row in a known cluster is refused",
-        rows=("921", "930", "947", "1466", "1521"),
+        rows=("921", "930", "947", "1466", "1521", "1603"),
         founded_on=("921",),
         files=("tools/fold_claim.py",),
         tier=2,
@@ -3003,7 +3003,7 @@ CLUSTERS = (
     Cluster(
         key="F314-UNIVERSE-DEPARTURE-UNWIRED",
         mechanism="the universe writer never derives a node's listing status, so the built departure path (departures.apply_listing / diff over listing_reconciliation) has no production caller and the point-in-time universe cannot record a departure",
-        rows=("1367",),
+        rows=("1367", "1604"),
         founded_on=("1367",),
         files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/departures.py", "adaptive_apex/prospecting/emission.py"),
         tier=2,
@@ -3273,7 +3273,7 @@ CLUSTERS = (
     Cluster(
         key="F345-SETTLED-RESIDUAL-BACKLOG",
         mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
-        rows=("1459", "1514", "1515", "1516", "1526", "1529", "1531", "1532", "1533", "1537", "1538", "1539", "1542", "1543", "1545", "1546", "1547", "1562", "1575", "1576", "1578", "1580", "1581", "1582", "1583", "1584", "1585", "1588", "1589", "1590", "1591", "1592", "1593", "1594", "1595", "1596", "1597", "1598"),
+        rows=("1459", "1514", "1515", "1516", "1526", "1529", "1531", "1532", "1533", "1537", "1538", "1539", "1542", "1543", "1545", "1546", "1547", "1562", "1575", "1576", "1578", "1580", "1581", "1582", "1583", "1584", "1585", "1588", "1589", "1590", "1591", "1592", "1593", "1594", "1595", "1596", "1597", "1598", "1605", "1606", "1607", "1609", "1610", "1611", "1612", "1613", "1614", "1616", "1618", "1619", "1620", "1621"),
         founded_on=("1459",),
         files=("adaptive_apex/governance/register_schema.py",),
         tier=3,
@@ -3282,7 +3282,7 @@ CLUSTERS = (
     Cluster(
         key="F360-SETTLED-RESIDUAL-ASKS",
         mechanism="questions for Hussain that settled rows left behind (CL-1459 backlog, R-CL1459-1 O5 (iii)) are each carried by an OPEN ask row; the build that answers each waits on his ruling after its four steps, and nothing else in F345 does",
-        rows=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544", "1574", "1577", "1579", "1586", "1587"),
+        rows=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544", "1574", "1577", "1579", "1586", "1587", "1608", "1615", "1617"),
         founded_on=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
         files=(),
         tier=3,
