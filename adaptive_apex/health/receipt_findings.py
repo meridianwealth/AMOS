@@ -135,6 +135,11 @@ HC_CAPABILITY_CLASSES: Tuple[Tuple[str, str, str, str], ...] = (
     # one; P2 (tests/test_cl1382_capability_inlet.py) caught it. G11 "fix" as HC.gates.* (a run budget).
     ("HC.command.headroom", "G11", "fix", "a run-room command's duration read against its own timeout_s "
                                           "(command_headroom.py)"),
+    # F236 hand, 2026-12-23 (session A6): registered for the question F236 / CL-1551 added (CL-1518 build)
+    # without one; P2 (tests/test_cl1382_capability_inlet.py) caught it at the F236 close. G11 "fix" as
+    # HC.governance.*: a governance control (a declared landing exception must END) read against the record.
+    ("HC.research.declared_exceptions", "G11", "fix", "a research note's declared landing exception read "
+                                                      "against its age (declared_exceptions.py)"),
 )
 
 #: The class an HC question with no entry above files under: the finding is

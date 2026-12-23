@@ -1,0 +1,5 @@
+== with A3's two notes AND their planted-run tests copied from wt-A3 ==
+4 passed in 15.40s
+against_pin count 71 (pin 72) declared 82
+{'R-F268-ibkr-quote-parse.md': 'empty graded leg', 'R-F268-quote-grade-and-collar.md': 'empty graded leg'}
+landing []

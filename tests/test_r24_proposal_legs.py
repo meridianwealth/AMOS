@@ -48,12 +48,15 @@ def test_the_nonconforming_note_count_only_falls_and_no_note_regresses():
     # F74 / CL-863 (session A6, 2026-11-19): a note declaring a four-step step 1-3 is counted APART and listed
     # by name, never hidden; the pin binds the rest. The pin is NOT re-measured here: no note carried the
     # marker when it was added, so a re-measure would only raise it.
-    in_progress = sorted(k for k, v in cur["notes"].items() if v.get("four_step"))
-    non = t["notes"] - t["notes_conforming"] - len(in_progress)
+    # F236 / CL-1566 (session A6, 2026-12-23): the notes counted apart are every declared landing exception,
+    # read by the landing's own rule (r24_conformance.declared_exception): a four-step step 1-3 AND an empty
+    # graded leg beside its unread source (CL-1518). The count once subtracted only the first, so a note the
+    # landing admitted turned this red the moment it landed (A3, 73 <= 72). The pin is not re-measured.
+    non, listed, declared = r24.against_pin(cur["notes"])
+    assert non == t["notes"] - t["notes_conforming"] - len(declared)
     assert non <= NOTES_NONCONFORMING_BASELINE, (
-        f"{non} research notes lack a leg or an agreement line: "
-        f"{[k for k, v in cur['notes'].items() if not v['conforms'] and not v.get('four_step')]}"
-        f"; four-step notes before step 4, listed: {in_progress}")
+        f"{non} research notes lack a leg or an agreement line: {listed}"
+        f"; declared landing exceptions (four-step before step 4, empty graded leg), listed: {declared}")
     rec = r24.load_ratchet(str(REPO))
     assert rec is not None
     regs = [r for r in r24.regressions(rec, cur) if "research note" in r or "notes conforming" in r]

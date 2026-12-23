@@ -162,6 +162,7 @@ def survey(repo: str = REPO) -> Dict[str, object]:
             "notes": len(notes),
             "notes_conforming": sum(1 for v in notes.values() if v["conforms"]),
             "notes_four_step_in_progress": sum(1 for v in notes.values() if v.get("four_step")),
+            "notes_empty_leg_admitted": sum(1 for v in notes.values() if v.get("declared") == "empty graded leg"),
             "notes_after_cutover": sum(1 for v in notes.values() if v.get("after_cutover")),
             "notes_simulation_leg_declared": sum(1 for v in notes.values() if v.get("leg_kind") == "simulation"),
             "notes_planted_leg": sum(1 for v in notes.values() if v.get("leg_kind") == "planted"),
@@ -403,6 +404,32 @@ def declared_exceptions(entries, read, before: Optional[frozenset], run_on, max_
     return out
 
 
+def admitted_why(why: List[str], text: str, after: bool) -> List[str]:
+    """F236 / CL-1518, CL-1566: a note's findings as the LANDING reads them. An empty graded leg declared beside
+    an unread A/B row strips the graded finding; a declaration beside none adds the refusal with the form. The
+    one copy of the rule: `landing_reasons` refuses on it and `survey_notes` / `against_pin` count by it, so the
+    landing and the ratchet cannot disagree about a note (CL-1566: they did, 73 <= 72)."""
+    e = empty_leg(text) if after else None
+    if e:
+        return [w for w in why if not w.startswith("no graded")]
+    if e is False:
+        return why + [f"its {EMPTY_LEG_LINE} line stands beside no unread A/B row: keep the row of the source "
+                      f"it awaits, marked NOT USED, with its citation (addendum 1833)"]
+    return why
+
+
+def declared_exception(why: List[str], text: str, after: bool) -> Optional[str]:
+    """F236 / CL-1566: the landing exception a NONCONFORMING note is admitted under -- 'four-step k' or 'empty
+    graded leg' -- or None (it conforms, or the landing would refuse it). Such a note is counted apart from the
+    ratchet's pin and LISTED by name, never hidden; `declared_exceptions` ages it (CL-1551)."""
+    if not why:
+        return None
+    k = four_step_step(text)
+    if k is not None:
+        return f"four-step {k}"
+    return "empty graded leg" if not admitted_why(why, text, after) else None
+
+
 def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[str]], read=None) -> List[str]:
     """F74 / CL-863: the refusal at landing. A commit that ADDS a `research/R-*.md` lacking an R-24 (c) leg is
     refused, with the missing legs and the rule. A note HEAD already carries is never refused here (the ratchet
@@ -422,12 +449,7 @@ def landing_reasons(heads: Dict[str, Optional[str]], texts: Dict[str, Optional[s
         why, _, after = note_findings(name.split("/", 1)[1], text, land, before)
         if heads.get(path) is not None and not after:
             continue
-        e = empty_leg(text) if after else None                               # F236 / CL-1518
-        if e:
-            why = [w for w in why if not w.startswith("no graded")]
-        elif e is False:
-            why = why + [f"its {EMPTY_LEG_LINE} line stands beside no unread A/B row: keep the row of the source "
-                         f"it awaits, marked NOT USED, with its citation (addendum 1833)"]
+        why = admitted_why(why, text, after)                                # F236 / CL-1518, CL-1566
         if why and four_step_step(text) is None:
             what = ("a NEW research note" if heads.get(path) is None else
                     "a research note first committed after the CL-888 build, changed by this commit,")
@@ -489,8 +511,19 @@ def survey_notes(repo: str = REPO) -> Dict[str, dict]:
                          # F236 / CL-1518: an old note standing on unread rows alone, listed by name, and an
                          # admitted empty graded leg
                          "old_unread_only": name in GRADED_LEG_BEFORE and unread_only(text),
-                         "empty_leg": bool(after and empty_leg(text))}
+                         "empty_leg": bool(after and empty_leg(text)),
+                         # F236 / CL-1566: the landing exception it is admitted under, by the landing's own rule
+                         "declared": declared_exception(why, text, after)}
     return out
+
+
+def against_pin(notes: Dict[str, dict]) -> tuple:
+    """F236 / CL-1566: (count, names, declared) -- the nonconforming notes the ratchet's pin binds, and the
+    declared landing exceptions counted APART, {name: kind}, listed and never hidden. Read by
+    `tests/test_r24_proposal_legs.py`; the admission is `declared_exception`'s, the landing's own rule."""
+    declared = {k: v["declared"] for k, v in notes.items() if not v["conforms"] and v.get("declared")}
+    names = sorted(k for k, v in notes.items() if not v["conforms"] and k not in declared)
+    return len(names), names, declared
 
 
 def word_leg_notes(notes: Dict[str, dict]) -> List[str]:

@@ -1,0 +1,60 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+_ test_plant_an_empty_leg_note_the_landing_admits_is_counted_apart_from_the_pin _
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ydb4b33v/ptvdqayhgs/pytest-of-info/pytest-0/test_plant_an_empty_leg_note_t0')
+
+    def test_plant_an_empty_leg_note_the_landing_admits_is_counted_apart_from_the_pin(tmp_path):
+        repo = tree(tmp_path, {"R-empty.md": CASES["R-empty.md"]})
+        assert landed(repo, "R-empty.md", CASES["R-empty.md"]) == []
+        notes = R.survey_notes(repo)
+>       assert notes["R-empty.md"]["declared"] == "empty graded leg"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'declared'
+
+tests\test_cl1566_empty_leg_ratchet.py:69: KeyError
+__ test_twin_a_note_with_a_source_read_in_full_conforms_and_declares_nothing __
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ydb4b33v/ptvdqayhgs/pytest-of-info/pytest-0/test_twin_a_note_with_a_source0')
+
+    def test_twin_a_note_with_a_source_read_in_full_conforms_and_declares_nothing(tmp_path):
+        repo = tree(tmp_path, {"R-read.md": CASES["R-read.md"]})
+        notes = R.survey_notes(repo)
+>       assert notes["R-read.md"]["conforms"] and notes["R-read.md"]["declared"] is None
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'declared'
+
+tests\test_cl1566_empty_leg_ratchet.py:77: KeyError
+__ test_plant_a_declaration_the_landing_refuses_still_counts_against_the_pin __
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ydb4b33v/ptvdqayhgs/pytest-of-info/pytest-0/test_plant_a_declaration_the_l0')
+
+    def test_plant_a_declaration_the_landing_refuses_still_counts_against_the_pin(tmp_path):
+        names = ("R-bare.md", "R-empty-noagree.md", "R-unread.md")
+        repo = tree(tmp_path, {n: CASES[n] for n in names})
+        notes = R.survey_notes(repo)
+>       count, listed, declared = R.against_pin(notes)
+                                  ^^^^^^^^^^^^^
+E       AttributeError: module 'r24_conformance' has no attribute 'against_pin'
+
+tests\test_cl1566_empty_leg_ratchet.py:85: AttributeError
+____________ test_the_landing_and_the_ratchet_agree_on_every_case _____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-ydb4b33v/ptvdqayhgs/pytest-of-info/pytest-0/test_the_landing_and_the_ratch0')
+
+    def test_the_landing_and_the_ratchet_agree_on_every_case(tmp_path):
+        """The mechanism, not the check: whatever the landing admits as NEW, the ratchet counts apart or as
+        conforming, and whatever it refuses, the ratchet counts against the pin. One rule, two readers."""
+        repo = tree(tmp_path, CASES)
+        notes = R.survey_notes(repo)
+>       _, listed, declared = R.against_pin(notes)
+                              ^^^^^^^^^^^^^
+E       AttributeError: module 'r24_conformance' has no attribute 'against_pin'
+
+tests\test_cl1566_empty_leg_ratchet.py:94: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1566_empty_leg_ratchet.py::test_plant_an_empty_leg_note_the_landing_admits_is_counted_apart_from_the_pin
+FAILED tests/test_cl1566_empty_leg_ratchet.py::test_twin_a_note_with_a_source_read_in_full_conforms_and_declares_nothing
+FAILED tests/test_cl1566_empty_leg_ratchet.py::test_plant_a_declaration_the_landing_refuses_still_counts_against_the_pin
+FAILED tests/test_cl1566_empty_leg_ratchet.py::test_the_landing_and_the_ratchet_agree_on_every_case
+4 failed in 1.72s
