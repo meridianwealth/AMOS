@@ -1,0 +1,37 @@
+....FF..............s............s...................................... [ 87%]
+..........                                                               [100%]
+================================== FAILURES ===================================
+_ test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value[scripts/mc_cl1129_private_id_guard.py] _
+
+rel = 'scripts/mc_cl1129_private_id_guard.py'
+
+    @pytest.mark.parametrize("rel", ["scripts/mc_cl1129_private_id_guard.py", "scripts/mc_r_cl1629_1_ack.py"])
+    def test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value(rel):
+        """RED before the build: both gate records carried a hex prefix of the LIVE value's sha256 (12 and 16
+        hex), each as decisive as the full digest at a 10^8 space."""
+        src = (ROOT / rel).read_text(encoding="utf-8")
+>       assert not re.search(r"sha256_prefix", src)
+E       assert not <re.Match object; span=(14610, 14623), match='sha256_prefix'>
+E        +  where <re.Match object; span=(14610, 14623), match='sha256_prefix'> = <function search at 0x000002149A5C8670>('sha256_prefix', '"""F280 / CL-1129 gate: G4\'s `private_id` rule refuses a push range that ADDS the live account id, in a patch\nline ....out)\n    return 0 if rec["outcome"] == "PASS" else 1\n\n\nif __name__ == "__main__":\n    raise SystemExit(main())\n')
+E        +    where <function search at 0x000002149A5C8670> = re.search
+
+tests\test_cl1638_private_digest.py:84: AssertionError
+_ test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value[scripts/mc_r_cl1629_1_ack.py] _
+
+rel = 'scripts/mc_r_cl1629_1_ack.py'
+
+    @pytest.mark.parametrize("rel", ["scripts/mc_cl1129_private_id_guard.py", "scripts/mc_r_cl1629_1_ack.py"])
+    def test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value(rel):
+        """RED before the build: both gate records carried a hex prefix of the LIVE value's sha256 (12 and 16
+        hex), each as decisive as the full digest at a 10^8 space."""
+        src = (ROOT / rel).read_text(encoding="utf-8")
+>       assert not re.search(r"sha256_prefix", src)
+E       assert not <re.Match object; span=(4770, 4783), match='sha256_prefix'>
+E        +  where <re.Match object; span=(4770, 4783), match='sha256_prefix'> = <function search at 0x000002149A5C8670>('sha256_prefix', '"""R-CL1629-1 gate (F280 / CL-1629, session A2, 2026-12-23): may G4 acknowledge the three private-id hits?\nPre-regis...}, indent=1))\n    return 0 if rec["verdict"] == "PASS" else 1\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n')
+E        +    where <function search at 0x000002149A5C8670> = re.search
+
+tests\test_cl1638_private_digest.py:84: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1638_private_digest.py::test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value[scripts/mc_cl1129_private_id_guard.py]
+FAILED tests/test_cl1638_private_digest.py::test_plant_the_gate_scripts_record_no_digest_prefix_of_the_live_value[scripts/mc_r_cl1629_1_ack.py]
+2 failed, 78 passed, 2 skipped in 157.22s (0:02:37)

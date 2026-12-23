@@ -110,11 +110,18 @@ def test_an_entry_without_its_ruling_date_or_reason_is_refused(field):
 
 
 def test_the_ruled_list_is_valid_and_names_exactly_the_two_routed_findings():
+    # F280 / CL-1638 (session A2, 2026-12-23): this test went red at 03841242, which added the three
+    # R-CL1629-1 private_id entries (RULED by Hussain, ledger addendum 1980) without updating it. The two
+    # CL-727 entries are unchanged; the three ruled entries are named here with their own ruling.
     B.validate_acknowledged(B.ACKNOWLEDGED)
-    got = sorted((a.commit[:10], a.path, a.kind) for a in B.ACKNOWLEDGED)
-    assert got == [("76dbb59a39", "tests/test_backup.py", "assignment"),
-                   ("84fdda0e9e", "adaptive_apex/governance/role_adapters.py", "assignment")]
-    assert all("e0247061" in a.ruling for a in B.ACKNOWLEDGED)
+    got = sorted((a.commit[:10], a.path, a.line, a.kind) for a in B.ACKNOWLEDGED)
+    fold = "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md"
+    assert got == [("04a8a99a8d", fold, 132, "private_id"), ("04a8a99a8d", fold, 702, "private_id"),
+                   ("76dbb59a39", "tests/test_backup.py", 127, "assignment"),
+                   ("84fdda0e9e", "adaptive_apex/governance/role_adapters.py", 34, "assignment"),
+                   ("e16543a64f", "05-build/open-items.md", 702, "private_id")]
+    assert all("e0247061" in a.ruling for a in B.ACKNOWLEDGED if a.kind == "assignment")
+    assert all("addendum 1980" in a.ruling for a in B.ACKNOWLEDGED if a.kind == "private_id")
 
 
 def test_each_ruled_entry_matches_its_commit_in_the_real_history_exactly():
