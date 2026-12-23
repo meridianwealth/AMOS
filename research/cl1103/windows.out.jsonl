@@ -1,0 +1,11 @@
+{"run": "F09-20261119T171140Z-302-run1.txt", "red": "tests/test_decline_staleness.py", "candidates": 351, "wide_selects": 2, "probes": 5}
+{"run": "F156-20261120T110954Z-308-run1.txt", "red": "tests/test_single_history_channel.py", "candidates": 511, "wide_selects": 163, "probes": 12}
+{"run": "F194-20261119T161424Z-292-run2.txt", "red": "tests/test_single_history_channel.py", "candidates": 476, "wide_selects": 147, "probes": 12}
+{"run": "F195-20261119T165156Z-300-run1.txt", "red": "tests/test_single_history_channel.py", "candidates": 481, "wide_selects": 152, "probes": 12}
+{"run": "F200-20261119T174121Z-306-run1.txt", "red": "tests/test_decline_staleness.py", "candidates": 352, "wide_selects": 3, "probes": 6}
+{"run": "F200-20261119T174121Z-306-run1.txt", "red": "tests/test_single_history_channel.py", "candidates": 498, "wide_selects": 158, "probes": 12}
+{"run": "F201-20261119T164411Z-299-run1.txt", "red": "tests/test_single_history_channel.py", "candidates": 478, "wide_selects": 149, "probes": 12}
+{"run": "F204-20261130T164444Z-368-run1.txt", "red": "tests/test_decline_staleness.py", "candidates": 133, "wide_selects": 3, "probes": 6}
+{"run": "F29-20261119T164010Z-298-run1.txt", "red": "tests/test_decline_staleness.py", "candidates": 332, "wide_selects": 2, "probes": 5}
+{"run": "F98-20261221T212819Z-579-run1.txt", "red": "tests/test_decline_staleness.py", "candidates": 81, "wide_selects": 3, "probes": 6}
+{"run": "F98-20261221T212819Z-579-run1.txt", "red": "tests/test_cl1382_capability_inlet.py", "candidates": 153, "wide_selects": 1, "probes": 4}

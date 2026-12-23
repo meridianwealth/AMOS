@@ -1,0 +1,112 @@
+# R-CL1103-2 — CL-1103 and CL-1390, second round: the close's culprit finder selects commits with a narrower selector than the close's own test run (F140, session A7, 2026-12-23)
+
+Rows: CL-1103 and CL-1390 (vault `05-build/open-items.md`), both OPEN. The first round is
+`research/R-CL1103-1104-estate-census-selection.md` (A12, 2026-12-10/11): its R-CL1103-1 gate read RED
+(pre-registration 7824fd53, gate c385efad), the recommendation was withdrawn, and three options went to the
+sitting: 1a (a recorded read index at B=15 against a lower bar), 1b (cheaper, incremental censuses), 1c (leave the
+focused set as ruled and move the catch to the close, attributing a file-reading red to the commit whose paths it
+read). A12 recommended (c), then (b) (amos-assistant's queue of 2026-12-10 night). No ruling of R-CL1103-1 is on
+the ledger (grep of `MILESTONE_LEDGER.md` for R-CL1103-1 after addendum 1692, 2026-12-23: only addendum 1692 and the
+F82 note at line 122854, which says CL-1103 and CL-1390 wait). R-CL1104-1 is RULED (addendum under line 130263,
+Hussain's "yes to all provisionals which have been through th four step method"), so CL-1104 is not reopened here.
+
+Base 840f4597 (wt-A7, 2026-12-23 ~23:10Z). Hand: F140-CLOSE-COST, dispatched 2026-12-23, "RESEARCH ONLY to
+station 3 (held by the build order, not by a ruling)": F21-GOVERNANCE-TOOLING is ALONE and building. This note
+carries the research; nothing is built while the hold stands.
+
+**Four-step: step 1 of 4**
+
+## 1. Route (R4)
+
+**The claim, with its file and quote.** The close runs a file-reading test it selects by folder scan, and its
+culprit finder then looks for the commit that turned it red among commits selected WITHOUT the folder scan:
+
+- `adaptive_apex/governance/handoff_check.py:1063-1064` (check T): `from adaptive_apex.governance import
+  test_scanners as TSC` / `got |= set(TSC.scanners(files, REPO))` (CL-677).
+- `adaptive_apex/governance/red_cause_probe.py:210-212` (the culprit finder): `if select_tests is None:` /
+  `select_tests = lambda paths: TS.select(list(paths), repo)["tests"]`, and line 229 keeps a code commit in a
+  red's timeline only when `f in selects(e.sha)`.
+
+1. *Our own cached data.* The close record, `data/governance/close_runs/*-run*.txt` (335 files, live tree, read
+   2026-12-23): section 2.
+2. *The failing thing's own docstring.* `red_cause.py` LIMITS: "A repo commit is in the timeline only if
+   `test_select` selects the test from its paths, so a red caused by data the selector cannot see reads UNKNOWN at
+   worst, never a wrong PEER." The narrowness is declared, and its consequence (UNKNOWN) is declared. By clause (c)
+   that declares the absence of a located turn, not how often it happens or that it is acceptable: section 2
+   measures it.
+3. *The provenance and its scope.* CL-677 added the scanners to check T only (`research/R-F140-rerun-pin-and-env-
+   label.md` line 118: "The selector and its VERSION are untouched"). CL-609 added `refine_code_turn` for a culprit
+   outside the selection, bounded by `REFINE_PROBES`. Neither scoped the culprit finder's selector to the scanners.
+4. *Who consumes the value.* The closer (OWN means fix it), amos-assistant (PEER drafts a fault row,
+   `red_cause.peer_draft`) and `standing_drafts` (CL-1457: an UNKNOWN red standing on two readings is drafted with
+   no owner). An UNKNOWN on a file-reading red is the "red with no owner" CL-1103 and CL-1390 describe from the
+   builder's side.
+5. *The store of what happened.* **Two owners contradict each other (clause (a)), and that is the finding:** the
+   close's check T and its culprit finder read the same change with two selectors. Measured in section 2.
+6. *The ledger.* No disposition of CL-1103 or CL-1390; R-CL1103-1 unruled.
+
+The claim survives the routing, answered at step 5.
+
+## 2. Step 1: each option broken alone on our stores
+
+**Measured on 840f4597, 2026-12-23, derived from data.** Script `research/cl1103/measure_close_selector.py`
+(read-only: `git show`, the two selectors, the close record). Output `research/cl1103/culprits.out.jsonl`,
+`research/cl1103/windows.out.jsonl`.
+
+**(i) What labels file-reading reds get on the close record** (every "red cause: <node> finished in N s, P
+probe(s): LABEL" line of the 335 run files; `research/cl1103/measure_label_tally.py`):
+312 located reds over 87 test files, ENV 194, UNKNOWN 86, PEER 30, OWN 2. The file-reading tests of the first
+round's index read almost only UNKNOWN: `test_cl1104_scheduled_store_writes` 24 of 24, `test_decline_staleness`
+12 of 12, `test_single_history_channel` 8 of 8, `test_f199_stepping_view` 6 of 6, `test_cl1382_capability_inlet`
+4 of 4, `test_cl1441_bare_key` 4 of 4, `test_cl853_tool_console_utf8` 4 of 5. Their UNKNOWN reasons, from each RED
+CAUSE record's `evidence`: "N commits in the window need N probes, over the budget of N" (the window, with no
+selected commit, is every commit), "turned red by one of N code commits by <15 sessions>; not refined: N unselected
+commits need ..." (CL-609's refinement over budget), "not located: over the 4-red budget", and "the probe at the
+window's start could not run". Every reason but the last is the selector selecting nothing.
+
+**(ii) The known culprits, through both selectors** (`culprits`; the index is HEAD's, a stated limit):
+
+| Commit | Red it turned (record) | Narrow (`test_select.select`, the finder today) | Wide (+ `test_scanners`, check T's) |
+|---|---|---|---|
+| 20bcb62f | test_decline_staleness (CL-1380) | no | yes, by scanner |
+| 93347e49 | test_decline_staleness (CL-1599) | no | yes, by scanner |
+| ecb017c3 | test_single_history_channel (CL-1381) | no | yes, by scanner |
+| d69aa54f | test_cl807_cache_pair_and_staleness | yes | yes |
+| 867cf91e | test_f200_append_census (CL-1091) | no | yes, by scanner and STORE_CENSUS |
+| 245af6d6 | test_f200_append_census (CL-1091) | no | yes, by scanner and STORE_CENSUS |
+
+Narrow 1 of 6; wide 6 of 6.
+
+**(iii) The record's windows, replayed** (`windows`, 11 distinct UNKNOWN reds of a file-reading test whose RED
+CAUSE record lists its candidate code commits; the reds read UNKNOWN "over the budget" carry no candidate list and
+cannot be replayed from the record, a stated limit):
+
+| Red | Windows | Candidates per window | Wide selector maps to the red | Probes needed (`red_cause.probes_needed`) |
+|---|---|---|---|---|
+| test_decline_staleness | 5 | 81 to 352 | 2 to 3 | 5 to 6 |
+| test_single_history_channel | 5 | 476 to 511 | 147 to 163 | 12 |
+| test_cl1382_capability_inlet | 1 | 153 | 1 | 4 |
+
+All 11 fit `MAX_PROBES` = 14; with the narrow selector none selected a commit. Not measured: whether the culprit is
+among the selected commits in each window (the record does not name it); (ii) shows it is for the six known ones.
+`test_single_history_channel`'s scan is broad (about 30% of commits), which costs probes, not correctness: each
+probe proves its state.
+
+The options:
+- **O0, keep both as they are.** Broken on (i): the file-reading reds are the UNKNOWNs, and CL-1457 drafts them
+  with no owner.
+- **1a, the read index at B=15 against a lower bar.** Not re-broken here; the first round's gate stands (C1 RED).
+  It moves a pre-registered bar, which is Hussain's.
+- **1b, cheaper censuses.** Not re-broken here: a build per census, unscoped. The first round's dated note (A3's
+  d69aa54f) supports it for the slow censuses. Carried, not chosen.
+- **1c-wide, the finder selects commits with check T's selector** (`test_select.select` plus
+  `test_scanners.scanners`, plus the store censuses' own walks): **survives step 1.** 6 of 6 known culprits
+  selected (narrow 1 of 6); 11 of 11 replayable windows within the probe budget. It moves no threshold and reopens
+  no ruling: scanners at the close are CL-677's, built; 24e394f9 keeps them off in the BUILDER's set only, which
+  this leaves untouched. Attacks to carry into step 2: (1) it labels the reds, it does not prevent them, so CL-1390's
+  red still lands once on a peer's close (it does name its owner there, so the owner fixes it rather than nobody);
+  (2) a scanner over-selects, so a window can need more probes than today's ENV/UNKNOWN shortcut; (3) the scanner
+  index is HEAD's, so a scan the test has since gained can select a commit the test did not read then (the probe
+  decides, never the selector); (4) `test_cl1104_scheduled_store_writes` (24 UNKNOWN) walks by import reach, which
+  no scanner reads: its reds are the store-census leg's, still to measure.
+- **O5, `--scanners` on in the builder's focused set.** Broken as before: it reverses 24e394f9.

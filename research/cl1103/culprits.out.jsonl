@@ -1,0 +1,6 @@
+{"commit": "20bcb62f", "test": "tests/test_decline_staleness.py", "paths": 9, "narrow": false, "wide": true, "via_scanner": true, "via_store_census": false}
+{"commit": "93347e49", "test": "tests/test_decline_staleness.py", "paths": 10, "narrow": false, "wide": true, "via_scanner": true, "via_store_census": false}
+{"commit": "ecb017c3", "test": "tests/test_single_history_channel.py", "paths": 1, "narrow": false, "wide": true, "via_scanner": true, "via_store_census": false}
+{"commit": "d69aa54f", "test": "tests/test_cl807_cache_pair_and_staleness.py", "paths": 7, "narrow": true, "wide": true, "via_scanner": true, "via_store_census": false}
+{"commit": "867cf91e", "test": "tests/test_f200_append_census.py", "paths": 4, "narrow": false, "wide": true, "via_scanner": true, "via_store_census": true}
+{"commit": "245af6d6", "test": "tests/test_f200_append_census.py", "paths": 9, "narrow": false, "wide": true, "via_scanner": true, "via_store_census": true}
