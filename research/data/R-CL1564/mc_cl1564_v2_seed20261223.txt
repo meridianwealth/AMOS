@@ -1,0 +1,21 @@
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_u90txoqo\\mc1564_efps8lyd', 'commit-tree', '2af133610330a2ffc179d660862b2157b8cf2cd3', '-p', '90da6c59b434cdf50768d33135ece3fbbd2845ea', '-m', 'landing'] exited 1 on a held file; waiting 0.5 s: warning: unable to unlink '.git/objects/97/tmp_obj_MNHucv': Invalid argument | error: unable to write file .git/objects/97/3167ef2258e8f6d6428083e39ae0f415cc8083: Permission denied
+mc_cl1564_edit_floor seed=20261223 trials=20 R24={'red': ["OLD on S1: the copy's edited row AND HEAD's original are both held after the sync"], 'green': 'NEW: closest_base held at a commit read_synced names whose lacking line the copy replaced in place (_edit_hold)', 'decision': 'build iff NEW holds S1 and S6 with 0 doubled rows on every trial, and NEW equals OLD on S2, S3, S4 and S5 on every trial (no CL-737 case lost, the residual unchanged); OLD must read RED on S1 (else the plant is wrong)'}
+S1 NEW: states={'MERGED': 18, 'CONFLICT': 2} x_held=0 x_edit_held=20 doubled=0 y_missing=2
+S1 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=20 doubled=20 y_missing=0
+S2 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S2 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 NEW: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S4 NEW: states={'MERGED': 20} x_held=18 x_edit_held=0 doubled=0 y_missing=0
+S4 OLD: states={'MERGED': 18, 'CONFLICT': 2} x_held=18 x_edit_held=0 doubled=0 y_missing=2
+S5 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S5 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S6 NEW: states={'MERGED': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=0
+S6 OLD: states={'CONFLICT': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=20
+VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+  differs S4 trial 1: OLD {'state': 'CONFLICT', 'x': 0, 'x_edit': 0, 'y': 0} NEW {'state': 'MERGED', 'x': 0, 'x_edit': 0, 'y': 1}
+  differs S4 trial 15: OLD {'state': 'CONFLICT', 'x': 0, 'x_edit': 0, 'y': 0} NEW {'state': 'MERGED', 'x': 0, 'x_edit': 0, 'y': 1}
+  NEW not MERGED S1 trial 9: OLD {'state': 'MERGED_UNION', 'x': 1, 'x_edit': 1, 'y': 1} NEW {'state': 'CONFLICT', 'x': 0, 'x_edit': 1, 'y': 0}
+  NEW not MERGED S1 trial 13: OLD {'state': 'MERGED_UNION', 'x': 1, 'x_edit': 1, 'y': 1} NEW {'state': 'CONFLICT', 'x': 0, 'x_edit': 1, 'y': 0}
+VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds
+rc=0

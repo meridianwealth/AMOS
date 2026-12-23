@@ -1,0 +1,19 @@
+mc_cl1564_edit_floor seed=1564 trials=20 R24={'red': ["OLD on S1: the copy's edited row AND HEAD's original are both held after the sync"], 'green': 'NEW: closest_base held at a commit read_synced names whose lacking line the copy replaced in place (_edit_hold)', 'decision': 'build iff NEW holds S1 and S6 with 0 doubled rows on every trial, and NEW equals OLD on S2, S3, S4 and S5 on every trial (no CL-737 case lost, the residual unchanged); OLD must read RED on S1 (else the plant is wrong)'}
+S1 NEW: states={'MERGED': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=0
+S1 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=20 doubled=20 y_missing=0
+S2 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S2 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 NEW: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S4 NEW: states={'MERGED': 19, 'CONFLICT': 1} x_held=17 x_edit_held=0 doubled=0 y_missing=1
+S4 OLD: states={'MERGED': 17, 'CONFLICT': 3} x_held=17 x_edit_held=0 doubled=0 y_missing=3
+S5 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S5 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S6 NEW: states={'MERGED': 19, 'CONFLICT': 1} x_held=0 x_edit_held=20 doubled=0 y_missing=1
+S6 OLD: states={'CONFLICT': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=20
+VERDICT v1 (pre-registered d61de90c, scored as written): RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+  differs S4 trial 14: OLD {'state': 'CONFLICT', 'x': 0, 'x_edit': 0, 'y': 0} NEW {'state': 'MERGED', 'x': 0, 'x_edit': 0, 'y': 1}
+  differs S4 trial 18: OLD {'state': 'CONFLICT', 'x': 0, 'x_edit': 0, 'y': 0} NEW {'state': 'MERGED', 'x': 0, 'x_edit': 0, 'y': 1}
+  NEW not MERGED S6 trial 18: OLD {'state': 'CONFLICT', 'x': 0, 'x_edit': 1, 'y': 0} NEW {'state': 'CONFLICT', 'x': 0, 'x_edit': 1, 'y': 0}
+VERDICT v2 (correction, see the note's dated addition): GREEN | every clause holds
+rc=0

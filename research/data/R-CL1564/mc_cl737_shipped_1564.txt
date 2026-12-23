@@ -1,0 +1,136 @@
+[gate_report] artifacts/gate/mc_cl737.json is a record and this run differs from it: the record is kept and this run is at C:\Users\info\.claude\jobs\20f98ada\tmp\mct\amos_gate_runs\mc_cl737.json. To keep this run as a NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep mc_cl737.json artifacts/<new name> (CL-205)
+7 ['4d29c2f50', 'cb70a8828'] lost 0 markers 0
+    H1plant {'peer_caught': 30, 'kept_caught': 30}
+    H3 {'equal': 30}
+    S0.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S0.today {'MERGED_UNION': 15, 'holds_all': 15}
+    S1.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S1.today {'CONFLICT': 15, 'behind': 15}
+    S2.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S2.today {'CONFLICT': 15, 'behind': 15}
+    S3L.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S3L.today {'RACED': 15, 'behind': 15}
+    S3U.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S3U.today {'RACED': 15, 'behind': 15}
+    S4.new {'MERGED_UNION': 15, 'behind': 15}
+    S4.today {'MERGED_UNION': 15, 'behind': 15}
+    S5.new {'unchanged': 15}
+    S5.today {'unchanged': 15}
+    S6append1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append1.today {'CONFLICT': 1, 'behind': 1}
+    S6append5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append5.today {'CONFLICT': 1, 'behind': 1}
+    S6delete1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6delete5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete5.today {'CONFLICT': 1, 'behind': 1}
+    S6midnote1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6midnote5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote5.today {'CONFLICT': 1, 'behind': 1}
+    S6strike1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6strike5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike5.today {'CONFLICT': 1, 'behind': 1}
+11 ['f31478c28', 'adeb4500a'] lost 0 markers 0
+    H1plant {'peer_caught': 30, 'kept_caught': 30}
+    H3 {'equal': 30}
+    S0.new {'MERGED_UNION': 13, 'holds_all': 15, 'MERGED': 2}
+    S0.today {'MERGED_UNION': 13, 'holds_all': 15, 'MERGED': 2}
+    S1.new {'MERGED_UNION': 14, 'holds_all': 15, 'MERGED': 1}
+    S1.today {'CONFLICT': 12, 'behind': 15, 'MERGED': 2, 'MERGED_UNION': 1}
+    S2.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S2.today {'CONFLICT': 14, 'behind': 15, 'MERGED': 1}
+    S3L.new {'MERGED_UNION': 13, 'holds_all': 15, 'MERGED': 2}
+    S3L.today {'RACED': 15, 'behind': 15}
+    S3U.new {'MERGED_UNION': 13, 'holds_all': 15, 'MERGED': 2}
+    S3U.today {'RACED': 15, 'behind': 15}
+    S4.new {'MERGED_UNION': 13, 'behind': 15, 'MERGED': 2}
+    S4.today {'MERGED_UNION': 13, 'behind': 15, 'MERGED': 2}
+    S5.new {'unchanged': 15}
+    S5.today {'unchanged': 15}
+    S6append1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append1.today {'CONFLICT': 1, 'behind': 1}
+    S6append5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append5.today {'CONFLICT': 1, 'behind': 1}
+    S6delete1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6delete5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete5.today {'CONFLICT': 1, 'behind': 1}
+    S6midnote1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6midnote5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote5.today {'CONFLICT': 1, 'behind': 1}
+    S6strike1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6strike5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike5.today {'CONFLICT': 1, 'behind': 1}
+737 ['f73a94fc3', 'c212b66c0'] lost 0 markers 0
+    H1plant {'peer_caught': 30, 'kept_caught': 30}
+    H3 {'equal': 30}
+    S0.new {'MERGED_UNION': 10, 'holds_all': 15, 'MERGED': 5}
+    S0.today {'MERGED_UNION': 10, 'holds_all': 15, 'MERGED': 5}
+    S1.new {'MERGED_UNION': 11, 'holds_all': 15, 'MERGED': 4}
+    S1.today {'CONFLICT': 13, 'behind': 15, 'MERGED': 1, 'MERGED_UNION': 1}
+    S2.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S2.today {'CONFLICT': 13, 'behind': 15, 'MERGED': 1, 'MERGED_UNION': 1}
+    S3L.new {'MERGED_UNION': 10, 'holds_all': 15, 'MERGED': 5}
+    S3L.today {'RACED': 15, 'behind': 15}
+    S3U.new {'MERGED_UNION': 10, 'holds_all': 15, 'MERGED': 5}
+    S3U.today {'RACED': 15, 'behind': 15}
+    S4.new {'MERGED_UNION': 10, 'behind': 15, 'MERGED': 5}
+    S4.today {'MERGED_UNION': 10, 'behind': 15, 'MERGED': 5}
+    S5.new {'unchanged': 15}
+    S5.today {'unchanged': 15}
+    S6append1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append1.today {'CONFLICT': 1, 'behind': 1}
+    S6append5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append5.today {'CONFLICT': 1, 'behind': 1}
+    S6delete1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6delete5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete5.today {'CONFLICT': 1, 'behind': 1}
+    S6midnote1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6midnote5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote5.today {'CONFLICT': 1, 'behind': 1}
+    S6strike1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6strike5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike5.today {'CONFLICT': 1, 'behind': 1}
+1564 ['54e28dda2', '9f6d2793c'] lost 0 markers 0
+    H1plant {'peer_caught': 30, 'kept_caught': 30}
+    H3 {'equal': 30}
+    S0.new {'MERGED': 6, 'holds_all': 15, 'MERGED_UNION': 9}
+    S0.today {'MERGED': 6, 'holds_all': 15, 'MERGED_UNION': 9}
+    S1.new {'MERGED_UNION': 14, 'holds_all': 15, 'MERGED': 1}
+    S1.today {'CONFLICT': 7, 'behind': 15, 'MERGED_UNION': 4, 'MERGED': 4}
+    S2.new {'MERGED_UNION': 15, 'holds_all': 15}
+    S2.today {'CONFLICT': 14, 'behind': 15, 'MERGED': 1}
+    S3L.new {'MERGED': 6, 'holds_all': 15, 'MERGED_UNION': 9}
+    S3L.today {'RACED': 15, 'behind': 15}
+    S3U.new {'MERGED': 6, 'holds_all': 15, 'MERGED_UNION': 9}
+    S3U.today {'RACED': 15, 'behind': 15}
+    S4.new {'MERGED': 6, 'behind': 15, 'MERGED_UNION': 9}
+    S4.today {'MERGED': 6, 'behind': 15, 'MERGED_UNION': 9}
+    S5.new {'unchanged': 15}
+    S5.today {'unchanged': 15}
+    S6append1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append1.today {'CONFLICT': 1, 'behind': 1}
+    S6append5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6append5.today {'CONFLICT': 1, 'behind': 1}
+    S6delete1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6delete5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6delete5.today {'CONFLICT': 1, 'behind': 1}
+    S6midnote1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6midnote5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6midnote5.today {'CONFLICT': 1, 'behind': 1}
+    S6strike1.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike1.today {'MERGED_UNION': 1, 'behind': 1}
+    S6strike5.new {'MERGED_UNION': 1, 'holds_all': 1}
+    S6strike5.today {'CONFLICT': 1, 'behind': 1}
+H7 pairs 0 differences 0
+VERDICT: GREEN
+rc=0

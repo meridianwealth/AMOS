@@ -1919,6 +1919,9 @@ NON_RECORD_SITES = {
             "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
         'with os.fdopen(fd, "wb") as fh:':
             "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
+        # F119 / CL-1564 (2026-12-23, A15): the synced record, READ: one small JSON per path beside the unsynced record
+        'DR.write_json(f, {"path": path, "commits": commits[-SYNCED_KEEP:]}, indent=1)':
+            "the synced record (the landings the merge-forward delivered into the copy) under the repository's git directory, beside the CL-238 unsynced record, written whole by durable_replace; never a record under artifacts/",
     },
     # prod-2f's F29 register apply script (2026-10-16): its one site writes a
     # temp copy of the VAULT register beside the register, under the vault

@@ -266,8 +266,8 @@ def _nb(text: str) -> collections.Counter:
 
 
 def closest_base(repo: str, path: str, parent: str, parent_txt: str, ours_txt: str,
-                 k: int = BASE_WALK_K, stop: Optional[int] = BASE_WALK_STOP
-                 ) -> Tuple[Optional[str], Optional[int], int]:
+                 k: int = BASE_WALK_K, stop: Optional[int] = BASE_WALK_STOP,
+                 hold=None) -> Tuple[Optional[str], Optional[int], int]:
     """F119 / CL-737 D1: (sha, distance, walked) — the commit C, from `parent`
     back along `path`'s history (at most `k`), whose non-blank line multiset is
     CLOSEST to the copy, sum over lines |copy[l] - C[l]|; ties go to the newer.
@@ -278,7 +278,13 @@ def closest_base(repo: str, path: str, parent: str, parent_txt: str, ours_txt: s
     `stop` commits with no strictly closer base, or at distance 0): git's diff
     generation is the cost, ~70 ms a commit on the 8 MB ledger, and reading all
     `k` before stopping took 8.5 s where the streamed walk took 1.5 s (note §18).
-    (None, None, 0) when git cannot walk `parent`."""
+    (None, None, 0) when git cannot walk `parent`.
+
+    F119 / CL-1564: `hold(sha, added)` is asked before the walk moves past a
+    commit (`added`: the non-blank lines that commit added, by multiset); True
+    stops the walk there, so no base older than that commit is a candidate.
+    `_sync_once` holds at a commit the copy is RECORDED to have received whose
+    lacking line the copy has edited in place (`_edit_hold`)."""
     ours = _nb(ours_txt)
     counts = _nb(parent_txt)
     dist = sum(abs(ours[ln] - counts[ln]) for ln in set(ours) | set(counts))
@@ -294,6 +300,7 @@ def closest_base(repo: str, path: str, parent: str, parent_txt: str, ours_txt: s
     except OSError:
         return None, None, 0
     cur: Optional[Tuple[collections.Counter, collections.Counter]] = None
+    cur_sha = ""
     in_header = False
 
     def undo(add: collections.Counter, rem: collections.Counter) -> None:
@@ -308,7 +315,10 @@ def closest_base(repo: str, path: str, parent: str, parent_txt: str, ours_txt: s
             ln = ln[:-1] if ln.endswith("\r") else ln
             if ln.startswith("@@COMMIT "):
                 if cur is not None:
+                    if hold is not None and hold(cur_sha, cur[0]):
+                        break                    # CL-1564: no base older than cur_sha
                     undo(*cur)
+                cur_sha = ln.split()[1]
                 walked += 1
                 if best_d is None or dist < best_d:
                     best, best_d, since = ln.split()[1], dist, 0
@@ -410,6 +420,18 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
             break
         r = _sync_once(repo, path, base_txt, committed_txt, lock_timeout=lock_timeout,
                        committed_raw=committed_raw, history=history)
+    # F119 / CL-1564: the route's own record of what the copy RECEIVED. Both
+    # shipped callers pass history=(repo, "<landing>^"), so the landing is
+    # read from it; any other form records nothing and the walk runs as before.
+    if (history is not None and r.state in SYNCED_STATES
+            and isinstance(history[1], str) and history[1].endswith("^")):
+        landing = _text(_git(history[0], "rev-parse", "--verify", "-q",
+                             f"{history[1][:-1]}^{{commit}}").stdout).strip()
+        if landing:
+            try:
+                record_synced(repo, path, landing)
+            except OSError:
+                pass        # the record only narrows the walk; without it, D1 as before
     return r
 
 
@@ -453,7 +475,8 @@ def _sync_once(repo: str, path: str, base_txt: Optional[str],
         h_repo, parent = history
         psha = _text(_git(h_repo, "rev-parse", "--verify", "-q", f"{parent}^{{commit}}").stdout).strip()
         if psha:
-            sha, dist, walked = closest_base(h_repo, path, psha, base, ours)
+            sha, dist, walked = closest_base(h_repo, path, psha, base, ours,
+                                             hold=_edit_hold(repo, path, base, ours))
             # the walk's first commit is the path's last change at or before the
             # parent: the parent's own BLOB under another commit sha, so no other
             # base. Compared by blob id, not text: the route reads its texts in
@@ -755,6 +778,92 @@ def record_unsynced(repo: str, path: str, commit: str, lines: Iterable[str]) -> 
 
 #: the sync states that left the working copy holding the commit
 SYNCED_STATES = ("CURRENT", "MERGED", "MERGED_UNION")
+
+
+# ---------------------------------------------------------------------------
+# F119 / CL-1564 — what the route KNOWS the working copy received
+# ---------------------------------------------------------------------------
+
+#: How many synced landings the record keeps per path. Derived from the walk:
+#: `closest_base` never looks past BASE_WALK_K commits of the path, so an
+#: older entry could never be consulted.
+SYNCED_KEEP = BASE_WALK_K
+
+
+def _synced_file(repo: str, path: str) -> str:
+    return _stale_file(repo, path)[:-len(".json")] + ".synced.json"
+
+
+def read_synced(repo: str, path: str) -> set:
+    """The landings whose merge-forward left `repo`'s copy of `path` holding
+    them (a state in SYNCED_STATES), as the route recorded them; empty when
+    there is no record or it does not parse."""
+    f = _synced_file(repo, path)
+    try:
+        with open(f, encoding="utf-8") as fh:
+            rec = json.load(fh)
+        return set(rec.get("commits", []))
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
+def record_synced(repo: str, path: str, commit: str) -> None:
+    """Append `commit` to the path's synced record (newest last, at most
+    SYNCED_KEEP), written whole and kill-safe."""
+    from adaptive_apex.runtime import durable_replace as DR
+    f = _synced_file(repo, path)
+    commits = []
+    try:
+        with open(f, encoding="utf-8") as fh:
+            commits = list(json.load(fh).get("commits", []))
+    except (OSError, ValueError, AttributeError):
+        commits = []
+    commits = [c for c in commits if c != commit] + [commit]
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    DR.write_json(f, {"path": path, "commits": commits[-SYNCED_KEEP:]}, indent=1)
+
+
+def _replaced_lines(parent_txt: str, ours_txt: str) -> set:
+    """The non-blank lines of the parent that sit in a REPLACED region of the
+    copy: aligned against the copy, a gap in the parent faced by a non-empty
+    gap in the copy. A line the copy lacks with nothing in its place is not
+    in this set."""
+    from adaptive_apex.governance import safe_commit as SC
+    p, o = parent_txt.split("\n"), ours_txt.split("\n")
+    out: set = set()
+    pi = pj = 0
+    for i0, j0, k_n in SC.align(p, o)[0] + [(len(p), len(o), 0)]:
+        if i0 > pi and j0 > pj:
+            out.update(ln for ln in p[pi:i0] if ln.strip())
+        pi, pj = i0 + k_n, j0 + k_n
+    return out
+
+
+def _edit_hold(repo: str, path: str, parent_txt: str, ours_txt: str):
+    """F119 / CL-1564: the `hold` for `closest_base`. The walk may not move
+    past a commit C when (1) the route recorded C as synced into this copy
+    and (2) a line C added is lacking from the copy with another line in its
+    place: the copy received C and a peer edited C's line, which CL-737 D1's
+    distance scores as C never received (an edit costs 2 at C, 1 before it).
+    A commit the route never synced, or a lacking line with nothing in its
+    place (a stale writer's revert or a deletion: the bytes cannot tell them
+    apart), leaves the walk as it was. None when there is no record."""
+    synced = read_synced(repo, path)
+    if not synced:
+        return None
+    have, at_parent = _nb(ours_txt), _nb(parent_txt)
+    replaced: List[set] = []
+
+    def hold(sha: str, added: collections.Counter) -> bool:
+        if sha not in synced:
+            return False
+        lacking = [ln for ln in added if have[ln] < at_parent[ln]]
+        if not lacking:
+            return False
+        if not replaced:
+            replaced.append(_replaced_lines(parent_txt, ours_txt))
+        return any(ln in replaced[0] for ln in lacking)
+    return hold
 
 
 def record_lacking(repo: str, path: str, commit: str, head_txt: Optional[str],
