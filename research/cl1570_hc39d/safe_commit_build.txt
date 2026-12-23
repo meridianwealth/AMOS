@@ -1,0 +1,31 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 90182c79c
+  adaptive_apex/governance/append_census.py  +3 -2  from worktree  touches module::DECLARED_SITES
+    bytes 14,669 -> 14,754, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/door_lock.py  +68 -0  from worktree  touches <docstring>, <imports>, door_lock, door_lock_path, module::DOOR_LOCK, module::DOOR_LOCK_REL, module::REPO  [new: <docstring>, <imports>, door_lock, door_lock_path, module::DOOR_LOCK, module::DOOR_LOCK_REL, module::REPO]
+    bytes 0 -> 2,964, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fault_intake.py  +8 -44  from worktree  touches <imports>, door_lock, door_lock_path, module::DOOR_LOCK, module::DOOR_LOCK_REL
+    bytes 51,866 -> 50,622, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/ruling_record.py  +9 -6  from worktree  touches _door_lock
+    bytes 90,840 -> 91,104, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1570-1571-ruling-record-wc-write.md  +48 -0  from worktree
+    bytes 8,618 -> 11,737, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570_hc39d/focused.txt  +25 -0  from worktree
+    bytes 0 -> 7,006, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1570_hc39d/plant_on_head.txt  +1 -0  from worktree
+    bytes 0 -> 92, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1570_1571_ruling_record_wc.py  +2 -0  from worktree  touches world
+    bytes 10,126 -> 10,278, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f35_door_lock_owner.py  +79 -0  from worktree  touches <docstring>, <imports>, _imports, module::REPO, test_ruling_record_takes_the_lock_without_importing_the_door, test_ruling_record_waits_while_the_door_holds_the_lock, test_the_door_re_exports_the_one_lock, test_the_lock_owner_has_no_route_to_the_door  [new: <docstring>, <imports>, _imports, module::REPO, test_ruling_record_takes_the_lock_without_importing_the_door, test_ruling_record_waits_while_the_door_holds_the_lock, test_the_door_re_exports_the_one_lock, test_the_lock_owner_has_no_route_to_the_door]
+    bytes 0 -> 3,366, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 32 module(s), 27.7 s
+COMMITTED f1e1b147999ce3d22b91dc153c29ee472a8c7e05 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to f1e1b1479
+  shared tree adaptive_apex/governance/append_census.py: MERGED
+  shared tree adaptive_apex/governance/door_lock.py: CREATED
+  shared tree adaptive_apex/governance/fault_intake.py: MERGED
+  shared tree adaptive_apex/governance/ruling_record.py: MERGED
+  shared tree research/R-CL1570-1571-ruling-record-wc-write.md: MERGED
+  shared tree research/cl1570_hc39d/focused.txt: CREATED
+  shared tree research/cl1570_hc39d/plant_on_head.txt: CREATED
+  shared tree tests/test_cl1570_1571_ruling_record_wc.py: MERGED
+  shared tree tests/test_f35_door_lock_owner.py: CREATED

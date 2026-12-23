@@ -131497,3 +131497,34 @@ LEFTOVERS:
 - step 6za carries 78% of every stamped night and its spread follows the rest of the night — `LIMIT — research only on this record (n = 17); a budget or a cut to 6za is F275's four steps`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Research `research/R-CL1029-nightly-step-times.md`, `research/data/R-CL1029/nightly_phases_2026-12-23.txt`, `research/data/R-CL1029/F275_draft_refreshed.json` (3cc058d3); door draft `research/data/R-CL1029/fault_gate_census_utf8.json`. No code of this cluster changed.
+
+## Addendum 1966 — F35 / CL-1570 follow-up BUILT at f1e1b147: the fault door's lock now has its own owner, `adaptive_apex/governance/door_lock.py`, so record_ruling takes it without importing the door; HC-39d is green again (session A12, worktree wt-A12, 2026-12-23)
+
+Session A12, worktree wt-A12. This is cluster F35-SITTING-RULING-ROUTE, row CL-1570 (addendum 1937, build a1d0339e). The follow-up was ordered by amos-assistant at 18:40Z, "Build the HC-39d fix first, since it blocks every close". Note `research/R-CL1570-1571-ruling-record-wc-write.md`, section "Follow-up, 2026-12-23 18:50Z". Build f1e1b147.
+
+**The defect, with its file and quote.** `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door` (HC-39d) had been RED since a1d0339e. Its docstring: *"nothing under `adaptive_apex/` and no loop or runner in `scripts/` imports it"*. `adaptive_apex/governance/ruling_record.py` line 1417 at b676cc8e: `from adaptive_apex.governance import fault_intake as FI`. A15 recorded this red as PEER at e78ccc08 (addendum 1959's builds), and it reached every queued close.
+
+**The gap (R3).** The lock had no owner of its own. It lived inside the door, so any writer that had to serialise with the door imported the whole door, row writers included, and HC-39d could not tell that writer from an emitter. **What the mechanism does that the check does not require:** record_ruling can no longer reach the door's row writers. The lock now has one definition, which four tools and record_ruling share, and the census names it at its owner. The narrower fix, exempting ruling_record in the test, would have turned the check green and left both problems in place. It was rejected; the check is unchanged.
+
+**The build (f1e1b147).**
+- New `adaptive_apex/governance/door_lock.py` holds `DOOR_LOCK_REL`, `door_lock_path`, `DOOR_LOCK` and `door_lock`. They moved, not copied, with CL-657's live-root placement and the `.md.lock` ignore rule. The module imports nothing from the door.
+- `fault_intake` re-exports all four by name (`FI.door_lock is DL.door_lock`), so `tools/log_fault.py`, `tools/register_order.py`, `tools/residual_backlog.py` and `scripts/mc_fault_intake.py` are unchanged and take the same file.
+- `ruling_record._door_lock` imports `door_lock` and reads `DL.DOOR_LOCK` at call time.
+- The `append_census.DECLARED_SITES` NO_WRITE key moved to `door_lock.py`.
+- The CL-1570 `world` fixture also patches `door_lock.DOOR_LOCK`, so it never uses the live lock.
+
+**Tests.** New `tests/test_f35_door_lock_owner.py`: 4 collected, 4 passed.
+- The plant, `test_ruling_record_takes_the_lock_without_importing_the_door`, is RED on HEAD b676cc8e bytes (`git show`, no checkout; `research/cl1570_hc39d/plant_on_head.txt` names the import).
+- The twins check three things: the re-export is the same lock; the owner has no route to the door; and while the door holds the lock, record_ruling's default lock waits. The last twin guards against a split lock bringing back CL-1567's lost row.
+- Five lock files (the new file, `test_fault_intake.py`, `test_cl1570_1571_ruling_record_wc.py`, `test_f27_door_and_views.py`, `test_cl834_k17_at_the_door.py`): 115 collected, 115 passed, HC-39d included.
+- Focused (`tools/suite_time.py focused --paths`, 6 paths, test-select-5 direct, 43 files, loop census and store-write census added): focused: 740 collected, 740 passed (`research/cl1570_hc39d/focused.txt`).
+
+**Stated limits.** `door_lock(path=DOOR_LOCK)` binds its default when the module is defined. Every caller outside ruling_record passes the path explicitly (grep at b676cc8e), and ruling_record reads the name when it is called. A test that patches only `fault_intake.DOOR_LOCK` and calls record_ruling would take the live lock. The `world` fixture patches both names. Residual: none.
+
+**Not live.** f1e1b147 is not in the running release r20261207-0ba5bb7 (LIMIT, CL-244). HC-39d is a suite check, so the cure applies at the next close that tests HEAD.
+
+**Learn (step 23).** a1d0339e skipped R4 step 4 for its new import: who CONSUMES the door module's import graph. HC-39d does, and the focused set of a1d0339e did not select `tests/test_fault_intake.py`, because test-select-5 selects by import edge and that test reads source text. The same pattern (a test that scans source text, never imported) will miss the next such import. That is a selector-reach observation, recorded here and not logged as a row: the close's check T runs the import closure and found this red, which is the route working.
+
+RULINGS: none outstanding; none asked; no new figure; none self-resolved.
+
+FILES. `adaptive_apex/governance/door_lock.py` (new), `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/append_census.py`, `tests/test_f35_door_lock_owner.py` (new), `tests/test_cl1570_1571_ruling_record_wc.py`, `research/R-CL1570-1571-ruling-record-wc-write.md`, `research/cl1570_hc39d/` (plant on HEAD, focused run, commit output), `MILESTONE_LEDGER.md` (this addendum).
