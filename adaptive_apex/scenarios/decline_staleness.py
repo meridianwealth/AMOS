@@ -1393,7 +1393,25 @@ def surface() -> tuple:
 #: order-gated #54); B3-1's "sequence" (the order_size_gbp sequence under connection flapping, #54); every
 #: "sign" hit is "signal", "designed" or "signature". None turns on a nonce, an API key or the ordering of
 #: two signers. No decline changes.
-VERIFIED_ON = "2026-12-22"
+#: ~~VERIFIED_ON = "2026-12-22"~~ (struck 2026-12-23 by the note below)
+#: **ARRIVAL, 2026-12-22, fifth (F268 / CL-1501, session A3, build 93347e49, ledger addendum 1867; the re-read
+#: was owed by that build and not done, which turned tests/test_decline_staleness.py red; doored by A6 as CL-1599
+#: and relayed by amos-assistant; re-read by session A3, worktree wt-A3, 2026-12-23): `runtime/account_cash.py`
+#: enters the surface. HARVEST NIL, re-read:** the module reads the venue's available cash (Kraken BalanceEx
+#: balance less hold_trade, IBKR totalcashvalue) and holdings ONCE per batch and runs each ENTRY through
+#: `testing/t2_live_gate.net_book_check` in order, drawing the cash down; an unreadable account refuses every
+#: entry by name. It places, sizes and sends nothing itself, and is imported only by scripts/t2_live_run.py and
+#: scripts/loop_bars.py (governance/id_registry.py names it in text), and by no scenario module. Every
+#: DeclineEvidence of both harnesses (40, read by walking the imported modules' dict, list and tuple values, as
+#: the 2026-12-10 note did) was searched by word, struck text excluded, for cash, balance, funds, insufficient,
+#: margin, buying power, net short, short, account, hold, credit, available, afford, entry, net_book and
+#: mandate. Hits read in context: H3-2's "registered cash" (the scenario's cash budget against `spent`, which
+#: accumulates only where `decision == BUY and order_size_gbp > 0`, #54); H3-1's "balance" is rebalance; H1-4's
+#: "short" is a `"short"` direction `AlphaForecast` does not have; C3-4's, G4-1's and D5-4's "available" are
+#: market depth and venue availability (order-gated, #54); G4-3's "entry" is a register entry; RG2-2's
+#: "insufficient" is INSUFFICIENT_HISTORY; every "hold" hit is "holds", "HOLD" or "placeholder". None turns on
+#: the account's cash or holdings read before an entry. No decline changes.
+VERIFIED_ON = "2026-12-23"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1567,6 +1585,7 @@ VERIFIED_SURFACE = (
                                             # placed still ['G1-3']
     "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
     "execution/venue_symbol.py",          # arrived 2026-12-22 (F268 / CL-1166), harvest NIL
+    "runtime/account_cash.py",           # arrived 2026-12-22 (F268 / CL-1501; re-read 2026-12-23, CL-1599), harvest NIL
     "runtime/account_lock.py",           # arrived 2026-10-07 (L23), harvest NIL
     "runtime/account_sync.py",           # arrived 2026-10-07 (F23), harvest NIL
     "runtime/adaptive_proposal.py",
