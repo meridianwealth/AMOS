@@ -131965,3 +131965,97 @@ RULINGS: none yet. Nothing in this build waits on one, and none was self-resolve
 LEFTOVERS: CL-1600's live effect on the close queue needs only this commit, because tests run from the committed head and no release is involved. `cl1073_2026-12-04.json` is a historical unnamed row, not re-litigated.
 
 FILES. `scripts/t2_live_run.py`, `scripts/fix_blast.py`, `tests/t2_screened_world.py`, `tests/test_cost_dial.py`, `tests/test_fix_blast.py`, `research/R-F74-3-sealed-reds.md`, `research/data/R-CL1600/` and `research/data/R-CL1628/` (build f2043b535); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1978 — F268 / CL-1344 FIXED at a4ab09a6: the broker bar reader refuses, by name, a read with a non-finite value, an inconsistent bar, a duplicated start or another pair's series; the bar loop records it MISSING and decides nothing (session A3, worktree wt-A3, 2026-12-23)
+
+**The gap (R3).** `runtime/broker_bars` is the bar loop's only data input. Its docstring
+promised that *"A read that cannot be honest is REFUSED by name (`BrokerBarsUnavailable`)"*,
+yet:
+- `_num` was a bare `float()`, which accepts 'NaN' and 'inf';
+- nothing checked a bar's open, high, low and close against each other, or that starts are
+  unique;
+- `kraken_bars` took whichever single series the venue returned, without comparing its key with
+  the pair asked for.
+
+Each of those came back as a closed bar for `scripts/loop_bars.decide` to run the rule on. The
+fault was LATENT: the bar loop had 0 holders.
+
+**The build** (`adaptive_apex/runtime/broker_bars.py`).
+- `_num` refuses a non-finite value.
+- New `_vouched(bars, label)` refuses the WHOLE read, in both readers, when:
+  - a price is not positive, or low <= open, close <= high fails;
+  - two bars share a start.
+- Volume is only required finite: it is not a rule input.
+- Kraken's documented no-trade bar (O = H = L = C, volume 0) passes.
+- New `kraken_series_key(symbol)` gives the expected series key: the declared internal code
+  from `kraken_depth_adapter.PAIR_CODES` where one exists, else the pair's own name.
+  `kraken_bars` refuses a series under any other key.
+- The request is unchanged.
+- A refusal takes the route that already exists: `loop_bars.run_firing` records `MISSING:`
+  with the reason, and nothing is decided.
+
+**Two ways to check the key; the one that edits no check was taken.** Kraken's page (read whole,
+B) offers `assetVersion=1`, which keys the series `BTC/USD`, derivable from the symbol. It was
+measured live and it works. But it changes the request, which
+`test_kraken_reader_drops_the_forming_candle_and_a_bar_our_clock_has_not_passed` pins, and
+editing a check to admit a build is what R3 forbids. The declared-code route keeps the request,
+and it reuses the estate's one declaration of the legacy codes, which states *"add it to
+PAIR_CODES deliberately"*.
+
+**What it does that the check does not require:**
+- The open, zero and negative prices, and volume, are held too.
+- The IBKR reader gets every check, not only Kraken.
+- Each refusal names the bar's start and its four prices, or the key it got and the one it
+  expected.
+- An undeclared legacy Kraken pair is refused by name, never guessed.
+
+**Proof.**
+- `tests/test_cl1344_broker_bar_checks.py`, 25 collected. Against HEAD's reader, 21 plants RED
+  and 4 twins GREEN (`research/data/R-F268-broker-bar-checks/plants_on_head_0d523c3c.txt`).
+  After the build, 25 passed.
+- Real data: the public Kraken OHLC answers for XBTUSD, ETHUSD, XRPUSD and SOLUSD at 1h,
+  fetched read-only with no key on 2026-12-23, replayed through the new reader. 720 closed bars
+  kept each, 0 refused (`kraken_replay_2026-12-23.txt`).
+- Focused: the 17 test files naming `broker_bars` or `loop_bars`, 259 collected, 259 passed
+  (`focused_0d523c3c.txt`).
+- After syncing to 3e6c1ce9, the three core files: 51 passed.
+
+**Two worlds amended by dated note; each is a world, not a criterion.**
+`tests/test_f153_broker_bars.py::_kraken_body` and `tests/test_f153_bar_loop.py::_kraken` built
+fake bars that closed outside their own high and low (closes of 100+ under a high of 101, or of
+1). The highs and lows now hold the closes. The closes, the keys and the timing are unchanged.
+Collected before and after, unchanged (S2): 16 and 10.
+
+**Note.** `research/R-F268-broker-bar-checks.md`: route steps 2, 4 and 5, with clause (a) at
+step 2. Graded source: B, Kraken's own OHLC page. The residuals in its pre-mortem are below.
+
+**Named limits, not faults.**
+- A legacy pair not in `PAIR_CODES` reads MISSING until it is declared.
+- One bad venue row inside Kraken's 720-bar window refuses every read until it ages out.
+
+Both are named refusals, in the safe direction.
+
+**Simulation leg:** the planted run and the real-data replay above. No figure, threshold or
+policy moves, so no `mc_` gate is owed.
+
+**Break-test.**
+- No fitted figure, holdout, label, trial or cost difference.
+- No ruling re-opened: R-CL629-1's reader rules are untouched.
+- No module duplicated. The legacy codes are read, not copied.
+  `runtime/data_integrity.DataIntegrityGate` gates one market event at a time and holds no OHLC
+  identity.
+
+**Claim.** Taken with `--no-ruling-check`: F268 carries an open ruling row (CL-1559,
+R-CL1559-1 with Hussain), and CL-1344 is `Needs a ruling: no`. Nothing here touches CL-1559's
+units.
+
+**Still OPEN in this cluster:** CL-1559 (R-CL1559-1 READY and with Hussain); CL-1118, 1121,
+1164, 1165, 1167, 1259, 1331, 1338, 1107, 1181, 1207, 1299, 1300, 1301 and 1334.
+
+RULINGS: none asked; none outstanding for CL-1344.
+
+FILES. Build a4ab09a6: `adaptive_apex/runtime/broker_bars.py`,
+`tests/test_cl1344_broker_bar_checks.py` (new), `tests/test_f153_broker_bars.py`,
+`tests/test_f153_bar_loop.py`, `research/R-F268-broker-bar-checks.md` (new),
+`research/data/R-F268-broker-bar-checks/plants_on_head_0d523c3c.txt`, `focused_0d523c3c.txt`
+and `kraken_replay_2026-12-23.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
