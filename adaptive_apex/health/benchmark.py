@@ -4323,6 +4323,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1620": "K07",
     # residual of settled CL-964 carried by no row (CL-1459)
     "CL-1621": "K07",
+    # T2 and bar loop: the ruled venue stop after a live fill, not built
+    # (unreachable until a strategy declares stop_bps)
+    "CL-1622": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

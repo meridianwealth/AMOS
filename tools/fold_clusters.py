@@ -680,7 +680,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497", "1085", "1109"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479", "492", "493", "497", "1085", "1109", "1622"),
         founded_on=("121", "122"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
