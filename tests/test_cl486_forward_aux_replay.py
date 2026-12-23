@@ -230,8 +230,13 @@ def test_an_unscoped_family_runs_exactly_what_it_always_ran(world):
     """GREEN twin, on the pre-fold forward as well: a family the scope does not
     parameterise, and buy-and-hold, are untouched, and no block is read."""
     for fam in ("ma_cross", "stretch_reversion", "breakout", "rsi2_trend"):
+        # ~~`== rs.GRIDS[fam][1]`~~ *(dated note, 2026-12-23, F67 / R-CL1131-1 RULED in ledger
+        # addendum 1926, session A1:)* an intake question (no strategy_id) reads the NEWEST
+        # convention version (CL-663, kept by `averaged_position.admitted_on`); breakout now has a
+        # ruled version 2, so the unscoped answer is the convention, not the book. The scope still
+        # adds nothing: the answer is the convention's own candidate.
         assert ap.forward_params({"family": fam, "instrument": "X.US",
-                                  "interval": "1d"}) == rs.GRIDS[fam][1]
+                                  "interval": "1d"}) == ap.convention_as_of(fam).candidate
         assert t0.forward_input_block(fam, rs.GRIDS[fam][1], world["px"]) is None
     assert ap.forward_params({"family": "buy_and_hold", "instrument": "X.US"}) == {}
 
