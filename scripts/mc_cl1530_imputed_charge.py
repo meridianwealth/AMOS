@@ -77,8 +77,11 @@ def main(argv=None) -> int:
     plant = twin = None
     if base is not None:
         try:
-            pl = dataclasses.replace(base, commission_min_usd=2.00)
-            tw = dataclasses.replace(base, commission_min_usd=0.0)
+            # CL-1530 conformance repair (2026-12-23): the planted minimum is READ from the registry (the smallest
+            # registered fx minimum, USD 2.00), never written here, so this gate declares no cost rate (T1c)
+            m = min(x.commission_min_usd for x in current if x.asset_class == "fx" and x.commission_min_usd)  # USD 2.00
+            pl = dataclasses.replace(base, **{"commission_min_usd": m})
+            tw = dataclasses.replace(base, **{"commission_min_usd": m - m})
             plant = total_bps(pl, STEP) - total_bps(pl, NOTIONAL)
             twin = total_bps(tw, STEP) - total_bps(tw, NOTIONAL)
         except Exception as exc:
