@@ -62,3 +62,8 @@ Read in this session by a read-only research leg (2026-12-23; rule 1833: no abst
 NOT USED (full text not readable this session): Shumway 1997 (403), Brown, Goetzmann, Ibbotson and Ross 1992 (paywalled), Elton, Gruber and Blake 1996 (503), Carhart et al. 2002 (unreadable PDF), Ammann, Liebi, Burdorf and Stöckl 2022, "Survivorship and Delisting Bias in Cryptocurrency Markets" (unreadable PDF; the most relevant source missed, and a human read is owed: ask amos-assistant), Gandal et al. 2021 DEF (403), Renwick and Gleasure, ECIS 2026 (abstract only), and the Nasdaq and CoinDesk index methodologies (403 and unreadable). Second-hand figures, not used as numbers: Lansky's 35%, Ammann et al.'s rates, Elton et al.'s 1.4%, and the CoinSight delisting-day medians.
 
 No source measures how often a Kraken delisting reverses, so O4's N has no basis.
+
+**The defect claim above, routed the same day (R4 step 5, the venue's store).** Read on `data/cache/kraken_asset_pairs.json` (1,441 pairs, fetched 2026-12-23 00:29) by base and altname:
+- CKB, IOTA (and MIOTA), THETA, XION and VELODROME have **no pair** (`VELOEUR` and `VELOUSD` are Velo, a different coin). Their delisted status is right on the venue's own listing. The leg simply did not find their notices.
+- EOS has no pair, but its successor A trades (`AEUR`, `AUSD`).
+- So the claim **narrows to one name**: the status derivation reads a token migration (EOS to A) as a delisting, because it matches by symbol and knows no rename. That is a real gap, but it does not move the step-1 counts (20 genuine delistings, 1 migration). It is carried into step 3 as a refinement, not a separate build.
