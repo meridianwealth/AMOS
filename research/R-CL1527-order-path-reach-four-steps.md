@@ -1,6 +1,6 @@
 # R-CL1527 — should the runtime reach watcher arm the executor and the bar loop? (F345 / CL-1527, carrier of CL-1339's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-1339's build (b2d2b915, addendum 1725) declared 18 roots in `adaptive_apex/health/runtime_reach.py` and armed every one except `UNARMED_BY_DECISION = ("executor", "bar_loop")`. The source comment says: *"Arming them is a change inside the loop that places venue orders, which the fix drill's step 6 parks for the sitting; asked as a provisional"*. The provisional (`research/R-CL1339-runtime-reach-coverage.md`, Classification): *"Provisional ask to Hussain (via amos-assistant): arm them too. My recommendation is yes."* No answer is on the ledger (grep `UNARMED_BY_DECISION`, 2026-12-23).
 
@@ -93,3 +93,20 @@ The gate is `scripts/mc_cl1527_reach_value.py`, committed ALONE after this secti
 - **K3 (what O3 leaves untraced, reported):** the functions statically reachable only through `scripts/loop_bars.py`'s `_live_sender` and `_live_reconciler`, which O3 leaves unarmed, counted by the same AST closure as step 1.
 - **Seeds:** the reading is deterministic. A bootstrap over the runtime rows reports K1's share with a 95% interval on fixed seeds 1527 and 15271 and one fresh `--seed`, and decides nothing.
 - **Materiality:** K1 failing (no census-uncalled function seen at runtime) sends the recommendation back to step 3, because the case for arming would then rest on the literature alone.
+
+## 5. Results (gate 9ad9e20d, pre-registration d2ec7132)
+
+**Simulation leg:** scripts/mc_cl1527_reach_value.py
+
+`py -3.14 scripts/mc_cl1527_reach_value.py --seed 23122027` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1527_reach_value/run_2026-12-23.json`. Derived from data: the live `data/health/reach.json` (328 uncalled) and `data/health/runtime_reach.jsonl` (4,015 rows).
+
+- **P1** reads STATIC MISS; **T1** (`alerts/ask.py::build_prompt`) reads UNCONFIRMED.
+- **K1 PASS, with a correction to its own reading.** 12 of 328 census-uncalled names were seen at runtime (0.037; bootstrap 95% 0.018 to 0.037 on every seed). But **10 of the 12 are classes**, and a class's body runs when its module is imported, so PY_START on it is not evidence it was instantiated. That is my gate's function-level reading conflating the two. The estate's own comparison, `runtime_reach.static_reach_misses`, works on modules and does not make this error. **Two are real function-level static misses:** `health/milestone_score.py::s1_1_windows` and `testing/promotion_judge.py::calibrate_h`. K1 still passes (at least one), but our census misses far fewer of its own "uncalled" names than DyPyBench's 51% of call edges would suggest. The step-2 literature over-states the gain here, and that is recorded rather than read past.
+- **K2, what arming adds:** of the executor closure's 114 census-uncalled functions, the existing roots already saw 4, so **110 can be confirmed only by arming the executor**. Of the bar loop's 65, 3 were seen, so **62 only by arming the bar loop**.
+- **K3, what O3 leaves untraced:** 25 modules are reachable only through `_live_sender` and `_live_reconciler`: the venue connectors (`connectors/kraken_adapter.py`, `ibkr_adapter.py`, `binance_adapter.py` and others). They hold 4 census-uncalled functions. This is the cost of keeping the `--live` act unarmed, and it is named as a LIMIT.
+
+**What the results add.** Arming the two registered roots is what can settle 172 census-uncalled functions (110 + 62) one way or the other. The prior that the census is badly wrong is weaker on our code than the literature suggests (2 real misses of 328 seen so far). So the value of arming is mostly confirming dead code, not finding hidden calls, and that is still worth a +2.2% fail-open recorder on two processes that place no orders. The recommendation stands. Its stated reason shifts from "the census misses calls" to "the census cannot confirm what is dead".
+
+**Agreement:** the code, the record and the research agree that the two registered roots place no orders and that a runtime record is the only way to settle the 172 names. They DISAGREE on the size of the static census's blind spot: the literature measures about 51% of call edges missed in open-source Python, and our store shows 2 of 328 uncalled names actually run. That is a different measure (names, not edges) on a different population (an estate whose census was built against its own dispatch), and the gap is the finding. The `--live` act's 25 connector modules stay unarmed, his to decide under step 6.
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.

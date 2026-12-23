@@ -1,0 +1,116 @@
+{
+ "R24": {
+  "red": [
+   "P1: a synthetic runtime row naming a census-uncalled function reads STATIC MISS"
+  ],
+  "green": [
+   "T1: a census-uncalled function no runtime row names reads UNCONFIRMED, never dead, never a miss"
+  ],
+  "same_path": "data/health/reach.json `uncalled` (adaptive_apex/health/reach.py) against data/health/runtime_reach.jsonl `functions` (adaptive_apex/health/runtime_reach.py)",
+  "seeds": {
+   "fixed": [
+    1527,
+    15271
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "runtime_rows": 4015,
+ "plant": "STATIC MISS",
+ "twin": [
+  "adaptive_apex/alerts/ask.py::build_prompt",
+  "UNCONFIRMED"
+ ],
+ "K1": {
+  "census_uncalled": 328,
+  "seen_at_runtime": 12,
+  "share": 0.0366,
+  "examples": [
+   "adaptive_apex/governance/gate_evidence.py::FixtureAllGatesEvidenced",
+   "adaptive_apex/health/capability.py::CreationGateAnswers",
+   "adaptive_apex/health/closure_chain.py::ChainMisuse",
+   "adaptive_apex/health/data_need.py::DataNeedMisuse",
+   "adaptive_apex/health/honesty.py::SimplificationTest",
+   "adaptive_apex/health/milestone_score.py::s1_1_windows",
+   "adaptive_apex/health/observability.py::ObservabilityClassification",
+   "adaptive_apex/research/batch_control.py::BatchControlMisuse",
+   "adaptive_apex/research/library_retired.py::LibraryRetired",
+   "adaptive_apex/research/shadow_proposals.py::ShadowProposalMisuse",
+   "adaptive_apex/runtime/regime_estimator.py::FittedQuantileEstimator",
+   "adaptive_apex/testing/promotion_judge.py::calibrate_h"
+  ],
+  "by_root": {
+   "prospecting": 1,
+   "tester": 3,
+   "creation": 3,
+   "watcher": 1,
+   "nightly": 8,
+   "backup": 0
+  }
+ },
+ "K2": {
+  "executor": {
+   "closure_modules": 229,
+   "uncalled_in_closure": 114,
+   "already_seen_by_other_roots": 4,
+   "only_this_root_could_confirm": 110
+  },
+  "bar_loop": {
+   "closure_modules": 159,
+   "uncalled_in_closure": 65,
+   "already_seen_by_other_roots": 3,
+   "only_this_root_could_confirm": 62
+  }
+ },
+ "K3": {
+  "live_only_modules": [
+   "adaptive_apex/connectors/base.py",
+   "adaptive_apex/connectors/binance_adapter.py",
+   "adaptive_apex/connectors/ibkr_adapter.py",
+   "adaptive_apex/connectors/ibkr_price.py",
+   "adaptive_apex/connectors/ibkr_session.py",
+   "adaptive_apex/connectors/ibkr_state_provider.py",
+   "adaptive_apex/connectors/kraken_adapter.py",
+   "adaptive_apex/contracts/__init__.py",
+   "adaptive_apex/contracts/origin_time.py",
+   "adaptive_apex/execution/key_turn.py",
+   "adaptive_apex/execution/live_adapter_base.py",
+   "adaptive_apex/execution/live_binance_adapter.py",
+   "adaptive_apex/execution/live_factory.py",
+   "adaptive_apex/execution/live_ibkr_adapter.py",
+   "adaptive_apex/execution/live_kraken_adapter.py",
+   "adaptive_apex/execution/venue_call_counter.py",
+   "adaptive_apex/runtime/account_cash.py",
+   "adaptive_apex/runtime/account_lock.py",
+   "adaptive_apex/runtime/reconcile.py",
+   "adaptive_apex/testing/forward_exposure.py",
+   "adaptive_apex/testing/per_bar_writes.py",
+   "adaptive_apex/testing/scheduler.py",
+   "adaptive_apex/testing/series_seam.py",
+   "adaptive_apex/testing/t2_live_gate.py",
+   "adaptive_apex/testing/telemetry_store.py"
+  ],
+  "count": 25,
+  "their_uncalled_functions": 4
+ },
+ "K1_bootstrap_95": {
+  "1527": [
+   0.0183,
+   0.0366
+  ],
+  "15271": [
+   0.0183,
+   0.0366
+  ],
+  "23122027": [
+   0.0183,
+   0.0366
+  ]
+ },
+ "verdicts": {
+  "P1": true,
+  "T1": true,
+  "K1": true
+ },
+ "VERDICT": "GREEN"
+}
