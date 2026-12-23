@@ -1126,7 +1126,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162", "1380", "1445", "1453", "1457"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364", "508", "509", "510", "511", "512", "513", "752", "757", "832", "833", "835", "855", "863", "868", "870", "871", "884", "958", "961", "980", "1136", "1161", "1162", "1380", "1445", "1453", "1457", "1628", "1600"),
         founded_on=("239",),
         files=("tools/known_failures.py",),
         tier=3,
@@ -2391,7 +2391,7 @@ CLUSTERS = (
     Cluster(
         key="F236-R24-SIM-LEG-FROM-WORDS",
         mechanism="the R-24 (c) conformance reader counts a research note's simulation leg from words (a planned or scratchpad mc_ script, \"simulated\", \"N worlds\") rather than from an existing script, run record or artifact, so a note passes on a plan alone; 59 landed notes conform on text alone",
-        rows=("888", "1004", "1012", "1518", "1551", "1566"),
+        rows=("888", "1004", "1012", "1518", "1551", "1566", "1524"),
         founded_on=("888",),
         files=("tools/r24_conformance.py", "adaptive_apex/governance/safe_commit.py", "tests/test_r24_proposal_legs.py"),
         tier=2,
@@ -2643,7 +2643,7 @@ CLUSTERS = (
     Cluster(
         key="F268-LIVE-ORDER-PATH-RESIDUE",
         mechanism="the live order path still has no cash ledger leg, no venue-held stop, no outage classifier in use and no neutral probe, and IBKR's client-id echo on a resting unfilled order is undecided (register row L19 (b)-(e), CR-LIVE-ORDER-PATH)",
-        rows=("809", "1075", "1107", "1117", "1118", "1119", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375", "1497", "1501", "1510", "1559"),
+        rows=("809", "1075", "1107", "1117", "1118", "1119", "1121", "1164", "1165", "1166", "1167", "1168", "1180", "1181", "1187", "1188", "1189", "1190", "1191", "1202", "1207", "1208", "1209", "1249", "1254", "1256", "1257", "1259", "1260", "1299", "1300", "1301", "1330", "1331", "1332", "1333", "1334", "1335", "1338", "1344", "1372", "1375", "1497", "1501", "1510", "1559", "1599"),
         founded_on=("809",),
         files=("adaptive_apex/runtime/live_bot.py", "adaptive_apex/runtime/reconciler.py", "adaptive_apex/runtime/venue_guard.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
         tier=2,
@@ -3282,8 +3282,8 @@ CLUSTERS = (
     Cluster(
         key="F360-SETTLED-RESIDUAL-ASKS",
         mechanism="questions for Hussain that settled rows left behind (CL-1459 backlog, R-CL1459-1 O5 (iii)) are each carried by an OPEN ask row; the build that answers each waits on his ruling after its four steps, and nothing else in F345 does",
-        rows=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544", "1574", "1577", "1579", "1586", "1587", "1608", "1615", "1617"),
-        founded_on=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
+        rows=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544", "1574", "1577", "1579", "1586", "1587", "1608", "1615", "1617"),
+        founded_on=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
         files=(),
         tier=3,
         note="Split out of F345-SETTLED-RESIDUAL-BACKLOG by A13 on 2026-12-23, at Hussain's word that rulings must not block builds: these carrier rows made F345 block itself. Ask-only; four-step notes research/R-CL1524-*, R-CL1527-*, R-CL1528-* and others to follow; amos-assistant presents each READY note.",

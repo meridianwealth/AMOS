@@ -4343,6 +4343,15 @@ FAULT_CLASS: Dict[str, str] = {
     # spawn paths outside the hub read the book candidate and E_FIELDS, not
     # the ruled convention
     "CL-1625": "K05",
+    # decline_staleness fires on runtime/account_cash.py (F268 / CL-1501
+    # arrival); declines not re-read against it
+    "CL-1599": "K12",
+    # test_cost_dial planted pass red only in the close's linked layout (ENV),
+    # green unlinked; no row names it
+    "CL-1600": "K12",
+    # test_fix_blast reads newest blast by file name vs newest addendum by
+    # rindex; board SKIPPED rows count as moved
+    "CL-1628": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
