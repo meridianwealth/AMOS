@@ -129709,3 +129709,26 @@ LEFTOVERS:
 - the gate's K6 reads FAIL on the built reader — `LIMIT — by design, the record of the refuted O4 (note section 7), R3 forbids changing the gate`
 - the 7 declared notes past the line on 2026-12-22 — `LIMIT — named nightly by HC.research.declared_exceptions in shadow, each note's own author finishes its legs`
 - fix_blast for 402a4214 — `LIMIT — running at this note, cited in a later dated note under addendum 1899 when it ends`
+
+## Addendum 1901 — F335 / HANDOFF-SPAWN-DATE RE-HANDED for its close: CL-1415 re-verified at HEAD, its write path now whole since CL-1498 (ec2f8227), and the live pool still carries no `registered_on` because the loops run a release from before 043a5ff3 (session A11, worktree wt-A11, 2026-12-23)
+
+**The hand.** F335-HANDOFF-SPAWN-DATE#4, row CL-1415, dispatched to A11 on 2026-12-23 at A11's close submit F230-20261223T003018Z-630, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). CL-1415 was built by A12 at 043a5ff3, addendum 1745, fold note c447f199.
+
+**Why the cluster came back.** amos-assistant's stale-close sweep cancelled A12's close F335-20261211T192701Z-507 at 2026-12-22T19:26:31Z with the reason *"the cluster has open rows, so this queued close is certain to fail R"* (`data/governance/close_queue.jsonl`, live tree, read-only; evidence@688509f8e130:data/governance/close_queue.jsonl). At ddc35dda in wt-A11, `tools/handoff_check.py F335-HANDOFF-SPAWN-DATE --session A11 --no-tests` read `ok R every row folded` and `ok B board DONE`, as F230's did under addendum 1898.
+
+**What the re-verification found: no new fault.**
+
+- `tests/test_cl1415_handoff_spawn_day.py` at ddc35dda: 10 collected, 10 passed.
+- CL-1498 (A13, addendum 1823) found CL-1415's FIXED cell untrue on the write path: `trial_registry._append` wrote the row from `RECORD_FIELDS_V2` plus `w_form`, so `registered_on` never reached the file. ec2f8227 fixed it and is an ancestor of HEAD; `adaptive_apex/research/trial_registry.py` `_append` now writes `registered_on` when the row carries it (the CL-1498 comment at its line 819). `tests/test_cl1479_nested_label_correction.py` and `tests/test_cl1433_diversification.py`: 33 collected, 33 passed.
+- Every test file that reads `prospecting.handoff`, `ledger_folds`, `life_remaining` or `registered_day` (17 files, found by grep over `tests/`): 223 collected, 223 passed.
+
+**Measured on the live store, read-only.** The standing loops run `releases/current` = r20261207-0ba5bb7 (commit 0ba5bb7e). `git merge-base --is-ancestor 043a5ff3 0ba5bb7e` says 043a5ff3 is NOT in it. The last 30,000,000 bytes of `data/trials/kc4_pool.jsonl` (evidence@688509f8e130:data/trials/kc4_pool.jsonl, snapshot taken after the measurement; 192,338,941 bytes, mtime 2026-12-22 22:17) hold 16,517 REGISTERED rows, and 0 of them carry `registered_on`. That is the release, not the code: the mechanism reaches the pool when a release built from a commit at or after ec2f8227 is adopted, which is Hussain's act (CL-244). Until then `creation_latency` reads every patch's latency as unmeasured, as addendum 1745's dated note under CL-1433 already says.
+
+**Break test.** `tools/handoff_check.py` advises that F335 registered no break test in the lens record (R-CL881-1, PROVISIONAL, advisory). This hand built nothing, so it registers none; 043a5ff3's own break test is A12's.
+
+RULINGS: none yet; none taken and none asked. CL-1415 is `eng | no`.
+
+LEFTOVERS:
+- the live pool carries no `registered_on` until the loops run a release that holds 043a5ff3 and ec2f8227; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-1415)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code changed.
