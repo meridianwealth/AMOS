@@ -12,6 +12,15 @@
    "run": "1ceed638-7c37-409d-be68-d3f31a171d72"
   },
   {
+   "key": "0670a896128907b5",
+   "claim": "Rest-of-night x3, 6za x2, the 6za x2.2 spike and contention x1.6 all finish inside 5 h.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1633/pt5h_indicative.out.txt",
+   "why": "Plants defined in gate script; zero cuts in all scenarios",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
    "key": "06a7f76797f5efa2",
    "claim": "an existing module it duplicates: none; nightly_budget's shape and the CL-1029 reader are reused.",
    "verdict": "LEAD",
@@ -28,6 +37,15 @@
    "file": "artifacts/gates/mc_cl1633_step_budget_2026-12-23.json",
    "why": "Both output and record files exist",
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
+  },
+  {
+   "key": "094171418723819d",
+   "claim": "Dated note, 2026-12-23 (session A9, worktree wt-A9; asked by amos-assistant after Hussain RULED the nightly's limit up from PT3H to PT5H, ledger addendum 1986, \"set th time limit to 5 hours\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1986 records ruling PT3H to PT5H with exact quote",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "1c52424968369344",
@@ -55,6 +73,15 @@
    "file": "artifacts/gates/mc_cl1633_step_budget_2026-12-23.json",
    "why": "S1 amber ~0.168; tail_lost_A 1974-2007",
    "run": "1ceed638-7c37-409d-be68-d3f31a171d72"
+  },
+  {
+   "key": "2d250846abd6aa14",
+   "claim": "Why 75% still holds. Derived from data, as before: the worst night-to-night rise on the record, 2244 s (2026-12-11 to 12-12), must fit inside the 25% the line leaves.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1633-nightly-step-budget.md",
+   "why": "2244 s worst rise only in research note, not recomputed",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "33a06597dd30b1c7",
@@ -138,6 +165,24 @@
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
   },
   {
+   "key": "4c8511854fae277f",
+   "claim": "On the record the longest night, 7516 s, is 42% of PT5H, so F fires on none of the 17 nights.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger 7516 s longest of 17; 7516/18000 is 41.8%",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
+   "key": "4d50d17fe04953ff",
+   "claim": "What the gate no longer shows. The gate (bc22c154, pre-registered at 1466847c) was scored at PT3H, and its results stand as recorded.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger names gate bc22c154 and prereg 1466847c; gate built on prereg",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
    "key": "4d731c5368cb35ed",
    "claim": "Criterion: C2 spike: E keeps the tail on >= 99% of A's cuts; 1633: 717/728 (98.5%); 20261223: 717/731 (98.1%); 7741: 709/720 (98.5%); Result: FAIL",
    "verdict": "VERIFIED",
@@ -154,6 +199,15 @@
    "file": "artifacts/gates/mc_cl1633_step_budget_2026-12-23.json",
    "why": "lead_S2 0.9945, 0.9986, 0.9973; C3 true",
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
+  },
+  {
+   "key": "561dc4b09cacd2c2",
+   "claim": "The alternative, E as tested, has even less to do under PT5H: the tightest night on record leaves 10484 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ledger gives longest night 7516 s; 18000 minus 7516 is 10484",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "5831af82e54952dd",
@@ -174,6 +228,24 @@
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
   },
   {
+   "key": "5d78e9bb244c3d07",
+   "claim": "At the measured OLS slope of 72.1 s a day (step 1), the median night (4992 s) reaches 13500 s in about 118 days: a reading on n = 17, not a forecast.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Median 4992 and 81 days at PT3H imply slope 72.1; 118 days",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
+   "key": "60c6058248f4be7e",
+   "claim": "The gate's model was re-run ONCE with only the limit changed to 18000 s, INDICATIVE and not scored: research/data/R-CL1633/pt5h_indicative.py (seed 1633, n 500), output research/data/R-CL1633/pt5h_indicative.out.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1633/pt5h_indicative.py",
+   "why": "Script sets LIMIT 18000, seed 1633, n 500; output exists",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
    "key": "715a8625836cd3b4",
    "claim": "The reason: the record shows the night is set by one step (6za, 78%) but the trend is in the other 55 (rho 0.76 against 0.23), so a guard on 6za's own spread watches the wrong thing, and per-step spread alarms fire on 4 of 17 healthy nights",
    "verdict": "LEAD",
@@ -190,6 +262,15 @@
    "file": "artifacts/gates/mc_cl1633_step_budget_2026-12-23.json",
    "why": "S3 E lost 226/237/241; lead 1.0/0.9994/0.9995; C4 false",
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
+  },
+  {
+   "key": "7370a4c07eb1bbaf",
+   "claim": "Under PT5H that is 4500 s, about twice the worst rise.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1633/pt5h_indicative.py",
+   "why": "25% of 18000 is 4500, about 2x 2244",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "73f2c6b96ee96263",
@@ -273,6 +354,15 @@
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
   },
   {
+   "key": "a2c59df522fbeb5c",
+   "claim": "No planted scenario reaches PT5H: S0 to S4 give 0 paths with a cut.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1633/pt5h_indicative.out.txt",
+   "why": "paths_with_A_cut is 0 for S0 to S4",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
    "key": "a5107d872f83c843",
    "claim": "6za holds the night, the rest of it trends, and contention moves everything together) and the research (#1 and #2: alarm on the budget being consumed; #3: per-step limits only under conditions we fail) agree on F: one alarm on the night's s",
    "verdict": "LEAD",
@@ -289,6 +379,15 @@
    "file": "research/R-CL1633-nightly-step-budget.md",
    "why": "Alternative described in note; 'fifteenth' is loose",
    "run": "1ceed638-7c37-409d-be68-d3f31a171d72"
+  },
+  {
+   "key": "af8a63baa9f711b7",
+   "claim": "R-CL1633-1, restated for PT5H. The recommendation stays F alone, worded against the task's OWN limit: the nightly's receipt goes AMBER when the last stamped night used more than 75% of its task's limit, read from the task (13500 s under PT5",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1633-nightly-step-budget.md",
+   "why": "Recommendation wording found only in research note",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "bb336dd8ae801098",
@@ -363,6 +462,15 @@
    "run": "8cbdb4fd-f778-4a6c-acb1-568bc461e513"
   },
   {
+   "key": "daf184af07d0fb25",
+   "claim": "Gate evidence at PT5H would be a new pre-registered round with plants sized to reach 5 h, run only if Hussain asks.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1633-nightly-step-budget.md",
+   "why": "Statement of intent about future round, not a fact",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
+  },
+  {
    "key": "df93924b924788b0",
    "claim": "E, refined: a 6za cap from the margin, rotated. 6za stops taking new clusters once elapsed >= LIMIT - tail_reserve, records each cluster it did not reach as UNCHECKED (never as passed), and the night runs on to 9-page and",
    "verdict": "LEAD",
@@ -379,6 +487,15 @@
    "file": "research/R-CL1633-nightly-step-budget.md",
    "why": "2244 s rise only in note; 25% of 10800 is 2700",
    "run": "1ceed638-7c37-409d-be68-d3f31a171d72"
+  },
+  {
+   "key": "eb21e8ce1ebf56a3",
+   "claim": "F's AMBER rate is 0 on S0 to S3 and 0.12% on S4, the night after a spike night longer than 13500 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1633/pt5h_indicative.out.txt",
+   "why": "AMBER 0 on S0-S3, 0.0012 on S4",
+   "run": "2c89c0e9-f351-4c18-9f76-8496d41f6c73"
   },
   {
    "key": "ee429cdcf7f6b4f9",
@@ -416,6 +533,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 19,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "2c89c0e9-f351-4c18-9f76-8496d41f6c73",
+   "cost_usd": 0.36419490000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
    "as_of": "2026-12-23"
   }
  ]

@@ -1,0 +1,14 @@
+VERIFIED     research/data/R-CL1633/pt5h_indicative.o Rest-of-night x3, 6za x2, the 6za x2.2 spike and contention x1.6 all f
+VERIFIED     MILESTONE_LEDGER.md                      Dated note, 2026-12-23 (session A9, worktree wt-A9; asked by amos-assi
+LEAD         research/R-CL1633-nightly-step-budget.md Why 75% still holds. Derived from data, as before: the worst night-to-
+VERIFIED     MILESTONE_LEDGER.md                      On the record the longest night, 7516 s, is 42% of PT5H, so F fires on
+VERIFIED     MILESTONE_LEDGER.md                      What the gate no longer shows. The gate (bc22c154, pre-registered at 1
+VERIFIED     MILESTONE_LEDGER.md                      The alternative, E as tested, has even less to do under PT5H: the tigh
+VERIFIED     MILESTONE_LEDGER.md                      At the measured OLS slope of 72.1 s a day (step 1), the median night (
+VERIFIED     research/data/R-CL1633/pt5h_indicative.p The gate's model was re-run ONCE with only the limit changed to 18000 
+VERIFIED     research/data/R-CL1633/pt5h_indicative.p Under PT5H that is 4500 s, about twice the worst rise.
+VERIFIED     research/data/R-CL1633/pt5h_indicative.o No planted scenario reaches PT5H: S0 to S4 give 0 paths with a cut.
+LEAD         research/R-CL1633-nightly-step-budget.md R-CL1633-1, restated for PT5H. The recommendation stays F alone, worde
+UNVERIFIABLE research/R-CL1633-nightly-step-budget.md Gate evidence at PT5H would be a new pre-registered round with plants 
+VERIFIED     research/data/R-CL1633/pt5h_indicative.o F's AMBER rate is 0 on S0 to S3 and 0.12% on S4, the night after a spi
+wrote R-CL1633-nightly-step-budget.verify.json: commit it with the note
