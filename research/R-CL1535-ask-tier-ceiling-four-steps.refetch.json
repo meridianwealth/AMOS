@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "note": "research/R-CL1535-ask-tier-ceiling-four-steps.md",
+ "rows": [
+  {
+   "key": "4d3c85c9f7b13940",
+   "url": "https://platform.claude.com/docs/en/api/messages",
+   "verdict": "VERIFIED",
+   "why": "max_tokens text verbatim within first 100,000 characters",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "5cddc3983bf58f8d",
+   "url": "https://code.claude.com/docs/en/agent-sdk/cost-tracking",
+   "verdict": "VERIFIED",
+   "why": "Warning text verbatim; ellipsis joins two real sentences",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "5db9d18f4af39ff4",
+   "url": "https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only in fetch tool summaries, not raw text",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "92dbcc503224926c",
+   "url": "https://linuxjedi.co.uk/when-the-docs-fall-short-investigating-claude-codes-budget-cap/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Figure and cap seen only in tool summary, not raw text",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "95af9b559ecb0ef2",
+   "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+   "verdict": "VERIFIED",
+   "why": "Quote verbatim; page also notes AI budgets can block Bedrock",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "caa2f01d4e48fc36",
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verdict": "VERIFIED",
+   "why": "Both quotes verbatim in CLI reference and agent-loop pages",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  },
+  {
+   "key": "ee0e34116534cd91",
+   "url": "https://platform.claude.com/docs/managed-agents/budgets",
+   "verdict": "VERIFIED",
+   "why": "Both sentences verbatim; cap enforced between requests",
+   "run": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "07bd11ab-4350-4bc0-8f91-eb8db08ccce5",
+   "cost_usd": 0.36647699999999994,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 7
+  }
+ ]
+}
