@@ -1,6 +1,6 @@
 # R-CL1527 — should the runtime reach watcher arm the executor and the bar loop? (F345 / CL-1527, carrier of CL-1339's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The question. CL-1339's build (b2d2b915, addendum 1725) declared 18 roots in `adaptive_apex/health/runtime_reach.py` and armed every one except `UNARMED_BY_DECISION = ("executor", "bar_loop")`. The source comment says: *"Arming them is a change inside the loop that places venue orders, which the fix drill's step 6 parks for the sitting; asked as a provisional"*. The provisional (`research/R-CL1339-runtime-reach-coverage.md`, Classification): *"Provisional ask to Hussain (via amos-assistant): arm them too. My recommendation is yes."* No answer is on the ledger (grep `UNARMED_BY_DECISION`, 2026-12-23).
 
@@ -45,3 +45,20 @@ Measured on this tree, 2026-12-23. Derived from data: the live static census `da
   - BREAKS: `arm_process` is refused under pytest by design (*"refused under pytest, so a test never claims a loop's root"*, addendum 1725), so a test run would need a second recorder. That duplicates a module, which is addendum 411's named failure. Test reach is also not standing-loop reach, which is the thing R-9's overturn asked for. **Dropped.**
 
 Steps 2 to 4 follow in their own commits.
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in full in this session by a read-only research leg (2026-12-23; rule 1833: no abstracts). Quotes came through a fetch tool that can cut long sentences. The R1/V1 refetch runs on this note before it is presented.
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| A | Bouzenia, Krishan, Pradel, "DyPyBench: A Benchmark of Executable Python Software", FSE 2024 (PACMSE 1, art. 167), https://arxiv.org/html/2403.00539v1 | "Remarkably, 51% of the edges in [G_dynamic] remain unrepresented in [G_static]." 39 Python projects, PyCG against DynaPyt; the dynamic graph comes from each project's test suite | Against O1: the static census misses about half of real call edges in Python, so the 174 census-uncalled functions in the two closures (step 1) cannot be read as dead without a runtime record. Peer-reviewed; replication not shown |
+| B | Salis et al., "PyCG: Practical Call Graph Generation in Python", arXiv 2103.00587 (read at ar5iv; venue not fetched; academic, selling nothing) | "the effects of functions such as getattr and setattr are ignored." and "on average, 69.9% of all call edges are successfully retrieved." A small hand-labelled set of projects | Against O1: the static tracer's blind spots are exactly getattr-style dispatch, CL-1339's stated reason for a runtime record |
+| A | Altmayer Pizzorno and Berger, "SlipCover: Near Zero-Overhead Code Coverage for Python", ISSTA 2023, https://arxiv.org/html/2305.02886v4. **ARGUES THE OTHER WAY** (older mechanism) | "coverage.py, introduces a median overhead of 180% with the standard Python interpreter" and its overhead "precludes its use in deployment". Real test suites; settrace-era tooling | Against arming a live path on a trace-based recorder. Our recorder is PEP 669 first-seen, measured at +2.2% (`runtime_reach.py`, grade D), so this bounds the older mechanism only. It is why O3 leaves the `--live` act out |
+| B | Tiwari, Zhang, Monperrus, Baudry, "Production Monitoring to Improve Test Suites", arXiv 2012.01198 (KTH, preprint, selling nothing; read to character 100,000 of 120,466). **ARGUES THE OTHER WAY on cost** | "these methods, covered by the original test suite, but weakly-tested, provide a false sense of trust in the test suite." and "Overhead is an important aspect for interactive client-facing applications." Java, a heavy JVM agent (CPU 3.7% to 21%) | Both ways. Production shows what tests miss (against O4 as a substitute), and instrumenting a latency-sensitive path has a measured cost (for O3's exclusion of `--live`) |
+| spec | Shannon, "PEP 669: Low Impact Monitoring for CPython", https://peps.python.org/pep-0669/ (the designer's spec of his own mechanism; not graded A) | "Coverage tools can be implemented at very low cost, by returning DISABLE in all callbacks." and changing events mid-run is "possibly taking hundreds of milliseconds as it triggers de-optimizations." | O3: arm once at process start, never toggled around the live act. A recorder switched on and off per order would pay the de-optimisation each time |
+| C | Batchelder, "Coverage.py with sys.monitoring", blog, 2023-12-27 (maintainer, free tool) | "should reduce the overhead... often lower than 5%" and "your timings might be different." | Weak support for the recorder's cost; not leaned on (C) |
+
+NOT USED (full text not readable this session): Haas, Niedermayr, Roehm and Apel, "Is Static Analysis Able to Identify Unnecessary Source Code?", TOSEM 2020 (PDF unreadable, ACM 403). It is the candidate source for "static analysis is enough", and two authors are at CQSE, which sells Teamscale. Also Wang et al., ICST 2017, tests against field runs (PDF unreadable), and the PyCG PDF (ar5iv used instead).
+
+No full-text source argues that static analysis alone suffices for Python reach. No source measures a PEP 669 first-seen recorder's overhead in a latency-sensitive loop: the +2.2% is ours (grade D, `runtime_reach.py` docstring).
