@@ -132198,3 +132198,63 @@ LEFTOVERS:
 * no daily cap on nudges; each waiting builder is woken about six times an hour `LIMIT — by design, his 10 minutes; a cap would be his number`
 
 FILES. bd362479, 52e53f94, bd52486d, cbc4e4f8: `adaptive_apex/governance/launcher.py`, `tools/launcher.py`, `tests/test_f252_launcher_context.py`, `research/R-F252-launcher-context.md`, `research/data/R-F252-busy/`, `research/data/R-nudge/`. 86cc60f2: `adaptive_apex/governance/fold_claims.py`, `tests/test_cl1632_reservation_notice.py` (new). Door lines f18fbdb5, f2e79e66: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`. Vault ecceaaad, 4d568a89: `05-build/open-items.md`. This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1985 — F280 / CL-1629 BUILT on R-CL1629-1 (RULED, addendum 1980): G4 acknowledges the three exact private-id hits and tonight's push passes; the commit route refuses an added account id at landing; the vault rows masked forward; CL-1638 logged (a sha256 of the id is not a mask) (session A2, worktree wt-A2, 2026-12-23)
+
+**The row (R4, with file and quote).** CL-1629: `scripts/run_backup.py --dry-run` gave repo *"REFUSED G4
+secret pattern added in the outgoing range: ['private_id']"* at 04a8a99a8d and vault the same at e16543a64f.
+Four-step note `research/R-CL1629-1-acknowledge-private-id-hits.md`, READY at 3d7ed034 (steps 05fd4d3c,
+e856a407, 61edb2d2, restated 8fc8ecaa; pre-registration 6d155da6; gate `scripts/mc_r_cl1629_1_ack.py` alone
+0ff77014; results 3ef10ed2 PASS). **Authority:** R-CL1629-1 RULED by Hussain, addendum 1980, verbatim *"yes
+for tonights back up"*; my session's permission classifier refused the edit on the relayed word, and he then
+typed *"do it"* at A2's terminal, on which it was made. Not re-asked (R2).
+
+**What was built.**
+* **03841242** — `backup.validate_acknowledged` admits kind `private_id`, exactly (`private_id_message` stays
+  refused: a message has no line to pin); three `Acknowledged` entries: e16543a6 `05-build/open-items.md`
+  line 702, and 04a8a99a8 `research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md` lines 132 and
+  702, each with his words as the ruling. `scripts/run_backup.py --dry-run` FROM THE LIVE TREE (where the
+  nightly task runs, `scripts/run_backup_nightly.cmd`): repo 315 outgoing PASS, vault 68 outgoing PASS.
+* **vault b1cab4b5** — the CL-1629 row; CL-1129's cell (O2 built, O1 done); the id masked forward in rows X03
+  and CL-102 (0 occurrences left in `open-items.md`), so a whole-row rewrite stops re-adding it.
+* **8819a692** — the CL-1629 door lines (`FAULT_CLASS`, F280 rows).
+* **49ff141e** — `backup.private_landing_reasons`, read by `tools/safe_commit.py` for every repository with
+  the CODE repository's values: a commit is refused when a path's new text carries more lines holding the id
+  than its HEAD text (a row rewritten in place counts; a kept line or an append to a record that holds it does
+  not), or when its message carries it; reasons name path and line numbers, never the value or a hash. The same
+  commit routes `scripts/mc_r_cl1629_1_ack.py`'s vault path through `vault_path.vault_root` (a peer red from
+  A8's `tests/test_vault_path.py` census, edited after its results).
+
+**What it does that the check does not require (R3).** The row asks that tonight's push pass. The build also
+catches the next addition when it is made, in any repository, instead of at the night's push where only a
+ruled entry can pass it; and it removes the source of the recurrence (the two vault cells) rather than only
+acknowledging its two products.
+
+**Found while building: CL-1638, logged through the door (F280, owned by A2, OPEN, no ruling needed).** A
+sha256 of a 9-character id of known shape is reversible by exhaustive search (10^8 candidates), so the
+estate's "carried only as a sha256" is no mask for this value: the three entries above carry it as the guard
+requires, and a 16-hex prefix was written into this session's notes, addendum 1972 and the CL-1629 row. It adds
+no exposure beyond what the remote already holds (private since O1); it defeats any future masking. Its vault
+row and door lines land when the claim on `open-items.md` is granted (held by A12, A13 waiting).
+
+**Claims.** Taken with `--no-ruling-check` because CL-1629 sat in the rulings queue while its own ruled build
+ran.
+
+**Tests.** `tests/test_cl1629_ack_private_id.py`: 4 collected, 4 passed. `tests/test_cl1629_commit_time_refusal.py`:
+7 collected, 7 passed. With `tests/test_cl1129_private_id_guard.py`, `tests/test_cl1129_o2_account_home.py`
+and `tests/test_backup.py`: 59 collected, 58 passed, 1 skipped. The commit-route tests (`tests/test_safe_commit*.py`
+and `tests/test_f21*.py`, 3 files): 42 collected, 42 passed. `tests/test_vault_path.py`: 27 collected, 27 passed.
+
+LEFTOVERS:
+* the account id's sha256 is in backup.py's three entries and a 16-hex prefix in four tracked files, reversible by search: `ROW CL-1638`
+* G4 and the new landing refusal read only the value held in IBKR_ACCOUNT_ID or the config; a second account id would need registering: `LIMIT — the private-id rules know one held value, CL-1629`
+* a manual git push passes no guard, and a commit made with plain git skips the landing refusal: `LIMIT — the private-id rules run on safe_commit and the nightly push only, CL-1629`
+
+RULINGS: R-CL1629-1 — RULED by Hussain, 2026-12-23 (addendum 1980): *"yes for tonights back up"*; built as presented on his *"do it"* at A2's terminal. None new: CL-1638 is engineering's (no ruling needed).
+
+FILES. `adaptive_apex/governance/backup.py`, `tools/safe_commit.py`, `scripts/mc_r_cl1629_1_ack.py`,
+`tests/test_cl1629_ack_private_id.py`, `tests/test_cl1629_commit_time_refusal.py`,
+`adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`,
+`research/R-CL1629-1-acknowledge-private-id-hits.md` (+ `.refetch.json`, `.verify.json`),
+`research/data/R-CL1629-1/`, `artifacts/R-CL1629-1/gate_2026-12-23.json`, vault `05-build/open-items.md`,
+`MILESTONE_LEDGER.md` (this addendum).
