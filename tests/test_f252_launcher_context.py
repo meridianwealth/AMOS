@@ -310,3 +310,61 @@ def test_plant_the_pass_posts_the_nudge_through_the_notices_record_and_read_only
     row = T.nudge("A15", post=True, **args)
     assert row and posted[0]["to"] == "A15" and posted[0]["kind"] == L.NUDGE_KIND and posted[0]["frm"] == L.LAUNCHER
     assert posted[0]["ref"] == "uuid-live@2026-12-23T18:45:00Z"
+
+
+# ------------------------------------------------------------------ A11, 2026-12-23 (Hussain: "A11 is dead for two hours?")
+# A11 declared WAITING-CLEAR at 18:27Z holding F04-SHAPE-MAP-COVERAGE#7 OPEN, handed by amos-assistant (not the
+# dispatcher, so no YOUR NEXT CLUSTER line); the launcher read "no hand" at 18:45Z, the agent vanished before 19:35Z,
+# and every tick read "no live agent bears the name" and told nobody.
+BUSY_F04 = [("F04-SHAPE-MAP-COVERAGE", "OPEN, rows CL-1176, CL-1565 open")]
+
+
+def test_plant_a_held_hand_not_written_by_the_dispatcher_is_a_hand():
+    h = L.held_hand(BUSY_F04)
+    assert h.kind == "handed" and h.cluster == "F04-SHAPE-MAP-COVERAGE"
+
+
+def test_twin_no_busy_hand_is_no_hand():
+    assert L.held_hand([]).kind == "none"
+
+
+def _missing(states, agents, busy=BUSY_F04, notices=(), now="2026-12-23T19:35:02Z", session="A11"):
+    return L.missing_agent_due(session, now=ts(now), agents=agents, states=states, busy=busy,
+                               notices=list(notices), tree=WT.format(session))
+
+
+def test_plant_a_bound_session_with_an_open_hand_and_no_live_agent_is_flagged_to_the_assistant():
+    st = [declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")]
+    got = _missing(st, [agent("A4")])
+    assert got is not None
+    text, ref = got
+    assert "A11" in text and "F04-SHAPE-MAP-COVERAGE" in text and "no live agent" in text
+    assert ref == "A11@2026-12-23T18:27:27Z"
+
+
+def test_twin_flagged_once_per_declaration_not_every_tick():
+    st = [declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")]
+    sent = {"verb": "notice", "id": "N1-amos-assistant", "to": "amos-assistant", "kind": L.MISSING_KIND,
+            "ref": "A11@2026-12-23T18:27:27Z", "at": "2026-12-23T19:35:02Z"}
+    assert _missing(st, [], notices=[sent], now="2026-12-23T20:25:02Z") is None
+
+
+def test_twin_not_flagged_with_a_live_agent_without_a_hand_or_inside_ten_minutes():
+    st = [declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")]
+    assert _missing(st, [agent("A11")]) is None                                   # alive
+    assert _missing(st, [], busy=[]) is None                                      # nothing to do
+    assert _missing([declared("A11", "2026-12-23T19:30:00Z", "uuid-a11")], []) is None   # under IDLE_S
+
+
+def test_plant_the_pass_flags_a_missing_agent_to_the_assistant_and_read_only_posts_nothing():
+    T = _edge()
+    posted = []
+    def poster(live, **kw):
+        posted.append(kw)
+        return {"id": "N1-amos-assistant", **kw}
+    st = [declared("A11", "2026-12-23T18:27:27Z", "uuid-a11")]
+    args = dict(live="LIVE", now=ts("2026-12-23T19:35:02Z"), agents=[agent("A4")], states=st, notices=[],
+                tree=WT.format("A11"), busy=BUSY_F04, poster=poster)
+    assert T.flag_missing("A11", post=False, **args) is None and posted == []
+    assert T.flag_missing("A11", post=True, **args)
+    assert posted[0]["to"] == "amos-assistant" and posted[0]["kind"] == L.MISSING_KIND

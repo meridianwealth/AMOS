@@ -62,7 +62,43 @@ def _hand(session, live):
                      noted=DT._noted())
     if r.free and r.batch is not None and r.pick.cluster:
         return L.Hand("pick", r.pick.cluster, r.pick.why)
+    if not r.free:                                              # F252 (A11, 2026-12-23): a hand not dispatched
+        held = L.held_hand(_busy(session, live))
+        if held.kind == "handed":
+            return held
     return L.Hand("none", "", r.free_why if not r.free else r.pick.why)
+
+
+def _busy(session, live):
+    """`assignments.busy_hands` for `session`: its OPEN hands still its work (a queued close's hand left out)."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import close_queue as CQ
+    from adaptive_apex.governance import dispatcher as D
+    jobs = CQ.fold(CQ.read(CQ.record_path(live)))
+    try:
+        open_of = D.live_open_of()
+    except Exception:                                           # noqa: BLE001 - the runner's snapshot, as before
+        open_of = None
+    return AS.busy_hands(session, jobs=jobs, open_of=open_of)
+
+
+def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None):
+    """F252 (A11, 2026-12-23): a builder holding a hand with NO live agent is flagged once to amos-assistant
+    (`launcher.missing_agent_due`); nothing is started. Read-only (`post` False) prints what it would send."""
+    if any(a.get("name") == session for a in agents):
+        return None
+    due = L.missing_agent_due(session, now=now, agents=agents, states=states,
+                              busy=busy if busy is not None else _busy(session, live), notices=notices, tree=tree)
+    if due is None:
+        return None
+    text, ref = due
+    if not post:
+        print(f"  would FLAG to {SS.ASSISTANT}: {text[:160]}")
+        return None
+    row = (poster or SS.post_notice)(live, to=SS.ASSISTANT, frm=L.LAUNCHER, kind=L.MISSING_KIND, text=text,
+                                     on=L.iso(now)[:10], at=L.iso(now), ref=ref)
+    print(f"  FLAGGED to {SS.ASSISTANT} ({row.get('id')}): {text[:160]}")
+    return row
 
 
 def _dispatch(session, live, on):
@@ -213,6 +249,9 @@ def main(argv=None) -> int:
         if not d.launch:
             nudge(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
                   tree=trees.get(d.session, ""), post=a.run)
+            if d.reason == L.NO_AGENT:
+                flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
+                             tree=trees.get(d.session, ""), post=a.run)
         if not a.run:
             continue
         if not d.launch:

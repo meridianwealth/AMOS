@@ -341,6 +341,50 @@ def nudge_due(session: str, *, now: float, agents: Sequence[Mapping], states: Se
     return text, f"{sid}@{at}"
 
 
+# --------------------------------------------------------------- a held hand, and a hand with no live agent (A11)
+# F252, 2026-12-23 (session A15; Hussain: "A11 is dead for two hours?", relayed by amos-assistant). A11 declared
+# WAITING-CLEAR at 18:27Z holding F04-SHAPE-MAP-COVERAGE#7 OPEN, handed by amos-assistant: `dispatcher.start_lines`
+# names only hands the DISPATCHER wrote (`dispatched_hands`), so the pass read "no hand" (18:45Z); its agent then
+# vanished, and every tick read NO_AGENT and told nobody until the assistant restarted it by hand at 20:28Z.
+
+MISSING_KIND = "agent_missing"
+
+
+def held_hand(busy: Sequence[Tuple[str, str]]) -> Hand:
+    """The hand a session HOLDS when the dispatcher's start text names none: the first of `busy`
+    (`assignments.busy_hands`, the hands still its work, a hand that only awaits its queued close left out), or
+    `none`. A hand amos-assistant made by `tools/assignments.py hand` is a hand like any other."""
+    for key, why in busy:
+        return Hand("handed", str(key).split("#", 1)[0], f"held, not dispatched: {why}")
+    return Hand("none", "", "holds no hand that is still its work")
+
+
+def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+                      busy: Sequence[Tuple[str, str]], notices: Sequence[Mapping], tree: str
+                      ) -> Optional[Tuple[str, str]]:
+    """(the notice's text, its ref) for amos-assistant when `session`, a builder with a bound tree, holds a hand
+    still its work, NO live agent bears its name, and its newest states row is at least `IDLE_S` old; once per
+    newest row (the ref), never every tick. Pure. It FLAGS and starts nothing: starting a session that has no live
+    agent is not what R-CL935-1 rules (it rules the stop and the start of a declared, idle, live one)."""
+    if session == SS.ASSISTANT or not tree or not busy:
+        return None
+    if any(a.get("name") == session for a in agents):
+        return None
+    mine = [r for r in states if r.get("session") == session]
+    newest = mine[-1] if mine else None
+    at = str((newest or {}).get("at") or "")
+    if not at or now - epoch(at) < IDLE_S:
+        return None
+    ref = f"{session}@{at}"
+    if any(r.get("verb") == "notice" and r.get("kind") == MISSING_KIND and r.get("ref") == ref for r in notices):
+        return None
+    hands = ", ".join(str(k).split("#", 1)[0] for k, _ in busy)
+    text = (f"{session} holds {hands} and no live agent bears its name; its newest state row is "
+            f"{(newest or {}).get('state') or (newest or {}).get('act')} at {at}. Nothing restarts it: start it "
+            f"in {tree} (claude --bg -n {session} /build-method) or release the hand. F252, the launcher's pass.")
+    return text, ref
+
+
 _BACKGROUNDED = re.compile(r"^\s*backgrounded\s*·\s*([0-9a-f]{6,})\b", re.M)
 
 

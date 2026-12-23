@@ -200,3 +200,27 @@ a claim, and no one else.
 **Agreement:** the store (long WAITING-EVENT tails), the code (notices already delivered and waking sessions) and
 the ruling (his 10 minutes, inside this pass) agree; the one disagreement is cost, which the record cannot yet measure
 because no nudge has run. It is named here, not capped.
+
+## Dated addition, 2026-12-23 ~20:50Z: a held hand, and a hand with no live agent (A11; CL-1632 beside it)
+
+**CL-1632, built 86cc60f2.** Correction to the row as logged: `session_state.waiters_on` is not the gap. A4/F118's
+wait rows (18:27:54Z, 18:36:14Z) list A3/F268 among their `holders`, so the notice reader finds the claims behind a
+reservation. The gap was `fold_claims.release`: *"if k in st.active and live"*, so the release of a WAITING claim
+asked nobody. Now `(k in st.active or k in st.waiting)`. Plant RED on f18fbdb5, twins green; focused 500/500.
+
+**A11 (Hussain: "A11 is dead for two hours?", relayed by amos-assistant).** FILES and QUOTES:
+`adaptive_apex/governance/dispatcher.py` `dispatched_hands`: *"if row is not None and DISPATCH_TAG in (row.get("why")
+or "")"*, so `start_lines` names only hands the dispatcher wrote; F04-SHAPE-MAP-COVERAGE#7 was handed to A11 by
+amos-assistant, and `tools/launcher._hand` read "no hand" (18:45Z, skip row of the live
+launch record). Then the agent vanished: the launch record's skip rows read *"no live agent bears the name"* (19:35Z)
+and nothing told anyone. Measured on the live launch record (skip rows are written once per reason change, so these
+are lower bounds): no-agent spells also for A1, A2, A8, A10, A12, A13, each recovered; A11 was the one still holding
+an open hand untold.
+
+**Built.** `launcher.held_hand(busy)`: when the start text names no next cluster and the session is not free, its
+first hand still its work (`assignments.busy_hands`, a queued close's hand left out) is its hand. And
+`launcher.missing_agent_due` + `tools/launcher.flag_missing`: a builder holding a hand with NO live agent, newest
+states row at least `IDLE_S` old, is flagged ONCE per newest row to amos-assistant (`agent_missing` notice). **It
+starts nothing**: R-CL935-1 rules the stop and start of a declared, idle, LIVE session; starting one that has no
+agent is put to amos-assistant as a question, not built. Plants RED on HEAD 86cc60f2
+(`research/data/R-F252-busy/a11_plants_on_head.txt`); 46/46 on the two launcher files.

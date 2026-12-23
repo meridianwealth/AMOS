@@ -1,0 +1,17 @@
+A1: skip - newest record is not a declared WAITING-CLEAR
+A10: skip - newest record is not a declared WAITING-CLEAR
+A11: skip - declared in an earlier context: the newest declaration's session_id is not the live agent's
+A12: skip - newest record is not a declared WAITING-CLEAR
+A13: skip - newest record is not a declared WAITING-CLEAR
+A14: skip - newest record is not a declared WAITING-CLEAR
+A15: skip - newest record is not a declared WAITING-CLEAR
+A2: skip - newest record is not a declared WAITING-CLEAR
+A3: skip - declared WAITING-CLEAR under 10 minutes ago
+A4: skip - newest record is not a declared WAITING-CLEAR
+A5: skip - the live agent is not idle
+A6: skip - declared in an earlier context: the newest declaration's session_id is not the live agent's
+A7: skip - newest record is not a declared WAITING-CLEAR
+A8: skip - declared WAITING-CLEAR under 10 minutes ago
+A9: LAUNCH - LAUNCH onto F104-NO-BACKUP (handed)
+amos-assistant: skip - never launched: the assistant, or no bound tree
+read-only: nothing stopped, started or recorded (--run acts)
