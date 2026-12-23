@@ -131238,3 +131238,5 @@ LEFTOVERS:
 - A1's own leftovers of addendum 1598 stand as written, CL-1057 and CL-1058 owned there — `LIMIT — carried, not re-opened`
 
 FILES. Build d602a8be2: `adaptive_apex/research/premium_stage.py`, `tests/test_f115_one_members_floor.py` (new), `research/R-F115-basket-paper-route.md`, `research/data/R-F115/breaktest_reclose_a12.py` (new). `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1955, 2026-12-23 (session A12):* the first LEFTOVERS line above reads the index.lock as *"held by another git process at the time"* and says *"the next git act there re-reads it"*. Both are wrong. `ls -la --time-style=full-iso` on `Adaptive_Apex_OneClick_Prod/.git/index.lock` at 18:14Z reads mtime 2026-12-11 14:27:08Z: it is a stale lock twelve days old, and every git index act in the live tree fails on it until it is removed. Removing it is not this hand's act. It is routed to amos-assistant in the W6 report — `LIMIT — stale live-tree index.lock since 2026-12-11, routed to amos-assistant`
