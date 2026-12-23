@@ -1,6 +1,6 @@
 # R-CL1528 — should a name its venue stopped listing leave the hunt? (F345 / CL-1528, carrier of CL-1367's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The question. CL-1367's build (d69aa54f, addendum 1680) derives each universe node's listing status and records departures, and changes no membership. Its RULINGS line: *"One question for Hussain, through amos-assistant, not built: should a name its venue stopped listing (today the 21 crypto nodes) leave the hunt? That is a universe act."* No answer is on the ledger (grep "stopped listing", 2026-12-23).
 
@@ -40,3 +40,25 @@ Measured on the live stores, 2026-12-23, read-only. Derived from data: `data/cac
   - BREAKS: N is a new number in a decision path (step 6). Nothing on our stores measures how often a Kraken delisting reverses: `relisted` has no rows, because the writer is not live. Any N would be chosen a priori with no data to check it. **Dropped** until the writer has produced relisting data.
 
 Steps 2 to 4 follow in their own commits.
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in this session by a read-only research leg (2026-12-23; rule 1833: no abstracts). Quotes came through a fetch tool that returns short excerpts, so a "(fragment)" is the start of a longer sentence. The R1/V1 refetch runs before this note is presented.
+
+**What the venue's own record says about the 21 (Kraken support notices, read 2026-12-23):**
+- **15 are on one notice**, "Notice of scheduled asset delistings - July 2026" (https://support.kraken.com/articles/asset-delistings-july-2026): SIDEKICK, AI3, SLAY, HOUSE, ACX, OMNI, KP3R, KIN, NTRN, KOBAN, CLV, KEY, YALA, ESX and U2U. It reads "Deposits and trading were disabled on August 10, 2026 at 14:00 UTC." and "Any remaining balances will be liquidated between November 9 and 13, 2026."
+- **EOS was a token migration, not an exit** (https://support.kraken.com/articles/eos-transition-to-vaulta): "July 14, 2025 at 2PM UTC, we delisted all EOS spot markets." Holders received Vaulta (A) one to one. **Our `delisted` status cannot tell a ticker change from an exit.**
+- **CKB, IOTA, THETA, VELODROME and XION are on no notice the leg found** (the June, August, November and December 2026 and November 2025 notices were read). That is a search on record, not proof of absence. But it means that for 5 of the 21, and arguably 6 with EOS, **our derivation's "absent from AssetPairs" may be a symbol-matching artefact rather than a delisting**. That is a defect claim to route before any option acts on the status (R4, step 5: the store that records what happened is the venue's notice, and it disagrees with our derived status on at least EOS).
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| A | Schwarz, Walter, Weiss, "Rewriting CRSP's History", JFQA 61(7) 2026, https://www.cambridge.org/core/product/FBA15C0054A0B4A27D983E307A64149F/core-reader | "CRSP does not set missing delisting returns to −30% to adjust for a delisting bias." US common stocks 1926 to 2023 | Standard practice keeps delisted names in history with a delisting return: against O2 for the record (P-R19 already does this) |
+| A | Feder, Gandal, Hamrick, Moore, Vasek, "The Rise and Fall of Cryptocurrencies", WEIS 2018 (read via a mirror, https://www.readkong.com/page/the-rise-and-fall-of-cryptocurrencies-3894550). **ARGUES THE OTHER WAY** | "71% of abandoned coins are later resurrected, leaving 18% of coins to fail permanently". 1,082 coins on CoinMarketCap 2013 to 2018; abandonment is by volume, not a venue delisting | Against permanent removal (O2): abandonment often reverses. Only the authors' own later version replicates it |
+| B | Aldhahi and Alsamaani, J. Risk Financial Manag. 19(8) 599, 2026, https://www.mdpi.com/1911-8074/19/8/599 (peer-reviewed, not replicated; selling nothing) | "a coin that becomes inactive on Kraken (or Binance) may continue trading elsewhere". 609 Kraken coins | A venue delisting is not a death. O3's refusal is per ROUTE (our spot route is Kraken), never global |
+| B | Borri, Liu, Tsyvinski, Wu, "Cryptocurrency as an Investable Asset Class", arXiv 2510.14435v4, https://arxiv.org/html/2510.14435v4 (working paper; selling nothing). **ARGUES THE OTHER WAY** | "Including inactive coins allows us to avoid survivorship bias." CoinGecko, 29,230 inactive coins | Against dropping dead coins from a RESEARCH sample. Silent on whether to spend new trials on them |
+| B | QuantConnect LEAN docs, "Corporate Actions: Delistings", https://www.quantconnect.com/docs/v2/writing-algorithms/securities/asset-classes/us-equity/corporate-actions (sells a backtesting platform) | "The `on_securities_changed` event notifies the algorithm when delisted assets are removed from the universe." US equities | The practitioner pattern closest to O3: history kept, live universe drops the name at delisting |
+| B | Kraken support notices (above; Kraken sells exchange services) | quoted above | Untradeable on our route (15 names), and a ticker change read as a delisting (EOS) |
+
+NOT USED (full text not readable this session): Shumway 1997 (403), Brown, Goetzmann, Ibbotson and Ross 1992 (paywalled), Elton, Gruber and Blake 1996 (503), Carhart et al. 2002 (unreadable PDF), Ammann, Liebi, Burdorf and Stöckl 2022, "Survivorship and Delisting Bias in Cryptocurrency Markets" (unreadable PDF; the most relevant source missed, and a human read is owed: ask amos-assistant), Gandal et al. 2021 DEF (403), Renwick and Gleasure, ECIS 2026 (abstract only), and the Nasdaq and CoinDesk index methodologies (403 and unreadable). Second-hand figures, not used as numbers: Lansky's 35%, Ammann et al.'s rates, Elton et al.'s 1.4%, and the CoinSight delisting-day medians.
+
+No source measures how often a Kraken delisting reverses, so O4's N has no basis.
