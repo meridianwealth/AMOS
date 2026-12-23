@@ -74,3 +74,35 @@ O1 is no recall. That bounds what any option here can do; it does not separate K
 because the three hits add no value the remote heads do not already carry (step 1).
 
 **Graded leg:** S1 and S2 are both B, both read in full; nothing here is decided on a C or an abstract.
+
+## 3. Step 3 — refined, and the recommendation
+
+**Fact from Hussain (via amos-assistant, 2026-12-23 ~20:40Z):** asked *"have you made the GitHub mirror
+private yet?"*, he answered *"yes"*. So O1 holds, and K2's condition is met: K1 and K2 now name the same act.
+
+**RECOMMEND: acknowledge the three exact hits (K2, its condition met), and keep the push guard as it is for
+everything else.** Three `Acknowledged` entries in `adaptive_apex/governance/backup.py`, keyed exactly:
+
+| Commit | Path | Line | Kind |
+|---|---|---|---|
+| 04a8a99a8d0592f026da4541f0a209ff235bd1a3 | research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md | 132 | private_id |
+| 04a8a99a8d0592f026da4541f0a209ff235bd1a3 | research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md | 702 | private_id |
+| e16543a64f7118c3cb8b1239b4f7d93fc0705b1e | 05-build/open-items.md | 702 | private_id |
+
+each with value sha256 prefix `df599123ab578e58` and his words as the ruling.
+
+**Why.** (a) The three lines add no value the remote does not already hold: both remote heads carry it
+today, in the same vault rows (step 1). (b) Under O1 the downstream copy is private, and the GitLab push
+mirror receives only what is pushed (S2). (c) K3 keeps the off-machine backup of both repositories stopped,
+which is a standing loss with no disclosure saved. (d) An exact entry passes only that (commit, path, line,
+kind, value): the next addition anywhere else still refuses (CL-727's design).
+
+**Built either way, engineering's (CL-1629's own build, not this ask):** the X03 and CL-102 vault cells
+masked forward, so the register's whole-row rewrites stop re-adding the value; and a refusal at commit time,
+so the next addition is caught when it is made, not at the night's push.
+
+**Alternative: K3, keep refusing,** if he would rather the remote never receive the three lines even
+privately. The cost is no off-machine backup until he says otherwise.
+
+**What this does not do (S1):** it recalls nothing published while the mirror was public; forks made then
+stay public.
