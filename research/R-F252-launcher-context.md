@@ -125,3 +125,15 @@ for a peer-named entry, so no other session's every hook pays for the fix.
 **Agreement:** the three legs agree on CL-1573 and gap 3. They DISAGREE on CL-1572: the vault row said BUSY misread
 working sessions; the store and the agents list say BUSY was right and the declaration was from an earlier context.
 The build follows the store; the vault row is struck and dated.
+
+## Dated addition, 2026-12-23 ~18:05Z: the new id on the launch record
+
+amos-assistant read the first live launches (17:55Z: A10 onto F338, A12 onto F115, A8 onto F03, all live and busy
+within a minute; A3 correctly skipped as busy) and found one defect. FILE and QUOTE: `tools/launcher.py` `act`,
+`new_id=words.strip().splitlines()[-1]`; the live row for A8 recorded `new_id` *"  claude stop 58455ce6      stop
+this session"* (the CLI's usage block, its last line), while its `words` carry the start's own line *"backgrounded ·
+58455ce6 · A8"*. Measured on the live `data/governance/launches.jsonl`. Built: `launcher.new_job_id` reads the id
+from the "backgrounded" line, "" when none was printed. Plant
+`test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line` RED on HEAD 4d941364 (HEAD's source loaded,
+no checkout: `research/data/R-F252-busy/new_id_plant_on_head_5405b6e3.txt`), twin
+`test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id`; 30/30 on the two launcher test files.

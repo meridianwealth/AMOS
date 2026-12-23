@@ -4326,6 +4326,14 @@ FAULT_CLASS: Dict[str, str] = {
     # T2 and bar loop: the ruled venue stop after a live fill, not built
     # (unreachable until a strategy declares stop_bps)
     "CL-1622": "K09",
+    # a declared-identity rule applied on the routes is missing on the hook
+    # path that records a session's state
+    "CL-1623": "K05",
+    # CL-1572 (RECAST 2026-12-23, A15): a WAITING-CLEAR declared in an earlier
+    # context of the same job read as the live context's own (BUSY was right)
+    "CL-1572": "K05",
+    # CL-1573: the session uuid passed where the CLI takes the short job id
+    "CL-1573": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

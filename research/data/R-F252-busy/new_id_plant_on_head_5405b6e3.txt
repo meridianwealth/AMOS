@@ -1,0 +1,4 @@
+  STARTED: old id 86b94658 (claude attach 86b94658 resumes it)
+FAILED test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line AssertionError 
+FAILED test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id AttributeError module 'adaptive_apex.governance.launcher' has no attribute 'new_job_id'
+on HEAD 4d941364b

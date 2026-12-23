@@ -185,3 +185,23 @@ def test_twin_a_started_launch_keeps_its_hand_and_stops_by_job_id():
     _act(w, _launch("pick"))
     assert [r["verb"] for r in w.rows] == [L.STARTED] and w.released == []
     assert ["claude", "stop", "86b94658"] in w.calls
+
+
+# ------------------------------------------------------------------ the new id on the launch record (17:55Z, live)
+START_WORDS = ("\nbackgrounded · 58455ce6 · A8\n  claude agents             list sessions\n"
+               "  claude attach 58455ce6    open in this terminal\n  claude logs 58455ce6      show recent output\n"
+               "  claude stop 58455ce6      stop this session\n")
+
+
+def test_plant_a_started_launch_records_the_new_job_id_not_the_usage_line():
+    """The live row of 2026-12-23T17:55Z (A8) recorded new_id '  claude stop 58455ce6      stop this session'."""
+    w = _World()
+    w.run = lambda argv, cwd=None, timeout=120: (0, "stopped b6b0452b\n" if argv[:2] == ["claude", "stop"]
+                                                 else START_WORDS)
+    _act(w, _launch("handed"))
+    assert w.rows[0]["verb"] == L.STARTED and w.rows[0]["new_id"] == "58455ce6"
+
+
+def test_twin_a_start_that_prints_no_backgrounded_line_records_no_new_id():
+    assert L.new_job_id("  claude stop 58455ce6      stop this session\n") == ""
+    assert L.new_job_id("") == ""

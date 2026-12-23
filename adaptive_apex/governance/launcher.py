@@ -67,6 +67,7 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
@@ -261,6 +262,18 @@ def skip_worth_recording(d: Decision, launches: Sequence[Mapping]) -> bool:
         return False
     mine = [r for r in launches if r.get("session") == d.session]
     return not mine or mine[-1].get("reason") != d.reason or mine[-1].get("verb") != SKIPPED
+
+
+_BACKGROUNDED = re.compile(r"^\s*backgrounded\s*·\s*([0-9a-f]{6,})\b", re.M)
+
+
+def new_job_id(words: str) -> str:
+    """F252, 2026-12-23 (session A15; reported by amos-assistant from the first live launches at 17:55Z): the new
+    session's job id, read from the start's own line *"backgrounded · <id> · <name>"*; "" when no such line was
+    printed. The launch record's `new_id` had held the last line of the CLI's usage block (*"claude stop 58455ce6
+    stop this session"*), which no reader can take for an id."""
+    m = _BACKGROUNDED.search(words or "")
+    return m.group(1) if m else ""
 
 
 def json_agents(text: str) -> List[dict]:

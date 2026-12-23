@@ -1,0 +1,42 @@
+base: c5213cd7b (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 58ab82a40
+  adaptive_apex/governance/launcher.py  +33 -11  from worktree  touches <docstring>, Decision, decide, module::EARLIER_CONTEXT, row_for  [new: module::EARLIER_CONTEXT]
+    bytes 12,705 -> 14,823, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/shell_law.py  +12 -1  from worktree  touches declared_session
+    bytes 51,726 -> 52,673, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F252-launcher-context.md  +127 -0  from worktree
+    bytes 0 -> 9,712, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/draft_peer_hook.json  +13 -0  from worktree
+    bytes 0 -> 2,691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/focused_build.txt  +18 -0  from worktree
+    bytes 0 -> 1,385, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/plants_on_head_c5213cd7.txt  +12 -0  from worktree
+    bytes 0 -> 1,115, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/states_measure.txt  +2 -0  from worktree
+    bytes 0 -> 188, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl935_launcher.py  +5 -2  from worktree  touches declared
+    bytes 7,049 -> 7,411, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f252_launcher_context.py  +187 -0  from worktree  touches <docstring>, <imports>, _World, _act, _edge, _launch, _peer, _reg, agent, declared, go, module::BOUND, module::HANDED, module::ROOT, module::WT, test_plant_a_failed_launch_gives_back_the_hand_it_made, test_plant_a_peer_named_bg_builder_in_its_bound_tree_is_declared_on_the_hook_path, test_plant_cl1572_a_declaration_from_an_earlier_context_launches_nothing, test_plant_cl1572_a_declaration_with_no_session_id_is_not_read_as_the_live_context, test_plant_cl1573_claude_stop_is_given_the_short_job_id_not_the_session_uuid, test_twin_a_failed_launch_keeps_a_hand_it_did_not_make, test_twin_a_peer_name_outside_its_bound_tree_stays_generated, test_twin_a_started_launch_keeps_its_hand_and_stops_by_job_id, test_twin_an_unreadable_board_vouches_nothing, test_twin_cl1572_the_live_context_declared_and_busy_still_reads_busy, test_twin_cl1573_an_agent_without_a_job_id_falls_back_to_its_session_id, test_twin_the_board_is_not_read_for_a_user_named_session, ts  [new: <docstring>, <imports>, _World, _act, _edge, _launch, _peer, _reg, agent, declared, go, module::BOUND, module::HANDED, module::ROOT, module::WT, test_plant_a_failed_launch_gives_back_the_hand_it_made, test_plant_a_peer_named_bg_builder_in_its_bound_tree_is_declared_on_the_hook_path, test_plant_cl1572_a_declaration_from_an_earlier_context_launches_nothing, test_plant_cl1572_a_declaration_with_no_session_id_is_not_read_as_the_live_context, test_plant_cl1573_claude_stop_is_given_the_short_job_id_not_the_session_uuid, test_twin_a_failed_launch_keeps_a_hand_it_did_not_make, test_twin_a_peer_name_outside_its_bound_tree_stays_generated, test_twin_a_started_launch_keeps_its_hand_and_stops_by_job_id, test_twin_an_unreadable_board_vouches_nothing, test_twin_cl1572_the_live_context_declared_and_busy_still_reads_busy, test_twin_cl1573_an_agent_without_a_job_id_falls_back_to_its_session_id, test_twin_the_board_is_not_read_for_a_user_named_session, ts]
+    bytes 0 -> 8,233, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/launcher.py  +54 -19  from worktree  touches _release, act, main  [new: _release, act]
+    bytes 6,501 -> 8,346, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 9 module(s), 20.4 s
+COMMITTED 5405b6e3004daef357071c329707754f4d3f9c29 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 5405b6e30
+  shared tree adaptive_apex/governance/launcher.py: MERGED
+  shared tree adaptive_apex/governance/shell_law.py: MERGED
+  shared tree research/R-F252-launcher-context.md: CREATED
+  shared tree research/data/R-F252-busy/draft_peer_hook.json: CREATED
+  shared tree research/data/R-F252-busy/focused_build.txt: CREATED
+  shared tree research/data/R-F252-busy/plants_on_head_c5213cd7.txt: CREATED
+  shared tree research/data/R-F252-busy/states_measure.txt: CREATED
+  shared tree tests/test_cl935_launcher.py: MERGED
+  shared tree tests/test_f252_launcher_context.py: CREATED
+  shared tree tools/launcher.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

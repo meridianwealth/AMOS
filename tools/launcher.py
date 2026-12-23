@@ -109,7 +109,7 @@ def act(d, *, live, now, run=None, dispatch=None, release=None, record=None) -> 
         rc, w2 = run(d.start_argv(), cwd=d.tree)
         words += "\n" + w2
     verb = L.STARTED if rc == 0 else L.FAILED
-    row = L.row_for(d, verb=verb, now=now, new_id=words.strip().splitlines()[-1] if rc == 0 else "", words=words)
+    row = L.row_for(d, verb=verb, now=now, new_id=L.new_job_id(words) if rc == 0 else "", words=words)
     if verb == L.FAILED and made:
         try:
             release(d.hand.cluster, by=L.LAUNCHER, on=on,
