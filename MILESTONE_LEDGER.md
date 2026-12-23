@@ -131528,3 +131528,45 @@ Session A12, worktree wt-A12. This is cluster F35-SITTING-RULING-ROUTE, row CL-1
 RULINGS: none outstanding; none asked; no new figure; none self-resolved.
 
 FILES. `adaptive_apex/governance/door_lock.py` (new), `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/append_census.py`, `tests/test_f35_door_lock_owner.py` (new), `tests/test_cl1570_1571_ruling_record_wc.py`, `research/R-CL1570-1571-ruling-record-wc-write.md`, `research/cl1570_hc39d/` (plant on HEAD, focused run, commit output), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1967 — F314 / CL-1604 FIXED at 854acd08: a token migration is recorded as a migration, not an exit; EOS-USD's departure names A-USD as its successor (session A3, worktree wt-A3, 2026-12-23)
+
+**The row.** CL-1604 (`Needs a ruling: no`, owner eng), logged by session A13 from R-CL1528's step 2. The universe's listing-status derivation matched each node to the venue listing by symbol and knew no rename. So EOS, which Kraken migrated one-to-one to Vaulta (A), would read as a plain departure the day it left AssetPairs, with no link to A-USD.
+
+**The gap (R3).** Nothing in the universe record could say that a departure was a migration to a named successor. Any departure count, and R-CL1528's recommended intake refusal, would read the rename as an exit. The defect is latent today: `write_snapshot` (CL-1367, addendum 1680) is not yet in the adopted release, and the live snapshots of 2026-12-22 and 2026-12-23 read 0 delisted.
+
+**The build** (`adaptive_apex/prospecting/departures.py`).
+- `Migration` and `MIGRATIONS`: each venue rename is DECLARED from the venue's own notice, quoted verbatim. The one entry today is EOS-USD to A-USD on Kraken, 2025-07-14, 1 EOS : 1 A (B, Kraken Support, "EOS (EOS) transition to Vaulta (A)", read whole).
+- `migration_of(instrument, route, on)` finds the declared migration that explains a departure. It must be on the same route and dated on or after the migration, so an earlier departure or a same-named US ticker is not it.
+- `write_snapshot`:
+  - a delisted departure of a declared old ticker carries `migrated_to`, `migrated_on` and `migration_source`, and its reason says "a token migration, not an exit";
+  - the snapshot carries `migrations`, each with `successor_in_universe` and `successor_listed`.
+- `exits(records)`: the departure list less migrations.
+- The STATUS is unchanged. `delisted` is the venue's own word ("we delisted all EOS spot markets"), and `universe_graph` admits only listed and delisted (P-R19).
+- No rename is inferred. An undeclared rename still reads as an exit, which is the conservative direction.
+
+**What it does that the check does not require:** the snapshot names every declared link and whether its successor is in the universe and listed, on every write and not only on the departure day. Each link carries the venue's notice verbatim.
+
+**Own measurement:** derived from data, `data/cache/kraken_asset_pairs.json` (fetched 2026-12-23, 1,441 pairs) against `data/prospecting/universe_u-2026-12-23.json` (evidence@adefa84febf4). Of 556 Kraken crypto nodes, 21 are absent from the listing. EOS-USD is one; A-USD is present and listed. The other 20 are the row's reading (A13: genuine delistings) and were not re-checked for renames (`research/data/R-CL1604/measure.txt`).
+
+**Proof.**
+- `tests/test_cl1604_migration_not_exit.py`, 9 collected. On HEAD 5cc1c3ac (`research/data/R-CL1604/plants_on_head_5cc1c3ac.txt`):
+  - 5 plants RED (EOS carries its successor; the snapshot links the tickers; `exits` drops the migration; an unlisted successor is said so; each migration names its source);
+  - 4 twins GREEN (a genuine delisting carries no successor; EOS's status is still delisted; a US EOS is not a Kraken migration; a departure before 2025-07-14 is not it).
+- On the build: 9 passed. With `test_cl1367_departures_wired`, `test_universe_departures` and `test_cl552_cl558_stale_inputs`: 43 passed, 1 deselected.
+- Focused (`tools/suite_time.py focused`): 98 collected, 98 passed. Live lane: 1 collected, 1 passed (`research/data/R-CL1604/focused.txt`).
+- No existing test file was edited.
+
+**Simulation leg:** the planted run above. No figure, threshold or policy moves, so there is no Monte Carlo.
+
+**Break-test.**
+- A settled ruling it re-opens: none. P-R19's two statuses are kept, and the hunt's inputs are untouched.
+- An existing module it duplicates: none. `capability_inventory --check rename` and `--check migration` find no ticker-successor map, and Kraken's AssetPairs carries no predecessor.
+
+**Leftover, named for R-CL1528's builder:** a reader that counts departures must count `exits(...)`, not the raw list.
+
+**Drill steps not run:** `fix_loop.py take CL-1604` REFUSED ("not a live row in the queue; only the checker opens rows"), so the take, diagnose, contract and prove verbs do not apply to this row.
+
+RULINGS: none needed (the row reads `Needs a ruling: no`). None asked.
+
+FILES. Build 854acd08: `adaptive_apex/prospecting/departures.py`, `tests/test_cl1604_migration_not_exit.py` (new), `research/R-CL1604-token-migration.md` (new), `research/data/R-CL1604/measure.txt`, `research/data/R-CL1604/focused.txt` and `research/data/R-CL1604/plants_on_head_5cc1c3ac.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
