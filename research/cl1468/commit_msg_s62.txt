@@ -1,0 +1,5 @@
+R-CL1468-2 note s.6.2 (session A4, F118 / CL-1468): round 3 stopped as unneeded, VOID (died at 17:23:55Z with the clearing session, no record); A11 CL-1602 fix 9647b333 reads the note READY on round-2 results cccd34fd. Partial round-3 stream and console kept as evidence. Research only.
+
+Tests: none run (research note).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

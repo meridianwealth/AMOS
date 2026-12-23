@@ -1,0 +1,19 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 86c21ef74
+  research/R-CL1468-2-j5-moving-level-four-steps.md  +10 -0  from worktree
+    bytes 28,978 -> 29,865, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/census_window_r3_2026-12-23.jsonl  +110 -0  from worktree
+    bytes 0 -> 33,064, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/gate_run_census_window_2026-12-23_r3.txt  +1 -0  from worktree
+    bytes 0 -> 161, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 5ca2cc34e708f2be45cc5e146f8d3e517837ad29 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 5ca2cc34e
+  shared tree research/R-CL1468-2-j5-moving-level-four-steps.md: MERGED
+  shared tree research/cl1468/census_window_r3_2026-12-23.jsonl: CREATED
+  shared tree research/cl1468/gate_run_census_window_2026-12-23_r3.txt: CREATED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)

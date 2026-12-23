@@ -319,10 +319,10 @@ prediction, which the run refuted. The ruled bar (10x, CL-469) is not moved by a
 
 ### 6.2 Round 3 stopped as unneeded (dated addition, 2026-12-23, session A4)
 
-Round 3 (gate c5213cd7, the same pre-registration bf201b6d) was started at 16:36Z only to give ask_readiness G1 a
+Round 3 (gate c5213cd7, the same pre-registration bf201b6d) was started at ~~16:36Z~~ 15:31Z (its stream's first row is 15:31:42Z; corrected after V1 read it WRONG) only to give ask_readiness G1 a
 gate commit that carried no other file. It is not needed: A11's CL-1602 fix (9647b333, F249) makes G1 admit a gate
 commit's own message file, and on that code `tools/ask_readiness.py` reads this note READY on the round-2 results
 cccd34fd (re-run by A4 at 18:03Z on 86c21ef7). The round-3 process was no longer running when this was checked: its
-stream `research/cl1468/census_window_r3_2026-12-23.jsonl` ends at 17:23:55Z (110 rows, two control rows, no window
+stream `research/cl1468/census_window_r3_2026-12-23.jsonl` ends at 17:23:55Z (110 rows, ~~two control rows~~ one control row, corrected after V1 read it WRONG, no window
 trial), the moment the session that started it cleared, and it wrote no record. It is VOID, never read as a result,
 and its partial stream is kept as evidence only. Section 6's result (NO WINDOW; recommendation O1) stands unchanged.

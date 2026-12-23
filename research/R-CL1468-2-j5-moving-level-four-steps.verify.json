@@ -7,18 +7,18 @@
    "claim": "Verdict, by the rule fixed in advance: NO WINDOW.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
-   "why": "Gate output: windows 0, NO WINDOW verdict",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "Gate record verdict: NO WINDOW, fall back to O1",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "0318a372c098049e",
    "claim": "Agreement: the census (20 hours, no window), the controls (J5 between 2.8x and 11.5x as the load moved) and the sources (step 2: measure quiet and wait; and the one that argued the other way, that quiet may never come) agree that J5's level",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "20-hour census half rests on note only",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "no window; controls 2.8x (round 1) to 11.5x",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "06090ee0d9716445",
@@ -26,8 +26,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Recommendation reasoning only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Recommendation reasoning appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "0e061dee4fa7c497",
@@ -35,8 +35,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Option table row only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Option table appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "0f238a08729ba2e2",
@@ -44,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "Verdict falls back to O1; void false",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Verdict, void false; fallback to O1 stated",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "1015604143210f49",
@@ -53,17 +53,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-22.txt",
-   "why": "round 1 crashed; census readings all above 100",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "round 1 console readings 152.9, 330.9, 619.1 all above 100",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "123302c5ef77aa61",
    "claim": "The finding that stays open and is NOT this ask: the estate is never quiet for 5 minutes, so any gate that needs an unloaded machine cannot get one in-tree; that is CL-1218's estate-cost row (the release gate's own ~46 gate-hours a night ar",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "CL-1218 is retirement route; no estate-cost row found",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "46 gate-hours and CL-1218 routing only in note",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
+  },
+  {
+   "key": "12977660ed596729",
+   "claim": "The round-3 process was no longer running when this was checked: its stream research/cl1468/census_window_r3_2026-12-23.jsonl ends at 17:23:55Z (110 rows, ~~two control rows~~ one control row, corrected after V1 read it WRONG, no window tri",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/census_window_r3_2026-12-23.jsonl",
+   "why": "110 rows end 17:23:55Z, one control row, no r3 record",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "148affd90b720572",
@@ -71,8 +80,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/estate_census_2026-12-22.jsonl",
-   "why": "File has exactly 120 rows",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Exactly 120 rows",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
+  },
+  {
+   "key": "1dab3bdcd871a1e8",
+   "claim": "Section 6's result (NO WINDOW; recommendation O1) stands unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "verdict NO WINDOW, fall back to O1",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "2953c8122c7fa3d4",
@@ -80,8 +98,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
-   "why": "record and console both exist",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "record and console both exist at stated paths",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "3111d3d224479090",
@@ -89,8 +107,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/census_window_r2_2026-12-23.jsonl",
-   "why": "Min 115.2, four rows at or under 150, max 2263.6",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Min 115.2 and exactly 4 rows at or under 150 confirmed",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "31ab894112874003",
@@ -98,8 +116,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "CL-469 kept 10x bar; r2 changes nothing",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "CL-469 ruled, 10x bar kept; nothing here changes it",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "36198058f7bf83b3",
@@ -107,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "share_census_under_H 0.0 in gate output",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "share_census_under_H 0.0",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "3f4c86e508d78033",
@@ -116,8 +134,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "control line matches exactly",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "4h control row: 486.7→400.1, 0.8, 11.534",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "40e47ba07b1890ef",
@@ -125,35 +143,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Option table row only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Option table appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "445d09e53668a31d",
    "claim": "Recommendation for Hussain's ask: O1, keep J5 RED with CL-469's 10x bar standing. No new number enters a decision path (H and the wait bound are not proposed).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
-   "why": "NO WINDOW, fall back to O1; no new numbers",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "recommendation O1 appears only in the research note",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "4fd49769f58436f8",
    "claim": "The quiet-day records (2026-10-22: 14.75x; addendum 1015's solo runs: 13.18x) are of the same kind.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "MILESTONE_LEDGER.md",
-   "why": "Addendum 1015 shows solo median 13.18; 14.75 not opened",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "13.18 in ledger solo row; 14.75 only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "53cc898a3299d7a4",
    "claim": "They disagree only with the step-3 prediction, which the run refuted.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
-   "why": "no window refutes the O3 wait prediction",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
+   "why": "NO WINDOW verdict refutes the after-midnight window prediction",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
+  },
+  {
+   "key": "55d25c9f84a058a3",
+   "claim": "It is not needed: A11's CL-1602 fix (9647b333, F249) makes G1 admit a gate commit's own message file, and on that code tools/ask_readiness.py reads this note READY on the round-2 results cccd34fd (re-run by A4 at 18:03Z on 86c21ef7).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1950: 9647b333 makes G1 admit own message file",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "651e91a99ccf1eb2",
@@ -161,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/estate_census_sampler.py",
-   "why": "Sampler code and 120-row jsonl match description and span",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Sampler code and 120-row record match the 16:59-17:59Z description",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "81b866b52a200a9d",
@@ -170,17 +197,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Option table row appears only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Option table appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "8760bb3322d56327",
    "claim": "Over 20 hours, night and day, the estate's own heavy jobs never once left a 5-minute gap under one core.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "round-1 census unrecoverable; only note supports 20 hours",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/census_window_r2_2026-12-23.jsonl",
+   "why": "r2 minimum 115.2% above 100; round 1 weaker",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "99ab2c48be3f480e",
@@ -188,17 +215,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "pooled 30 pairs 0.667, 10.228",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "pooled 30 pairs, 0.667, geomean 10.228",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "a5ac31d5e5a9c529",
    "claim": "R-CL1468-1's three CPU rounds ran that night, and pooled 51 of 54 pairs read at least 10x even with up to 32 CPU burners added.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-1-j5-on-a-shared-machine-four-steps.md",
-   "why": "Only the research note states 51 of 54 pairs",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_2026-12-18.txt",
+   "why": "54 ratios across three files, only 3 below 10",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
+  },
+  {
+   "key": "a751c8e2d9dbf84a",
+   "claim": "Round 3 (gate c5213cd7, the same pre-registration bf201b6d) was started at ~~16:36Z~~ 15:31Z (its stream's first row is 15:31:42Z; corrected after V1 read it WRONG) only to give ask_readiness G1 a gate commit that carried no other file.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/census_window_r3_2026-12-23.jsonl",
+   "why": "first row 15:31:42Z; ledger 1950 names c5213cd7",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "ac720097c5f85af2",
@@ -206,17 +242,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Fallback rule only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Fallback statement appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "ad2deaa2f668a2f7",
    "claim": "Hindsight labels: \"heavy\" is a list of command-line kinds fixed in the sampler before step 4; the bound on their CPU is fixed in the pre-registration before any step-4 run.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_2_census_window/run_2026-12-23_r2.json",
-   "why": "Artifact records prereg bf201b6d and H=100; kinds fixed in sampler",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
+   "why": "Pre-registration timing not checked against git",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "b32812f66cfce34b",
@@ -224,8 +260,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Break-test statement only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Trial-listing completeness asserted only by the note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "b6afdd6486710982",
@@ -233,8 +269,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "Control 331.4 to 380.9, 0.4 holding, geomean 8.412",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "1.0h control 331.4->380.9, share 0.4, geomean 8.412",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "ba35ab394212ee0a",
@@ -242,8 +278,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_rcl1468_2_census_window.py",
-   "why": "script exists",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "script exists with H=100 pre-registered constants",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "bcb1a174c34feb65",
@@ -251,8 +287,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Burner and memory finding only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Burner half supported by 12-18 rounds; memory half unchecked",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "c55aac3c07d609a9",
@@ -260,8 +296,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "O3 specification only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Recommendation text appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "c79ad37ef35c9b69",
@@ -269,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/estate_census_2026-12-22.jsonl",
-   "why": "Heavy totals 11-25, min summed CPU 173.0",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Counts 11-25, min summed CPU 173.0, busy deciles about right",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "d0edb085e3811ba1",
@@ -278,8 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/gate_run_census_window_2026-12-23_r2.txt",
-   "why": "control line matches exactly",
-   "run": "16edc9cd-f39c-433f-91df-c616f3e65476"
+   "why": "7h row: 189.7→375.9, 8/10, 11.027",
+   "run": "0976689e-9a5b-4530-8baa-10dace187096"
   },
   {
    "key": "d870eaf1813661bc",
@@ -287,8 +323,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Option table row only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Option table appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "ddfed82803a9e54f",
@@ -296,8 +332,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "O6 refutation reasoning only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "Option table appears only in research note",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "ebf8d200b55bca23",
@@ -305,8 +341,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/census_window_r2_2026-12-23.jsonl",
-   "why": "588 census rows; none at or under 100",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "588 census rows; min 115.2, none at or under 100",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "f614bed51d12e6c9",
@@ -315,7 +351,7 @@
    "said": "LEAD",
    "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
    "why": "The ask framing appears only in research note",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "fb6e8290cd5f799c",
@@ -323,17 +359,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/cl1468/busy_summary_2026-12-18.txt",
-   "why": "720 samples 21:16-23:16Z, median 0.093, p05-p95 fit",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "why": "720 samples 21:16-23:16Z, median 0.093; deciles plausible",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   },
   {
    "key": "ff64c79bee959dbc",
    "claim": "A settled ruling it re-opens: CL-469 (2) READ SOLO, read as \"solo on the machine\".",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1468-2-j5-moving-level-four-steps.md",
-   "why": "Ledger ruling 1012 exists; reading as machine-solo is note's",
-   "run": "c12bfb60-9e01-40f9-96ac-0d19c6b0d8c0"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Ruling text exists; the reading as re-opened is note's",
+   "run": "fd806f2f-e03a-4661-bde3-10d92135d011"
   }
  ],
  "runs": [
@@ -353,6 +389,42 @@
     "claude-sonnet-5-5"
    ],
    "claims": 12,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "b0442385-3a28-4d31-8885-9c76022b8698",
+   "cost_usd": 0.42402049999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "254bbebd-6e67-4821-97a5-9f8216bc87d4",
+   "cost_usd": 0.44836310000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "fd806f2f-e03a-4661-bde3-10d92135d011",
+   "cost_usd": 0.5011109,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "0976689e-9a5b-4530-8baa-10dace187096",
+   "cost_usd": 0.3255315,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 16,
    "as_of": "2026-12-23"
   }
  ]
