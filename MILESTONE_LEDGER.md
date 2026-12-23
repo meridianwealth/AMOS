@@ -131015,3 +131015,17 @@ LEFTOVERS:
 - LIMIT — the maturation window (2.2-3 years at the ratified target) is Hussain's question, R-CL1137-1, four-stepped apart from this cluster
 
 FILES. `adaptive_apex/prospecting/credit_reader_tripwire.py`, `tests/test_cl1137_credit_reader_tripwire.py`, `tests/live_state_tests.json`, `research/R-CL1137-credit-reader-tripwire.md` (10772d4fa); `adaptive_apex/governance/fold_notes/F283-ROUTER-MATURATION-UNREACHABLE.json` (8b14c5c4a); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1137's Status cell).
+
+## Addendum 1949 — R-CL1510-1 (CL-1510) RULED by Hussain: O1' with O4b. T2's live send refuses when the venue quote lies more than 20% from the decision price or there is no decision price, and on IBKR refuses a NO_ANSWER data grade once CL-1332/1333 request field 6509 (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A3's four-step note `research/R-CL1510-1-order-edge-refusal.md`, which read READY on `tools/ask_readiness.py`. It was put to him on 2026-12-22 and again today, then in plain words: "before the share bot places a buy or sell, it checks the live price is close to the price it expected. If the price is more than 20% off, or it can't tell, it doesn't trade ... Real prices move more than 20% in a day only about once in 9,000 trades", with the example of a £50 share quoted at £5,000 by a data error. He was told that over the last 500 days on T2's 35 names the band refused 2 of 17,500 real moves (and 1 of 17,500 in an unread holdout), that it caught every x100, /100 and 82%-low quote and about 90% of wrong-instrument quotes, and that if he said no, nothing would change. His answer, verbatim: "yes".*
+
+RULINGS: R-CL1510-1 (CL-1510) — RULED by Hussain, 2026-12-23: *"yes"* (O1' with O4b as the note states it: refuse a T2 live send when the venue-symbol quote lies more than 20% from the decision price; fail closed when there is no decision price; on IBKR refuse a NO_ANSWER grade once CL-1332/1333 request field 6509; no age bound and no realtime-only rule).
+
+**Basis of the figure.** The 0.20 band was chosen a priori and informed by data (note step 3: 2 of 17,500 real one-session moves refused on the 35-name roster); the LULD Plan's widest band above $0.75 is also 20%, read in part (lines 150-470). Four sources could not be read verbatim by R1 and were read locally by A3; the IBKR price-cap page stays NOT USED (403).
+
+LEFTOVERS:
+- O5, a marketable limit to bound an IBKR market-on-open fill that gaps at the cross, is its own row — `CL-1559`
+- the IBKR price-cap settings page was unreadable (403); not used — `LIMIT — R-CL1510-1 §2`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
