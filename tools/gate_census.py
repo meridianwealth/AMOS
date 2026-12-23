@@ -23,6 +23,8 @@ from adaptive_apex.governance import gate_verdicts as GV  # noqa: E402
 
 
 def main(argv=None) -> int:
+    from adaptive_apex.governance.console import utf8_stdio  # CL-853 (CL-1627)
+    utf8_stdio()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--live", help="the live tree whose verdict store is read (default: gate_verdicts.record_path())")
     ap.add_argument("--json", action="store_true", help="print the whole census as JSON")

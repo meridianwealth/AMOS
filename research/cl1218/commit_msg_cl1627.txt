@@ -1,0 +1,5 @@
+F118 / CL-1627 FIXED (session A4): tools/gate_census.py calls utf8_stdio at the top of main (CL-853), curing the shared red from b676cc8e (CL-1218) in tests/test_cl853_tool_console_utf8.py::test_plant_every_tool_sets_utf8_before_its_main_can_print.
+
+Tests: tests/test_cl853_tool_console_utf8.py and tests/test_cl1218_gate_retirement.py 18 collected, 18 passed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
