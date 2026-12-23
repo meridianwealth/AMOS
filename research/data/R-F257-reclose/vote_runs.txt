@@ -1,0 +1,7 @@
+scripts/mc_f12_station.py: baseline GREEN n=9 med=8287 RED n=0 med=- | after GREEN n=7 med=7907 RED n=0 med=-
+scripts/mc_f21_commit_route.py: baseline GREEN n=12 med=1733 RED n=0 med=- | after GREEN n=7 med=1662 RED n=0 med=-
+scripts/mc_f46_register_shape.py: baseline GREEN n=11 med=1563 RED n=0 med=- | after GREEN n=6 med=1665 RED n=2 med=38
+scripts/mc_f56_done_credit.py: baseline GREEN n=11 med=794 RED n=3 med=818 | after GREEN n=5 med=1036 RED n=2 med=28
+scripts/mc_f91_session_accountability.py: baseline GREEN n=1 med=1027 RED n=0 med=- | after GREEN n=45 med=2127 RED n=0 med=-
+scripts/mc_f102_averaged_trading.py: baseline GREEN n=10 med=11962 RED n=0 med=- | after GREEN n=5 med=12174 RED n=0 med=-
+scripts/mc_hunt_by_shape.py: baseline GREEN n=9 med=3646 RED n=0 med=- | after GREEN n=7 med=3835 RED n=0 med=-

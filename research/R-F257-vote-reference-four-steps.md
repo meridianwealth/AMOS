@@ -1,6 +1,6 @@
 # R-F257 vote reference — the machine probe's MACHINE/GATE vote compares two reference machines (four steps)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A12, worktree wt-A12, F257-CLOSE-QUEUE-BACKLOG hand #12. The row is drafted for the door at
 `research/data/R-F257-reclose/fault_draft_vote_reference.json` (provisional id CL-1634; the door issues the real id
@@ -87,3 +87,71 @@ argues the other way.
   broken in step 3.
 - **E, own measurement:** the FILE part is load-confounded (CL-1087 s6). Any vote that uses FILE must carry the
   load beside it, or leave FILE out.
+
+## 3. Step 3 — the options broken, and the recommendation (2026-12-23)
+
+**Own measurement first** (derived from data: the live `data/governance/gate_verdicts.jsonl`, read by
+`research/data/R-F257-reclose/measure_vote_runs.py`, output `research/data/R-F257-reclose/vote_runs.txt`).
+Each gate's GREEN-run median is compared between the probe's baseline window (12-08..14) and the nights after
+(12-15..23):
+- mc_f12_station: 8,287 s then 7,907 s (0.95x).
+- mc_f21_commit_route: 1,733 s then 1,662 s (0.96x).
+- mc_f46_register_shape: 1,563 s then 1,665 s (1.07x).
+- mc_hunt_by_shape: 3,646 s then 3,835 s (1.05x).
+- mc_f102_averaged_trading: 11,962 s then 12,174 s (1.02x).
+- mc_f56_done_credit: 794 s then 1,036 s (1.30x).
+- mc_f91_session_accountability: baseline GREEN n = 1, so no ratio.
+
+Against each budget's recorded measurement the same medians are about 2.0x (mc_f21: 1,733 against 867 s) to 2.6x
+(mc_f12: 8,287 against 3,142 s). The REDs after the window run 28 to 38 s. These are the "0.01x" and "0.03x"
+overruns.
+
+**So:** since 12-08, neither the machine (the probe, CPU ±3%) nor most gates moved. The October-to-December
+doubling happened before the probe existed, and the probe cannot attribute it.
+
+**The options.**
+- **O1, same-window vote.** The gate's GREEN median after the baseline window, against its GREEN median inside the
+  window, compared with the probe ratio over the same nights. Both operands then share one reference (A: sources
+  2 and 4).
+- **O2, tie the probe to each budget's date.** Dropped: no probe reading exists before 2026-12-08, so it is
+  impossible.
+- **O3, comparable runs only.** The overrun is taken from GREEN runs (their median), never from the fastest finished
+  run (A: source 3). This alone fixes the 0.01x readings, but not the reference mismatch. Folded into O1.
+- **O4, no vote.** Print the probe ratio and the gate's ratio side by side, with their reference dates, and no
+  attribution word (B: source 7 argues for this). Kept as the fallback.
+- **O5, the October comparison.** Keep printing the overrun against the budget's measurement, but with NO vote
+  word, stated as "before the probe: not attributable". It is folded into O1 as its second half.
+
+**RECOMMENDED: O1 with O3 and O5, PROVISIONAL (R-F257-V-1, self-resolved under addendum 718; Hussain's to confirm).**
+- Per breached gate, the line carries two things:
+  - `since baseline`: the gate's GREEN median after the window against its median inside it, with n on each side,
+    beside the probe's CPU and FILE ratios and the night's slots held. The vote word is MACHINE or GATE only when
+    each side has at least 3 GREEN runs, else `NO VOTE (n)`.
+  - `vs measured`: the GREEN median against the budget's recorded measurement, with no vote word.
+- The vote rule is unchanged in form: MACHINE when a probe part moved at least as much as the gate. Its operands
+  now share a reference.
+- **"At least 3" is chosen a priori:** it is the fewest runs whose median is not one run (source 3's repetition
+  principle). No figure in a decision path moves, because the vote decides nothing (note section 5 of CL-1087).
+- **FILE is printed with its load.** It votes only when the night's slots held equal the baseline median's
+  (E: own measurement, CL-1087 s6). Otherwise the line reads `FILE n/a (load)`.
+
+**What the mechanism does that a check would not require (R3).** It says WHICH reference each figure is taken on,
+and it refuses a vote it cannot support (NO VOTE by count, FILE out under unlike load). A check that only made
+mc_f12_station read MACHINE would require neither.
+
+**Break test, the seven items.**
+1. *Reused holdout:* the baseline window forms both references, by design. The trial nights 12-18..23 that
+   exposed the defect are NOT the gate's test: step 4 plants synthetic nights and replays the whole record.
+2. *Hindsight labels:* the truth used for mc_f12_station (the machine) comes from CL-1087's code-identity evidence
+   (unchanged gate code), not from this vote's output.
+3. *Small N per cell:* mc_f91 has n = 1 in the baseline window and reads NO VOTE. That is the rule working, not a
+   failure.
+4. *Uncounted trials:* five options, all counted above, and one dropped as impossible.
+5. *Cost differences:* none. It only reads; it adds no probe work and holds no slot.
+6. *A settled ruling it re-opens:* none. R-CL1087-1's "votes, never divides" stands. No budget (addenda 937 and 984)
+   is touched.
+7. *An existing module it duplicates:* none (step 1's inventory). It edits `machine_probe.vote` and
+   `gate_budgets.machine_vote_tail` and adds no module.
+
+**What would overturn it.** If the replay in step 4 shows the same-window vote flipping night to night on gates
+whose GREEN medians are flat, the per-gate noise argued by source 7 dominates, and O4 (no vote) is the build.
