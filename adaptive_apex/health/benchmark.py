@@ -4231,6 +4231,56 @@ FAULT_CLASS: Dict[str, str] = {
     # a refused vault ruling write leaves its cells in the working copy that
     # HEAD does not carry
     "CL-1571": "K05",
+    # residual of settled CL-100 carried by no row (CL-1459)
+    "CL-1574": "K07",
+    # residual of settled CL-1026 carried by no row (CL-1459)
+    "CL-1575": "K07",
+    # residual of settled CL-1045 carried by no row (CL-1459)
+    "CL-1576": "K07",
+    # residual of settled CL-1072 carried by no row (CL-1459)
+    "CL-1577": "K07",
+    # residual of settled CL-1076 carried by no row (CL-1459)
+    "CL-1578": "K07",
+    # residual of settled CL-1194 carried by no row (CL-1459)
+    "CL-1579": "K07",
+    # residual of settled CL-1282 carried by no row (CL-1459)
+    "CL-1580": "K07",
+    # residual of settled CL-1290 carried by no row (CL-1459)
+    "CL-1581": "K07",
+    # residual of settled CL-1413 carried by no row (CL-1459)
+    "CL-1582": "K07",
+    # residual of settled CL-48 carried by no row (CL-1459)
+    "CL-1583": "K07",
+    # residual of settled CL-514 carried by no row (CL-1459)
+    "CL-1584": "K07",
+    # residual of settled CL-559 carried by no row (CL-1459)
+    "CL-1585": "K07",
+    # residual of settled CL-742 carried by no row (CL-1459)
+    "CL-1586": "K07",
+    # residual of settled CL-760 carried by no row (CL-1459)
+    "CL-1587": "K07",
+    # residual of settled CL-764 carried by no row (CL-1459)
+    "CL-1588": "K07",
+    # residual of settled CL-813 carried by no row (CL-1459)
+    "CL-1589": "K07",
+    # residual of settled CL-815 carried by no row (CL-1459)
+    "CL-1590": "K07",
+    # residual of settled CL-835 carried by no row (CL-1459)
+    "CL-1591": "K07",
+    # residual of settled CL-844 carried by no row (CL-1459)
+    "CL-1592": "K07",
+    # residual of settled CL-845 carried by no row (CL-1459)
+    "CL-1593": "K07",
+    # residual of settled CL-917 carried by no row (CL-1459)
+    "CL-1594": "K07",
+    # residual of settled CL-931 carried by no row (CL-1459)
+    "CL-1595": "K07",
+    # residual of settled CL-946 carried by no row (CL-1459)
+    "CL-1596": "K07",
+    # residual of settled CL-967 carried by no row (CL-1459)
+    "CL-1597": "K07",
+    # residual of settled CL-984 carried by no row (CL-1459)
+    "CL-1598": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
