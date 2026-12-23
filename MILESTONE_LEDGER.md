@@ -129700,3 +129700,12 @@ RULINGS:
   - the one new number, DECLARED_MAX_AGE_DAYS = 30, chosen a priori.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); the build files above; vault register cells CL-1518 and CL-1551.
+
+*Dated note, 2026-12-23 (session A6, worktree wt-A6), under addendum 1899 (F236 / CL-1518 and CL-1551): its LEFTOVERS block (addendum 700), and the fold note `adaptive_apex/governance/fold_notes/F236-R24-SIM-LEG-FROM-WORDS.json` (1518 and 1551 DONE, for the close runner to apply, CL-676).*
+
+LEFTOVERS:
+- the 30-day line DECLARED_MAX_AGE_DAYS and O4 dropped — `RULING CL-1518`
+- Banja 2010 and Koppel 2008 full texts — `LIMIT — asked of Hussain through amos-assistant under addendum 1833, no claim rests on them`
+- the gate's K6 reads FAIL on the built reader — `LIMIT — by design, the record of the refuted O4 (note section 7), R3 forbids changing the gate`
+- the 7 declared notes past the line on 2026-12-22 — `LIMIT — named nightly by HC.research.declared_exceptions in shadow, each note's own author finishes its legs`
+- fix_blast for 402a4214 — `LIMIT — running at this note, cited in a later dated note under addendum 1899 when it ends`
