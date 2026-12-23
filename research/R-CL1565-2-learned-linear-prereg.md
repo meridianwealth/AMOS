@@ -160,3 +160,53 @@ The gate is `scripts/mc_cl1565_learned_linear.py` at c585ddb3a, run with seed 20
 The per-bar signal is about MU/SD = 0.15 of a standard deviation, so P(up) moves by only about ±0.06. Fitted on expanding windows of 1,500–2,250 rows, the sign learner sits near the base rate and flips on noise. That is the arm's property at daily signal-to-noise, and it matches Krauss et al. p.19 *"some structure is detected, but the effects are not large enough to construct a profitable strategy"* and Jaquart ch. 2.2's 50.9–56.0% accuracies. The a priori C values are NOT re-chosen after seeing this, because that would be tuning on the gate.
 
 **K3 across both simulations.** The null SPA rejection rates were 0.095 (simulation 1's K3), 0.095 (D1), 0.025 (D3) and 0.12 (here): 55 of 700 worlds, 0.079, about 3.5 binomial se above 0.05. Simulation 1's diagnostics excluded block length and serial correlation. One cause not yet excluded is the 300-resample bootstrap on the worlds; the real runs use KC4's 10,000. This is carried as a LEFTOVER: the SPA's size on these worlds at 300 against 2,000+ resamples is to be measured before anything is said about the judge. **No fault is logged**: R4's routing has not answered yet, and a 300-resample world run is not the judge's configuration.
+
+## The real measurement, 2026-12-23 (A11) — read once, and the verdict by the fixed rule
+
+The run is `scripts/mc_cl1565_learned_linear.py --real --run-on 2026-12-23` at 77f40d8ee. Record: `artifacts/cl1565_sim2/real_2026-12-23.json`. Reservations are recorded in the live `data/trials/holdout_reservations.jsonl` (`recorded=True` on all five). Costs and families are as in simulation 1 (29 families, five registered round trips).
+
+Holdout net Sharpe at the registered cost, with the gross figure after the slash, and turnover per year below each instrument:
+
+| | B (family) | L1s | L1w | EN | RF (comparator) | SPA cand., p |
+|---|---|---|---|---|---|---|
+| AMD | 0.50/0.54 (rsi2_trend) | 0.04/0.05 | 0.10/0.23 | −0.06/0.07 | 0.48/0.67 | RF, 0.69 |
+| turnover | 16 | 1 | 76 | 81 | 67 | |
+| BTC | 0.50/0.90 (breakout) | 0.39/0.39 | −0.60/0.29 | −0.60/0.45 | 0.13/0.42 | L1s, 0.43 |
+| turnover | 10 | 0.2 | 35 | 41 | 13 | |
+| EURUSD | −0.33/−0.21 (breakout) | −1.36/−0.12 | −1.43/−0.39 | −1.38/−0.41 | −1.12/0.06 | RF, 1.0 |
+| turnover | 11 | 117 | 102 | 96 | 108 | |
+| SPY | 0.68/0.83 (rsi2_trend) | 0.65/0.65 | 0.66/0.72 | 0.60/0.66 | 0.65/0.65 | RF, 0.096 |
+| turnover | 18 | 0.1 | 18 | 23 | 0.1 | |
+| XAUUSD | 0.67/0.68 (ma_crossover) | 0.17/0.50 | 0.20/0.58 | 0.25/0.64 | 0.17/0.55 | EN, 1.0 |
+| turnover | 1.5 | 70 | 81 | 83 | 84 | |
+
+**Paired over the 5 instruments, arm − B (mean, se, t):**
+- L1s −0.43, 0.18, −2.42
+- L1w −0.62, 0.21, −2.93
+- EN −0.65, 0.19, −3.36
+- RF −0.35, 0.15, −2.35
+
+The SPA rejects nowhere.
+
+**The verdict by §3: the applicable sentence is 3, WORSE.** Every linear arm is below B by ≥ 1 paired se, and RF is too.
+
+**Reading.**
+- The learned arms lose for two reasons that the record separates:
+  - Where they trade (70–117 round trips a year on AMD, EURUSD and XAUUSD), the registered costs eat them.
+  - Where they barely trade (L1s on AMD, BTC and SPY; RF on SPY), they collapse to a constant position. The strongest shrinkage zeroes every feature, so the model predicts the base rate, and the arm becomes buy-and-hold or flat.
+- Gross of cost they still trail B on four of five series, so trading cost is not the whole story.
+- **This matches the planted gate, which predicted it:** K1/K2 RED, where the learner could not recover even a planted daily-SNR edge.
+- It also matches the literature leg: the gains in Krauss et al. disappeared after 2010 at 5 bps, and in Jaquart ch. 2.2 performance turned *"negative for all methods"* at 30 bps.
+- **Agreement:** all three legs agree. **Disagreement:** none.
+
+**The SPA-size leftover, closed the same day.** Diagnostic D4 (`research/data/R-CL1565-1/diag_spa_resamples.py`) re-ran 150 fresh simulation-1 null worlds:
+- the search test rejects at 0.027 with 300 resamples and 0.033 with 1,500;
+- a single unselected arm (V against B) rejects at 0.04 under both;
+- all are at or below the nominal 0.05, and the resample count changes nothing.
+
+The earlier 0.095 and 0.12 were draw-to-draw variation across world sets (R4, step 5 answered). **No judge fault.**
+
+**Recommendation (for Hussain, through amos-assistant): do NOT admit a learned family over our rules' signals in this form.** It loses to the best single family on our series, and it cannot recover a planted edge at daily signal-to-noise. The limits, stated:
+- one label (the sign of the next bar) and one feature set;
+- a different label, such as a multi-bar horizon or a triple barrier, or a cost-aware decision band, is a different arm. It would need its own pre-registration and trial count, and it is not proposed now: the survey gives no A-grade reason to expect it to clear 180 bps on BTC.
+- 5 series, holdouts read a third time.
