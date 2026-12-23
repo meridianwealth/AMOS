@@ -1,0 +1,40 @@
+base: f18fbdb59 (the HEAD your claim recorded)
+  landing turn WAIT A6 safe_commit: 30 s; held by pid 83880 A10 safe_commit since 2026-12-23T21:27:18Z
+  landing turn TAKEN after 31 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 815b7e52b
+  research/R-F74-3-sealed-reds.md  +175 -0  from worktree
+    bytes 0 -> 13,536, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1600/cl1088_rerun.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1600/focused_after.txt  +133 -0  from worktree
+    bytes 0 -> 8,216, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1600/focused_first_attempt_21_red.txt  +391 -0  from worktree
+    bytes 0 -> 23,428, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1600/plants_on_head_f18fbdb59.txt  +7 -0  from worktree
+    bytes 0 -> 430, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1628/plants_on_head_f18fbdb59.txt  +7 -0  from worktree
+    bytes 0 -> 862, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/fix_blast.py  +58 -5  from worktree  touches <imports>, blast, module::STATE_COUPLED_PREFIXES, state_coupled, unnamed_in_ledger  [new: module::STATE_COUPLED_PREFIXES, state_coupled, unnamed_in_ledger]
+    bytes 20,220 -> 22,939, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +25 -7  from worktree  touches _adv_gbp, _budget_for, _cache_dir, _decision_bar, _gbp_usd, _live_dir, _median_dollar_volume, _pass_row_and_delay_record, _price_of, module::CACHE_DIR, module::LIVE_DIR  [new: _cache_dir, _live_dir, module::CACHE_DIR, module::LIVE_DIR]
+    bytes 118,144 -> 118,959, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/t2_screened_world.py  +9 -0  from worktree  touches screened_world
+    bytes 2,168 -> 2,744, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cost_dial.py  +54 -0  from worktree  touches _runner_in_a_tree, test_planted_a_tree_whose_cache_holds_gbpusd_does_not_reach_the_planted_pass, test_planted_twin_a_tree_with_no_cross_cached_gives_the_same_pass, test_the_gbp_usd_conversion_reads_the_cache_seam_and_names_its_basis  [new: _runner_in_a_tree, test_planted_a_tree_whose_cache_holds_gbpusd_does_not_reach_the_planted_pass, test_planted_twin_a_tree_with_no_cross_cached_gives_the_same_pass, test_the_gbp_usd_conversion_reads_the_cache_seam_and_names_its_basis]
+    bytes 12,815 -> 15,394, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_fix_blast.py  +65 -18  from worktree  touches _ledger, _newest_addendum_text, module::CUTOVER, test_every_blast_reading_since_the_cutover_is_named_where_its_record_is_cited, test_planted_a_peers_later_addendum_does_not_unname_a_cited_blast, test_planted_board_rows_are_set_aside_and_a_real_row_is_not, test_the_newest_blast_readings_moved_questions_are_named_in_the_newest_addendum  [new: _ledger, module::CUTOVER, test_every_blast_reading_since_the_cutover_is_named_where_its_record_is_cited, test_planted_a_peers_later_addendum_does_not_unname_a_cited_blast, test_planted_board_rows_are_set_aside_and_a_real_row_is_not]
+    bytes 2,928 -> 5,963, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 29.7 s
+COMMITTED f2043b5355210de3f2a5d60d5d7899f29bbe5258 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to f2043b535
+  shared tree research/R-F74-3-sealed-reds.md: CREATED
+  shared tree research/data/R-CL1600/cl1088_rerun.txt: CREATED
+  shared tree research/data/R-CL1600/focused_after.txt: CREATED
+  shared tree research/data/R-CL1600/focused_first_attempt_21_red.txt: CREATED
+  shared tree research/data/R-CL1600/plants_on_head_f18fbdb59.txt: CREATED
+  shared tree research/data/R-CL1628/plants_on_head_f18fbdb59.txt: CREATED
+  shared tree scripts/fix_blast.py: MERGED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/t2_screened_world.py: MERGED
+  shared tree tests/test_cost_dial.py: MERGED
+  shared tree tests/test_fix_blast.py: MERGED
