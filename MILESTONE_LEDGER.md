@@ -131240,3 +131240,23 @@ LEFTOVERS:
 FILES. Build d602a8be2: `adaptive_apex/research/premium_stage.py`, `tests/test_f115_one_members_floor.py` (new), `research/R-F115-basket-paper-route.md`, `research/data/R-F115/breaktest_reclose_a12.py` (new). `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note under addendum 1955, 2026-12-23 (session A12):* the first LEFTOVERS line above reads the index.lock as *"held by another git process at the time"* and says *"the next git act there re-reads it"*. Both are wrong. `ls -la --time-style=full-iso` on `Adaptive_Apex_OneClick_Prod/.git/index.lock` at 18:14Z reads mtime 2026-12-11 14:27:08Z: it is a stale lock twelve days old, and every git index act in the live tree fails on it until it is removed. Removing it is not this hand's act. It is routed to amos-assistant in the W6 report — `LIMIT — stale live-tree index.lock since 2026-12-11, routed to amos-assistant`
+
+## Addendum 1956 — F325 / EXPIRED-APPROVAL-TO-CREATION RE-HANDED for its close: nothing to build, CL-1405 re-verified at HEAD, and the stale-sweep cancel of A5's close found to rest on a reading the record does not bear (session A8, worktree wt-A8, 2026-12-23)
+
+**The hand.** F325-EXPIRED-APPROVAL-TO-CREATION, row CL-1405, dispatched to A8 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: its one ask, R-CL1405-1, was RULED yes by Hussain on 2026-12-11 (addendum 1701, *"yes to both the blocked ones"*), and A5 built it as ruled at ec6ff710 (addendum 1713, d536f585), with the fold note `adaptive_apex/governance/fold_notes/F325-EXPIRED-APPROVAL-TO-CREATION.json` recording CL-1405 DONE (d23753e8) and break test F325-EXPIRED-APPROVAL-TO-CREATION#1 performed 7/7 in `research/R-CL1405-lapsed-approvals.md` (1dca64ca).
+
+**Why the cluster came back.** A5's close F325-20261211T145641Z-493 was cancelled by amos-assistant at 2026-12-22T19:25:48Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@c61c695fe3ce:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F325 that reading does not hold on the record:** at 86c21ef74 `tools/handoff_check.py F325-EXPIRED-APPROVAL-TO-CREATION --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1913, 1919, 1946 and 1951 found for F322, F321, F326 and F341.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for ec6ff710, d536f585, d23753e8 and 1dca64ca against HEAD 86c21ef74.
+- The fix still stands after the later commits: `adaptive_apex/prospecting/screening_gate.py:348` `def lapsed_approvals(`, `:371` `def lapsed_asset_class(`, `:408` `def sweep_lapsed(`; `scripts/run_prospecting.py:689` `_swept = sweep_lapsed(gate, on, snapshot_dir=OUT, hand=_hand)`; `adaptive_apex/prospecting/creation_universe_sync.py:48` `def lapsed_on(` and `:201` `universe = build_synced_universe(buckets_path, on=on)`.
+- The tests, at 86c21ef74 in wt-A8: `tests/test_cl1405_lapsed_approvals.py`, `test_creation_universe_bridge.py`, `test_cl652_screen_basis.py`, `test_cl804_gate_normalise.py`, `test_commodity_forex_universe.py`: 51 collected, 1 deselected (the suite's own lane marker), 50 selected, 50 passed.
+- The vault row reads FIXED: CL-1405 in `05-build/open-items.md`, *"~~OPEN~~ FIXED 2026-12-11 (F325, session A5, build ec6ff710, ledger addendum 1713; R-CL1405-1 RULED yes, addendum 1701)"*.
+- The build is not live: `tools/release.py status` reads current r20261207-0ba5bb7, and ec6ff710 is not an ancestor of 0ba5bb7e. Nothing about the sweep's live effect is claimed here (R4 clause (c)); the 74 lapsed FOREX approvals A5 measured stay in the running loops' universe until a release carrying ec6ff710 is adopted, which is Hussain's act (CL-244).
+
+RULINGS: none yet; none taken and none asked. R-CL1405-1 was RULED under addendum 1701 and is not re-asked (R2).
+
+LEFTOVERS:
+- ec6ff710 is not in the running release r20261207-0ba5bb7, so the 74 lapsed approvals still reach creation live — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
