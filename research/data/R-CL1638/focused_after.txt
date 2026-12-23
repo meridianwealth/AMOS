@@ -1,0 +1,37 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 38%]
+...............................F..................s..................... [ 77%]
+s........................................                                [100%]
+================================== FAILURES ===================================
+_______ test_plant_private_id_kind_is_admitted_to_the_acknowledge_route _______
+[gw11] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_plant_private_id_kind_is_admitted_to_the_acknowledge_route():
+>       B.validate_acknowledged([_ack()])
+
+tests\test_cl1629_ack_private_id.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+entries = [Acknowledged(commit='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', path='x.md', line=3, kind='private_id', value_sha256='8460f6758a215635c8770d5953a4200e0063daab092eef1af2442ad549bf06dc', ruled='2026-12-23', ruling='test', reason='test')]
+
+    def validate_acknowledged(entries: Sequence[Acknowledged]) -> None:
+        """Refuse an entry that is not exact or carries no dated ruling and reason."""
+        for a in entries:
+            if not _HEX40.fullmatch(a.commit or ""):
+                raise BackupMisuse(f"acknowledged entry for {a.path}: the commit must be a full 40-hex id")
+            if a.kind in PRIVATE_KINDS:
+                # F280 / CL-1638: a private value's digest is the value (10^8 candidates); none is carried or accepted.
+                if a.value_sha256 != "":
+>                   raise BackupMisuse(f"acknowledged entry for {a.path}: a {a.kind} entry carries no digest "
+E                   adaptive_apex.governance.backup.BackupMisuse: acknowledged entry for x.md: a private_id entry carries no digest (value_sha256 must be ""; a sha256 of the account id is reversible, CL-1638)
+
+adaptive_apex\governance\backup.py:386: BackupMisuse
+=========================== short test summary info ===========================
+FAILED tests/test_cl1629_ack_private_id.py::test_plant_private_id_kind_is_admitted_to_the_acknowledge_route
+1 failed, 182 passed, 2 skipped in 220.10s (0:03:40)
+focused (test-select-5 direct): 16 test file(s) for 6 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/backup.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+rc=1

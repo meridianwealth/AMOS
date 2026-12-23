@@ -18,7 +18,11 @@ def _ack(kind="private_id", commit=C, path="x.md", line=3, sha=SYN_SHA):
 
 
 def test_plant_private_id_kind_is_admitted_to_the_acknowledge_route():
-    B.validate_acknowledged([_ack()])
+    # F280 / CL-1638 (session A2, 2026-12-24): a private_id entry is admitted with NO digest (""); one carrying
+    # a sha256 of the value is refused, since that sha256 is reversible (tests/test_cl1638_private_digest.py).
+    B.validate_acknowledged([_ack(sha="")])
+    with pytest.raises(B.BackupMisuse):
+        B.validate_acknowledged([_ack()])
 
 
 def test_twin_a_commit_message_hit_stays_unacknowledgeable():

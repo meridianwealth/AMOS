@@ -315,7 +315,11 @@ class BackupMisuse(Exception):
 
 class Hit(NamedTuple):
     """One G4 match, located exactly. `line` is the line in the commit's new file (None for an added
-    `.env` path). The value is carried only as its sha256: it is never printed or recorded."""
+    `.env` path). The value is carried only as its sha256: it is never printed or recorded.
+    F280 / CL-1638: a `private_id` / `private_id_message` hit carries NO digest (`value_sha256` is ""): the value
+    is a letter and eight digits, whose sha256 (or any 48-bit prefix) is reversed by search in about a minute on
+    one core (research/R-CL1638-private-id-digest.md section 2). The location is exact without it: a commit's
+    line is immutable, so (commit, path, line, kind) already names one text."""
     commit: str
     path: Optional[str]
     line: Optional[int]
@@ -339,6 +343,8 @@ class Acknowledged(NamedTuple):
 
 #: THE LIST. Each entry is the one hit its commit adds, pinned against history by
 #: tests/test_cl727_g4_acknowledged.py. Add an entry only with its own dated ruling.
+#: F280 / CL-1638: a private-value entry carries "" in `value_sha256` (see `Hit`); `validate_acknowledged` refuses one
+#: that carries a digest. The three R-CL1629-1 entries below acknowledge what they did; only that field changed.
 ACKNOWLEDGED: Tuple[Acknowledged, ...] = (
     Acknowledged("76dbb59a39d4be4378a3e9aa3d9e72ddec3e9a29", "tests/test_backup.py", 127, "assignment",
                  "5f442e8db78e3e0b40cb154ab562dbe92115021596507dbbc8d17fec388921e4",
@@ -350,15 +356,15 @@ ACKNOWLEDGED: Tuple[Acknowledged, ...] = (
                  "STAMP_KEY, the generated-file marker label the renderer writes and checks; "
                  "not a credential; respelled forward with the same runtime value"),
     Acknowledged("e16543a64f7118c3cb8b1239b4f7d93fc0705b1e", "05-build/open-items.md", 702, "private_id",
-                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "",
                  "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
                  "vault CL-102 row rewritten in place by a residual batch; the value already stood at the remote head in that row; masked forward in vault b1cab4b5"),
     Acknowledged("04a8a99a8d0592f026da4541f0a209ff235bd1a3", "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md", 132, "private_id",
-                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "",
                  "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
                  "CL-1626 kept blob of the vault register, row X03; the value already stood at the remote head; the vault cell masked forward in b1cab4b5"),
     Acknowledged("04a8a99a8d0592f026da4541f0a209ff235bd1a3", "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md", 702, "private_id",
-                 "df599123ab578e58be26d5aef1cd9ddcc18bac841d3c8f82a5cfc2337df6febf",
+                 "",
                  "2026-12-23", "R-CL1629-1, Hussain 'yes for tonights back up', ledger addendum 1980",
                  "CL-1626 kept blob of the vault register, row CL-102; the value already stood at the remote head; the vault cell masked forward in b1cab4b5"),
 )
@@ -374,7 +380,12 @@ def validate_acknowledged(entries: Sequence[Acknowledged]) -> None:
     for a in entries:
         if not _HEX40.fullmatch(a.commit or ""):
             raise BackupMisuse(f"acknowledged entry for {a.path}: the commit must be a full 40-hex id")
-        if not _HEX64.fullmatch(a.value_sha256 or ""):
+        if a.kind in PRIVATE_KINDS:
+            # F280 / CL-1638: a private value's digest is the value (10^8 candidates); none is carried or accepted.
+            if a.value_sha256 != "":
+                raise BackupMisuse(f"acknowledged entry for {a.path}: a {a.kind} entry carries no digest "
+                                   f"(value_sha256 must be \"\"; a sha256 of the account id is reversible, CL-1638)")
+        elif not _HEX64.fullmatch(a.value_sha256 or ""):
             raise BackupMisuse(f"acknowledged entry for {a.path}: value_sha256 must be a sha256 hex digest")
         # F280 / CL-1629 (R-CL1629-1, RULED by Hussain 2026-12-23, ledger addendum 1980, "yes for tonights back up";
         # amends O3 of addendum 1863): a `private_id` hit may be acknowledged, EXACTLY, like any other kind.
@@ -397,7 +408,7 @@ def acknowledged_by(hit: Hit, entries: Sequence[Acknowledged]) -> Optional[Ackno
 def scan_patch_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
     """Every G4 hit in `git log -p -U0 --format=<_COMMIT_MARK>%H` output, located by commit, path and
     new-file line. The same rules and placeholder test as `scan_added_lines`; never the value.
-    F280 / CL-1129: an added line carrying one of `private` is a `private_id` hit, its value as sha256."""
+    F280 / CL-1129: an added line carrying one of `private` is a `private_id` hit; CL-1638: with no digest."""
     hits: List[Hit] = []
     commit, path, ln = "", None, 0
     for line in text.splitlines():
@@ -425,7 +436,7 @@ def scan_patch_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
             hits.append(Hit(commit, path, ln, kind, hashlib.sha256(val.encode("utf-8")).hexdigest()))
         for v in private:
             if v and v in line:
-                hits.append(Hit(commit, path, ln, PRIVATE_ID_KIND, hashlib.sha256(v.encode("utf-8")).hexdigest()))
+                hits.append(Hit(commit, path, ln, PRIVATE_ID_KIND, ""))
         ln += 1
     return hits
 
@@ -435,6 +446,7 @@ def scan_patch_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
 #: those are SHAPE rules, which CL-727 ruled must not widen; these match one exact value each.
 PRIVATE_ID_KIND = "private_id"
 PRIVATE_ID_MESSAGE_KIND = "private_id_message"
+PRIVATE_KINDS = (PRIVATE_ID_KIND, PRIVATE_ID_MESSAGE_KIND)
 #: Where the live IBKR account id is held: the code repository's config key (where `live_factory` read it
 #: until R-CL1129-1's O2) and, since O2 (addendum 1863), this variable, in the environment or the live tree's
 #: `.env`. All are read, so the rule stays armed across that move.
@@ -450,7 +462,8 @@ def private_values(repo: str, *, env: Optional[Dict[str, str]] = None,
     """F280 / CL-1129 (R-CL1129-1, O3, PROVISIONAL): the private values G4 refuses to publish, read from where
     the live value is HELD: `repo`'s working `config/system.yaml` at `ibkr.account_id`, and the
     `IBKR_ACCOUNT_ID` variable of `env` (default the process environment). Held in memory only; every caller
-    prints, records and compares their sha256 or their count, never the value. A value shorter than
+    prints, records and compares their count, never the value, and never their sha256 (CL-1638: a sha256 of
+    the id is the id, reversed by search). A value shorter than
     `PRIVATE_ID_MIN_LEN`, a null, or an unreadable config arms nothing; the count is on `GuardResult` so an
     unarmed night is visible. Never a shape: CL-727 ruled G4 must not widen to shape or entropy tests, and a
     shape would refuse the synthetic fixtures the suite carries (research/R-CL1129-account-id-public-tree.md 1.1).
@@ -538,8 +551,7 @@ def scan_message_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
         commit, _, body = chunk.partition("\n")
         for v in private:
             if v and v in body:
-                hits.append(Hit(commit.strip(), None, None, PRIVATE_ID_MESSAGE_KIND,
-                                hashlib.sha256(v.encode("utf-8")).hexdigest()))
+                hits.append(Hit(commit.strip(), None, None, PRIVATE_ID_MESSAGE_KIND, ""))
     return hits
 
 

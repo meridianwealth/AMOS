@@ -39,10 +39,11 @@ def _sha(v):
 
 # ------------------------------------------------------------------ the plant and its twin
 def test_plant_an_added_line_carrying_the_private_value_is_a_private_id_hit():
-    """RED before the build: G4 had no rule that knew the account id, so this added line passed."""
+    """RED before the build: G4 had no rule that knew the account id, so this added line passed.
+    F280 / CL-1638: the hit carries no digest ("") where it carried sha256(value), which is reversible."""
     hits = B.scan_patch_hits(_patch(added=[f'  account_id: "{SYN}"']), private=(SYN,))
     assert [(h.kind, h.path, h.line, h.value_sha256) for h in hits] == \
-        [("private_id", "notes/n.md", 1, _sha(SYN))]
+        [("private_id", "notes/n.md", 1, "")]
 
 
 def test_twin_removed_masked_and_other_values_are_not_hits():
@@ -64,7 +65,8 @@ def test_unarmed_scan_is_unchanged():
 def test_a_commit_message_carrying_the_value_is_a_message_hit():
     text = f"{MARK}{'b' * 40}\nprobe on {SYN} recorded\n\n{MARK}{'c' * 40}\nclean message\n"
     hits = B.scan_message_hits(text, private=(SYN,))
-    assert [(h.commit, h.kind, h.value_sha256) for h in hits] == [("b" * 40, "private_id_message", _sha(SYN))]
+    # F280 / CL-1638: no digest of the value ("" where sha256(value) stood; reversible at 10^8 candidates)
+    assert [(h.commit, h.kind, h.value_sha256) for h in hits] == [("b" * 40, "private_id_message", "")]
     assert B.scan_message_hits(text) == []
 
 

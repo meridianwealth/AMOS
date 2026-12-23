@@ -51,8 +51,8 @@ def _validate_admitting_private_id(entries):
     for a in entries:
         if not re.fullmatch(r"[0-9a-f]{40}", a.commit or ""):
             raise B.BackupMisuse("commit must be 40-hex")
-        if not re.fullmatch(r"[0-9a-f]{64}", a.value_sha256 or ""):
-            raise B.BackupMisuse("value_sha256 must be a sha256")
+        if a.value_sha256 != "" if a.kind == "private_id" else not re.fullmatch(r"[0-9a-f]{64}", a.value_sha256 or ""):
+            raise B.BackupMisuse("value_sha256 must be a sha256 (\"\" for a private_id entry, CL-1638)")
         if a.kind not in kinds:
             raise B.BackupMisuse(f"unknown kind {a.kind!r}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.ruled or "") or not a.ruling.strip() or not a.reason.strip():
@@ -81,7 +81,7 @@ def main(argv=None) -> int:
     from adaptive_apex.governance.vault_path import vault_root   # CL-1629: never a hand-spelled vault path
     vault = str(vault_root())
     private = B.private_values(live)
-    sha = {hashlib.sha256(v.encode("utf-8")).hexdigest() for v in private}
+    sha = {""} if private else set()   # CL-1638: a private_id hit and its entry carry no digest
 
     hits, ranges = {}, {}
     for t in rb.targets(live, vault):
@@ -93,10 +93,9 @@ def main(argv=None) -> int:
         hits[t.name] = [h for h in B.scan_range(t.path, rng, private) if h.kind.startswith("private_id")]
 
     value_sha = next(iter(sha)) if len(sha) == 1 else None
-    entries = [_entry(c, p, ln, value_sha or WRONG_SHA) for _n, c, p, ln in CANDIDATES]
+    entries = [_entry(c, p, ln, WRONG_SHA if value_sha is None else value_sha) for _n, c, p, ln in CANDIDATES]
     rec = {"r24": R24, "prereg": "6d155da6", "armed": len(private), "ranges": ranges,
-           "hits": {n: [{"commit": h.commit[:12], "path": h.path, "line": h.line, "kind": h.kind,
-                         "sha256_prefix": h.value_sha256[:16]} for h in hs] for n, hs in hits.items()}}
+           "hits": {n: [{"commit": h.commit[:12], "path": h.path, "line": h.line, "kind": h.kind} for h in hs] for n, hs in hits.items()}}
 
     # a0: as written, through the guard's own validation
     try:
