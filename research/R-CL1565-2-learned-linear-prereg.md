@@ -134,3 +134,29 @@ Seed 20261223, threaded to every RandomForest and saga solver (`random_state`).
 No clock is read.
 
 RULINGS: none taken.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+The gate is `scripts/mc_cl1565_learned_linear.py` at c585ddb3a, run with seed 20261223. Records: `research/data/R-CL1565-2/planted_first_run_c585ddb3a.json` and `plants_first_run_c585ddb3a.json`.
+
+**Planted gate: NOT GREEN.**
+
+| invariant | result |
+|---|---|
+| K1 P-worlds, no linear arm trails B by ≥ 2 se | **RED**: L1s −0.54 (t −4.0), L1w −0.47 (t −5.1), EN −0.54 (t −5.8); RF −0.53 |
+| K2 C-worlds, better L1 arm beats B with t ≥ 2 | **RED**: the better arm, L1s, is −0.48 (t −3.2). L1w −0.35, EN −0.44, RF −0.46. The learned arms LOSE even in the world built for them |
+| K3 N-worlds, SPA rejection ≤ 0.05 + 3 se | **RED**: 0.12 against 0.115 (100 worlds) |
+| K4 causality | OK |
+| K5 charge identity | OK |
+
+**Plants:** uncounted trials RED on K3, cost-free RED on K5. **The lookahead-labels plant was NOT RED.** That is a gate defect, found by running it.
+
+**Gate defect 1, corrected (the only edit).** K4 cut the returns at t0 = FIT end + 120, which is not a refit bar. Fits happen only every 250 bars, so a label leaked at the fit bar s could never reach a fit made at or before t0, and K4 could not see the plant. The cut is moved to t0 = FIT end + REFIT, a refit bar. Re-run on its own: K4 is GREEN on the clean gate, and the plant turns K4 RED. No arm, world, verdict rule or other invariant moved.
+
+**What K1/K2 say (the finding, not re-tuned, R3).** A walk-forward L1, elastic-net or shallow-forest classifier of the next bar's SIGN, using the families' positions and five lags as features, cannot recover a planted edge that the best single family finds on FIT:
+- in the persistent world, family 0's population Sharpe is 1.12 while active;
+- in the combination world, three families each hold a third of the edge.
+
+The per-bar signal is about MU/SD = 0.15 of a standard deviation, so P(up) moves by only about ±0.06. Fitted on expanding windows of 1,500–2,250 rows, the sign learner sits near the base rate and flips on noise. That is the arm's property at daily signal-to-noise, and it matches Krauss et al. p.19 *"some structure is detected, but the effects are not large enough to construct a profitable strategy"* and Jaquart ch. 2.2's 50.9–56.0% accuracies. The a priori C values are NOT re-chosen after seeing this, because that would be tuning on the gate.
+
+**K3 across both simulations.** The null SPA rejection rates were 0.095 (simulation 1's K3), 0.095 (D1), 0.025 (D3) and 0.12 (here): 55 of 700 worlds, 0.079, about 3.5 binomial se above 0.05. Simulation 1's diagnostics excluded block length and serial correlation. One cause not yet excluded is the 300-resample bootstrap on the worlds; the real runs use KC4's 10,000. This is carried as a LEFTOVER: the SPA's size on these worlds at 300 against 2,000+ resamples is to be measured before anything is said about the judge. **No fault is logged**: R4's routing has not answered yet, and a 300-resample world run is not the judge's configuration.

@@ -220,7 +220,7 @@ def k4_causal(seed: int) -> dict:
     for kind in ("P", "C"):
         fam_pos, ret = world(rng, kind, bars=900)
         sp = s1.spans_of(len(ret))
-        t0 = sp["fit"][1] + 120
+        t0 = sp["fit"][1] + REFIT        # a REFIT bar: the fit made at t0 is the one a leaked label reaches (gate defect 1, first run c585ddb3a)
         base = arm_positions(fam_pos, ret, s1.LOW_COST, sp["fit"], seed)
         ret2 = ret[:t0 + 1] + [0.05 * ((-1) ** j) for j in range(len(ret) - t0 - 1)]
         alt = arm_positions(fam_pos, ret2, s1.LOW_COST, sp["fit"], seed)
