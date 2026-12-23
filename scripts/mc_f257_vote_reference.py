@@ -13,6 +13,7 @@ Plants, each RED on today's reader (`machine_probe.vote` on min(finished after) 
   P4 too few runs: 1 GREEN in the window                                               -> NO VOTE
   P5 FILE under unlike load: FILE 2.2x at 4 slots against a baseline median of 0, CPU 1x, gate 2x -> GATE
   P6 the slowdown predates the probe: gate 2.6x against the measurement, flat against the window -> STEADY
+  P7 (repair pre-registration d313aaf09, section 6) the gate grew beyond the machine: probe 1.5x, gate 2x -> GATE
 Twins: T1 no breach -> no line; T2 everything flat with a breach -> STEADY.
 Replay R (only with --live): every breached gate, every night 2026-12-08..23, on the live stores; the overturn
 rule fires if a gate whose after-window GREEN median moves under 10% flips MACHINE<->GATE on more than 2 nights.
@@ -42,12 +43,13 @@ R24 = {
     "red": ["P1 machine slowed after the window (today reads GATE)", "P2 gate grew + fast RED (today reads MACHINE)",
             "P3 fast REDs, GREEN flat (today reads MACHINE)", "P4 one GREEN in the window (today votes)",
             "P5 FILE 2.2x under unlike load (today reads MACHINE)",
-            "P6 slowdown predates the probe (today reads GATE)"],
+            "P6 slowdown predates the probe (today reads GATE)",
+            "P7 gate grew beyond the machine, probe 1.5x gate 2x + fast RED (today reads MACHINE)"],
     "green": ["T1 no breach: no line", "T2 flat with a breach: STEADY"],
     "same_path": "every plant and twin builds a synthetic verdict store and probe store the same way and runs "
                  "gate_budgets.window_vote_line on them; only the planted factors differ",
     "seeds": {"fixed": [257, 1634], "fresh": "the run day as YYYYMMDD, passed with --run-on, reported and judged"},
-    "PREREG": "3150a3655", "JITTER": 0.05, "BAND": 1.10, "MIN_RUNS": 3, "RUNS_PER_SIDE": 5,
+    "PREREG": "3150a3655", "REPAIR_PREREG": "d313aaf09", "JITTER": 0.05, "BAND": 1.10, "MIN_RUNS": 3, "RUNS_PER_SIDE": 5,
     "WINDOW": ["2026-12-08", "2026-12-14"], "RUN_ON": "2026-12-21",
 }
 GATE = "scripts/mc_plant.py"
@@ -102,6 +104,9 @@ def plant(seed: int, name: str) -> dict:
         prs, vrs, measured, want = probe_rows(rng, 1.0, 2.2, 4), verdict_rows(rng, k, 1000, k, 2000), 1000.0, MP.GATE
     elif name == "P6":
         prs, vrs, measured, want = probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 2600, k, 2600), 1000.0, MP.STEADY
+    elif name == "P7":
+        prs, vrs, measured, want = (probe_rows(rng, 1.5, 1.5, 0), verdict_rows(rng, k, 1000, k, 2000, (30.0,)),
+                                    500.0, MP.GATE)
     elif name == "T1":
         prs, vrs, measured, want, breached = (probe_rows(rng, 1.0, 1.0, 0), verdict_rows(rng, k, 1000, k, 1000),
                                               1000.0, "", False)
@@ -158,7 +163,7 @@ def main(argv=None) -> int:
     seeds = a.seed or list(R24["seeds"]["fixed"]) + ([int(a.run_on.replace("-", ""))] if a.run_on else [])
     res = {"R24": {k: R24[k] for k in ("PREREG", "JITTER", "BAND", "MIN_RUNS", "RUNS_PER_SIDE")}, "seeds": []}
     for s in seeds:
-        rows = [plant(s, p) for p in ("P1", "P2", "P3", "P4", "P5", "P6", "T1", "T2")]
+        rows = [plant(s, p) for p in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "T1", "T2")]
         ok = all(r["right"] and r.get("naive_wrong", True) for r in rows)
         res["seeds"].append({"seed": s, "rows": rows, "verdict": "PASS" if ok else "VOID"})
         print(f"seed {s}: {'PASS' if ok else 'VOID'}")
