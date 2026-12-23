@@ -138,3 +138,31 @@ Five read-only readers (15 rows each) and this session read the 75 rows of the A
   - `rulings.provisionals` marks ADD-1139 and ADD-1159 unsettled though the ledger records their ratification. That is a second reading defect beside CL-1523, to route.
   - Every live `data/trials/pit_replays.jsonl` row carries `"timing": null` (CL-1070's territory).
   - The FX candle store's newest row is 2026-10-16 with no refresh scheduled (CL-967).
+
+## CL-1546 re-read: its question was ruled on 2026-10-09 (2026-12-23, session A13)
+
+**This is a RECORD finding, not an ask.** CL-1546 was logged 2026-12-22 (R-CL1459-1 O5 (iii)) with its Needs-a-ruling cell at YES. The row itself said "addendum 690 may bear on it and is read first". Read now, the ruling that answers it is in addendum 665, and addendum 690 is the build under it.
+
+### The claim routed (R4, file and quote)
+
+- CL-1546 (vault `05-build/open-items.md`) quotes addendum 1432's LEFTOVERS: *"whether a not-ready cell should be refused at all is F03's founding question, unasked here `LIMIT — a ruling question, not built`"*.
+- Step 6, the ledger, answers it. Addendum 665, *"Dated note, 2026-10-09, same sitting: CL-39, sub-ruling 1 of 7 (RULED)"*: *"station 1, the creation loop's data gate in `scripts/loop_background.py`, moves from record-only to GATING, one check at a time. Each check runs in SHADOW and may refuse only once (i) its planted-fault evidence is on record with zero false alarms on clean series, (ii) every pass it would refuse has been judged one by one, and (iii) its threshold is registered before use. DEFECT checks (...) are kept apart from SHORTFALL checks (history, fields, MinTRL)."* **Hussain, verbatim:** *"yes"*.
+- Addendum 690 built that route: `adaptive_apex/research/gate_authority.py` with `config/data_gate_checks.yaml`, where *"a `GATING` declaration without the four evidence keys ... is read as SHADOW; an unregistered check is a misuse, never a default"*. Under that route the build promoted `frozen_feed`, `quantised`, `variant_cap` and `depth_park` on their evidence, and `stale_missing_bars` was promoted later (addendum 1590).
+
+### What that means for the cell reading
+
+- The per-cell can-test reading (`data_gate.evaluate`'s regime cells; `family_cell_reading`, R-CL949-1, **RULED** by addendum 1587) counts estimated trades in a cell against a minimum. That is a SHORTFALL check of the MinTRL kind, so sub-ruling 1 names its class.
+- It is **not registered** in `config/data_gate_checks.yaml`: the file's checks are `splice_seam`, `identity`, `stale_age_days`, `sibling_identity`, `stale_missing_bars`, `frozen_feed`, `quantised`, `interior_gap`, `phase`, `bad_print`, `history_floor`, `fields_required`, `variant_cap` and `depth_park`, and none of them reads a regime cell (read 2026-12-23 on this tree). The reading's own docstring says *"Recorded; it gates nothing."* (`adaptive_apex/research/data_gate.py:188`).
+- So the answer to "should a not-ready cell be refused at all?" is already ruled: **yes, once that check has met (i) to (iii) through the authority file, and not before.** Hussain has nothing new to decide. What is left is engineering work: register the cell reading as a SHADOW check, collect its plant evidence and judge the passes it would refuse one by one. Promotion follows the same route the five promoted checks took. Where a promotion sets a NEW threshold, that number goes to him under the delegation interval, as R-CL807-1 did, and that is a separate act.
+
+### Why the two records disagree (reconciliation)
+
+The cause is a **stale document**. Addendum 1432's LEFTOVERS line (2026-11-20) called the question "unasked", but did not cite sub-ruling 1, which had governed it since 2026-10-09. CL-1546 copied that line. Neither the code nor the ruling is wrong. The LEFTOVERS line went further than the record supports.
+
+### Disposition proposed
+
+- **CL-1546: Needs-a-ruling YES → NO; owner hussain/amos-assistant → eng.** The gap is restated as: "the per-cell can-test reading is not a registered check in `config/data_gate_checks.yaml`, so it can never be promoted under CL-39 sub-ruling 1 (addendum 665)". The correction is a struck, dated note on the row (S6), never an overwrite.
+- This removes CL-1546 from F345's twelve ruling blocks. It does not settle anything Hussain ruled.
+- **Not an ask, so no four steps are owed** (FIX_DRILL step 6: a NEW NUMBER is his, and this finding sets none).
+
+Step skipped when the row was logged (drill step 23): R4 step 6, the ledger, was not read back to the governing ruling before Needs-a-ruling was set to YES. The row named addendum 690 as possibly bearing on it, and the row was logged without reading it.
