@@ -130436,3 +130436,34 @@ LEFTOVERS:
 * a landing inserted right beside a row the copy edited now reads CONFLICT (copy left as it was, recorded by record_lacking) where it silently doubled the row `LIMIT CL-1564`
 
 FILES. `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl1564_edit_floor.py` (new), `scripts/mc_cl1564_edit_floor.py` (new), `research/R-CL1564-edit-floor.md` (new), `research/data/R-CL1564/` (new), `research/data/R-CL-dup-row/` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md` (the CL-1564 row and its status cell).
+
+## Addendum 1922 — F70 / CL-1114 FIXED at 043a5621: the ruled LOCATED_STEP switch is landed, and the located witness step now decides by default. CL-1522 is CLOSED as re-diagnosed (R-CL1522-1 E0, addendum 1921). F70 holds nothing back now (session A7, worktree wt-A7, 2026-12-23)
+
+*Session A7, worktree wt-A7. Cluster F70-DATA-GAP-OPEN-ITEMS. Claim taken at 6c27b7ab5 with no ruling hold left on the cluster.*
+
+**The ruling carried out.** R-CL1114-1 was RULED by Hussain in addendum 1845 (*"YES FOR 8"*). The switch was parked twice: once because S9 could not red with the step on (CL-1520), and once on CL-1522. Both are now settled:
+- **CL-1520:** S9 re-planted as ruled in 1916, landed alone at f6266ddf (addendum 1920).
+- **CL-1522:** R-CL1522-1 ruled E0, change no check (1921). The 20270303 S4 RED was CL-1549's, and CL-1549 is built (93fb4eea).
+
+**What changed (043a5621).** The parked patch `research/data/R-CL1520/switch_unlanded.patch` is applied as written.
+- In `adaptive_apex/series/split_adjust.py`, `LOCATED_STEP = True` and `BY_WITNESS_STEP` joins `DECIDED_BY`. Its dated note names 1845, 1916 and 1921.
+- Three test files are edited by function identity: `tests/test_cl1114_located_step.py`, `tests/test_cl1437_young_seam.py` and `tests/test_cl243_split_window.py`.
+  - Each step-off twin now passes `located_step=False` explicitly.
+  - `test_no_hold_off_the_witness_path` gains the step-on reading: a young record under the floor is HELD by the step, by design.
+  - No test name is lost (S2): 46 of 48 collected before and after, 2 deselected in the live lane (`research/cl1114/collect_before.txt`, `collect_after.txt`).
+
+**Evidence.**
+- **Gate**, `scripts/mc_f70_data_acts.py` with the step on by default, seed 20261013:
+  - plant none: VERDICT GREEN, 11 of 11, digest 88a10fb6b43397d7;
+  - plant `trust_witness`: VERDICT RED, S9 False and every other invariant True. CL-1520 now does what it was built for (`research/cl1114/gate_step_on.txt`).
+- **Blast:** `scripts/fix_blast.py`, 6c27b7ab5 against the working tree: 0 moved beyond noise. The 32 appeared and 3 vanished are all board-assignment rows reading SKIPPED, not code (`research/cl1114/fix_blast.json`).
+- **Live records** (measured at CL-1552, addendum 1889, on the live cache, read-only): with the step on, 37 step applications, 0 moved among the records HEAD decided, 0 seams. This landing is the act that serves them.
+- **Focused:** test-select-5, 13 files for 4 paths: 164 collected, 164 passed (`research/cl1114/focused.txt`). Live lane: 2 collected, 2 passed (sealed, read-only).
+
+**A step skipped, named (drill step 23).** None.
+
+RULINGS: none outstanding in F70. R-CL1114-1 (1845), R-CL1520-1 (1916) and R-CL1522-1 (1921) are all carried out as ruled. CL-1549 and CL-1552 stay PROVISIONAL only in that they were built past rulings since given; each holds as built.
+
+LEFTOVERS: none in F70 owned by A7.
+
+FILES. `adaptive_apex/series/split_adjust.py` (`LOCATED_STEP`, `DECIDED_BY`), `tests/test_cl1114_located_step.py`, `tests/test_cl1437_young_seam.py`, `tests/test_cl243_split_window.py`, `research/cl1114/`, `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the CL-1114 and CL-1522 cells (e656ed46).
