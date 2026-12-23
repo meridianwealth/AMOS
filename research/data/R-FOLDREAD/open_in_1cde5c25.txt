@@ -1,0 +1,36 @@
+F104-NO-BACKUP open_in= ('974', '1038', '1073', '1105', '1198', '1429') done_key= False
+   CL-368 disp=True status_open=False note=?
+   CL-472 disp=True status_open=False note=?
+   CL-727 disp=True status_open=False note=?
+   CL-749 disp=True status_open=False note=?
+   CL-974 disp=False status_open=False note=?
+   CL-1038 disp=False status_open=False note=?
+   CL-1073 disp=False status_open=False note=?
+   CL-1105 disp=False status_open=False note=?
+   CL-1198 disp=False status_open=False note=?
+   CL-1429 disp=False status_open=False note=?
+F322-TABLE-CUT-BY-VOLATILITY open_in= ('1403', '1426') done_key= False
+   CL-1403 disp=False status_open=False note=?
+   CL-1426 disp=False status_open=False note=?
+F341-INDEX-CROWDING-ABSENT open_in= ('1436',) done_key= False
+   CL-1436 disp=False status_open=False note=?
+F70-DATA-GAP-OPEN-ITEMS open_in= () done_key= True
+   CL-212 disp=True status_open=False note=-
+   CL-213 disp=True status_open=False note=-
+   CL-243 disp=True status_open=False note=-
+   CL-261 disp=True status_open=False note=-
+   CL-271 disp=True status_open=False note=-
+   CL-272 disp=True status_open=False note=-
+   CL-273 disp=True status_open=False note=-
+   CL-274 disp=True status_open=False note=-
+   CL-285 disp=True status_open=False note=-
+   CL-784 disp=True status_open=False note=-
+   CL-816 disp=True status_open=False note=-
+   CL-1114 disp=True status_open=False note=-
+   CL-1437 disp=True status_open=False note=-
+   CL-1442 disp=True status_open=False note=-
+   CL-1520 disp=True status_open=False note=-
+   CL-1522 disp=True status_open=False note=-
+   CL-1549 disp=True status_open=False note=-
+   CL-1552 disp=True status_open=False note=-
+   CL-1601 disp=True status_open=False note=-
