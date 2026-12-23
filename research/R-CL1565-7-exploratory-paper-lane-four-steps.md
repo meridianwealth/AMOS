@@ -322,3 +322,57 @@ failure.
 
 **Materiality:** a difference in M1 smaller than 1 false live strategy per year
 of cohort is reported as immaterial whatever its t.
+
+## 5. Results (gate 559741e9b, pre-registration 64f4da0ca)
+
+**Simulation leg:** scripts/mc_cl1565_lane.py
+
+Run 2026-12-23 on seeds 1565 and 15657 (fixed) and 2026122320 (fresh, the run
+hour). Records `research/data/R-CL1565-lane/gate_559741e9b_seed{1565,15657,2026122320}.json`.
+**Gate GREEN on all three seeds:** K1 generator size 0.048 / 0.050 / 0.052; K2
+stage-1 decisions unmoved by the forward stream; T1 E0's false pass rate with no
+edge anywhere 0.049 / 0.051 / 0.050; **P1 RED as expected** — X3 (cross on a
+positive 6-month paper record, no edge check) sends **49–50% of null lane
+entrants** to live.
+
+The deciding cell (α1 = 0.20, δ = 0.26), per 20,800-candidate cohort, three seeds:
+
+| arm | false live per null candidate (lane only) | true-edge reach added to E0's 0.38–0.39 | median years to a true crossing | rule (i) | rule (ii) |
+|---|---|---|---|---|---|
+| E0 (today, for comparison) | 0.049 / 0.051 / 0.051 (its own false pass rate) | — | at development | — | — |
+| XJm (monthly joint looks) | 0.061 / 0.063 / 0.064 | +0.19 / +0.24 / +0.22 | 0.6–1.0 | **FAILS** | passes |
+| XJa (annual joint looks) | 0.040 / 0.042 / 0.043 | +0.16 / +0.21 / +0.18 | 2.0 | passes | passes |
+| XJs (annual, each look at 0.05/5) | 0.006 / 0.006 / 0.006 | +0.07 / +0.06 / +0.08 | 3.0 | passes | passes |
+| XR (replication, forward only, Bonferroni over k) | 0 | 0 | none crosses | — | — |
+| X3 (no edge check) | 0.076 / 0.074 / 0.077 | +0.16 / +0.17 / +0.19 | 0.5 | plant | — |
+
+Lane size at week 52: 3,206–3,288 entrants at α1 = 0.20 (1,057–1,117 at 0.10).
+α1 = 0.10 passes (i) and (ii) for all three joint schedules on every seed.
+
+**Verdict by the fixed rule: REFINED.** XJm fails (i) at α1 = 0.20 on every seed;
+XJa passes, so the recommendation is refined to **annual crossing looks**. Stated
+plainly for the ruling, because the rule's bar is "no worse than today's rate", not
+"no added false live strategies": **under XJa the lane roughly doubles the model's
+false-live rate** (0.05 today plus about 0.04 from the lane), for about +0.18 of
+true-edge reach. **XJs adds about an eighth** of today's false-live rate (0.006)
+for about +0.07 of reach, three years later. That trade — reach against false
+live strategies — is the choice the sim puts to Hussain; both schedules pass the
+pre-registered rule.
+
+**What the model leaves out, each making the real figures LOWER than these:**
+BHY across the week's judged rows (not modelled, step 4), and the economic G1
+doors (on the store only 22 of 6,993 judged rows pass them all). So these
+false-live figures are upper bounds; their RATIOS between arms are the reading.
+XR's zero is Skol et al.'s finding reproduced: replication over thousands of
+forwarded candidates has no power.
+
+**Agreement:** the three legs agree that a liberal paper screen is honest only if the crossing is strict, independent and counted. The code (step 1) shows T2 checks execution, not edge, and the sim's X3 plant confirms it would send half of null entrants live. The record shows the binding bar is MinTRL, not the multiple-testing correction. The research (Skol et al.; Harvey & Liu p.18) says a lenient stage 1 is sound when stage 2 corrects properly, and joint analysis beats replication — reproduced here (XR never crosses). They DISAGREE on one point the literature does not settle: Skol's joint threshold is conditional on selection over everything SEARCHED, while our unchanged gates correct over the cell's grid and, through BHY, the week; the sim omits BHY, so its false-live figures are upper bounds and the size of BHY's cut is our own measurement to make (grade E) before any lane is built. And repeated looks matter: monthly looks break rule (i), a finding no source read named.
+
+**Revised questions for Hussain, in order:** (1) the two-stage form; (2) α1 = 0.20
+or 0.10; (3) BHY off in the lane; (4) crossing only by the unchanged creation gates
+on development plus forward record, looked at **once a year** (XJa: more reach,
+about double today's false-live rate in the model) or **once a year at 0.05/5 a
+look** (XJs: about an eighth more false-live, less reach). PROVISIONAL engineering
+recommendation: **XJs**, because the addendum says the live gates "stay
+unchanged", and XJs is the schedule under which the lane adds least to what reaches
+them.

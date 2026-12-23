@@ -1,0 +1,386 @@
+{
+ "R24": {
+  "green": [
+   "T1: with PI = 0, E0's false pass rate per null candidate <= 0.05 + 3 se; K1 generator size; K2 stage-1 decisions independent of forward draws."
+  ],
+  "red": [
+   "P1: arm X3 (cross after 6 months of paper on a positive forward mean, no edge check) - false crossings per null lane entrant > 0.2, RED as expected: T2's execution gates alone would let luck reach live."
+  ],
+  "same_path": "`stage1` (entry and E0), `cross` (every arm): one function each."
+ },
+ "gate": {
+  "K1": {
+   "ok": true,
+   "rejection": 0.0503
+  },
+  "K2": {
+   "ok": true
+  },
+  "P1": {
+   "X3_false_per_null_entrant": 0.4923477694562032,
+   "red": true
+  },
+  "T1": {
+   "E0_false_pass_pi0": 0.05139423076923077,
+   "ok": true
+  }
+ },
+ "gate_green": true,
+ "runs": {
+  "a1=0.1,delta=0.0": {
+   "E0": {
+    "false_pass_per_null_candidate": 0.051329865541269996,
+    "passes": 1208,
+    "se": 0.0015458305952170486,
+    "true_reach": 0.38388625592417064
+   },
+   "arms": {
+    "X3": {
+     "M1_per_null_candidate": 0.024241829423888507,
+     "M1_per_null_entrant": 0.467360454115421,
+     "M2_added": 0.10900473933649289,
+     "M2_added_se": 0.015170649054858465,
+     "M2_reach": 0.49289099526066354,
+     "false_crossings": 494,
+     "median_years_true": 0.5,
+     "se_per_candidate": 0.001077390185057557,
+     "true_crossings": 46
+    },
+    "XJa": {
+     "M1_per_null_candidate": 0.019874374325252724,
+     "M1_per_null_entrant": 0.38315988647114474,
+     "M2_added": 0.12796208530805686,
+     "M2_added_se": 0.01626118208277236,
+     "M2_reach": 0.5118483412322274,
+     "false_crossings": 405,
+     "median_years_true": 1.0,
+     "se_per_candidate": 0.0009777027252811077,
+     "true_crossings": 54
+    },
+    "XJm": {
+     "M1_per_null_candidate": 0.0321915791539896,
+     "M1_per_null_entrant": 0.6206244087038789,
+     "M2_added": 0.13507109004739337,
+     "M2_added_se": 0.016638538793333286,
+     "M2_reach": 0.518957345971564,
+     "false_crossings": 656,
+     "median_years_true": 0.3333333333333333,
+     "se_per_candidate": 0.0012364742033175312,
+     "true_crossings": 57
+    },
+    "XJs": {
+     "M1_per_null_candidate": 0.003778584748257925,
+     "M1_per_null_entrant": 0.0728476821192053,
+     "M2_added": 0.06872037914691943,
+     "M2_added_se": 0.012314778298541747,
+     "M2_reach": 0.45260663507109006,
+     "false_crossings": 77,
+     "median_years_true": 2.0,
+     "se_per_candidate": 0.00042979537852793715,
+     "true_crossings": 29
+    },
+    "XR": {
+     "M1_per_null_candidate": 0.0,
+     "M1_per_null_entrant": 0.0,
+     "M2_added": 0.0,
+     "M2_added_se": 4.867923835112355e-08,
+     "M2_reach": 0.38388625592417064,
+     "false_crossings": 0,
+     "median_years_true": null,
+     "se_per_candidate": 7.005178741342356e-09,
+     "true_crossings": 0
+    }
+   },
+   "candidates": 20800,
+   "edge": 422,
+   "lane_edge": 60,
+   "lane_entrants": 1117,
+   "lane_null": 1057,
+   "null": 20378
+  },
+  "a1=0.1,delta=0.26": {
+   "E0": {
+    "false_pass_per_null_candidate": 0.051329865541269996,
+    "passes": 1208,
+    "se": 0.0015458305952170486,
+    "true_reach": 0.38388625592417064
+   },
+   "arms": {
+    "X3": {
+     "M1_per_null_candidate": 0.024241829423888507,
+     "M1_per_null_entrant": 0.467360454115421,
+     "M2_added": 0.10426540284360189,
+     "M2_added_se": 0.014876595745659383,
+     "M2_reach": 0.48815165876777256,
+     "false_crossings": 494,
+     "median_years_true": 0.5,
+     "se_per_candidate": 0.001077390185057557,
+     "true_crossings": 44
+    },
+    "XJa": {
+     "M1_per_null_candidate": 0.019874374325252724,
+     "M1_per_null_entrant": 0.38315988647114474,
+     "M2_added": 0.10426540284360189,
+     "M2_added_se": 0.014876595745659383,
+     "M2_reach": 0.48815165876777256,
+     "false_crossings": 405,
+     "median_years_true": 1.0,
+     "se_per_candidate": 0.0009777027252811077,
+     "true_crossings": 44
+    },
+    "XJm": {
+     "M1_per_null_candidate": 0.0321915791539896,
+     "M1_per_null_entrant": 0.6206244087038789,
+     "M2_added": 0.12085308056872038,
+     "M2_added_se": 0.01586731218378984,
+     "M2_reach": 0.504739336492891,
+     "false_crossings": 656,
+     "median_years_true": 0.25,
+     "se_per_candidate": 0.0012364742033175312,
+     "true_crossings": 51
+    },
+    "XJs": {
+     "M1_per_null_candidate": 0.003778584748257925,
+     "M1_per_null_entrant": 0.0728476821192053,
+     "M2_added": 0.052132701421800945,
+     "M2_added_se": 0.010821131125038436,
+     "M2_reach": 0.43601895734597157,
+     "false_crossings": 77,
+     "median_years_true": 3.5,
+     "se_per_candidate": 0.00042979537852793715,
+     "true_crossings": 22
+    },
+    "XR": {
+     "M1_per_null_candidate": 0.0,
+     "M1_per_null_entrant": 0.0,
+     "M2_added": 0.0,
+     "M2_added_se": 4.867923835112355e-08,
+     "M2_reach": 0.38388625592417064,
+     "false_crossings": 0,
+     "median_years_true": null,
+     "se_per_candidate": 7.005178741342356e-09,
+     "true_crossings": 0
+    }
+   },
+   "candidates": 20800,
+   "edge": 422,
+   "lane_edge": 60,
+   "lane_entrants": 1117,
+   "lane_null": 1057,
+   "null": 20378
+  },
+  "a1=0.2,delta=0.0": {
+   "E0": {
+    "false_pass_per_null_candidate": 0.051329865541269996,
+    "passes": 1208,
+    "se": 0.0015458305952170486,
+    "true_reach": 0.38388625592417064
+   },
+   "arms": {
+    "X3": {
+     "M1_per_null_candidate": 0.07419766414761017,
+     "M1_per_null_entrant": 0.4923477694562032,
+     "M2_added": 0.19194312796208532,
+     "M2_added_se": 0.01917127612896006,
+     "M2_reach": 0.5758293838862559,
+     "false_crossings": 1512,
+     "median_years_true": 0.5,
+     "se_per_candidate": 0.001836003368984383,
+     "true_crossings": 81
+    },
+    "XJa": {
+     "M1_per_null_candidate": 0.041662577289233484,
+     "M1_per_null_entrant": 0.2764571800716379,
+     "M2_added": 0.24407582938388625,
+     "M2_added_se": 0.020909578458540783,
+     "M2_reach": 0.6279620853080569,
+     "false_crossings": 849,
+     "median_years_true": 2.0,
+     "se_per_candidate": 0.0013997533352316772,
+     "true_crossings": 103
+    },
+    "XJm": {
+     "M1_per_null_candidate": 0.06271469231524193,
+     "M1_per_null_entrant": 0.41615109084988605,
+     "M2_added": 0.2559241706161137,
+     "M2_added_se": 0.02124261731306674,
+     "M2_reach": 0.6398104265402844,
+     "false_crossings": 1278,
+     "median_years_true": 0.7916666666666667,
+     "se_per_candidate": 0.001698399188606548,
+     "true_crossings": 108
+    },
+    "XJs": {
+     "M1_per_null_candidate": 0.006428501324958288,
+     "M1_per_null_entrant": 0.04265711494627157,
+     "M2_added": 0.11374407582938388,
+     "M2_added_se": 0.01545566668906787,
+     "M2_reach": 0.49763033175355453,
+     "false_crossings": 131,
+     "median_years_true": 3.0,
+     "se_per_candidate": 0.0005598525393527058,
+     "true_crossings": 48
+    },
+    "XR": {
+     "M1_per_null_candidate": 0.0,
+     "M1_per_null_entrant": 0.0,
+     "M2_added": 0.0,
+     "M2_added_se": 4.867923835112355e-08,
+     "M2_reach": 0.38388625592417064,
+     "false_crossings": 0,
+     "median_years_true": null,
+     "se_per_candidate": 7.005178741342356e-09,
+     "true_crossings": 0
+    }
+   },
+   "candidates": 20800,
+   "edge": 422,
+   "lane_edge": 135,
+   "lane_entrants": 3206,
+   "lane_null": 3071,
+   "null": 20378
+  },
+  "a1=0.2,delta=0.26": {
+   "E0": {
+    "false_pass_per_null_candidate": 0.051329865541269996,
+    "passes": 1208,
+    "se": 0.0015458305952170486,
+    "true_reach": 0.38388625592417064
+   },
+   "arms": {
+    "X3": {
+     "M1_per_null_candidate": 0.07419766414761017,
+     "M1_per_null_entrant": 0.4923477694562032,
+     "M2_added": 0.17298578199052134,
+     "M2_added_se": 0.018412190816485572,
+     "M2_reach": 0.556872037914692,
+     "false_crossings": 1512,
+     "median_years_true": 0.5,
+     "se_per_candidate": 0.001836003368984383,
+     "true_crossings": 73
+    },
+    "XJa": {
+     "M1_per_null_candidate": 0.041662577289233484,
+     "M1_per_null_entrant": 0.2764571800716379,
+     "M2_added": 0.2132701421800948,
+     "M2_added_se": 0.019939837749235127,
+     "M2_reach": 0.5971563981042655,
+     "false_crossings": 849,
+     "median_years_true": 2.0,
+     "se_per_candidate": 0.0013997533352316772,
+     "true_crossings": 90
+    },
+    "XJm": {
+     "M1_per_null_candidate": 0.06271469231524193,
+     "M1_per_null_entrant": 0.41615109084988605,
+     "M2_added": 0.23933649289099526,
+     "M2_added_se": 0.020770384041384995,
+     "M2_reach": 0.6232227488151659,
+     "false_crossings": 1278,
+     "median_years_true": 0.8333333333333334,
+     "se_per_candidate": 0.001698399188606548,
+     "true_crossings": 101
+    },
+    "XJs": {
+     "M1_per_null_candidate": 0.006428501324958288,
+     "M1_per_null_entrant": 0.04265711494627157,
+     "M2_added": 0.06398104265402843,
+     "M2_added_se": 0.011912742474263946,
+     "M2_reach": 0.44786729857819907,
+     "false_crossings": 131,
+     "median_years_true": 3.0,
+     "se_per_candidate": 0.0005598525393527058,
+     "true_crossings": 27
+    },
+    "XR": {
+     "M1_per_null_candidate": 0.0,
+     "M1_per_null_entrant": 0.0,
+     "M2_added": 0.0,
+     "M2_added_se": 4.867923835112355e-08,
+     "M2_reach": 0.38388625592417064,
+     "false_crossings": 0,
+     "median_years_true": null,
+     "se_per_candidate": 7.005178741342356e-09,
+     "true_crossings": 0
+    }
+   },
+   "candidates": 20800,
+   "edge": 422,
+   "lane_edge": 135,
+   "lane_entrants": 3206,
+   "lane_null": 3071,
+   "null": 20378
+  }
+ },
+ "seed": 15657,
+ "verdicts": {
+  "a1=0.1,delta=0.0": {
+   "XJa": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJm": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJs": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   }
+  },
+  "a1=0.1,delta=0.26": {
+   "XJa": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJm": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJs": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   }
+  },
+  "a1=0.2,delta=0.0": {
+   "XJa": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJm": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": false
+   },
+   "XJs": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   }
+  },
+  "a1=0.2,delta=0.26": {
+   "XJa": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   },
+   "XJm": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": false
+   },
+   "XJs": {
+    "M1_immaterial": false,
+    "adds_ii": true,
+    "safe_i": true
+   }
+  }
+ }
+}
