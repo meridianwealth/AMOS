@@ -151,6 +151,13 @@ def _open_of(c):
     return [f"CL-{r}" for r in FC.open_in(c)]
 
 
+def _reach(a, c):
+    """F272 / CL-1550 (R-CL1550-1, PROVISIONAL): the build's declared reach for the kept-kind reading of a provisional
+    admission: the files and `--fn` units this claim names, and the cluster's own `files` (what `--from-forecast`
+    claims). `provisional_build.reach_keeps` keeps any on the kept paths."""
+    return [*(a.file or ()), *(a.fn or ()), *(getattr(c, "files", ()) or ())]
+
+
 def _behind_note(repo: str, live: str = None):
     """F91 / CL-750: one line telling a claim from a tree BEHIND the live head how far behind it is and
     how to sync; None for the live tree itself or a tree at (or ahead of) the live head. A position that
@@ -512,7 +519,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
                         return None
                 adm = PB.admit(c.key, blocking, rows, a.provisional, text_of=_text,
                                ready=PB.readiness_of(repo), clears=PB.load_clears(clears_path),
-                               claimant=a.session)
+                               claimant=a.session, touched=_reach(a, c))
                 if not adm.admitted:
                     print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(blocking)} and its PROVISIONAL "
                           "build is not admitted (ledger 0766b79b):")
@@ -555,7 +562,8 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             print(f"  (the cluster's register rows are unreadable: {exc})")
             srows = {"(unread)": None}
         adm = PB.admit_self_resolved(c.key, srows, a.provisional, text_of=_ntext, ready=PB.readiness_of(repo),
-                                     clears=PB.load_clears(clears_path), claimant=a.session)
+                                     clears=PB.load_clears(clears_path), claimant=a.session,
+                                     touched=_reach(a, c))
         if not adm.admitted:
             print(f"REFUSED: {c.key} is claimed PROVISIONAL on a self-resolved reading and is not admitted "
                   "(F272 / CL-1043; Hussain: no ruling-based build without the four steps):")

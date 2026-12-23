@@ -171,6 +171,21 @@ def kept_reading(cluster: str, rows: Dict[str, Optional[Sequence[str]]], *,
     return out, used
 
 
+def reach_keeps(paths: Iterable[str]) -> List[str]:
+    """F272 / CL-1550 (R-CL1550-1, PROVISIONAL, research/R-CL1550-1-kept-kinds-over-open-rows.md): why the build's
+    declared REACH (the files and `--fn` units a claim names, and its cluster's `files`) is a kept kind, one line
+    per path on `KEPT_LOCI`; [] when none is. 0766b79b keeps a build by what it TOUCHES, and since CL-1626 a built,
+    fold-noted row's cells no longer keep its cluster, so the cells of the rows still open are no longer the only
+    reading: a build editing kept code its own row does not name is kept here. A reach keep is structure: no clear
+    lifts it (Saltzer & Schroeder's complete mediation, the check on the access itself, note step 2)."""
+    out: List[str] = []
+    for p in dict.fromkeys(str(x).split("::", 1)[0].replace("\\", "/").strip() for x in paths or ()):
+        m = _LOCUS.search(p) if p else None
+        if m:
+            out.append(f"the build's declared reach names kept code ({p}: {m.group(0)})")
+    return out
+
+
 def kept_kinds(cluster: str, rows: Dict[str, Optional[Sequence[str]]], *,
                clears: Optional[Dict[str, Sequence[dict]]] = None, claimant: Optional[str] = None) -> List[str]:
     """Why `cluster` is one of the three kinds Hussain kept, one line each; [] when it is none.
@@ -251,17 +266,20 @@ class Admission:
 def admit(cluster: str, blocking: Sequence[str], open_rows: Dict[str, Optional[Sequence[str]]],
           notes: Iterable[str], *, text_of: Callable[[str], Optional[str]],
           ready: Callable[[str], Tuple[bool, List[str]]],
-          clears: Optional[Dict[str, Sequence[dict]]] = None, claimant: Optional[str] = None) -> Admission:
+          clears: Optional[Dict[str, Sequence[dict]]] = None, claimant: Optional[str] = None,
+          touched: Iterable[str] = ()) -> Admission:
     """Pure given its readers. May `cluster`, held by `blocking`, be built PROVISIONALLY on `notes`?
 
     `open_rows`: every open row of the cluster -> its register cells (the kept-kind reading reads them all);
-    `text_of(note)`: the note's text, None when absent; `ready(note)`: (READY?, findings)."""
+    `text_of(note)`: the note's text, None when absent; `ready(note)`: (READY?, findings); `touched` (CL-1550):
+    the build's declared reach, read by `reach_keeps` (the dispatcher's offer passes none: no claim exists yet)."""
     notes = sorted(dict.fromkeys(n for n in notes if n))
     blocking = sorted(dict.fromkeys(blocking))
     refusals: List[str] = []
     if not blocking:
         return Admission(False, refusals=["no ruling holds this cluster: it is built as an ordinary claim"])
     kinds, used = kept_reading(cluster, open_rows, clears=clears, claimant=claimant)
+    kinds = kinds + reach_keeps(touched)
     if kinds:
         refusals.append("one of the three kinds Hussain kept (ledger 0766b79b), so it waits for his ruling "
                         "after its four steps: " + "; ".join(kinds))
@@ -374,14 +392,16 @@ def admit_self_resolved(cluster: str, open_rows: Dict[str, Optional[Sequence[str
                         text_of: Callable[[str], Optional[str]],
                         ready: Callable[[str], Tuple[bool, List[str]]],
                         clears: Optional[Dict[str, Sequence[dict]]] = None,
-                        claimant: Optional[str] = None) -> Admission:
+                        claimant: Optional[str] = None, touched: Iterable[str] = ()) -> Admission:
     """F272 / CL-1043: `--provisional NOTE` on a cluster NO ruling holds (every Needs-a-ruling cell reads 'no').
     It was ignored without a word; now the same three conditions as `admit` hold, with the rows the notes cite
     in place of the blocking rows: each note READY, each note cites an open row of the cluster, and the cluster
-    is none of the kept kinds (a self-resolved reading on a kept kind is still his)."""
+    is none of the kept kinds (a self-resolved reading on a kept kind is still his). `touched` (CL-1550): the
+    build's declared reach, read by `reach_keeps`."""
     notes = sorted(dict.fromkeys(n for n in notes if n))
     refusals: List[str] = []
     kinds, used = kept_reading(cluster, open_rows, clears=clears, claimant=claimant)
+    kinds = kinds + reach_keeps(touched)
     if kinds:
         refusals.append("one of the three kinds Hussain kept (ledger 0766b79b): a self-resolved reading on it "
                         "waits for his ruling after its four steps: " + "; ".join(kinds))

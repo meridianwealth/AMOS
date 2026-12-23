@@ -1,10 +1,10 @@
 {
- "addendum": 1576,
+ "addendum": 1993,
  "cluster": "F272-FOUR-STEP-ENFORCEMENT-GAP",
  "dispositions": {
-  "1043": "DONE",
-  "1051": "DONE"
+  "1051": "DONE",
+  "1550": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A15"
+ "session": "A1"
 }
