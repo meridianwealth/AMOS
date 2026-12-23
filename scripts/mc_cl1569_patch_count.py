@@ -101,10 +101,18 @@ def planted(spec):
     return s, tuple(blocs)
 
 
+def factor(sigma: np.ndarray) -> np.ndarray:
+    """A square root F with F F' = Sigma, by eigen-decomposition. Correction 1 (first run, exit 1
+    before any line was printed): Cholesky refuses the Higham-repaired live matrix, which is PSD but
+    SINGULAR, as Higham's Theorem 2.5 says the nearest correlation matrix generally is."""
+    w, v = np.linalg.eigh((sigma + sigma.T) / 2)
+    return v * np.sqrt(np.maximum(w, 0.0))
+
+
 def m_true(sigma: np.ndarray, rng: np.random.Generator) -> float:
     from statistics import NormalDist
     z_crit = NormalDist().inv_cdf(1 - R24["ALPHA_P"])
-    L = np.linalg.cholesky(sigma + 1e-12 * np.eye(M))
+    L = factor(sigma)
     hits, left = 0, R24["TRUTH_DRAWS"]
     while left:
         n = min(left, 20_000)
@@ -124,7 +132,7 @@ while len(DAYS) < R24["N_DAYS"]:
 
 
 def history(sigma: np.ndarray, rng: np.random.Generator) -> dict:
-    L = np.linalg.cholesky(sigma + 1e-12 * np.eye(M))
+    L = factor(sigma)
     n = R24["N_DAYS"]
     g = rng.standard_normal((n, M)) @ L.T
     w = np.sqrt(R24["T_DF"] / rng.chisquare(R24["T_DF"], size=(n, 1)))
