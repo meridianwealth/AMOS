@@ -1,0 +1,136 @@
+  landing turn WAIT A9 safe_commit: 30 s; held by pid 69180 A7 safe_commit since 2026-12-23T14:12:56Z
+  landing turn TAKEN after 39 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4f4d0755a
+  adaptive_apex/execution/live_ibkr_adapter.py  +22 -0  from worktree  touches LiveIBKRAdapter
+    bytes 42,419 -> 43,897, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/execution/live_kraken_adapter.py  +51 -2  from worktree  touches LiveKrakenAdapter
+    bytes 40,231 -> 43,275, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/bar_orders.py  +15 -2  from worktree  touches preflight
+    bytes 24,977 -> 25,677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/exit_plan.py  +9 -3  from worktree  touches <docstring>
+    bytes 7,233 -> 7,740, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/live_bot.py  +421 -6  from worktree  touches <imports>, LiveBot
+    bytes 111,120 -> 137,386, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/live_order_state.py  +5 -0  from worktree  touches LiveOrder
+    bytes 5,023 -> 5,321, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/live_stops.py  +203 -0  from worktree  touches <docstring>, <imports>, StopPlan, Switch, class_of, entry_gate, has_stop_rule, is_protective, module::<assign>, module::GAP_P95_BPS, module::HARNESS_UNGATED, module::I3_WIDEN, module::ORDER_TYPE_STOP, module::ROLE_PROTECTIVE, module::RULING, module::SENDERS, module::SIZING_BY_CLASS, module::SWITCH_PATH, module::TRIGGER_BY_CLASS, module::VERSION, plan_stop, read_switch, stop_level, stop_order_request  [new: <docstring>, <imports>, StopPlan, Switch, class_of, entry_gate, has_stop_rule, is_protective, module::<assign>, module::GAP_P95_BPS, module::HARNESS_UNGATED, module::I3_WIDEN, module::ORDER_TYPE_STOP, module::ROLE_PROTECTIVE, module::RULING, module::SENDERS, module::SIZING_BY_CLASS, module::SWITCH_PATH, module::TRIGGER_BY_CLASS, module::VERSION, plan_stop, read_switch, stop_level, stop_order_request]
+    bytes 0 -> 10,619, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/operator_flatten.py  +7 -2  from worktree  touches <docstring>
+    bytes 5,609 -> 5,953, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/order_race_harness.py  +5 -1  from worktree  touches _new_bot
+    bytes 38,137 -> 38,431, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/tradeability.py  +7 -0  from worktree  touches orders_to_cancel
+    bytes 9,135 -> 9,621, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/scenarios/decline_staleness.py  +11 -0  from worktree  touches module::VERIFIED_ON, module::VERIFIED_SURFACE
+    bytes 117,542 -> 118,724, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1085_crowd_levels_v2.json  +308 -0  from worktree
+    bytes 0 -> 8,042, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1085_crowd_levels_v2_plant_equality.json  +308 -0  from worktree
+    bytes 0 -> 8,044, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1085_crowd_levels_v2_plant_no_gap_size.json  +308 -0  from worktree
+    bytes 0 -> 8,046, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_cl1085_crowd_levels_v2_plant_sweep.json  +308 -0  from worktree
+    bytes 0 -> 8,032, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  config/live_stops.yaml  +22 -0  from worktree
+    bytes 0 -> 1,025, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1085-build.md  +131 -0  from worktree
+    bytes 0 -> 9,720, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/after_sync.txt  +2 -0  from worktree
+    bytes 0 -> 177, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/closure_after.txt  +3 -0  from worktree
+    bytes 0 -> 317, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/closure_before.txt  +21 -0  from worktree
+    bytes 0 -> 2,399, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/gate_v2.out.txt  +308 -0  from worktree
+    bytes 0 -> 8,042, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/gate_v2_plant-equality.out.txt  +308 -0  from worktree
+    bytes 0 -> 8,044, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/gate_v2_plant-no-gap-size.out.txt  +308 -0  from worktree
+    bytes 0 -> 8,046, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/gate_v2_plant-sweep.out.txt  +308 -0  from worktree
+    bytes 0 -> 8,032, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1085/plants_on_head_e909d204.txt  +23 -0  from worktree
+    bytes 0 -> 2,571, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1085_crowd_levels.py  +27 -4  from worktree  touches <docstring>, breach_share, main, module::BREACH_TOL, module::OUT, module::R24, run_class  [new: breach_share, module::BREACH_TOL]
+    bytes 10,652 -> 12,475, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_f23_testing_engine.py  +4 -0  from worktree  touches _bot
+    bytes 26,919 -> 27,189, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/operator_flatten.py  +215 -0  from worktree  touches <docstring>, <imports>, _kill_engaged, main, module::<if>, module::CONFIRM_POLL_S, module::CONFIRM_WAIT_S, module::REPO, module::_ENDED, module::__main__, run_door, validate_stop  [new: <docstring>, <imports>, _kill_engaged, main, module::<if>, module::CONFIRM_POLL_S, module::CONFIRM_WAIT_S, module::REPO, module::_ENDED, module::__main__, run_door, validate_stop]
+    bytes 0 -> 11,930, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +11 -2  from worktree  touches _live_order, main
+    bytes 114,337 -> 115,060, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1085_live_stops.py  +478 -0  from worktree  touches <docstring>, <imports>, _DoorVenue, _Journal, _Kraken, _Pipe, _Venue, _bot, _door, _event, _fill, _ibkr, _intent, _opened, _stop_req, module::GOOD_BAR, module::INSTR, module::ON, module::REPO, module::SYMBOL, test_a_harness_bot_is_ungated_and_no_live_entry_point_passes_the_harness_value, test_g_the_trigger_per_class, test_h1_the_level_is_the_plans_distance_from_our_fill, test_i2_equities_and_fx_size_for_the_measured_gap, test_i3_crypto_widens_the_stop_and_cuts_the_size_at_equal_risk, test_plant_a_live_bot_with_the_shipped_switch_refuses_the_entry_and_sends_nothing, test_plant_a_removed_stop_is_placed_again_rather_than_believed_protecting, test_plant_a_strategy_with_no_stop_rule_is_refused_with_the_switch_on, test_plant_b2_the_cancel_everything_path_spares_the_protective_stop, test_plant_b2_the_dead_man_is_never_armed_and_a_halt_never_cancels_a_resting_stop, test_plant_c2_a_restart_asks_the_venue_and_a_stop_that_filled_while_down_closes_the_position, test_plant_e1_an_unconfirmed_cancel_sells_nothing, test_plant_e1_the_door_refuses_while_the_bot_is_not_halted_and_sends_nothing, test_plant_f1_no_stop_rule_no_live_entry_even_with_the_switch_on, test_plant_ibkr_refuses_a_malformed_stop_and_sends_nothing, test_plant_kraken_refuses_a_malformed_stop_and_sends_nothing, test_plant_the_bar_loop_holds_a_live_entry_while_its_switch_is_off, test_plant_the_gate_reads_a_stop_filled_exactly_at_its_level_as_no_breach, test_plant_the_shipped_switch_reads_off_for_every_sender_and_refuses_every_live_entry, test_plant_the_strategy_exit_never_sells_over_a_resting_stop_cancel_confirm_then_sell, test_twin_c2_a_stop_the_venue_does_not_hold_is_placed_again_after_a_restart, test_twin_e1_dry_run_plans_and_sends_nothing, test_twin_e1_execute_journals_first_cancels_confirms_then_sells_the_venues_quantity, test_twin_e3_the_fill_books_then_sends_a_venue_stop_at_the_plans_distance, test_twin_f1_a_positive_stop_rule_passes, test_twin_ibkr_sends_stp_with_its_price_and_no_trigger_method, test_twin_kraken_sends_a_stop_loss_on_the_index_trigger_floored_to_the_tick, test_twin_on_needs_enabled_and_a_named_validation, test_twin_the_bar_loop_never_holds_an_exit_on_the_stop_gate, test_twin_the_venue_stop_filling_closes_the_position  [new: <docstring>, <imports>, _DoorVenue, _Journal, _Kraken, _Pipe, _Venue, _bot, _door, _event, _fill, _ibkr, _intent, _opened, _stop_req, module::GOOD_BAR, module::INSTR, module::ON, module::REPO, module::SYMBOL, test_a_harness_bot_is_ungated_and_no_live_entry_point_passes_the_harness_value, test_g_the_trigger_per_class, test_h1_the_level_is_the_plans_distance_from_our_fill, test_i2_equities_and_fx_size_for_the_measured_gap, test_i3_crypto_widens_the_stop_and_cuts_the_size_at_equal_risk, test_plant_a_live_bot_with_the_shipped_switch_refuses_the_entry_and_sends_nothing, test_plant_a_removed_stop_is_placed_again_rather_than_believed_protecting, test_plant_a_strategy_with_no_stop_rule_is_refused_with_the_switch_on, test_plant_b2_the_cancel_everything_path_spares_the_protective_stop, test_plant_b2_the_dead_man_is_never_armed_and_a_halt_never_cancels_a_resting_stop, test_plant_c2_a_restart_asks_the_venue_and_a_stop_that_filled_while_down_closes_the_position, test_plant_e1_an_unconfirmed_cancel_sells_nothing, test_plant_e1_the_door_refuses_while_the_bot_is_not_halted_and_sends_nothing, test_plant_f1_no_stop_rule_no_live_entry_even_with_the_switch_on, test_plant_ibkr_refuses_a_malformed_stop_and_sends_nothing, test_plant_kraken_refuses_a_malformed_stop_and_sends_nothing, test_plant_the_bar_loop_holds_a_live_entry_while_its_switch_is_off, test_plant_the_gate_reads_a_stop_filled_exactly_at_its_level_as_no_breach, test_plant_the_shipped_switch_reads_off_for_every_sender_and_refuses_every_live_entry, test_plant_the_strategy_exit_never_sells_over_a_resting_stop_cancel_confirm_then_sell, test_twin_c2_a_stop_the_venue_does_not_hold_is_placed_again_after_a_restart, test_twin_e1_dry_run_plans_and_sends_nothing, test_twin_e1_execute_journals_first_cancels_confirms_then_sells_the_venues_quantity, test_twin_e3_the_fill_books_then_sends_a_venue_stop_at_the_plans_distance, test_twin_f1_a_positive_stop_rule_passes, test_twin_ibkr_sends_stp_with_its_price_and_no_trigger_method, test_twin_kraken_sends_a_stop_loss_on_the_index_trigger_floored_to_the_tick, test_twin_on_needs_enabled_and_a_named_validation, test_twin_the_bar_loop_never_holds_an_exit_on_the_stop_gate, test_twin_the_venue_stop_filling_closes_the_position]
+    bytes 0 -> 20,349, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl796_kill_scope_consumers.py  +17 -2  from worktree  touches <imports>, _cl1085_live_stop_switch_on, module::READY, test_twin_cl885_t2_sends_when_no_switch_stops  [new: _cl1085_live_stop_switch_on]
+    bytes 12,474 -> 13,347, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl803_post_only_path.py  +4 -1  from worktree  touches test_plant_an_unknown_order_type_is_refused_and_nothing_is_sent
+    bytes 8,205 -> 8,456, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f132_t2_reads_and_journal.py  +5 -1  from worktree  touches test_the_order_path_hands_the_body_the_live_journal
+    bytes 15,410 -> 15,732, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f153_bar_loop.py  +14 -0  from worktree  touches <imports>, _cl1085_live_stop_switch_on, test_plant_a_passed_preflight_reaches_the_sender_with_t2s_pilot_notional  [new: _cl1085_live_stop_switch_on]
+    bytes 7,411 -> 8,134, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f153_bar_orders.py  +5 -0  from worktree  touches <imports>, module::GOOD
+    bytes 7,355 -> 7,790, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f23_testing_engine.py  +4 -0  from worktree  touches _bot
+    bytes 18,347 -> 18,638, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f268_bar_loop_position.py  +14 -1  from worktree  touches <imports>, _cl1085_live_stop_switch_on, module::READY  [new: _cl1085_live_stop_switch_on]
+    bytes 7,106 -> 7,781, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f268_live_order_path.py  +11 -1  from worktree  touches test_neither_planner_is_enabled_or_imported_by_any_order_path
+    bytes 11,008 -> 11,723, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f268_pilot_book.py  +14 -1  from worktree  touches <imports>, _cl1085_live_stop_switch_on, module::READY  [new: _cl1085_live_stop_switch_on]
+    bytes 9,591 -> 10,266, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_live_bot_restart_discipline.py  +4 -0  from worktree  touches make_bot
+    bytes 10,650 -> 10,955, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_live_bot_wiring.py  +4 -0  from worktree  touches _bot
+    bytes 13,473 -> 13,764, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 32 module(s), 25.2 s
+COMMITTED d86c0bfbb142174498a64d334a20f25a70bdda23 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to d86c0bfbb
+  shared tree adaptive_apex/execution/live_ibkr_adapter.py: MERGED
+  shared tree adaptive_apex/execution/live_kraken_adapter.py: MERGED
+  shared tree adaptive_apex/runtime/bar_orders.py: MERGED
+  shared tree adaptive_apex/runtime/exit_plan.py: MERGED
+  shared tree adaptive_apex/runtime/live_bot.py: MERGED
+  shared tree adaptive_apex/runtime/live_order_state.py: MERGED
+  shared tree adaptive_apex/runtime/live_stops.py: CREATED
+  shared tree adaptive_apex/runtime/operator_flatten.py: MERGED
+  shared tree adaptive_apex/runtime/order_race_harness.py: MERGED
+  shared tree adaptive_apex/runtime/tradeability.py: MERGED
+  shared tree adaptive_apex/scenarios/decline_staleness.py: MERGED
+  shared tree artifacts/mc_cl1085_crowd_levels_v2.json: CREATED
+  shared tree artifacts/mc_cl1085_crowd_levels_v2_plant_equality.json: CREATED
+  shared tree artifacts/mc_cl1085_crowd_levels_v2_plant_no_gap_size.json: CREATED
+  shared tree artifacts/mc_cl1085_crowd_levels_v2_plant_sweep.json: CREATED
+  shared tree config/live_stops.yaml: CREATED
+  shared tree research/R-CL1085-build.md: CREATED
+  shared tree research/data/R-CL1085/after_sync.txt: CREATED
+  shared tree research/data/R-CL1085/closure_after.txt: CREATED
+  shared tree research/data/R-CL1085/closure_before.txt: CREATED
+  shared tree research/data/R-CL1085/gate_v2.out.txt: CREATED
+  shared tree research/data/R-CL1085/gate_v2_plant-equality.out.txt: CREATED
+  shared tree research/data/R-CL1085/gate_v2_plant-no-gap-size.out.txt: CREATED
+  shared tree research/data/R-CL1085/gate_v2_plant-sweep.out.txt: CREATED
+  shared tree research/data/R-CL1085/plants_on_head_e909d204.txt: CREATED
+  shared tree scripts/mc_cl1085_crowd_levels.py: MERGED
+  shared tree scripts/mc_f23_testing_engine.py: MERGED
+  shared tree scripts/operator_flatten.py: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1085_live_stops.py: CREATED
+  shared tree tests/test_cl796_kill_scope_consumers.py: MERGED
+  shared tree tests/test_cl803_post_only_path.py: MERGED
+  shared tree tests/test_f132_t2_reads_and_journal.py: MERGED
+  shared tree tests/test_f153_bar_loop.py: MERGED
+  shared tree tests/test_f153_bar_orders.py: MERGED
+  shared tree tests/test_f23_testing_engine.py: MERGED
+  shared tree tests/test_f268_bar_loop_position.py: MERGED
+  shared tree tests/test_f268_live_order_path.py: MERGED
+  shared tree tests/test_f268_pilot_book.py: MERGED
+  shared tree tests/test_live_bot_restart_discipline.py: MERGED
+  shared tree tests/test_live_bot_wiring.py: MERGED
+  the shared tree's index was NOT re-synced (fatal: Unable to create 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.)
