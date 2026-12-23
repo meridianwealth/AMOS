@@ -130622,3 +130622,47 @@ LEFTOVERS:
 - c4353c67 and e38c7619 are not in the running release r20261207-0ba5bb7, so the standing loops do not yet read data_venue — `LIMIT — adopting a release is his act (CL-244)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1936 — F268 / CL-1332, CL-1333, CL-1372, CL-1202 FIXED at bb1e5866: the IBKR snapshot is read by one rule and asks for its grade; a bad quote can no longer size a pilot up; the quote's grade and age reach the order record and the cost reader (session A3, worktree wt-A3, 2026-12-23)
+
+**The hand.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). All four rows read `Needs a ruling: no`, owner eng. The claim was taken with `--no-ruling-check`: CL-1510, the cluster's open ruling (R-CL1510-1, READY, with Hussain), is not touched here.
+
+**Why it landed now.** The build was held from 2026-12-22 under route (a), waiting for the IBKR Client Portal API v1 field page (HTTP 403). F236 / CL-1518 (addendum 1899) then admitted a declared empty graded leg, `**Graded leg: none read in full**`, beside the unread source row. Both notes carry that line and a B row marked NOT USED. The first landing attempt turned `tests/test_r24_proposal_legs.py` red (73 > pin 72), because the ratchet did not count empty-leg notes apart. I logged it as CL-1566 (vault 4233d9ef, door 7070d56a; F236, owner A6). A6 fixed it at de09df2b. The page is still on Hussain's request file; when it arrives it is read whole and the rows are re-graded by dated addition.
+
+**The route (R4).** Step 4, who consumes.
+- CL-1333 and CL-1332: the recorder (`scripts/ibkr_quote_spread.py`) and the spread monitor read a missing side as missing. The connector made one up from the last trade, and raised on a prefixed last. Clause (a).
+- CL-1372: the venue consumes the quantity. `qty = notional_gbp / price` took the live quote with no bound against the decision bar's price.
+- CL-1202: `exchange_rate_wire.realised_fill_cost` defines its reference as *"the venue's quote MIDPOINT at order submission"*. A DELAYED-graded quote (CL-286, field 6509 'D') is not that, and no reader looked at the grade. Clause (a).
+
+**The gap (R3) and the build.**
+- **CL-1333 and CL-1332.** `parse_price` (CL-805's) is MOVED verbatim to new `adaptive_apex/connectors/ibkr_price.py`; `scripts/ibkr_cost_preview.py` re-exports it, so no copy exists and `adaptive_apex/` imports nothing from `scripts/`. `IBKRAdapter.get_market_event` parses fields 31, 84 and 86 with it:
+  - a 'C'/'H'-prefixed or 'N/A' last no longer raises and loses the event;
+  - a missing bid or ask stays None, so no zero-width quote is made from the last;
+  - `last_kind` is carried on the event.
+  `LiveIBKRAdapter` gives `spread_bps` None, not 0.0, when a side is missing.
+- **CL-1202's missing request.** The connector now asks for field 6509. Until now `quote_mode` was always None.
+- **CL-1372.** `t2_live_run._bounded_sizing` sizes the pilot by the HIGHER of the live quote and the decision bar's price, and the intent names which one (`sizing_basis`). No new number: the bound is the two prices the path already reads. The refusal leg is CL-1510's.
+- **CL-1202.** `_quote_read` and `_graded` write the quote's grade, raw 6509, origin time, age at send and the venue's registered delay on the intent and the order row; `_settle_held` keeps them. `exchange_rate_wire._row_cost` and `fold_settlements` return a gap with its reason, never a cost, for a non-REALTIME-graded reference.
+- `scripts/mc_f132_t2_reads_and_journal.py` `order_world`: the venue quote now sits at or above the bar. J6 had pinned CL-1372's 10%-low quote.
+
+**What it does that the check does not require:** the replay of 361 recorded IBKR snapshots agrees 361 of 361 with the recorder's own two-sided reading, with 0 exceptions (the audit counted 44). A delayed reference leaves a named gap in the cost store rather than nothing.
+
+**Classification.** A live-order path, but no new number: sizing can only fall, and cost can only become a gap. No venue, instrument, universe, compliance, §51/§46.3 or append-only change.
+
+**Proof.**
+- `tests/test_f268_ibkr_quote_parse.py`: 10 collected. On 88f23a90, 7 plants RED and 3 twins GREEN (`research/data/R-F268-ibkr-quote-parse/`).
+- `tests/test_f268_quote_grade_and_collar.py`: 18 collected. On 9fe7f58b, 12 plants RED and 6 twins GREEN (`research/data/R-F268-quote-grade-and-collar/`).
+- After the build, at a92e5309: these two files with `test_f132_t2_reads_and_journal.py` and `test_r24_proposal_legs.py`, 77 collected, 77 passed.
+- Closure set (`tools/suite_time.py select --run --no-live`, base 02db3b6a; it selected the whole suite): 19,135 passed, 16 failed, 45 errors, in 81 minutes. Re-run alone, 13 of the 16 pass. `test_r24_proposal_legs` was red on these two notes (CL-1566, fixed at de09df2b). Two are PEER, A6/F236: `test_done_index` (CL-1518, 1551) and `test_cl1382_capability_inlet` (declared_exceptions has no H35 class). The 45 errors were not re-run alone and are not attributed here.
+
+**Simulation leg (planted run):** the two test files. No figure moves, so no `scripts/mc_` gate is owed beyond the existing f132 world, which now passes.
+
+**Break-test.** No fitted figure, holdout, label, trial or cost difference. No ruling re-opened: CL-1510's refusal threshold stays with Hussain, and G3 (refuse every non-REALTIME order) stays unbuilt as the settled R-CL286-1 implies. No module duplicated: `parse_price` is moved, not copied.
+
+Research notes: `research/R-F268-ibkr-quote-parse.md` and `research/R-F268-quote-grade-and-collar.md`. **Graded leg: none read in full**, declared under addendum 1899. B (NOT USED): the IBKR Client Portal API v1 page, which sells its own brokerage, returned HTTP 403 and is requested of Hussain under addendum 1833.
+
+**Still OPEN in this cluster:** CL-1510 (ruling, READY); CL-1559 (ruling YES); CL-1118, 1121, 1164, 1165, 1167, 1259, 1331, 1338, 1107, 1254, 1181, 1207, 1299, 1300, 1301, 1334 and 1344.
+
+RULINGS: none yet. All four rows are within the delegation interval, and nothing was self-resolved.
+
+FILES. Build bb1e5866: `adaptive_apex/connectors/ibkr_adapter.py`, `adaptive_apex/connectors/ibkr_price.py` (new), `adaptive_apex/execution/live_ibkr_adapter.py`, `adaptive_apex/testing/exchange_rate_wire.py`, `scripts/ibkr_cost_preview.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `scripts/t2_live_run.py`, `tests/test_f268_ibkr_quote_parse.py` (new), `tests/test_f268_quote_grade_and_collar.py` (new), the two research notes (new) and their `research/data/` plant records (new). Fault CL-1566: vault 4233d9ef, door 7070d56a. This commit: `MILESTONE_LEDGER.md` (this addendum).
