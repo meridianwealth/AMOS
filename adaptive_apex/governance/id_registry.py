@@ -3705,6 +3705,9 @@ CL_DISPOSITION: dict = {
     # F268 (session A3, 2026-12-23, ledger addendum 1978): CL-1344 the broker bar reader refuses a
     # non-finite, inconsistent, duplicated or wrong-pair read by name. Build a4ab09a6, vault 3f4174b
     "1344": FOLDED_DONE,
+    # F268 (session A3, 2026-12-23, ledger addendum 1989): CL-1331 T2 reads a fill as whole only when the
+    # venue says the order will not trade again; a part fill is read again. Build 6efc3063, vault f3e50c6
+    "1331": FOLDED_DONE,
     # F252 (session A15): CL-1572/1573/1623 built 5405b6e3 (addendum 1959); CL-1630/1631/1632/1635/1636 built
     # bd362479, 52e53f94, 86cc60f2, bd52486d, cbc4e4f8 (addendum 1983)
     "1572": FOLDED_DONE,
