@@ -129948,8 +129948,8 @@ Cluster F66-ARTIFACT-RECORDS-UNGUARDED #4. CL-1237 (audit R12 W02.01, measured b
 
 LEFTOVERS:
 * the artifact-records watcher counted a repaired incident forever: the repair reading was built in cdf95b97. `FIXED CL-1237`
-* 7663578d and 9fe7f58b are `prereg_sha1.txt` pin updates. 9fe7f58b (A4, F118 / CL-1470 amendment 8) carries the replaced sha forward in its new line. Whether a sha-pin file is a record the watcher should judge line by line is a question about the check, not this build's. Routed to amos-assistant. `OPEN QUESTION — pin-file shape in HC.arch.artifact_records, for the watcher's owner`
-* the 9 unrepaired committed rewrites are true findings for their writers' owners. Adoption out of shadow is the detector gate's call, and its `prospective_by_hand` evidence can now name a post-cut loss. `HANDED — detector gate adoption of HC.arch.artifact_records, amos-assistant`
+* 7663578d and 9fe7f58b are `prereg_sha1.txt` pin updates. 9fe7f58b (A4, F118 / CL-1470 amendment 8) carries the replaced sha forward in its new line. Whether a sha-pin file is a record the watcher should judge line by line is a question about the check, not this build's. Routed to amos-assistant. ~~`OPEN QUESTION — pin-file shape in HC.arch.artifact_records, for the watcher's owner`~~ *(re-tagged 2026-12-23, A2: handoff_check's vocabulary)* `LIMIT — a check question for the watcher's owner, routed to amos-assistant`
+* the 9 unrepaired committed rewrites are true findings for their writers' owners. Adoption out of shadow is the detector gate's call, and its `prospective_by_hand` evidence can now name a post-cut loss. ~~`HANDED — detector gate adoption of HC.arch.artifact_records, amos-assistant`~~ *(re-tagged 2026-12-23, A2: handoff_check's vocabulary)* `LIMIT — adoption is the detector gate's (H68), routed to amos-assistant`
 
 RULINGS: none yet. CL-1237 needs no ruling (its cell reads no). No PROVISIONAL.
 
