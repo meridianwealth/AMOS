@@ -166,3 +166,12 @@ The cause is a **stale document**. Addendum 1432's LEFTOVERS line (2026-11-20) c
 - **Not an ask, so no four steps are owed** (FIX_DRILL step 6: a NEW NUMBER is his, and this finding sets none).
 
 Step skipped when the row was logged (drill step 23): R4 step 6, the ledger, was not read back to the governing ruling before Needs-a-ruling was set to YES. The row named addendum 690 as possibly bearing on it, and the row was logged without reading it.
+
+## Batch 6: the 519 rows screened N, and what the screen misses (2026-12-23, session A13)
+
+- **The screen misses provisionals named in passing.** A random 8 of the 519 rows the screen read N (seed 1459) included CL-879, whose cell ends "Provisional R-CL879-1.": a residual of R-CL1459-1's class (i), read N.
+- So before any declaration, every one of the 519 whose unstruck cell matches a residual word (provisional, an R-id, Hussain, ask, LIMIT, owed, not built, remain, still open, wait, pending, follow-up, leftover, unruled, later row, separate build) is HELD for reading whole. That is **208 held** (`research/data/R-CL1459/batch6_held_for_reading.txt`). 3 rows whose cell names no commit or addendum, and CL-1247 (an off-grammar `Residual:` in its live text), are held too.
+- **307 rows declared `none`** (`research/data/R-CL1459/batch6_screenN.tsv`, made by `make_batch6.py` and then filtered). Each basis says *screened, not read whole* and names the cell's own commit or addendum.
+- A second random 10 of the 307 (seed 2312) was read by hand, and none states remaining work.
+- **Stated limit:** the word filter can only move rows away from `none`. A residual written in none of those words and missed by the screen would still be declared `none`. The two spot samples (1 miss in 8 before the filter, 0 in 10 after) bound that only loosely.
+- The 405 rows settled before 2026-11-01 are screened next by five blind labellers with the same brief (`research/data/R-CL1459/pre1101_ids.txt`). The same word filter applies to their N rows.
