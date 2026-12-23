@@ -214,7 +214,20 @@ def _ratio_records(symbol: str, cache) -> List[Tuple[str, float]]:
     p = pathlib.Path(cache) / "splits" / f"{_safe(symbol)}_splits.csv"
     if not p.exists():
         return []
-    rows = md._read_cached(p, lambda rows: rows)
+    # F70 / CL-1572 (dated note, 2026-12-23): read share-delete and lock-free,
+    # as the rest of this read path reads (`adjusted_source._rows`,
+    # `_read_sidecar`, `_kept_vintages` below). `md._read_cached` takes the
+    # writer's pair lock, which opens `<file>.rwlock` and makes the folder:
+    # a held-book read wrote lock sidecars beside the live store, and the
+    # presample rejudge's strict fence refused 196 of them in the live tree.
+    # A torn read is bounded: a bad row raises, `cut_adjusted` never does and
+    # serves the series whole, as before CL-1442.
+    from adaptive_apex.runtime.durable_replace import read_shared_text
+    try:
+        text = read_shared_text(p, encoding="utf-8")
+    except OSError:
+        return []
+    rows = list(csv.DictReader(io.StringIO(text)))
     return [(r.effective_date, 1.0 / r.factor)
             for r in to_records(symbol, rows, recorded_at="") if r.factor]
 
@@ -237,7 +250,13 @@ def _session_closes(symbol: str, cache) -> Optional[Dict[str, float]]:
                 if v > 0 and math.isfinite(v):
                     out[str(r.get("date") or "")[:10]] = v   # ascending: last wins
             return out
-        return md._read_cached(p, parse)
+        # F70 / CL-1572: share-delete and lock-free, as `_ratio_records`.
+        from adaptive_apex.runtime.durable_replace import read_shared_text
+        try:
+            text = read_shared_text(p, encoding="utf-8")
+        except OSError:
+            return None
+        return parse(csv.DictReader(io.StringIO(text)))
     return None
 
 
