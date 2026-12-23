@@ -1,0 +1,16 @@
+FIX BLAST 1fb69bc29 -> b676cc8e1, run day 2026-12-23: 0 moved beyond noise, 0 appeared, 11 vanished, 0 set aside (before rc=0 5214.5s, after rc=0 6511.9s)
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F04-SHAPE-MAP-COVERAGE: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F10-LOOP-COST-INPUT: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F217-TIMING-LEAK-AND-ROLLING-HOLDOUT: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F218-GICS-MAP-VINTAGE: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F230-REJECTED-CELL-OUTCOMES: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F235-EXECUTION-DELAY-REFRESH: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F335-HANDOFF-SPAWN-DATE: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F337-DAILY-FIELD-READ: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F348-CROWDING-SWITCH-RULING: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F355-VERIFICATION-GATE-REACH: was SKIPPED
+  VANISHED  HC.governance.assignments.STOPPED_HOLDER.F62-BOUNDARY-OWNER-CALLERS: was SKIPPED
+  noise (flaps run to run): ARCH.append_only.launches.jsonl
+  code differing from 1fb69bc29: adaptive_apex/governance/accepted_reds.py, adaptive_apex/governance/gate_retirement.py, adaptive_apex/governance/release_gates.py, tests/test_cl1153_1274_f149.py, tests/test_cl1218_gate_retirement.py, tests/test_cl474_accepted_reds.py, tools/gate_census.py
+written: C:\dev\AdaptiveApex\wt-A4\artifacts\fix_blast\cl1218_2026-12-23.json
+rc=0

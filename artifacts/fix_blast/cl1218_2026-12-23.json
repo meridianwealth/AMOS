@@ -1,0 +1,55 @@
+{
+ "after": "b676cc8e",
+ "after_run": {
+  "rc": 0,
+  "seconds": 6511.9,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5329.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "b676cc8e1",
+ "appeared": [],
+ "base": "b676cc8e^",
+ "base_sha": "1fb69bc29",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision b676cc8e1",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5214.5,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/accepted_reds.py",
+  "adaptive_apex/governance/gate_retirement.py",
+  "adaptive_apex/governance/release_gates.py",
+  "tests/test_cl1153_1274_f149.py",
+  "tests/test_cl1218_gate_retirement.py",
+  "tests/test_cl474_accepted_reds.py",
+  "tools/gate_census.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl"
+ ],
+ "questions_after": 775,
+ "questions_before": 786,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": [
+  "HC.governance.assignments.STOPPED_HOLDER.F04-SHAPE-MAP-COVERAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F10-LOOP-COST-INPUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F218-GICS-MAP-VINTAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F230-REJECTED-CELL-OUTCOMES",
+  "HC.governance.assignments.STOPPED_HOLDER.F235-EXECUTION-DELAY-REFRESH",
+  "HC.governance.assignments.STOPPED_HOLDER.F335-HANDOFF-SPAWN-DATE",
+  "HC.governance.assignments.STOPPED_HOLDER.F337-DAILY-FIELD-READ",
+  "HC.governance.assignments.STOPPED_HOLDER.F348-CROWDING-SWITCH-RULING",
+  "HC.governance.assignments.STOPPED_HOLDER.F355-VERIFICATION-GATE-REACH",
+  "HC.governance.assignments.STOPPED_HOLDER.F62-BOUNDARY-OWNER-CALLERS"
+ ]
+}

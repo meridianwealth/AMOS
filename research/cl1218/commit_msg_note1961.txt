@@ -1,0 +1,5 @@
+Note under addendum 1961 (session A4, F118 / CL-1218): fix_blast of b676cc8e clean (exit 0, 0 moved, 0 appeared; 11 vanished all SKIPPED STOPPED_HOLDER rows of the live claims board); CL-1627 fixed at e6082110. Records committed.
+
+Tests: none run (ledger note; fix_blast record).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

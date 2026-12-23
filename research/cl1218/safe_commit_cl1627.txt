@@ -1,0 +1,18 @@
+base: 21222095a (the HEAD your claim recorded)
+  landing turn WAIT A4 safe_commit: 30 s; held by pid 74972 A10 safe_commit since 2026-12-23T21:14:37Z
+  landing turn WAIT A4 safe_commit: 60 s; held by pid 79636 A15 safe_commit since 2026-12-23T21:15:10Z
+  landing turn WAIT A4 safe_commit: 91 s; held by pid 79636 A15 safe_commit since 2026-12-23T21:15:10Z
+  landing turn WAIT A4 safe_commit: 121 s; held by pid 79636 A15 safe_commit since 2026-12-23T21:15:10Z
+  landing turn WAIT A4 safe_commit: 151 s; held by pid 31992 A10 safe_commit since 2026-12-23T21:17:05Z
+  landing turn WAIT A4 safe_commit: 181 s; held by pid 66320 A9 safe_commit since 2026-12-23T21:17:12Z
+  landing turn TAKEN after 185 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 37d25343b
+  research/cl1218/commit_msg_cl1627.txt  +5 -0  from worktree
+    bytes 0 -> 418, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/gate_census.py  +2 -0  from worktree  touches main
+    bytes 2,811 -> 2,908, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 30.5 s
+COMMITTED e6082110acbf82c0bea666d8bc587e3dd3b8ab1e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to e6082110a
+  shared tree research/cl1218/commit_msg_cl1627.txt: CREATED
+  shared tree tools/gate_census.py: MERGED
