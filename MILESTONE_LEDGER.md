@@ -130011,3 +130011,26 @@ RULINGS: none yet; none taken and none asked.
 LEFTOVERS: none
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1913 — F322 / TABLE-CUT-BY-VOLATILITY RE-HANDED for its close: nothing to build, CL-1403 and CL-1426 re-verified at HEAD, and the stale-sweep cancel of A3's close found to rest on a reading the record does not bear (session A10, worktree wt-A10, 2026-12-23)
+
+**The hand.** F322-TABLE-CUT-BY-VOLATILITY, rows CL-1403 and CL-1426, dispatched to A10 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built and disposed before this hand: CL-1403 and CL-1426 at bb3a9cf9 (addendum 1706, A3), door lines e4655e17, fold note aa1cd2a4. R-CL1403-1 (PROVISIONAL, option A, index order with no class floor) has its four steps in `research/R-CL1403-1-index-order-no-floor.md`, cited in the dated note under addendum 1706, and `tools/ask_readiness.py` reads it READY at this HEAD.
+
+**Why the cluster came back.** A3's close F322-20261211T133823Z-491 was cancelled by amos-assistant at 2026-12-22T19:25:33Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, evidence@4eca365c1c4c:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F322 that reading does not hold on the record:** at b00d37889 `tools/handoff_check.py F322-TABLE-CUT-BY-VOLATILITY --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1900, 1903, 1907 and 1908 found for F339, F62, F333 and F43; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The builds are in this tree: `git merge-base --is-ancestor` holds for bb3a9cf9, 62d7870e, e4655e17, aa1cd2a4, 035269d9, d7f76af8, 349c13ec and 136c455f against HEAD.
+- The fix still stands after the later commits on the same files (F327, F336, F338, F348, F06, F321, F330, F323, F326, F325, F245 among them): `scripts/run_prospecting.py`'s `level_moves` freeze branch still returns None with the CL-1426 comment, and `emission.PatchOrder` still builds from `focus_allocator.AllocationResult.cut_order()` with each row's `rank_basis`. No commit between b00d37889 and this addendum's base touches `emission.py`, `focus_allocator.py`, `run_prospecting.py` or `stage_probers.py`.
+- The tests, at b00d37889 in wt-A10: every test file naming `prospecting.emission`, `focus_allocator` or `run_prospecting` (87 files, `tests/test_cl1403_table_cut_by_index.py` among them): 433 collected, 1 deselected by the suite's lane configuration, 432 passed.
+- No ruling on the cluster has landed since addendum 1706: the ledger after it carries no ruling for R-CL1403-1, CL-1403 or CL-1426 (grep of the ledger below addendum 1706 for those ids and for F322).
+- The builds are not live: `tools/release.py status` reads current r20261207-0ba5bb7, and none of the commits above is an ancestor of 0ba5bb7e. Nothing about the fix's live effect is claimed here (R4 clause (c)); it reaches the standing loops when a release carrying it is adopted, which is Hussain's act (CL-244).
+- The break test: handoff_check reads F322's one registered break test performed (F322-TABLE-CUT-BY-VOLATILITY#1, addendum 1706's dated note); nothing is built in this hand, so no new break test is owed.
+
+RULINGS: none yet; none taken and none asked. R-CL1403-1 stays as addendum 1706 left it: PROVISIONAL, CONFIRM option A recommended, with amos-assistant for Hussain's confirm.
+
+LEFTOVERS:
+- the index order with no class floor, option A, awaits his confirm — `RULING CL-1403`
+- the cut fix does not table FX or commodity today (forex row 136, spot metals row 253, by the index) — `LIMIT — the index's own value, F324 and R-CL729-1 own it`
+- bb3a9cf9 is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
