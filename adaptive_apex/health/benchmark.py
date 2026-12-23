@@ -4281,6 +4281,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1597": "K07",
     # residual of settled CL-984 carried by no row (CL-1459)
     "CL-1598": "K07",
+    # a research read path writes lock sidecars beside live stores (CL-1442
+    # readers via the locked _read_cached)
+    "CL-1601": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
