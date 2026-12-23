@@ -130096,3 +130096,28 @@ LEFTOVERS:
 RULINGS: none yet. CL-1563 is engineering with no ruling, and there is no provisional.
 
 FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/fold_note.py`, `tests/test_cl1563_noted_reader_line.py`, `research/R-CL1563-noted-reader-line.md`, `research/data/R-CL1563/` (census and cost scripts and outputs, plants on head, focused, rerun), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1563 DONE), vault `05-build/open-items.md` (CL-1563 FIXED), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1916 — R-CL1520-1 (CL-1520) RULED by Hussain: O1, a §46.3 repair of the F70 gate's S9 plant, so that `trust_witness` plants both defences off. Also recorded: his correction of what "rule checker" meant (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant.*
+
+**R-CL1520-1.** Presented from A7's four-step note `research/R-CL1520-s9-plant-two-defences.md`, which read READY on `tools/ask_readiness.py` (prereg b7b066d3, results 302315f2; refetch 3/3 with 3 rows nobody could read verbatim; verify 19/19 with 9 leads and 1 unverifiable). It was put to him in plain words: the round-5d split fix added a second protection, so the planted fault that switches off one protection no longer turns the check red, and the fix is to plant both off, with each protection keeping its own unit plants. He asked: "has 1520 been wll researched and break tested?". He was told yes, with three caveats:
+(1) the three A-graded sources lean AGAINST a combined plant, which is weaker and hides its parts, and A7 departs from them on the ground that our gate is scored per invariant and each defence keeps its own unit plants;
+(2) the pre-registration was redone twice before the final run (prereg 3 at b7b066d3, GREEN on seeds 20270305 and 20270306), and the earlier rounds are in the note;
+(3) the assistant's earlier claim that a yes releases the parked R-CL1114-1 switch was wrong: the switch also waits on CL-1522.
+His answer, verbatim: *"yes"*.
+
+RULINGS: R-CL1520-1 (CL-1520) — RULED by Hussain, 2026-12-23: *"yes"*. O1 with O3's reporting, as the note's section 7 states it:
+- `trust_witness` plants BOTH defences off (`witness_unrescaled` False and `split_adjust._young_seam` False);
+- its R24 line is reworded to "neither the witness's rescale check nor the step's young hold stands: a young raw split reads ALREADY_ADJUSTED (S9)";
+- the single-defence GREEN is reported, deciding nothing;
+- no invariant, threshold or scope moves.
+It lands as its own §46.3 commit, never in the same act as a build (R3). The parked switch (`research/data/R-CL1520/switch_unlanded.patch`) still waits on CL-1522.
+
+**"Rule checker", answered.** Addendum 1914 recorded that the assistant would ask which "rule checker" he meant. Asked "did you mean the check that judges whether a strategy has a real edge?", he answered *"ys"*, then corrected it, verbatim: *"rule checker meant thepre registered set of shapes,families we have set which we test to capture edge"*. The research programme (CL-1565, F04-SHAPE-MAP-COVERAGE, A11) targets that set: `adaptive_apex/research/shape_family_map.py`, `config/theme_variants.yaml` via `theme_variants.py`, `family_scope.py` and the rule library. The existing judge stays the unchanged comparator. Additions to the set come to him as asks with evidence (a dated admission is a governance act).
+
+LEFTOVERS:
+- the parked R-CL1114-1 switch still waits on CL-1522 after this ruling — `CL-1522`
+- the sources' objection that a combined plant hides its parts is answered by the unit plants, not by the gate — `LIMIT — R-CL1520-1 §3`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
