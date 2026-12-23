@@ -130053,3 +130053,46 @@ LEFTOVERS:
 - R-CL77-2's phase period, returned with "three months is too much time" — `LIMIT — A9 re-asks`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1915 — F238 / CL-1563 FIXED at 3666a884: the readers outside the close read a cluster's fold note as committed at the working line, not from the caller's worktree (session A8, worktree wt-A8, 2026-12-23)
+
+**The row.** CL-1563 (logged by A8 through the door, vault 80e8e710, door lines 93ae9858): `handoff_check.noted_reader()` passed `repo=None`, so `noted_rows` -> `fold_note.check(cluster, root=REPO)` read the fold note FILE in whichever tree ran the tool. On 2026-12-23 the assistant's tree (HEAD d1709e87) read F03's queued close F03-20261222T235456Z-629 as *"REOPENED ... while CL-1506 is open"* and refused a hand, although the line's committed note (9b7441fc) disposed 1506.
+
+**Route (R4), answered at step 5, our own stores** (`research/R-CL1563-noted-reader-line.md`). The docstrings of `noted_reader` and `dispatcher.open_rows_reader` say "committed fold note", and the code read a working file. Asked about F03 at one moment, 19 of 32 worktrees gave a different answer from the line (4 read 1171, 1483 only; 15 carry no F03 note). Clause (a): the line's committed note and a tree's file are two owners that disagree. The cause is an **unbuilt intent**: CL-1019 said "committed" and read a file, which matched only while every caller was the live tree.
+
+**Built (3666a884).**
+- `handoff_check.line_notes()` reads every fold note committed at the working line's tip (`worktrees.working_line`, reused) in the live tree (`live_root.live_root`, reused). A worktree answers for its main tree, and a release answers for the tree its stamp names. It uses two git processes per reader (`ls-tree`, `cat-file --batch`), both at one commit.
+- `noted_reader` judges those notes through `noted_rows(..., line_notes_read=)`.
+- `fold_note.check` gains `text=`.
+- Check R inside a close is unchanged. It reads the tree it was handed, because a close judges its own head.
+
+**What the mechanism does that the check does not require.**
+- It reads the whole board at ONE commit per reader, so one pass is consistent across clusters.
+- It answers for a release as well. `releases/current` (0ba5bb7) carries 58 fold notes against the line's 115.
+- It RAISES when no line can be read, so `open_rows_reader` names the unread note in `unread` (R4 clause b) instead of silently reading every row open.
+
+**Classification.** Engineering, `needs_ruling: no`. No new number and no money, venue, universe or compliance act.
+
+**Proof.**
+- Plants `tests/test_cl1563_noted_reader_line.py`: 9 collected (new file, 0 before). On HEAD 5fe02409, 7 plants FAIL and 2 twins PASS (`research/data/R-CL1563/plants_on_head_5fe02409.txt`). With the fix, 9/9. Committed WITH the fix.
+- Focused (`tools/suite_time.py focused --base 5fe024097`): 901 collected; runs read 900 passed, 1 failed and 899 passed, 2 failed (`research/data/R-CL1563/focused_5fe02409.txt`). The 3 failing nodes (`test_cl609_cl610_label_accuracy` 1, `test_f91_session_accountability` 2) are git *"Permission denied"* / *"unable to write new index file"* in temp repos. Rerun serially: 3 passed (`rerun_3_nodes.txt`). ENV. The closure set is the close's to run.
+- Census (`research/data/R-CL1563/trees_read_alike.py`): before, 19 of 32 trees disagreed with the line; after, 32 of 32 read F03's 1171, 1483, 1506 alike.
+- Cost (`line_read_cost_2026-12-23.txt`): the first per-cluster design measured 467 ms a read (151.7 s for 325 clusters) on the loaded machine. One snapshot measured 0.72 s for the whole board.
+- Simulation leg: no figure, threshold or policy moves. The planted run and the census stand in.
+
+**Break-test, the seven items.**
+- No holdout, no hindsight labels, no cell N.
+- Trials: two designs, both named.
+- Cost: measured above.
+- A settled ruling it re-opens: none. CL-676's close reading is untouched.
+- A duplicate module: none. It reuses `working_line` and `live_root`.
+
+**Drill record.** `fix_loop.py take CL-1563` refused (*"not a live row in the queue (state absent); only the checker opens rows"*). The diagnosis and the contract are in the note, as CL-1109's and CL-1512's were.
+
+LEFTOVERS:
+* the dispatcher, stale reader and board read a fold note from the caller's tree: built in 3666a884. `FIXED CL-1563`
+* a session's own fold note reads undone to the dispatcher until it lands on the line, by design: the record is the landed note. `LIMIT — a fold is read at the working line only (CL-1563)`
+
+RULINGS: none yet. CL-1563 is engineering with no ruling, and there is no provisional.
+
+FILES. `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/fold_note.py`, `tests/test_cl1563_noted_reader_line.py`, `research/R-CL1563-noted-reader-line.md`, `research/data/R-CL1563/` (census and cost scripts and outputs, plants on head, focused, rerun), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1563 DONE), vault `05-build/open-items.md` (CL-1563 FIXED), `MILESTONE_LEDGER.md` (this addendum).
