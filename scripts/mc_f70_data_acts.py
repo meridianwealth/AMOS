@@ -164,7 +164,7 @@ R24 = {
         "--plant cut_after: a cut that keeps the matched bar serves the raw jump while the record is held (S7)",
         "--plant no_drop: with no deletion a print from the other side of an applied split serves two false split-size returns (S8)",
         "--plant drop_unclosed: a deletion that needs no step back takes bars from worlds with nothing stale (S8)",
-        "--plant trust_witness: a witness the vendor has not rescaled reads a raw split ALREADY_ADJUSTED (S9)",
+        "--plant trust_witness: neither the witness's rescale check nor the step's young hold stands: a young raw split reads ALREADY_ADJUSTED (S9)",
     ],
     "green": [
         "S1-S9, P1-P2, D: the shipped modules on the same planted worlds and the same temp cache",
@@ -933,7 +933,12 @@ def _apply_plant(name: str) -> None:
             return out
         sa.misplaced_prints = unclosed
     elif name == "trust_witness":
+        # CL-1520 (R-CL1520-1, RULED by Hussain 2026-12-23, ledger addendum 1916; a section 46.3 repair, landed
+        # alone): S9 has two defences since the round-5d split fix, the witness's rescale check and the step's
+        # young hold, so planting one alone no longer reds S9 with the step on. Both are planted off; each keeps
+        # its own unit plants in the suite (research/R-CL1520-s9-plant-two-defences.md sections 7 and 11).
         sa.witness_unrescaled = lambda witness, effective_date, e: False
+        sa._young_seam = lambda *a, **k: False
     elif name == "overlap_block":
         from adaptive_apex.series import presample as ps
         ps.CUT_AT_BOUNDARY = False
