@@ -1,0 +1,7 @@
+kraken_asset_pairs.json mtime 2026-12-23T00:29
+names still absent from the cached AssetPairs: 21 of 21
+data/loop_state/bg_progress.jsonl 554343 rows; dated rows on the 21 since 2026-12-10: 259 (undated rows on the 21, any day: 7403 ) {'2026-12-17': 7, '2026-12-18': 33, '2026-12-19': 21, '2026-12-20': 26, '2026-12-21': 19, '2026-12-22': 23} {'EOS': 39, 'XION': 30, 'NTRN': 30, 'KEY': 30, 'OMNI': 29, 'KP3R': 29, 'CKB': 19, 'CLV': 18}
+data/loop_state/bg_passes.jsonl 57 rows; dated rows on the 21 since 2026-12-10: 0 (undated rows on the 21, any day: 0 ) {} {}
+data/tester/registry.jsonl 49 rows; dated rows on the 21 since 2026-12-10: 0 (undated rows on the 21, any day: 0 ) {} {}
+data/loop_state/bg_parked.jsonl 459184 rows; dated rows on the 21 since 2026-12-10: 109 (undated rows on the 21, any day: 0 ) {'2026-12-17': 11, '2026-12-18': 16, '2026-12-19': 10, '2026-12-20': 8, '2026-12-21': 5, '2026-12-22': 11} {'EOS': 22, 'CLV': 15, 'XION': 11, 'KEY': 11, 'NTRN': 11, 'KP3R': 11, 'OMNI': 11, 'CKB': 9}
+[('gate', 205), ('toll gate', 43), ('infeasible window ex ante', 9), ('no data', 2)]
