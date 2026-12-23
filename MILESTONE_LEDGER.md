@@ -130534,3 +130534,47 @@ LEFTOVERS:
 * the code comments and docstrings that still say PROVISIONAL (`research/phase_ledger.py`, `scripts/run_phase_ledger.py`, the `phase_ledger` entry in `scripts/daemon_manager.py` LOOPS) — `CL-77 — corrected with dated notes in the week-key build`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1933 — F208 / CL-729 RE-HANDED for its close: nothing to build, the provisional build of addendum 1504 and its ratification under addendum 1542 re-verified at HEAD, and the stale-sweep cancel of A15's close -403 found to rest on a reading the record does not bear (session A2, worktree wt-A2, 2026-12-23)
+
+**The hand.** F208-ATTENTION-INDEX-SURROGATE#2, row CL-729, dispatched to A2 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: A15 built it PROVISIONAL at 5d1055b0 (addendum 1504, from `research/R-CL729-fresh-four-steps.md`); Hussain ratified R-CL729-1 among "the 20 that have gon through th four stp methods are all ratified" (addendum 1542). The fold note `adaptive_apex/governance/fold_notes/F208-ATTENTION-INDEX-SURROGATE.json` carries `"729": "DONE"`.
+
+**Why the cluster came back.** A15's close F208-20261202T170446Z-403 was cancelled by amos-assistant at 2026-12-22T19:20:56Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id in `data/governance/close_queue.jsonl`, evidence@45f245af3a11:data/governance/close_queue.jsonl) reads: *"the cluster has open rows, so this queued close is certain to fail R"*. **For F208 that reading does not hold on the record.** At a278c2aa0, `tools/handoff_check.py F208-ATTENTION-INDEX-SURROGATE --session A2 --no-tests` read `ok R every row folded` and `ok B board DONE`. Addendum 1918 found the same reading for F103. The only loss is the close's place in the queue; the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- **The build is in this tree.** `git merge-base --is-ancestor` holds for 5d1055b05 and 0b3270aca against HEAD (a278c2aa0).
+- **The register row.** The vault's `05-build/open-items.md` row CL-729 reads BUILT 2026-12-02, PROVISIONAL, with A13's dated note of 2026-12-22 (F345 / CL-1459): "Residual: none", the ratification of addendum 1542 and the adopted release as its basis. Not changed here.
+- **Later commits.** `git log 5d1055b05..HEAD` over the build's five paths (`pass_yield.py`, `attention_index.py`, `focus_allocator.py`, `scripts/run_prospecting.py`, `tests/test_cl729_fh_index.py`) lists 16 later commits, all by other rows (among them c3b9fec8e, A2, F338 / CL-1427; 05e789baa, A11, F348 / CL-1465; 1f6945f73, A14, F327 / CL-1407 and CL-1494). For that reason the tests were re-run here rather than taken from addendum 1504.
+- **The tests**, run at a278c2aa0 in wt-A2: the row file alone first, 12 collected, 12 passed; then every test file that names `pass_yield`, `attention_index`, `allocate_attention` or `focus_allocator` (21 files): 272 collected, 271 passed, 1 deselected by the suite's own lane selection. By file:
+  | File | Tests |
+  |---|---|
+  | `tests/test_cl729_fh_index.py` | 12 |
+  | `tests/test_attention_index.py` | 10 |
+  | `tests/test_cell_prediction.py` | 48 |
+  | `tests/test_cl1402_long_leg.py` | 13 |
+  | `tests/test_cl1403_table_cut_by_index.py` | 15 |
+  | `tests/test_cl1404_cold_start_class_key.py` | 10 |
+  | `tests/test_cl1406_unmetered_cost.py` | 11 |
+  | `tests/test_cl1407_attention_ladder.py` | 13 |
+  | `tests/test_cl1408_learner_report.py` | 12 |
+  | `tests/test_cl1411_1435_shadow_slice.py` | 11 |
+  | `tests/test_cl1417_table_row_provenance.py` | 17 |
+  | `tests/test_cl1427_cold_start_seed_recorded.py` | 8 |
+  | `tests/test_cl1433_diversification.py` | 9 |
+  | `tests/test_cl1436_crowding_wired.py` | 6 |
+  | `tests/test_cl1465_crowding_switched_on.py` | 5 |
+  | `tests/test_cl381_learned_gate.py` | 16 |
+  | `tests/test_cl718_comparator_d.py` | 18 |
+  | `tests/test_cl732_loop_readers_through_lines.py` | 9 |
+  | `tests/test_f170_shadow_promotion_applied.py` | 8 |
+  | `tests/test_presence_records.py` | 8 |
+  | `tests/test_prospecting_allocation.py` | 12 |
+- **Rulings.** R-CL729-1 is RATIFIED (addendum 1542). Later ledger mentions of R-CL729-1 (under addenda for F322 / CL-1403) name it only as the owner of the index's value in a LIMIT; none re-opens it.
+- **The build is in the running release.** `tools/release.py status` reads current r20261207-0ba5bb7, and `git merge-base --is-ancestor` holds for 5d1055b05 and 0b3270aca against 0ba5bb7e. Its live effect is not measured here: this hand reads no live index or fit store (R4 clause (c)).
+- **The break test.** handoff_check reads no break test registered for F208 (R-CL881-1, advisory). This hand builds nothing, so it owes no new break test; the build's own break-test is section 3 of the four-step note.
+
+RULINGS: none yet; none taken and none asked.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, config, test or vault file changed.
+
+LEFTOVERS: none
