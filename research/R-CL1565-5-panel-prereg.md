@@ -137,3 +137,22 @@ measured DE is itself the finding (the panel is less independent than its count)
 
 One seed (`--seed`, fixed 20261223) for pair sampling and synthetic panels;
 `--run-on` is the recorded day; no clock in any path.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real result is read
+
+Gate `scripts/mc_cl1565_panel.py` at 273c405a8, seed 20261223; records
+`research/data/R-CL1565-5/gate_first_run_273c405a8.json` and
+`research/data/R-CL1565-5/plants_first_run_273c405a8.json`.
+
+- **GREEN.** KP1 null rejection rate 0.075 against the bar 0.096 (200 panels,
+  ρ 0.05); KP2 detection 1.00 at a planted 0.10 gain (ρ 0.002); KP3 0 of 1,038
+  test spans past the boundary; KP4 0 series charged zero.
+- **Plants all RED:** iid-se 0.61 rejection (KP1); read-holdout 1,038 violations
+  (KP3); zero-imputed 994 series charged zero (KP4).
+- **Reading of KP1:** 0.075 is inside the bar but above the nominal 0.05: the Kish
+  widening with an estimated ρ̄ is slightly liberal at ρ 0.05. The verdict's bar is
+  |t_adj| 2.73, not 1.96, so this does not move a reading; it is named so that a
+  borderline t_adj near 2.73 is read with it in mind. Not re-tuned.
+- **Panel as built (derived from data, registry as of 2026-12-23):** 1,348 cached
+  series, panel N 1,038 (US 666, FX 155, CC 140, NONUS 77), 44 registry-priced;
+  same-kind medians US 21.2, FX 17.0, CC 180.0, NONUS 33.8 bps round trip.

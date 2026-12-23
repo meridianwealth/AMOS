@@ -1,0 +1,64 @@
+{
+ "R24": {
+  "green": [
+   "the same panels, the same seed, no flag: KP1-KP4 OK, exit 0."
+  ],
+  "red": [
+   "--plant-iid-se: the design effect is forced to 1, so cross-series correlation is ignored. KP1 RED - the null rejection rate on panels with rho 0.05 exceeds 0.05 + 3 binomial se.",
+   "--plant-read-holdout: the test span is the holdout [dev, n). KP3 RED - test spans end after the development boundary.",
+   "--plant-zero-imputed: an unpriced series is charged 0. KP4 RED - a series is charged nothing."
+  ],
+  "same_path": "`_design_effect` is the one function widening the se; `_test_span` the one naming the span read; `_imputed_cost` the one charging an unpriced series. A plant rebinds exactly one at module level and restores it in a finally block.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  }
+ },
+ "gate": {
+  "KP1": {
+   "bar": 0.0962,
+   "ok": true,
+   "rejection_rate": 0.075
+  },
+  "KP2": {
+   "detection_rate": 1.0,
+   "ok": true
+  },
+  "KP3": {
+   "ok": true,
+   "violations": 0
+  },
+  "KP4": {
+   "charged_zero": 0,
+   "ok": true
+  },
+  "green": true
+ },
+ "panel": {
+  "N_panel": 1038,
+  "by_kind": {
+   "CC": 140,
+   "FX": 155,
+   "NONUS": 77,
+   "US": 666
+  },
+  "cached_series": 1348,
+  "medians": {
+   "CC": 0.018,
+   "FX": 0.0017,
+   "NONUS": 0.003375,
+   "US": 0.002117
+  },
+  "priced_counts": {
+   "CC": 2,
+   "FX": 5,
+   "NONUS": 13,
+   "US": 29
+  },
+  "priced_in_panel": 44
+ },
+ "run_on": "2026-12-23",
+ "seed": 20261223
+}
