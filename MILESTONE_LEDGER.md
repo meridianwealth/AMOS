@@ -132115,3 +132115,16 @@ LEFTOVERS:
 RULINGS: none yet. CL-1626 is engineering with no ruling, and there is no provisional.
 
 FILES. `tools/fold_clusters.py`, `adaptive_apex/governance/fold_note.py`, `adaptive_apex/governance/handoff_check.py`, `tests/test_cl1626_fold_note_read.py`, `research/R-CL1626-fold-note-read.md`, `research/data/R-CL1626/` (plants on head, focused, reruns, before and after counts, status headers, notes census), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1626 DONE), vault `05-build/open-items.md` (CL-1626 FIXED; lands under its own claim, which waits behind A13/F345), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1980 — R-CL1629-1 (CL-1629) RULED by Hussain: the backup guard may ACKNOWLEDGE an exact private-id hit, and the three hits of 2026-12-23 are acknowledged so tonight's push runs (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A2's four-step note `research/R-CL1629-1-acknowledge-private-id-hits.md`, which read READY on `tools/ask_readiness.py` (prereg 6d155da6, results 3ef10ed2; gate `scripts/mc_r_cl1629_1_ack.py` PASS). Before the ask he was asked "have you made the GitHub mirror private yet?" and answered "yes" (about 20:40Z), so O1 of R-CL1129-1 is done on his word. Put to him first as two acts on one yes: (1) let the backup check's acknowledge route take a private-id hit, exact entries only, which amends O3 of addendum 1863 ("never acknowledged"); (2) acknowledge exactly vault e16543a6 05-build/open-items.md line 702 and code 04a8a99a8 research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md lines 132 and 702; with the worked example that a new hit on any other line still refuses, and that both remotes already carry the value. He asked for plain words and was told: "Every night, a copy of the code and the vault goes up to GitLab as an off-machine backup ... The check has no way to say 'I know about this one, let it through' for an account number. A2 wants to add that, and then let through only these three exact lines. Everything else stays blocked ... Yes: tonight's backup runs. No: no off-machine backup until you say otherwise." His answer, verbatim: "yes for tonights back up".*
+
+RULINGS: R-CL1629-1 (CL-1629) — RULED by Hussain, 2026-12-23: *"yes for tonights back up"* (both acts as presented: `backup.validate_acknowledged` admits kind private_id for exact entries only, amending O3 of addendum 1863 to that extent, and the three exact hits e16543a6 05-build/open-items.md:702, 04a8a99a8 research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md:132 and :702 are ACKNOWLEDGED. Engineering masks the X03 and CL-102 vault cells forward and adds a commit-time refusal of the id, as stated with the ask.)
+
+**Basis.** No new figure. The mirror being private rests on his own answer in this sitting, which no other record carries (V1 UNVERIFIABLE, listed in the ask). The gate proves the entries pass exactly the three hits and 12/12 perturbed entries still refuse; it did not run G1/G5, so it does not prove the push then succeeds.
+
+LEFTOVERS:
+- build the admit, write the three Acknowledged entries, mask the two vault cells forward, add the commit-time refusal, and confirm tonight's push — `CL-1629`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
