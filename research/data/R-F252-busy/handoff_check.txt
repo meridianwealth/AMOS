@@ -1,0 +1,8 @@
+HANDOFF CHECK F252-HANDSOFF-LAUNCHER (session A15, HEAD 31b2fb883): FAIL
+  BAD R  open row(s) ['CL-1572', 'CL-1573', 'CL-1623', 'CL-1630', 'CL-1631', 'CL-1632', 'CL-1635', 'CL-1636']
+  BAD B  the board does not read the cluster DONE
+  BAD T  541 test file(s) selected, NOT RUN
+  ok  A  addendum 1983, 10 cited commit(s) at HEAD; 0 self-resolved reading(s) and 2 provisional claim note(s), each on a note READY now
+  ok  L  6 line(s), each tagged
+  ok  H  report received 2026-12-23
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F252-HANDSOFF-LAUNCHER registered NO break test in the lens record; FIX_DRILL step 14 asks for one (tools/breaktest_register.py prescribe)

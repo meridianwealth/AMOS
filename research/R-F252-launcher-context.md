@@ -236,3 +236,12 @@ state row; HELD after a failed start until a newer row; the same `NIGHT_CAP` / `
 number: the 10-minute floor is `IDLE_S`, the caps are R-CL935-1's as raised by addendum 1881. Plants RED on HEAD
 f5e4315f (`research/data/R-F252-busy/revive_plants_on_head.txt`); 50/50 on the two launcher files; read-only on the
 live stores no session is without an agent now (`revive_readonly_live.txt`).
+
+### Break test F252-HANDSOFF-LAUNCHER#1
+- attack the check's own claim :: `research/data/R-F252-busy/cl1632_plants_on_head.txt` (my own CL-1632 locus, waiters_on, measured wrong against A4's recorded holders and corrected in addendum 1983) and `research/data/R-F252-busy/nudge_readonly_live.txt` (the nudge read against the live stores before it ran)
+- include files I did not write :: `research/data/R-F252-busy/focused_cl1632.txt` (500 tests over fold_claims' importers, among them tests/test_cl926_release_tells_waiters.py and tests/test_cl1603_dead_waiter.py, written by other sessions)
+- vary the world size :: NOT PERFORMED (no fitted or sampled quantity; each mechanism is a deterministic reading of one record)
+- try the obvious fix and show it is wrong :: `research/R-F252-launcher-context.md` dated addition ~20:50Z (the obvious CL-1632 fix, widening waiters_on, would change nothing: A4's wait rows already name A3; the gap was release's active-only branch)
+- run it where I did not write the tests :: `research/data/R-F252-busy/focused_a11.txt` and `research/data/R-F252-busy/focused_revive.txt` (each run the store-write census tests/test_f200_append_census.py, not mine)
+- reproduce on the unchanged code first :: `research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt`, `research/data/R-F252-busy/a11_plants_on_head.txt`, `research/data/R-F252-busy/revive_plants_on_head.txt`
+- walk it on the AST, not on a string :: NOT PERFORMED (no check here reads source text)
