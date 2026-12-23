@@ -3273,7 +3273,7 @@ CLUSTERS = (
     Cluster(
         key="F345-SETTLED-RESIDUAL-BACKLOG",
         mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
-        rows=("1459", "1514", "1515", "1516", "1524", "1525", "1526", "1527", "1528", "1529", "1530", "1531", "1532", "1533", "1534", "1535", "1536", "1537", "1538", "1539", "1540", "1541", "1542", "1543", "1544", "1545", "1546", "1547"),
+        rows=("1459", "1514", "1515", "1516", "1524", "1525", "1526", "1527", "1528", "1529", "1530", "1531", "1532", "1533", "1534", "1535", "1536", "1537", "1538", "1539", "1540", "1541", "1542", "1543", "1544", "1545", "1546", "1547", "1562"),
         founded_on=("1459",),
         files=("adaptive_apex/governance/register_schema.py",),
         tier=3,

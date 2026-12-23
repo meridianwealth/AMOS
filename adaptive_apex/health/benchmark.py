@@ -4202,6 +4202,8 @@ FAULT_CLASS: Dict[str, str] = {
     # fix_blast names its record by run day and truncates it, so a same-day
     # run replaces a committed record (measured, A13's b3dc8413)
     "CL-1561": "K05",
+    # the provisionals confirm reader binds by addendum number only
+    "CL-1562": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
