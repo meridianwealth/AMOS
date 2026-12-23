@@ -129954,3 +129954,27 @@ LEFTOVERS:
 RULINGS: none yet. CL-1237 needs no ruling (its cell reads no). No PROVISIONAL.
 
 FILES. `adaptive_apex/health/artifact_records.py`, `tests/test_cl1237_artifact_records_repaired.py`, `research/R-CL1237-artifact-records-repaired.md`, `research/cl1237/measure_cl1237_repairs.py`, `research/cl1237/measure_cl1237_repairs.out` (cdf95b97); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1911 — R-CL1085-1 (CL-1085) RULED by Hussain: the recommendation as restated for every class (§14, as §16's results left it). The ruled exit and operator door are wired into every live sender behind a per-sender switch that is OFF until he turns it on; stops rest at the venue at the strategy's own distance; equities and FX are sized for the measured gap (I2), crypto takes the wider stop at a smaller size (I3) (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A9's four-step note `research/R-CL1085-1-four-steps.md`, which read READY on `tools/ask_readiness.py`. It was put to him in plain words, then again with a worked example: a £1,000 buy with a 2% stop is meant to lose at most £20, but an overnight gap of 6% loses £60, about 1 trade in 10 in shares; the fix is to buy about £370 so that a gap still loses about £20, with smaller wins too. He asked for the current state, and was told that today no live sender places any stop (live_bot.py drops stop_bps; the Kraken adapter refuses every type but MKT and LIMIT), and that nothing trades live (no live order journaled; T2 0 of 49 ready). He then asked "are you sure youve looked properly when you said nobody is hunting our stop losses?". The assistant RETRACTED its own wording: what was measured is that the market does not sweep computed crowd levels and reverse, on equities and FX at a daily grain only and on small samples (crypto 5, US equities 5 to 7, FX 8). Nothing measured predation on OUR stops, since none has rested, and the party that holds a resting stop (Kraken, IBKR, the FX dealer) can see it, which price data cannot test. He asked what the game theory of trading teaches, and was given general background, marked as not source-checked: predatory trading needs knowledge of forced flow, a holder of the order has a conflict of interest, revealing less is safer, informed counterparties cost the uninformed, and predation must pay, so small size is protection. The trade-off was named: a venue-held stop protects a dead bot but is visible to its holder, and neither form protects against a gap. His answer, verbatim: "okay accepted".*
+
+RULINGS: R-CL1085-1 (CL-1085) — RULED by Hussain, 2026-12-23: *"okay accepted"*. The recommendation, as §14 restates it and §16's results leave it:
+A — A3 + A1: one switch per sender, OFF by default, refuses every live entry while off; turning it on is his act.
+B — B2: a halt, a suspension and the dead-man spare a resting protective stop.
+C — C2: a restart reads the stop's state from the venue or broker by client id.
+D — replaced: every live sender (LiveBot on Kraken, T2 and the bar loop on IBKR, FX), each resting its stop where its venue holds it.
+E — E1: the operator command runs separately, under the account lock.
+F — F1: stop_bps 0.0 means no stop rule, so no live entry.
+G — per class: Kraken index trigger with a stop-loss market order; IBKR default Last on a simulated stop for US equities; IBKR default bid/ask for FX.
+H — H1: the strategy's own distance from our entry. The round-number provision is DROPPED, as §16's T2 found.
+I — I2 for equities and FX, sizing for the class's measured p95 gap overshoot, at the stated cost (about 37% of I1's size in equities and 19% in FX, with expected P&L per unit of budget falling in proportion); I3 for crypto only.
+J — not built.
+The gate record `artifacts/mc_cl1085_crowd_levels.json` reads RED on the gate's float-equality defect (§16), shown by the post-hoc tolerance reading; no criterion was changed. A switch being built is not a switch turned on: no sender places a stop live until he turns its switch on.
+
+LEFTOVERS:
+- predation by the party holding a resting stop (venue, broker or FX dealer) is not measured, and price data cannot measure it — `LIMIT — named to him at the ruling`
+- the gate's breach test counts a stop filled exactly at its level as a breach (float equality); its own plant at the budget is owed — `CL-1085`
+- equities and FX crowd-level reads are daily-grain and cannot see an intraday sweep — `LIMIT — §12.2`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
