@@ -130367,3 +130367,43 @@ FILES:
 - `artifacts/cl1565_sim1/`, `artifacts/cl1565_sim2/`, `artifacts/cl1565_sim3/`
 - `adaptive_apex/health/benchmark.py` (FAULT_CLASS), `tools/fold_clusters.py` (CLUSTERS)
 - `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 1928 — F327 / CL-1407, CL-1408, CL-1409, CL-1494 BUILT PROVISIONAL: the attention ladder runs L0 and L1 with every L2 climb held on the record and P-R40's drop applied; every fabric learner is recorded each tick and fed to nothing; the manual lane gets its writer (session A14, worktree wt-A14, 2026-12-22)
+
+**Hand.** F327-ATTENTION-LADDER-UNWIRED#4, handed to A14 by the dispatcher at A14's F247 close submit (batch B-2026-12-22, Hussain "batch approved"). Rows CL-1407, CL-1408, CL-1409 (the PIN/PARK/LIFT writer, the open part), CL-1494; CL-1410 was FIXED by A15 at 2de4ca16. The previous hand (A15) left three READY four-step notes asked and unruled, and a writer parked uncommitted. Claimed `--provisional research/R-CL1407-1-attention-ladder.md` at 7fb6fec5e after amos-assistant cleared the word-only kept kinds (CL-1407 cells fded4038f821; CL-1408 cells 38138c38c408: "allocation" is attention allocation, and the Sharia screening yield is recorded only).
+
+**The gaps (R3).**
+- CL-1407: `level_move` and `light_scan` had no production caller; every LOOK was `sentinel` or `hand_off`; focus was a top-8 cut with no level, no cost step, no hysteresis, no measured level cost ratio.
+- CL-1494: P-R40's `drop_attention_level` was written per stamp class and read by nothing, because no per-patch level existed.
+- CL-1408: the change detector, `derived_discount`, the ready rate, the screening yield and the tier grid were each built and none was on the tick's path; every index basis said "SW-UCB form" of a window that does not exist.
+- CL-1409: nothing wrote a lane row, and a PARK could only be undone by a PIN to the top.
+
+**Built.**
+- d855fc84 (CL-1409, R-CL1409-1 O2 refined, A15's parked build landed): `tools/manual_lane.py`, `FabricEvent.LIFT`, the lane block's `authority`.
+- 1f6945f7 (CL-1407 + CL-1494, R-CL1407-1 O2c refined): `adaptive_apex/prospecting/attention_ladder.py` (new), `level_move(step_into=)` (None keeps the shipped rule), the tick call after `allocate_attention` under the `level_moves` freeze.
+- 5438ef61 (CL-1408, R-CL1408-1 "record all, feed none, calibrate"): `adaptive_apex/prospecting/learner_report.py` (new), `page_hinkley_flags(lam=)` (default the shipped 0.05), the index basis "SW-UCB form with NO window", the tick writing `data/prospecting/learner_report.json` and one tier grid row a phase to `data/prospecting/tier_grid_history.jsonl` (both ignored live stores; the tier grid store is absent until the first tick on this code: evidence@68eb5947c20e:data/prospecting/tier_grid_history.jsonl).
+
+**Two choices of this build, stated (no new number).** (1) CL-1494's drop applies when EVERY stamped table row of a patch is in a flagged class: a stamp class is per instrument and the level per patch, and any smaller share would be a number with no basis; the share is recorded whenever any member is flagged. No class is flagged today, so it is inert now. (2) The ready rate's shrinkage strength is derived each tick by the method of moments over the rated patches (Efron 2010, S4 of the note), not chosen; where the moments identify none, nothing is shrunk, said.
+
+**What the mechanism does that the check does not require (R3).** The ladder records what each L1 look spent and found, holds every L2 climb on the record with its reason and measures the L1/L0 cost ratio in a deterministic unit; C-D3 asks only one level a tick. The learner report puts every learner's figure on calibrated inputs on the record each tick, so the boundary ruling decides on a phase of record; the contract rows ask for the feeds.
+
+**Measured on the live stores, read-only (derived from data).**
+- Ladder (`research/data/R-CL1407-1/live_ladder_measure_2026-12-22.txt`): replaying the last 30 ticks' INDEX_VALUE rows, 15 to 19 of 43 patches sit at L1 a tick (the note's gate: about 14); no P-R40 class flagged.
+- Learners (`research/data/R-CL1408/live_report_measure_2026-12-22.txt`): 173,920 ledger rows; calibrated lambda 12.8 (the gate's median), 4 alarm instants in 111 days, gamma 0.953, window 22.9 days; the shipped lambda 0.05 gives 104 instants, gamma 0.758. Ready rate with proposals apart: pool 0.884, derived strength 0.61 over 18 rated patches; crypto/global/board-admitted reads 0.52 where the shipped fold (proposals as not-ready) reads 0.036.
+
+**Proof.**
+- Plants: CL-1409 10 RED on HEAD 7fb6fec5, 16/16 after (with the lane-shown tests). CL-1407 + CL-1494: collection fails on pure HEAD; with only the new module added, 11 of 13 RED (P-JUMP, P-NOHOLD, P-NOBAND, P-ONESTEP, P-SILENT, P-LEDGER, P-DROP, P-WIRE and three twins); 13/13 after. CL-1408: collection fails on pure HEAD; with only the new module added, 6 of 12 RED (P-SHIPPED, P-SUM, the calibration twin, P-BASIS, P-WIRE, the default twin); 12/12 after. Records under `research/data/R-CL1407-1/`, `research/data/R-CL1408/`, `research/data/R-CL1409-1/`.
+- Simulation legs: the three notes' gates, unchanged (mc_r_cl1407_1_ladder GREEN, mc_r_cl1409_1_lane_writer GREEN, mc_r_cl1408_1_detector RED on K2 as recorded, recommendation stands).
+- Focused (all F327 paths, `tools/suite_time.py focused`): 595 collected, 595 passed; live lane: 2 collected, 2 passed (`research/data/R-F327/focused_all_a14.txt`). The CL-1409 commit's own focused set: 377 collected, 377 passed; live lane 2/2 (`research/data/R-CL1409-1/focused_build_a14.txt`).
+- `scripts/fix_blast.py --commit d855fc84`: 0 moved beyond noise, 1 appeared, 0 vanished. The appearance is `HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED: SKIPPED`, a board-state check on another cluster's holder, not this code. The blasts of 1f6945f7 and 5438ef61 run about two hours each and are still running; their lines follow under this addendum as a dated note.
+
+RULINGS: none given. R-CL1407-1 (O2c ladder), R-CL1408-1 (record all, feed none) and R-CL1409-1 (who may write a PIN, PARK or LIFT) are READY and asked of Hussain through amos-assistant; this build stands on them PROVISIONALLY (F272 / CL-1043), and the two choices above are routed to amos-assistant with this report.
+
+LEFTOVERS:
+- Each learner feed (gamma, the shrunk ready rate, the screening yield) is a ruling at the phase boundary on the recorded figures. `OPEN - R-CL1408-1, asked`
+- The calibrated detector is blind to most real jumps on three-member yields; a detector on a less coarse signal is not built. `OPEN - R-CL1408-1 section 10, stated limit`
+- C-D5 is met only vacuously: no availability probe and no L2 machinery exist. `LIMIT - R-CL1407-1 stated limit`
+- The L1 finding feeds nothing until a ruling lets the index read it. `LIMIT - R-CL1407-1 stated limit`
+- The linkage 0.85 cuts nothing on patch baskets. `OPEN - CL-1408 (R-CL1409-taxonomy-importer)`
+
+FILES. Build d855fc84: `tools/manual_lane.py` (new), `adaptive_apex/prospecting/emission.py`, `adaptive_apex/prospecting/fabric_ledger.py`, `tests/test_cl1409_lane_writer.py` (new), `research/data/R-CL1409-1/`. Build 1f6945f7: `adaptive_apex/prospecting/attention_ladder.py` (new), `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `tests/test_cl1407_attention_ladder.py` (new), `research/data/R-CL1407-1/`, `research/data/R-F327/focused_all_a14.txt`. Build 5438ef61: `adaptive_apex/prospecting/learner_report.py` (new), `adaptive_apex/prospecting/change_detector.py`, `adaptive_apex/prospecting/attention_index.py`, `scripts/run_prospecting.py`, `.gitignore`, `tests/test_cl1408_learner_report.py` (new), `research/data/R-CL1408/`. Vault `05-build/open-items.md` (the four Status cells). `MILESTONE_LEDGER.md` (this addendum).
