@@ -14,7 +14,9 @@ Base 840f4597 (wt-A7, 2026-12-23 ~23:10Z). Hand: F140-CLOSE-COST, dispatched 202
 station 3 (held by the build order, not by a ruling)": F21-GOVERNANCE-TOOLING is ALONE and building. This note
 carries the research; nothing is built while the hold stands.
 
-**Four-step: step 1 of 4**
+~~**Four-step: step 1 of 4**~~ *(struck 2026-12-23: step 2 landed, section 3)*
+
+**Four-step: step 2 of 4**
 
 ## 1. Route (R4)
 
@@ -110,3 +112,39 @@ The options:
   decides, never the selector); (4) `test_cl1104_scheduled_store_writes` (24 UNKNOWN) walks by import reach, which
   no scanner reads: its reds are the store-census leg's, still to measure.
 - **O5, `--scanners` on in the builder's focused set.** Broken as before: it reverses 24e394f9.
+
+## 3. Step 2: sources, fetched and quoted from full text
+
+A research leg (research-leg agent, 2026-12-23) read each row below. The first round's section 6 rows (Zhu et al.
+2019, Shi et al. 2019, Legunsen et al. 2016, Rattle, testmon) stand for selecting tests that read files and are
+not repeated.
+
+**Q: when a culprit finder filters the commits it bisects by what the failing test reaches, what does it save and
+what does it miss when the filter cannot see a dependency?**
+
+| Grade | Source | Finding (verbatim excerpt) | Scope |
+|---|---|---|---|
+| A (unreplicated, one group) | An, Hong, Kim, Yoo, "Fonte", ICSE 2023, https://arxiv.org/html/2212.06376v3 (PRIMARY, full text) | Filter: "filtering out any commit that is not related to the evolution of code elements covered by the failing tests." Saving: "the size of search space can be reduced to 7% of its original size using only the coverage of the failing tests". Limit: "Fonte does not generalise to bugs that are caused by non-executable files, such as configuration changes." | Java, Defects4J, run-time coverage. No count of true culprits the filter dropped. Says nothing of files read by glob or listing. |
+| A (unreplicated, industry track, one site) | Henderson, Dorward, Nickell, Johnston, Kondareddy, "Flake Aware Culprit Finding", ICST 2023, doi 10.1109/ICST57152.2023.00041, https://hackthology.com/flake-aware-culprit-finding.html (PRIMARY, author's full text) | "That set is filtered to remove tests that haven't been affected by a change to themselves or a build level dependency"; distance is a prior, not an exclusion: "the suspects with files closer to the test have a higher probability of being the culprit". | Google. Filters which TESTS run; not shown to drop versions from the bisection range. Data files not mentioned. |
+| E (preprint, not peer-reviewed; argues the other way on static safety) | Wang, Pradel, Liu, "Names Are All You Need: Effective and Safe RTS for Python", arXiv 2605.25356 (2026), https://arxiv.org/html/2605.25356v1 (PRIMARY, first 100,000 of 106,214 characters read) | "BabelRTS is safe for 76.6% of commits"; cause: "runtime plugin loading via importlib, which BabelRTS's static-only analysis cannot capture." | Python, 500 commits, 10 projects. Ground truth is modified functions only, so a data file or a new file in a folder cannot register as a miss: an upper bound on safety for our case. Test selection, not culprit finding. |
+
+**NOT USED (full text not readable this session; asked for through amos-assistant):** An & Yoo, ESEC/FSE 2021,
+doi 10.1145/3468264.3473129 (ACM 403; Semantic Scholar lists it closed). **This matters:** `research/R-CL599-close-
+results-reach.md` line 32 grades it A- and rests the narrow filter on it ("code commits enter the timeline only when
+`test_select` selects the test from their paths"); its 87.6% figure reaches this note only second-hand, through
+Fonte. Najafi, Rigby, Shang, ESEC/FSE 2019, doi 10.1145/3338906.3338944 (PDF did not decode).
+
+**Decided on A:** filtering a culprit search by what the failing test reaches saves most of the search (Fonte, 93%
+of the commit space), and the filter is only as safe as its view of the test's dependencies: Fonte states it does
+not reach non-executable files. Henderson's design ranks suspects by distance rather than dropping them, which
+leans against an exclusion the filter cannot justify. No source read measures culprits missed through glob or
+listing reads: that leg rests on our own measurement (section 2 (ii), 5 of 6 known culprits dropped by the narrow
+filter). The opposing preprint (E) says static-only selection is unsafe in Python where loading happens at run
+time; it is shaped, not decided on.
+
+**Reconciliation, so far.** Code (what runs): the finder filters by import closure; check T selects by closure plus
+folder scans. Vault (what was ruled): CL-599's design cites a coverage filter (An & Yoo) and declares the UNKNOWN
+consequence; CL-677 widened check T only; 24e394f9 keeps scanners off in the builder's set. Research: a reach filter
+is right in kind and must see what the test reads. The disagreement is an **unbuilt intent**: CL-599 meant the
+filter to be "what the failing test reaches" (its own source's criterion), and built it as import closure, which
+for a census is not what the test reaches; CL-677 then built the folder reach for T and not for the finder.
