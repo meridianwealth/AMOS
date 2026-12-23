@@ -132258,3 +132258,17 @@ FILES. `adaptive_apex/governance/backup.py`, `tools/safe_commit.py`, `scripts/mc
 `research/R-CL1629-1-acknowledge-private-id-hits.md` (+ `.refetch.json`, `.verify.json`),
 `research/data/R-CL1629-1/`, `artifacts/R-CL1629-1/gate_2026-12-23.json`, vault `05-build/open-items.md`,
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1986 — RULED by Hussain: the health nightly's time limit is raised from three hours to FIVE (PT5H), amending CL-434 (A); the change to the scheduled task is his act at an elevated prompt (F275 / CL-1633 context; session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. While R-CL1633-1 (A9, `research/R-CL1633-nightly-step-budget.md`, READY at fe249e6f) was before him, he asked "what is the set time limit?" and was told: three hours, the scheduled task "AMOS Health Checker Nightly"'s ExecutionTimeLimit PT3H set by CL-434 (A) (addendum 954); 17 stamped nights 2026-12-04 to 12-23, median 4992 s, longest 7516 s (12-23, leaving 3284 s), none cut, the median night reaching PT3H in about 81 days at the current trend. He asked "why do we have a time limit?" and was told: it stops a hung or crawling night from running into the day holding CPU and locks, overlapping the next night, and failing without a clean signal; CL-726's bound ends the run at it, and a cut loses the tail steps, the pager among them. His answer, verbatim: "set th time limit to 5 hours".*
+
+RULINGS: nightly time limit — RULED by Hussain, 2026-12-23: *"set th time limit to 5 hours"* (the scheduled task "AMOS Health Checker Nightly" ExecutionTimeLimit goes from PT3H to PT5H, amending CL-434 (A). The task change is his act at an elevated prompt. CL-726's bound reads the task's own limit through `adaptive_apex/health/nightly_task.py` (`limit_seconds`, `arm_bound`), so the run's own stop follows the task's value with no code change. R-CL1633-1 itself, whether to add Option F's AMBER and at what share of the limit, is NOT answered by this ruling and stays before him.)
+
+**Basis.** Five hours is his figure, chosen a priori by him. Stated with it: the nightly starts at 02:30 and "AMOS Nightly Backup" at 05:30 (both read from `schtasks` 2026-12-23), so a night longer than three hours now overlaps the backup, as one of exactly three hours already could.
+
+LEFTOVERS:
+- his elevated-prompt act to set PT5H, then a read of the task's limit to confirm it — `CL-434`
+- R-CL1633-1 (Option F, AMBER at a share of the limit), re-read against PT5H, still before him — `CL-1633`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
