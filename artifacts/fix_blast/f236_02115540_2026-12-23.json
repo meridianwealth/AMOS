@@ -1,0 +1,65 @@
+{
+ "after": "021155402",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4191.7,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4832.7,
+  "stderr_tail": ""
+ },
+ "after_sha": "021155402",
+ "appeared": [
+  "HC.governance.assignments.STOPPED_HOLDER.F04-SHAPE-MAP-COVERAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F10-LOOP-COST-INPUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F174-SWING-OVERLAY-SIZING",
+  "HC.governance.assignments.STOPPED_HOLDER.F201-FREEZE-BOARD-UNREAD",
+  "HC.governance.assignments.STOPPED_HOLDER.F207-TRADED-UNIVERSE-ONE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F213-PRICEABLE-SPAN",
+  "HC.governance.assignments.STOPPED_HOLDER.F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+  "HC.governance.assignments.STOPPED_HOLDER.F218-GICS-MAP-VINTAGE",
+  "HC.governance.assignments.STOPPED_HOLDER.F219-OUTSIDE-REPAIR-PREDICTION",
+  "HC.governance.assignments.STOPPED_HOLDER.F230-REJECTED-CELL-OUTCOMES",
+  "HC.governance.assignments.STOPPED_HOLDER.F231-BREAKTEST-LENS-UNWRITTEN",
+  "HC.governance.assignments.STOPPED_HOLDER.F235-EXECUTION-DELAY-REFRESH",
+  "HC.governance.assignments.STOPPED_HOLDER.F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
+  "HC.governance.assignments.STOPPED_HOLDER.F254-DATA-GATE-TURNOVER-PRIOR",
+  "HC.governance.assignments.STOPPED_HOLDER.F283-ROUTER-MATURATION-UNREACHABLE",
+  "HC.governance.assignments.STOPPED_HOLDER.F323-TABLE-ROW-PROVENANCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F327-ATTENTION-LADDER-UNWIRED",
+  "HC.governance.assignments.STOPPED_HOLDER.F335-HANDOFF-SPAWN-DATE",
+  "HC.governance.assignments.STOPPED_HOLDER.F337-DAILY-FIELD-READ",
+  "HC.governance.assignments.STOPPED_HOLDER.F347-CLOSE-T-BASE-READING",
+  "HC.governance.assignments.STOPPED_HOLDER.F348-CROWDING-SWITCH-RULING",
+  "HC.governance.assignments.STOPPED_HOLDER.F35-SITTING-RULING-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F355-VERIFICATION-GATE-REACH",
+  "HC.governance.assignments.STOPPED_HOLDER.F359-FABRIC-TAXONOMY-LINKAGE-SCOPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F62-BOUNDARY-OWNER-CALLERS"
+ ],
+ "base": "021155402^",
+ "base_sha": "b91c7aeaf",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 021155402",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4392.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "tests/test_cl1524_collision_guard.py",
+  "tools/r24_conformance.py",
+  "tools/safe_commit.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl"
+ ],
+ "questions_after": 795,
+ "questions_before": 770,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
