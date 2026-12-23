@@ -1,6 +1,6 @@
 # R-CL1530 — how should the creation station charge a cell the cost registry cannot price? (F360 / CL-1530, carrier of CL-361's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-361's build (addendum 1291, 2026-11-17) charges a registry-priced cell per order (`cell_cost.RegistryCharge`). For every other cell it uses `spec_ensemble.ProportionalCharge`, the cell's scalar round trip charged as a rate with no flat minimum. The build recorded this as **"Provisional (S10), for Hussain through amos-assistant ... Recommendation: keep it. A minimum on an unregistered instrument would be a new number in a decision path, and the interim is declared UNMEASURED (R4 clause (c))."** The pre-registered re-judge then landed in a dated note under 1291, whose LEFTOVERS line reads: *"the S10 reading for unregistered cells (charged as a rate) is provisional with Hussain, the re-judge recommends the interim re-derived per order"*. **Two recommendations stand on the record, one at the build and one after the re-judge, and neither has been ruled.** That contradiction is the first finding (R4 (a)).
 
@@ -45,3 +45,18 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833)
 **Disagreement:** the sources split on SCALE (minimum costs dominate small accounts, but are negligible for institutions). Novy-Marx and Velikov call their spread measure "an upper-bound", while Chen and Velikov call the same kind of measure "a lower bound". No source tests an unmeasured flat minimum against an unmeasured proportional rate head to head, so the literature does not settle O1 against O2 (grade E: worth pre-registering, which is step 4's gate).
 
 NOT USED (full text not readable this session; ask amos-assistant for a copy): Detzel, Novy-Marx and Velikov 2023, "Model Comparison with Transaction Costs", JF 78(3) (no open full text; the source nearest the misspecification question); NMV NBER WP 20721 (403; the author's version used instead); Frazzini, Israel and Moskowitz 2018 final (no open full text); IBKR's commission page (403; our F10 leg quotes it from 2026-10-12).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O1 now, the rate as built, ruled as a stated limit rather than left provisional. Alongside it, add a route none of the options named: impute an unregistered cell's per-order cost from its nearest MEASURED registered schedule (O5, Novy-Marx and Velikov's method), adopted only after step 4's gate shows its effect.**
+
+Reasons:
+- **O2 is not recommended now, although the re-judge proposed it.** It charges the interim's flat minimum per order, and the interim is declared UNMEASURED. R4 clause (c) says a declared gap places no bound on the error of the figure. Per-order charging multiplies that unmeasured minimum by the order count, so on high-turnover cells it is the dominant term, and Frazzini et al. (B, the source arguing the other way) warn that over-charged judges kill real strategies. The re-judge found no verdict difference on its 32 rows, so O2 buys nothing measured.
+- **O1 is honest about what it is:** a rate, no invented number. Its known bias is UNDER-charging small partial steps on flat-fee venues (Barber and Odean, A; Altarovici et al., A). That bias is a stated limit, the same one CL-361 fixed for registered cells.
+- **O3 and O4 stay dropped** (a new number, a universe-scale act).
+- **O5 is where the literature points.** A missing cost is imputed from a measured, matched neighbour and the imputation is validated, rather than charging a flat rate or a chosen minimum. In the registry's terms, an unregistered cell borrows the per-order schedule of the nearest registered schedule of its venue and class, labelled imputed. No new number is introduced, only a mapping, which step 4 must show is close to the cells that ARE registered.
+
+Refinements:
+1. **The ruling asked of Hussain is narrow:** confirm the rate for unregistered cells as a stated limit (O1). The build stays as it is.
+2. **O5 is engineering's to build only if step 4's gate shows the imputation tracks registered cells** (a leave-one-out on the registered schedules). Otherwise it is dropped and the limit stands.
+3. **The record's two recommendations are reconciled here.** The re-judge's "interim re-derived per order" is superseded, for the reason above (R4 clause (c)), and that supersession is itself part of the ask.
