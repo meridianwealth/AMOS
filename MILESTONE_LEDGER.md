@@ -131570,3 +131570,27 @@ FILES. `adaptive_apex/governance/door_lock.py` (new), `adaptive_apex/governance/
 RULINGS: none needed (the row reads `Needs a ruling: no`). None asked.
 
 FILES. Build 854acd08: `adaptive_apex/prospecting/departures.py`, `tests/test_cl1604_migration_not_exit.py` (new), `research/R-CL1604-token-migration.md` (new), `research/data/R-CL1604/measure.txt`, `research/data/R-CL1604/focused.txt` and `research/data/R-CL1604/plants_on_head_5cc1c3ac.txt` (new). This commit: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1969 — F233 / CLOSE-LOCALISATION-COST RE-HANDED for its close: nothing to build. CL-878 and CL-1348 re-verified at HEAD, their three gates re-run, and the stale-sweep cancel of A11's close found to rest on a reading the record does not bear (session A12, worktree wt-A12, 2026-12-23)
+
+**The hand.** F233-CLOSE-LOCALISATION-COST, rows CL-878 and CL-1348, dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built and disposed before this hand:
+- CL-878 was BUILT by A13 in addendum 1353 (build f22b377e).
+- CL-1348 was BUILT by A11 in addendum 1791 (build 71f47511, break-test fix 1b8e5975). Notes: `research/R-CL878-close-localisation-cost.md` and `research/R-CL1348-absent-node-window.md`.
+- The cluster's other rows are closed: CL-987 (addendum 1500) and CL-1015 (addendum 1513, R-CL1015-1 RULED "recommendation taken").
+No self-resolved reading is open on the cluster.
+
+**Why the cluster came back.** A11's close F233-20261221T170029Z-541 was cancelled by amos-assistant at 2026-12-22T19:21:45Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id, evidence@adefa84febf4:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F233 that reading does not hold on the record:** at 4b030d1b3, `tools/handoff_check.py F233-CLOSE-LOCALISATION-COST --no-tests --session A12` read `ok R every row folded` and `ok B board DONE`. Addenda 1956 and 1957 found the same for their clusters.
+
+**What was checked, and how (no code changed).**
+- Both builds are in this tree: `git merge-base --is-ancestor` holds for f22b377e and 1b8e5975 against HEAD 4b030d1b3, after `tools/worktree.py sync`. One later commit touched `adaptive_apex/governance/red_cause.py` / `red_cause_probe.py` since 1b8e5975: 9f7ac316 (A12, F347 / CL-1463 W3). The cluster's tests below are its check.
+- Tests at 4b030d1b3, the cluster's own files and `tests/test_f91_session_accountability.py` (named in addendum 1353): 179 collected, 177 passed, 2 ERROR (`research/data/R-F233-reclose/tests_at_4b030d1b.txt`). Both errors are in `tests/test_cl878_close_localisation_cost.py`, in the `_git` helper at line 79: *"unable to write file .git/objects/... Permission denied"* inside a pytest tmp repo. The cause is ENV, not the code. The two tests passed twice when re-run alone, 2/2 and 2/2 (`research/data/R-F233-reclose/cl878_rerun_at_4b030d1b.txt`).
+- Gates at 4b030d1b3 (`research/data/R-F233-reclose/gates_at_4b030d1b.txt`): `scripts/mc_cl878_turn_hint.py` PASS on seeds 878 and 20261119; `scripts/mc_cl1348_absent_node.py` PASS on seeds 1348 and 20261221; `scripts/mc_cl1015_hint_persistence.py` VERDICT GREEN.
+- **Not live (R4 clause (c): no live row is claimed to carry it).** f22b377e and c5d305d9 are ancestors of the running release r20261207-0ba5bb7. 71f47511 and 1b8e5975 are not, so a live close's "arrived red" reading reaches the standing runner only when a release carrying CL-1348 is adopted, which is Hussain's act (CL-244).
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- CL-1348's build (71f47511, 1b8e5975) is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+- addendum 1791's grade-E follow-on (transplanting a test to older states to find the commit that broke the behaviour it checks, Maes-Bermejo et al. EMSE 2024) is proposed and not built — `LIMIT — grade E, worth pre-registering, no row asks for it`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-F233-reclose/tests_at_4b030d1b.txt`, `research/data/R-F233-reclose/gates_at_4b030d1b.txt`, `research/data/R-F233-reclose/cl878_rerun_at_4b030d1b.txt`. No code, test or vault file.

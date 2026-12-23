@@ -1,0 +1,4 @@
+Rerun at 4b030d1b3 of the two tests that ERRORed in tests_at_4b030d1b.txt (git: unable to write file .git/objects/... Permission denied, in a pytest tmp repo):
+run 1: 2 passed in 71.68s
+run 2: 2 passed in 56.94s
+Whole file, -x, earlier: 13 passed, 1 error (the same Permission denied at line 79).

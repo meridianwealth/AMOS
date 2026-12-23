@@ -1,0 +1,5 @@
+tests\test_cl878_close_localisation_cost.py:79: AssertionError
+=========================== short test summary info ===========================
+ERROR tests/test_cl878_close_localisation_cost.py::test_plant_an_earlier_close_s_turn_is_tried_first_and_reproved
+ERROR tests/test_cl878_close_localisation_cost.py::test_a_wrong_earlier_turn_costs_at_most_hint_probes_and_names_the_true_one
+177 passed, 2 errors in 732.68s (0:12:12)
