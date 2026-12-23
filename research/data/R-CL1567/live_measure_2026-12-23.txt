@@ -1,0 +1,5 @@
+live HEAD 249b4161d; watched-shaped set: 2131 committed .py under adaptive_apex/ scripts/ tools/
+OLD status reader: 401 uncommitted (0.75s); NEW content reader: 0 uncommitted (1.39s)
+NEW lists: []
+index_lock: {'path': 'C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/.git/index.lock', 'since': '2026-12-11T14:27:08+00:00', 'bytes': 1286434}
+restart_decision on the four files the row names: RESTART | old: DEFER_UNCOMMITTED

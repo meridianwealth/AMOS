@@ -88,29 +88,86 @@ def _git(root: str, *args: str, binary: bool = False):
     return out.stdout
 
 
-def uncommitted(root: str, rels: Iterable[str]) -> Optional[List[str]]:
-    """The watched files whose working-tree state is not HEAD's, or None when
-    git cannot say (not a repository, git missing): the caller fails open."""
+def _head_blobs(root: str) -> Dict[str, str]:
+    """HEAD's tree as {path: blob id}; {} on an unborn HEAD in a real work tree.
+    Raises where git cannot answer at all."""
     try:
-        raw = _git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+        raw = _git(root, "ls-tree", "-r", "-z", "--full-tree", "HEAD")
+    except RuntimeError:
+        if _git(root, "rev-parse", "--is-inside-work-tree").strip() != "true":
+            raise
+        return {}
+    out: Dict[str, str] = {}
+    for entry in raw.split("\0"):
+        meta, _, path = entry.partition("\t")
+        bits = meta.split()
+        if len(bits) == 3 and bits[1] == "blob":
+            out[path] = bits[2]
+    return out
+
+
+def uncommitted(root: str, rels: Iterable[str]) -> Optional[List[str]]:
+    """The watched files whose CONTENT on disk is not HEAD's (edited, deleted,
+    or present and not in HEAD), or None when git cannot say (not a
+    repository, git missing): the caller fails open.
+
+    F119 / CL-1567: compared blob against blob — HEAD's tree (`git ls-tree`)
+    against the disk's bytes hashed through the path's filters (`git
+    hash-object --stdin-paths`, the clean filter `git add` would apply) — and
+    never through the index. Before, this read `git status`, which reports
+    the index against HEAD and the disk against the index: with the live
+    tree's index left stale behind a `.git/index.lock` (2026-12-11 to
+    2026-12-23 at least), 339 of 354 files status read as modified equalled
+    HEAD byte for byte, and every runner whose watched code changed was
+    DEFERRED onto committed code. A mode-only change is not read (the code a
+    loop loads is its bytes)."""
+    want = sorted({r.replace("\\", "/") for r in rels})
+    try:
+        head = _head_blobs(root)
+        on_disk = [r for r in want if os.path.isfile(os.path.join(root, r))]
+        disk: Dict[str, str] = {}
+        if on_disk:
+            out = subprocess.run(["git", "-C", root, "hash-object", "--stdin-paths"],
+                                 input="\n".join(on_disk) + "\n", capture_output=True,
+                                 text=True, timeout=60)
+            ids = out.stdout.split()
+            if out.returncode != 0 or len(ids) != len(on_disk):
+                return None
+            disk = dict(zip(on_disk, ids))
     except Exception:
         return None
-    changed = set()
-    parts = raw.split("\0")
-    i = 0
-    while i < len(parts):
-        entry = parts[i]
-        i += 1
-        if len(entry) < 4:
-            continue
-        status, path = entry[:2], entry[3:]
-        changed.add(path.replace("\\", "/"))
-        if "R" in status or "C" in status:       # rename/copy: the source follows
-            if i < len(parts):
-                changed.add(parts[i].replace("\\", "/"))
-            i += 1
-    want = {r.replace("\\", "/") for r in rels}
-    return sorted(want & changed)
+    return [r for r in want
+            if (r in disk and head.get(r) != disk[r]) or (r not in disk and r in head)]
+
+
+def index_lock(root: str) -> Optional[Dict[str, object]]:
+    """The tree's `index.lock`, if one stands: its path, its mtime (UTC) and its
+    size, else None. F119 / CL-1567: a lock left behind refuses every
+    re-sync of the index, so `git status` there reads committed files as
+    changed; the gate no longer reads status, and names the lock on each
+    decision so an owner sees why and since when. Reads no clock (S8): the
+    mtime is the lock's own. Removing it is the operator's act."""
+    try:
+        rel = _git(root, "rev-parse", "--git-path", "index.lock").strip()
+    except Exception:
+        return None
+    path = rel if os.path.isabs(rel) else os.path.join(root, rel)
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    since = _dt.datetime.fromtimestamp(int(st.st_mtime), _dt.timezone.utc)
+    return {"path": os.path.normpath(path).replace("\\", "/"),
+            "since": since.isoformat(), "bytes": st.st_size}
+
+
+def _lock_note(lock: Optional[Dict[str, object]]) -> str:
+    if not lock:
+        return ""
+    return (f"; {lock['path']} has stood since {lock['since']} ({lock['bytes']} bytes): "
+            "the index cannot be re-synced, so `git status` here misreads committed "
+            "files; this gate compares content and is not misled (removing a stale "
+            "lock is the operator's act)")
 
 
 def static_findings(source: str, filename: str) -> List[str]:
@@ -180,10 +237,12 @@ class Decision:
     uncommitted: List[str] = field(default_factory=list)
     new_findings: List[Dict[str, str]] = field(default_factory=list)
     note: str = ""
+    #: F119 / CL-1567: the tree's standing `index.lock` (`index_lock`), or None.
+    index_lock: Optional[Dict[str, object]] = None
 
 
-def restart_decision(root: str, loop: str, rels: List[str],
-                     launch_commit: Optional[str]) -> Decision:
+def _restart_decision(root: str, loop: str, rels: List[str],
+                      launch_commit: Optional[str]) -> Decision:
     """For a RUNNING loop whose watched code changed: RESTART, DEFER while
     anything is uncommitted, or REFUSE on a new preflight finding."""
     dirty = uncommitted(root, rels)
@@ -202,7 +261,7 @@ def restart_decision(root: str, loop: str, rels: List[str],
     return Decision(RESTART, loop, note=f"committed; preflight clean over {pf['checked']} file(s)")
 
 
-def start_decision(root: str, loop: str, rels: List[str]) -> Decision:
+def _start_decision(root: str, loop: str, rels: List[str]) -> Decision:
     """For a loop that is NOT running: always START, saying whether the code
     it is about to load is committed."""
     dirty = uncommitted(root, rels)
@@ -213,6 +272,28 @@ def start_decision(root: str, loop: str, rels: List[str]) -> Decision:
                         note=f"starting onto {len(dirty)} uncommitted watched file(s); "
                              "their patch against HEAD is kept")
     return Decision(START, loop, note="committed")
+
+
+def _with_lock(root: str, d: Decision) -> Decision:
+    """F119 / CL-1567: the standing index lock goes on the decision and its note.
+    The action is never changed by it."""
+    d.index_lock = index_lock(root)
+    d.note += _lock_note(d.index_lock)
+    return d
+
+
+def restart_decision(root: str, loop: str, rels: List[str],
+                     launch_commit: Optional[str]) -> Decision:
+    """For a RUNNING loop whose watched code changed: RESTART, DEFER while
+    anything is uncommitted (by content, `uncommitted`), or REFUSE on a new
+    preflight finding; a standing index lock is named on the decision."""
+    return _with_lock(root, _restart_decision(root, loop, rels, launch_commit))
+
+
+def start_decision(root: str, loop: str, rels: List[str]) -> Decision:
+    """For a loop that is NOT running: always START, saying whether the code
+    it is about to load is committed; a standing index lock is named."""
+    return _with_lock(root, _start_decision(root, loop, rels))
 
 
 def save_launch_patch(root: str, loop: str, fingerprint: str,
@@ -275,6 +356,8 @@ def record(root: str, d: Decision, *, head: str, fp_running: Optional[str],
            "uncommitted": d.uncommitted, "new_findings": d.new_findings,
            "note": d.note,
            "at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")}
+    if d.index_lock:                                  # F119 / CL-1567
+        row["index_lock"] = d.index_lock
     if extra:
         row.update(extra)
     os.makedirs(os.path.dirname(path), exist_ok=True)
