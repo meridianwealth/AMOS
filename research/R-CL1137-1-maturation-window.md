@@ -113,3 +113,41 @@ provisionally.
 matured after 2.8 years, and the edge they credited had decayed in the meantime: the staleness
 argument, to be read in full text at step 2. That is the one way keeping W0 is wrong, and step 4
 measures it.
+
+## 2. Step 2 — graded sources on how long to watch an outcome before crediting it, and what waiting costs (session A2, 2026-12-23)
+
+**Four-step: step 2 of 4**
+
+One research leg ran on 2026-12-23. **Every quote came through a fetch summariser**: it read the text, but
+quotes are capped at about 125 characters and are not byte-checked against the PDF. The R1/V1 checkers
+(`tools/refetch_check.py`, `tools/verify_claims.py`, standing spend under addendum 1809) are owed on
+this note before it is presented.
+
+| Grade | # | Source | Quote (location), depth | Bears on | Scope | Used |
+|---|---|---|---|---|---|---|
+| A | S1 | Bailey and Lopez de Prado 2012, "The Sharpe Ratio Efficient Frontier", J. Risk 15(2); preprint https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf | "track record length needed for rejecting the hypothesis that a measured Sharpe ratio is below a certain threshold" (abstract, p.2); "We do not explicitly address the case of serially-conditioned processes." (s1, p.5); returns "IID", or "valid under the more general assumption of stationary and ergodic returns" (s2.1 and s1, p.5). FULL TEXT (preprint, via summariser) | the MinTRL leg: a significance test that the true Sharpe exceeds a threshold, not a skill guarantee | assumes a constant true Sharpe over the whole record; silent on decay; asymptotic; monthly hedge-fund examples | USED |
+| A | S2 | Bailey and Lopez de Prado 2015, "Stop-outs under serial correlation and 'the triple penance rule'", J. Risk 18(2), doi:10.21314/jor.2015.317; preprint https://www.davidhbailey.com/dhbpapers/stop-out.pdf | "it takes three time longer to recover from the maximum quantile-loss than the time it took to produce it" (s6, pp.8-9); "realized MaxQL and TuW exceeding certain limits are taken as sufficient evidence" (s1, p.4); "we will assume that μ > 0" (s3, p.6). FULL TEXT (preprint, via summariser) | the triple-penance leg: the paper uses time under water as a STOP-OUT ceiling, the horizon within which a falsified manager is caught, not as a minimum wait before crediting skill | assumes a known positive mean; IID or AR(1) shocks; hedge-fund risk budgets | USED |
+| A | S3 | Garivier and Moulines, "On Upper-Confidence Bound Policies for Non-Stationary Bandit Problems", arXiv 0805.3415v1 (ALT 2011 as "...Switching Bandit Problems") | "Standard soft-max and UCB policies are not appropriate for abruptly changing environments" (s1.2); the sliding window "relies on a local empirical average of the observed rewards" (s1.2); under change "the discounted empirical mean" is biased for the current reward (s2, partly the summariser's). FULL TEXT (arXiv preprint, via summariser) | ARGUES THE OTHER WAY: under change, old observations bias the estimate, and the best memory shortens as change points multiply | regret, not a false-credit rate; bounded rewards; piecewise-constant means; its tuning needs the change rate | USED |
+| A | S4 | McLean and Pontiff 2016, "Does Academic Research Destroy Stock Return Predictability?", J. Finance 71(1):5-32, doi:10.1111/jofi.12365; mirror https://www.gwern.net/doc/economics/2016-mclean.pdf | "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication." (abstract); "The decay in portfolio returns is larger for predictor portfolios with higher in-sample returns" (s I); "We are unaware of theories on how long the decay should take or on the functional form of the decay." (s II). FULL TEXT (via summariser) | ARGUES THE OTHER WAY: edges decay after discovery, the strongest most, so a long wait credits a partly decayed edge | 97 published US cross-sectional anomalies to 2013; decay driven by publication; no half-life for daily timing strategies | USED |
+
+**Grading the decision.**
+- **Decide on A.** S1 and S2 are the provenance of the two legs (R4 step 3, scope).
+  - **S1.** MinTRL answers "has the record shown the Sharpe exceeds the threshold at 95%", on a
+    stationary record. Applied to crediting, it is the right question: a credit should not move a
+    decision before the outcome can be told from zero at the target.
+  - **S2's framing is a finding of scope.** Its time-under-water bound is the horizon in which a
+    STOP-OUT can fire. The design's use of it as a maturation leg reads it as "wait until the stop-out
+    could have caught a falsified strategy". That is a consistent reading of the design, not the
+    paper's own use, and it explains step 1's measurement: for a weak strategy the stop-out horizon is
+    decades, because the paper's bound grows as the Sharpe falls (S2 s6).
+  - **S3 and S4 argue the other way.** Under change, a long window credits a stale edge (S3), and
+    measured decay is 26-58%, larger for the strongest edges (S4). Neither measures the false-credit
+    cost of a SHORTER window. S3's tuning needs a change rate we have not measured, and S4's figure is
+    for published equity anomalies, not ours.
+- **Let B shape.** No B source.
+- **Never lean on C.** None.
+- **E, to pre-register.** The trade-off no source measures is the bias from crediting early (S1's
+  question unanswered) against the bias from crediting late (S3 and S4's staleness) in a world with
+  decay. Step 4 simulates it on gate 2's world with a decay term added.
+- **Unsourced.** No source found measures both costs together. The search was these four only, so that
+  absence is not established.
