@@ -132326,3 +132326,86 @@ FILES.
 - Fold note: `adaptive_apex/governance/fold_notes/F257-CLOSE-QUEUE-BACKLOG.json`.
 - Vault: b4968b34 and 27b1b829 (`05-build/open-items.md`).
 - This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 1953 — F67 / CL-1131, CL-1133, CL-1295: R-CL1131-1, RULED by Hussain (addendum 1926), applied at 756b4be3. The two version-2 entries are written, and every writer of a family's §E fields states the ruled form it runs (session A1, worktree wt-A1, 2026-12-23)
+
+Session A1, worktree wt-A1. Cluster F67-LIBRARY-RULE-FIDELITY, dispatched 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The build method was invoked at build start (addendum 411). Four-step note `research/R-CL1131-library-rule-fidelity.md`, READY, new section 3c. Build commit 756b4be3.
+
+**The ruling, and the reading taken.**
+- Hussain, 2026-12-23, verbatim: *"yes to all provisionals which have been through th four step method"*. Addendum 1926 names R-CL1131-1, "confirmed as built, addendum 1815".
+- Section 3b of the note wrote the act a yes requires: *"If R-CL1131-1 is ruled yes, the act is two NEW hand-written entries"*. So the yes is read as a yes to those entries.
+- The exclusion addendum 1923 applies, R-CL859-1's *"the built option is not the recommendation"*, does not hold here: the build and the recommendation are one route.
+- The act reverts by deleting the two entries.
+
+**The gap (R3), with its file and quote.**
+- `config/family_conventions.yaml` read `versions: {}`. Every spawn still ran `r_stoch_rsi`'s level entry and `r_breakout`'s tie, and `scripts/run_rule_mechanism.py` read both FAIL.
+- The writers of a family's §E fields read `E_FIELDS[family]`, which describes the book:
+  - the spawn record, `scripts/loop_background.py` `run_cell_pipeline` `e_fields={**E_COMMON, **E_FIELDS[family]}`;
+  - its two screen records, `position=E_FIELDS[family]["E9_entry"]`;
+  - `form_record`, together with its `FORM_BASIS` contradiction;
+  - `scripts/run_presample_rejudge.py`.
+  So a row run on a ruled form would have recorded the legacy rule as its own. That is CL-1131's defect again, in the record.
+- **Found by the focused set:** `scripts/run_presample_rejudge.py` handed the loop's judge `candidate = lb.rs.GRIDS[family][1]`, the book. That candidate is not in a version-2 sweep, so `judge_survivor` raised `StopIteration` at `loop_background.py:2936` (`tests/test_f70_data_acts.py`).
+
+**Built (756b4be3).**
+1. Two hand-written entries, as drafted in section 3b. Each is version 2, `ruling: ADD-1926`, `effective: '2026-12-24'` (the day after the ruling, so a row admitted before it keeps the legacy form through `averaged_position.admitted_on`).
+   - stoch_rsi: the book's candidate and its 4 grid members, each plus `entry: cross_up`.
+   - breakout: the book's candidate and its 11 grid members, each plus `tie: strict`.
+   - R1: every number is the book's own. Only the form key is added.
+2. `loop_background.RULED_FORMS`, `ruled_form` and `e_fields_for`.
+   - A candidate carrying the exact (family, key, value) a ruling named states that form's E9, quoting its owner (S226; the Turtle rules E15a cites), and carries no owner contradiction.
+   - `E_FIELDS` and `FORM_BASIS` are unchanged, because rows on the book still exist.
+   - The hub's spawn record, both screen records and `form_record` read `e_fields_for`, and so does `run_presample_rejudge`.
+3. `run_presample_rejudge` reads `family_scope.cell_convention(..., lb._conventions())`, the loop's own reading.
+4. Pins edited by function identity with dated notes, collected unchanged:
+   - `tests/test_cl50_convention_circuit.py` `test_version_one_is_the_book_for_every_family`;
+   - `tests/test_cl671_scoped_convention.py` `test_twin_the_live_record_has_no_version_so_nothing_moves_today`: neither family is scoped;
+   - `tests/test_f92_candidate_basis.py` `test_plant_the_librarys_false_spec_label_is_recorded_on_every_row`;
+   - `tests/test_f88_creation_form.py` `test_plant_e15_is_on_the_form_and_the_candidate_is_in_its_sweep`: the record states the convention in force.
+   - Collected before and after: 68 for the first three files, 12 for f88.
+
+**What it does that the check does not require (R3).** Every record a spawn writes states the rule that ran, for any future ruled form. Only the exact ruled value is read as ruled: the legacy value, an absent key or another family's key reads the book (guard test).
+
+**Measured on this tree (derived from data).**
+- Turnover of the ruled candidates (`turnover_basis.flips_per_bar`, each entry's own basis):
+  - stoch_rsi: 0.074291 → 0.073869 flips/bar (−0.6%; live cache, 45,356 bars);
+  - breakout: 0.047833 → 0.047583 (−0.5%; frozen ETF basket, 24,000 bars).
+  - Both are inside the table's own stated drift (R-CL955 E3 D1, 2.64% a year), so `TURNOVER` and `TURNOVER_TRACE` are not re-pinned.
+- At `--run-on 2026-12-24` the mechanism check reads both families version 2, PASS.
+- The five live legs re-derive the same params under the live record as under none.
+
+**Break test (the seven items, note section 3c).** Every item answered; none broke:
+- no fitted figure;
+- the forms are the owners' own words, written before any data;
+- a ruled candidate is a new trial key;
+- cost: the turnover above;
+- addendum 1075 (iv)'s route followed, and CL-663 and CL-671 untouched;
+- no existing module states a ruled form.
+
+**Evidence.**
+- `tests/test_cl1131_ruled_versions.py`: 22 collected, 22 passed. On a `git archive` export of base c5213cd7b: 12 failed, 10 passed. Of the 12, 9 are plants; the guard, the book-fields twin and the source pin fail there only because `ruled_form` and `e_fields_for` do not exist yet. Every twin that names no new function holds.
+- Neighbours (the seven files of the convention and form): 155 collected, 155 passed.
+- Focused (`tools/suite_time.py focused --paths`, the eight changed paths, `--run`): 2463 collected, 2461 passed, 1 skipped, 1 failed. The failure is PEER: `tests/test_fault_intake.py::test_nothing_unattended_can_call_the_door` names `adaptive_apex/governance/ruling_record.py`, with the same reason on the base export. The first run's other two reds:
+  - `test_done_index` is ENV: git unanswered, and it passed on rerun;
+  - `test_f70` was mine, and is fixed above.
+- Live lane: 41 collected, 41 passed.
+- fix_blast: NOT COMPLETED. `scripts/fix_blast.py --commit 756b4be3e --include-config` printed nothing in over four hours and was stopped (its task handle, pid 60968) before the 02:30 nightly, at amos-assistant's ask. The first run, against the working tree, was stopped too, because a sync had put peers' commits into its AFTER side. No blast figure is claimed; the nightly's full suite is the full proof.
+- **Follow-up, bb559074:** `tests/test_cl486_forward_aux_replay.py::test_an_unscoped_family_runs_exactly_what_it_always_ran` (A10's F17 suite, routed by amos-assistant) was red from 756b4be3. An intake question reads the NEWEST version (CL-663), so breakout's unscoped answer is now version 2. The twin is edited by function identity to expect the convention in force; collected 18 before and after. Every test file naming breakout or stoch_rsi with `GRIDS` (15 files): 302 collected, 302 passed. The focused set missed it, because the selector did not reach that file from these paths.
+
+**Two faults found while routing, LOGGED through the door** into F17-CREATION-FEEDBACK-CIRCUIT (owner A10), K05. Door lines bc6d96f7; vault rows 45ad3a0; status cells for CL-1131, CL-1133 and CL-1295 at 3f107e2.
+- **CL-1624** (`research/data/R-CL1131/fault_draft_spawn_effective.json`): creation spawns the NEWEST version whatever its `effective` date (`family_convention.convention` takes `entries[-1]`, and `loop_background.py:2855` passes no `run_on`), while the forward and the check honour the date. A release adopted before 2026-12-24 would spawn version 2 a day early. Rows admitted since CL-663 store their judged params, so no live leg moves.
+- **CL-1625** (`research/data/R-CL1131/fault_draft_book_spawn_paths.json`): `loop_kk_queue`, `loop_open_universe`, `loop_extended_pilots`, `counterfactual_cost_rejudge`, `run_bound_rejudge`, `run_convention_recheck` and `replay_judged_row` read `rs.GRIDS[family][1]` and `E_FIELDS[family]`, never the convention record. So they keep running and recording the unruled form.
+
+**LIMITS.**
+- `TURNOVER_TRACE` and `stale_traces` read the book candidate, not the convention in force. The measured difference is inside the figure's drift, as stated above.
+- The reading of the blanket yes is stated above, with its revert.
+
+**LEARN (drill step 23).** R4 step 4 (who CONSUMES the value) was run on `convention()`'s callers, not on the readers of the BOOK it replaces. The focused set caught the presample re-judge, which fell in that second set. The two faults above are its remainder.
+
+RULINGS: R-CL1131-1 — RULED by Hussain, 2026-12-23 (addendum 1926), applied here. No new ruling is raised.
+
+FILES. `config/family_conventions.yaml`, `scripts/loop_background.py` (`RULED_FORMS`, `ruled_form`, `e_fields_for`, `form_record`, `run_cell_pipeline`), `scripts/run_presample_rejudge.py`, `tests/test_cl1131_ruled_versions.py` (new), `tests/test_cl50_convention_circuit.py`, `tests/test_cl671_scoped_convention.py`, `tests/test_f92_candidate_basis.py`, `tests/test_f88_creation_form.py`, `research/R-CL1131-library-rule-fidelity.md` (section 3c), `research/data/R-CL1131/fault_draft_spawn_effective.json` (new), `research/data/R-CL1131/fault_draft_book_spawn_paths.json` (new); follow-up `tests/test_cl486_forward_aux_replay.py` (bb559074); door lines `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (bc6d96f7); vault `05-build/open-items.md` (45ad3a0, 3f107e2); `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- CL-1624 and CL-1625, logged OPEN in F17-CREATION-FEEDBACK-CIRCUIT (owner A10) `LIMIT — F17's build`
+- the first recorded run of scripts/run_rule_mechanism.py into data/research/rule_mechanism.jsonl, from the live tree after a release carries 0bf468f3 and 756b4be3 `CL-1295`
