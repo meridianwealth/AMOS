@@ -129774,3 +129774,23 @@ LEFTOVERS:
 - the residual: a source-less generated name equal to a board name, starting alone in that name's bound worktree, passes — `LIMIT — no documented generator yields A<k>`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1903 — F62 / BOUNDARY-OWNER-CALLERS RE-HANDED for its close: CL-1269 and CL-1447 re-verified at HEAD, nothing to build, and the stale-sweep cancel of A3's close found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-23)
+
+**The hand.** F62-BOUNDARY-OWNER-CALLERS, rows CL-1269 and CL-1447, dispatched to A11 on 2026-12-23 at A11's close submit F335-20261223T010659Z-631, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built by A3 under addendum 1753: CL-1269 at cb440dce (the DATE-located revisit boundary, as RULED by Hussain in addendum 1743 and recorded under 1744), and CL-1447 at eccfb745 (the screen calibration's thin-holdout flag).
+
+**Why the cluster came back.** A3's close F62-20261214T202132Z-518 was cancelled by amos-assistant at 2026-12-22T19:17:50Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, live tree, read-only; evidence@688509f8e130:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F62 that reading does not hold on the record:** at a7d6992a in wt-A11, `tools/handoff_check.py F62-BOUNDARY-OWNER-CALLERS --no-tests` reads `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1880, 1884, 1900 and 1901 found for F337, F217, F339 and F335; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The builds are in this tree: `git merge-base --is-ancestor` holds for cb440dce and for eccfb745 against a7d6992a. `git log eccfb745..HEAD` on `tests/test_cl1269_date_located_boundary.py` and `adaptive_apex/research/holdout.py` is empty, so no test of the row was deleted or changed.
+- The mechanism is still wired at HEAD: `scripts/loop_background.py` `run_cell_pipeline` builds `_visit = visit_boundary(dated, _reservation)` and hands the screen calibration `holdout_is_thin=_visit.thin`; `judge_survivor` cuts its windows through `_visit_boundary(..., reservation)`.
+- The tests, at a7d6992a in wt-A11: `tests/test_cl1269_date_located_boundary.py` (21) with the neighbours addendum 1753 named, `tests/test_boundary_owner.py` (23), `tests/test_holdout_partition.py` (15), `tests/test_cl99_registration_record.py` (35), `tests/test_fill_convention.py` (46) and `tests/test_cl827_judged_replay.py` (19): 159 collected, 159 passed. Addendum 1753 recorded 21 of 21 for the row file; the count is unchanged.
+- The break test: handoff_check reads F62's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+- The build is not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, which predates cb440dce, so the standing creation loop still cuts a revisit at the rolling boundary. Nothing about the fix's live effect is claimed here (R4 clause (c)).
+
+RULINGS: none yet; none taken and none asked. CL-1269 was RULED by Hussain in addendum 1743 and built as ruled; CL-1447 is `eng`, ruling `no`, as addendum 1753 records.
+
+LEFTOVERS:
+- the standing creation loop cuts revisits at the rolling boundary until a release that holds cb440dce and eccfb745 is adopted; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-1269)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
