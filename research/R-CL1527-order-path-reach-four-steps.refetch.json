@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1527-order-path-reach-four-steps.md",
+ "rows": [
+  {
+   "key": "2457ac1f92283d33",
+   "url": "https://arxiv.org/abs/2103.00587",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both fragments seen only via extractor output",
+   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+  },
+  {
+   "key": "2f4e8eb39b152264",
+   "url": "https://arxiv.org/abs/2012.01198",
+   "verdict": "UNFETCHABLE",
+   "why": "Only abstract page returned; full text unreadable",
+   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+  },
+  {
+   "key": "3602719050747616",
+   "url": "https://peps.python.org/pep-0669/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both fragments seen only via extractor output",
+   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+  },
+  {
+   "key": "40f2befa2d9a681d",
+   "url": "https://arxiv.org/html/2403.00539v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and 39-project context seen only via fetch summary",
+   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+  },
+  {
+   "key": "c5f9c6ddad5dcb60",
+   "url": "https://arxiv.org/html/2305.02886v4",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both fragments seen only via extractor output",
+   "run": "be9d476a-21af-43e0-b420-bf3174cf5166"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "be9d476a-21af-43e0-b420-bf3174cf5166",
+   "cost_usd": 0.11790170000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "note": "research/R-CL1527-order-path-reach-four-steps.md",
+ "claims": [
+  {
+   "key": "0440c7bbca1efd6a",
+   "claim": "Of the bar loop's 65, 3 were seen, so 62 only by arming the bar loop.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "65, 3 seen, 62 only bar loop",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "0bc951e6c19983d9",
+   "claim": "READY state: read by tools/ask_readiness.py on this note at its results commit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/R-CL1527-order-path-reach-four-steps.md",
+   "why": "Only the note's own line; no readiness output readable",
+   "run": "c5f925bf-807b-4ac1-8a5c-d4217089b21c"
+  },
+  {
+   "key": "1b04bc71bc014d88",
+   "claim": "The --live act's 25 connector modules stay unarmed, his to decide under step 6.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1527-order-path-reach-four-steps.md",
+   "why": "Artifact shows 25 live-only modules; unarmed/step-6 only in note",
+   "run": "c5f925bf-807b-4ac1-8a5c-d4217089b21c"
+  },
+  {
+   "key": "2502c89f557d0526",
+   "claim": "But 10 of the 12 are classes, and a class's body runs when its module is imported, so PY_START on it is not evidence it was instantiated.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "10 of 12 examples are class names",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "290a2b51dda51aac",
+   "claim": "Record: artifacts/mc_cl1527_reach_value/run_2026-12-23.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "record file exists at that path",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "36d56071d87ba9da",
+   "claim": "The step-2 literature over-states the gain here, and that is recorded rather than read past.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "literature judgement, no primary source",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "3e1a01e988f612f2",
+   "claim": "Simulation leg: scripts/mc_cl1527_reach_value.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1527_reach_value.py",
+   "why": "script exists",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "439261da47323116",
+   "claim": "Arm once at process start, never toggled (PEP 669: changing events mid-run de-optimises, step 2).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/runtime_reach.py",
+   "why": "armed once is design; PEP 669 claim external",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "46f5b43b65652164",
+   "claim": "That is a different measure (names, not edges) on a different population (an estate whose census was built against its own dispatch), and the gap is the finding.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "interpretive claim about measure difference",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "4dcb5986c73b23bb",
+   "claim": "What the results add. Arming the two registered roots is what can settle 172 census-uncalled functions (110 + 62) one way or the other.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "110+62=172",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "53d7f8f4e4fce217",
+   "claim": "The recommendation stands.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "recommendation is judgement",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "5becb0a4dc83b609",
+   "claim": "So the value of arming is mostly confirming dead code, not finding hidden calls, and that is still worth a +2.2% fail-open recorder on two processes that place no orders.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ledger calls executor order path; no-orders claim unconfirmed",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "6ac6436aba143d9a",
+   "claim": "It takes effect only at the next adopted release, as do the other 12 roots CL-1339 armed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ledger says 13 entry points armed; 'other 12' unconfirmed",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "7988c96e55e3b6b2",
+   "claim": "K1 PASS, with a correction to its own reading. 12 of 328 census-uncalled names were seen at runtime (0.037; bootstrap 95% 0.018 to 0.037 on every seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "12/328, share 0.0366, bootstrap 0.0183-0.0366",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "7b80e73c3712bcef",
+   "claim": "A fail-open recorder at +2.2% (grade D, ours) is cheap, but instrumenting a live, latency-sensitive path has a measured cost and risk (Tiwari et al., step 2, B;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/runtime_reach.py",
+   "why": "+2.2% measured in docstring; Tiwari and grade D unconfirmed",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "83aaa3c70ec00b1d",
+   "claim": "Agreement: the code, the record and the research agree that the two registered roots place no orders and that a runtime record is the only way to settle the 172 names.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "ledger calls executor order path; conflicts unresolved",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "8fe49683a9167e02",
+   "claim": "The 174 census-uncalled functions in the two closures (step 1) cannot be read as dead without a runtime record, and the nightly's \"unarmed by decision\" names a decision nobody made.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "114+65=179; overlap giving 174 not shown; decision claim interpretive",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "afb63b36f20ac71a",
+   "claim": "K3, what O3 leaves untraced: 25 modules are reachable only through _live_sender and _live_reconciler: the venue connectors (connectors/kraken_adapter.py, ibkr_adapter.py, binance_adapter.py and others).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "K3 count 25 with named connectors",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "bc150a243c4ffd37",
+   "claim": "py -3.14 scripts/mc_cl1527_reach_value.py --seed 23122027 gave VERDICT GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "seed 23122027 bootstrap present, VERDICT GREEN",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "c4fd8051c5d5c49d",
+   "claim": "Derived from data: the live data/health/reach.json (328 uncalled) and data/health/runtime_reach.jsonl (4,015 rows).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "328 uncalled and 4015 runtime rows match",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "ca3204a64f90d6a2",
+   "claim": "The prior that the census is badly wrong is weaker on our code than the literature suggests (2 real misses of 328 seen so far).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "2 function-level misses of 328 by examples",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "caa5094207065845",
+   "claim": "K2, what arming adds: of the executor closure's 114 census-uncalled functions, the existing roots already saw 4, so 110 can be confirmed only by arming the executor.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "114, 4 seen, 110 only executor",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "cbae4ddce0de4b79",
+   "claim": "They hold 4 census-uncalled functions.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "their_uncalled_functions is 4",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "d0f2b8d3a54517b1",
+   "claim": "K1 still passes (at least one), but our census misses far fewer of its own \"uncalled\" names than DyPyBench's 51% of call edges would suggest.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "DyPyBench 51% comparison is external",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "d3f3288380f3e0a0",
+   "claim": "They DISAGREE on the size of the static census's blind spot: the literature measures about 51% of call edges missed in open-source Python, and our store shows 2 of 328 uncalled names actually run.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "2 of 328 verified; 51% literature external",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "d9264e3c38eb0b5d",
+   "claim": "Two are real function-level static misses: health/milestone_score.py::s1_1_windows and testing/promotion_judge.py::calibrate_h.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1527_reach_value/run_2026-12-23.json",
+   "why": "s1_1_windows and calibrate_h listed as functions",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  },
+  {
+   "key": "f19bbe147a1645d6",
+   "claim": "That is stated on the record, not hidden (step 1: 10 of 12 have recorded nothing).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/health/runtime_reach.jsonl",
+   "why": "only 6 roots recorded, but the of-12 denominator unconfirmed",
+   "run": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "f5d2a31f-ee3b-4b0a-ac26-1e6f8834795d",
+   "cost_usd": 0.3341868,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "c5f925bf-807b-4ac1-8a5c-d4217089b21c",
+   "cost_usd": 0.23901850000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 2,
+   "as_of": "2026-12-23"
+  }
+ ]
+}
