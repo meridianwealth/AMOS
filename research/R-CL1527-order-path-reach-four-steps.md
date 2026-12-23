@@ -1,6 +1,6 @@
 # R-CL1527 — should the runtime reach watcher arm the executor and the bar loop? (F345 / CL-1527, carrier of CL-1339's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-1339's build (b2d2b915, addendum 1725) declared 18 roots in `adaptive_apex/health/runtime_reach.py` and armed every one except `UNARMED_BY_DECISION = ("executor", "bar_loop")`. The source comment says: *"Arming them is a change inside the loop that places venue orders, which the fix drill's step 6 parks for the sitting; asked as a provisional"*. The provisional (`research/R-CL1339-runtime-reach-coverage.md`, Classification): *"Provisional ask to Hussain (via amos-assistant): arm them too. My recommendation is yes."* No answer is on the ledger (grep `UNARMED_BY_DECISION`, 2026-12-23).
 
@@ -62,3 +62,21 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833:
 NOT USED (full text not readable this session): Haas, Niedermayr, Roehm and Apel, "Is Static Analysis Able to Identify Unnecessary Source Code?", TOSEM 2020 (PDF unreadable, ACM 403). It is the candidate source for "static analysis is enough", and two authors are at CQSE, which sells Teamscale. Also Wang et al., ICST 2017, tests against field runs (PDF unreadable), and the PyCG PDF (ar5iv used instead).
 
 No full-text source argues that static analysis alone suffices for Python reach. No source measures a PEP 669 first-seen recorder's overhead in a latency-sensitive loop: the +2.2% is ours (grade D, `runtime_reach.py` docstring).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O3. Arm the executor, and arm the bar loop only when it runs without `--live`. The `--live` act stays unarmed and named.**
+
+Reasons:
+- **O1 is dropped.** The static census misses about half of Python's real call edges (DyPyBench, step 2, A), and it is blind to getattr-style dispatch by construction (PyCG, step 2, B). The 174 census-uncalled functions in the two closures (step 1) cannot be read as dead without a runtime record, and the nightly's "unarmed by decision" names a decision nobody made.
+- **O2 is dropped.** It arms an order-sending act. A fail-open recorder at +2.2% (grade D, ours) is cheap, but instrumenting a live, latency-sensitive path has a measured cost and risk (Tiwari et al., step 2, B; SlipCover, step 2, A, on older tooling), and step 6 parks that change for the sitting.
+- **O4 is dropped** (step 1): it needs a second recorder, and test reach is bounded by test coverage (DyPyBench).
+- **O3 is outside step 6's park as written.** Neither registered process places a venue order (step 1, read in code).
+
+Refinements:
+1. **The bar loop's root row carries `mode: "shadow"`** (`live: false`), so no reader takes a shadow trace for the live path's (step 1, O3 break (b)). The `--live` act calls no `arm_process` at all.
+2. **Arm once at process start, never toggled** (PEP 669: changing events mid-run de-optimises, step 2).
+3. **`UNARMED_BY_DECISION` becomes `("bar_loop --live",)`**, the one unarmed act, and the nightly names it.
+4. **It takes effect only at the next adopted release**, as do the other 12 roots CL-1339 armed. That is stated on the record, not hidden (step 1: 10 of 12 have recorded nothing).
+
+What this does NOT decide: whether the `--live` act should ever be armed. That stays Hussain's under step 6, with this note's measurement as its evidence.
