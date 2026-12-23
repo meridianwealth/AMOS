@@ -130121,3 +130121,35 @@ LEFTOVERS:
 - the sources' objection that a combined plant hides its parts is answered by the unit plants, not by the gate — `LIMIT — R-CL1520-1 §3`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1918 — F103 / CL-807 RE-HANDED for its close: nothing to build, the build of addendum 1572 and the ruled flip of 36de8e2d re-verified at HEAD, and the stale-sweep cancel of A9's close -447 found to rest on a reading the record does not bear (session A2, worktree wt-A2, 2026-12-23)
+
+**The hand.** F103-CACHE-PAIR-JOINT-READ#6, row CL-807, dispatched to A2 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: A9 built it PROVISIONAL at 3ba8a402 (addendum 1572); Hussain ruled R-CL807-1 "yes" (addendum 1590), and A9 made the ruled GATING flip of `stale_missing_bars` at 36de8e2d (the dated note under addendum 1572). The fold note `adaptive_apex/governance/fold_notes/F103-CACHE-PAIR-JOINT-READ.json` carries `"807": "DONE"`.
+
+**Why the cluster came back.** A9's close F103-20261203T110857Z-447 was cancelled by amos-assistant at 2026-12-22T19:18:54Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id in `data/governance/close_queue.jsonl`, evidence@45f245af3a11:data/governance/close_queue.jsonl) reads: *"the cluster has open rows, so this queued close is certain to fail R"*. **For F103 that reading does not hold on the record.** At 3666a8849, `tools/handoff_check.py F103-CACHE-PAIR-JOINT-READ --session A2 --no-tests` read `ok R every row folded` and `ok B board DONE`. Addenda 1912 and 1913 found the same reading for F235 and F322. The only loss is the close's place in the queue; the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- **The build is in this tree.** `git merge-base --is-ancestor` holds for 3ba8a402, 36de8e2d, ceb4f9c0 and 78448c56 against HEAD (3666a8849); the later sync of wt-A2 to 126fdde87 touched none of the build's paths or the nine test files.
+- **The ruled flip stands.** `config/data_gate_checks.yaml` `stale_missing_bars` reads `state: GATING   # PROMOTED 2026-12-03, R-CL807-1 ruled "yes" (addendum 1590)` at HEAD.
+- **Later commits.** `git log 36de8e2d..HEAD` over the build's eight code, config and test paths lists 4 later commits, all by other rows: 42b32490b (A5, F260 / CL-965, CL-955: `data_gate.py`), c85c26e43 (A1, F339 / CL-1349: `creation_gate.py`), c02ff0311 (A7, F70 / CL-1442: `adjusted_source.py`) and b4454d158 (A8, F358 / CL-1441: `creation_gate.py`). For that reason the tests were re-run here rather than taken from addendum 1572.
+- **The tests**, run at 3666a8849 in wt-A2: 176 collected, 176 passed (the row file alone first: 18 collected, 18 passed). By file:
+  | File | Tests |
+  |---|---|
+  | `tests/test_cl807_cache_pair_and_staleness.py` | 18 |
+  | `tests/test_f03_data_gate.py` | 44 |
+  | `tests/test_cl351_cache_pair_journal.py` | 28 |
+  | `tests/test_cl544_nul_tail_readers.py` | 14 |
+  | `tests/test_cl415_sibling_identity.py` | 12 |
+  | `tests/test_cl949_per_family_cell_reading.py` | 14 |
+  | `tests/test_cl965_turnover_remeasure.py` | 17 |
+  | `tests/test_cl1442_adjusted_breaks.py` | 18 |
+  | `tests/test_cl1349_variant_count.py` | 11 |
+- **Rulings.** R-CL807-1 is RULED (addendum 1590); no later ruling on the row is on the ledger (`grep R-CL807-1` finds no mention after addendum 1590).
+- **The build is in the running release.** `tools/release.py status` reads current r20261207-0ba5bb7, and `git merge-base --is-ancestor` holds for both 3ba8a402 and 36de8e2d against 0ba5bb7e, so the judging-day reading and its GATING flip reached the loop together, as the note under 1572 required. Their live effect is not measured here: this hand reads no live data-gate verdict (R4 clause (c)).
+- **The break test.** handoff_check reads one break test registered for F103, performed (R-CL881-1, advisory). This hand builds nothing, so it owes no new break test.
+
+RULINGS: none yet; none taken and none asked.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, config, test or vault file changed.
+
+LEFTOVERS: none
