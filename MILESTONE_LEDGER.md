@@ -129978,3 +129978,36 @@ LEFTOVERS:
 - equities and FX crowd-level reads are daily-grain and cannot see an intraday sweep — `LIMIT — §12.2`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1912 — F235 / CL-869 RE-HANDED for its close a second time: nothing to build, the build of addendum 1400 re-verified at HEAD, and the stale-sweep cancel of A11's close -548 found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-23)
+
+**The hand.** F235-EXECUTION-DELAY-REFRESH#3, row CL-869, dispatched to A11 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: A12 built it at 48447cf0 (addendum 1400), and A11 re-verified it under addendum 1450. The fold note `adaptive_apex/governance/fold_notes/F235-EXECUTION-DELAY-REFRESH.json` carries `"869": "DONE"`.
+
+**Why the cluster came back.** A11's close F235-20261221T170905Z-548 was cancelled by amos-assistant at 2026-12-22T19:22:03Z in the stale-close sweep. Its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, evidence@7f9f236bebb3:data/governance/close_queue.jsonl) reads: *"the cluster has open rows, so this queued close is certain to fail R"*. **For F235 that reading does not hold on the record.** At ee0eefbef, `tools/handoff_check.py F235-EXECUTION-DELAY-REFRESH --no-tests` read `ok R every row folded` and `ok B board DONE`. Addenda 1900, 1901, 1908 and 1909 found the same reading for F339, F335, F43 and F355. The only loss is the close's place in the queue; the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- **The build is in this tree.** `git merge-base --is-ancestor 48447cf0 HEAD` holds.
+- **Later commits.** `git log 48447cf0..HEAD` over the build's eight code and test paths lists 63 later commits. Two of them touch `execution_delay.py`, `convention_recheck.py`, `measure_execution_delay.py` or the row's test file: 5c8f0f85c (A9, F14 / CL-979) and 8988307ff (A2, F03 / CL-814). For that reason the tests were re-run here rather than taken from addendum 1400. The sync of wt-A11 from ca533ea9f to ee0eefbef touched none of the build's paths.
+- **The tests**, run at ca533ea9f in wt-A11: 169 collected, 169 passed. By file:
+
+  | File | Tests |
+  |---|---|
+  | `tests/test_cl869_delay_on_read.py` | 14 |
+  | `tests/test_f63_execution_delay.py` | 12 |
+  | `tests/test_cl523_cl525_twin_delay.py` | 23 |
+  | `tests/test_cl814_convention_recheck.py` | 19 |
+  | `tests/test_cl814_2_attributable_pair.py` | 7 |
+  | `tests/test_cl979_price_from.py` | 15 |
+  | `tests/test_f132_t2_reads_and_journal.py` | 45 |
+  | `tests/test_t1_paper.py` | 10 |
+  | `tests/test_cl228_ibkr_fill_time.py` | 24 |
+
+- **Rulings.** No ruling on the row has landed since addendum 1400, whose RULINGS line raised none.
+- **The build is in the running release.** `tools/release.py status` reads current r20261207-0ba5bb7, and `git merge-base --is-ancestor 48447cf0 0ba5bb7e` holds. Its live effect is not measured here: this hand reads no live delay reading (R4 clause (c)).
+- **The break test.** handoff_check reads no break test registered for F235 (R-CL881-1, advisory). This hand builds nothing, so it owes no new break test.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
