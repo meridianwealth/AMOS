@@ -1,0 +1,109 @@
+FFF.F..FFFFFF                                                            [100%]
+================================== FAILURES ===================================
+____________ test_red_a_provisional_in_the_current_wording_is_made ____________
+
+    def test_red_a_provisional_in_the_current_wording_is_made():
+>       assert _ids(_ledger(_add(901, MAKE))) == ["ADD-901"]
+E       AssertionError: assert [] == ['ADD-901']
+E         
+E         Right contains one more item: 'ADD-901'
+E         Use -v to get more diff
+
+tests\test_cl1523_provisional_wording.py:39: AssertionError
+_________________ test_red_an_rid_before_the_word_is_made_too _________________
+
+    def test_red_an_rid_before_the_word_is_made_too():
+>       assert _ids(_ledger(_add(901, "R-CL9001-1 PROVISIONAL (above), for Hussain's confirm."))) == ["ADD-901"]
+E       AssertionError: assert [] == ['ADD-901']
+E         
+E         Right contains one more item: 'ADD-901'
+E         Use -v to get more diff
+
+tests\test_cl1523_provisional_wording.py:43: AssertionError
+_ test_red_a_later_line_naming_the_same_rid_again_is_a_reference_not_a_second_provisional _
+
+    def test_red_a_later_line_naming_the_same_rid_again_is_a_reference_not_a_second_provisional():
+>       assert _ids(_ledger(_add(901, MAKE), _add(905, REF))) == ["ADD-901"]
+E       AssertionError: assert [] == ['ADD-901']
+E         
+E         Right contains one more item: 'ADD-901'
+E         Use -v to get more diff
+
+tests\test_cl1523_provisional_wording.py:47: AssertionError
+_ test_red_an_rid_merely_mentioned_beside_another_provisional_is_still_made_later _
+
+    def test_red_an_rid_merely_mentioned_beside_another_provisional_is_still_made_later():
+        first = "none yet. PROVISIONAL R-CL9002-1 built for review; R-CL9001-1 is asked through amos-assistant."
+>       assert _ids(_ledger(_add(901, first), _add(905, MAKE))) == ["ADD-901", "ADD-905"]
+E       AssertionError: assert [] == ['ADD-901', 'ADD-905']
+E         
+E         Right contains 2 more items, first extra item: 'ADD-901'
+E         Use -v to get more diff
+
+tests\test_cl1523_provisional_wording.py:57: AssertionError
+________________ test_the_provisional_carries_the_rids_it_made ________________
+
+    def test_the_provisional_carries_the_rids_it_made():
+>       p = G.ledger_provisionals(_ledger(_add(901, MAKE)))[0]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests\test_cl1523_provisional_wording.py:73: IndexError
+_________ test_red_a_provisional_ruled_later_by_its_rid_reads_settled _________
+
+    def test_red_a_provisional_ruled_later_by_its_rid_reads_settled():
+>       assert _rows(_ledger(_add(901, MAKE), _add(910, RULED)))["ADD-901"]["settled"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ADD-901'
+
+tests\test_cl1523_provisional_wording.py:84: KeyError
+__________ test_red_a_ruling_in_a_later_body_sentence_settles_it_too __________
+
+    def test_red_a_ruling_in_a_later_body_sentence_settles_it_too():
+        body = "**Reading.** R-CL9001-1 RULED option (A), and the quarantine rule is the recommended one."
+>       assert _rows(_ledger(_add(901, MAKE), _add(910, "none outstanding.", body)))["ADD-901"]["settled"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ADD-901'
+
+tests\test_cl1523_provisional_wording.py:89: KeyError
+_______ test_green_twin_a_waiting_or_negated_mention_does_not_settle_it _______
+
+    def test_green_twin_a_waiting_or_negated_mention_does_not_settle_it():
+        for later in ("R-CL9001-1 is not yet RULED; asked through amos-assistant.",
+                      "R-CL9001-1 stays PROVISIONAL until Hussain confirms it.",
+                      "R-CL9001-1 was never RULED."):
+>           assert not _rows(_ledger(_add(901, MAKE), _add(910, later)))["ADD-901"]["settled"], later
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'ADD-901'
+
+tests\test_cl1523_provisional_wording.py:96: KeyError
+___________ test_green_twin_one_of_two_rids_ruled_leaves_it_waiting ___________
+
+    def test_green_twin_one_of_two_rids_ruled_leaves_it_waiting():
+        two = "none yet. PROVISIONAL R-CL9001-1 and R-CL9001-2, built for Hussain's review."
+        rows = _rows(_ledger(_add(901, two), _add(910, RULED)))
+>       assert not rows["ADD-901"]["settled"]
+                   ^^^^^^^^^^^^^^^
+E       KeyError: 'ADD-901'
+
+tests\test_cl1523_provisional_wording.py:102: KeyError
+_____ test_green_twin_a_ruling_before_the_provisional_does_not_settle_it ______
+
+    def test_green_twin_a_ruling_before_the_provisional_does_not_settle_it():
+>       assert not _rows(_ledger(_add(905, RULED), _add(906, MAKE)))["ADD-906"]["settled"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ADD-906'
+
+tests\test_cl1523_provisional_wording.py:106: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1523_provisional_wording.py::test_red_a_provisional_in_the_current_wording_is_made
+FAILED tests/test_cl1523_provisional_wording.py::test_red_an_rid_before_the_word_is_made_too
+FAILED tests/test_cl1523_provisional_wording.py::test_red_a_later_line_naming_the_same_rid_again_is_a_reference_not_a_second_provisional
+FAILED tests/test_cl1523_provisional_wording.py::test_red_an_rid_merely_mentioned_beside_another_provisional_is_still_made_later
+FAILED tests/test_cl1523_provisional_wording.py::test_the_provisional_carries_the_rids_it_made
+FAILED tests/test_cl1523_provisional_wording.py::test_red_a_provisional_ruled_later_by_its_rid_reads_settled
+FAILED tests/test_cl1523_provisional_wording.py::test_red_a_ruling_in_a_later_body_sentence_settles_it_too
+FAILED tests/test_cl1523_provisional_wording.py::test_green_twin_a_waiting_or_negated_mention_does_not_settle_it
+FAILED tests/test_cl1523_provisional_wording.py::test_green_twin_one_of_two_rids_ruled_leaves_it_waiting
+FAILED tests/test_cl1523_provisional_wording.py::test_green_twin_a_ruling_before_the_provisional_does_not_settle_it
+10 failed, 3 passed in 1.60s

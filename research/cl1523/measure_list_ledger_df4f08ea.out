@@ -1,0 +1,30 @@
+shipped: 229 provisionals, 87 waiting, 2.14s
+built: 254 provisionals, 102 waiting, 2.43s
+newly listed: 25; of them waiting 21, settled 4
+already listed whose settled state moved: 6: ADD-1173 False->True, ADD-1180 False->True, ADD-1265 False->True, ADD-1509 False->True, ADD-1519 False->True, ADD-1571 False->True
+dropped: none
+  ADD-862 settled | none asked for CL-371 — a test repair that keeps its assertion; none self-resolved. CL-370 waits on R-CL244-12 (PROVISIONAL, prod-c5's break test, Hus
+  ADD-1088 settled | none raised. R-F140-1 PROVISIONAL, researched and break-tested, in force and awaiting presentation: the exact rule for setting a commit aside (`own_co
+  ADD-1328 settled | none outstanding. One PROVISIONAL, surfaced to amos-assistant for Hussain: - **P1 (R-CL768-1):** a ruled form behind a wrapper REFUSES from landing, e
+  ADD-1364 WAITING | R-CL796-1, R-CL796-2, R-CL796-3 and R-CL796-4, PROVISIONAL under addendum 718, routed to Hussain via amos-assistant.
+  ADD-1365 WAITING | none taken. R-CL96-1, record-only, is a PROVISIONAL carried by amos-assistant under addendum 718.
+  ADD-1411 WAITING | - **R-CL946-2 PROVISIONAL:** run trial E as pre-registered. Built under direction 0766b79b, for Hussain's review after. - **R-CL946-1** (adopt verdict
+  ADD-1413 WAITING | none yet. R-CL895-1 option C with its four parts is a PROVISIONAL, built under ledger 0766b79b's direction and with amos-assistant for Hussain's revie
+  ADD-1415 WAITING | none yet. R-CL897-1 AMENDED to C7 is a PROVISIONAL, built under ledger 0766b79b's direction and with amos-assistant for Hussain's review, beside R-CL9
+  ADD-1418 WAITING | none taken. R-CL858-1 part (1), R-F14L-1 and R-F14L-2 are PROVISIONAL under Hussain's direction of ledger 0766b79b, built for his review. R-F14L-4 and
+  ADD-1424 WAITING | none yet. PROVISIONAL R-F94-1, option G, built under ledger 0766b79b for Hussain's review; the note is READY. What he may rule instead: A (a realtime 
+  ADD-1427 WAITING | none yet. PROVISIONAL R-F46-1 (confirm the P1 tier and the content-hash key for a re-render, refined by 1c) and R-F46-2 (confirm the `\|` escape), bui
+  ADD-1442 WAITING | none taken. Asked through amos-assistant: R-CL616-4 (D2, D3, D4), R-CL616-6 (D1, D3, D4), R-CL616-5 (role 5 decision 1, his fact), and CL-989 (keep or
+  ADD-1457 WAITING | none yet; none taken and none asked. R-F46-1 and R-F46-2 (addendum 1427) stay PROVISIONAL with Hussain under addendum 718. L44's routing is with amos-
+  ADD-1476 WAITING | R-CL962-1 is PROVISIONAL with Hussain. Built as recommended (K3R, with the 797 census line), and sent to amos-assistant with this break-test.
+  ADD-1477 WAITING | none yet. PROVISIONAL R-CL978-1 (option (a), the plan), built under Hussain's standing rule of 2026-12-01 and ledger 0766b79b: - parts 1 (the words) a
+  ADD-1495 WAITING | none yet. PROVISIONAL R-CL616-6 (D1 V3'' with parts (a) and (b), D3 `review` / `separate_session`), built as recommended and withdrawn or changed by h
+  ADD-1521 WAITING | none yet. PROVISIONAL R-CL286-2 (1045 (i)'s *"does nothing until the account reports"* read as permitting the read that lets it report), R-CL797-1 (E2
+  ADD-1524 WAITING | none given in this addendum. R-CL1017-1 is PROVISIONAL and goes to amos-assistant with its break-test (the gate) and the claim refusal.
+  ADD-1526 WAITING | none taken. PROVISIONAL R-CL989-2 (the exit register, the DUE rule "id + RULED", the shadow health question), built as recommended and withdrawn or ch
+  ADD-1529 WAITING | none taken. PROVISIONAL R-CL994-1 (option R2 with G as a guard), built as recommended, and withdrawn or changed by his ruling. Asked through amos-assi
+  ADD-1532 WAITING | R-CL990-1 PROVISIONAL (a), with Hussain; none needed for CL-1023 (eng, no) or for G-ONCE (984 as written).
+  ADD-1533 WAITING | none yet. PROVISIONAL R-CL958-1 ((e+), one class ruling) and PROVISIONAL R-CL958-2 (984 budgets for cl616_robust_szz and cl894_world_inputs, the rest 
+  ADD-1561 WAITING | none. CL-1046 is needs_ruling no. CL-1001's R1 (R-CL1001-1 option A) is applied as ruled, and its PROVISIONAL status is untouched.
+  ADD-1562 settled | R-F57-1 BUILT PROVISIONAL as option (H), for Hussain's confirm or overturn through amos-assistant (HALT class 7, not a kept kind). Overturn = delete `
+  ADD-1563 WAITING | R-CL1021-1 BUILT PROVISIONAL, for Hussain's confirm or overturn through amos-assistant. It is a check repair under a ratified ruling: S1 restated as C

@@ -97,6 +97,27 @@ _NEGATED = re.compile(r"\bnone\b[^.;]{0,20}\bself[- ]resolved", re.I)
 _NEAR_NEGATOR = re.compile(r"\b(?:no|none|nothing|not|neither|nor)\b(?:[ ,]+[\w'-]+){0,4}[ ,]*$", re.I)
 
 
+#: CL-1523 (F35, session A12, 2026-12-23; research/R-CL1523-provisional-wording.md): the ledger's wording since the
+#: build-provisional route (ledger 0766b79b) is "PROVISIONAL R-CLn-k ... for Hussain's review", which `_MADE` never
+#: read. A structured ruling id (R-CL978-1, R-F94-1, R-F14L-1, R-CL244-12), and the word PROVISIONAL in capitals,
+#: as the ledger writes the status. The id and the word must share a clause: no `.` or `;` between them, at most
+#: `PROV_CHARS` characters apart (80, A13's gate reader in scripts/mc_cl1459_ask_carrier.py, kept as gated).
+_SRID = re.compile(r"(?<![\w-])R-[A-Z][A-Z0-9]*-\d+[a-z]?(?![\w-])")
+_PROV_WORD = re.compile(r"\bPROVISIONAL\b")
+PROV_CHARS = 80
+
+
+def provisional_rids(line: str) -> Set[str]:
+    """CL-1523: the structured R-ids this text names beside the word PROVISIONAL, in the same clause."""
+    out: Set[str] = set()
+    for m in _PROV_WORD.finditer(line):
+        lo = max(line.rfind(".", 0, m.start()), line.rfind(";", 0, m.start()), m.start() - PROV_CHARS, -1) + 1
+        ends = [x for x in (line.find(".", m.end()), line.find(";", m.end())) if x != -1]
+        hi = min(ends + [m.end() + PROV_CHARS])
+        out.update(_SRID.findall(line[lo:hi]))
+    return out
+
+
 def made_provisional(line: str) -> bool:
     """CL-105: does this RULINGS text MAKE a self-resolution? True when any occurrence of the making words is
     not governed by a near negator (the old `_NEGATED` rule is kept as one case of it)."""
@@ -141,6 +162,7 @@ class Provisional:
     text: str
     standing: str = "UNTESTED"   # CL-105: IN_FORCE when its own block names a break test (`standing`)
     ruling_text: str = ""        # CL-824: the WHOLE RULINGS paragraph; `text` is cut at 300 for display
+    rids: Tuple[str, ...] = ()   # CL-1523: the R-ids this addendum FIRST named PROVISIONAL (settled by their rulings)
 
 
 def _ids_in(text: str) -> Set[str]:
@@ -205,6 +227,7 @@ def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List
     an R-id the build order already defines is a reference to it, not a
     second provisional."""
     known = set(known_ids)
+    seen: Set[str] = set()       # CL-1523: every R-id an earlier addendum already named PROVISIONAL
     out = []
     for n, body in _addenda(ledger_text):
         if n < LEDGER_FROM:
@@ -213,11 +236,17 @@ def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List
         if not m:
             continue
         line = " ".join(m.group(1).split())
-        if not made_provisional(line):
+        prov = provisional_rids(line)
+        new = prov - seen
+        seen |= prov
+        # CL-1523: the current wording makes a provisional only where it names an R-id PROVISIONAL that no earlier
+        # addendum did; a line naming only earlier ones refers to them, so one ruling is presented once
+        if not (made_provisional(line) or new):
             continue
         if _ids_in(line) & known:
             continue
-        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body), line))
+        out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body), line,
+                               tuple(sorted(new))))
     return out
 
 
@@ -303,13 +332,91 @@ def _confirm_hits(ledger_text: str, ledger: bool):
     return _HITS_CACHE[key]
 
 
+#: CL-1523: the form the ledger records Hussain's word on a structured R-id in: "R-CL768-1 RULED by Hussain, ...",
+#: "R-CL244-12 RULED option (A)" (measured: research/cl1523/measure_readers.out). RULED in capitals only, as the
+#: ledger writes the status; a negator in the few words before the verb ("never RULED", "not RULED") voids it.
+_RID_CONFIRM = re.compile(r"\bRULED\b|\b(?i:confirmed|ratified)\b")
+_VERB_NEGATED = re.compile(r"\b(?:not|never|no)\b(?:\W+\w+){0,2}\W*$", re.I)
+#: a sentence that says the id is NOT ruled settles nothing, wherever the verb stands (measured on the live
+#: ledger, addendum 1182: "R-CL652-2 (PSLV, SPPP, GLTR read as ratified under addendum 137) is presented
+#: separately and is not ruled by this note" read R-CL652-2 settled until this, research/cl1523/audit_settles.out)
+_NOT_RULED = re.compile(r"\b(?:not|never)\s+(?:yet\s+)?(?:been\s+)?(?:ruled|ratified|confirmed)\b", re.I)
+#: a ruling recorded as PART of the question leaves the rest open: "R-CL96-1 RULED in part: ..." (addendum 1717)
+_PARTIAL = re.compile(r"\b(?:RULED|ratified|confirmed)\s+(?:in\s+part|partly|for\s+part)\b", re.I)
+_RID_HITS_CACHE: Dict[str, List[Tuple[int, Set[str], Set[str]]]] = {}
+
+
+def _rid_confirm_hits(ledger_text: str) -> List[Tuple[int, Set[str], Set[str]]]:
+    """CL-1523: per addendum, (the structured R-ids a ruling verb governs, the R-ids a sentence still holds OPEN).
+    Ruled: the NEAREST R-id within GOVERN_CHARS before the verb, in a sentence with no waiting word. Open: an R-id
+    named in a sentence with a waiting word or the word PROVISIONAL that no verb there rules ("R-CL77-2 W1b as a
+    whole is still PROVISIONAL", addendum 1931, beside its partial ruling). Derived once per ledger text."""
+    if ledger_text not in _RID_HITS_CACHE:
+        if len(_RID_HITS_CACHE) >= 4:
+            _RID_HITS_CACHE.clear()
+        out = []
+        for k, body in _addenda(ledger_text):
+            ids: Set[str] = set()
+            held: Set[str] = set()
+            for sentence in re.split(r"(?<=[.;])\s+|\n", body):
+                if "R-" not in sentence:
+                    continue
+                if _WAITING.search(sentence) or _NOT_RULED.search(sentence) or _PARTIAL.search(sentence):
+                    held |= set(_SRID.findall(sentence))
+                    continue
+                ruled = _ruled_in(sentence)
+                ids |= ruled
+                if _PROV_WORD.search(sentence):
+                    held |= set(_SRID.findall(sentence)) - ruled
+            if ids or held:
+                out.append((k, ids, held))
+        _RID_HITS_CACHE[ledger_text] = out
+    return _RID_HITS_CACHE[ledger_text]
+
+
+def _ruled_in(sentence: str) -> Set[str]:
+    """CL-1523: the R-ids a ruling verb in this sentence governs: the NEAREST R-id within GOVERN_CHARS before it,
+    not negated just before the verb, and not with the verb inside a parenthesis opened after that R-id."""
+    out: Set[str] = set()
+    for v in _RID_CONFIRM.finditer(sentence):
+        before = sentence[max(0, v.start() - GOVERN_CHARS):v.start()]
+        refs = list(_SRID.finditer(before))
+        if not refs or _VERB_NEGATED.search(before):
+            continue
+        between = before[refs[-1].end():]
+        if between.count("(") > between.count(")"):
+            continue                      # the verb is inside a parenthesis about something else
+        out.add(refs[-1].group(0))
+    return out
+
+
+def rid_settled(ledger_text: str, rid: str, after: int) -> bool:
+    """CL-1523: is this R-id ruled after addendum `after`, and not held open by any LATER or equal sentence? The
+    newest ruling must be strictly newer than the newest open mention; a tie (one addendum that rules part and
+    keeps part open, as 1931 does R-CL77-2) reads open, the safe direction for a list that asks."""
+    last_ruled = last_open = 0
+    for k, ids, held in _rid_confirm_hits(ledger_text):
+        if k <= after:
+            continue
+        if rid in ids:
+            last_ruled = max(last_ruled, k)
+        if rid in held:
+            last_open = max(last_open, k)
+    return last_ruled > last_open
+
+
 def confirmed_in_ledger(ledger_text: str, p: Provisional) -> bool:
     """A later sentence confirms it: a past-tense confirm verb whose nearest
     preceding reference (within GOVERN_CHARS) is this provisional, in a
-    sentence with no waiting word."""
+    sentence with no waiting word.
+
+    CL-1523: a provisional that FIRST named R-ids PROVISIONAL is also settled when EVERY one of them reads ruled
+    after it (`rid_settled`); one ruled of two leaves it waiting."""
     if p.source == "ledger":
         n = int(p.id.split("-")[1])
-        return any(p.id in ids for k, hits in _confirm_hits(ledger_text, True) if k > n for ids in hits)
+        if any(p.id in ids for k, hits in _confirm_hits(ledger_text, True) if k > n for ids in hits):
+            return True
+        return bool(p.rids) and all(rid_settled(ledger_text, r, n) for r in p.rids)
     return any(p.id in ids for ids in _confirm_hits(ledger_text, False))
 
 

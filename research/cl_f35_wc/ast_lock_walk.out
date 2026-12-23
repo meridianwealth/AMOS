@@ -1,0 +1,8 @@
+functions that write the working copy: ['_replace_wc', '_restore_wc', '_write_working_copy_locked']
+  _write_working_copy_locked called in write_working_copy at line 1499: UNDER _door_lock
+  _write_working_copy_locked called in commit at line 1532: UNDER _door_lock
+  _restore_wc called in commit at line 1544: UNDER _door_lock
+  _replace_wc called in _write_working_copy_locked at line 1460: not locked here
+  _replace_wc called in _restore_wc at line 1486: not locked here
+  _replace_wc called in _restore_wc at line 1478: not locked here
+every path to a working-copy write holds the door lock: True
