@@ -210,13 +210,13 @@
    "run": "5cfba6f6-73f6-4e84-b9ea-9932a230f5c8"
   },
   {
-   "key": "a5a12bd12a20ff2b",
-   "claim": "The row's defect stands for the PARTITION (P0's exact-mates are 0.000 on every bloc world but the tightest) and for the coupling.",
-   "verdict": "WRONG",
-   "said": "WRONG",
+   "key": "947baf48ab8cdd38",
+   "claim": "The row's defect stands for the PARTITION (P0's exact-mates are ~~0.000 on every bloc world but the tightest~~ 0.000 to 0.083 on every bloc world but the tightest, and 0.167 / 0.250 there (corrected 2026-12-23 after V1)) and for the couplin",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "research/data/R-CL1569/gate_a1_2026-12-23.txt",
-   "why": "P0 exact-mates 0.083 on fresh-seed W-B12, not 0.000",
-   "run": "a7f1f750-464e-4b6d-af83-bb7df8a7e475"
+   "why": "P0 exact-mates 0.000-0.083 on B4/B12/B24; 0.167/0.250 on B12T",
+   "run": "26ae1a39-57df-4003-b1eb-51535fef19f9"
   },
   {
    "key": "a6836525ddb8d62d",
@@ -407,6 +407,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 16,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "26ae1a39-57df-4003-b1eb-51535fef19f9",
+   "cost_usd": 0.21572940000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-23"
   }
  ]
