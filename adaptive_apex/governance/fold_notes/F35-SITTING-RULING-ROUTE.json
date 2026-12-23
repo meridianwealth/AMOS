@@ -1,5 +1,5 @@
 {
- "addendum": 1828,
+ "addendum": 1937,
  "cluster": "F35-SITTING-RULING-ROUTE",
  "dispositions": {
   "1007": "DONE",
@@ -16,6 +16,8 @@
   "1422": "DONE",
   "1451": "DONE",
   "1495": "DONE",
+  "1570": "DONE",
+  "1571": "DONE",
   "876": "DONE",
   "945": "DONE",
   "968": "DONE",
@@ -24,5 +26,5 @@
   "999": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A2"
+ "session": "A12"
 }
