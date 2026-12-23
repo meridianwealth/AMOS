@@ -1,6 +1,6 @@
 # R-CL1535 — should the ask tier's run cap (USD 1.00) and day cap (USD 10) become true ceilings? (F360 / CL-1535, carrier of CL-728's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 The question. CL-728's build (addendum 1259) made each real ask record its own overshoot and left this for Hussain: *"Should either cap become a true ceiling? Today a run can end past USD 1.00 by one response, and a day past USD 10 by one run's spend."* Its simulation's policy leg (2,000 days, 14 asks a day) gives the size: today's pre-run day gate ends a day over by at most USD 1.09 (p95 0.86), and a day trigger of the smaller of USD 1.00 and what is left of the day would end it over by at most 0.53 (p95 0.41). *"That is money in a decision path, so it is not built here."* No later ruling is in the ledger (grep "true ceiling", 2026-12-23).
 
@@ -29,3 +29,19 @@ Measured on the live store, 2026-12-23, read-only. Derived from data: `data/aler
   - BREAKS: new numbers in a decision path, and the real asks already completed under the current caps would be cut. **Dropped.**
 
 Steps 2 to 4 follow in their own commits.
+
+## 2. Step 2 — sources, quoted from full text
+
+Read in full in this session by a read-only research leg (2026-12-23; rule 1833). Every vendor page is graded B, because each vendor sells the metered service it documents. The R1/V1 refetch runs before this note is presented.
+
+| Grade | Source | Verbatim, scope | Bears on |
+|---|---|---|---|
+| B | Anthropic, Claude Code CLI reference (`--max-budget-usd`), https://code.claude.com/docs/en/cli-reference, and Agent SDK "How the agent loop works", https://code.claude.com/docs/en/agent-sdk/agent-loop | "Spend can pass the cap, so leave headroom." and "Spend can therefore pass the cap by up to the cost of that one response, plus anything that subagents still running at that moment spend before they stop." | Confirms CL-728's reading: the flag is a trigger by design, and the vendor offers no pre-response stop. O2 cannot be built on the flag |
+| B | Anthropic, Agent SDK "Track cost and usage", https://code.claude.com/docs/en/agent-sdk/cost-tracking | "The `total_cost_usd` and `costUSD` fields are client-side estimates, not authoritative billing data ... Don't bill end users or trigger financial decisions from these fields." | Every option compares against an estimate. Any cap, the day trigger included, is approximate whatever its design |
+| B | Anthropic, Managed Agents "Session budgets" (beta), https://platform.claude.com/docs/managed-agents/budgets | "Model spend past the cap is at most the cost of one model request for each thread." and "Treat the budget as a bound on new work rather than an exact stopping point, and size the cap with that margin in mind." | Against O2: the vendor's own platform-enforced cap still overshoots by one request. A zero-overshoot ceiling is not industry practice |
+| B | Anthropic, Messages API reference, `max_tokens`, https://platform.claude.com/docs/en/api/messages (read to character 100,000) | "The maximum number of tokens to generate before stopping." with "`usage.output_tokens` can exceed `max_tokens`" when server tools are used | A pre-response bound exists for OUTPUT only. Input cost grows each agent turn, so O2's estimate would be partial |
+| B | AWS, "Managing your costs with AWS Budgets", https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html | "You might incur additional costs or usage that exceed your budget notification threshold before AWS Budgets can notify you" | Soft, lagged limits are the industry default (O1's form) |
+| B | Google Cloud, "Disable billing usage with notifications", https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications. **ARGUES THE OTHER WAY** | "Resources might be irretrievably deleted." and "Following the steps in this example doesn't guarantee that you won't spend more than your budget." | Against hard stops: a hard stop causes harm and still does not guarantee the cap. Against O2's mid-response kill |
+| C | LinuxJedi, "When the docs fall short: investigating Claude Code's budget cap", https://linuxjedi.co.uk/when-the-docs-fall-short-investigating-claude-codes-budget-cap/ (a blog; nothing sold) | A USD 0.01 cap ended at total_cost_usd "0.08440724999999999". n = 1, a cap below one response's cost | Overshoot grows relative to the cap when the cap is small. Not leaned on (C); grade E as a measurement worth pre-registering |
+
+NOT USED (not fetched in full): Anthropic "Task budgets"; AWS "Blocking Amazon Bedrock usage with an AI cost budget"; the HashiCorp, Forrester, Gartner and DoiT overrun surveys (company-level overruns, not mechanism overshoot); community mirrors of the SDK docs. No peer-reviewed measurement of soft-cap overshoot was found.
