@@ -130820,3 +130820,24 @@ LEFTOVERS:
 RULINGS: none outstanding; none asked; none self-resolved. `PROV_CHARS = 80` is A13's gated figure (scripts/mc_cl1459_ask_carrier.py), not a new number.
 
 FILES. `adaptive_apex/health/governance_interval.py`, `tests/test_cl1523_provisional_wording.py`, `research/R-CL1523-provisional-wording.md`, `research/cl1523/` (measurements, audit, gate runs, plant and focused runs), `research/cl_f35_wc/ast_lock_walk.py` and `.out` (the cluster's break test), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1942 — F323 / TABLE-ROW-PROVENANCE RE-HANDED for its close: nothing to build, CL-1417 re-verified at HEAD and on the unchanged code, its break test registered and performed, and A12's close, cancelled in the stale sweep, resubmitted (session A1, worktree wt-A1, 2026-12-23)
+
+**The hand.** F323-TABLE-ROW-PROVENANCE, row CL-1417, dispatched to A1 on 2026-12-23 at A1's close submit F281-20261223T125702Z-651, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: CL-1417 FIXED at 34158ec9 (addendum 1727, A12). The fold note `adaptive_apex/governance/fold_notes/F323-TABLE-ROW-PROVENANCE.json` (addendum 1727) disposes it DONE.
+
+**Why the cluster came back.** A12's close F323-20261211T155237Z-498 was cancelled by amos-assistant at 2026-12-22T19:26:46Z in the stale-close sweep. Its recorded reason, from the `canceled` event for that id in the live close queue (not a snapshotted store, so it is cited by its id and quoted): *"stale close sweep - the cluster has open rows, so this queued close is certain to fail R"*. At 4c47e2b38, `tools/handoff_check.py F323-TABLE-ROW-PROVENANCE --no-tests` read `ok R every row folded` and `ok B board DONE`, so R no longer fails.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor 34158ec9 HEAD` holds at 4c47e2b38. Five later commits touch `targeting_table.py` or `emission.py`; the tests below were run after them.
+- At 4c47e2b38 in wt-A1: `tests/test_cl1417_table_row_provenance.py` 17 collected, 17 passed. The neighbours named in addendum 1727 (`tests/test_targeting_table.py`, `tests/test_cl1403_table_cut_by_index.py`, `tests/test_presence_records.py`, `tests/test_prospecting_sentinel_and_emission.py`, `tests/test_futures_screener_and_parallel_tick.py`): 46 collected, 45 passed, 1 deselected.
+- On the unchanged code (`adaptive_apex`, `config`, `conftest.py` exported from 34158ec9^ into a scratch folder, with the build's test file): 16 failed, 1 passed, which reproduces addendum 1727's f2f025bf result.
+- The break test: F323 had none registered (handoff_check's advisory, R-CL881-1). It is now registered and performed as F323-TABLE-ROW-PROVENANCE#1 (`tools/breaktest_register.py`): 6 items evidenced, 1 skipped (vary the world size; section 6's live measurement is cited, not re-run). The evidence is a dated section appended to `research/R-CL1417-table-row-provenance.md`, `### Break test F323-TABLE-ROW-PROVENANCE#1`. Nothing above that section changed.
+- The build is not yet live: the current release is r20261207-0ba5bb7, and 34158ec9 is not an ancestor of 0ba5bb7e. Read-only, the live `data/prospecting/targeting_table.json` (generated_on 2026-12-23, sha256 2971989f59392f1d) has 0 of 120 rows carrying all three fields, as expected from that release. This says nothing about the fields' live values (R4 clause (c)). The built, not adopted, r20261223-7f9cd1f contains 34158ec9. Adopting it is Hussain's act (CL-244).
+
+RULINGS: none yet; none taken and none asked. CL-1417 is engineering's, and addendum 1727 took no ruling.
+
+LEFTOVERS:
+- 34158ec9 is not in the running release r20261207-0ba5bb7, so the live targeting table carries no fields 5 to 7 — `LIMIT — adopting a release is his act (CL-244)`
+- the nightly's field wiring (`health/monitors.py` `WIRING`) does not watch the three new fields, carried from the note's section 11 — `LIMIT — carried from addendum 1727, it belongs with the C-O2 contract checker's observable`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). `research/R-CL1417-table-row-provenance.md` (the break-test section appended). No code, test, fold note or vault file.

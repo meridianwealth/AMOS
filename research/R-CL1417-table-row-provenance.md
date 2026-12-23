@@ -164,3 +164,15 @@ class-mix re-save shows to be the safer place.
 - The nightly's field wiring (`health/monitors.py` `WIRING`, components 9, 14 and 17 read targeting-table
   fields) does not yet watch the three new fields; its entries are numbered by design component, so adding
   them belongs with the contract checker's C-O2 observable. LEFTOVER, not built here.
+
+### Break test F323-TABLE-ROW-PROVENANCE#1
+
+*Dated addition, 2026-12-23 (session A1, worktree wt-A1, F323 re-hand for its close; appended, nothing above changed). The build is session A12's (34158ec9); this break test was registered after it and is performed here by a session that wrote none of the code or tests.*
+
+- attack the check's own claim :: the audit's check is a count (0 of 120 live rows carry fields 5-7); the tests go past it: `tests/test_cl1417_table_row_provenance.py::test_plant_a_rerun_points_at_its_own_tick_not_the_first` (a same-day re-run names its own records), `test_plant_a_cache_read_names_its_file_and_that_file_digest` (the consumed bytes, not the date), and `test_plant_a_blank_or_malformed_provenance_field_is_refused` (a blank or dangling pointer cannot be written)
+- include files I did not write :: none of the build's files are mine; the neighbours `tests/test_targeting_table.py`, `tests/test_cl1403_table_cut_by_index.py`, `tests/test_presence_records.py`, `tests/test_prospecting_sentinel_and_emission.py`, `tests/test_futures_screener_and_parallel_tick.py` at 4c47e2b38: 46 collected, 45 passed, 1 deselected
+- vary the world size :: section 6's measurement over the live table (120 rows), the live fabric ledger (160,692 entries) and 1,187 listed cache nodes (953 read); not re-measured here
+- try the obvious fix and show it is wrong :: the obvious fix, one code reference on the table header (Codd's form), is section 8's argument: `scripts/run_prospecting.py` re-saves rows through `dataclasses.replace`, which carries row fields and not the header, so a header-only reference would be lost in that rewrite
+- run it where I did not write the tests :: `py -3.14 -m pytest tests/test_cl1417_table_row_provenance.py -q` in wt-A1 at 692650c31 and again at 4c47e2b38: 17 collected, 17 passed
+- reproduce on the unchanged code first :: `adaptive_apex`, `config` and `conftest.py` exported from 34158ec9^ (`git archive`) into a scratch folder with the build's test file: 16 failed, 1 passed (A12's f2f025bf result reproduced)
+- walk it on the AST, not on a string :: `ast.walk` over `adaptive_apex/prospecting/emission.py` at 4c47e2b38 finds one `TargetingRow(...)` call (line 903), and it passes all three keywords `code_ref`, `data_ref`, `ledger_record`
