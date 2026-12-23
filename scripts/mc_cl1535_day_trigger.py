@@ -1,7 +1,8 @@
 """R-CL1535 step 4 gate (F360 / CL-1535, session A13, 2026-12-23): replay the ask tier's real runs under O1 (today's
 pre-run day gate, USD 10, run trigger USD 1.00) and O3 (run trigger min(USD 1.00, what is left of the day)).
 Pre-registered in research/R-CL1535-ask-tier-ceiling-four-steps.md section 4 (0c539730), committed alone before
-its results.
+its results. Re-registered unchanged in section 6 (90182c79), because section 4 shared a commit with step 3;
+this docstring line is the only change, and the gate's logic is byte-identical to f5133281.
 
     py -3.14 scripts/mc_cl1535_day_trigger.py [--seed N] [--live-root DIR] [--out PATH]
 
