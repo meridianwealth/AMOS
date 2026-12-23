@@ -4284,6 +4284,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a research read path writes lock sidecars beside live stores (CL-1442
     # readers via the locked _read_cached)
     "CL-1601": "K05",
+    # a readiness check refuses a commit for a file that cannot affect what it
+    # protects
+    "CL-1602": "K00:design",
     # a waiting claim whose session stopped is still read as a live
     # reservation by the claim decision
     "CL-1603": "K04",
