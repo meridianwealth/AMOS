@@ -1,0 +1,166 @@
+FFFFFFF.....F                                                            [100%]
+================================== FAILURES ===================================
+_ test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[x100 (unit slip)-7000000.0] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_a_quote_beyo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BB3B8640>
+label = 'x100 (unit slip)', quote = 7000000.0
+
+    @pytest.mark.parametrize("label, quote", [("x100 (unit slip)", BTC * 100),
+                                              ("/100 (unit slip)", BTC / 100),
+                                              ("82% low (A14's fixture)", BTC * 0.18),
+                                              ("wrong instrument (an ETH-level quote)", 3500.0)])
+    def test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent(world, monkeypatch,
+                                                                             label, quote):
+        _bar(monkeypatch, BTC)
+        v = Venue({"price": quote})
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED", (label, st)
+E       AssertionError: ('x100 (unit slip)', {'order': {'client_order_id': 'abcefc541e655ce59ff115cce2f28df7', 'intent': {'label': 'IMPACT-FRE...antity': 3.5714285714285714e-06, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'})
+E       assert 'LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED
+
+tests\test_cl1510_order_edge_refusal.py:105: AssertionError
+_ test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[/100 (unit slip)-700.0] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_a_quote_beyo1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BB3B8770>
+label = '/100 (unit slip)', quote = 700.0
+
+    @pytest.mark.parametrize("label, quote", [("x100 (unit slip)", BTC * 100),
+                                              ("/100 (unit slip)", BTC / 100),
+                                              ("82% low (A14's fixture)", BTC * 0.18),
+                                              ("wrong instrument (an ETH-level quote)", 3500.0)])
+    def test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent(world, monkeypatch,
+                                                                             label, quote):
+        _bar(monkeypatch, BTC)
+        v = Venue({"price": quote})
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED", (label, st)
+E       AssertionError: ('/100 (unit slip)', {'order': {'client_order_id': 'abcefc541e655ce59ff115cce2f28df7', 'intent': {'label': 'IMPACT-FRE...antity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'})
+E       assert 'LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED
+
+tests\test_cl1510_order_edge_refusal.py:105: AssertionError
+_ test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[82% low (A14's fixture)-12600.0] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_a_quote_beyo2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BB9330B0>
+label = "82% low (A14's fixture)", quote = 12600.0
+
+    @pytest.mark.parametrize("label, quote", [("x100 (unit slip)", BTC * 100),
+                                              ("/100 (unit slip)", BTC / 100),
+                                              ("82% low (A14's fixture)", BTC * 0.18),
+                                              ("wrong instrument (an ETH-level quote)", 3500.0)])
+    def test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent(world, monkeypatch,
+                                                                             label, quote):
+        _bar(monkeypatch, BTC)
+        v = Venue({"price": quote})
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED", (label, st)
+E       AssertionError: ("82% low (A14's fixture)", {'order': {'client_order_id': 'abcefc541e655ce59ff115cce2f28df7', 'intent': {'label': 'IMP...antity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'})
+E       assert 'LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED
+
+tests\test_cl1510_order_edge_refusal.py:105: AssertionError
+_ test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[wrong instrument (an ETH-level quote)-3500.0] _
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_a_quote_beyo3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BB9428B0>
+label = 'wrong instrument (an ETH-level quote)', quote = 3500.0
+
+    @pytest.mark.parametrize("label, quote", [("x100 (unit slip)", BTC * 100),
+                                              ("/100 (unit slip)", BTC / 100),
+                                              ("82% low (A14's fixture)", BTC * 0.18),
+                                              ("wrong instrument (an ETH-level quote)", 3500.0)])
+    def test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent(world, monkeypatch,
+                                                                             label, quote):
+        _bar(monkeypatch, BTC)
+        v = Venue({"price": quote})
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED", (label, st)
+E       AssertionError: ('wrong instrument (an ETH-level quote)', {'order': {'client_order_id': 'abcefc541e655ce59ff115cce2f28df7', 'intent': ...antity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'})
+E       assert 'LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED
+
+tests\test_cl1510_order_edge_refusal.py:105: AssertionError
+________ test_plant_cl1510_the_refusal_states_both_prices_and_the_band ________
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_the_refusal_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BB942E00>
+
+    def test_plant_cl1510_the_refusal_states_both_prices_and_the_band(world, monkeypatch):
+        _bar(monkeypatch, BTC)
+        st = _send(world, Venue({"price": 12600.0}))
+>       assert "12600" in st["why"] and "70000" in st["why"] and "82.0%" in st["why"], st
+                          ^^^^^^^^^
+E       KeyError: 'why'
+
+tests\test_cl1510_order_edge_refusal.py:113: KeyError
+______________ test_plant_cl1510_no_decision_price_fails_closed _______________
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_no_decision_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BBA1D650>
+
+    def test_plant_cl1510_no_decision_price_fails_closed(world, monkeypatch):
+        _bar(monkeypatch, None)
+        v = Venue({"price": BTC})
+        st = _send(world, v)
+>       assert st["state"] == "REFUSED" and "no decision price" in st["why"], st
+E       AssertionError: {'order': {'client_order_id': '5c3a42fd123683b94911070500bc46ff', 'intent': {'label': 'IMPACT-FREE pilot (envelope v1)...uantity': 0.00035714285714285714, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'}
+E       assert ('LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED)
+
+tests\test_cl1510_order_edge_refusal.py:120: AssertionError
+__________ test_plant_cl1510_an_ibkr_quote_with_no_grade_is_refused ___________
+
+world = WindowsPath('C:/Users/info/AppData/Local/Temp/as-fre71sqb/pt30v7ecss/pytest-of-info/pytest-0/test_plant_cl1510_an_ibkr_quot0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000243BBA1DC50>
+
+    def test_plant_cl1510_an_ibkr_quote_with_no_grade_is_refused(world, monkeypatch):
+        """IBKR answered without field 6509 (`quote_mode` present, None): NO_ANSWER."""
+        _bar(monkeypatch, 7650.0)
+        v = Venue({"close": 7650.0, "bid": 7640.0, "ask": 7660.0, "quote_mode": None})
+        st = _send(world, v, venue="ibkr", inst="ISUS")
+>       assert st["state"] == "REFUSED" and "NO_ANSWER" in st["why"], st
+E       AssertionError: {'order': {'client_order_id': 'abcefc541e655ce59ff115cce2f28df7', 'intent': {'label': 'IMPACT-FREE pilot (envelope v1)...quantity': 0.0032679738562091504, ...}, 'result_ref': 'data/tester/live_orders.jsonl', 'state': 'LIVE_ORDER_SUBMITTED'}
+E       assert ('LIVE_ORDER_SUBMITTED' == 'REFUSED'
+E         
+E         - REFUSED
+E         + LIVE_ORDER_SUBMITTED)
+
+tests\test_cl1510_order_edge_refusal.py:129: AssertionError
+___ test_twin_cl1510_the_pure_edge_admits_the_band_edges_and_refuses_beyond ___
+
+    def test_twin_cl1510_the_pure_edge_admits_the_band_edges_and_refuses_beyond():
+>       assert t2.QUOTE_DECISION_BAND == 0.20
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 't2_live_run' has no attribute 'QUOTE_DECISION_BAND'
+
+tests\test_cl1510_order_edge_refusal.py:160: AttributeError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_a_real_move_inside_the_band_is_sent[0.199]
+PASSED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_a_real_move_inside_the_band_is_sent[-0.199]
+PASSED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_a_real_move_inside_the_band_is_sent[0.0]
+PASSED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_an_ibkr_delayed_graded_quote_is_still_sent
+PASSED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_a_kraken_quote_without_a_grade_field_is_still_sent
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[x100 (unit slip)-7000000.0]
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[/100 (unit slip)-700.0]
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[82% low (A14's fixture)-12600.0]
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_a_quote_beyond_the_band_is_refused_and_nothing_sent[wrong instrument (an ETH-level quote)-3500.0]
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_the_refusal_states_both_prices_and_the_band
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_no_decision_price_fails_closed
+FAILED tests/test_cl1510_order_edge_refusal.py::test_plant_cl1510_an_ibkr_quote_with_no_grade_is_refused
+FAILED tests/test_cl1510_order_edge_refusal.py::test_twin_cl1510_the_pure_edge_admits_the_band_edges_and_refuses_beyond
+8 failed, 5 passed in 1.92s

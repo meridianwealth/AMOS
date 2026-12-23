@@ -168,6 +168,51 @@ def _bounded_sizing(quote_px: float, quote_basis: str, decision_px) -> tuple:
     return q, f"quote ({quote_basis})"
 
 
+#: F268 / CL-1510, RULED R-CL1510-1 ("yes", ledger addendum 1949; four steps
+#: research/R-CL1510-1-order-edge-refusal.md, gate scripts/mc_cl1510_1_band.py):
+#: the widest distance a T2 send's venue quote may lie from its decision price.
+#: Provenance: chosen a priori, informed by data. On T2's 35-name roster over the
+#: last 500 bars it refuses 2 of 17,500 real one-session moves (0.011%), and
+#: every x100, /100 and 82%-low quote and 90.1% of wrong-instrument quotes; it
+#: equals LULD's widest band for a stock above $0.75 (23rd Amendment), applied to
+#: a horizon of up to a session where LULD's is five minutes.
+QUOTE_DECISION_BAND = 0.20
+
+
+def _edge_refusal(venue: str, quote_px: float, decision_px, quote: dict):
+    """F268 / CL-1510 (R-CL1510-1, O1' with O4b): why a T2 send is refused at
+    the order edge, or None. Read after the quote and the decision price,
+    before anything is sized, journalled or sent:
+    * no decision price: the band cannot be checked and the decision is not on
+      the record, so the send fails closed (the estate's unreadable-input rule,
+      as CL-1501's cash check);
+    * the quote more than QUOTE_DECISION_BAND from the decision price, both in
+      the venue's unit and both read for the venue symbol the order goes to, so
+      a wrong unit, a wrong instrument or a bad print is refused, not sized;
+    * an IBKR quote IBKR answered with no grade (`reference_grade` NO_ANSWER,
+      `ibkr_entitlement.verdict_of`: "An absent grade is NO_ANSWER, never
+      realtime"); the connector asks for field 6509 since CL-1332/1333.
+    No age bound and no realtime-only rule (the ruling's O3 and O4a, not taken).
+    Each refusal states the two prices and the band."""
+    try:
+        d = float(decision_px) if decision_px is not None else None
+    except (TypeError, ValueError):
+        d = None
+    if d is None or d <= 0:
+        return ("CL-1510: no decision price on record for this send, so the quote "
+                "cannot be checked against it; refused (fail closed, R-CL1510-1)")
+    q = float(quote_px)
+    gap = abs(q / d - 1.0)
+    if gap > QUOTE_DECISION_BAND:
+        return (f"CL-1510: the {venue} quote {q:g} is {gap:.1%} from the decision "
+                f"price {d:g}, beyond the {QUOTE_DECISION_BAND:.0%} band (R-CL1510-1); "
+                "a wrong unit, instrument or print is not sent")
+    if venue == "ibkr" and (quote or {}).get("reference_grade") == "NO_ANSWER":
+        return ("CL-1510: IBKR answered this quote with no market-data grade "
+                "(field 6509 absent: NO_ANSWER), so it is not sent on it (R-CL1510-1, O4b)")
+    return None
+
+
 def _quote_read(event: dict, venue: str, send_epoch) -> dict:
     """F268 / CL-1202: what the order record must say about its quote. The
     venue's grade as sent (`quote_mode`, IBKR field 6509) and as read by the
@@ -679,6 +724,10 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         # pilot is sized by the higher of the quote and the decision price.
         quote = _quote_read(event, venue, send_epoch)
         bar_day, bar_px, bar_close = _decision_bar(instrument, as_of, at_epoch=send_epoch)
+        # F268 / CL-1510 (RULED R-CL1510-1): the order edge refuses before sizing
+        _edge_why = _edge_refusal(venue, quote_px, bar_px, quote)
+        if _edge_why:
+            return {"state": "REFUSED", "why": _edge_why}
         price, sizing_basis = _bounded_sizing(quote_px, _px_basis, bar_px)
         qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative
         order = LiveOrderRouter().build_entry_order(

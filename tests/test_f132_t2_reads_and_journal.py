@@ -148,8 +148,12 @@ def _order(tmp_path, monkeypatch, outcome, journal=None, fill_time=1793689000.0)
     orig = t2._await_fill
     monkeypatch.setattr(t2, "_await_fill",
                         lambda a, r: orig(a, r, wait_s=0.0, sleep=lambda s: None))
+    # Dated note, 2026-12-23 (F268 / CL-1510, RULED R-CL1510-1, addendum 1949;
+    # session A3): a send whose quote lies more than 20% from its decision price
+    # is now refused. The decision price here was 100.0 against FakeVenue's
+    # quote near 70,000; it is set at 70,000. A world, not a criterion.
     monkeypatch.setattr(t2, "_decision_bar",
-                        lambda i, on, at_epoch=None: ("2026-11-02", 100.0, 1793664000.0))
+                        lambda i, on, at_epoch=None: ("2026-11-02", 70000.0, 1793664000.0))
     v = gate.FakeVenue(random.Random(1), jp, outcome, SEND.timestamp())
     v.fill_time = fill_time
     j = journal if journal is not None else oel.OrderEventLog(str(jp), clock=lambda: 1793688700.0, run_id="t")
@@ -167,7 +171,8 @@ def test_the_intent_is_on_disk_before_the_order_is_sent_and_the_leg_is_measurabl
     assert intent["strategy_id"] == "S-BG-0001" and intent["sender"] == "t2_live_run"
     assert intent["reference_px"] is not None and intent["decision_bar"] == "2026-11-02"
     leg = ed.legs_from_journal(rows)[0]
-    assert leg.filled and leg.decision_price == 100.0
+    # Dated note, 2026-12-23 (CL-1510): the world's decision price moved 100.0 -> 70,000 (see `_order`)
+    assert leg.filled and leg.decision_price == 70000.0
     assert leg.bar_close_to_fill_s() == 1793689000.0 - 1793664000.0
     # the cost reader's row carries the join key
     row = json.loads((tmp_path / "live_orders.jsonl").read_text(encoding="utf-8").splitlines()[0])

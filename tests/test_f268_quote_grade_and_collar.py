@@ -98,21 +98,29 @@ def _row(world):
 
 def test_plant_cl1372_a_quote_far_below_the_decision_price_does_not_oversize(world, monkeypatch):
     """A14's fixture: a quote 82% off the decision price. Before, qty was
-    NOTIONAL / quote, 5.6 times the notional at the decision price."""
+    NOTIONAL / quote, 5.6 times the notional at the decision price.
+
+    Dated note, 2026-12-23 (F268 / CL-1510, RULED R-CL1510-1, addendum 1949;
+    session A3): a quote 82% off is now REFUSED at the order edge, which
+    tests/test_cl1510_order_edge_refusal.py plants. The bound this test pins
+    is exercised with a quote 15% low, inside the 20% band, where it still
+    decides the size."""
     _bar(monkeypatch, 70000.0)
-    v = Venue({"price": 70000.0 * 0.18})
+    v = Venue({"price": 70000.0 * 0.85})
     st = _send(world, v)
     assert st["state"] == "LIVE_ORDER_SUBMITTED", st
     assert v.sent[0]["quantity"] * 70000.0 <= NOTIONAL * (1 + 1e-9)
 
 
 def test_plant_cl1372_the_intent_names_the_price_the_pilot_was_sized_by(world, monkeypatch):
+    # Dated note, 2026-12-23 (CL-1510, RULED R-CL1510-1): the quote was 12,600
+    # (82% low), now refused at the edge; 59,500 (15% low) is inside the band.
     _bar(monkeypatch, 70000.0)
-    _send(world, Venue({"price": 12600.0}))
+    _send(world, Venue({"price": 59500.0}))
     it = _intent(world)
     assert it["sizing_price"] == pytest.approx(70000.0)
     assert it["sizing_basis"].startswith("decision_price")
-    assert it["quote_price"] == pytest.approx(12600.0)
+    assert it["quote_price"] == pytest.approx(59500.0)
 
 
 def test_twin_cl1372_a_quote_above_the_decision_price_sizes_from_the_quote(world, monkeypatch):
@@ -123,14 +131,22 @@ def test_twin_cl1372_a_quote_above_the_decision_price_sizes_from_the_quote(world
 
 
 def test_twin_cl1372_no_decision_bar_sizes_from_the_quote(world, monkeypatch):
+    # Dated note, 2026-12-23 (F268 / CL-1510, RULED R-CL1510-1 (ii), addendum
+    # 1949; session A3): a T2 send with no decision price now fails closed. The
+    # name is kept (S2: edit by function identity); what it pins is now that
+    # nothing is sized from the quote alone, and nothing is sent.
     _bar(monkeypatch, None)
     v = Venue({"price": 12600.0})
-    _send(world, v)
-    assert v.sent[0]["quantity"] == pytest.approx(NOTIONAL / 12600.0)
+    st = _send(world, v)
+    assert st["state"] == "REFUSED" and "no decision price" in st["why"], st
+    assert v.sent == []
 
 
+# Dated note, 2026-12-23 (CL-1510, RULED R-CL1510-1): the second case had no
+# decision price and is now refused at the edge (pinned above); it is replaced
+# by an in-band low quote, which the decision price sizes.
 @pytest.mark.parametrize("bar, quote, basis", [(70000.0, 71000.0, "quote"),
-                                               (None, 12600.0, "no decision price")])
+                                               (70000.0, 59500.0, "decision_price")])
 def test_plant_cl1372_the_basis_names_which_price_sized_it(world, monkeypatch, bar, quote, basis):
     _bar(monkeypatch, bar)
     _send(world, Venue({"price": quote}))
@@ -148,7 +164,9 @@ def test_plant_cl1372_the_bounded_sizing_never_grants_size():
 # ---- is not read as the quote at submission ---------------------------------
 
 def test_plant_cl1202_the_grade_and_age_of_the_quote_are_on_the_order_record(world, monkeypatch):
-    _bar(monkeypatch, None)
+    # Dated note, 2026-12-23 (CL-1510, RULED R-CL1510-1): no decision price now
+    # refuses the send; the world is given one at the quote. A world, not a criterion.
+    _bar(monkeypatch, 7650.0)
     origin = SEND.timestamp() - 7.0
     v = Venue({"close": 7650.0, "bid": 7640.0, "ask": 7660.0, "quote_mode": "DPB",
                "ts": origin})
@@ -162,7 +180,8 @@ def test_plant_cl1202_the_grade_and_age_of_the_quote_are_on_the_order_record(wor
 
 
 def test_plant_cl1202_a_venue_with_no_grade_field_records_none_not_a_guess(world, monkeypatch):
-    _bar(monkeypatch, None)
+    # Dated note, 2026-12-23 (CL-1510, RULED R-CL1510-1): as above, a decision price at the quote.
+    _bar(monkeypatch, 70000.0)
     _send(world, Venue({"price": 70000.0, "bid": 69990.0, "ask": 70010.0}))
     assert _intent(world)["reference_grade"] is None and _intent(world)["quote_mode"] is None
     # an ungraded venue's cost row is the row it always was (mc_f132 J6)

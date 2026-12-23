@@ -61,7 +61,16 @@ class Venue:
 def world(tmp_path, monkeypatch):
     monkeypatch.setattr(t2, "LIVE_ORDERS", tmp_path / "live_orders.jsonl")
     monkeypatch.setattr(t2, "_await_fill", lambda a, r: (None, "not waited"))
-    monkeypatch.setattr(t2, "_decision_bar", lambda i, on, at_epoch=None: (None, None, None))
+    # Dated note, 2026-12-23 (F268 / CL-1510, RULED R-CL1510-1, addendum 1949; session A3):
+    # a T2 send with no decision price is now refused (fail closed), and one whose
+    # quote lies more than 20% from it. This world had no decision bar; it is given
+    # one at the price the venue quotes, so the mechanism under test here is reached.
+    # A world, not a criterion: tests/test_cl1510_order_edge_refusal.py tests the edge.
+    _seen = {}
+    _sp = t2._sizing_price
+    monkeypatch.setattr(t2, "_sizing_price", lambda ev: _seen.__setitem__("q", _sp(ev)) or _seen["q"])
+    monkeypatch.setattr(t2, "_decision_bar",
+                        lambda i, on, at_epoch=None: (None, (_seen.get("q") or (None,))[0], None))
     env = tmp_path / "t2_envelope_v1.json"
     env.write_text(json.dumps({"pilot_notional_gbp": NOTIONAL, "max_concurrent_pilots": 40,
                                "pilot_capital_ceiling_gbp": 1000.0}), encoding="utf-8")
