@@ -131452,3 +131452,24 @@ LEFTOVERS:
 - confirm, after this landing, that the live tree's git status is clean on the runner's watched files and that the close-queue runner hands over to W3 — `CL-1567`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1962 — F273 / RULED-NOT-APPLIED RE-HANDED for its close: nothing to build, CL-1045 re-verified at HEAD, every declared held switch of addendum 1542 now reads APPLIED, and the residual is CL-1576's under F345 (session A8, worktree wt-A8, 2026-12-23)
+
+**The hand.** F273-RULED-NOT-APPLIED#2, row CL-1045, handed to A8 by the dispatcher on 2026-12-23 at A8's close submit F325-20261223T182753Z-662. The row was built and disposed before this hand: A12 built it at a232bc13 (addendum 1557, 21eaa4a5), with the fold note `adaptive_apex/governance/fold_notes/F273-RULED-NOT-APPLIED.json` recording CL-1045 DONE (f3a89abc) and the LEFTOVERS restated at 3c2fe918. The vault row reads *"~~OPEN~~ FIXED 2026-12-03: BUILT a232bc13 (F273, session A12, ledger addendum 1557)"*.
+
+**Why the cluster came back.** A12's close F273-20261203T011144Z-435 (submitted at 3c2fe918) was cancelled by amos-assistant at 2026-12-22T19:24:13Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@f30280c2b602:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F273 that reading does not hold on the record:** at a898b0357 `tools/handoff_check.py F273-RULED-NOT-APPLIED --session A8 --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1913, 1919, 1946, 1951 and 1956 found for F322, F321, F326, F341 and F325.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for a232bc13, 21eaa4a5, f3a89abc and 3c2fe918 against HEAD a898b0357.
+- The build is live: a232bc13 is an ancestor of 0ba5bb7e, the commit of the running release r20261207-0ba5bb7 (`tools/release.py status`).
+- The tests, at a898b0357 in wt-A8: `tests/test_cl1045_ruled_acts.py` 14 collected, 14 passed (`research/data/R-CL1045/hand2_tests_on_head_a898b0357.txt`).
+- The census, `tools/ruled_acts.py` at a898b0357 (`research/data/R-CL1045/hand2_census_a898b0357.txt`), exit 0: *"RULED, NOT APPLIED: 0 of 9 declared switches owe an act or are missing"*. The four of addendum 1542's switches that addendum 1557 found still held now read APPLIED: `market_data.NON_US_ADJUSTED_DEFAULT = True` (R-CL984-1), `t2_live_run.DECISION_PRICE_TIME = True` (R-CL979-1), `accepted_reds.CLASS_RULING_ADDENDUM = 1542` (R-CL958-1), `release_gates.R_CL958_2_ADDENDUM = 1542` (R-CL958-2); `ask_readiness.FEASIBILITY_FROM = '2026-12-03'` (R-CL951-1) APPLIED as before. One ON_CONDITION (`run_specifications.AUX_AVAILABILITY`, R-CL856-1, its condition per addendum 1554) and three HELD switches whose rulings the ledger does not yet rule (R-CL742-1, R-CL880-1, R-CL978-1): neither state is an owed act.
+- The residual is carried, and not by this cluster: addendum 1557's leftover, that `tools/handoff_check.py` does not refuse a close while `tools/ruled_acts.py --cluster` exits 1, is row CL-1576 (OPEN, logged 2026-12-22 by A13), which `tools/fold_clusters.py` files under F345, not F273. Nothing about it is built or claimed here.
+- Advisory, not a gate: handoff_check's BREAK TEST line (R-CL881-1, PROVISIONAL) reads that F273 registered no break test in the lens record. The build is A12's of 2026-12-03 and a re-hand has nothing to break-test; recorded, not cured.
+
+RULINGS: none yet; none taken and none asked. CL-1045 is `eng | no`.
+
+LEFTOVERS:
+- handoff_check does not refuse a close while ruled_acts --cluster exits 1 — `CL-1576`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `research/data/R-CL1045/hand2_tests_on_head_a898b0357.txt`, `research/data/R-CL1045/hand2_census_a898b0357.txt`. No code, test, research note or vault file.

@@ -1,0 +1,10 @@
+RULED, NOT APPLIED: 0 of 9 declared switches owe an act or are missing
+  ON_CONDITION scripts/run_specifications.py::AUX_AVAILABILITY = False [R-CL856-1, CL-856] ruled at addendum 1554 (2026-12-03); on condition: the switch is taken up again once the note's pre-registered run 2 reads (addendum 1554); owner F14-VENDOR-FETCH-AND-TIME / NO OPEN HAND; CLOSE QUEUED
+  HELD         adaptive_apex/health/disk_watch.py::RESERVE_FLOOR = False [R-CL742-1, CL-742]; owner F182-LIVE-DISK-UNWATCHED / NO OPEN HAND
+  HELD         adaptive_apex/health/forward_separation.py::NIGHTLY_WRITES = False [R-CL880-1, CL-880]; owner F230-REJECTED-CELL-OUTCOMES / NO OPEN HAND; CLOSE QUEUED
+  HELD         adaptive_apex/research/forward_expectation.py::WALK_FORWARD_READMITTED = False [R-CL978-1, CL-978]; owner F184-FORWARD-EXPECTATION-BASIS / NO OPEN HAND
+  APPLIED      adaptive_apex/data_vendors/market_data.py::NON_US_ADJUSTED_DEFAULT = True [R-CL984-1, CL-984] ruled at addendum 1542 (2026-12-02); owner F14-VENDOR-FETCH-AND-TIME / NO OPEN HAND; CLOSE QUEUED
+  APPLIED      adaptive_apex/governance/accepted_reds.py::CLASS_RULING_ADDENDUM = 1542 [R-CL958-1, CL-958] ruled at addendum 1542 (2026-12-02); owner F74-STANDING-REDS-UNOWNED / NO OPEN HAND; CLOSE QUEUED
+  APPLIED      adaptive_apex/governance/ask_readiness.py::FEASIBILITY_FROM = '2026-12-03' [R-CL951-1, CL-951] ruled at addendum 1542 (2026-12-02); owner F259-PREREG-CRITERION-INFEASIBLE / NO OPEN HAND
+  APPLIED      adaptive_apex/governance/release_gates.py::R_CL958_2_ADDENDUM = 1542 [R-CL958-2, CL-958] ruled at addendum 1542 (2026-12-02); owner F74-STANDING-REDS-UNOWNED / NO OPEN HAND; CLOSE QUEUED
+  APPLIED      scripts/t2_live_run.py::DECISION_PRICE_TIME = True [R-CL979-1, CL-979] ruled at addendum 1542 (2026-12-02); owner F343-VENDOR-KEPT-KINDS / NO OPEN HAND
