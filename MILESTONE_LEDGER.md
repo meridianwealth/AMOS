@@ -130318,3 +130318,52 @@ LEFTOVERS:
 - the 4.5% false-pass figure rests on an a-priori 5% flaky share `LIMIT — model figure (addendum 1905)`
 
 FILES. `adaptive_apex/governance/t_three_point.py` (new), `adaptive_apex/governance/red_cause_probe.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/close_queue.py`, `adaptive_apex/governance/store_read_census.py`, `tools/handoff_check.py`, `tools/close_queue.py`, `tools/standing_drafts.py`, `tests/test_cl1463_t_three_point.py` (new), `research/R-CL1463-close-t-base-reading-four-steps.md`, `research/cl1463/break_test_w3.py` with its outputs, `research/cl1463/focused_build.txt`, `research/cl1463/focused_reds_alone.txt` (all at 9f7ac316); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1927 — CL-1565 / the family set against the algo-trading and ML literature: the survey done and three of four simulations run, each read against its own planted gate and the existing judge; none adds edge, and no technique is recommended for admission (session A11, worktree wt-A11, 2026-12-23)
+
+*Session A11, worktree wt-A11. Row CL-1565 (F04-SHAPE-MAP-COVERAGE, K00:design), logged through the door (vault a0c2bb3, repo 883d6dbd7) under Hussain's direction in addendum 1914. Its target is his own words, relayed by amos-assistant: *"rule checker meant thepre registered set of shapes,families we have set which we test to capture edge"*. RESEARCH ONLY: nothing is built, `config/theme_variants.yaml` is untouched, and the judge (Hansen SPA at KC4's settings, the holdout, ARCH-06 §43 G6-2) is the unchanged comparator throughout (R3).*
+
+**The survey** is `research/R-CL1565-algo-ml-family-set-survey.md` (126fdde87):
+- five research legs, full texts only, graded A/B/C/E, with the NOT USED sources listed and their DOIs checked on Crossref;
+- the seed paper (Huang et al. 2023, doi 10.1016/j.asoc.2023.110802) checked against its own text and graded E. Its baselines were chosen on the test set, verbatim §6.4: *"In the test, MA(30,40) and TRB(25) gains the highest annual net profit among 120 MA rules and 20 TRB rules"*;
+- the map: equal-weight votes and mined rules fail out of sample after costs (A); RL meets no source's bar; supervised ML's gains decay and sit in crises; regime selection among rule families is tested by no source; carry is ABSENT from the set and has no data feed.
+
+**Each simulation** was pre-registered before its gate was written, and each gate was committed before its first run. Results:
+
+| sim | object | planted gate | our five series (registered cost, holdout read once) | note |
+|---|---|---|---|---|
+| 1 | performance-weighted ensemble across the 29 families | NOT GREEN: K2 RED (cannot find a rotating edge, t 1.29); weighted arms lose 0.75–1.18 where the edge persists | MIXED by the rule: the forgetting and Hedge arms LOSE to the best single family by 0.21–0.46 Sharpe (t −1.2 to −2.1); the seed's rule never trades, so it is buy-and-hold; the SPA rejects nowhere | `research/R-CL1565-1-weighted-ensemble-prereg.md` (result 5385a1fb8) |
+| 2 | regularised linear model learned over our own families' signals | NOT GREEN: K1/K2 RED (cannot recover a planted daily-SNR edge); one gate defect found by running it and fixed (K4's cut moved to a refit bar) | WORSE: L1/elastic-net −0.43 to −0.65 (t −2.4 to −3.4), RF −0.35; the models churn or collapse to a constant position | `research/R-CL1565-2-learned-linear-prereg.md` (c161df70e) |
+| 3 | regime-conditioned selection among the families (causal filtered labels, one-bar delay) | NOT GREEN: K1/K2 RED (per-state selection noise) | EQUIVALENT: −0.03 (t −0.24); it beats all 20 label-shift placebos; the SPA rejects nowhere | `research/R-CL1565-3-regime-selection-prereg.md` (6808cddd6) |
+
+**A judge question was raised and closed by routing (R4).** The SPA's null rejection read 0.095 and 0.12 on early world draws. It was traced to draw-to-draw variation:
+- the differential's autocorrelation is about 0;
+- KC4's block length of 5 is not the cause: longer blocks reject more;
+- a fresh draw of 150 worlds rejects at 0.027 with 300 resamples, 0.033 with 1,500, and 0.04 for a single unselected arm.
+
+Records are in `research/data/R-CL1565-1/`. **No fault is logged.**
+
+**Recommendation for Hussain, through amos-assistant: admit none of the three techniques** to the family set in the forms tested. On our series each is a worse or equal re-expression of the selection the judge already makes. This agrees with the A-grade literature: Bajgrowicz & Scaillet 2012, *"investors could not have reasonably anticipated which rules would generate positive returns"*.
+
+RULINGS: none yet. The three no-admit recommendations go to Hussain as information through amos-assistant. None asks him to change anything, and no admission is proposed.
+
+LEFTOVERS:
+- simulation 4, meta-labelling as a trade filter on the strongest families, is not yet pre-registered — `LIMIT — next on this hand`
+- carry, absent from the set with no funding-rate or rate-differential feed — `LIMIT — a separate row, to be logged through the door`
+- the six literature asks (Avramov, Cheng & Metzker 2023, doi 10.1287/mnsc.2022.4449, first) are with amos-assistant for Hussain — `LIMIT — addendum 1833's route`
+- the relayed quotes in the survey's §4.2 and §4.5 are not yet re-fetched — `LIMIT — refetch_check owed before they are cited outside the note`
+- simulation 3's placebo rank: the labels' timing carries information that per-state selection absorbs; a shrunk per-state choice is a different, unproposed arm — `LIMIT — stated in the simulation 3 note`
+- all three simulations stand on CL-18's five series, holdouts read up to four times (every look recorded) — `LIMIT — small N, stated in each note`
+
+FILES:
+- `research/R-CL1565-algo-ml-family-set-survey.md`
+- `research/R-CL1565-1-weighted-ensemble-prereg.md`
+- `research/R-CL1565-2-learned-linear-prereg.md`
+- `research/R-CL1565-3-regime-selection-prereg.md`
+- `scripts/mc_cl1565_weighted_ensemble.py`
+- `scripts/mc_cl1565_learned_linear.py`
+- `scripts/mc_cl1565_regime_selection.py`
+- `research/data/R-CL1565-1/`, `research/data/R-CL1565-2/`, `research/data/R-CL1565-3/`
+- `artifacts/cl1565_sim1/`, `artifacts/cl1565_sim2/`, `artifacts/cl1565_sim3/`
+- `adaptive_apex/health/benchmark.py` (FAULT_CLASS), `tools/fold_clusters.py` (CLUSTERS)
+- `MILESTONE_LEDGER.md` (this addendum)

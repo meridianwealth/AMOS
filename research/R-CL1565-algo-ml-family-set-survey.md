@@ -408,3 +408,15 @@ Highest value first; each DOI Crossref-checked by the leg that listed it:
 - No Hedge / multiplicative-weights trading study found; any learning rate is a priori and counted as trials — `LIMIT — stated in §4.1`
 - Carry is absent and has no data feed — `LIMIT — a separate row once the survey is reported`
 - Simulations 1–4 are not yet pre-registered — `LIMIT — next step on this hand, its own note`
+
+**Simulation leg:** scripts/mc_cl1565_weighted_ensemble.py (the first of the four simulations §6 names; the others are scripts/mc_cl1565_learned_linear.py and scripts/mc_cl1565_regime_selection.py)
+
+
+### Graded sources this note stands on (grade first; each read in full, survey legs of 2026-12-23)
+
+| grade | source | read |
+|---|---|---|
+| A | Bajgrowicz & Scaillet 2012, J. Financial Economics 106, doi 10.1016/j.jfineco.2012.06.001 | full text, survey §4.1 and §4.5 |
+| A | Sullivan, Timmermann & White 1999, J. Finance, doi 10.1111/0022-1082.00163 | full text (relayed), survey §4.5 |
+| A | Henderson et al. 2018, arXiv 1709.06560v3 (seed variance; replicated) | full text, survey §4.3 |
+| A | Krauss, Do & Huck, EJOR 2017 (working paper FAU DP 03/2016) | full text, survey §4.2 |

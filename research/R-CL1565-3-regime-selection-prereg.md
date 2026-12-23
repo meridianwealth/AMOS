@@ -176,3 +176,17 @@ Holdout net Sharpe, B against RS (RSF is identical to RS on all five, because no
 **Recommendation (for Hussain, through amos-assistant): do NOT admit regime-conditioned family selection in this form.**
 - **The open question it leaves:** a form that does not split the sample, such as a shrunk per-state choice or fewer candidate families per state, is a different arm and would need its own pre-registration.
 - It is not proposed until something gives a reason to expect it to clear the per-state noise.
+
+**Simulation leg:** scripts/mc_cl1565_regime_selection.py
+
+**Agreement:** the literature leg, the planted gate and the measured on this tree leg (derived from data: CL-18's five cached series, registered costs) agree that the technique adds no edge over the best single family; the one disagreement is named in the reading above.
+
+
+### Graded sources this note stands on (grade first; each read in full, survey legs of 2026-12-23)
+
+| grade | source | read |
+|---|---|---|
+| A | Bajgrowicz & Scaillet 2012, J. Financial Economics 106, doi 10.1016/j.jfineco.2012.06.001 | full text, survey §4.1 and §4.5 |
+| A | Sullivan, Timmermann & White 1999, J. Finance, doi 10.1111/0022-1082.00163 | full text (relayed), survey §4.5 |
+| A | Henderson et al. 2018, arXiv 1709.06560v3 (seed variance; replicated) | full text, survey §4.3 |
+| A | Krauss, Do & Huck, EJOR 2017 (working paper FAU DP 03/2016) | full text, survey §4.2 |
