@@ -1,0 +1,54 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1, K1b, K2-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-lookahead: QT's state reads the sign of r_{t+1}. K3 RED - QT's positions through t0 move when returns after t0 are replaced.",
+   "--plant-calendar-leak: PPO's training-bar selector ignores the cutoff year. K3 RED - it returns bars dated in or after the cutoff.",
+   "--plant-cost-free: no charge. K4 RED - net differs from gross - (c/2)|dp|."
+  ],
+  "same_path": "`_qt_sign_view` (what QT's state reads), `_year_ok` (the cutoff), `_rl_charge` (the charge): one function each, rebound and restored."
+ },
+ "planted": {
+  "green": true,
+  "invariants": {
+   "K1": {
+    "mean_test_sr": 0.3984392663246724,
+    "ok": true,
+    "t": 2.47199219986934
+   },
+   "K1b": {
+    "cutoff": 2003,
+    "mean_test_sr_by_seed": [
+     0.025430682635564646,
+     0.23604171764146153,
+     0.2311895960429881
+    ],
+    "ok": true,
+    "steps": 50000
+   },
+   "K2": {
+    "ok": true,
+    "rejection": 0.03333333333333333
+   },
+   "K3": {
+    "QT_through_t0": true,
+    "cuts": 20,
+    "ok": true,
+    "selector_before_cutoff": true
+   },
+   "K4": {
+    "max_err": 0.0,
+    "ok": true
+   },
+   "K5": {
+    "PPO_policies_K1b": 3,
+    "QT_policies_per_world": 5,
+    "ok": true
+   }
+  }
+ },
+ "seed": 20261223,
+ "workers": 8
+}

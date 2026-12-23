@@ -134,3 +134,10 @@ K4 precedent, 77f40d8ee):** K3's QT check is run at **20 cut bars** spread evenl
 over the test span (each cut replaces every return after it), and passes only if
 positions through every cut are unchanged. Nothing else in the gate changes; the
 plants and K1-K5 are re-run and recorded beside the first run.
+
+### Re-run after the K3 fix, 2026-12-23 (A11) — gate 3eb80f116, before any real series is read
+
+Records `research/data/R-CL1565-8/planted_rerun_3eb80f116.json`,
+`plants_rerun_3eb80f116.json`. **Planted GREEN** (K1-K5 as the first run; K3 now
+20 cuts, OK). **All three plants RED**: lookahead K3 (positions move at a cut),
+calendar-leak K3, cost-free K4. The real run follows on this gate.
