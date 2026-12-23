@@ -129569,3 +129569,73 @@ LEFTOVERS:
 * the lens record's reader dropped a row appended onto a NUL run and failed the CL-544 census: built 8dace7b1e (breaktest_record.py). `FIXED CL-1560`
 
 FILES. `adaptive_apex/research/breaktest_record.py`, `tests/test_cl1560_breaktest_read_nul_tail.py` (new), `research/R-CL1557-door-asks-the-lens.md` (section CL-1560), `research/cl881_h3/cl1560_*.txt` (new), `MILESTONE_LEDGER.md` (this addendum). Live store: `data/research/break_tests.jsonl` (F231-BREAKTEST-LENS-UNWRITTEN#2, through the tool).
+
+## Addendum 1898 — F230 / REJECTED-CELL-OUTCOMES RE-HANDED for its close: CL-880, CL-1003 and CL-1016 re-verified at HEAD, and the one red found on the way, the R-CL1484-1 gate reading the hosting tree's aux, logged as CL-1556 and BUILT (session A11, worktree wt-A11, 2026-12-23)
+
+**The hand.** F230-REJECTED-CELL-OUTCOMES#5, rows CL-880, CL-1003 and CL-1016. It was dispatched to A11 on
+2026-12-22 at A11's close submit F217-20261222T214611Z-619, from batch B-2026-12-22c (Hussain, 2026-12-22:
+"do"). All three rows were built by A9:
+
+- CL-880 at e2098593, addendum 1405.
+- CL-1016 at 3d0db7eb, addendum 1486.
+- CL-1003 at fd2727d2, addendum 1512.
+
+The R-CL880-1 provisional build is addendum 1493. The fold note
+`adaptive_apex/governance/fold_notes/F230-REJECTED-CELL-OUTCOMES.json` (03e883e0) disposes all three DONE.
+
+**Why the cluster came back.** amos-assistant's stale-close sweep cancelled A9's close F230-20261202T173529Z-410
+at 2026-12-22T19:21:20Z. The reason it gave was *"the cluster has open rows"*. This tree's
+`tools/handoff_check.py F230-REJECTED-CELL-OUTCOMES --no-tests` read `ok R every row folded` and `ok B board DONE`
+at da79972b, as F217's did under addendum 1884. A15 was handed the cluster next and released it unstarted, to
+take F252.
+
+**What the re-verification found: one new fault, built in this hand.** The cluster's own test files were run at
+da79972b in wt-A11:
+
+- `tests/test_cl880_forward_separation.py`
+- `tests/test_cl1003_forward_charge.py`
+- `tests/test_cl1016_bound_aux.py`
+- `tests/test_rcl880_1_nightly_forward.py`
+- `tests/test_cl699_hermetic_aux.py`
+
+40 were collected and 39 passed. The one red is the CL-699 census that CL-1016 made green:
+`test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only`, *"Left contains one more item:
+'mc_cl1484_withholding_basis'"*. A2's R-CL1484-1 gate (a8f0222c, F68 / CL-1484) has a store leg that draws its
+families from the live registry and signals them through `t0_parity._rule_signals`, and nothing binds its aux
+reads. That is CL-1016's mechanism. The fault was logged through the door as **CL-1556** (K05, joined to F230,
+owned by A11) and built here, commit fc5dcdcd (vault row e5bb03d1):
+
+- `store(live)` runs under `t0_parity.bound_aux(live)` and records `aux_root` and `aux_paths` on its result.
+- `planted(seed)` runs under `t0_parity.hermetic_aux()`.
+
+The note is `research/R-CL1556-cl1484-gate-aux-pin.md`, with every drill section. `scripts/fix_loop.py`
+diagnose, contract and prove each refuse *"not a live row in the queue"*, so the contract is written in the
+note.
+
+**A2's scored result is not affected.** This was measured on the live stores, read-only. The registry holds
+49 rows, 29 of them US, and none is aux-fed. The scored record
+`artifacts/mc_cl1484_withholding_basis/results_2026-12-22.json` has 29 legs, none aux-fed. The binding moves no
+figure today; it decides what a future run reads. The gate's criteria, plants and leg arithmetic are unchanged,
+and the gate was not re-run.
+
+**Plant and twin.** `tests/test_cl1556_cl1484_gate_aux_pin.py` has 3 nodes. They were run on da79972b's gate
+bytes restored on disk, and on the fix:
+
+- The plant `test_plant_an_aux_fed_store_leg_reads_the_named_root_aux_not_the_hosting_tree` was RED on HEAD,
+  because the aux paths resolved under the worktree.
+- The second plant `test_the_plants_read_no_aux_input_and_still_fire` was RED on HEAD, because `AUX_ROOT` was
+  None.
+- The twin `test_twin_a_price_leg_measures_as_before_and_the_aux_binding_is_restored` was green on both.
+
+With the census: on HEAD, 4 failed and 7 passed; on the fix, 11 collected and 11 passed.
+
+**Tests.** At a169eae4 in wt-A11, the six row files (the five above plus `tests/test_cl1556_cl1484_gate_aux_pin.py`) gave 43 collected and 43 passed. Focused (`tools/suite_time.py focused`, 57 files for the five changed paths): the batched run was cut twice with no summary, so the files were run one at a time. 56 files gave 1,101 passed and no failures. `tests/test_health_nightly_smoke.py` did not finish inside a 900 s cap (its measured cost is 606-783 s, CL-909): NOT RUN, not failed.
+
+RULINGS: none yet; none taken and none asked. R-CL880-1 stays with Hussain, READY, and is carried by CL-1541.
+Its live act is held behind `forward_separation.NIGHTLY_WRITES = False`.
+
+LEFTOVERS:
+- R-CL880-1 (the forward-separation reading, and starting its nightly writes) waits on Hussain's ruling, carried by OPEN row CL-1541, presented by amos-assistant — `LIMIT — his ruling, not a build (CL-1541)`
+- `bound_aux` does not rebind the roots of vrp_timing and low_vol_rank (its own stated limit), and no US registry leg is in either family today — `LIMIT — no such leg in the store (CL-1556)`
+
+FILES. `scripts/mc_cl1484_withholding_basis.py`, `tests/test_cl1556_cl1484_gate_aux_pin.py` (new), `research/R-CL1556-cl1484-gate-aux-pin.md` (new), `adaptive_apex/health/benchmark.py` (FAULT_CLASS CL-1556) and `tools/fold_clusters.py` (F230 rows), all fc5dcdcd; `adaptive_apex/governance/fold_notes/F230-REJECTED-CELL-OUTCOMES.json` (CL-1556 DONE); vault `05-build/open-items.md` (CL-1556 logged e5bb03d1, then FIXED 20d81442); `MILESTONE_LEDGER.md` (this addendum).

@@ -1,11 +1,12 @@
 {
- "addendum": 1512,
+ "addendum": 1898,
  "cluster": "F230-REJECTED-CELL-OUTCOMES",
  "dispositions": {
   "1003": "DONE",
   "1016": "DONE",
+  "1556": "DONE",
   "880": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A9"
+ "session": "A11"
 }
