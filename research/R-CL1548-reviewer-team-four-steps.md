@@ -184,3 +184,40 @@ tag is not a domain census; but it says the row's five names do not match where 
   already runs.
 - **Hussain's calls** (the row's YES): the team's shape; R3's evidence route in place of a severity gate; the
   spend; and whether to fund R6's second vendor.
+
+## 4. Step 4: pre-registration of the R-CL1548-1 gate (2026-12-23, A10; before the gate exists)
+
+**Gate:** `scripts/mc_cl1548_reviewer_team.py`, written after this commit and committed alone. It drives
+`scripts/run_role_replay.py`'s runner and scorer unchanged; the only thing it adds is a brief per arm.
+
+**Cases:** RP-REVIEW-3's 27 real defect-introducing commits and their line-keyed answer key with its seeded
+decoy (`artifacts/cl616_role_replays/RP-REVIEW-3_cases.json`, seed 6163), unedited. The five pilot commits are
+among them and are reported apart, because step 1 read them.
+
+**Arms** (two models each, claude-opus-5-5 and claude-sonnet-5-5, one run per case per model):
+- **G:** today's `REVIEWER_BRIEF`, the general brief.
+- **D:** step 3's R2: a domain brief plus the cross-cutting correctness, security and performance lines. The
+  domain is read from the rows the INTRODUCING commit names in its own message, through the register's tags and
+  step 3's grouping. **Never from the keyed defect's row**: that row was logged after the defect and would be a
+  hindsight label. A commit naming no row gets the cross-cutting brief alone, and is counted.
+
+**Measured per arm:** team recall (cases where either model's finding hits a keyed line), each model's recall
+alone, findings per case, cost.
+
+**Bars, chosen a priori** (R1: no source states a materiality; one case in 27 is about 4%):
+- **B1 (R1, two models beat one):** G-team recall >= the better single G model + 2 cases.
+- **B2 (R2, domain briefs):** D-team recall >= G-team recall + 3 cases, AND D's findings per case <= 1.25 x G's.
+- **B3 (no gaming):** the decoy is hit in no more than 2 of 27 cases in either arm.
+- A bar that fails is recorded as failed. A bar is never moved after a run, and a second trial is a new
+  counted pre-registration.
+
+**Plants, run before any model is called** (the gate must show it can SCORE what it claims): a planted reply
+naming every keyed line reads 27/27 GREEN, a reply naming only the decoy reads 0 and trips B3, and an empty reply
+reads 0.
+
+**Spend:** the pilot cost USD 1.12 a case on opus and 0.44 on sonnet (step 1), so 27 cases x 2 models x 2 arms
+is about **USD 84**. Above the standing USD 12 cap (addendum 1809), so the run waits on a spend ask through
+amos-assistant. The gate and its plants are free.
+
+**Scenarios the research covers and this does not:** S6's cross-vendor correlation (R6, a second vendor) is
+not run here; it needs a provider account (an operator act) and is a separate counted trial.
