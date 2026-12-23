@@ -4373,6 +4373,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a budget the record now makes measurable and nobody has set: a design
     # gap, not a fault a planter class names
     "CL-1633": "K00:design",
+    # a reader keyed on who wrote a record misses the same record written by
+    # another route
+    "CL-1635": "K05",
+    # a pass that observes a stalled state records it once and tells nobody
+    "CL-1636": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
