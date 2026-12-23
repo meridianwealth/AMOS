@@ -1,0 +1,13 @@
+{
+ "landed": "F234#3 (re-hand after the 2026-12-22 sweep cancelled close F234-20261221T170851Z-545): no new build owed. A12's build of CL-837 (3e4ef7b5, addendum 1387; R-CL837-1 RATIFIED 618e2c53; E1 taken by A1, addendum 1460) holds on HEAD 7d7546ca2 and is in the running release r20261207-0ba5bb7. tests/test_cl837_live_lane_check.py 27 collected, 27 passed. Close -372's three reds (ENV freshness_wire x2, UNKNOWN cl1104), plus the CL-853 census, read 17/17 at HEAD in wt-A8. Addendum 1988 (7aa87171, evidence@8a2488897185, VERIFIED) records it. No figure moved",
+ "rulings": "none",
+ "provisionals": "none (R-CL837-1 RATIFIED, not re-asked)",
+ "still_open": "none in F234 (CL-837 FIXED, Residual: none); LEFTOVERS LIMIT: the close records live-state tests as not run (CL-648 design)",
+ "suite": "tests/test_cl837_live_lane_check.py 27 collected, 27 passed; tests/test_cl1104_scheduled_store_writes.py tests/test_health_freshness_wire.py tests/test_cl853_tool_console_utf8.py 17 collected, 17 passed, on HEAD 7d7546ca2; no code changed, so no focused set; the closure set is the close's",
+ "tests": [
+  "tests/test_cl837_live_lane_check.py",
+  "tests/test_cl1104_scheduled_store_writes.py",
+  "tests/test_health_freshness_wire.py",
+  "tests/test_cl853_tool_console_utf8.py"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "landed": "CL-1626 FIXED 433c603e: tools/fold_clusters.py reads a row folded when its cluster's fold note COMMITTED at the working line disposes it and its Status cell no longer reads OPEN (check R's rule, CL-676), in open_rows and register_copies (both copies); line_notes moved to fold_note.py (handoff_check returns it; CL-731 reach unchanged); unreadable notes named by --status. Live board at e01aabc9: open faults 598 -> 264, clusters to do 174 -> 77, disposition-only to-do 97 -> 0, Status-OPEN to-do 77 unchanged. Addendum 1979 (7d7546ca, VERIFIED), vault f26c7e0d, F238 fold note 7d7546ca (890, 1222, 1563, 1626 DONE)",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in F238",
+ "suite": "plants tests/test_cl1626_fold_note_read.py 9 collected (new), 8 RED + 1 twin green on HEAD e01aabc9, 9/9 with fix; focused base e01aabc9: 1380 collected, 1378 passed, 1 failed (test_vault_path census: PEER, A2's scripts/mc_r_cl1629_1_ack.py 0ff77014, fails alone), 1 error (test_cl1563 twin setup: git index.lock Invalid argument in temp repo, ENV, 10/10 on rerun); closure set is the close's",
+ "tests": [
+  "tests/test_cl1626_fold_note_read.py"
+ ]
+}
