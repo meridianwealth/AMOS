@@ -201,3 +201,77 @@ Today `effective_patch_count(snapshot)` couples the two: the count IS the number
 3. **`FABRIC_TAIL_LINKAGE`'s comment is corrected either way**: its "~double" derivation is out of scope at the source (Route, step 3; Boyer et al. Theorem 1).
 
 Reason: the count is what a decision will read (P-R15, once CL-1408's learners feed it), and a threshold-free count with a null beside it removes the new-number problem from that path entirely. The partition only feeds a record, so it can wait for an estimator that passes. **This is a recommendation, not a ruling.** C2 vs C1 is R-CL-17's question, and replacing "reuse the creation loop's clustering" with a spectral count re-reads P-R15. Both are Hussain's. Step 4 tests the recommendation against its alternatives before it reaches him.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1569_patch_count.py` exists)
+
+**Simulation leg:** scripts/mc_cl1569_patch_count.py
+
+The recommendation moves what a figure is computed FROM (P-R15's count) and may move a threshold's scale (P-R20's partition). So step 4 is a sampled simulation with planted truth, a fixed seed and a fresh one.
+
+### 4.1 The worlds
+
+M = 48 patches, as on the live universe. Each world is a planted correlation matrix Σ. Daily returns are a common-mixing multivariate Student t with 4 degrees of freedom (z = L g · sqrt(4 / χ²₄), L the Cholesky factor of Σ, scale 0.01), so the correlation is Σ and the tails are fat, as in M2. Each history is n = 2,600 dated weekdays (the shortest live basket measured is 2,630). **Ragged:** patches 36 to 47 start at day 1,300, as the crypto patches start late on the live tree, so pairwise matrices are built on inconsistent date sets (Higham's case).
+
+| world | Σ | partition truth |
+|---|---|---|
+| W-IND | identity | 48 singletons |
+| W-B4 | 4 blocs of 12, within 0.60, between 0.10 | the 4 blocs |
+| W-B12 | 12 blocs of 4, within 0.80, between 0.15 | the 12 blocs |
+| W-B24 | 24 blocs of 2, within 0.70, between 0.20 | the 24 pairs |
+| W-FAC | equicorrelation 0.30 | none (not scored for partition) |
+| W-OURS | the live full-sample basket matrix (step 2), Higham-repaired | none (not scored for partition) |
+
+R1 basis for the within and between values: **chosen a priori** to span what step 1 measured on the live baskets (pair median 0.23 full-sample and 0.37 tail, max 0.79), from a loose bloc (0.60) to a tight one (0.80). W-OURS is calibration and not a holdout (3.3).
+
+### 4.2 The truth
+
+The true effective count of a world is computed from Σ alone, never from an estimator. It is the number of independent tests that gives the same family-wise false-positive rate as the 48 correlated ones, which is how Nyholt and Li & Ji validate against permutation.
+
+Draw Z ~ N(0, Σ) 200,000 times (seed of the run). FWER = P(max_i Z_i > z_(1−α_p)), with α_p = 0.05/48 one-sided. Then M_true = ln(1 − FWER) / ln(1 − α_p).
+
+R1 basis for α_p: **chosen a priori** as the Bonferroni level for 48 patches, the level at which a winner's-curse correction operates on this universe.
+
+### 4.3 The estimators under test
+
+On each sampled history, through the estate's own code where it exists:
+- **C0**: `len(tail_correlation.tail_clusters(series, linkage=0.85))`, as `taxonomy.cut_return_taxonomy` cuts today.
+- **C1**: Li & Ji on the nearest correlation matrix to the pairwise FULL-SAMPLE matrix.
+- **C2**: Li & Ji on the nearest correlation matrix to the pairwise TAIL matrix (`tail_correlations`; an unmeasured pair = 0, R-CL-25).
+- **C3**: Nyholt on the same repaired full-sample matrix as C1.
+- **C4**: `family_collinearity.participation_ratio` on the same repaired full-sample matrix.
+- **C5**: `len(trial_clustering.cluster_trials(series).clusters)` (ONC, the creation loop's default).
+
+The partitions:
+- **P0**: `tail_clusters` at 0.85.
+- **P1**: `compliance.shortlist.clusters` at its default 0.70 (full-sample).
+- **P2**: `cluster_trials(series).clusters` (ONC).
+- **P3**: `tail_clusters` at 0.70.
+
+The nearest correlation matrix is Higham's Algorithm 3.3 (Dykstra-corrected alternating projections, W = I), held in the gate only. Stop at a relative change of 1e-9 or 1,000 iterations, whichever comes first. A matrix already PSD with unit diagonal is returned unchanged.
+
+Li & Ji: Σ_i [I(|λ_i| ≥ 1) + (|λ_i| − floor(|λ_i|))]. Nyholt: 1 + (M − 1)(1 − Var(λ)/M), with the sample variance of the eigenvalues.
+
+### 4.4 Seeds and draws
+
+8 sampled histories per world per seed. Seed 20261223 (fixed; the run date, chosen a priori) and a FRESH seed drawn from `secrets.randbits(32)` at run time and printed. Both are run in the one invocation.
+
+### 4.5 The decision rule (fixed now)
+
+The count error of an estimator on a world is the median over its 8 draws of |ln(estimate / M_true)|.
+- **D1, count passes:** the count error is ≤ ln 1.5 on EVERY world, on BOTH seeds. R1 basis: **chosen a priori**. Nyholt's own validation calls a per-test threshold of .011 against permutation's .015 (a factor of about 1.4) *"a good approximation"*, and 1.5 admits that much and no more.
+- **D2, which count:** RECOMMEND C2 if it passes D1. Otherwise RECOMMEND C1 if it passes. Otherwise report every estimator that passes and recommend none of them as ruled-ready: the count stays at C0 with its flag, and the finding goes to Hussain as "no honest count yet".
+- **D3, partition:** P1 passes if, on both seeds, the median share of patches whose estimated bloc-mates equal the planted ones is **≥ 0.9 on W-IND** and **≥ 0.8 on each of W-B4, W-B12 and W-B24**. R1 basis: **chosen a priori**. A partition wrong on more than one patch in five cannot carry a drift record whose unit is a patch moving, and on independence it must leave nine in ten alone.
+- **D4, which partition:** RECOMMEND P1 if it passes D3. Otherwise P0 stays, with its flag read as "no partition". P2 and P3 are scored and reported, and are not candidates (step 1 broke both).
+- **Gate self-checks (the plants; the run is VOID if any fails):**
+  - RED: C0 must FAIL D1 on W-B12, or the scorer cannot see the defect this row names.
+  - GREEN twin: C0 must have count error ≤ ln 1.5 on W-IND, the one world where 48 is the truth.
+  - An ORACLE returning M_true must pass D1.
+  - A CONSTANT 2 must fail D1.
+
+**Reported, not gated:** every estimator on the live baskets (the step-1 inputs, read-only), and the P1 partition on the live baskets with its largest bloc.
+
+### 4.6 What is NOT claimed
+
+- That M_true by this definition is the only right denominator for P-R15. It is the multiplicity definition the two A sources validate against, chosen here and put to Hussain with the rest.
+- That a planted world with fixed blocs resembles the live fabric beyond the measured range it was drawn to span.
+- Anything about the creation loop's own use of ONC on TRIALS. Step 1's 26-blocs-on-noise reading is on patch baskets of 2,600 to 11,000 days. Whether it holds for trial series is a separate routing (R4), outside this row.
