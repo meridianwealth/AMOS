@@ -1,0 +1,4 @@
+closest_base vs 9f03eaa ('79ef6bd70a8013a3d97e0f6ff64644f19fabb0bb', 0, 2)
+sync: MERGED | base 79ef6bd70, the commit closest to the copy (distance 0, 2 walked), not the landing's parent
+CL-1560 rows after: 1
+  (2153, b'RILL step 18). | eng | no | \xe2\x80\x94 | OPEN |')

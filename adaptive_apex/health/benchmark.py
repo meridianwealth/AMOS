@@ -4207,6 +4207,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: a committed-record reader reads the caller's worktree file, not
     # the working line
     "CL-1563": "K00:design",
+    # the shared copy's merge base is chosen older than the copy because an
+    # in-place edit scores as a missed landing
+    "CL-1564": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
