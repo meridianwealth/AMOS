@@ -174,3 +174,60 @@ Gate `scripts/mc_cl1565_panel.py` at 273c405a8, seed 20261223; records
 | panel `mc_cl1565_panel` | GREEN, KP1 0.075 | GREEN, KP1 0.070, KP2 1.00, KP3/KP4 clean |
 
 **Reading:** the power failures (K2 everywhere; K1 for sims 2-3) reproduce on a fresh seed, so they are properties of the techniques at this signal-to-noise, not of one draw. The one disagreement is sim 4's K1: the size of the filter's loss where the edge is unconditional is seed-dependent (−0.29 vs −0.10); its sign is not. The panel statistic's calibration reproduces.
+
+## The real panel measurement, 2026-12-23 (A11) — read once, the verdict by the fixed rule (§5)
+
+**fresh_collapsed:** run at seed 20261223 = the run-day fresh seed; the seed here
+touches only ρ̄'s pair sample. Record `artifacts/cl1565_panel/real_2026-12-23.json`,
+gate 273c405a8. **N 1,038, skipped 0**; holdout never read, no reservation written.
+
+**Results (primary: registry cost, else same-kind median):**
+
+| arm | mean (arm − B) | sd | ρ̄ | DE | se_adj | t_adj | reading |
+|---|---|---|---|---|---|---|---|
+| V | −0.096 | 1.84 | 0.006 | 7.1 | 0.153 | −0.63 | INCONCLUSIVE |
+| E99 | −0.161 | 0.59 | 0.013 | 14.6 | 0.071 | −2.28 | INCONCLUSIVE |
+| E95 | −0.342 | 0.70 | 0.024 | 25.4 | 0.109 | −3.13 | **WORSE** |
+| H1 | −0.178 | 0.85 | 0.011 | 12.8 | 0.095 | −1.88 | INCONCLUSIVE |
+| H10 | −0.230 | 0.60 | 0.019 | 20.8 | 0.085 | −2.71 | INCONCLUSIVE |
+| CR | +0.194 | 0.52 | 0.115 | 120.2 | 0.176 | +1.11 | INCONCLUSIVE |
+| RS | −0.051 | 0.46 | 0.001 | 1.9 | 0.019 | −2.60 | **EQUIVALENT** |
+| RSF | −0.051 | 0.46 | 0.002 | 2.9 | 0.024 | −2.10 | **EQUIVALENT** |
+
+Per kind (mean arm − B): the forgetting and Hedge arms lose most in CC (−0.52 to
+−0.82) and FX (−0.38 to −0.59), and little in US/NONUS (−0.01 to −0.28). CR is
++0.26 US, +0.32 NONUS, +0.06 FX, −0.03 CC.
+
+**Sensitivities (reported, not the verdict):**
+- *zero cost:* every sim-1 arm moves to within ±0.10 of B (E95 −0.04, H10 −0.07,
+  CR +0.09); RS/RSF 0.000. **The sim-1 arms' losses are their trading cost, not
+  worse selection.**
+- *registry-priced only (N 44, almost all US):* every arm INCONCLUSIVE; signs as
+  primary except RS +0.04 and V +0.10; E95 −0.35 (t −2.6).
+
+**Reading:**
+1. **The power target was NOT met for the sim-1 arms.** ρ̄ came in at 0.006-0.115,
+   not the ≤ 0.01 §5 needed, so the design effect is 7-120 and se_adj 0.07-0.18
+   against the 0.028 target. The panel of 1,038 behaves like 9-150 independent
+   series for these arms. **That is itself the finding §5 anticipated:** the
+   estate's cached universe is far less independent than its count, chiefly
+   because arms that hold the market more than B (CR, V) share its moves.
+2. **Regime-conditioned selection (sim 3) is EQUIVALENT to B within ±0.10**, now
+   at power: mean −0.05, interval −0.09 to −0.01. With its planted K1/K2 RED on
+   both seeds, the recommendation NOT to admit this form stands, and is now
+   affirmative rather than for want of power.
+3. **Fast-forgetting weighting (E95) is WORSE** (−0.34, t_adj −3.1), and the
+   zero-cost run says why: turnover at real cost, worst in crypto and fx.
+4. **CR's +0.19 is not read as edge.** Sim 1 found CR ≈ buy-and-hold on the five
+   series; ρ̄ 0.115 is the signature of a common market exposure, and the gain sits
+   in US/NONUS equity over test spans in a rising market. An arm that beats B by
+   holding beta is not a family-set technique; nothing is recommended on it.
+5. **Sim 1's small-gain question (survey §10) stays open at the forgetting arms'
+   own power** (E99 and H1 INCONCLUSIVE, point estimates −0.16 and −0.18). No
+   result here suggests a gain; the remaining uncertainty is on the downside.
+
+**Agreement:** the literature leg (gains reported only at 2-15 bps), both seeds'
+planted gates, and the panel measured on this tree (derived from data: 1,038 cached
+daily series, registry costs as of 2026-12-23) agree that none of the four
+techniques adds edge over the best single family. They DISAGREE only on CR's sign,
+explained in reading 4.
