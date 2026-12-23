@@ -1,0 +1,22 @@
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_7za4t9us', 'write-tree'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/e7/5701a27365014f6dfefa589b917d387a392027: Permission denied | fatal: git-write-tree: error building trees
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_iurtrqsy', 'init', '-q', '-b', 'main'] exited 128 on a held file; waiting 0.5 s: error: could not write config file C:/Users/info/AppData/Local/Temp/mc1564root_580h_r08/mc1564_iurtrqsy/.git/config: Permission denied | fatal: could not set 'core.ignorecase' to 'true'
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_8muzu6l_', 'commit-tree', '765c22fce1b204784cf68d3f9ef465c821fffa41', '-p', '85cd62e9941622859e3ee3b6e7b19f6f5b1874ba', '-m', 'landing'] exited 1 on a held file; waiting 0.5 s: warning: unable to unlink '.git/objects/36/tmp_obj_1U9y7F': Invalid argument | error: unable to write file .git/objects/36/e0c9ff51c65900d09bfa1ccd7e2db67747775c: Permission denied
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_95rh_t9m', 'hash-object', '-w', '--stdin'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/71/0959877295970c280e09995cb4999807839ce4: Permission denied | fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_qu0pb_lk', 'add', 'reg.md'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/e7/2a78101c84265734a8834756b332c918433490: Permission denied | error: reg.md: failed to insert into database | error: unable to index file 'reg.md' | fatal: adding files failed
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_zq__ml9u', 'hash-object', '-w', '--stdin'] exited 128 on a held file; waiting 0.5 s: warning: unable to unlink '.git/objects/28/tmp_obj_GpIPXv': Invalid argument | error: unable to write file .git/objects/28/bf0aad4b8591d15e4f25ae970c324513d13426: Permission denied | fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_580h_r08\\mc1564_abuwt5md', 'write-tree'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/47/cc18d72301a0a65627492171f812079f3bd947: Permission denied | fatal: git-write-tree: error building trees
+mc_cl1564_edit_floor seed=1564 trials=20 R24={'red': ["OLD on S1: the copy's edited row AND HEAD's original are both held after the sync"], 'green': 'NEW: closest_base held at a commit read_synced names whose lacking line the copy replaced in place (_edit_hold)', 'decision': 'build iff NEW holds S1 and S6 with 0 doubled rows on every trial, and NEW equals OLD on S2, S3, S4 and S5 on every trial (no CL-737 case lost, the residual unchanged); OLD must read RED on S1 (else the plant is wrong)'}
+S1 NEW: states={'MERGED': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=0
+S1 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=20 doubled=20 y_missing=0
+S2 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S2 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 NEW: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S4 NEW: states={'MERGED': 19, 'CONFLICT': 1} x_held=17 x_edit_held=0 doubled=0 y_missing=1
+S4 OLD: states={'MERGED': 17, 'CONFLICT': 3} x_held=17 x_edit_held=0 doubled=0 y_missing=3
+S5 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S5 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S6 NEW: states={'MERGED': 19, 'CONFLICT': 1} x_held=0 x_edit_held=20 doubled=0 y_missing=1
+S6 OLD: states={'CONFLICT': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=20
+VERDICT: RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+rc=1

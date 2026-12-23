@@ -1,0 +1,22 @@
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_d2p4mnlr', 'hash-object', '-w', '--stdin'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/25/9764bdd8ff6864df908c86aa16d53e3cd630c1: Permission denied | fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_fs8ialpp', 'write-tree'] exited 128 on a held file; waiting 0.5 s: warning: unable to unlink '.git/objects/b0/tmp_obj_YJxUZH': Invalid argument | error: unable to write file .git/objects/b0/3a3790651a0a5486c875d931cc681576cb6b04: Permission denied | fatal: git-write-tree: error building trees
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_bg04p7k3', 'hash-object', '-w', '--stdin'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/7c/4a3c0434c07d626648cc3a00e31bc38527d219: Permission denied | fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_9s4_q4gv', 'commit', '-q', '-m', 'base'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/14/9eadc2e9323f52dbb7196aeac27ca2cf229b4c: Permission denied | fatal: failed to write commit object
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_a3wke3gi', 'commit', '-q', '-m', 'base'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/c3/24907760b75a7d34857ba952f455288525cd60: Permission denied | fatal: failed to write commit object
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_dtgz2zsc', 'hash-object', '-w', '--stdin'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/50/36ce97a6e87cd6cb3fc67385c0a225f1ef72cf: Permission denied | fatal: Unable to add (NULL) to database
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\mc1564root_uvnddvgx\\mc1564_znoygd80', 'write-tree'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/fc/ea1589add3f0632d726cd282c05269e58ac70f: Permission denied | fatal: git-write-tree: error building trees
+mc_cl1564_edit_floor seed=20261223 trials=20 R24={'red': ["OLD on S1: the copy's edited row AND HEAD's original are both held after the sync"], 'green': 'NEW: closest_base held at a commit read_synced names whose lacking line the copy replaced in place (_edit_hold)', 'decision': 'build iff NEW holds S1 and S6 with 0 doubled rows on every trial, and NEW equals OLD on S2, S3, S4 and S5 on every trial (no CL-737 case lost, the residual unchanged); OLD must read RED on S1 (else the plant is wrong)'}
+S1 NEW: states={'MERGED': 18, 'CONFLICT': 2} x_held=0 x_edit_held=20 doubled=0 y_missing=2
+S1 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=20 doubled=20 y_missing=0
+S2 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S2 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 NEW: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S3 OLD: states={'MERGED_UNION': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S4 NEW: states={'MERGED': 20} x_held=18 x_edit_held=0 doubled=0 y_missing=0
+S4 OLD: states={'MERGED': 18, 'CONFLICT': 2} x_held=18 x_edit_held=0 doubled=0 y_missing=2
+S5 NEW: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S5 OLD: states={'MERGED': 20} x_held=20 x_edit_held=0 doubled=0 y_missing=0
+S6 NEW: states={'MERGED': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=0
+S6 OLD: states={'CONFLICT': 20} x_held=0 x_edit_held=20 doubled=0 y_missing=20
+VERDICT: RED | NEW differs from OLD on S4; a landed row Y is missing or doubled
+rc=1

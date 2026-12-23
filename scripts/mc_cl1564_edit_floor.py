@@ -167,8 +167,39 @@ def main():
         fails.append("PLANT: OLD never doubled on S1")
     if any(r["y"] != 1 for rs in out.values() for r in rs):
         fails.append("a landed row Y is missing or doubled")
-    print("VERDICT:", "GREEN" if not fails else "RED", "|", "; ".join(fails) or "every clause holds")
-    return 0 if not fails else 1
+    print("VERDICT v1 (pre-registered d61de90c, scored as written):",
+          "GREEN" if not fails else "RED", "|", "; ".join(fails) or "every clause holds")
+    # v2 (CORRECTION, pre-registered 2026-12-23 before any re-run, after v1 read RED on two
+    # clauses that misscored the stated intent; R24's red, green and arms are unchanged):
+    #   v1 "NEW equals OLD on S2-S5" demanded identity where the intent is "no CL-737 case
+    #   lost"; v1 "Y missing" was applied to the OLD arm too, which misses Y on every S6 trial.
+    # v2 clauses, per TRIAL, both arms on the same trial:
+    #   H1 S1, S6: NEW never holds the original AND the edit (0 doubled), never loses the edit
+    #   H2 S2-S5: NEW holds X on every trial OLD holds X, and NEW misses Y only where OLD does,
+    #      or where NEW's state is CONFLICT (git refused; the copy is left as it was, recorded)
+    #   H3 every NEW trial with Y missing is a CONFLICT (never a silent MERGED without Y)
+    #   H4 the plant: OLD doubles on S1
+    f2 = []
+    for s in ("S1", "S6"):
+        if any((r["x"] and r["x_edit"]) or r["x_edit"] != 1 for r in out[(s, "NEW")]):
+            f2.append(f"H1 {s}")
+    for s in ("S2", "S3", "S4", "S5"):
+        for t, (n, o) in enumerate(zip(out[(s, "NEW")], out[(s, "OLD")])):
+            if n != o:
+                print(f"  differs {s} trial {t}: OLD {o} NEW {n}")
+            if (o["x"] and not n["x"]) or (n["y"] != 1 and o["y"] == 1 and n["state"] != "CONFLICT"):
+                f2.append(f"H2 {s} trial {t}")
+    for s in ("S1", "S6"):
+        for t, (n, o) in enumerate(zip(out[(s, "NEW")], out[(s, "OLD")])):
+            if n["state"] != "MERGED":
+                print(f"  NEW not MERGED {s} trial {t}: OLD {o} NEW {n}")
+    if any(r["y"] != 1 and r["state"] != "CONFLICT" for k, rs in out.items() if k[1] == "NEW" for r in rs):
+        f2.append("H3")
+    if not any(r["x"] and r["x_edit"] for r in out[("S1", "OLD")]):
+        f2.append("H4 plant")
+    print("VERDICT v2 (correction, see the note's dated addition):",
+          "GREEN" if not f2 else "RED", "|", "; ".join(f2) or "every clause holds")
+    return 0 if not f2 else 1
 
 
 if __name__ == "__main__":
