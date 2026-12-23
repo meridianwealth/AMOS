@@ -1,0 +1,38 @@
+CL-29	none	CL-29 Status: "Remaining: the same reading on the sealed plant store's real pairs, and whether it becomes the gate's criterion"; done by CL-774 (FIXED): "(a) the timing permutation recorded on the plant pairs and NOT the leak criterion (Ra-1)" with "R-CL774-1 RATIFIED by Hussain, ledger addendum 1542 item 10"
+CL-57	none	CL-57 Status: "FIXED 2026-11-18 (F199, session A1, ledger addendum 1325): the four open items named at hand-off are closed by the F199 build"; addendum 1325 LEFTOVERS route to CL-858 (FIXED) and CL-856 (other scope)
+CL-93	none	CL-93 Status dated note 2026-11-17: "FIXED by builds since, re-read in the code, not recalled ... The routing this row waited on (HALT class 6, his word): RULED in addendum 718 (CL-105) ... ~~OPEN~~ FIXED."
+CL-147	none	CL-147 Status: "FIXED 2026-10-08 (addendum 653) - folded as L33 CR-HELD-BOOK-SERIES"; addendum 653 RULINGS: "none owed and none taken"
+CL-172	PROV	CL-172 Status: "addendum 151's per-strategy melt kept and its experiment pre-registered (R-F02-2)"; addendum 686 RULINGS: "Six self-resolved PROVISIONAL (§2: R-F02-1 the banded book ladder; R-F02-2 the per-strategy melt kept, experiment pre-registered; ...)"; ledger line 83586: "R-F02-1..6 ... None is RATIFIED by this act"; no later ratification found
+CL-193	none	CL-193 folded into L32 (DONE); the field retirement was done by CL-775: adaptive_apex/research/pbo.py:300 "~~stochastic_dominance: bool~~ *RETIRED 2026-11-18 (CL-775)"; id_registry.py "775": FOLDED_DONE "retired with its before-and-after"
+CL-242	none	CL-242 Status: "the floor's own ruling was taken 2026-10-14"; addendum 713 dated note: "ADD-686.p1ca225 RULED: \"your recommendation is ratified\", the same CL-242 note; the floor's own ruling is taken"
+CL-264	none	CL-264 Status: "FIXED in the same build"; addendum 719 LEFTOVERS: "a deleted dedup or evidence store turned the drift receipt GREEN — `FIXED CL-264`"
+CL-292	none	CL-292 Status: "FIXED 2026-10-16 in the same act as logged (commit 8020622; dated note under addendum 761)"
+CL-328	none	addendum 813 LEFTOVERS: "- none"; RULINGS: "CL-328 RULED by Hussain, \"yes\" (R-F92-1, option C ...), built here"
+CL-355	none	CL-355 Status: "FIXED 2026-10-20 in 1b431e3 (`--close` on an already-closed assignment reports the re-verify and writes nothing)"
+CL-382	none	CL-382 Status: "the positional fallback that remains is CL-384"; CL-384 Status: "~~OPEN~~ FIXED 2026-10-30 (F111, addendum 1009, d9a74e43)"
+CL-408	none	CL-408 Status: "FIXED 2026-10-26 in ab651c3 (one serializer, `g4_persisted_fields`, used by all three writers ...)"
+CL-434	none	CL-434 Status: "part (C) built in d81aee7e ... part (A), the PT3H limit, reads PT3H"; addendum 976 LEFTOVERS are all `LIMIT`
+CL-465	none	CL-465 Status: "FIXED 2026-11-03 (addendum 1034 and its dated note), as R-CL465-1 was ruled (1039) ... disposed FOLDED_DONE"; addendum 1039 LEFTOVERS: "`LIMIT — the Kraken mode reads the same defect RED, and the gap closes with CL-179's fix`"
+CL-492	none	CL-492 Status: "FIXED under R-CL479-2 (addendum 1028, item ii) in commit 31e98fc1 ... gate `scripts/mc_cl479_close_safety.py` world W3 GREEN"
+CL-523	none	CL-523 Status: "R-CL523-1 provisional"; addendum 1071 RULINGS: "CL-523 RATIFIED by Hussain on R-CL523-1, \"okay yes\""; 1067 LEFTOVERS carriers CL-534 and CL-521 both read FIXED
+CL-550	CL-1511, CL-1096	CL-550 Status: "The cause of the holds stays NOT LOCATED; the carried entries retire at the fold after a promotion under load reads them GREEN"; CL-1511 (OPEN): "The cause of the transient git file holds ... is NOT LOCATED, and no row carries locating it: CL-550 settled with retries"; CL-1096 (OPEN): "5 git-heavy gates still fail on their own scratch repository's git under promotion load"
+CL-585	none	CL-585 Status: "RED 6/7 becomes GREEN 7/7, and --plant-old reads RED 3/7. The gate leaves the carried set." (addendum 1250)
+CL-624	none	CL-624 Status: "FIXED 2026-11-10 (4130af0e; ledger addendum 1134) ... Verified 2026-11-11 by a probe from a session started after 4130af0e"
+CL-650	none	CL-650 Status: "FIXED 2026-11-11 (session A4, ledger addendum 1141, build commit 847a9cf7"; addendum 1141 LEFTOVERS: "FIXED CL-650"
+CL-681	none	CL-681 Status: "FIXED 2026-11-12 (session A10, ledger addendum of this date, d81ca782) ... Verified by `tests/test_cl667_dispatch_on_submit.py`"
+CL-708	none	CL-708 Status: "FIXED 2026-11-13 ... Stated limit: ... `shared_watch` stays their backstop"; addendum 1200 LEFTOVERS: "`LIMIT — each is outside what the text determines ...`"
+CL-741	PROV	addendum 1437 RULINGS: "none yet. One PROVISIONAL, self-resolved and routed to amos-assistant (addendum 718): R-CL741-2, a row carrying the median but no p90 against an undeclared point is NOT_COMPARABLE"; R-CL741-2 not in addenda 1923/1924 blanket confirm, no ratification found
+CL-777	none	CL-777 Status dated note 2026-11-20: "R-CL777-1 RATIFIED (ledger 6d451fde, \"the ones which are ready are ratified\")"; "`tools/rule_programme.py owed` prints nothing"
+CL-800	none	CL-800 Status: "FIXED 2026-11-20 (F205, session A4, ledger addendum 1386, build 5609de93) ... gate `scripts/mc_cl800_venue_identity.py` GREEN"; 1386 LEFTOVERS FIXED or LIMIT
+CL-836	none	CL-836 Status: "FIXED 2026-11-18 (F119, session A10, build 0851b28b, ledger addendum 1324)"; 1324 LEFTOVERS are `LIMIT` (CL-767's reading is another row's scope)
+CL-876	none	CL-876 Status: "FIXED 2026-12-04: BUILT ba34170a (F35, ledger addendum 1636 ...). A row logged no and ruled later keeps its lead"
+CL-906	PROV	CL-906 Status: "PROVISIONAL R-CL906-1 awaits Hussain's confirm"; addendum 1376 RULINGS: "R-CL906-1 is a self-resolved provisional awaiting Hussain's confirm"; not in addendum 1923/1924 list, no ratification found
+CL-947	none	CL-947 Status: "FIXED 2026-11-20 (F247, session A4, ledger addendum 1408, build 8f43de27)"; addendum 1408: "LEFTOVERS: none."
+CL-985	none	CL-985 Status: "FIXED 2026-11-30 (F91, session A14, build c499d622, ledger addendum 1461) ... Pinned by `tests/test_cl985_reserved_commit.py`"; 1461 LEFTOVERS all `LIMIT`
+CL-1022	none	CL-1022 Status: "cured by CL-1021's bollinger window memo 67bacae0; mc_f102_averaged_trading run alone GREEN in 10,733.2 s under its 13,005 s budget at f8c6f5ea, ledger addendum 1601"
+CL-1059	none	CL-1059 Status: "Build 65678327, ledger addendum 1600: mc_f12_station's overcharged plant is caught, not crashed, and --all-plants reads a RED verdict"
+CL-1087	PROV	CL-1087 Status: "FIXED PROVISIONAL ... R-CL1087-1 PROVISIONAL"; addendum 1923: "Also not covered: every provisional whose note does not read READY today, among them ... R-CL1087-1"; 1648 LEFTOVERS: "the 14-night trial and its reading ... `LIMIT — by design, pre-registered`"
+CL-1151	none	CL-1151 Status: "FIXED 2026-12-12: BUILT (F35, ledger addendum 1755, build ec7336c0, session A2)"; addendum 1755: "LEFTOVERS: none. Every F35 row is dispositioned by this addendum and 1754."
+CL-1269	none	CL-1269 Status: "FIXED 2026-12-11 (F62, session A3, build cb440dce, ledger addendum 1753; RULED by Hussain, addendum 1743)"; addendum 1753 "LEFTOVERS: none"
+CL-1405	none	CL-1405 Status: "FIXED 2026-12-11 (F325, session A5, build ec6ff710, ledger addendum 1713; R-CL1405-1 RULED yes, addendum 1701) ... Limit: a fabric stalled across a window boundary leaves the last synced file in place."
+CL-1451	none	CL-1451 Status: "R-CL1451-1 A' for his confirm"; addendum 1924: "R-CL1451-1 (CL-1451) — RULED by Hussain, 2026-12-23: *\"yes to all provisionals which have been through th four step method\"* (confirmed as built, addendum 1755)"

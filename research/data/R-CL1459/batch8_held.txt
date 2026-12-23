@@ -1,0 +1,141 @@
+CL-36	unverified: FIXED (Status written 2026-11-17 by CL-770 ... verified agai
+CL-106	unverified: R-CL106-1 (CL-106) — RULED by Hussain, 2026-12-23: *\
+CL-686	unverified: one ruling built, R-CL686-1 (Hussain 2026-11-13, \
+CL-716	unverified: CL-716 RULED by Hussain, *\
+CL-784	unverified: s scope, not CL-784
+CL-811	PROV
+CL-847	NEEDS-CARRIER
+CL-887	PROV
+CL-962	unverified: R-CL962-1 is built provisionally and waits on Hussain's conf
+CL-995	PROV
+CL-1070	NEEDS-CARRIER
+CL-1108	unverified: R-CL1108-1 (CL-1108) — RULED by Hussain, 2026-12-22: *\
+CL-1179	NEEDS-CARRIER
+CL-1415	NEEDS-CARRIER
+CL-59	unverified: s LEFTOVERS name CL-858 (reads FIXED) and CL-856 (another ro
+CL-199	NEEDS-CARRIER
+CL-298	NEEDS-CARRIER
+CL-683	PROV
+CL-743	unverified: ; dated note under 1329: 
+CL-948	PROV
+CL-1274	PROV
+CL-1411	unverified: s other LEFTOVERS is CL-1435
+CL-202	PROV
+CL-244	PROV
+CL-266	unverified: none taken, asked or self-resolved. Applied: addendum 729 (C
+CL-301	unverified: R-F90-1 RULED by Hussain, *\
+CL-335	unverified: CL-335 RULED by Hussain, *\
+CL-357	unverified: R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 RATIFIED by Hu
+CL-410	unverified: R-CL410-1 RATIFIED by Hussain, *\
+CL-439	PROV
+CL-552	PROV
+CL-632	unverified: RATIFIED — R-F151-1 above ... Hussain in the assistant sessi
+CL-684	PROV
+CL-746	unverified: s capital leg reads the venue book, which is UNMEASURED unti
+CL-780	unverified: PROVISIONAL lifted. Addendum 1609 ... records Hussain's ruli
+CL-806	PROV
+CL-879	PROV
+CL-920	unverified: R-CL920-1 RULED by Hussain, \
+CL-959	PROV
+CL-1024	PROV
+CL-1153	unverified: R-CL1153-1 (CL-1153) — RULED by Hussain, 2026-12-22: *\
+CL-1293	unverified: CL-1293 RULED by Hussain 2026-12-14, *\
+CL-33	unverified:  (Hussain's 1060 note: 
+CL-65	NEEDS-CARRIER
+CL-528	unverified: FIXED 2026-11-11 (session A5, F133, ledger addendum 1138, co
+CL-960	unverified: FIXED 2026-12-01: BUILT e79c909f (F119, session A14, ledger 
+CL-1066	unverified: FIXED 2026-12-04: BUILT bc581667 (F35, ledger addendum 1636 
+CL-1154	unverified: s confirm)"; addendum 1924 RULINGS: "R-CL1154-1 (CL-1154) — 
+CL-1457	NEEDS-CARRIER
+CL-03	unverified: FIXED 2026-11-16 (session A2, ledger addendum 1223, build 9e
+CL-38	unverified:  is done: CL-895 reads 
+CL-72	unverified: the FX daily-bar close at 00:00 UTC next day — `RULING CL-72
+CL-154	PROV
+CL-213	NEEDS-CARRIER
+CL-253	NEEDS-CARRIER
+CL-364	unverified: FIXED 2026-11-18 (F74 ...) as option A1 RULED (ledger addend
+CL-415	unverified: R-CL415-1 RATIFIED by Hussain, \
+CL-536	unverified: R-CL536-1 RATIFIED by Hussain in the assistant session, \
+CL-560	unverified: s (`CL-625`) or LIMITs; its provisional R-CL574-1 is CL-574
+CL-692	unverified: FIXED 2026-11-13 (session A10 ... bd42c7ad), as RULED by Hus
+CL-717	unverified: SENT BACK. Hussain, 2026-11-16, \
+CL-788	PROV
+CL-850	unverified: FIXED 2026-11-19 (A2, F03): RULED by Hussain, \
+CL-890	PROV
+CL-926	PROV
+CL-964	NEEDS-CARRIER
+CL-1073	unverified: R-CL1073-1 and R-CL1073-2 RULED by Hussain, \
+CL-1183	PROV
+CL-39	unverified: s confirm (research note §6): R-F03-1 ..."; ratified by adde
+CL-311	unverified: , adaptive_apex/health/benchmark.py:810 
+CL-449	unverified: s own scratch-repo git failure exits HARNESS_ERROR_RC ... th
+CL-537	unverified: s free space is still watched by nothing — `CL-717`", CL-717
+CL-604	unverified: s other LEFTOVERS name CL-560, CL-607, CL-597, other rows
+CL-637	unverified: s (nightly writes the local exclude), not CL-637
+CL-821	unverified: s build, not CL-821
+CL-852	unverified: ; all four LEFTOVERS tagged LIMIT (two 
+CL-1200	NEEDS-CARRIER
+CL-1424	unverified: s other LEFTOVERS are LIMIT and "the phase horizon for phase
+CL-41	unverified: s confirm ... R-F03-3 the park Sharpe and MinBTL bar both 1.
+CL-186	unverified: SHRUNK TO EMPTY 2026-10-17 (CL-186, row L33's unfinished (b)
+CL-219	unverified: s GATE kept as a stated cost choice with two limits" (RATIFI
+CL-278	unverified: s fill-stamp reading, not CL-278
+CL-669	unverified: THE TIER ORDER IS A PRIORITY, NOT A BLOCK - RULED by Hussain
+CL-694	unverified: : FOLDED_DONE`; `CL-503` reads FIXED (91ff6263); spread poin
+CL-896	PROV
+CL-1077	PROV
+CL-1141	NEEDS-CARRIER
+CL-1427	NEEDS-CARRIER
+CL-45	PROV
+CL-187	unverified: R-F57-1 RULED by Hussain, \
+CL-281	PROV
+CL-376	unverified: R-CL244-10 RULED by Hussain, option (a), \
+CL-403	NEEDS-CARRIER
+CL-486	unverified: R-CL486-3 RATIFIED by Hussain in the assistant session, \
+CL-569	unverified: R-F89-1, R-F89-2 ... RATIFIED by Hussain, \
+CL-608	unverified: R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL6
+CL-643	unverified: R-CL643-1 RATIFIED by Hussain in the assistant session, \
+CL-732	unverified: : FOLDED_DONE, # F98 ... (d702ec8c, addendum 1246; vault d3a
+CL-770	unverified: : FOLDED_DONE`); RULINGS also left an unnamed PROVISIONAL (
+CL-825	PROV
+CL-897	PROV
+CL-972	unverified: CL-972 was RULED in addendum 1445 (R-CL972-1, \
+CL-1082	unverified: R-CL1082-1 (CL-1082) — RULED by Hussain, 2026-12-23: \
+CL-1222	NEEDS-CARRIER
+CL-224	unverified:  (FOLDED as L69) and 
+CL-282	unverified:  and 811 dated note 
+CL-675	no-quote
+CL-696	NEEDS-CARRIER
+CL-772	unverified: : FOLDED_DONE, ... (0fb27406, addendum 1306; vault eabcf28)`
+CL-863	PROV
+CL-1012	unverified: s LEFTOVERS belongs to CL-1004, and CL-1524 (OPEN) carries i
+CL-51	unverified: ; R-F12-1..3 (843 LEFTOVERS) are covered by addendum 1096: 
+CL-676	PROV
+CL-872	PROV
+CL-901	unverified: s door lines (6d3a0b5e)"; "the fold of CL-901 (6582d4a1)"); 
+CL-941	PROV
+CL-981	PROV
+CL-1266	PROV
+CL-1438	NEEDS-CARRIER
+CL-290	unverified: s bytecode temp write — `FIXED CL-290`"; "the strict fence r
+CL-352	NEEDS-CARRIER
+CL-379	unverified:  (CL-385 reads 
+CL-464	unverified:  and three LIMIT lines; RULINGS: 
+CL-574	unverified: ~~OPEN~~ FIXED 2026-11-11 (session prod-0d, ledger addendum 
+CL-703	unverified:  (CL-707 reads 
+CL-774	NEEDS-CARRIER
+CL-799	PROV
+CL-874	unverified: ; both LEFTOVERS lines are `LIMIT` (the second: 
+CL-1086	PROV
+CL-172	PROV
+CL-193	unverified: ~~stochastic_dominance: bool~~ *RETIRED 2026-11-18 (CL-775)
+CL-242	unverified: ADD-686.p1ca225 RULED: \
+CL-328	unverified: CL-328 RULED by Hussain, \
+CL-523	unverified: CL-523 RATIFIED by Hussain on R-CL523-1, \
+CL-741	PROV
+CL-777	unverified: R-CL777-1 RATIFIED (ledger 6d451fde, \
+CL-836	unverified: s reading is another row
+CL-906	PROV
+CL-1087	PROV
+CL-1451	unverified: R-CL1451-1 (CL-1451) — RULED by Hussain, 2026-12-23: *\
+CL-1247	refused
