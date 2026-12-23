@@ -1,0 +1,89 @@
+{
+ "R24": {
+  "green": [
+   "the same worlds, the same seed, no flag: K1-K5 OK, exit 0."
+  ],
+  "red": [
+   "--plant-hindsight-labels: smoothed_labels (whole-series quantile) replace the filtered labels. K4 RED - RS positions through t0 move when returns after t0 are replaced.",
+   "--plant-uncounted-trials: the SPA pool is the chosen arm alone. K3 RED.",
+   "--plant-cost-free: RS and RSF are charged nothing. K5 RED."
+  ],
+  "same_path": "`_labels`, `_spa_pool`, `_regime_charge`: one function each, rebound and restored.",
+  "seeds": {
+   "fixed": [
+    20261223
+   ],
+   "fresh": "--seed, run on the day"
+  },
+  "spa_resamples_on_worlds": 300
+ },
+ "plants": [
+  {
+   "invariants": {
+    "K4": {
+     "moved": [
+      "S:RS",
+      "S:RSF",
+      "P:RS",
+      "P:RSF"
+     ],
+     "ok": false
+    }
+   },
+   "plant": "hindsight-labels",
+   "red": true,
+   "target": "K4"
+  },
+  {
+   "invariants": {
+    "K1": {
+     "RS": {
+      "mean": -0.4145840536040651,
+      "n": 20,
+      "se": 0.15595506359396893,
+      "t": -2.6583558369315927
+     },
+     "ok": false
+    },
+    "K2": {
+     "ok": false,
+     "t": -0.7411255396263727
+    },
+    "K3": {
+     "bound": 0.10338539126015656,
+     "ok": true,
+     "rate": 0.08,
+     "worlds": 150
+    },
+    "K4": {
+     "moved": [],
+     "ok": true
+    },
+    "K5": {
+     "broken": [],
+     "ok": true
+    }
+   },
+   "plant": "uncounted-trials",
+   "red": false,
+   "target": "K3"
+  },
+  {
+   "invariants": {
+    "K5": {
+     "broken": [
+      "S:RS@0.00025",
+      "S:RS@0.016",
+      "S:RSF@0.00025",
+      "S:RSF@0.016"
+     ],
+     "ok": false
+    }
+   },
+   "plant": "cost-free",
+   "red": true,
+   "target": "K5"
+  }
+ ],
+ "seed": 20261223
+}

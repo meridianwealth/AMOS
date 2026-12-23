@@ -120,3 +120,29 @@ Seed 20261223. Placebo offsets come from `random.Random(seed + instrument index)
 No clock is read.
 
 RULINGS: none taken.
+
+## The gate's first run, 2026-12-23 (A11) — recorded BEFORE any real series is read
+
+The gate is `scripts/mc_cl1565_regime_selection.py` at cb19dc074, run with seed 20261223. Records are in `research/data/R-CL1565-3/` (`planted_first_run_cb19dc074.json` and `plants_first_run_cb19dc074.json`).
+
+**Planted gate: NOT GREEN.**
+
+| invariant | result |
+|---|---|
+| K1 P-worlds, RS not below B by ≥ 2 se | **RED**: RS −0.41 (se 0.16, t −2.66), RSF −0.44 |
+| K2 S-worlds, RS beats B with t ≥ 2 | **RED**: RS −0.10 (t −0.74), RSF −0.09 |
+| K3 null SPA rejection | OK: 0.073 against a bound of 0.103 (150 worlds) |
+| K4 causality | OK |
+| K5 charge identity | OK |
+
+**Plants.**
+- Hindsight labels: RED on K4.
+- Cost-free: RED on K5.
+- **Uncounted trials: NOT RED.** The pool is two arms, RS and RSF, which differ only in the flat states, so they are nearly the same series. Deflating the search over them changes almost nothing, and handing the SPA one of them inflates nothing.
+- This is a property of a two-arm, near-duplicate pool. It is recorded as this gate's limit, not re-tuned: K3's GREEN reading stands on its own measurement and does not depend on the plant.
+
+**What K1/K2 say (the finding, not re-tuned, R3).**
+- Choosing the best of the families separately within each regime state splits the FIT sample three ways.
+- Each state's choice is the maximum of 29 noisy Sharpes over a third of the bars.
+- In the switching world the right family exists in each state, yet RS does not beat B. Where the edge does not depend on the regime (the P-world), RS LOSES 0.41 to the noise of choosing per state.
+- This is the break-test's "small N per cell" made concrete. It also agrees with our own R-CL04, where even hindsight tiers beat only 72% of placebos.
