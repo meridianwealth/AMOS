@@ -129732,3 +129732,21 @@ LEFTOVERS:
 - the live pool carries no `registered_on` until the loops run a release that holds 043a5ff3 and ec2f8227; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-1415)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code changed.
+
+## Addendum 1900 — F339 / VARIANT-CAP-COUNTS-UNTRIED RE-HANDED for its close: nothing to build, CL-1349 re-verified at HEAD, and the stale-sweep cancel of A1's close found to rest on a reading the record does not bear (session A5, worktree wt-A5, 2026-12-23)
+
+**The hand.** F339-VARIANT-CAP-COUNTS-UNTRIED, row CL-1349, dispatched to A5 on 2026-12-22 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built by A1 at c85c26e4 under addendum 1721, and the fold note `adaptive_apex/governance/fold_notes/F339-VARIANT-CAP-COUNTS-UNTRIED.json` (addendum 1721, A1) disposes 1349 DONE.
+
+**Why the cluster came back.** A1's close F339-20261211T152554Z-497 was cancelled by amos-assistant at 2026-12-22T19:26:53Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, held at evidence@688509f8e130): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F339 that reading does not hold on the record:** the CL-1349 Status cell in vault `05-build/open-items.md` begins `~~OPEN~~ FIXED 2026-12-11 (F339, session A1, build c85c26e4, ledger addendum 1721)`, and today `tools/handoff_check.py F339-VARIANT-CAP-COUNTS-UNTRIED --no-tests` reads `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1880 and 1884 found for F337 and F217; nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor c85c26e4 HEAD` holds at daf5ad00. One later commit touches `adaptive_apex/research/creation_gate.py` (b4454d15, F358 / CL-1441, the bare-key screening read); `required_depth.py` is untouched. The mechanism is still wired at HEAD: `required_depth.is_trial` is the one predicate, `creation_gate.context` rebuilds through it, `_gate_cell` no longer counts on a pass, and `scripts/loop_background.py` `mark` calls `creation_gate.note_outcome` after the row is written.
+- The tests, at daf5ad00 in wt-A5: `tests/test_cl1349_variant_count.py` with the two neighbours addendum 1721 named, `tests/test_f03_data_gate.py` and `tests/test_cell_prediction.py`: 103 collected, 103 passed (11, 44 and 48 collected). None of the three files has changed since c85c26e4 (`git log c85c26e4..HEAD` on them is empty), so no test was deleted; addendum 1721's 116 for the neighbours included reruns it did not name.
+- The break test: handoff_check reads F339's one registered break test performed; nothing is built in this hand, so no new break test is owed.
+- The build is not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, which predates c85c26e4, so the standing creation loop still counts a variant at gate pass. Nothing about the fix's live effect is claimed here (R4 clause (c)).
+
+RULINGS: none yet; none taken and none asked. The row is `eng`, ruling `no`, as addendum 1721 records.
+
+LEFTOVERS: none
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
