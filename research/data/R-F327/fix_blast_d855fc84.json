@@ -1,0 +1,42 @@
+{
+ "after": "d855fc84b",
+ "after_run": {
+  "rc": 0,
+  "seconds": 3490.2,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5153.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "d855fc84b",
+ "appeared": [
+  "HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED"
+ ],
+ "base": "d855fc84b^",
+ "base_sha": "56568bcd2",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision d855fc84b",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4403.0,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/prospecting/emission.py",
+  "adaptive_apex/prospecting/fabric_ledger.py",
+  "tests/test_cl1409_lane_writer.py",
+  "tools/manual_lane.py"
+ ],
+ "moved": {},
+ "noise": [
+  "HC.false_alarms"
+ ],
+ "questions_after": 820,
+ "questions_before": 819,
+ "reading": "READING",
+ "run_on": "2026-12-22",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

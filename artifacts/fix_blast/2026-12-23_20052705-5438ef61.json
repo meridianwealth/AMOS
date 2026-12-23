@@ -1,0 +1,52 @@
+{
+ "after": "5438ef61c",
+ "after_run": {
+  "rc": 0,
+  "seconds": 3730.4,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 3293.0,
+  "stderr_tail": ""
+ },
+ "after_sha": "5438ef61c",
+ "appeared": [
+  "HC.governance.assignments.STOPPED_HOLDER.F08-HUNT-BY-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE",
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F164-CLAUDE-MD-RESTRUCTURE",
+  "HC.governance.assignments.STOPPED_HOLDER.F166-LOOP-STAGES-LIVE-ROOT",
+  "HC.governance.assignments.STOPPED_HOLDER.F206-MAKER-LIVE-PROBE",
+  "HC.governance.assignments.STOPPED_HOLDER.F284-EDGE-AGAINST-ZERO",
+  "HC.governance.assignments.STOPPED_HOLDER.F286-NONFINITE-GATE-INPUTS",
+  "HC.governance.assignments.STOPPED_HOLDER.F313-PIT-COMPANION-INPUT-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F70-DATA-GAP-OPEN-ITEMS",
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL",
+  "HC.governance.assignments.STOPPED_HOLDER.F84-QUOTE-SAMPLER-SESSION"
+ ],
+ "base": "5438ef61c^",
+ "base_sha": "20052705a",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 5438ef61c",
+ "before_run": {
+  "rc": 0,
+  "seconds": 3986.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/prospecting/attention_index.py",
+  "adaptive_apex/prospecting/change_detector.py",
+  "adaptive_apex/prospecting/learner_report.py",
+  "scripts/run_prospecting.py",
+  "tests/test_cl1408_learner_report.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 807,
+ "questions_before": 795,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

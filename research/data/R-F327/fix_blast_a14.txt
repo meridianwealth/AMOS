@@ -1,0 +1,20 @@
+== d855fc84b
+FIX BLAST 56568bcd2 -> d855fc84b, run day 2026-12-22: 0 moved beyond noise, 1 appeared, 0 vanished, 0 set aside (before rc=0 4403.0s, after rc=0 3490.2s)
+  APPEARED  HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED: SKIPPED
+  noise (flaps run to run): HC.false_alarms
+  code differing from 56568bcd2: adaptive_apex/prospecting/emission.py, adaptive_apex/prospecting/fabric_ledger.py, tests/test_cl1409_lane_writer.py, tools/manual_lane.py
+written: C:\dev\AdaptiveApex\wt-A14\artifacts\fix_blast\2026-12-22.json
+== 1f6945f73
+  VANISHED  HC.governance.assignments.STALL.F239-LOOP-NOOP-GATE-LEAK: was SKIPPED
+  VANISHED  HC.governance.assignments.STALL.F245-AUTHORITY-LADDER-NEVER-STEPS: was SKIPPED
+  VANISHED  HC.governance.assignments.STALL.F25-GOV-CITED-RULINGS: was SKIPPED
+  noise (flaps run to run): HC.false_alarms
+  code differing from af9bc194f: adaptive_apex/prospecting/attention_index.py, adaptive_apex/prospecting/attention_ladder.py, scripts/run_prospecting.py, tests/test_cl1407_attention_ladder.py
+written: C:\dev\AdaptiveApex\wt-A14\artifacts\fix_blast\2026-12-23.json
+== 5438ef61c
+  APPEARED  HC.governance.assignments.STOPPED_HOLDER.F313-PIT-COMPANION-INPUT-SHAPE: SKIPPED
+  APPEARED  HC.governance.assignments.STOPPED_HOLDER.F70-DATA-GAP-OPEN-ITEMS: SKIPPED
+  APPEARED  HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL: SKIPPED
+  APPEARED  HC.governance.assignments.STOPPED_HOLDER.F84-QUOTE-SAMPLER-SESSION: SKIPPED
+  code differing from 20052705a: adaptive_apex/prospecting/attention_index.py, adaptive_apex/prospecting/change_detector.py, adaptive_apex/prospecting/learner_report.py, scripts/run_prospecting.py, tests/test_cl1408_learner_report.py
+written: C:\dev\AdaptiveApex\wt-A14\artifacts\fix_blast\2026-12-23_20052705-5438ef61.json
