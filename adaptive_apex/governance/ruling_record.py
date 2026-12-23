@@ -1221,6 +1221,7 @@ class Plan:
     queued_after: set = field(default_factory=set)
     still_open: str = ""
     shared_index_note: str = ""
+    wc_note: str = ""                                                 #: CL-1571: landed, but the WC write refused
     wc_before: str = ""
     skip: frozenset = frozenset()
     head_cells: Dict[str, str] = field(default_factory=dict)          #: row -> the cell at vault HEAD before
@@ -1401,62 +1402,147 @@ def _prove_only_rows(before: str, after: str, rows: Sequence[str]) -> None:
 
 
 # ----------------------------------------------------------------- (d) the write
-def write_working_copy(vault: str, p: Plan) -> None:
-    """The named cells onto the working copy AS IT IS NOW (a peer may have written
-    since the plan), built whole before the open, replaced durably."""
-    from adaptive_apex.runtime.durable_replace import replace
-    path = os.path.join(vault, OPEN_ITEMS_REL)
-    with open(path, "rb") as fh:
-        now = fh.read().decode("utf-8")
+#: CL-1570: how many times the working-copy write rebuilds onto bytes a writer OUTSIDE the door's
+#: lock moved between its read and its replace, before it refuses. Chosen a priori: every writer
+#: of the register that this estate ships takes the lock, so one rebuild covers a stray editor
+#: save; a file still moving after three is a writer in a loop, and refusing says so by name.
+WC_REBUILDS = 3
+
+
+def _door_lock(lock=None):
+    """CL-1570: the fault door's own lock (`fault_intake.door_lock`, under the LIVE root, CL-657),
+    the one the door, `tools/register_order.py` and `tools/residual_backlog.py` already take
+    around every write of the register's working copy. Read at call time, so a test's
+    `monkeypatch` of `fault_intake.DOOR_LOCK` is honoured."""
+    from adaptive_apex.governance import fault_intake as FI
+    return FI.door_lock(lock if lock is not None else FI.DOOR_LOCK)
+
+
+def _build_wc(now: str, p: Plan) -> str:
     if now == p.wc_before:
-        built = p.wc_after                      # nothing moved since the plan: the planned bytes
-    else:                                       # a peer wrote since: the named cells onto THEIR bytes
-        lines = now.split("\n")
-        for r in p.rows:
-            i, line = find_row(now, r)
-            lines[i] = set_cell(line, p.cells[r][1])
-        built = "\n".join(lines)
-    if built == now:
-        return
-    if "whole_file" not in p.skip:
-        _prove_only_rows(now, built, p.rows)
-    from adaptive_apex.governance import register_shape as RS
-    rep = RS.diagnose(built)
-    if rep.verdict != RS.SOUND:
-        raise RulingRefused(f"the working copy after the edit would be {rep.verdict}: {rep.cause}")
+        return p.wc_after                       # nothing moved since the plan: the planned bytes
+    lines = now.split("\n")                     # a peer wrote since: the named cells onto THEIR bytes
+    for r in p.rows:
+        i, line = find_row(now, r)
+        lines[i] = set_cell(line, p.cells[r][1])
+    return "\n".join(lines)
+
+
+def _replace_wc(path: str, data: bytes) -> None:
+    from adaptive_apex.runtime.durable_replace import replace
     tmp = path + ".ruling_record.tmp"
     with open(tmp, "wb") as fh:
-        fh.write(built.encode("utf-8"))
+        fh.write(data)
     replace(tmp, path)
 
 
+def _write_working_copy_locked(vault: str, p: Plan) -> Optional[Tuple[bytes, bytes]]:
+    """The write itself; the CALLER holds the door's lock. Returns (the bytes replaced, the bytes
+    written), or None when the working copy already carried the cells."""
+    from adaptive_apex.governance import register_shape as RS
+    path = os.path.join(vault, OPEN_ITEMS_REL)
+    for _attempt in range(WC_REBUILDS + 1):
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        now = raw.decode("utf-8")
+        built = _build_wc(now, p)
+        if built == now:
+            return None
+        if "whole_file" not in p.skip:
+            _prove_only_rows(now, built, p.rows)
+        rep = RS.diagnose(built)
+        if rep.verdict != RS.SOUND:
+            raise RulingRefused(f"the working copy after the edit would be {rep.verdict}: {rep.cause}")
+        with open(path, "rb") as fh:            # CL-1570: compare before the replace
+            if fh.read() != raw:
+                continue                        # a writer outside the lock moved it: rebuild onto it
+        data = built.encode("utf-8")
+        _replace_wc(path, data)
+        return raw, data
+    raise RulingRefused(f"the register's working copy changed during each of {WC_REBUILDS + 1} writes, "
+                        "by a writer outside the fault door's lock; nothing written by this write")
+
+
+def _restore_wc(vault: str, p: Plan, wrote: Tuple[bytes, bytes]) -> None:
+    """CL-1571: undo this module's working-copy write after a refused landing; the caller holds
+    the door's lock. When the file is still exactly what was written, the bytes it replaced go
+    back whole. When a writer outside the lock moved it since, only each named row's line that
+    is still this write's line goes back to its line before the write; their bytes are kept."""
+    before, written = wrote
+    path = os.path.join(vault, OPEN_ITEMS_REL)
+    with open(path, "rb") as fh:
+        now = fh.read()
+    if now == before:
+        return
+    if now == written:
+        _replace_wc(path, before)
+        return
+    nt, bt, wt = now.decode("utf-8"), before.decode("utf-8"), written.decode("utf-8")
+    lines = nt.split("\n")
+    for r in p.rows:
+        i, line = find_row(nt, r)
+        if line == find_row(wt, r)[1]:
+            lines[i] = find_row(bt, r)[1]
+    _replace_wc(path, "\n".join(lines).encode("utf-8"))
+
+
+def write_working_copy(vault: str, p: Plan, *, lock=None) -> None:
+    """The named cells onto the working copy AS IT IS NOW (a peer may have written
+    since the plan), built whole before the open, replaced durably.
+
+    CL-1570 (F35, 2026-12-23): under the fault door's lock (`_door_lock`), so a door row
+    cannot land between this read and this replace and be erased (CL-1567 was, 03:17Z: the
+    window is ~2.5 s on the 4.3 MB register, research/cl_f35_wc/measure_wc_window.out); and
+    the bytes are compared again just before the replace, so a writer that skips the lock
+    is rebuilt onto (at most `WC_REBUILDS` times), never overwritten."""
+    with _door_lock(lock):
+        _write_working_copy_locked(vault, p)
+
+
 def commit(vault: str, p: Plan, *, message: str, author_env: Optional[dict] = None,
-           session: Optional[str] = None) -> str:
-    """The working copy first, then the HEAD-plus-mine blob THROUGH THE COMMIT ROUTE
+           session: Optional[str] = None, lock=None) -> str:
+    """The HEAD-plus-mine blob THROUGH THE COMMIT ROUTE
     (`adaptive_apex/governance/safe_commit.py`, `--repo` form, CL-241 / F21): its revert
     refusal and `Commit-Route: safe_commit` trailer apply to the vault commit too, so the
     nightly's `HC.governance.commit_route` does not name it (it did, before 2026-10-19: the
     writer's first form landed a private-index commit with no trailer). The ref moves by
-    compare-and-swap inside the route, so a moved HEAD refuses."""
+    compare-and-swap inside the route, so a moved HEAD refuses.
+
+    CL-1571 (F35, 2026-12-23): a refusal leaves the working copy as it found it. The working
+    copy used to be written first and left written, so a `vault HEAD moved` or commit-route
+    refusal left ruled cells in it that HEAD did not carry (CL-100, CL-894, CL-1154, committed by
+    hand at vault 07e9d0ff). Now: HEAD is checked BEFORE anything is written; the working copy
+    is still written before the landing, because the route refuses a blob that drops a line HEAD
+    and the working copy both carry (measured: it refused this module's first, commit-first form
+    of this fix); and if the route then refuses, or anything raises before the ref moves, the
+    bytes this write replaced are put back (`_restore_wc`). The HEAD check, the write, the
+    landing with its merge-forward, and any restore all run inside ONE hold of the fault door's
+    lock (CL-1570), so no door row lands between them."""
     from adaptive_apex.governance import safe_commit as SC
-    write_working_copy(vault, p)
-    head_now = _git(vault, "rev-parse", "HEAD").decode().strip()
-    if head_now != p.head:
-        raise RulingRefused(f"vault HEAD moved ({p.head[:8]} -> {head_now[:8]}): re-plan")
-    old_blob = _git(vault, "rev-parse", f"{p.head}:{OPEN_ITEMS_GIT}").decode().strip()
     fd, blob_path = tempfile.mkstemp(prefix="ruling_record_blob_", suffix=".md")
     os.close(fd)
     try:
         with open(blob_path, "wb") as fh:
             fh.write(p.head_after.encode("utf-8"))
-        try:
-            sp = SC.plan(vault, [], blobs={OPEN_ITEMS_GIT: blob_path}, base=p.head,
-                         session=session or "record_ruling", estate=False)
-            if sp.reasons:
-                raise RulingRefused("the commit route refused: " + "; ".join(sp.reasons))
-            new = SC.land(vault, sp, message)
-        except SC.Refused as e:
-            raise RulingRefused(f"the commit route refused: {e}")
+        with _door_lock(lock):
+            head_now = _git(vault, "rev-parse", "HEAD").decode().strip()
+            if head_now != p.head:
+                raise RulingRefused(f"vault HEAD moved ({p.head[:8]} -> {head_now[:8]}): re-plan")
+            old_blob = _git(vault, "rev-parse", f"{p.head}:{OPEN_ITEMS_GIT}").decode().strip()
+            wrote = _write_working_copy_locked(vault, p)
+            try:
+                try:
+                    sp = SC.plan(vault, [], blobs={OPEN_ITEMS_GIT: blob_path}, base=p.head,
+                                 session=session or "record_ruling", estate=False)
+                    if sp.reasons:
+                        raise RulingRefused("the commit route refused: " + "; ".join(sp.reasons))
+                    new = SC.land(vault, sp, message)
+                except SC.Refused as e:
+                    raise RulingRefused(f"the commit route refused: {e}")
+            except BaseException:
+                if wrote and _git(vault, "rev-parse", "HEAD").decode().strip() == p.head:
+                    _restore_wc(vault, p, wrote)          # not landed: nothing of this write stays
+                raise
     finally:
         if os.path.exists(blob_path):
             os.unlink(blob_path)

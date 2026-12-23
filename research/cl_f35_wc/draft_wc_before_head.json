@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** `ruling_record.commit` writes the ruled cells into the vault working copy BEFORE it checks that vault HEAD has not moved and before the commit route lands, so a `vault HEAD moved: re-plan` refusal (or a commit-route refusal) leaves ruled cells in the working copy that HEAD does not carry, uncommitted, with the tool reporting only the refusal",
+ "where": "`adaptive_apex/governance/ruling_record.py` (`commit`, line 1442 `write_working_copy(vault, p)` precedes lines 1443-1445 `head_now != p.head` -> `RulingRefused`, and 1453-1459 the commit route's refusals)",
+ "today": "On a refusal the working copy keeps the new cells and HEAD keeps the old ones. A later re-plan reads the working copy's cell as `before`, and a peer's blob landing or plain commit can carry or revert the stray cells; somebody has to notice and commit them by hand.",
+ "evidence": "measured 2026-12-23 in amos-assistant's record_ruling run (reported to A12): refusals with 'vault HEAD moved' left the ruled cells of CL-100, CL-894 and CL-1154 uncommitted in the vault working copy; amos-assistant committed them by hand at vault 07e9d0ff. Code read on this tree (2762d8fe): commit() line 1442 calls write_working_copy before the HEAD check on line 1443.",
+ "why": "A refused ruling write must leave nothing behind: the register's working copy is read by the sitting, the door and every blob landing, so cells that are not on HEAD read as ruled to some readers and not to others, and are a plausible source of duplicated or reverted rows (the CL-1564 shape).",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a refused vault ruling write leaves its cells in the working copy that HEAD does not carry",
+ "owner_module": "adaptive_apex/governance/ruling_record.py",
+ "cluster": "F35-SITTING-RULING-ROUTE"
+}

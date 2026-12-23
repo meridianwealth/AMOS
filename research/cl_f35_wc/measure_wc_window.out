@@ -1,0 +1,2 @@
+register bytes 4,289,398; rows 1,566
+read->replace window, 7 runs: median 2.526s min 2.470s max 2.576s

@@ -1,0 +1,135 @@
+F.FFFF.                                                                  [100%]
+================================== FAILURES ===================================
+_ test_cl1570_red_a_door_row_written_inside_the_window_survives_the_ruling_write _
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_red_...Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_red_a_door_row_wri0/repo'), 'row': 'CL-778', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B5FB889A70>
+
+    def test_cl1570_red_a_door_row_written_inside_the_window_survives_the_ruling_write(world, monkeypatch):
+        """RED plant: a writer outside the lock inserts a row while the write is proving its bytes."""
+        real, fired = RS.diagnose, []
+    
+        def diagnose_with_a_door_write(t):
+            if not fired:
+                fired.append(_insert_door_row(world["wc"]))
+            return real(t)
+    
+        monkeypatch.setattr(RS, "diagnose", diagnose_with_a_door_write)
+        RR.write_working_copy(str(world["vault"]), world["plan"])
+        after = world["wc"].read_bytes().decode("utf-8")
+>       assert fired and fired[0] in after.split("\n"), "the door's row was erased by the ruling write"
+E       AssertionError: the door's row was erased by the ruling write
+E       assert (['| **CL-1572** | **[GOVERNANCE]** a door row landed in the window | `x.py` | t | t | t | eng | no | — | OPEN |'] and '| **CL-1572** | **[GOVERNANCE]** a door row landed in the window | `x.py` | t | t | t | eng | no | — | OPEN |' in ['---', 'tags: [build, blockers]', '---', '', '# Open items — what gates work', '', ...])
+E        +  where ['---', 'tags: [build, blockers]', '---', '', '# Open items — what gates work', '', ...] = <built-in method split of str object at 0x000001B58042C040>('\n')
+E        +    where <built-in method split of str object at 0x000001B58042C040> = "---\\ntags: [build, blockers]\\n---\\n\\n# Open items \u2014 what gates work\\n\\n> **\u26d4 TAKING A ROW? READ `FIX_DRILL.md` (repo ...not mistaken for its intent.\\n\\n*Read this view for distance, never for order. Order is the register's `Seq` table.*\\n".split
+
+tests\test_cl1570_1571_ruling_record_wc.py:122: AssertionError
+______________ test_cl1570_red_the_write_waits_for_the_door_lock ______________
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_red_...Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_red_the_write_wait0/repo'), 'row': 'CL-778', ...}
+
+    def test_cl1570_red_the_write_waits_for_the_door_lock(world):
+        """RED plant: while the door holds its lock, the ruling write does not touch the file."""
+        held, release, done = threading.Event(), threading.Event(), threading.Event()
+    
+        def door():
+            with FI.door_lock(world["lock"]):
+                held.set()
+                release.wait(10)
+    
+        t = threading.Thread(target=door)
+        t.start()
+        assert held.wait(10)
+        w = threading.Thread(target=lambda: (RR.write_working_copy(str(world["vault"]), world["plan"]), done.set()))
+        w.start()
+        time.sleep(4.0)                       # longer than the measured ~2.5 s window
+        during = world["wc"].read_bytes().decode("utf-8")
+        release.set()
+        t.join(10)
+        w.join(30)
+>       assert during == world["text"], "the ruling write replaced the register while the door held its lock"
+E       AssertionError: the ruling write replaced the register while the door held its lock
+E       assert '---\ntags: [...eq` table.*\n' == '---\ntags: [...eq` table.*\n'
+E         
+E         Skipping 2228784 identical leading characters in diff, use -v to show
+E         - P) lands. | — | OPEN |
+E         + P) lands. *Dated note 2026-10-17 (Hussain, via t):* RULED (ledger addendum 99001): "yes, do it". | — | OPEN |
+E           | **CL-779** | **[COST]** History before 2026-05-31 cannot be costed: how much priced span research needs, and whether the operator registers backward, are both undecided. Carries register row G39 (`CP-PRICEABLE-SPAN`), whose Status reads OPEN. | `adaptive_apex/execution/cost_registry.py`; `adaptive_apex/research/backtest_costs.py` (:210-235 counts resolved and assume...
+E         
+E         ...Full output truncated (1026 lines hidden), use '-vv' to show
+
+tests\test_cl1570_1571_ruling_record_wc.py:153: AssertionError
+___ test_cl1570_a_writer_that_never_settles_is_refused_with_nothing_written ___
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_a_wr...Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1570_a_writer_that_neve0/repo'), 'row': 'CL-778', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B58FE0ABE0>
+
+    def test_cl1570_a_writer_that_never_settles_is_refused_with_nothing_written(world, monkeypatch):
+        """The compare-before-replace is bounded: a file moving on every attempt is refused, by name."""
+        real = RS.diagnose
+        rows = []
+    
+        def always_moving(t):
+            rows.append(_insert_door_row(world["wc"]))
+            return real(t)
+    
+        monkeypatch.setattr(RS, "diagnose", always_moving)
+>       with pytest.raises(RR.RulingRefused, match="changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'adaptive_apex.governance.ruling_record.RulingRefused'>
+
+tests\test_cl1570_1571_ruling_record_wc.py:168: Failed
+_______ test_cl1571_red_a_moved_head_leaves_the_working_copy_untouched ________
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1571_red_...Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1571_red_a_moved_head_l0/repo'), 'row': 'CL-778', ...}
+
+    def test_cl1571_red_a_moved_head_leaves_the_working_copy_untouched(world):
+        p = world["plan"]
+        p.head = "0" * 40
+        with pytest.raises(RR.RulingRefused, match="HEAD moved"):
+            RR.commit(str(world["vault"]), p, message="test\n")
+>       assert world["wc"].read_bytes().decode("utf-8") == world["text"]
+E       assert '---\ntags: [...eq` table.*\n' == '---\ntags: [...eq` table.*\n'
+E         
+E         Skipping 2228784 identical leading characters in diff, use -v to show
+E         - P) lands. | — | OPEN |
+E         + P) lands. *Dated note 2026-10-17 (Hussain, via t):* RULED (ledger addendum 99001): "yes, do it". | — | OPEN |
+E           | **CL-779** | **[COST]** History before 2026-05-31 cannot be costed: how much priced span research needs, and whether the operator registers backward, are both undecided. Carries register row G39 (`CP-PRICEABLE-SPAN`), whose Status reads OPEN. | `adaptive_apex/execution/cost_registry.py`; `adaptive_apex/research/backtest_costs.py` (:210-235 counts resolved and assume...
+E         
+E         ...Full output truncated (1026 lines hidden), use '-vv' to show
+
+tests\test_cl1570_1571_ruling_record_wc.py:181: AssertionError
+__ test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched ___
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1571_red_...Local/Temp/as-jpsrtrfh/pt_q83s3us/pytest-of-info/pytest-0/test_cl1571_red_a_commit_route0/repo'), 'row': 'CL-778', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001B58FE4E450>
+
+    def test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched(world, monkeypatch):
+        real_plan = SC.plan
+    
+        def refusing(*a, **k):
+            sp = real_plan(*a, **k)
+            sp.reasons = list(sp.reasons) + ["planted refusal"]
+            return sp
+    
+        monkeypatch.setattr(SC, "plan", refusing)
+        with pytest.raises(RR.RulingRefused, match="planted refusal"):
+            RR.commit(str(world["vault"]), world["plan"], message="test\n")
+>       assert world["wc"].read_bytes().decode("utf-8") == world["text"]
+E       assert '---\ntags: [...eq` table.*\n' == '---\ntags: [...eq` table.*\n'
+E         
+E         Skipping 2228784 identical leading characters in diff, use -v to show
+E         - P) lands. | — | OPEN |
+E         + P) lands. *Dated note 2026-10-17 (Hussain, via t):* RULED (ledger addendum 99001): "yes, do it". | — | OPEN |
+E           | **CL-779** | **[COST]** History before 2026-05-31 cannot be costed: how much priced span research needs, and whether the operator registers backward, are both undecided. Carries register row G39 (`CP-PRICEABLE-SPAN`), whose Status reads OPEN. | `adaptive_apex/execution/cost_registry.py`; `adaptive_apex/research/backtest_costs.py` (:210-235 counts resolved and assume...
+E         
+E         ...Full output truncated (1026 lines hidden), use '-vv' to show
+
+tests\test_cl1570_1571_ruling_record_wc.py:195: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1570_red_a_door_row_written_inside_the_window_survives_the_ruling_write
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1570_red_the_write_waits_for_the_door_lock
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1570_a_writer_that_never_settles_is_refused_with_nothing_written
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1571_red_a_moved_head_leaves_the_working_copy_untouched
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched
+5 failed, 2 passed in 154.10s (0:02:34)

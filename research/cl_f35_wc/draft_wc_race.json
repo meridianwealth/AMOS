@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** `record_ruling`'s working-copy write re-reads the vault register, edits the named Needs-a-ruling cells in memory, then durable-replaces the WHOLE file without the fault door's lock (`fault_intake.door_lock`, which the door, `tools/register_order.py` and `tools/residual_backlog.py` all take) and without re-checking the bytes before the replace, so a row the door inserts between that read and the replace is silently erased from the working copy",
+ "where": "`adaptive_apex/governance/ruling_record.py` (`write_working_copy`, lines 1404-1430: `open(path, \"rb\")` read, cells set, `RS.diagnose` and `_prove_only_rows` run, then `replace(tmp, path)` with no lock and no compare of the bytes on disk) `adaptive_apex/governance/fault_intake.py` (`door_lock`, the one shared lock under the live root, CL-657)",
+ "today": "Two writers of one shared file serialise only if both take the lock; the door takes it and record_ruling does not. A door row landed in the window is lost from the working copy with nothing printed by either writer; it survives only if the door's session had already committed it, and otherwise is found only when someone looks for it.",
+ "evidence": "measured 2026-12-23 ~03:17Z by A12: the door's `--write` of CL-1567 inserted the row into the vault working copy; the working copy was rewritten at 03:17:11Z during amos-assistant's `record_ruling` landings, and the CL-1567 row was gone from it; the door's exact dry-run row was re-landed as a HEAD blob at vault 0261394. Reading the code (this tree, 2762d8fe): `write_working_copy` takes no lock (grep `door_lock` in ruling_record.py: none), while `tools/register_order.py:582` and `tools/residual_backlog.py:226` write the same file under `door_lock` and register_order re-reads the bytes before writing ('a writer outside the lock; re-run').",
+ "why": "The register is the record of every fault; a row lost from the working copy and never committed is a fault that silently stops existing, and the door's guarantee (one issued id, one row) is broken by a writer that bypasses its lock. amos-assistant stopped record_ruling at 29 of 59 rows on this risk; the remaining ruled cells wait on it.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a second writer of the vault register skips the door's lock and erases a door row in the window",
+ "owner_module": "adaptive_apex/governance/ruling_record.py",
+ "cluster": "F35-SITTING-RULING-ROUTE"
+}

@@ -154,6 +154,8 @@ def main(argv=None) -> int:
     print(f"vault commit {sha[:10]}" + (" (no change: already recorded)" if not p.changed else ""))
     if p.shared_index_note:
         print(f"  NOTE: {p.shared_index_note}")
+    if getattr(p, "wc_note", ""):                  # CL-1571: landed, the working copy not written
+        print(f"  NOTE: {p.wc_note}")
     with open(os.path.join(a.vault, RR.OPEN_ITEMS_REL), "rb") as fh:
         live = RR.queued_ids(a.repo, fh.read().decode("utf-8"))
     bad = [r for r in p.rows if (r in live) != bool(a.still_open)]
