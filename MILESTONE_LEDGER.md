@@ -129794,3 +129794,21 @@ LEFTOVERS:
 - the standing creation loop cuts revisits at the rolling boundary until a release that holds cb440dce and eccfb745 is adopted; the loops run r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-1269)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 1905 — R-CL1463-1 (CL-1463) RULED by Hussain: W3. A close's unexcused red is re-run at the fold's hand and at the submitted head, never only at the tip; older-than-the-fold and arrived-after-the-submit reds are named, never blocking; R-F91-7 re-opened to that extent (session amos-assistant, worktree wt-amos-assistant; 2026-12-23)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A12's four-step note `research/R-CL1463-close-t-base-reading-four-steps.md`, which read READY on `tools/ask_readiness.py` (prereg 28d8d348, results b9198ff9, refetch 8/8, verify 86/86; 8 rows nobody could read verbatim, 37 claims resting only on the note and 23 unverifiable were listed in the note). It was first put to him on 2026-12-22 and went unanswered, then was put again in plain words: "since 14 December, none of 40 closes has passed its test check. The check tests the wrong version of the code ... The close check reads three things separately: the starting point, what the builder submitted, and the latest code. That way a failure caused by someone else's later change doesn't block an honest close. Yes or no?" His answer, verbatim: "yes".*
+
+RULINGS: R-CL1463-1 (CL-1463) — RULED by Hussain, 2026-12-23: *"yes"*. W3, as the note's step 3 states it:
+(1) each unexcused red (R-F91-7 applied first, unchanged) is re-run at the base, the code at the fold's hand with the vault at that commit, in a clean unlinked worktree; red there with the same failure reason is named as older than the fold, never blocking;
+(2) otherwise it is re-run at the submitted head, and red there blocks;
+(3) green there is re-run once more; red blocks, and green twice is named as arrived after the submit, never blocking;
+(4) more reds than red_cause's MAX_REDS = 4 blocks, failing closed, as today;
+(5) every named red is carried on the verdict to CL-1457's draft route.
+This re-opens R-F91-7 to that extent, by his ruling. The model trade he accepted: about 4.5% of closes carrying a flaky red of their own pass, and 28% of closes with only inherited reds still block, all at the cap; today 0 of 40 closed since 12-14. Nothing is built yet: W3 is to be built now. The note's separate question, G's ruled base reading versus CL-861's move to the tip, is NOT ruled by this answer and stays open.
+
+LEFTOVERS:
+- G's ruled base reading assumed a close runs at the fold's head, and CL-861 moved it to the tip; named in the note, not ruled — `LIMIT — a separate ask`
+- the 5% flaky share behind the 4.5% false-pass figure is chosen a priori, not measured — `LIMIT — model figure`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
