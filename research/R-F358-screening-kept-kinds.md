@@ -6,7 +6,7 @@ Hussain READY, through amos-assistant. CL-1441, the cluster's fourth row, is FIX
 addendum 1877) and not touched. AMOS is Sharia-SCREENED, never compliant; nothing here asserts
 otherwise (S13, G1-CERT). Data and scripts: `research/data/R-F358/`.
 
-**Four-step: step 3 of 4**
+Four steps complete: results in section 10.
 
 ## 1. Route (R4)
 
@@ -404,3 +404,90 @@ admits every in-date reviewed one.
 The gate exits 0 only when every criterion holds on every seed. Results are written against this
 section's commit; a criterion that fails is reported as failed, and the recommendation is restated,
 not the criterion.
+
+## 10. Step 4: results (against the pre-registration b8743eba)
+
+Gate `scripts/mc_r_f358_screening_validity.py`, committed alone at 67f75114 after the
+pre-registration b8743eba and not edited since; run from those committed bytes on 2026-12-23
+(23:5xZ), output saved whole as `artifacts/mc_r_f358/run_2026-12-24.json`. Seeds 358, 20261224 and
+fresh 2169503036. **Verdict GREEN, exit 0: every criterion held on every seed.**
+
+**Disclosed:** before the gate's commit, one smoke run of the uncommitted script (fresh seed 1) showed
+B3 failing for a counting slip: leg B counted only the answer HELD as held, so BTC-USD.CC, whose
+testing answer is BLOCKED on its EXPIRED registry record, was missed. The count was changed to every
+answer other than ALLOWED, which is what section 9's "held member count" means; no criterion, number,
+plant or input moved, and the gate was then committed and run as above.
+
+**Leg A (R-CL1205-1), WRONG days per instrument-year (seed 358; the other two seeds within 0.6):**
+
+| lambda | NONE | V1 (plant) | RUBBER (plant) | V6 (twin) | W184 | V6 / NONE | V6 HELD d/yr |
+|---|---|---|---|---|---|---|---|
+| 0.08 | 26.9 | 26.9 | 26.9 | 3.7 | 5.8 | 0.14 | 35.0 |
+| 0.20 | 55.1 | 55.1 | 55.1 | 8.0 | 12.9 | 0.14 | 35.0 |
+| 0.40 | 90.2 | 90.2 | 90.2 | 14.9 | 22.9 | 0.16 | 35.0 |
+
+K1 (V6 <= 0.5 NONE) held, V6/NONE 0.14-0.16 on every seed. K2 held: both plants are EXACTLY NONE —
+a window whose lapse falls through, or whose re-screen restamps, is no expiry at all. K3 held: W184
+lets through 1.4 to 1.6 times V6's wrong days. K4 held: 35.0 days held per instrument-year (14 days per
+134-day cycle over a 730-day horizon), under 45. **The prediction missed in the favourable direction:**
+V6 was predicted at about 1/4 to 1/3 of NONE at lambda 0.20 and measured 0.14-0.15.
+
+**Leg B (R-CL1255-1):** B1 held (BTC-USD/kraken order BLOCKED on the EXPIRED registry record); B2 held
+(P-RESCUE turns that order ALLOWED; P-FALLTHROUGH holds 1 member on 2026-12-29 against the twin's 10);
+B3 held (exactly BTC-USD.CC on 2026-12-23). On 2026-12-29 the twin holds 10 members (the nine 2026-08-30
+register equities AAPL, AMD, AVGO, CAT, COST, DE, LIN, MSFT, TJX, and BTC-USD.CC), inside the predicted
+1-11. ISUS is not held: its registry record governs (CONDITIONAL to 2027-01-31). Limit, as the gate
+prints it: the frozen input carries one shelf per member, so the newest-across-shelves order is
+exercised by leg A and the plants, not by this replay — a register equity with a newer in-date bucket
+answer would NOT be held under S-E, so 10 is an upper bound.
+
+**Leg C (R-CL1206-1):** C1 held (P-NOREADER passes 308-325 of 400 records it should refuse;
+P-LISTSTATUS 223-239); C2 held (the twin admits exactly the in-date reviewed records, 75-92 of 400, and
+refuses every other).
+
+**What the results do to the recommendation:** nothing is restated. V6, S-E and E5 stand as section 8
+gives them.
+
+**Simulation leg:** scripts/mc_r_f358_screening_validity.py (R24 literal; plants V1, RUBBER, P-RESCUE,
+P-FALLTHROUGH, P-NOREADER, P-LISTSTATUS RED; twins GREEN; fixed and fresh seeds).
+
+## 11. Reconciliation (code, vault, research) and triangulation
+
+| Grade | Sources in this note |
+|---|---|
+| B | G2 MSCI Islamic methodology; G3 FTSE Yasaar ground rules (both sell index licensing) |
+| C | G4 Yildirim and Ilhan 2018 (argues the other way) |
+| primary | G1 ARCH-06 s29, G1b fast-path table, G1c DR02, G1d addendum 665, G1e addendum 130, G5-G10 regulator and venue texts |
+
+- **Code against vault.** The code holds three screening shelves with three validity rules (none,
+  quarter boundary, six months); the vault rules one source and 120 days (s29) and "past expiry ...
+  unknown" (DR02 S2). Why they disagree: an UNBUILT INTENT (s29's validity was never wired to the
+  register, built 2026-08-28 for a "never ask twice" efficiency) and a STALE DOCUMENT (the registry's
+  six months predates s29's fast-path amendment and calls itself provisional).
+- **Vault against research.** No source sets a validity in days; both B sources re-screen quarterly,
+  inside s29's 120. Nothing the research found overturns s29: the 120 stands as a maximum.
+- **Research against code.** G2's "missing data non-compliant" and DR02 S2 agree with the code's
+  prospecting gate (fail-closed pending) and disagree with `screening_stage.resolve`'s fall-through.
+
+**Agreement:** the three legs AGREE that a lapse must not fall through (measured: 0 of 49 held by the
+fall-through; simulated: the fall-through plant equals no expiry; sourced: DR02 S2 and MSCI s2) and
+that the registry is the authority (addenda 130 and 665; S-E's replay blocks the one expired record).
+They DISAGREE on one point, stated rather than resolved: the sources re-screen quarterly while s29
+allows 120 days; V6 takes s29's 120 as the maximum, leaves the shorter cadence to the appointed
+authority (DR02 item 5), and the prospecting buckets keep their quarter. On sanctions the sources and
+the simulation agree a list match is an input, not a status (G8; P-LISTSTATUS RED); no measurement of
+our own bears on it beyond the absence census (6.5) and today's zero order-path instruments.
+
+## 12. The asks, as they go to Hussain through amos-assistant
+
+- **R-CL1205-1** — Does ARCH-06 section 29's 120 days bind every Sharia screening answer (register,
+  buckets, registry), counted from the screen's own date, a lapse held WAITING ON SCREENING for testing
+  with no fall-through and creation still allowed? Recommendation V6: yes. Basis: s29 (G1), DR02 S2,
+  section 10 leg A.
+- **R-CL1255-1** — Is the eligibility registry section 29's one Sharia eligibility source, with the
+  register and the buckets as its screening evidence, answered in S-E's order? Recommendation S-E: yes.
+  Basis: addenda 130 and 665, section 10 leg B.
+- **R-CL1206-1** — Is an ethical and sanctions status required per instrument only where a real order
+  can be placed, as your light-touch review recorded per instrument for 30 days and read by the order
+  door? Recommendation E5: yes. Basis: s29, the fast-path table, OFSI and OFAC texts (G5-G9), section 10
+  leg C.

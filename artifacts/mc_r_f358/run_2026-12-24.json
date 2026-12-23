@@ -1,0 +1,315 @@
+{
+ "gate": "mc_r_f358_screening_validity",
+ "prereg": "b8743eba",
+ "seeds": [
+  358,
+  20261224,
+  2169503036
+ ],
+ "fresh_seed": 2169503036,
+ "runs": [
+  {
+   "seed": 358,
+   "leg_a": {
+    "0.08": {
+     "wrong_per_inst_yr": {
+      "NONE": 26.856,
+      "V1": 26.856,
+      "RUBBER": 26.856,
+      "V6": 3.653,
+      "W184": 5.767
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.136,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.2": {
+     "wrong_per_inst_yr": {
+      "NONE": 55.105,
+      "V1": 55.105,
+      "RUBBER": 55.105,
+      "V6": 7.982,
+      "W184": 12.881
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1449,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.4": {
+     "wrong_per_inst_yr": {
+      "NONE": 90.246,
+      "V1": 90.246,
+      "RUBBER": 90.246,
+      "V6": 14.886,
+      "W184": 22.936
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1649,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    }
+   },
+   "leg_c": {
+    "records": 400,
+    "twin_pass": 91,
+    "expected_pass": 91,
+    "noreader_wrong": 309,
+    "liststatus_wrong": 223,
+    "criteria": {
+     "C1_noreader_red": true,
+     "C1_liststatus_red": true,
+     "C2": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "seed": 20261224,
+   "leg_a": {
+    "0.08": {
+     "wrong_per_inst_yr": {
+      "NONE": 26.774,
+      "V1": 26.774,
+      "RUBBER": 26.774,
+      "V6": 4.179,
+      "W184": 5.756
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1561,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.2": {
+     "wrong_per_inst_yr": {
+      "NONE": 54.711,
+      "V1": 54.711,
+      "RUBBER": 54.711,
+      "V6": 8.284,
+      "W184": 13.661
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1514,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.4": {
+     "wrong_per_inst_yr": {
+      "NONE": 88.131,
+      "V1": 88.131,
+      "RUBBER": 88.131,
+      "V6": 14.369,
+      "W184": 23.146
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.163,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    }
+   },
+   "leg_c": {
+    "records": 400,
+    "twin_pass": 75,
+    "expected_pass": 75,
+    "noreader_wrong": 325,
+    "liststatus_wrong": 239,
+    "criteria": {
+     "C1_noreader_red": true,
+     "C1_liststatus_red": true,
+     "C2": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "seed": 2169503036,
+   "leg_a": {
+    "0.08": {
+     "wrong_per_inst_yr": {
+      "NONE": 26.03,
+      "V1": 26.03,
+      "RUBBER": 26.03,
+      "V6": 4.133,
+      "W184": 6.498
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1588,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.2": {
+     "wrong_per_inst_yr": {
+      "NONE": 56.499,
+      "V1": 56.499,
+      "RUBBER": 56.499,
+      "V6": 8.429,
+      "W184": 12.449
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1492,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    },
+    "0.4": {
+     "wrong_per_inst_yr": {
+      "NONE": 89.326,
+      "V1": 89.326,
+      "RUBBER": 89.326,
+      "V6": 14.399,
+      "W184": 23.015
+     },
+     "held_per_inst_yr": {
+      "NONE": 0.0,
+      "V1": 0.0,
+      "RUBBER": 0.0,
+      "V6": 35.0,
+      "W184": 21.0
+     },
+     "v6_over_none": 0.1612,
+     "criteria": {
+      "K1": true,
+      "K2_V1_red": true,
+      "K2_RUBBER_red": true,
+      "K3": true,
+      "K4": true
+     }
+    }
+   },
+   "leg_c": {
+    "records": 400,
+    "twin_pass": 92,
+    "expected_pass": 92,
+    "noreader_wrong": 308,
+    "liststatus_wrong": 228,
+    "criteria": {
+     "C1_noreader_red": true,
+     "C1_liststatus_red": true,
+     "C2": true
+    }
+   },
+   "ok": true
+  }
+ ],
+ "leg_b": {
+  "twin_order_btc_usd_kraken": "BLOCKED",
+  "plant_rescue_order": "ALLOWED",
+  "held_twin": {
+   "2026-12-23": [
+    "BTC-USD.CC"
+   ],
+   "2026-12-29": [
+    "AAPL.US",
+    "AMD.US",
+    "AVGO.US",
+    "BTC-USD.CC",
+    "CAT.US",
+    "COST.US",
+    "DE.US",
+    "LIN.US",
+    "MSFT.US",
+    "TJX.US"
+   ]
+  },
+  "held_fallthrough_2026-12-29": [
+   "BTC-USD.CC"
+  ],
+  "held_2026-12-29_in_predicted_range": true,
+  "limit": "member_dates.json carries one shelf per member (register first), so step (2)'s newest-across-shelves order is exercised by the plants and leg A, not by this replay",
+  "criteria": {
+   "B1": true,
+   "B2_rescue_red": true,
+   "B2_fallthrough_red": true,
+   "B3": true
+  }
+ },
+ "verdict": "GREEN"
+}
