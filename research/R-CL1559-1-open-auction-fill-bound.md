@@ -127,3 +127,54 @@ it is NOT USED here and nothing below rests on it.
   price, so a LOO's only job here is a catastrophe bound, not a better price.
 * Neither source supplies a band. NYSE's 5% is an indication trigger, not a refusal, and on our
   roster 5% would miss 0.6% of entries (step 1, O2), which is the gap logic R-CL479-2 ruled out.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: O1', a buy limit-on-open at the RULED 20% band, exits unchanged.** When
+`order_session.resolve` returns NEXT_OPEN_AUCTION for an ENTRY (a BUY), the order goes as
+`order_type` LMT with `tif` OPG and a limit of the decision price x (1 + `QUOTE_DECISION_BAND`),
+rounded DOWN to the contract's price increment. Then:
+* an open at or below the limit fills at the opening price, as a MOO would (the limit only binds
+  above it);
+* an open above the limit is cancelled by the venue (B, NYSE Rule 13(c)(3); B, IBKR), and CL-493's
+  re-read records it as a MISS with the venue's word, never a dropped signal;
+* **exits stay MOO** (an exit's job is to fill; O3 rejected), and so do IN_SESSION and CONTINUOUS
+  orders: those fill at a live price that CL-1510's band already checked at the send;
+* the adapter sends LMT + OPG only when the contract's `tifTypes` list OPG for LIMIT, and only
+  with a positive finite limit on the contract's increment; anything unreadable REFUSES the send
+  (no order), as the OPG/MARKET check already does.
+
+**Provenance of the band:** no new number. 0.20 is `QUOTE_DECISION_BAND`, RULED under R-CL1510-1
+(addendum 1949) for the same object, the distance between a T2 entry's price and its decision
+price. Its fit to this use is derived from data: on the open, it binds on 1 of 13,500 roster gaps
+in W, 0 of 13,500 in H, and 1 of 5,000 on the five declared auction listings (step 1).
+
+**What O1' does that the row's check does not require:**
+* It makes ONE invariant hold on the whole T2 entry path: no entry executes more than 20% from its
+  decision price, whether the price is read at the send (CL-1510) or printed at the cross (here).
+  The live record can be checked against that invariant from the order and fill rows alone.
+* It leaves the trade set as R-CL479-2 ruled it: at this band the strategy's entries are the same
+  on 13,499 of 13,500 days, so it is a catastrophe bound, not the gap logic that ruling excluded.
+
+**Why not O0 (today), the honest case for it:** the exchange itself does not refuse a gap (B, NYSE
+Rule 15); the expected cost beyond 20% is 0.045 to 0.35 bp per entry; the size is already bounded
+(CL-1372); and the one missed entry in the store (AMD +37.5%) was a continuing move. O0 is the
+default if the ruling is not given. **O1' is recommended over it** because the bound costs one
+order-type field on auction entries only, fails closed, re-uses a ruled number, and turns the one
+unbounded price on T2's entry path into a bounded one; O0's case rests on the tail being rare,
+which bounds its expected cost but not its worst case.
+
+**The settled ruling, named:** O1' changes item 1 of R-CL479-2 (*"market-on-open, unchanged"*) for
+BUY entries. It does not re-open that ruling's question: R-CL479-2 asked whether gap logic at
+0.5-2% improves execution and found no evidence; this asks for a bound that binds once in
+thousands of entries. Hussain is asked the question below; nothing is built before he answers.
+
+**The ask for Hussain (one question):** *"A T2 entry sent after the close goes to the opening
+auction as a market-on-open order, which fills at whatever the open prints. Send it instead as a
+limit-on-open at 20% above the decision price, the band you ruled for the send (CL-1510), so an
+entry never fills more than 20% above the price it was decided at; exits stay market-on-open?
+On the last 500 days of T2's names that limit binds on 1 entry in 13,500 (AMD's +37.5% open on
+2025-10-06 on the declared names); an unfilled entry is recorded as a miss."*
+**Default if unanswered:** O0, today's market-on-open, unchanged.
