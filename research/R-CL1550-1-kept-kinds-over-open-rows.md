@@ -11,7 +11,7 @@ changes what Hussain kept (a cluster-level keep vs a row-level one); if it does,
 `fold_clusters.open_in` lists them (today), or those less the rows a committed fold note disposes and whose
 Status cell no longer reads OPEN (check R's reading, `handoff_check.noted_rows`)?
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Route (R4)
 
@@ -147,3 +147,29 @@ cluster, and no cluster with open rows kept by nothing, declares a file on `KEPT
   (c) any false keep: measured, 0 clusters with open rows declare a kept-loci file and are not already kept, so
   the dispatcher-side analogue would refuse nothing today; the claim-side reading cannot be measured before a
   claim names its files, and is planted in step 4 instead.
+
+## 7. Step 2: sources, fetched and quoted
+
+Fetched 2026-12-23 by a research leg in this session (full text only; a source read at abstract depth or not
+at all is marked **NOT USED**). Grades by addendum 411's scale. The estate's own store was read first: the
+nearest notes are research/R-F247-claim-ruling-check.md and research/R-CL1083-1-kept-kind-reading.md (the kept-
+kind reading's own research, which grade the word reading D and the keyword-gate literature as abstract-only),
+and research/R-CL1626-fold-note-read.md (the change this note asks about); none treats the row set read.
+
+| Grade | # | Source (for B: what the publisher sells) | Depth | Verbatim | Bears on |
+|---|---|---|---|---|---|
+| A | S1 | Saltzer & Schroeder, "The Protection of Information in Computer Systems", Proc. IEEE 63(9), 1975, https://www.cs.virginia.edu/~evans/cs551/saltzer/ | full text of section I.A.3 (the design principles; the fetch read the first ~100,000 of ~206,000 characters) | Fail-safe defaults: "Base access decisions on permission rather than exclusion." and "A conservative design must be based on arguments why objects should be accessible, rather than why they should not." and "A design or implementation mistake in a mechanism that gives explicit permission tends to fail by refusing permission, a safe situation, since it will be quickly detected." Complete mediation: "Every access to every object must be checked for authority." and "If a change in authority occurs, such remembered results must be systematically updated." Psychological acceptability: "It is essential that the human interface be designed for ease of use, so that users routinely and automatically apply the protection mechanisms correctly." | **Argues the other way (for O2's wider reading):** a narrowing carries the burden of argument, and a refusing mistake is the safe one. Partly for O1: a recorded change in a row's state is a "change in authority" a remembered reading must follow; and an interface that refuses without reason is not applied "routinely and automatically". For O4: complete mediation checks EVERY access, i.e. what the build touches, not a proxy for it. |
+| A (the review's method: a pre-registered PRISMA-ScR scoping review; its causal claims are second-hand) | S2 | Michels, Gilbert, Koval & Wekenborg, "Alarm fatigue in healthcare: a scoping review of definitions, influencing factors, and mitigation strategies", BMC Nursing 24:664, 2025, https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12181921/fullTextXML | full text of the body | "A high frequency of false alarms creates distrust in the alarm system ... eventually leading to disregard of the alarm, even when it later may be signaling a genuine medical problem"; "coping strategies such as reducing alarm volumes or disabling alarms altogether"; its own limit: "as this is a scoping review there was no deeper evaluation of the quality or validity of individual studies" | **For O1:** refusals that carry no information wear down attention to those that do and push people to disable the control, which is the route CL-1083 records (sessions asking for `--no-ruling-check`). Healthcare, second-hand, no rate: an analogy, not a measurement of our gate. |
+| B/C | — | Vance et al., "Tuning Out Security Warnings", MIS Quarterly 2018 | not readable (403; binary PDF copies), **NOT USED** | — | warning habituation; not relied on |
+| A | — | Akhawe & Felt, "Alice in Warningland", USENIX Security 2013 | outline only, **NOT USED** | — | warning click-through; not relied on |
+| A | — | Krol et al. (UCL), download-warning false positives | 403, **NOT USED** | — | not relied on |
+| A | — | van der Sijs et al., JAMIA 2006, drug-alert overriding | abstract-level only, **NOT USED** | — | not relied on |
+
+**What step 2 settles.** S1 puts the burden on whoever narrows a protection boundary, so O1 needs a positive
+argument why a fold-noted row is safe to skip; the argument is step 1's: the row's build has landed, its Status
+cell says so, and his words keep what a BUILD touches. S1's complete mediation says the check belongs on the
+access itself, which is O4's shape (the claimed files), not on a proxy that happens to be wider (O2). S2 says the
+cost of O2's non-informative refusals is not only a wait: it trains bypass. **What it does not settle:** no
+source measures an approval gate's row set, and the inconsistent-owners argument (one meaning of "open" for every
+reader) found no peer-reviewed source; it rests on R4 clause (a), our own rule. Whether O4's file reading keeps
+falsely is E, and is step 4's plant.
