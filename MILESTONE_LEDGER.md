@@ -130952,3 +130952,27 @@ LEFTOVERS:
 - test_promotion.py::test_a_broken_partition_refuses errored once in a seven-file run and passed alone — `LIMIT — one transient, not reproduced, not logged as a fault`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, research note or vault file.
+
+## Addendum 1947 — F258 / CL-949, hand #3: A12's build of addendum 1571 holds on HEAD 004609230 and is in the running release, R-CL949-1 is RULED (addendum 1587), and both routed rows are since FIXED (session A14, worktree wt-A14, 2026-12-23)
+
+**Why this hand exists.** A12 built CL-949 at f9cf91c2 (addendum 1571). The cluster's close F258-20261203T104334Z-444 was cancelled in the 2026-12-22 stale-close sweep (`data/governance/close_queue.jsonl` at evidence@1336376826ff, 2026-12-22T19:23:27Z, by amos-assistant: *"stale close sweep - the cluster has open rows"*). The vault CL-949 row reads FIXED with *Residual: none* (A13's dated note of 2026-12-22), and `tools/handoff_check.py F258-DATA-GATE-CAN-TEST-CONSTANT --no-tests` reads R (every row folded) and B (board DONE) ok. The dispatcher handed the cluster to A14 (hand #3, batch B-2026-12-22c, Hussain "do"). No new build is owed. This addendum re-checks the build and re-scores it (R3) so the close has a hand-off on or after the hand.
+
+**The build still holds on HEAD 004609230.**
+- `tests/test_cl949_per_family_cell_reading.py` 14 collected, 14 passed (`research/data/R-CL949/hand3_plants_on_head_00460923.txt`). 14 matches addendum 1571's "own 14/14", so no test was deleted.
+- The fix lines are still there: `adaptive_apex/research/data_gate.py:160` reads *`def family_cell_reading(regime_labels: Mapping, *, bar_size: str,`*, and `scripts/loop_background.py:6322` still passes *`measured_on=TURNOVER_MEASURED_ON,`* into it. Twenty-five later commits touch those two files; none removes the per-family reading.
+
+**It is in what runs.** `tools/release.py status` names current `r20261207-0ba5bb7`; `git merge-base --is-ancestor f9cf91c2 0ba5bb7e` says IN the release. Unlike F330's hand #8, nothing here waits on an adoption.
+
+**The provisional is ruled.** Addendum 1587 records R-CL949-1 RULED by Hussain, *"2 and 3"*, item 3 confirming the per-family reading as built at f9cf91c2; the fallback was not taken (dated note under 1571).
+
+**What the re-score says (R3), and what moved since 1571.** The gap (a cross-family minimum turnover that read 2,990 of 2,991 daily cells CANNOT-TEST) is closed in code and in the release. Two of 1571's three carried lines have since closed: CL-965 and CL-955 are FIXED (F260, build 42b32490, addendum 1617), and on HEAD `loop_background.TURNOVER_UNIT_IN_DISPUTE` evaluates to `{}`, so no run-start entry is withheld any more; every family in `TURNOVER_MEASURED_ON` is marked at its measured bar (1d for all but `intraday_momentum` 15m and `abnormal_day_momentum` 8h; read by importing the module on this tree). The third line, the point prior's false-testable rate, is unchanged and is carried. No live re-measure of the cell counts was run in this hand: the hand owed a re-check, not a new measurement, and the vault row's Residual reads none.
+
+LEFTOVERS:
+- FIXED CL-949 (built f9cf91c2, addendum 1571; RULED R-CL949-1, addendum 1587)
+- LIMIT — a family's point prior is false-testable on 8% to 15% of truly untestable daily rows, and a per-family lower bound is a new number, not measured (carried from addendum 1571)
+- FIXED CL-965 (F260, addendum 1617; the withheld set is empty on HEAD)
+- FIXED CL-955 (F260, addendum 1617)
+
+RULINGS: none yet. This hand raises no ruling and self-resolves none; R-CL949-1 was ruled under addendum 1587.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/data/R-CL949/hand3_plants_on_head_00460923.txt`.
