@@ -253,3 +253,22 @@ few chances to be wrong at the bar. That is a weakness of the gate's world desig
 was measured: the pre-registered gate does **not** show, at its bar, that O3 false-keeps. **By the
 pre-registered kill rule the recommendation is not adopted as stated.** O3's rejection rests on step 1's store
 reading (F68, kept by CL-1197's built structure, its open work touching no kept kind), not on this gate.
+
+## 11. Step 4: pre-registration, replication (committed alone, after the RED results 7e8584d9, before the wrapper gate)
+
+**Why a replication, said first:** the first gate's C2 failed on a plant's discriminating power, not on SHIPPED,
+and the reason is in its world design (section 10). This replication is decided AFTER seeing that result, which
+is stated here so it is weighed as such; the first run's RED and its kill stand on the record whatever this
+shows. Nothing about the bars, the SHIPPED criteria, the truth or the plants changes.
+
+**Existing gate under test, pinned:** the pinned gate is scripts/mc_cl1550_kept_rows.py at blob cf0e5bff5262f4f651fc184909b170bc982c163c (committed db7af5ba), imported unchanged.
+
+**The test's own gate:** `scripts/mc_cl1550_kept_rows_rep.py`, committed alone after this section. It draws the
+SAME worlds (same seeds 1550 and 20261223, same N 600, the pinned gate's `world` and `readings`) and scores:
+  * R-C1, R-C3, R-C4: exactly the first gate's C1, C3 and C4, and its SHIPPED part of C2 (0 false keeps), all
+    worlds;
+  * R-C2 (the one change): each plant's false-keep rate over the worlds where that plant's reading DIFFERS from
+    SHIPPED's (its disagreement set), same bar 0.05. P1 and P2 must each reach it; a plant with an empty
+    disagreement set fails it.
+**Kill:** as before; and if R-C2 passes only because the disagreement sets are tiny (under 20 worlds per seed),
+that is recorded as not shown.
