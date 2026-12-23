@@ -13,7 +13,7 @@ of builders and testers making sure AMOS is working securely, seamlessly, modula
 Sharia/compliance); (2) how reviewers are handed work and report, W6-style; (3) independence, a second model
 vendor for some or all reviewers (R-CL1274-1's open half); (4) cost; (5) how a review blocks or passes a close.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -91,4 +91,43 @@ output `step1_team_vs_one.json`; noise `step1_noise.py`, output `step1_noise.jso
 (models and briefs), advisory rather than blocking on a severity word, run at a point where it can still matter.
 The domain list must come from where defects have actually landed, not from a fixed five. All of it rests on
 N = 5, so step 4 must pre-register the comparison on a larger case set before anything is built.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+Read in full on 2026-12-23 by a research-leg agent (whole PDFs; quotes verbatim; a mangled dash or ligature
+restored). Not committed: cited by URL. Bacchelli & Bird 2013, McIntosh et al. 2016 (EMSE), Goel et al. 2025,
+Buck 1981 and Sauer et al. 2000 were NOT read in full and are NOT USED.
+
+| Grade | # | Source | Quote, verbatim | Scope as the source states it; what it does not cover |
+|---|---|---|---|---|
+| A (replicated inside the paper) | S1 | Porter, Votta, Basili, "Comparing Detection Methods for Software Requirements Inspections: A Replicated Experiment", IEEE TSE 21(6):563-575, 1995 (UMD CS-TR-3327.1, https://api.drum.lib.umd.edu/server/api/core/bitstreams/332d6328-bdce-4726-9102-e00bac748f9a/content) | "Scenario reviewers were more effective at detecting the faults their scenarios are designed to uncover, and were no less effective at detecting other faults than both Ad Hoc or Checklist reviewers"; "The Checklist method – the industry standard, was no more effective than the Ad Hoc detection method." | 48 students, requirements documents, not code; specialised by fault class, not by security or domain |
+| A-unreplicated | S2 | Porter, Siy, Toman, Votta, "An Experiment to Assess the Cost-Benefits of Code Inspections in Large Scale Software Development", IEEE TSE 23(6):329-346, 1997 (https://userweb.cs.txstate.edu/~rp31/papersSQ/PorterEtAl_TSE.pdf) | "There was no difference between two- and four-person inspections, but both performed better than one-person inspections." (§3.7); "inspectors often found completely disjoint sets of defects." (§2.3.2) | One project at Lucent, one language; specialised roles not tested |
+| A-unreplicated | S3 | Rigby & Bird, "Convergent Contemporary Software Peer Review Practices", ESEC/FSE 2013, DOI 10.1145/2491411.2491444 | "Convergent Practice 4: Two reviewers find an optimal number of defects" (§4.2); "We do not want to make strong claims about review effectiveness because these measures are proxies of the number of defects found" (§4.3) | Defects proxied by comments; the two-reviewer claim is carried from S2 |
+| A-unreplicated | S4 | McIntosh, Kamei, Adams, Hassan, "The Impact of Code Review Coverage and Code Review Participation on Software Quality", MSR 2014 (https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf) | "Components with high rates of participation in code review tend to have fewer post-release defects." (RQ2) | Three open-source systems, correlational; reviewer COUNT not measured |
+| C (two-page talk; no method; Microsoft-internal, nothing sold) | S5 (other way) | Czerwonka, Greiler, Tilford, "Code Reviews Do Not Find Bugs", ICSE 2015 SEIP (https://microsoft.com/en-us/research/wp-content/uploads/2015/05/PID3556473.pdf) | "Only about 15% of comments provided by reviewers indicate a possible defect, much less a blocking defect." | No sample size or method; usefulness judged by the author of the change |
+| A-unreplicated (ICML 2025) | S6 (other way) | Kim, Garg, Peng, Garg, "Correlated Errors in Large Language Models", ICML 2025, arXiv 2506.07962 | "models with the same provider (company), with the same base architecture, or with similar sizes have more correlated errors."; "using multiple different models is not a panacea." | MMLU and resume scoring; no code-review task |
+| A-unreplicated (arXiv 2412.18531v2; the ICSE SEIP venue is second-hand; Beko uses the tool and does not sell it) | S7 | Cihan et al., "Automated Code Review In Practice" (https://arxiv.org/pdf/2412.18531v2) | "73.8% of the comments are labeled as "Resolved," while 21.3% are labeled as "Won't Fix.""; "The overall average pull request closure duration increased from five hours and 52 minutes before the introduction of CodeReviewBot to eight hours and 20 minutes after its implementation." | One company, one tool; a comment-resolution policy, not a severity gate; recall not measured |
+| C to decide on; E as a method (unreviewed preprint) | S8 | Cihan, İçöz, Haratian, Tüzün, "Evaluating Large Language Models for Code Review", arXiv 2505.20206v1 | "Gemini is more likely to misclassify "Incorrect" code blocks as "Correct," whereas GPT4o tends to make the opposite error more often." | Python, HumanEval-sized problems; two vendors, no ensemble tested |
+
+The same grades, keyed by grade:
+
+| Grade | Rows | Interest named |
+|---|---|---|
+| A | S1 | none sold; university research |
+| A-unreplicated | S2, S3, S4, S6, S7 | none sold (S7's co-authors' employer uses the tool) |
+| C | S5, S8 | none sold; S5 is a talk abstract, S8 an unreviewed preprint |
+
+**What the sources settle and what they leave open:**
+- **(a) Team size:** S2 (controlled, code) finds two reviewers beat one and four did no better than two, with
+  disjoint defect sets (median overlap 0). S3 reports a median of two across firms. Our pilot (step 1) is the
+  same shape: two models, two disjoint finds.
+- **(b) Specialised reviewers:** only S1, on requirements: a reviewer given a fault class finds more of that
+  class and no fewer of the rest, while a shared checklist adds nothing. No source tests code review specialised
+  by security, performance or domain. That is grade E: pre-register it.
+- **(c) A second vendor:** S6 argues the other way. Errors correlate across vendors, more within one provider,
+  and most among the most accurate models; diversity "is not a panacea". S8 shows two vendors erring in opposite
+  directions on code, but tests no ensemble. Whether a second vendor finds our three shared misses is unmeasured.
+- **(d) Blocking on severity:** no source tests it. The nearest (S7, a resolution gate) shows 21.3% of bot
+  comments marked "Won't Fix" and merge time up 42%. S5 and S2 put true-defect findings at about 13-15% of what
+  reviewers raise. Together with step 1's O5 break, the evidence argues against a severity-word gate.
 
