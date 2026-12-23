@@ -80,3 +80,16 @@ Refinements:
 4. **It takes effect only at the next adopted release**, as do the other 12 roots CL-1339 armed. That is stated on the record, not hidden (step 1: 10 of 12 have recorded nothing).
 
 What this does NOT decide: whether the `--live` act should ever be armed. That stays Hussain's under step 6, with this note's measurement as its evidence.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1527_reach_value.py`, committed ALONE after this section and before its results. It reads the live static census `data/health/reach.json` and the live runtime store `data/health/runtime_reach.jsonl`, and changes nothing. It tests the recommendation's load-bearing claim: that a runtime record on these roots adds information the static census cannot give.
+
+- **Measured:** the union of functions the armed roots recorded at runtime (every row's `functions`) set against the census's `uncalled` list.
+- **P1 (plant, a static miss):** a synthetic runtime row naming a census-uncalled function is read as a STATIC MISS (the census called it uncalled, a loop ran it).
+- **T1 (twin):** a census-uncalled function no row names is read as UNCONFIRMED, never as dead and never as a miss.
+- **K1 (the census misses on our own code):** of the census's uncalled functions, the count and share the armed roots saw run. PASS when at least one is seen: one is enough to show the census alone cannot call a function dead.
+- **K2 (what arming adds, reported):** of the 110 executor-closure and 64 bar-loop-closure uncalled functions (step 1), how many the existing roots ALREADY saw run, and how many only these two roots could ever confirm. The second count is the information O3 buys.
+- **K3 (what O3 leaves untraced, reported):** the functions statically reachable only through `scripts/loop_bars.py`'s `_live_sender` and `_live_reconciler`, which O3 leaves unarmed, counted by the same AST closure as step 1.
+- **Seeds:** the reading is deterministic. A bootstrap over the runtime rows reports K1's share with a 95% interval on fixed seeds 1527 and 15271 and one fresh `--seed`, and decides nothing.
+- **Materiality:** K1 failing (no census-uncalled function seen at runtime) sends the recommendation back to step 3, because the case for arming would then rest on the literature alone.
