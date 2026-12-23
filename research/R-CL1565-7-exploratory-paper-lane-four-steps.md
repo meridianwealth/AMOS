@@ -188,3 +188,70 @@ doi 10.2469/faj.v66.n2.1 (no free full text); Bailey, Borwein, López de Prado &
 doi 10.1090/noti1105 (HTTP 403); Satagopan et al. 2002, Biometrics 58:163–170,
 doi 10.1111/j.0006-341X.2002.00163.x (not read). No source on paper-trading or
 incubation selection was found.
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation (PROVISIONAL, Hussain's to rule): a two-stage lane. Stage 1 is
+the lane: E2's entry with B2's bar at one liberal level, α1 = 0.20, applied to the
+two statistical doors only; capital C1 (none); label L1 (CL-520's pattern). Stage 2
+is the only way out: X2 in its JOINT form — a lane strategy crosses only by
+passing the UNCHANGED creation gates on its development record plus its forward
+paper record, with its search counted exactly as today. T2's gates and the live
+gates are untouched.**
+
+Reasons, from steps 1 and 2:
+- **The words "overlook the luck problem" are met where the luck problem actually
+  binds.** Step 1: the multiple-testing corrections bind on 18 rows; the
+  single-test MinTRL door binds on far more. Relaxing only the corrections (E1)
+  would honour the words and not their purpose. So stage 1 loosens BOTH
+  statistical doors — KC4 at p ≤ α1 (the search stays in the statistic, B2) and
+  MinTRL at confidence 1 − α1 — and **BHY does not run in the lane**.
+- **The economic doors stay** (kc1 risk, kc2 return floor, kc3 fragility, cost
+  speed limit, parameter plateau). They ask whether a strategy is worth paper
+  time at all, not whether it is luck; loosening them is not what he asked.
+- **α1 = 0.20: primary source cited** — Harvey & Liu 2015 p.18 name *"a lenient
+  cutoff (e.g., p-value = 0.2)"* for exactly this stage-1 screen. It is a new
+  number in a decision path (step 6), so it is his. Measured volume on the store
+  (`research/data/R-CL1565-lane/measure_step3.py`, output
+  `step3_volume_2026-12-23.json`): **at α1 = 0.20 at least 54 entrants** over the
+  four months (Sep 27, Oct 9, Nov 10, Dec 7; one 2023 row), **at 0.10 at least 19**;
+  "at least" because 149 (resp. 107) rows failing sample_sufficiency carry no door
+  values and are skipped. MinTRL's threshold scales by (z_{1−α1} / z_0.95)², eq.
+  13's own dependence on z: 0.262 at 0.20, 0.607 at 0.10. The lane would roughly
+  double the 49-strategy paper book in four months at 0.20; that is the compute
+  cost he was told of, and it is bounded.
+- **Capital C1.** Nothing sizes at T1 (step 1); a notional figure (C2) would be a
+  number with no consumer.
+- **Label L1.** CL-520 already solved "on paper but never a pass" in code
+  (`testing/reentry.py`): an own admission record, a registry status that is never
+  "passed", the verdict of record untouched. L2 contaminates every pass reader;
+  L3 resolves §18's recorded owner contradiction by the back door.
+- **Crossing X2-joint, not X2-replication, not X3.** X3 is ruled out (step 1: T2
+  checks execution, not edge). Between the two X2 forms, Skol et al. find joint
+  analysis far more powerful unless the effect is LARGER at stage 2, and McLean &
+  Pontiff find it is usually SMALLER out of sample — so replication-only would be
+  the weaker test here. Joint analysis needs a threshold near α over everything
+  SEARCHED (Skol p.2): that is what our unchanged creation gates already apply, so
+  **the crossing needs no new number** — the strategy simply meets today's bar on
+  more data. The forward record is dated after lane entry, which is what makes it
+  independent (Harvey & Liu p.22).
+- **Expected outcome, stated now:** crossings will be slow and rare. MinTRL at an
+  observed Sharpe of 0.5 is about 11 years (Bailey & López de Prado Fig. 8), and
+  lane entrants' paper Sharpe should be expected BELOW their development Sharpe
+  (McLean & Pontiff: decay is largest for the best in-sample results). The lane's
+  value is information about which ideas hold up on paper, not a fast route to live.
+
+Refinements:
+1. **A lane strategy is retired from the lane** by T-R14's existing forward edge
+   check (`research/forward_edge_check.py`, PRESENT / ABSENT / UNDECIDED), so the
+   lane does not grow without bound; no new retirement number.
+2. **No re-screening.** A lane strategy retired by T-R14 does not re-enter the lane
+   on the same cell (Harvey & Liu p.17: trial-and-error after a forward failure is
+   not out of sample).
+3. **The lane's own trials are counted**: entry is by judged creation rows, which
+   the creation loop already counts; the lane adds no uncounted search.
+4. **Mined rules and RL agents (addendum 1958 part 1) enter the lane only through
+   the creation loop's judged rows**, never from a simulation's record directly.
+
+The questions put to Hussain, in order: (1) the two-stage form; (2) α1 = 0.20 (or
+0.10); (3) BHY off in the lane; (4) X2-joint as the only crossing.

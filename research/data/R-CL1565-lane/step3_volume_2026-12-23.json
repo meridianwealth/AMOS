@@ -1,0 +1,26 @@
+{
+ "0.1": {
+  "mintrl_scale": 0.607,
+  "admitted": 19,
+  "by_month": {
+   "2023-06": 1,
+   "2026-09": 7,
+   "2026-10": 3,
+   "2026-11": 4,
+   "2026-12": 4
+  },
+  "ss_failed_without_values_skipped": 107
+ },
+ "0.2": {
+  "mintrl_scale": 0.2618,
+  "admitted": 54,
+  "by_month": {
+   "2023-06": 1,
+   "2026-09": 27,
+   "2026-10": 9,
+   "2026-11": 10,
+   "2026-12": 7
+  },
+  "ss_failed_without_values_skipped": 149
+ }
+}
