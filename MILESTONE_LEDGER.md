@@ -129893,3 +129893,24 @@ LEFTOVERS:
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
 
 *Dated note, 2026-12-23 (session A1, worktree wt-A1), under addendum 1908: the self-resolved readings this addendum names carry their four steps in their own notes, each READY on `tools/ask_readiness.py` today. R-CL1500-1: `research/R-CL1500-1-booked-on-restated-closes.md` (prereg a5710f3a, results 368232a6). R-CL1200-1: `research/R-CL1200-1-finalisation-lag-four-steps.md` (prereg 06048f78, results 08d71bc4). Cited because `tools/handoff_check.py` check A asks that a hand naming a self-resolved reading cite its four-step note (F272 / CL-1043). Nothing else changes.*
+
+## Addendum 1909 — F355 / VERIFICATION-GATE-REACH RE-HANDED for its close: nothing to build, both rows re-verified at HEAD after F47's later edit of the same files, and the stale-sweep cancel of A5's close found to rest on a reading the record does not bear (session A11, worktree wt-A11, 2026-12-23)
+
+**The hand.** F355-VERIFICATION-GATE-REACH, rows CL-1481 and CL-1482, dispatched to A11 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). Both rows were built and disposed before this hand: CL-1481 and CL-1482 at 42efc530 (addendum 1849, A5), plants b6d71064, 320f1540 and c5ccd5d9, note `research/R-CL1481-CL1482-verification-gate-reach.md` (aaa04d27). The fold note `adaptive_apex/governance/fold_notes/F355-VERIFICATION-GATE-REACH.json` (ed64a79e) disposes both DONE.
+
+**Why the cluster came back.** A5's close F355-20261222T170415Z-594 was cancelled by amos-assistant at 2026-12-22T19:27:28Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, `data/governance/close_queue.jsonl`, evidence@fb73fda48d63:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F355 that reading does not hold on the record:** at f262bffa8 `tools/handoff_check.py F355-VERIFICATION-GATE-REACH --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1900, 1901 and 1908 found for F339, F335 and F43. Nothing is lost but the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor 42efc530 HEAD` holds at f262bffa8.
+- One later commit touches the build's files: e20efb1e (F47 / CL-1508, A15, `aux_feeds.py` and `breadth_pit_feed.py` held after F355's claim). The F355 tests were therefore re-run against it, not taken from addendum 1849.
+- The tests, at f262bffa8 in wt-A11, one file at a time: `tests/test_cl1481_cl1482_gate_reach.py` (10; no xfail mark remains, so the nine plants marked at 320f1540 run as plain tests), `tests/test_cl1508_late_event_head.py` (7), `tests/test_cl1480_breadth_break_reading.py` (10), `tests/test_aux_feeds.py` (7), `tests/test_cl858_breadth_pit_feed.py` (13) and `tests/test_vendor_verification_gate.py` (5): 52 collected, 52 passed.
+- No ruling on the cluster has landed since addendum 1849. Its RULINGS line raised none, and CL-1201's PROVISIONAL O3 (addendum 1770) is kept as addendum 1849 left it.
+- The build is not yet live: `tools/release.py status` reads current r20261207-0ba5bb7, and 42efc530 is not an ancestor of 0ba5bb7e. Nothing about its live effect is claimed here (R4 clause (c)). It reaches the aux and breadth stores when a release carrying it is adopted, which is Hussain's act (CL-244).
+- The break test: handoff_check reads no break test registered for F355 (R-CL881-1, advisory). Nothing is built in this hand, so no new break test is owed by it.
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- 42efc530 is not in the running release r20261207-0ba5bb7, so the live aux sidecars still carry no verification state — `LIMIT — adopting a release is his act (CL-244)`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
