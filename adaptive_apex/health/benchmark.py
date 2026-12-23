@@ -4213,6 +4213,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the search space's own shape: which techniques the pre-registered family
     # set should contain (addendum 1914)
     "CL-1565": "K00:design",
+    # R-24 ratchet counts an admitted empty-leg note against the nonconforming
+    # pin (four-step counted apart, empty leg not)
+    "CL-1566": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
