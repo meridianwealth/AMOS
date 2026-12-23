@@ -250,17 +250,23 @@ kraken:
   api_secret_env_var: KRAKEN_API_SECRET
 # IBKR (Client Portal Gateway) - added 2026-09-17 for the SGLN cost probe
 # (ledger addendum 291). The gateway URL is a loopback address, not a secret;
-# account_id and symbol_to_conid are READ from the live session and written
-# here at probe time, never hand-typed. live.enabled above stays false: the
+# account_id and symbol_to_conid are READ from the live session at probe time,
+# never hand-typed: symbol_to_conid is written here, account_id to its untracked
+# home (F280 / CL-1129, below). live.enabled above stays false: the
 # probe is an experiment outside the ladder (addendum 19), not the live bot.
 ibkr:
   gateway_url: https://127.0.0.1:5000
   timeout_s: 10
   verify_tls: false
-  # WRITTEN FROM THE LIVE SESSION 2026-10-05 (`X03 CP-LOGIN`, addendum 573)
-  # by `scripts/ibkr_probe_prepare.py` rather than hand-typed: Meridian
-  # Wealth Limited, GBP. `null` until the gateway was first authenticated.
-  account_id: "U24529019"
+  # F280 / CL-1129 (R-CL1129-1 O2, RULED by Hussain 2026-12-22, ledger addendum
+  # 1863): the live account id is NOT held here. This file is tracked and the
+  # repository is mirrored in public, so the id lives in IBKR_ACCOUNT_ID (the
+  # environment, else the live tree's untracked .env), read by
+  # adaptive_apex/connectors/ibkr_account.py and written there by
+  # scripts/ibkr_probe_prepare.py from the live session (first read 2026-10-05,
+  # X03 CP-LOGIN, addendum 573). Keep account_id null; never type the id here.
+  account_id: null
+  account_id_env_var: IBKR_ACCOUNT_ID
   # `X04 CP-INSTALL`: the install path, recorded so it resolves from config and
   # not from someone's memory of a session. Found 2026-09-27 — the Client Portal
   # Gateway was already running on port 5000 and its location was written nowhere.

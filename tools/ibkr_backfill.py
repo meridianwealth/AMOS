@@ -51,9 +51,12 @@ def _live_forward() -> Path:
 
 
 def _account() -> str:
+    """F280 / CL-1129 (R-CL1129-1 O2, addendum 1863): read from where the id is HELD (`IBKR_ACCOUNT_ID`:
+    the environment, then the live tree's `.env`); the tracked config only names the variable."""
     import yaml
+    from adaptive_apex.connectors import ibkr_account
     cfg = yaml.safe_load((REPO / "config" / "system.yaml").read_text(encoding="utf-8"))
-    return str(((cfg or {}).get("ibkr") or {}).get("account_id") or "")
+    return ibkr_account.account_id((cfg or {}).get("ibkr") or {}) or ""
 
 
 def open_holes(runs_path, held_path, *, as_of: str) -> list:

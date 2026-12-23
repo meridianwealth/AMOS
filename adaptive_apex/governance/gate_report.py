@@ -1142,6 +1142,12 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F280 / CL-1129 O2 (2026-12-23, A2): the one `.env` writer. It targets the live tree's untracked credential
+    # file (or a path a caller names), never a record and never under artifacts/; refused under a test
+    'adaptive_apex/secret_env.py': {
+        'durable_replace.write_bytes(p, (nl.join(out) + nl).encode("utf-8"))':
+            "the credential file .env (gitignored, the live tree's or a caller-named path), one key set in place; never a record, never under artifacts/, refused under a test",
+    },
     # F66 / CL-1561 (2026-12-23, A2): the blast's git-archive tarball, written inside the tempfile.mkdtemp
     # estate copy and removed once extracted; the blast record goes only through write_record (write_result)
     'scripts/fix_blast.py': {

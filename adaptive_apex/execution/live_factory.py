@@ -139,6 +139,7 @@ def _build_live_adapter(name: str, config: dict | None = None):
         return LiveKrakenAdapter(config = cfg)
 
     if name == "ibkr":
+        from adaptive_apex.connectors import ibkr_account
         gateway_url = config.get("gateway_url")
         if not gateway_url:
             raise ValueError("IBKR live adapter requires gateway_url")
@@ -152,7 +153,8 @@ def _build_live_adapter(name: str, config: dict | None = None):
             gateway_url=gateway_url,
             timeout_s=config.get("timeout_s", 10),
             verify_tls=config.get("verify_tls", False),
-            account_id=config.get("account_id"),
+            # F280 / CL-1129 (R-CL1129-1 O2, addendum 1863): the id is HELD outside the tracked config
+            account_id=ibkr_account.account_id(config),
         )
         return LiveIBKRAdapter(
             market_cfg=market_cfg,

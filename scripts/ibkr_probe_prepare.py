@@ -1,5 +1,8 @@
 """Read the IBKR account id and an instrument's conid FROM THE LIVE SESSION
-and write them into config/system.yaml's ibkr block — never hand-typed.
+and record them — never hand-typed. Since F280 / CL-1129 (R-CL1129-1 O2,
+ledger addendum 1863) the account id goes to IBKR_ACCOUNT_ID in the live
+tree's untracked .env and only the conid to config/system.yaml's ibkr block;
+`--from-commit REV` moves the id a tracked config carried at REV.
 
 Addendum 291 (2026-09-17): the SGLN probe's config is read, not written.
 Nothing here places an order. Refuses while the session is not
@@ -26,7 +29,7 @@ CFG = REPO / "config" / "system.yaml"
 
 
 def record_probe_values(cfg_path, account_id: str, symbol: str,
-                        conid: str) -> str:
+                        conid: str, *, env_path=None) -> str:
     """Write the two values the probe read from the live session into the
     config's `ibkr` block, and NOTHING else in the file.
 
@@ -37,12 +40,39 @@ def record_probe_values(cfg_path, account_id: str, symbol: str,
     §3.2.3.3 makes any load-then-dump round trip lossy by design, so the
     write is now an in-place scalar edit that proves the parse and every
     untouched line and refuses rather than writes
-    (`adaptive_apex/governance/yaml_scalar_edit.py`)."""
+    (`adaptive_apex/governance/yaml_scalar_edit.py`).
+
+    F280 / CL-1129 (R-CL1129-1 O2, RULED by Hussain 2026-12-22, ledger addendum 1863): the account id is
+    written to its UNTRACKED home (`IBKR_ACCOUNT_ID` in the live tree's `.env`, or `env_path`), never into the
+    tracked config, which is mirrored in public; only the conid goes to the config."""
     from adaptive_apex.governance.yaml_scalar_edit import write_scalars
-    return write_scalars(cfg_path, {
-        ("ibkr", "account_id"): str(account_id),
+    out = write_scalars(cfg_path, {          # first: a refused config edit writes nothing at all
         ("ibkr", "symbol_to_conid", str(symbol)): str(conid),
     })
+    write_account(account_id, env_path=env_path)
+    return out
+
+
+def write_account(account_id: str, *, env_path=None) -> int:
+    """F280 / CL-1129 O2: the id into `IBKR_ACCOUNT_ID` of `.env` (default the live tree's). Length returned;
+    the value is never printed."""
+    from adaptive_apex import secret_env
+    from adaptive_apex.connectors.ibkr_account import ACCOUNT_ENV
+    return secret_env.set_value(ACCOUNT_ENV, str(account_id), path=env_path)
+
+
+def account_from_commit(repo, rev: str):
+    """F280 / CL-1129 O2: the id the TRACKED config carried at `rev` (`git show REV:config/system.yaml`, read
+    in memory, never written to disk or printed), so the value that sat in the config before O2 moves to its
+    home without a gateway login. None when that commit's config carries none."""
+    import subprocess
+    from adaptive_apex.governance import git_env
+    r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:config/system.yaml"],
+                       capture_output=True, text=True, encoding="utf-8", env=git_env.scrubbed())
+    if r.returncode != 0:
+        raise ValueError(f"git show {rev}:config/system.yaml failed (exit {r.returncode})")
+    v = ((yaml.safe_load(r.stdout) or {}).get("ibkr") or {}).get("account_id")
+    return str(v).strip() if v is not None and str(v).strip() else None
 
 
 def main() -> int:
@@ -54,7 +84,21 @@ def main() -> int:
     ap.add_argument("--exchange", default="LSE",
                     help="listing exchange the ruling names (LSE for SGLN)")
     ap.add_argument("--currency", default="GBP")
+    ap.add_argument("--from-commit", metavar="REV", default=None,
+                    help="F280 / CL-1129 O2: move the account id the tracked config carried at REV into "
+                         "IBKR_ACCOUNT_ID of the live tree's .env, and do nothing else (no gateway call)")
     args = ap.parse_args()
+
+    if args.from_commit:
+        from adaptive_apex.connectors.ibkr_account import masked
+        v = account_from_commit(REPO, args.from_commit)
+        if not v:
+            print(f"config/system.yaml at {args.from_commit} carries no ibkr.account_id. Nothing written.")
+            return 1
+        n = write_account(v)
+        print(f"written       : IBKR_ACCOUNT_ID ({masked(v)}, {n} characters) into the live tree's .env; "
+              "the tracked config is not touched")
+        return 0
 
     cfg = yaml.safe_load(CFG.read_text(encoding="utf-8"))
     ib = cfg.get("ibkr") or {}
@@ -80,12 +124,12 @@ def main() -> int:
     r.raise_for_status()
     accts = r.json().get("accounts") or []
     if len(accts) != 1:
-        print(f"expected exactly one account, got {accts!r}; refusing to "
-              "guess. Nothing written.")
+        print(f"expected exactly one account, got {len(accts)} (ids withheld, "
+              "F280 / CL-1129); refusing to guess. Nothing written.")
         return 1
     account_id = accts[0]
     print(f"account       : {account_id[:2]}…{account_id[-2:]} (masked here, "
-          "written in full to config)")
+          "written in full to IBKR_ACCOUNT_ID in the live tree's .env, never the config)")
 
     # 3. Contract id: the listing on the exchange the ruling names, in the
     #    ruling's currency — an ambiguous match is a refusal, not a pick.
@@ -128,8 +172,8 @@ def main() -> int:
         print(f"config/system.yaml could not be edited provably ({exc}); "
               "set the two values by hand. Nothing written.")
         return 1
-    print(f"written       : config/system.yaml ibkr.account_id and "
-          f"ibkr.symbol_to_conid[{args.symbol}]={conid}")
+    print(f"written       : IBKR_ACCOUNT_ID in the live tree's .env and "
+          f"config/system.yaml ibkr.symbol_to_conid[{args.symbol}]={conid}")
     return 0
 
 

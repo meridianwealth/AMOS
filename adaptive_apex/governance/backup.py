@@ -419,9 +419,9 @@ def scan_patch_hits(text: str, private: Sequence[str] = ()) -> List[Hit]:
 #: those are SHAPE rules, which CL-727 ruled must not widen; these match one exact value each.
 PRIVATE_ID_KIND = "private_id"
 PRIVATE_ID_MESSAGE_KIND = "private_id_message"
-#: Where the live IBKR account id is held: the code repository's config key (where `live_factory` reads it
-#: today) and, once R-CL1129-1's O2 moves it out of the tracked config, this environment variable. Both are
-#: read, so the rule stays armed across that move.
+#: Where the live IBKR account id is held: the code repository's config key (where `live_factory` read it
+#: until R-CL1129-1's O2) and, since O2 (addendum 1863), this variable, in the environment or the live tree's
+#: `.env`. All are read, so the rule stays armed across that move.
 PRIVATE_ID_CONFIG = ("config/system.yaml", ("ibkr", "account_id"))
 PRIVATE_ID_ENV = "IBKR_ACCOUNT_ID"
 #: The shortest value that arms the rule. CHOSEN A PRIORI: a substring rule on a value shorter than this would
@@ -429,14 +429,21 @@ PRIVATE_ID_ENV = "IBKR_ACCOUNT_ID"
 PRIVATE_ID_MIN_LEN = 6
 
 
-def private_values(repo: str, *, env: Optional[Dict[str, str]] = None) -> Tuple[str, ...]:
+def private_values(repo: str, *, env: Optional[Dict[str, str]] = None,
+                   env_file: Optional[str] = None) -> Tuple[str, ...]:
     """F280 / CL-1129 (R-CL1129-1, O3, PROVISIONAL): the private values G4 refuses to publish, read from where
     the live value is HELD: `repo`'s working `config/system.yaml` at `ibkr.account_id`, and the
     `IBKR_ACCOUNT_ID` variable of `env` (default the process environment). Held in memory only; every caller
     prints, records and compares their sha256 or their count, never the value. A value shorter than
     `PRIVATE_ID_MIN_LEN`, a null, or an unreadable config arms nothing; the count is on `GuardResult` so an
     unarmed night is visible. Never a shape: CL-727 ruled G4 must not widen to shape or entropy tests, and a
-    shape would refuse the synthetic fixtures the suite carries (research/R-CL1129-account-id-public-tree.md 1.1)."""
+    shape would refuse the synthetic fixtures the suite carries (research/R-CL1129-account-id-public-tree.md 1.1).
+
+    F280 / CL-1129 O2 (RULED, addendum 1863): the id now lives in `IBKR_ACCOUNT_ID`, which a scheduled run does
+    not carry in its environment, so with `env` None the variable is read as every reader reads it
+    (`secret_env`: the process environment, then `repo`'s LIVE tree's `.env`); without that the nightly would
+    arm nothing the night O2 landed. An explicit `env` is that mapping alone, plus `env_file` only if named.
+    The config key is still read, so a value put back into the tracked config arms the rule too."""
     vals: List[str] = []
     rel, keys = PRIVATE_ID_CONFIG
     try:
@@ -452,6 +459,15 @@ def private_values(repo: str, *, env: Optional[Dict[str, str]] = None) -> Tuple[
     e = (os.environ if env is None else env).get(PRIVATE_ID_ENV)
     if e:
         vals.append(str(e).strip())
+    if env is None or env_file is not None:
+        try:
+            from adaptive_apex import secret_env
+            ef = env_file if env_file is not None else secret_env.env_file_path(repo)
+            f = secret_env.from_env_file(ef).get(PRIVATE_ID_ENV)
+            if f:
+                vals.append(str(f).strip())
+        except Exception:                               # noqa: BLE001 - an unreadable .env arms nothing
+            pass
     out: List[str] = []
     for v in vals:
         if len(v) >= PRIVATE_ID_MIN_LEN and v not in out:

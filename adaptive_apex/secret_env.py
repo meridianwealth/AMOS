@@ -197,3 +197,50 @@ def load_into_environ(keys: Iterable[str], *,
             os.environ[k] = v
             loaded[k] = len(v)
     return loaded
+
+
+def set_value(key: str, value: str, *, path: Optional[Path] = None) -> int:
+    """Set `key` in `.env` (default: the live tree's, `env_file_path()`), the length written returned.
+
+    F280 / CL-1129 (R-CL1129-1 option O2, RULED by Hussain 2026-12-22, ledger addendum 1863): the IBKR account
+    id moves out of the tracked config into this untracked file, and `scripts/ibkr_probe_prepare.py` writes it
+    here. The one WRITER of the file, so it keeps the reader's contract: an EXACT key match (a line whose key is
+    `key`, never one that only starts with it), every other line byte-identical and in order, a missing file
+    created, and the write kill-safe through `durable_replace`. Every earlier line for the key is replaced and
+    only the first kept, so `_parse`'s "later lines win" cannot resurrect an old value. Under a test (`PYTEST_CURRENT_TEST`)
+    the live file is REFUSED: a test names its own `path`. **Never prints, logs or
+    raises with the value**; a key or value that would not round-trip through `_parse` is refused by name.
+    """
+    if not key or "=" in key or any(c.isspace() for c in key) or key.startswith("#"):
+        raise ValueError("set_value: not a .env key name")
+    v = str(value)
+    if not v or "\n" in v or "\r" in v or v != v.strip():
+        raise ValueError(f"set_value: the value for {key} would not round-trip through .env (value withheld)")
+    if path is None and os.environ.get("PYTEST_CURRENT_TEST"):
+        # F280 / CL-1129: a test never writes the LIVE tree's `.env` (measured 2026-12-23: a test that called the
+        # probe without a path appended a synthetic id there). `suite_store_guard` guards `data/` and `artifacts/`
+        # only, so the one writer of the file refuses for itself; a test passes its own `path`.
+        raise PermissionError(f"set_value: a test may not write the live {ENV_FILE}; pass path=")
+    p = Path(path) if path is not None else env_file_path()
+    text = p.read_bytes().decode("utf-8") if p.is_file() else ""   # bytes: keep the file's own line ending
+    nl = "\r\n" if "\r\n" in text else "\n"
+    lines = text.splitlines()
+    out, done = [], False
+    for raw in lines:
+        s = raw.strip()
+        if s.startswith("export "):
+            s = s[len("export "):].lstrip()
+        if not raw.strip().startswith("#") and "=" in s and s.split("=", 1)[0].strip() == key:
+            if not done:
+                out.append(f"{key}={v}")
+                done = True
+            continue
+        out.append(raw)
+    if not done:
+        out.append(f"{key}={v}")
+    from adaptive_apex.runtime import durable_replace
+    p.parent.mkdir(parents=True, exist_ok=True)
+    durable_replace.write_bytes(p, (nl.join(out) + nl).encode("utf-8"))
+    if from_env_file(p).get(key) != v:
+        raise RuntimeError(f"set_value: {key} did not read back as written (value withheld)")
+    return len(v)

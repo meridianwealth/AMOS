@@ -144,11 +144,16 @@ def test_the_probe_writes_its_two_values_and_nothing_else(tmp_path):
     cfg = tmp_path / "system.yaml"
     shutil.copyfile(REAL, cfg)
     text = cfg.read_text(encoding="utf-8")
-    record_probe_values(cfg, "U12345678", "ZZZZ", "424242")
+    # F280 / CL-1129 (R-CL1129-1 O2, addendum 1863): the account id goes to its untracked home, never the
+    # config; the test names that home, so it never writes the live tree's .env (it once did, 2026-12-23)
+    env = tmp_path / ".env"
+    record_probe_values(cfg, "U12345678", "ZZZZ", "424242", env_path=env)
     new = cfg.read_text(encoding="utf-8")
     assert _comments(new) == _comments(text)
     want = yaml.safe_load(text)
-    want["ibkr"]["account_id"] = "U12345678"
     want["ibkr"]["symbol_to_conid"]["ZZZZ"] = "424242"
     assert yaml.safe_load(new) == want
+    assert yaml.safe_load(new)["ibkr"]["account_id"] is None
+    from adaptive_apex import secret_env
+    assert secret_env.from_env_file(env) == {"IBKR_ACCOUNT_ID": "U12345678"}
     assert "Editing this file cannot grant authority" in new
