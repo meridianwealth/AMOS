@@ -1,6 +1,6 @@
 # R-CL1535 — should the ask tier's run cap (USD 1.00) and day cap (USD 10) become true ceilings? (F360 / CL-1535, carrier of CL-728's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-728's build (addendum 1259) made each real ask record its own overshoot and left this for Hussain: *"Should either cap become a true ceiling? Today a run can end past USD 1.00 by one response, and a day past USD 10 by one run's spend."* Its simulation's policy leg (2,000 days, 14 asks a day) gives the size: today's pre-run day gate ends a day over by at most USD 1.09 (p95 0.86), and a day trigger of the smaller of USD 1.00 and what is left of the day would end it over by at most 0.53 (p95 0.41). *"That is money in a decision path, so it is not built here."* No later ruling is in the ledger (grep "true ceiling", 2026-12-23).
 
@@ -45,3 +45,29 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833)
 | C | LinuxJedi, "When the docs fall short: investigating Claude Code's budget cap", https://linuxjedi.co.uk/when-the-docs-fall-short-investigating-claude-codes-budget-cap/ (a blog; nothing sold) | A USD 0.01 cap ended at total_cost_usd "0.08440724999999999". n = 1, a cap below one response's cost | Overshoot grows relative to the cap when the cap is small. Not leaned on (C); grade E as a measurement worth pre-registering |
 
 NOT USED (not fetched in full): Anthropic "Task budgets"; AWS "Blocking Amazon Bedrock usage with an AI cost budget"; the HashiCorp, Forrester, Gartner and DoiT overrun surveys (company-level overruns, not mechanism overshoot); community mirrors of the SDK docs. No peer-reviewed measurement of soft-cap overshoot was found.
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O1. Keep both caps as triggers, ruled as the design rather than left as a question, with the headroom stated where the caps are declared.**
+
+Reasons:
+- **O2 is not buildable honestly.** The vendor's own documentation says the flag checks after each response, and even Anthropic's platform-enforced session cap "is enforced between model requests, not mid-request" and overshoots by one request (step 2). A zero-overshoot ceiling would need a pre-response cost estimate, and `max_tokens` bounds only output, while input grows each turn. Or it would need a mid-response kill, which loses a paid-for answer; Google's own hard stop warns of harm and still "doesn't guarantee" the budget. **Dropped.**
+- **O3 buys little on our store.** The simulated worst day overshoot falls from USD 1.09 to 0.53 (addendum 1259), but real spend has never come within USD 0.18 of the day cap, and no run has overshot since 2026-10-08 (step 1). Its cost is a cut answer on a heavy day. Step 4's gate measures both on the real store.
+- **O4 stays dropped** (new numbers in a decision path).
+
+Refinements:
+1. **No figure moves.** The ruling asked is that USD 1.00 and USD 10 are TRIGGERS with stated headroom (one response, plus any running subagents, per the vendor), not ceilings.
+2. **The cost figures are estimates** (Anthropic: "not authoritative billing data"). The asks ledger keeps `total_cost_usd`, which includes the crossing response, and never sums `usage`, which leaves it out. CL-728's build already does this; the note states it so it is not undone.
+3. **Re-open trigger, stated a priori:** if any day's recorded ask spend passes USD 10, or any run passes USD 2.00 (twice the run cap, chosen a priori as a clear break of the one-response headroom), the question returns to Hussain with that day's record. The alerts watcher can read this from the asks ledger; the build is engineering's and moves no decision.
+
+## 4. Step 4 — pre-registration (committed before any gate code)
+
+The gate is `scripts/mc_cl1535_day_trigger.py`, committed ALONE after this section and before its results. It replays `data/alerts/asks.jsonl` (live, read-only) under O1 (today's pre-run day gate) and O3 (a run trigger of min(USD 1.00, what is left of the day)), and changes nothing.
+
+- **K1 (O3's cost on the real store):** the number of real runs O3 would have cut short (a run whose recorded cost exceeds that day's remaining headroom under O3), and the spend those runs represent. Reported.
+- **K2 (O3's benefit on the real store):** the USD by which any real day exceeded USD 10 under O1 (expected 0), and under O3.
+- **K3 (the re-open trigger, refinement 3):** the number of days over USD 10 and runs over USD 2.00 on the real store. PASS for O1 when both are 0.
+- **P1 (plant):** a synthetic day of 12 runs at USD 0.95 each reads over USD 10 under O1 (11 runs are admitted, since the day gate checks before each run: 10.45) and at most 10 under O3. The gate must show that difference.
+- **T1 (twin):** a synthetic day of 5 runs at USD 0.50 reads the same under both.
+- **Seeds:** the replay is deterministic. A bootstrap that resamples the real runs into 14-ask days (the simulation's rate) reports the worst-day overshoot under O1 and O3, with a 95% interval on fixed seeds 1535 and 15351 and one fresh `--seed`. It decides nothing.
+- **Materiality:** if K3 is non-zero on the real store, the recommendation is not O1 as stated: it goes back to step 3.
