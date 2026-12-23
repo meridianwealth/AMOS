@@ -195,3 +195,30 @@ touching Sharia screening, live orders or money, or F203, is kept whether its ki
 cells (as before) or from the files it claims (new); what changes is that a BUILT row's cells no longer keep a
 build that touches none of the kinds, which his words never kept. **For his confirm**, routed through
 amos-assistant: R-CL1550-1, PROVISIONAL.
+
+## 9. Step 4: pre-registration (committed alone, before the gate and before any code)
+
+**Gate:** `scripts/mc_cl1550_kept_rows.py`, committed alone after this section, before the results. It runs on
+the SHIPPED path: `provisional_build.admit_self_resolved` and `provisional_build.admit` as built, with the note
+reader and the readiness reader stubbed READY (the four steps are not what is tested), over generated worlds.
+
+**Worlds** (figures chosen a priori, no data fitted; R24 literal in the gate): N = 600 per seed, seeds fixed
+1550 and fresh 20261223. Each world is a cluster of 1-5 rows; each row is OPEN or BUILT (fold-noted, Status not
+OPEN) with P(built) = 0.4; each row's cells are a kept kind by words (P 0.2), by structure (tag or kept code,
+P 0.1), or neither; the build's declared reach (claimed files plus cluster files) has a file on `KEPT_LOCI` with
+P 0.15. **Planted truth, from 0766b79b's words:** the build is KEPT iff an OPEN row is a kept kind (words or
+structure) or a file of its declared reach is kept code. Worlds with no open row are skipped (nothing to build).
+
+**Readings scored:** SHIPPED (the built admission over the open rows and the declared reach); plants, each
+replacing one decision on the same worlds:
+  * P1 RAW-ROWS (O2): every unfolded row read, built rows too, no reach; must fail C2.
+  * P2 STRUCT-CARRY (O3): open rows, plus built rows that keep by structure; no reach; must fail C2.
+  * P3 ROWS-ONLY (O1 alone, the code at 0b668e37): open rows, no reach; must fail C3.
+
+**Criteria** (bars a priori; a plant is RED when wrong on at least 5% of worlds, the CL-989/CL-1043 bar reused):
+  * C1: SHIPPED agrees with planted truth on every world (1.0), on both seeds.
+  * C2: false keep rate (kept, truth not kept); SHIPPED 0; P1 and P2 at least 0.05.
+  * C3: miss rate (not kept, truth kept); SHIPPED 0; P3 at least 0.05.
+  * C4 (scenario coverage, the research's): S1's fail-safe case: a world whose only kept signal is an OPEN row
+    with an UNREADABLE register row (cells None) is KEPT by SHIPPED (counted over a forced 10% of worlds).
+**Kill:** any C fails on either seed, the recommendation is not adopted as stated and the finding is recorded.
