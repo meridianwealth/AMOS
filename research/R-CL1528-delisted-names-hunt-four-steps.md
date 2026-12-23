@@ -1,6 +1,6 @@
 # R-CL1528 — should a name its venue stopped listing leave the hunt? (F345 / CL-1528, carrier of CL-1367's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4**
 
 The question. CL-1367's build (d69aa54f, addendum 1680) derives each universe node's listing status and records departures, and changes no membership. Its RULINGS line: *"One question for Hussain, through amos-assistant, not built: should a name its venue stopped listing (today the 21 crypto nodes) leave the hunt? That is a universe act."* No answer is on the ledger (grep "stopped listing", 2026-12-23).
 
@@ -119,3 +119,19 @@ Run 2 re-scores this with the gate reading `kraken_listing_feed`'s normaliser. I
 - Same P1, P2, T1, T2, K1, K2 and seeds as section 4.
 - The only change: the rule's "listed" set is built through `kraken_listing_feed.KRAKEN_ALIASES` applied to each pair's base, so XBT reads BTC and XDG reads DOGE, as production does.
 - **K3 read by hand again:** PASS when no refused symbol outside the 21 is on AssetPairs under any spelling.
+
+## 6. Results, run 2 (gate 2d3c06f1, pre-registered in 6c994431)
+
+**Simulation leg:** scripts/mc_cl1528_intake_refusal.py
+
+`py -3.14 scripts/mc_cl1528_intake_refusal.py --seed 23122029` gave **VERDICT GREEN**. Record: `artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json`. Derived from data: the live Kraken AssetPairs cache and the hunt stores.
+- P1 refused; P2 EOS MIGRATED; T1 and T2 admitted.
+- **K1 PASS:** 384 rows on the 21 since 2026-12-10. 321 refused (the 20 genuinely delisted names) and 63 EOS rows read MIGRATED, none wrong; bootstrap share 1.0 on every seed.
+- **K2 PASS:** no pass or paper-registry row on any name the rule refuses.
+- **K3 PASS, read by hand:** of 366 `.CC` symbols hunted since 2026-12-10, 12 are refused, and all 12 are among the 21. DOGE is now admitted through `KRAKEN_ALIASES`.
+
+**What the two runs add.** Run 1 showed that a refusal built on its own symbol match would have refused DOGE, a live and listed coin. Run 2 shows that reading production's normaliser removes that. So the build must read the derived status and never re-match, which is step 3's amended refinement, found by the gate and not by reasoning. The only migration in the set (EOS → A) needs the rename map, which is logged as its own door row (draft 9f5e9ae8, F314).
+
+**Agreement:** the three legs agree that history is kept, refusal is per route, and the 20 genuine delistings are untradeable on our only crypto route. The code: P-R19 retains nodes, and `kraken_listing_feed` normalises names. The record: Kraken's July 2026 notice and the cached AssetPairs. The research: survivorship sources keep history, and the practitioner pattern drops the name from the live universe. They DISAGREE on one point the gate settled: the research suggests delistings often reverse (Feder et al.: 71% of abandoned coins resurrected, by volume), while Kraken's notices give no relisting path. The recommendation handles that without a number: a relisted name reads `listed` on the next snapshot and is admitted again. Whether this is a universe act stays Hussain's.
+
+**READY state:** read by `tools/ask_readiness.py` on this note at its results commit.

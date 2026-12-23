@@ -1,0 +1,79 @@
+{
+ "R24": {
+  "red": [
+   "P1: ACX-USD.CC (Kraken July 2026 notice) REFUSED"
+  ],
+  "green": [
+   "P2: EOS-USD.CC reads MIGRATED to A, not refused",
+   "T1: BTC-USD.CC admitted",
+   "T2: a .US or .FOREX cell is never refused by this rule"
+  ],
+  "same_path": "data/cache/kraken_asset_pairs.json (the listing adaptive_apex/prospecting/departures.py reads); data/loop_state/bg_progress.jsonl, bg_parked.jsonl, bg_passes.jsonl; data/tester/registry.jsonl",
+  "seeds": {
+   "fixed": [
+    1528,
+    15281
+   ],
+   "fresh": "--seed, a value the operator chooses at run time"
+  }
+ },
+ "pairs": 1441,
+ "plants": {
+  "P1": "REFUSE",
+  "P2": "MIGRATED",
+  "P2_without_map": "REFUSE",
+  "T1": "ADMIT",
+  "T2": [
+   "ADMIT",
+   "ADMIT"
+  ]
+ },
+ "K1": {
+  "rows": 384,
+  "refused": 321,
+  "migrated": 63,
+  "wrong": []
+ },
+ "K2_lost": [],
+ "K3": {
+  "cc_symbols_seen": 366,
+  "refused": [
+   "ACX",
+   "CKB",
+   "CLV",
+   "HOUSE",
+   "IOTA",
+   "KEY",
+   "KP3R",
+   "NTRN",
+   "OMNI",
+   "SIDEKICK",
+   "THETA",
+   "XION"
+  ],
+  "refused_outside_the_21": []
+ },
+ "K1_bootstrap_95": {
+  "1528": [
+   1.0,
+   1.0
+  ],
+  "15281": [
+   1.0,
+   1.0
+  ],
+  "23122029": [
+   1.0,
+   1.0
+  ]
+ },
+ "verdicts": {
+  "P1": true,
+  "P2": true,
+  "T1": true,
+  "T2": true,
+  "K1": true,
+  "K2": true
+ },
+ "VERDICT": "GREEN"
+}
