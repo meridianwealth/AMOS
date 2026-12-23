@@ -4,6 +4,8 @@ Session A14, worktree wt-A14, cluster F359-FABRIC-TAXONOMY-LINKAGE-SCOPE (handed
 
 **Four-step: step 3 of 4**
 
+**BOTH STEP-4 GATES ARE VOID** (sections 5 and 7: the RED plant was mis-derived twice, and no third amendment was made). Nothing below is a gated recommendation. Section 8 is the ask as it stands, routed by amos-assistant as a design question flagged "gates VOID".
+
 Ruling asked here:
 - **R-CL1569-1**: what may the fabric's return taxonomy and P-R15's effective patch count be cut with on PATCH baskets, now that the stated linkage 0.85 cuts nothing?
 
@@ -340,3 +342,24 @@ Read only: D1 over seven worlds passes C0, C1 and C2, and fails C3 (0.537 on W-B
 **Agreement:** the three legs agree that 0.85 cuts nothing on patch baskets and that its "~double" derivation is out of scope (code and record in step 1, Boyer et al. in step 2, the gate's P0 readings). They also agree that no fixed linkage gives a stable partition. They DISAGREE on harm. Step 3 read the vacuous cut as a vacuous COUNT. The gate, at the multiplicity truth, reads that count as conservative and close, and the sources' own spectral counts as accurate but not safer. Which denominator P-R15 means (multiplicity at the Bonferroni level, or "directions" as CL-18's PR measures) is the open question, and it is Hussain's.
 
 **Status: NOT READY.** The step-3 recommendation (C2) is not confirmed by a valid gate. Routing goes to amos-assistant with this note.
+
+## 8. Ask as it stands (routed by amos-assistant, 2026-12-23: no amendment 2 until this is answered)
+
+**Both step-4 gates are VOID** (sections 5 and 7). This is a design question, not a gated recommendation.
+
+**The question for Hussain.** Which denominator should P-R15's winner's-curse count use?
+- (i) **The multiplicity truth**: the number of independent tests giving the same family-wise false-positive rate at the Bonferroni level for the patch count (section 4.2). The two A sources (Nyholt 2004; Li & Ji 2005) validate their effective numbers against this.
+- (ii) **"Directions"**: how many independent directions the patch set spans, as CL-18's participation ratio measures it.
+
+They differ by a factor of about 3 to 4 on the live baskets (Li & Ji 32 against PR 9.4). Any RED plant for a further gate depends on this answer, because M_true is defined by it.
+
+**Today's state, unchanged until he rules:**
+- `FABRIC_TAIL_LINKAGE = 0.85` is KEPT. Its comment's "~double" derivation is to be corrected: it is out of scope at its source (Route, step 3; Boyer et al. Theorem 1).
+- The taxonomy's `linkage_above_every_link` flag is read as **"no partition"**. P-R20's drift record has no honest partition yet (no candidate passed D3).
+- **ONC (C5) and PR (C4) are barred from P-R15's count.** Both undercount, which is the unsafe direction for a winner's-curse correction.
+
+**READING ONLY (from VOID runs, not gated):**
+- Worst-world count error over both seeds and seven worlds: C2 (Li & Ji on the Higham-repaired tail matrix) 0.248, C0 (today's 0.85) 0.363, C1 (Li & Ji, full-sample) 0.395.
+- ONC and PR undercount by about 2.2× to 19× on structured worlds.
+
+**Literature:** López de Prado & Lewis, "Detection of false investment strategies using unsupervised learning methods", Quantitative Finance 19(9):1555-1565 (2019), doi:10.1080/14697688.2019.1622311 (Crossref-checked 2026-12-23). NOT USED until read in full. Requested through amos-assistant.
