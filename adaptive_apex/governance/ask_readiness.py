@@ -28,6 +28,13 @@ cite:
       *(F249 / CL-1060, 2026-12-04: except an EXISTING gate the test runs, which the pre-registration pins
       by its git blob and which is that blob at the results commit: it is the gate under test, fixed
       before the pre-registration, and the test's own gate (the wrapper that runs it) is held to G1;)*
+      *(F249 / CL-1602, CL-1079, 2026-12-23: "nothing but gate scripts" admits, by an ALLOW-LIST, two classes
+      of path proven unable to change what the gate runs, each shown in the verdict as `admitted`: the
+      commit's own message file (its text is the commit message less a closing trailer block, it is not code
+      and the gate's source does not name it), and the gate's own NON_RECORD_SITES entry in gate_report.py,
+      which the commit guard requires in that same commit (only that table changed, only by entries keyed to
+      a gate the commit carries, and the gate's source does not read the table). Anything else stays a G1
+      finding; research/R-CL1602-g1-inert-admission.md;)*
   C1  the results cite the pre-registration's commit (seven hex characters or more).
 READY means no finding. A step whose heading carries none of those words is UNREADABLE, and an
 unreadable note is NOT READY: a false NOT READY costs the builder a heading rename, a false READY
@@ -344,14 +351,17 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
           refetch: Optional[Callable[[], Optional[dict]]] = None,
           verify: Optional[Callable[[], Optional[dict]]] = None,
           records: Optional[Callable[[str, str], Dict[str, object]]] = None,
-          blob_at: Optional[Callable[[str, str], Optional[str]]] = None) -> Verdict:
+          blob_at: Optional[Callable[[str, str], Optional[str]]] = None,
+          admit: Optional[Callable[[str, str, str], Optional[str]]] = None) -> Verdict:
     """The verdict on `note`, its history `commits` oldest first. `gates(path)` reads a gate's
     commits; `is_before(a, b)` is True when commit a is a strict ancestor of b; `refetch()` reads the
     note's re-fetch record (`refetch_record`), or None when it has none; `verify()` reads its verify
     record (`verify_record`), or None; `records(results_sha, results_text)` reads the gate records the
     results stand on ({path: parsed JSON}), for F1 and F2 (F259 / CL-951); `blob_at(path, sha)` reads a
     file's git blob id at a commit, or None, for G1's gate under test (F249 / CL-1060; without it no gate
-    is read as under test, which is G1 as it was).
+    is read as under test, which is G1 as it was); `admit(gate, sha, path)` returns the reason a path in the
+    gate's commit is proven unable to change what the gate runs, or None (F249 / CL-1602, CL-1079; without
+    it every other path is a G1 finding, which is G1 as it was).
 
     G1's gate UNDER TEST (F249 / CL-1060): a gate the pre-registration pins by blob (`pins`), whose blob at
     the results commit IS that blob, is the existing gate the test runs, not a gate of the test: it was
@@ -548,6 +558,18 @@ def judge(note: str, commits: Sequence[Commit], gates: Callable[[str], GateCommi
             v.findings.append(f"G1: the gate {path} as run ({_short(sha)}) was not committed after the "
                               f"pre-registration {_short(p_sha)}")
         other = [x for x in ch if not alone.fullmatch(x)]
+        # F249 / CL-1602, CL-1079: a path PROVEN unable to change what the gate runs is admitted and shown;
+        # the proof is the reader's (`admission_reader`), by an allow-list of two classes; without it, none
+        if other and admit is not None:
+            kept = []
+            for x in other:
+                why = admit(path, sha, x)
+                if why:
+                    v.facts["admitted"] = "; ".join(filter(None, [str(v.facts.get("admitted") or ""),
+                                                                  f"{x} @{_short(sha)} ({why})"]))
+                else:
+                    kept.append(x)
+            other = kept
         if other:
             v.findings.append(f"G1: the gate {path}'s commit {_short(sha)} also carries "
                               f"{', '.join(other[:4])}{' ...' if len(other) > 4 else ''}; the gate is "
@@ -675,6 +697,108 @@ def blob_reader(root) -> Callable[[str, str], Optional[str]]:
     return read
 
 
+_TRAILER_LINE = re.compile(r"^[A-Za-z][A-Za-z0-9-]*: \S.*$")
+_CODE_ROOTS = ("adaptive_apex/", "scripts/", "tools/", "tests/", "config/")
+_GATE_REPORT = "adaptive_apex/governance/gate_report.py"
+_TABLE = "NON_RECORD_SITES"
+
+
+def _lf(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def is_message_file(text: str, message: str) -> bool:
+    """True when `text` is the commit `message` less trailer lines ("Key: value") that the commit route added
+    to the message's FINAL paragraph, git's trailer block (F249 / CL-1602). tools/safe_commit.py inserts
+    "Commit-Route: safe_commit" inside that paragraph, before a closing "Tests: ..." line, and appends its
+    session trailers after it; so every line of the file must stand in the message in order, and every line
+    the message adds must be a trailer line (or blank) within its last paragraph. Line endings are not read."""
+    body, msg = _lf(text).strip(), _lf(message).strip()
+    if not body:
+        return False
+    f_lines, m_lines = body.split("\n"), msg.split("\n")
+    blanks = [i for i, ln in enumerate(m_lines) if not ln.strip()]
+    last_para = blanks[-1] + 1 if blanks else 0
+    ops = difflib.SequenceMatcher(None, f_lines, m_lines, autojunk=False).get_opcodes()
+    for tag, i1, i2, j1, j2 in ops:
+        if tag == "equal":
+            continue
+        if tag != "insert":
+            return False
+        if j1 < last_para - 1 or not all(_TRAILER_LINE.match(ln) for ln in m_lines[j1:j2]):
+            return False
+    return True
+
+
+def _table(src: str):
+    """(the module text with the NON_RECORD_SITES assignment cut out, the table's value), or None where the
+    module has no such literal assignment or does not parse."""
+    import ast
+    try:
+        tree = ast.parse(src)
+        for node in tree.body:
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name) and node.targets[0].id == _TABLE):
+                lines = src.splitlines()
+                rest = "\n".join(lines[:node.lineno - 1] + lines[node.end_lineno:])
+                return rest, ast.literal_eval(node.value)
+    except (SyntaxError, ValueError):
+        return None
+    return None
+
+
+def table_entry_only(before: str, after: str, gates: Sequence[str]) -> bool:
+    """True when gate_report.py changed ONLY in its NON_RECORD_SITES table, and only by entries keyed to one
+    of `gates`: entries added or changed for those keys, none removed or changed for any other key, and the
+    module text outside the table byte-identical (F249 / CL-1079)."""
+    a, b = _table(_lf(before)), _table(_lf(after))
+    if a is None or b is None or a[0] != b[0] or not isinstance(a[1], dict) or not isinstance(b[1], dict):
+        return False
+    moved = {k for k in set(a[1]) | set(b[1]) if a[1].get(k) != b[1].get(k)}
+    return bool(moved) and moved <= set(gates) and set(a[1]) <= set(b[1])
+
+
+def admission_reader(root) -> Callable[[str, str, str], Optional[str]]:
+    """`admit(gate, sha, path)`: why `path`, committed beside `gate` in `sha`, cannot change what the gate
+    runs, or None (F249 / CL-1602, CL-1079). An ALLOW-LIST of two classes, each proven from git, never a
+    rule by extension or directory:
+      * the commit's OWN MESSAGE FILE: `is_message_file` against `sha`'s message; not under a code root and
+        not a .py; the gate's source at `sha` names neither its path nor its file name;
+      * the gate's OWN NON_RECORD_SITES ENTRY, which commit_guard requires in this same commit:
+        `table_entry_only` between `sha`'s first parent and `sha`, keyed only to gates this commit carries;
+        the gate's source at `sha` does not name NON_RECORD_SITES (a gate that reads the table could be
+        changed by its entry).
+    Anything unreadable is not admitted: the reader fails closed."""
+    def show(spec: str) -> Optional[str]:
+        try:
+            return _git(root, "show", spec)
+        except RuntimeError:
+            return None
+
+    def admit(gate: str, sha: str, path: str) -> Optional[str]:
+        src = show(f"{sha}:{gate}")
+        if src is None:
+            return None
+        if path == _GATE_REPORT:
+            if _TABLE in src:
+                return None
+            gates_here = [x for x in _changed(root, sha) if re.fullmatch(r"scripts/mc_[A-Za-z0-9_]+\.py", x)]
+            before, after = show(f"{sha}^:{path}"), show(f"{sha}:{path}")
+            if before is None or after is None or not table_entry_only(before, after, gates_here):
+                return None
+            return f"only its {_TABLE} entry, which the commit guard requires in the gate's commit"
+        if path.endswith(".py") or path.startswith(_CODE_ROOTS):
+            return None
+        text = show(f"{sha}:{path}")
+        if text is None or path in src or path.rsplit("/", 1)[-1] in src:
+            return None
+        message = _git(root, "show", "-s", "--format=%B", sha)
+        if not is_message_file(text, message):
+            return None
+        return "the commit's own message file"
+    return admit
+
+
 def ancestry(root) -> Callable[[str, str], bool]:
     from adaptive_apex.governance.git_env import scrubbed
 
@@ -693,7 +817,7 @@ def check(root, note: str, rev: str = "HEAD") -> Verdict:
         note = Path(note).resolve().relative_to(Path(root).resolve()).as_posix()
     return judge(note, history(root, note, rev), gate_reader(root, rev), ancestry(root),
                  refetch_reader(root, note, rev), verify_reader(root, note, rev), record_reader(root),
-                 blob_reader(root))
+                 blob_reader(root), admission_reader(root))
 
 
 _NOTE_REF = re.compile(r"research/R-[A-Za-z0-9_.\-]+?\.md")

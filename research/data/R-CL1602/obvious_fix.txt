@@ -1,0 +1,5 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1602_g1_admits_inert_files.py::test_green_twin_a_text_file_that_is_not_the_message_stays_not_ready_cl1602
+FAILED tests/test_cl1602_g1_admits_inert_files.py::test_green_twin_message_followed_by_prose_not_trailers_stays_not_ready_cl1602
+FAILED tests/test_cl1602_g1_admits_inert_files.py::test_green_twin_message_file_the_gate_reads_stays_not_ready_cl1602
+3 failed, 6 passed, 5 deselected in 62.38s (0:01:02)
