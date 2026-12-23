@@ -64,14 +64,14 @@ section 2 graded: how a fixed probe may attribute a slowdown. That note's rows w
 2026-12-22 under addendum 1833 (its dated note, with sha256 prefixes). They are cited here by that note's row number
 and depth, and they are not re-graded. Where a row was not read in full, it is marked so here.
 
-| # (CL-1087 s2) | Source | Depth (per the 12-22 re-read) | What it says about THIS gap | Grade |
+| Grade | # (CL-1087 s2) | Source | Depth (per the 12-22 re-read) | What it says about THIS gap |
 |---|---|---|---|---|
-| 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 | full text (`3b8c18d3fc1e`) | without rigour, "prevalent methods ... can even lead to incorrect conclusions"; a comparison is only as sound as the like-for-like of its two sides | A |
-| 3 | Kalibera & Jones, ISMM 2013 | full text (`b50fb85079cb`) | repeat where the uncertainty arises, and compare like runs. A single minimum mixes run kinds; a fast RED is not a repetition of the measured run | A |
-| 4 | Bulej et al., Duet Benchmarking, ICPE 2020 | primary | the reference and the measured run must share one time and one machine for the ratio to cancel the machine's noise; it fails when the two stress different resources | A |
-| 6 | Ingo & Daly, MongoDB blog | primary | the canary runs BESIDE every task, so canary and task share one reference; a moved canary triggers a rerun, not a correction | B (MongoDB sells the database the tests serve, and the post markets its CI) |
-| 7 | Vuetify PR #749 | primary | **argues the other way:** 87 to 99.9% of noise is per-benchmark, so no single machine scalar can attribute a per-gate slowdown, whatever its reference | B (Vuetify sells a UI framework; the PR tunes its own CI) |
-| 9 | load conditioning | none found | E: our own measurement (CL-1087 s6) shows the FILE part tracking gate slots held (0.83x at 0 slots, 1.12x at 4) | E |
+| A | 2 | Georges, Buytaert, Eeckhout, OOPSLA 2007 | full text (`3b8c18d3fc1e`) | without rigour, "prevalent methods ... can even lead to incorrect conclusions"; a comparison is only as sound as the like-for-like of its two sides |
+| A | 3 | Kalibera & Jones, ISMM 2013 | full text (`b50fb85079cb`) | repeat where the uncertainty arises, and compare like runs. A single minimum mixes run kinds; a fast RED is not a repetition of the measured run |
+| A | 4 | Bulej et al., Duet Benchmarking, ICPE 2020 | primary | the reference and the measured run must share one time and one machine for the ratio to cancel the machine's noise; it fails when the two stress different resources |
+| B (MongoDB sells the database the tests serve, and the post markets its CI) | 6 | Ingo & Daly, MongoDB blog | primary | the canary runs BESIDE every task, so canary and task share one reference; a moved canary triggers a rerun, not a correction |
+| B (Vuetify sells a UI framework; the PR tunes its own CI) | 7 | Vuetify PR #749 | primary | **argues the other way:** 87 to 99.9% of noise is per-benchmark, so no single machine scalar can attribute a per-gate slowdown, whatever its reference |
+| E | 9 | load conditioning | none found | E: our own measurement (CL-1087 s6) shows the FILE part tracking gate slots held (0.83x at 0 slots, 1.12x at 4) |
 
 **Graded leg.** Rows 2, 3 and 4 are A and were read in full. Row 6 is B and shapes the design. Row 7 is B and
 argues the other way.
@@ -155,3 +155,61 @@ mc_f12_station read MACHINE would require neither.
 
 **What would overturn it.** If the replay in step 4 shows the same-window vote flipping night to night on gates
 whose GREEN medians are flat, the per-gate noise argued by source 7 dominates, and O4 (no vote) is the build.
+
+## 4. Step 4 — pre-registration, committed alone before any gate or build code (2026-12-23)
+
+(The marker above stays at step 3 until the gate lands: R-24 (c) admits a gate path only once that file exists in the tree.)
+
+**A gap step 3 left, closed here before any code: STEADY.** When the gate's same-window ratio is about 1 and so is
+the probe's, step 3's rule ("MACHINE when a probe part moved at least as much as the gate") reads MACHINE: a
+1.00x probe is at least a 0.98x gate. Neither moved, so the honest word is STEADY. **The band is the ±10% that
+CL-1087's pre-registration already uses for materiality (its section 4). It is reused, not new.** A gate ratio
+at or under 1.10 reads STEADY, and only above it does the vote speak.
+
+**The rule, fixed.** For each breached gate, on night N:
+- `g` = the median of the gate's GREEN runs on the nights after the probe's baseline window, through N, divided by
+  the median of its GREEN runs inside the window. Each side needs n of at least 3, else `NO VOTE (n_in/n_after)`.
+- `c` and `f` = the probe's CPU and FILE ratios on N. `f` counts only when the night's slots held equals the
+  baseline window's median slots held; otherwise it reads `FILE n/a (load)`.
+- The vote:
+  - STEADY when g is at most 1.10.
+  - Otherwise MACHINE when max(c, f counted) is at least g.
+  - Otherwise GATE.
+- `vs measured` = the gate's GREEN median through N divided by the budget's recorded measurement. It is printed
+  with its date and NO vote word.
+- RED and TIMEOUT runs never enter a median.
+
+**Gate:** `scripts/mc_f257_vote_reference.py` (R24 literal) runs the build's pure functions on synthetic records.
+Every plant must read RED on today's `vote`/`machine_vote_tail` (the naive reader) and as stated on the build:
+- **P1, the machine slowed after the window:** probe CPU 2x, gate GREEN 2x. Reads MACHINE.
+- **P2, the gate grew:** probe 1x, gate 2x. Reads GATE.
+- **P3, fast REDs:** GREEN flat, REDs at 2% of the measurement. Reads STEADY; no fast RED enters a median.
+  Today it reads MACHINE at "0.02x".
+- **P4, too few runs:** 1 GREEN in the window. Reads NO VOTE.
+- **P5, FILE under unlike load:** FILE 2x, slots 4 against a baseline median of 0, gate 2x. FILE reads n/a, and the
+  vote is GATE (CPU 1x).
+- **P6, the slowdown predates the probe (the mc_f12_station case):** gate GREEN 2.6x against the measurement and
+  flat against the window, probe 1x. Reads STEADY, with `vs measured 2.6x` printed and no vote word. Today it reads
+  GATE.
+- **Twin T1:** no breach. No line at all.
+- **Twin T2:** everything flat with a breach. Reads STEADY.
+- **Replay R:** the live record for nights 2026-12-08..23 (`gate_verdicts.jsonl` and `machine_probe.jsonl`, read
+  from the live tree). It prints each breached gate's vote per night. **Overturn rule (from step 3):** if a gate
+  whose GREEN median moves less than 10% night to night flips between MACHINE and GATE on more than 2 of the
+  replayed nights, O4 (no vote) is the build instead.
+- **Seeds:** 257 and 1634 fixed, plus the run day as the fresh seed. If the run day equals a fixed seed, the
+  fresh leg is owed (CL-1004). Factors are jittered ±5% around each plant's value.
+- **VOID** if a plant reads wrong, a twin speaks, or a plant reads correctly on the naive reader. A repair goes
+  under a new pre-registration, never in place.
+
+**Plant tests:** `tests/test_f257_vote_reference.py` holds P1-P6 and T1-T2 as test nodes, and they are run on HEAD
+first (RED) before the build.
+
+**Harm stop:** none is needed. The vote changes no outcome, budget or alarm (CL-1087 s5), and this build keeps it
+that way.
+
+**Agreement:** the code leg (two references, and a minimum over finished runs that includes REDs), the record leg
+(GREEN medians flat against the window and about 2-2.6x against October) and the research leg (A: compare on one
+reference with like runs) agree that the vote needs a shared reference and comparable runs. They disagree on
+whether any single-ratio vote can attribute per-gate noise (source 7, B). That is why replay R carries the
+overturn rule.
