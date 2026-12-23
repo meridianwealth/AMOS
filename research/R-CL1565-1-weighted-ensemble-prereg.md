@@ -190,3 +190,48 @@ The gate is `scripts/mc_cl1565_weighted_ensemble.py` at 710562b2e, run with seed
   - R4 routing, step 5 (the store of what happened) answered: sampling variation across world draws, at a 300-resample p-value resolution. **No fault is logged.**
 
 **What this does to the verdict rule (§3).** ADDS EDGE requires the gate GREEN, and the gate is not GREEN on K2, its POWER invariant. A real-data reading therefore cannot return ADDS EDGE. An EQUIVALENT reading would be uninformative about a rotating edge, because the planted gate shows the arms cannot find one even where it exists. A WORSE reading stays informative, as K1 shows weighted arms can lose to B by a lot. The real measurement is still run as pre-registered, because the K1 direction is a real question on our series. The verdict is read with this paragraph attached. The gate is NOT re-tuned, the world is not re-planted, and the K2 bar is not moved (R3).
+
+## The real measurement, 2026-12-23 (A11) — read once, and the verdict by the fixed rule
+
+The run is `scripts/mc_cl1565_weighted_ensemble.py --real --run-on 2026-12-23` at a278c2aa0+ (the reservation-recording edit committed before it). Record: `artifacts/cl1565_sim1/real_2026-12-23.json`. The look is recorded in the live `data/trials/holdout_reservations.jsonl`: every instrument shows `recorded=True` at its boundary.
+
+**Departures from §1, stated:**
+- `EFFECTS` now holds **29** families, not the 22 §1 named. §1 named the tuple as it stands on the run day, so all 29 were used.
+- All five series now carry a registered cost; none was excluded. Round trips: AMD 13.7, BTC **180.0** (the registry's total, which includes more than the 160 bps commission), EURUSD 8.4, SPY 11.7, XAUUSD 13.5 bps.
+
+**Holdout net Sharpe at the registered cost:**
+
+| | B (family) | V | E99 | E95 | H1 | H10 | CR | SPA cand., p_consistent |
+|---|---|---|---|---|---|---|---|---|
+| AMD | 0.50 (rsi2_trend) | 0.71 | 0.52 | 0.66 | 0.60 | 0.64 | 0.75 | CR, 0.079 |
+| BTC | 0.50 (breakout) | −0.25 | −0.29 | −0.65 | −0.07 | −0.25 | 0.39 | CR, 0.412 |
+| EURUSD | −0.33 (breakout) | −0.37 | −0.37 | −0.67 | −0.42 | −0.22 | −0.18 | V, 0.562 |
+| SPY | 0.68 (rsi2_trend) | 0.52 | 0.13 | 0.05 | 0.34 | 0.15 | 0.65 | CR, 0.180 |
+| XAUUSD | 0.67 (ma_crossover) | 0.54 | 0.55 | 0.36 | 0.52 | 0.60 | 0.65 | CR, 0.505 |
+
+**Paired over the 5 instruments, arm − B (mean, se, t):**
+- V −0.18, 0.16, −1.14
+- E99 −0.30, 0.16, −1.89
+- E95 −0.46, 0.22, −2.13
+- H1 −0.21, 0.12, −1.84
+- H10 −0.22, 0.18, −1.23
+- CR +0.05, 0.07, 0.72
+
+**The SPA does not reject on any instrument.**
+
+**CR degenerates to buy-and-hold.** Its holdout Sharpe is IDENTICAL at zero and at the registered cost on all five series, so it never changes position in any holdout. Its position is 1 whenever the weighted sum of long/flat family positions is positive, which is almost always, so CR's figures are a long-only holding, not a weighting result. Its "equivalence" to B says buy-and-hold ≈ the best single family on these five holdouts, and nothing about the seed paper's weighting.
+
+**The verdict by §3: the applicable sentence is 4, MIXED.** Four of the five weighted arms (E99, E95, H1, H10) are WORSE than B by ≥ 1 paired se, and CR is within 1 se. Sentence 3 (WORSE) needs every weighted arm down, and CR is not, so it does not apply as written. Sentence 4 reads "not shown".
+
+**Triangulated reading (step 15).**
+- The three legs AGREE that performance-weighting across the hunted families does not add edge:
+  - **Literature (A):** Bajgrowicz & Scaillet. Weighting ≈ keeping fewer rules, and the winners do not persist.
+  - **Planted gate:** even in a world built for it, forgetting arms cannot find the rotating edge (K2 RED, t 1.29 and 1.88), and they lose heavily when the edge is persistent (K1).
+  - **Our five series:** the forgetting and Hedge arms LOSE to the best single family, by 0.21 to 0.46 Sharpe (t −1.2 to −2.1), at registered cost and also before cost on BTC and SPY.
+- The one positive source (Hassanniakalager et al., DMA, E) never compared against the best single rule, and our measurement does make that comparison.
+- **Disagreement:** none that changes the reading. CR's +0.05 is buy-and-hold, not weighting.
+
+**Recommendation (for Hussain, through amos-assistant): do NOT admit a performance-weighted cross-family ensemble to the family set.** It is not new search space: on our series it is a worse re-expression of the selection the judge already makes. The limits, stated:
+- 5 instruments, the CL-18 set, read a second time on holdouts R-F12 had already read;
+- CR's weighting is untestable on long/flat families, because it collapses;
+- the DMA form of Hassanniakalager et al. (a Bayesian regression on signals) was approximated by forgetting-weighted net returns, not reproduced.
