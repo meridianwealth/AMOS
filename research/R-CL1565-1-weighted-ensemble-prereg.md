@@ -1,0 +1,148 @@
+# R-CL1565-1 — Step 1: pre-registration of simulation 1, a performance-weighted ensemble across the hunted families against the best single family and the equal-weight vote
+
+**Four-step: step 1 of 4**
+
+*Session A11, worktree wt-A11, 2026-12-23. Row CL-1565 (F04-SHAPE-MAP-COVERAGE).
+Survey: `research/R-CL1565-algo-ml-family-set-survey.md` (126fdde87), §6 item 1.
+RESEARCH ONLY. This note is committed BEFORE the gate
+`scripts/mc_cl1565_weighted_ensemble.py` is written or run, and before any real
+series is read for this question. Nothing here admits a family, edits
+`config/theme_variants.yaml`, or changes the judge; any recommendation goes to
+Hussain through amos-assistant as a dated-admission ask with its evidence.*
+
+## 0. The question
+
+Does a performance-weighted ensemble of the hunted families' signals on one
+instrument capture edge that the best single family, chosen on development,
+does not — net of the registry's costs, out of sample, with every arm counted
+as a trial? And if it does not, is it EQUIVALENT to the best single family?
+Bajgrowicz & Scaillet 2012 §2.3 predicts *"Setting more weight on the better
+rules has an effect very similar to reducing the FDR target level to keep fewer
+rules"*. If that holds, weighting is the judge's own selection re-expressed and
+is not new search space.
+
+## 1. Objects (fixed now)
+
+- **Cells:** CL-18's five series (`scripts/mc_fit_arms.CL18_STEMS`: AMD, BTC,
+  EURUSD, SPY, XAUUSD), read from the cache as it stands on the run day. These
+  are the same objects R-F12 measured, so its result is the direct comparator.
+- **Members:** the 22 `EFFECTS` families of `scripts/loop_background.py`, each at
+  its SHIPPED candidate point (`run_specifications.GRIDS[rule][1]`). No grid
+  search happens inside this study, which keeps the trial count to the arms
+  below. Positions come from `run_specifications.SINGLE`, computed once per
+  member and kept alive for the run (CL-297). The loader is
+  `scripts/mc_f12_ensemble_rule.real_cells_kept_alive`, reused, not copied.
+- **Spans:** the holdout is `holdout.boundary_for_dated` at the ruled 25%,
+  reserved through `holdout.reserve_dated` under its own key
+  (`cl1565-weighted-ensemble`), so the look is on the record. Inside
+  development, FIT is the first 2/3 of bars and VALIDATE the rest, as R-F12
+  §0.1 fixed them.
+- **Net return of a fractional position p:** `r_t · p_{t−1} − (c/2) · |p_t −
+  p_{t−1}|`. This is the F12 station's averaged-position charge as RATIFIED
+  under CL-361 (dated note under addendum 1285), applied at the scalar rate.
+  Positions are long/flat in [0, 1], as the families are.
+- **Cost:** the registry's round trip for each instrument on the run day, from
+  the fit-arms gate's lookup (`mc_fit_arms.registered_round_trip`). Each arm is
+  also run at 0 and 160 bps, reported only and never used for the verdict.
+
+## 2. The arms: SEVEN, all counted
+
+Each arm's parameters are CHOSEN A PRIORI here; none is tuned on any span.
+
+| arm | position at bar t (uses data through t−1 only) | basis of each parameter |
+|---|---|---|
+| **B** best single | the family with the highest FIT net Sharpe on this instrument, held unchanged through VALIDATE and HOLDOUT | R-F12's winner (pooled-style pick); the "best rule" comparator Bajgrowicz–Scaillet use |
+| **V** equal-weight vote | mean of the 22 positions | the F12 station's object, across families instead of within one |
+| **E99** exponential-forgetting weights | w_i ∝ max(0, S_i), where S_i is the exponentially forgotten sum of family i's own net returns at λ = 0.99; p = Σ w_i p_i, or flat when every S_i ≤ 0 | λ = 0.99 (half-life ≈ 69 bars) is the slowest of DMA's forgetting set in Hassanniakalager et al. 2021 §2.3 |
+| **E95** the same at λ = 0.95 | as E99 | half-life ≈ 14 bars, the middle value of that set |
+| **H1** Hedge / multiplicative weights | w_i ∝ exp(η · S_i^{0.99}), with η = 1/σ̂, where σ̂ is the cross-family sd of the S_i at t−1 | no source gives a learning rate for Hedge over trading rules (survey §4.1). η is CHOSEN A PRIORI to be scale-free and counted as a trial |
+| **H10** Hedge at η = 10/σ̂ | as H1 | a tenfold sharper η: one a priori neighbour, counted |
+| **CR** the seed paper's rule | weights updated each bar by Huang et al. 2023 eq. 15 (each rule's deviation from the cross-rule mean, scaled by the bar's range, times N−/N or N+/N), starting at 1/22; p = 1 if Σ w_i p_i > 0, else flat | the seed's own rule. Its eq. 15 prints *"if R i,t <0"* on both branches; the reward branch is read as R > 0, the only reading under which the stated invariant (weights sum to a constant) holds |
+
+Trials: 7 arms × 5 instruments, all counted. B, V and the five weighted arms all
+enter the SPA pool below, so nothing is selected outside it.
+
+## 3. The verdict (fixed now)
+
+Read ONCE, on the HOLDOUT, at registered costs.
+
+- **Per instrument:** Hansen SPA (`hansen_spa.spa_test`) with
+  `benchmark_returns` = B's holdout net stream. The candidate is the weighted or
+  vote arm with the highest holdout mean, and the pool is the other five
+  weighted/vote arms. Block length, resamples, seed and level are KC4's:
+  `KC4_BLOCK_LENGTH` 5.0, `KC4_RESAMPLES` 10,000, `KC4_SEED`, and
+  `kc4_verdict(alpha=KC4_SIGNIFICANCE_LEVEL)`.
+- **Across instruments:** for each weighted arm, the paired mean over the 5
+  instruments of (arm holdout net Sharpe − B holdout net Sharpe), with its se.
+
+The applicable sentence is marked when the result is read:
+1. **ADDS EDGE:** some weighted arm beats B by ≥ 1 paired se across instruments
+   AND the SPA rejects at α = 0.05 on at least one instrument, with the planted
+   gate GREEN. → An admission ask goes to Hussain with this evidence.
+2. **EQUIVALENT:** no weighted arm differs from B by ≥ 1 paired se. →
+   Weighting is selection re-expressed (Bajgrowicz–Scaillet §2.3 confirmed on
+   our cells); recommend no admission.
+3. **WORSE:** B beats every weighted arm by ≥ 1 paired se. → Recommend no
+   admission.
+4. Any other pattern is reported as MIXED, with no recommendation beyond "not
+   shown".
+
+## 4. The gate: planted worlds first, written and run before any real series
+
+The synthetic families are 22 long/flat rules, each reading a noisy copy of one
+of several latent drives. The truth of each world is measured in population,
+not assumed.
+
+- **P-world (persistent):** one family's drive carries the edge for the whole
+  series. Truth: B should not be beaten.
+- **R-world (rotating):** the edge moves to a new family every R bars, with R
+  set to 4× E95's half-life so that forgetting can track it. Truth: a forgetting
+  arm should beat B.
+- **N-world (null):** no family carries edge.
+
+Invariants:
+- **K1:** on P-worlds no weighted arm beats B by ≥ 1 paired se in the mean over
+  worlds.
+- **K2:** on R-worlds the best forgetting arm (E95 or E99) beats B with paired
+  t ≥ 2 over worlds, at a low cost (2.5 bps).
+- **K3:** on N-worlds the SPA rejection rate at 0.05, with every arm counted,
+  stays within 0.05 + 3 binomial se. Resamples are reduced for the worlds; the
+  count is stated in the R24 literal and is the only departure from KC4's.
+- **K4:** every arm reads only bars ≤ t−1. Checked directly: rerunning any arm
+  with every return after t set to NaN leaves position t unchanged.
+
+Plants (RED), each rebinding one function at the same worlds and seed as its
+GREEN twin:
+- `--plant-lookahead-weights`: weights are updated with bar t's own return before
+  position t is set. Expected: K3 and K4 RED.
+- `--plant-uncounted-trials`: the SPA is handed only the best arm chosen on the
+  holdout, with an empty-but-one pool (a single reference arm). Expected: K3 RED.
+- `--plant-cost-free-ensemble`: the weighted arms are charged nothing whatever
+  the cost. Expected: K1 RED at the P-world's high cost.
+
+## 5. Break-test before running (addendum 411's seven)
+
+- **Reused holdout:** the holdout of these five series was read by R-F12 (the
+  `fit_arms` reservation key). This study reads it again under its own key, and
+  that is the honest limit. The verdict is therefore READ as a second look, and
+  ADDS EDGE needs the SPA, not only the paired mean.
+- **Hindsight labels:** none. Every weight uses returns through t−1 only (K4).
+- **Small N per cell:** 5 instruments is small. The paired se is reported and
+  EQUIVALENT is the expected reading at this n. A wider set of cached series is a
+  stated LIMIT, not a reason to re-run until something passes.
+- **Uncounted trials:** 7 arms, all in the SPA pool, all reported, no tuning.
+- **Cost differences:** the registered costs per instrument (BTC at 160 bps
+  round trip, read from the registry on the day), with 0 and 160 bps reported.
+- **A settled ruling it re-opens:** none. CL-361 rules the station's charge and
+  is reused as ruled. `shape_family_map`'s "never score" governs BINDING a
+  family, and is not touched (survey §7).
+- **An existing module it duplicates:** `spec_ensemble` (the within-family
+  station) and `fit_arms` (pick vs combine). Their cost arithmetic and spans are
+  reused, and the new object, cross-family weighted, exists in neither.
+
+## 6. Determinism
+
+One seed, threaded (`--seed`, fixed 20261223). `--run-on` is the recorded day,
+and no clock is read in any path.
+
+RULINGS: none taken.
