@@ -3273,11 +3273,20 @@ CLUSTERS = (
     Cluster(
         key="F345-SETTLED-RESIDUAL-BACKLOG",
         mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
-        rows=("1459", "1514", "1515", "1516", "1524", "1525", "1526", "1527", "1528", "1529", "1530", "1531", "1532", "1533", "1534", "1535", "1536", "1537", "1538", "1539", "1540", "1541", "1542", "1543", "1544", "1545", "1546", "1547", "1562"),
+        rows=("1459", "1514", "1515", "1516", "1526", "1529", "1531", "1532", "1533", "1537", "1538", "1539", "1542", "1543", "1545", "1546", "1547", "1562"),
         founded_on=("1459",),
         files=("adaptive_apex/governance/register_schema.py",),
         tier=3,
         note="Logged by A9 2026-12-18 from F257 / CL-1223 D3 (R-CL946 note sections 44 to 47). The forward guard is CL-1223's; this is the backlog. Route each named instance after a code check (carrier via the door, or a recorded done reading); the rest of the ~51 needs the 811 cells read whole, or a sampled sweep with a stated stop. Placeholder owner amos-assistant, pooled. DECLINED PROPOSALS at intake — F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether the register's SHAPE is sound (a wholesale re-render, row width, schema words); this is work stated in well-shaped settled cells that no reader counts.",
+    ),
+    Cluster(
+        key="F360-SETTLED-RESIDUAL-ASKS",
+        mechanism="questions for Hussain that settled rows left behind (CL-1459 backlog, R-CL1459-1 O5 (iii)) are each carried by an OPEN ask row; the build that answers each waits on his ruling after its four steps, and nothing else in F345 does",
+        rows=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
+        founded_on=("1524", "1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
+        files=(),
+        tier=3,
+        note="Split out of F345-SETTLED-RESIDUAL-BACKLOG by A13 on 2026-12-23, at Hussain's word that rulings must not block builds: these carrier rows made F345 block itself. Ask-only; four-step notes research/R-CL1524-*, R-CL1527-*, R-CL1528-* and others to follow; amos-assistant presents each READY note.",
     ),
     Cluster(
         key="F346-GHOST-SWEEP-FAILS-OPEN",
