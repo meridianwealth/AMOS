@@ -1,0 +1,2 @@
+measured 2026-12-23 ~17:20Z on data/governance/session_states.jsonl: rows 7730 declared 7047 declared without session_id 0
+rows since 09:40Z by session [('A4', 4), ('amos-assistant', 76)]

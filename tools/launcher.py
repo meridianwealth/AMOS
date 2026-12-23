@@ -75,6 +75,58 @@ def _dispatch(session, live, on):
         return D.dispatch(session, by=L.LAUNCHER, on=on, main=live, live=live, line=DT._line(live), reading=r)
 
 
+def _release(cluster, *, by, on, why, root=None):
+    from adaptive_apex.governance import assignments as AS
+    return AS.release(cluster, by=by, on=on, why=why, root=root)
+
+
+def act(d, *, live, now, run=None, dispatch=None, release=None, record=None) -> str:
+    """One LAUNCH decision acted on: the hand if owed, `claude stop <job id>`, `claude --bg -n <name>
+    "/build-method"`, one row of the launch record. Returns the verb recorded.
+
+    F252, 2026-12-23 (session A15): a launch that FAILS gives back a hand it made itself (a `pick`), through
+    `assignments.release` (CL-756: ends the hand without claiming a finish), so the session is not left holding a
+    cluster it never started and the one-hand rule does not refuse its next hand (F330 stayed with A11 after the
+    14:25Z failure). A `handed` hand was the dispatcher's before this launch and is kept. The release is recorded
+    on the row (`hand_released`); a refused release is named there too, never swallowed."""
+    run = run or _run
+    dispatch = dispatch or _dispatch
+    release = release or _release
+    record = record or L.record
+    on = L.iso(now)[:10]
+    made = False
+    try:
+        if d.hand.kind == "pick":
+            for line in dispatch(d.session, live, on)["done"]:
+                print(f"  {line}")
+            made = True
+    except Exception as exc:                                    # noqa: BLE001 - a refused hand launches nothing
+        record(live, L.row_for(d, verb=L.SKIPPED, now=now, words=f"hand refused: {exc}"))
+        print(f"  hand refused, nothing launched: {exc}")
+        return L.SKIPPED
+    rc, words = run(d.stop_argv())
+    if rc == 0:
+        rc, w2 = run(d.start_argv(), cwd=d.tree)
+        words += "\n" + w2
+    verb = L.STARTED if rc == 0 else L.FAILED
+    row = L.row_for(d, verb=verb, now=now, new_id=words.strip().splitlines()[-1] if rc == 0 else "", words=words)
+    if verb == L.FAILED and made:
+        try:
+            release(d.hand.cluster, by=L.LAUNCHER, on=on,
+                    why=f"launch failed, the launcher gives back the hand it made at {L.iso(now)} (F252): "
+                        f"{words.strip()[-160:]}")
+            row["hand_released"] = True
+        except Exception as exc:                                # noqa: BLE001 - named on the row, never swallowed
+            row["hand_released"] = False
+            row["release_refused"] = str(exc)[-300:]
+    record(live, row)
+    print(f"  {verb.upper()}: old id {d.agent_id} (claude attach {d.agent_id} resumes it)"
+          + ("" if rc == 0 else f"; HELD for the morning: {words[-200:]}")
+          + (f"; hand {d.hand.cluster} given back" if row.get("hand_released") else "")
+          + (f"; hand NOT given back: {row['release_refused']}" if "release_refused" in row else ""))
+    return verb
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
@@ -108,25 +160,8 @@ def main(argv=None) -> int:
             if L.skip_worth_recording(d, launches):
                 L.record(live, L.row_for(d, verb=L.SKIPPED, now=now))
             continue
-        on = L.iso(now)[:10]
-        try:
-            if d.hand.kind == "pick":
-                for line in _dispatch(d.session, live, on)["done"]:
-                    print(f"  {line}")
-        except Exception as exc:                                # noqa: BLE001 - a refused hand launches nothing
-            L.record(live, L.row_for(d, verb=L.SKIPPED, now=now, words=f"hand refused: {exc}"))
-            print(f"  hand refused, nothing launched: {exc}")
-            continue
-        rc, words = _run(d.stop_argv())
-        if rc == 0:
-            rc, w2 = _run(d.start_argv(), cwd=d.tree)
-            words += "\n" + w2
-        verb = L.STARTED if rc == 0 else L.FAILED
-        L.record(live, L.row_for(d, verb=verb, now=now, new_id=words.strip().splitlines()[-1] if rc == 0 else "",
-                                 words=words))
-        print(f"  {verb.upper()}: old id {d.agent_id} (claude attach {d.agent_id} resumes it)"
-              + ("" if rc == 0 else f"; HELD for the morning: {words[-200:]}"))
-        acted += 1
+        if act(d, live=live, now=now) != L.SKIPPED:
+            acted += 1
     if not a.run:
         print("read-only: nothing stopped, started or recorded (--run acts)")
     return 0

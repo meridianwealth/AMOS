@@ -13,8 +13,11 @@ def ts(s: str) -> float:
     return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc).timestamp()
 
 
-def declared(session, at, state="WAITING-CLEAR"):
-    return {"act": "declared", "at": at, "session": session, "state": state, "detail": ""}
+def declared(session, at, state="WAITING-CLEAR", sid="old-1"):
+    # F252, 2026-12-23 (session A15): a declaration carries the session_id of the context that made it, as every
+    # declared row of the live record does (7,047 of 7,047 measured); "old-1" is `agent`'s default sessionId, so
+    # these rows are the live context's own (CL-1572 recast: an earlier context's row launches nothing)
+    return {"act": "declared", "at": at, "session": session, "state": state, "detail": "", "session_id": sid}
 
 
 def agent(name, kind="background", status="idle", sid="old-1"):

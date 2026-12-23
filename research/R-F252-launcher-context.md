@@ -1,0 +1,127 @@
+# R-F252 — the launcher's context: whose declaration, which id, whose hand (session A15, 2026-12-23)
+
+Cluster F252-HANDSOFF-LAUNCHER. Rows: CL-1572 (RECAST), CL-1573, and gap 3 (logged in this landing from A12's
+draft e8f5228c, provisional id CL-1603 on the door's dry run), plus the failed-launch hand amos-assistant added
+(~14:45Z). One landing, by the agreement recorded in my resume note and amos-assistant's message of ~17:10Z.
+Plants: `tests/test_f252_launcher_context.py` (12; 7 RED on HEAD c5213cd7,
+`research/data/R-F252-busy/plants_on_head_c5213cd7.txt`).
+
+## Route
+
+R4, read in order.
+
+1. **Our own cached data.** `data/governance/launches.jsonl` (live): row 30, A11, 14:25:02Z, verb `failed`,
+   words *"No session matching '8e8a2a17-e5ee-412c-b53d-b3cdd720fa73'. Run 'claude agents' to list running
+   sessions."*; row 31, A14, the same words for `50235ec2-…`. `research/data/R-F252-busy/claude_agents_20261223.json`:
+   each background agent carries a short `id` (A11 `86b94658`) and a `sessionId` uuid (A11 `8e8a2a17-…`). The id
+   passed to stop was the uuid. **Step 1 answered CL-1573.**
+2. **The failing thing's own docstring.** `adaptive_apex/governance/launcher.py` `decide`:
+   `aid = str(agent.get("sessionId") or agent.get("id") or "")` — sessionId first. Its docstring says the launch
+   happens on *"its newest row on the states record is a `declared` WAITING-CLEAR"*: no word on WHICH context made
+   that row. **Step 2 answered CL-1572's recast**: the docstring never asked that the row be the live context's.
+3. **Provenance and its scope.** `shell_law.declared_session` docstring: *"The reading is
+   `session_identity.declared`, the one owner."* `session_identity.vouch` docstring: *"an entry whose name the
+   registry records as set by a PEER is declared when it is a background session and its `cwd` is the worktree the
+   board binds"*; `grep "vouch(" adaptive_apex/governance/*.py` finds it applied only inside `reading`
+   (session_identity.py, the routes). The hook path's scope never included the vouch. **Answered gap 3.**
+4. **Who consumes the value.** `tools/hooks/turn_state.py` line 49 (`SL.declared_session(...)` then
+   `SS.on_stop(event, session=session, …)`): with `session` None nothing is recorded. The launcher reads that record.
+5. **The store.** `research/data/R-F252-busy/states_measure.txt`: since 09:40Z the states record holds rows only
+   for A4 (interactive, user-named) and amos-assistant, though A1-A15 worked all day.
+
+## Differential
+
+- **CL-1573**: (a) `claude stop` takes the short job id; (b) the uuid was right and the session had already ended.
+  Separating evidence: at 14:25Z `claude agents` listed A11 with id `86b94658` running; the error names the uuid as
+  "no session matching". (a) holds.
+- **CL-1572**: (a) BUSY was wrong (the agent was idle and misread); (b) BUSY was right and the launcher was
+  considering a declaration from an earlier context of the same job. Evidence: the 12:55Z "busy" sessions were
+  committing work in that hour (git log), and no WAITING-CLEAR row at 12:55Z carried the live agent's sessionId.
+  (b) holds: the vault row is recast (strike and date), not withdrawn.
+- **Gap 3**: (a) the hook path never vouches; (b) the registry no longer writes `peer`. Evidence: the live registry
+  entries for A1, A11-A15 read `nameSource` "peer", `kind` bg, cwd their own wt-Ax (A12's measurement, the draft's
+  evidence cell). (a) holds.
+- **Failed launch's hand**: (a) the edge hands before it stops, and keeps the hand on failure; (b) the hand came from
+  the owner's close submit (CL-667). Evidence: launches row 30 carries `"hand": "pick"` for F330, so the launcher
+  made that hand.
+
+## Gap
+
+Missing: (1) a check that the declaration the launcher acts on belongs to the context it will stop; (2) the right
+id for `claude stop`; (3) the CL-1553 vouch on the hook path; (4) a give-back of a hand made by a launch that
+failed. Today, in their absence: every launch fails (no session matching the uuid), and leaves its hand behind (F330
+with A11, F247 with A14); with (2) fixed alone, a 13-hour-old declaration from an earlier context would have stopped
+a working A13 at 14:05Z; and no background builder records any turn state, so none can ever be read as WAITING-CLEAR.
+
+## Classification
+
+Not in the delegation interval: no money, venue order, universe or compliance; no §51/§46.3 amendment; no
+append-only rewrite (the CL-1572 vault text is struck and dated, not rewritten); no external send. **No new
+number** in a decision path: the context check is an equality of two recorded ids. The give-back reuses
+`assignments.release` (CL-756), the documented "end the OPEN hand WITHOUT closing it". The vouch on the hook path is
+CL-1553's existing PROVISIONAL reading (R-CL643-1 extension, READY), applied where it was missing; it opens no new
+reading.
+
+## Pre-mortem
+
+"This failed in a month. Why?" (a) `/clear` might NOT change the sessionId the hook sends: then a cleared session's
+new declaration still matches, which is harmless (a fresh context's declaration is the one wanted). (b) The hook's
+`session_id` and `claude agents`' `sessionId` might differ in form: measured, the states rows and the agents list
+both carry the same uuid form (amos-assistant: `b93eceaa-…` in both). (c) The board read on every Stop hook of a
+peer-named builder is slow: it runs only when the hook's own entry is peer-named; under a minute measured by the
+claim route that already does it. (d) `release` of a pick could be refused (the hand already moved on): the row
+records `hand_released: false` and the refusal, never swallowed. (e) The fallback to `sessionId` when an agent
+has no `id`: such an agent is interactive (measured: A4, live-review), which is never stopped.
+
+## Research
+
+| Grade | # | Source | What it says | Used for |
+|---|---|---|---|---|
+| D | 1 | `claude agents --json` on this machine, 2026-12-23 (`research/data/R-F252-busy/claude_agents_20261223.json`) | background agents carry `id` (8 hex) and `sessionId` (uuid); interactive ones carry no `id` | CL-1573 |
+| D | 2 | `data/governance/launches.jsonl` rows 30-31 | `claude stop <uuid>` answers "No session matching" | CL-1573 |
+| D | 3 | `data/governance/session_states.jsonl` (`states_measure.txt`) | 0 of 7,047 declared rows lack `session_id`; builders absent since 09:40Z | CL-1572, gap 3 |
+| B | 4 | `claude stop --help` / `claude attach --help`, read 2026-12-23 ~17:30Z: *"Usage: claude stop <id> — Stop a background session. Its conversation is kept; resume it later with `claude attach <id>`."*; *"Usage: claude attach <id\|name>"* (the vendor documents its own product, which it sells: say what — Claude Code) | the argument is `<id>`, which is ambiguous between the agents list's `id` and its `sessionId` | CL-1573; the measurement (2) decides |
+
+The source that argues the other way is (4): `<id>` reads as either field, and the agents list calls the uuid
+`sessionId`, so the code's sessionId-first reading was a fair reading of it. The measurement (2) overrules it. No literature is relevant beyond the tool's own behaviour; none was leaned on.
+
+## Reconciliation
+
+Code (what runs) handed before stopping and stopped by uuid; the vault (CL-1572 as first written) said BUSY was
+wrong; the record (launches, states) shows BUSY was right and the uuid wrong. Why they disagree: the CL-1572 row was
+written from the 12:55Z skips alone, before the session states were read against the live sessionIds (a stale
+reading, not an overturned assumption). The ruling (R-CL935-1, "a session that has DECLARED it waits to be
+cleared") is satisfied more exactly by the context check: a declaration by an earlier context is not the session's
+declaration that it waits now.
+
+## Measured on this tree
+
+Derived from data: `research/data/R-F252-busy/states_measure.txt` (the states store, read 2026-12-23 ~17:20Z),
+`claude_agents_20261223.json` (the agents list), live `data/governance/launches.jsonl` (rows 29-33). Plants on HEAD
+c5213cd7: 7 failed, 5 passed (`plants_on_head_c5213cd7.txt`); on the build 12/12.
+
+## Simulation
+
+**Simulation leg (planted run):** tests/test_f252_launcher_context.py
+
+No gate owed: no figure, threshold or policy moves. The context check is an identity comparison and adds no number;
+the caps (`NIGHT_CAP`, `DAY_CAP`, `IDLE_S`) are untouched. Scenario coverage: `tests/test_cl935_launcher.py`'s nine
+plants (P1-P9) all still pass, with their fixture rows given the `session_id` every live row carries.
+
+## Break-test
+
+Reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences: not applicable (no fitted
+or scored quantity). A settled ruling it re-opens: none (R-CL935-1's conditions are all still checked; CL-1553's
+vouch is applied, not changed). An existing module it duplicates: none: the give-back calls `assignments.release`,
+the vouch calls `session_identity.vouch` and `board_bindings`, both the one owners.
+
+## What the mechanism does that the check does not require (R3)
+
+The plants require stop-by-job-id, a context check, a vouched hook name and a released pick. The build also records
+the uuid beside the job id on every launch row (`old_session_id`, so `claude attach` and the states record can be
+joined), names a refused release on the row instead of swallowing it, and reads the board on the hook path only
+for a peer-named entry, so no other session's every hook pays for the fix.
+
+**Agreement:** the three legs agree on CL-1573 and gap 3. They DISAGREE on CL-1572: the vault row said BUSY misread
+working sessions; the store and the agents list say BUSY was right and the declaration was from an earlier context.
+The build follows the store; the vault row is struck and dated.

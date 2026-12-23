@@ -1014,11 +1014,22 @@ def declared_session(event: dict, env=None, sessions_dir: str = SESSIONS_DIR) ->
     project folder plus two characters and has been another session's board
     name; it binds nothing, and the source then reads `generated (<name>)`
     so the record still says what Claude Code called the session. The
-    reading is `session_identity.declared`, the one owner."""
+    reading is `session_identity.declared`, the one owner.
+
+    *Dated addition, 2026-12-23 (F252, session A15; the fault row logged in the same landing from A12's draft
+    e8f5228c):* the entries are VOUCHED first (`session_identity.vouch`, CL-1553, PROVISIONAL), exactly as the
+    claim, commit and close routes vouch them inside `reading`: a peer-named background builder whose cwd is the
+    worktree the board binds to its name is declared here too. Before this every hook (the Stop hook `turn_state`
+    among them) read such a builder as GENERATED and recorded no state for it, so the launcher, the stall reader
+    and the coordinator saw none. The board is read only when the hook's own entry is peer-named (the one case
+    `vouch` can change); an unreadable board vouches nothing (`board_bindings` returns None)."""
     from adaptive_apex.governance import session_identity as SI
     env = os.environ if env is None else env
     entries = SI.read_registry(sessions_dir)[0] if (event or {}).get("session_id") \
         and not (event or {}).get("session_title") else []
+    sid = (event or {}).get("session_id")
+    if any(e.session_id == sid and e.name_source == SI.PEER for e in entries):
+        entries = SI.vouch(entries, SI.board_bindings([]))
     name, source, generated = SI.declared(event or {}, env, entries)
     if name is None and generated:
         return None, f"generated ({generated})"

@@ -1,0 +1,187 @@
+"""F252 launcher, four parts in one landing (session A15, 2026-12-23):
+
+  * GAP 3 (logged in this landing from A12's draft e8f5228c): `shell_law.declared_session`, the one reading every hook
+    uses (the Stop hook `turn_state` among them), never applied `session_identity.vouch` (CL-1553), so a peer-named
+    background builder in its own bound worktree read GENERATED and no turn state was recorded for it.
+  * CL-1573: the launcher passed the agent's `sessionId` (a uuid) to `claude stop`, which takes the short job `id`;
+    every launch failed "No session matching '<uuid>'" (launches.jsonl, A11/A14 14:25Z, A2/A1/A13).
+  * CL-1572, RECAST: BUSY was right; the defect is a WAITING-CLEAR declared in an EARLIER context (another sessionId)
+    read as the live context's declaration. `/clear` keeps the job id and changes the sessionId.
+  * A failed launch kept the hand it made (`tools/launcher.py` handed before `claude stop`): F330 stayed with A11.
+
+Each PLANT reads the fault on HEAD c5213cd7; each TWIN is the same path, healthy."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+from adaptive_apex.governance import launcher as L
+from adaptive_apex.governance import session_identity as SI
+from adaptive_apex.governance import shell_law as SL
+
+ROOT = Path(__file__).resolve().parents[1]
+WT = "C:/dev/AdaptiveApex/wt-{}"
+BOUND = {f"A{k}": WT.format(f"A{k}") for k in range(1, 16)}
+
+
+# ------------------------------------------------------------------ gap 3: the hook path vouches
+def _reg(tmp_path, *entries):
+    reg = tmp_path / "sessions"
+    reg.mkdir(exist_ok=True)
+    for d in entries:
+        (reg / f"{d['pid']}.json").write_text(json.dumps(d), encoding="utf-8")
+    return str(reg)
+
+
+def _peer(pid, name, sid, cwd=None, kind="bg", source="peer"):
+    return {"pid": pid, "name": name, "nameSource": source, "sessionId": sid, "procStart": 1000, "kind": kind,
+            "cwd": cwd if cwd is not None else WT.format(name)}
+
+
+def test_plant_a_peer_named_bg_builder_in_its_bound_tree_is_declared_on_the_hook_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(SI, "board_bindings", lambda unread: dict(BOUND))
+    reg = _reg(tmp_path, _peer(20560, "A12", "sid-a12"))
+    assert SL.declared_session({"session_id": "sid-a12"}, {}, reg) == ("A12", "session_registry")
+
+
+def test_twin_a_peer_name_outside_its_bound_tree_stays_generated(tmp_path, monkeypatch):
+    monkeypatch.setattr(SI, "board_bindings", lambda unread: dict(BOUND))
+    reg = _reg(tmp_path, _peer(20561, "A12", "sid-x", cwd=WT.format("A7")))
+    assert SL.declared_session({"session_id": "sid-x"}, {}, reg) == (None, "generated (A12)")
+
+
+def test_twin_an_unreadable_board_vouches_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(SI, "board_bindings", lambda unread: unread.append("the board") or None)
+    reg = _reg(tmp_path, _peer(20562, "A12", "sid-a12"))
+    assert SL.declared_session({"session_id": "sid-a12"}, {}, reg) == (None, "generated (A12)")
+
+
+def test_twin_the_board_is_not_read_for_a_user_named_session(tmp_path, monkeypatch):
+    def boom(unread):
+        raise AssertionError("the board was read for a name that needs no vouch")
+    monkeypatch.setattr(SI, "board_bindings", boom)
+    reg = _reg(tmp_path, _peer(20563, "A4", "sid-a4", source="user", kind="interactive"))
+    assert SL.declared_session({"session_id": "sid-a4"}, {}, reg) == ("A4", "session_registry")
+
+
+# ------------------------------------------------------------------ the launcher's decide
+def ts(s: str) -> float:
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc).timestamp()
+
+
+def declared(session, at, sid, state="WAITING-CLEAR"):
+    return {"act": "declared", "at": at, "session": session, "session_id": sid, "state": state, "detail": ""}
+
+
+def agent(name, status="idle", sid="uuid-live", jid="20f98ada"):
+    return {"name": name, "kind": "background", "status": status, "sessionId": sid, "id": jid,
+            "cwd": WT.format(name)}
+
+
+HANDED = L.Hand("handed", "F47-HELD-BOOK-SERIES-KEY")
+
+
+def go(states, agents, now="2026-12-23T12:00:00Z", hand=HANDED):
+    return L.decide("A15", now=ts(now), agents=agents, states=states, launches=[], pending=0,
+                    tree=WT.format("A15"), hand=hand)
+
+
+def test_plant_cl1573_claude_stop_is_given_the_short_job_id_not_the_session_uuid():
+    d = go([declared("A15", "2026-12-23T11:00:00Z", "uuid-live")], [agent("A15")])
+    assert d.launch, d.reason
+    assert d.stop_argv() == ["claude", "stop", "20f98ada"]
+    row = L.row_for(d, verb=L.STARTED, now=ts("2026-12-23T12:00:00Z"))
+    assert row["old_id"] == "20f98ada" and row["old_session_id"] == "uuid-live"
+
+
+def test_twin_cl1573_an_agent_without_a_job_id_falls_back_to_its_session_id():
+    a = agent("A15")
+    a.pop("id")
+    d = go([declared("A15", "2026-12-23T11:00:00Z", "uuid-live")], [a])
+    assert d.stop_argv() == ["claude", "stop", "uuid-live"]
+
+
+def test_plant_cl1572_a_declaration_from_an_earlier_context_launches_nothing():
+    """The job was cleared since it declared: the live agent's sessionId is new. Idle or busy, it is skipped with
+    its own reason, never stopped on another context's declaration (A13 at 14:05Z, a 13-hour-old row)."""
+    old = [declared("A15", "2026-12-23T01:00:00Z", "uuid-earlier")]
+    for status in ("idle", "busy"):
+        d = go(old, [agent("A15", status=status)])
+        assert not d.launch and d.reason == L.EARLIER_CONTEXT, (status, d.reason)
+
+
+def test_plant_cl1572_a_declaration_with_no_session_id_is_not_read_as_the_live_context():
+    row = declared("A15", "2026-12-23T11:00:00Z", "uuid-live")
+    row.pop("session_id")
+    d = go([row], [agent("A15")])
+    assert not d.launch and d.reason == L.EARLIER_CONTEXT
+
+
+def test_twin_cl1572_the_live_context_declared_and_busy_still_reads_busy():
+    d = go([declared("A15", "2026-12-23T11:00:00Z", "uuid-live")], [agent("A15", status="busy")])
+    assert not d.launch and d.reason == L.BUSY
+
+
+# ------------------------------------------------------------------ the edge: a failed launch gives its hand back
+def _edge():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import launcher as T
+    return T
+
+
+class _World:
+    def __init__(self, stop_rc=0, start_rc=0):
+        self.calls, self.rows, self.released = [], [], []
+        self.stop_rc, self.start_rc = stop_rc, start_rc
+
+    def run(self, argv, cwd=None, timeout=120):
+        self.calls.append(argv)
+        if argv[:2] == ["claude", "stop"]:
+            return self.stop_rc, "" if self.stop_rc == 0 else f"No session matching '{argv[2]}'."
+        return self.start_rc, "job abc12345"
+
+    def dispatch(self, session, live, on):
+        return {"cluster": "F330-SHADOW-SLICE-OFF-PREREG", "done": ["HANDED F330-SHADOW-SLICE-OFF-PREREG -> A11"]}
+
+    def release(self, cluster, *, by, on, why, root=None):
+        self.released.append((cluster, by, why))
+        return {}
+
+    def record(self, live, row):
+        self.rows.append(row)
+
+
+def _launch(kind):
+    hand = L.Hand(kind, "F330-SHADOW-SLICE-OFF-PREREG")
+    return L.Decision("A11", True, f"LAUNCH onto {hand.cluster} ({kind})", "86b94658", WT.format("A11"), hand,
+                      session_id="uuid-a11")
+
+
+def _act(w, d):
+    T = _edge()
+    return T.act(d, live="LIVE", now=ts("2026-12-23T14:25:02Z"), run=w.run, dispatch=w.dispatch,
+                 release=w.release, record=w.record)
+
+
+def test_plant_a_failed_launch_gives_back_the_hand_it_made():
+    w = _World(stop_rc=1)
+    _act(w, _launch("pick"))
+    assert [r["verb"] for r in w.rows] == [L.FAILED]
+    assert len(w.released) == 1 and w.released[0][0] == "F330-SHADOW-SLICE-OFF-PREREG"
+    assert w.released[0][1] == L.LAUNCHER and "launch failed" in w.released[0][2]
+    assert w.rows[0]["hand_released"] is True
+
+
+def test_twin_a_failed_launch_keeps_a_hand_it_did_not_make():
+    w = _World(start_rc=1)
+    _act(w, _launch("handed"))
+    assert [r["verb"] for r in w.rows] == [L.FAILED] and w.released == []
+
+
+def test_twin_a_started_launch_keeps_its_hand_and_stops_by_job_id():
+    w = _World()
+    _act(w, _launch("pick"))
+    assert [r["verb"] for r in w.rows] == [L.STARTED] and w.released == []
+    assert ["claude", "stop", "86b94658"] in w.calls

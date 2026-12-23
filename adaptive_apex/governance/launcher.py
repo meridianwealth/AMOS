@@ -46,6 +46,20 @@ nothing is launched). It never calls `claude rm` and never passes `--worktree` (
 CL-692's switch is not read or changed: it stays the fail-safe, so a launch that fails leaves the session waiting
 for his clear, as before.
 
+*Dated addition, 2026-12-23 (F252, session A15; CL-1572 recast, CL-1573, and a failed launch's hand):* three things
+the first launches on the live record showed (`data/governance/launches.jsonl`, 2026-12-23).
+  * CL-1573: `claude stop` takes the agent's short job `id`, never its `sessionId` (every launch failed "No session
+    matching '<uuid>'"). The decision carries both: `agent_id` (the job id, what stop and attach take) and
+    `session_id`; the record keeps both (`old_id`, `old_session_id`).
+  * CL-1572, RECAST: a skip that read BUSY was right (the sessions were working). The defect was upstream of it: a
+    WAITING-CLEAR declared in an EARLIER context of the same job (a `/clear` keeps the job id and changes the
+    sessionId) was read as the live context's own. A launch now needs the newest declaration's `session_id` to be
+    the live agent's `sessionId` (`EARLIER_CONTEXT` otherwise; a row with no `session_id` proves nothing and is
+    read the same way). No number is added.
+  * A failed launch gives back a hand it made itself (`tools/launcher.py` `act`): the hand of a `pick` is released
+    through `assignments.release`, so the session is not left holding a cluster it never started (F330 with A11).
+    A `handed` hand was the dispatcher's before the launch and is kept.
+
 DETERMINISM (S8): no clock is read here; `now` (epoch seconds, UTC) is a parameter, read once at the tool's edge.
 """
 from __future__ import annotations
@@ -84,6 +98,7 @@ NO_AGENT = "no live agent bears the name"
 NAMESAKE = "more than one live agent bears the name (namesake)"
 INTERACTIVE = "the live agent is not a background session"
 BUSY = "the live agent is not idle"
+EARLIER_CONTEXT = "declared in an earlier context: the newest declaration's session_id is not the live agent's"
 EXCLUDED = "never launched: the assistant, or no bound tree"
 LAUNCHED_ALREADY = "already launched after its newest declaration"
 HELD = "HELD: a failed launch, until a later declaration of its own"
@@ -111,6 +126,8 @@ class Decision:
     tree: str = ""
     hand: Optional[Hand] = None
     detail: Dict[str, object] = field(default_factory=dict)
+    #: F252 / CL-1573: the live agent's `sessionId`, recorded beside `agent_id` (its job id, what `claude stop` takes)
+    session_id: str = ""
 
     def stop_argv(self) -> List[str]:
         return argv_stop(self.agent_id)
@@ -188,34 +205,39 @@ def decide(session: str, *, now: float, agents: Sequence[Mapping], states: Seque
     if len(named) > 1:
         return Decision(session, False, NAMESAKE)
     agent = named[0]
-    aid = str(agent.get("sessionId") or agent.get("id") or "")
+    # ~~aid = str(agent.get("sessionId") or agent.get("id") or "")~~ (F252 / CL-1573, 2026-12-23: `claude stop` takes
+    # the short job `id`; the uuid failed every launch)
+    sid = str(agent.get("sessionId") or "")
+    aid = str(agent.get("id") or sid)
     if agent.get("kind") != "background":
-        return Decision(session, False, INTERACTIVE, aid)
+        return Decision(session, False, INTERACTIVE, aid, session_id=sid)
+    if not sid or str(newest.get("session_id") or "") != sid:      # CL-1572 recast: not this context's declaration
+        return Decision(session, False, EARLIER_CONTEXT, aid, session_id=sid)
     if agent.get("status") != "idle":
-        return Decision(session, False, BUSY, aid)
+        return Decision(session, False, BUSY, aid, session_id=sid)
     declared_at = epoch(str(newest.get("at")))
     tries = _attempts(launches, session)
     if any(epoch(str(r.get("at"))) >= declared_at for r in tries if r.get("verb") == STARTED):
-        return Decision(session, False, LAUNCHED_ALREADY, aid)
+        return Decision(session, False, LAUNCHED_ALREADY, aid, session_id=sid)
     fails = [r for r in tries if r.get("verb") == FAILED]
     if fails:
         last_fail = epoch(str(fails[-1].get("at")))
         if not any(r.get("act") == SS.DECLARED and epoch(str(r.get("at"))) > last_fail for r in mine):
-            return Decision(session, False, HELD, aid)
+            return Decision(session, False, HELD, aid, session_id=sid)
     night = night_of(now)
     if night is not None:
         if sum(1 for r in tries if night_of(epoch(str(r.get("at")))) == night) >= NIGHT_CAP:
-            return Decision(session, False, NIGHT_BOUND, aid)
+            return Decision(session, False, NIGHT_BOUND, aid, session_id=sid)
     elif DAY_CAP is not None:
         day = day_of(now)
         if sum(1 for r in tries if day_of(epoch(str(r.get("at")))) == day) >= DAY_CAP:
-            return Decision(session, False, DAY_BOUND, aid)
+            return Decision(session, False, DAY_BOUND, aid, session_id=sid)
     if pending:
-        return Decision(session, False, NOTICE_PENDING, aid)
+        return Decision(session, False, NOTICE_PENDING, aid, session_id=sid)
     if hand.kind not in ("handed", "pick") or not hand.cluster:
-        return Decision(session, False, NO_HAND, aid)
+        return Decision(session, False, NO_HAND, aid, session_id=sid)
     return Decision(session, True, f"LAUNCH onto {hand.cluster} ({hand.kind})", aid, tree, hand,
-                    detail={"idle_s": since, "night": night})
+                    detail={"idle_s": since, "night": night}, session_id=sid)
 
 
 def plan(sessions: Iterable[str], *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
@@ -227,7 +249,7 @@ def plan(sessions: Iterable[str], *, now: float, agents: Sequence[Mapping], stat
 
 def row_for(d: Decision, *, verb: str, now: float, new_id: str = "", words: str = "") -> dict:
     return {"at": iso(now), "on": iso(now)[:10], "session": d.session, "verb": verb, "old_id": d.agent_id,
-            "new_id": new_id, "tree": d.tree, "cluster": d.hand.cluster if d.hand else "",
+            "old_session_id": d.session_id, "new_id": new_id, "tree": d.tree, "cluster": d.hand.cluster if d.hand else "",
             "hand": d.hand.kind if d.hand else "", "reason": d.reason, "words": words[-400:],
             "by": LAUNCHER}
 
