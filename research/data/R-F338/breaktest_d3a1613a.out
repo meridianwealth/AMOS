@@ -1,0 +1,23 @@
+seed 0 n  1: numbers identical True; rows marked 2/2; outside-class trace exact True
+seed 0 n  4: numbers identical True; rows marked 7/7; outside-class trace exact True
+seed 0 n 12: numbers identical True; rows marked 15/15; outside-class trace exact True
+seed 0 n 60: numbers identical True; rows marked 63/63; outside-class trace exact True
+seed 1 n  1: numbers identical True; rows marked 2/2; outside-class trace exact True
+seed 1 n  4: numbers identical True; rows marked 7/7; outside-class trace exact True
+seed 1 n 12: numbers identical True; rows marked 15/15; outside-class trace exact True
+seed 1 n 60: numbers identical True; rows marked 63/63; outside-class trace exact True
+seed 2 n  1: numbers identical True; rows marked 2/2; outside-class trace exact True
+seed 2 n  4: numbers identical True; rows marked 7/7; outside-class trace exact True
+seed 2 n 12: numbers identical True; rows marked 15/15; outside-class trace exact True
+seed 2 n 60: numbers identical True; rows marked 63/63; outside-class trace exact True
+seed 3 n  1: numbers identical True; rows marked 2/2; outside-class trace exact True
+seed 3 n  4: numbers identical True; rows marked 7/7; outside-class trace exact True
+seed 3 n 12: numbers identical True; rows marked 15/15; outside-class trace exact True
+seed 3 n 60: numbers identical True; rows marked 63/63; outside-class trace exact True
+seed 4 n  1: numbers identical True; rows marked 2/2; outside-class trace exact True
+seed 4 n  4: numbers identical True; rows marked 7/7; outside-class trace exact True
+seed 4 n 12: numbers identical True; rows marked 15/15; outside-class trace exact True
+seed 4 n 60: numbers identical True; rows marked 63/63; outside-class trace exact True
+obvious fix, seed_note(): P-R28 cold-start seed: breakout, low_volatility, seasonality, short_term_reversal, trend, value from research/known_knowns.py (8 inventory rows; 1.0 find / 10.0 pseudo-looks per grade-A effect, B at 0.5; a priori, grade E)
+  names a class?  False | names per-patch additions?  False
+TOTAL 20 worlds, 0 failing

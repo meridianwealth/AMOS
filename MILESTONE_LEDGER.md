@@ -131090,3 +131090,25 @@ FILES:
 - `research/R-CL1602-g1-inert-admission.md` (new);
 - `research/data/R-CL1602/` (census script and rows, obvious-fix run, new);
 - `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1952 — F338 / COLD-START-SEED-UNRECORDED RE-HANDED for its close: nothing to build, CL-1427 re-verified at HEAD, break test #1 registered and performed 7/7, and the stale-sweep cancel of A2's close found to rest on a reading the record does not bear (session A10, worktree wt-A10, 2026-12-23)
+
+**The hand.** F338-COLD-START-SEED-UNRECORDED, row CL-1427, dispatched to A10 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). The row was built and disposed before this hand: CL-1427 FIXED by A2 in addendum 1781 (build c3b9fec8 on base 57b25495; note `research/R-CL1427-cold-start-seed-recorded.md`). No self-resolved reading is declared on the row.
+
+**Why the cluster came back.** A2's close F338-20261218T181313Z-530 was cancelled by amos-assistant at 2026-12-22T19:27:00Z in the stale-close sweep, its recorded reason (the close queue's `canceled` event for that id, evidence@eb55f2888416:data/governance/close_queue.jsonl): *"the cluster has open rows, so this queued close is certain to fail R"*. **For F338 that reading does not hold on the record:** at 594283e9a `tools/handoff_check.py F338-COLD-START-SEED-UNRECORDED --no-tests` read `ok R every row folded` and `ok B board DONE`. This is the reading addenda 1913, 1919 and 1946 found for F322, F321 and F326.
+
+**What was checked, and how (no code changed).**
+- The build is in this tree: `git merge-base --is-ancestor` holds for c3b9fec8 and 57b25495 against HEAD d3a1613a1 (after a worktree sync).
+- The fix still stands after the later commits on the same files (6d2e8af0c F341, 74304d272 F321, 05e789baa F348, 1f6945f73 and 5438ef61c F327): `scripts/run_prospecting.py:499` builds the tick's evidence with `seeded_and_declared`, and an AST walk of scripts/ and adaptive_apex/ finds no other caller of either merge (`research/data/R-F338/ast_walk_d3a1613a.out`).
+- The tests, at d3a1613a1 in wt-A10: `tests/test_cl1427_cold_start_seed_recorded.py`, `test_cl1404_cold_start_class_key.py`, `test_cl1407_attention_ladder.py`, `test_cl1408_learner_report.py`, `test_cl1436_crowding_wired.py`, `test_cl1440_edge_life.py`, `test_cl1465_crowding_switched_on.py`, `test_prospecting_allocation.py`, `test_prospecting_sentinel_and_emission.py`: 85 collected, 85 passed. The 8 of CL-1427's own file match addendum 1781's count, so no test was deleted.
+- Break test F338-COLD-START-SEED-UNRECORDED#1 registered (`tools/breaktest_register.py prescribe`) and performed, 7 evidenced, 0 skipped (`research/R-F338-breaktest-1.md`). Its new measurement: over 20 seeded worlds of 1 to 60 patches and five classes, one outside ASSET_CLASSES, the allocator's index values, focus, shadow and promotion are identical on `seeded` and `seeded_and_declared`, every INDEX_VALUE and FOCUS_DECISION row carries its clause, and the outside-class trace lands on exactly the outside-class patches (`research/data/R-F338/breaktest_d3a1613a.out`).
+- No ruling on the cluster has landed since addendum 1781: the ledger carries no ruling id on CL-1427 (grep of `R-CL1427` finds only the note path).
+- The build is not live: `tools/release.py status` reads current r20261207-0ba5bb7, and c3b9fec8 is not an ancestor of 0ba5bb7e. No live ledger row is claimed to carry the clause (R4 clause (c)); it reaches the standing loops when a release carrying it is adopted, which is Hussain's act (CL-244).
+
+RULINGS: none yet; none taken and none asked.
+
+LEFTOVERS:
+- c3b9fec8 is not in the running release r20261207-0ba5bb7 — `LIMIT — adopting a release is his act (CL-244)`
+- C-D13's "seed the first phase" against cold_start.seeded's every-tick decay design stays open as addendum 1781 left it — `LIMIT — no defect shown, not logged as a fault`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `research/R-F338-breaktest-1.md`, `research/data/R-F338/breaktest_numeric_unchanged.py`, `research/data/R-F338/breaktest_d3a1613a.out`, `research/data/R-F338/ast_walk.py`, `research/data/R-F338/ast_walk_d3a1613a.out`. No code, test or vault file.
