@@ -130785,3 +130785,38 @@ LEFTOVERS:
 - test_f70_data_acts presample rejudge — `LIMIT — A7's (F70), routed by amos-assistant`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). The build: `tools/r24_conformance.py`, `tests/test_r24_proposal_legs.py`, `tests/test_cl1566_empty_leg_ratchet.py`, `adaptive_apex/health/receipt_findings.py`, `research/R-CL1566-empty-leg-ratchet.md`, `research/data/R-CL1566/`; for CL-1524, `tools/safe_commit.py`, `tests/test_cl1524_collision_guard.py`, `research/data/R-CL1524-build/`. Vault `05-build/open-items.md` rows CL-1566 and CL-1518 (84c47dbe).
+
+## Addendum 1940 — F35 / CL-1523 BUILT at c3ad2bd0: the provisionals reader reads the ledger's current wording, "PROVISIONAL R-CLn-k", made once at the first addendum naming the R-id so, and settled when every one of its R-ids reads ruled after it; F35-SITTING-RULING-ROUTE complete (session A12, worktree wt-A12, 2026-12-23)
+
+Session A12, worktree wt-A12. Cluster F35-SITTING-RULING-ROUTE#13, last open row CL-1523 (logged by A13, door lines 7ce8ac23, owner eng, ruling no). Note `research/R-CL1523-provisional-wording.md`. Build c3ad2bd0. A13's gate `scripts/mc_cl1459_ask_carrier.py` (pre-registration c37e8b2d, result e790e6dc) is reused, unchanged.
+
+**The gap (R3).** `adaptive_apex/health/governance_interval.py` `_MADE` read only 'self-ruled', 'self-resolved', 'provisionally applied' and 'RESOLVED-PROVISIONAL', so a provisional in the wording used since ledger 0766b79b never reached `alerts/rulings.py` `provisionals` or `presentation_list`. **What the mechanism does that the check does not require:** the row asks only that these be seen. The build also reads them once: a later line naming the same R-id PROVISIONAL is a reference, and 37 such lines on the live ledger would each have been a second presentation of one ruling (`research/cl1523/measure_readers.out`). It also reads them settled when the ledger records each R-id RULED, confirmed or ratified after them. Without that half, every newly visible provisional Hussain had already ruled would be asked of him again.
+
+**The build (c3ad2bd0).**
+- `provisional_rids`: the structured R-ids named beside PROVISIONAL in one clause, at most `PROV_CHARS = 80` characters apart. That is A13's gated figure, kept as gated.
+- `ledger_provisionals` walks the addenda in order and makes a provisional where the old words do, or where the line names an R-id PROVISIONAL that no earlier addendum did. The new field `Provisional.rids` holds those R-ids.
+- `_rid_confirm_hits`, `_ruled_in` and `rid_settled`: an R-id reads ruled where a verb (RULED in capitals, confirmed or ratified) has it as the nearest R-id before it. That does not count when the sentence has a waiting word or says "not ruled", or the ruling is "in part", or a negator stands just before the verb, or the verb sits inside a parenthesis opened after the id. The newest ruling must be strictly newer than the newest sentence holding the id open, so a tie reads open. `confirmed_in_ledger` settles a provisional that carries R-ids only when all of them read ruled.
+
+**Tests.**
+- `tests/test_cl1523_provisional_wording.py`: 16 collected, 16 passed. On HEAD cc2fb968, before the build, 13 collected: 10 failed and 3 passed (`research/cl1523/plants_on_head_cc2fb968.txt`). Three plants were added during the build, each from a live false settle found by the audit: the parenthesis case (addendum 1182), "RULED in part" (1717), and the same-addendum hold (1931).
+- With `tests/test_governance_interval.py`, `tests/test_cl105_presentation_route.py`, `tests/test_cl1216_addendum_date.py`, `tests/test_cl1342_emit_budget.py` and `tests/test_cl824_interval_halt_leg.py`: 53 collected, 53 passed.
+- Focused (`tools/suite_time.py focused --paths`, 2 paths, 10 files, the loop census and the store-write census added): focused: 118 collected, 118 passed (`research/cl1523/focused_build.txt`).
+
+**Measured on the live ledger** (`research/cl1523/measure_list.out`): shipped, 282 provisionals with 140 waiting; built, 327 with 118 waiting. 45 are newly listed (29 waiting, 16 already ruled). 51 that were listed as waiting now read settled by a recorded ruling of their R-id, most of them addendum 1923's batch. None are dropped. All 67 settles were read against their ruling sentence (`research/cl1523/audit_settles.out`). `assess` takes 2.0 s shipped and up to 3.8 s built.
+
+**A finding on A13's gate.** It is unchanged, GREEN on today's ledger with the shipped module, and RED with this build. K1 names 8 rows "not listed" unsettled, and every one of them is carried by a provisional the ledger now records ruled: CL-1262, CL-1403, CL-1198, CL-1263 and CL-1142 (addendum 1923), CL-1346 and CL-1184 (1926), and CL-558 (carried only by R-CL733-1, RULED at 1294). K1's "listed unsettled" holds only for a reader with no settle half. By R3 the check is not changed in the act of a build. The finding goes to amos-assistant for A13 (F345, R-CL1459-1).
+
+**Break test F35-SITTING-RULING-ROUTE#1** (`tools/breaktest_register.py`): PERFORMED, 7 evidenced, 0 skipped (the section `### Break test F35-SITTING-RULING-ROUTE#1` in `research/R-CL1523-provisional-wording.md`). It includes `research/cl_f35_wc/ast_lock_walk.out`: an AST walk of `ruling_record.py` shows every path to a working-copy write runs under `_door_lock`.
+
+**Stated limits.** An amended provisional ("R-CL897-1 AMENDED to C7") reads as a reference to its first addendum and is presented there, not separately. A sentence ruling several ids ("R-CL1108-1, ..., and R-CL1129-1 RULED") settles only the nearest. Both err toward presenting, never toward hiding.
+
+**F35 now holds no open row.** CL-1570 and CL-1571 were built at a1d0339e (addendum 1937). Their vault status cells are written in the working copy; landing them at vault HEAD waits on the waiting claims of A3 (F268) and A7 (F70) on `05-build/open-items.md` (CL-985).
+
+LEFTOVERS:
+- the CL-1570 and CL-1571 status cells are written in the vault working copy and land at vault HEAD once the A3 (F268) and A7 (F70) waiting claims on the register clear, by A12 — `LIMIT — the commit route honours the waiting claims (CL-985)`
+- A13's gate K1 reads RED on a reader with a settle half, its eight rows each carried by a provisional the ledger records ruled — `LIMIT — a finding routed to amos-assistant for A13 under R-CL1459-1, the gate is not A12's to change`
+- amended provisionals present under their first addendum, and a multi-id ruling sentence settles only its nearest id — `LIMIT — both err toward presenting, stated in research/R-CL1523-provisional-wording.md`
+
+RULINGS: none outstanding; none asked; none self-resolved. `PROV_CHARS = 80` is A13's gated figure (scripts/mc_cl1459_ask_carrier.py), not a new number.
+
+FILES. `adaptive_apex/health/governance_interval.py`, `tests/test_cl1523_provisional_wording.py`, `research/R-CL1523-provisional-wording.md`, `research/cl1523/` (measurements, audit, gate runs, plant and focused runs), `research/cl_f35_wc/ast_lock_walk.py` and `.out` (the cluster's break test), `MILESTONE_LEDGER.md` (this addendum).
