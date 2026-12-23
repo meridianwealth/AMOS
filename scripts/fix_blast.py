@@ -24,12 +24,23 @@ unclaimed question has, by definition.
 Usage:
     python scripts/fix_blast.py [--base HEAD] [--after REV | --commit SHA]
                                 [--run-on YYYY-MM-DD] [--seed 7]
-                                [--out artifacts/fix_blast/<run_on>.json]
+                                [--out artifacts/fix_blast/<run_on>_<base>-<after|wt>.json]
 F20 / CL-1088 (2026-12-07): --after REV builds the AFTER copy from a revision
 exactly as BEFORE is built; --commit SHA is --base SHA^ --after SHA. A landed
 commit on the shared trunk is blasted alone, not with every peer commit after
 it. The artifact records `after` and `after_sha` (null: the working tree).
 Writes the diff; prints the moved questions.
+
+F66 / CL-1561 (2026-12-23, session A2): the record was named by RUN DAY and
+opened with "w", so a second blast the same day (another commit, another
+session) TRUNCATED and replaced a committed record (measured: A13's
+b3dc8413 record replaced by A2's blast of e2fbe9d1, 2026-12-22). The default
+name now carries both sides (`record_name`: <run_on>_<base>-<after|wt>.json),
+and every write goes through `gate_report.write_record` (`write_result`): a
+new record is created whole, an identical re-run writes nothing, and a
+differing run never replaces an existing record - it goes to scratch and
+stderr says how to keep it. An `--out` under the artifacts folder gets the
+same guard; one elsewhere is written as before.
 """
 from __future__ import annotations
 
@@ -48,7 +59,7 @@ from typing import Dict, List, Optional
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
-from adaptive_apex.governance import git_env, repo_watch  # noqa: E402
+from adaptive_apex.governance import gate_report, git_env, repo_watch  # noqa: E402
 from adaptive_apex.health import benchmark as bm              # noqa: E402
 
 NIGHTLY = os.path.join("scripts", "run_health_checker.py")
@@ -269,6 +280,27 @@ def reading(before: Dict[str, str], after: Dict[str, str], rcs=(0, 0)) -> str:
     return ("NOT A READING: " + "; ".join(why)) if why else "READING"
 
 
+def record_name(run_on: str, base_sha: str, after_sha: Optional[str]) -> str:
+    """The default record's file name: the run day AND both sides, so two
+    blasts on one day (another commit, another session) are two records, not
+    one record replaced (F66 / CL-1561). The working tree as the AFTER side is
+    `wt`: it has no commit, and its blast is a reading of uncommitted code."""
+    return f"{run_on}_{base_sha[:8]}-{after_sha[:8] if after_sha else 'wt'}.json"
+
+
+def write_result(result: dict, out: Optional[str] = None) -> str:
+    """Write the blast `result` to `out` (default: the artifacts folder under
+    `record_name`) through `gate_report.write_record`, which never replaces an
+    existing record holding other text (S6; F66 / CL-1561). Returns the path
+    that now holds this run's text: the record, or a scratch copy when a
+    record with other text was already there."""
+    if out is None:
+        out = os.path.join(REPO, "artifacts", "fix_blast",
+                           record_name(result["run_on"], result["base_sha"], result["after_sha"]))
+    text = json.dumps(result, indent=1, sort_keys=True)
+    return str(gate_report.write_record(text, out))
+
+
 def main() -> int:
     from adaptive_apex.governance.console import utf8_stdio
     utf8_stdio()
@@ -316,10 +348,7 @@ def main() -> int:
                   "reading": reading(b, a, (rb["rc"], ra["rc"])),
                   "basis": "the real nightly on two estate copies with tonight's stores: "
                            f"code at the base revision vs {'the working tree' if args.after is None else 'the after revision ' + after_sha}"}
-        out = args.out or os.path.join(REPO, "artifacts", "fix_blast", f"{args.run_on}.json")
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        with open(out, "w", encoding="utf-8") as fh:
-            json.dump(result, fh, indent=1, sort_keys=True)
+        out = write_result(result, args.out)          # F66 / CL-1561: never over a record
         if result["reading"] != "READING":
             print(f"FIX BLAST {base_sha}: {result['reading']}")
         print(f"FIX BLAST {base_sha} -> {after_sha or 'working tree'}, run day {args.run_on}: "

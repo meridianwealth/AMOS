@@ -961,6 +961,9 @@ def redirect_records(repo: Union[str, os.PathLike] = REPO, sources=None) -> List
 #: on one that has left it.
 #: Dated 2026-11-17 (F53 / CL-747, session A10): `scenarios/gate_artifact.py`
 #: LEFT the set: its writer now goes through `durable_replace.write_text`.
+#: Dated 2026-12-23 (F66 / CL-1561, session A2): `scripts/fix_blast.py` LEFT the
+#: set: its record goes through `write_record` and its one other site (a
+#: scratch tarball) is declared in NON_RECORD_SITES.
 LEGACY_RECORD_WRITERS = frozenset((
     'adaptive_apex/alerts/ask.py', 'adaptive_apex/config.py', 'adaptive_apex/governance/evidence_snapshot.py',
     'adaptive_apex/governance/gate_report.py', 'adaptive_apex/governance/live_stores.py', 'adaptive_apex/health/backfill.py',
@@ -973,7 +976,7 @@ LEGACY_RECORD_WRITERS = frozenset((
     'scripts/daemon_manager.py', 'scripts/derive_cl65_sesoi.py', 'scripts/derive_intraday_spread_profile.py',
     'scripts/emit_register_rows.py', 'scripts/extract_arch_sections.py', 'scripts/extract_milestone_dependencies.py',
     'scripts/f23_race_triangle.py', 'scripts/fetch_and_screen_named_instruments.py', 'scripts/fetch_constituent_volume.py',
-    'scripts/fix_blast.py', 'scripts/mc_ai_governance_compare.py', 'scripts/mc_alert_value.py',
+    'scripts/mc_ai_governance_compare.py', 'scripts/mc_alert_value.py',
     'scripts/mc_alerts.py', 'scripts/mc_allocator_learning.py', 'scripts/mc_append_only_monitor.py',
     'scripts/mc_ask_dialogue.py', 'scripts/mc_ask_plants.py', 'scripts/mc_bar_latency_edge.py',
     'scripts/mc_barclose.py', 'scripts/mc_boundary_owner.py', 'scripts/mc_breadth_rulings.py',
@@ -1139,6 +1142,12 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F66 / CL-1561 (2026-12-23, A2): the blast's git-archive tarball, written inside the tempfile.mkdtemp
+    # estate copy and removed once extracted; the blast record goes only through write_record (write_result)
+    'scripts/fix_blast.py': {
+        'with open(tar, "wb") as fh:':
+            "the git-archive tarball of the BEFORE/AFTER revision, inside the blast's own tempfile.mkdtemp estate copy, removed after extraction; never a live store, never under artifacts/ (the record goes through write_record)",
+    },
     # F70 / R-F70-S4-S5 (2026-12-21, A7): the wording gate's planted cache. Each world's split, daily and
     # sidecar file is written inside a tempfile.TemporaryDirectory removed after the world is read; the record
     # goes only through write_record
