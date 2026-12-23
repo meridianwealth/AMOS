@@ -1,0 +1,10 @@
+closes with localisation: 70 reds: 230
+per red s: median 361.0 p90 7476 max 16611
+per close s: median 6903.5 p90 11083 max 17513
+verdicts: {'UNKNOWN': 65, 'PEER': 15, 'ENV': 150}
+UNKNOWN reds: n 65 seconds total 149088 share of all localisation seconds 0.297
+reds over 600 s: 95; their verdicts {'UNKNOWN': 30, 'PEER': 13, 'ENV': 52}; seconds beyond 600: 421299
+reds over 1800 s: 70; their verdicts {'UNKNOWN': 17, 'ENV': 47, 'PEER': 6}; seconds beyond 1800: 325291
+reds over 3600 s: 60; their verdicts {'UNKNOWN': 16, 'ENV': 42, 'PEER': 2}; seconds beyond 3600: 206782
+reds over 7200 s: 26; their verdicts {'ENV': 17, 'UNKNOWN': 7, 'PEER': 2}; seconds beyond 7200: 58194
+top 5: [('F45-20261201T112514Z-377-run1.txt', 'tests/test_cl1441_bare_key.py::test_plant_a_bare_FAIL_is_not_read_for_a_namesake_listing', 16611, 2, 'UNKNOWN'), ('F21-20261202T100051Z-393-run1.txt', 'tests/test_cl1382_capability_inlet.py::test_p2_every_hc_question_stamped_on_the_capability_checker_has_an_h35_class', 15407, 2, 'UNKNOWN'), ('F122-20261201T220448Z-392-run1.txt', 'tests/test_cl1382_capability_inlet.py::test_p2_every_hc_question_stamped_on_the_capability_checker_has_an_h35_class', 14300, 2, 'UNKNOWN'), ('F236-20261223T011042Z-633-run1.txt', 'tests/test_cl691_session_routing.py::test_h1_green_clean_and_line_ending_only_trees_are_silent', 11074, 1, 'ENV'), ('F150-20261120T113458Z-319-run1.txt', 'tests/test_scenario_changes.py::test_the_pin_matches_the_tree_and_every_declared_change_has_landed', 10952, 7, 'PEER')]
