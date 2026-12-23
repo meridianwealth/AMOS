@@ -4219,6 +4219,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the live tree's index disagrees with HEAD and a gate reads the index's
     # view as the committed state
     "CL-1567": "K05",
+    # the search space lacks a replicated family (carry) and the feed it needs
+    # (CL-1565 survey)
+    "CL-1568": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
