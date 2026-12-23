@@ -1,0 +1,179 @@
+{
+ "version": 1,
+ "note": "research/R-CL1564-edit-floor.md",
+ "claims": [
+  {
+   "key": "0de4d115ef6ad784",
+   "claim": "That v1 reads RED again on the fresh seeds, on the same clauses only, is consistent with Step 1's reading that those clauses misscore the unchanged arm, not the build.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "v1 RED on same clauses again; consistent with OLD misscoring",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "14cba2a19184b88d",
+   "claim": "Decision, as pre-registered at f1e07d18: GREEN. The v2 clauses, frozen, hold on two seeds neither version had run.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "Overall verdict GREEN on both unseen seeds",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "31927096b9f4fc61",
+   "claim": "O3 holds: the build (93547e82) is kept, and R-CL1564-1 goes to Hussain READY with recommendation O3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1564-edit-floor.md",
+   "why": "GREEN verified; READY handoff to Hussain unchecked",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "4141acf6f1abb881",
+   "claim": "Seed 271828: exit 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "Seed 271828 run exit 0",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "4f674804da422fc7",
+   "claim": "Record artifacts/mc_cl1564_fresh_seeds.json, output research/data/R-CL1564/mc_cl1564_fresh_seeds.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "Artifact and output txt both exist at stated paths",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "539076a938b3b25f",
+   "claim": "VERDICT v2 GREEN;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "v2 GREEN on seed 314159",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "562ca70c0cbe3899",
+   "claim": "Why not O1: the v1 clauses failed the unchanged OLD arm (Step 1), so a RED from them says nothing about the build, and reverting restores a doubling measured 40 of 40 and seen live (Lakens: the claim \"should be based on an analysis that dev",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1564/mc_cl1564_v1_seed1564.txt",
+   "why": "S1 doubling and OLD Y-missing match; live-seen unchecked",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "64756082c96dc3ec",
+   "claim": "GREEN on the fresh seeds confirms the correction on new data, which is what Lakens and Nosek each say only new data can do;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1564-edit-floor.md",
+   "why": "Lakens/Nosek characterisation only in note; sources unfetched",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "7960776ef74d6919",
+   "claim": "Added 2026-12-23 (session A15).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1564-edit-floor.md",
+   "why": "Only the research note carries the added-session label",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "7be009a5548cf6b6",
+   "claim": "Recommendation: O3. Keep the build (93547e82) on the record PROVISIONALLY, keep the v1 RED and the v2 in-sample GREEN on the record as they are, and settle the question by a fresh test: the v2 decision clauses, exactly as committed at a92ec",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1564-edit-floor.md",
+   "why": "Recommendation text exists only in research note",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "8ac2214113d70002",
+   "claim": "VERDICT v2 GREEN (\"every clause holds\");",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "v2 GREEN every clause holds on 271828",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "94487d399fcda8ce",
+   "claim": "VERDICT v1 RED, the same two clauses.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "v1 RED, same two clauses on 314159",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "ab81982593ebb580",
+   "claim": "The hindsight in choosing the v2 clauses is declared, bounded by v1's own stated intent (\"no CL-737 case lost\"), and not cured.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1564/mc_cl1564_v1_seed1564.txt",
+   "why": "v1 R24 text states 'no CL-737 case lost'",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "b1dcb91bec87a279",
+   "claim": "Why not O2 alone: its GREEN is postdiction on reused seeds (Nosek); it stands on the record but does not decide.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1564-edit-floor.md",
+   "why": "v2 reused v1 seeds; Nosek reading only in note",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "d0413c1fe2b873a3",
+   "claim": "Run 2026-12-23 (session A15), by scripts/mc_cl1564_fresh_seeds.py (ff7ffa78) on the gate under test at the pinned blob 73d2a63d (the wrapper checked it).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "Blob 73d2a63d recorded; wrapper pins it; commit names ff7ffa78",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "d05c2ab61448a7d6",
+   "claim": "Seed 314159: exit 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "Seed 314159 run exit 0",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "d315f8361b5f7f35",
+   "claim": "VERDICT v1 RED, on the same two misscored clauses as before (S4 identity;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "v1 RED citing S4 difference and Y missing",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  },
+  {
+   "key": "ff3e0354f031fcca",
+   "claim": "RED sends the build back (revert or redesign), with no further rescoring.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1564_fresh_seeds.json",
+   "why": "R24 decision: RED sends build back, clauses not rescored",
+   "run": "1b998aa8-a646-4735-a6ab-42294939ed0e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1b998aa8-a646-4735-a6ab-42294939ed0e",
+   "cost_usd": 0.3295583,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-23"
+  }
+ ]
+}
