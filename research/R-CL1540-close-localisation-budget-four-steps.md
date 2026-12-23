@@ -1,6 +1,6 @@
 # R-CL1540 — should a close's red-cause localisation have a wall-time budget? (F360 / CL-1540, carrier of CL-878's remaining work; session A13, 2026-12-23)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 The question. CL-878's build (addendum 1353, session A13) timed localisation, memoised selection and added turn hints. It left this for Hussain: *"PROPOSED to Hussain through amos-assistant, not built: a wall-time budget on a close's localisation. Beyond a set time, no new red is started and the rest read 'not located: over the time budget'."* Its LEFTOVERS: *"a new number gating CL-611's re-run is Hussain's to set"*, waiting on *"a week of phase lines"*. Those lines now exist: five weeks of them.
 
@@ -52,3 +52,17 @@ Read in full in this session by a read-only research leg (2026-12-23; rule 1833)
 **No source measures the per-probe wall-time tail in bisection**, our 70 s median against single probes of about an hour. O4's question has no external answer (grade E: worth measuring on our own record).
 
 NOT USED (full text not readable this session): Lampel et al., "When Life Gives You Oranges", ESEC/FSE 2021 (Mozilla; PDF undecodable); Lam et al., ICSE 2020 (undecodable; cited only second-hand through Berndt et al.); Ziftci and Reardon, "Who Broke the Build?", ICSE-SEIP 2017 (not fetched); Najafi, Rigby and Shang, FSE 2019 (not re-fetched); the Henderson PDFs (the HTML versions were used).
+
+## 3. Step 3 — options refined, and the recommendation
+
+**Recommendation: O4 first, with no new number now. Locate where an hour-long probe's time goes, on the record, before any budget is set. Neither O2 nor O3 is built until that reading exists.**
+
+Reasons:
+- **O2 is mis-aimed.** The long tail is one or two hour-long probes per red (step 1), so a budget on the whole localisation stops the NEXT red, not the slow probe. The time it saves depends on red order. A red not started reads the same as UNKNOWN today, which costs no information, but it also saves little where a single probe is the cost.
+- **O3 is aimed right, but a number set now would be set blind.** The sources say a bound near typical runtime MANUFACTURES failures (Berndt et al.: timeouts are 70% of flaky failures; Henderson et al. name a time limit as a cause of flakes). Our record has no measured distribution of where an hour goes: worktree, vault copy, collection, the test or contention. R1 requires the basis of a number at the moment it is proposed, and none exists yet.
+- **O4 is the gap as measured (R3).** The proposal named the gap as "localisation is long". The record says "single probes are long, for an unlocated reason". Building O2 on the first reading would be building the check, not the gap.
+
+Refinements:
+1. **The ruling asked of Hussain is narrow:** decline the whole-localisation budget (O2) as mis-aimed by the record; no number is asked now.
+2. **Engineering's O4 is a measurement, not a build of a gate:** time each probe's phases (worktree made, vault copy, pytest start, the node itself) on the existing `Cause.seconds` path, for one week of closes. If one phase dominates, the fix is to THAT phase, for example a worktree pool. If the node itself dominates, a per-probe bound becomes a numbered proposal with its basis, read as UNKNOWN or ENV and never red (git-bisect's spec; SafeRevert's reading as failure is the case to avoid).
+3. **Whatever bound comes later, a timed-out probe never reads RED** (step 2, the git-bisect skip semantics).
