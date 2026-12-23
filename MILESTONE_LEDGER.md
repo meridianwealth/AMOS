@@ -131912,3 +131912,56 @@ FILES. Build aed094e8: `adaptive_apex/execution/live_ibkr_adapter.py`,
 `research/data/R-F268-ibkr-idless-answer/plants_on_head_bd52486d.txt` (new),
 `research/data/R-F268-ibkr-idless-answer/focused_bd52486d.txt` (new). This commit:
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1977 — F74 #3 / CL-1600, CL-1628 BUILT at f2043b535: a planted T2 world reads no live cache, and a fix blast is read against the ledger text that cites it; the two reds that failed every queued close (session A6, worktree wt-A6, 2026-12-23)
+
+**The hand.** F74-STANDING-REDS-UNOWNED #3. Its rows CL-1600 and CL-1628 were logged by A6 (K12, `eng | no`). The close F74-20261214T221014Z-528 keeps its place (CL-1001). The start hook named F236 as the next cluster; that was stale (CL-1566 DONE, close -668 QUEUED). `tools/dispatch.py next` names F74 #3.
+
+**CL-1600, the gap (R3).** The row's "ENV" was wrong, and R4 clause (b) applies.
+- `scripts/t2_live_run.py` named `REPO / "data" / "cache"` literally in six reads and `REPO / "data" / "live"` in one.
+- F68 / CL-1185 (59ef49d2) added `_gbp_usd` as one of them.
+- `tests/t2_screened_world.py` promises a plant "never reads the tree's stores", but it could not redirect a literal.
+
+So `test_cost_dial`'s planted pass read the live GBPUSD through the link in the close's linked tree: 1600 / 1194.4755 = 1.3395. An unlinked worktree read nothing, giving the a-priori 1:1 and 1600.0.
+
+**CL-1600, the build.** The runner gains two seams, `CACHE_DIR` and `LIVE_DIR`. Each is `None` by default and resolved under `REPO` at call time by `_cache_dir()` and `_live_dir()`, and all seven reads go through them. A plant can now seal either way: repoint `REPO` (the F68, CL-869 and CL-1343 plants) or set the seam, which `screened_world` now does for every planted T2 world. Production paths are unchanged.
+
+What it does that the check does not require: it seals all seven cache and journal reads for every planted world, not the one GBPUSD read. It also tests that the conversion reads the seam and names an UNMEASURED basis when empty.
+
+**CL-1628, the gap.** `tests/test_fix_blast.py` read `sorted(folder.glob("*.json"))[-1]`, the last record by FILE NAME (`f236_*` sorts after `cl*`), against the text after the LAST `## Addendum`. So a session passed only while it was the ledger's last writer. b82b4862 cured it for 402a4214 until addendum 1940, and it was red again at c5213cd7b, blocking A8's F153 close. The rows it demanded were 55 `HC.governance.assignments.*` board rows, SKIPPED on both sides.
+
+**CL-1628, the build.** `scripts/fix_blast.py`:
+- `STATE_COUPLED_PREFIXES` and `state_coupled()`: the board family is set aside when it moves, appears or vanishes. It stays on the record under `set_aside` with before and after.
+- `unnamed_in_ledger(ledger_text, record_name, record)`: a record's non-state rows are checked against every `## Addendum` section that cites the record's file name, read as their union. It returns None when no section cites it.
+
+The test reads every READING record run on or after `CUTOVER = "2026-12-23"` (chosen a priori: the landing day) that way, and fails a record with rows that no section cites.
+
+What it does that the check does not require: new records are clean at the source; the reader is callable by any tool; and an uncited READING record now fails, which the old check never looked at.
+
+**Found, recorded as history.** Derived from data (36 records in `artifacts/fix_blast/` against the ledger at f18fbdb59): `cl1073_2026-12-04.json` moved `ARCH.evidence_export`, and the one section citing it does not name it. The records before CL-1068 carry no `reading`. This record is before the cutover and is not re-litigated here.
+
+**Proof.**
+- Plants, run on HEAD f18fbdb59's code:
+  - `tests/test_cost_dial.py`: the RED plant reads `assert 1280.0 == 1600.0` (the fault's shape at a planted 1.25); the seam test fails; the GREEN twin and the original pass pass (`research/data/R-CL1600/plants_on_head_f18fbdb59.txt`).
+  - `tests/test_fix_blast.py`: both plants and the per-record check fail, and the three original tests pass (`research/data/R-CL1628/plants_on_head_f18fbdb59.txt`).
+- After the build:
+  - `test_cost_dial` reads 14 collected, 13 passed, 1 deselected (before: 11, 10, 1).
+  - `test_fix_blast` reads 6 collected, 6 passed (before: 4 collected, 3 passed).
+- Baseline before the edit, the 55 T2 and blast files: 877 collected, 876 passed (the failure was CL-1628's).
+- **The first attempt regressed, and was not landed:**
+  - What happened: seams bound at import broke the plants that repoint `REPO`. Focused read 21 failed, 941 passed (`research/data/R-CL1600/focused_first_attempt_21_red.txt`).
+  - Fixed by call-time resolution: the four files plus mine read 128 passed.
+  - Skipped step (FIX_DRILL step 3, step 23's lesson): I did not search the tests for the seam they already used.
+- Focused after the fix: 962 collected, 961 passed, 1 ERROR ENV. The error is a git object write `Invalid argument` in a pytest tmp repo; `tests/test_cl1088_fix_blast_after_rev.py` reads 9/9 alone (`research/data/R-CL1600/cl1088_rerun.txt`). Live lane: 1 collected, 1 passed.
+
+**The note.** `research/R-F74-3-sealed-reds.md`.
+- Graded leg: Luo, Hariri, Eloussi, Marinov, FSE 2014, A, read in full: a shared file outside the fixture is cured by owning the state.
+- Gruber et al. 2021 (rerun remedy): not applicable, because this red is deterministic per tree.
+- Habchi et al. argue the other way. Their limit is kept: the seam points at real planted files and the conversion still runs.
+- Parry et al. is NOT USED.
+
+RULINGS: none yet. Nothing in this build waits on one, and none was self-resolved.
+
+LEFTOVERS: CL-1600's live effect on the close queue needs only this commit, because tests run from the committed head and no release is involved. `cl1073_2026-12-04.json` is a historical unnamed row, not re-litigated.
+
+FILES. `scripts/t2_live_run.py`, `scripts/fix_blast.py`, `tests/t2_screened_world.py`, `tests/test_cost_dial.py`, `tests/test_fix_blast.py`, `research/R-F74-3-sealed-reds.md`, `research/data/R-CL1600/` and `research/data/R-CL1628/` (build f2043b535); `MILESTONE_LEDGER.md` (this addendum).
