@@ -1,0 +1,3078 @@
+{
+ "summary": {
+  "live_root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+  "clusters_read": 177,
+  "clusters_with_open_rows_now": 75,
+  "clusters_with_noted_rows_subtracted": 116,
+  "kept_now": 40,
+  "kept_before": 45,
+  "flips_kept_to_not": [
+   "F68-FORWARD-COST-BASIS",
+   "F118-RELEASE-GATE-CLEARING",
+   "F119-S28-RELEASE-FLOW",
+   "F140-CLOSE-COST",
+   "F280-ACCOUNT-ID-IN-PUBLIC-TREE"
+  ],
+  "flips_whose_subtracted_rows_keep_by_structure": [
+   "F68-FORWARD-COST-BASIS"
+  ],
+  "flips_with_cluster_files_on_kept_loci": [],
+  "not_kept_now_but_files_on_kept_loci": [],
+  "not_kept_before_kept_now": []
+ },
+ "clusters": [
+  {
+   "cluster": "F01-JUDGE-VALIDATION-SET",
+   "open_now": [
+    "CL-1294"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1294: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1294: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1294: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1294: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F90-METAL-CLASS-BY-SUFFIX",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1364",
+    "CL-1512"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F02-GATES-THAT-CANNOT-FAIL",
+   "open_now": [
+    "CL-1140",
+    "CL-1163",
+    "CL-1258",
+    "CL-1271",
+    "CL-1485",
+    "CL-1487",
+    "CL-1492",
+    "CL-1493"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F03-DATA-GATE-GATES-NOTHING",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1171",
+    "CL-1483",
+    "CL-1506"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1506: its Where cell names kept code (testing/evidence_sizing)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1506: its Where cell names kept code (testing/evidence_sizing)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/compliance/shortlist.py"
+   ]
+  },
+  {
+   "cluster": "F04-SHAPE-MAP-COVERAGE",
+   "open_now": [
+    "CL-1176",
+    "CL-1177",
+    "CL-1178",
+    "CL-1565",
+    "CL-1568"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1177: Sharia screening or its claims (compliance)",
+    "CL-1568: Sharia screening or its claims (compliance, screening, sharia)"
+   ],
+   "kept_before": [
+    "CL-1177: Sharia screening or its claims (compliance)",
+    "CL-1568: Sharia screening or its claims (compliance, screening, sharia)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F05-SPAWN-ROUTE-AND-EDGE-MAP",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1090"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1090: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F06-TRIAL-REGISTRY-BLANK-SLOTS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1469",
+    "CL-1479",
+    "CL-1498"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F08-HUNT-BY-SHAPE",
+   "open_now": [
+    "CL-77",
+    "CL-975"
+   ],
+   "noted_subtracted": [
+    "CL-1555"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F10-LOOP-COST-INPUT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1006",
+    "CL-1061",
+    "CL-1080",
+    "CL-1155",
+    "CL-1460"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F11-REGIME-MODULES-UNREACHED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-782",
+    "CL-1195",
+    "CL-1370",
+    "CL-1371"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1195: its Where cell names kept code (runtime/live_)",
+    "CL-1195: Sharia screening or its claims (screened)",
+    "CL-1370: live orders or money (sizing)",
+    "CL-1371: its Where cell names kept code (_sizing.py)",
+    "CL-1371: Sharia screening or its claims (screened)",
+    "CL-1371: live orders or money (sizing)",
+    "CL-782: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1195: its Where cell names kept code (runtime/live_)",
+    "CL-1371: its Where cell names kept code (_sizing.py)"
+   ],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F13-BREADTH-AND-THEME",
+   "open_now": [
+    "CL-1398",
+    "CL-1399"
+   ],
+   "noted_subtracted": [
+    "CL-1143",
+    "CL-1144"
+   ],
+   "kept_now": [
+    "CL-1398: live orders or money (allocation)",
+    "CL-1399: its Where cell names kept code (compliance/)",
+    "CL-1399: Sharia screening or its claims (compliance)"
+   ],
+   "kept_before": [
+    "CL-1143: live orders or money (allocation)",
+    "CL-1144: its Where cell names kept code (compliance/)",
+    "CL-1144: Sharia screening or its claims (compliance)",
+    "CL-1398: live orders or money (allocation)",
+    "CL-1399: its Where cell names kept code (compliance/)",
+    "CL-1399: Sharia screening or its claims (compliance)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1144: its Where cell names kept code (compliance/)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/compliance/sharia.py",
+    "adaptive_apex/compliance/admission.py"
+   ]
+  },
+  {
+   "cluster": "F14-VENDOR-FETCH-AND-TIME",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-856",
+    "CL-984",
+    "CL-1111",
+    "CL-1113",
+    "CL-1201",
+    "CL-1217",
+    "CL-1374",
+    "CL-1517"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F16-PAPER-AND-FORWARD-EVIDENCE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1116"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/runtime/live_lifecycle.py",
+    "adaptive_apex/testing/evidence_sizing.py"
+   ]
+  },
+  {
+   "cluster": "F17-CREATION-FEEDBACK-CIRCUIT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1138",
+    "CL-1146",
+    "CL-1211",
+    "CL-1624",
+    "CL-1625"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1138: Sharia screening or its claims (screened)",
+    "CL-1211: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F18-STATISTICAL-POLICY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1112",
+    "CL-1128"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1112: live orders or money (capital)",
+    "CL-1128: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F19-LOOP-MAIN-REFACTOR",
+   "open_now": [
+    "CL-19"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F20-HEALTH-ESTATE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1141",
+    "CL-1175",
+    "CL-1213",
+    "CL-1214",
+    "CL-1247",
+    "CL-1265",
+    "CL-1273",
+    "CL-1328",
+    "CL-1339",
+    "CL-1352",
+    "CL-1353",
+    "CL-1378",
+    "CL-1419",
+    "CL-1488"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1141: live orders or money (allocation)",
+    "CL-1328: Sharia screening or its claims (screened)",
+    "CL-1339: live orders or money (order path)",
+    "CL-1352: Sharia screening or its claims (screened)",
+    "CL-1353: Sharia screening or its claims (screened)",
+    "CL-1353: live orders or money (kill switch)",
+    "CL-1378: Sharia screening or its claims (screened)",
+    "CL-1419: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F22-HARNESS-HYGIENE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1297",
+    "CL-1336"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F23-TESTING-ENGINE-LOG",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-785"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/runtime/live_bot.py",
+    "adaptive_apex/execution/live_kraken_adapter.py",
+    "adaptive_apex/runtime/order_race_harness.py"
+   ]
+  },
+  {
+   "cluster": "F25-GOV-CITED-RULINGS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-918",
+    "CL-1032"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1032: Sharia screening or its claims (screened)",
+    "CL-918: Sharia screening or its claims (sharia)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F26-ORDER-RACE-CLASSIFIER",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-810",
+    "CL-1034"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1034: tagged [LIVE PATH]",
+    "CL-1034: its Where cell names kept code (execution/live_)",
+    "CL-1034: Sharia screening or its claims (screened)",
+    "CL-810: tagged [LIVE]",
+    "CL-810: its Where cell names kept code (runtime/order_)"
+   ],
+   "structure_of_subtracted": [
+    "CL-810: tagged [LIVE]",
+    "CL-810: its Where cell names kept code (runtime/order_)",
+    "CL-1034: tagged [LIVE PATH]",
+    "CL-1034: its Where cell names kept code (execution/live_)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/runtime/order_race_harness.py"
+   ]
+  },
+  {
+   "cluster": "F27-FAULT-INTAKE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-834",
+    "CL-939",
+    "CL-942",
+    "CL-986",
+    "CL-1420"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-834: Sharia screening or its claims (screened)",
+    "CL-939: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F28-LIVE-PATH-RESIDUE",
+   "open_now": [
+    "CL-1622"
+   ],
+   "noted_subtracted": [
+    "CL-1085",
+    "CL-1109"
+   ],
+   "kept_now": [
+    "CL-1622: tagged [LIVE-PATH]",
+    "CL-1622: its Where cell names kept code (runtime/live_)",
+    "CL-1622: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1085: tagged [LIVE PATH]",
+    "CL-1085: its Where cell names kept code (runtime/live_)",
+    "CL-1109: tagged [LIVE]",
+    "CL-1109: live orders or money (live orders)",
+    "CL-1622: tagged [LIVE-PATH]",
+    "CL-1622: its Where cell names kept code (runtime/live_)",
+    "CL-1622: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1085: tagged [LIVE PATH]",
+    "CL-1085: its Where cell names kept code (runtime/live_)",
+    "CL-1109: tagged [LIVE]"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/run_live_loop.py"
+   ]
+  },
+  {
+   "cluster": "F35-SITTING-RULING-ROUTE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-876",
+    "CL-945",
+    "CL-968",
+    "CL-971",
+    "CL-995",
+    "CL-999",
+    "CL-1007",
+    "CL-1066",
+    "CL-1082",
+    "CL-1147",
+    "CL-1150",
+    "CL-1151",
+    "CL-1152",
+    "CL-1216",
+    "CL-1340",
+    "CL-1342",
+    "CL-1391",
+    "CL-1422",
+    "CL-1451",
+    "CL-1495",
+    "CL-1523",
+    "CL-1570",
+    "CL-1571"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1216: Sharia screening or its claims (screened)",
+    "CL-1342: Sharia screening or its claims (screening)",
+    "CL-1422: Sharia screening or its claims (screened)",
+    "CL-876: Sharia screening or its claims (compliance)",
+    "CL-945: Sharia screening or its claims (screened)",
+    "CL-968: Sharia screening or its claims (screened)",
+    "CL-999: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F43-TRUSTED-PREFIX-UNENFORCED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-957",
+    "CL-1115",
+    "CL-1200",
+    "CL-1266",
+    "CL-1267",
+    "CL-1500"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1115: Sharia screening or its claims (screened)",
+    "CL-1500: live orders or money (sizing)",
+    "CL-957: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F46-REGISTER-SHAPE-UNWATCHED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-788",
+    "CL-1009",
+    "CL-1014",
+    "CL-1496"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1009: Sharia screening or its claims (screened)",
+    "CL-1014: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F47-HELD-BOOK-SERIES-KEY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1293",
+    "CL-1474",
+    "CL-1480",
+    "CL-1499",
+    "CL-1508"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1293: tagged [DATA / MONEY PATH]"
+   ],
+   "structure_of_subtracted": [
+    "CL-1293: tagged [DATA / MONEY PATH]"
+   ],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F50-PASS-CANNOT-BE-REVOKED",
+   "open_now": [
+    "CL-1239",
+    "CL-1240",
+    "CL-1241",
+    "CL-1242",
+    "CL-1279",
+    "CL-1313",
+    "CL-1362",
+    "CL-1363"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1239: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1239: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F53-MILESTONE-UNSCORED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-825",
+    "CL-1122",
+    "CL-1123",
+    "CL-1124",
+    "CL-1125",
+    "CL-1126",
+    "CL-1127",
+    "CL-1157",
+    "CL-1159",
+    "CL-1160",
+    "CL-1172",
+    "CL-1173",
+    "CL-1174",
+    "CL-1182",
+    "CL-1193",
+    "CL-1219",
+    "CL-1220",
+    "CL-1221",
+    "CL-1227",
+    "CL-1253",
+    "CL-1275",
+    "CL-1276",
+    "CL-1277",
+    "CL-1337",
+    "CL-1347"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1182: live orders or money (capital)",
+    "CL-1253: live orders or money (sizing)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F57-ISUS-RESEARCH-PROXY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-813",
+    "CL-1250",
+    "CL-1343",
+    "CL-1361"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1250: Sharia screening or its claims (screened)",
+    "CL-1343: its Where cell names kept code (testing/capital_framework)",
+    "CL-1343: live orders or money (capital, live order, sizing)",
+    "CL-1361: tagged [CAPITAL / ALLOCATION]",
+    "CL-1361: its Where cell names kept code (testing/capital_framework)",
+    "CL-1361: Sharia screening or its claims (screened, sharia)",
+    "CL-1361: live orders or money (allocation, capital)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1343: its Where cell names kept code (testing/capital_framework)",
+    "CL-1361: tagged [CAPITAL / ALLOCATION]",
+    "CL-1361: its Where cell names kept code (testing/capital_framework)"
+   ],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F58-TRACKED-LIVE-STORES",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1071",
+    "CL-1072",
+    "CL-1074",
+    "CL-1203",
+    "CL-1423",
+    "CL-1428"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1071: Sharia screening or its claims (screened)",
+    "CL-1071: live orders or money (live order)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F62-BOUNDARY-OWNER-CALLERS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1269",
+    "CL-1447"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1447: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F66-ARTIFACT-RECORDS-UNGUARDED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1237",
+    "CL-1561"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F67-LIBRARY-RULE-FIDELITY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1131",
+    "CL-1132",
+    "CL-1133",
+    "CL-1295"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F68-FORWARD-COST-BASIS",
+   "open_now": [
+    "CL-1484"
+   ],
+   "noted_subtracted": [
+    "CL-1102",
+    "CL-1185",
+    "CL-1192",
+    "CL-1197",
+    "CL-1272"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1185: live orders or money (live order, notional)",
+    "CL-1192: tagged [DATA / SIZING]",
+    "CL-1192: live orders or money (capital, notional, sizing)",
+    "CL-1197: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1197: live orders or money (live order, notional)",
+    "CL-1272: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1192: tagged [DATA / SIZING]",
+    "CL-1197: its Where cell names kept code (testing/t2_live_gate)"
+   ],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F71-PERMISSION-OWNERS-DISAGREE",
+   "open_now": [
+    "CL-221",
+    "CL-789"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-221: tagged [COMPLIANCE]",
+    "CL-221: its Where cell names kept code (compliance/)",
+    "CL-221: Sharia screening or its claims (aaoifi, compliance, compliant, shari'ah)",
+    "CL-221: live orders or money (real money)",
+    "CL-789: tagged [COMPLIANCE]",
+    "CL-789: its Where cell names kept code (compliance/)",
+    "CL-789: Sharia screening or its claims (compliance, sharia)"
+   ],
+   "kept_before": [
+    "CL-221: tagged [COMPLIANCE]",
+    "CL-221: its Where cell names kept code (compliance/)",
+    "CL-221: Sharia screening or its claims (aaoifi, compliance, compliant, shari'ah)",
+    "CL-221: live orders or money (real money)",
+    "CL-789: tagged [COMPLIANCE]",
+    "CL-789: its Where cell names kept code (compliance/)",
+    "CL-789: Sharia screening or its claims (compliance, sharia)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/compliance/sharia.py",
+    "data/compliance/authority_signoff.json"
+   ]
+  },
+  {
+   "cluster": "F72-FILL-CAPTURE-UNSCHEDULED",
+   "open_now": [
+    "CL-992",
+    "CL-1017",
+    "CL-1036",
+    "CL-1106"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1017: its Where cell names kept code (runtime/live_)",
+    "CL-1036: Sharia screening or its claims (screened)",
+    "CL-1106: tagged [LIVE]",
+    "CL-992: its Where cell names kept code (runtime/live_)",
+    "CL-992: live orders or money (live order)"
+   ],
+   "kept_before": [
+    "CL-1017: its Where cell names kept code (runtime/live_)",
+    "CL-1036: Sharia screening or its claims (screened)",
+    "CL-1106: tagged [LIVE]",
+    "CL-992: its Where cell names kept code (runtime/live_)",
+    "CL-992: live orders or money (live order)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F74-STANDING-REDS-UNOWNED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1628",
+    "CL-1600"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F79-VENUE-FILL-FIELDS",
+   "open_now": [
+    "CL-1350"
+   ],
+   "noted_subtracted": [
+    "CL-1145",
+    "CL-1351",
+    "CL-1434"
+   ],
+   "kept_now": [
+    "CL-1350: live orders or money (notional)"
+   ],
+   "kept_before": [
+    "CL-1145: Sharia screening or its claims (screened)",
+    "CL-1145: live orders or money (notional)",
+    "CL-1350: live orders or money (notional)",
+    "CL-1351: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/execution/live_ibkr_adapter.py"
+   ]
+  },
+  {
+   "cluster": "F85-US-REALTIME-ENTITLEMENT",
+   "open_now": [
+    "CL-741",
+    "CL-797",
+    "CL-1044",
+    "CL-1455"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F91-SESSION-ACCOUNTABILITY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-908",
+    "CL-982",
+    "CL-983",
+    "CL-985",
+    "CL-1000",
+    "CL-1002"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1002: Sharia screening or its claims (screened)",
+    "CL-908: Sharia screening or its claims (screened)",
+    "CL-983: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F94-ROLL-READS-PRINT-BOUNCE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-331"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F95-PAPER-FX-NOTIONAL-FREE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-801"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-801: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F98-IN-PLACE-STORE-WRITES",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1418",
+    "CL-1475",
+    "CL-1486"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F101-SIZER-OMITS-DEPLOYED-FLAT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1039",
+    "CL-1183",
+    "CL-1384"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1039: tagged [SIZER]",
+    "CL-1039: its Where cell names kept code (testing/evidence_sizing)",
+    "CL-1039: Sharia screening or its claims (screened)",
+    "CL-1183: live orders or money (allocation, capital, sizing)",
+    "CL-1384: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1039: tagged [SIZER]",
+    "CL-1039: its Where cell names kept code (testing/evidence_sizing)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/testing/evidence_sizing.py"
+   ]
+  },
+  {
+   "cluster": "F103-CACHE-PAIR-JOINT-READ",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-807"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F104-NO-BACKUP",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-974",
+    "CL-1038",
+    "CL-1073",
+    "CL-1105",
+    "CL-1198",
+    "CL-1429"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1038: Sharia screening or its claims (screened)",
+    "CL-974: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F107-CODE-IDENTITY",
+   "open_now": [
+    "CL-1238",
+    "CL-1281",
+    "CL-1354"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F108-ENVIRONMENT-PINS",
+   "open_now": [
+    "CL-1243",
+    "CL-1355"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1243: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1243: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F109-ADOPT-AUTHORITY",
+   "open_now": [
+    "CL-1244"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1244: live orders or money (capital, order sender)"
+   ],
+   "kept_before": [
+    "CL-1244: live orders or money (capital, order sender)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F115-BASKET-PAPER-ROUTE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-401"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-401: Sharia screening or its claims (screening)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F117-STAGE-CENSUS-RECEIPTS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1507"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F118-RELEASE-GATE-CLEARING",
+   "open_now": [
+    "CL-1092",
+    "CL-1094",
+    "CL-1096",
+    "CL-1097",
+    "CL-1098",
+    "CL-1100",
+    "CL-1148",
+    "CL-1149",
+    "CL-1218",
+    "CL-1261",
+    "CL-1468",
+    "CL-1470",
+    "CL-1471",
+    "CL-1511",
+    "CL-1627"
+   ],
+   "noted_subtracted": [
+    "CL-932",
+    "CL-956",
+    "CL-990",
+    "CL-1021",
+    "CL-1022",
+    "CL-1023",
+    "CL-1024",
+    "CL-1059",
+    "CL-1078",
+    "CL-1084",
+    "CL-1093",
+    "CL-1095",
+    "CL-1099",
+    "CL-1446",
+    "CL-1452"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1078: Sharia screening or its claims (screened)",
+    "CL-1446: Sharia screening or its claims (screened)",
+    "CL-956: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F119-S28-RELEASE-FLOW",
+   "open_now": [
+    "CL-1298",
+    "CL-1302",
+    "CL-1303"
+   ],
+   "noted_subtracted": [
+    "CL-953",
+    "CL-960",
+    "CL-1027",
+    "CL-1031"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1027: Sharia screening or its claims (screened)",
+    "CL-1031: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F120-NIGHTLY-OVER-ITS-LIMIT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1029"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F121-AGENT-LAW-HOOKS",
+   "open_now": [
+    "CL-1204",
+    "CL-1386",
+    "CL-1387",
+    "CL-1395"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1395: Sharia screening or its claims (screened)"
+   ],
+   "kept_before": [
+    "CL-1395: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F128-UNPRICED-T2-REGISTRATIONS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1020",
+    "CL-1461"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1020: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F130-F59-GATE-REGISTRATION",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1194",
+    "CL-1385"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1194: live orders or money (sizing)",
+    "CL-1385: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F131-INTRADAY-HORIZON",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1130",
+    "CL-1179"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F139-SUITE-TIME-ONE-RUNNER",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1251",
+    "CL-1252",
+    "CL-1329",
+    "CL-1504"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F140-CLOSE-COST",
+   "open_now": [
+    "CL-1103",
+    "CL-1104",
+    "CL-1390"
+   ],
+   "noted_subtracted": [
+    "CL-676",
+    "CL-689",
+    "CL-706",
+    "CL-720",
+    "CL-731",
+    "CL-857",
+    "CL-861",
+    "CL-862",
+    "CL-1091"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-689: Sharia screening or its claims (screened)",
+    "CL-706: Sharia screening or its claims (screened)",
+    "CL-720: Sharia screening or its claims (screened)",
+    "CL-731: Sharia screening or its claims (screened)",
+    "CL-857: Sharia screening or its claims (screened)",
+    "CL-861: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F149-AGENT-ROLE-REGISTRY",
+   "open_now": [
+    "CL-616",
+    "CL-1548"
+   ],
+   "noted_subtracted": [
+    "CL-690",
+    "CL-763",
+    "CL-1062",
+    "CL-1077",
+    "CL-1153",
+    "CL-1212",
+    "CL-1215",
+    "CL-1274",
+    "CL-1327",
+    "CL-1341",
+    "CL-1373"
+   ],
+   "kept_now": [
+    "CL-1548: Sharia screening or its claims (compliance, sharia)"
+   ],
+   "kept_before": [
+    "CL-1327: live orders or money (capital)",
+    "CL-1373: Sharia screening or its claims (screened)",
+    "CL-1548: Sharia screening or its claims (compliance, sharia)",
+    "CL-690: Sharia screening or its claims (screened)",
+    "CL-763: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F160-LIVE-DISPATCHER",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1439",
+    "CL-1448",
+    "CL-1491"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F168-TRADING-FIRST",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1158",
+    "CL-1377"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1158: Sharia screening or its claims (screened)",
+    "CL-1377: Sharia screening or its claims (screened)",
+    "CL-1377: live orders or money (live orders, order sender)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F171-SESSION-ROUTING-REMAINDER",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-691"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F177-PAPER-TEST-LOG-RESIDUE",
+   "open_now": [
+    "CL-702"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F182-LIVE-DISK-UNWATCHED",
+   "open_now": [
+    "CL-1467",
+    "CL-1519"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F193-GATE-MEASUREMENT-UNCALLED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1139",
+    "CL-1210"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F199-PIT-REPLAY-PROOFS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1070"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F200-MULTI-WRITER-APPEND-CENSUS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1396"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1396: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F203-ARCH-RATIFICATIONS-UNRULED",
+   "open_now": [
+    "CL-1089",
+    "CL-1264"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "F203-ARCH-RATIFICATIONS-UNRULED is F203, the ARCH-06 ratifications he kept",
+    "CL-1264: live orders or money (order path)"
+   ],
+   "kept_before": [
+    "F203-ARCH-RATIFICATIONS-UNRULED is F203, the ARCH-06 ratifications he kept",
+    "CL-1264: live orders or money (order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F204-KILL-SCOPE-UNCONSULTED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-796",
+    "CL-885",
+    "CL-886",
+    "CL-887",
+    "CL-889"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-796: tagged [LIVE]",
+    "CL-796: its Where cell names kept code (runtime/kill_)",
+    "CL-796: live orders or money (kill switch)",
+    "CL-885: tagged [LIVE]",
+    "CL-885: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-885: Sharia screening or its claims (screened)",
+    "CL-885: live orders or money (kill switch, kill-switch, live order)",
+    "CL-886: tagged [LIVE]",
+    "CL-886: its Where cell names kept code (runtime/kill_)",
+    "CL-886: Sharia screening or its claims (screened)",
+    "CL-886: live orders or money (kill switch)",
+    "CL-887: tagged [LIVE]",
+    "CL-887: live orders or money (kill-switch, notional, order sender)",
+    "CL-889: tagged [LIVE]",
+    "CL-889: its Where cell names kept code (run_live_)",
+    "CL-889: Sharia screening or its claims (screened)",
+    "CL-889: live orders or money (kill switch)"
+   ],
+   "structure_of_subtracted": [
+    "CL-796: tagged [LIVE]",
+    "CL-796: its Where cell names kept code (runtime/kill_)",
+    "CL-885: tagged [LIVE]",
+    "CL-885: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-886: tagged [LIVE]",
+    "CL-886: its Where cell names kept code (runtime/kill_)",
+    "CL-887: tagged [LIVE]",
+    "CL-889: tagged [LIVE]",
+    "CL-889: its Where cell names kept code (run_live_)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/runtime/kill_switch.py",
+    "scripts/run_live_loop.py"
+   ]
+  },
+  {
+   "cluster": "F208-ATTENTION-INDEX-SURROGATE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-729"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F213-PRICEABLE-SPAN",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-779"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-774",
+    "CL-1030",
+    "CL-1063",
+    "CL-1065"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1030: Sharia screening or its claims (screened)",
+    "CL-1063: Sharia screening or its claims (screened)",
+    "CL-1065: Sharia screening or its claims (screening)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F230-REJECTED-CELL-OUTCOMES",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-880",
+    "CL-1003",
+    "CL-1016",
+    "CL-1556"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1003: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F231-BREAKTEST-LENS-UNWRITTEN",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-881",
+    "CL-1033"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1033: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F232-COMMIT-STARVATION",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-991"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-991: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F233-CLOSE-LOCALISATION-COST",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-878",
+    "CL-1348"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F234-LIVE-LANE-UNCHECKED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-837"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F235-EXECUTION-DELAY-REFRESH",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-869"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-869: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F236-R24-SIM-LEG-FROM-WORDS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1518",
+    "CL-1551",
+    "CL-1566",
+    "CL-1524"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F238-WC-HEAD-DISAGREE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-890",
+    "CL-1222",
+    "CL-1563",
+    "CL-1626"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1222: Sharia screening or its claims (sharia)",
+    "CL-1222: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F241-CLOSE-READS-ITS-ENVIRONMENT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-899",
+    "CL-900"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F244-PYTEST-SHARED-BASETEMP",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-915"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F246-RULED-BEHAVIOUR-UNPLANTED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-920",
+    "CL-925",
+    "CL-934",
+    "CL-1054",
+    "CL-1055",
+    "CL-1326",
+    "CL-1382",
+    "CL-1389",
+    "CL-1421"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1326: Sharia screening or its claims (screened)",
+    "CL-1382: Sharia screening or its claims (screened)",
+    "CL-1421: Sharia screening or its claims (screened)",
+    "CL-934: its Where cell names kept code (testing/capital_framework)",
+    "CL-934: Sharia screening or its claims (screened)",
+    "CL-934: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [
+    "CL-934: its Where cell names kept code (testing/capital_framework)"
+   ],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
+   "open_now": [
+    "CL-1603"
+   ],
+   "noted_subtracted": [
+    "CL-1466",
+    "CL-1521"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F249-ASK-READINESS-UNREADABLE-NO-CURE",
+   "open_now": [
+    "CL-1079",
+    "CL-1388",
+    "CL-1505",
+    "CL-1602"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F250-IDLE-SESSION-WAKE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-926",
+    "CL-940"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F251-COPY-ARTIFACTS-UNCOPIED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-931",
+    "CL-950"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F252-HANDSOFF-LAUNCHER",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1553",
+    "CL-1558"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F253-MOVED-REFUSAL-OUTSIDE-TURN",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-872"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F256-RULED-BEHAVIOUR-RESIDUE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1296",
+    "CL-1472"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F257-CLOSE-QUEUE-BACKLOG",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-946",
+    "CL-1081",
+    "CL-1087",
+    "CL-1223",
+    "CL-1637"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1081: Sharia screening or its claims (screened)",
+    "CL-1223: live orders or money (order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F258-DATA-GATE-CAN-TEST-CONSTANT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-949"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F259-PREREG-CRITERION-INFEASIBLE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-951"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F263-FIGURE-CHECK-WEEK-EXIT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-989"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F265-QUEUED-CLOSE-REOPEN-ROUTE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1489"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F268-LIVE-ORDER-PATH-RESIDUE",
+   "open_now": [
+    "CL-1107",
+    "CL-1118",
+    "CL-1121",
+    "CL-1164",
+    "CL-1165",
+    "CL-1167",
+    "CL-1181",
+    "CL-1207",
+    "CL-1259",
+    "CL-1260",
+    "CL-1299",
+    "CL-1300",
+    "CL-1301",
+    "CL-1331",
+    "CL-1334",
+    "CL-1338",
+    "CL-1497",
+    "CL-1559",
+    "CL-1599"
+   ],
+   "noted_subtracted": [
+    "CL-809",
+    "CL-1075"
+   ],
+   "kept_now": [
+    "CL-1107: tagged [LIVE]",
+    "CL-1107: its Where cell names kept code (execution/live_)",
+    "CL-1107: live orders or money (capital)",
+    "CL-1118: tagged [LIVE]",
+    "CL-1118: live orders or money (capital)",
+    "CL-1121: tagged [LIVE]",
+    "CL-1121: live orders or money (capital)",
+    "CL-1164: its Where cell names kept code (run_live_)",
+    "CL-1165: tagged [LIVE]",
+    "CL-1165: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1165: live orders or money (notional, order path)",
+    "CL-1167: tagged [COMPLIANCE]",
+    "CL-1167: its Where cell names kept code (compliance/)",
+    "CL-1167: Sharia screening or its claims (compliance, screening, sharia)",
+    "CL-1167: live orders or money (capital, kill switch, notional, order path)",
+    "CL-1181: tagged [LIVE]",
+    "CL-1181: live orders or money (kill switch, kill-switch)",
+    "CL-1207: tagged [LIVE]",
+    "CL-1207: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1207: live orders or money (kill switch, kill switches, notional)",
+    "CL-1259: tagged [SIZING]",
+    "CL-1259: its Where cell names kept code (testing/capital_framework)",
+    "CL-1259: live orders or money (sizing)",
+    "CL-1260: tagged [LIVE]",
+    "CL-1260: its Where cell names kept code (execution/live_)",
+    "CL-1260: live orders or money (capital, live order, notional)",
+    "CL-1299: tagged [LIVE]",
+    "CL-1299: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1299: live orders or money (kill switch, notional)",
+    "CL-1300: tagged [LIVE]",
+    "CL-1300: live orders or money (order path, real money)",
+    "CL-1301: tagged [LIVE]",
+    "CL-1301: live orders or money (kill-switch)",
+    "CL-1331: tagged [LIVE]",
+    "CL-1331: its Where cell names kept code (execution/live_)",
+    "CL-1334: tagged [LIVE]",
+    "CL-1334: live orders or money (kill switch)",
+    "CL-1338: tagged [LIVE]",
+    "CL-1338: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1497: tagged [LIVE]",
+    "CL-1497: live orders or money (live order, venue order)",
+    "CL-1559: tagged [LIVE]",
+    "CL-1559: its Where cell names kept code (execution/order_session)",
+    "CL-1559: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1075: tagged [LIVE PATH]",
+    "CL-1075: its Where cell names kept code (runtime/live_)",
+    "CL-1075: Sharia screening or its claims (screened)",
+    "CL-1107: tagged [LIVE]",
+    "CL-1107: its Where cell names kept code (execution/live_)",
+    "CL-1107: live orders or money (capital)",
+    "CL-1118: tagged [LIVE]",
+    "CL-1118: live orders or money (capital)",
+    "CL-1121: tagged [LIVE]",
+    "CL-1121: live orders or money (capital)",
+    "CL-1164: its Where cell names kept code (run_live_)",
+    "CL-1165: tagged [LIVE]",
+    "CL-1165: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1165: live orders or money (notional, order path)",
+    "CL-1167: tagged [COMPLIANCE]",
+    "CL-1167: its Where cell names kept code (compliance/)",
+    "CL-1167: Sharia screening or its claims (compliance, screening, sharia)",
+    "CL-1167: live orders or money (capital, kill switch, notional, order path)",
+    "CL-1181: tagged [LIVE]",
+    "CL-1181: live orders or money (kill switch, kill-switch)",
+    "CL-1207: tagged [LIVE]",
+    "CL-1207: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1207: live orders or money (kill switch, kill switches, notional)",
+    "CL-1259: tagged [SIZING]",
+    "CL-1259: its Where cell names kept code (testing/capital_framework)",
+    "CL-1259: live orders or money (sizing)",
+    "CL-1260: tagged [LIVE]",
+    "CL-1260: its Where cell names kept code (execution/live_)",
+    "CL-1260: live orders or money (capital, live order, notional)",
+    "CL-1299: tagged [LIVE]",
+    "CL-1299: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1299: live orders or money (kill switch, notional)",
+    "CL-1300: tagged [LIVE]",
+    "CL-1300: live orders or money (order path, real money)",
+    "CL-1301: tagged [LIVE]",
+    "CL-1301: live orders or money (kill-switch)",
+    "CL-1331: tagged [LIVE]",
+    "CL-1331: its Where cell names kept code (execution/live_)",
+    "CL-1334: tagged [LIVE]",
+    "CL-1334: live orders or money (kill switch)",
+    "CL-1338: tagged [LIVE]",
+    "CL-1338: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1497: tagged [LIVE]",
+    "CL-1497: live orders or money (live order, venue order)",
+    "CL-1559: tagged [LIVE]",
+    "CL-1559: its Where cell names kept code (execution/order_session)",
+    "CL-1559: live orders or money (capital)",
+    "CL-809: tagged [LIVE]",
+    "CL-809: its Where cell names kept code (runtime/live_)",
+    "CL-809: live orders or money (live order)"
+   ],
+   "structure_of_subtracted": [
+    "CL-809: tagged [LIVE]",
+    "CL-809: its Where cell names kept code (runtime/live_)",
+    "CL-1075: tagged [LIVE PATH]",
+    "CL-1075: its Where cell names kept code (runtime/live_)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/runtime/live_bot.py",
+    "adaptive_apex/execution/live_ibkr_adapter.py"
+   ]
+  },
+  {
+   "cluster": "F267-PRIVILEGED-TEMP-ENTRY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1041"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F272-FOUR-STEP-ENFORCEMENT-GAP",
+   "open_now": [
+    "CL-1051",
+    "CL-1550"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1550: live orders or money (capital, live order, live orders, notional)"
+   ],
+   "kept_before": [
+    "CL-1550: live orders or money (capital, live order, live orders, notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F273-RULED-NOT-APPLIED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1045"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F274-NIGHTLY-SCRATCH-UNREMOVABLE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1049"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F276-SWING-HELDOUT-LESSONS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1076"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1076: live orders or money (notional, sizing)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F277-D-GATE-CALIBRATION",
+   "open_now": [
+    "CL-1513"
+   ],
+   "noted_subtracted": [
+    "CL-1086"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F280-ACCOUNT-ID-IN-PUBLIC-TREE",
+   "open_now": [
+    "CL-1629",
+    "CL-1638"
+   ],
+   "noted_subtracted": [
+    "CL-1129"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1129: live orders or money (live order)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F283-ROUTER-MATURATION-UNREACHABLE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1134",
+    "CL-1137",
+    "CL-1401",
+    "CL-1443",
+    "CL-1458"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1458: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F281-PROVENANCE-VENUE-LABEL",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1154",
+    "CL-1381"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1381: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F285-ALERT-INCIDENT-LIFECYCLE",
+   "open_now": [
+    "CL-1224",
+    "CL-1225",
+    "CL-1226",
+    "CL-1280",
+    "CL-1356"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F287-SENSITIVITY-LEG-UNRESOLVABLE",
+   "open_now": [
+    "CL-1232"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F288-CONFIG-KEYS-UNCONSUMED",
+   "open_now": [
+    "CL-1233",
+    "CL-1325"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1233: Sharia screening or its claims (compliance)",
+    "CL-1233: live orders or money (kill switch)"
+   ],
+   "kept_before": [
+    "CL-1233: Sharia screening or its claims (compliance)",
+    "CL-1233: live orders or money (kill switch)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F289-SHORTFALL-SIDE-BLIND",
+   "open_now": [
+    "CL-1234"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1234: live orders or money (notional)"
+   ],
+   "kept_before": [
+    "CL-1234: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F290-DRAWDOWN-NONPOSITIVE-EQUITY",
+   "open_now": [
+    "CL-1235"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F291-BUCKET-COST-IGNORED",
+   "open_now": [
+    "CL-1236"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F292-EVIDENCE-EXPIRY-TEXT-TIME",
+   "open_now": [
+    "CL-1245"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1245: live orders or money (order path)"
+   ],
+   "kept_before": [
+    "CL-1245: live orders or money (order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F293-CREDENTIAL-SCOPE",
+   "open_now": [
+    "CL-1246"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1246: live orders or money (deposit, order path)"
+   ],
+   "kept_before": [
+    "CL-1246: live orders or money (deposit, order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F294-CLOSURE-REPROBE-UNEXECUTED",
+   "open_now": [
+    "CL-1284"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F295-FIXED-NOT-ADOPTED",
+   "open_now": [
+    "CL-1285"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F296-READ-COMMAND-STARTS-RUNNER",
+   "open_now": [
+    "CL-1286"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F297-VENDOR-DATA-RIGHTS",
+   "open_now": [
+    "CL-1287"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F298-HOST-CLOCK-UNRECORDED",
+   "open_now": [
+    "CL-1288"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1288: its Where cell names kept code (runtime/live_)",
+    "CL-1288: live orders or money (live order)"
+   ],
+   "kept_before": [
+    "CL-1288: its Where cell names kept code (runtime/live_)",
+    "CL-1288: live orders or money (live order)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F299-HELPER-ASSUMES-INPUT-SHAPE",
+   "open_now": [
+    "CL-1289"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F300-CROSS-VALIDATION-PATHS",
+   "open_now": [
+    "CL-1304"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F301-MULTIPLE-TESTING-DEPTH",
+   "open_now": [
+    "CL-1305",
+    "CL-1306"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1306: live orders or money (kelly)"
+   ],
+   "kept_before": [
+    "CL-1306: live orders or money (kelly)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F302-PERFORMANCE-RESAMPLING",
+   "open_now": [
+    "CL-1307",
+    "CL-1308",
+    "CL-1309"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F303-STRESS-SCENARIOS",
+   "open_now": [
+    "CL-1310",
+    "CL-1311"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1311: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1311: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F304-CAPACITY-IMPACT",
+   "open_now": [
+    "CL-1312"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1312: live orders or money (notional)"
+   ],
+   "kept_before": [
+    "CL-1312: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F305-LIVE-CHAMPION-CHALLENGER",
+   "open_now": [
+    "CL-1314"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1314: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1314: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F306-COMPLEXITY-PENALTY",
+   "open_now": [
+    "CL-1315"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F307-TEST-TOOLCHAIN",
+   "open_now": [
+    "CL-1316",
+    "CL-1317",
+    "CL-1318",
+    "CL-1319",
+    "CL-1320",
+    "CL-1321"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1320: its Where cell names kept code (runtime/order_)"
+   ],
+   "kept_before": [
+    "CL-1320: its Where cell names kept code (runtime/order_)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F308-ENGINE-ORACLES",
+   "open_now": [
+    "CL-1322",
+    "CL-1323",
+    "CL-1324"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F309-T1-COMMON-MODE-INPUTS",
+   "open_now": [
+    "CL-1358"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1358: Sharia screening or its claims (compliance, screening)"
+   ],
+   "kept_before": [
+    "CL-1358: Sharia screening or its claims (compliance, screening)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F310-COST-SCAN-BLIND",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1359"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1359: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F311-S39-T10-BOUNDARY",
+   "open_now": [
+    "CL-1360"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F312-INTAKE-IDENTITY-WITNESS",
+   "open_now": [
+    "CL-1365"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F315-FILL-RECEIPT-UNRECONCILED",
+   "open_now": [
+    "CL-1368"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1368: live orders or money (notional)"
+   ],
+   "kept_before": [
+    "CL-1368: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F316-COST-GUARD-PREMISE-STALE",
+   "open_now": [
+    "CL-1369"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1369: live orders or money (notional)"
+   ],
+   "kept_before": [
+    "CL-1369: live orders or money (notional)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F317-FRAMEWORK-UNIT-FEASIBILITY",
+   "open_now": [
+    "CL-1379"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1379: tagged [CAPITAL / ALLOCATION]",
+    "CL-1379: its Where cell names kept code (testing/capital_framework)",
+    "CL-1379: live orders or money (allocation, capital, notional, order path)"
+   ],
+   "kept_before": [
+    "CL-1379: tagged [CAPITAL / ALLOCATION]",
+    "CL-1379: its Where cell names kept code (testing/capital_framework)",
+    "CL-1379: live orders or money (allocation, capital, notional, order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/testing/capital_framework.py"
+   ]
+  },
+  {
+   "cluster": "F318-FABRIC-CLOCKS-UNRATIFIED",
+   "open_now": [
+    "CL-1392"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F319-REPEATED-BAR-STAMPS",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1393"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1393: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F320-T1-EQUITY-UNMARKED-STEP",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1397"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1397: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F321-INDEX-EXTRACTABILITY-UNMEASURED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1440"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F322-TABLE-CUT-BY-VOLATILITY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1403",
+    "CL-1426"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1403: Sharia screening or its claims (lookthrough)",
+    "CL-1426: Sharia screening or its claims (screened)",
+    "CL-1426: live orders or money (allocation)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F324-COLD-START-CLASS-KEY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1404"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F325-EXPIRED-APPROVAL-TO-CREATION",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1405"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1405: Sharia screening or its claims (screened, sharia)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F326-UNMETERED-COST-AS-ZERO",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1406"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1406: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F327-ATTENTION-LADDER-UNWIRED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1407",
+    "CL-1408",
+    "CL-1409",
+    "CL-1410",
+    "CL-1494"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1407: live orders or money (allocation)",
+    "CL-1408: Sharia screening or its claims (screening, sharia)",
+    "CL-1408: live orders or money (allocation)",
+    "CL-1410: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F330-SHADOW-SLICE-OFF-PREREG",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1411",
+    "CL-1435"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F331-VINDICATION-INPUTS-UNWRITTEN",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1412"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F332-FAMILY-QUOTA-UNSPENT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1413"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1413: Sharia screening or its claims (riba, screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F333-PRESENCE-ATTEMPT-IDENTITY",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1414"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F335-HANDOFF-SPAWN-DATE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1415"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F336-CREATION-OFF-TABLE-SOURCE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1416",
+    "CL-1431",
+    "CL-1432"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1432: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F337-DAILY-FIELD-READ",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1268",
+    "CL-1290"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F323-TABLE-ROW-PROVENANCE",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1417"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1417: Sharia screening or its claims (screened)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F339-VARIANT-CAP-COUNTS-UNTRIED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1349"
+   ],
+   "kept_now": [],
+   "kept_before": [
+    "CL-1349: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F338-COLD-START-SEED-UNRECORDED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1427"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F341-INDEX-CROWDING-ABSENT",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1436"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F342-TABLE-SAMPLE-UNDRAWN",
+   "open_now": [
+    "CL-1444"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F343-VENDOR-KEPT-KINDS",
+   "open_now": [
+    "CL-979",
+    "CL-1383",
+    "CL-1450",
+    "CL-1156"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1383: tagged [CAPITAL / ALLOCATION]",
+    "CL-1383: its Where cell names kept code (testing/capital_framework)",
+    "CL-1383: live orders or money (allocation, capital, live order)",
+    "CL-1450: live orders or money (live order)",
+    "CL-979: tagged [LIVE PATH]"
+   ],
+   "kept_before": [
+    "CL-1383: tagged [CAPITAL / ALLOCATION]",
+    "CL-1383: its Where cell names kept code (testing/capital_framework)",
+    "CL-1383: live orders or money (allocation, capital, live order)",
+    "CL-1450: live orders or money (live order)",
+    "CL-979: tagged [LIVE PATH]"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/testing/capital_framework.py"
+   ]
+  },
+  {
+   "cluster": "F344-KRAKEN-AOP-DEPOSIT",
+   "open_now": [
+    "CL-778"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-778: live orders or money (deposit, fiat)"
+   ],
+   "kept_before": [
+    "CL-778: live orders or money (deposit, fiat)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F345-SETTLED-RESIDUAL-BACKLOG",
+   "open_now": [
+    "CL-1459",
+    "CL-1514",
+    "CL-1515",
+    "CL-1516",
+    "CL-1526",
+    "CL-1529",
+    "CL-1531",
+    "CL-1532",
+    "CL-1533",
+    "CL-1537",
+    "CL-1538",
+    "CL-1539",
+    "CL-1542",
+    "CL-1543",
+    "CL-1545",
+    "CL-1546",
+    "CL-1547",
+    "CL-1562",
+    "CL-1575",
+    "CL-1576",
+    "CL-1578",
+    "CL-1580",
+    "CL-1581",
+    "CL-1582",
+    "CL-1583",
+    "CL-1584",
+    "CL-1585",
+    "CL-1588",
+    "CL-1589",
+    "CL-1590",
+    "CL-1591",
+    "CL-1592",
+    "CL-1593",
+    "CL-1594",
+    "CL-1595",
+    "CL-1596",
+    "CL-1597",
+    "CL-1598",
+    "CL-1605",
+    "CL-1606",
+    "CL-1607",
+    "CL-1609",
+    "CL-1610",
+    "CL-1611",
+    "CL-1612",
+    "CL-1613",
+    "CL-1614",
+    "CL-1616",
+    "CL-1618",
+    "CL-1619",
+    "CL-1620",
+    "CL-1621",
+    "CL-1634"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1514: Sharia screening or its claims (screened)",
+    "CL-1515: Sharia screening or its claims (screened)",
+    "CL-1516: Sharia screening or its claims (screened)",
+    "CL-1592: Sharia screening or its claims (sharia)",
+    "CL-1620: Sharia screening or its claims (screening)"
+   ],
+   "kept_before": [
+    "CL-1514: Sharia screening or its claims (screened)",
+    "CL-1515: Sharia screening or its claims (screened)",
+    "CL-1516: Sharia screening or its claims (screened)",
+    "CL-1592: Sharia screening or its claims (sharia)",
+    "CL-1620: Sharia screening or its claims (screening)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F360-SETTLED-RESIDUAL-ASKS",
+   "open_now": [
+    "CL-1525",
+    "CL-1527",
+    "CL-1528",
+    "CL-1530",
+    "CL-1534",
+    "CL-1535",
+    "CL-1536",
+    "CL-1540",
+    "CL-1541",
+    "CL-1544",
+    "CL-1574",
+    "CL-1577",
+    "CL-1579",
+    "CL-1586",
+    "CL-1587",
+    "CL-1608",
+    "CL-1615",
+    "CL-1617",
+    "CL-1639",
+    "CL-1640",
+    "CL-1641",
+    "CL-1642",
+    "CL-1643",
+    "CL-1644",
+    "CL-1645",
+    "CL-1646",
+    "CL-1647",
+    "CL-1648",
+    "CL-1649",
+    "CL-1650"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1527: live orders or money (order path)",
+    "CL-1587: Sharia screening or its claims (screening, sharia)",
+    "CL-1617: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1527: live orders or money (order path)",
+    "CL-1587: Sharia screening or its claims (screening, sharia)",
+    "CL-1617: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F346-GHOST-SWEEP-FAILS-OPEN",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1462"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F348-CROWDING-SWITCH-RULING",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1465"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F349-COMPLIANCE-GATE-KEPT-KINDS",
+   "open_now": [
+    "CL-1169",
+    "CL-1170"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1169: tagged [COMPLIANCE]",
+    "CL-1169: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1169: Sharia screening or its claims (compliance, sharia)",
+    "CL-1170: tagged [COMPLIANCE]",
+    "CL-1170: its Where cell names kept code (compliance/)",
+    "CL-1170: Sharia screening or its claims (compliance, screened, screening)"
+   ],
+   "kept_before": [
+    "CL-1169: tagged [COMPLIANCE]",
+    "CL-1169: its Where cell names kept code (testing/t2_live_gate)",
+    "CL-1169: Sharia screening or its claims (compliance, sharia)",
+    "CL-1170: tagged [COMPLIANCE]",
+    "CL-1170: its Where cell names kept code (compliance/)",
+    "CL-1170: Sharia screening or its claims (compliance, screened, screening)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/testing/t2_live_gate.py",
+    "adaptive_apex/compliance/eligibility_registry.py"
+   ]
+  },
+  {
+   "cluster": "F350-IBKR-US-FEED-ENTITLEMENT",
+   "open_now": [
+    "CL-286"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-286: live orders or money (entitlement)"
+   ],
+   "kept_before": [
+    "CL-286: live orders or money (entitlement)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F351-SIZER-FLOOR-UNIT",
+   "open_now": [
+    "CL-1199"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1199: tagged [SIZER]",
+    "CL-1199: its Where cell names kept code (testing/evidence_sizing)",
+    "CL-1199: live orders or money (capital, kelly, order path)"
+   ],
+   "kept_before": [
+    "CL-1199: tagged [SIZER]",
+    "CL-1199: its Where cell names kept code (testing/evidence_sizing)",
+    "CL-1199: live orders or money (capital, kelly, order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/testing/evidence_sizing.py"
+   ]
+  },
+  {
+   "cluster": "F352-RELEASE-GATE-KEPT-KINDS",
+   "open_now": [
+    "CL-1186"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1186: live orders or money (order path)"
+   ],
+   "kept_before": [
+    "CL-1186: live orders or money (order path)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F353-LEGACY-SIDECARS-NEVER-REFETCHED",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1477"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F354-BREADTH-BAR-AT-DENSITY",
+   "open_now": [
+    "CL-1478"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F355-VERIFICATION-GATE-REACH",
+   "open_now": [],
+   "noted_subtracted": [
+    "CL-1481",
+    "CL-1482"
+   ],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F356-LIVE-PATH-OWNER-CHOICES",
+   "open_now": [
+    "CL-1120",
+    "CL-1196",
+    "CL-1464"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1120: tagged [LIVE]",
+    "CL-1120: its Where cell names kept code (execution/live_)",
+    "CL-1120: live orders or money (notional, sizing)",
+    "CL-1196: live orders or money (capital, live order)",
+    "CL-1464: tagged [DATA / LIVE PATH]",
+    "CL-1464: live orders or money (venue orders)"
+   ],
+   "kept_before": [
+    "CL-1120: tagged [LIVE]",
+    "CL-1120: its Where cell names kept code (execution/live_)",
+    "CL-1120: live orders or money (notional, sizing)",
+    "CL-1196: live orders or money (capital, live order)",
+    "CL-1464: tagged [DATA / LIVE PATH]",
+    "CL-1464: live orders or money (venue orders)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": [
+    "adaptive_apex/execution/live_ibkr_adapter.py"
+   ]
+  },
+  {
+   "cluster": "F357-S1-BOOK-INPUT-RECORDS",
+   "open_now": [
+    "CL-1502",
+    "CL-1503"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [
+    "CL-1502: live orders or money (capital)"
+   ],
+   "kept_before": [
+    "CL-1502: live orders or money (capital)"
+   ],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F358-SCREENING-KEPT-KINDS",
+   "open_now": [
+    "CL-1205",
+    "CL-1206",
+    "CL-1255"
+   ],
+   "noted_subtracted": [
+    "CL-1441"
+   ],
+   "kept_now": [
+    "CL-1205: tagged [COMPLIANCE]",
+    "CL-1205: its Where cell names kept code (compliance/)",
+    "CL-1205: Sharia screening or its claims (compliance, screening, sharia)",
+    "CL-1206: tagged [COMPLIANCE]",
+    "CL-1206: its Where cell names kept code (compliance/)",
+    "CL-1206: Sharia screening or its claims (compliance, screened, sharia)",
+    "CL-1255: tagged [COMPLIANCE]",
+    "CL-1255: its Where cell names kept code (compliance/)",
+    "CL-1255: Sharia screening or its claims (compliance, screening, sharia)"
+   ],
+   "kept_before": [
+    "CL-1205: tagged [COMPLIANCE]",
+    "CL-1205: its Where cell names kept code (compliance/)",
+    "CL-1205: Sharia screening or its claims (compliance, screening, sharia)",
+    "CL-1206: tagged [COMPLIANCE]",
+    "CL-1206: its Where cell names kept code (compliance/)",
+    "CL-1206: Sharia screening or its claims (compliance, screened, sharia)",
+    "CL-1255: tagged [COMPLIANCE]",
+    "CL-1255: its Where cell names kept code (compliance/)",
+    "CL-1255: Sharia screening or its claims (compliance, screening, sharia)",
+    "CL-1441: tagged [COMPLIANCE]",
+    "CL-1441: its Where cell names kept code (compliance/)",
+    "CL-1441: Sharia screening or its claims (compliance, compliant, screened, screening)"
+   ],
+   "structure_of_subtracted": [
+    "CL-1441: tagged [COMPLIANCE]",
+    "CL-1441: its Where cell names kept code (compliance/)"
+   ],
+   "files_on_kept_loci": [
+    "adaptive_apex/compliance/eligibility_registry.py"
+   ]
+  },
+  {
+   "cluster": "F359-FABRIC-TAXONOMY-LINKAGE-SCOPE",
+   "open_now": [
+    "CL-1569"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  },
+  {
+   "cluster": "F275-NIGHTLY-STEP-BUDGET",
+   "open_now": [
+    "CL-1633"
+   ],
+   "noted_subtracted": [],
+   "kept_now": [],
+   "kept_before": [],
+   "structure_of_subtracted": [],
+   "files_on_kept_loci": []
+  }
+ ]
+}
