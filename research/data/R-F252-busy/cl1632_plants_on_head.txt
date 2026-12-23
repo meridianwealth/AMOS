@@ -1,0 +1,5 @@
+on HEAD f18fbdb59 (fold_claims.release unchanged):
+E       AssertionError: []
+E       assert ([])
+FAILED tests/test_cl1632_reservation_notice.py::test_plant_release_of_a_waiting_claim_tells_the_claims_queued_behind_it
+1 failed, 2 passed in 1.84s

@@ -580,7 +580,8 @@ def release(ledger: str, session: str, cluster: str, *, on: str,
             notices_live: Optional[str] = None, at: str = "", gone: Optional[dict] = None) -> bool:
     """Release a holding (or a wait). F250 / CL-926 part (4), ruled (R), ledger 199f1283: a release of an ACTIVE
     holding TELLS every session the fold records as waiting on it (`session_state.notify_release`), and the release
-    row names them in `told`. The notices go to the live root the ledger sits in (`live_of_ledger`) or to
+    row names them in `told`. *(F252 / CL-1632, 2026-12-23, A15:)* a release of a WAITING claim tells the same way:
+    the claims queued behind it record it among their `holders`, and before this they were never told. The notices go to the live root the ledger sits in (`live_of_ledger`) or to
     `notices_live`; a ledger elsewhere tells nobody. Telling never blocks the release: a failure to post is
     recorded on the row as `told_error` and the release stands. `at` (F247 / CL-1521): as in `claim`.
     `gone` (F247 / CL-1603): as in `claim`, applied AFTER the release row, so a waiter told here whose session has
@@ -596,7 +597,10 @@ def release(ledger: str, session: str, cluster: str, *, on: str,
         if at:
             row["at"] = at                    # F247 / CL-1521
         live = notices_live if notices_live is not None else live_of_ledger(ledger)
-        if k in st.active and live:
+        # ~~`if k in st.active and live:`~~ (F252 / CL-1632, 2026-12-23, session A15): a WAITING claim reserves its
+        # place (CL-930), and the claims queued behind it list it among their `holders`; its release (A3/F268 at
+        # 19:11:30Z) told none of them, so A4/F118 sat at the head of the queue untold. Both kinds now tell.
+        if (k in st.active or k in st.waiting) and live:
             try:
                 from adaptive_apex.governance import session_state as SS
                 told = SS.notify_release(live, st, session, cluster, on=on)
