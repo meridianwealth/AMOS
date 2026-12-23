@@ -125,10 +125,19 @@ this note before it is presented.
 
 | Grade | # | Source | Quote (location), depth | Bears on | Scope | Used |
 |---|---|---|---|---|---|---|
-| A | S1 | Bailey and Lopez de Prado 2012, "The Sharpe Ratio Efficient Frontier", J. Risk 15(2); preprint https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf | "track record length needed for rejecting the hypothesis that a measured Sharpe ratio is below a certain threshold" (abstract, p.2); "We do not explicitly address the case of serially-conditioned processes." (s1, p.5); returns "IID", or "valid under the more general assumption of stationary and ergodic returns" (s2.1 and s1, p.5). FULL TEXT (preprint, via summariser) | the MinTRL leg: a significance test that the true Sharpe exceeds a threshold, not a skill guarantee | assumes a constant true Sharpe over the whole record; silent on decay; asymptotic; monthly hedge-fund examples | USED |
-| A | S2 | Bailey and Lopez de Prado 2015, "Stop-outs under serial correlation and 'the triple penance rule'", J. Risk 18(2), doi:10.21314/jor.2015.317; preprint https://www.davidhbailey.com/dhbpapers/stop-out.pdf | "it takes three time longer to recover from the maximum quantile-loss than the time it took to produce it" (s6, pp.8-9); "realized MaxQL and TuW exceeding certain limits are taken as sufficient evidence" (s1, p.4); "we will assume that μ > 0" (s3, p.6). FULL TEXT (preprint, via summariser) | the triple-penance leg: the paper uses time under water as a STOP-OUT ceiling, the horizon within which a falsified manager is caught, not as a minimum wait before crediting skill | assumes a known positive mean; IID or AR(1) shocks; hedge-fund risk budgets | USED |
-| A | S3 | Garivier and Moulines, "On Upper-Confidence Bound Policies for Non-Stationary Bandit Problems", arXiv 0805.3415v1 (ALT 2011 as "...Switching Bandit Problems") | "Standard soft-max and UCB policies are not appropriate for abruptly changing environments" (s1.2); the sliding window "relies on a local empirical average of the observed rewards" (s1.2); under change "the discounted empirical mean" is biased for the current reward (s2, partly the summariser's). FULL TEXT (arXiv preprint, via summariser) | ARGUES THE OTHER WAY: under change, old observations bias the estimate, and the best memory shortens as change points multiply | regret, not a false-credit rate; bounded rewards; piecewise-constant means; its tuning needs the change rate | USED |
-| A | S4 | McLean and Pontiff 2016, "Does Academic Research Destroy Stock Return Predictability?", J. Finance 71(1):5-32, doi:10.1111/jofi.12365; mirror https://www.gwern.net/doc/economics/2016-mclean.pdf | "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication." (abstract); "The decay in portfolio returns is larger for predictor portfolios with higher in-sample returns" (s I); "We are unaware of theories on how long the decay should take or on the functional form of the decay." (s II). FULL TEXT (via summariser) | ARGUES THE OTHER WAY: edges decay after discovery, the strongest most, so a long wait credits a partly decayed edge | 97 published US cross-sectional anomalies to 2013; decay driven by publication; no half-life for daily timing strategies | USED |
+| A | S1 | Bailey and Lopez de Prado 2012, "The Sharpe Ratio Efficient Frontier", J. Risk 15(2); preprint https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf | "track record length needed for rejecting the hypothesis that a measured Sharpe ratio is below a certain threshold" (abstract, p.2); "We do not explicitly address the case of serially-conditioned processes." (s1, p.5); returns "IID", or "valid under the more general assumption of stationary and ergodic returns" (s2.1 and s1, p.5). FULL TEXT (preprint, via summariser) | the MinTRL leg: a significance test that the true Sharpe exceeds a threshold, not a skill guarantee | assumes a constant true Sharpe over the whole record; silent on decay; asymptotic; monthly hedge-fund examples | NOT USED (R1 2026-12-23: UNFETCHABLE verbatim; quotes via summariser only) |
+| A | S2 | Bailey and Lopez de Prado 2015, "Stop-outs under serial correlation and 'the triple penance rule'", J. Risk 18(2), doi:10.21314/jor.2015.317; preprint https://www.davidhbailey.com/dhbpapers/stop-out.pdf | "it takes three time longer to recover from the maximum quantile-loss than the time it took to produce it" (s6, pp.8-9); "realized MaxQL and TuW exceeding certain limits are taken as sufficient evidence" (s1, p.4); "we will assume that μ > 0" (s3, p.6). FULL TEXT (preprint, via summariser) | the triple-penance leg: the paper uses time under water as a STOP-OUT ceiling, the horizon within which a falsified manager is caught, not as a minimum wait before crediting skill | assumes a known positive mean; IID or AR(1) shocks; hedge-fund risk budgets | NOT USED (R1 2026-12-23: UNFETCHABLE verbatim; quotes via summariser only) |
+| A | S3 | Garivier and Moulines, "On Upper-Confidence Bound Policies for Non-Stationary Bandit Problems", arXiv 0805.3415v1 (ALT 2011 as "...Switching Bandit Problems") | "Standard soft-max and UCB policies are not appropriate for abruptly changing environments" (s1.2); the sliding window "relies on a local empirical average of the observed rewards" (s1.2); under change "the discounted empirical mean" is biased for the current reward (s2, partly the summariser's). FULL TEXT (arXiv preprint, via summariser) | ARGUES THE OTHER WAY: under change, old observations bias the estimate, and the best memory shortens as change points multiply | regret, not a false-credit rate; bounded rewards; piecewise-constant means; its tuning needs the change rate | NOT USED (R1 2026-12-23: UNFETCHABLE verbatim; quotes via summariser only) |
+| A | S4 | McLean and Pontiff 2016, "Does Academic Research Destroy Stock Return Predictability?", J. Finance 71(1):5-32, doi:10.1111/jofi.12365; mirror https://www.gwern.net/doc/economics/2016-mclean.pdf | "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication." (abstract); "The decay in portfolio returns is larger for predictor portfolios with higher in-sample returns" (s I); "We are unaware of theories on how long the decay should take or on the functional form of the decay." (s II). FULL TEXT (via summariser) | ARGUES THE OTHER WAY: edges decay after discovery, the strongest most, so a long wait credits a partly decayed edge | 97 published US cross-sectional anomalies to 2013; decay driven by publication; no half-life for daily timing strategies | NOT USED (R1 2026-12-23: UNFETCHABLE verbatim; quotes via summariser only) |
+
+*Dated note, 2026-12-23 (session A2, after R1):* `tools/refetch_check.py` could not read any of S1 to S4
+verbatim. The three PDFs came back as compressed binary, and S3 gave its abstract page only
+(`research/R-CL1137-1-maturation-window.refetch.json`). Under addendum 1833 (full text or NOT USED),
+all four are marked NOT USED, and their full texts are asked for through amos-assistant with
+Crossref-checked DOIs. Until they arrive, the decision rests on our own stores (step 1) and our own
+simulation (sections 4 and 5), both grade D. The sources' text is NOT used for it.
+
+**Graded leg: none read in full**
 
 **Grading the decision.**
 - **Decide on A.** S1 and S2 are the provenance of the two legs (R4 step 3, scope).
@@ -288,19 +297,19 @@ Each cell below gives the bias against T1 and against T2 in bp/day, then credits
   by 0.5 bp/day in any decay world on any seed. It is LARGER in 7 of 9 cells (0.26 to 0.90 against
   0.23 to 0.42).
 - **(c), reported.**
-  - W1/2 is the worst against T2 in every cell, at +0.59 to +0.87. It credits earlier than W0 (2.4 to
+  - W1/2 is the worst against T2 in 7 of 9 cells, at +0.59 to +0.87. W4 is worse at seed 1137, H 1y (+0.896 against +0.818), and at seed 20261223, H 1y (+0.728 against +0.655). *(Dated correction 2026-12-23, after V1: the first text said all nine cells.)* It credits earlier than W0 (2.4 to
     2.8 credits per patch at year 3, against 0.3 to 0.45), and the same strategies by year 7.
   - W4 credits most: 5.5 to 6.2 per patch at year 3, and 8.1 to 9.0 at year 7. It stays within 0.5 of
     T1 everywhere (-0.457 at its worst). So interim credit is not badly biased in this world, but it
     is not more current either.
-- **RED: caught on every seed.** Survivors-only W0 credits 5 or 6 strategies at +3.8 to +6.4 bp/day.
+- **RED: caught on every seed.** Survivors-only W0 credits 1 to 6 strategies per decay world, at +3.3 to +8.8 bp/day against T1. (a) fails on all three seeds. *(Dated correction 2026-12-23, after V1: the first text read the no-decay world only.)*
 
 **What the result says.**
 - Under decay at a one- or three-year half-life, crediting earlier does not give a credit closer to the
   edge at the moment it is applied. W4's early read is short and noisy. W0's long read averages over
   the decayed span, but most of its error against T2 comes from strategies stopped out before credit,
   and that error is common to all rules.
-- What W4 buys is COUNT: about 13 times more credits per patch at year 3. Against CL-1137's tripwire
+- What W4 buys is COUNT: 12 to 21 times more credits per patch at year 3 (5.47-6.22 against 0.28-0.45). *(Dated correction 2026-12-23, after V1: the first text gave a single rounder ratio.)* Against CL-1137's tripwire
   (13 per group) no rule reaches it inside 7 years in this world (W4 at most 9.0).
 - So the binding constraint stays the hand-off rate (step 1). Window length moves timeliness, not
   accuracy against the current edge.
@@ -308,7 +317,7 @@ Each cell below gives the bias against T1 and against T2 in bp/day, then credits
 **Stated limits of the gate.**
 - Gate 2's world is richer than the estate's (hand-offs every 120 days per patch). Its TP legs are short
   because its creation Sharpe is high (median above 1), unlike step 1's measured judged rows.
-- Almost every strategy stops out before its window ends (survivors-only credits 5 or 6), so
+- Almost every strategy stops out before its window ends (survivors-only credits 1 to 6 of about 1,000), so
   intention-to-treat zeros dominate T2 for every rule. That is gate 2's world's property, stated by
   A13, and it is not changed here (R3).
 - H is a priori.
@@ -328,5 +337,5 @@ Each cell below gives the bias against T1 and against T2 in bp/day, then credits
 **Disposition, by section 4's rule: W0 stands.** The ask to Hussain is a confirm with one stated
 alternative: "Keep the ruled maturation window (W0); it is 2.8 years for strong strategies and longer
 for weak ones, and nothing matures before passes resume? The alternative, interim credit (W4), gives
-about 13 times more credits per patch at year 3 at no gain in accuracy against a decaying edge, and
+12 to 21 times more credits per patch at year 3 at no gain in accuracy against a decaying edge, and
 re-opens Q13." The record's "2.2-3 years" is corrected by dated note when he answers.

@@ -1,0 +1,638 @@
+{
+ "version": 1,
+ "note": "research/R-CL1137-1-maturation-window.md",
+ "claims": [
+  {
+   "key": "0c0c4faa4215bf78",
+   "claim": "That is gate 2's world's property, stated by A13, and it is not changed here (R3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_red_survivors.json",
+   "why": "Gate 2 world's survivors-only property shown; no R3 change",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "0d6bfc5a5bde1791",
+   "claim": "Recorded, not recommended here: at most 4 outcomes in a patch, under the tripwire's 13.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "13aab905189b2343",
+   "claim": "Gate 2's world is richer than the estate's (hand-offs every 120 days per patch).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1137_1_window.py",
+   "why": "expovariate(1/120) hand-offs per patch in code",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "14a15945fb9c4acb",
+   "claim": "seed: 1137; decay: H 1y; W0 (ruled): +0.040 / +0.326; 0.41, 3.36, 6.64; W1/2 (target 2.0): +0.079 / +0.818; 2.53, 5.58, 6.64; W4 (interim): +0.183 / +0.896; 5.64, 8.45, 8.45",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 1137 H1y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "1dfefba94a77aa0a",
+   "claim": "seed: 2026; decay: H 3y; W0 (ruled): -0.061 / +0.247; 0.42, 3.80, 7.06; W1/2 (target 2.0): -0.159 / +0.590; 2.80, 5.92, 7.06; W4 (interim): -0.222 / +0.455; 6.22, 9.00, 9.00",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 2026 H3y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "20dad397a3a0d44e",
+   "claim": "The 704-day figure for a pass is thin, and it is stated as such.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note states thin caveat",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "250886a750bf51aa",
+   "claim": "What Hussain is asked. \"Keep the ruled maturation window (W0), knowing it is 2.8 years for strong strategies and longer for weak ones, and that nothing matures before passes resume?\" The alternative put beside it is W4, interim credit, with",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "ask text only in note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "2c84eaa5a8cbca0e",
+   "claim": "There were 1,858 creation redraws over the healthy run, as gate 2's world does (counted).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "redraws: 1858",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "2cb8a2e4484d9122",
+   "claim": "(a) PASS, every seed. W0 is within 0.065 bp/day of T1 in the no-decay world.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "a_every_seed true; no-decay W0 T1 max 0.035",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "2db2a8c2520aaef6",
+   "claim": "An existing module it duplicates: none; nothing is built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "absence claim not independently searched",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "3944a7ada66462b3",
+   "claim": "They are the same option for this question and are carried as W1/2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note carries W1/2 merge",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "4786badb094be8a2",
+   "claim": "(b) does NOT hold, so the recommendation stands. W4's bias against T2 is not smaller than W0's by 0.5 bp/day in any decay world on any seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "b_recommendation_falls false; no W0-W4 gap reaches 0.5",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "4cb22fdbf4da3442",
+   "claim": "seed: 20261223; decay: H 1y; W0 (ruled): -0.041 / +0.232; 0.28, 3.62, 6.54; W1/2 (target 2.0): -0.046 / +0.655; 2.61, 5.60, 6.54; W4 (interim): +0.022 / +0.728; 5.80, 8.34, 8.34",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 20261223 H1y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "4cc758bd5a4efbcf",
+   "claim": "Why, from step 1. Shortening buys nothing for 98% of judged rows, because the triple-penance leg sets their window, and about 30% (704 to 494 days) for the strongest.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "98% and 704-494 figures only in note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "heading appears only in the research note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "5205e08a1b7ccc6f",
+   "claim": "Each cell below gives the bias against T1 and against T2 in bp/day, then credits per patch at years 3, 5 and 7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Record keys are bias_t1/t2 and per_patch y3/y5/y7",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "5ee5c4d4840e0f8b",
+   "claim": "W5 is engineering's (legs for the 10 legacy strategies), not a window.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "6f2857ccab906cce",
+   "claim": "The correction. Addendum 1733's \"no strategy matures for 2.2-3 years\" is the MinTRL leg's floor.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1733 quote exists; MinTRL-floor reading from note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "6f53341b4792103f",
+   "claim": "artifacts/R-CL1137-1/gate_healthy.json: PASS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "outcome PASS",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "7291e41c26fd0d64",
+   "claim": "seed: 20261223; decay: none; W0 (ruled): -0.002 / +0.343; 0.40, 3.59, 6.44; W1/2 (target 2.0): +0.030 / +0.807; 2.58, 5.53, 6.44; W4 (interim): -0.024 / +0.637; 5.79, 8.26, 8.26",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 20261223 none cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "738c988d66b8d831",
+   "claim": "The alternative, interim credit (W4), gives 12 to 21 times more credits per patch at year 3 at no gain in accuracy against a decaying edge, and re-opens Q13.\" The record's \"2.2-3 years\" is corrected by dated note when he answers.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Year-3 W4/W0 ratios span 12.2 to 20.7; T2 bias not lower",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "750f0db4cc10ab97",
+   "claim": "Disposition, by section 4's rule: W0 stands. The ask to Hussain is a confirm with one stated alternative: \"Keep the ruled maturation window (W0); it is 2.8 years for strong strategies and longer for weak ones, and nothing matures before pas",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "Gate supports W0 standing; quoted ask and 2.8y in note",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "760e6e453730490e",
+   "claim": "artifacts/R-CL1137-1/gate_red_survivors.json: RED-AS-EXPECTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_red_survivors.json",
+   "why": "outcome RED-AS-EXPECTED",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "7666aec0a48596ae",
+   "claim": "Recommendation: W0 — keep the ruled window, and correct the record's description of it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "recommendation exists only in the note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "857fe6dfe2d0655c",
+   "claim": "W1 (target 2.0) and W2 (80%) differ only in which constant moves.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note section 3 states it",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "8d8cb781face0731",
+   "claim": "seed: 2026; decay: none; W0 (ruled): -0.035 / +0.309; 0.34, 3.45, 6.58; W1/2 (target 2.0): -0.101 / +0.680; 2.40, 5.49, 6.58; W4 (interim): -0.294 / +0.290; 6.04, 8.65, 8.65",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 2026 none cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "92caa6988a32f791",
+   "claim": "the code: the rule is built and ruled (R-CL1134-1, addendum 1926);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1926 rules R-CL1134-1; maturation_legs.py exists",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "98d0cfebd90909aa",
+   "claim": "seed: 20261223; decay: H 3y; W0 (ruled): -0.047 / +0.317; 0.44, 3.43, 6.53; W1/2 (target 2.0): -0.118 / +0.719; 2.43, 5.37, 6.53; W4 (interim): -0.109 / +0.651; 5.67, 8.28, 8.28",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 20261223 H3y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "98d122b71a98d2a7",
+   "claim": "The results are read against pre-registration 5c147c103 (section 4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1137_1_window.py",
+   "why": "docstring cites section 4, commit 5c147c103",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "a04e48359f427e80",
+   "claim": "seed: 1137; decay: none; W0 (ruled): -0.003 / +0.424; 0.45, 3.45, 6.52; W1/2 (target 2.0): -0.020 / +0.865; 2.48, 5.51, 6.52; W4 (interim): +0.009 / +0.697; 5.47, 8.19, 8.19",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 1137 none cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "a1c3a22b3005a2c6",
+   "claim": "Small N per cell: 4 rows at a dev Sharpe of 1 or more.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note table shows 4 rows",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "a5dcb2387b94b6bc",
+   "claim": "It stays within 0.5 of T1 everywhere (-0.457 at its worst).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W4 T1 worst -0.457; all within 0.5",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "a6e77dc13b8b2d59",
+   "claim": "Its TP legs are short because its creation Sharpe is high (median above 1), unlike step 1's measured judged rows.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1137_1_window.py",
+   "why": "Creation Sharpe floor 0.3, true plus 0.8; median above 1",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "a8c434c9efe1a8dc",
+   "claim": "(Dated correction 2026-12-23, after V1: the first text said all nine cells.) It credits earlier than W0 (2.4 to 2.8 credits per patch at year 3, against 0.3 to 0.45), and the same strategies by year 7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W12 y3 2.40-2.80 vs W0 0.28-0.45; y7 equal",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "a9bbf67fd1ef3476",
+   "claim": "The window is at least that only where the dev Sharpe is above about 1.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "ac1688bbcb2f7d32",
+   "claim": "(Dated correction 2026-12-23, after V1: the first text read the no-decay world only.)",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "Describes earlier text of note; only the note shows it",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "ad6f4d3a40df8836",
+   "claim": "Almost every strategy stops out before its window ends (survivors-only credits 1 to 6 of about 1,000), so intention-to-treat zeros dominate T2 for every rule.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_red_survivors.json",
+   "why": "Survivors-only W0 credits 1-6; healthy credits about 1,000-1,130",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "b069f5042aa226bf",
+   "claim": "What W4 buys is COUNT: 12 to 21 times more credits per patch at year 3 (5.47-6.22 against 0.28-0.45).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Per-cell y3 ratios 12.2 to 20.7",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "be3eba9f311c6a13",
+   "claim": "RED: caught on every seed. Survivors-only W0 credits 1 to 6 strategies per decay world, at +3.3 to +8.8 bp/day against T1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_red_survivors.json",
+   "why": "a false all seeds; credits 1-6; T1 3.26-8.76",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "c28f4f3b43d6f9d8",
+   "claim": "It is also the option S3's sliding window resembles, but S3 has no false-credit term, and gate 2 measured an early-credit proxy at +1.8..+3.1 bp/day above the truth.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only; gate 2 figures not re-derived",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "c629cf0ddb30b881",
+   "claim": "(Dated correction 2026-12-23, after V1: the first text gave a single rounder ratio.) Against CL-1137's tripwire (13 per group) no rule reaches it inside 7 years in this world (W4 at most 9.0).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W4 max 9.0 at y7 confirmed; 13 tripwire from note",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "c687ac9208c0d7a2",
+   "claim": "Both shorten the MinTRL leg alone, so both reach the 4 of 725 rows where MinTRL binds.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only; 4 of 725 figure",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "d0f9a9f392b6206d",
+   "claim": "Elsewhere the TP leg makes it years to decades (median 5,392 paper days on 725 judged rows).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "5,392 median appears only in note",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "d2b43b145cadef96",
+   "claim": "Every other option re-opens Q13 or R-CL1134-1, which is why the ask is his.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "da6051f15670fdff",
+   "claim": "seed: 2026; decay: H 1y; W0 (ruled): -0.033 / +0.256; 0.44, 3.38, 6.53; W1/2 (target 2.0): -0.004 / +0.715; 2.49, 5.37, 6.53; W4 (interim): -0.094 / +0.578; 5.69, 8.47, 8.47",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 2026 H1y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "df69c63e374e0fb5",
+   "claim": "Nothing matures under any window until passes written after F09 reach paper, and none has since 2026-10-29.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "no primary check of paper passes since 10-29",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "e53996da47a8c4a1",
+   "claim": "The gate is scripts/mc_r_cl1137_1_window.py (d3a1613a, committed alone), run on seeds 1137, 2026 and 20261223.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1137_1_window.py",
+   "why": "script exists, seeds match gate JSON; commit unchecked",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "e95e095268c5d50d",
+   "claim": "W1/2 is the worst against T2 in 7 of 9 cells, at +0.59 to +0.87.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W12 worst T2 in 7 of 9; range 0.59-0.865",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "eb26dd77501cf448",
+   "claim": "W4 is worse at seed 1137, H 1y (+0.896 against +0.818), and at seed 20261223, H 1y (+0.728 against +0.655).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Both H1y exceptions match values stated",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "ec6891c87fe0c964",
+   "claim": "The window is fixed at hand-off (R-CL1134-1, F1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "R-CL1134-1 F1 not checked in ledger",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "edf53d1c900b8e71",
+   "claim": "Simulation leg: scripts/mc_r_cl1137_1_window.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1137_1_window.py",
+   "why": "Script file exists at stated path",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "f03e1ba0fa9c48d6",
+   "claim": "Gate 2's (b) replicates on this gate's code.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "Gate 2 replication only asserted in research note",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "f0fcf060ed099591",
+   "claim": "It is LARGER in 7 of 9 cells (0.26 to 0.90 against 0.23 to 0.42).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W4 T2 larger in 7 of 9; ranges match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "f44208c46a277376",
+   "claim": "Step 1's break stands and S1 confirms it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "note only",
+   "run": "15e2b930-043a-4cd2-b546-938f1236a8af"
+  },
+  {
+   "key": "f4cc6a9173ec7d69",
+   "claim": "seed: 1137; decay: H 3y; W0 (ruled): -0.029 / +0.300; 0.33, 3.37, 6.34; W1/2 (target 2.0): -0.051 / +0.698; 2.53, 5.29, 6.34; W4 (interim): -0.457 / +0.261; 5.61, 8.13, 8.13",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "Seed 1137 H3y cells match",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "f923626657a2e2fd",
+   "claim": "W4 credits most: 5.5 to 6.2 per patch at year 3, and 8.1 to 9.0 at year 7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1137-1/gate_healthy.json",
+   "why": "W4 y3 5.47-6.22, y7 8.13-9.0",
+   "run": "1504fa51-576f-46e7-a3f9-22bbfab568ad"
+  },
+  {
+   "key": "fc1960a5e080b50d",
+   "claim": "Earlier credit buys count, and count, not window, is what the reader needs (CL-1137's tripwire).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "Inference and tripwire figure only in research note",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  },
+  {
+   "key": "fd84a503bce4cbbd",
+   "claim": "the stores: shortening reaches 4 of 725 judged rows (step 1);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1137-1-maturation-window.md",
+   "why": "4 of 725 appears only in research note",
+   "run": "9f46aa45-f93b-4417-966c-e318fee58e30"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "bdcce180-ca15-48c6-b85f-58b2debc606f",
+   "cost_usd": 0.4279917,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "6e886420-e98e-4ec7-873e-eee568879463",
+   "cost_usd": 0.35215599999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "46d45975-ed1f-4637-b300-99891e970383",
+   "cost_usd": 0.3377782,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "6f62613d-c0f7-4ec8-b7f8-e76936850450",
+   "cost_usd": 0.3181986,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "3f0c2938-8a15-4ec3-96eb-3df621b1730e",
+   "cost_usd": 0.35126860000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "3293f42b-88a8-40e5-93e1-af0820579572",
+   "cost_usd": 0.31927039999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "ecf03875-eb95-46a6-8275-0fe67cf04849",
+   "cost_usd": 0.3752727000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "52add26e-4737-42ee-8cc8-5ab303cf5f76",
+   "cost_usd": 0.34902069999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "4eb37536-4a9b-4e74-b2ef-302935deaec9",
+   "cost_usd": 0.3492748,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "15e2b930-043a-4cd2-b546-938f1236a8af",
+   "cost_usd": 0.2916904,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "1504fa51-576f-46e7-a3f9-22bbfab568ad",
+   "cost_usd": 0.3985483000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "9f46aa45-f93b-4417-966c-e318fee58e30",
+   "cost_usd": 0.3859751,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 8,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

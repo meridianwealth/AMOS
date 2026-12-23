@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1137-1-maturation-window.md",
+ "rows": [
+  {
+   "key": "3ab63f2689822dfe",
+   "url": "https://arxiv.org/abs/0805.3415v1",
+   "verdict": "UNFETCHABLE",
+   "why": "Only abstract page read; body quotes not reachable verbatim",
+   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+  },
+  {
+   "key": "ad87ce454daf5a34",
+   "url": "https://www.davidhbailey.com/dhbpapers/stop-out.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+  },
+  {
+   "key": "e8e3ebb84a907a0c",
+   "url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+  },
+  {
+   "key": "f32f40af507cf063",
+   "url": "https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "23396bee-394d-4fa5-83f6-ebfe5cf9260f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "23396bee-394d-4fa5-83f6-ebfe5cf9260f",
+   "cost_usd": 0.1600218,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}
