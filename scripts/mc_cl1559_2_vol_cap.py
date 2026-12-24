@@ -1,12 +1,13 @@
 """R-CL1559-2 gate: does a buy limit-on-open capped at the trade's own volatility, V4 =
 d x (1 + min(4 x sigma_20, 0.20)), bound the opening fill at no measurable cost in missed trades?
 (F268 / CL-1559; pre-registered in research/R-CL1559-2-risk-bounded-open-entry.md section 4,
-committed at 94734dee before this file existed.)
+committed at 94734dee before this file existed; its beyond-the-risk plants re-registered for run 2
+in section 6, 11912215, after run 1 found the 0.19-capped plants mis-specified.)
 
 Arms (pure functions of side, d, sigma_20, o, the h-session closes, tick t):
   V4 (recommended), O0 (market-on-open), O1' (flat 0.20 cap), V3, V5.
 Hypotheses on V4: H1 net cost <= +0.5 bp/entry at h=5 and h=20 in W, H, D; H2 no BUY fills above
-the cap on any real row or plant, 6/10-sigma and +25% plants miss, 2-sigma twins fill, L in
+the cap on any real row or plant, the beyond-cap and +25% plants miss, 2-sigma twins fill, L in
 (cap - t, cap]; H3 every SELL fills; H4 sigma 0 / NaN refuses. Competing arms: O0 reds H2, O1'
 reds H2, V3 reds H1.
 
@@ -27,7 +28,7 @@ from decimal import ROUND_FLOOR, Decimal
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-R24 = {"plants": ["6-sigma open (capped at 0.19)", "10-sigma open (capped at 0.19)", "+25% open",
+R24 = {"plants": ["open 1/3 beyond V4's cap toward 0.20", "open 2/3 beyond V4's cap toward 0.20", "+25% open",
                   "-25% open (sell)", "sigma 0 (fail closed)", "sigma NaN (fail closed)"],
        "twin": "a 2-sigma open on the same rows, and the real opening gaps of T2's roster (W, H) "
                "and the declared auction listings (D), on three ticks",
@@ -159,7 +160,7 @@ def run(live: str, seeds: list) -> dict:
         legs = {k: cost_leg(arm, v) for k, v in (("W", W), ("H", H), ("D", D))}
         h1 = all(legs[k]["net_bp"][h] <= H1_BAR_BP for k in legs for h in HS)
         real_above = sum(legs[k]["filled_above_cap"] for k in legs)
-        plant = {"big_filled": 0, "outer_filled": 0, "twin_missed": 0, "sell_missed": 0,
+        plant = {"big_filled": 0, "big_skipped": 0, "outer_filled": 0, "twin_missed": 0, "sell_missed": 0,
                  "failclosed_filled": 0, "off_grid": 0, "rows": 0}
         for seed in seeds:
             rng = random.Random(seed)
@@ -167,8 +168,14 @@ def run(live: str, seeds: list) -> dict:
             for _, d, _o, sig, _cl in rows:
                 for t in TICKS:
                     plant["rows"] += 1
-                    for g in (min(6 * sig, 0.19), min(10 * sig, 0.19)):
-                        plant["big_filled"] += buy_fills(arm, d, sig, d * (1 + g), t) == "fill"
+                    # Re-registered for run 2 (note section 6, 11912215): two opens strictly
+                    # beyond V4's cap and inside the outer limit; rows with V4's cap >= 0.19 skipped.
+                    c4 = min(4 * sig, 0.20)
+                    if c4 >= 0.19:
+                        plant["big_skipped"] += 1
+                    else:
+                        for g in (c4 + (0.20 - c4) / 3, c4 + 2 * (0.20 - c4) / 3):
+                            plant["big_filled"] += buy_fills(arm, d, sig, d * (1 + g), t) == "fill"
                     plant["outer_filled"] += buy_fills(arm, d, sig, d * 1.25, t) == "fill"
                     plant["twin_missed"] += buy_fills(arm, d, sig, d * (1 + 2 * sig), t) != "fill"
                     plant["sell_missed"] += sell_fills(arm, d, d * 0.75, t) != "fill"
