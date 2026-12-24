@@ -6,6 +6,8 @@
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4 under way (pre-registration landed; the gate and results follow, each in its own commit)**
+
 Row CL-1677: the selector-reach gate's H1 probe (`scripts/mc_f139_selector_reach.py` `probe`, pre-registered at
 d26e88ed) scores the HARNESS arm alone against what a pytest session loads. Since CL-1251 (f03bd404) the selector
 carries the root package's import-time modules through `boot` (`adaptive_apex/governance/test_select.py` `boot`,
@@ -71,3 +73,23 @@ design (CL-1251).
 
 **RECOMMENDATION: B'**, because it scores what the selector ships and keeps the comparison H1 exists for. Until he
 rules, nothing changes: the gate keeps reading RED on H1.
+
+## 4. Step 4 — pre-registration (committed alone, before the gate exists)
+
+**Gate:** `scripts/mc_cl1677_h1_scope.py`, to be committed alone after this section. It reads the committed probe
+record `artifacts/mc_f139_selector_reach/probe_test-select-5_r1.json` and this tree's `test_select.Index(...).boot`,
+and scores B' in each of the record's four configurations. It runs no pytest session and reads no live store.
+
+**Criteria:**
+- **G1** B' finds the one-hop and the static rule admissible (no loaded module missed) in all 4 configurations.
+- **G2** B' keeps discrimination: the import-time rule is inadmissible in all 4 configurations.
+- **G3 (plant: boot emptied)** with `boot` replaced by the empty set, B' finds one-hop inadmissible in all 4
+  configurations. That shows G1 rests on `boot` and not on a scoring that admits everything.
+- **G4 (plant: one boot member dropped)** with `adaptive_apex/__init__.py` removed from `boot` (a member other than
+  `token_owner.py`), B' finds one-hop inadmissible in at least one configuration if that file is loaded there, and
+  the gate prints whether it is. This is the hindsight-label check: B' does not admit only the module that was missed.
+
+**Materiality:** each criterion is a set inclusion over named modules, with no threshold. One missed module is the
+registered failure unit of H1 (d26e88ed).
+
+**What would make me drop B':** G1 or G2 failing, or G3 not firing.
