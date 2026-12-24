@@ -3,7 +3,8 @@
   py -3.14 scripts/config_census.py [config/system.yaml]
 
 Prints every violation of `config_schema.SYSTEM_SCHEMA` (exit 1 if any), every on/off key with its
-declared status and the file's value (or ABSENT), and every key no code reads. Read-only. String
+declared status and the file's value (or ABSENT), every key no code reads, and every code-level switch
+(`governance/switch_census.py`). Read-only. String
 values are never printed (S11).
 """
 from __future__ import annotations
@@ -33,6 +34,11 @@ def main(argv) -> int:
         if leaf.status != CS.READ:
             pin = f"pinned {leaf.pinned!r}" if leaf.status == CS.INERT else "any value"
             print(f"  {leaf.path}\t{leaf.status}\t{pin}\t{leaf.why}")
+    from adaptive_apex.governance.switch_census import census
+    code = census(str(REPO))
+    print(f"code-level switches ({len(code)}; module-level UPPER_CASE True/False or an infinite threshold):")
+    for s in code:
+        print(f"  {s.path}:{s.line}	{s.name}	{s.value}")
     return 1 if violations else 0
 
 

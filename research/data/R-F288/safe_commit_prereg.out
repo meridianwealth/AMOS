@@ -1,0 +1,14 @@
+base: 28a828278 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f322a558e
+  adaptive_apex/governance/gate_report.py  +7 -0  from worktree  touches module::NON_RECORD_SITES
+    bytes 169,797 -> 170,363, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F288-config-schema.md  +170 -0  from worktree
+    bytes 0 -> 13,435, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_f288_config_schema.py  +251 -0  from worktree  touches <docstring>, <imports>, _leaves, _other_of_kind, _parent, _present_blocks, _typo, main, module::GREEN_CLASSES, module::R24, module::RED_CLASSES, module::REPO, module::_BLOCKS, module::_DECLARED, module::_WRONG, module::__main__, mutate, run  [new: <docstring>, <imports>, _leaves, _other_of_kind, _parent, _present_blocks, _typo, main, module::GREEN_CLASSES, module::R24, module::RED_CLASSES, module::REPO, module::_BLOCKS, module::_DECLARED, module::_WRONG, module::__main__, mutate, run]
+    bytes 0 -> 10,351, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 131 module(s), 35.0 s
+COMMITTED 93bc0c93c012c4423ab660395cda11532ca575b3 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 93bc0c93c
+  shared tree adaptive_apex/governance/gate_report.py: MERGED
+  shared tree research/R-F288-config-schema.md: CREATED
+  shared tree scripts/mc_f288_config_schema.py: CREATED

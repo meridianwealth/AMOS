@@ -1,0 +1,5 @@
+SAFE COMMIT on refs/heads/master over 4d7098c43
+  05-build/open-items.md  +2 -2  from blob:C:\Users\info\.claude\jobs\41c9137e/tmp/oi_blob.md
+    bytes 4,972,159 -> 4,974,081, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  REFUSED: 05-build/open-items.md: row CL-1325 is settled by this commit and breaks the register schema (settled-residual-undeclared: no `Residual: none` or `Residual: CL-n` in the grammar). CL-1223: a fault-log row settled in this commit must say `Residual: none` or `Residual: CL-n[, CL-m]`, each named row reading OPEN in the commit; log a residual not yet logged through tools/log_fault.py first; a deliberate exception is --allow-register-schema CL-1325
+Nothing committed.

@@ -1,0 +1,11 @@
+288 None {'TYPO': 1.0, 'WRONG_TYPE': 1.0, 'INERT': 1.0, 'ADDED': 1.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 True G2 True G3 True (pipeline n=280)
+20261224 None {'TYPO': 1.0, 'WRONG_TYPE': 1.0, 'INERT': 1.0, 'ADDED': 1.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 True G2 True G3 True (pipeline n=274)
+GREEN
+===coercing
+288 coercing {'TYPO': 1.0, 'WRONG_TYPE': 0.0, 'INERT': 1.0, 'ADDED': 1.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 False G2 True G3 True (pipeline n=280)
+20261224 coercing {'TYPO': 1.0, 'WRONG_TYPE': 0.0, 'INERT': 1.0, 'ADDED': 1.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 False G2 True G3 True (pipeline n=274)
+NOT GREEN
+===tolerant
+288 tolerant {'TYPO': 0.0, 'WRONG_TYPE': 1.0, 'INERT': 1.0, 'ADDED': 0.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 False G2 True G3 True (pipeline n=280)
+20261224 tolerant {'TYPO': 0.0, 'WRONG_TYPE': 1.0, 'INERT': 1.0, 'ADDED': 0.0, 'H_VALUE': 1.0, 'H_DELETE': 1.0, 'H_SAME': 1.0} G1 False G2 True G3 True (pipeline n=274)
+NOT GREEN

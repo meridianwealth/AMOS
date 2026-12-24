@@ -185,3 +185,26 @@ def test_the_switch_census_names_every_on_off_key_and_its_value():
     assert rows["gates.economics.enabled"] == ("INERT", True)
     assert rows["kraken.verify_tls"][1] == "ABSENT"
     assert all(isinstance(v, bool) or v == "ABSENT" for _, v in rows.values())
+
+
+# ── CL-1325's second half: code-level switches ───────────────────────────────
+
+def test_plant_the_switch_census_finds_a_switch_planted_in_code(tmp_path):
+    from adaptive_apex.governance.switch_census import census
+    pkg = tmp_path / "adaptive_apex"
+    pkg.mkdir()
+    (pkg / "planted.py").write_text(
+        "import math\nNEW_GATE_SHADOW = True\nLIMIT_H: float = float('inf')\nOFF = math.inf\n"
+        "lower_flag = True\nNAMED = 3\ndef f():\n    INNER = False\n", encoding="utf-8")
+    got = {(s.name, s.value) for s in census(str(tmp_path), roots=("adaptive_apex",))}
+    assert got == {("NEW_GATE_SHADOW", "True"), ("LIMIT_H", "inf"), ("OFF", "inf")}
+
+
+def test_twin_the_census_of_the_tree_lists_the_switches_named_in_cl1325():
+    from adaptive_apex.governance.switch_census import census
+    got = {(s.path, s.name, s.value) for s in census(str(REPO))}
+    for want in (("adaptive_apex/health/resource_watch.py", "LEAK_SHADOW", "True"),
+                 ("adaptive_apex/runtime/exit_plan.py", "ENABLED_ON_LIVE_BOT", "False"),
+                 ("adaptive_apex/testing/forward_judge.py", "CUSUM_H", "inf")):
+        assert want in got
+    assert len(got) >= 50          # measured 2026-12-24 at f322a558: 49 booleans, 1 infinite threshold

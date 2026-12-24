@@ -1,0 +1,44 @@
+base: 28a828278 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 9fa89cd42
+  adaptive_apex/runtime/config_schema.py  +295 -0  from worktree  touches <docstring>, <imports>, ConfigInvalid, Leaf, Violation, _blocks, _inert, _is_number, _kind_ok, _r, _shown, module::<assert>, module::<assign>, module::KINDS, module::STATUSES, module::SYSTEM_SCHEMA, module::_ABSENT, module::_AUTH, module::_BOT, module::_BY_PATH, module::_CALIB, module::_CERT, module::_COST_KEYS, module::_EQS_WHY, module::_FACTORY, module::_IBKR_ACCT, module::_PAPER, module::_PIPE, require_valid, switches, validate  [new: <docstring>, <imports>, ConfigInvalid, Leaf, Violation, _blocks, _inert, _is_number, _kind_ok, _r, _shown, module::<assert>, module::<assign>, module::KINDS, module::STATUSES, module::SYSTEM_SCHEMA, module::_ABSENT, module::_AUTH, module::_BOT, module::_BY_PATH, module::_CALIB, module::_CERT, module::_COST_KEYS, module::_EQS_WHY, module::_FACTORY, module::_IBKR_ACCT, module::_PAPER, module::_PIPE, require_valid, switches, validate]
+    bytes 0 -> 13,529, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/pipeline.py  +6 -0  from worktree  touches RuntimePipeline
+    bytes 103,448 -> 103,951, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/scenarios/decline_staleness.py  +12 -0  from worktree  touches module::VERIFIED_ON, module::VERIFIED_SURFACE
+    bytes 121,525 -> 122,838, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/census_shipped.txt  +19 -0  from worktree
+    bytes 0 -> 1,987, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/focused_build.txt  +61 -0  from worktree
+    bytes 0 -> 4,043, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/measured.txt  +54 -0  from worktree
+    bytes 0 -> 6,677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/plants_after_wiring.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/plants_before_wiring.txt  +12 -0  from worktree
+    bytes 0 -> 959, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/rerun_after_decline.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F303/safe_commit_add2063.out  +14 -0  from worktree
+    bytes 0 -> 1,043, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/config_census.py  +40 -0  from worktree  touches <docstring>, <imports>, main, module::REPO, module::__main__  [new: <docstring>, <imports>, main, module::REPO, module::__main__]
+    bytes 0 -> 1,419, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/measure_f288_config_keys.py  +58 -0  from worktree  touches <docstring>, <imports>, code_files, leaves, main, module::EXCLUDED, module::REPO, module::__main__  [new: <docstring>, <imports>, code_files, leaves, main, module::EXCLUDED, module::REPO, module::__main__]
+    bytes 0 -> 2,294, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f288_config_schema.py  +187 -0  from worktree  touches <docstring>, <imports>, _code_files, _pipeline, _rename, _schema, _set, _shipped, module::REPO, test_a_number_is_a_finite_int_or_float_and_never_a_bool, test_a_scalar_where_a_block_is_declared_is_refused, test_a_string_value_is_never_printed, test_an_absent_key_is_not_a_violation, test_every_config_keys_spec_is_declared_in_every_block_it_may_resolve_from, test_every_read_leaf_names_a_reader_that_carries_its_name, test_no_code_reads_an_inert_or_documentary_leaf, test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread, test_the_null_account_id_is_legal_and_nothing_else_is_nullable, test_the_shipped_system_yaml_validates_clean, test_the_switch_census_names_every_on_off_key_and_its_value, test_twin_a_changed_value_of_a_key_the_code_reads_builds, test_twin_the_pipeline_builds_on_the_shipped_config  [new: <docstring>, <imports>, _code_files, _pipeline, _rename, _schema, _set, _shipped, module::REPO, test_a_number_is_a_finite_int_or_float_and_never_a_bool, test_a_scalar_where_a_block_is_declared_is_refused, test_a_string_value_is_never_printed, test_an_absent_key_is_not_a_violation, test_every_config_keys_spec_is_declared_in_every_block_it_may_resolve_from, test_every_read_leaf_names_a_reader_that_carries_its_name, test_no_code_reads_an_inert_or_documentary_leaf, test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread, test_the_null_account_id_is_legal_and_nothing_else_is_nullable, test_the_shipped_system_yaml_validates_clean, test_the_switch_census_names_every_on_off_key_and_its_value, test_twin_a_changed_value_of_a_key_the_code_reads_builds, test_twin_the_pipeline_builds_on_the_shipped_config]
+    bytes 0 -> 7,483, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 22 module(s), 23.0 s
+COMMITTED f322a558e12b101d027b645962651c0b1590fb45 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to f322a558e
+  shared tree adaptive_apex/runtime/config_schema.py: CREATED
+  shared tree adaptive_apex/runtime/pipeline.py: MERGED
+  shared tree adaptive_apex/scenarios/decline_staleness.py: MERGED
+  shared tree research/data/R-F288/census_shipped.txt: CREATED
+  shared tree research/data/R-F288/focused_build.txt: CREATED
+  shared tree research/data/R-F288/measured.txt: CREATED
+  shared tree research/data/R-F288/plants_after_wiring.txt: CREATED
+  shared tree research/data/R-F288/plants_before_wiring.txt: CREATED
+  shared tree research/data/R-F288/rerun_after_decline.txt: CREATED
+  shared tree research/data/R-F303/safe_commit_add2063.out: CREATED
+  shared tree scripts/config_census.py: CREATED
+  shared tree scripts/measure_f288_config_keys.py: CREATED
+  shared tree tests/test_f288_config_schema.py: CREATED

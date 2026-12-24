@@ -168,3 +168,51 @@ seed was run.
 names it; research: startup validation is the measured practice, at E) and DISAGREE on remedy
 (FSE 2015: remove; Tang: validate but beware skew); the build takes validation with an INERT pin
 and leaves removal as the named route.
+
+## 10. Results (session A7, 2026-12-24): GREEN on every pre-registered criterion, both seeds; each RED plant breaches its target and nothing else
+
+Build f322a558, pre-registration 93bc0c93, record `artifacts/R-F288/gate.json`, runs
+`research/data/R-F288/gate_runs.txt`.
+
+| Seed | TYPO | WRONG_TYPE | INERT | ADDED | H_VALUE | H_DELETE | H_SAME | G3 (pipeline n) |
+|---|---|---|---|---|---|---|---|---|
+| 288 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0 disagreements (280) |
+| 20261224 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0 disagreements (274) |
+
+400 mutations per class per seed. Plants (both seeds identical): `--plant-coercing` WRONG_TYPE 0.0,
+every other class 1.0 (G1 breached); `--plant-tolerant` TYPO 0.0 and ADDED 0.0, every other class
+1.0 (G1 breached).
+
+**Deviation from the pre-registration, disclosed:** section 9 said *"about 40 pipeline constructions
+per seed"*; the gate's sampling cap is `sample * 7`, so 280 and 274 ran. The criterion (zero
+disagreements) is unchanged and a larger sample can only find more; no run was repeated or
+selected.
+
+**What the gate does not reach:** a mutation to a VALID but WRONG value of a read key (Tang's 36%
+subtle class) passes by design, as H_VALUE shows: the schema checks shape, not meaning.
+
+**Agreement:** the three legs AGREE that the shape check was absent (code, section 1), that 7 of 52
+leaves decide nothing (stores, section 4) and that startup validation of kind and key is the
+measured practice (research, E); the simulation agrees the built check refuses every malformed
+mutation and passes every healthy one. They DISAGREE on removal versus validation (FSE 2015), which
+stays the named route for the 7 INERT keys and is not taken here.
+
+## 11. CL-1325's second half: the code-level switch census (added the same day, before the fold)
+
+Found at the fold, not in the build: the register's schema refused CL-1325 settled with a residual
+that named no logged row, and the residual I had written (code-level switches) is in the row's own
+text (*"nothing records which flags and SHADOW switches are set ... found only by reading the
+code"*). The door refused it as a new row (its owner busy), and it belongs to this row anyway, so it
+is built here rather than left. **Drill step skipped, named:** step 5, the gap was named from the
+row's first clause only.
+
+`adaptive_apex/governance/switch_census.py`: an `ast` scan (reads source, imports nothing) of every
+module-level UPPER_CASE assignment to `True`, `False` or an infinite number under adaptive_apex/,
+scripts/ and tools/. Defined so a scan finds the whole class rather than a list someone keeps;
+measured 2026-12-24 at 93bc0c93: **49 boolean switches and 1 infinite threshold**
+(`forward_judge.CUSUM_H`), printed by `scripts/config_census.py`
+(`research/data/R-F288/census_shipped.txt`). It does not see a switch held in a dataclass,
+function default, attribute or dict, a lower-case name or a computed value (docstring). Tests: a
+switch planted in a fixture tree is found and a lower-case, nested or non-boolean one is not; the
+tree's census lists the three switches CL-1325 names. No figure or policy moves, so no gate:
+**Simulation leg (planted run):** tests/test_f288_config_schema.py (counted with the build's tests).

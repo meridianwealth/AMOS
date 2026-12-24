@@ -46,7 +46,7 @@ WHAT IT DOES NOT DO, said so nobody reads it as more
     stay INERT at the value the code implements until someone with that authority rules otherwise.
   * Only `config/system.yaml`'s shape. The other files under `config/` have their own loaders.
   * Code-level switches (module constants, dataclass defaults) are not configuration and are not
-    counted here.
+    counted here; the module-level ones are `governance/switch_census.py`'s census.
 
 Values are never printed for a string key: a venue block may carry a credential (S11).
 """

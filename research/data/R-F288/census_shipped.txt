@@ -17,3 +17,54 @@ read by no code:
   gates.economics.enabled	INERT	pinned True	EconomicsEngine runs on every decision whatever this says (CL-1233); switching the gate off is a governance act (S10), not a configuration edit
   gates.economics.require_long_direction	INERT	pinned True	EconomicsEngine.evaluate refuses every direction but long whatever this says (CL-1233); admitting another direction is a compliance and governance act (S10, S13)
   ibkr.gateway_install_path	DOCUMENTARY	any value	X04 CP-INSTALL: recorded so a person finds the gateway; no code reads it
+code-level switches (50; module-level UPPER_CASE True/False or an infinite threshold):
+  adaptive_apex/data_vendors/market_data.py:979	NON_US_ADJUSTED_DEFAULT	True
+  adaptive_apex/execution/account_conversion.py:81	CONVERSION_CHARGED	True
+  adaptive_apex/governance/gate_verdicts.py:69	CROSS_DAY_REUSE	False
+  adaptive_apex/governance/handoff_check.py:1028	REGEX_RETIRED	True
+  adaptive_apex/governance/handoff_check.py:1033	SCANNER_RULE	True
+  adaptive_apex/governance/handoff_check.py:2216	FAIL_FAST	True
+  adaptive_apex/governance/test_scanners.py:59	PACKAGE_FOLDER_RULE	True
+  adaptive_apex/governance/test_scanners.py:61	GLOB_MODULE_RULE	True
+  adaptive_apex/health/disk_watch.py:147	RESERVE_FLOOR	False
+  adaptive_apex/health/forward_separation.py:105	NIGHTLY_WRITES	False
+  adaptive_apex/health/kill_drill_reading.py:46	GATES	False
+  adaptive_apex/health/paper_book.py:328	DROUGHT_CUMULATIVE	True
+  adaptive_apex/health/replay_reading.py:62	GATES	False
+  adaptive_apex/health/resource_watch.py:117	LEAK_SHADOW	True
+  adaptive_apex/health/s42_instruments.py:262	S11_GROUP_SEQUENTIAL	True
+  adaptive_apex/health/spec_requirements.py:141	PROSE_REACHES_DECLARED	False
+  adaptive_apex/prospecting/crowding.py:210	APPLY_TO_INDEX	True
+  adaptive_apex/research/creation_completeness.py:85	GATES	False
+  adaptive_apex/research/forward_expectation.py:126	WALK_FORWARD_READMITTED	False
+  adaptive_apex/research/hold_selection.py:75	HINDSIGHT_NOMINATES	False
+  adaptive_apex/research/hunt_allocation.py:142	UU_LANE_IN_LOOP	False
+  adaptive_apex/research/premium_stage.py:178	CUT_BY_CLASS	True
+  adaptive_apex/research/queue_ab.py:57	ENABLED	True
+  adaptive_apex/research/regime_lag.py:118	STALE_SHARE_GATES	False
+  adaptive_apex/research/replay_record.py:46	GATES	False
+  adaptive_apex/research/strategy_risk_fit.py:83	GATES	False
+  adaptive_apex/research/theme_coverage.py:101	FLOOR_SHORT_PERMITTED	False
+  adaptive_apex/research/theme_coverage.py:102	FLOOR_LEVERAGE_PERMITTED	False
+  adaptive_apex/runtime/durable_replace.py:289	FSYNC_BEFORE_RENAME	True
+  adaptive_apex/runtime/exit_plan.py:52	ENABLED_ON_LIVE_BOT	False
+  adaptive_apex/runtime/operator_flatten.py:44	ENABLED_ON_LIVE_BOT	False
+  adaptive_apex/series/adjusted_breaks.py:101	CUT_UNREFERENCED	True
+  adaptive_apex/series/adjusted_breaks.py:109	CUT_SERVED	False
+  adaptive_apex/series/fx_candle.py:100	HOLE_RULE_PLANT	False
+  adaptive_apex/series/fx_candle.py:101	SPLICE_PLANT	False
+  adaptive_apex/series/presample.py:126	CUT_AT_BOUNDARY	True
+  adaptive_apex/series/presample.py:156	DIGEST_REFUSES	False
+  adaptive_apex/series/presample.py:157	ROUNDING_AWARE_TOL	True
+  adaptive_apex/series/presample.py:158	SPLIT_ADJUST_ON_READ	True
+  adaptive_apex/series/split_adjust.py:259	LOCATED_STEP	True
+  adaptive_apex/testing/forward_judge.py:185	CUSUM_H	inf
+  adaptive_apex/testing/holder_restatement.py:520	REMARK_BOOKED	False
+  adaptive_apex/testing/twin_shortfall.py:44	GATES	False
+  adaptive_apex/testing/withholding.py:70	WITHHOLDING	True
+  scripts/mc_cl216_cost_notional_basis.py:418	PIN_DROPPED	False
+  scripts/mc_cl737.py:152	CHECK_H7	True
+  scripts/mc_f12_station_refined.py:50	PLANT_DOUBLE_MIN	False
+  scripts/mc_f12_station_refined.py:231	PLANT_PEEK	False
+  scripts/run_specifications.py:315	AUX_AVAILABILITY	False
+  scripts/t2_live_run.py:415	DECISION_PRICE_TIME	True

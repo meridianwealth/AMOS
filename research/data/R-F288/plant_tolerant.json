@@ -1,0 +1,134 @@
+{
+ "R24": {
+  "red": [
+   "--plant-coercing: the type check is truthiness-permissive (every value is of every kind, the getter's bool() behaviour); MUST breach G1 on the WRONG_TYPE mutations",
+   "--plant-tolerant: an undeclared key is ignored (the pre-F288 loader); MUST breach G1 on the TYPO and ADDED mutations"
+  ],
+  "green": [
+   "G1 every RED-class mutation (TYPO: one declared leaf's key renamed by one character insert, delete or substitution, never onto a declared sibling; WRONG_TYPE: one leaf replaced by a value of another kind, including the strings 'false'/'true' for a bool; INERT: one INERT leaf set to another value of its own kind; ADDED: one undeclared key added to a random declared block) is refused, and a violation names the mutated path with the expected kind: refusal rate == 1.0 in every class",
+   "G2 every HEALTHY mutation (a READ or DOCUMENTARY leaf set to another value of its own kind; a random declared leaf deleted; the file re-serialised unchanged) validates with no violation: false-refusal rate == 0.0 in every class",
+   "G3 RuntimePipeline construction agrees with validate on every sampled mutation: it raises ConfigInvalid exactly when validate is non-empty"
+  ],
+  "reported_not_gated": [
+   "the count of each violation kind; mutations skipped as collisions"
+  ],
+  "same_path": "config_schema.validate over config/system.yaml; RuntimePipeline(config_path)",
+  "seeds": {
+   "fixed": [
+    288
+   ],
+   "fresh": "the run day"
+  },
+  "replicates": {
+   "per_class": 400,
+   "pipeline_sample": 40
+  }
+ },
+ "runs": [
+  {
+   "seed": 288,
+   "plant": "tolerant",
+   "classes": {
+    "TYPO": {
+     "n": 400,
+     "ok": 0,
+     "rate": 0.0
+    },
+    "WRONG_TYPE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "INERT": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "ADDED": {
+     "n": 400,
+     "ok": 0,
+     "rate": 0.0
+    },
+    "H_VALUE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "H_DELETE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "H_SAME": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    }
+   },
+   "violation_kinds": {
+    "WRONG_TYPE": 400,
+    "INERT_VALUE": 400
+   },
+   "skipped_collisions": 4,
+   "pipeline_sampled": 280,
+   "g3_disagreements": 0,
+   "G1": false,
+   "G2": true,
+   "G3": true,
+   "green": false
+  },
+  {
+   "seed": 20261224,
+   "plant": "tolerant",
+   "classes": {
+    "TYPO": {
+     "n": 400,
+     "ok": 0,
+     "rate": 0.0
+    },
+    "WRONG_TYPE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "INERT": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "ADDED": {
+     "n": 400,
+     "ok": 0,
+     "rate": 0.0
+    },
+    "H_VALUE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "H_DELETE": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    },
+    "H_SAME": {
+     "n": 400,
+     "ok": 400,
+     "rate": 1.0
+    }
+   },
+   "violation_kinds": {
+    "WRONG_TYPE": 400,
+    "INERT_VALUE": 400
+   },
+   "skipped_collisions": 5,
+   "pipeline_sampled": 274,
+   "g3_disagreements": 0,
+   "G1": false,
+   "G2": true,
+   "G3": true,
+   "green": false
+  }
+ ],
+ "green": false
+}
