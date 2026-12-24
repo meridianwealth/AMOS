@@ -180,3 +180,31 @@ before any ask. If (b) fails, the gate cannot tell and the ask is held. (c) neve
 
 **Record:** `artifacts/R-CL1638-1/gate_<run day>.json`. Seeds: R24 literal, fixed 1638 and the run day as
 YYYYMMDD as the fresh seed (the synthetic id and its position in the search block only); both runs recorded.
+
+## 5. Results (under the pre-registration ce1cf2f8; gate 5adfad8a committed alone)
+
+Run 2026-12-24 ~07:55Z from the committed gate, on this tree's HEAD (the guard as built at 2a24301e), both
+seeds: `artifacts/R-CL1638-1/gate_fixed1638.json` (seed 1638) and `artifacts/R-CL1638-1/gate_20261224.json`
+(fresh, 20261224). **Verdict PASS on both.**
+
+| Arm | Seed 1638 | Seed 20261224 |
+|---|---|---|
+| (a1) private entries carry "" and the list validates | PASS | PASS |
+| (a2) synthetic private hit carries "" | PASS | PASS |
+| (a3) each entry acknowledges exactly its own hits; line+1, path, commit perturbations acknowledge none | PASS (3 of 3 entries) | PASS (3 of 3) |
+| (a4) armed values on each acknowledged line | 1, 1, 1 | 1, 1, 1 |
+| (b1) plain sha256 recovered by search | yes, 0.228 s into its block (~51 s for 10^8 on one core) | yes, 0.205 s (~56 s) |
+| (b2) digest on a private entry refused | yes | yes |
+| (b3) "" on a shape-rule entry refused | yes | yes |
+| (c) HMAC entries matched after a key rotation (recorded only) | 0 of 3 | 0 of 3 |
+| (d) no value, digest or 8-hex prefix in the record | PASS | PASS |
+
+**Under the decision rule:** (a), (b) and (d) PASS, so the recommendation of step 3 stands as stated: **confirm
+R-CL1638-1, form C as built.** (a3) shows the location alone keeps CL-727's exactness on the real commits
+(the 04a8a99a commit carries 2 hits; each entry acknowledges only its own). (a4) shows the residue is empty
+today. (b1) re-measures, through the gate, the reversibility step 1 measured (~51-56 s against 78 s there:
+same order, the search here stops on finding). (c) shows A's cost in its plainest form: a rotated key leaves
+every private-kind entry unmatched, so the backup would refuse until each is re-keyed and re-ruled.
+
+**Not shown by this gate:** anything about a SECOND armed value (none exists to test on); the residue is
+counted, not exercised.

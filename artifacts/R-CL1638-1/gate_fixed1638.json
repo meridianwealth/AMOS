@@ -1,0 +1,93 @@
+{
+ "r24": {
+  "red": [
+   "(b1) the plain sha256 of a synthetic id is searched over its 10^6 block: it must be RECOVERED",
+   "(b2) a private-kind entry carrying a 64-hex digest: validate_acknowledged must refuse",
+   "(b3) a shape-rule (assignment) entry carrying \"\": validate_acknowledged must refuse"
+  ],
+  "green": [
+   "(a) the built entries carry \"\", validate; a synthetic private hit carries \"\"; each entry acknowledges exactly its own commit's hits on its (path, line) and no perturbation does; one armed value per acknowledged line"
+  ],
+  "same_path": "backup.ACKNOWLEDGED, backup.validate_acknowledged, backup.scan_patch_hits, backup.scan_range, backup.acknowledged_by, backup.private_values",
+  "seeds": {
+   "fixed": [
+    1638
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "prereg": "ce1cf2f8",
+ "seed": 1638,
+ "armed": 1,
+ "private_entries": 3,
+ "a": {
+  "a1_entries_empty_and_valid": true,
+  "a2_synthetic_hit_empty": true,
+  "a3_exact": true,
+  "a4_one_value_per_line": true,
+  "rows": [
+   {
+    "commit": "e16543a64f71",
+    "path": "05-build/open-items.md",
+    "line": 702,
+    "hits_in_commit": 1,
+    "own_hits": 1,
+    "own_acknowledged": true,
+    "others_unacknowledged": true,
+    "perturbations_acknowledge_none": {
+     "line+1": true,
+     "path": true,
+     "commit": true
+    },
+    "armed_values_on_line": 1
+   },
+   {
+    "commit": "04a8a99a8d05",
+    "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+    "line": 132,
+    "hits_in_commit": 2,
+    "own_hits": 1,
+    "own_acknowledged": true,
+    "others_unacknowledged": true,
+    "perturbations_acknowledge_none": {
+     "line+1": true,
+     "path": true,
+     "commit": true
+    },
+    "armed_values_on_line": 1
+   },
+   {
+    "commit": "04a8a99a8d05",
+    "path": "research/data/R-FOLDREAD/vault_open_items_blob_over_3f107e248.md",
+    "line": 702,
+    "hits_in_commit": 2,
+    "own_hits": 1,
+    "own_acknowledged": true,
+    "others_unacknowledged": true,
+    "perturbations_acknowledge_none": {
+     "line+1": true,
+     "path": true,
+     "commit": true
+    },
+    "armed_values_on_line": 1
+   }
+  ],
+  "pass": true
+ },
+ "b": {
+  "b1_sha256_recovered": true,
+  "b1_search_seconds_until_found": 0.228,
+  "b1_full_space_1core_s_extrapolated": 51.3,
+  "b2_digest_on_private_entry_refused": true,
+  "b3_empty_on_shape_entry_refused": true,
+  "pass": true
+ },
+ "c": {
+  "entries_keyed": 3,
+  "matched_after_rotation": 0
+ },
+ "d": {
+  "pass": true
+ },
+ "verdict": "PASS"
+}
