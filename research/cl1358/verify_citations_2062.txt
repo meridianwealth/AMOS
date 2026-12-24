@@ -1,1 +1,26 @@
 
+Addendum 2062 — VERIFIED
+  ## Addendum 2062 — F309 / CL-1358 BUILT: a torn label or learning input no longer stops the whole T1
+  code files named (4):
+      scripts/t1_paper_run.py
+      tests/test_cl1358_t1_label_isolation.py
+      scripts/mc_cl1232_judged_leg.py
+      scripts/loop_tester.py
+  quoted spans considered: 41
+  VERIFIED (18):
+      scripts/t1_paper_run.py
+        must not stop a paper step
+      scripts/t1_paper_run.py
+        scripts/t1_paper_run.py
+      scripts/t1_paper_run.py
+        RunningScoreLedger
+      scripts/t1_paper_run.py
+        _record_consumed
+      scripts/t1_paper_run.py
+        _record_inputs
+      scripts/t1_paper_run.py
+        errors[name]
+      scripts/t1_paper_run.py
+        ledger_update
+      scripts/t1_paper_run.py
+        composition_for

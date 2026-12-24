@@ -1,0 +1,34 @@
+base: f43cee9f9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2d76a667f
+  MILESTONE_LEDGER.md  +36 -0  from worktree
+    bytes 13,564,311 -> 13,569,254, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  research/R-CL1358-t1-label-isolation.md  +203 -0  from worktree
+    bytes 0 -> 13,338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1358/focused_after.txt  +44 -0  from worktree
+    bytes 0 -> 3,457, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1358/neighbours_after.txt  +3 -0  from worktree
+    bytes 0 -> 252, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1358/plants_on_head.txt  +22 -0  from worktree
+    bytes 0 -> 1,890, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1358/verify_citations_2062.txt  +1 -0  from worktree
+    bytes 0 -> 1, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_tester.py  +27 -0  from worktree  touches module::T1_SNAPSHOT, one_cycle, t1_label_errors  [new: module::T1_SNAPSHOT, t1_label_errors]
+    bytes 29,730 -> 31,002, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t1_paper_run.py  +87 -25  from worktree  touches label_absent, label_read, main, module::LABEL_ERRORS_FIELD, module::LABEL_UNREAD  [new: label_absent, label_read, module::LABEL_ERRORS_FIELD, module::LABEL_UNREAD]
+    bytes 37,313 -> 40,717, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1358_t1_label_isolation.py  +192 -0  from worktree  touches <docstring>, <imports>, _boom, _period, _run, module::INST, module::ON, module::REPO, module::_CUT, module::_PASS, test_plant_a_corrupt_bg_passes_line_steps_the_legs_and_names_the_read, test_plant_a_learning_wire_that_raises_leaves_its_field_absent, test_plant_a_ledger_that_cannot_be_built_steps_the_legs, test_plant_a_torn_bucket_cut_steps_the_legs_and_names_the_read, test_plant_an_exchange_rate_wire_that_raises_leaves_the_rate_absent, test_the_tester_carries_todays_label_errors_under_an_error_named_field, test_the_tester_records_an_unreadable_snapshot_rather_than_raising, test_twin_a_torn_protective_input_still_halts_the_book, test_twin_an_absent_cut_is_not_an_error, test_twin_healthy_labels_are_read_and_nothing_is_named, test_twin_the_tester_ignores_another_days_snapshot_and_a_clean_one  [new: <docstring>, <imports>, _boom, _period, _run, module::INST, module::ON, module::REPO, module::_CUT, module::_PASS, test_plant_a_corrupt_bg_passes_line_steps_the_legs_and_names_the_read, test_plant_a_learning_wire_that_raises_leaves_its_field_absent, test_plant_a_ledger_that_cannot_be_built_steps_the_legs, test_plant_a_torn_bucket_cut_steps_the_legs_and_names_the_read, test_plant_an_exchange_rate_wire_that_raises_leaves_the_rate_absent, test_the_tester_carries_todays_label_errors_under_an_error_named_field, test_the_tester_records_an_unreadable_snapshot_rather_than_raising, test_twin_a_torn_protective_input_still_halts_the_book, test_twin_an_absent_cut_is_not_an_error, test_twin_healthy_labels_are_read_and_nothing_is_named, test_twin_the_tester_ignores_another_days_snapshot_and_a_clean_one]
+    bytes 0 -> 8,679, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1358-t1-label-isolation.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 2 module(s), 24.3 s
+COMMITTED f43e3b9b517fffc9a2f93b4f2d81f5c767fc39e5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  this tree: fast-forwarded to f43e3b9b5
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/R-CL1358-t1-label-isolation.md: CREATED
+  shared tree research/cl1358/focused_after.txt: CREATED
+  shared tree research/cl1358/neighbours_after.txt: CREATED
+  shared tree research/cl1358/plants_on_head.txt: CREATED
+  shared tree research/cl1358/verify_citations_2062.txt: CREATED
+  shared tree scripts/loop_tester.py: MERGED
+  shared tree scripts/t1_paper_run.py: MERGED
+  shared tree tests/test_cl1358_t1_label_isolation.py: CREATED
