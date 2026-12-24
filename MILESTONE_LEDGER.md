@@ -134513,3 +134513,16 @@ cell), `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: none outstanding. D1 was RULED in addendum 2037. No new number enters a decision path: CAP_MONTHS, the Sharpe 1.0 prior and the weight are 2037's, and q is derived from each strategy's own record.
 
 FILES. `adaptive_apex/prospecting/maturation_legs.py`, `adaptive_apex/prospecting/return_router.py`, `adaptive_apex/prospecting/boundary_learning.py`, `adaptive_apex/prospecting/capped_credit.py` (docstring only), `tests/test_cl1651_wire_d1.py` (new), `tests/test_cl1651_capped_credit.py`, `tests/test_cl1134_maturation_legs.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2043 — R-CL1677-1 (CL-1677) RULED by Hussain: B'. The F139 selector-reach gate's H1 probe scores each harness rule TOGETHER WITH the shipped selector's boot (Index.boot, called, not copied), instead of the harness alone as registered at d26e88ed (F139, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A14's four-step note `research/R-CL1677-1-h1-scored-set.md`, READY on `tools/ask_readiness.py` (de0e09a0; gate `scripts/mc_cl1677_h1_scope.py`, prereg 92f7de9d, PASS). Put to him in plain words: since CL-1251 the selector reaches `adaptive_apex/token_owner.py` through boot, not the harness, so H1 scoring the harness alone reads every harness rule inadmissible and stays RED for as long as that design ships; under B' one-hop and static miss 0 modules in all four probe configurations and import-time still misses 6, so H1 still separates the rules; A keeps H1 RED for good; C drops the only whole-session check (Ekstazi 2015). Disclosed: plant G4 was vacuous, so "B' does not admit only token_owner" rests on the definition alone. His answer, verbatim: "ys".*
+
+RULINGS: R-CL1677-1 (CL-1677) — RULED by Hussain, 2026-12-24: *"ys"* (B': H1 scores harness + Index.boot, called, not copied; an amendment of the registered check by the 46.3 route.)
+
+**Basis.** No figure.
+
+LEFTOVERS:
+- build B' in `scripts/mc_f139_selector_reach.py`'s H1 and re-plant G4 so its premise is loaded — `CL-1677`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
