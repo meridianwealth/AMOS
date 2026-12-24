@@ -1,0 +1,6 @@
+S1 raw read, session A15, 2026-12-24: curl of https://www.law.cornell.edu/cfr/text/17/275.204-2, sha256 911d124d2df1492c6ec36fa6631132be4ceb7e7321390c1c82f53af0e71b7e56, tags stripped, whitespace collapsed
+FOUND  necessary to form the basis for or demonstrate the calculation of any performance or rate of return
+FOUND  the retention of all account statements, if they reflect all debits, credits, and other transactions
+FOUND  all worksheets necessary to demonstrate the calculation of the performance or rate of return
+FOUND  Books and records required to be made under the provisions of paragraphs (a)(11) and (a)(16) of this rule shall be maintained
+S2 raw read: https://www.gipsstandards.org/... returned a Cloudflare challenge page (Attention Required!), no text: not checked raw

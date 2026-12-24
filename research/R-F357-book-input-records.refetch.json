@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "research/R-F357-book-input-records.md",
+ "rows": [
+  {
+   "key": "7cb2268f405e31eb",
+   "url": "https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Provisions located only via tool summaries; no verbatim text.",
+   "run": "1a71939d-5d30-428d-94b1-2427b589511d"
+  },
+  {
+   "key": "a254673dbd1209a0",
+   "url": "https://www.law.cornell.edu/cfr/text/17/275.204-2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only tool-summarized excerpts seen; no verbatim page text.",
+   "run": "1a71939d-5d30-428d-94b1-2427b589511d"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "1a71939d-5d30-428d-94b1-2427b589511d",
+   "cost_usd": 0.11719440000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 2
+  }
+ ]
+}

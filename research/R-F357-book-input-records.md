@@ -260,3 +260,11 @@ section 2):
 |---|---|---|
 | A | 17 CFR 275.204-2(a)(16), (e)(3)(i), Cornell LII copy | the paragraphs quoted, in full |
 | A | GIPS 2020 Standards for Firms 1.A.25, 2.A.10, 2.A.21, 2.A.23, 2.A.24, in the GIPS Handbook for Firms | the provisions quoted and their discussion, in full |
+
+*Dated addition, 2026-12-24 (A15), after the results: the R1 and V1 records.* `tools/refetch_check.py` read S1
+and S2 as SUMMARY-ONLY (its reader got tool summaries, not page text). This session's own raw read of S1 finds
+all four quoted spans verbatim (`research/data/R-F357/s1_quotes_in_raw.txt`, sha256 recorded there). S2's page
+answered a raw fetch with a Cloudflare challenge, so S2's quotes stand on the research leg's fetch-tool excerpts
+only; the GIPS 2020 PDF is asked of Hussain through amos-assistant with the stale-price literature. Nothing in
+the recommendation rests on S2 alone: O3' stands on step 1's measurement and the gate. Step 3's sentence "step 1
+broke k = 3 on two real calendars" is retracted with section 1's O2 paragraph (section 5's dated correction).
