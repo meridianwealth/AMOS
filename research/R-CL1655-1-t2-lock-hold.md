@@ -242,3 +242,29 @@ counted run 1.
 * IBKR's own lock contention: the bar loop trades Kraken today.
 
 **Record:** `artifacts/mc_cl1655_1_lock_hold.json`, through `gate_report.write_record`.
+
+## 5. Step 3 (restated): one lock design, the holder's hold and the waiter's wait
+
+**Four-step: step 3 of 4, restated.** amos-assistant, 2026-12-24: Hussain holds R-CL1334-1 (O2',
+how long a sender WAITS) unruled. He will rule it together with this note. So the two are
+presented as one design. Section 3 stands. This section restates its recommendation jointly.
+R-CL1334-1's committed records are not touched.
+
+**Recommendation: J = O2' + K1.**
+* **The holder (this note, K1):** T2 holds the account lock from its checks through its send's
+  journaled answer, and no longer.
+* **The waiter (R-CL1334-1, O2'):** a bar order waits for the lock until its decision + 8 s. T2
+  waits up to 44 s. The CL-122 start-up refusal keeps 5 s.
+
+Neither half needs the other to be correct, but each covers the other's gap. O2' alone still
+loses 47.8% of the bar orders behind a full T2 hold (R-CL1334-1 run 3), because the hold outlives
+a bar order's 8 s life. K1 alone, under today's 5 s wait, still refuses a bar order that meets
+the send's own hold for more than 5 s.
+
+**The joint ask for Hussain (one question, replacing section 3's for presentation):** *"One
+design for the Kraken account lock. The daily sender (T2) holds the lock only while it checks and
+sends, not while it then waits up to half a minute to see the fill. A sender that finds the lock
+held waits as long as its own order can still be sent (an intraday bar order until 8 s after its
+decision, T2 up to 44 s), instead of giving up after 5 s. Today a bar order that arrives behind
+T2 is lost about half the time. Adopt both together?"* **Default if unanswered:** today's 5 s
+wait and the full hold (O0 + K0). Each half can be ruled alone: K1 alone or O2' alone.
