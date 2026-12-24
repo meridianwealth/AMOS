@@ -7,18 +7,18 @@
    "claim": "A sender that finds the lock held waits as long as its own order can still be sent (an intraday bar order until 8 s after its decision, T2 up to 44 s), instead of giving up after 5 s.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1655_1_lock_hold.py",
-   "why": "J arm O2'+K1 matches described rule",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "Wait rule: bar to decision+8 s, T2 44 s, not 5 s",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "080c1245eaf2be63",
    "claim": "The code was read at 80d56fa4 (seven lock entry points, six consumers audited).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1655-1-t2-lock-hold.md",
-   "why": "Only the research note states the audit; no git check.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Bash denied; commit 80d56fa4 not checkable",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "0fb35847a414333c",
@@ -26,17 +26,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1655_1_lock_hold.py",
-   "why": "Taker fill U[0,2]; K0 hold delays peer",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Taker rest drawn U[0,2], so a peer meets an unfilled order",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
+  },
+  {
+   "key": "148260cae8720c78",
+   "claim": "arm (wait + hold): O2' + K3; bar orders lost (1655 / 20261225 / fresh): ~~32.4%~~ 32.3% / 32.5% / 32.6%; H1: reds, as registered",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
+   "why": "32.345/32.455/32.63 percent; reds H1 true",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "20c921fa2c327fbf",
    "claim": "The stores read: data/tester/live_orders.jsonl (absent: 0 live orders) and data/tester/probe_runs.jsonl (no send timings).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1655-1-t2-lock-hold.md",
-   "why": "live_orders.jsonl absent in data/tester; timings claim unsettled.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/tester/probe_runs.jsonl",
+   "why": "live_orders.jsonl absent in data/tester; probe_runs exists",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "28e016aca9e040a4",
@@ -44,17 +53,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Resting ratio 1.0; taker 1 unnetted send in N=20000.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "why": "Resting ratio 1.0; taker one send in seed 1912681424",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "2a15dee8d064800d",
    "claim": "R-CL1334-1's committed records are not touched.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Needs git history; ledger line only says untouched",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1655-1-t2-lock-hold.md",
+   "why": "Not checkable without git; only the note asserts it",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "2c7a086fe155ac19",
@@ -63,7 +72,7 @@
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
    "why": "verdict GREEN",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "3241d43db5792f25",
@@ -71,17 +80,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Fresh seed taker K1=1, K0=0; N=20000",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Fresh seed taker K1 1, K0 0",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "32c7b387bdf03d94",
    "claim": "O2' alone still loses 47.8% of the bar orders behind a full T2 hold (R-CL1334-1 run 3), because the hold outlives a bar order's 8 s life.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1334-1/gate_run_3.txt",
-   "why": "O2' T2->BAR lost 28704/60000 = 47.84%",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1334-1-account-lock-wait.md",
+   "why": "28,704 of 60,000 lost (47.8%) found in research note only",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "518f801369fb14d4",
@@ -89,17 +98,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "18518/18478/18552, ratio 1.0",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Resting K0=K1 18518/18478/18552, ratio 1.0",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "54eec349588b0af0",
    "claim": "Each half can be ruled alone: K1 alone or O2' alone.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1655_1_lock_hold.py",
-   "why": "Arms O0+K1 and O2'+K0 score each half alone",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1655-1-t2-lock-hold.md",
+   "why": "Separability statement appears only in the research note",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "63902f03b9008976",
@@ -107,8 +116,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Seeds 1655, 20261225, 1912681424 present",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Seeds 1655, 20261225, 1912681424 recorded in run 2",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "689bf8a54ac4d0af",
@@ -116,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1655-1/gate_run_2.txt",
-   "why": "File exists with run 2 output",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "File exists with identical gate output",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "6d397b76cc6add7a",
@@ -125,35 +134,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "J lost_share max 0.02565, under 2.6%.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "why": "J lost_share 2.4% to 2.6% on all seeds",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "6e104f0be70b59e3",
    "claim": "Agreement: the code, the sources (CERT LCK09-J;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1655-1-t2-lock-hold.md",
-   "why": "Agreement statement appears only in the research note.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No LCK09 source found in ledger",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "7bfea658ef54378e",
    "claim": "Section 3 stands.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Section 3 names nothing identifiable",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1655-1-t2-lock-hold.md",
+   "why": "Self-referential note text, no primary source",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "93bd388f8a65315f",
    "claim": "The waiter (R-CL1334-1, O2'): a bar order waits for the lock until its decision + 8 s.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1334-1/gate_run_3.txt",
-   "why": "BAR_LIFE 8.0 derived in gate record",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "BAR_LIFE 8 s, bar waits to decision+8 s under O2'",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "9737c2c3848b42e5",
@@ -161,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Run2 and run1 records both exist; unchanged unchecked",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Run 2 record exists; run 1 file exists; unchanged unchecked",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "aed344c6e5721c10",
@@ -170,8 +179,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "J lost 2.415/2.45/2.565 percent; H1 holds",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "J 2.415/2.45/2.565 percent; H1 true",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "b44c76d1e8f9465b",
@@ -179,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "58.53/58.48/58.55 match",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "58.53/58.48/58.55 percent; reds H1 true",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "b88c0e208fd90505",
@@ -188,8 +197,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "O0+K1 6.66/6.53/7.06 percent, above 5 percent",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "O0+K1 6.655/6.525/7.055 percent, not in reds",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "b8efad48e5d4310f",
@@ -197,35 +206,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "O0+K1 loses 6.5-7.1% of bar orders",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "O0+K1 still loses 6.5-7.1% of bar orders",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "c1520f4ab57dfb91",
    "claim": "T2 waits up to 44 s.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1334-1/gate_run_3.txt",
-   "why": "T2_WAIT 44.0 derived",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
-  },
-  {
-   "key": "c3e75d141453ce5c",
-   "claim": "arm (wait + hold): O2' + K3; bar orders lost (1655 / 20261225 / fresh): 32.4% / 32.5% / 32.6%; H1: reds, as registered",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Seed 1655 value 0.32345 is 32.3%, not 32.4%",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "T2_WAIT derived as 44 s",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "c8f656cd068d915f",
    "claim": "This is the one case the full hold protects, and it lasts at most 2 s on a 1-in-20,000 draw.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1655_1_lock_hold.py",
-   "why": "Taker window max 2 s; 1 in 20000 unnetted",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
+   "why": "Taker-regime unnetted difference 1 in 20,000, window 2 s",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "cbaab2afe19e245c",
@@ -233,26 +233,26 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "lost_share 0.32-0.69 for the three red arms.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "why": "Lost shares 32.3% to 69.3% for the three red arms",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "cc2899f84083b1b7",
    "claim": "Simulation leg (planted run): scripts/mc_cl1655_1_lock_hold.py, run 2.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Script exists; run 2 record exists, seeds listed.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "file": "scripts/mc_cl1655_1_lock_hold.py",
+   "why": "Gate script exists and produced the run2 record",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "cd6cbe7fd0e11c5d",
    "claim": "Adopt both together?\" Default if unanswered: today's 5 s wait and the full hold (O0 + K0).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_cl1655_1_lock_hold.py",
-   "why": "Default wording is proposal text; O0+K0 arm exists",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1655-1-t2-lock-hold.md",
+   "why": "Default text appears only in the research note",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "d2b4db63d95ecb9d",
@@ -260,17 +260,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "k1_sends_inside_check 0 on every seed",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "k1_sends_inside_check 0 on all seeds",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "d5153a5b68b8c4e5",
    "claim": "Four-step: step 3 of 4, restated. amos-assistant, 2026-12-24: Hussain holds R-CL1334-1 (O2', how long a sender WAITS) unruled.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "data/governance/assignments/handoffs.jsonl",
-   "why": "No readable ruling record; assistant statement not settled",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1655-1-t2-lock-hold.md",
+   "why": "Ledger lists R-CL1334-1 open; the hold statement is only in the note",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "da8173cb23875705",
@@ -278,17 +278,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1334_1_lock_wait.py",
-   "why": "ACQUIRE_TIMEOUT_S 5.0; H4 startup keeps it",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "Start-up runners keep ACQUIRE_TIMEOUT_S 5.0",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "dd5e57b207223201",
    "claim": "CWE-367, which argues the other way) and the gate agree on J.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1655-1-t2-lock-hold.md",
-   "why": "Source-agreement claim only in research note; gate favours J.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No CWE-367 source found in ledger",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   },
   {
    "key": "df6247c0153187c3",
@@ -296,8 +296,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "68.8/69.3/69.2 match",
-   "run": "a3b21420-eb01-4df9-9b4a-e035c34c4a68"
+   "why": "68.835/69.28/69.215 percent; reds H1 true",
+   "run": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f"
   },
   {
    "key": "f44f2676a0a3be39",
@@ -305,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1655_1_lock_hold_run2.json",
-   "why": "Same verdict and flags as run 1; shared seeds identical.",
-   "run": "6eede577-633d-4816-b7f2-e8885fc82c44"
+   "why": "Seeds 1655 and 20261225 match run 1; both GREEN",
+   "run": "7c60ce92-2d0c-41e7-8049-077617904c1d"
   }
  ],
  "runs": [
@@ -322,6 +322,24 @@
   {
    "session_id": "6eede577-633d-4816-b7f2-e8885fc82c44",
    "cost_usd": 0.27478600000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "9e1fa12f-79cc-4934-b504-cb2a4ee34a3f",
+   "cost_usd": 0.3303562,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "7c60ce92-2d0c-41e7-8049-077617904c1d",
+   "cost_usd": 0.24520640000000002,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
