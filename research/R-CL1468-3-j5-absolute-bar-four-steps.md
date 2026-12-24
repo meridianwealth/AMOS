@@ -405,3 +405,64 @@ prediction. What is re-registered:
   30 of 30, and P2 is red in 30 of 30. VOID if a run crashes or any repetition has no P1 publish.
 - **Prediction, unchanged from section 4,** with one addition from section 5: SHARED's lowest ratio is between 2.5 and
   6.
+
+## 6. Step 4 results, round 2 (2026-12-24 01:06Z to 01:51Z), against the re-registration 1ca5729a, gate 7a2163c5
+
+**Verdict, by the rule fixed in advance: O3 FAILS.** Not VOID: every repetition published on P1. The fixed seed held.
+The fresh seed did not: one healthy SHARED repetition went RED on the relative leg.
+
+| Run (seed) | Window (UTC) | Busy share over SHARED (median; min-max) | SHARED quiet | P1 red | P2 red |
+|---|---|---|---|---|---|
+| fixed (1468) | 01:06:06-01:28:16 | 0.530; 0.367-0.695 | 30 of 30 | 30 of 30 | 30 of 30 |
+| fresh (20261225) | 01:29:18-01:51:23 | 0.694; 0.283-0.933 | **29 of 30** | 30 of 30 | 30 of 30 |
+
+**The false alarm, read whole.** Repetition 0 of the fresh run ran its arms in the order P2, SHARED, P1:
+
+| Arm | Publishes | Ratio to P1 | Slowest publish | Deferred | Fell back | Busy share |
+|---|---|---|---|---|---|---|
+| SHARED | 19 | 0.613 | 11.522 s | 0 | 0 | 0.283 |
+| P1 | 31 | 1.000 | 0.885 s | 3 | 0 | 0.544 |
+| P2 | 12 | 0.387 | 7.155 s | 0 | 5 | 0.298 |
+
+SHARED and P2 both stalled, for 11.5 s and 7.2 s, at a LOW CPU busy share: the machine stopped serving them for
+several seconds, and it was not computing. P1 ran after them, unstalled, and landed 31 publishes against its usual
+12. **So a healthy arm read 0.613x, below the 1.00x that the fix undone reads by construction.** The relative leg's
+reference is the plain way in the same repetition, and it moves as much as the arm it judges. No single-run margin
+above 0.613 separates healthy from undone. The loss legs (deferred 0, fell back 0) and the 90 s bound held on this
+repetition.
+
+Reported, deciding nothing:
+- SHARED's lowest ratio: 3.85 (fixed); 0.613 (fresh). Without repetition 0, the fresh run's lowest was above 2.5.
+- Slowest publish: SHARED 1.841 s and 11.522 s; P1 2.970 s and 5.054 s; P2 3.219 s and 7.155 s.
+- Deferred: P1 246 and 247 (every repetition). Fell back: P2 506 and 544 (every repetition). SHARED 0 and 0 of each.
+- Today's 10x J5 was quiet on 4 and 6 of these 60 healthy readings. The relative leg alone passed P2 in 28 and 29.
+- **Prediction, against the result.** O3 holds: FALSE (fresh run). SHARED's lowest ratio between 2.5 and 6: TRUE for
+  the fixed run (3.85), FALSE for the fresh one (0.613). P1 red on deferred and P2 red on fell back in every
+  repetition: TRUE. The carried risk, a healthy repetition under 1.5x, landed once in 60.
+- Records: `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed1468.json` (sha256 453151fd55d1) and
+  `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json` (0e84894aa7ed). Consoles:
+  `research/cl1468/gate_run_r3b_seed1468.txt` and `research/cl1468/gate_run_r3b_seed20261225.txt`.
+
+**What this finds.** The relative leg cannot be made honest as a single-run bar. Its reference is as noisy as the arm
+it judges: in one healthy repetition in 180, the ratio fell below the plain way's own 1.00. That is Daly's objection
+(step 2, source 5) measured on our machine. The step-3 reading that the relative leg was "light" was wrong. Its
+in-sample floor of 2.71 came from 120 readings with no stall, and a stall of 11.5 s takes it below 1. By addendum
+411, the fix is dropped where it cannot be made honest.
+
+**Post hoc, NOT a test** (scored on these same readings after the fact, so it is a reused holdout). Without the
+relative leg, O1's clauses held on every reading of all four runs: SHARED quiet 120 of 120, P1 red 120 of 120 (all
+on deferred), P2 red 120 of 120 (all on fell back). SHARED's slowest publish was 11.522 s against the 90 s bound.
+This shapes step 3c and is tested afresh in section 7 under its own pre-registration. It does not decide.
+
+**Simulation leg:** scripts/mc_rcl1468_3_j5_absolute.py
+
+**Agreement:** the code and the measurements agree on the absolute legs.
+- The need is set by a 900 s poll and one publish per series per day (step 1).
+- Loss and in-place writes separate the build from both plants in every one of 240 plant readings and 120 healthy
+  readings.
+- The longest stall seen, 11.5 s, is far inside 90 s.
+
+They DISAGREE with step 3's relative leg. The sources argued that a relative bar on a noisy reading misfires (Daly);
+step 3 kept it light anyway, and the run found the misfire. The ruling asked for that leg "only to catch the fix
+being undone". The absolute legs caught both undo plants in every reading, so on this evidence the leg adds a false
+alarm and no catch. That disagreement goes to Hussain with step 3c's recommendation; it is not resolved here.
