@@ -1,0 +1,15 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d0d5d403c
+  MILESTONE_LEDGER.md  +23 -0  from worktree
+    bytes 13,436,500 -> 13,441,327, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  research/data/R-CL1390/safe_commit_addendum.out  +10 -0  from worktree
+    bytes 0 -> 719, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F253-reclose/route_trailer_census_at_d0d5d403.txt  +4 -0  from worktree
+    bytes 0 -> 138, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F253-reclose/turn_tests_at_d0d5d403.txt  +2 -0  from worktree
+    bytes 0 -> 100, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 57b071a2d959c59053b7c05e7c79d9d39e5e77a0 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 57b071a2d
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-CL1390/safe_commit_addendum.out: CREATED
+  shared tree research/data/R-F253-reclose/route_trailer_census_at_d0d5d403.txt: CREATED
+  shared tree research/data/R-F253-reclose/turn_tests_at_d0d5d403.txt: CREATED

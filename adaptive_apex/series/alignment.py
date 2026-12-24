@@ -74,6 +74,28 @@ class AlignmentUndeterminable(ValueError):
     """The rule cannot be applied — the convention is unknown."""
 
 
+class AlignmentUnordered(AlignmentUndeterminable):
+    """The rule cannot be applied — the series' closes do not advance.
+
+    F299 / CL-1289 (audit R12, dossier FP33). `visible_bars` keeps input
+    order and every consumer reads the window POSITIONALLY: `latest_visible_bar`
+    took `bars[-1]`, and `research/real_calibration_builder.py` hands the
+    window to a feature builder that slices it. Measured 2026-12-09 on bars
+    stamped 36000, 28800, 32400: `latest_visible_bar` returned the 32400 bar
+    while `newest_close` reported 36000 beside it.
+
+    THE RULE is the estate's existing chronology rule, applied here rather
+    than restated differently (`research/R-CL1289-alignment-chronology.md`):
+    a BACKWARD step is refused, as `provenance.verify_spacing` and
+    `bar_completeness._chronology` (F43 / CL-1267) refuse it; an EQUAL step is
+    tolerated, as CL-1267 names it without refusing, except where two
+    DIFFERENT bars share the newest close, which leaves `latest_visible_bar`
+    no single answer (the `series/repeated_stamps.py` rule: picking one
+    declares a truth the vendor did not settle). The window is never sorted:
+    a silent sort would hide the upstream chronology fault the refusal names.
+    """
+
+
 def bar_close_time(bar_timestamp: float, provenance: SeriesProvenance) -> float:
     """When this bar became complete, in seconds.
 
@@ -131,12 +153,25 @@ def visible_bars(bars: Sequence,
     bar of a slower resolution has closed yet. The caller is told nothing is
     visible and decides what that means — it is not handed the first bar
     anyway.
+
+    The input's closes must not step BACKWARD, visible or not
+    (`AlignmentUnordered`, F299 / CL-1289): the window keeps input order, so
+    an unordered input would make every positional read of it wrong.
     """
     getter = timestamp_of or (lambda b: b["ts"])
     kept = []
     newest: Optional[float] = None
-    for bar in bars:
+    previous: Optional[float] = None
+    for index, bar in enumerate(bars):
         close = bar_close_time(getter(bar), provenance)
+        if previous is not None and close < previous:
+            raise AlignmentUnordered(
+                f"{provenance.series_id}: bar closes do not advance at index "
+                f"{index} ({previous} then {close}). The window is read in "
+                "order, so an unordered series would hand a decision an older "
+                "bar as the latest; it is refused rather than sorted "
+                "(F299 / CL-1289).")
+        previous = close
         if close <= as_of:
             kept.append(bar)
             if newest is None or close > newest:
@@ -152,7 +187,23 @@ def latest_visible_bar(bars: Sequence, *, provenance: SeriesProvenance,
 
     The common case: a daily decision reading the last completed 4-hour bar.
     Returns None rather than the nearest bar in either direction.
+
+    F299 / CL-1289: `visible_bars` has refused a backward step, so the last
+    bar carries the newest close. Two DIFFERENT bars sharing that close are
+    refused, not resolved by list order; an identical repeat is one bar.
     """
     window = visible_bars(bars, provenance=provenance, as_of=as_of,
                           timestamp_of=timestamp_of)
-    return window.bars[-1] if window.bars else None
+    if not window.bars:
+        return None
+    getter = timestamp_of or (lambda b: b["ts"])
+    latest = window.bars[-1]
+    for bar in reversed(window.bars[:-1]):
+        if bar_close_time(getter(bar), provenance) != window.newest_close:
+            break
+        if bar != latest:
+            raise AlignmentUnordered(
+                f"{provenance.series_id}: two different bars share the newest "
+                f"close {window.newest_close}; list order would pick the last "
+                "one seen, so no latest bar is named (F299 / CL-1289).")
+    return latest
