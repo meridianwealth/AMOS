@@ -1,0 +1,683 @@
+{
+ "version": 1,
+ "note": "research/R-CL1559-2-risk-bounded-open-entry.md",
+ "claims": [
+  {
+   "key": "01c25cd06c2c34ef",
+   "claim": "0.20: ruled (QUOTE_DECISION_BAND, R-CL1510-1, addendum 1949), kept as the outer limit only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1949 rules 20% band; code constant 0.20",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "01dffe91a406bfbb",
+   "claim": "Simulation leg (planted run): scripts/mc_cl1559_2_vol_cap.py, run 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "Gate mc_cl1559_2_vol_cap run 2 record; script exists",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "03ee8a609cb8a6a0",
+   "claim": "an open at or below the limit fills at the opening price, exactly as a market-on-open would;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Venue behaviour claim sourced only from research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "0788a76fe51eb066",
+   "claim": "Record artifacts/mc_cl1559_2_vol_cap_run2.json (run 1's record is kept unchanged); output research/data/R-CL1559-2/gate_run_2.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "Run2 record exists; run1 record kept, still RED",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "0c35d2ad7c2d4568",
+   "claim": "0 of 27,000 +25% plants filled;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 outer_filled 0 of rows 27000",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "1630f091377dc2bc",
+   "claim": "On D, k = 3 forgoes +0.93 bp per entry at h = 20, and k = 1 to 2 is the gap logic R-CL479-2 ruled out.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V3 D h=20 net +0.93; gap logic ruled out in addendum 1028",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "2326d46b0c882efa",
+   "claim": "No leg is a holdout. k = 4 was chosen against an a-priori cost bar, not fitted to maximise anything, and V3 failing that bar on D is the binding fact.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V3 reds H1 on D (+0.93); k=4 chosen against a priori bar",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "24a2b25bdf0ddcc5",
+   "claim": "0 of 27,000 2-sigma twins missed;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 twin_missed 0 of 27000",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "2c7a086fe155ac19",
+   "claim": "Verdict GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "verdict GREEN",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "2f2ae410cb61e837",
+   "claim": "Its cost is the forgone return, measured at h = 5 and h = 20 with AMD-type continuations counted, as Hussain asked.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "net_bp measured at horizons 5 and 20; ledger 1995 asked it",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "30c80fe4c5002ab2",
+   "claim": "0 limits off the grid;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 off_grid 0",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "33fe9965d0a4eb7d",
+   "claim": "arm: O0; H1 net bp/entry h=5 / h=20, W; H; D: 0 / 0; 0 / 0; 0 / 0; misses W / H / D: 0 / 0 / 0; beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19): 52,896; holds: reds H2 as registered",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "O0 zeros, 52,896 filled, H2 red",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "383010be3be1b823",
+   "claim": "For V4: 0 real buys filled above its cap;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 real_filled_above_cap 0",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "38615bc6d46a9727",
+   "claim": "R-CL286-1 (the realtime feed) is untouched: V4 reads only the daily closes the decision already read.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Design claim about R-CL286-1 only stated in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "387513bd470ce7aa",
+   "claim": "On our names' history that refuses about ~~1 entry in 500 to 1 in 750~~ 1 entry in 370 to 1 in 750 (corrected 2026-12-24, session A3: 0.13% to 0.27% is 1 in 750 to 1 in 370), and the trades it refuses would, on average, have made about what",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "36/13500 and 18/13500 give 1 in 370 to 750",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "392d3b29e9bdee5e",
+   "claim": "The store says the coarseness costs nothing measurable at k = 4 and a great deal at k = 1 to 2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "k=1-2 costs only in step 1 note table",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "3d94baa0b2e12d21",
+   "claim": "arm: O1'; H1 net bp/entry h=5 / h=20, W; H; D: -0.07 / -0.06; 0 / 0; -0.45 / -0.09; misses W / H / D: 1 / 0 / 1; beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19): 52,896; holds: reds H2 as registered",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "O1' figures, misses 1/0/1, 52,896, H2 red match",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "46c295fe693ad3b0",
+   "claim": "The settled ruling, named: like O1', this changes item 1 of R-CL479-2 (\"market-on-open, unchanged\") for BUY entries only.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995 says O1' changes item 1 for BUY entries",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "476fd1834763bb24",
+   "claim": "where d is the decision close and sigma_20 is the standard deviation of the 20 daily log returns of the adjusted close ending on the decision day (causal, the same series the decision read).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Proposed sigma definition, only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Only the research note labels itself step 3",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "524628ba78bc738a",
+   "claim": "Agreement: the store (V4 costs at most +0.33 bp per entry and binds on 0.13% to 0.27% of entries, the quiet name's 10% gap among them), the regulator's text (bands commensurate with volatility are the venues' own aim, and too tight a band c",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Numbers match artifact; synthesis and 10% gap only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "526f70bc4909a34a",
+   "claim": "That is one tenth of the 5 bp tick of R-CL1510-1's cost reading, a cost below anything the pilot's fills can resolve. k = 4 is the tightest k on the measured grid {1, ..., 5} that meets it (k = 3 fails on D, +0.93 bp at h = 20).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V3 D h20 +0.93; V4 within 0.5 bar",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "56a97fddfe7d8c94",
+   "claim": "A settled ruling it re-opens: R-CL479-2 item 1 for BUY entries only, as addendum 1995 already directs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995 directs R-CL479-2 item 1 change for BUY entries",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "59aa7f0839e7c584",
+   "claim": "What V(4, 20) does that the row's check does not require:",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Section heading of the note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "59efa448a9510ee0",
+   "claim": "Recommendation: V(4, 20), a buy limit-on-open capped by the trade's own volatility inside the ruled outer limit; exits unchanged. When order_session.resolve returns NEXT_OPEN_AUCTION for an ENTRY (a BUY), the order goes as LMT + OPG at",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Proposed design text, no built or ruled source",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "5bf3b7d299fe232f",
+   "claim": "O0 (today, the default if unanswered): the expected cost of the unbounded tail is 0.05 to 0.35 bp per entry (R-CL1559-1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "R-CL1559-1 figures cited, source record not checked",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "627ff955b8dbdf7a",
+   "claim": "arm: V4 (recommended); H1 net bp/entry h=5 / h=20, W; H; D: -0.40 / -0.09; -0.22 / +0.33; -1.20 / -0.05; misses W / H / D: 18 / 36 / 8 (0.13% / 0.27% / 0.16%); beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19): 0; holds: H",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 net, misses, plants 0, holds all match",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "6dec3f1dadfe8efa",
+   "claim": "k = 4: derived from data (step 1, the live store's roster W and H and the declared set D), against a materiality bar chosen a priori before the gate: the cap may cost at most 0.5 bp per entry against market-on-open, at h = 5 and h = 20, in ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "A priori bar timing unverified; numbers fit gate record",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "754833a2531a7f5b",
+   "claim": "0 sells missed;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 sell_missed 0",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "7b0cd2e0f67b8ebf",
+   "claim": "Gate runs 1 (RED) and 2 (GREEN) are counted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Counting statement only in note; both run records exist",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "7e75b183df194d39",
+   "claim": "But it lets a quiet name's 10% gap through, which is Hussain's objection.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Argument about O0; no primary record",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "808843ba46102fc9",
+   "claim": "That disagreement, and the change to market-on-open for buys, is what Hussain is asked to rule.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Framing of the ask appears only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "815cf7dd7f948dbb",
+   "claim": "arm: V5; H1 net bp/entry h=5 / h=20, W; H; D: -0.27 / -0.13; -0.06 / +0.20; -0.99 / -0.09; misses W / H / D: 9 / 21 / 6; beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19): 3,414 (beyond V4's cap, within V5's); holds: H1 H3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V5 figures, 3,414 filled, holds H1 H3 H4 match",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "8167ef47cb360fb8",
+   "claim": "Four-step: step 4 of 4, results. One run of scripts/mc_cl1559_2_vol_cap.py as amended (the gate's counted run 2), seeds 1559, 20261224 and the fresh 2327972422, on the live tree's store.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "Seeds 1559, 20261224, 2327972422 recorded in the artifact",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "8605a79709df3c39",
+   "claim": "Run 1's diagnostic re-read is stated as uncounted, and it changed no hypothesis or bar, only the plant that could not test one.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Uncounted diagnostic re-read claim only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "89e0b5ea7387cf06",
+   "claim": "k = 1 to 3: costlier.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "V3 costlier in gate; V1/V2 only in research data",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "8d841be58dea83ea",
+   "claim": "The cost figures' sign is not reliable at that N, which is why the bar is a ceiling of +0.5 bp and not a claim of saving.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "Misses 18/36/8; net signs mixed across legs W/H/D",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "8ec3e981f5aab1f1",
+   "claim": "B, IBKR, both carried from R-CL1559-1), and CL-493's re-read records the MISS with the venue's word;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "IBKR and CL-493 re-read claims only in note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "91b738dc0a8859f1",
+   "claim": "It keeps the trade set: it misses 0.13% to 0.27% of entries, at a measured return cost within noise of zero (net -0.09 to +0.33 bp at h = 20).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 misses 0.13-0.27%, net -0.09 to +0.33",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "92bdf31788f99bbd",
+   "claim": "Nothing bounds the auction price today (R-CL1559-1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995: nothing changes live; O0 market-on-open stands",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "9502fc5f56b5ff4d",
+   "claim": "The thin cell is named: D has 8 misses.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 leg D misses = 8",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "95c92a18be8090f4",
+   "claim": "O1' flat 20%: ruled out by addendum 1995.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995: Hussain ruled NOT O1' as stated",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "9df4d10080aaadee",
+   "claim": "On a volatile one (sigma_20 3%, the roster p90) it is about 12%.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Roster p90 sigma only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "9ff8d333e3d82696",
+   "claim": "NYSE Rule 15's delayed open and 13(c)(3)'s \"opens on a quote\" behave as under R-CL1559-1: a LOO waits like a MOO, and a cancellation is a recorded MISS.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "NYSE rule behavior claim only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "a2dc57697890402a",
+   "claim": "exits stay market-on-open, as ruled (addendum 1995), and so do IN_SESSION and CONTINUOUS orders, which CL-1510's band checks at the send;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Addendum 1995 only says exits unchanged; rest is proposal",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "a4545eac57ebe6b8",
+   "claim": "R-CL1510-1's 0.20 is re-used, not re-opened.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/t2_live_run.py",
+   "why": "QUOTE_DECISION_BAND = 0.20 kept as outer limit",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "ab9079c5752d0e3d",
+   "claim": "That residual is named; it is why k is 4 and not 1 to 2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Rationale for k=4 residual stated only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "aecb67852c0d029f",
+   "claim": "What it means in his terms. On a quiet name (sigma_20 about 1.5%, the roster median) the cap is about 6% above the decision price, not 20%.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Roster median sigma only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "b02d7d3a923b998f",
+   "claim": "Information-driven moves continue (fn 73): measured as the forgone continuation (H1), and still within the bar at k = 4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 H1 holds; max net +0.33 bp under 0.5 bar",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "b39f7b6dc800a4ba",
+   "claim": "At 5% or more it is the 20% outer limit.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Arithmetic of proposed formula, no primary source",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "baeb862d0b9d22e7",
+   "claim": "Uncounted trials: step 1's 11 arms are counted.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Counted-trials statement appears only in the research note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "c04ed58d6d4260c3",
+   "claim": "Break-test, the method's seven items (addendum 411):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Heading only; addendum 411 not read, no checkable content",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "c0902cc17265fc0e",
+   "claim": "n = 20: chosen a priori (one trading month, the conventional short window), and checked by step 1: n = 60 reads within a few hundredths at k >= 3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1559-2/step1_run.txt",
+   "why": "n=60 comparison only in research data",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "c2f0f0cbc3e70399",
+   "claim": "Adopt it?\" Default if unanswered: O0, today's market-on-open, unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995: O0 stands until he rules the design",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "c57119e73acbc80a",
+   "claim": "The ask for Hussain (one question): \"For an entry sent to the opening auction, cap the price it may fill at by the stock's own recent volatility: no more than 4 times its normal daily move above the decision price (about 6% on a typical nam",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_cl1559_2_vol_cap.py",
+   "why": "Cap 4x sigma, 20% outer match; 6%/12% only in note",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "c6b6ada8592ee516",
+   "claim": "SEC, LULD Amendment 23 order §IV.C, on average volatility under-reading an extraordinary move: the cap fails closed on a sigma it cannot read, and the 0.20 outer limit holds when sigma is stale-high.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "SEC order reading only in note; external source unchecked",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "c80edbd442c7e95d",
+   "claim": "The stop and target form, specified and dormant. When a strategy declares a stop distance s (entry to stop, as a fraction of entry), the cap becomes min(f x s, 4 x sigma_20, 0.20): the gap may use at most a share f of the stop.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Dormant stop-form spec only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "ce026725f7bf93b9",
+   "claim": "0 of 54,000 fail-closed plants filled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 failclosed_filled 0; 54,000 = 2 x 27,000 rows",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "d0f0a6101a0d5515",
+   "claim": "limit = d x (1 + min(4 x sigma_20, QUOTE_DECISION_BAND)), rounded DOWN to the contract's increment",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Proposed formula, only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "da0cc87dbd387e82",
+   "claim": "Small N per cell: the misses are 18, 36 and 8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 misses W 18, H 36, D 8",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "dbd85e354bf8857e",
+   "claim": "fail closed: a series with fewer than 21 adjusted closes up to d, or a sigma that is not finite and positive, REFUSES the send (no order), as an unreadable tifTypes or increment already does.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Proposed fail-closed behaviour, nothing built",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "dd21fd9dc0b462a3",
+   "claim": "It never falls back to the flat 0.20.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Proposed no-fallback behaviour, nothing built",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "dd3b3206c73e00b9",
+   "claim": "Legs as run 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "Legs D 5000, H 13500, W 13500, roster 27, same as run 1",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "e8d063b8771882a7",
+   "claim": "k = 5: also costless, and binds less often (0.07% to 0.16%).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V5 misses 9/21/6 give 0.07%-0.16%, H1 holds",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "ed1b12eafc969fb4",
+   "claim": "arm: V3; H1 net bp/entry h=5 / h=20, W; H; D: -0.62 / +0.18; -0.52 / +0.34; -1.37 / +0.93; misses W / H / D: 39 / 49 / 20; beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19): 0; holds: reds H1 as registered",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V3 figures, misses 39/49/20, H1 red match",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "ef752b059fa2e749",
+   "claim": "They disagree on the instrument: the SEC calls average volatility a coarse metric, and our cap uses exactly a 20-day average.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "SEC quote and 20-day design only in note",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "f02dbb1c2ac60330",
+   "claim": "Opens beyond V4's cap RED O0 and O1' (52,896 filled).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "O0 and O1' big_filled 52896, H2 false",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "f44c14809f2b9b48",
+   "claim": "The real entries' cost RED V3 on D (+0.93 bp).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V3 leg D net_bp h=20 +0.93, H1 false",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  },
+  {
+   "key": "f4d36102d8873b38",
+   "claim": "So a 10% gap on a quiet name is refused, which is the case Hussain named: the gap would have eaten a thin-margin trade's edge.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "Consequence of proposed cap; Hussain's 10% not in ledger",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "f91d886bdda706ab",
+   "claim": "Addendum 1995 already directs that change in kind, so it is named, not re-asked.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1995 directs own-risk-bounded buy entries, exits unchanged",
+   "run": "9bc8f02a-307c-4322-b07e-788667e531fe"
+  },
+  {
+   "key": "fc2c0e7c9024c1f5",
+   "claim": "an open above it is cancelled by the venue (B, NYSE Rule 13(c)(3);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1559-2-risk-bounded-open-entry.md",
+   "why": "NYSE Rule 13(c)(3) cited only in research note",
+   "run": "ae38e161-9478-4242-abb4-ec63a1f5a31e"
+  },
+  {
+   "key": "ffe70fe71db5b2bd",
+   "claim": "The real entries of W, H and D, the +25%, 2-sigma, sell and fail-closed plants GREEN on V4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1559_2_vol_cap_run2.json",
+   "why": "V4 H1-H4 true; outer, twin, sell, failclosed plants clean",
+   "run": "cae394e5-41d4-4bad-af40-6e936e159963"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ae38e161-9478-4242-abb4-ec63a1f5a31e",
+   "cost_usd": 0.35690390000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "9bc8f02a-307c-4322-b07e-788667e531fe",
+   "cost_usd": 0.35535640000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "cae394e5-41d4-4bad-af40-6e936e159963",
+   "cost_usd": 0.3702092,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

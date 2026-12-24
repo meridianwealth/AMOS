@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL1559-2-risk-bounded-open-entry.md",
+ "rows": [
+  {
+   "key": "282dfd03b682ce65",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-20/html/2024-21508.htm",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Seen only via WebFetch summary; no verbatim text; coarse-metric sentences unconfirmed",
+   "run": "9f116fb1-83a2-45b4-a493-d86b53bbaed2"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9f116fb1-83a2-45b4-a493-d86b53bbaed2",
+   "cost_usd": 0.09413750000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}

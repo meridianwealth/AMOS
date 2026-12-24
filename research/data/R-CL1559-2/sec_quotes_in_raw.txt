@@ -1,0 +1,10 @@
+R-CL1559-2 step 2: the SEC order's quoted sentences found verbatim in the raw bytes read (session A3, 2026-12-24)
+source https://www.govinfo.gov/content/pkg/FR-2024-09-20/html/2024-21508.htm bytes 53085 sha256 7cc21f0dfd7835cd81ce92d43b43e86b118a8c89e9023cc7c36944944e56a81e
+FOUND | volatility is an imprecise metric for determining Price Bands. This is because volatility is averaged over many days and many stocks, while the Price Bands are meant to curb extraordinary volatility (e.g., the velocity of significant price moves).
+FOUND | Average levels of volatility, therefore, are a coarse metric in determining whether a stock can sustain tighter Price Bands.
+FOUND | the purpose of having different LULD tiers is to assign Price Bands that are commensurate with a security's underlying volatility
+FOUND | would unduly interrupt trading activity driven by fundamental value changes
+FOUND | driven by new information rather than a temporary liquidity gap
+FOUND | less likely to revert
+FOUND | 5% for Tier 1 NMS Stocks with a Reference Price more than $3.00
+FOUND | 10% for Tier 2 NMS Stocks with a Reference Price of more than $3.00
