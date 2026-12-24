@@ -1,0 +1,28 @@
+
+Addendum 2070 — VERIFIED
+  ## Addendum 2070 — F108 / CL-1355, CL-1243 BUILT at e0cd9de5: the release names what its loops execu
+  code files named (6):
+      adaptive_apex/governance/release.py
+      adaptive_apex/reporting/l_emitter.py
+      tools/release.py
+      adaptive_apex/health/environment_pins.py
+      adaptive_apex/governance/gate_report.py
+      tests/test_f108_charter_pin_and_bytecode.py
+  quoted spans considered: 44
+  VERIFIED (19):
+      tools/release.py
+        copied and counted, not verified
+      tests/test_f108_charter_pin_and_bytecode.py
+        release.verify
+      adaptive_apex/governance/release.py
+        l_emitter._identity_gate
+      adaptive_apex/governance/gate_report.py
+        adaptive_apex/governance/release.py
+      adaptive_apex/governance/release.py
+        classify_pyc
+      adaptive_apex/governance/release.py
+        bytecode_reading
+      adaptive_apex/governance/release.py
+        record_charter
+      adaptive_apex/governance/release.py
+        charter_reading

@@ -1,0 +1,307 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+..........................................................E............. [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+....F................................................................... [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+...........................................................F............ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+.................                                                        [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_plant_a_ruling_in_the_working_copy_only_does_not_resolve_and_the_twin_committed_does _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jday1iia/ptxdp_m9e6/pytest-of-info/pytest-0/popen-gw0/test_plant_a_ruling_in_the_wor0')
+
+    @pytest.fixture
+    def estate(tmp_path):
+        """(live, release folder, release id, commit) with the ledger committed at HEAD."""
+        live = tmp_path / "Live_Tree"
+        live.mkdir()
+        _git(live, "init", "-q")
+        _git(live, "config", "user.email", "t@t")
+        _git(live, "config", "user.name", "t")
+        _git(live, "config", "core.autocrlf", "true")
+        (live / "scripts").mkdir()
+        (live / "scripts" / "loop_x.py").write_bytes(b"x = 1\n")
+        (live / "data").mkdir()
+        (live / "data" / "fixture.csv").write_bytes(b"a\n")
+        (live / "artifacts").mkdir()
+        (live / "artifacts" / "r.json").write_bytes(b"{}\n")
+        _git(live, "add", "-A")
+>       _git(live, "commit", "-q", "-m", "code")
+
+tests\test_adopt_authority.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_adopt_authority.py:51: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-jday1iia\\ptxdp_m9e6\\pytest-of-info\\pytest-0\\popen-gw0\\test_plant_a_ruling_in_the_wor0\\Live_Tree', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/d6/d1f9685f1b64d68f753ee392d0c47b9b97da72: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-jday1iia\\ptxdp_m9e6\\pytest-of-info\\pytest-0\\popen-gw0\\test_plant_a_ruling_in_the_wor0\\Live_Tree', 'commit', '-q', '-m', 'code']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+___________ test_plant_no_standing_loop_reaches_the_close_machinery ___________
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_plant_no_standing_loop_reaches_the_close_machinery():
+        """RED on 9d98ae2e: `disk_space` imported estate_copies (a release estate's maker) to READ a census, and with
+        it scratch.make_root's write. Read by the census's own `loop_reach`, the walker F98 reads."""
+        from adaptive_apex.governance import store_write_census as C
+        loops = C.loop_scripts(REPO)
+        for name in ("alerts", "executor"):
+            files, _ = C.loop_reach(loops[name], REPO)
+>           assert not (set(files) & CLOSE_ALL), (name, sorted(set(files) & CLOSE_ALL))
+E           AssertionError: ('alerts', ['adaptive_apex/governance/release.py'])
+E           assert not ({'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...} & {'adaptive_apex/governance/estate_copies.py', 'adaptive_apex/governance/handoff_check.py', 'adaptive_apex/governance/r...e_apex/governance/release.py', 'adaptive_apex/governance/release_gates.py', 'adaptive_apex/governance/scratch.py', ...})
+E            +  where {'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...} = set({'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...})
+
+tests\test_cl731_loop_reach.py:55: AssertionError
+________ test_the_committed_copy_is_read_through_git_at_the_vault_head ________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jday1iia/ptxdp_m9e6/pytest-of-info/pytest-0/popen-gw7/test_the_committed_copy_is_rea0')
+
+    def test_the_committed_copy_is_read_through_git_at_the_vault_head(tmp_path):
+        """The shipped path end to end on a planted vault: a working-copy cell edited after the commit is named."""
+        from adaptive_apex.governance import git_env, id_registry as R
+        build = tmp_path.joinpath(*R.BUILD_DIR)
+        live = R.DEFAULT_VAULT.joinpath(*R.BUILD_DIR)
+        if not R.vault_present():
+            pytest.skip("no vault on this machine: nothing to take the register's shape from")
+        build.mkdir(parents=True)
+        env = git_env.scrubbed()
+    
+        def git(*a):
+            subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, env=env)
+    
+        head = FC.vault_head_index()[0]
+        for site in R.ISSUANCE_SITES:                                # the committed bytes, never the working copy's
+            raw = subprocess.run(["git", "-C", str(R.DEFAULT_VAULT), "show",
+                                  f"{head}:{'/'.join(R.BUILD_DIR + (site.register,))}"],
+                                 check=True, capture_output=True, env=env).stdout
+            (build / site.register).write_bytes(raw)
+        assert live.is_dir()
+        git("init", "-q"); git("config", "core.autocrlf", "false")
+>       git("add", "-A"); git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "planted")
+        ^^^^^^^^^^^^^^^^
+
+tests\test_cl890_register_copies.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl890_register_copies.py:105: in git
+    subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, env=env)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-jday1iia\\ptxdp_m9e6\\pytest-of-info\\pytest-0\\popen-gw7\\test_the_committed_copy_is_rea0', 'add', '-A'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b"error: unable to write file .git/objects/86/92e977811d88d857133845d92304dcbc4049b8: Permission denied\nerror: 05-bui...sert into database\nerror: unable to index file '05-build/cost-and-paper-build-order.md'\nfatal: adding files failed\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-jday1iia\\ptxdp_m9e6\\pytest-of-info\\pytest-0\\popen-gw7\\test_the_committed_copy_is_rea0', 'add', '-A']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+FAILED tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery
+FAILED tests/test_cl890_register_copies.py::test_the_committed_copy_is_read_through_git_at_the_vault_head
+ERROR tests/test_adopt_authority.py::test_plant_a_ruling_in_the_working_copy_only_does_not_resolve_and_the_twin_committed_does
+2 failed, 4190 passed, 1 error in 1658.08s (0:27:38)
+test-select-5: 274 of 1579 test file(s) for 4 changed path(s)
+live lane: 64 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)

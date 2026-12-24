@@ -1,0 +1,43 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b70709017
+  adaptive_apex/governance/gate_report.py  +3 -0  from worktree  touches module::NON_RECORD_SITES
+    bytes 170,363 -> 170,784, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/release.py  +229 -1  from worktree  touches Verdict, _pyc_parts, bytecode_reading, charter_copy, charter_pin, charter_reading, classify_pyc, default_charter_root, module::BYTECODE_CLASSES, module::CHARTER_CHECKER, module::CHARTER_COPY_DIRS, module::CHARTER_INTERFACE, module::CHARTER_KEY, record_charter, verify  [new: _pyc_parts, bytecode_reading, charter_copy, charter_pin, charter_reading, classify_pyc, default_charter_root, module::BYTECODE_CLASSES, module::CHARTER_CHECKER, module::CHARTER_COPY_DIRS, module::CHARTER_INTERFACE, module::CHARTER_KEY, record_charter]
+    bytes 25,214 -> 36,424, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/environment_pins.py  +26 -3  from worktree  touches <docstring>, <imports>, reading_for
+    bytes 5,359 -> 6,835, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/reporting/l_emitter.py  +49 -8  from worktree  touches _identity_gate, _release_charter_pin, module::_PIN_UNREAD  [new: _release_charter_pin, module::_PIN_UNREAD]
+    bytes 178,959 -> 180,801, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F108-charter-pin-and-bytecode.md  +299 -0  from worktree
+    bytes 0 -> 20,301, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/bytecode_census_current_release.txt  +21 -0  from worktree
+    bytes 0 -> 1,208, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/bytecode_census_release_env.txt  +1 -0  from worktree
+    bytes 0 -> 145, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/plants_on_head.txt  +27 -0  from worktree
+    bytes 0 -> 2,589, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/plants_on_head_semantics.py  +37 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::ch, module::chk, module::man, module::root, module::src, module::t, module::v, plant  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::ch, module::chk, module::man, module::root, module::src, module::t, module::v, plant]
+    bytes 0 -> 2,224, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/settle_f108.py  +37 -0  from worktree  touches <docstring>, <imports>, edit, module::<assign>, module::<expr>, module::<with>, module::CELLS, module::COMMON, module::V  [new: <docstring>, <imports>, edit, module::<assign>, module::<expr>, module::<with>, module::CELLS, module::COMMON, module::V]
+    bytes 0 -> 4,056, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F108/verify_current_release.txt  +5 -0  from worktree
+    bytes 0 -> 310, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f108_charter_pin_and_bytecode.py  +376 -0  from worktree  touches <docstring>, <imports>, _charter, _honest, _pin, _plant, _pyc_bytes, _release, _stamped, _tool, module::CHECKER, module::REPO, module::SRC, module::TAG, test_a_checked_hash_pyc_of_the_source_is_honest_and_a_forged_one_differs, test_a_junction_is_never_walked_for_bytecode, test_a_stale_pyc_runs_nowhere_and_is_allowed, test_foreign_tag_rejected_magic_and_orphan_are_counted_not_refused, test_plant_a_forged_pyc_beside_an_untouched_source_fails_verify, test_plant_a_forged_pyc_in_the_release_environment_refuses_verify_and_adopt, test_plant_an_absent_pinned_checker_blocks, test_plant_an_edited_checker_blocks_instead_of_running, test_plant_an_optimised_forgery_differs, test_plant_an_unchecked_hash_pyc_runs_whatever_the_source_says, test_plant_the_checkers_own_pyc_is_never_what_runs, test_plant_the_nightly_question_reads_a_forged_pyc_amber_between_adoptions, test_plant_the_release_gates_suite_runs_with_a_charter_copy, test_the_bridge_tests_read_the_charter_the_gate_names, test_the_charter_reading_and_the_adopt_refusal, test_the_pin_records_the_charter_commit_and_names_a_file_that_differs_from_it, test_the_release_pin_is_read_from_the_running_releases_stamp, test_twin_an_honest_pyc_reads_ok_and_is_counted, test_twin_the_pinned_checker_runs_and_its_violations_block, test_twin_with_nothing_pinned_an_absent_checker_still_skips  [new: <docstring>, <imports>, _charter, _honest, _pin, _plant, _pyc_bytes, _release, _stamped, _tool, module::CHECKER, module::REPO, module::SRC, module::TAG, test_a_checked_hash_pyc_of_the_source_is_honest_and_a_forged_one_differs, test_a_junction_is_never_walked_for_bytecode, test_a_stale_pyc_runs_nowhere_and_is_allowed, test_foreign_tag_rejected_magic_and_orphan_are_counted_not_refused, test_plant_a_forged_pyc_beside_an_untouched_source_fails_verify, test_plant_a_forged_pyc_in_the_release_environment_refuses_verify_and_adopt, test_plant_an_absent_pinned_checker_blocks, test_plant_an_edited_checker_blocks_instead_of_running, test_plant_an_optimised_forgery_differs, test_plant_an_unchecked_hash_pyc_runs_whatever_the_source_says, test_plant_the_checkers_own_pyc_is_never_what_runs, test_plant_the_nightly_question_reads_a_forged_pyc_amber_between_adoptions, test_plant_the_release_gates_suite_runs_with_a_charter_copy, test_the_bridge_tests_read_the_charter_the_gate_names, test_the_charter_reading_and_the_adopt_refusal, test_the_pin_records_the_charter_commit_and_names_a_file_that_differs_from_it, test_the_release_pin_is_read_from_the_running_releases_stamp, test_twin_an_honest_pyc_reads_ok_and_is_counted, test_twin_the_pinned_checker_runs_and_its_violations_block, test_twin_with_nothing_pinned_an_absent_checker_still_skips]
+    bytes 0 -> 17,266, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/release.py  +95 -9  from worktree  touches <docstring>, <imports>, _charter_for_gate, _charter_refuses, _env_bytecode, cmd_adopt, cmd_build, cmd_verify, gate  [new: _charter_for_gate, _charter_refuses, _env_bytecode]
+    bytes 56,586 -> 61,306, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 141 module(s), 63.4 s
+COMMITTED e0cd9de5d94fdc47a97620e5094ce74d7f87203f on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to e0cd9de5d
+  shared tree adaptive_apex/governance/gate_report.py: MERGED
+  shared tree adaptive_apex/governance/release.py: MERGED
+  shared tree adaptive_apex/health/environment_pins.py: MERGED
+  shared tree adaptive_apex/reporting/l_emitter.py: MERGED
+  shared tree research/R-F108-charter-pin-and-bytecode.md: CREATED
+  shared tree research/data/R-F108/bytecode_census_current_release.txt: CREATED
+  shared tree research/data/R-F108/bytecode_census_release_env.txt: CREATED
+  shared tree research/data/R-F108/plants_on_head.txt: CREATED
+  shared tree research/data/R-F108/plants_on_head_semantics.py: CREATED
+  shared tree research/data/R-F108/settle_f108.py: CREATED
+  shared tree research/data/R-F108/verify_current_release.txt: CREATED
+  shared tree tests/test_f108_charter_pin_and_bytecode.py: CREATED
+  shared tree tools/release.py: MERGED

@@ -135639,3 +135639,66 @@ FILES. `adaptive_apex/governance/red_cause_probe.py` (`default_probe`, `_Laps`, 
 `tools/close_phases.py` (`main`, `probe_report`, `probe_block`, `LONG_PROBE_S`); `tests/test_cl1540_probe_phase_timing.py`;
 `research/R-CL1540-O4-probe-phase-timing.md`; `research/cl1540/`; `research/cl1591/safe_commit.txt` (CL-1591's landing
 record); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1540's Status cell).
+
+## Addendum 2070 — F108 / CL-1355, CL-1243 BUILT at e0cd9de5: the release names what its loops execute. Every cached .pyc the interpreter would run in place of its source is read against that source (release, release environment, nightly), and the charter's checker and bridge files are pinned on the stamp, run only as pinned, and exercised by the release gate (2026-12-24)
+
+**Context.** Session A9, F108-ENVIRONMENT-PINS, dispatched from batch B-2026-12-24a. The rows are register rows, and `fix_loop.py take` refuses them ("not a live row in the queue"). So `research/R-F108-charter-pin-and-bytecode.md` carries the route, differential, gap, classification, pre-mortem, graded research, reconciliation, own measurement, Agreement line and break test. Built at base e632fa4d5 (claimed at 066b8a285, synced to f2516d499 before the first edit, and to e632fa4d5 before landing).
+
+**THE GAPS (R3).**
+- CL-1355: `release.verify` skipped every `__pycache__`. CPython 3.14's `SourceLoader.get_code` (read on this machine) runs a cached pyc whose header validates without reading its source. `PYTHONDONTWRITEBYTECODE` stops writes, not reads. So a forged pyc beside an untouched source ran while verify read OK.
+- CL-1243: `l_emitter._identity_gate` ran whatever the charter's generated invariant checker (check_invariants, in its scripts folder) was in the charter working tree. It ran it through the import system, which runs the charter's tracked `.pyc`. No release recorded which checker that was. An absent checker turned the gate off. The release gate's export had no charter, so the four bridge tests read SKIPPED in every gate.
+
+**BUILT (e0cd9de5).**
+- `adaptive_apex/governance/release.py`: `classify_pyc` and `bytecode_reading` cover tag, magic, flags, the timestamp header against the source's mtime and size, and PEP 552 checked and unchecked hash pycs, at every opt level, compared as code objects with a fresh `compile(..., dont_inherit=True)`. A pyc the loader would run and whose code differs fails `verify`. STALE, FOREIGN, REJECTED and ORPHAN pycs are counted, never refused, and the identity still excludes `__pycache__`. Also new: `charter_pin`, `record_charter`, `charter_reading` (UNPINNED / SAME / MOVED / ABSENT), `charter_copy` and `default_charter_root`.
+- `adaptive_apex/reporting/l_emitter.py` `_identity_gate`: in a release whose stamp pins the checker, it runs only the pinned blob, compiled from the bytes just compared, in a fresh module. An edited or absent pinned checker blocks the emit with its reason. With nothing pinned, the old skip stands.
+- `tools/release.py`:
+  - `build` pins the charter before the gate.
+  - `gate` runs its suites with `APEX_CHARTER_ROOT` naming a temporary copy of the pinned charter (`_charter_for_gate`: bridge, scripts and contract; no state, no `__pycache__`; removed at the end), and records it on the stamp.
+  - `verify` prints the bytecode census of the release and of its environment, and the charter reading.
+  - A plain `adopt` refuses a MOVED or ABSENT charter (`_charter_refuses`) and a forged pyc in the release environment (`_env_bytecode`). `--interim` names either.
+- `adaptive_apex/health/environment_pins.py`: `HC.release.environment` reads both bytecode censuses nightly, and a DIFFERS reads AMBER (SHADOW).
+- `adaptive_apex/governance/gate_report.py`: `NON_RECORD_SITES` declares `charter_copy`'s `copytree`, which writes into a gate tempfile folder.
+
+**What the mechanism does that the check does not require:**
+- It reads the release environment's caches, which F112 had declared *"copied and counted, not verified"*.
+- It reads the bytecode nightly between adoptions.
+- The checker runs from the compared bytes, never from the charter's pyc, a route neither row named.
+- The bridge tests run in the gate.
+- Every class of cache is named and counted.
+
+**MEASURED (this tree, derived from data).**
+- `research/data/R-F108/bytecode_census_current_release.txt`: release r20261207-0ba5bb7 holds 383 cached files, 382 HONEST and 1 ORPHAN (a torn temp file). They were written on nine days from 2026-12-08 to 2026-12-24; the audit counted 166 on 2026-12-10. The charter's checker pyc reads HONEST, and it is what the gate ran.
+- `research/data/R-F108/bytecode_census_release_env.txt`: the environment holds 3,660 cached files, 868 HONEST and 2,792 STALE, read in 8.4 s.
+- 0 DIFFERS in either.
+- `research/data/R-F108/verify_current_release.txt`: the new verify on the real release reads VERIFIED, with `charter: UNPINNED`.
+
+**PLANTS.** On f2516d499 (`research/data/R-F108/plants_on_head.txt`):
+- verify reads OK over the audit's forged pyc;
+- the gate reads `[]` on a forged checker pyc, an edited checker and an absent checker;
+- the new test file reads 21 failed, 1 passed.
+
+Each plant has a GREEN twin on the same path, in `tests/test_f108_charter_pin_and_bytecode.py`.
+
+**PROOF.**
+- New tests: 24 collected, 24 passed.
+- Focused: 246 collected, 246 passed. After the sync to e632fa4d5: 126 collected, 126 passed, and the record-writer census tests 12 passed.
+- Closure set (`tools/suite_time.py select --paths` over the four changed paths): **NOT COMPLETED**. The host's low-memory reaper stopped it at about 60%, and the partial output is `research/data/R-F108/closure_set.txt`. It is not restarted on my own word. It is owed before the close, and the close's own run is the next full proof.
+- Break test F108-ENVIRONMENT-PINS#1 performed: 6 evidenced, 1 skipped with its reason (nothing reads source text).
+
+**Research** (research leg, full texts; note section 7).
+- A: PEP 3147, PEP 552, the Language Reference §5.4.6, Thompson 1984 (CACM 27(8)), Lamb & Zacchiroli 2022 (IEEE Software).
+- B: the in-toto specification (it promotes in-toto).
+- Against pinning: Kula et al. 2018 (EMSE, A) and Rahman et al. 2025 (arXiv 2510.08609, E). Both shaped the design: the pin refuses only a plain adopt and never freezes the charter.
+- NOT USED: Torres-Arias et al. 2019 (the PDF was unreadable).
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite, or number in a decision path. The emit block is the gate's own rule (*"an unevaluable checker ... blocking on the side of caution"*). The adopt refusal is R-CL365-1's shape.
+
+RULINGS: none yet. None raised: the block on a moved pinned checker extends the gate's existing unevaluable-blocks rule, and the current release is UNPINNED, so nothing changes until a release is built.
+
+LEFTOVERS:
+- `LIMIT — the scheduled task AMOS Bridge runs bridge/serve.py from the charter working tree, not from a release; the pin and the gate read serve.py, and moving the task is an operator act`
+- `LIMIT — a blocked emit is recorded in data/health/emit_violations.jsonl and shows only as the page going STALE; no new alarm was added`
+- `LIMIT — 2,792 STALE caches in the release environment are recompiled at every loop start (start-up time, never correctness)`
+- `LIMIT — the checking interpreter is trusted (Thompson 1984); the base interpreter's stdlib caches are outside both trees, and F108's interpreter digest is their witness`
+
+FILES. `adaptive_apex/governance/release.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/reporting/l_emitter.py`, `adaptive_apex/health/environment_pins.py`, `tools/release.py`; `tests/test_f108_charter_pin_and_bytecode.py`; `research/R-F108-charter-pin-and-bytecode.md`, `research/data/R-F108/`. Vault `05-build/open-items.md` CL-1243 and CL-1355 cells, 953663a2. This addendum.
