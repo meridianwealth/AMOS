@@ -1,0 +1,16 @@
+E       AssertionError: 3 blame calls for 3 hunks
+E       assert 3 == 1
+E        +  where 3 = len([('blame', '--porcelain', '-L', '11,11', '1b11783a6a2467a467599bd6a56b809aa2842677', '--', ...), ('blame', '--porcelai...2842677', '--', ...), ('blame', '--porcelain', '-L', '171,171', '1b11783a6a2467a467599bd6a56b809aa2842677', '--', ...)])
+tests\test_cl1634_one_blame_per_file.py:93: AssertionError
+E       assert not True
+tests\test_cl1634_one_blame_per_file.py:109: AssertionError
+E       AttributeError: module 'adaptive_apex.governance.commit_guard' has no attribute '_blame_ranges'
+E       assert ([] == []
+E         
+E         Use -v to get more diff and not True)
+tests\test_cl1634_one_blame_per_file.py:129: AssertionError
+FAILED tests/test_cl1634_one_blame_per_file.py::test_p1_three_hunks_make_one_blame_call
+FAILED tests/test_cl1634_one_blame_per_file.py::test_p2_a_revert_past_the_sixtieth_hunk_is_seen
+FAILED tests/test_cl1634_one_blame_per_file.py::test_t1_each_hunk_names_the_commits_its_own_blame_names
+FAILED tests/test_cl1634_one_blame_per_file.py::test_t2_seventy_honest_hunks_land_clean_and_whole
+4 failed in 32.07s

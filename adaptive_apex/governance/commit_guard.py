@@ -100,7 +100,20 @@ REVERT_EXEMPT = frozenset(("MILESTONE_LEDGER.md",))
 #: the largest commit replayed (300 commits, 886 file modifications) changed
 #: fewer hunks than this in every file the S2 signature flagged; a file past
 #: it is reported as truncated, never as clean.
-MAX_HUNKS = 60
+#: *(Retired 2026-12-23, F345 / CL-1634, session A13: the bound existed to cap
+#: one `git blame` per hunk. Every hunk's range now goes to ONE blame per file
+#: (`_blame_ranges`), whose cost is set by the oldest line it must attribute,
+#: not by the number of ranges -- measured on the vault register: five ranges
+#: one call at a time 34.4 s in sum, the same five in one call 26.7 s, the
+#: whole file 28.5 s, research/R-CL1634-one-blame-per-file.md section 3. So no
+#: hunk is left unread; None says so, and `revert_evidence` never truncates.)*
+MAX_HUNKS = None
+
+#: Ranges per blame call. Chosen a priori: Windows caps a command line at
+#: 32,767 characters and one "-L lo,hi" costs at most 20 with seven-digit
+#: line numbers, so 1,000 ranges stay under two-thirds of it; a file with more
+#: changed hunks than this is blamed in that many calls, still never truncated.
+BLAME_RANGES_PER_CALL = 1000
 
 _SAFE = re.compile(r"[^A-Za-z0-9_.-]")
 
@@ -162,6 +175,50 @@ def _blame(repo: str, commit: str, path: str, lo: int, hi: int) -> Dict[str, int
     return {c: t for c, t in out.items() if not c.startswith("0000000")}
 
 
+def _blame_ranges(repo: str, commit: str, path: str,
+                  ranges: Iterable[Tuple[int, int]]) -> Dict[Tuple[int, int], Dict[str, int]]:
+    """`_blame` for many (lo, hi) ranges (1-based, inclusive) of one file in
+    ONE `git blame` per BLAME_RANGES_PER_CALL ranges (F345 / CL-1634): {range:
+    {introducing commit: committer time}}, the same reading `_blame` gives per
+    range. A blame walks history until every line in its ranges is attributed,
+    so its cost is the oldest line's walk, paid once, not once per range.
+    Porcelain names each line's FINAL line number in its header, and a
+    commit's `committer-time` only at its first appearance in the output, so
+    lines are mapped back to their range by number and times are read over
+    the whole output. A failed blame reads as no commits for its ranges, as
+    `_blame` does."""
+    want = sorted(set(ranges))
+    res: Dict[Tuple[int, int], Dict[str, int]] = {r: {} for r in want}
+    for k in range(0, len(want), BLAME_RANGES_PER_CALL):
+        chunk = want[k:k + BLAME_RANGES_PER_CALL]
+        args = ["blame", "--porcelain"]
+        for lo, hi in chunk:
+            args += ["-L", f"{lo},{hi}"]
+        r = _git(repo, *args, commit, "--", path)
+        if r.returncode != 0:
+            continue
+        line_of: Dict[int, str] = {}
+        times: Dict[str, int] = {}
+        cur = None
+        for ln in _text(r.stdout).split("\n"):
+            parts = ln.split(" ")
+            if len(parts) >= 3 and len(parts[0]) == 40 and all(
+                    c in "0123456789abcdef" for c in parts[0]):
+                cur = parts[0]
+                times.setdefault(cur, 0)
+                line_of[int(parts[2])] = cur
+            elif ln.startswith("committer-time ") and cur:
+                times[cur] = int(ln.split()[1])
+        for lo, hi in chunk:
+            got: Dict[str, int] = {}
+            for n in range(lo, hi + 1):
+                c = line_of.get(n)
+                if c and not c.startswith("0000000"):
+                    got[c] = times[c]
+            res[(lo, hi)] = got
+    return res
+
+
 def revert_evidence(repo: str, head: str, path: str, head_txt: Optional[str],
                     new_txt: Optional[str], mtime: Optional[float] = None,
                     allow: Iterable[str] = ()) -> Tuple[List[RevertHit], bool]:
@@ -183,13 +240,18 @@ def revert_evidence(repo: str, head: str, path: str, head_txt: Optional[str],
     allow = tuple(a.lower() for a in allow if a)
     hits: List[RevertHit] = []
     prior: Dict[str, set] = {}
-    for tag, i1, i2, j1, j2 in ops[:MAX_HUNKS]:
-        # a line still present as often as HEAD holds it was MOVED, not dropped
+    # a line still present as often as HEAD holds it was MOVED, not dropped
+    hunks = []
+    for tag, i1, i2, j1, j2 in ops:
         dropped = [k for k in range(i1, i2)
                    if h[k].strip() and in_new[h[k]] < in_head[h[k]]]
-        if not dropped:
-            continue
-        intro = _blame(repo, head, path, dropped[0] + 1, dropped[-1] + 1)
+        if dropped:
+            hunks.append((tag, j1, j2, dropped))
+    # F345 / CL-1634: every hunk's range in one blame of the file, not one each
+    blamed = _blame_ranges(repo, head, path,
+                           [(d[0] + 1, d[-1] + 1) for _t, _j1, _j2, d in hunks])
+    for tag, j1, j2, dropped in hunks:
+        intro = blamed[(dropped[0] + 1, dropped[-1] + 1)]
         repl = ([ln for ln in n[j1:j2] if ln.strip() and ln not in h_set]
                 if tag == "replace" else [])
         for c, t in sorted(intro.items(), key=lambda kv: kv[1]):
@@ -206,7 +268,7 @@ def revert_evidence(repo: str, head: str, path: str, head_txt: Optional[str],
             if sig:
                 hits.append(RevertHit(path, c, t, sig, h[dropped[0]].strip()))
                 break
-    return hits, len(ops) > MAX_HUNKS
+    return hits, False
 
 
 # ---------------------------------------------------------------------------

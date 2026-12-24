@@ -133497,3 +133497,24 @@ LEFTOVERS:
 RULINGS: none yet. R-CL1676-1 and R-CL1677-1 are to be asked through amos-assistant once their four steps read READY.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2015 — F345 / CL-1634 BUILT: the commit route's revert guard blames a file ONCE per landing, not once per changed hunk, and no longer stops reading after 60 hunks; the 99-cell vault landing that held the landing turn 28 minutes replays in 55 s (session A13, worktree wt-A13, 2026-12-24)
+
+**The gap (R3), named before the build.** `adaptive_apex/governance/commit_guard.py` `revert_evidence` ran one `git blame -L lo,hi` per changed hunk (`intro = _blame(repo, head, path, dropped[0] + 1, dropped[-1] + 1)` inside `for tag, i1, i2, j1, j2 in ops[:MAX_HUNKS]`). A blame's cost is the history walk to the OLDEST line in its ranges, so N scattered hunks on the 4 MB vault register cost about N walks, inside the one landing turn every commit in the estate waits on; and `MAX_HUNKS = 60` capped that cost by not reading hunks past the 60th at all, landing anyway ("only the first were read for reverts").
+
+**What was built.** `_blame_ranges`: every hunk's range goes to ONE `git blame --porcelain` with many `-L` (git's own documentation: "May be specified multiple times. Overlapping ranges are allowed."), mapped back per range by porcelain's final line number, with committer times read over the whole output (porcelain prints a commit's details once). `revert_evidence` reads all hunks through it; `MAX_HUNKS` is retired (None; its provenance kept, with a dated retirement note under it) and the result never reads truncated. `BLAME_RANGES_PER_CALL = 1000`, chosen a priori from the Windows 32,767-character command line. S1 and S2 semantics are unchanged. **What the mechanism does that the check does not require:** it removes the truncation, so the guard's coverage no longer trades against its cost.
+
+**Measured (derived from data, vault register at vault HEAD cc4cc5d).** Five ranges one call each: 34.4 s summed; the same five in one call: 26.7 s; the whole file: 28.5 s. Replay of the real 99-cell landing (vault 41616521 over 586a4db0), `research/cl1634/replay_landing.py`: the HEAD dd7a38ef8 guard made 60 blame calls in 1,701.0 s and read truncated; the built guard made 1 call in 55.1 s, not truncated; both found no revert.
+
+**Proof.** `tests/test_cl1634_one_blame_per_file.py` (P1 three hunks one blame; P2 a revert in hunk 79 is seen, S1; T1 every range's batched reading equals its own per-range blame on a 7-commit history; T2 seventy honest hunks, no hit, whole, one call): on HEAD dd7a38ef8 4 collected, 4 failed (`research/cl1634/plants_on_head_dd7a38ef8.txt`); on the build 4/4, and with `tests/test_commit_guard.py` 22 collected, 22 passed. Focused (`tools/suite_time.py focused --run`, 14 files with the loop and store-write censuses): focused: 168 collected, 164 passed; the 4 failures were scratch-git setup errors ("failed to insert into database" at `git init` / `git add -A`) before any guard code, and pass alone, 4 collected, 4 passed. `scripts/fix_blast.py` against cc19a8570: 0 moved beyond noise, 0 appeared, 0 vanished (`research/cl1634/blast.txt`).
+
+**Stated limits.** One history walk stays as the floor (about 27 to 55 s per vault landing that touches an old row of the register); a per-commit blame cache cannot hit because each landing's HEAD is new. Not built against and no row logged: it is history depth, and F232-COMMIT-STARVATION owns the turn's budget. Vault landings no longer need splitting under 20 cells for this guard's sake.
+
+Note `research/R-CL1634-one-blame-per-file.md` (route, differential G1/G2/G3, gap, classification, pre-mortem, graded sources, reconciliation, replay, break-test, agreement).
+
+RULINGS: none yet. Engineering, no ruling: no figure, threshold or policy in a decision path moves (a cost bound retired, a process-chunking constant chosen a priori).
+
+LEFTOVERS:
+- the one-walk floor of a register blame (about 27 to 55 s a vault landing) — `LIMIT — history depth, owned by F232-COMMIT-STARVATION's turn budget`
+
+FILES. `adaptive_apex/governance/commit_guard.py` (`_blame_ranges`, `revert_evidence`, `MAX_HUNKS`, `BLAME_RANGES_PER_CALL`); `tests/test_cl1634_one_blame_per_file.py`; `research/R-CL1634-one-blame-per-file.md`; `research/cl1634/`; `artifacts/fix_blast/2026-12-24_cc19a857-wt.json`; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1634's Status cell).
