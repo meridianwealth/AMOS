@@ -129,9 +129,9 @@ Read in full by a research leg on 2026-12-24. Quotes are as the fetch returned t
 
 | Grade | Source | Read from | At which break | Scope |
 |---|---|---|---|---|
-| A (published J. Finance 77(2), 2022; **read: the April 2019 working paper**) | Liu, Tsyvinski & Wu, *Common Risk Factors in Cryptocurrency* | cowles.yale.edu working-paper PDF, full text | O1/O2 against O3: how the universe is chosen | cross-sectional factor portfolios, not a single-asset rule replicated; no Sharia screen |
-| A (two authors at AQR, which sells trend funds) | Moskowitz, Ooi & Pedersen, *Time series momentum*, JFE 104, 2012 | fairmodel.econ.yale.edu PDF, full text | O3 and S2: a fixed liquid list over a common window. **It also argues the other way** (a pooled panel, not a vote) | futures, not crypto |
-| B (Lund WP 2025:9, not peer-reviewed; both authors at Hilbert Group, which sells investment management) | Bermin & Holm, *Limiting Distribution of the Maximum Drawdown for Brownian Motion with Positive Drift* | lup.lub.lu.se PDF, full text | S1 against S2: the length defect | arithmetic Brownian motion, constant drift and volatility |
+| A (published J. Finance 77(2), 2022; **read: the April 2019 working paper**) | Liu, Tsyvinski & Wu, *Common Risk Factors in Cryptocurrency* | https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf , full text | O1/O2 against O3: how the universe is chosen | cross-sectional factor portfolios, not a single-asset rule replicated; no Sharia screen |
+| A (two authors at AQR, which sells trend funds) | Moskowitz, Ooi & Pedersen, *Time series momentum*, JFE 104, 2012 | https://fairmodel.econ.yale.edu/ec439/jpde.pdf , full text; doi:10.1016/j.jfineco.2011.11.003 | O3 and S2: a fixed liquid list over a common window. **It also argues the other way** (a pooled panel, not a vote) | futures, not crypto |
+| B (Lund WP 2025:9, not peer-reviewed; both authors at Hilbert Group, which sells investment management) | Bermin & Holm, *Limiting Distribution of the Maximum Drawdown for Brownian Motion with Positive Drift* | https://lup.lub.lu.se/search/files/232813145/WP25_9.pdf , full text | S1 against S2: the length defect | arithmetic Brownian motion, constant drift and volatility |
 
 **NOT USED** (full text not obtained): Hudson & Urquhart, Ann. Oper. Res. 297 (2021); Hsu, Taylor & Wang, J.
 Int. Econ. 102 (2016); Magdon-Ismail et al., J. Appl. Prob. 41 (2004), abstract only.
@@ -384,7 +384,8 @@ difference of two rates at n = 500 each, near 0.5 (√(2 · 0.25 / 500) ≈ 0.03
 ## 7. Step 4 results — run 2 (registration 2), and the recommendation it leaves
 
 * **The run:** `py -3.14 scripts/mc_rcl1672_1_kc5_span.py --registration 2 --seed 448219` on 2026-12-24.
-  * The gate is 4c52df21f, committed after registration 2 (a9f6406a2) and before this run.
+  * The gate is 4c52df21f, committed after registration 2 (a9f6406a2, amending the pre-registration 55d5636b) and
+    before this run.
   * Output: `research/cl1672/gate_run2_2026-12-24.txt`.
 
 | Criterion | 16722 | 20261225 | 448219 (fresh) |
