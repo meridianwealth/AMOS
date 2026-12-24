@@ -120,6 +120,15 @@
    "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
   },
   {
+   "key": "ac8acdc4a99e6f06",
+   "claim": "That is step 3's refinement 2, now built.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "'refinement 2' label only in research note; mechanism itself built",
+   "run": "7ba7ef7e-b9aa-4db8-8334-1ef1f8897155"
+  },
+  {
    "key": "ae728a1beffe58f1",
    "claim": "Record: artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json.",
    "verdict": "VERIFIED",
@@ -136,6 +145,24 @@
    "file": "artifacts/mc_cl1528_intake_refusal/run2_2026-12-23.json",
    "why": "321 refused, 63 migrated, wrong empty, bootstrap 1.0",
    "run": "408643ee-e99f-4b4a-9f94-29d930c419f2"
+  },
+  {
+   "key": "bb67fdb24f173868",
+   "claim": "For the O3 build once ruled: the intake refusal reads departures.exits(...), never the raw departures list, so EOS reads as a migration (A3's leftover).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1528-delisted-names-hunt-four-steps.md",
+   "why": "Forward instruction for unbuilt O3; only the research note states it",
+   "run": "7ba7ef7e-b9aa-4db8-8334-1ef1f8897155"
+  },
+  {
+   "key": "e25da9f24d153de4",
+   "claim": "Dated note, 2026-12-23 (session A13; relayed by amos-assistant): A3's CL-1604 landed at 854acd08. prospecting/departures.MIGRATIONS now declares EOS-USD → A-USD (Kraken, 2025-07-14) with migrated_to, migrated_on and migration_source, and ex",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/departures.py",
+   "why": "MIGRATIONS declares EOS-USD→A-USD; exits() filters migrated_to; ledger add. 1967 cites 854acd08",
+   "run": "7ba7ef7e-b9aa-4db8-8334-1ef1f8897155"
   },
   {
    "key": "e578dec2220faeb4",
@@ -155,6 +182,15 @@
     "claude-sonnet-5-5"
    ],
    "claims": 16,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "7ba7ef7e-b9aa-4db8-8334-1ef1f8897155",
+   "cost_usd": 0.2424113,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
    "as_of": "2026-12-23"
   }
  ]
