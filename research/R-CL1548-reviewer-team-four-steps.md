@@ -129,7 +129,7 @@ Derived from data: the vault register `05-build/open-items.md` at the vault's HE
 1,523 CL rows by their bracketed domain tag (`research/data/R-CL1548/step3_domains.py`, output
 `step3_domains.json`). Top tags: GOVERNANCE 440, HEALTH 150, CREATION 92, DATA 78, LIVE 64, COST 61, TESTING 60,
 HARNESS 52, TESTS 49, GATES 38, RESEARCH 38, FABRIC 32, LIVE PATH 30, RELEASE 26, FORWARD 19, COMPLIANCE 15.
-**No row carries a SECURITY or PERFORMANCE tag.** Performance defects exist (CL-423 is tagged GOVERNANCE), so a
+~~**No row carries a SECURITY or PERFORMANCE tag.**~~ *(struck 2026-12-24: three rows carry [SECURITY], CL-1204, CL-1246, CL-1387; none carries PERFORMANCE; section 8)* Performance defects exist (CL-423 is tagged GOVERNANCE), so a
 tag is not a domain census; but it says the row's five names do not match where this estate's defects are filed.
 
 ### 3.2 The refined set
@@ -292,3 +292,8 @@ in D, but G fails it on both. Section 5's reading stands: real-defect hits are a
   back as compressed binary) and confirmed S6-S8 only through a summary. The research leg read all eight in
   full. That the re-fetch could not reproduce the reading is recorded, not explained away. Under addendum 1833,
   S1-S5's verbatim quotes are owed a full-text re-read before this note may be leaned on.
+- **V1, second run:** step 3.1's *"No row carries a SECURITY or PERFORMANCE tag"* read WRONG. Three rows carry
+  [SECURITY] (CL-1204, CL-1246, CL-1387). The census printed only its 25 most common tags, and SECURITY, at three
+  rows, fell below that cut: the measurement's own truncation, not the register. No row carries PERFORMANCE.
+  R2's cross-cutting security line stands on the smaller count (3 of 1,523): security is rarely filed as its own
+  domain, which is still why it rides on every brief.
