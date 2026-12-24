@@ -33,6 +33,9 @@ SIGMA, MU = 0.04, 0.0005
 EDGE_P = {"EDGE": 0.06, "NULL": 0.0}
 BAND, M1_MIN, M4_MIN = 0.04, 0.10, 0.10
 
+#: registration 2 (note section 6, a9f6406a2): n and band changed, new seeds; the rest as registration 1
+REG2 = {"per_span": 2000, "band": 0.05, "fixed": (16722, 20261225)}
+
 
 def vote(rets, strat):
     r_s, r_b = RS.rpm(strat), RS.rpm(rets)
@@ -48,7 +51,7 @@ def one_asset(rng, n, p):
     return rets, strat
 
 
-def run(seed):
+def run(seed, per_span=PER_SPAN):
     rng = random.Random(seed)
     L_min = min(SPANS)
     out = {}
@@ -57,35 +60,39 @@ def run(seed):
             out[(world, arm)] = {}
         for L in SPANS:
             v1 = v2 = 0
-            for _ in range(PER_SPAN):
+            for _ in range(per_span):
                 rets, strat = one_asset(rng, L, p)
                 v1 += vote(rets, strat)
                 v2 += vote(rets[-L_min:], strat[-L_min:])
-            out[(world, "S1")][L] = v1 / PER_SPAN
-            out[(world, "S2'")][L] = v2 / PER_SPAN
+            out[(world, "S1")][L] = v1 / per_span
+            out[(world, "S2'")][L] = v2 / per_span
     return out
 
 
-def judge(o):
+def judge(o, band=BAND):
     s1 = o[("EDGE", "S1")]
     m1 = abs(s1[6008] - s1[2314])
     spread = lambda d: max(abs(a - b) for a, b in itertools.combinations(d.values(), 2))
     m2, m3 = spread(o[("EDGE", "S2'")]), spread(o[("NULL", "S2'")])
     m4 = min(o[("EDGE", "S2'")][L] - o[("NULL", "S2'")][L] for L in SPANS)
-    return {"M1": (m1, m1 >= M1_MIN), "M2": (m2, m2 <= BAND), "M3": (m3, m3 <= BAND),
+    return {"M1": (m1, m1 >= M1_MIN), "M2": (m2, m2 <= band), "M3": (m3, m3 <= band),
             "M4": (m4, m4 >= M4_MIN)}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--registration", type=int, choices=(1, 2), default=1)
     a = ap.parse_args(argv)
-    if a.seed in FIXED:
+    fixed, per, band = ((FIXED, PER_SPAN, BAND) if a.registration == 1
+                        else (REG2["fixed"], REG2["per_span"], REG2["band"]))
+    if a.seed in FIXED + REG2["fixed"]:
         ap.error(f"--seed {a.seed} is a fixed seed; give an unseen one")
+    print(f"registration {a.registration}: {per} assets per span, band {band}")
     allok = True
-    for seed in FIXED + (a.seed,):
-        o = run(seed)
-        j = judge(o)
+    for seed in fixed + (a.seed,):
+        o = run(seed, per)
+        j = judge(o, band)
         print(f"seed {seed}{' (fresh)' if seed == a.seed else ''}")
         for k, d in o.items():
             print(f"  {k[0]:4} {k[1]:3} " + "  ".join(f"L={L}: {d[L]:.3f}" for L in SPANS))
