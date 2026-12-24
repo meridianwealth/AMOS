@@ -134907,3 +134907,60 @@ RULINGS: none yet; none taken and none asked. Engineering classification (no mon
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/series/alignment.py`, `tests/test_cl1289_alignment_order.py` (new), `research/R-CL1289-alignment-chronology.md` (new), `research/data/R-CL1289/`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, vault `05-build/open-items.md` (CL-1289 cell), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2056 — F289 / CL-1234 BUILT at c018e525: Perold's implementation shortfall carries the order's side, so a sell's adverse fill is a cost; the paper twin's trade rows record their side, and one signed reader makes their parts summable across buys and sells (session A10, worktree wt-A10; 2026-12-24)
+
+**Context.** Session A10, F289-SHORTFALL-SIDE-BLIND, dispatched from batch B-2026-12-24a. `scripts/fix_loop.py take CL-1234` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row, as CL-701, CL-705 and CL-717 were. The note carries the drill's sections: `research/R-CL1234-shortfall-side.md`.
+
+**THE GAP (R3).** `research/implementation_shortfall.ImplementationShortfall` had no side. Delay, implicit and opportunity were each `(price - decision_price)`, so every order read as a buy. The register's OMS16 sell fixture (sell 100, decision 100, 60 filled at 99, horizon 97) read **-180 bps** where its cost is **+180**. The paper twin's trade rows (`t1_paper`) write the RAW `delay` move with no side. Summed across sides, that column adds a sell's favourable move as a cost. Latent: `measure` has no producer, and no production reader takes the paper `delay` part.
+
+**BUILT (c018e525).**
+- `implementation_shortfall`:
+  - `side` is REQUIRED. It is refused by name if absent or not buy/sell, never defaulted, because a default of "buy" is the defect itself.
+  - Delay, implicit and opportunity are multiplied by +1 for a buy and -1 for a sell.
+  - The market adjustment is signed by side.
+  - `from_simulated_fill` passes `SimulatedFill.side`.
+  - This is the convention `t2_live_gate.shortfall_vs_twin` (CL-1197) and `exchange_rate_wire.realised_fill_cost` (CL-276) already use.
+- `telemetry_store`:
+  - `write_trade(side=)` is validated and written top-level.
+  - `shortfall_cost_bps` is the one signed reader. It takes the side from the row, else from `cost.side`, else derives it from the paper twin's exact construction (buy fills at close*(1+c), sell at close*(1-c), with c*1e4 as the explicit part), else returns None with its reason.
+  - `explicit` is never re-signed.
+- `t1_paper`: the six `write_trade` calls pass the order's side. **The `delay` column is NOT re-signed**: one append-only column keeps one convention.
+
+**What the mechanism does that the check does not require:**
+- the market adjustment is signed by side;
+- a simulated fill's own side reaches the measure;
+- absence of a side is refused rather than defaulted;
+- `write_trade` refuses a bad side;
+- the side of 78 legacy rows is recovered from the writer's construction. It is labelled DERIVED and is never guessed on an unknown route.
+
+**MEASURED (live store, read-only, through the shipped reader; evidence@324d1423ee86:data/tester/telemetry.jsonl, snapshot taken just after the reading; `research/cl1234/live_store_reading_2026-12-24.txt`).**
+- `data/tester/telemetry.jsonl` holds 89 trade rows. 11 record `cost.side`. 78 do not, and every one of those is derivable. The derivation agrees with the recorded side on 11 of the 11.
+- Resolved: 66 buys and 23 sells.
+- Sum of the raw `delay` column: +4,380.4 bps. Sum of the delay COST: -1,552.8 bps. The sells' raw +2,966.6 bps is a cost of -2,966.6.
+
+**PROOF.**
+- `tests/test_cl1234_shortfall_side.py`: 12 collected (9 plants, 3 API twins). All 12 failed on HEAD ed5861593 (`research/cl1234/plants_on_head.txt`); the twins fail there only because they call the new API. After the build: 12 passed.
+- `tests/test_backtest_measures.py` and `tests/test_deflated_sharpe_and_gaps.py`: 61 collected and 61 passed before, 61 and 61 after. The helper `_order`, two inline `measure` calls and the fake `_Fill` now pass `side="buy"`. No assertion changed.
+- Gate `scripts/mc_cl1234_shortfall_side.py` (R24; seeds 1234001, 1234002 and fresh 20261224; `research/cl1234/gate_run_2026-12-24.txt`): **GREEN**.
+  - The shipped measure equals the paper-minus-real oracle to 2.3e-13 bps on both sides.
+  - The reader recovers every twin row's side exactly.
+  - A sell and its mirrored buy cost the same.
+  - Plants are RED on every seed: HEAD's arithmetic is off by up to 2,277 bps; a raw-column sum is off by 5,923 to 26,851 bps; a side-less-as-buy reader is wrong on about 1,990 rows.
+- Focused (`tools/suite_time.py focused --run`, the 7 changed paths, 123 test files): 1,920 collected, 1,915 passed, 3 failed, 2 xfailed (`research/cl1234/focused_after.txt`). One failure is mine: `test_cost_registry_conformance` T1c read the gate's fee-free oracle as a cost rate; it is now a named `NO_FEES`, and the file reran 33 of 33. Two are peers': `test_cl699_hermetic_aux` names `mc_cl1559_2_entries` (already recorded as a peer's in 42f9c897c), and `test_vault_path` names `fold_claims.py` and `test_cl1680_claim_path_spelling.py`. Live lane: 7 collected, 7 passed. A 53-file neighbour run started before the edits read 801 passed, 6 deselected (`research/cl1234/focused_before.txt`); it overlapped the edits, and its modules were imported before them.
+
+**Research.** A research leg read only HTML full texts; no PDF could be decoded in its run.
+- Peterson & Sirri 2003 (A, quoted in full in R-CL276 §2): direction errors bias cost estimates, so record direction rather than infer it.
+- Three C sources (preprints and vendor docs): the +1/-1 sign applies to the executed and unfilled parts, cost positive.
+- Hendricks & Wilcox (C) argues partly the other way, with P&L-signed examples. That shaped the row build: keep the raw column with its side and sign it at the reader.
+- Perold 1988 and Kissell: CITED, NOT READ. Full texts are asked of Hussain through amos-assistant (addendum 1833's route). This is an ask, not a blocker: the sign is tested against Perold's definition (the oracle), not asserted from a source.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite or decision-path number. No stored row changes.
+
+**LIMITS.**
+- `measure` still has no producer. This fixes the reference, not its wiring (CL-1294's component 5 is the live T-R2 path, already side-signed).
+- Fee-denominator residue on the decision vs the fill notional is CL-1197's matter, not this row's.
+
+RULINGS: none yet. None raised by this build.
+
+FILES. `adaptive_apex/research/implementation_shortfall.py`; `adaptive_apex/testing/telemetry_store.py`; `adaptive_apex/testing/t1_paper.py`; `tests/test_cl1234_shortfall_side.py` (new); `tests/test_backtest_measures.py`; `tests/test_deflated_sharpe_and_gaps.py`; `scripts/mc_cl1234_shortfall_side.py` (new); `research/R-CL1234-shortfall-side.md` (new); `research/cl1234/`; vault `05-build/open-items.md` (CL-1234 cell); `MILESTONE_LEDGER.md` (this addendum).

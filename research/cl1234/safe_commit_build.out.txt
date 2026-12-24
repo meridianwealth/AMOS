@@ -1,0 +1,46 @@
+base: 6a5f45b03 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f9c043a74
+  adaptive_apex/research/implementation_shortfall.py  +55 -8  from worktree  touches <docstring>, ImplementationShortfall, from_simulated_fill, measure, module::SIDES  [new: module::SIDES]
+    bytes 11,063 -> 13,569, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/t1_paper.py  +6 -0  from worktree  touches _step_averaged_delayed, _step_paper_delayed, step_paper, step_paper_averaged
+    bytes 62,784 -> 63,376, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/telemetry_store.py  +97 -1  from worktree  touches _trade_side, module::PAPER_TWIN_ROUTES, module::PRICE_MOVE_PARTS, module::TRADE_SIDES, shortfall_cost_bps, write_trade  [new: _trade_side, module::PAPER_TWIN_ROUTES, module::PRICE_MOVE_PARTS, module::TRADE_SIDES, shortfall_cost_bps]
+    bytes 19,634 -> 24,580, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1234-shortfall-side.md  +217 -0  from worktree
+    bytes 0 -> 16,013, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1234/focused_after.txt  +116 -0  from worktree
+    bytes 0 -> 7,968, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1234/focused_before.txt  +8 -0  from worktree
+    bytes 0 -> 607, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1234/gate_run_2026-12-24.txt  +36 -0  from worktree
+    bytes 0 -> 805, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1234/live_store_reading_2026-12-24.txt  +2 -0  from worktree
+    bytes 0 -> 198, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1234/plants_on_head.txt  +15 -0  from worktree
+    bytes 0 -> 1,358, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1234_shortfall_side.py  +138 -0  from worktree  touches <docstring>, <imports>, blind, main, module::NO_FEES, module::R24, module::__main__, oracle, run_seed, twin_row  [new: <docstring>, <imports>, blind, main, module::NO_FEES, module::R24, module::__main__, oracle, run_seed, twin_row]
+    bytes 0 -> 6,203, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_backtest_measures.py  +4 -3  from worktree  touches _order, test_the_opportunity_cost_of_an_unfilled_order_is_visible, test_the_unanswerable_is_refused
+    bytes 18,765 -> 18,874, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1234_shortfall_side.py  +191 -0  from worktree  touches <docstring>, <imports>, _oracle_bps, _rows, module::SERIES, test_plant_a_paper_trade_row_records_its_side, test_plant_a_sell_market_adjustment_strips_the_markets_move_in_the_orders_direction, test_plant_a_simulated_sell_fill_is_measured_as_a_sell, test_plant_an_averaged_paper_trade_row_records_its_side, test_plant_an_order_with_no_side_is_refused_not_read_as_a_buy, test_plant_both_sides_match_the_paper_minus_real_oracle, test_plant_the_registers_oms16_sell_fixture_reads_plus_180, test_plant_the_signed_reader_recovers_a_legacy_rows_side_from_the_twins_construction, test_plant_the_signed_reader_turns_a_sells_raw_move_into_its_cost, test_twin_a_row_that_cannot_say_its_side_says_so, test_twin_the_buy_arithmetic_is_unchanged, test_twin_write_trade_refuses_a_side_that_is_not_buy_or_sell  [new: <docstring>, <imports>, _oracle_bps, _rows, module::SERIES, test_plant_a_paper_trade_row_records_its_side, test_plant_a_sell_market_adjustment_strips_the_markets_move_in_the_orders_direction, test_plant_a_simulated_sell_fill_is_measured_as_a_sell, test_plant_an_averaged_paper_trade_row_records_its_side, test_plant_an_order_with_no_side_is_refused_not_read_as_a_buy, test_plant_both_sides_match_the_paper_minus_real_oracle, test_plant_the_registers_oms16_sell_fixture_reads_plus_180, test_plant_the_signed_reader_recovers_a_legacy_rows_side_from_the_twins_construction, test_plant_the_signed_reader_turns_a_sells_raw_move_into_its_cost, test_twin_a_row_that_cannot_say_its_side_says_so, test_twin_the_buy_arithmetic_is_unchanged, test_twin_write_trade_refuses_a_side_that_is_not_buy_or_sell]
+    bytes 0 -> 10,205, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_deflated_sharpe_and_gaps.py  +1 -0  from worktree  touches _Fill
+    bytes 11,412 -> 11,500, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1234-shortfall-side.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 23 module(s), 17.3 s
+COMMITTED c018e525697e3456e0465f5345979bff068317c0 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  this tree: fast-forwarded to c018e5256
+  shared tree adaptive_apex/research/implementation_shortfall.py: MERGED
+  shared tree adaptive_apex/testing/t1_paper.py: MERGED
+  shared tree adaptive_apex/testing/telemetry_store.py: MERGED
+  shared tree research/R-CL1234-shortfall-side.md: CREATED
+  shared tree research/cl1234/focused_after.txt: CREATED
+  shared tree research/cl1234/focused_before.txt: CREATED
+  shared tree research/cl1234/gate_run_2026-12-24.txt: CREATED
+  shared tree research/cl1234/live_store_reading_2026-12-24.txt: CREATED
+  shared tree research/cl1234/plants_on_head.txt: CREATED
+  shared tree scripts/mc_cl1234_shortfall_side.py: CREATED
+  shared tree tests/test_backtest_measures.py: MERGED
+  shared tree tests/test_cl1234_shortfall_side.py: CREATED
+  shared tree tests/test_deflated_sharpe_and_gaps.py: MERGED

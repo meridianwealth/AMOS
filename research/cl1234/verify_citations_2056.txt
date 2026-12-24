@@ -1,0 +1,31 @@
+
+Addendum 2056 — VERIFIED
+  ## Addendum 2056 — F289 / CL-1234 BUILT at c018e525: Perold's implementation shortfall carries the o
+  code files named (9):
+      tests/test_cl1234_shortfall_side.py
+      tests/test_backtest_measures.py
+      tests/test_deflated_sharpe_and_gaps.py
+      scripts/mc_cl1234_shortfall_side.py
+      adaptive_apex/governance/fold_claims.py
+      tests/test_cl1680_claim_path_spelling.py
+      adaptive_apex/research/implementation_shortfall.py
+      adaptive_apex/testing/telemetry_store.py
+      adaptive_apex/testing/t1_paper.py
+  quoted spans considered: 42
+  VERIFIED (12):
+      tests/test_cl1234_shortfall_side.py
+        research/R-CL1234-shortfall-side.md
+      tests/test_cl1234_shortfall_side.py
+        (price - decision_price)
+      tests/test_cl1234_shortfall_side.py
+        implementation_shortfall
+      tests/test_cl1234_shortfall_side.py
+        from_simulated_fill
+      tests/test_deflated_sharpe_and_gaps.py
+        SimulatedFill.side
+      adaptive_apex/research/implementation_shortfall.py
+        t2_live_gate.shortfall_vs_twin
+      tests/test_cl1234_shortfall_side.py
+        telemetry_store
+      tests/test_cl1234_shortfall_side.py
+        shortfall_cost_bps
