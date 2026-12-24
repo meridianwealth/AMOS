@@ -4426,6 +4426,9 @@ FAULT_CLASS: Dict[str, str] = {
     # H32 improving GREEN rests on focus graded against its own residual or
     # its own past rate; no control
     "CL-1656": "K01",
+    # CL-536's gate worlds lack the decision-bar and OHLCV reads CL-1510 and
+    # CL-479 added; first sends refused before the venue, U4 fires vacuously
+    "CL-1666": "K04",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
