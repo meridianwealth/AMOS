@@ -133267,3 +133267,22 @@ RULINGS: none yet. R-CL1651-1 and R-CL1652-1 are with amos-assistant for Hussain
 LEFTOVERS: CL-1651 OPEN (wire D1 on his ruling) / CL-1652 OPEN (build per his choice of option) / CL-1656 FIXED / none
 
 FILES. `adaptive_apex/health/learning_health.py`, `tests/test_cl1656_improving_unmeasured.py`, `tests/test_cl1140_creation_improving_trend.py`, `tests/test_health_fabric_tester_learning.py`, `tests/test_cl718_comparator_d.py` (183182e9); door lines b75d2e07; vault row 93c37615; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2010 — F352 / CL-1658 FIXED at 4512cd98: the release build names each NEW failure with the outcome the suite comparison recorded for it, and says whether a missing test is still in the candidate's source (session A8, worktree wt-A8, 2026-12-24)
+
+**The gap (R3).** `tools/release.py` `cmd_build` printed `NEW failures: {g['new_failures'] or 'none'}` and `_gate_body` built `new = [x["item"] for x in compared["regressions"]]`, names only, while `adaptive_apex/governance/suite_compare.py` records each regression as `{"item": k, "candidate": now, ...}` with `now = cand.get(k, MISSING)`. So the printed line and the stamped list dropped the outcome, and a test removed or renamed after the base release read as a regression to the adopting human and to amos-assistant's relay (the row: a wrong count relayed on 2026-12-23). Route (R4) answered at step 4, clause (a): two owners in the code disagree on what a missing test is. Counting it is by design (CL-370) and is not changed.
+
+**The build** (`tools/release.py`). `_gate_body` stamps `new_failures_outcomes` (one `{item, outcome, in_source}` per regression, the comparison's own candidate word) and `new_failures_by_outcome` (a tally) beside the unchanged `new_failures`. A `missing` test is split by reading the candidate's own source: **gone from source** (removed or renamed; the line says it still counts and to read its commit, and never calls it deliberate) or **still in source** (present and unreported: the worrying case). `cmd_build` prints the tally and one tagged name per line through the new `new_failures_text`; a gate stamped before this prints its bare names as `(outcome not recorded)`, never with an invented tag. What the mechanism does that the check does not require: the source read that separates a deletion from an unreported test, and the tally on RELEASE.json for any later reader.
+
+**Measured (derived from data).** RELEASE.json of `r20261223-7f9cd1f`: gate FAIL, 10 NEW, 6 `failed` + 4 `missing`. Through the new code over that release's own source: 4 `missing (gone from source)`, exactly A5's four removals (a915cae0 CL-946, 5b803fce CL-1458 twice, d69aa54f CL-1367), and 6 `failed` (`research/data/R-CL1658/real_stamp_r20261223-7f9cd1f.txt`).
+
+**Tests.** `tests/test_cl1658_release_new_failure_outcomes.py`: 6 collected, 4 RED and 2 twins green on HEAD d7ebd8760 (`research/data/R-CL1658/plants_on_head_d7ebd8760.txt`); with `tests/test_suite_compare.py` and `tests/test_adopt_authority.py`, 84 collected, 84 passed on the fix (`research/data/R-CL1658/plants_on_fix.txt`). Focused (`tools/suite_time.py focused --base d7ebd8760 --scanners`): 1,015 collected, 1,014 passed, 1 failed; live lane 3 collected, 3 passed (`research/data/R-CL1658/focused_d7ebd8760.txt`). The one red, `tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand`, names `scripts/mc_r_cl1103_2_k3_windows.py:37 'AMOS-vault'`, a file this build does not touch, landed by A7 at 477db65b (F140 / CL-1103): PEER, on HEAD, relayed to amos-assistant.
+
+Note: `research/R-CL1658-release-new-failure-outcomes.md` (route, differential, gap, classification, pre-mortem, measurement, reconciliation, break-test, contract; graded leg declared none read in full, Luo 2014 NOT USED; simulation leg the planted run, no figure moves).
+
+RULINGS: none yet; none taken and none asked (the row reads eng, needs_ruling no).
+
+LEFTOVERS:
+- the vault path census red on scripts/mc_r_cl1103_2_k3_windows.py:37 — `PEER A7 477db65b, F140 / CL-1103`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); `tools/release.py`; `tests/test_cl1658_release_new_failure_outcomes.py`; `research/R-CL1658-release-new-failure-outcomes.md`; `research/data/R-CL1658/` (plants_on_head_d7ebd8760.txt, plants_on_fix.txt, focused_d7ebd8760.txt, real_stamp_r20261223-7f9cd1f.txt). Vault `05-build/open-items.md` row CL-1658.
