@@ -1,0 +1,21 @@
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on 008a38e92, re-applied onto the line's 2a8c49dd1 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2a8c49dd1
+  MILESTONE_LEDGER.md  +73 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-ansedw20\ledger-rebased
+    bytes 13,554,444 -> 13,561,059, CR 107,958 -> 108,031, 0 unchanged line(s) re-terminated
+  research/data/R-F302/safe_commit_1695.out.txt  +32 -0  from worktree
+    bytes 0 -> 2,728, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/safe_commit_vault.out.txt  +5 -0  from worktree
+    bytes 0 -> 340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/vault_cells.json  +4 -4  from worktree
+    bytes 2,752 -> 2,786, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/verify_citations_2059.txt  +31 -0  from worktree
+    bytes 0 -> 1,134, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  addendum 2059 was not issued by tools/addendum_number.py take; a peer may write it too. Take the number before citing it next time (CL-1069)
+COMMITTED 11de71d5eede71db3f182777ab889bd3e9237eb0 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 11de71d5e
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-F302/safe_commit_1695.out.txt: CREATED
+  shared tree research/data/R-F302/safe_commit_vault.out.txt: CREATED
+  shared tree research/data/R-F302/vault_cells.json: MERGED
+  shared tree research/data/R-F302/verify_citations_2059.txt: CREATED
