@@ -4476,6 +4476,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a notice's text and the act its own pass takes say different things
     # about one session
     "CL-1679": "K05",
+    # CL-554 replay pools a live, growing nightly stream: same selector,
+    # different verdict
+    "CL-1676": "K06",
+    # H1 probe scores harness alone; CL-1251 moved root-package reach into
+    # boot
+    "CL-1677": "K05",
+    # CL-554 dynamic sample copies reach without boot; reports token_owner as
+    # 59 misses
+    "CL-1678": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
