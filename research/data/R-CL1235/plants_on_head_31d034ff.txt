@@ -1,0 +1,8 @@
+tests\test_cl1235_drawdown_nonpositive_equity.py:95: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1235_drawdown_nonpositive_equity.py::test_plant_a_path_to_zero_reads_a_full_drawdown
+FAILED tests/test_cl1235_drawdown_nonpositive_equity.py::test_plant_a_total_loss_reads_a_full_drawdown
+FAILED tests/test_cl1235_drawdown_nonpositive_equity.py::test_plant_negative_equity_reads_beyond_a_total_loss
+FAILED tests/test_cl1235_drawdown_nonpositive_equity.py::test_plant_a_wiped_out_path_breaches_the_envelope
+FAILED tests/test_cl1235_drawdown_nonpositive_equity.py::test_infinite_points_are_missing
+5 failed, 6 passed in 1.41s

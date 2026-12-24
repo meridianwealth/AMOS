@@ -58,6 +58,7 @@ DETERMINISM: no clock; every date rides on the rows. No randomness.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -80,12 +81,28 @@ def _num(v) -> Optional[float]:
 
 
 def max_drawdown(equity: Sequence[float]) -> Optional[float]:
-    """Peak-to-trough fraction over an equity path; None below 2 points."""
-    pts = [float(e) for e in equity if _num(e) is not None and e > 0]
+    """Peak-to-trough fraction over an equity path; None below 2 points.
+
+    F290 / CL-1235: a zero or negative equity point is the WORST outcome a
+    path can have and is read as one. Only a MISSING value is dropped: a
+    non-number, a bool, NaN or an infinity. The reading opens at the first
+    positive point (a drawdown is a fraction of a positive peak, and points
+    before one have no base) and runs over every numeric point after it, so
+    a path to zero reads 1.0 and a path through negative equity reads above
+    1.0, never capped: a loss beyond the capital must not read as a smaller
+    one. A path with no positive point at all reads None (unmeasured), never
+    0.0. The shipped reader kept only `e > 0` and so read [100, 0, 100] as
+    0.0 and a total loss as a partial one (research/R-CL1235-...).
+    """
+    pts = [float(e) for e in equity
+           if _num(e) is not None and math.isfinite(float(e))]
     if len(pts) < 2:
         return None
-    peak, worst = pts[0], 0.0
-    for e in pts:
+    first = next((i for i, e in enumerate(pts) if e > 0), None)
+    if first is None:
+        return None
+    peak, worst = pts[first], 0.0
+    for e in pts[first:]:
         peak = max(peak, e)
         worst = max(worst, (peak - e) / peak)
     return worst
