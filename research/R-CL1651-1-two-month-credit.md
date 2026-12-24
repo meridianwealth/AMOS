@@ -300,3 +300,78 @@ T2 of its handed-off members on that boundary.
 following weight). Criterion (a) must FAIL on at least one seed.
 
 **Seeds.** Fixed: 1651 and 2026. Fresh: the run day as YYYYMMDD. Each seed runs 6 worlds per setting.
+
+## 5. Step 4 results (session A2, 2026-12-24)
+
+The results are read against pre-registration 07b9f55d (section 4). The module is
+`adaptive_apex/prospecting/capped_credit.py` (fc1cd815, unwired); the gate is
+`scripts/mc_r_cl1651_1_credit.py` (d2630195, committed alone), run on seeds 1651, 2026 and 20261224,
+6 draws of each world per seed. W0's MinTRL leg is 684.15 bars.
+
+Records:
+- `artifacts/R-CL1651-1/gate_healthy.json`: PASS, verdict **D1 STANDS**.
+- `artifacts/R-CL1651-1/gate_red_sign_weight.json`: RED-AS-EXPECTED.
+
+Each cell gives E (RMSE against T2, bp/day) / B (mean bias, bp/day) / R (patch rank correlation).
+
+| seed | world | W0 | M1 | M3 | D1 | D1f (no bar) |
+|---|---|---|---|---|---|---|
+| 1651 | I | 3.15 / +0.77 / 0.160 | 5.46 / +0.39 / 0.632 | 2.83 / -0.49 / 0.653 | 2.69 / -0.48 / 0.658 | 3.26 / +0.05 / 0.552 |
+| 1651 | D | 2.94 / +0.74 / 0.035 | 5.57 / +0.65 / 0.423 | 2.43 / -0.01 / 0.386 | 2.46 / +0.03 / 0.415 | 3.17 / +0.70 / 0.339 |
+| 1651 | C | 3.66 / +0.97 / 0.045 | 6.87 / +0.89 / 0.420 | 2.37 / -0.31 / 0.440 | 2.52 / -0.12 / 0.442 | 3.32 / +0.51 / 0.349 |
+| 2026 | I | 3.18 / +1.01 / 0.159 | 5.56 / +0.60 / 0.581 | 2.95 / -0.50 / 0.585 | 2.79 / -0.48 / 0.594 | 3.35 / +0.07 / 0.519 |
+| 2026 | D | 2.74 / +0.59 / 0.034 | 5.49 / +0.39 / 0.418 | 2.31 / -0.08 / 0.391 | 2.38 / -0.05 / 0.417 | 3.08 / +0.59 / 0.325 |
+| 2026 | C | 3.69 / +1.04 / 0.059 | 6.76 / +1.01 / 0.446 | 2.31 / -0.34 / 0.451 | 2.42 / -0.14 / 0.464 | 3.24 / +0.54 / 0.370 |
+| 20261224 | I | 3.45 / +1.16 / 0.167 | 5.59 / +0.71 / 0.642 | 3.02 / -0.48 / 0.648 | 2.82 / -0.47 / 0.658 | 3.44 / +0.13 / 0.599 |
+| 20261224 | D | 3.13 / +0.96 / 0.071 | 5.77 / +0.81 / 0.457 | 2.52 / +0.07 / 0.464 | 2.52 / +0.10 / 0.472 | 3.20 / +0.76 / 0.375 |
+| 20261224 | C | 3.73 / +1.11 / 0.075 | 7.02 / +1.01 / 0.452 | 2.37 / -0.30 / 0.456 | 2.51 / -0.08 / 0.468 | 3.31 / +0.55 / 0.370 |
+
+Cost against W0, on the strategy-boundary pairs W0 has credited, and strategies credited per world by
+years 1 and 4:
+
+| seed | world | W0 pairs | D1 E minus W0 E on them | D1 R minus W0 R | credited y1 / y4, W0 | credited y1 / y4, D1 |
+|---|---|---|---|---|---|---|
+| 1651 | I | 2062 | -1.25 | +0.498 | 0.0 / 109.3 | 71.2 / 169.3 |
+| 1651 | D | 2018 | -1.04 | +0.380 | 0.0 / 108.8 | 71.2 / 168.8 |
+| 1651 | C | 2020 | -1.77 | +0.397 | 0.0 / 108.3 | 69.8 / 168.3 |
+| 2026 | I | 2012 | -1.28 | +0.435 | 0.0 / 108.8 | 71.8 / 168.8 |
+| 2026 | D | 1943 | -1.04 | +0.383 | 0.0 / 106.7 | 68.8 / 166.7 |
+| 2026 | C | 1988 | -1.79 | +0.405 | 0.0 / 107.8 | 70.7 / 167.8 |
+| 20261224 | I | 1998 | -1.37 | +0.491 | 0.0 / 107.8 | 71.2 / 167.8 |
+| 20261224 | D | 2004 | -1.16 | +0.401 | 0.0 / 108.3 | 70.8 / 168.3 |
+| 20261224 | C | 2008 | -1.84 | +0.393 | 0.0 / 109.0 | 70.8 / 169.0 |
+
+**Criteria.**
+- **(a) PASS, every world, every seed.** D1's B runs from -0.48 to +0.10 bp/day. Its negative side in
+  world I is the shrink toward a zero prior doing what it is for; the bar is one-sided by
+  pre-registration.
+- **(b) PASS, every world, every seed.** D1's E is 2.38 to 2.82 against M1's 5.46 to 7.02: the raw
+  early read is about twice as far from the edge. S5 replicates on the shipped path.
+- **(c) PASS, every world, every seed.** D1's R exceeds W0's by 0.380 to 0.498. W0 credits nothing in
+  year 1; D1 credits about 70 strategies per world in year 1.
+- **No fall to M3.** M3's R is below D1's in every cell. M3 has the lower E in worlds D and C
+  (2.31 to 2.52 against 2.38 to 2.52), so the stiffer weight buys a little accuracy where bars cluster
+  or edges decay, and pays it in rank.
+- **RED: caught on every seed.** The sign-following PSR weight puts D1's B at +1.38 to +2.31 bp/day.
+  (a) fails on all three seeds.
+
+**What the result says, beyond the criteria.**
+- **The accepted "slight loss of accuracy" (addendum 1994 (4)) is not a loss here.** On the pairs W0
+  credits, D1's E is 1.04 to 1.84 bp/day LOWER than W0's. W0's all-or-nothing read is a raw mean
+  over 684 bars, about 3.8 bp/day of noise against edges of under 1 bp/day, and it is frozen while
+  the edge decays or the strategy stops out. W0's own B is +0.59 to +1.16 bp/day, reported, no bar.
+- **Section 3 (6)'s freeze of a post-cap leaver FAILS the (a) bound in 6 of 9 cells** (D1f, worlds D
+  and C, +0.51 to +0.76 bp/day). It was reported without a bar, so it decides nothing by itself. But
+  it is the gate's own evidence that freezing a leaver's credit is biased upward. So the design put
+  to Hussain is D1 **as run**: a leaver's later days count as 0 and its credit keeps being re-stated.
+  Section 3 (6)'s freeze is dropped.
+- Grade E world, a priori throughout. It brackets clustering (rho 0.3) and decay (H 1y). It does not
+  test intraday series: none is on paper today (step 1).
+
+**The ask, with its measured cost.** D1 as run: credit each strategy at the first quarterly boundary
+two calendar months after it starts paper, at weight n_eff / (n_eff + q), so about 0.14 at two months
+of daily bars, 0.5 at a year and 0.8 at four years. Re-state the credit at each boundary from all of the
+strategy's results, with a leaver's later days counted as 0. Measured against W0: it ranks patches
+better by 0.38 to 0.50 of rank correlation, and its credits are closer to the edge by 1.0 to 1.8 bp/day
+on W0's own credits. Beside it: M3, stiffer, which ranks worse and is slightly more accurate under
+clustering, and M1, the raw read, about twice the error. Nothing is wired before his ruling.
