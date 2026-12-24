@@ -1,0 +1,14 @@
+base: ffa20c4af (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4cd44af1f
+  MILESTONE_LEDGER.md  +46 -0  from worktree
+    bytes 13,570,211 -> 13,577,131, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  research/data/R-F303/safe_commit_fold.out  +20 -0  from worktree
+    bytes 0 -> 1,398, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F303/verify_citations_2063.txt  +32 -0  from worktree
+    bytes 0 -> 1,279, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  addendum 2063 was not issued by tools/addendum_number.py take; a peer may write it too. Take the number before citing it next time (CL-1069)
+COMMITTED 7a37fef22019e4b0a95860940b44f7418b685693 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 7a37fef22
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-F303/safe_commit_fold.out: CREATED
+  shared tree research/data/R-F303/verify_citations_2063.txt: CREATED

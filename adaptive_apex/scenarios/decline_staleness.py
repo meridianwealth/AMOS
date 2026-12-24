@@ -1453,6 +1453,17 @@ def surface_paths(root) -> tuple:
 #: A1-3's "size" is `Stage.SIZE`; C1-1 and C1-3's is regime-scaled size; C3-4's "minor" is crypto_minor and its
 #: "size" the ring-fence; D4-1's "quantity" is latency. None turns on a venue quantity, its unit or its rounding.
 #: No decline changes.
+#: **ARRIVAL, 2026-12-24, second (F288 / CL-1233, CL-1325, session A7, worktree wt-A7; re-read in the same build):
+#: `runtime/config_schema.py` enters the surface. HARVEST NIL, re-read:** the module declares the shape of
+#: `config/system.yaml` (every key, its kind, the file that reads it, READ / INERT / DOCUMENTARY) and refuses a
+#: typo, a wrong kind or a moved INERT value; `RuntimePipeline.__init__` calls it before building. It decides no
+#: trade, and no scenario module imports it. Every DeclineEvidence of both harnesses (40, walked as the 2026-12-22
+#: note did) was searched by word, struck text excluded, for config, schema, yaml, typo, mistyp, key, flag, switch,
+#: toggle, setting, parameter and coerc. Hits read in context: F7-2's "config reload" (its L1 fires; the
+#: consequence limb needs `adaptive_applied`, F7-1's reason, which a shape check does not give); A5-3's "key" (a
+#: dict key of seen orders, #54); C1's "schema" (the run-record schema, a struck stale claim); H1-4's "flagged" (an
+#: architecture question flagged); C3-3's "parameter set" (a registered estimator parameter set); H3-1's "setting"
+#: (rebalance netting). None turns on whether a configuration's shape is validated. No decline changes.
 VERIFIED_ON = "2026-12-24"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1644,6 +1655,7 @@ VERIFIED_SURFACE = (
     "runtime/command_executor.py",       # arrived 2026-09-19, harvest NIL
     "runtime/component_health.py",
     "runtime/config_resolution.py",
+    "runtime/config_schema.py",          # arrived 2026-12-24 (F288), harvest NIL
     "runtime/corporate_actions.py",
     "runtime/cost_divergence.py",
     "runtime/cross_asset_panel.py",    # arrived 2026-10-08, harvest NIL (F33)

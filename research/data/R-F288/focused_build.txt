@@ -1,0 +1,61 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+...................................................................F.... [ 43%]
+........................................................................ [ 52%]
+........................................................................ [ 61%]
+........................................................................ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 87%]
+........................................................................ [ 96%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+______ test_the_declines_have_been_verified_against_the_current_surface _______
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_the_declines_have_been_verified_against_the_current_surface():
+        """**This is the control. Read the failure message before changing anything.**
+    
+        It fails when a module arrives in `runtime/` or `execution/` after the
+        scenario declines were last checked against them. It does not assert any
+        particular decline is wrong — it cannot know that. It asserts that nobody
+        has looked since the ground moved.
+    
+        **The fix is to re-read the declines, not to re-record the fingerprint.**
+        Re-recording without re-reading turns this into a formality and restores
+        exactly the condition it replaces.
+        """
+        d = drift()
+>       assert not d.drifted, d.summary()
+E       AssertionError: THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED.
+E         
+E         Verified against the surface as at 2026-12-24. Since then:
+E           ARRIVED (1): runtime/config_schema.py
+E         
+E         Every decline asserting that Apex lacks a capability was true when
+E         written and may not be now. Four such declines went stale unnoticed
+E         on 2026-08-07 alone — C5's session concept, Domain D's paper fills,
+E         B2/C2's multi-instrument universe, and D2-1's remainder state.
+E         
+E         Re-read the declines in `scenarios/apex_harness_m11.py` against the
+E         modules above, harvest what has become scoreable, then update
+E         VERIFIED_SURFACE and VERIFIED_ON in this file.
+E         
+E         Updating them WITHOUT re-reading the declines makes this a
+E         formality, which is the failure it was built to replace.
+E       assert not True
+E        +  where True = SurfaceDrift(added=('runtime/config_schema.py',), removed=()).drifted
+
+tests\test_decline_staleness.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_decline_staleness.py::test_the_declines_have_been_verified_against_the_current_surface
+1 failed, 821 passed in 449.16s (0:07:29)
+focused (test-select-5 direct): 44 test file(s) for 7 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/governance/gate_report.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/gate_report.py, adaptive_apex/runtime/config_schema.py, adaptive_apex/runtime/pipeline.py, scripts/config_census.py, scripts/measure_f288_config_keys.py
+  surface tripwire added (CL-1390): tests/test_decline_staleness.py, whose own walk covers adaptive_apex/runtime/config_schema.py, adaptive_apex/runtime/pipeline.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

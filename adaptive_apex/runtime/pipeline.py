@@ -156,6 +156,12 @@ class RuntimePipeline:
         universe_observer=None,
     ):
         cfg = load_yaml(config_path)
+        # F288 / CL-1233, CL-1325: the file's SHAPE is checked before anything is built from it.
+        # A typo, a wrong type (`bool("false")` is True) or a key no code reads set to a value the
+        # code does not implement (`gates.economics.enabled: false`) is refused here, by name,
+        # rather than run on. See `config_schema`'s docstring for what it does not check.
+        from adaptive_apex.runtime.config_schema import require_valid
+        require_valid(cfg, source=str(config_path))
         econ_cfg = get_economics_config(cfg)
         cost_cfg = get_cost_config(cfg)
 

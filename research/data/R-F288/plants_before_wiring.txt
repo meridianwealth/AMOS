@@ -1,0 +1,12 @@
+>       with pytest.raises(ValueError) as exc:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_f288_config_schema.py:73: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_f288_config_schema.py::test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread[gate-off]
+FAILED tests/test_f288_config_schema.py::test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread[short-direction]
+FAILED tests/test_f288_config_schema.py::test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread[string-false]
+FAILED tests/test_f288_config_schema.py::test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread[typo]
+FAILED tests/test_f288_config_schema.py::test_plant_the_pipeline_refuses_a_config_that_would_decide_nothing_or_be_misread[eqs-moved]
+5 failed, 15 passed in 3.78s

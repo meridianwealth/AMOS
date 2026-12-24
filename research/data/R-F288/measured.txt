@@ -1,0 +1,54 @@
+file: config/system.yaml  leaves: 52  code files scanned: 2207
+governance.program_stage	int	2	adaptive_apex/governance/authority.py adaptive_apex/runtime/pipeline.py
+governance.environment	str	10	adaptive_apex/governance/authority.py adaptive_apex/governance/credential_law.py adaptive_apex/governance/release.py adaptive_apex/governance/shell_law.py
+governance.authority_held	str	4	adaptive_apex/governance/authority.py adaptive_apex/research/regime_proposals.py adaptive_apex/research/shadow_proposals.py adaptive_apex/runtime/pipeline.py
+governance.action_level	str	3	adaptive_apex/governance/authority.py adaptive_apex/runtime/live_bot.py adaptive_apex/scenarios/apex_harness.py
+governance.gates_passed	list	2	adaptive_apex/governance/authority.py adaptive_apex/runtime/pipeline.py
+compliance.traded_universe	list	1	adaptive_apex/runtime/universe_applicability.py
+compliance.claim	str	32	adaptive_apex/compliance/g1_cert.py adaptive_apex/governance/batch_close.py adaptive_apex/governance/clear_rule.py adaptive_apex/governance/dispatcher.py
+compliance.audience	str	1	adaptive_apex/compliance/g1_cert.py
+compliance.external_capital	bool	1	adaptive_apex/compliance/g1_cert.py
+compliance.surfaces	list	1	adaptive_apex/compliance/g1_cert.py
+strategy.active	str	4	adaptive_apex/health/paper_book.py adaptive_apex/runtime/pipeline.py scripts/mc_cl520_t1_reentry.py scripts/measure_pointer_use.py
+strategy.available	list	8	adaptive_apex/contracts/resolution.py adaptive_apex/data_vendors/witnesses.py adaptive_apex/health/monitors.py adaptive_apex/health/read_attest.py
+gates.data_integrity.stale_bar_multiplier	float	1	adaptive_apex/runtime/pipeline.py
+gates.data_integrity.outlier_sigma	float	1	adaptive_apex/runtime/pipeline.py
+gates.data_integrity.required_fields	list	4	adaptive_apex/replay/replay_feature_enricher.py adaptive_apex/runtime/data_integrity.py adaptive_apex/runtime/pipeline.py scripts/measure_barclose.py
+gates.execution_quality.eqs_trade_min	int	0	
+gates.execution_quality.eqs_market_min	int	0	
+gates.execution_quality.spread_bps_hard_block	int	0	
+gates.execution_quality.spread_bps_soft	int	0	
+gates.execution_quality.spread_bps_soft2	int	0	
+gates.costs.round_trip_cost_bps	float	9	adaptive_apex/health/ruled_figures.py adaptive_apex/replay/replay_metrics.py adaptive_apex/research/bucket_model.py adaptive_apex/research/calibration_dataset.py
+gates.costs.account_class	str	6	adaptive_apex/execution/cost_schedule_config.py adaptive_apex/research/cell_cost.py adaptive_apex/runtime/pipeline.py adaptive_apex/testing/cost_dial.py
+gates.costs.placeholder_notional_usd	float	1	adaptive_apex/runtime/pipeline.py
+gates.economics.enabled	bool	27	adaptive_apex/alerts/rules.py adaptive_apex/governance/gate_report.py adaptive_apex/health/monitors.py adaptive_apex/run_live_bot.py
+gates.economics.min_net_edge_bps	float	7	adaptive_apex/research/sesoi.py adaptive_apex/runtime/economics.py adaptive_apex/runtime/fee_change.py adaptive_apex/runtime/pipeline.py
+gates.economics.min_edge_to_cost	float	6	adaptive_apex/research/sesoi.py adaptive_apex/runtime/economics.py adaptive_apex/runtime/pipeline.py adaptive_apex/testing/capital_framework.py
+gates.economics.min_confidence	float	2	adaptive_apex/runtime/economics.py adaptive_apex/runtime/pipeline.py
+gates.economics.require_long_direction	bool	0	
+gates.economics.edge_realization_haircut	float	3	adaptive_apex/runtime/economics.py adaptive_apex/runtime/pipeline.py scripts/mc_cl242_sitting_reach.py
+gates.economics.use_realistic_edge_gate	bool	1	adaptive_apex/runtime/pipeline.py
+live.enabled	bool	27	adaptive_apex/alerts/rules.py adaptive_apex/governance/gate_report.py adaptive_apex/health/monitors.py adaptive_apex/run_live_bot.py
+live.quantity	float	50	adaptive_apex/connectors/fill_backfill.py adaptive_apex/connectors/venue_telemetry.py adaptive_apex/execution/live_ibkr_adapter.py adaptive_apex/execution/live_kraken_adapter.py
+risk.max_position_size	float	3	adaptive_apex/run_live_bot.py adaptive_apex/runtime/kill_conditions.py scripts/run_kill_drill.py
+risk.max_open_orders	int	3	adaptive_apex/run_live_bot.py adaptive_apex/runtime/kill_conditions.py scripts/run_kill_drill.py
+risk.max_daily_loss_quote	float	4	adaptive_apex/run_live_bot.py adaptive_apex/runtime/kill_conditions.py adaptive_apex/scenarios/apex_harness.py scripts/run_kill_drill.py
+risk.kill_switch	bool	5	adaptive_apex/health/watcher.py adaptive_apex/run_live_bot.py adaptive_apex/run_live_loop.py scripts/mc_cl365_366_release_reading.py
+broker.name	str	80	adaptive_apex/data_vendors/witnesses.py adaptive_apex/governance/build_progress.py adaptive_apex/governance/close_phases.py adaptive_apex/governance/coord_speed.py
+paper.poll_interval_seconds	int	1	adaptive_apex/run_paper_live_loop.py
+paper.warmup_bars	int	2	adaptive_apex/run_paper_live_loop.py adaptive_apex/runtime/paper_live_runner.py
+paper.output_dir	str	1	adaptive_apex/run_paper_live_loop.py
+kraken.api_base_url	str	3	adaptive_apex/execution/live_factory.py adaptive_apex/execution/live_kraken_adapter.py adaptive_apex/execution/market_data_only.py
+kraken.api_key_env_var	str	1	adaptive_apex/execution/live_factory.py
+kraken.api_secret_env_var	str	1	adaptive_apex/execution/live_factory.py
+ibkr.gateway_url	str	4	adaptive_apex/execution/live_factory.py scripts/ibkr_cost_preview.py scripts/ibkr_probe_prepare.py scripts/ibkr_quote_spread.py
+ibkr.timeout_s	int	10	adaptive_apex/execution/live_factory.py adaptive_apex/execution/live_kraken_adapter.py adaptive_apex/execution/market_data_only.py adaptive_apex/health/command_headroom.py
+ibkr.verify_tls	bool	6	adaptive_apex/execution/live_factory.py adaptive_apex/execution/live_kraken_adapter.py adaptive_apex/execution/market_data_only.py scripts/ibkr_cost_preview.py
+ibkr.account_id	NoneType	4	adaptive_apex/connectors/ibkr_account.py adaptive_apex/governance/backup.py scripts/ibkr_probe_prepare.py scripts/mc_f22_harness_hygiene.py
+ibkr.account_id_env_var	str	1	adaptive_apex/connectors/ibkr_account.py
+ibkr.gateway_install_path	str	0	
+ibkr.symbol_to_conid.SGLN	str	8	adaptive_apex/compliance/instrument_screening.py adaptive_apex/compliance/traded_universe_check.py adaptive_apex/execution/cost_registry.py adaptive_apex/execution/order_session.py
+ibkr.symbol_to_conid.ISUS	str	53	adaptive_apex/compliance/eligibility_registry.py adaptive_apex/compliance/instrument_screening.py adaptive_apex/compliance/traded_universe_check.py adaptive_apex/execution/cost_registry.py
+ibkr.symbol_to_conid.CHFZAR	str	6	adaptive_apex/compliance/traded_universe_check.py adaptive_apex/execution/order_session.py scripts/mc_cl287_quote_session_count.py scripts/mc_cl741_undeclared_statistic.py
+leaves whose name no code file carries: 7
