@@ -4473,6 +4473,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the F22 FX arm reads an absent live store as RED instead of
     # cannot-evaluate
     "CL-1669": "K05",
+    # a notice's text and the act its own pass takes say different things
+    # about one session
+    "CL-1679": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
