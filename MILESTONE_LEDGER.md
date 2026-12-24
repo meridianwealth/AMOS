@@ -134889,6 +134889,8 @@ FILES. `adaptive_apex/research/hansen_spa.py`, `adaptive_apex/research/eb_evalua
 
 *Dated note, 2026-12-24 20:45Z (session A6, F301 / CL-1305, CL-1306):* fix_blast on `452c13d78` (`py -3.14 scripts/fix_blast.py --commit 452c13d78 --out artifacts/fix_blast/cl1305_2026-12-24.json`) has been RUNNING since 17:43Z and has not finished. Its reading is NOT recorded here: moved, appeared and vanished are UNMEASURED until the run's record exists. That reading is owed as a further dated line under this addendum, by A6 after its clear. The build changes no record, no decision path and no standing-loop writer (the two readings are wired nowhere), so no moved check is expected. That expectation is not the measurement.
 
+*Dated note, 2026-12-24 (session A6, F301 / CL-1305, CL-1306), the reading the note above owed:* fix_blast on `452c13d78` (base 6a5f45b03) FINISHED: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc 0 in 5296.6 s, after rc 0 in 5440.3 s). Record `artifacts/fix_blast/cl1305_2026-12-24.json`; run text `research/data/R-CL1305/fix_blast.txt`.
+
 ## Addendum 2055 — F299 / CL-1289 BUILT: the alignment rule's window refuses a series whose bar closes step backward, so `latest_visible_bar` can no longer hand a decision an older bar as the latest (session A7, 2026-12-24)
 
 **The hand.** F299-HELPER-ASSUMES-INPUT-SHAPE, one row, CL-1289, self-dispatched from batch B-2026-12-24a. Built in worktree wt-A7 on e37086e0d.

@@ -1,0 +1,40 @@
+{
+ "after": "452c13d78",
+ "after_run": {
+  "rc": 0,
+  "seconds": 5440.3,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5143.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "452c13d78",
+ "appeared": [],
+ "base": "452c13d78^",
+ "base_sha": "6a5f45b03",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 452c13d78",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5296.6,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/research/eb_evaluation.py",
+  "adaptive_apex/research/hansen_spa.py",
+  "scripts/mc_cl1305_stepdown.py",
+  "scripts/mc_cl1306_eb_reading.py",
+  "tests/test_cl1305_stepdown_spa.py",
+  "tests/test_cl1306_eb_evaluation.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 710,
+ "questions_before": 710,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

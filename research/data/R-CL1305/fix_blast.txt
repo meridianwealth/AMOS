@@ -1,0 +1,4 @@
+FIX BLAST 6a5f45b03 -> 452c13d78, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 5296.6s, after rc=0 5440.3s)
+  code differing from 6a5f45b03: adaptive_apex/research/eb_evaluation.py, adaptive_apex/research/hansen_spa.py, scripts/mc_cl1305_stepdown.py, scripts/mc_cl1306_eb_reading.py, tests/test_cl1305_stepdown_spa.py, tests/test_cl1306_eb_evaluation.py
+written: C:\dev\AdaptiveApex\wt-A6\artifacts\fix_blast\cl1305_2026-12-24.json
+exit 0
