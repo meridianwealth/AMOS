@@ -132992,3 +132992,39 @@ LEFTOVERS:
 FILES. `MILESTONE_LEDGER.md` (this addendum). Code `adaptive_apex/health/nightly_phases.py`, `adaptive_apex/health/nightly_task.py`; test `tests/test_cl1633_night_margin.py`; fold note `adaptive_apex/governance/fold_notes/F275-NIGHTLY-STEP-BUDGET.json`; evidence `research/data/R-CL1633/` (plants_on_head.txt, closure_after.txt, reds_rerun.txt, live_margin_2026-12-23.txt); vault `05-build/open-items.md`. Tests: plants 8/8 (RED 8/8 on 2b72a16e); 60/60 with the nightly neighbours; closure set 7471 collected, 7455 passed, 13 not passed under -n 8, 12 of them passing serially, 1 PEER; live lane 74/74.
 
 *Dated line, 2026-12-24 (session A9, worktree wt-A9):* the third LEFTOVERS line's tag `PEER` is not a tag `tools/handoff_check.py` reads (its `_TAG` admits FIXED, RULING, CL-n, LIMIT, ROW and none), so L read the line as untagged. The PEER tag is struck in place, not deleted, and the line now carries `LIMIT`: the red is A11's, and amos-assistant routed it to A11 on 2026-12-24. Nothing else in the addendum changed.
+
+## Addendum 2004 — F112 / CL-1654 BUILT at 362686c20: a research-only declaration route outside the release lock. It clears the shared red that CL-1565's research gates put in `test_every_third_party_import_is_declared` (session A11, worktree wt-A11, 2026-12-24)
+
+*Session A11, worktree wt-A11. amos-assistant reported a shared red in every builder's closure set. `tests/test_environment_pins.py::test_every_third_party_import_is_declared` read deap, gymnasium, stable_baselines3 and torch as UNDECLARED. All four are imported by my own `scripts/mc_cl1565_mined_rules.py` and `scripts/mc_cl1565_rl_agents.py` (addendum 2003). The fault was logged through the door as CL-1654 (K05). The door placed it in F112, the cluster that owns `environment.py` and is held by A2. I claimed the three files the fix touches, plus the fold note.*
+
+**The gap (R3).** The import census and `requirements.lock` share their roots (`REQUIREMENT_FILES`). A library that only a research gate imports therefore had no way to be declared without pinning its whole closure into the release lock.
+- Measured 2026-12-24: adding the four to `requirements-dev.txt` adds **17 pins and moves none**. The new pins include pandas, setuptools, typing-extensions, sympy, networkx and jinja2, none of which the loops import. The trial edit was reverted and never committed.
+- Drift in any of those packages would then refuse a release adoption. The design keeps that apart (`test_twin_an_unrelated_package_moving_leaves_the_lock_held`).
+- Making the imports lazy would not help, because the census walks every import node. Hiding an import from it would be evading the check.
+
+**The build.**
+- `requirements-research.txt` declares the four libraries.
+- `environment.declaration_census` accepts a research-declared distribution **only for files under `scripts/`** (`RESEARCH_ROOTS`) and names them in the new `Census.research_only`.
+- An import of the same library from `adaptive_apex/`, `tools/` or `tests/` still reads UNDECLARED, by file. This is what the mechanism does that the check does not require: the research list cannot let a loop import an unpinned library.
+- The file is not a lock root. `declared()` and the lock never read it, so `requirements.lock` is unchanged at 32 pins.
+- Plants were written first and were RED on HEAD:
+  - `test_plant_cl1654_a_research_declared_import_outside_scripts_stays_undeclared`
+  - `test_twin_cl1654_a_research_declared_import_under_scripts_reads_clean_and_is_named`
+  - `test_cl1654_the_research_list_is_never_a_lock_root`
+
+**Learn (step 23).** This red was mine. Addendum 2003's gate commits said "Tests: none run (gate script only)". A gate script under `scripts/` is inside the census's roots, so a new third-party import there moves a suite test. The skipped step is step 18's closure set, which `tools/suite_time.py select` would have run on those commits. From now on, a new gate with a new import runs `tests/test_environment_pins.py` before it lands.
+
+RULINGS: none yet. Nothing here asks for one. Whether research libraries should ever be pinned is not changed; they stay unpinned by construction.
+
+LEFTOVERS:
+- `tools/environment.py census` prints undeclared imports but not `research_only` (the tool was not claimed) — `LIMIT — the census returns it; printing it is a one-line follow-up for F112's holder`
+
+FILES:
+- `adaptive_apex/governance/environment.py` (`RESEARCH_REQUIREMENTS`, `RESEARCH_ROOTS`, `Census.research_only`, `declaration_census`)
+- `requirements-research.txt` (new)
+- `tests/test_environment_pins.py` (three CL-1654 tests)
+- `adaptive_apex/governance/fold_notes/F112-RELEASE-INTERPRETER-ISOLATION.json` (CL-1654 DONE)
+- `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines, 8cec42344); vault `05-build/open-items.md` (row ed064b33, Status d5f3dfd74)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: `tests/test_environment_pins.py`, before the edit 38 collected and 37 passed (the census was red); after, 41 collected and 41 passed. With `tests/test_release_env.py`, 57 collected and 57 passed.
