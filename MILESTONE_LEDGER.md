@@ -134963,4 +134963,6 @@ FILES. `adaptive_apex/series/alignment.py`, `tests/test_cl1289_alignment_order.p
 
 RULINGS: none yet. None raised by this build.
 
+LEFTOVERS: none.
+
 FILES. `adaptive_apex/research/implementation_shortfall.py`; `adaptive_apex/testing/telemetry_store.py`; `adaptive_apex/testing/t1_paper.py`; `tests/test_cl1234_shortfall_side.py` (new); `tests/test_backtest_measures.py`; `tests/test_deflated_sharpe_and_gaps.py`; `scripts/mc_cl1234_shortfall_side.py` (new); `research/R-CL1234-shortfall-side.md` (new); `research/cl1234/`; vault `05-build/open-items.md` (CL-1234 cell); `MILESTONE_LEDGER.md` (this addendum).
