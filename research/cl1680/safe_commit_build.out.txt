@@ -1,0 +1,28 @@
+base: 176680d61 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 176680d61
+  adaptive_apex/governance/fold_claims.py  +52 -0  from worktree  touches _is_absolute, _vault_prefixes, module::VAULT_PREFIX, module::_VAULT_PREFIXES, norm_path, validate_units  [new: _is_absolute, _vault_prefixes, module::VAULT_PREFIX, module::_VAULT_PREFIXES]
+    bytes 42,186 -> 44,816, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1680-claim-path-spelling.md  +170 -0  from worktree
+    bytes 0 -> 12,170, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1680/focused_after.txt  +8 -0  from worktree
+    bytes 0 -> 395, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1680/measure_2026-12-24.json  +19 -0  from worktree
+    bytes 0 -> 372, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1680/measure_cl1680.py  +43 -0  from worktree  touches <docstring>, <imports>, head_norm, module::<assign>, module::<expr>, module::<for>, module::changed, module::held_vault, module::ledger, module::live, module::out, module::st, module::still_abs  [new: <docstring>, <imports>, head_norm, module::<assign>, module::<expr>, module::<for>, module::changed, module::held_vault, module::ledger, module::live, module::out, module::st, module::still_abs]
+    bytes 0 -> 1,683, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1680/plants_on_head_176680d61.txt  +151 -0  from worktree
+    bytes 0 -> 9,529, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1680_claim_path_spelling.py  +121 -0  from worktree  touches <docstring>, <imports>, _spellings, _state, _vault, test_a_claim_written_canonical_through_the_claim_route, test_a_path_outside_every_root_is_left_as_given, test_an_absolute_path_outside_every_known_root_is_refused_at_claim_time, test_any_two_spellings_of_the_register_overlap, test_every_spelling_of_a_vault_file_norms_to_the_commit_routes_spelling, test_repo_relative_paths_keep_their_spelling, test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed, test_two_different_vault_files_never_collide  [new: <docstring>, <imports>, _spellings, _state, _vault, test_a_claim_written_canonical_through_the_claim_route, test_a_path_outside_every_root_is_left_as_given, test_an_absolute_path_outside_every_known_root_is_refused_at_claim_time, test_any_two_spellings_of_the_register_overlap, test_every_spelling_of_a_vault_file_norms_to_the_commit_routes_spelling, test_repo_relative_paths_keep_their_spelling, test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed, test_two_different_vault_files_never_collide]
+    bytes 0 -> 5,768, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1680-claim-path-spelling.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 16.6 s
+COMMITTED df6387083ae70faf7b493e57f8bea9ed3024f393 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to df6387083
+  shared tree adaptive_apex/governance/fold_claims.py: MERGED
+  shared tree research/R-CL1680-claim-path-spelling.md: CREATED
+  shared tree research/cl1680/focused_after.txt: CREATED
+  shared tree research/cl1680/measure_2026-12-24.json: CREATED
+  shared tree research/cl1680/measure_cl1680.py: CREATED
+  shared tree research/cl1680/plants_on_head_176680d61.txt: CREATED
+  shared tree tests/test_cl1680_claim_path_spelling.py: CREATED
