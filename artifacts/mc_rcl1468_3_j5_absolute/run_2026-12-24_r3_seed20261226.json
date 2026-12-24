@@ -1,0 +1,1264 @@
+{
+ "R24": {
+  "green": [
+   "SHARED, the build (mc_cl351_cache_pair_journal.arm_shared): QUIET on the bar in every repetition"
+  ],
+  "red": [
+   "P1, the readers back to plain (kill_trial.arm_contend_journal 'defer'): RED on the bar in every repetition",
+   "P2, the in-place fallback (kill_trial.arm_contend_journal 'in_place'): RED on the bar in every repetition"
+  ],
+  "same_path": "all three arms publish the same 120,000-row cache pair under pair_lock through durable_replace.write_texts, 15 s each, in one repetition; only the readers' open and if_refused differ, and every arm is scored by the same bar from the same wrapped result codes",
+  "seeds": {
+   "fixed": [
+    1468
+   ],
+   "fresh": "--seed N, any integer (reorders the arms in each repetition)"
+  }
+ },
+ "gate": "mc_rcl1468_3_j5_absolute",
+ "lat_max_s": 90.0,
+ "per_arm": {
+  "P1": {
+   "deferred": 251,
+   "fell_back": 0,
+   "misses": [
+    "deferred"
+   ],
+   "quiet": 0,
+   "ratio_median": 1.0,
+   "ratio_min": 1.0,
+   "red": 30,
+   "slowest_s": 3.0598
+  },
+  "P2": {
+   "deferred": 0,
+   "fell_back": 566,
+   "misses": [
+    "fell_back"
+   ],
+   "quiet": 0,
+   "ratio_median": 2.2,
+   "ratio_min": 1.385,
+   "red": 30,
+   "slowest_s": 1.494
+  },
+  "SHARED": {
+   "deferred": 0,
+   "fell_back": 0,
+   "misses": [],
+   "quiet": 30,
+   "ratio_median": 8.222,
+   "ratio_min": 4.769,
+   "red": 0,
+   "slowest_s": 1.516
+  }
+ },
+ "prereg": "e1057069 (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4c, O1; rounds 1-2 tested O3 under 42ea6eca and 1ca5729a; the J5 file under test pinned at blob 294203ca)",
+ "rel_min": null,
+ "reps": 30,
+ "rows": [
+  {
+   "P1": {
+    "busy_share": 0.64,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 0.9711
+   },
+   "P2": {
+    "busy_share": 0.614,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.5,
+    "slowest_s": 0.9349
+   },
+   "SHARED": {
+    "busy_share": 0.607,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 111,
+    "ratio": 11.1,
+    "slowest_s": 0.5784
+   },
+   "at_utc": "2026-12-24T02:19:04Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 0
+  },
+  {
+   "P1": {
+    "busy_share": 0.594,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.8414
+   },
+   "P2": {
+    "busy_share": 0.56,
+    "deferred": 0,
+    "fell_back": 23,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 26,
+    "ratio": 2.6,
+    "slowest_s": 0.8094
+   },
+   "SHARED": {
+    "busy_share": 0.591,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 111,
+    "ratio": 11.1,
+    "slowest_s": 0.3945
+   },
+   "at_utc": "2026-12-24T02:19:49Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 1
+  },
+  {
+   "P1": {
+    "busy_share": 0.55,
+    "deferred": 11,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 0.4754
+   },
+   "P2": {
+    "busy_share": 0.564,
+    "deferred": 0,
+    "fell_back": 24,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 26,
+    "ratio": 2.167,
+    "slowest_s": 0.7576
+   },
+   "SHARED": {
+    "busy_share": 0.546,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 106,
+    "ratio": 8.833,
+    "slowest_s": 0.3842
+   },
+   "at_utc": "2026-12-24T02:20:34Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 2
+  },
+  {
+   "P1": {
+    "busy_share": 0.555,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 0.8408
+   },
+   "P2": {
+    "busy_share": 0.569,
+    "deferred": 0,
+    "fell_back": 22,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 26,
+    "ratio": 2.167,
+    "slowest_s": 0.7709
+   },
+   "SHARED": {
+    "busy_share": 0.563,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 107,
+    "ratio": 8.917,
+    "slowest_s": 0.6844
+   },
+   "at_utc": "2026-12-24T02:21:20Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 3
+  },
+  {
+   "P1": {
+    "busy_share": 0.556,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.2226
+   },
+   "P2": {
+    "busy_share": 0.581,
+    "deferred": 0,
+    "fell_back": 24,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 26,
+    "ratio": 2.6,
+    "slowest_s": 0.7768
+   },
+   "SHARED": {
+    "busy_share": 0.594,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 103,
+    "ratio": 10.3,
+    "slowest_s": 0.4845
+   },
+   "at_utc": "2026-12-24T02:22:05Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 4
+  },
+  {
+   "P1": {
+    "busy_share": 0.619,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 1.008
+   },
+   "P2": {
+    "busy_share": 0.657,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 2.667,
+    "slowest_s": 0.9181
+   },
+   "SHARED": {
+    "busy_share": 0.621,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 107,
+    "ratio": 11.889,
+    "slowest_s": 0.4245
+   },
+   "at_utc": "2026-12-24T02:22:51Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 5
+  },
+  {
+   "P1": {
+    "busy_share": 0.742,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.9213
+   },
+   "P2": {
+    "busy_share": 0.754,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 2.1,
+    "slowest_s": 1.3329
+   },
+   "SHARED": {
+    "busy_share": 0.721,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 90,
+    "ratio": 9.0,
+    "slowest_s": 0.5053
+   },
+   "at_utc": "2026-12-24T02:23:37Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 6
+  },
+  {
+   "P1": {
+    "busy_share": 0.813,
+    "deferred": 6,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 3.0598
+   },
+   "P2": {
+    "busy_share": 0.795,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 2.0,
+    "slowest_s": 1.3145
+   },
+   "SHARED": {
+    "busy_share": 0.818,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 93,
+    "ratio": 9.3,
+    "slowest_s": 0.4106
+   },
+   "at_utc": "2026-12-24T02:24:22Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 7
+  },
+  {
+   "P1": {
+    "busy_share": 0.829,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 2.7538
+   },
+   "P2": {
+    "busy_share": 0.793,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 2.556,
+    "slowest_s": 0.8111
+   },
+   "SHARED": {
+    "busy_share": 0.767,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 90,
+    "ratio": 10.0,
+    "slowest_s": 0.4852
+   },
+   "at_utc": "2026-12-24T02:25:08Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 8
+  },
+  {
+   "P1": {
+    "busy_share": 0.731,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 2.2292
+   },
+   "P2": {
+    "busy_share": 0.733,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 2.556,
+    "slowest_s": 0.9345
+   },
+   "SHARED": {
+    "busy_share": 0.864,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 92,
+    "ratio": 10.222,
+    "slowest_s": 0.4174
+   },
+   "at_utc": "2026-12-24T02:25:54Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 9
+  },
+  {
+   "P1": {
+    "busy_share": 0.712,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.804
+   },
+   "P2": {
+    "busy_share": 0.735,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 1.75,
+    "slowest_s": 1.0687
+   },
+   "SHARED": {
+    "busy_share": 0.739,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 95,
+    "ratio": 7.917,
+    "slowest_s": 0.6579
+   },
+   "at_utc": "2026-12-24T02:26:40Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 10
+  },
+  {
+   "P1": {
+    "busy_share": 0.714,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 2.6375
+   },
+   "P2": {
+    "busy_share": 0.732,
+    "deferred": 0,
+    "fell_back": 20,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.273,
+    "slowest_s": 0.6368
+   },
+   "SHARED": {
+    "busy_share": 0.753,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 80,
+    "ratio": 7.273,
+    "slowest_s": 0.7133
+   },
+   "at_utc": "2026-12-24T02:27:25Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 11
+  },
+  {
+   "P1": {
+    "busy_share": 0.728,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 1.9196
+   },
+   "P2": {
+    "busy_share": 0.741,
+    "deferred": 0,
+    "fell_back": 22,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.273,
+    "slowest_s": 0.8359
+   },
+   "SHARED": {
+    "busy_share": 0.765,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 92,
+    "ratio": 8.364,
+    "slowest_s": 0.6352
+   },
+   "at_utc": "2026-12-24T02:28:11Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 12
+  },
+  {
+   "P1": {
+    "busy_share": 0.833,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 0.6663
+   },
+   "P2": {
+    "busy_share": 0.74,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 2.0,
+    "slowest_s": 1.1015
+   },
+   "SHARED": {
+    "busy_share": 0.829,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 82,
+    "ratio": 8.2,
+    "slowest_s": 0.4357
+   },
+   "at_utc": "2026-12-24T02:28:57Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 13
+  },
+  {
+   "P1": {
+    "busy_share": 0.709,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 2.1599
+   },
+   "P2": {
+    "busy_share": 0.793,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 2.556,
+    "slowest_s": 1.1395
+   },
+   "SHARED": {
+    "busy_share": 0.791,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 74,
+    "ratio": 8.222,
+    "slowest_s": 0.7656
+   },
+   "at_utc": "2026-12-24T02:29:43Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 14
+  },
+  {
+   "P1": {
+    "busy_share": 0.67,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.5111
+   },
+   "P2": {
+    "busy_share": 0.699,
+    "deferred": 0,
+    "fell_back": 20,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 2.2,
+    "slowest_s": 0.8967
+   },
+   "SHARED": {
+    "busy_share": 0.778,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 72,
+    "ratio": 7.2,
+    "slowest_s": 0.9956
+   },
+   "at_utc": "2026-12-24T02:30:29Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 15
+  },
+  {
+   "P1": {
+    "busy_share": 0.819,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.5402
+   },
+   "P2": {
+    "busy_share": 0.75,
+    "deferred": 0,
+    "fell_back": 17,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 1.9,
+    "slowest_s": 1.0368
+   },
+   "SHARED": {
+    "busy_share": 0.83,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 80,
+    "ratio": 8.0,
+    "slowest_s": 0.6169
+   },
+   "at_utc": "2026-12-24T02:31:15Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 16
+  },
+  {
+   "P1": {
+    "busy_share": 0.69,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.5718
+   },
+   "P2": {
+    "busy_share": 0.793,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 1.917,
+    "slowest_s": 1.0536
+   },
+   "SHARED": {
+    "busy_share": 0.712,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 85,
+    "ratio": 7.083,
+    "slowest_s": 0.7529
+   },
+   "at_utc": "2026-12-24T02:32:01Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 17
+  },
+  {
+   "P1": {
+    "busy_share": 0.853,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 0.5032
+   },
+   "P2": {
+    "busy_share": 0.834,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 2.444,
+    "slowest_s": 0.9022
+   },
+   "SHARED": {
+    "busy_share": 0.881,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 73,
+    "ratio": 8.111,
+    "slowest_s": 0.5813
+   },
+   "at_utc": "2026-12-24T02:32:47Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 18
+  },
+  {
+   "P1": {
+    "busy_share": 0.781,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 1.3417
+   },
+   "P2": {
+    "busy_share": 0.809,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 1.923,
+    "slowest_s": 0.7801
+   },
+   "SHARED": {
+    "busy_share": 0.863,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 81,
+    "ratio": 6.231,
+    "slowest_s": 0.5512
+   },
+   "at_utc": "2026-12-24T02:33:32Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 19
+  },
+  {
+   "P1": {
+    "busy_share": 0.765,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.378
+   },
+   "P2": {
+    "busy_share": 0.768,
+    "deferred": 0,
+    "fell_back": 15,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 2.1,
+    "slowest_s": 1.2005
+   },
+   "SHARED": {
+    "busy_share": 0.778,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 7.6,
+    "slowest_s": 0.9309
+   },
+   "at_utc": "2026-12-24T02:34:18Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 20
+  },
+  {
+   "P1": {
+    "busy_share": 0.79,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 2.6562
+   },
+   "P2": {
+    "busy_share": 0.779,
+    "deferred": 0,
+    "fell_back": 12,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 18,
+    "ratio": 1.385,
+    "slowest_s": 1.494
+   },
+   "SHARED": {
+    "busy_share": 0.795,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 62,
+    "ratio": 4.769,
+    "slowest_s": 0.8215
+   },
+   "at_utc": "2026-12-24T02:35:04Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 21
+  },
+  {
+   "P1": {
+    "busy_share": 0.971,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.2181
+   },
+   "P2": {
+    "busy_share": 0.988,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 2.0,
+    "slowest_s": 1.1551
+   },
+   "SHARED": {
+    "busy_share": 0.924,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 77,
+    "ratio": 7.7,
+    "slowest_s": 0.8017
+   },
+   "at_utc": "2026-12-24T02:35:50Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 22
+  },
+  {
+   "P1": {
+    "busy_share": 0.976,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.8891
+   },
+   "P2": {
+    "busy_share": 0.909,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 1.75,
+    "slowest_s": 0.9149
+   },
+   "SHARED": {
+    "busy_share": 0.994,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 70,
+    "ratio": 5.833,
+    "slowest_s": 0.6457
+   },
+   "at_utc": "2026-12-24T02:36:36Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 23
+  },
+  {
+   "P1": {
+    "busy_share": 0.963,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.7286
+   },
+   "P2": {
+    "busy_share": 0.925,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 2.2,
+    "slowest_s": 1.384
+   },
+   "SHARED": {
+    "busy_share": 0.981,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 68,
+    "ratio": 6.8,
+    "slowest_s": 0.6126
+   },
+   "at_utc": "2026-12-24T02:37:22Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 24
+  },
+  {
+   "P1": {
+    "busy_share": 0.966,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.8025
+   },
+   "P2": {
+    "busy_share": 0.92,
+    "deferred": 0,
+    "fell_back": 15,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 1.9,
+    "slowest_s": 1.2483
+   },
+   "SHARED": {
+    "busy_share": 0.98,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 70,
+    "ratio": 7.0,
+    "slowest_s": 1.516
+   },
+   "at_utc": "2026-12-24T02:38:07Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 25
+  },
+  {
+   "P1": {
+    "busy_share": 0.973,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 8,
+    "ratio": 1.0,
+    "slowest_s": 1.2016
+   },
+   "P2": {
+    "busy_share": 0.901,
+    "deferred": 0,
+    "fell_back": 14,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 2.375,
+    "slowest_s": 1.2491
+   },
+   "SHARED": {
+    "busy_share": 0.993,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 97,
+    "ratio": 12.125,
+    "slowest_s": 0.7575
+   },
+   "at_utc": "2026-12-24T02:38:53Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 26
+  },
+  {
+   "P1": {
+    "busy_share": 0.99,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 0.4907
+   },
+   "P2": {
+    "busy_share": 0.997,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 2.2,
+    "slowest_s": 1.242
+   },
+   "SHARED": {
+    "busy_share": 0.998,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 88,
+    "ratio": 8.8,
+    "slowest_s": 0.4665
+   },
+   "at_utc": "2026-12-24T02:39:39Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 27
+  },
+  {
+   "P1": {
+    "busy_share": 0.976,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 8,
+    "ratio": 1.0,
+    "slowest_s": 1.644
+   },
+   "P2": {
+    "busy_share": 0.998,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 2.5,
+    "slowest_s": 0.9904
+   },
+   "SHARED": {
+    "busy_share": 0.997,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 87,
+    "ratio": 10.875,
+    "slowest_s": 0.4989
+   },
+   "at_utc": "2026-12-24T02:40:24Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 28
+  },
+  {
+   "P1": {
+    "busy_share": 0.97,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.9472
+   },
+   "P2": {
+    "busy_share": 0.986,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 17,
+    "ratio": 1.7,
+    "slowest_s": 1.2685
+   },
+   "SHARED": {
+    "busy_share": 0.99,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 73,
+    "ratio": 7.3,
+    "slowest_s": 1.0498
+   },
+   "at_utc": "2026-12-24T02:41:11Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 29
+  }
+ ],
+ "secs": 15.0,
+ "seed": 20261226,
+ "verdict": "O1 HOLDS"
+}

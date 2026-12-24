@@ -1,0 +1,9 @@
+  landing turn WAIT A4 safe_commit: 30 s; held by pid 79180 A12 safe_commit since 2026-12-24T01:53:45Z
+  landing turn TAKEN after 43 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b0d9befa0
+  scripts/mc_rcl1468_3_j5_absolute.py  +14 -12  from worktree  touches <docstring>, decide, main, module::BAR, module::PREREG, module::R24, module::REL_MIN, o3  [new: module::BAR]
+    bytes 7,603 -> 7,845, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 16.6 s
+COMMITTED f1edf89ad7bbc3eff0b32abf9b630c76373bc872 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to f1edf89ad
+  shared tree scripts/mc_rcl1468_3_j5_absolute.py: MERGED

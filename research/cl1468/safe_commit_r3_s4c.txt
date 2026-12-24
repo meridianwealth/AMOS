@@ -1,0 +1,9 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 700474c82
+  research/R-CL1468-3-j5-absolute-bar-four-steps.md  +27 -0  from worktree
+    bytes 40,630 -> 42,803, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_s3c.txt  +9 -0  from worktree
+    bytes 0 -> 676, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED e10570695b34029bcbffe4e0cf255b4718393f44 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to e10570695
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.md: MERGED
+  shared tree research/cl1468/safe_commit_r3_s3c.txt: CREATED

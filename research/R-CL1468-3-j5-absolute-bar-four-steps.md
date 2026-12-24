@@ -521,3 +521,75 @@ red on both plants of the fix undone?
 - **Prediction, written now:** O1 HOLDS in both runs; P1 is red on deferred and P2 on fell back in every repetition;
   SHARED's slowest publish is under 15 s. **The risk, carried:** a stall longer than 90 s on SHARED, which none of the
   ~5,000 SHARED publishes seen so far reached.
+
+## 7. Step 4 results, round 3 (2026-12-24 01:56Z to 02:41Z), against the pre-registration e1057069, gate f1edf89a
+
+**Verdict, by the rule fixed in advance: O1 HOLDS, in both runs.** Not VOID: every repetition published on P1.
+
+| Run (seed) | Window (UTC) | Busy share over SHARED (median; min-max) | SHARED quiet | P1 red | P2 red |
+|---|---|---|---|---|---|
+| fixed (1468) | 01:56:15-02:18:18 | 0.622; 0.538-0.797 | **30 of 30** | **30 of 30** (deferred) | **30 of 30** (fell back) |
+| fresh (20261226) | 02:19:04-02:41:11 | 0.795; 0.546-0.998 | **30 of 30** | **30 of 30** (deferred) | **30 of 30** (fell back) |
+
+Reported, deciding nothing:
+- Slowest publish: SHARED 1.015 s and 1.516 s; P1 4.163 s and 3.060 s; P2 2.246 s and 1.494 s. All are under the
+  90 s bound by at least 21x.
+- Deferred: P1 275 and 251. Fell back: P2 569 and 566. SHARED 0 and 0 of each.
+- SHARED's ratio to P1, lowest / median: 5.92 / 8.25 and 4.77 / 8.22. Today's 10x J5 was quiet on 2 and 8 of these
+  60 healthy readings.
+- **Prediction, against the result:**
+  - O1 holds in both runs: TRUE.
+  - P1 red on deferred and P2 red on fell back in every repetition: TRUE.
+  - SHARED's slowest publish under 15 s: TRUE (1.516 s).
+  - The carried risk, a stall past 90 s, did not land.
+- Records: `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json` (sha256 b03c670405b3) and
+  `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json` (0f56080aeb7f). Consoles:
+  `research/cl1468/gate_run_r3c_seed1468.txt` and `research/cl1468/gate_run_r3c_seed20261226.txt`.
+
+**Across every trial run (rounds 1-3, six runs, 180 repetitions):**
+- The O1 clauses were quiet on 180 of 180 healthy readings and red on 360 of 360 plant readings. Rounds 1-2 were
+  scored on O1's clauses post hoc; round 3 was pre-registered.
+- The longest SHARED stall was 11.522 s (round 2), against the 90 s bound.
+- Today's 10x J5 was quiet on 25 of the 180 healthy readings.
+
+**Recommendation for Hussain's ask (R-CL1468-3): O1.** J5 becomes "SHARED defers 0 and falls back 0, lands at least
+1 publish, and its slowest publish lands within 90 s".
+- 90 s is the 900 s cross-asset cadence (`cross_asset_loop.py:203`) divided by 10, a margin chosen a priori.
+- The ratio to the plain way stays recorded on every run, as `j5_reading` records it, and decides nothing.
+
+**The choice he is asked, plainly.** His yes of 2026-12-23 asked for an absolute bar AND a lighter relative margin,
+kept only to catch the fix being undone. The relative margin was built (O3, 1.5x) and tested. Its own pre-registered
+run failed: a healthy repetition read 0.613x, below the undone fix's 1.00x (section 6). The absolute legs caught both
+ways of undoing the fix in every reading. So the recommendation is O1 without that margin. The alternative is O3,
+knowing it alarms falsely about once in 60 runs on this machine.
+
+On his ruling, the build is:
+- J5's line in `scripts/mc_cl351_cache_pair_journal.py`;
+- a fell-back count and a slowest-publish reading in `arm_shared`;
+- J5 scored on P2 beside its J4 use.
+
+Whether J5 can leave `release_gates.SOLO_GATES` is a separate step after the ruling (section 3.3).
+
+**Simulation leg:** scripts/mc_rcl1468_3_j5_absolute.py
+
+**Agreement:** the three legs agree.
+- The code says what the estate needs: about one publish per series per day, read at 900 s at the tightest (step 1).
+- The measurements show the build loses nothing and writes nothing in place, while each way of undoing the fix does
+  one or the other in every repetition. The slowest publish stays two orders of magnitude inside the need (steps 1b
+  and 1c, sections 5-7).
+- The sources favour a bar from need over one from current performance (step 2, sources 1-3).
+
+The one source that argued the other way (Daly, source 5) predicted the relative leg's misfire, and section 6
+measured it. Where they disagree: no source gives the 10x margin under the cadence, which is ours and a priori; and
+the latency leg has never fired on a plant, being a guard against a hang that no plant produced.
+
+### 7.1 The graded legs, in the grade-first form R-24 (c) reads (the sources of section 2, restated, none new)
+
+| Grade | Source (read in full in section 2; bytes and sha256 there) | Bears on the result |
+|---|---|---|
+| A | Daly et al., change-point detection in CI, ICPE '20 (peer-reviewed, not replicated) | a fixed bar on a noisy reading misfires: argued the other way, and section 6 measured the relative leg doing it; why O1 drops it |
+| B | Jones, Wilkes, Murphy & Smith, "Service Level Objectives", SRE book ch. 4 (Google, sells cloud services) | the bar from what readers need: O1's 90 s is set by the 900 s reader |
+| B | Alvidrez, "Embracing Risk", SRE book ch. 3 (Google, as above) | no more reliable than needed: the 10x throughput bar measured far past the need |
+| B | Thurgood & Ferguson, "Implementing SLOs", SRE Workbook ch. 2 (Google, as above) | against a bar from current performance, which the ratio legs were |
+| B | Tene, wrk2 README (Azul Systems, sells JVMs and latency tooling) | a closed-loop latency is a floor: the 90 s bound sits 7.8x over the longest stall seen (11.5 s) |
+| C | bheisler, "Are Benchmarks From Cloud CI Services Reliable?" (sells nothing; one practitioner's runs) | relative comparisons on shared machines swing widely: not leaned on |
