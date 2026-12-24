@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "note": "research/R-CL1651-1-two-month-credit.md",
+ "rows": [
+  {
+   "key": "32e82276423449ef",
+   "url": "https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract seen via summary only; CLT quote unreadable in PDF",
+   "run": "b5ac258c-ca92-434b-9ed0-faddc64d61fc"
+  },
+  {
+   "key": "4ecfd4610c5b1e06",
+   "url": "https://doi.org/10.1080/01621459.1975.10479864",
+   "verdict": "UNFETCHABLE",
+   "why": "DOI redirect to Taylor & Francis returned 403; no text",
+   "run": "b5ac258c-ca92-434b-9ed0-faddc64d61fc"
+  },
+  {
+   "key": "637eaada5987732f",
+   "url": "https://arxiv.org/abs/0805.3415v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "ar5iv summary says Section 1.2 holds the sentence",
+   "run": "b5ac258c-ca92-434b-9ed0-faddc64d61fc"
+  },
+  {
+   "key": "863722a330cafcbc",
+   "url": "https://doi.org/10.2469/faj.v58.n4.2453",
+   "verdict": "UNFETCHABLE",
+   "why": "Publisher page 403; Berkeley PDF binary, unreadable",
+   "run": "b5ac258c-ca92-434b-9ed0-faddc64d61fc"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b5ac258c-ca92-434b-9ed0-faddc64d61fc",
+   "cost_usd": 0.2008462,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 4
+  }
+ ]
+}

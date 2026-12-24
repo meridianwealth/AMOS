@@ -1,0 +1,566 @@
+{
+ "version": 1,
+ "note": "research/R-CL1651-1-two-month-credit.md",
+ "claims": [
+  {
+   "key": "12bf617e5343926e",
+   "claim": "For a daily series, q is about 252: b = 0.14 at two months, 0.50 at a year, 0.80 at four years.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "42/294, 252/504, 1008/1260 give 0.14, 0.50, 0.80",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "132984b7f483ea0b",
+   "claim": "The cross-section. The method-of-moments tau^2 over opened strategies is RECORDED beside the a priori tau on each row (step 1: -8.5e-06 today).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "moment_tau2 recorded only; docstring cites -8.5e-06",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "15cd90e17525974f",
+   "claim": "seed: 1651; world: C; W0 pairs: 2020; D1 E minus W0 E on them: -1.77; D1 R minus W0 R: +0.397; credited y1 / y4, W0: 0.0 / 108.3; credited y1 / y4, D1: 69.8 / 168.3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "16cb1d8c322fa163",
+   "claim": "seed: 2026; world: C; W0: 3.69 / +1.04 / 0.059; M1: 6.76 / +1.01 / 0.446; M3: 2.31 / -0.34 / 0.451; D1: 2.42 / -0.14 / 0.464; D1f (no bar): 3.24 / +0.54 / 0.370",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 2026 C rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "1a9067a5a9436db3",
+   "claim": "M3 is the same count ratio about 2.7x stiffer with no target.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1651-1-two-month-credit.md",
+   "why": "2.7x is n→0 limit; about 2.3 at n=42",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "282bdd3918d01ea7",
+   "claim": "Measured against W0: it ranks patches better by 0.38 to 0.50 of rank correlation, and its credits are closer to the edge by 1.0 to 1.8 bp/day on W0's own credits.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "R gain 0.380-0.498; E lower by 1.04-1.84 bp",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "2960e1816ee88506",
+   "claim": "What Hussain is asked. \"Credit each strategy two months after it starts paper, at about one seventh of its full weight, rising to half at a year, with the weight set by how much evidence there is and the prior that a true edge is about Shar",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1651-1-two-month-credit.md",
+   "why": "Ask wording is research-note content; 1/7 and M1 consistent",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "29f3b253c313c08e",
+   "claim": "Both are superseded in direction by addendum 1994 (R-CL1137-1 RULED); the design itself is his to rule, which is why it is not wired.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1994 rules NOT W0; module unwired",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "2ec08229b27b9e9e",
+   "claim": "RED: caught on every seed. The sign-following PSR weight puts D1's B at +1.38 to +2.31 bp/day.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_red_sign_weight.json",
+   "why": "a false all seeds; D1 B +1.38 to +2.31",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "2fb9dfd3f9008c46",
+   "claim": "Leaving. Intention to treat, as W0: a strategy that leaves before its cap credits at the cap with its missing days counted as 0; one that leaves after keeps its last re-stated credit, frozen.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Docstring states leaving rule; module holds no state",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "3295da531b028f19",
+   "claim": "seed: 1651; world: I; W0: 3.15 / +0.77 / 0.160; M1: 5.46 / +0.39 / 0.632; M3: 2.83 / -0.49 / 0.653; D1: 2.69 / -0.48 / 0.658; D1f (no bar): 3.26 / +0.05 / 0.552",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "All five rules' figures match seed 1651 world I",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "3551fe35d05e7f04",
+   "claim": "seed: 1651; world: D; W0: 2.94 / +0.74 / 0.035; M1: 5.57 / +0.65 / 0.423; M3: 2.43 / -0.01 / 0.386; D1: 2.46 / +0.03 / 0.415; D1f (no bar): 3.17 / +0.70 / 0.339",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "All five rules' figures match seed 1651 world D",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "389c3082f4b78864",
+   "claim": "W0 credits nothing in year 1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "W0 y1 credit 0.0 in all nine cells",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "3d909b81e50ee0bc",
+   "claim": "The weight (S5, per strategy, positive part). b = tau^2 / (tau^2 + s^2 / n_eff), where s is the strategy's own per-bar sd.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "shrink_weight is Efron-Morris weight, algebra checks",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "3ec524c09ce4a997",
+   "claim": "seed: 2026; world: D; W0: 2.74 / +0.59 / 0.034; M1: 5.49 / +0.39 / 0.418; M3: 2.31 / -0.08 / 0.391; D1: 2.38 / -0.05 / 0.417; D1f (no bar): 3.08 / +0.59 / 0.325",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 2026 D rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "43054af10b213d19",
+   "claim": "A settled ruling it re-opens: Q13's \"no credit while a leg is unrecorded\" and R-CL1134-1's all-or-nothing window.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1651-1-two-month-credit.md",
+   "why": "Q13 not located in primary source",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "44287fd3c2f77365",
+   "claim": "The accepted \"slight loss of accuracy\" (addendum 1994 (4)) is not a loss here. On the pairs W0 credits, D1's E is 1.04 to 1.84 bp/day LOWER than W0's.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "D1 E minus W0 E is -1.04 to -1.84",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "4750c48bce6a58a1",
+   "claim": "seed: 2026; world: D; W0 pairs: 1943; D1 E minus W0 E on them: -1.04; D1 R minus W0 R: +0.383; credited y1 / y4, W0: 0.0 / 106.7; credited y1 / y4, D1: 68.8 / 166.7",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "48e599182a233218",
+   "claim": "Section 3 (6)'s freeze of a post-cap leaver FAILS the (a) bound in 6 of 9 cells (D1f, worlds D and C, +0.51 to +0.76 bp/day).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "D1f B 0.51-0.76 in D and C, above 0.5 bound",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "48ed379b3de8f5d3",
+   "claim": "The results are read against pre-registration 07b9f55d (section 4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d2630195d",
+   "why": "Gate commit cites pre-registration 07b9f55d section 4",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Process state; no primary source settles it",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "541e5892f153c573",
+   "claim": "Small N per cell: 10 handed-off strategies over 5 patches today, at most 4 in one.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Strategy and patch counts not found in sources",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "56f76d8a0214d22f",
+   "claim": "So the design put to Hussain is D1 as run: a leaver's later days count as 0 and its credit keeps being re-stated.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1651_1_credit.py",
+   "why": "D1 re-states, leaver zeros; D1f biased up per gate",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "571a608cdd1c3eb7",
+   "claim": "Section 3 (6)'s freeze is dropped.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1651_1_credit.py",
+   "why": "Freeze reported only as D1f, no bar; D1 excludes it",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "5782d66190d2eddd",
+   "claim": "seed: 20261224; world: C; W0: 3.73 / +1.11 / 0.075; M1: 7.02 / +1.01 / 0.452; M3: 2.37 / -0.30 / 0.456; D1: 2.51 / -0.08 / 0.468; D1f (no bar): 3.31 / +0.55 / 0.370",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 20261224 C rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "57e7608b536d4b43",
+   "claim": "It brackets clustering (rho 0.3) and decay (H 1y).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1651_1_credit.py",
+   "why": "Worlds D half-life 252 bars, C rho 0.3",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "5957297f09640fa7",
+   "claim": "artifacts/R-CL1651-1/gate_red_sign_weight.json: RED-AS-EXPECTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_red_sign_weight.json",
+   "why": "Outcome RED-AS-EXPECTED",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "607be0db3dec007b",
+   "claim": "seed: 20261224; world: I; W0 pairs: 1998; D1 E minus W0 E on them: -1.37; D1 R minus W0 R: +0.491; credited y1 / y4, W0: 0.0 / 107.8; credited y1 / y4, D1: 71.2 / 167.8",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "7407e49bfaf8260b",
+   "claim": "seed: 20261224; world: I; W0: 3.45 / +1.16 / 0.167; M1: 5.59 / +0.71 / 0.642; M3: 3.02 / -0.48 / 0.648; D1: 2.82 / -0.47 / 0.658; D1f (no bar): 3.44 / +0.13 / 0.599",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 20261224 I rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "76ea1986b87ec598",
+   "claim": "M1 (unweighted at the cap) is the raw early read S5 measures as 3.5x worse in aggregate than the shrunk one, and gate 2's early-credit proxy (+1.8 to +3.1 bp/day).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1651-1-two-month-credit.md",
+   "why": "S5 measurement only in research note",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "7887299fd161f81e",
+   "claim": "The router row then carries the patch credit as a SNAPSHOT, marked restated: true, which supersedes the earlier row; a reader that sums rows double counts, which is pre-mortem (c), and the row says so in its basis.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "CreditRead restated=True; snapshot superseding documented",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "7925045af38ff2c7",
+   "claim": "Re-state the credit at each boundary from all of the strategy's results, with a leaver's later days counted as 0.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Credit re-stated from all bars; leaver zeros kept in record",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "7969e4919c394bce",
+   "claim": "W0's MinTRL leg is 684.15 bars.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "mintrl_w0 is 684.1497",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "7daa4ba9be026fbb",
+   "claim": "seed: 20261224; world: D; W0: 3.13 / +0.96 / 0.071; M1: 5.77 / +0.81 / 0.457; M3: 2.52 / +0.07 / 0.464; D1: 2.52 / +0.10 / 0.472; D1f (no bar): 3.20 / +0.76 / 0.375",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 20261224 D rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "86e41e73b92d0b04",
+   "claim": "seed: 2026; world: I; W0: 3.18 / +1.01 / 0.159; M1: 5.56 / +0.60 / 0.581; M3: 2.95 / -0.50 / 0.585; D1: 2.79 / -0.48 / 0.594; D1f (no bar): 3.35 / +0.07 / 0.519",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 2026 I rows match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "8ee39e001b346aa7",
+   "claim": "seed: 20261224; world: C; W0 pairs: 2008; D1 E minus W0 E on them: -1.84; D1 R minus W0 R: +0.393; credited y1 / y4, W0: 0.0 / 109.0; credited y1 / y4, D1: 70.8 / 169.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "948016bc018abbbf",
+   "claim": "W0's own maturity, where recorded and earlier, also opens it (it never is: W0's minimum is 704 days).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Docstring: W0 window at least 704 days",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "96122cc0ca9b4927",
+   "claim": "seed: 1651; world: C; W0: 3.66 / +0.97 / 0.045; M1: 6.87 / +0.89 / 0.420; M3: 2.37 / -0.31 / 0.440; D1: 2.52 / -0.12 / 0.442; D1f (no bar): 3.32 / +0.51 / 0.349",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "seed 1651 C rows match after rounding",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "ad66b50d9c66560e",
+   "claim": "seed: 1651; world: D; W0 pairs: 2018; D1 E minus W0 E on them: -1.04; D1 R minus W0 R: +0.380; credited y1 / y4, W0: 0.0 / 108.8; credited y1 / y4, D1: 71.2 / 168.8",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "ae73b2bbe0c3982f",
+   "claim": "M3 has the lower E in worlds D and C (2.31 to 2.52 against 2.38 to 2.52), so the stiffer weight buys a little accuracy where bars cluster or edges decay, and pays it in rank.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "M3 E and R lower than D1 in all D, C cells",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "af4ffe8dd82678cc",
+   "claim": "Then b = n_eff / (n_eff + q / 1.0^2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "shrink_weight returns n_eff/(n_eff+q/target^2)",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "b3b717d01c62ba07",
+   "claim": "W0's all-or-nothing read is a raw mean over 684 bars, about 3.8 bp/day of noise against edges of under 1 bp/day, and it is frozen while the edge decays or the strategy stops out.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/holdout_discipline.py",
+   "why": "684 and 3.8bp reproduce; 'edges under 1bp' and freeze-on-decay have no source",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "b7f8d192ac9f742d",
+   "claim": "The module is adaptive_apex/prospecting/capped_credit.py (fc1cd815, unwired); the gate is scripts/mc_r_cl1651_1_credit.py (d2630195, committed alone), run on seeds 1651, 2026 and 20261224, 6 draws of each world per seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d2630195d",
+   "why": "Module fc1cd8154, gate d2630195d, seeds and 6 draws match",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "b97e57e7e3a3d7a7",
+   "claim": "seed: 20261224; world: D; W0 pairs: 2004; D1 E minus W0 E on them: -1.16; D1 R minus W0 R: +0.401; credited y1 / y4, W0: 0.0 / 108.3; credited y1 / y4, D1: 70.8 / 168.3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "bd1f81e47dbcafa0",
+   "claim": "seed: 2026; world: C; W0 pairs: 1988; D1 E minus W0 E on them: -1.79; D1 R minus W0 R: +0.405; credited y1 / y4, W0: 0.0 / 107.8; credited y1 / y4, D1: 70.7 / 167.8",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "c2290b410b1eb779",
+   "claim": "(a) PASS, every world, every seed. D1's B runs from -0.48 to +0.10 bp/day.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "a true all seeds; B range -0.48 to +0.10",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "c6dfc3532191a8b8",
+   "claim": "seed: 1651; world: I; W0 pairs: 2062; D1 E minus W0 E on them: -1.25; D1 R minus W0 R: +0.498; credited y1 / y4, W0: 0.0 / 109.3; credited y1 / y4, D1: 71.2 / 169.3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "c8c792169403a0b7",
+   "claim": "The cap is fixed at the first paper period; the prior is fixed a priori; b depends on n_eff and q, never on the outcome's sign or size.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Weight depends on n_eff and q, not sign",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "cb19e4d54350d3e2",
+   "claim": "D1 credits about 70 strategies per world in year 1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "D1 y1 credit 68.8 to 71.8",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "d021d4179d3af031",
+   "claim": "seed: 2026; world: I; W0 pairs: 2012; D1 E minus W0 E on them: -1.28; D1 R minus W0 R: +0.435; credited y1 / y4, W0: 0.0 / 108.8; credited y1 / y4, D1: 71.8 / 168.8",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "pairs, deltas, credit counts match",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "d3b96c1f66202650",
+   "claim": "tau is set a priori so the spread of TRUE edges equals an annual Sharpe of RETRY_TARGET_SHARPE_ANNUAL = 1.0 (R-CL774-1, ratified; carried here as a scope extension, as R-CL1134-1 carried it to the MinTRL leg): tau = 1.0 x s / sqrt(q), q the",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Docstring states a priori tau, target Sharpe 1.0",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "d6f08ff56a73aa4b",
+   "claim": "(b) PASS, every world, every seed. D1's E is 2.38 to 2.82 against M1's 5.46 to 7.02: the raw early read is about twice as far from the edge.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "b true; D1 E 2.38-2.82, M1 5.46-7.02",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "ed9d2ea0cc151e09",
+   "claim": "W0's own B is +0.59 to +1.16 bp/day, reported, no bar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "W0 B_bp min 0.5853, max 1.1616 across nine cells",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "f187a2a86d857e53",
+   "claim": "artifacts/R-CL1651-1/gate_healthy.json: PASS, verdict D1 STANDS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "Outcome PASS, verdict D1 STANDS",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "f4fbc1044fb9558d",
+   "claim": "Cost against W0, on the strategy-boundary pairs W0 has credited, and strategies credited per world by years 1 and 4:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "header line only, asserts no checkable value",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "f68a7aea9d30b076",
+   "claim": "The ask, with its measured cost. D1 as run: credit each strategy at the first quarterly boundary two calendar months after it starts paper, at weight n_eff / (n_eff + q), so about 0.14 at two months of daily bars, 0.5 at a year and 0.8 at f",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Weight n/(n+q/target^2), target 1 gives 0.14, 0.5, 0.8",
+   "run": "76018fb9-5c93-45ec-9379-9f699cc13458"
+  },
+  {
+   "key": "f76608168c9dd2fb",
+   "claim": "CL-1137's tripwire found no reader today, so the shape change breaks none.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "Reader-scan result not reproducible from sources read",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  },
+  {
+   "key": "fb15982b7974de92",
+   "claim": "(c) PASS, every world, every seed. D1's R exceeds W0's by 0.380 to 0.498.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1651-1/gate_healthy.json",
+   "why": "c true; R margin 0.380 to 0.498",
+   "run": "4a479f29-654e-437c-9d70-a4c418e3e132"
+  },
+  {
+   "key": "fbcbc25299104af4",
+   "claim": "When. A handed-off strategy first credits at the first phase boundary on or after its first paper period plus two calendar months (Hussain's cap, addendum 1994 (1); calendar, so a 24/7 and a weekday series wait the same time and the 24/7 on",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/capped_credit.py",
+   "why": "cap_date and opening_boundary implement calendar two months",
+   "run": "ebff08a6-acf2-4607-9f7f-bd885b0718eb"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ebff08a6-acf2-4607-9f7f-bd885b0718eb",
+   "cost_usd": 0.30497329999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "4a479f29-654e-437c-9d70-a4c418e3e132",
+   "cost_usd": 0.3443571,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "76018fb9-5c93-45ec-9379-9f699cc13458",
+   "cost_usd": 0.33297519999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 9,
+   "as_of": "2026-12-24"
+  }
+ ]
+}
