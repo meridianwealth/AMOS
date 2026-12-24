@@ -115,3 +115,69 @@ slice was drawn from the table's top rows (exploration_slice's rank-order draw),
 no-learning arm. (c) The paper leg was reported after one quarter at n = 10. (d) A learner that does
 nothing measurable was called "not yet powered" forever. Each is a design requirement for step 3: a
 uniform draw, a pre-registered minimum count before any read, a stated date by which a null is a finding.
+
+## 2. Step 2 — graded sources on measuring a learner against a no-learning control (session A2, 2026-12-24)
+
+**Four-step: step 2 of 4**
+
+Read in full text: each arXiv PDF was downloaded and extracted locally with pypdf (job scratch; the PDFs
+are not committed). Every quote below is string-checked by `research/data/R-CL1652/quote_check.py`,
+output `research/data/R-CL1652/quote_check.out`, with each PDF's sha256 prefix: 20 of 20 FOUND. FOUND~
+means the words were found with spacing removed, where pypdf joins words. A research leg found the
+sources and drafted the quotes from ar5iv renderings. One drafted quote (S1, "but at the cost of
+decreased data efficiency") is not in the PDF, so it is dropped.
+
+| Grade | # | Source | Quote (location), depth | Bears on | Scope | Used |
+|---|---|---|---|---|---|---|
+| A | S1 | Li, Chu, Langford and Wang 2011, Unbiased offline evaluation of contextual-bandit-based news article recommendation algorithms, WSDM 2011, arXiv 1003.5956 | "the logging policy chose each arm at each time step uniformly at random" (s3); "each event is retained by this algorithm with probability exactly 1/K" (s3.1); "are therefore unbiased estimates of the respective quantities of the algorithm" (s3.1); full text | C2: replaying logs is unbiased only on a randomised log | Yahoo! front-page click logs with a uniform-random bucket; about K looks logged per look kept | yes |
+| A | S2 | Strehl, Langford, Li and Kakade 2010, Learning from logged implicit exploration data, NeurIPS 2010, arXiv 1003.0120 | "may be deterministic" (s3, of the logging policy); "randomization in the algorithm for randomization in the world" (s3); "adequate support under" (s3.2, Theorem 3.2: only policies h with pi(h(x)\|x) > tau); "This problem is only worse when action b occurs zero times" (s1); full text | C2: a deterministic logger needs IID contexts, estimated propensities and support above tau | ad placement, IID contexts; not an allocator steered by its own results | yes |
+| A | S3 | Bojinov, Simchi-Levi and Zhao 2023, Design and analysis of switchback experiments, Management Science 69(7):3759-3777, doi:10.1287/mnsc.2022.4583, arXiv 2009.00148 | "do not depend on future treatments" (s2.1, Assumption 1); "will be biased for the causal estimand" (s4.3, when the assumed carryover order p < m); full text | C3: a switchback must randomise the periods and bound carryover m; an understated m biases | ride-hailing pricing, 336 hourly periods, many outcomes a period; a learner's posterior carries over with no obvious m | yes |
+| A | S4 | Johari, Koomen, Pekelis and Walsh 2022, Always valid inference: continuous monitoring of A/B tests, Operations Research 70(3), doi:10.1287/opre.2021.2135, arXiv 1512.04922 | "Type I error can easily increase fivefold" (s1); "well in excess of the nominal" (s1); "sacrifices some detection power" (s4); full text | peeking: a fixed-horizon test read repeatedly inflates false positives | web A/B tests at large n; the authors built it for Optimizely, a commercial testing platform (named in s1) | yes |
+| A | S5 | Villar, Bowden and Wason 2015, Multi-armed bandit models for the optimal design of clinical trials: benefits and challenges, Statistical Science 30(2), doi:10.1214/14-STS504, arXiv 1507.08025 | "have the best performance in terms of ENS" (s5.1); "result in power values which are far below the required values" (s5.1); "index-based rules induce a negative bias in the treatment effect estimates of each arm" (s5.1); "one in every K patients is allocated to the control group" (s5.3); "achieves more than 80% power" (s5.3); full text | ARGUES THE OTHER WAY on welfare: adaptive allocation earns more successes; a protected control arm restores power | simulated Bernoulli trials, fixed patient count | yes |
+| A | S6 | Russo, Van Roy, Kazerouni, Osband and Wen 2018, A tutorial on Thompson sampling, Foundations and Trends in Machine Learning, arXiv 1707.02038 | "can be quite wasteful even for the simple Bernoulli bandit problem" (ch1); "would allocate an equal number of experimental trials to each action" (ch2, of epsilon-greedy); "the agent should never stop exploring, since it needs to track changes as the system drifts" (s6.3); full text | ARGUES THE OTHER WAY: uniform exploration wastes effort; under drift, exploration never stops | regret, not measurement of a learner's effect | yes |
+| - | S7 | Kohavi, Longbotham, Sommerfield and Henne 2009, Controlled experiments on the web: survey and practical guide, Data Mining and Knowledge Discovery 18(1) | not read: both author PDFs returned undecodable bytes to the fetch | (1) | - | NOT USED |
+
+**Grades.** All six used sources are peer-reviewed (A). Replication was not checked in this run. S4's
+authors built the method for a commercial platform (named). S5 rests on simulation.
+
+**What the sources say, together.**
+- **A no-learning control must be randomised, by design.** S1's unbiasedness rests on a uniform-random
+  log, and S2 lets a deterministic log stand in only under IID contexts and support above tau. Our
+  allocator is steered by its own results, and 13 arms with 0 finds in 133,353 looks give no support at
+  which another policy could be scored (step 1). So C2 fails on the sources' own conditions.
+- **A switchback is valid only with randomised periods and bounded carryover (S3).** The allocator's state
+  (cumulative finds per arm) carries across every period, so m is unbounded unless OFF periods restart
+  from a frozen state. C3 survives only in that form.
+- **A protected control arm buys power at a welfare price (S5), and uniform exploration is wasteful
+  (S6).** This is the argument against C1. S5's own answer is a FIXED share to control (one in K) inside
+  an adaptive design, which is C1's shape. S6 adds that under drift the exploration never stops, so a
+  standing slice is not waste against a drifting find rate (step 1's "halved").
+- **A repeated read inflates false positives (S4).** Any reading schedule must be fixed in advance, or use
+  an always-valid test.
+- **No source covers counts like ours** (about 25 finds in 34,157 looks, about 10 paper outcomes a
+  quarter). None of the six was established at tens of events. Unsourced: nothing read covers it.
+
+**Reconciliation (code, vault, research).**
+- **Code.** `hunt_allocation.focus_and_shadow`: *"MVT decides focus; the rest is the shadow set, rotated
+  by the tick"*. The shadow is the set of arms BELOW the pool average, so it is the residual of the
+  learner's choice. Neither S1 nor S2 would admit it as a control. `exploration_slice.py` holds the
+  ratified sizing (N_FLOOR 384) but its draw is rank-order from the table's top rows. That is a draw
+  the learner moves, so it is not S1's uniform log either. And `tier_budget.py` already runs a SEEDED
+  SWITCHBACK for the tier split (R-CL48-1, addendum 764): *"half of each phase's sweeps, seeded, at
+  50/35/15"*. It states its own power gap: *"at ~860 tries a quarter the switchback reads INCONCLUSIVE
+  nearly always"*, and *"the two halves draw on one cell pool (interference a switchback does not
+  cover, Bojinov et al. 2023)"*.
+- **Vault and ledger.** Addendum 1994 rules the need. The exploration slice's formula is RATIFIED
+  (2026-09-04), with *"Yield NEVER enters"*. The pre-registered shadow parameters
+  (`data/prospecting/shadow_preregistration.md`) are a phase re-ruling if they change.
+- **Why they disagree.** An **unbuilt intent**: the ratified exploration slice was meant to keep *"the
+  cutover comparison ... measurable"*, and its draw was never built. A **stale document**:
+  `analyze_fabric_learning` calls the shadow *"a random/shadow allocation"*, which it has not been since
+  focus became MVT-chosen, as `_improving_trend`'s later docstring says. **No overturned assumption**:
+  the literature agrees with the estate's own R-CL48-1 finding that a low-count switchback has little
+  power.
+- **So the reconciled picture.** The estate already has the two pieces S5's design needs: a ratified,
+  yield-blind sizing rule, and a seeded-assignment precedent. What it lacks is a UNIFORM draw that no
+  learned quantity moves, the logged probability of each look, and a comparison pre-registered with its
+  counts and dates fixed. The tier switchback's measured power warns that the find leg may need
+  quarters, and the paper leg years.

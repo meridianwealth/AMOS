@@ -1,0 +1,26 @@
+S1 1003.5956 sha256 ea72ce425888ae8a
+   FOUND   the logging policy chose each arm at each time step uniformly at random
+   FOUND~  each event is retained by this algorithm with probability exactly 1/K
+   FOUND~  are therefore unbiased estimates of the respective quantities of the algorithm
+S2 1003.0120 sha256 7bcd36cf25279614
+   FOUND   may be deterministic
+   FOUND   randomization in the algorithm for randomization in the world
+   FOUND   adequate support under
+   FOUND   This problem is only worse when action b occurs zero times
+S3 2009.00148 sha256 eae4c62f93ecd125
+   FOUND   do not depend on future treatments
+   FOUND   will be biased for the causal estimand
+S4 1512.04922 sha256 5c2d29ac48461292
+   FOUND   Type I error can easily increase fivefold
+   FOUND   well in excess of the nominal
+   FOUND   sacrifices some detection power
+S5 1507.08025 sha256 84f7b7a4e63e1150
+   FOUND   have the best performance in terms of ENS
+   FOUND   result in power values which are far below the required values
+   FOUND   index-based rules induce a negative bias in the treatment effect estimates of each arm
+   FOUND   one in every K patients is allocated to the control group
+   FOUND   achieves more than 80% power
+S6 1707.02038 sha256 d366c2b3e6185738
+   FOUND   can be quite wasteful even for the simple Bernoulli bandit problem
+   FOUND   would allocate an equal number of experimental trials to each action
+   FOUND   the agent should never stop exploring, since it needs to track changes as the system drifts
