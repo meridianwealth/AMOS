@@ -1,0 +1,37 @@
+{
+ "after": "521a32dc6",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4193.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4010.0,
+  "stderr_tail": ""
+ },
+ "after_sha": "521a32dc6",
+ "appeared": [],
+ "base": "521a32dc6^",
+ "base_sha": "8bbf0398c",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 521a32dc6",
+ "before_run": {
+  "rc": 0,
+  "seconds": 3911.0,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/release_gates.py",
+  "tests/test_cl1148_accepted_red_budget.py",
+  "tests/test_release_gate_budgets.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 776,
+ "questions_before": 776,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

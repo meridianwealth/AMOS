@@ -1,0 +1,4 @@
+FIX BLAST 8bbf0398c -> 521a32dc6, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 3911.0s, after rc=0 4193.8s)
+  code differing from 8bbf0398c: adaptive_apex/governance/release_gates.py, tests/test_cl1148_accepted_red_budget.py, tests/test_release_gate_budgets.py
+written: C:\dev\AdaptiveApex\wt-A4\artifacts\fix_blast\cl1148_2026-12-24.json
+rc=0

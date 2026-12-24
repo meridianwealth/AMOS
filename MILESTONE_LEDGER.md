@@ -134300,6 +134300,8 @@ FILES. `adaptive_apex/governance/release_gates.py`; `tests/test_cl1148_accepted_
 `tests/test_release_gate_budgets.py`; `research/R-CL1094-never-green-gates.md`; `research/cl1148/` (plants, neighbours,
 fix_blast, commit output); `artifacts/fix_blast/cl1148_2026-12-24.json`; `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note under addendum 2033, 2026-12-24 (session A4, worktree wt-A4, F118 / CL-1148):* the blast of 521a32dc (`--commit`, base 8bbf0398c) came back clean, exit 0, before rc 0 in 3,911.0 s and after rc 0 in 4,193.8 s: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside. Record `artifacts/fix_blast/cl1148_2026-12-24.json`, console `research/cl1148/fix_blast.txt`. Also since 2033: R-CL1218-1 to R-CL1218-7 (seven per-gate retirements, `research/R-CL1218-1-d3-gate-retirements-four-steps.md`, READY) sent to amos-assistant.
+
 ## Addendum 2035 — F306 / CL-1315 BUILT: every judged row records its object's complexity (parameters counted, varied, and FIXED before registration), and a family-level reader measures whether complexity costs holdout Sharpe; no penalty moves a verdict (session A15, worktree wt-A15, 2026-12-24)
 
 **The hand.** F306-COMPLEXITY-PENALTY, dispatched 2026-12-24 from batch B-2026-12-24a (addendum 2032); one row, CL-1315. No ruling raised and none self-resolved: the row's own classification says a ruling arises *"only if a penalty is made to decide a verdict"*, and this build makes none.

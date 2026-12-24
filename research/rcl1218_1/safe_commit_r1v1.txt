@@ -1,0 +1,45 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 37fc212d3
+  research/R-CL1218-1-d3-gate-retirements-four-steps.md  +25 -7  from worktree
+    bytes 23,873 -> 25,678, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1218-1-d3-gate-retirements-four-steps.refetch.json  +45 -0  from worktree
+    bytes 0 -> 1,288, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1218-1-d3-gate-retirements-four-steps.verify.json  +404 -0  from worktree
+    bytes 0 -> 16,015, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/commit_msg_r1v1.txt  +3 -0  from worktree
+    bytes 0 -> 543, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/gate_census_after.txt  +13 -0  from worktree
+    bytes 0 -> 805, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/held/test_cl1094_meta_plants_fire_retired.py.held  +47 -0  from worktree
+    bytes 0 -> 2,412, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/meta_plants_after.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/meta_plants_on_37fc212d.txt  +22 -0  from worktree
+    bytes 0 -> 1,697, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/refetch.txt  +6 -0  from worktree
+    bytes 0 -> 594, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/safe_commit_s4c.txt  +18 -0  from worktree
+    bytes 0 -> 1,266, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/verify.txt  +30 -0  from worktree
+    bytes 0 -> 3,465, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/verify2.txt  +37 -0  from worktree
+    bytes 0 -> 4,473, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/verify3.txt  +37 -0  from worktree
+    bytes 0 -> 4,473, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/verify4.txt  +37 -0  from worktree
+    bytes 0 -> 4,473, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED df882454f72fe6db4314a0d1a1b51d025ae7395e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to df882454f
+  shared tree research/R-CL1218-1-d3-gate-retirements-four-steps.md: MERGED
+  shared tree research/R-CL1218-1-d3-gate-retirements-four-steps.refetch.json: CREATED
+  shared tree research/R-CL1218-1-d3-gate-retirements-four-steps.verify.json: CREATED
+  shared tree research/rcl1218_1/commit_msg_r1v1.txt: CREATED
+  shared tree research/rcl1218_1/gate_census_after.txt: CREATED
+  shared tree research/rcl1218_1/held/test_cl1094_meta_plants_fire_retired.py.held: CREATED
+  shared tree research/rcl1218_1/meta_plants_after.txt: CREATED
+  shared tree research/rcl1218_1/meta_plants_on_37fc212d.txt: CREATED
+  shared tree research/rcl1218_1/refetch.txt: CREATED
+  shared tree research/rcl1218_1/safe_commit_s4c.txt: CREATED
+  shared tree research/rcl1218_1/verify.txt: CREATED
+  shared tree research/rcl1218_1/verify2.txt: CREATED
+  shared tree research/rcl1218_1/verify3.txt: CREATED
+  shared tree research/rcl1218_1/verify4.txt: CREATED

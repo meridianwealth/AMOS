@@ -1,0 +1,3 @@
+CL-1148 FIXED (session A4, F118): status cell, build 521a32dc, ledger addendum 2033. Residual: none.
+
+Tests: none run (register cell).
