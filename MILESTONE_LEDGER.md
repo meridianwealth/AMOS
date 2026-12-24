@@ -133996,3 +133996,34 @@ FILES.
 - Door (cbfbd2d36): `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/cl1673/fault_draft_*.json`, `research/cl1673/door_*.out.txt`.
 - Vault: 1349e20 (CL-1673 FIXED with its residual, and the CL-1685 and CL-1686 rows).
 - This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 2025 — F57-ISUS-RESEARCH-PROXY re-noted for its close: CL-1250, CL-1343 and CL-1361 stay FIXED at ba4e7b19 (addendum 1684, session A1), and the fold note is re-written for the hand re-handed after CL-1683; BH-ISUS-001's paper leg is still frozen at 2026-12-07, which is CL-1450 (F343, OPEN), not this hand (session A5, worktree wt-A5, 2026-12-24)
+
+*Session A5, worktree wt-A5. F57-ISUS-RESEARCH-PROXY, handed by the dispatcher on 2026-12-24 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"), with rows CL-1250, CL-1343 and CL-1361. Synced to 6dce0d399.*
+
+**What the hand was.** It was a close-only hand, with nothing to build. All three rows were FIXED on 2026-12-10 by session A1 at ba4e7b19, under ledger addendum 1684, which has "LEFTOVERS: none". CL-1343 rests on R-CL1343-1, RULED O1 under addendum 1677. The cluster's close was cancelled twice:
+- F57-20261203T015138Z-437, on 2026-12-10: "new open row CL-1343";
+- F57-20261210T230210Z-485, on 2026-12-22: the stale-close sweep under R-CL1001-1 option A.
+
+**Why the old note disposed nothing.** A1's committed fold note carried CL-813, CL-1250, CL-1343 and CL-1361. `fold_note.check` refused it with *"CL-813 is not a row of F57-ISUS-RESEARCH-PROXY's current hand"*. A note any refusal names disposes nothing (`tools/fold_clusters.py` `_noted_ids`), so `open_rows` read all three hand rows open, and `tools/handoff_check.py` reported BAD R. CL-813 already carries `CL_DISPOSITION` DONE, so dropping it from the note settles nothing that is not already settled. This is the same shape as F22's re-hand under addendum 2023.
+
+**Evidence that the fixes stand on this HEAD (R2), measured 2026-12-24 at 6dce0d399:**
+- ba4e7b19 is an ancestor of HEAD.
+- `tests/test_cl1343_held_series.py` and `tests/test_health_watcher_data_freshness.py`: 25 collected, 25 passed.
+- The re-written note passes `fold_note.check` with no refusals.
+
+**Residual, named and not this hand's (R4 clause (c): the fix of a key is not a measurement that the series moves).** CL-1250's gap was that the tester's refresh targets and the watcher keyed the leg on SPY.US. That is fixed: `bar_refresh.targets` lists ISUS.LSE. Even so, the leg still steps no bar. Measured read-only on the live tree, 2026-12-24 ~06:55Z; the two tester stores are held at evidence@ee410be86c6f:
+- `data/tester/bar_refresh.jsonl` holds 0 rows naming ISUS.
+- `data/cache/ISUS_LSE_daily.csv` ends at 2026-12-07; the file was last written 2026-12-08.
+- `data/cache/ISUS_LSE_ohlcv.csv` holds 2026-12-23, written by the proxy shadow.
+- `data/tester/t1_state.jsonl` gives BH-ISUS-001 `last_date` 2026-12-07.
+
+That is 12 LSE sessions (2026-12-08 to 2026-12-23) missing from the leg nearest a first live order. The mechanism is CL-1450, *"`refresh_due` writes no ask row for it"*. It is logged, OPEN, and a founding row of F343-VENDOR-KEPT-KINDS. This hand does not build it, because its mechanism is not F57's (which series stands for ISUS), and it is routed to amos-assistant in the W6 report.
+
+LEFTOVERS:
+* BH-ISUS-001's T1 leg has been frozen at 2026-12-07 for 12 LSE sessions, because the refresher never asks ISUS.LSE. `OPEN CL-1450 (F343)`
+* A1's fold note named CL-813, which is outside the current hand, so the note disposed nothing. The note is re-written for the hand. `FIXED`
+
+RULINGS: none yet. Nothing in this hand asks one; R-CL1343-1 was ruled under addendum 1677.
+
+FILES. This commit: `adaptive_apex/governance/fold_notes/F57-ISUS-RESEARCH-PROXY.json` (CL-1250, CL-1343, CL-1361 DONE; session A5; addendum 2025) and `MILESTONE_LEDGER.md` (this addendum).
