@@ -1,0 +1,32 @@
+
+Addendum 2063 — VERIFIED
+  ## Addendum 2063 — F303 / CL-1310, CL-1311 BUILT at ffa20c4a (pre-registered 2d76a667): a judged cal
+  code files named (10):
+      adaptive_apex/research/timing_luck.py
+      adaptive_apex/research/stress_replay.py
+      scripts/measure_f303_stress_scenarios.py
+      scripts/mc_f303_stress_scenarios.py
+      tests/test_f303_stress_scenarios.py
+      scripts/loop_background.py
+      adaptive_apex/research/premium_stage.py
+      adaptive_apex/research/readback_census.py
+      adaptive_apex/governance/id_registry.py
+      tests/test_one_register.py
+  quoted spans considered: 30
+  VERIFIED (16):
+      adaptive_apex/research/timing_luck.py
+        research/R-F303-stress-scenarios.md
+      scripts/measure_f303_stress_scenarios.py
+        stress_replay
+      tests/test_f303_stress_scenarios.py
+        premium_stage
+      scripts/measure_f303_stress_scenarios.py
+        scripts/measure_f303_stress_scenarios.py
+      scripts/measure_f303_stress_scenarios.py
+        research/data/R-F303/measured_live.json
+      scripts/mc_f303_stress_scenarios.py
+        scripts/mc_f303_stress_scenarios.py
+      scripts/mc_f303_stress_scenarios.py
+        artifacts/R-F303/gate.json
+      scripts/mc_f303_stress_scenarios.py
+        --plant-same-calendar

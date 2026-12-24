@@ -1,0 +1,20 @@
+base: ffa20c4af (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 87bd69d80
+  adaptive_apex/governance/id_registry.py  +5 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 274,439 -> 274,782, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F303/one_register.txt  +3 -0  from worktree
+    bytes 0 -> 104, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F303/safe_commit_build.out  +59 -0  from worktree
+    bytes 0 -> 6,402, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F303/safe_commit_vault.out  +5 -0  from worktree
+    bytes 0 -> 339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +2 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 410,241 -> 410,482, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 16.6 s
+COMMITTED 4cd44af1f65ce8208154ae0255c1a3875cbb7359 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 4cd44af1f
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree research/data/R-F303/one_register.txt: CREATED
+  shared tree research/data/R-F303/safe_commit_build.out: CREATED
+  shared tree research/data/R-F303/safe_commit_vault.out: CREATED
+  shared tree tests/test_one_register.py: MERGED

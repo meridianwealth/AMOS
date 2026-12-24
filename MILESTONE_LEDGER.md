@@ -135162,3 +135162,49 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `scripts/t1_paper_run.py`; `scripts/loop_tester.py`; `tests/test_cl1358_t1_label_isolation.py` (new); `research/R-CL1358-t1-label-isolation.md` (new); `research/cl1358/`; vault `05-build/open-items.md` (CL-1358 cell); `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 2063 — F303 / CL-1310, CL-1311 BUILT at ffa20c4a (pre-registered 2d76a667): a judged calendar rule carries its timing luck over its own lagged calendars, a bucket basket over every phase of its cycle, and every judged row its path through ten named, sourced crisis windows; every one a RECORD that gates nothing (session A7, worktree wt-A7; 2026-12-24)
+
+**Context.** Session A7, F303-STRESS-SCENARIOS, dispatched from batch B-2026-12-24a. `fix_loop.py take` refuses unfolded door rows, so the note carries the drill's sections: `research/R-F303-stress-scenarios.md` (pre-registered with its gate at 2d76a667, results in section 10). Numbered 2063, not 2061: 2061 is in no tree's ledger at this writing while 2062 is, so it is taken as held by another session.
+
+**THE GAPS (R3).**
+- CL-1310: a calendar rule (turn of the month, option-expiry week) was judged on one alignment of its calendar, and a basket on one phase of its 21-bar rebalance; nothing re-ran either shifted.
+- CL-1311: no module named a crisis window and reported a candidate's path through it; KC3 removes the strategy's own largest episode, it does not replay the market's.
+
+**BUILT.**
+- `adaptive_apex/research/timing_luck.py` (new):
+  - `reading`: the same rule, prices, cost and fill plan, with every bar's date label LAGGED k bars (never a lead), k 0..20 for a monthly calendar (seasonality, opex_week), 12 monthly steps for halloween. Per window: per-offset Sharpe per bar, spread, sd, and the base alignment's share among its own shifts (the placebo reading). CALENDAR_FREE when a one-bar lag moves nothing; UNDECLARED and not swept when it moves with no declared cycle (a date-keyed input would be staled, not shifted); NOT_MEASURED on a sub-day series.
+  - `phase_sweep`: a basket re-judged at every phase 0..20 through `basket_hold.judge_returns`'s own `phase`.
+- `adaptive_apex/research/stress_replay.py` (new): `replay` over `WINDOWS` (GFC recession and equity, CNY 2015, Volmageddon 2018, crypto 2018, COVID equity and crypto, 2022 rate shock, Terra, FTX), each with its dates' definition and source. Strategy and buy-and-hold total log return and max drawdown; coverage FULL / PARTIAL / NONE, never dropped; which window of the judgement the fit saw.
+- Wired: `loop_background.judge_survivor` writes `timing_luck` and `stress_replay` after `final`; `premium_stage` carries the basket's sweep on `judged_object.timing_luck`. `readback_census.DECLARED` names the three new readers RECORD (their "holdout" is a window key).
+
+**What the mechanism does that the check does not require:** the shift is a lag of the label only, so no offset reads a later date; the record classifies the rule itself and refuses to sweep what it cannot honestly shift; it reports the base's rank among its placebos; the replay lists an unreached window as NONE and says whether the fit saw the window.
+
+**MEASURED (live stores, read-only, `scripts/measure_f303_stress_scenarios.py`, `research/data/R-F303/measured_live.json`).**
+- 463 distinct daily calendar cells at their registered candidate and own cost (close convention, split at 70%, a priori). Seasonality (335): base median share 0.62 among its 21 shifts, top on 12.5%, bottom half on 38.8%, median holdout Sharpe spread 0.073 per bar. opex_week (128): median share 0.19, bottom half on 74.2%.
+- Of 1,533 judged rows with a dated `data` block, the judged span fully covers GFC_EQUITY on 959, COVID_EQUITY on 1,165, the 2022 crypto windows on all 1,533. 5,689 older rows carry no dated block (an absence, not a zero).
+
+**GATE (`scripts/mc_f303_stress_scenarios.py`, seeds 303 and 20261224; `artifacts/R-F303/gate.json`).** GREEN on every pre-registered criterion, both seeds:
+- G1(a) NULL top-alignment rate 0.045 / 0.060 against 0.077; G1(b) EFFECT high-share rate 0.920 / 0.965 against 0.80; G1(c) 0 leads.
+- G2(a) 0 mismatches of 2,000 window readings per seed.
+- Plants: `--plant-same-calendar` breaches G1(b) (0.00), `--plant-whole-series` breaches G2(a) (2,000 of 2,000); each moves only its target.
+
+**Research.** Graded in note section 7. B (Hoffstein, Faber & Braun 2020; Hoffstein 2018; Zarattini & Pagani 2025, each seller named) shapes the measurement: one run per trading day of a monthly cycle. A (Sullivan, Timmermann & White 2001, read as its 1998 working paper) treats nearby placements as a snooping universe; Hansen & Lunde 2003 argue the other way. No source uses shifted windows as a placebo: that reading is ours, chosen a priori, and G1 tests it. Window dates are from FRED, the Fed, BIS, SEC and CFTC, or derived from our cached series where the source gives only a month. SR 12-7 and the Fed's 2019 scenario design argue against leaning on historical windows: hence a report, never a bound.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite or decision-path number: both readings are records formed after the verdict, and tests pin that order. A threshold on the base share or a crisis drawdown would be a governance figure; none is set.
+
+**SUITE.** `tests/test_f303_stress_scenarios.py` 16 collected, 16 passed; plants RED before the wiring (`research/data/R-F303/plants_before_wiring.txt`). Focused on final bytes: 2,618 collected, 2,616 passed, 1 skipped, 1 xfailed; live lane 42 collected, 42 passed (`research/data/R-F303/focused_final.txt`). `test_one_register` 20 collected, 20 passed. The first focused run carried 7 reds of my own (`focused_after.txt`), fixed before landing: the re-step now passes the cell's fill plan, and the census declaration above.
+
+**LEARN.** Both reds were drill step 3 skipped for the judge's own contracts (the fill plan, the read-back census). I copied the shape of the sibling F302 wiring, which reads returns the judge had already priced, without checking what a re-step of the rule owes.
+
+**LIMITS.**
+- The live measurement is at the close convention and a 70% split; the wired record uses the cell's fill plan and its own boundary.
+- cs_momentum and r_low_vol_rank are not wired: neither has a judged row (0 of 7,222).
+- A historical window is one path. It bounds nothing about the next one.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/research/timing_luck.py` (new); `adaptive_apex/research/stress_replay.py` (new); `scripts/loop_background.py` (`judge_survivor`); `adaptive_apex/research/premium_stage.py` (`sweep_end`); `adaptive_apex/research/readback_census.py` (`DECLARED`); `scripts/mc_f303_stress_scenarios.py` (new); `scripts/measure_f303_stress_scenarios.py` (new); `tests/test_f303_stress_scenarios.py` (new); `research/R-F303-stress-scenarios.md` (new); `research/data/R-F303/`; `artifacts/R-F303/gate.json`; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold, 4cd44af1); vault `05-build/open-items.md` (CL-1310, CL-1311 cells, 4ec00a16); `MILESTONE_LEDGER.md` (this addendum).
