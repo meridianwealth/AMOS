@@ -240,3 +240,51 @@ Judged rows by market suffix, measured read-only from the same two stores on 202
   * the code's docstring assumes every strategy has a root;
   * the research supports almost none on today's rows.
 * The recommendation follows the research, and says so.
+
+## 4. Step 4 — pre-registration
+
+* **When:** written and committed BEFORE the gate exists.
+* **The gate:** `scripts/mc_rcl1685_1_durability_power.py`, committed alone after this section. It prints to
+  stdout and writes no file.
+* **The question it settles:** O1′ makes `contradicts_durability_claim` runnable on a SETTLED cell. Is the
+  reading INFORMATIVE at the development lengths a judged cell has? Its rule is `edge_decay.trend(returns)`
+  (4 equal sub-periods), with decay called `material` when the second-half mean has lost ≥ 26%
+  (`MATERIAL_DECAY`) of the first-half mean. Through noise, at a few hundred daily bars, the four sub-period
+  means may disagree with the truth as often as they agree. If so, the check only names noise as a finding
+  about the judges.
+
+**THE PATH (same in both worlds, R-24):** `edge_decay.trend` and `DecayTrend.contradicts_durability_claim`,
+imported, not copied, on the same drawn series.
+
+**THE WORLD (grade E: drawn, not the estate's):**
+* A cell's daily strategy returns are normal, σ = 0.01, with mean μ_t.
+* **DURABLE truth:** μ_t = μ0 = 0.0004 throughout (annual Sharpe ≈ 0.63, a priori: a plausible surviving edge).
+* **CROWDABLE truth:** μ_t falls linearly from μ0 to 0.42 μ0 across the window. That is McLean & Pontiff's 58%
+  post-publication decline (*"58% lower post-publication"*, p.5, read in full), used as the size of a real
+  decay.
+* **Development lengths:** L ∈ {250, 750, 1,500} bars, a priori (one, three and six trading years). Old rows
+  do not record theirs (measured: no `validation` length on the store).
+* 2,000 cells per (world, L) per seed.
+
+**SEEDS:** fixed 1685 and 20261224, plus one fresh seed per run from `--seed N`. The gate refuses a fixed seed
+there, and prints the fresh one.
+
+**CRITERIA, fixed now.** The band and the bars are a priori. At n = 2,000 a rate's standard error near 0.5 is
+≈ 0.011, so 0.05 is about 4.5 standard errors.
+* **M1 (separation):** at L, P(material | CROWDABLE) − P(material | DURABLE) ≥ 0.20, in every seed. Below 0.20
+  the reading moves less than one cell in five between a real 58% decay and none.
+* **M2 (false finding about the judges):** at L, P(contradicts is True | DURABLE truth, root
+  `structural-durable`) ≤ 0.20, in every seed. A durable edge should not be called a wrong judgement more than
+  one time in five.
+* **M3 (the twin, a real contradiction):** at L, P(contradicts is True | CROWDABLE truth, root
+  `structural-durable`) − M2's rate ≥ 0.20, in every seed.
+
+**THE DECISION RULE (per L, then overall):**
+* **M1 to M3 hold at L:** at that length the durability reading is informative. O1′ records it there.
+* **Any of them fails at L:** at that length O1′ records the root and the trend, but the durability COMPARISON
+  is a stated absence with its reason ("underpowered at n = L: separation x, false-finding rate y, gate
+  R-CL1685-1"). A recorded reading is never allowed to read noise as a verdict on the judges.
+* **Fails at every L:** the recommendation becomes O1′ for the record (roots, states, scopes) with the
+  comparison absent everywhere until a longer development window exists. That is still more than O5 gives,
+  because each absence is named.
+* Whichever way it goes, it is recorded under section 5 as found.
