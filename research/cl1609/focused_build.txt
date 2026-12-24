@@ -1,0 +1,12 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+........................................................................ [ 90%]
+.............................                                            [100%]
+317 passed in 647.49s (0:10:47)
+focused (test-select-5 direct): 12 test file(s) for 2 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads tools/assignments.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

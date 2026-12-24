@@ -134580,3 +134580,48 @@ LEFTOVERS:
 - O4: time each close probe's phases (worktree made, vault copy, pytest start, the node itself) for one week of closes, then report where the hour goes — `CL-1540`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2046 — F345 / CL-1609 BUILT: `tools/assignments.py report` takes `--corrects DIGEST`, names each record it writes, and `handoffs` lists a cluster's reports STANDING or CORRECTED (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1609 carried CL-1438's leftover (addendum
+1748 LEFTOVERS: "LIMIT — the report --corrects flag in tools/assignments.py is not built; it waits on A5's F160
+claim on that file").
+
+**The gap (R3).** CL-1438 gave the library `record_handoff(..., corrects=)`: a hand-off record takes back an
+earlier one of the same cluster and session only by naming it (`handoff_digest`), and the close's check A reads
+what `uncorrected_handoffs` leaves. The verb whose act a report is, `tools/assignments.py report`, had no route to
+it, and never printed a record's name, so a correction was a hand-written library call against the live store and
+the name it needed was learnt only from a refusal.
+
+**The build.** `tools/assignments.py`: `report --corrects DIGEST` passes the correction to `record_handoff`
+(refused, nothing written, unless it names a standing record of that cluster and session); every recorded report
+prints its own name and, when it corrects, the record it took back; new verb `handoffs CLUSTER [--session S]`
+(`_standing_handoffs`) lists each report by name, STANDING when the close reads it, CORRECTED with the record
+that took it back. What it does that the check did not require: the names are shown before the act, and the
+listing is the close's own reading (`uncorrected_handoffs`), not a second one.
+
+**Measured on our stores** (`data/governance/assignments/handoffs.jsonl`, 2026-12-24, evidence@7a3d4e226d52): 881 records, 2 carry
+`corrects`, both F320 on 2026-12-11 by amos-assistant, both made by library call; `handoffs
+F320-T1-EQUITY-UNMARKED-STEP` lists exactly those two as CORRECTED (71f1ecd27a50 by 67eec8321a5e, a61797ad9480 by
+29f4af4b0caa).
+
+**Proof.** `tests/test_cl1609_report_corrects_flag.py`: plants (the correction recorded and the named record
+dropped by the close's reader; the digest printed; the listing); twins (a report without `--corrects` adds and
+corrects nothing; a `--corrects` naming no standing record is refused and writes nothing). On HEAD d7a85e57:
+5 collected, 3 failed (the plants), 2 passed (`research/cl1609/plants_on_head_d7a85e57.txt`). Built: 5 passed.
+Focused (`tools/suite_time.py focused --paths`, 12 files): focused: 317 collected, 317 passed
+(`research/cl1609/focused_build.txt`). `scripts/fix_blast.py --base d7a85e57`: 0 moved beyond noise, 0 appeared,
+0 vanished (`artifacts/fix_blast/2026-12-24_d7a85e57-wt.json`, `research/cl1609/blast.txt`).
+
+Note `research/R-CL1609-report-corrects-flag.md`.
+
+LEFTOVERS:
+- a correction stays the assistant's act by hand; nothing prompts it when a recorded report is wrong — `LIMIT — by design of CL-1438: a later report adds, it never retracts silently`
+
+RULINGS: none yet. None raised: engineering, an existing library correction reached from its own verb.
+
+Tests: tests/test_cl1609_report_corrects_flag.py 5 collected, 5 passed; focused: 317 collected, 317 passed.
+
+FILES. `tools/assignments.py` (`main`, `_standing_handoffs`); `tests/test_cl1609_report_corrects_flag.py`;
+`research/R-CL1609-report-corrects-flag.md`; `research/cl1609/`; `artifacts/fix_blast/2026-12-24_d7a85e57-wt.json`;
+`MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1609's Status cell).

@@ -1,0 +1,6 @@
+tests\test_cl1609_report_corrects_flag.py:94: IndexError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1609_report_corrects_flag.py::test_plant_report_corrects_records_the_correction_and_the_close_drops_the_named_record
+FAILED tests/test_cl1609_report_corrects_flag.py::test_plant_a_recorded_report_prints_its_own_digest
+FAILED tests/test_cl1609_report_corrects_flag.py::test_plant_handoffs_lists_standing_records_by_digest_and_marks_the_corrected
+3 failed, 2 passed in 1.27s

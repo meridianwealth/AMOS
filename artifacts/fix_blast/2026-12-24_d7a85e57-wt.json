@@ -1,0 +1,36 @@
+{
+ "after": "working tree",
+ "after_run": {
+  "rc": 0,
+  "seconds": 1862.5,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 1876.6,
+  "stderr_tail": ""
+ },
+ "after_sha": null,
+ "appeared": [],
+ "base": "d7a85e57",
+ "base_sha": "d7a85e57f",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4195.0,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "tests/test_cl1609_report_corrects_flag.py (untracked)",
+  "tools/assignments.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 775,
+ "questions_before": 775,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

@@ -239,6 +239,29 @@ def _ruling_missing(ruling: str):
     return None
 
 
+def _standing_handoffs(cluster: str, session=None, rows=None) -> list:
+    """F345 / CL-1609: one line per recorded hand-off report of `cluster` (of `session`, when named), in filing order,
+    each by its name (`handoff_digest`): STANDING when the close reads it (`uncorrected_handoffs`), CORRECTED, with
+    the record that took it back, when not. The names are what `report --corrects` takes."""
+    rows = list(AS.handoffs() if rows is None else rows)
+    standing = {id(r) for r in AS.uncorrected_handoffs(rows)}
+    mine = [r for r in rows if r.get("cluster") == cluster and (session is None or r.get("session") == session)]
+    by_name = {}
+    for r in mine:
+        if r.get("corrects"):
+            by_name.setdefault(r["corrects"], []).append(AS.handoff_digest(r))
+    out = []
+    for r in mine:
+        name = AS.handoff_digest(r)
+        prov = " ".join(str((r.get("sections") or {}).get("provisionals") or "").split())
+        state = ("STANDING" if id(r) in standing
+                 else "CORRECTED by " + ", ".join(by_name.get(name) or ["?"]))
+        out.append(f"{name}  {state:<24}  {r.get('on')}  {r.get('session')}  by {r.get('by')}"
+                   + (f"  corrects {r['corrects']}" if r.get("corrects") else "")
+                   + f"  provisionals: {prov[:100]}")
+    return out or [f"no hand-off report of {cluster}" + (f" from {session}" if session else "") + " is recorded"]
+
+
 def main(argv=None) -> int:
     from adaptive_apex.governance.console import utf8_stdio  # CL-853
     utf8_stdio()
@@ -268,6 +291,14 @@ def main(argv=None) -> int:
     r.add_argument("--for-hand", dest="for_hand",
                    help="the hand date of the reporter's own ordinary hand this report covers "
                         "(F144 / CL-583); without it, addendum 8's on-or-after rule reads it")
+    # F345 / CL-1609: the library's CL-1438 correction, reachable from the verb whose act it is
+    r.add_argument("--corrects", default=None, metavar="DIGEST",
+                   help="the name (handoff_digest, printed when it was recorded and by `handoffs`) of an earlier "
+                        "record of this cluster and session that this report REPLACES; the close then reads this "
+                        "one in its place (F272 / CL-1438). Without it the report adds to the earlier ones")
+    hl = sub.add_parser("handoffs", help="a cluster's recorded hand-off reports by name: STANDING ones the close "
+                                         "reads, CORRECTED ones and the record that took each back (CL-1609)")
+    hl.add_argument("cluster"); hl.add_argument("--session", default=None)
     s = sub.add_parser("status"); s.add_argument("cluster", nargs="?")
     bi = sub.add_parser("binding", help="a session's binding as the routes read it NOW "
                         "(F27 / CL-642: the session-start line is a snapshot taken at startup)")
@@ -352,12 +383,17 @@ def main(argv=None) -> int:
                   + (f", role {a.role}" if a.cmd == "bind" else "") + ")")
         elif a.cmd == "report":
             body = _report_body(a.file)
-            AS.record_handoff(a.cluster, a.session, on=on, by=a.by,
-                              sections={k: body.get(k, "") for k in AS.SECTIONS},
-                              tests=body.get("tests") or [], for_hand=a.for_hand)
+            row = AS.record_handoff(a.cluster, a.session, on=on, by=a.by,
+                                    sections={k: body.get(k, "") for k in AS.SECTIONS},
+                                    tests=body.get("tests") or [], for_hand=a.for_hand, corrects=a.corrects)
             print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})"
-                  + (f" for its hand of {a.for_hand}" if a.for_hand else ""))
+                  + (f" for its hand of {a.for_hand}" if a.for_hand else "")
+                  + f", named {AS.handoff_digest(row)}"
+                  + (f"; it CORRECTS {a.corrects}, which the close no longer reads" if a.corrects else ""))
             _ask_readiness(body)
+        elif a.cmd == "handoffs":
+            for line in _standing_handoffs(a.cluster, a.session):
+                print(line)
         elif a.cmd == "release":
             refused, suffix = _carry_gate(a.cluster, a.no_note)
             if refused:
