@@ -1,0 +1,19 @@
+base: 1b82b24cf (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over c07fc308f
+  MILESTONE_LEDGER.md  +52 -0  from worktree
+    bytes 13,649,046 -> 13,656,693, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/safe_commit_build.out  +38 -0  from worktree
+    bytes 0 -> 4,443, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/safe_commit_results.out  +19 -0  from worktree
+    bytes 0 -> 1,269, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/safe_commit_vault.out  +5 -0  from worktree
+    bytes 0 -> 339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/verify_citations.txt  +28 -0  from worktree
+    bytes 0 -> 1,088, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 0a258c775a9c2c3aaa6f796fdb0e62299a90165e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to 0a258c775
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-CL1379/safe_commit_build.out: CREATED
+  shared tree research/data/R-CL1379/safe_commit_results.out: CREATED
+  shared tree research/data/R-CL1379/safe_commit_vault.out: CREATED
+  shared tree research/data/R-CL1379/verify_citations.txt: CREATED

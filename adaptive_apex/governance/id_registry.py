@@ -3776,6 +3776,9 @@ CL_DISPOSITION: dict = {
     # F295 (session A2): CL-1285 built 5fc4127e1, every finished register row has a REACH against the adopted
     # release (fix_adoption.py, by git ancestry of its cited commits), and the daily digest carries the counts
     "1285": FOLDED_DONE,
+    # F317 (session A6): CL-1379 built 8e22bdc56, the capital framework sizes no leg with a recorded
+    # route absence or a share below one opening unit (dropped one at a time, the book re-solved)
+    "1379": FOLDED_DONE,
 }
 
 
