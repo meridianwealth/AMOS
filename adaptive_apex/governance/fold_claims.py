@@ -99,12 +99,59 @@ def proven_append_record(path: str) -> bool:
 # units
 # --------------------------------------------------------------------------
 
+#: F91 / CL-1680: the prefix `tools/fold_clusters.py` SHARED_WRITES spells a vault file with.
+VAULT_PREFIX = "vault:"
+
+
+def _is_absolute(p: str) -> bool:
+    return p.startswith("/") or (len(p) > 2 and p[1] == ":" and p[2] == "/")
+
+
+def _vault_prefixes(setting: str) -> Tuple[str, ...]:
+    """The vault roots an absolute claim path is read against, slash-spelled, case-folded, '/'-terminated: the
+    root `vault_path.vault_root` resolves now, and the default home vault. Cached on the setting's value."""
+    hit = _VAULT_PREFIXES.get(setting)
+    if hit is not None:
+        return hit
+    from adaptive_apex.governance import vault_path as VP
+    roots = [VP.default_vault()]
+    try:
+        roots.append(VP.vault_root())
+    except Exception:                                  # noqa: BLE001 - a bad setting is vault_root's to refuse
+        pass
+    out = []
+    for r in roots:
+        s = os.path.abspath(str(r)).replace("\\", "/").rstrip("/") + "/"
+        out.append(s.casefold())
+    hit = tuple(sorted(set(out), key=len, reverse=True))
+    _VAULT_PREFIXES[setting] = hit
+    return hit
+
+
+_VAULT_PREFIXES: Dict[str, Tuple[str, ...]] = {}
+
+
 def norm_path(p: str) -> str:
+    """The ONE spelling a claimed or committed path compares by.
+
+    F91 / CL-1680 (session A12, 2026-12-24): a vault file is spelled VAULT-RELATIVE, the spelling the commit route
+    asks `check_commit` with (`safe_commit --repo <vault>` passes the path relative to the vault). The `vault:`
+    prefix and an absolute path under the vault root (`AMOS_VAULT`, else `~/Documents/AMOS-vault`; compared
+    case-folded, as Windows paths are) both map to it; before this, each spelling was its own unit and a claim
+    under either guarded nothing (A11, measured: 18 absolute and 5 `vault:` units on the live ledger). Any other
+    absolute path is left as given, and `validate_units` refuses it at claim time."""
     if not p:
         return p
     p = p.replace("\\", "/")
     while p.startswith("./"):
         p = p[2:]
+    if p.startswith(VAULT_PREFIX):
+        return norm_path(p[len(VAULT_PREFIX):].lstrip("/"))
+    if _is_absolute(p):
+        folded = p.casefold()
+        for root in _vault_prefixes(os.environ.get("AMOS_VAULT", "")):
+            if folded.startswith(root):
+                return norm_path(p[len(root):])
     return p
 
 
@@ -127,6 +174,11 @@ def validate_units(units: Iterable[str]) -> List[str]:
         path, name = split_unit(u)
         if not path:
             out.append(f"{u!r}: no path")
+        elif _is_absolute(path):
+            # F91 / CL-1680: no commit is ever checked under an absolute path, so a claim spelled with one
+            # would be granted and guard nothing; the vault's own root is already mapped by `norm_path`
+            out.append(f"{u!r}: an absolute path outside the vault root guards nothing (the commit route "
+                       "checks repo-relative or vault-relative paths); spell it relative to its repository")
         elif name in (IMPORTS, DOCSTRING):
             out.append(f"{u!r}: the {name} region is shared, never claimed")
     return out

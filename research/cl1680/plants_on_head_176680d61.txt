@@ -1,0 +1,151 @@
+FF.FFFFFF...                                                             [100%]
+================================== FAILURES ===================================
+___ test_every_spelling_of_a_vault_file_norms_to_the_commit_routes_spelling ___
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_every_spelling_of_a_vault0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903B796060>
+
+    def test_every_spelling_of_a_vault_file_norms_to_the_commit_routes_spelling(tmp_path, monkeypatch):
+        v = _vault(tmp_path, monkeypatch)
+>       assert {FC.norm_path(s) for s in _spellings(v)} == {"05-build/open-items.md"}
+E       AssertionError: assert {'05-build/op...pen-items.md'} == {'05-build/open-items.md'}
+E         
+E         Extra items in the left set:
+E         'vault:05-build/open-items.md'
+E         'C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_every_spelling_of_a_vault0/AMOS-vault/05-build/open-items.md'
+E         'C:/USERS/INFO/APPDATA/LOCAL/TEMP/AS-SQU5A84H/PT6OM_6TI_/PYTEST-OF-INFO/PYTEST-0/TEST_EVERY_SPELLING_OF_A_VAULT0/AMOS-VAULT/05-build/open-items.md'
+E         Use -v to get more diff
+
+tests\test_cl1680_claim_path_spelling.py:56: AssertionError
+_______________ test_any_two_spellings_of_the_register_overlap ________________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_any_two_spellings_of_the_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903B796190>
+
+    def test_any_two_spellings_of_the_register_overlap(tmp_path, monkeypatch):
+        v = _vault(tmp_path, monkeypatch)
+        sp = _spellings(v)
+        for a in sp:
+            for b in sp:
+>               assert FC.overlap([a], [b]) == {a}, (a, b)
+E               AssertionError: ('05-build/open-items.md', 'vault:05-build/open-items.md')
+E               assert set() == {'05-build/open-items.md'}
+E                 
+E                 Extra items in the right set:
+E                 '05-build/open-items.md'
+E                 Use -v to get more diff
+
+tests\test_cl1680_claim_path_spelling.py:64: AssertionError
+_ test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[1] _
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_the_commit_route_refuses_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903B7F5480>
+which = 1
+
+    @pytest.mark.parametrize("which", range(5))
+    def test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed(tmp_path, monkeypatch, which):
+        v = _vault(tmp_path, monkeypatch)
+        st = _state([_spellings(v)[which]])
+        # safe_commit asks with the path relative to --repo <vault> (safe_commit.py, `FCL.check_commit(st, session, p`)
+        reasons = FC.check_commit(st, "A11", "05-build/open-items.md", None)
+>       assert any("claimed WHOLE by A3/F268" in r for r in reasons), reasons
+E       AssertionError: []
+E       assert False
+E        +  where False = any(<generator object test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed.<locals>.<genexpr> at 0x000002903B6BEF60>)
+
+tests\test_cl1680_claim_path_spelling.py:73: AssertionError
+_ test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[2] _
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_the_commit_route_refuses_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903B7F5590>
+which = 2
+
+    @pytest.mark.parametrize("which", range(5))
+    def test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed(tmp_path, monkeypatch, which):
+        v = _vault(tmp_path, monkeypatch)
+        st = _state([_spellings(v)[which]])
+        # safe_commit asks with the path relative to --repo <vault> (safe_commit.py, `FCL.check_commit(st, session, p`)
+        reasons = FC.check_commit(st, "A11", "05-build/open-items.md", None)
+>       assert any("claimed WHOLE by A3/F268" in r for r in reasons), reasons
+E       AssertionError: []
+E       assert False
+E        +  where False = any(<generator object test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed.<locals>.<genexpr> at 0x0000029038FC92F0>)
+
+tests\test_cl1680_claim_path_spelling.py:73: AssertionError
+_ test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[3] _
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_the_commit_route_refuses_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903BC03150>
+which = 3
+
+    @pytest.mark.parametrize("which", range(5))
+    def test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed(tmp_path, monkeypatch, which):
+        v = _vault(tmp_path, monkeypatch)
+        st = _state([_spellings(v)[which]])
+        # safe_commit asks with the path relative to --repo <vault> (safe_commit.py, `FCL.check_commit(st, session, p`)
+        reasons = FC.check_commit(st, "A11", "05-build/open-items.md", None)
+>       assert any("claimed WHOLE by A3/F268" in r for r in reasons), reasons
+E       AssertionError: []
+E       assert False
+E        +  where False = any(<generator object test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed.<locals>.<genexpr> at 0x000002903B57EF60>)
+
+tests\test_cl1680_claim_path_spelling.py:73: AssertionError
+_ test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[4] _
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_the_commit_route_refuses_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903BC03A50>
+which = 4
+
+    @pytest.mark.parametrize("which", range(5))
+    def test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed(tmp_path, monkeypatch, which):
+        v = _vault(tmp_path, monkeypatch)
+        st = _state([_spellings(v)[which]])
+        # safe_commit asks with the path relative to --repo <vault> (safe_commit.py, `FCL.check_commit(st, session, p`)
+        reasons = FC.check_commit(st, "A11", "05-build/open-items.md", None)
+>       assert any("claimed WHOLE by A3/F268" in r for r in reasons), reasons
+E       AssertionError: []
+E       assert False
+E        +  where False = any(<generator object test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed.<locals>.<genexpr> at 0x000002903B57CC70>)
+
+tests\test_cl1680_claim_path_spelling.py:73: AssertionError
+___________ test_a_claim_written_canonical_through_the_claim_route ____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_a_claim_written_canonical0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903BBCEC60>
+
+    def test_a_claim_written_canonical_through_the_claim_route(tmp_path, monkeypatch):
+        v = _vault(tmp_path, monkeypatch)
+        ledger = tmp_path / "claims.jsonl"
+        FC.claim(str(ledger), "A12", "F91-X", [str(v / "05-build" / "open-items.md")], head="h", on="2026-12-24")
+        rows = [json.loads(x) for x in ledger.read_text(encoding="utf-8").splitlines() if x.strip()]
+>       assert rows[-1]["units"] == ["05-build/open-items.md"]
+E       AssertionError: assert ['C:/Users/in...pen-items.md'] == ['05-build/open-items.md']
+E         
+E         At index 0 diff: 'C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_a_claim_written_canonical0/AMOS-vault/05-build/open-items.md' != '05-build/open-items.md'
+E         Use -v to get more diff
+
+tests\test_cl1680_claim_path_spelling.py:82: AssertionError
+___ test_an_absolute_path_outside_every_known_root_is_refused_at_claim_time ___
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-squ5a84h/pt6om_6ti_/pytest-of-info/pytest-0/test_an_absolute_path_outside_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002903BBCF890>
+
+    def test_an_absolute_path_outside_every_known_root_is_refused_at_claim_time(tmp_path, monkeypatch):
+        _vault(tmp_path, monkeypatch)
+        stray = str(tmp_path / "elsewhere" / "open-items.md")
+        bad = FC.validate_units([stray])
+>       assert bad and "absolute" in bad[0], bad
+E       AssertionError: []
+E       assert ([])
+
+tests\test_cl1680_claim_path_spelling.py:93: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1680_claim_path_spelling.py::test_every_spelling_of_a_vault_file_norms_to_the_commit_routes_spelling
+FAILED tests/test_cl1680_claim_path_spelling.py::test_any_two_spellings_of_the_register_overlap
+FAILED tests/test_cl1680_claim_path_spelling.py::test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[1]
+FAILED tests/test_cl1680_claim_path_spelling.py::test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[2]
+FAILED tests/test_cl1680_claim_path_spelling.py::test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[3]
+FAILED tests/test_cl1680_claim_path_spelling.py::test_the_commit_route_refuses_a_peer_whichever_spelling_the_holder_claimed[4]
+FAILED tests/test_cl1680_claim_path_spelling.py::test_a_claim_written_canonical_through_the_claim_route
+FAILED tests/test_cl1680_claim_path_spelling.py::test_an_absolute_path_outside_every_known_root_is_refused_at_claim_time
+8 failed, 4 passed in 2.25s

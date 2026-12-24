@@ -1,0 +1,19 @@
+{
+ "rows": 6875,
+ "distinct_paths": 4049,
+ "paths_whose_key_changes": {
+  "C:/Users/info/Documents/AMOS-vault/05-build/open-items.md": [
+   "05-build/open-items.md",
+   18
+  ],
+  "vault:05-build/open-items.md": [
+   "05-build/open-items.md",
+   5
+  ]
+ },
+ "repo_relative_paths_changed": [],
+ "absolute_after_fix": {
+  "C:/t/none": 2
+ },
+ "active_vault_holdings_now": []
+}
