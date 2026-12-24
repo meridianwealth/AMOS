@@ -1,0 +1,17 @@
+base: ce1cf2f81 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f8d7ff3ba
+  adaptive_apex/governance/launcher.py  +23 -8  from worktree  touches missing_agent_due
+    bytes 25,729 -> 26,958, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/cl1679_focused.txt  +8 -0  from worktree
+    bytes 0 -> 508, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1679_notice_after_revive.py  +44 -0  from worktree  touches <docstring>, <imports>, _text, module::A11, module::NOW, test_cl1679_plant_a_revived_session_is_said_to_be_revived_with_its_job_and_no_start_command, test_cl1679_plant_a_session_not_revived_names_why_and_keeps_the_start_command, test_cl1679_plant_the_pass_decides_the_revive_before_it_sends_the_notice, test_cl1679_twin_the_notice_still_names_the_session_its_hand_and_the_start_command  [new: <docstring>, <imports>, _text, module::A11, module::NOW, test_cl1679_plant_a_revived_session_is_said_to_be_revived_with_its_job_and_no_start_command, test_cl1679_plant_a_session_not_revived_names_why_and_keeps_the_start_command, test_cl1679_plant_the_pass_decides_the_revive_before_it_sends_the_notice, test_cl1679_twin_the_notice_still_names_the_session_its_hand_and_the_start_command]
+    bytes 0 -> 2,381, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/launcher.py  +19 -8  from worktree  touches act_start, flag_missing, main
+    bytes 14,800 -> 15,528, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 2 module(s), 16.4 s
+COMMITTED a2213a1327795c8d94bd0036d8e24ee60225c537 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to a2213a132
+  shared tree adaptive_apex/governance/launcher.py: MERGED
+  shared tree research/data/R-F252-busy/cl1679_focused.txt: CREATED
+  shared tree tests/test_cl1679_notice_after_revive.py: CREATED
+  shared tree tools/launcher.py: MERGED

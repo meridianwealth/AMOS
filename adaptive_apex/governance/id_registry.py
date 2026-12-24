@@ -3742,6 +3742,9 @@ CL_DISPOSITION: dict = {
     # F357 (session A15): CL-1502 built f4205dc8 (addendum 2005), a dated venue equity record S1-6 reads inside its
     # window; CL-1503 stays open on R-CL1503-1 (built PROVISIONAL at f4205dc8)
     "1502": FOLDED_DONE,
+    # F252 (session A15): CL-1679 built a2213a13 (addendum 2027), the missing-agent notice is sent after the revive and
+    # says what it did
+    "1679": FOLDED_DONE,
 }
 
 

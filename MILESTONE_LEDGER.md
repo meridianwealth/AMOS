@@ -134072,3 +134072,24 @@ FILES.
 - 2abb0153b: `tools/suite_time.py` (`SURFACE_CENSUS`, `surface_census_hits`, `focused`, `run_focused`), `adaptive_apex/scenarios/decline_staleness.py` (`surface_paths`, `VERIFIED_SURFACE`, `VERIFIED_ON`), `tests/test_cl1390_decline_census_selected.py` (new), `research/R-CL1390-decline-tripwire-in-focused.md` (new), `adaptive_apex/health/benchmark.py` (FAULT_CLASS, the door), `tools/fold_clusters.py` (CLUSTERS, the door), `research/fault_drafts/A7_decline_red_pilot_quantity.json`, `research/data/cl1390_plants_on_head.out`, `research/data/cl1390_replay_arrivals.out`, `research/data/cl1390_focused_after.out`, `research/data/cl1660_sc_door.out` (CL-1660's landing output, owed since 298fc733).
 - ba170db2b: `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (FOLDED_CL_IDS), `research/data/R-CL1390/safe_commit_build.out`, `research/data/R-CL1390/safe_commit_vault.out`, `research/data/R-CL1390/one_register.txt`.
 - This commit: `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2027 — F252 / CL-1679 BUILT: the launcher decides the revive of a vanished builder BEFORE it sends the missing-agent notice, so the one notice says what the pass did (session A15, worktree wt-A15, 2026-12-24)
+
+**The hand.** F252-HANDSOFF-LAUNCHER, continued after addendum 1983; its close -676 was cancelled by amos-assistant under the join rule when this row joined. The row was logged through the door at 6bc4f02f (lines) and vault 7d92c854; the fix was built in the context that built F357 and parked as a patch (8e77b2e7) until a clear (CL-692), then landed from it unchanged (the tree's diff matched the patch byte for byte). No new number.
+
+**The defect, with its file and quote.** CL-1679 (amos-assistant, ~03:40Z): `adaptive_apex/governance/launcher.py` `missing_agent_due`, the notice text *"Nothing restarts it: start it in {tree} (claude --bg -n {session} /build-method) or release the hand"*, and its docstring *"It FLAGS and starts nothing"*, both written at bd52486d before addendum 1975's revive (cbc4e4f8); `tools/launcher.py` `main` called `flag_missing` before `L.revive` decided. Notice N2393 told the assistant nothing would restart A9 while the same pass revived it at 03:35:02Z (39987af6); the assistant started a duplicate (196c288e) and stopped it. A correction of my own: the skipped step is drill step 17's "what the mechanism does", not read against the notice text when revive landed.
+
+**The build (a2213a13).** `main` now runs `L.revive` and `act_start` FIRST; `act_start` reports what happened (verb, new job id, time, a failed start's words); `flag_missing` passes it to `missing_agent_due`, whose notice says REVIVED with the job id and *"do NOT start it again"*, or revive FAILED with the start's words, or NOT revived with the revive's own reason (a cap, HELD, already launched, a read-only pass), the start command given only in the last two. Addendum 1975's *"with the agent_missing notice still sent"* is kept: the notice is still sent once per newest state row. Note: `research/R-F252-launcher-context.md`, dated addition 2026-12-24 ~07:50Z (route, differential, gap, classification, pre-mortem, reconciliation, measurement, break-test, agreement).
+
+**What the mechanism does that the check does not require (R3).** It names WHY a session was not revived and carries the new job id, so the reader can find the session it must not duplicate.
+
+**Tests.** `tests/test_cl1679_notice_after_revive.py` (new, 4 collected): 3 RED / 1 GREEN on 8e77b2e7 (`research/data/R-F252-busy/cl1679_plants_on_head.txt`), 4/4 after. Focused 65 collected, 65 passed at ce1cf2f81 (`research/data/R-F252-busy/cl1679_focused.txt`). `tests/test_one_register.py` 20 collected before and after (a set member added for the fold, no test function), 20 passed. fix_blast --commit a2213a13 is running; its result is owed as a dated line under this addendum.
+
+**Learn (step 23).** Found by a human reader (amos-assistant, from the live notices). K05 planter shape: a notice written before the act its own pass takes, whose words then contradict it.
+
+RULINGS: none yet. Addendum 1975 (RULED) kept unchanged.
+
+LEFTOVERS:
+* the missing-agent notice said nothing restarts a session the same pass revived: built a2213a13 (launcher.py, tools/launcher.py). `FIXED CL-1679`
+
+FILES. a2213a13: `adaptive_apex/governance/launcher.py`, `tools/launcher.py`, `tests/test_cl1679_notice_after_revive.py` (new), `research/data/R-F252-busy/`. Vault 944f3e29: `05-build/open-items.md` (CL-1679 FIXED). This commit: `MILESTONE_LEDGER.md`, `research/R-F252-launcher-context.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1679).

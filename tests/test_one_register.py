@@ -3153,6 +3153,7 @@ FOLDED_CL_IDS = frozenset({
     "1302",  # FOLDED_DONE - a loop's first error episode on a release names the adoption and the rollback check (F119, 5e06961e, addendum 2000)
     "1303",  # FOLDED_DONE - the rollback drill, HC.release.rollback (F119, f962cf6f, session A10, addendum 1785)
     "1502",  # FOLDED_DONE - a dated venue equity record S1-6 reads inside its window (F357, f4205dc8, addendum 2005)
+    "1679",  # FOLDED_DONE - the missing-agent notice is sent after the revive and says what it did (F252, a2213a13, addendum 2027)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

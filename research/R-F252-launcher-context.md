@@ -245,3 +245,58 @@ live stores no session is without an agent now (`revive_readonly_live.txt`).
 - run it where I did not write the tests :: `research/data/R-F252-busy/focused_a11.txt` and `research/data/R-F252-busy/focused_revive.txt` (each run the store-write census tests/test_f200_append_census.py, not mine)
 - reproduce on the unchanged code first :: `research/data/R-F252-busy/stop_confirm_plants_on_head_a898b035.txt`, `research/data/R-F252-busy/a11_plants_on_head.txt`, `research/data/R-F252-busy/revive_plants_on_head.txt`
 - walk it on the AST, not on a string :: NOT PERFORMED (no check here reads source text)
+
+## Dated addition, 2026-12-24 ~07:50Z: the notice said "Nothing restarts it" while the same pass revived (CL-1679)
+
+**Route (R4).** The claim, with its file and quote: `adaptive_apex/governance/launcher.py` `missing_agent_due`, the
+notice text *"Nothing restarts it: start it in {tree} (claude --bg -n {session} /build-method) or release the
+hand"*, and `tools/launcher.py` `main`, which called `flag_missing` BEFORE `L.revive` decided and `act_start`
+started. Answered at step 2, the failing thing's own docstring: *"It FLAGS and starts nothing"*, written at bd52486d
+before addendum 1975 ruled the revive (cbc4e4f8). Step 5, the store that records what happened: notice N2393 for A9
+(~03:40Z 12-24) said "Nothing restarts it" while the same pass revived A9 at 03:35:02Z (new_id 39987af6);
+amos-assistant, acting on the notice, started a duplicate A9 (196c288e) and stopped it (as the CL-1679 row records,
+vault 7d92c854). Clause (a): two owners (the notice and the launch record) contradict.
+
+**Differential.** (1) The notice's TEXT is stale (a wording gap only): a reword to "may be restarted" would remove
+the false sentence but still leave the assistant unable to tell whether to act. (2) The ORDER is wrong (the notice
+is written before the revive is decided, so it cannot know the outcome). Separated by the store: N2393 and the
+revive row share one pass, and the notice's ref is the newest state row, so it is sent once and before the start;
+no wording made at notice time can carry a job id that does not yet exist. (2) is the gap; (1) is its symptom.
+
+**Gap.** Missing: the notice carrying what the pass DID. Today, without it, every revive is preceded by a notice
+that says nothing will restart the session and gives the start command, so the reader starts a duplicate.
+
+**Classification.** Inside the delegation interval: no money, venue order, universe, compliance, amendment or
+append-only rewrite; no new number (the caps and `IDLE_S` are unchanged; the 200-character reason excerpt is the
+existing print's). An internal notice's wording and order, not an external send.
+
+**Pre-mortem.** It fails in a month if (a) the revive's start prints no job id (handled: "id not printed", still
+REVIVED, still "do NOT start it again"); (b) a read-only pass is read as a revive (handled: "a read-only pass would
+revive it", start command kept); (c) a failed start is told as revived (handled: FAILED carries the start's own
+words and the start command); (d) the notice's once-per-row ref changes and the notice repeats (unchanged: the ref
+is still the newest state row).
+
+**Research.** None external: a local ordering defect in our own code; the question has no literature leg. Graded
+sources: none (E: not a figure).
+
+**Reconciliation.** Code: notice before revive (as built bd52486d, cbc4e4f8). Vault: the CL-1679 row. Ruling:
+addendum 1975, *"with the agent_missing notice still sent"*: the ruling keeps the notice; it never said the notice
+precedes the start. The disagreement is an unbuilt intent (the revive was added after the notice and the notice's
+text was never revisited), not a stale ruling.
+
+**Measured on this tree.** The plants on HEAD 8e77b2e7 (`research/data/R-F252-busy/cl1679_plants_on_head.txt`): 3
+RED, the twin GREEN; after a2213a13, 4/4; focused 65 collected, 65 passed (`cl1679_focused.txt`).
+
+**Simulation.** None: no figure, threshold or policy moves (an order and a wording).
+
+**Break-test.** reused holdout, hindsight labels, small N, uncounted trials, cost: not applicable (no fitted
+quantity). Settled ruling re-opened: none (addendum 1975 kept: the notice is still sent, the start still made).
+Existing module duplicated: none (`act_start` reports through its existing record; no second notice path).
+
+**Agreement:** the route (the store's two contradicting records), the differential (only the order can carry the
+job id) and the plants agree; nothing disagrees.
+
+**What the mechanism does that the check does not require (R3).** The plants ask that a revived session be told as
+revived and a not-revived one keep its start command. The build also names WHY it was not revived (the revive's own
+reason: a cap, HELD, already launched, a failed start's words) and carries the new job id, so the reader can find
+the session it must not duplicate.
