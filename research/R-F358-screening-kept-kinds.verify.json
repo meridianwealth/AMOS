@@ -1,0 +1,638 @@
+{
+ "version": 1,
+ "note": "research/R-F358-screening-kept-kinds.md",
+ "claims": [
+  {
+   "key": "00c0ac763e1f615f",
+   "claim": "The 10-of-49 hold is exact for today's book and moves with it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/lapse_strict.json",
+   "why": "10 of 49 strategies hold 2026-12-29; 'exact' caveated",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "02b9a0692db8fede",
+   "claim": "ISUS and SPUS lapse retroactively from 2026-11-28 and XRP-USD from 2026-12-18 — new exposure blocked on all four.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/stores_2026-12-23.json",
+   "why": "assessed_on plus 120 gives 11-28, 11-28, 12-18",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "06e486f00695e806",
+   "claim": "Limit, as the gate prints it: the frozen input carries one shelf per member, so the newest-across-shelves order is exercised by leg A and the plants, not by this replay — a register equity with a newer in-date bucket answer would NOT be hel",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "limit field states one shelf per member; upper-bound inference sound",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "0a82d2f96f0696b2",
+   "claim": "1 (BTC-USD.CC) has no dated answer anywhere.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/member_dates.json",
+   "why": "BTC-USD.CC universe only, screened_on null",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "0b894e8ffb25dc5d",
+   "claim": "E2's break stands (G5, G6, G9).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Design argument appears only in research note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "0d5b7f7f99e6fc91",
+   "claim": "V2's \"binds only the screened\" break -> every shelf is dated and read: the register by screened_on, the buckets by screened_on (their own valid_until already sits inside 120 at 91 days, so V6 moves NOTHING there), the registry by assessed_o",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/data/R-F358/member_dates.json",
+   "why": "design proposal; 91-day valid_until fact checks out",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "0d88b0da3f98431a",
+   "claim": "P-FALLTHROUGH holds 1 member on 2026-12-29 against the twin's 10);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "held_fallthrough has 1 member; twin holds 10 on 12-29",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "120433fa3a95c50f",
+   "claim": "The review is aided by an automated match of the issuer against the UK Sanctions List and the OFAC SDN and NS-CMIC lists, an INPUT that names hits and never sets the status; the record states its limit (ownership past 50 percent is not on t",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed automated match; nothing built or ruled",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "1b0225fe24012752",
+   "claim": "The count was changed to every answer other than ALLOWED, which is what section 9's \"held member count\" means; no criterion, number, plant or input moved, and the gate was then committed and run as above.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_r_f358_screening_validity.py",
+   "why": "Code counts != ALLOWED; change history unverifiable",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "1f72a7de4e0c8ea3",
+   "claim": "Verdict GREEN, exit 0: every criterion held on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Verdict GREEN, all criteria true; exit code unrecorded",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "276384db808f20d9",
+   "claim": "Consequence, measured: on 2026-12-29 the register's 10 forward members lapse (6.3's strict count: 10 of 49 strategies) UNLESS their newest dated answer is in date; registry records: BTC-USD already EXPIRED;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/lapse_strict.json",
+   "why": "12-29 window 120 gives 10; BTC-USD expired 11-30",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "290a5b0c28d63e21",
+   "claim": "Disclosed: before the gate's commit, one smoke run of the uncommitted script (fresh seed 1) showed B3 failing for a counting slip: leg B counted only the answer HELD as held, so BTC-USD.CC, whose testing answer is BLOCKED on its EXPIRED reg",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Smoke-run disclosure only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "2f5d51a6db164bf6",
+   "claim": "S-E because addenda 130 and 665 already name the registry the authority and only the order of the screening shelves was unwritten;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Rationale only in note; 130 lacks authority wording",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "3522b10005272a6c",
+   "claim": "Refinements: E1's load break (about 1,279 instruments every 30 days) is met by scope: the instruments with a real order path today number 0 (no transport), and at go-live they are the T2 nominations, not the universe.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "zero order-path count not independently checked",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "3618f2be3c162b40",
+   "claim": "lambda: 0.20; NONE: 55.1; V1 (plant): 55.1; RUBBER (plant): 55.1; V6 (twin): 8.0; W184: 12.9; V6 / NONE: 0.14; V6 HELD d/yr: 35.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Seed 358 lambda 0.2 values match",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "36e25cf697ea67cf",
+   "claim": "On 2026-12-29 the twin holds 10 members (the nine 2026-08-30 register equities AAPL, AMD, AVGO, CAT, COST, DE, LIN, MSFT, TJX, and BTC-USD.CC), inside the predicted 1-11.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "10 held members listed match; in-range flag true",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "44f27b3f5179878c",
+   "claim": "The prediction missed in the favourable direction: V6 was predicted at about 1/4 to 1/3 of NONE at lambda 0.20 and measured 0.14-0.15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "v6_over_none at 0.20 is 0.1449, 0.1514, 0.1492; prediction text only in note",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "4c7c788a489de6c7",
+   "claim": "LAPSED is held WAITING ON SCREENING for testing and stays allowed for creation (addendum 665's column for an unscreened instrument); each lapse files the screening request 665 already rules (fix class I).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "665 column exists; lapse handling is only proposed",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "4d5eec8b44e87744",
+   "claim": "S-C (most restrictive) is kept only inside step (1)'s \"never rescued\" clause; across the two screening shelves the NEWEST answer wins, not the most restrictive, because a later screen of the same instrument is the record that supersedes (th",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design choice; register fold claim unchecked",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "4ec26419279d8fc7",
+   "claim": "E5's store is new (the census of 6.5 finds no owner) and is written through governance/locked_append.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "locked_append exists; no-owner census only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "56702839e047d19b",
+   "claim": "So the \"36 universe-only\" of 6.3 are mostly screened and DATED — in the buckets, which resolve never reads.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/lapse_strict.json",
+   "why": "universe_only 36; 35 of them bucket-dated",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "5735f15bd1dfdfb1",
+   "claim": "A real order (T2 with a transport, live) needs a registry record (CL-1167's door).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1167 door proposal; no primary source read",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "582a686e6151b4d3",
+   "claim": "E5 costs one review per order-path instrument per 30 days, 0 today.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Cost statement only in research note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "5b622c2862e34891",
+   "claim": "S-E: the eligibility registry is section 29's one Sharia eligibility source — as addenda 130 and 665 already rule (\"remains the deployment authority\") — and the screening register and the prospecting buckets are its screening EVIDENCE, not ",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "665 says registry remains deployment authority; 130 unchecked",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "5e20bdb8134ce463",
+   "claim": "Gate scripts/mc_r_f358_screening_validity.py, committed alone at 67f75114 after the pre-registration b8743eba and not edited since; run from those committed bytes on 2026-12-23 (23:5xZ), output saved whole as artifacts/mc_r_f358/run_2026-12",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Artifact path is mc_r_f358, not mc_f358",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "6212ada57d786ff9",
+   "claim": "Refinements: S-A's break (the registry holds 4 records) is met by step (2): testing keeps its 45 dated members, orders do not.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/stores_2026-12-23.json",
+   "why": "registry holds 4 records; 45 dated members",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "65f7b241d5882479",
+   "claim": "K1 (V6 <= 0.5 NONE) held, V6/NONE 0.14-0.16 on every seed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "V6/NONE 0.136-0.165 across all seeds",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "69f6103377e48f10",
+   "claim": "E5: an ethical and sanctions status is required per instrument only where a real order can be placed (T2 with a transport wired, and live), for those instruments: Hussain's light-touch review (the fast-path table names it his), recorded per",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed E5 review store; nothing built or ruled",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "6a920ab734b41c6d",
+   "claim": "Leg B (R-CL1255-1): B1 held (BTC-USD/kraken order BLOCKED on the EXPIRED registry record);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "twin_order_btc_usd_kraken BLOCKED, B1 true",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "6b1652a802b16902",
+   "claim": "C2 held (the twin admits exactly the in-date reviewed records, 75-92 of 400, and refuses every other).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "twin_pass 91, 75, 92 equals expected_pass; C2 true",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "7a335efa882a1d45",
+   "claim": "Cost differences: V6 holds up to 10 forward strategies from 2026-12-29 until re-screened (a testing delay, no money);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/lapse_strict.json",
+   "why": "10 strategies hold at 2026-12-29 window 120",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "8c532dc2905e7dde",
+   "claim": "K3 held: W184 lets through 1.4 to 1.6 times V6's wrong days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "W184/V6 ratios 1.38-1.61 across seeds",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "8c76f30e2ec6d01a",
+   "claim": "B2 held (P-RESCUE turns that order ALLOWED;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "rescue plant ALLOWED; fallthrough holds 1 vs twin 10",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "8f80750525b45cb1",
+   "claim": "Pre-mortem 3 (the rubber stamp) is refused: re-running screen()'s class table under a new date reads nothing new and is NOT a re-screen.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed refusal; no primary source",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "8ff38f98ce18366f",
+   "claim": "Leg C (R-CL1206-1): C1 held (P-NOREADER passes 308-325 of 400 records it should refuse;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "noreader_wrong 309, 325, 308",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "9233222211d0604a",
+   "claim": "F325's sweep is reused for the buckets;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Reuse claim only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "936abf97a06e707b",
+   "claim": "Small N per cell: 46 forward members, 4 registry records, 92 overlaps; stated as censuses.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-F358/member_dates.json",
+   "why": "46 and 4 confirmed; 92 overlaps only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "940872e1f3f79ecb",
+   "claim": "665's screening request is reused for the filing.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Reuse claim only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "960498ab8bd06b33",
+   "claim": "A settled ruling it re-opens: V6 meets addendum 130's \"never searched twice\": that rule bounds repeated searches INSIDE a valid screen; section 29 (ARCH-06, G1) bounds the validity, and 130 does not say a screen is valid forever.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Interpretive ruling argument only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "9943010944daa534",
+   "claim": "A register row that lapses is re-screened by the same instrument's dated bucket verdict where one exists (the newest in-date answer wins, 8.2), and otherwise held and filed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed behaviour, not implemented or ruled",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "9faee40db0ff7143",
+   "claim": "V6: section 29's 120 days is the MAXIMUM age of any Sharia screening answer a decision reads, counted from that screen's own date, on every shelf; a lapsed answer reads LAPSED and never falls through to an older or undated one;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed rule V6; no ruling or code found",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "a26fa700d1898609",
+   "claim": "P-LISTSTATUS 223-239);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "liststatus_wrong 223, 239, 228",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "a5da0b9785744af5",
+   "claim": "lambda: 0.08; NONE: 26.9; V1 (plant): 26.9; RUBBER (plant): 26.9; V6 (twin): 3.7; W184: 5.8; V6 / NONE: 0.14; V6 HELD d/yr: 35.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Seed 358 lambda 0.08 values match",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "a8b5042e5b1abc16",
+   "claim": "V2's \"no re-screen route\" break -> the route exists twice already: 665's filed screening request, and F325's sweep for the buckets.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "665 request exists; F325 sweep not confirmed",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "ab6b65552e6aff2e",
+   "claim": "New measurement for this step: research/data/R-F358/measure_member_dates.py -> member_dates.json (2026-12-23, live tree): of the 46 distinct forward members, 10 have a dated register row and 35 a dated prospecting-bucket verdict (all screen",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/member_dates.json",
+   "why": "tally 35 buckets, 10 register, 1 undated; 46 members",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "ce8d9fa55aac09ab",
+   "claim": "K4 held: 35.0 days held per instrument-year (14 days per 134-day cycle over a 730-day horizon), under 45.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "V6 held_per_inst_yr 35.0 on all seeds and lambdas",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "cfc1594eb0c02c51",
+   "claim": "DR02 R3's handling applies to the forward book: positions held under lapsed eligibility are marked and Stage-1 edge is reported both ways.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed application of DR02 R3; not ruled",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "d17c1f94eb860e91",
+   "claim": "S-E re-opens nothing (it writes down 130 and 665).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Re-opening judgement only in note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "d40ea5cbce108a0f",
+   "claim": "ISUS is not held: its registry record governs (CONDITIONAL to 2027-01-31).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/stores_2026-12-23.json",
+   "why": "ISUS registry CONDITIONAL expires 2027-01-31; not in held list",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "d44e03d62d038876",
+   "claim": "S-B's break (re-opens 665) is avoided: the registry stays the authority.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design judgement about not reopening 665",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "d6a94db588e42083",
+   "claim": "What the results do to the recommendation: nothing is restated.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "statement about recommendation appears only in research note",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "da8986eed10b26cd",
+   "claim": "V5 (quarter boundary everywhere) dropped: a new number on stores it was never chosen for, and the register's August rows would have lapsed in 31 days.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "design rationale; no primary source settles it",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "dabaa580668efc9d",
+   "claim": "An undated universe string is no answer for testing: on today's book that is 1 member (BTC-USD.CC).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-F358/member_dates.json",
+   "why": "exactly one undated member, BTC-USD.CC",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "e2b85051b7b93ceb",
+   "claim": "Simulation leg: scripts/mc_r_f358_screening_validity.py (R24 literal; plants V1, RUBBER, P-RESCUE, P-FALLTHROUGH, P-NOREADER, P-LISTSTATUS RED; twins GREEN; fixed and fresh seeds).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_f358_screening_validity.py",
+   "why": "R24 literal lists the plants and twins; fixed plus fresh seeds",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "e39f88e49b6fbd22",
+   "claim": "lambda: 0.40; NONE: 90.2; V1 (plant): 90.2; RUBBER (plant): 90.2; V6 (twin): 14.9; W184: 22.9; V6 / NONE: 0.16; V6 HELD d/yr: 35.0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Seed 358 lambda 0.4 values match",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "e43351e3ba5ef725",
+   "claim": "Leg A (R-CL1205-1), WRONG days per instrument-year (seed 358; ~~the other two seeds within 0.6~~ the other two seeds within 0.6 for V6 and up to 2.2 for NONE, W184 and the plants — see the dated note below):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "V6 within 0.6; NONE max spread 2.1",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "e8a0dc50da6dc951",
+   "claim": "(3) else NO_RECORD, held.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed resolution order, not ruled or built",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "ea62e18dea8c9935",
+   "claim": "K2 held: both plants are EXACTLY NONE — a window whose lapse falls through, or whose re-screen restamps, is no expiry at all.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "V1 and RUBBER equal NONE everywhere",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "ecb08c6dc8dd67a0",
+   "claim": "E4's \"record with no reader\" break is met by binding the record to CL-1167's door, which that row's own build owes; until it lands, the record is kept and its absence is surfaced, not enforced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F358-screening-kept-kinds.md",
+   "why": "Design argument only in research note",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "f15e381fcd83143e",
+   "claim": "(2) without a registry record, the NEWEST in-date screening answer across the register and the buckets (V6's 120 days) — SCREENED, good for creation and testing, never for an order;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed resolution order, not ruled or built",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "f290888ddd35f18c",
+   "claim": "One answerer gives every reader the same answer for (instrument, venue, as_of), in one written order: (1) a registry record covering the date governs, and an EXPIRED or blocking registry record is never rescued by a screening PASS;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "proposed resolution order, not ruled or built",
+   "run": "b09fadae-1ded-4913-ade3-1ab2457185b5"
+  },
+  {
+   "key": "f2a76f884c3589c3",
+   "claim": "Simulation leg: scripts/mc_r_f358_screening_validity.py (step 4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_f358_screening_validity.py",
+   "why": "Script exists and implements the three legs",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  },
+  {
+   "key": "f60ad5aa90ac07d8",
+   "claim": "B3 held (exactly BTC-USD.CC on 2026-12-23).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "held_twin 2026-12-23 is exactly BTC-USD.CC; B3 true",
+   "run": "ce8b0565-2416-4f25-8395-be641aa12b12"
+  },
+  {
+   "key": "fc3ce6d62a8b9e17",
+   "claim": "Seeds 358, 20261224 and fresh 2169503036.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_f358/run_2026-12-24.json",
+   "why": "Seeds 358, 20261224, fresh 2169503036 recorded",
+   "run": "04b05e96-f678-41a9-9152-ee5892b5d508"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "774ac545-f187-4db7-b95c-a9d77e5bdcb8",
+   "cost_usd": 0.2970232,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "2e879091-14ff-43e5-bd8a-1b68e5eebe68",
+   "cost_usd": 0.3342095,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "2ba7f7e3-0324-4b0e-9af5-6b6f2d45f675",
+   "cost_usd": 0.33279190000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "b09fadae-1ded-4913-ade3-1ab2457185b5",
+   "cost_usd": 0.2938572,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "04b05e96-f678-41a9-9152-ee5892b5d508",
+   "cost_usd": 0.5523701999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-23"
+  },
+  {
+   "session_id": "ce8b0565-2416-4f25-8395-be641aa12b12",
+   "cost_usd": 0.3179443,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
+   "as_of": "2026-12-23"
+  }
+ ]
+}

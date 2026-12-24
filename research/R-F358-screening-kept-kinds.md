@@ -418,7 +418,7 @@ testing answer is BLOCKED on its EXPIRED registry record, was missed. The count 
 answer other than ALLOWED, which is what section 9's "held member count" means; no criterion, number,
 plant or input moved, and the gate was then committed and run as above.
 
-**Leg A (R-CL1205-1), WRONG days per instrument-year (seed 358; the other two seeds within 0.6):**
+**Leg A (R-CL1205-1), WRONG days per instrument-year (seed 358; ~~the other two seeds within 0.6~~ the other two seeds within 0.6 for V6 and up to 2.2 for NONE, W184 and the plants — see the dated note below):**
 
 | lambda | NONE | V1 (plant) | RUBBER (plant) | V6 (twin) | W184 | V6 / NONE | V6 HELD d/yr |
 |---|---|---|---|---|---|---|---|
@@ -491,3 +491,7 @@ our own bears on it beyond the absence census (6.5) and today's zero order-path 
   can be placed, as your light-touch review recorded per instrument for 30 days and read by the order
   door? Recommendation E5: yes. Basis: s29, the fast-path table, OFSI and OFAC texts (G5-G9), section 10
   leg C.
+
+*Dated note, 2026-12-24 (session A8):* section 10's Leg A caption said the other two seeds were "within 0.6" of seed 358. `tools/verify_claims.py` read it WRONG against `artifacts/mc_r_f358/run_2026-12-24.json` (*"NONE differs by up to 2.1 across seeds"*). Checked by reading the record: V6 spans 3.65-4.18, 7.98-8.43, 14.37-14.89 (within 0.53); NONE spans 26.03-26.86, 54.71-56.50, 88.13-90.25 (up to 2.12); W184 up to 1.21. The caption is struck and restated; no criterion, ratio or recommendation changes (every V6/NONE ratio is 0.136-0.163).
+
+*Dated note, 2026-12-24 (session A8):* the gate record is named `artifacts/mc_r_f358/run_2026-12-24.json` but was written 2026-12-23T23:58:30Z (file mtime; results commit a7008e5e at 23:59:36Z): the name carries the wrong day, and the record is append-only so it is not renamed. `tools/verify_claims.py`'s second run read section 10's first sentence WRONG with *"Artifact path is mc_r_f358, not mc_f358"*; checked by grep: the note never writes `mc_f358`, and the cited path is the file's path, so that verdict is a misread, recorded here rather than argued with. R1 re-fetch: S01-S03 (MSCI, FTSE Yasaar, MPRA PDFs) and S09 (the UK list XML) UNFETCHABLE by the re-fetcher (compressed PDF, size cap); they were read in full by the research leg from the saved PDFs, and the quotes in section 7 are as that leg reported them.

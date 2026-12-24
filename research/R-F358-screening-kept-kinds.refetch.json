@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-F358-screening-kept-kinds.md",
+ "rows": [
+  {
+   "key": "0bc75efced743da4",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF compressed binary; quotes could not be read",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "2802665d5e4a7b78",
+   "url": "https://mpra.ub.uni-muenchen.de/90277/1/MPRA_paper_90277.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF compressed binary; quotes and affiliation unreadable",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "2895a40879e6bfa5",
+   "url": "https://ofac.treasury.gov/recent-actions/20250715",
+   "verdict": "VERIFIED",
+   "why": "Both quotes present on OFAC recent-actions page",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "2af4ceefd3272b42",
+   "url": "https://ofac.treasury.gov/faqs/topic/5671",
+   "verdict": "VERIFIED",
+   "why": "FAQ 861 contains quoted fragment, scope as claimed",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "32453d1280fdfa29",
+   "url": "https://ofac.treasury.gov/faqs/topic/1521",
+   "verdict": "VERIFIED",
+   "why": "FAQ 402 quote present exactly",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "73d7484449904174",
+   "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+   "verdict": "UNFETCHABLE",
+   "why": "UK XML exceeds fetch size cap; SDN quote page unreadable",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "73e77c0663417e23",
+   "url": "https://www.kraken.com/legal/global-terms",
+   "verdict": "VERIFIED",
+   "why": "Section 7 quote present within first 100k characters",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "87a76508da76621a",
+   "url": "https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance",
+   "verdict": "VERIFIED",
+   "why": "All four quotes found with matching sections; 4.1 confirmed",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  },
+  {
+   "key": "99fcf6214f9d6929",
+   "url": "https://www.msci.com/documents/10199/11c651fc-44a0-2740-be99-2163f074fcce",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no verbatim text readable",
+   "run": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "9dc30c1a-5914-4ce3-bdc4-845c17dfbe33",
+   "cost_usd": 0.18743619999999997,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}
