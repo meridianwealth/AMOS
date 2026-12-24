@@ -1,0 +1,57 @@
+base: dd3df42e5 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on d02565f24, re-applied onto the line's 818a4124c on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 818a4124c
+  MILESTONE_LEDGER.md  +87 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-h8sm7jqv\ledger-rebased
+    bytes 13,610,354 -> 13,618,012, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/champion_challenger.py  +326 -0  from worktree  touches <docstring>, <imports>, ComparisonMisuse, _moments, _nw_lag, compare, daily_returns_from_equity, days_needed, module::HORIZON_DAYS, module::LIVE_LEG_ABSENT, module::STAGES, module::VERDICTS, module::Z_95, pairs_by_instrument, paper_returns, sharpe_difference, station_record  [new: <docstring>, <imports>, ComparisonMisuse, _moments, _nw_lag, compare, daily_returns_from_equity, days_needed, module::HORIZON_DAYS, module::LIVE_LEG_ABSENT, module::STAGES, module::VERDICTS, module::Z_95, pairs_by_instrument, paper_returns, sharpe_difference, station_record]
+    bytes 0 -> 15,119, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1314-champion-challenger.md  +282 -0  from worktree
+    bytes 0 -> 22,170, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/focused_run1.txt  +24 -0  from worktree
+    bytes 0 -> 1,987, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/gate_fixed.txt  +3 -0  from worktree
+    bytes 0 -> 667, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/gate_fresh.txt  +2 -0  from worktree
+    bytes 0 -> 338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/gate_plant_mixed.txt  +3 -0  from worktree
+    bytes 0 -> 668, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/gate_plant_peek.txt  +3 -0  from worktree
+    bytes 0 -> 661, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/gate_plant_unpaired.txt  +3 -0  from worktree
+    bytes 0 -> 663, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/measure_pairs.json  +54 -0  from worktree
+    bytes 0 -> 805, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/measure_pairs.py  +35 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIVE, module::dst, module::ids, module::inst, module::out, module::rec, module::reg, module::t1  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LIVE, module::dst, module::ids, module::inst, module::out, module::rec, module::reg, module::t1]
+    bytes 0 -> 2,101, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/plants_on_base.txt  +4 -0  from worktree
+    bytes 0 -> 224, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1314/verify_citations_2068.txt  +28 -0  from worktree
+    bytes 0 -> 1,169, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1314_champion_challenger.py  +172 -0  from worktree  touches <docstring>, <imports>, _ahead, _t4, _unpaired, legs, main, module::DAYS, module::H, module::LEN, module::R24, module::__main__, run  [new: <docstring>, <imports>, _ahead, _t4, _unpaired, legs, main, module::DAYS, module::H, module::LEN, module::R24, module::__main__, run]
+    bytes 0 -> 8,140, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +24 -0  from worktree  touches _champion_challenger, main, module::INCUMBENT_STATES  [new: _champion_challenger, module::INCUMBENT_STATES]
+    bytes 126,466 -> 128,171, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1314_champion_challenger.py  +226 -0  from worktree  touches <docstring>, <imports>, _leg, _legs, _t2, module::ROOT, test_a_flat_leg_is_degenerate_not_a_verdict, test_a_live_leg_against_a_paper_leg_carries_no_verdict, test_a_non_positive_equity_breaks_the_chain, test_an_unknown_stage_is_refused, test_before_the_horizon_the_read_is_interim_with_its_interval, test_days_needed_follows_bailey_lopez_de_prado, test_incumbent_ahead_is_the_mirror, test_no_shared_day_is_no_overlap, test_only_days_both_legs_ran_are_paired, test_pairing_narrows_the_interval_for_correlated_legs, test_pairs_are_by_instrument_and_multi_leg_rows_pair_on_their_first_leg, test_paper_returns_read_bar_equity_and_keep_the_last_restated_row, test_plant_a_challenger_with_a_real_lead_is_found_on_the_same_days, test_plant_the_t2_status_carries_a_champion_challenger_record, test_t2_helper_counts_a_live_fill_as_an_incumbent, test_t2_helper_fails_open_and_says_so, test_the_delta_method_matches_the_iid_variance_of_one_sharpe_ratio, test_the_gate_declares_its_plants_and_seeds, test_the_station_record_states_the_live_leg_and_tallies, test_the_verdict_is_fixed_on_the_first_horizon_days, test_twin_equal_strategies_are_undecided_not_ahead, test_twin_t2_helper_records_no_incumbent_and_says_why  [new: <docstring>, <imports>, _leg, _legs, _t2, module::ROOT, test_a_flat_leg_is_degenerate_not_a_verdict, test_a_live_leg_against_a_paper_leg_carries_no_verdict, test_a_non_positive_equity_breaks_the_chain, test_an_unknown_stage_is_refused, test_before_the_horizon_the_read_is_interim_with_its_interval, test_days_needed_follows_bailey_lopez_de_prado, test_incumbent_ahead_is_the_mirror, test_no_shared_day_is_no_overlap, test_only_days_both_legs_ran_are_paired, test_pairing_narrows_the_interval_for_correlated_legs, test_pairs_are_by_instrument_and_multi_leg_rows_pair_on_their_first_leg, test_paper_returns_read_bar_equity_and_keep_the_last_restated_row, test_plant_a_challenger_with_a_real_lead_is_found_on_the_same_days, test_plant_the_t2_status_carries_a_champion_challenger_record, test_t2_helper_counts_a_live_fill_as_an_incumbent, test_t2_helper_fails_open_and_says_so, test_the_delta_method_matches_the_iid_variance_of_one_sharpe_ratio, test_the_gate_declares_its_plants_and_seeds, test_the_station_record_states_the_live_leg_and_tallies, test_the_verdict_is_fixed_on_the_first_horizon_days, test_twin_equal_strategies_are_undecided_not_ahead, test_twin_t2_helper_records_no_incumbent_and_says_why]
+    bytes 0 -> 10,031, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1314-champion-challenger.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 6 module(s), 17.0 s
+COMMITTED 671a06dc98ad83a4ae0bba07f52cc8055a97f46b on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 671a06dc9
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/testing/champion_challenger.py: CREATED
+  shared tree research/R-CL1314-champion-challenger.md: CREATED
+  shared tree research/data/R-CL1314/focused_run1.txt: CREATED
+  shared tree research/data/R-CL1314/gate_fixed.txt: CREATED
+  shared tree research/data/R-CL1314/gate_fresh.txt: CREATED
+  shared tree research/data/R-CL1314/gate_plant_mixed.txt: CREATED
+  shared tree research/data/R-CL1314/gate_plant_peek.txt: CREATED
+  shared tree research/data/R-CL1314/gate_plant_unpaired.txt: CREATED
+  shared tree research/data/R-CL1314/measure_pairs.json: CREATED
+  shared tree research/data/R-CL1314/measure_pairs.py: CREATED
+  shared tree research/data/R-CL1314/plants_on_base.txt: CREATED
+  shared tree research/data/R-CL1314/verify_citations_2068.txt: CREATED
+  shared tree scripts/mc_cl1314_champion_challenger.py: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1314_champion_challenger.py: CREATED
