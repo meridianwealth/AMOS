@@ -1,0 +1,2 @@
+(a) writer-only fix: the old reader on a hand-built violator reads UNMEASURED NO_INSTRUMENT - not refused, so a writer-only fix leaves T10 open
+(b) dict literals keyed 'nominal_n' (a writer of the object): ['adaptive_apex/scenarios/gate_artifact.py:170']

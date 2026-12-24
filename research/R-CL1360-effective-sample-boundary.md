@@ -159,3 +159,12 @@ where the rule lives. The vault puts it in a registry that does not exist, and t
 habit of the writer. The build puts it at both real boundaries. One limit is carried: the boundary certifies
 presence, not value. A wrong ICC passes it (R4 (c); Lewis & Julious), and the m = 4 versus 3.34 question is
 CL-1253's.
+
+### Break test F311-S39-T10-BOUNDARY#1
+- attack the check's own claim :: `tests/test_cl1360_effective_sample_boundary.py` (T10 says "rejected", not "never written": the reader plants store a hand-built violator no writer made, and each is refused)
+- include files I did not write :: `research/data/R-CL1360/boundary_on_stores.txt` (the six stored gate runs written by scripts/m14_gate_score.py and the weekly refresh, all passing; the Stage-1 reading unchanged)
+- vary the world size :: `research/data/R-CL1360/decision_table.txt` (81 cells over three count states, nine effective states, three basis states; the stored runs span nominal 77 and 147)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1360/breaktest_checks.txt` (a writer-only fix: the pre-build reader reads a hand-built violator as UNMEASURED NO_INSTRUMENT, not refused, so T10 stays open)
+- run it where I did not write the tests :: `research/data/R-CL1360/focused.txt` (258 collected, 258 passed, including tests/test_gate_run_artifact.py, tests/test_cl747_gate_refresh.py and tests/test_f53_hand7_stage1_readers.py, written by other sessions)
+- reproduce on the unchanged code first :: `research/data/R-CL1360/plants_on_head.txt` (12 plants failed and 4 twins passed on 1b82b24c)
+- walk it on the AST, not on a string :: `research/data/R-CL1360/breaktest_checks.txt` (an ast walk of adaptive_apex/, scripts/ and tools/ finds one dict literal keyed nominal_n, adaptive_apex/scenarios/gate_artifact.py:170, the wired writer)
