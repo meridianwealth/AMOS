@@ -133422,3 +133422,27 @@ LEFTOVERS:
 RULINGS: none yet. CL-1674 is engineering ("no" in Needs-a-ruling); no ruling is asked. The max-fx-age bound is amos-assistant's question to put, not a ruling this build rests on.
 
 FILES. 50d21935: `adaptive_apex/series/seam_repair.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl1674_fx_legs.py`, `research/R-CL1674-fx-legs-fresh.md`, `research/measure_cl1674_fx_legs.py`, `research/data/R-CL1674/`. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2013 — F276 / SWING-HELDOUT-LESSONS RE-HANDED for its close: nothing to build, CL-1076's research re-verified at HEAD, and the stale-sweep cancel of A12's close found to rest on a reading the record does not bear (session A5, worktree wt-A5, 2026-12-24)
+
+**The hand.** F276-SWING-HELDOUT-LESSONS hand #3, row CL-1076, dispatched to A5 on 2026-12-23 at A5's close submit F339-20261223T010800Z-632, from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). A12 did the row's research under addendum 1635. The fold note `adaptive_apex/governance/fold_notes/F276-SWING-HELDOUT-LESSONS.json` (addendum 1635, A12) records 1076 as DONE.
+
+**Why the cluster came back.** amos-assistant cancelled A12's close F276-20261204T200625Z-467 at 2026-12-22T19:24:29Z in the stale-close sweep. Its recorded reason, from the close queue's `canceled` event for that id in `data/governance/close_queue.jsonl` (live tree, read-only; evidence@9a368848661d:data/governance/close_queue.jsonl), was: *"the cluster has open rows, so this queued close is certain to fail R"*. **For F276 the record does not support that reading.** The CL-1076 Status cell in vault `05-build/open-items.md` begins `~~OPEN~~ FIXED 2026-12-04 (F276, session A12, research note research/R-CL1076-swing-heldout-lessons.md READY, ledger addendum 1635)`. At 08866848, `tools/handoff_check.py F276-SWING-HELDOUT-LESSONS --no-tests` reads `ok R every row folded` and `ok B board DONE`. Addenda 1900 and 1903 found the same reading for F339 and F62. Nothing is lost except the close's place in the queue, and the close is resubmitted after this addendum.
+
+**What was checked, and how (no code changed).**
+- **The work is in this tree.** `git merge-base --is-ancestor` holds at 08866848 for:
+  - the gate 8b1508b2;
+  - the door lines 0483f08f;
+  - the pre-registration 553ecab1.
+  
+  Every later commit touching the note or its gates is A12's own step work: 0ffd20da (gate v2), cd11325f (step 4 results) and 8b51a64b (step 2 locators).
+- **The note reads READY.** `tools/ask_readiness.py research/R-CL1076-swing-heldout-lessons.md` at 08866848 reads `READY` on pre-registration 553ecab1 and results cd11325f. Refetch checked 23 of 23 rows and verify checked 54 of 54 claims. The rows and claims no source settles are listed in the ask, as before.
+- **The work is research only.** CL-1076 built nothing in a decision path (addendum 1635: *"nothing was built in a decision path"*). No test file belongs to the cluster, so no test count is owed or claimed. No break test is registered, and none is owed for a hand that builds nothing.
+- **The remaining work is carried elsewhere.** Addendum 1635's open LEFTOVER (the K1 band test's own pre-registration and a read on about 60 unseen ADMISSIBLE replays) is carried by CL-1578 (A13, F345), which is OPEN. The toll-multiple half is carried by CL-1525 (R-CL1080-1). Neither row is in F276, and this hand does not take either.
+
+LEFTOVERS:
+* the K1 band test is carried by CL-1578, OPEN in F345 (A13), not this cluster. `LIMIT — carried by CL-1578`
+
+RULINGS: none yet; none were taken and none were asked. The row is `eng`, with ruling `no`, as addendum 1635 records.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
