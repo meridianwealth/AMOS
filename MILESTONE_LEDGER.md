@@ -134627,3 +134627,20 @@ Tests: tests/test_cl1609_report_corrects_flag.py 5 collected, 5 passed; focused:
 FILES. `tools/assignments.py` (`main`, `_standing_handoffs`); `tests/test_cl1609_report_corrects_flag.py`;
 `research/R-CL1609-report-corrects-flag.md`; `research/cl1609/`; `artifacts/fix_blast/2026-12-24_d7a85e57-wt.json`;
 `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1609's Status cell).
+
+## Addendum 2048 — R-CL1652-2 (CL-1691) RULED by Hussain: the weekly tier rule for the live no-learning control is R (an always-valid weekly read of finds), with rho_min 1.25, fresh evidence for each tier step, and the judge-reach read reported only (F283, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A2's four-step note `research/R-CL1652-2-weekly-tier-rule.md`, READY on `tools/ask_readiness.py` (prereg 372aef5d, results 0fa98be2; gate `scripts/mc_r_cl1652_2_tier.py`, PASS on seeds 1652, 2039 and 20261224). Key fact put first: creation now finds 0.222 strategies a week (2 in 9 weeks), so at today's pace no tier moves inside a year under any rule. Disclosed: refetch read the six sources SUMMARY-ONLY on its last three runs (the first run read full text: 4 VERIFIED, S1 PARTIAL); 8 claims rest only on the note, 2 are unverifiable; one WRONG figure was corrected. Four questions, one by one, in plain words:*
+1. *Adopt R (weekly evidence on finds; the control steps 0.35 -> 0.20 -> 0.10 -> 0.05 floor when the always-valid lower bound on the learned/control find-rate ratio reaches rho_min; HARMS and below-expectation go to him at once)? His answer, verbatim: "proposal accepted".*
+2. *rho_min (anchor 1.5, the C4 planted test's ratio). He asked "what does 1.5 get us fromthe current rsults" and was told no real results exist (the control is not live until the next adoption), and shown the gate's chance of any step within three years at today's pace for 1.25 / 1.5 / 2 (seed 1652: true ratio 1 -> 0.05% / 0 / 0; 5 -> 38% / 21% / 0; 10 -> 64% / 43% / 0). His answer, verbatim: "start with 1.25".*
+3. *Once the expectation is met: let the tiers fall to the floor on the same evidence (A, as simulated), or need fresh evidence for each tier (B, recommended)? His answer, verbatim: "B".*
+4. *May the faster judge-reach read (50-600 looks a week) ever move a tier? Recommended: reported weekly, never moving a tier. His answer, verbatim: "yes".*
+
+RULINGS: R-CL1652-2 (CL-1691) — RULED by Hussain, 2026-12-24: *"proposal accepted"*, *"start with 1.25"*, *"B"*, *"yes"* (R adopted as the weekly tier rule; rho_min 1.25, "start with" so a later change restarts the evidence product and is recorded as a new trial; fresh evidence for each tier step, registered and run as its own gate before it is built; the judge-reach read reported only.)
+
+**Basis.** rho_min 1.25: Hussain's number, chosen by him at this sitting from the gate's reported P_meets at 1.25, 1.5 and 2 (`artifacts/R-CL1652-2/gate.json`, derived from simulation); the 1.5 anchor offered was the C4 planted test's ratio (`tests/test_cl1652_planted_c4.py`). Tiers 0.35 / 0.20 / 0.10 / 0.05 and ALPHA 0.05 as already ruled (addendum 2039, `learning_control.ALPHA`).
+
+LEFTOVERS:
+- register and run the fresh-evidence-per-tier variant of R (restart the product at each step) at rho_min 1.25, then build R in `learning_control` with the judge-reach read reported only — `CL-1691`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
