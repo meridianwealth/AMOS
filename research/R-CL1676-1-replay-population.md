@@ -288,3 +288,17 @@ gate, unchanged.
 **fresh 1680**, 2,000 worlds each. **Trials counted:** rounds 1, 2 and 3, each a run of the same unchanged gate.
 
 **What would make me drop O5:** G1 or G2 failing on any seed.
+
+## 10. Round 3 results, against the round-3 pre-registration at 549ec06f (its gate `scripts/mc_cl1676_round3.py` at 4fa9512e)
+
+Output `research/data/R-CL1676/gate_round3_2026-12-24.txt`, rc 0, **PASS**. The gate under test read at its pinned
+blob c9e6fd6a. The registered seeds 1676 and 1677 reproduce round 1 exactly. Fresh seed 1680: O5 within 0.02 in 1.0000
+of worlds and agreeing in 1.0000 of 1212 callable worlds; O1 within 0.02 in 0.2680; the plant within 0.02 in 0.9450.
+Seeds 1678 and 1679 read as in round 2.
+
+**Across five seeds and three rounds,** O5 is within 0.02 of the true caused-event recall in every world, and calls
+the 0.95 bar as the truth does in every callable world. The rule as ruled (O1) is within 0.02 in 26 to 27% of
+worlds. One run per commit falls short on every seed, by at most 0.018. The model cannot separate O2 from O5
+(section 5).
+
+**RECOMMENDATION: O5.** Until he rules, nothing changes.

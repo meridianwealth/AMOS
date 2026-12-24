@@ -5,29 +5,47 @@
   {
    "key": "06f5c5c2c595a515",
    "claim": "Until he rules: nothing changes — test_select.ARM stays tests, handoff_check.REGEX_RETIRED stays True, and the CL-554 gate reads RED on the record committed with this row, which is the honest reading of the rule as ruled.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1676-1-replay-population.md",
-   "why": "ARM and REGEX_RETIRED match code; RED unconfirmed",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "138d44707acadac0",
-   "claim": "Output research/data/R-CL1676/gate_2026-12-24.txt, rc 0, PASS.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Gate file ends PASS; rc not recorded",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "file": "adaptive_apex/governance/test_select.py",
+   "why": "ARM tests, REGEX_RETIRED True; RED per ledger 2014",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
+  },
+  {
+   "key": "12df36a62fde2f8e",
+   "claim": "O1 within 0.02 in 0.2680; the plant within 0.02 in 0.9450.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "O1 0.2680, plant 0.9450",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
+  },
+  {
+   "key": "138e7c338cf7e7fb",
+   "claim": "Output research/data/R-CL1676/gate_round3_2026-12-24.txt, rc 0, PASS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "PASS lines; file only in worktree, rc not printed",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "2240a5537caa73c2",
    "claim": "Shipping all would raise every close's median selected fraction from 0.20 to 0.77 on that evidence.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1676-1-replay-population.md",
-   "why": "0.20 to 0.77 only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl554_suite_time/replay_test-select-5.json",
+   "why": "median fractions 0.7725 and 0.2025",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
+  },
+  {
+   "key": "277b609de3f39c46",
+   "claim": "Fresh seed 1680: O5 within 0.02 in 1.0000 of worlds and agreeing in 1.0000 of 1212 callable worlds;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "1680 O5 1.0000/1.0000 of 1212",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "2781e933c8a43d49",
@@ -35,8 +53,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Ruling-reopen statement only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "re-open claim only in note; ruling unchecked",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
+  },
+  {
+   "key": "31efb4ed0e0758fa",
+   "claim": "The registered seeds 1676 and 1677 reproduce round 1 exactly.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "1676/1677 lines identical to round 2",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "40a57c6ef5885b45",
@@ -44,35 +71,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Only research note states not tuned",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "design choice stated only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
-   "key": "566a26204b7bbf0f",
-   "claim": "The three interleaved runs are load-bearing, but with a small margin on seed 1677.",
+   "key": "4994d82748786268",
+   "claim": "One run per commit falls short on every seed, by at most 0.018.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Single-run plant fails G1 (0.9325, 0.9450); 1677 margin only 0.005",
-   "run": "d8079640-943f-495e-a48f-d4c37ee0b0d5"
+   "file": "research/data/R-CL1676/gate_round2_2026-12-24.txt",
+   "why": "P-O5k1 0.9325-0.9460 vs 0.95 bar; max shortfall 0.0175",
+   "run": "0758a27c-74cf-4bf8-9a7b-8be2599e5b5e"
   },
   {
-   "key": "62351b9ef2c7ed44",
-   "claim": "Arm: P-O5k1 (plant: 1 run, not interleaved); seed 1676: within 0.02 / verdict agrees: 0.9325 / 0.9975; seed 1677: within 0.02 / verdict agrees: 0.9450 / 0.9929",
+   "key": "4fa5a2c52d60a2c2",
+   "claim": "The rule as ruled (O1) is within 0.02 in 26 to 27% of worlds.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Plant figures match both seeds",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "O1 within 0.02 range 0.2600-0.2705",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "6ac05c2b63bde22e",
    "claim": "O1 — keep the rule as ruled and ship all. Step 1 shows the verdict moves with a growing store on events no diff selector can reach (a one-note pair, 7 missed);",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "research/data/R-CL1676/break_options.out",
-   "why": "Span-1 pair with 7 events 7 missed, research data",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "one-file pair span 1, 7 events, 7 missed",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "7112e9650180d76b",
@@ -80,17 +107,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Gruber quote appears only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "73a04c4928a64e58",
-   "claim": "Arm: O5 (reproduce, 3 interleaved); seed 1676: within 0.02 / verdict agrees: 1.0000 / 1.0000; seed 1677: within 0.02 / verdict agrees: 1.0000 / 1.0000",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "O5 figures match both seeds",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "Gruber quote only in note; paper unchecked",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "759449ab1a7bdfa7",
@@ -98,8 +116,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Design text only in research note; script says 3 of 3",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "design text only in research note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "80070c38b48d2d62",
@@ -107,8 +125,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Recommendation only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "recommendation only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "80cc5cb8ec56a66b",
@@ -116,53 +134,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Risk statement only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "8a8d604784d1cf6c",
-   "claim": "Arm: O1 (as ruled); seed 1676: within 0.02 / verdict agrees: 0.2685 / 0.6733; seed 1677: within 0.02 / verdict agrees: 0.2600 / 0.6913",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "O1 figures match both seeds",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "break-test statement only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "8cc36acc78a97115",
    "claim": "Stated, not fixed.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Bare fragment, no checkable content",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "break-test statement only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
-   "key": "9202665dd9a505d2",
-   "claim": "Reported: O5 drops 0.066 of caused events, the intermittent real bugs (Luo F.12); the model's expected value is 0.1 x (1 - 0.7^3) = 0.066.",
+   "key": "8f7404c304c22c1c",
+   "claim": "The gate under test read at its pinned blob c9e6fd6a.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Drops 0.0657 and 0.0667; script params give 0.1x(1-0.343)=0.0657",
-   "run": "d8079640-943f-495e-a48f-d4c37ee0b0d5"
-  },
-  {
-   "key": "9a956b355cfc1820",
-   "claim": "G4 holds, narrowly: the plant fails G1 on both seeds (0.9325 and 0.9450 against 0.95).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Plant 0.9325, 0.9450 below 0.95; gate PASS",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "9b505f0e4fcf0d84",
-   "claim": "Arm: O2 (co-change only); seed 1676: within 0.02 / verdict agrees: 0.9940 / 1.0000; seed 1677: within 0.02 / verdict agrees: 0.9950 / 1.0000",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "O2 figures match both seeds",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "pin line shows blob c9e6fd6a",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "a518dd48e4952494",
@@ -170,8 +161,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Cost estimate only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "cost estimate only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "a9e4cee9bf285717",
@@ -179,17 +170,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Holdout statement only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "b0df89e2d1d34300",
-   "claim": "Pooling raw nightly failures misreads the selector in about three worlds in four, and calls the wrong side of the 0.95 bar in about one in three.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "O1 0.27 and 0.67 imply roughly 3/4 and 1/3",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "break-test statement only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "b717f9e0b435b2ee",
@@ -197,8 +179,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Risk statement only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "break-test statement only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "c01bd4520cfd0373",
@@ -206,8 +188,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Test-reads-git claim only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "reasoning only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "c09bd258c0a0b5cc",
@@ -215,35 +197,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Design promise only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "design statement only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
-   "key": "d0d0bebf30c4a66c",
-   "claim": "It keeps about 1.25 non-caused events per world.",
+   "key": "d501cbf0591f893f",
+   "claim": "Across five seeds and three rounds, O5 is within 0.02 of the true caused-event recall in every world, and calls the 0.95 bar as the truth does in every callable world.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Kept per world 1.26 and 1.23, mean about 1.245",
-   "run": "d8079640-943f-495e-a48f-d4c37ee0b0d5"
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "O5 1.0000 within and agrees on all five seeds",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "e339ea0ae26b9bb1",
    "claim": "It passes today (0.956, lower 0.931) and needs nothing built, but it throws away the one input that sees a failure not edited in the same commit (step 1), and the literature does not support discarding confirmed failures.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/data/R-CL1676/break_options.out",
-   "why": "0.9559/0.9308 pass shown, but research data only",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
-  },
-  {
-   "key": "e5a9716492f8c207",
-   "claim": "2,000 worlds per seed.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "research/data/R-CL1676/gate_2026-12-24.txt",
-   "why": "Header says worlds 2000 per seed",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "file": "research/data/R-CL1676/break_options.out",
+   "why": "O2 recall 0.9559, lower 0.9308",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
+  },
+  {
+   "key": "f280359dd17086f5",
+   "claim": "Seeds 1678 and 1679 read as in round 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "C:/dev/AdaptiveApex/wt-A14/research/data/R-CL1676/gate_round3_2026-12-24.txt",
+   "why": "1678/1679 match round 2 lines",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   },
   {
    "key": "fa31e852194c652d",
@@ -251,8 +233,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1676-1-replay-population.md",
-   "why": "Option definition only in research note",
-   "run": "44710709-f5f3-477e-8d4d-3a66b8797b87"
+   "why": "option definition only in note",
+   "run": "0baf549e-f886-4414-acf4-fba66c719640"
   }
  ],
  "runs": [
@@ -272,6 +254,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 3,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "0baf549e-f886-4414-acf4-fba66c719640",
+   "cost_usd": 0.35660169999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "0758a27c-74cf-4bf8-9a7b-8be2599e5b5e",
+   "cost_usd": 0.2534642,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 1,
    "as_of": "2026-12-24"
   }
  ]
