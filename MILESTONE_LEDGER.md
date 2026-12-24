@@ -134670,6 +134670,8 @@ The RULINGS line above carries his four answers on one line, so `tools/record_ru
 RULINGS: none yet. No ruling raised or self-resolved.
 
 LEFTOVERS:
-* `forward_intake.max_drawdown` dropped zero and negative equity points, so a total loss read as no drawdown or a partial one: built 3cc8c1f0. FIXED CL-1235
+* `forward_intake.max_drawdown` dropped zero and negative equity points, so a total loss read as no drawdown or a partial one: built 3cc8c1f0. ~~FIXED CL-1235~~ `FIXED CL-1235`
 
 FILES. 3cc8c1f0: `adaptive_apex/testing/forward_intake.py`, `tests/test_cl1235_drawdown_nonpositive_equity.py` (new), `research/R-CL1235-drawdown-nonpositive-equity.md` (new), `research/data/R-CL1235/`. Vault 8a26c9ca: `05-build/open-items.md` (CL-1235 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1235), `research/data/R-CL1235/safe_commit_build.out`, `research/data/R-CL1235/safe_commit_vault.out`.
+
+*Dated correction, 2026-12-24 (session A15): the LEFTOVERS tag above is struck and re-written in backticks. `tools/handoff_check.py` check L read the bare trailing `FIXED CL-1235` as untagged: its trailing-tag grammar reads a tag only inside backticks. The claim is unchanged: CL-1235's Where cell names `adaptive_apex/testing/forward_intake.py`, which build 3cc8c1f0 changed. Nothing else moves.*
