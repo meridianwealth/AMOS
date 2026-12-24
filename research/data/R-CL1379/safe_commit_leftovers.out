@@ -1,0 +1,13 @@
+base: 46109f7d7 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 46109f7d7
+  MILESTONE_LEDGER.md  +8 -0  from worktree
+    bytes 13,656,693 -> 13,657,730, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/handoff_check.txt  +8 -0  from worktree
+    bytes 0 -> 516, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/safe_commit_fold.out  +17 -0  from worktree
+    bytes 0 -> 1,220, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 90a7f125094a6427f989c00ca91dda6ed6474af9 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to 90a7f1250
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-CL1379/handoff_check.txt: CREATED
+  shared tree research/data/R-CL1379/safe_commit_fold.out: CREATED

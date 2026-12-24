@@ -267,3 +267,12 @@ scenario the gate misses.
 **Agreement (after the gate):** the code, the measurement and the simulation agree. The two legs the
 live book cannot hold drop, the rest are re-solved, and no leg that a drop would fund is lost. They
 disagree with the register row only on the unit reading (`sizeIncrement`), where the A sources win.
+
+### Break test F317-FRAMEWORK-UNIT-FEASIBILITY#1
+- attack the check's own claim :: `scripts/mc_cl1379_unit_feasibility.py` G4 re-adds every dropped leg alone to the final book and re-solves; 0 fundable on return over 240 worlds (`artifacts/R-CL1379/gate.json`)
+- include files I did not write :: `research/data/R-CL1379/focused.txt`: the direct tests of each changed path, 141 collected, 140 passed, the 1 red (`tests/test_decline_staleness.py`, not mine) caught my arrival and was fixed
+- vary the world size :: `scripts/mc_cl1379_unit_feasibility.py` draws 3 to 14 legs a world, 120 worlds a seed, two seeds (`research/data/R-CL1379/gate_run.txt`)
+- try the obvious fix and show it is wrong :: the row's own fix (`sizeIncrement` as the unit) would read AAPL at 40 shares; `research/data/R-CL1379/live_unit_readings_2026-12-24.txt` and the note's Research table (SEC 89 FR 81620) show it is a round lot, so it was dropped before any code ran
+- run it where I did not write the tests :: NOT PERFORMED (run only in wt-A6; the close's linked tree runs it at check T)
+- reproduce on the unchanged code first :: `research/data/R-CL1379/plants_on_head_818a4124c.txt` (5 RED on 818a4124c)
+- walk it on the AST, not on a string :: NOT PERFORMED. The unit check reads declared figures, not source text; the route check calls `live_route.live_route_absent_reason`, the judge's own reader
