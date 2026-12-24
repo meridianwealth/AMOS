@@ -97,6 +97,8 @@ def test_moment_tau2_is_recorded_and_negative_on_pure_noise():
 
 
 def test_unwired_nothing_on_the_tick_path_imports_it():
-    hits = [p for p in (ROOT / "adaptive_apex").rglob("*.py")
+    """Dated change, 2026-12-24 (CL-1651, R-CL1651-1 RULED, addendum 2037): D1 is now WIRED, and
+    through ONE door only, `maturation_legs.d1_read`. Before the ruling this asserted no importer."""
+    hits = [p.name for p in (ROOT / "adaptive_apex").rglob("*.py")
             if p.name != "capped_credit.py" and "capped_credit" in p.read_text(encoding="utf-8")]
-    assert hits == []
+    assert hits == ["maturation_legs.py"]

@@ -1,4 +1,8 @@
-"""The capped, own-bars, confidence-weighted maturation credit (F283 / CL-1651, session A2). UNWIRED.
+"""The capped, own-bars, confidence-weighted maturation credit (F283 / CL-1651, session A2). ~~UNWIRED.~~
+*(Dated note, 2026-12-24: R-CL1651-1 RULED by Hussain, ledger addendum 2037, "yes. now weighting
+and time on paper is fine". D1 is now WIRED through `maturation_legs.d1_read` alone, and it is what
+the return router routes. The "unwired" text below describes the module as it was built,
+before the ruling.)*
 
 THE GAP, NAMED BEFORE THE BUILD (R3). Addendum 1994 (R-CL1137-1, RULED) sets the direction: a
 handed-off strategy's outcome credits after at most two months of paper time, in its own bars, with

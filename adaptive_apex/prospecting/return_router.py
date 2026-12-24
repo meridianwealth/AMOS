@@ -77,6 +77,13 @@ class MaturedOutcome:
     #: patch_id -> membership STRENGTH in [0, 1] (C-L10's k/(k+2)); no sum
     #: is required (S3-3 withdrew C-L6's sum-to-1, CL-1458).
     membership: Mapping[str, float] = field(default_factory=dict)
+    #: F283 / CL-1651 (R-CL1651-1 RULED, addendum 2037): a D1 outcome is a
+    #: RE-STATED snapshot of the strategy's credit, superseding its earlier
+    #: one, opened at `opens_on` (two calendar months after its first paper
+    #: period). Its guard is the opening date, not the two legs, which D1
+    #: does not use.
+    restated: bool = False
+    opens_on: str = ""
 
     def __post_init__(self):
         if not self.membership:
@@ -90,6 +97,18 @@ class MaturedOutcome:
                     f"{self.strategy_id}: membership strength {s!r} for "
                     f"{patch} is not a finite value in [0, 1] (C-L10's "
                     "k/(k+2); S3-3)")
+        if self.restated:
+            if not (self.opens_on or "").strip():
+                raise RouterMisuse(
+                    f"{self.strategy_id}: a re-stated (D1) outcome names no "
+                    "opening date — its guard would refuse nothing")
+            if self.matured_on < self.opens_on:
+                raise RouterMisuse(
+                    f"{self.strategy_id}: credited on {self.matured_on}, before "
+                    f"it opens on {self.opens_on} (two calendar months of paper, "
+                    "addendum 2037) — crediting it early is the chasing the "
+                    "cap exists to prevent")
+            return
         required = max(self.triple_penance_horizon_end,
                        self.min_trl_forward_end)
         if self.matured_on < required:
@@ -110,6 +129,10 @@ class PatchCredit:
     #: The group's members this boundary, in routing order: each one's
     #: strategy_id, its WHOLE contribution and its membership strength.
     members: Tuple[Mapping, ...] = ()
+    #: CL-1651: True when every member is a re-stated (D1) snapshot, so the
+    #: row supersedes the group's earlier rows; a reader that SUMS rows
+    #: across boundaries double counts.
+    restated: bool = False
 
 
 class ReturnRouter:
@@ -154,14 +177,17 @@ class ReturnRouter:
         members: dict = {}
         for o in self._pending:
             for patch, strength in o.membership.items():
-                members.setdefault(patch, []).append(
-                    {"strategy_id": o.strategy_id,
-                     "contribution": o.contribution, "strength": strength})
+                m = {"strategy_id": o.strategy_id,
+                     "contribution": o.contribution, "strength": strength}
+                if o.restated:
+                    m["restated"] = True
+                members.setdefault(patch, []).append(m)
         report = {}
         for patch, ms in sorted(members.items()):
             n = len(ms)
             raw = sum(m["contribution"] for m in ms)
             shrink = n / (n + ROUTER_K)
+            restated = all(m.get("restated") for m in ms)
             report[patch] = PatchCredit(
                 patch_id=patch, raw=raw, shrunk=raw * shrink, n_outcomes=n,
                 basis=(f"{n} matured outcome(s), shrunk by n/(n+{ROUTER_K}) "
@@ -169,8 +195,11 @@ class ReturnRouter:
                        "pattern, a priori K, grade E); the group's record, "
                        "each member's whole contribution, no split (S3-3, "
                        "Hussain 2026-12-11); applied at boundary "
-                       + boundary_on),
-                members=tuple(ms))
+                       + boundary_on
+                       + ("; RE-STATED (D1, addendum 2037): this row "
+                          "SUPERSEDES the group's earlier rows, never add "
+                          "it to them" if restated else "")),
+                members=tuple(ms), restated=restated)
         self._pending.clear()
         return report
 

@@ -76,7 +76,11 @@ def test_plant_unrecorded_leg_is_never_credited_and_says_which(monkeypatch, tmp_
     _store(monkeypatch, tmp_path, [_pass(tuw=None)], live={"A"})
     outs, rep, rows = bl.recorded_outcomes(tmp_path, handoffs={"A": "p"},
                                            state=_state("A", 80), on="2026-12-31")
-    assert outs == [] and rep["unrecorded"] == 1 and rep["matured"] == 0
+    # Dated change, 2026-12-24 (CL-1651, R-CL1651-1 RULED, addendum 2037): W0 is a SHADOW now.
+    # Its reading is unchanged (UNRECORDED, the leg named); what routes is D1, which needs no leg.
+    w0 = rep["w0_shadow"]
+    assert w0["unrecorded"] == 1 and w0["matured"] == 0
+    assert [o.restated for o in outs] == [True] and rep["credited"] == 1
     assert "triple-penance leg unrecorded" in rows["A"]["reason"]
     assert "F09" in rows["A"]["reason"]
 
@@ -97,24 +101,24 @@ def test_twin_recorded_legs_mature_at_their_max_with_a_real_guard(monkeypatch, t
     state = _state("A", W + 5)
     outs, rep, rows = bl.recorded_outcomes(tmp_path, handoffs={"A": "p"},
                                            state=state, on="2030-01-01")
-    assert rep["matured"] == 1 and len(outs) == 1
+    # Dated change, 2026-12-24 (CL-1651, addendum 2037): W0 is the shadow; its guard is unchanged.
+    assert rep["w0_shadow"]["matured"] == 1 and len(outs) == 1 and outs[0].restated
     r = rows["A"]
     assert r["window_periods"] == W == r["family_min_trl"]["periods"]
     assert r["triple_penance"]["periods"] == 10
-    o = outs[0]
-    assert o.matured_on == max(o.triple_penance_horizon_end, o.min_trl_forward_end)
+    assert r["matured_on"] == max(r["triple_penance_end"], r["min_trl_forward_end"])
     with pytest.raises(RouterMisuse):
         MaturedOutcome(strategy_id="A", contribution=0.0,
                        matured_on=_dates(W - 1)[-1],
-                       triple_penance_horizon_end=o.triple_penance_horizon_end,
-                       min_trl_forward_end=o.min_trl_forward_end, membership={"p": 1.0})
+                       triple_penance_horizon_end=r["triple_penance_end"],
+                       min_trl_forward_end=r["min_trl_forward_end"], membership={"p": 1.0})
 
 
 def test_twin_immature_names_its_date_not_a_proxy(monkeypatch, tmp_path):
     _store(monkeypatch, tmp_path, [_pass()], live={"A"}, failures=[_judged()])
     _, rep, rows = bl.recorded_outcomes(tmp_path, handoffs={"A": "p"},
                                         state=_state("A", 30), on="2026-12-31")
-    assert rep["immature"] == 1 and rows["A"]["state"] == ml.IMMATURE
+    assert rep["w0_shadow"]["immature"] == 1 and rows["A"]["state"] == ml.IMMATURE  # W0 shadow (CL-1651)
     assert f"29 of {W} paper periods" in rows["A"]["reason"] and "63/30" not in rows["A"]["reason"]
 
 

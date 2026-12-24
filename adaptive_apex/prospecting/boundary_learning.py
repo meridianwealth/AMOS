@@ -34,6 +34,14 @@ AT A BOUNDARY ONLY (phase_calendar.is_boundary; a first-ever tick is not one)
       credit and its row says which leg and why (Q13). `matured_outcomes`
       still runs, as a SHADOW reported on the router row under
       `proxy_shadow`: it gates nothing and its outcomes are never routed.)*
+      *(Dated correction, 2026-12-24, F283 / CL-1651, R-CL1651-1 RULED by
+      Hussain, ledger addendum 2037: what routes is now D1. Each handed-off
+      strategy credits from the first boundary two calendar months after its
+      first paper period, at n_eff/(n_eff+q) x the mean of all its paper
+      returns, RE-STATED at every boundary. The router row is marked
+      `restated` and supersedes the group's earlier rows. The recorded-leg
+      maturity (W0) is a SHADOW under `maturity.w0_shadow` and routes
+      nothing.)*
   P2  bucket vindication — from the simplicity-gate verdicts the creation
       loop records (`data/loop_state/simplicity_verdicts.jsonl`); an
       open-batch verdict is refused by the mechanism and the refusal is
@@ -227,23 +235,31 @@ def recorded_outcomes(repo, *, handoffs: Mapping[str, str],
                            returns_of=lambda sid: (paper_daily_returns(by_sid[sid], sid)
                                                    if sid in by_sid else []),
                            live_ids=live, on=on)
+    # F283 / CL-1651 (R-CL1651-1 RULED, addendum 2037): what routes is the
+    # D1 read, a re-stated snapshot opened two calendar months after the
+    # first paper period. The W0 legs' maturity above is a SHADOW, counted
+    # under `w0_shadow` and routing nothing.
     out: List[MaturedOutcome] = []
     sample: Dict[str, str] = {}
     for sid, r in rows.items():
-        if r["state"] == _ml.MATURED:
+        d1 = r["d1"]
+        if d1["state"] == _ml.D1_OPEN:
             out.append(MaturedOutcome(
-                strategy_id=sid, contribution=r["contribution"],
-                matured_on=r["matured_on"],
-                triple_penance_horizon_end=r["triple_penance_end"],
-                min_trl_forward_end=r["min_trl_forward_end"],
-                membership={r["patch"]: 1.0}))
-        elif r["state"] != _ml.NO_PAPER and len(sample) < 5:
-            sample[sid] = r.get("reason", "")
-    c = rep["counts"]
-    return out, {"matured": c.get(_ml.MATURED, 0), "immature": c.get(_ml.IMMATURE, 0),
-                 "unrecorded": c.get(_ml.UNRECORDED, 0),
-                 "no_paper_record": c.get(_ml.NO_PAPER, 0),
-                 "counts": c, "immature_sample": sample}, rows
+                strategy_id=sid, contribution=d1["credit"], matured_on=on,
+                triple_penance_horizon_end=r.get("triple_penance_end", ""),
+                min_trl_forward_end=r.get("min_trl_forward_end", ""),
+                membership={r["patch"]: 1.0}, restated=True,
+                opens_on=d1["opens_on"]))
+        elif d1["state"] != _ml.NO_PAPER and len(sample) < 5:
+            sample[sid] = d1.get("reason", "")
+    c, d = rep["counts"], rep["d1_counts"]
+    return out, {"credited": d.get(_ml.D1_OPEN, 0), "not_yet_open": d.get(_ml.D1_NOT_YET, 0),
+                 "no_paper_record": d.get(_ml.NO_PAPER, 0), "d1_counts": d,
+                 "d1_basis": rep["d1_basis"], "not_yet_sample": sample,
+                 "w0_shadow": {"matured": c.get(_ml.MATURED, 0),
+                               "immature": c.get(_ml.IMMATURE, 0),
+                               "unrecorded": c.get(_ml.UNRECORDED, 0),
+                               "counts": c}}, rows
 
 
 def route_and_apply(outcomes: Sequence[MaturedOutcome], entries, *,
@@ -260,9 +276,12 @@ def route_and_apply(outcomes: Sequence[MaturedOutcome], entries, *,
     # CL-1458 (S3-3): the group's record names its members (each one's whole
     # contribution and its membership strength), so a learner can train on
     # the group level and the stock level (`stock_credits`) apart.
+    # CL-1651: a re-stated (D1) row says so, so a reader never sums it with
+    # the group's earlier rows.
     return rep, {p: {"raw": c.raw, "shrunk": c.shrunk,
                      "n_outcomes": c.n_outcomes, "basis": c.basis,
-                     "members": [dict(m) for m in c.members]}
+                     "members": [dict(m) for m in c.members],
+                     **({"restated": True} if c.restated else {})}
                  for p, c in credits.items()}
 
 
@@ -499,7 +518,8 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
                                                   state=state, on=on)
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     _dr.write_text(out_dir / "maturation_legs.json", json.dumps(
-        {"on": on, "basis": _ml.BASIS, "counts": m_rep["counts"],
+        {"on": on, "basis": _ml.BASIS, "counts": m_rep["w0_shadow"]["counts"],
+         "d1_basis": m_rep["d1_basis"], "d1_counts": m_rep["d1_counts"],
          "strategies": leg_rows}, indent=1, sort_keys=True), encoding="utf-8")
     r_rep, credits = route_and_apply(outcomes, entries, boundary_on=on)
     m_rep = {**m_rep, "proxy_shadow": proxy_rep}
