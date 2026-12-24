@@ -2,6 +2,8 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 Row CL-1677: the selector-reach gate's H1 probe (`scripts/mc_f139_selector_reach.py` `probe`, pre-registered at
 d26e88ed) scores the HARNESS arm alone against what a pytest session loads. Since CL-1251 (f03bd404) the selector
 carries the root package's import-time modules through `boot` (`adaptive_apex/governance/test_select.py` `boot`,
@@ -29,3 +31,16 @@ xdist2) and this tree's `test_select.Index(...).boot` = `adaptive_apex/__init__.
   files are package markers plus the one module `adaptive_apex/__init__.py` line 4 imports at import time; the
   probe's sessions load all four. B also keeps H1's discrimination: the import-time rule still misses 6.
 - **C** loses the only check of a whole session (xdist, live and unset environments). H4 samples single tests.
+
+## 2. Step 2 — sources, read in full, quoted
+
+Read in full 2026-12-24 by this session's research leg for R-CL1676-1 (the same PDFs; no new fetch). Grade first.
+
+| Grade | Source | Verbatim | Bearing |
+|---|---|---|---|
+| A | Gligoric, Eloussi, Marinov 2015, Ekstazi, ISSTA, https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf | §1: "RTS is safe if it guarantees that the subset of selected tests includes all tests whose behavior may be affected by the changes." | safety is a property of the WHOLE selection: what a session loads must be inside what the selector reaches, by whichever part carries it. That is option B's set, not A's |
+| A | the same, arguing the other way on observed dependencies | §5: "if a dependency changes for another run that was not observed, the test will not be selected." | an OBSERVED-load check is never complete: four probe configurations cannot prove the harness rule carries everything. This argues against C (leaning on the dynamic sample's observations alone) and for keeping H1's per-rule comparison |
+| A | Bell et al. 2018, DeFlaker, ICSE, https://doi.org/10.1145/3180155.3180164 | §2.3: "If any non-code files changed since the last run, DeFlaker warns that the failing test might be flaky and that the non-code changes may have caused the failure." | coverage must include what runs at import, not only edited code: the root package's import is such a path, and `boot` is where the selector puts it |
+
+**Graded leg: decide on A** (Ekstazi). No source speaks to Python package-import reach specifically; that is our
+design (CL-1251).
