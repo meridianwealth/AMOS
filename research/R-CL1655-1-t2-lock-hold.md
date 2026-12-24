@@ -126,3 +126,58 @@ scope. No peer-reviewed study bears on it, and none was found. The decision rest
 check T2 acts on (quote, cash, pilot book, unknown-order lookup, intent) inside the lock with the
 send, and release only after the send's answer is journaled. Kraken's text leaves item 3 open, so
 the gate models a venue whose cash read does NOT net an open order as a plant.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: K1. T2 releases the venue account lock as soon as the send's answer is on the
+journal.** In `_live_order`, the lock covers, exactly as today:
+* the quote,
+* the CL-1501 cash check,
+* the pilot book,
+* the unknown-order lookup,
+* the SUBMIT_INTENT,
+* the send,
+* and the SUBMIT_ACK, SUBMIT_REFUSED or SUBMIT_UNKNOWN row.
+
+It is then released. `_await_fill` (up to 30 s), the FILL row and the `live_orders.jsonl` append run
+after the release. Each write keeps its own lock (`pair_lock` for the journal; `open_append` for
+`live_orders.jsonl`). `resolve`, `settle`, the bar loop and the CL-122 start-up refusal are
+unchanged. Each of them already holds the lock only while it acts or reads (step 1's table).
+
+**Provenance.** No figure is chosen or moved. The release point is an event: the send's answer is
+journaled. `FILL_WAIT_S` 30 and `FILL_POLL_S` 2 keep their values (CL-276). The 47.8% figure is
+derived from data: the R-CL1334-1 gate, run 3, on its stated design assumption of uniform worst
+holds.
+
+**What K1 does that the row's check does not require:**
+* It keeps every check T2 ACTS on under the lock with the send, as CWE-367 asks. It releases only
+  the wait that follows the act.
+* It leaves the CL-122 runner refusal untouched: a second runner still meets the lock at
+  start-up.
+* The bar loop's latency behind T2 becomes T2's send time, not T2's send plus its fill wait.
+
+**The residual, named, and why it is not K1's:** if a venue's cash read does not net a resting
+order, a peer entry sized while T2's order rests could overdraw. That exposure lasts until the
+fill, which for an IBKR opening-auction order is hours. K0's hold covers only its first 32 s of
+it. The guard for the whole exposure is the pilot book's caps (CL-1168: 40 pilots, GBP 1,000)
+and, on Kraken, `hold_trade`. Whether `hold_trade` nets a resting order is the venue's word to
+test at the first live order. It is a LEFTOVER of this note, not a reason to keep K0.
+
+**Why not the others, the honest case for each:**
+* *K0 (today; the default if unanswered):* safe by construction against any peer misread in the
+  first 32 s. It costs 47.8% of the bar orders behind T2, and protects nothing that lasts.
+* *K2 (re-take to write the fill):* adds a refusable acquire to writes that carry their own lock.
+* *K3 (shorter fill wait under the hold):* moves CL-276's figure and still blocks past a bar
+  order's 8 s life.
+* *K4 (no in-run fill wait):* a day's lag on every live cost reading, and the same hold as K1.
+
+**The ask for Hussain (one question):** *"T2, the daily sender, holds the Kraken account lock
+for up to half a minute after it sends while it waits to see the fill, and an intraday bar order
+that arrives in that time is lost about half the time. Release the lock as soon as T2's send has
+been answered and written down, and wait for the fill without it? Every check T2 makes before
+sending (cash, the pilot caps, the earlier-orders lookup) stays under the lock with the send.
+Nothing a waiting order needs the lock for was found: the pilot book already counts T2's order
+from before it is sent, and the journal has its own lock. Adopt it?"* **Default if unanswered:**
+K0, the full hold, unchanged.
