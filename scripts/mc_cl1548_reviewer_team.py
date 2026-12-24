@@ -52,6 +52,10 @@ R24 = {
     "same_path": (
         "every reply, planted or real, is graded by agent_roles.grade_review_lines against the same "
         "RP-REVIEW-3 key; the live arms differ only in the brief passed to blind_read_runner.run_role"),
+    # Added 2026-12-24, AFTER the run (disclosed in the note, section 7): the fixed seed is RP-REVIEW-3's decoy
+    # seed; the fresh seed redraws every case's decoy from the run day and re-grades the SAME replies against it.
+    # Report only: no bar reads the fresh decoy.
+    "seeds": {"fixed": [6163], "fresh": "the run day"},
 }
 
 OUT = REPO / "artifacts" / "cl1548_reviewer_team"
@@ -218,6 +222,30 @@ def score(on: str) -> dict:
     out["B2"] = (d["team"] >= g["team"] + B2_MARGIN
                  and d["findings_per_case"] <= B2_NOISE * g["findings_per_case"])
     out["B3"] = g["decoy_cases"] <= B3_DECOY and d["decoy_cases"] <= B3_DECOY
+    out["fresh_decoy"] = fresh_decoy(on, runs)
+    return out
+
+
+def fresh_decoy(on: str, runs: dict) -> dict:
+    """REPORT ONLY (no bar): the same replies graded against decoys redrawn with the run day as seed, so B3's
+    chance baseline is not one seed's draw."""
+    import run_role_replay as RR
+    fresh = int(on.replace("-", ""))
+    keep = RR.REVIEW3_SEED
+    RR.REVIEW3_SEED = fresh
+    try:
+        keys = {c["commit"][:10]: c["key"] for c in RR.draw_review3_cases()["cases"]}
+    finally:
+        RR.REVIEW3_SEED = keep
+    out = {"seed": fresh}
+    for arm in ("G", "D"):
+        hit = set()
+        for m in MODELS:
+            for x in runs[(arm, m)]["cases"]:
+                ok, det = AR.grade_review_lines(x.get("reply") or "", {"faulty": {}, "decoy": keys[x["case"]]["decoy"]})
+                if det["decoy_pass"]:
+                    hit.add(x["case"])
+        out[arm] = len(hit)
     return out
 
 
