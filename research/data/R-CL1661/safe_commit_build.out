@@ -1,0 +1,23 @@
+base: 298fc733d (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 62589c26d
+  research/R-CL1661-gate-argv-refusal.md  +116 -0  from worktree
+    bytes 0 -> 7,309, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1661/closure.txt  +6 -0  from worktree
+    bytes 0 -> 201, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1661/focused.txt  +2 -0  from worktree
+    bytes 0 -> 111, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1200_settle_lag.py  +9 -2  from worktree  touches main
+    bytes 12,674 -> 13,047, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_r_cl1103_1_read_index.py  +13 -3  from worktree  touches main
+    bytes 8,143 -> 8,740, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1661_gate_argv_refusal.py  +112 -0  from worktree  touches <docstring>, <imports>, _bare_run, _unguarded_positional_argv, _verdict, module::GATES, module::REPO, test_census_no_gate_main_indexes_argv_positionally_unguarded, test_census_reader_sees_the_fault_shape_and_passes_a_guarded_one, test_plant_the_unguarded_argv_shape_run_bare_reads_red, test_twin_the_gate_run_bare_reads_needs_args  [new: <docstring>, <imports>, _bare_run, _unguarded_positional_argv, _verdict, module::GATES, module::REPO, test_census_no_gate_main_indexes_argv_positionally_unguarded, test_census_reader_sees_the_fault_shape_and_passes_a_guarded_one, test_plant_the_unguarded_argv_shape_run_bare_reads_red, test_twin_the_gate_run_bare_reads_needs_args]
+    bytes 0 -> 4,808, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 16.5 s
+COMMITTED 0e41cded2b3b4cb29082655e4a11f0b527361af5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 0e41cded2
+  shared tree research/R-CL1661-gate-argv-refusal.md: CREATED
+  shared tree research/data/R-CL1661/closure.txt: CREATED
+  shared tree research/data/R-CL1661/focused.txt: CREATED
+  shared tree scripts/mc_cl1200_settle_lag.py: MERGED
+  shared tree scripts/mc_r_cl1103_1_read_index.py: MERGED
+  shared tree tests/test_cl1661_gate_argv_refusal.py: CREATED

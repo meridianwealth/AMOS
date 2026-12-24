@@ -3686,6 +3686,12 @@ CL_DISPOSITION: dict = {
     # F284 (session A7, 2026-12-23): CL-1554 the runner's comment on a benchmark hole says the record stays
     # sized against cash, as the owner does (addendum 1844). Build be834314
     "1554": FOLDED_DONE,
+    # F140 (session A7, 2026-12-24): CL-1661 a gate needing positional inputs refuses a bare run with an argparse
+    # usage exit, read NEEDS_ARGS, not an IndexError read RED; census of scripts/mc_*.py. Build 0e41cded.
+    # CL-1104 (A12, build 4d7bf9fb, addendum 1692) the store-write census reads the scheduled scripts; its
+    # provisional R-CL1104-1 SETTLED (alerts/rulings.provisionals 2026-12-23, after CL-1523)
+    "1661": FOLDED_DONE,
+    "1104": FOLDED_DONE,
     # F268 (session A3, 2026-12-23, ledger addendum 1936): CL-1333/1332 the IBKR snapshot parsed by parse_price, a
     # missing side stays None; CL-1372 a pilot sized by the higher of quote and decision price; CL-1202 the quote's
     # grade and age on the record, a delayed reference no cost. Build bb1e5866, vault 48a8fd73
