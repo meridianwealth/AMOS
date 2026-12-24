@@ -1,6 +1,7 @@
 """R-CL1334-1 gate: how long should an order sender wait for the venue account lock a peer holds?
 (F268 / CL-1334; pre-registered in research/R-CL1334-1-account-lock-wait.md section 4, committed at
-a34018f9 before this file existed.)
+a34018f9 before this file existed; re-registered unchanged at 9f479371 after steps 2 and 3 were
+restated in their own commits, and this file re-committed after it, logic unchanged.)
 
 World: a holder takes the lock at 0 and holds h s; a second sender arrives at a in (0, h); its order
 is sendable until s after arrival (a bar order: decision + 8 s; a T2 order: unbounded). An arm
