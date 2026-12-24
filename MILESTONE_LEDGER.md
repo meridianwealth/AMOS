@@ -133577,3 +133577,56 @@ LEFTOVERS:
 
 FILES. `scripts/mc_cl472_store_name_resolution.py`, `tests/test_cl1665_v5_lost_attributions.py`, `research/R-CL1665-v5-pre-fold-baseline.md`, `research/R-CL472-store-basename-resolution.md` (section 12 appended), `research/data/R-CL1665/` (gate and plant runs), `adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json` (CL-1665 DONE), the vault's `05-build/open-items.md` (CL-1665 cell FIXED), `MILESTONE_LEDGER.md` (this addendum).
 
+
+## Addendum 1993 — F272 / CL-1550, CL-1051: the provisional admission keeps a build by what it TOUCHES. CL-1550's open-row defect was already cured at the source by CL-1626; R-CL1550-1 (PROVISIONAL) answers the row's own question (row-level, 0766b79b's object is the build) and adds the build's declared reach on the kept paths, at 28752f94 (session A1, worktree wt-A1, 2026-12-24)
+
+Session A1, worktree wt-A1. Cluster F272-FOUR-STEP-ENFORCEMENT-GAP, rows CL-1051 and CL-1550, dispatched 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"), handed as an order hold (F21 ALONE); the claim was granted, so the build ran. The build method was invoked at build start (addendum 411). Four-step note `research/R-CL1550-1-kept-kinds-over-open-rows.md`, READY on `tools/ask_readiness.py` at 6e18d64e (prereg 8b9016e9, results 2a05e29b, re-fetch 2/2 rows, verify 13/13 claims, none refuted).
+
+**CL-1051: nothing to build.** FIXED by A15 at 6d660fb0 and 4c0dcb56 (addendum 1576). `tests/test_cl1051_ratified_not_self_resolved.py`: 8 collected, 8 passed at 5d66ecbf. The cluster's fold note still named CL-1043 (hand #1's row), which `fold_note.check` refused ("CL-1043 is not a row of F272-FOUR-STEP-ENFORCEMENT-GAP's current hand"). It is rewritten to this hand's rows.
+
+**CL-1550: the defect claim, routed (R4), with its file and quote.**
+- `tools/fold_claim.py` `_open_of`, *"the cluster's OPEN rows as CL ids"*, returns `FC.open_in(c)`. The row says it read fold-noted DONE rows as open, so F68's READY build of CL-1484 was refused by four BUILT rows.
+- Step 4 (who consumes the value) found a second consumer the row does not name: `adaptive_apex/governance/dispatcher.py` line 1255, the dispatcher's own provisional admission, passes `fc.open_in(...)` too. The row's *"the dispatcher subtracts fold-noted rows"* is true of its hand reading only (line 1263).
+- S3 (check what exists) found the cure already in force. CL-1626 (F238, A8, 433c603e0, 2026-12-23, after the row was logged) made `fold_clusters.open_rows` read a row a committed note disposes, Status not OPEN, as folded. Both admissions read `open_in` over it. Measured at HEAD: `_open_of(F68-FORWARD-COST-BASIS)` = `['CL-1484']`, `kept_kinds` = `[]`.
+- **What was left:** the row's own question. Does reading the kept kinds over the rows still open change what Hussain kept (ledger 0766b79b)? Nothing pinned the admission to that reading. And the reading had a hole: a build editing kept code that no open row names.
+
+**The reading (R-CL1550-1, self-resolved, PROVISIONAL; for Hussain's confirm).**
+- 0766b79b keeps *"anything touching Sharia screening or its claims ... anything changing live orders or money"*: the object is the BUILD. So the keep is row-level, and it is read from what the build touches.
+- The reading before CL-1626 was never "kept until the cluster closes". A kept row stopped being read when it FOLDED. CL-1626 moved that release from the census line to the builder's committed note. Both come after the kept row's build lands.
+- Measured (`research/data/R-CL1550/kept_flip_5d66ecbf.json`, 177 clusters): 40 clusters kept now against 45 under the old reading. Five flip: F68, F118, F119, F140, F280. None flips the other way, and no flipped cluster declares a file on `KEPT_LOCI`.
+- **Recommendation O1 + O4, built.** Keep the rows-still-open reading, pin it on the admission, and add the build's declared reach as a structural keep. O2 (every unfolded row) and O3 (built rows that keep by structure) each refuse the row's own case.
+- A12 cleared CL-1550's word-only keep on its own reading: the money words in CL-1550's cells are F68's refusal text, quoted (cells 7d648d5a2580, listed under R-CL1083-1 for his review). A12's caveat is answered by step 1 above: the keep is not cluster-level, and the subtraction was CL-1626's, not this build's. This build only widens what is kept.
+
+**Built (28752f94).**
+- `adaptive_apex/governance/provisional_build.py` `reach_keeps(paths)`: each claimed file, `--fn` unit and cluster file on `KEPT_LOCI` is a structural keep, and no clear lifts it. `admit` and `admit_self_resolved` take `touched=`.
+- `tools/fold_claim.py` `_reach(a, c)` passes the claim's files, its `--fn` units and the cluster's `files` at both admissions.
+- The dispatcher's offer is unchanged. No claim exists when it reads, and the claim re-reads.
+- The fold note is `{"1051": "DONE", "1550": "DONE"}`, addendum 1993.
+
+**What it does that the check does not require (R3).** It keeps any provisional build that claims kept code, whatever its rows' cells say. That is S1's complete mediation: check the access itself, not a proxy. Before this build, a row whose cells named no kept kind could have a provisional build edit `runtime/sizing` or `compliance/` unkept.
+
+**Simulation leg.** Gate `scripts/mc_cl1550_kept_rows.py` (db7af5ba, committed alone after prereg 26712fe5): **RED on its pre-registered C2** (results 7e8584d9). SHIPPED was exact on both seeds (C1 1.0, no false keep, no miss, C4 62/62 and 58/58). The plant P2 STRUCT-CARRY false-kept on 0.037 and 0.0328 of worlds, under the 0.05 bar, a weakness of the world design. By its kill rule the recommendation was not adopted as stated. Replication pre-registered after that RED and said so (8b9016e9), wrapper `scripts/mc_cl1550_kept_rows_rep.py` (122f7669, alone, the pinned gate at blob cf0e5bff): **GREEN**. P1 false-keeps on 0.70 and 0.68 of its disagreement sets (83 and 77 worlds), P2 on 0.41 and 0.36 (49 and 47), SHIPPED exact. Both runs are on record.
+
+**Break test F272#1** (note section 13, seven items): none broke; the replication's post-hoc scoring is named as such.
+
+**Evidence.**
+- `tests/test_cl1550_kept_kinds_open_rows.py`: 10 collected, 10 passed. On db7af5ba: 6 failed (the plants), 4 passed (the twins and the O1 pin).
+- Focused (`tools/suite_time.py focused --paths` over the three paths, `--run`, test-select-5): 289 collected, 289 passed (`research/data/R-CL1550/focused_build.txt`).
+- fix_blast: `scripts/fix_blast.py --commit 28752f943`, abff102b4 -> 28752f943, run day 2026-12-23: 0 moved beyond noise, 0 appeared, 0 vanished, 7 set aside (each `HC.governance.assignments` reading coupled to live state, not to the code), noise `ARCH.append_only.launches.jsonl`; record `research/data/R-CL1550/fix_blast_28752f94.json` with its printout `.txt`.
+- Vault Status cell for CL-1550: 394f21a4.
+
+**LIMITS.**
+- The reach is what the claim DECLARES. A file edited without being claimed escapes this check, as it escapes the claim; the commit route's claim check owns that.
+- The reach is not read for an ordinary (non-provisional) claim. The kinds guard a provisional build only, as before.
+
+**LEARN (drill step 23).** S3 was run late: the measurement script was written against the row's description before `open_rows` was read, and spent one slow run measuring a difference CL-1626 had already removed. Check what exists on the reader the row names, AND on what that reader reads, before measuring.
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1550`
+- closed by its own build, addendum 1576 — `FIXED CL-1051`
+- `LIMIT — the dispatcher offer reads no reach, the claim re-reads it`
+- `LIMIT — the reach is what the claim declares`
+
+RULINGS: R-CL1550-1 — PROVISIONAL, self-resolved (four-step note research/R-CL1550-1-kept-kinds-over-open-rows.md READY at 6e18d64e), built at 28752f94, routed to amos-assistant for Hussain's confirm. The A12 clear of CL-1550 is listed under R-CL1083-1 for his review. No other ruling is raised.
+
+FILES. `adaptive_apex/governance/provisional_build.py` (`reach_keeps`, `admit`, `admit_self_resolved`), `tools/fold_claim.py` (`_reach`, both admissions), `tests/test_cl1550_kept_kinds_open_rows.py` (new), `adaptive_apex/governance/fold_notes/F272-FOUR-STEP-ENFORCEMENT-GAP.json`, `scripts/mc_cl1550_kept_rows.py` (new), `scripts/mc_cl1550_kept_rows_rep.py` (new), `research/R-CL1550-1-kept-kinds-over-open-rows.md` (new, with its `.refetch.json` and `.verify.json`), `research/data/R-CL1550/` (measurement, gate runs, focused run), vault `05-build/open-items.md` (CL-1550 Status), `MILESTONE_LEDGER.md` (this addendum).

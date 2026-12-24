@@ -1,0 +1,12 @@
+FIX BLAST abff102b4 -> 28752f943, run day 2026-12-23: 0 moved beyond noise, 0 appeared, 0 vanished, 7 set aside (before rc=0 6163.6s, after rc=0 7034.8s)
+  set aside HC.governance.assignments.RELEASED_OPEN.F280-ACCOUNT-ID-IN-PUBLIC-TREE: SKIPPED -> ABSENT (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  noise (flaps run to run): ARCH.append_only.launches.jsonl
+  code differing from abff102b4: adaptive_apex/governance/fold_notes/F272-FOUR-STEP-ENFORCEMENT-GAP.json, adaptive_apex/governance/provisional_build.py, tests/test_cl1550_kept_kinds_open_rows.py, tools/fold_claim.py
+written: C:\dev\AdaptiveApex\wt-A1\research\data\R-CL1550\fix_blast_28752f94.json
+EXIT 0

@@ -1,0 +1,76 @@
+{
+ "after": "28752f943",
+ "after_run": {
+  "rc": 0,
+  "seconds": 7034.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5999.1,
+  "stderr_tail": ""
+ },
+ "after_sha": "28752f943",
+ "appeared": [],
+ "base": "28752f943^",
+ "base_sha": "abff102b4",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 28752f943",
+ "before_run": {
+  "rc": 0,
+  "seconds": 6163.6,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/fold_notes/F272-FOUR-STEP-ENFORCEMENT-GAP.json",
+  "adaptive_apex/governance/provisional_build.py",
+  "tests/test_cl1550_kept_kinds_open_rows.py",
+  "tools/fold_claim.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl"
+ ],
+ "questions_after": 775,
+ "questions_before": 770,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {
+  "HC.governance.assignments.RELEASED_OPEN.F280-ACCOUNT-ID-IN-PUBLIC-TREE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}
