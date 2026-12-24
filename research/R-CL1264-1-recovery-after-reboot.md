@@ -274,6 +274,7 @@ or its own self-heal (per loop) until a person re-grants, O2c. It waits for his 
 path).
 
 **Agreement:** the stores (an armed file survives a boot, and one crash self-heal of the probe), the sources (restart
-what has no external effect, a person re-enables what acts outside) and the run (O2c alone holds V = 0 with P = 0;
-O2a misses the crash) agree. The one divergence is cost: the sources favour *timely* resumption (RTS 6 Art. 14(2)),
+what has no external effect, a person re-enables what acts outside) and the run ~~(O2c alone holds V = 0 with P = 0;~~ *(corrected 2026-12-24 by V1, verify record: O2b also holds V = 0 with
+P = 0; what O2c alone does is that at fewer re-grants than O2b, K3)* O2c and O2b hold V = 0 with P = 0, O2c at fewer
+re-grants; O2a misses the crash) agree. The one divergence is cost: the sources favour *timely* resumption (RTS 6 Art. 14(2)),
 and O2c's re-grant burden of about 1.8 a week while armed is that tension, measured and left to him.

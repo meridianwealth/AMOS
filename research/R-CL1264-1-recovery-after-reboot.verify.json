@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "note": "research/R-CL1264-1-recovery-after-reboot.md",
+ "claims": [
+  {
+   "key": "09ad01a8294274d4",
+   "claim": "At the stress cell (3.2, 2) it is about 136.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "O2c meanG 135.47 and 135.66 at LB3.2 LC2",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "2394bd6515a6e785",
+   "claim": "(ii) An ARMED order path, the probe or any --live loop or live bot: the clause DOES apply, built as O2c. money_path.require_live_root, the one check every live send passes first, also refuses while RECOVERY is open for this boot, or for the",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/runtime/money_path.py",
+   "why": "Proposal; require_live_root has no RECOVERY refusal yet",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "2993980e31e79bf4",
+   "claim": "O1 holds the paper loops about 540 hours in 26 weeks at the measured rates (about 12% of the time). That is the evidence cost step 1 named, now measured in the model.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "O1 meanP_h 538-541 of 4368 h, about 12%",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "2b82a73b8fe6a6c4",
+   "claim": "CL-792 (addendum 1517) is extended to a runtime trigger, not reversed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-792 closed in 1517; extension claim not recorded",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "2f368e68d27f2a5f",
+   "claim": "It waits for his word (F203, kept, and an order path).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1264-1-recovery-after-reboot.md",
+   "why": "Waiting-for-his-word status only in research note; ledger silent",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  },
+  {
+   "key": "31561a3ba5af1e98",
+   "claim": "This is a reading of the clause's scope. Its words \"never automatically restores any authority class ... above A0\" cover PAPER's A2 if read literally.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Interpretive reading; no primary source settles it",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "4a8fa602d52ff64b",
+   "claim": "criterion: K4; result (both seeds): True: O2a (boot only) sends at restored authority in 99.8% of worlds at LC 1/2, and 86% even at the measured LC 1/6",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "K4 true; O2a 0.998 at LC1/2, 0.862 at 1/6",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "4d5d0ad9ab7abdd2",
+   "claim": "Recommendation stands as section 4, R-CL1264-1: (i) paper, shadow and collection loops restart as today, each restart recorded as a RECOVERY entry and exit, a scope reading of §28 or a §51 wording, his choice;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1264-1-recovery-after-reboot.md",
+   "why": "Recommendation text only in research note; no ledger entry found",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  },
+  {
+   "key": "4e639a4794a0cf0e",
+   "claim": "an existing module it duplicates: RecoverySession is the A0 MODEL and stays so.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/authority.py",
+   "why": "Design claim; no duplicate check recorded",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "4fd3941f417cc29f",
+   "claim": "Agreement: the stores (an armed file survives a boot, and one crash self-heal of the probe), the sources (restart what has no external effect, a person re-enables what acts outside) and the run ~~(O2c alone holds V = 0 with P = 0;~~ (correc",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "Gate run: O2b and O2c V=0, P=0; K3 true",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  },
+  {
+   "key": "71bc6ab15b090e6e",
+   "claim": "The crash edge rests on n = 1, so step 4 simulates it over a range of rates and does not read the one figure as a rate.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1264_1_recovery.py",
+   "why": "Crash rate simulated over 1/6,1/2,2 per week",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "7a0cc0185c9471e0",
+   "claim": "The gate is scripts/mc_r_cl1264_1_recovery.py (03afcf00), committed alone after the pre-registration (48e0d3ee).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b6f098d71",
+   "why": "Commit message names prereg 48e0d3ee and gate 03afcf00",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "7f7de62732d16cb3",
+   "claim": "The one divergence is cost: the sources favour timely resumption (RTS 6 Art.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1264-1-recovery-after-reboot.md",
+   "why": "Sources-favour-timely-resumption claim only in research note",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  },
+  {
+   "key": "7fd5f2715c040a79",
+   "claim": "What the mechanism does that the check does not require. CL-1264's check reads \"the boot restart restores authority\".",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1264 check wording not in ledger",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "823d2aa8f9ab6181",
+   "claim": "That is a restart after a fault, which §28 calls recovery whatever the cause, and so does 2006/42/EC 1.2.3 (\"whatever the cause\").",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Interpretation; 'whatever the cause' not in ledger",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "82f3fd1dfba4ccff",
+   "claim": "criterion: K5; result (both seeds): True: the no-fault twin reads V = G = P = 0 under O2c",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "K5 true on both seeds",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "8aec75e2fdde461a",
+   "claim": "Pre-adoption break-test (addendum 411's seven), on O2c:",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Heading only; nothing to verify",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "907167dab1cd0bbd",
+   "claim": "criterion: K1; result (both seeds): True: O2c, V = 0 in every world",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "K1 true; O2c V>0 0.0 everywhere",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "909af66cbfd4a14e",
+   "claim": "criterion: K0, plant; result (both seeds): True: under O0 an armed probe sends at fault-restored authority in 100% of worlds in every cell",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "K0 true; O0 V>0 1.0 in all cells",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "9229d11ba908b68c",
+   "claim": "(ii) an armed order path is held at money_path.require_live_root after a boot (estate-wide) or its own self-heal (per loop) until a person re-grants, O2c.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1264-1-recovery-after-reboot.md",
+   "why": "O2c policy stated only in research note; function exists in code",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  },
+  {
+   "key": "a0d311ec1f4a08ac",
+   "claim": "O2c's price is the re-grant count while armed. At the measured rates (LB 1.6, LC 1/6): about 46 re-grants in 26 weeks, roughly 1.8 a week.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "O2c meanG 46.04; 46/26 weeks is 1.8",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "a5045fd478810367",
+   "claim": "a settled ruling it re-opens: O1 re-opens R-CL780-1 D1.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "D1 exists; re-opening is analysis, not recorded",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "c0ffe8da618ba076",
+   "claim": "The manager's own self-heal of a dead order-capable loop (the probe, 2026-12-14, down 198 s) restores its authority with no person.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "No ledger or store reading of probe outage found",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "cd85cc1c4b2c6323",
+   "claim": "Run once, output kept verbatim in research/data/R-CL1264/gate_run.txt: GATE GREEN on both seeds (1264 fixed, 20261224 fresh).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "GATE GREEN both seeds 1264 and 20261224",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "daade4b5bc0503f9",
+   "claim": "(i) Standing paper, shadow and collection loops: §28's clause does NOT hold them at A0 after a boot or logon restart. They restart as today (R-CL780-1 D1, addendum 1609, stands).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Scope reading proposal; D1 ledger exists but differs",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "dd72461b70d7f41f",
+   "claim": "It holds the one choke point, so a future order path is held without being enumerated.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/runtime/money_path.py",
+   "why": "Referent mismatched; design property not built",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "e9e70c7a5566dd01",
+   "claim": "Step 1 left O2 with one open edge, the crash restart.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Step-1 conclusion lives only in research note",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "eab6ecc14b2d937e",
+   "claim": "criterion: K3; result (both seeds): True: mean re-grants O2c < O2b in every cell (e.g. 46.0 vs 58.9 at LB 1.6, LC 1/6)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "K3 true; 46.04 vs 58.88 at LB1.6 LC1/6",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "ee1784cef98a7e32",
+   "claim": "Holding them is O1's cost (paper evidence lost about 1.6 times a week) with no hazard removed, and every source that endorses automatic restart endorses it for exactly this class.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Argument and 1.6/week figure not in primary source",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "f1fce5733d1fafc9",
+   "claim": "small N per cell: 16 boot episodes and ONE probe crash restart.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1264_1_recovery.py",
+   "why": "Script comments: 16-episode boot mean, n=1 crash",
+   "run": "b4dff411-df34-4295-8150-f8c6a0d398e5"
+  },
+  {
+   "key": "ff52802876e4626a",
+   "claim": "14(2)), and O2c's re-grant burden of about 1.8 a week while armed is that tension, measured and left to him.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1264/gate_run.txt",
+   "why": "Gate GREEN; 46 re-grants/26 weeks gives about 1.8 per week",
+   "run": "1f829161-3c5d-4662-abb3-0122c9b22b8c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e040b3a9-7e3b-4699-9af9-9f96a2fd0aca",
+   "cost_usd": 0.3015287,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "e483fc17-db1a-46e6-8091-526b4d9dbd8e",
+   "cost_usd": 0.27602400000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "b4dff411-df34-4295-8150-f8c6a0d398e5",
+   "cost_usd": 0.35162239999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "1f829161-3c5d-4662-abb3-0122c9b22b8c",
+   "cost_usd": 0.2799263,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 6,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1264-1-recovery-after-reboot.md",
+ "rows": [
+  {
+   "key": "56da773f724e5f92",
+   "url": "https://fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%20CONTROLS_FINAL_0.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecoded binary; p.22 unreadable",
+   "run": "b7a81c88-be75-4393-87f7-4a9c8b588fe3"
+  },
+  {
+   "key": "842f17c67ccb061c",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0589",
+   "verdict": "UNFETCHABLE",
+   "why": "EUR-Lex page returned empty; no verbatim text read",
+   "run": "b7a81c88-be75-4393-87f7-4a9c8b588fe3"
+  },
+  {
+   "key": "87dac5c8bf0063bc",
+   "url": "https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecoded binary; no readable text",
+   "run": "b7a81c88-be75-4393-87f7-4a9c8b588fe3"
+  },
+  {
+   "key": "8c52f5c4b45d9d0c",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006L0042",
+   "verdict": "UNFETCHABLE",
+   "why": "EUR-Lex page returned empty; no verbatim text read",
+   "run": "b7a81c88-be75-4393-87f7-4a9c8b588fe3"
+  },
+  {
+   "key": "ea67f13732811e88",
+   "url": "https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecoded binary; no readable text",
+   "run": "b7a81c88-be75-4393-87f7-4a9c8b588fe3"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b7a81c88-be75-4393-87f7-4a9c8b588fe3",
+   "cost_usd": 0.12242259999999999,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}
