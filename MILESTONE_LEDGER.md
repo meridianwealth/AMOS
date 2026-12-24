@@ -134644,3 +134644,7 @@ LEFTOVERS:
 - register and run the fresh-evidence-per-tier variant of R (restart the product at each step) at rho_min 1.25, then build R in `learning_control` with the judge-reach read reported only — `CL-1691`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-24 (session amos-assistant): CL-1691 (R-CL1652-2) RULED by Hussain, restated with one quote*
+
+The RULINGS line above carries his four answers on one line, so `tools/record_ruling.py` could not bind one quote to the row and refused it (CL-1066). Restated here for the record: R-CL1652-2 (CL-1691) is ruled whole by Hussain on 2026-12-24. His answer, verbatim: "proposal accepted". That answer adopted R. At the same sitting he chose rho_min 1.25, fresh evidence for each tier step, and the judge-reach read reported only; each of those answers is quoted verbatim in the presentation above. Nothing above is changed.
