@@ -71,9 +71,20 @@ LIVE_HEAD_C2 = 112 / (710 * (1 - (1 - 20 / 710) ** 36))   # derived from data (a
 POINTS_JUDGED = [10, 10, 10, 7, 10, 9, 6, 7, 7, 7, 10, 10, 10, 10, 10, 9, 7, 8, 6, 10,
                  9, 10, 10, 9, 6, 9, 6, 3, 6, 5, 4, 7, 10, 6, 3, 6]
 C1_MAX, C2_MIN = 0.10, 0.90
+#: The registry's own crypto round trip on the measured summary's day, through the ONE resolver the weekly
+#: runner reads (testing/cost_dial; BTC-USD/kraken), never a literal (T1c, tests/test_cost_registry_conformance.py).
+RUN_DAY = "2026-12-17"
 
 
-def c1(rng, worlds, ref_of):
+def registry_rt(on=RUN_DAY):
+    from adaptive_apex.testing.cost_dial import CostDial, resolve_cost_dial
+    d = resolve_cost_dial(instrument="BTC-USD.CC", on=on, notional_usd=1000.0)
+    if not isinstance(d, CostDial):
+        raise SystemExit(f"no registry round trip for BTC-USD.CC on {on}: {d}")
+    return float(d.dial_bps)
+
+
+def c1(rng, worlds, ref_of, reg):
     """Share of zero-pass readings called RESOLVED while the world's true rate
     makes a zero at that n likely (n < 3 / p_true): the zero said nothing."""
     bad = tot = 0
@@ -83,20 +94,20 @@ def c1(rng, worlds, ref_of):
         k = int(rng.binomial(n, p))
         if k:
             continue
-        r = CS.judged_point(cost_rt_bps=160.0, judged=n, final_pass=0,
+        r = CS.judged_point(cost_rt_bps=reg, judged=n, final_pass=0,
                             candidate_cells=CANDIDATES, reference_pass_rate=ref_of(rng))
         tot += 1
         bad += r["status"] == CS.RESOLVED and n < 3.0 / p
     return bad / max(1, tot)
 
 
-def c2(seed, rotate):
+def c2(seed, rotate, reg):
     """Distinct cells judged over WEEKS, over the expected without-replacement
     coverage N * (1 - (1 - LIMIT / N) ** WEEKS)."""
     pool = [f"c{i}" for i in range(CANDIDATES)]
     nxt, seen, rnd = CANDIDATES, set(), random.Random(seed)
     for w in range(WEEKS):
-        s = CS.point_seed(20260916, f"2026-W{w:02d}", 160) if rotate else 20260916
+        s = CS.point_seed(20260916, f"2026-W{w:02d}", reg) if rotate else 20260916
         seen.update(random.Random(int(s)).sample(sorted(pool), LIMIT))
         for _ in range(CHURN_CELLS):
             pool[rnd.randrange(CANDIDATES)] = f"c{nxt}"
@@ -105,8 +116,8 @@ def c2(seed, rotate):
     return len(seen) / expected
 
 
-def c3(order):
-    return sum(1 for k in POINTS_JUDGED if 160 in order[:k]) / len(POINTS_JUDGED)
+def c3(order, reg):
+    return sum(1 for k in POINTS_JUDGED if reg in order[:k]) / len(POINTS_JUDGED)
 
 
 def run(seed, worlds):
@@ -114,12 +125,13 @@ def run(seed, worlds):
     crypto = lambda r: (P_CRYPTO_K + 0.0) / P_CRYPTO_N
     allc = lambda r: P_ALL
     asc = list(CS.CRYPTO_GRID_BPS)
-    reg = CS.judging_order(CS.CRYPTO_GRID_BPS, 160.0)
+    rt = registry_rt()
+    reg = CS.judging_order(CS.CRYPTO_GRID_BPS, rt)
     out = {
-        "P1_HEAD_SEED": {"C2": c2(seed, rotate=False), "C2_live_store": LIVE_HEAD_C2},
-        "P2_HEAD_ORDER": {"C3": c3(asc)},
-        "P3_ALL_CLASS_REF": {"C1": c1(rng, worlds, allc)},
-        "SHIPPED": {"C1": c1(rng, worlds, crypto), "C2": c2(seed, rotate=True), "C3": c3(reg)},
+        "P1_HEAD_SEED": {"C2": c2(seed, rotate=False, reg=rt), "C2_live_store": LIVE_HEAD_C2},
+        "P2_HEAD_ORDER": {"C3": c3(asc, rt)},
+        "P3_ALL_CLASS_REF": {"C1": c1(rng, worlds, allc, rt)},
+        "SHIPPED": {"C1": c1(rng, worlds, crypto, rt), "C2": c2(seed, rotate=True, reg=rt), "C3": c3(reg, rt)},
     }
     ok = {
         "P1 fails C2": out["P1_HEAD_SEED"]["C2"] < C2_MIN,
