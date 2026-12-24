@@ -1,0 +1,168 @@
+{
+ "recomputed": {
+  "alpha": 0.05,
+  "by_family": {
+   "abnormal_drop": {
+    "axis_count": 1,
+    "cells": 3,
+    "median_holdout_sharpe": -0.020322279145127426,
+    "parameter_count": 3
+   },
+   "abnormal_fall_fx": {
+    "axis_count": 1,
+    "cells": 12,
+    "median_holdout_sharpe": -0.034675406292735786,
+    "parameter_count": 3
+   },
+   "aux_extreme": {
+    "axis_count": 2,
+    "cells": 31,
+    "median_holdout_sharpe": -0.017316424145428545,
+    "parameter_count": 3
+   },
+   "bollinger_squeeze": {
+    "axis_count": 3,
+    "cells": 32,
+    "median_holdout_sharpe": -0.017582077861118817,
+    "parameter_count": 3
+   },
+   "breakout": {
+    "axis_count": 2,
+    "cells": 32,
+    "median_holdout_sharpe": 0.0015780349123796385,
+    "parameter_count": 2
+   },
+   "dead_cat": {
+    "axis_count": 2,
+    "cells": 3,
+    "median_holdout_sharpe": -0.006103918343680908,
+    "parameter_count": 3
+   },
+   "divergence": {
+    "axis_count": 2,
+    "cells": 62,
+    "median_holdout_sharpe": 0.014209049330040259,
+    "parameter_count": 2
+   },
+   "hull_ma": {
+    "axis_count": 1,
+    "cells": 28,
+    "median_holdout_sharpe": -0.011191286279009404,
+    "parameter_count": 1
+   },
+   "lead_lag": {
+    "axis_count": 2,
+    "cells": 13,
+    "median_holdout_sharpe": -0.04622097848791044,
+    "parameter_count": 3
+   },
+   "ma_cross": {
+    "axis_count": 1,
+    "cells": 27,
+    "median_holdout_sharpe": 0.005439749862530087,
+    "parameter_count": 1
+   },
+   "ma_crossover": {
+    "axis_count": 2,
+    "cells": 26,
+    "median_holdout_sharpe": 0.004536488258206345,
+    "parameter_count": 3
+   },
+   "macd": {
+    "axis_count": 2,
+    "cells": 39,
+    "median_holdout_sharpe": -0.009795971245363768,
+    "parameter_count": 3
+   },
+   "opex_week": {
+    "axis_count": 1,
+    "cells": 128,
+    "median_holdout_sharpe": -0.010199811695840316,
+    "parameter_count": 1
+   },
+   "rsi2_trend": {
+    "axis_count": 2,
+    "cells": 202,
+    "median_holdout_sharpe": 0.009010792353077971,
+    "parameter_count": 3
+   },
+   "rsi_reversion": {
+    "axis_count": 2,
+    "cells": 108,
+    "median_holdout_sharpe": 0.009228092035684572,
+    "parameter_count": 3
+   },
+   "seasonality": {
+    "axis_count": 1,
+    "cells": 136,
+    "median_holdout_sharpe": -0.001301525590064444,
+    "parameter_count": 1
+   },
+   "stoch_rsi": {
+    "axis_count": 2,
+    "cells": 91,
+    "median_holdout_sharpe": 0.004317391215727574,
+    "parameter_count": 3
+   },
+   "stretch_reversion": {
+    "axis_count": 2,
+    "cells": 105,
+    "median_holdout_sharpe": 0.012383139821968635,
+    "parameter_count": 2
+   },
+   "ts_momentum": {
+    "axis_count": 1,
+    "cells": 46,
+    "median_holdout_sharpe": -0.0028517789415518752,
+    "parameter_count": 1
+   },
+   "vcp": {
+    "axis_count": 2,
+    "cells": 31,
+    "median_holdout_sharpe": 0.005213411188319025,
+    "parameter_count": 2
+   },
+   "volume_spike": {
+    "axis_count": 2,
+    "cells": 54,
+    "median_holdout_sharpe": 0.004438651423754273,
+    "parameter_count": 4
+   }
+  },
+  "by_parameter_count": {
+   "1": {
+    "families": 5,
+    "median": -0.0028517789415518752
+   },
+   "2": {
+    "families": 4,
+    "median": 0.00879827550514383
+   },
+   "3": {
+    "families": 11,
+    "median": -0.009795971245363768
+   },
+   "4": {
+    "families": 1,
+    "median": 0.004438651423754273
+   }
+  },
+  "cells": 1209,
+  "families": 21,
+  "gates": false,
+  "level": "family (median holdout Sharpe per family)",
+  "p_one_sided": 0.23394151462134466,
+  "permutations": 4000,
+  "reading": "NO_COST_MEASURED",
+  "reason": "no fall of holdout Sharpe with parameter count beyond chance",
+  "rho": -0.17240547684043764,
+  "seed": 2026
+ },
+ "recorded": {
+  "cells": 0,
+  "reading": "INSUFFICIENT",
+  "reason": "no recorded rows"
+ },
+ "root": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "unreadable_lines": 0
+}

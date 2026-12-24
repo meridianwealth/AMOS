@@ -1,0 +1,31 @@
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ImportError: cannot import name 'complexity_record' from 'adaptive_apex.research' (C:\Users\info\.claude\jobs\9394476d\tmp\head1315\adaptive_apex\research\__init__.py)
+tests\test_cl1315_complexity_record.py:30: ImportError
+E       ModuleNotFoundError: No module named 'complexity_profile'
+tests\test_cl1315_complexity_record.py:123: ModuleNotFoundError
+tests\test_cl1315_complexity_record.py:149: AssertionError
+PASSED tests/test_cl1315_complexity_record.py::test_twin_no_door_reads_the_block
+FAILED tests/test_cl1315_complexity_record.py::test_plant_the_record_names_parameters_fixed_before_registration
+FAILED tests/test_cl1315_complexity_record.py::test_twin_the_count_is_the_plateau_doors_own
+FAILED tests/test_cl1315_complexity_record.py::test_plant_a_record_without_a_grid_is_refused_never_invented
+FAILED tests/test_cl1315_complexity_record.py::test_plant_a_planted_complexity_cost_reads_cost_indicated
+FAILED tests/test_cl1315_complexity_record.py::test_twin_a_flat_world_reads_no_cost_at_a_fixed_and_a_fresh_seed
+FAILED tests/test_cl1315_complexity_record.py::test_twin_the_reading_is_deterministic_for_a_seed
+FAILED tests/test_cl1315_complexity_record.py::test_plant_cells_of_one_family_are_not_independent_evidence
+FAILED tests/test_cl1315_complexity_record.py::test_plant_one_family_under_two_counts_is_refused
+FAILED tests/test_cl1315_complexity_record.py::test_plant_the_script_never_mixes_recorded_and_recomputed_rows
+FAILED tests/test_cl1315_complexity_record.py::test_plant_the_judged_row_carries_the_block
+10 failed, 1 passed in 1.76s

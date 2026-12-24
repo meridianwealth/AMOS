@@ -1,0 +1,46 @@
+{
+ "families": 21,
+ "between_family_sd": 0.015158758298837243,
+ "rows": [
+  {
+   "seed": 1315,
+   "slope_per_param_in_sd": 0.0,
+   "power": 0.035
+  },
+  {
+   "seed": 1315,
+   "slope_per_param_in_sd": 0.25,
+   "power": 0.24
+  },
+  {
+   "seed": 1315,
+   "slope_per_param_in_sd": 0.5,
+   "power": 0.56
+  },
+  {
+   "seed": 1315,
+   "slope_per_param_in_sd": 1.0,
+   "power": 0.99
+  },
+  {
+   "seed": 2026,
+   "slope_per_param_in_sd": 0.0,
+   "power": 0.03
+  },
+  {
+   "seed": 2026,
+   "slope_per_param_in_sd": 0.25,
+   "power": 0.21
+  },
+  {
+   "seed": 2026,
+   "slope_per_param_in_sd": 0.5,
+   "power": 0.665
+  },
+  {
+   "seed": 2026,
+   "slope_per_param_in_sd": 1.0,
+   "power": 0.985
+  }
+ ]
+}

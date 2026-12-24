@@ -1,0 +1,179 @@
+{
+ "rows_read": 7220,
+ "cells_used": 1209,
+ "by_parameter_count": {
+  "1": {
+   "n": 365,
+   "median": -0.0048,
+   "mean": -0.0073,
+   "share_pos": 0.408
+  },
+  "2": {
+   "n": 230,
+   "median": 0.0093,
+   "mean": 0.0074,
+   "share_pos": 0.639
+  },
+  "3": {
+   "n": 560,
+   "median": 0.0027,
+   "mean": -0.0001,
+   "share_pos": 0.536
+  },
+  "4": {
+   "n": 54,
+   "median": 0.0044,
+   "mean": 0.0038,
+   "share_pos": 0.574
+  }
+ },
+ "by_axis_count": {
+  "1": {
+   "n": 380,
+   "median": -0.0055,
+   "mean": -0.0081,
+   "share_pos": 0.395
+  },
+  "2": {
+   "n": 797,
+   "median": 0.0057,
+   "mean": 0.0034,
+   "share_pos": 0.586
+  },
+  "3": {
+   "n": 32,
+   "median": -0.0176,
+   "mean": -0.0118,
+   "share_pos": 0.312
+  }
+ },
+ "by_family": {
+  "abnormal_drop": {
+   "k": 3,
+   "axes": 1,
+   "n": 3,
+   "median": -0.0203
+  },
+  "abnormal_fall_fx": {
+   "k": 3,
+   "axes": 1,
+   "n": 12,
+   "median": -0.0347
+  },
+  "aux_extreme": {
+   "k": 3,
+   "axes": 2,
+   "n": 31,
+   "median": -0.0173
+  },
+  "bollinger_squeeze": {
+   "k": 3,
+   "axes": 3,
+   "n": 32,
+   "median": -0.0176
+  },
+  "breakout": {
+   "k": 2,
+   "axes": 2,
+   "n": 32,
+   "median": 0.0016
+  },
+  "dead_cat": {
+   "k": 3,
+   "axes": 2,
+   "n": 3,
+   "median": -0.0061
+  },
+  "divergence": {
+   "k": 2,
+   "axes": 2,
+   "n": 62,
+   "median": 0.0142
+  },
+  "hull_ma": {
+   "k": 1,
+   "axes": 1,
+   "n": 28,
+   "median": -0.0112
+  },
+  "lead_lag": {
+   "k": 3,
+   "axes": 2,
+   "n": 13,
+   "median": -0.0462
+  },
+  "ma_cross": {
+   "k": 1,
+   "axes": 1,
+   "n": 27,
+   "median": 0.0054
+  },
+  "ma_crossover": {
+   "k": 3,
+   "axes": 2,
+   "n": 26,
+   "median": 0.0045
+  },
+  "macd": {
+   "k": 3,
+   "axes": 2,
+   "n": 39,
+   "median": -0.0098
+  },
+  "opex_week": {
+   "k": 1,
+   "axes": 1,
+   "n": 128,
+   "median": -0.0102
+  },
+  "rsi2_trend": {
+   "k": 3,
+   "axes": 2,
+   "n": 202,
+   "median": 0.009
+  },
+  "rsi_reversion": {
+   "k": 3,
+   "axes": 2,
+   "n": 108,
+   "median": 0.0092
+  },
+  "seasonality": {
+   "k": 1,
+   "axes": 1,
+   "n": 136,
+   "median": -0.0013
+  },
+  "stoch_rsi": {
+   "k": 3,
+   "axes": 2,
+   "n": 91,
+   "median": 0.0043
+  },
+  "stretch_reversion": {
+   "k": 2,
+   "axes": 2,
+   "n": 105,
+   "median": 0.0124
+  },
+  "ts_momentum": {
+   "k": 1,
+   "axes": 1,
+   "n": 46,
+   "median": -0.0029
+  },
+  "vcp": {
+   "k": 2,
+   "axes": 2,
+   "n": 31,
+   "median": 0.0052
+  },
+  "volume_spike": {
+   "k": 4,
+   "axes": 2,
+   "n": 54,
+   "median": 0.0044
+  }
+ },
+ "spearman_k_vs_holdout_sharpe": 0.0892
+}

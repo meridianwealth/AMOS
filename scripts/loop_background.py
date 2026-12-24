@@ -3563,6 +3563,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     except Exception as exc:                            # noqa: BLE001
         _fill_block = {"state": "RAISED", "gates": False,
                        "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    # F306 / CL-1315: the judged object's free parameters -- counted, varied,
+    # FIXED before registration (no trial holds those) -- recorded, never
+    # gating; the reader is complexity_record.profile (R-CL1315 note).
+    try:
+        from adaptive_apex.research import complexity_record as _cx
+        _complexity = _cx.record(
+            grid, judged_object=("station" if _sb is not None else "candidate"),
+            members=(len(_sb.station.bets) if _sb is not None else 1))
+    except Exception as exc:                            # noqa: BLE001
+        _complexity = {"state": "RAISED", "gates": False,
+                       "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
     f25 = (cf.initialise_f25(_F25_LEDGER, strategy_id=sid,
                              creation_score=g2.deflated_sharpe if g2 else None,
                              judged_on=run_on)
@@ -3666,6 +3677,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "family_fade": fade or {"whole_family_fade": None,
                                 "note": "family has no admitted members"},
         "simplicity_gate": simplicity,
+        "complexity": _complexity,               # F306 / CL-1315, gates nothing
         "f25": f25,
         # F01 (CL-25..CL-29): PBO/CSCV, Masters' timing permutation, the
         # per-fold signs, and how many times this cell's holdout has been

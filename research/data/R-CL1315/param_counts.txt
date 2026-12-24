@@ -1,0 +1,292 @@
+[
+{
+"family": "abnormal_day_momentum",
+"parameter_count": 2,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "abnormal_drop",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "abnormal_fall_fx",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "abnormal_rise_fx",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "aux_extreme",
+"parameter_count": 3,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 6,
+"single": true
+},
+{
+"family": "aux_trend",
+"parameter_count": 2,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 3,
+"single": true
+},
+{
+"family": "aux_xs",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 3,
+"single": false
+},
+{
+"family": "bollinger_squeeze",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 3,
+"grid_points": 8,
+"single": true
+},
+{
+"family": "breakout",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 11,
+"single": true
+},
+{
+"family": "dead_cat",
+"parameter_count": 3,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "divergence",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "event",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 3,
+"grid_points": 18,
+"single": false
+},
+{
+"family": "hull_ma",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "intraday_momentum",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "lead_lag",
+"parameter_count": 3,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 6,
+"single": true
+},
+{
+"family": "log_corridor",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 6,
+"single": true
+},
+{
+"family": "low_vol",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 9,
+"single": false
+},
+{
+"family": "low_vol_rank",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "ma_cross",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 5,
+"single": true
+},
+{
+"family": "ma_crossover",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 2,
+"grid_points": 8,
+"single": true
+},
+{
+"family": "macd",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "martingale_dca",
+"parameter_count": 3,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "nr7_close",
+"parameter_count": 1,
+"varying": 0,
+"axis_count": 0,
+"grid_points": 1,
+"single": true
+},
+{
+"family": "opex_week",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 2,
+"single": true
+},
+{
+"family": "ratio",
+"parameter_count": 3,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 9,
+"single": false
+},
+{
+"family": "rsi2_trend",
+"parameter_count": 3,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "rsi_reversion",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 2,
+"grid_points": 9,
+"single": true
+},
+{
+"family": "seasonality",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 3,
+"single": true
+},
+{
+"family": "stoch_rsi",
+"parameter_count": 3,
+"varying": 3,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "stretch_reversion",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 9,
+"single": true
+},
+{
+"family": "ts_momentum",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "vcp",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "vol_target",
+"parameter_count": 1,
+"varying": 1,
+"axis_count": 1,
+"grid_points": 4,
+"single": false
+},
+{
+"family": "volume_spike",
+"parameter_count": 4,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 6,
+"single": true
+},
+{
+"family": "vrp_timing",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 4,
+"single": true
+},
+{
+"family": "xs_momentum",
+"parameter_count": 2,
+"varying": 2,
+"axis_count": 2,
+"grid_points": 6,
+"single": false
+}
+]
+SINGLE families by (parameter_count, axis_count): [((1, 0), 1), ((1, 1), 5), ((2, 1), 2), ((2, 2), 6), ((3, 1), 6), ((3, 2), 8), ((3, 3), 1), ((4, 2), 1)]
+n families 36 single 30
