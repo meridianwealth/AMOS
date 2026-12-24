@@ -1,0 +1,5 @@
+R-CL1468-3 steps 3 and 4a (session A4, F118 / CL-1468): options broken on step 1b's readings and the recommendation O3 (J5 = SHARED defers 0, falls back 0, at least 1 publish, slowest publish <= 90 s = 900 s cadence / 10 a priori, and >= 1.5x the plain way, derived from data: lowest of 60 busy readings 2.71, rounded down). In-sample: O3 quiet 30/30 healthy, red 60/60 plants; relative-only passes the in-place plant 23/30, so it cannot stand alone. Step 4a pre-registration fixed before the trial gate scripts/mc_rcl1468_3_j5_absolute.py exists: 30 fresh reps per run, fixed and fresh seed, O3 HOLDS only on 30/30 quiet and 60/60 red. J5 and its gate unchanged. Research only.
+
+Tests: none run (research only).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

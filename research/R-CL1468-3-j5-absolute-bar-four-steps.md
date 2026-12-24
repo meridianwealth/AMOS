@@ -144,3 +144,121 @@ turns on them (addendum 1833).
   and the readings in step 1b, how large the under-report could be bears on the margin, and is stated there.
 - Source 5 argues against any fixed bar on a noisy reading; no source gives a margin number. Every margin in step 3 is
   derived from data (step 1b, the busy machine) or chosen a priori, and says which.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — the options, each broken on the readings of step 1b, and the recommendation
+
+Two plants stand for "the fix undone", both arms the gate already runs (step 1b measured them):
+**P1, the readers back to plain** (`kill_trial.arm_contend_journal(..., "defer")`: the writer that defers when a
+plain reader holds the file, which is the SHARED arm without `D.open_shared`); **P2, the in-place fallback**
+(the same arm, `"in_place"`, R-F98-2's harm). The healthy arm is SHARED. Scores below are IN-SAMPLE (the 30
+repetitions of step 1b, the same readings the numbers were read from); step 4 re-runs them fresh.
+
+### 3.1 The options
+
+| Option | Bar (each figure with its basis) | SHARED healthy (quiet) | P1 plain readers (red) | P2 in place (red) |
+|---|---|---|---|---|
+| O0 — today's J5 | deferred 0 and SHARED >= 10x the plain way (CL-469, ruled) | **0 of 30 quiet** | 30 of 30 red | not run by J5 |
+| O1 — absolute only | deferred 0; fell back 0; at least 1 publish; slowest publish <= **90 s** | 30 of 30 quiet | 30 of 30 red (deferred, every rep) | 30 of 30 red (fell back, every rep) |
+| O2 — relative only | SHARED >= **1.5x** the plain way | 30 of 30 quiet | 30 of 30 red (ratio 1 by construction) | **23 of 30 PASS** (median 21 vs 12 publishes, 1.75x) |
+| O3 — absolute + light relative (the ruling's shape) | O1 and O2 together | 30 of 30 quiet | 30 of 30 red | 30 of 30 red |
+
+The figures and their bases (R1):
+
+- **deferred 0**: the ruling's own words (addendum 1973, "nothing deferred"); the loss that separates the build from
+  P1 in step 1b (0 of 30 against 30 of 30).
+- **fell back 0**: not in today's J5 (`arm_shared` has no fell-back count, because under `defer` it cannot fall back).
+  Added because step 1b shows P2 never defers: a bar of "deferred 0" alone PASSES the in-place harm. Read from each
+  publish's `write_texts` result (`D.FELL_BACK_IN_PLACE`), as `measure_r3.py` does, never inferred.
+- **at least 1 publish**: so an idle writer cannot pass (R24's reason, J4's twin); chosen a priori.
+- **slowest publish <= 90 s**: the need is the tightest cache reader's 900 s poll (step 1.3,
+  `cross_asset_loop.py:203`); 90 s is that cadence with a **10x margin, chosen a priori** (a publish lands within a
+  tenth of a poll, so a late publish is caught a whole poll before a reader would see stale data). The readings sit
+  57x under it (worst 1.578 s); the closed-loop under-report (step 2, source 4) would have to exceed 57x to touch it.
+  It gates on the MAXIMUM, not a percentile, because every publish is one a reader may need (step 2.1; chosen a
+  priori, not sourced).
+- **1.5x**: **derived from data, then rounded down a priori**. The lowest healthy ratio in 60 busy readings is 2.71
+  (step 1b; round 2's lowest 6.31); P1 is 1x by construction. The geometric midpoint of 1 and 2.71 is 1.65; 1.5 is
+  that rounded down, toward quiet.
+
+### 3.2 Each option broken
+
+- **O0** is red on every healthy repetition tonight (30 of 30, step 1b): the defect R-CL1468-2 was raised on. Struck
+  by the ruling.
+- **O1** catches both plants on loss alone, and its latency leg catches nothing today: every arm, broken or not, is
+  under 3 s against 90 s. It is a guard against a publish that hangs (a lock held for minutes, a wait on a dead
+  reader), a failure none of the plants produces. That is stated, not hidden: the latency leg is need-derived and
+  currently idle.
+- **O2** alone passes P2 on 23 of 30: the in-place writer is faster than the deferring one because it never waits.
+  So a ratio cannot be the bar; this is why the ruling keeps it "lighter" and beside an absolute bar.
+- **O3**: quiet on 30 of 30, red on 60 of 60. The relative leg adds one thing O1 lacks: a SHARED arm that keeps 0
+  deferred and 0 fell back but slows to the plain way's speed (for example, the share-delete open replaced by a
+  retry loop that waits the plain reader out) goes red on 1.5x and quiet on O1.
+
+### 3.3 Break-test (addendum 411's seven), on O3
+
+- **Reused holdout**: 1.5x was read from the same 60 readings it is scored on here. Step 4 scores it on fresh
+  repetitions only, pre-registered before they run.
+- **Hindsight labels**: none. Healthy and plants are labelled by the code each arm runs, not by the outcome.
+- **Small N per cell**: 60 healthy readings, lowest 2.71. With 0 of 60 below 2.71, the rule of three bounds the
+  chance of one healthy reading below 2.71 at about 5% (95% confidence); below 1.5 is unmeasured. Step 4's fresh run
+  adds readings and reports the lowest ratio.
+- **Uncounted trials**: this is J5's third proposal (R-CL1468-1: O3 and option (ii) tested; R-CL1468-2: census window,
+  rounds 1-3). All counted in those notes; this one is counted here.
+- **Cost differences**: no trading cost. Run cost: the gate already runs SHARED and P1 (as `contend_build`) and P2 (as
+  `contend_plant`) for 15 s each, so O3 adds no arm, only the publish-result count in SHARED.
+- **A settled ruling it re-opens**: CL-469 (ab0249f8, J5's 10x, read solo). R-CL1468-2's ruling (addendum 1973)
+  re-bases J5 explicitly, so the 10x is opened by Hussain's own act. **Whether J5 stays in `release_gates.SOLO_GATES`
+  is NOT proposed here**: O3 should no longer need a quiet machine, but that is a separate change, recorded for after
+  his ruling.
+- **An existing module it duplicates**: none. O3 reuses the gate's three arms and `durable_replace`'s result codes;
+  step 4's trial script imports them.
+
+### 3.4 Recommendation
+
+**O3**: J5 becomes "SHARED defers 0 and falls back 0, lands at least 1 publish, its slowest publish lands within
+90 s, and it lands at least 1.5x the plain way's publishes". Numbers: 90 s = 900 s cadence / 10, margin chosen a
+priori; 1.5x derived from data (lowest of 60 busy readings 2.71, P1 1x) and rounded down. It is Hussain's to rule
+(J5's bar, §46.3). J5 and its gate stay unchanged until he does; step 4 tests O3 on fresh repetitions with a trial
+script beside the gate, not in it.
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**Question.** On fresh repetitions on the busy machine, does O3 (section 3.4) stay quiet on the healthy build and go red
+on both plants of "the fix undone"?
+
+**The gate:** `scripts/mc_rcl1468_3_j5_absolute.py`, committed ALONE after this (no other file in its commit), run as
+committed. It imports the three arms unedited (`mc_cl351_cache_pair_journal.arm_shared`;
+`kill_trial.arm_contend_journal` with `"defer"` = P1 and `"in_place"` = P2), 15 s each, and for the run's duration
+wraps `durable_replace.write_texts` and `locked_append.pair_lock` only, to read each publish's result code and its
+latency (lock wait + write), as `research/cl1468/measure_r3.py` did. J5 and `scripts/mc_cl351_cache_pair_journal.py`
+are not edited. Records: `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json` (fixed seed) and
+`..._seed<N>.json` (one fresh seed), through `gate_report.write_record`.
+
+**A repetition:** the three arms once each, in an order the seed shuffles (`random.Random(seed + rep)`), so no arm always
+runs first or last; **30 repetitions per run** (step 1b's N, so the fresh readings match its count). The plain way's
+publishes for a repetition are P1's in that repetition.
+
+**O3 on one arm in one repetition (fixed now, section 3.4):** deferred == 0 AND fell back == 0 AND publishes >= 1 AND
+slowest publish <= 90.0 s AND publishes >= 1.5 x max(1, P1's publishes). An arm that meets it is QUIET; one that misses
+it is RED, with the clauses it missed named.
+
+**Decision rule (fixed now), per run, and both runs must agree:**
+- **VOID:** the run crashes, or any repetition has P1 publishes == 0 (no reference).
+- **O3 HOLDS:** SHARED QUIET in 30 of 30 repetitions, AND P1 RED in 30 of 30, AND P2 RED in 30 of 30.
+- **O3 FAILS:** any other outcome. A healthy SHARED repetition that goes RED is a false alarm on a busy night, and
+  fails O3 (the ruling's "stays quiet on a normal busy night"); a plant that goes QUIET is a miss.
+- **Reported, deciding nothing:** per arm, the lowest and median ratio to P1, the slowest publish, the deferred and
+  fell-back totals, and the busy share per arm; the clauses each RED arm missed (P1 is expected on deferred and 1.5x,
+  P2 on fell back).
+
+**Materiality.** No figure in a live decision path moves in this step. 90 s and 1.5x are proposed numbers for J5's bar,
+going to Hussain with the ask; J5 changes only on his ruling.
+
+**Prediction, written now:** O3 HOLDS in both runs. SHARED lowest ratio between 2 and 4 (tonight's 2.71), slowest
+publish under 3 s; P1 RED on deferred in every repetition; P2 RED on fell back in every repetition and passing 1.5x in
+most. The risk, carried: a heavier machine than step 1b's pushes a healthy SHARED repetition under 1.5x, which fails
+O3 and is reported as it lands.
