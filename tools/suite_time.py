@@ -186,6 +186,33 @@ def store_census_hits(paths, root=REPO) -> dict:
     return out
 
 
+#: F140 / CL-1390 (session A7, 2026-12-24, research/R-CL1390-decline-tripwire-in-focused.md): the tests whose
+#: own walk is a CAPABILITY SURFACE ("module:function", called with the repo root), added to the focused set
+#: when a changed path is on that surface or, for a deletion, in a folder the walk reads. The decline tripwire
+#: fires on any module arriving in or leaving `runtime/`, `execution/` or `data_vendors/`; it was reached only
+#: by `--scanners` (off by default), so arrivals landed green and red-ed peers' closes (CL-904, CL-1380,
+#: CL-1599). Kept apart from STORE_CENSUS so CL-1091's census and its gate read exactly what they read.
+SURFACE_CENSUS = {"tests/test_decline_staleness.py": "adaptive_apex.scenarios.decline_staleness:surface_paths"}
+
+
+def surface_census_hits(paths, root=REPO) -> dict:
+    """{surface test: [the changed paths on its surface]}, for the tests in SURFACE_CENSUS that exist. A path
+    not on disk (a deletion) hits when the walk reads another file of the same suffix in its folder."""
+    paths = sorted({str(p).replace("\\", "/") for p in paths})
+    out = {}
+    for test, spec in SURFACE_CENSUS.items():
+        if not (Path(root) / test).is_file():
+            continue
+        walked = set(_walker(spec)(Path(root)))
+        folders = {(w.rpartition("/")[0], Path(w).suffix) for w in walked}
+        hit = [p for p in paths if p in walked or (not (Path(root) / p).exists()
+                                                    and (p.rpartition("/")[0], Path(p).suffix) in folders
+                                                    and Path(p).name != "__init__.py")]
+        if hit:
+            out[test] = hit
+    return out
+
+
 def loop_reach_files(root=REPO) -> set:
     """Every repo file any standing loop reaches, by the census's own walker (about a minute)."""
     from adaptive_apex.governance import store_write_census as SWC
@@ -199,7 +226,8 @@ def loop_reach_files(root=REPO) -> set:
 def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
     """The builder's set (CL-706): each changed test, `test_select.direct` of every changed path, the loop
     census (`LOOP_CENSUS`) when a changed path is in a standing loop's reach, each estate-wide store-write census
-    (`STORE_CENSUS`, CL-1091) whose own file walk reads a changed path, and with `scanners` the tests
+    (`STORE_CENSUS`, CL-1091) whose own file walk reads a changed path, each surface tripwire
+    (`SURFACE_CENSUS`, CL-1390) whose own walk a changed path is on, and with `scanners` the tests
     that scan a changed file's folder. Paths that do not exist (a deletion) are still read for the tests that
     name them. `reach` is the loops' reach; None measures it."""
     paths = [str(p).replace("\\", "/") for p in paths]
@@ -211,6 +239,8 @@ def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
         tests |= {t for t in LOOP_CENSUS if (Path(root) / t).is_file()}
     store = store_census_hits(paths, root)      # CL-1091: the estate-wide censuses whose own walk reads a path
     tests |= set(store)
+    surface = surface_census_hits(paths, root)  # CL-1390: the tests whose own walk is a capability surface
+    tests |= set(surface)
     scan = []
     if scanners:
         from adaptive_apex.governance import test_scanners as TSC
@@ -218,6 +248,7 @@ def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
         tests |= set(scan)
     return {"label": FOCUSED_LABEL, "version": TS.VERSION, "changed": sorted(paths),
             "tests": sorted(tests), "scanners": scan, "loop_census": in_reach, "store_census": store,
+            "surface_census": surface,
             # F234 / CL-837: the declared live-state nodes of the set, which a worktree's lane deselects
             "live": LLC.live_nodes(tests, LN.load(root))}
 
@@ -236,6 +267,8 @@ def run_focused(paths, *, scanners: bool, run: bool, n: int, base=None, no_live:
         print(f"  loop census added (CL-706, 24e394f9): {', '.join(r['loop_census'])} in a standing loop's reach")
     for t, hit in r["store_census"].items():
         print(f"  store-write census added (CL-1091): {t}, whose own walk reads {', '.join(hit)}")
+    for t, hit in r.get("surface_census", {}).items():
+        print(f"  surface tripwire added (CL-1390): {t}, whose own walk covers {', '.join(hit)}")
     if not run:
         for t in r["tests"]:
             print("  " + t)

@@ -1,0 +1,17 @@
+base: 27fb869b4 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 328d09fce
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 297,407 -> 297,517, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/cl1660_sc_vault.out  +5 -0  from worktree
+    bytes 0 -> 439, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/fault_drafts/A7_cl554_replay_missing_test_select_5.json  +13 -0  from worktree
+    bytes 0 -> 1,919, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 448,879 -> 448,887, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 27.9 s
+COMMITTED 298fc733de7e56d809bf320d28ffecbbb7f39651 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 298fc733d
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/data/cl1660_sc_vault.out: CREATED
+  shared tree research/fault_drafts/A7_cl554_replay_missing_test_select_5.json: CREATED
+  shared tree tools/fold_clusters.py: MERGED

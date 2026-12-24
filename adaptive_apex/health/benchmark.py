@@ -4506,6 +4506,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1685": "K16",
     # published-effect citations without a full-text sample period
     "CL-1686": "K16",
+    # a module arrived on the decline surface without the decline re-read
+    # (fourth time)
+    "CL-1687": "K12",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -81,6 +81,19 @@ def surface() -> tuple:
     return tuple(sorted(out))
 
 
+def surface_paths(root) -> tuple:
+    """`surface()` under a repo root, repo-relative (`adaptive_apex/runtime/x.py`): the walk the builder's
+    focused set uses to select `tests/test_decline_staleness.py` (F140 / CL-1390, `tools/suite_time.py`
+    `SURFACE_CENSUS`). Same folders, same rule, so the selector cannot drift from what the tripwire reads."""
+    package = pathlib.Path(root) / "adaptive_apex"
+    out = []
+    for sub in WATCHED:
+        directory = package / sub
+        if directory.is_dir():
+            out += [f"adaptive_apex/{sub}/{p.name}" for p in directory.glob("*.py") if p.name != "__init__.py"]
+    return tuple(sorted(out))
+
+
 #: The surface as it stood when the 100 declines in `apex_harness_m11.py` were
 #: last verified against it. **Re-record this only after re-reading the
 #: declines**, never to make a failing test pass — doing the latter converts
@@ -1421,7 +1434,26 @@ def surface() -> tuple:
 #: and flatten. Hits read in context: D4-3's "exit latency" (sizing reading exit latency; it does not score with no
 #: order, #54) and D5-4's "all trading stopped for one venue outage" (it needs orders at an available venue, #54).
 #: None turns on a protective stop, its switch or its size. No decline changes.
-VERIFIED_ON = "2026-12-23"
+#: ~~VERIFIED_ON = "2026-12-23"~~ (struck 2026-12-24 by the note below)
+#: **ARRIVAL, 2026-12-24 (F268 / CL-1118, CL-1260, session A3, build e7e17af6; the re-read was owed by that build
+#: and not done, which turned tests/test_decline_staleness.py red at HEAD 74959e90; found and re-read by session
+#: A7, worktree wt-A7, under F140 / CL-1390, the row on why the builder's focused set never selected this test):
+#: `runtime/pilot_quantity.py` enters the surface. HARVEST NIL, re-read:** the module turns a GBP pilot notional
+#: into a venue quantity for the two live senders (listing currency, declared price unit, the dated GBP cross with
+#: no staleness bound applied and its age recorded, the adapter's volume increments through `sizing.SizingStage`,
+#: and the cash price for `account_cash.entry_refusals`). It places and sends nothing itself, and is imported only
+#: by execution/live_kraken_adapter.py, scripts/loop_bars.py and scripts/t2_live_run.py (governance/id_registry.py
+#: names it in text), and by no scenario module. Every DeclineEvidence of both harnesses (40, walked as the
+#: 2026-12-22 note did) was searched by word, struck text excluded, for quantity, lot, increment, pence, minor,
+#: unit, fx, currency, convert, notional, gbp, rounding, round and size. Hits read in context: J2-3's FX resolution
+#: (`j2_3_oracle` reads `if e.fx_rate is None or e.order_size_gbp <= 0: continue`; blocked on AN ORDER PATH, #54,
+#: which a live sender's quantity does not give the harness; its note's staleness bound is `runtime/sizing.py`'s,
+#: which this module states it does not apply on the live path); every `order_size_gbp` hit (A5-3, B3-1, G2-4,
+#: H1-4, K1-1, G4-1..3, H3-1, H3-2, C3-1, D1-4, D4-1, D4-3, D5-4, E1-4) is the same order gate (#54); A1-2 and
+#: A1-3's "size" is `Stage.SIZE`; C1-1 and C1-3's is regime-scaled size; C3-4's "minor" is crypto_minor and its
+#: "size" the ring-fence; D4-1's "quantity" is latency. None turns on a venue quantity, its unit or its rounding.
+#: No decline changes.
+VERIFIED_ON = "2026-12-24"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1664,6 +1696,7 @@ VERIFIED_SURFACE = (
     "runtime/partial_position.py",
     "runtime/pause_state.py",
     "runtime/pilot_book.py",             # arrived 2026-12-22 (F268 / CL-1187, CL-1168), harvest NIL
+    "runtime/pilot_quantity.py",         # arrived 2026-12-24 (F268 / CL-1118, CL-1260; re-read 2026-12-24, CL-1390), harvest NIL
     "runtime/pipeline.py",
     "runtime/power_gate.py",
     "runtime/prediction_ledger.py",

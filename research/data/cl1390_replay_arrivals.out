@@ -1,0 +1,12 @@
+adaptive_apex/runtime/pilot_quantity.py pre-build: False built: True added: []
+adaptive_apex/runtime/account_cash.py pre-build: False built: True added: []
+adaptive_apex/execution/key_turn.py pre-build: False built: True added: []
+adaptive_apex/runtime/pilot_book.py pre-build: False built: True added: []
+adaptive_apex/data_vendors/witness_cross.py pre-build: False built: True added: []
+adaptive_apex/runtime/cash_ledger.py pre-build: False built: True added: []
+adaptive_apex/execution/postonly_probe_runner.py pre-build: False built: True added: []
+adaptive_apex/data_vendors/breadth_pit_feed.py pre-build: False built: True added: []
+adaptive_apex/runtime/execution_record.py pre-build: False built: True added: []
+surface size 180
+0.01s call     tests/test_decline_staleness.py::test_every_recorded_module_still_exists_on_disk
+8 passed in 1.16s

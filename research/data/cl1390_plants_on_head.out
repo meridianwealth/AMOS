@@ -1,0 +1,10 @@
+
+tests\test_cl1390_decline_census_selected.py:104: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1390_decline_census_selected.py::test_twin_an_arriving_runtime_module_selects_the_decline_tripwire
+FAILED tests/test_cl1390_decline_census_selected.py::test_every_watched_folder_is_covered_by_the_tripwire_own_list
+FAILED tests/test_cl1390_decline_census_selected.py::test_a_deleted_module_in_a_watched_folder_selects_it_too
+FAILED tests/test_cl1390_decline_census_selected.py::test_paths_outside_the_watched_surface_do_not_select_it
+FAILED tests/test_cl1390_decline_census_selected.py::test_the_walk_is_the_tripwire_own_surface
+FAILED tests/test_cl1390_decline_census_selected.py::test_on_this_tree_focused_selects_it_for_a_watched_module_and_store_census_is_unchanged
+6 failed, 1 passed in 31.67s

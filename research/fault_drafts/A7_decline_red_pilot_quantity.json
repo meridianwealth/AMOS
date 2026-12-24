@@ -1,0 +1,13 @@
+{
+ "fault": "**[TESTS]** `tests/test_decline_staleness.py` fires again at HEAD: 'THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED. ... ARRIVED (1): runtime/pilot_quantity.py'. The module arrived on 2026-12-24 (e7e17af6, F268 / CL-1118, CL-1260, session A3) after the declines' VERIFIED_ON date of 2026-12-23 without the re-read, the fourth arrival to do so (CL-904, CL-1380, CL-1599), so the red fails every queued cluster's close check T",
+ "where": "`adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_SURFACE`, `VERIFIED_ON`) `tests/test_decline_staleness.py` (`test_the_declines_have_been_verified_against_the_current_surface`) `adaptive_apex/runtime/pilot_quantity.py` (the arrival) `tools/suite_time.py` (`focused`, which did not select the tripwire for the arrival: CL-1390)",
+ "today": "`decline_staleness.drift()` reads `SurfaceDrift(added=('runtime/pilot_quantity.py',), removed=())`, drifted True; the tripwire is red at HEAD and in every tree synced past e7e17af6, so any close whose check T selects it reads it red with no owner, as CL-1380 and CL-1599 did",
+ "evidence": "measured 2026-12-24 by session A7 in wt-A7 at 74959e90: `py -3.14 -c 'from adaptive_apex.scenarios import decline_staleness as D; d=D.drift(); print(d.drifted, d.added, D.VERIFIED_ON)'` printed `True ('runtime/pilot_quantity.py',) 2026-12-23`; `git show --name-only e7e17af67` adds adaptive_apex/runtime/pilot_quantity.py and does not touch decline_staleness.py. Since 2026-11-13 (the focused set ruled as the builder's set) 9 of 14 commits adding a module directly under runtime/, execution/ or data_vendors/ landed without a same-commit re-read (git log --diff-filter=A, research/R-CL1390-decline-tripwire-in-focused.md)",
+ "why": "a decline that says Apex lacks a capability may be false once the module exists; until the declines are re-read against it and VERIFIED_SURFACE/VERIFIED_ON move, every close fails T on this node whoever owns the cluster. The re-read is done in the same build as CL-1390's selector fix (session A7), which stops the next arrival landing without it",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K12",
+ "class_comment": "a module arrived on the decline surface without the decline re-read (fourth time)",
+ "owner_module": "adaptive_apex/scenarios/decline_staleness.py",
+ "cluster": "F140-CLOSE-COST"
+}
