@@ -133222,3 +133222,48 @@ Research note: `research/R-F268-pilot-quantity.md`. B: Kraken AssetPairs, read w
 RULINGS: none yet.
 
 FILES. `adaptive_apex/runtime/pilot_quantity.py` (new), `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/runtime/bar_orders.py`, `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `tests/test_f268_pilot_quantity.py` (new), the seven amended test files above, `research/R-F268-pilot-quantity.md`, `research/data/R-F268-pilot-quantity/`, `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door lines for CL-1674 and CL-1675); vault `05-build/open-items.md` (the CL-1674 and CL-1675 rows, and the CL-1118 and CL-1260 Status cells, `Residual: CL-1674, CL-1675`).
+
+## Addendum 2008 — F283 / CL-1656 FIXED at 183182e9: H32's "improving" receipts read UNMEASURED, never GREEN, until a no-learning control runs; and the two F283 design notes R-CL1651-1 and R-CL1652-1 READY for Hussain (session A2, 2026-12-24)
+
+**The hand.** F283-ROUTER-MATURATION-UNREACHABLE (batch B-2026-12-22c, Hussain "do"). CL-1651 and CL-1652 are addendum 1994's leftovers (R-CL1137-1 RULED). CL-1656 was logged by the door this session at amos-assistant's word: correcting a health check needs no ruling (addendum 1994's direction).
+
+**CL-1656, the route (R4).** Step 2, the failing receipt's own docstring. `learning_health._improving_trend`: *"The shadow slice cannot be that counterfactual here: it is chosen by the same yields it is compared with"*. `analyze_fabric_learning`: *"the shadow mechanism IS the no-learning counterfactual the spec demands"*. Under clause (a), two owners disagreeing IS the finding. `hunt_allocation.focus_and_shadow` settles it: the shadow is the set of arms at or below the pool average, the residual of the index's own choice.
+
+**The gap (R3) and the build.** Missing: any no-learning control. Without one, a pass of either check is not evidence of learning. Today both read GREEN: the creation check when focus holds its own earlier rate (a stall check), the fabric check when the index beats its residual.
+- The build maps those GREENs to SKIPPED with `UNMEASURED_IMPROVING`, naming CL-1652 and the reason.
+- AMBER stays a finding: a stall, or losing to the shadow.
+- The fabric docstring's wrong sentence is struck, with a dated note.
+- **What it does that the check does not require:** it keeps the stall alarm (CL-1140) and the loss alarm. It names exactly what GREEN now waits on.
+
+**Classification.** A health receipt only: no money, order, universe or compliance change, and no new number.
+
+**Proof.**
+- `tests/test_cl1656_improving_unmeasured.py`: 2 RED plants and 2 green twins. Three older pins were edited by function identity, names kept, each with a dated comment: `test_twin_a_steady_find_rate_reads_green`, `test_fabric_improving_green_when_index_wins`, `test_h32_reports_the_d_era_share_with_the_a_era_beside_it`.
+- On HEAD's code the 5 plants are RED and the 2 twins green.
+- The affected files: 43 collected before, 47 after, 47 passed.
+- The closure set (`tools/suite_time.py select --no-live -n 8`, 5 changed paths, 532 files): 7,682 passed, 3 skipped, 3 failed, 6 errors.
+  - Every red is the same with the change backed out, or passes alone.
+  - `test_vault_path`'s census names a peer's `scripts/mc_r_cl1103_2_k3_windows.py:37`. It is PEER and not this build's.
+  - `test_cl878` errors on a different test each run.
+  - The first selector run died on an OSError in the live-lane export and was re-run without the live lane.
+
+**The basis, R-CL1652-1** (`research/R-CL1652-1-learning-efficacy.md`, READY edb6b2e7; prereg b18288d0, module `adaptive_apex/health/learning_control.py` afe7f03c UNWIRED, gate `scripts/mc_r_cl1652_1_control.py` deb94dc8, results 8501b971).
+- **Measured:** 25 finds in 34,157 focus looks, against 0 in 133,353 on the other arms.
+- **The gate's RED:** C0's reading falsely reads WORKS in 0.125 to 0.245 of worlds where learning cannot help.
+- **An honest seeded control** never reads false learning (P_W8 0 to 0.005). But no share reaches 0.80 power by phase 8 (at c = 0.20: 0.345 to 0.395). An analytic extrapolation, which understates, puts c = 0.20 near phase 16, about eleven months, at about a fifth of finds.
+- **The ask** (sent to amos-assistant): a live control at c = 0.20 for 16 phases, a planted test now, or both. Recommendation: both, the planted test first.
+
+**R-CL1651-1** (`research/R-CL1651-1-two-month-credit.md`, READY b951c71a; module `adaptive_apex/prospecting/capped_credit.py` fc1cd815 UNWIRED, gate `scripts/mc_r_cl1651_1_credit.py` d2630195, results c2dcdb01).
+- **D1 STANDS on every world and seed:**
+  - bias -0.48 to +0.10 bp/day;
+  - error 2.38 to 2.82, against the raw read's 5.46 to 7.02;
+  - patch rank correlation above W0's by 0.380 to 0.498;
+  - error 1.04 to 1.84 bp/day below W0's on W0's own credits.
+- Step 3's freeze of a strategy that leaves is dropped: it fails the bias bound in 6 of 9 cells.
+- Nothing is wired before his ruling.
+
+RULINGS: none yet. R-CL1651-1 and R-CL1652-1 are with amos-assistant for Hussain's sitting. CL-1656 needs none.
+
+LEFTOVERS: CL-1651 OPEN (wire D1 on his ruling) / CL-1652 OPEN (build per his choice of option) / CL-1656 FIXED / none
+
+FILES. `adaptive_apex/health/learning_health.py`, `tests/test_cl1656_improving_unmeasured.py`, `tests/test_cl1140_creation_improving_trend.py`, `tests/test_health_fabric_tester_learning.py`, `tests/test_cl718_comparator_d.py` (183182e9); door lines b75d2e07; vault row 93c37615; `MILESTONE_LEDGER.md` (this addendum).
