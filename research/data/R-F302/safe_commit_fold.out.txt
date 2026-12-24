@@ -1,0 +1,10 @@
+base: ec0a81617 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 11de71d5e
+  adaptive_apex/governance/fold_notes/F302-PERFORMANCE-RESAMPLING.json  +12 -0  from worktree
+    bytes 0 -> 203, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/safe_commit_add2059.out.txt  +21 -0  from worktree
+    bytes 0 -> 1,768, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 0c49112c10903640fb06b449995e3829a84fcd20 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 0c49112c1
+  shared tree adaptive_apex/governance/fold_notes/F302-PERFORMANCE-RESAMPLING.json: CREATED
+  shared tree research/data/R-F302/safe_commit_add2059.out.txt: CREATED

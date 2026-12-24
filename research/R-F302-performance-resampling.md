@@ -271,3 +271,23 @@ passed, 3 failed, 2 xfailed; live lane 4 collected, 4 passed. Two failures were 
 `tests/test_cl1402_long_leg.py` hands `ScreenOutcome` a duck-typed calibration (`p_value`, `draws`, no
 methods). `band_clause` now reads only those two fields, and the file reran 13 of 13 with this one (31 of
 31). The third is the PEER census red already routed (`test_vault_path`, A12's CL-1680).
+
+## 12. Break test (drill step 14), written after the build: a step this note skipped until the hand-off check named it
+
+The seven pre-adoption items, each against this build:
+* **Reused holdout:** none. The interval and trade legs read the windows the judge already read and decide nothing; no holdout is re-entered to choose anything (`judge_survivor` forms `final` first, pinned by `test_wiring_twin_verdict_formed_before_the_records`).
+* **Hindsight labels:** none. No label is computed; the trade list is the one `trades_in_window` already returned.
+* **Small N per cell:** stated, not hidden. Below 30 returns the interval is refused with that reason; at n 7 the runs test has power 0.25-0.27 (G2, reported) and the bootstrap p95 covers new trades only 0.78-0.80.
+* **Uncounted trials:** none added. The KC4 reruns are recorded and never replace the verdict, so they are not trials; the module returns no best seed (Picard 2021's hazard).
+* **Cost differences:** none; no cost enters any reading.
+* **A settled ruling it re-opens:** none. R-KILL-4's level, block, resamples and seed are read from `hansen_spa`, and `FALSE_PASS_LEVEL` from `screen_core`; nothing is re-decided.
+* **An existing module it duplicates:** checked in section 2. `deflated_sharpe`'s moment formula is the iid cross-check, not re-derived; `hansen_spa._stationary_bootstrap_indices` is not duplicated (the interval uses a circular block bootstrap, as its source prescribes, not the SPA's stationary one).
+
+### Break test F302-PERFORMANCE-RESAMPLING#1
+- attack the check's own claim :: `research/data/R-F302/gate_run.txt` (G3(a) refuted the binomial band for SPA, 1.34x; the build changed to always-rerun) and the three plant runs `research/data/R-F302/plant_iid.txt`, `research/data/R-F302/plant_realised.txt`, `research/data/R-F302/plant_same-seed.txt`
+- include files I did not write :: `research/data/R-F302/focused_cl1695.txt` (`tests/test_cl1402_long_leg.py`, a peer's, caught the duck-typed calibration break)
+- vary the world size :: `scripts/mc_f302_performance_resampling.py` (trades n 7 exact and n 40 sampled; SPA near p 0.05 and far p 0.005; four DGPs at T 250)
+- try the obvious fix and show it is wrong :: `research/data/R-F302/gate_run.txt` G3(a): the obvious fix (rerun only rows whose binomial band straddles) misses SPA rows, so 30885d8f reruns every row
+- run it where I did not write the tests :: `scripts/measure_f302_seed_stability.py` over the live stores, `research/data/R-F302/seed_band_live.json` (147 KC4 and 99 screen p's in band)
+- reproduce on the unchanged code first :: `research/data/R-F302/plants_before_wiring.txt` and `research/data/R-F302/cl1695_plants_on_head.txt`
+- walk it on the AST, not on a string :: `tests/test_f302_performance_resampling.py` (`_judge_survivor_src` locates `judge_survivor` with `ast`; the order checks inside the function are on its source text, not a walk of the tree)
