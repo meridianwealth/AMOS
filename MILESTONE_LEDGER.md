@@ -132961,3 +132961,32 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum)
 
 Tests: none run. Research notes, gate scripts and records only; no module under `adaptive_apex/` changed.
+
+## Addendum 1992 — F275 / CL-1633 BUILT at 96be501c as RULED in addendum 1991 ("option f approved"): the health nightly's own receipt reads AMBER when the last ended night used more than 75% of the task's OWN limit, read from the task; no per-step budget
+
+Session A9, worktree wt-A9, 2026-12-24. Cluster F275-NIGHTLY-STEP-BUDGET, row CL-1633 (logged addendum 1981). R-CL1633-1 RULED by Hussain, addendum 1991 (2b72a16e), as restated for PT5H in the dated note of `research/R-CL1633-nightly-step-budget.md` (0f5c9d96, READY at cef55bc2).
+
+**The gap (R3), named before the build.** The nightly was held only by its task's whole-run bound. A night growing toward it was read after the fact as words (CL-1029's step line, no colour), so the first a human heard of a shrinking margin was a cut. Since 6za carries 78% of every night, that cut costs the 16 steps after it, the page among them.
+
+**Built.**
+- `adaptive_apex/health/nightly_phases.py`: `MARGIN_SHARE = 0.75`, with its basis on the constant (derived from data: the worst night-to-night rise on record, 2244 s, fits inside the quarter the line leaves). Also `margin_reading(text, limit_s, limit_label)`, which reads the newest ENDED night as OVER, UNDER, UNMEASURED (never 0) or NO-LIMIT. Its line names the night's length, the limit and the line.
+- `adaptive_apex/health/nightly_task.py`: `_margin_reading` reads that line against the limit the task reports NOW (`ExecutionTimeLimit` through `limit_seconds`), so the line moves with the limit. In `task_receipt`, OVER raises a GREEN or SKIPPED reading to AMBER and never lowers one. It obeys the existing shadow cap.
+- **What it does that the check does not require:** the share is read from the task on every run, so a later limit change needs no code. A night cut at its limit reads OVER, and an unstamped or unreadable log reads UNMEASURED, never AMBER and never 0. No step carries a budget (pinned by a test).
+
+**Proof.**
+- Plants, `tests/test_cl1633_night_margin.py`: 8 collected. On 2b72a16e, the HEAD before the build, 8 failed (`research/data/R-CL1633/plants_on_head.txt`); after it, 8 passed. The RED plant is a 13600 s night under PT5H. Its twins: 13400 s under PT5H, the same night under PT6H, no limit, an unstamped log, and the shadow cap.
+- Neighbours: `test_cl1029_nightly_phases.py`, `test_nightly_task.py` and `test_cl726_nightly_bound_and_page.py` with the plants, 60 collected, 60 passed.
+- Closure set, `tools/suite_time.py select --paths <the three files> --run -n 8` (test-select-5, 512 files): 7471 collected, 7455 passed, 3 skipped, 8 failed, 5 errors (`research/data/R-CL1633/closure_after.txt`). The live lane ran 74 collected, 74 passed. Re-run serially, 12 of the 13 pass (`research/data/R-CL1633/reds_rerun.txt`), so they are contention under -n 8.
+- The 13th, `tests/test_environment_pins.py::test_every_third_party_import_is_declared`, is a PEER red. It names deap, gymnasium, stable_baselines3 and torch, imported by A11's `scripts/mc_cl1565_rl_agents.py` and `scripts/mc_cl1565_mined_rules.py` (F04 / CL-1565). This build touches neither file.
+- Live: the live runner.log reads UNDER: the last night, 2026-12-23, took 7516 s, 42% of PT5H, against the 13500 s line (`research/data/R-CL1633/live_margin_2026-12-23.txt`).
+
+**Recorded.** Vault CL-1633 Status FIXED, Residual: none (1416ba93, HEAD plus that cell, one row in the working copy). Fold note `adaptive_apex/governance/fold_notes/F275-NIGHTLY-STEP-BUDGET.json` (1633 DONE). `scripts/fix_loop.py prove` is not run: CL-1633 came from the register, not the checker's queue (as CL-1029).
+
+RULINGS: R-CL1633-1 RULED (addendum 1991) and built as ruled. Nothing self-resolved, nothing provisional.
+
+LEFTOVERS:
+- the AMBER reaches the live nightly only once a release holding 96be501c is adopted — `LIMIT — CL-244: the nightly runs from releases current`
+- HC.nightly.task_result is still in SHADOW, so tonight the AMBER would read SKIPPED, "would read AMBER" — `LIMIT — its shadow exit is the detector gate's (H68), not this build's`
+- test_environment_pins reds on A11's mc_cl1565 gate imports (deap, gymnasium, stable_baselines3, torch undeclared) — `PEER — A11, F04 / CL-1565, unlogged, routed in the hand-off`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum). Code `adaptive_apex/health/nightly_phases.py`, `adaptive_apex/health/nightly_task.py`; test `tests/test_cl1633_night_margin.py`; fold note `adaptive_apex/governance/fold_notes/F275-NIGHTLY-STEP-BUDGET.json`; evidence `research/data/R-CL1633/` (plants_on_head.txt, closure_after.txt, reds_rerun.txt, live_margin_2026-12-23.txt); vault `05-build/open-items.md`. Tests: plants 8/8 (RED 8/8 on 2b72a16e); 60/60 with the nightly neighbours; closure set 7471 collected, 7455 passed, 13 not passed under -n 8, 12 of them passing serially, 1 PEER; live lane 74/74.
