@@ -1,0 +1,19 @@
+F268 / CL-1301 plants run on HEAD a29e32533 before the build (session A3, 2026-12-23): py -3.14 -m pytest tests/test_cl1301_scheduled_drills.py -q -p no:cacheprovider; 12 plants RED, 1 twin GREEN. Tail of the run:
+>       assert "2026-09-16" in line[0][0] + line[0][1] and "2026-12-15" in line[0][0] + line[0][1]
+E       AssertionError: assert ('2026-09-16' in ('quarterly (never yet run)' + 'MX-08 kill drill — owed, no drill on record'))
+
+tests\test_cl1301_scheduled_drills.py:170: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_nightly_calls_the_hooks_before_the_assurance_pass
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_an_overdue_drill_fires_in_shadow_and_appends_its_row
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_no_drill_on_record_is_due
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_a_drill_inside_the_quarter_is_not_repeated
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_due_day_is_the_ninetieth
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_an_unparseable_last_date_drills_anyway
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_hook_never_asks_for_a_live_drill
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_a_raising_drill_is_named_and_the_survey_still_runs
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_a_failed_drill_is_said_on_the_nightly_line
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_survey_runs_nightly_and_its_row_names_its_caller
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_one_touch_script_uses_the_same_hooks
+FAILED tests/test_cl1301_scheduled_drills.py::test_plant_the_calendar_line_reads_the_last_drill
+12 failed, 1 passed in 3.37s

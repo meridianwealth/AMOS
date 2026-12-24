@@ -28,38 +28,9 @@ from adaptive_apex.health.full_assurance import (
 from adaptive_apex.health import HEALTH_DATA_DIR
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_QUARTER_DAYS = 90     # MX-08: "quarterly" — a priori, the clause's own word
-
-
-def _maybe_quarterly_kill_drill(run_on: str) -> None:
-    import datetime as dt
-    import json as _json
-    store = os.path.join(_ROOT, "data", "health", "adversarial_runs.jsonl")
-    last = None
-    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
-    try:
-        for row in _jr.rows(store):
-            if row.get("clazz") == "kill_drill":
-                last = row.get("run_on")
-    except OSError:
-        pass
-    if last is not None:
-        try:
-            age = (dt.date.fromisoformat(run_on)
-                   - dt.date.fromisoformat(last)).days
-            if age < _QUARTER_DAYS:
-                return
-        except ValueError:
-            pass                       # unparseable date -> drill anyway
-    from run_kill_drill import run_drill
-    row = run_drill(_ROOT, run_on=run_on, live=False)
-    print(f"quarterly kill drill: {row['outcome']} ({row['rcp']})")
-
-
-def _run_drift_survey(run_on: str) -> None:
-    from run_drift_survey import run_survey
-    row = run_survey(_ROOT, run_on=run_on)
-    print(f"drift survey: {row['aligned']}/{row['chains']} chains aligned")
+# F268 / CL-1301 (2026-12-23): the drill's due rule (MX-08 "quarterly", 90
+# days, a priori) and both hooks moved to adaptive_apex.health.scheduled_drills,
+# which the nightly now calls too; one copy, so the two callers cannot drift.
 
 
 def main() -> int:
@@ -72,22 +43,12 @@ def main() -> int:
     now = time.time()                      # the one clock read
     run_on = args.run_on or _dt.date.fromtimestamp(now).isoformat()
 
-    # G-05 (2026-09-16): MX-08's quarterly kill drill rides the nightly —
-    # a shadow drill fires when the newest drill row is older than 90
-    # days (or none exists). Guarded: a drill problem is ITS OWN finding
-    # in the adversarial store, never a reason the assurance run dies.
-    try:
-        _maybe_quarterly_kill_drill(run_on)
-    except Exception as exc:
-        print(f"kill drill hook error (assurance continues): {exc}")
-
-    # G-18 (2026-09-16): the drift survey becomes RECURRING — one real
-    # walk per nightly, appended to its own ledger; drift.surveyed reads
-    # the last walk, so the graph's own staleness clock is honest.
-    try:
-        _run_drift_survey(run_on)
-    except Exception as exc:
-        print(f"drift survey hook error (assurance continues): {exc}")
+    # G-05 / G-18 (2026-09-16): the quarterly kill drill (SHADOW, when due) and
+    # the recurring drift survey, through the same hooks the nightly calls
+    # (F268 / CL-1301); guarded inside, never a reason the assurance run dies.
+    from adaptive_apex.health.scheduled_drills import run_nightly_hooks
+    for line in run_nightly_hooks(run_on, _ROOT):
+        print(line)
 
     report = run_full_assurance(run_on, with_acceptance=args.acceptance)
     page = os.path.join(HEALTH_DATA_DIR, REPORT_PAGE_BASENAME)

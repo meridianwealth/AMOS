@@ -65,7 +65,7 @@ def run_survey(root: str, *, run_on: str) -> dict:
     row = {"run_on": run_on, "chains": len(CHAINS), "aligned": aligned,
            "results": results,
            "by": "scripts/run_drift_survey.py (nightly via "
-                 "run_full_assurance)"}
+                 "health.scheduled_drills, F268 / CL-1301)"}
     store = os.path.join(root, STORE)
     os.makedirs(os.path.dirname(store), exist_ok=True)
     from adaptive_apex.governance.locked_append import open_append

@@ -2388,8 +2388,10 @@ def _cal(root: str, today: str = "") -> Optional[list]:
                     "consumption"])
     out.append(["nightly 02:30", "full assurance run rewrites the checker "
                 "words and the layer map"])
-    out.append(["quarterly (never yet run)", "MX-08 kill drill — owed, "
-                "no drill on record"])
+    # F268 / CL-1301: read from the drill store, not a literal that said
+    # "never yet run" beside a drill on record.
+    from adaptive_apex.health.scheduled_drills import calendar_line
+    out.append(calendar_line(root))
     return out
 
 

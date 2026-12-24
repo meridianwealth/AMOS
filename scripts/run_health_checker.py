@@ -1149,6 +1149,14 @@ def main() -> int:
     # board is now ASKED (HC.freeze, read back from disk, as the loops read
     # it) and CARRIED on the report's page and JSON, which the alerts read.
     receipts.append(freeze_receipt(run_on, _eff))
+    # F268 / CL-1301 (2026-12-23): MX-08's quarterly kill drill (SHADOW, due on
+    # its 90th day) and the drift survey were hooked only into
+    # scripts/run_full_assurance.py, which no loop runs, so neither ran
+    # after the hand-run of 2026-10-16; they run here, before the assurance pass reads the survey;
+    # guarded inside, a drill problem is its own line, never the night's end.
+    from adaptive_apex.health.scheduled_drills import run_nightly_hooks
+    for _line in run_nightly_hooks(run_on, "."):
+        print(_line)
     from adaptive_apex.health.full_assurance import run_full_assurance
     cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff,
                                     freeze_board=_board)
