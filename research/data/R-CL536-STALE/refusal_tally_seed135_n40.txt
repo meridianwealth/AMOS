@@ -1,0 +1,3 @@
+140 ('kraken', 'REFUSED', 'CL-1510: no decision price on record for this send, so the quote cannot be checked against it; refused (fail closed, R-CL1510-1)')
+103 ('ibkr', 'REFUSED', 'CL-1510: no decision price on record for this send, so the quote cannot be checked against it; refused (fail closed, R-CL1510-1)')
+88 ('ibkr', 'REFUSED', 'CL-479 order session: auction size cap: the opening auction for AMD.US cannot be sized (daily traded value unreadable: FileNotFoundError: AMD_US_ohlcv.csv)')
