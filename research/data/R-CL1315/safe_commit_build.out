@@ -1,0 +1,53 @@
+base: 8bbf0398c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over df882454f
+  adaptive_apex/research/complexity_record.py  +202 -0  from worktree  touches <docstring>, <imports>, ComplexityMisuse, _ranks, module::ALPHA, module::MIN_DISTINCT_COUNTS, module::MIN_FAMILIES, module::ROW_KEY, profile, record, spearman  [new: <docstring>, <imports>, ComplexityMisuse, _ranks, module::ALPHA, module::MIN_DISTINCT_COUNTS, module::MIN_FAMILIES, module::ROW_KEY, profile, record, spearman]
+    bytes 0 -> 9,364, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1315-complexity-penalty.md  +160 -0  from worktree
+    bytes 0 -> 13,873, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/done_index_alone.txt  +2 -0  from worktree
+    bytes 0 -> 111, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/focused_build.txt  +68 -0  from worktree
+    bytes 0 -> 5,691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/holdout_by_k.json  +179 -0  from worktree
+    bytes 0 -> 2,483, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/measure_holdout_by_k.py  +56 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::<if>, module::K, module::n_rows, module::n_used, module::out, module::pairs, module::root, ranks, summ  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::<if>, module::K, module::n_rows, module::n_used, module::out, module::pairs, module::root, ranks, summ]
+    bytes 0 -> 3,039, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/measure_param_counts.py  +20 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::c, module::rows  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::c, module::rows]
+    bytes 0 -> 1,208, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/param_counts.txt  +292 -0  from worktree
+    bytes 0 -> 4,351, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/plants_on_head_8bbf0398c.txt  +31 -0  from worktree
+    bytes 0 -> 3,178, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/power_family_test.json  +46 -0  from worktree
+    bytes 0 -> 691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/power_family_test.py  +21 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::ks, module::live, module::out, module::sd  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::ks, module::live, module::out, module::sd]
+    bytes 0 -> 1,360, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/profile_live_seed1315.json  +168 -0  from worktree
+    bytes 0 -> 3,821, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1315/profile_live_seed2026.json  +168 -0  from worktree
+    bytes 0 -> 3,822, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/complexity_profile.py  +101 -0  from worktree  touches <docstring>, <imports>, _grid_counts, cells, main, module::<for>, module::REPO, module::STORES, module::__main__  [new: <docstring>, <imports>, _grid_counts, cells, main, module::<for>, module::REPO, module::STORES, module::__main__]
+    bytes 0 -> 4,075, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_background.py  +12 -0  from worktree  touches judge_survivor
+    bytes 367,067 -> 367,839, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1315_complexity_record.py  +172 -0  from worktree  touches <docstring>, <imports>, _cx, _judge_body, _world, module::<if>, module::BAND_GRID, module::FIXED_GRID, module::REPO, test_plant_a_planted_complexity_cost_reads_cost_indicated, test_plant_a_record_without_a_grid_is_refused_never_invented, test_plant_cells_of_one_family_are_not_independent_evidence, test_plant_one_family_under_two_counts_is_refused, test_plant_the_judged_row_carries_the_block, test_plant_the_record_names_parameters_fixed_before_registration, test_plant_the_script_never_mixes_recorded_and_recomputed_rows, test_twin_a_flat_world_reads_no_cost_at_a_fixed_and_a_fresh_seed, test_twin_no_door_reads_the_block, test_twin_the_count_is_the_plateau_doors_own, test_twin_the_reading_is_deterministic_for_a_seed  [new: <docstring>, <imports>, _cx, _judge_body, _world, module::<if>, module::BAND_GRID, module::FIXED_GRID, module::REPO, test_plant_a_planted_complexity_cost_reads_cost_indicated, test_plant_a_record_without_a_grid_is_refused_never_invented, test_plant_cells_of_one_family_are_not_independent_evidence, test_plant_one_family_under_two_counts_is_refused, test_plant_the_judged_row_carries_the_block, test_plant_the_record_names_parameters_fixed_before_registration, test_plant_the_script_never_mixes_recorded_and_recomputed_rows, test_twin_a_flat_world_reads_no_cost_at_a_fixed_and_a_fresh_seed, test_twin_no_door_reads_the_block, test_twin_the_count_is_the_plateau_doors_own, test_twin_the_reading_is_deterministic_for_a_seed]
+    bytes 0 -> 7,608, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 16.8 s
+COMMITTED fe58056829bf11e63d1c4b6057f4f83922cf35d6 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to fe5805682
+  shared tree adaptive_apex/research/complexity_record.py: CREATED
+  shared tree research/R-CL1315-complexity-penalty.md: CREATED
+  shared tree research/data/R-CL1315/done_index_alone.txt: CREATED
+  shared tree research/data/R-CL1315/focused_build.txt: CREATED
+  shared tree research/data/R-CL1315/holdout_by_k.json: CREATED
+  shared tree research/data/R-CL1315/measure_holdout_by_k.py: CREATED
+  shared tree research/data/R-CL1315/measure_param_counts.py: CREATED
+  shared tree research/data/R-CL1315/param_counts.txt: CREATED
+  shared tree research/data/R-CL1315/plants_on_head_8bbf0398c.txt: CREATED
+  shared tree research/data/R-CL1315/power_family_test.json: CREATED
+  shared tree research/data/R-CL1315/power_family_test.py: CREATED
+  shared tree research/data/R-CL1315/profile_live_seed1315.json: CREATED
+  shared tree research/data/R-CL1315/profile_live_seed2026.json: CREATED
+  shared tree scripts/complexity_profile.py: CREATED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree tests/test_cl1315_complexity_record.py: CREATED

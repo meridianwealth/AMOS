@@ -3745,6 +3745,9 @@ CL_DISPOSITION: dict = {
     # F252 (session A15): CL-1679 built a2213a13 (addendum 2027), the missing-agent notice is sent after the revive and
     # says what it did
     "1679": FOLDED_DONE,
+    # F306 (session A15): CL-1315 built fe580568 (addendum 2035), the judged row records its object's complexity and a
+    # family-level reader measures holdout cost; no penalty moves a verdict
+    "1315": FOLDED_DONE,
 }
 
 
