@@ -1149,6 +1149,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F288 / CL-1233, CL-1325 (2026-12-24, A7): the config-schema gate writes each sampled mutation of the
+    # shipped config into its own tempfile.TemporaryDirectory so RuntimePipeline can be built on it; the folder
+    # is removed when the sample ends, and the record goes only through write_record
+    'scripts/mc_f288_config_schema.py': {
+        'p.write_text(yaml.safe_dump(cfg), encoding="utf-8")':
+            "one sampled config mutation, inside the run's tempfile.TemporaryDirectory, removed with it; never a live store, never under artifacts/",
+    },
     # F118 / CL-1666 (2026-12-24, A4): the T2 unknown-order gate's planted world cache. Each world's daily bar,
     # OHLCV and GBP cross are written into `<tmp>/cache`, where `run` makes tmp with tempfile.mkdtemp and removes
     # it after scoring (a test passes its own tmp_path); the record goes only through write_record
