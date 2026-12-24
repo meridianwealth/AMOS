@@ -1,0 +1,3 @@
+provisionals 331 matching 1086: [('ADD-1801', 'IN_FORCE', False, '2026-12-21')]
+presentation 123 ['ADD-1801']
+queue 301 [('ADD-1513', "F233 / CL-1015 BUILT PROVISIONAL at c5d305d9 as R-CL1015-1 option R: an earlier close's lo"), ('ADD-1654', 'Depth-pass sitting with Hussain: the sixteen waiting items answered one by one, R-CL1086-2'), ('ADD-1801', 'F277 / CL-1086: R-CL1086-2 BUILT PROVISIONAL. Its trigger fired (condition (d) reads a liv'), ('CL-1513', "**[TRADING]** R-CL1086-2's numbers (c = 1/2, the range Ra, X1) are built PROVISIONAL and w")]
