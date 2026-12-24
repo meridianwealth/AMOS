@@ -1,0 +1,43 @@
+{
+ "on": "2026-12-23",
+ "arms": {
+  "G": {
+   "cases": 27,
+   "team": 8,
+   "single": {
+    "claude-opus-5-5": 3,
+    "claude-sonnet-5-5": 5
+   },
+   "team_excluding_pilot": 6,
+   "findings_per_case": 2.91,
+   "decoy_cases": 5,
+   "cost_usd": 38.07,
+   "stopped": [
+    "stopped after 24 cases: USD 12.05 reached --max-usd 12.0"
+   ]
+  },
+  "D": {
+   "cases": 27,
+   "team": 8,
+   "single": {
+    "claude-opus-5-5": 5,
+    "claude-sonnet-5-5": 6
+   },
+   "team_excluding_pilot": 6,
+   "findings_per_case": 3.0,
+   "decoy_cases": 5,
+   "cost_usd": 38.25,
+   "stopped": [
+    "stopped after 24 cases: USD 12.09 reached --max-usd 12.0"
+   ]
+  }
+ },
+ "B1": true,
+ "B2": false,
+ "B3": false,
+ "fresh_decoy": {
+  "seed": 20261223,
+  "G": 5,
+  "D": 2
+ }
+}

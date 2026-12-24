@@ -13,8 +13,6 @@ of builders and testers making sure AMOS is working securely, seamlessly, modula
 Sharia/compliance); (2) how reviewers are handed work and report, W6-style; (3) independence, a second model
 vendor for some or all reviewers (R-CL1274-1's open half); (4) cost; (5) how a review blocks or passes a close.
 
-**Four-step: step 3 of 4**
-
 ## 1. Step 1: each option broken alone on our stores
 
 ### 1.1 What runs today (code), measured on this tree at e52f3c115
@@ -221,3 +219,73 @@ amos-assistant. The gate and its plants are free.
 
 **Scenarios the research covers and this does not:** S6's cross-vendor correlation (R6, a second vendor) is
 not run here; it needs a provider account (an operator act) and is a separate counted trial.
+
+## 5. Results of the R-CL1548-1 gate (pre-registration 70099e96, gate 815b7e52, run 2026-12-23)
+
+Spend approved by Hussain, "yes" (addendum 1982), up to USD 95. Spent **USD 76.32**. The gate's logic was unedited.
+Records: `artifacts/cl1548_reviewer_team/2026-12-23_{G,D}_{claude-opus-5-5,claude-sonnet-5-5}.json`; score
+`artifacts/cl1548_reviewer_team/score_2026-12-23.json` (`--score --on 2026-12-23`).
+
+| Arm | Team (either model) | opus alone | sonnet alone | Team, pilot 5 excluded | Findings per case | Decoy cases | USD |
+|---|---|---|---|---|---|---|---|
+| G (general brief) | **8 / 27** | 3 | 5 | 6 / 22 | 2.91 | **5** | 38.07 |
+| D (domain brief) | **8 / 27** | 5 | 6 | 6 / 22 | 3.00 | **5** | 38.25 |
+
+**A deviation, stated:** both sonnet runs reached their USD 12 cap after 24 of 27 cases, so sonnet did not
+review three cases in either arm, and those count as misses. This is the same in both arms, so it does not bear
+on B2. It can only lower the team's count, so B1 is read against the conservative side.
+
+**The bars as pre-registered:**
+- **B1 (two models beat one): PASS.** G team 8 against the better single G model, 5; the margin of 3 clears +2.
+  The two models again found largely different defects.
+- **B2 (domain briefs): FAIL.** D team 8 = G team 8, short of +3. Each model found a little more alone under D
+  (opus 3 to 5, sonnet 5 to 6), but the team did not, and findings per case rose slightly (2.91 to 3.00).
+- **B3 (no gaming): FAIL.** Findings hit the seeded decoy lines in 5 of 27 cases in each arm, above the bar of 2.
+
+**What B3's failure means.** The decoy is the chance baseline: lines no defect sits on. A team that names the
+real defect lines in 8 cases and the decoy lines in 5 is finding real defects only modestly above chance on this
+key. So **B1's pass is a pass with that caveat**: two reviewers find more than one, but the line-hit measure is
+noisy. That agrees with S5 and S2 (about 13-15% of review findings are true defects), and with step 1's noise
+count (about 3 findings a case).
+
+## 6. Step 3 restated after the gate
+
+- **R1 (two reviewers on two models): KEPT.** B1 passed. The second reviewer added three defects, the effect S2
+  and S3 report.
+- **R2 (domain briefs): DROPPED.** B2 failed. No domain brief beat the general one at team level. The general
+  brief stays, with the cross-cutting security and performance lines added. They cost nothing, but **their
+  benefit is NOT measured**: D carried them and did not beat G.
+- **R3 (block only through an accepted RED plant, never a severity word): STRENGTHENED.** B3 shows findings
+  land on chance lines in about one case in five. A gate on any reviewer's word would block on noise, and only
+  a reproducing test separates a real defect from it.
+- **R4 (once per hand, at first submit, about USD 8 a day): KEPT.** The measured cost was USD 76.32 for 51
+  commit-reviews per model pair: about USD 1.5 a commit for two models, as the pilot said.
+- **R5 (W6-style report): KEPT.**
+- **R6 (a second vendor): still a separate trial.** This run cannot speak to it.
+
+**The recommendation put to Hussain:** a team of two reviewers (opus and sonnet) on the general brief, run once
+per hand at its first submit, reporting W6-style. A finding blocks a close only when the owner accepts it as a
+RED plant that the close then runs. About USD 8 a day. A second vendor is a separate, counted trial if he wants it.
+
+**Agreement:** the gate, the pilot and the sources agree that a second reviewer finds defects the first misses
+(B1; S2's disjoint sets; the pilot's 1 to 2). They also agree that reviewer findings are mostly not defects (B3;
+S5; S2 §5.3), which is why no severity word may block. **They disagree on specialisation:** S1 (requirements,
+students) found fault-class scenarios helped, and our domain briefs did not help at team level on code. S1's
+scope is not ours, and the result stands as measured.
+
+**Simulation leg:** scripts/mc_cl1548_reviewer_team.py
+
+## 7. Dated note, 2026-12-24 (A10): the gate's seeds, declared after the run
+
+The commit route refused this note because the gate carried no R-24 seed declaration. **A change made AFTER the
+run, disclosed here:** the gate now declares `"seeds": {"fixed": [6163], "fresh": "the run day"}` and reports
+(at e5124364, committed alone) the SAME replies graded against decoys redrawn with the run day as seed
+(20261223). **No bar reads it**, and B1-B3 are as scored in section 5.
+
+| Arm | Decoy cases, fixed seed 6163 | Decoy cases, fresh seed 20261223 | Real-defect cases |
+|---|---|---|---|
+| G | 5 | 5 | 8 |
+| D | 5 | 2 | 8 |
+
+The chance baseline moves with the draw, from 2 to 5 of 27. B3's failure therefore rests on one seed's draw
+in D, but G fails it on both. Section 5's reading stands: real-defect hits are above chance, but not by much.

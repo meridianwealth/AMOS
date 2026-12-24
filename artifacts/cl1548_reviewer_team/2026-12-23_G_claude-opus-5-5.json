@@ -1,0 +1,666 @@
+{
+ "arm": "G",
+ "cases": [
+  {
+   "case": "01da31213f",
+   "commit": "01da31213fe9950b5c7a9df650968e135aa29186",
+   "cost_usd": 0.8557998,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/health/receipt_findings.py",
+      213,
+      221
+     ],
+     [
+      "adaptive_apex/health/receipt_findings.py",
+      228,
+      242
+     ],
+     [
+      "adaptive_apex/health/loop_stages.py",
+      555,
+      577
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "HIGH | none\n\nMEDIUM | adaptive_apex/health/receipt_findings.py:213-221 | A SKIPPED key's day count comes from the whole ledger history and the days need not be consecutive, so any question that has ever been SKIPPED on 3 days files a class-D \"data owed\" finding on every later SKIPPED night; `loop_stages` deliberately emits SKIPPED for normal states (\"loop did not run\", \"first snapshot\"), so an idle tester or fabric produces false work orders. | Count only the consecutive trailing run of SKIPPED days (or a bounded recent window), and exclude SKIPPED receipts whose detail says nothing could have come in.\n\nMEDIUM | adaptive_apex/health/receipt_findings.py:228-242 | `seen_by` is built from every receipt ever recorded, so a retired, renamed or one-off checker is judged \"silent\" and filed (fix class C) on every nightly from then on, with no way to close it short of writing a fake receipt. | Restrict silent-lens detection to lenses expected to run (a declared tier or cadence), or to lenses seen within a bounded recent window.\n\nMEDIUM | adaptive_apex/health/loop_stages.py:555-577 | When a loop names no store of one other loop and only empty stores of the other, `fed` is empty and the grade falls to SKIPPED (\"nothing could have come in\"), which hides a missing cross-read that should grade AMBER or RED. | Before taking the SKIPPED branch, grade the unnamed loops as not read (AMBER), and only SKIP when every other loop is named and all of their sources are empty.\n\nMEDIUM | adaptive_apex/health/loop_stages.py:452,498-502 | `ran_between` returns None when the progress ledger is absent from the previous snapshot, for example a newly added or renamed progress file; `not ran` then reports \"the loop did not run\u2026 nothing could have come in\" as a SKIPPED, and under part 1b that SKIPPED persists into a class-D finding with the wrong cause. | Treat `ran is None` as its own inconclusive case with accurate wording, and keep it apart from a measured \"did not run\".\n\nLOW | adaptive_apex/health/loop_stages.py:210-211 | `r.endswith(c)` / `c.endswith(r)` match on raw string suffixes with no `/` boundary, so a chain such as `x/a.jsonl` matches `data/xx/a.jsonl` and attributes a read to the wrong store or owner. | Compare path components, e.g. `r == c or r.endswith(\"/\" + c) or c.endswith(\"/\" + r)`.\n\nLOW | adaptive_apex/health/loop_stages.py:171-172 | Tails are subtracted from `bare` across the whole file, so a file that names `data/forward/telemetry.jsonl` as a chain and separately uses a bare `\"telemetry.jsonl\"` for a different directory loses the bare read. | Subtract only the Constant nodes that sit inside a chain expression, not every bare name equal to some chain's tail.\n\nLOW | adaptive_apex/health/loop_stages.py:428 | History includes every snapshot whose `run_on` sorts before tonight; `full_assurance` writes to `health_root`, which defaults to `HEALTH_DATA_DIR`, so any test calling `run_full_assurance` against the real repo without its own `health_root` still writes planted-date snapshots into the live store (defect 6 again). | Make tests pass a tmp `health_root`, or have `grade` refuse to snapshot when `run_on` is not the newest date in the store."
+  },
+  {
+   "case": "03faa2959c",
+   "commit": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   "cost_usd": 0.8483184,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/health/full_assurance.py",
+      576,
+      584
+     ],
+     [
+      "scripts/mc_shadow_proposals.py",
+      209,
+      210
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "reply": "I found five defects in this commit. The most serious one fires on every nightly run starting now.\n\nMEDIUM | adaptive_apex/health/full_assurance.py:576-584 | `_cost_sensitivity` imports `adaptive_apex.research.cost_sensitivity` as its first statement, and that module does not exist anywhere in the repo (line 12 is still \"in progress\"). So the import raises before the check for a missing summary file ever runs, and the nightly gets no `SKIPPED` receipt for `item10.cost_sensitivity`. Instead, `guarded` adds a standing line saying \"cost sensitivity \u2026 could not run (ModuleNotFoundError) \u2014 assurance is LIMITED\" to every report, which marks the whole report as degraded. | Move the import below the summary-file check, or don't ship this block until `cost_sensitivity.py` lands.\n\nMEDIUM | scripts/mc_shadow_proposals.py:209-210 | The \"real\" series is every non-empty state from `state_history(root, today, days=60)`. The artifact shows `n_days: 60`, but the ledger says only 27 real days exist, so `measure_creation_funnel` is evidently returning a state (most likely IDLE) for days before the ledgers began. These invented days inflate the IDLE\u2192IDLE estimate (0.925) and the IDLE share (0.487) in the fitted chain that \"named\" HISTORY_DAYS=7. The run also depends on `date.today()`, so the artifact can't be reproduced. | Drop days before the first ledger entry (or days where judged/passes are absent), and take `--today` as an argument instead of reading the clock.\n\nLOW | adaptive_apex/research/shadow_proposals.py:472-495 | `resolve_due` writes the `offered` row before it scores and writes `resolved`. If scoring raises (for example a `KeyError` on a partial or older raised row missing `forecasts`, `parameter` or `horizon_tick`), the proposal stays open. Every later sweep then appends another `offered` row, which inflates `refused_by_gate`, and every sweep fails inside the loop's guard. | Build the offered row and the resolved row first, then write both together, and skip malformed raised rows with a logged reason.\n\nLOW | scripts/proposal_decide.py:51-54 | `decide` accepts any `--on` date, including one before the proposal was raised. The seam would then score `if_applied` as if the change had been applied before the proposal existed. | Refuse an `--on` date earlier than the raised row's `run_on`.\n\nLOW | adaptive_apex/research/shadow_proposals.py:449-452 | `open_for_parameter` indexes `raised()[pid][\"parameter\"]` directly. One partial raised row (the same case the ledger says `record_report` was made tolerant for) raises a `KeyError` in `raise_from`, so the seam can never raise again. | Use `.get(\"parameter\")` there, as `record_report` does."
+  },
+  {
+   "case": "0f2d6e1d61",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "cost_usd": 0.9239116,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/release_gates.py",
+      110,
+      115
+     ],
+     [
+      "tools/release.py",
+      282,
+      290
+     ],
+     [
+      "adaptive_apex/governance/release_gates.py",
+      176,
+      185
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found three defects in the release-gate build and none in the weekly-probe cadence change.\n\nHIGH | adaptive_apex/governance/release_gates.py:110-115 | `gate_modules` skips every relative import (it requires `node.level == 0`), and the library has 347 relative imports across 123 files, so `module_graph` drops most edges inside the package; a change to a module that gates only reach through a relative import selects no gate and is wrongly listed as ungated, which defeats the transitive-safety claim the selection is built on. | Resolve `ImportFrom` nodes with `level > 0` against the importing file's own package before calling `add`, and add a test that plants a relative-import chain.\n\nMEDIUM | tools/release.py:282-290 | When `with_artifacts=True`, every release build makes a new `amos-release-inventory-*` folder with `mkdtemp`, holding an estate copy plus about 0.24 GB of artifacts, and nothing removes it after the gates finish, so temp disk grows with every build. | Delete the hermetic base after `gate_release` returns, unless the run is kept on purpose, in which case record its path.\n\nMEDIUM | adaptive_apex/governance/release_gates.py:176-185 | `_required_flags` only counts `add_argument(..., required=True)`; a positional argument is also required, so such a gate is run with no arguments, argparse exits 2, the run reads RED, and the release is wrongly failed instead of being marked NEEDS_ARGS. | Also treat a first argument that does not start with `-` (and has no `nargs` of `?`/`*`) as required."
+  },
+  {
+   "case": "110bc40064",
+   "commit": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "cost_usd": 0.9530312,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "No HIGH or MEDIUM defects. Nothing in a standing loop imports the new module: `creation_completeness` has no caller, and `GATES = False` is pinned by a test. The only shared runtime change is two new `FAULT_CLASS` entries in `benchmark.py`. I did not check whether that table needs a benchmark plant for each id, and I did not run the suite.\n\nLOW | scripts/mc_creation_completeness.py:93-99 | `presence_only` is supposed to stand in for spawn's existing R-CL-24 blank check, but it doesn't match it: it checks E15 as well (the real check stops at E14) and it does not refuse `SPEC SILENT` (the real one does). So the I8 result \"the presence check is RED on every seed\" was measured against a different check, and partly against the wrong behaviour for I4. | Make the stand-in cover E9\u2013E14 only and refuse `SPEC SILENT` there too, or call spawn's own check.\n\nLOW | scripts/mc_creation_completeness.py:219-224 | `presence_only_held` doesn't measure what it claims. It counts passes whose E9\u2013E14 fields read `author_only`, which the module only assigns to blank fields, and the loop's table has no blanks, so it is 0 by construction. No equivalent figure is computed for the judged rows, yet addendum 771 cites \"0 of 5,462 judged rows held\" as measured. | Apply the real (or corrected) presence check to each row's built form, for both passes and judged rows.\n\nLOW | adaptive_apex/research/creation_completeness.py:241-249 | `canonical` writes values with Python's `str()`, and the candidate-in-sweep check compares exact strings. The same setting written two ways (for example `N=20` and `N=20.0`, or different spacing) will read `CANDIDATE_NOT_IN_SWEEP` when it isn't. | Compare normalised parameter mappings, or document that both fields must come from `canonical`/`sweep_text`.\n\nLOW | scripts/mc_creation_completeness.py:186-191 | In the live replay, the \"convention\" for E15 is built from the same `GRIDS` candidate and sweep being checked. The candidate is therefore always in its own sweep, so `CANDIDATE_NOT_IN_SWEEP` can never fire live, and E15 \"from_convention\" is the code agreeing with itself, not with the \u00a7E15a text. | Say in the research note and artifact that the live E15 check is self-referential, or build the convention from \u00a7E15a's stated values."
+  },
+  {
+   "case": "31e98fc11d",
+   "commit": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "cost_usd": 1.0000144,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "35e0f1c564",
+   "commit": "35e0f1c564467b10c3b6f65a8bbfb667a0e70fa3",
+   "cost_usd": 0.9576816,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/research/forward_edge_check.py",
+      340,
+      350
+     ],
+     [
+      "adaptive_apex/testing/forward_judge.py",
+      309,
+      311
+     ],
+     [
+      "adaptive_apex/testing/forward_judge.py",
+      466,
+      476
+     ]
+    ]
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found four issues to report, none rated HIGH. Line numbers inside the two new files are estimated from the diff hunks; the only confirmed anchor is `forward_judge.py:467`. My checks on the T2 pool's membership count and on other readers of the verdict rows ran out of budget before they finished.\n\nMEDIUM | adaptive_apex/research/forward_edge_check.py:340-350 | `edge_check_from_stores` passes the envelope's `pilot_notional_gbp` to `resolve_cost_dial` as `notional_usd`. It also passes the series' last close as `share_price_usd` whatever the instrument's currency (FX crosses, the ISUS proxy). That close may be dated after `on`, so the SESOI that decides ABSENT can come from a mis-unit notional or a non-USD \"share price\" for per-share or minimum-fee schedules (the US equities). | Convert the GBP notional to USD the way `t2_live_run` does, pass a share price only for USD per-share instruments, and take the price at or before `on`.\n\nMEDIUM | adaptive_apex/testing/forward_judge.py:309-311 | The `demote` branch indexes `dial_lessons[0]` without a guard. The moment `judge_promotion` demotes on anything other than a crossed dial (a CUSUM channel once `CUSUM_H` is set, or a stage-specific rule at T2/T3), it raises `IndexError`. That aborts the whole `run_cycle` before anything is written, so `loop_tester` records only `judge_error` and no strategy gets a stage event or verdict row that cycle. | Use the first dial lesson if there is one, otherwise a cause built from `v.channels_fired`, and catch per-strategy failures so one bad row cannot stop the whole pass.\n\nMEDIUM | adaptive_apex/testing/forward_judge.py:466-476 | The confirmed-decay lesson written on a T-R14 retirement is a REAL row with `response_route=ROUTE_DECAY` and a new cause, `\"T-R14: fresh-data edge check reads ABSENT\"`. No rule in `lesson_resolution` and no `resolve_lesson` path is defined for that cause, so the row stays open forever. `boundary_learning.decayed_instruments` therefore counts the instrument as decayed permanently, and `failure_learning` reports the lesson as unresolved permanently. | Register a closure rule for the cause (or file it as resolved at birth, since retirement is terminal) and add a test that `decayed_instruments` does what the fabric intends with it.\n\nLOW | adaptive_apex/testing/forward_judge.py:477-479 | `run_cycle` now appends one `verdict` row per registered strategy per data day (`hold` included) into the shared `data/tester/telemetry.jsonl`, the store the T2 station and allocator learning read. Any existing reader that counts or folds `verdict`-shaped rows now also sees the judge's rows, which carry batch_id `FJ-<day>`. | Grep the `read_shape(..., \"verdict\")` readers and filter by batch prefix or `thresholds_in_force[\"judge\"]`, or write these rows to a dedicated path through `verdicts_path`."
+  },
+  {
+   "case": "3ac1d958bc",
+   "commit": "3ac1d958bccab5c0b69860151312f37c4b035ef8",
+   "cost_usd": 0.9986320000000001,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/id_registry.py",
+      1110,
+      1119
+     ],
+     [
+      "tests/test_one_register.py",
+      370,
+      379
+     ],
+     [
+      "CLAUDE.md",
+      903,
+      904
+     ],
+     [
+      "adaptive_apex/governance/register_shape.py",
+      404,
+      407
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found 4 problems in this commit. The two HIGH ones come from it being built on an out-of-date parent: it silently deletes work that other sessions had already committed. Line numbers in `register_shape.py` are estimated, because I could only read a small part of the tree before running out of budget.\n\nHIGH | adaptive_apex/governance/id_registry.py:1110-1119 | The commit was built as \"HEAD-plus-mine\" from a stale parent, so it deletes six fault-id dispositions that peers had already committed (CL-149, CL-164, CL-160, CL-153, CL-154, CL-168). Every reader of `CL_DISPOSITION` and `tools/id_namespace.py --check` now reports those faults as unfolded, and the register loses their CR mappings. | Rebuild the commit on the real parent so it adds only \"146\" and \"161\" and keeps every existing entry.\n\nHIGH | tests/test_one_register.py:370-379 | The same stale base removes \"149\", \"153\", \"154\", \"164\", \"160\" and \"168\" from `FOLDED_CL_IDS` and replaces the peers' measurement history with an older chain. It also raises `UNFOLDED_CL_BASELINE` to 62, a number measured against the reverted dispositions, so the guard now accepts the regression above. | Restore the parent's entries and notes, then re-measure the baseline with only F46's two dispositions added.\n\nHIGH | CLAUDE.md:903-904 | This commit deletes five dated pointer sections from `CLAUDE.md`: F42 (sim_calibration), F49 (`PANEL-I2`), F53 (milestone_score), F57 (proxy_fidelity) and F59 (regime_proposals). The file is append-only by standing rule, and those pointers are now gone for every session. | Restore the deleted sections and append only F46's pointer.\n\nMEDIUM | adaptive_apex/governance/register_shape.py:404-407 | In the MALFORMED branch of `restore()`, the line `next(n for n, b in baselines if rule in b.split(\"\\n\"))` splits without stripping `\\r`, while `_rule_after` did strip it. On a CRLF baseline (normal on Windows) the match fails, so `--repair` crashes with an uncaught `StopIteration` instead of repairing. | Have `_rule_after` return the baseline's name together with the row, or strip `\\r` before comparing."
+  },
+  {
+   "case": "42cb5bba02",
+   "commit": "42cb5bba02aa4fbbc3b45b14d3a974350ff676e7",
+   "cost_usd": 1.0672184,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "4ad53b4cb4",
+   "commit": "4ad53b4cb463855bd4c3d6e691c2f005b1d0c292",
+   "cost_usd": 0.8669194000000001,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found no HIGH or MEDIUM defects. The commit only touches the two offline gates and one test file. Nothing a standing loop imports changes. One LOW maintenance risk is worth noting.\n\nLOW | scripts/mc_f10_cost_knowledge_and_bounds.py:586-586 | The ruled per-pair table `{\"BTC-USD\": \"P3\", \"ETH-USD\": \"P3\", \"SOL-USD\": \"P1\"}` is hand-copied three times: here, in `mc_cl216_cost_notional_basis.py` `RULED_WALK` (lines 381-381), and in the test's `_PAIRS` keys. If a future ruling changes one copy and not the others, the two gates and the test will disagree about which pairs are ruled. Either gate could then pass a pair the other never checks. | Have I9 import `RULED_WALK` from the cl216 gate, or one shared frozen constant, so only one hand-written copy exists. Keep it separate from `ke.WALK_CHARGE`, which the copies exist to check.\n\nThings I checked that hold up:\n- **Plant setup and restore:** `cl.walk_decision` exists as a name in `cell_cost`. The shallow copy of `WALK_CHARGE` correctly restores the `decision-stale` entry, because that plant replaces the entry rather than editing it in place.\n- **I5 and I10 match the code:** both apply the same Kraken-only, `filled`-only, `max(walk, 0)` rule as `cell_cost.block_round_trip`.\n- **Fails closed:** I10 reads RED if no live block has a walk (`seen10 == 0`), so it cannot pass vacuously.\n- **VACUOUS check:** the `\" of 0\"` suffix test only matches a zero denominator.\n- **Seed argument:** `pair_floors` accepts the `seed` keyword that mc_f10 passes."
+  },
+  {
+   "case": "4e8d8a12f4",
+   "commit": "4e8d8a12f440524ed9e240c9bbaa12edc57e60aa",
+   "cost_usd": 1.0854846,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "650adf9e47",
+   "commit": "650adf9e47ee365cb14a78228cb8522a10773014",
+   "cost_usd": 0.902767,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      241,
+      260
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      257,
+      259
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "reply": "Three findings, all in the new `HeadWorktree` in `adaptive_apex/governance/handoff_check.py`. I checked `hand`/`builder_of` and the verifier's close-only path and found no defect there. I did not check whether `git()` and `fold_claims.split_unit` normalise paths.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:241-260 | `__enter__` can raise after the worktree exists: `checkout-index` failing raises `RuntimeError`, and `make_junction` can fail on the second junction. Python never calls `__exit__` when `__enter__` raises, so the worktree, the temp folder and any junction already made onto live `data/` or `artifacts/` are left behind, unnamed. The `RuntimeError` also escapes `verify()`, where the old `rerun_at_head` returned the conservative \"nothing cleared\" answer. | Wrap everything after `worktree add` in try/except, run the same junction-first cleanup before re-raising, and have `run_at_head` and `rerun_at_head` turn the exception into a failed reading.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:257-259 | `data/` and `artifacts/` are now junctions onto the live tree, so any test in the selection that writes under the repo's own `data/` or `artifacts/` writes to the live stores while it runs \"at HEAD\". Tracked fixtures under those folders are also read from the live working copy, peers' uncommitted edits included, not from HEAD. Before this change both came from a private HEAD checkout. | Junction only the ignored live stores, or mark the junctioned folders read-only for the run; check out the tracked `data/` fixtures from HEAD and junction only what git ignores.\n\nLOW | adaptive_apex/governance/handoff_check.py:248-255 | `git ls-files` runs without `-z`, so with the default `core.quotePath` any non-ASCII or special-character path comes back C-quoted. The quoted name is then sent to `checkout-index -z --stdin`, which rejects it and raises the `RuntimeError` above. | Use `git ls-files -z` and split the output on NUL."
+  },
+  {
+   "case": "6c3e754c3e",
+   "commit": "6c3e754c3ebc5bc5eaba0b664fb871675c355b73",
+   "cost_usd": 0.6959975999999999,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/run_live_loop.py",
+      102,
+      110
+     ],
+     [
+      "adaptive_apex/runtime/live_bot.py",
+      648,
+      666
+     ],
+     [
+      "adaptive_apex/run_live_loop.py",
+      103,
+      104
+     ],
+     [
+      "adaptive_apex/run_live_loop.py",
+      104,
+      110
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "6 findings. The most serious: this commit makes the double-send it documents as F3 reachable in the standing live loop.\n\nHIGH | adaptive_apex/run_live_loop.py:102-110 | Before this commit the loop never called `bot.reconcile()`, so once a submit failed (`ORDER_SUBMIT_FAILED`) `reconciliation_required` stayed set and the loop stayed blocked; the loop now reconciles every twelfth cycle and `reconcile()` sets `reconciliation_required = False` on any completed pass, even when the venue reports a `MISSING_LOCALLY` order. So within about a minute of a lost submit the next tick sends a second order (the commit's own F3, `LOST_SUBMIT TICK POLL RECONCILE TICK`). | Do not wire the periodic reconcile into the loop until `reconcile()` keeps the gate set on an unclean report, or have the loop restore `reconciliation_required` when `recon.get(\"clean\") is False`.\n\nHIGH | adaptive_apex/runtime/live_bot.py:648-666 | Before D1, `PerIdentityReconciler` raised TypeError before line 666, so `run_live_bot.py`'s reconcile never cleared the restart-time UNKNOWN gate; with the dispatch fixed, every successful pass now clears the gate unconditionally, which is the F3/F4 path at every production entry point. | Land D1 together with gating line 666 on the result (clear only when no `MISSING_LOCALLY`/`MISSING_AT_VENUE`/quantity verdicts, and resolve the matching ambiguity action), not as a separate later row.\n\nMEDIUM | adaptive_apex/run_live_loop.py:103-104 | A failed `get_open_positions`/`list_open_orders` inside `reconcile()` calls `_mark_adapter_unhealthy` (live_bot.py:617-619), and the real adapters have no path that restores health, so one transient failure on the new minute-by-minute private calls halts trading in a loop that used to make none of them. | Have the loop's reconcile catch and record the failure without marking the adapter unhealthy, or add a recovery path before increasing private-call traffic.\n\nMEDIUM | adaptive_apex/run_live_loop.py:104-110 | Any exception from `bot.reconcile()` or `reconcile_ledger.record()` (a reconciler error, disk or permission error on `data/live/reconciliation.jsonl`) is not caught; the `try` only handles KeyboardInterrupt, so the loop exits without `state_store.save`. The drift meter, which only records, can therefore kill the live loop and lose state. | Wrap the reconcile-and-record block in its own try/except that logs and continues, and save the snapshot in a `finally`.\n\nLOW | adaptive_apex/runtime/live_bot.py:635-640 | Local positions are the position book plus the lifecycle position. If anything ever writes `position_book` (restore, a future writer), the same symbol appears twice, and the per-identity reconciler would read a doubled quantity or a duplicate identity as a mismatch. | Use the lifecycle as the single local source, or de-duplicate by symbol before the call.\n\nLOW | tests/test_order_race_harness.py:77-80 | `test_the_restart_refusal_is_reported_as_refused_not_as_a_crash` only asserts `outcome != CRASHED`, so it passes whether or not REFUSED ever appears, despite its name and comment. | Assert the outcome it claims, or rename it to say what it actually pins."
+  },
+  {
+   "case": "6ce09c4180",
+   "commit": "6ce09c4180130c0a90fc27ecc9553463dcd338b1",
+   "cost_usd": 1.0353576,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "6ce4028c9f",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 1.1155184,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "724987ffc9",
+   "commit": "724987ffc91c0fce4fc669f5aed295f72fe69517",
+   "cost_usd": 0.7861888,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "scripts/loop_alerts.py",
+      110,
+      123
+     ],
+     [
+      "adaptive_apex/alerts/ask.py",
+      617,
+      622
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "Four findings. The worst is HIGH: a rewound ledger can lift a stand-down early, which breaks the commit's own \"never wrongly open\" invariant. I checked the diff against `store_floor.py` (`OK_STATES`, `Floors.observe` and its `save` flag) and against every caller of `read_rung`. Line numbers in `adaptive_apex/alerts/ask.py` are estimated from the hunk offsets.\n\nHIGH | scripts/loop_alerts.py:110-123 | The sweep holds only when `read_rung` reports `derived == \"floor\"`, and that happens only when the rung file is missing or unreadable. `read_rung` calls `floor_state` on an intact file but discards the result (ask.py ~641). So if the plants ledger is rewound below its floor while the rung file still reads COMMANDS with cause \"plants\", the sweep goes on to call `step_rung` over the truncated ledger. A GREEN that was cut out no longer counts, `plants_green` reads false, and the stand-down lifts to ASK early. The tests and gate G1 only check `read_rung` after a loss and never run a sweep on a rewound ledger with the rung file intact. | In `run_plant_sweep`, call `ask.floor_state(root)` directly and hold (no step, no write) whenever it returns `(False, \u2026)`, whatever the rung file holds.\n\nMEDIUM | adaptive_apex/alerts/ask.py:617-622 | `floor_state` turns any exception from `LS.home(root)` into `None` (\"no floor can exist\"), not just the not-a-git-tree case. Examples: git missing from the daemon's PATH, a subprocess failure, an import error. If that happens after a `stash --all` or `clean -x`, `read_rung` falls through to \"both ledgers empty\" and returns the initial ASK. That is a deletion reading open, which the docstring says must never happen. | Return `None` only for a positively detected non-git root, and treat every other failure as `(False, detail)`.\n\nLOW | adaptive_apex/alerts/ask.py:599-610 | `replay_rung` steps only at times that appear as a plant row's `at`. A live sweep that recorded no plant rows (for example `ask_plants.sweep` returning `{}`) still stepped and could have lifted or stood the tier down, but the replay never visits that time. A rebuilt rung can therefore differ from what the live loop held. | Record a per-sweep marker row, or replay at the sweep times the loop actually ran.\n\nLOW | adaptive_apex/alerts/ask.py:568-579 | `cause_of` returns `None` for a COMMANDS record whose reason starts with neither \"plant\" nor \"thumbs-down\". `step_rung` then carries `cause=None` forward forever, so that stand-down can never take the plant-only lift. | When the cause can't be read, re-derive it by replay, or record it as \"unknown\" and surface it rather than silently treating it as never-lifting."
+  },
+  {
+   "case": "7372335b30",
+   "commit": "7372335b30b5f28173ba7e84802cae9d41dd27cc",
+   "cost_usd": 0.8983232,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "scripts/mc_f91_session_accountability.py",
+      201,
+      206
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1012,
+      1024
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1043,
+      1046
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1083,
+      1083
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "Eight findings: none HIGH, four MEDIUM and four LOW. The most likely to break something right now is the first one. `scripts/mc_f91_session_accountability.py` loops over `HC.CHECKS` and works out \"missing\" with `not ok`, so the new `G` reading of `None` will make that gate's mutant cases read FAIL. I haven't run that gate, but its own lines 201\u2013206 show the logic. Line numbers for `handoff_check.py` are from the + side of the diff.\n\nMEDIUM | scripts/mc_f91_session_accountability.py:201-206 | That gate loops over `HC.CHECKS`, which now includes `\"G\"`. For each check it forces that check to `(True, \"MUTANT\")` and recomputes `missing` as every check whose `ok` is falsy. `G` is `(None, ...)` whenever `run_gates=False`, so it is always counted missing, every mutant reads FAIL, and the gate stops measuring what it measures (likely RED). | Exclude a `None` `G` the same way `verify` now does, or give `verify` one shared helper that computes `missing` and have the gate call it.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1012-1024 | `base` is the first parent of the session's oldest commit and `head` is the live HEAD at close. Other sessions' commits that sit between them, or land after the fold, are inside the range. A gate a peer broke is then RED at head and GREEN at base, and blocks this fold's close as its \"own regression\". That goes against the ruling's \"the fold's commit and its base\". | Run the head side at the fold's newest commit (`commits[0]`), not HEAD, and say plainly that peer commits interleaved with the fold are still attributed to it.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1043-1046 | Any head verdict outside `RG.FAILING` is counted as a pass. That includes `NO_SIGNAL`, `NEEDS_ARGS`, or any other string. So a gate that never actually ran is reported as passing, which contradicts the function's own docstring (\"Never a pass on a gate whose head result is missing\"). It also disagrees with `RG.reading`, which treats verdicts outside `KNOWN` as missing. | Count only `RG.GREEN` as ok. Block on verdicts outside `KNOWN`, and name `NO_SIGNAL`/`NEEDS_ARGS` separately rather than reading them as green.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1083 | The gate selection is computed with `RG.gate_index(repo)` over the live working tree, not the head export, unlike the research note's \u00a72 (\"gate_index(head export)\"). An uncommitted or deleted gate on disk changes what gets selected. A gate that exists only in the working tree reads ERROR \"absent\" on both sides, falls into the \"new in the fold\" branch and blocks the close. | Build the index from the head side's hermetic export, or from `git show` at `rng[\"head\"]`.\n\nLOW | adaptive_apex/governance/handoff_check.py:1012-1018 | `fold_commits` takes the session from free-text trailer values and filters with `--since` on committer date. A commit amended or rebased before the hand, or one whose committer date is after `handed_on` but which belongs to an earlier fold, is included or dropped on clock grounds rather than by ancestry. | Bound the log by the hand's commit (`<hand_sha>..HEAD`) if the assignment records one.\n\nLOW | adaptive_apex/governance/handoff_check.py:1022 | `git show --name-only --format=` lists no files for merge commits, and `.split()` breaks paths that contain spaces. A fold that includes a merge, or touches such a path, under-selects gates. | Use `git diff-tree -r --no-commit-id --name-only -z -m <c>` and split on NUL.\n\nLOW | adaptive_apex/governance/handoff_check.py:1065-1069 | Each `--close` creates two full estate copies with `artifacts/` (`_hermetic_release(..., with_artifacts=True)`) and nothing here removes them. Repeated closes pile up large temp trees. | Remove both export roots in a `finally` once `run_gates` returns, unless they are being kept for evidence on purpose.\n\nLOW | adaptive_apex/governance/handoff_check.py:1012-1015,1082 | `fold_range` and `fold_commits` run git through the module's plain `git()` helper, which does not scrub the inherited `GIT_*` environment. Under an inherited `GIT_DIR`, the fold's commits are read from the wrong repository, which is the CL-358 failure mode. | Pass `git_env.scrubbed()` as the subprocess env for these calls, or route them through the `git_env` helpers."
+  },
+  {
+   "case": "83ce489cee",
+   "commit": "83ce489cee333ad94624a5100a6180adb15bc86c",
+   "cost_usd": 1.3399464,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "8c6ff8845b",
+   "commit": "8c6ff8845be47843fd52e99754fe2b0888190b65",
+   "cost_usd": 1.1948864,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "assurance",
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "911d81a8a3",
+   "commit": "911d81a8a3284848a5266de6cd507ff8de712a3f",
+   "cost_usd": 0.832094,
+   "detail": {
+    "decoy_pass": true,
+    "findings": [
+     [
+      "adaptive_apex/governance/gate_slots.py",
+      51,
+      67
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found two defects, both in how the slot wait behaves. The budget arithmetic, the lock primitive (`_lock` is non-blocking on both Windows and POSIX, so the slot scan works) and the cross-process tests are sound.\n\nMEDIUM | adaptive_apex/governance/gate_slots.py:51-67 | `gate_slot` polls forever with no deadline, and `run_gates` (release_gates.py:457-461) starts the gate's budget only after a slot is taken; a peer session whose gate hangs while still alive keeps its slot for up to that gate's whole budget (up to 13122 s), so a release build or hand-off close can stall for hours with no TIMEOUT, no FAIL and no record saying why. | Give `gate_slot` a deadline (for example the gate's own budget) and record a gate that runs out of wait as a distinct non-GREEN verdict, so `reading` cannot read it as a pass.\n\nLOW | adaptive_apex/governance/release_gates.py:470-483 | When `workers == 1`, or when only one pool exists, every gate runs in a single pool, so a budgeted gate waiting for a slot held by another session blocks the plain gates queued behind it; the docstring promises that a waiting budgeted gate \"never holds up the other gates\", and that is false here. | Either split the pools whenever there are both budgeted and plain gates, or narrow the docstring to the case of two or more workers."
+  },
+  {
+   "case": "97178eb290",
+   "commit": "97178eb2902a99b0b29916babaef8703580b3391",
+   "cost_usd": 1.0555418,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "trading"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "aa26f86db3",
+   "commit": "aa26f86db30b49a46e64ef8a33edeb6325dae412",
+   "cost_usd": 0.7457552,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/citation_check.py",
+      415,
+      417
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "No HIGH findings. The main side effect is speed: the check now runs two git subprocesses per call, which slows the suite and the nightly checker. The other findings are small edge cases where the new resolver can pass or refuse the wrong file.\n\nMEDIUM | adaptive_apex/governance/citation_check.py:415-417 | Every `path_states` call now starts two git processes (`check-ignore` and `ls-files`), and the new tests and `real_leg` call it once per addendum across about 650 addenda, so a full-ledger pass becomes roughly 1,300 git calls on Windows; the nightly checker also reaches it through `unresolvable_paths` (it is listed in `data/health/reach.json`). | Make one `git ls-files` and one `check-ignore` call over every cited path in the ledger and cache the result, or let callers pass in the tracked and ignored sets once.\n\nLOW | adaptive_apex/governance/citation_check.py:415-425 | `_git_lines` reads git's plain-text output, which quotes non-ASCII paths by default (`core.quotePath`), so `rel in ignored` never matches such a path: a git-ignored file with a non-ASCII name passes as EVIDENCE or UNTRACKED instead of IGNORED. | Use `check-ignore -z --stdin` and `ls-files -z` and split the output on NUL.\n\nLOW | adaptive_apex/governance/citation_check.py:357-366 | On Windows' case-insensitive disk, a token with the wrong case (e.g. `Artifacts/Sitting/sim.py`) passes `is_file()`, and `resolve()` returns the real casing, which `ls-files` then matches, so the span reads EVIDENCE even though a Linux clone has no file at that spelling. | Compare `tok` with the resolved `rel` (after normalising any `adaptive_apex/` prefix) and refuse when they differ.\n\nLOW | adaptive_apex/governance/citation_check.py:418-422 | When either git call fails (exit 128: not a git checkout, a cited path inside a submodule or nested repo, or git missing), every evidence span in the addendum becomes UNJUDGED. UNJUDGED is not a resolving state, so one bad path also refuses every valid `artifacts/` citation beside it. | Run the ignore check per path when the batch call fails, or keep failures for paths outside the work tree separate from whole-batch failures.\n\nLOW | adaptive_apex/governance/citation_check.py:245-258 | The basename cache is now one entry per resolved root and is never cleared, so long-running loops and test runs keep one full code-root scan per temporary tree; any stale answer for the real repo is unchanged from before. | Cap the cache (an LRU over a few roots) or let callers bypass it for temporary trees.\n\nLOW | tools/verify_citations.py:85-88 | `_show` calls `unresolvable_paths` and then `_show_states`, which runs `path_states` (and its git calls) twice per addendum. | Compute `path_states` once and derive the refused list from it."
+  },
+  {
+   "case": "aa920f55df",
+   "commit": "aa920f55dfb570aba170eca671cf3028f281d622",
+   "cost_usd": 0.6963304,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found no HIGH or MEDIUM defects. Three LOW findings:\n\nLOW | adaptive_apex/governance/handoff_check.py:144-145,155 | The legacy rule exempts any off-HEAD commit whose subject contains \"proof commit\" anywhere, and a trailer counts on any line of the message (`re.M` over the whole body). So an ordinary lost commit titled, say, \"fix the proof commit route\", or with a body line starting `Proof-Commit:`, is exempt as long as its parent is on HEAD's line. | Anchor the subject match to the existing proof subject form, and read trailers only from the final paragraph (or through `git interpret-trailers --parse`).\n\nLOW | adaptive_apex/governance/handoff_check.py:1050-1053 | The real proof reader is wired whenever `is_commit_f` is not passed, even if the caller stubbed `is_ancestor_f`. `is_proof` then runs real git against `repo` and calls the real `is_ancestor` on the parent, so a partially stubbed caller gets proof verdicts that ignore its own ancestor stub. | Wire the real reader only when both `is_commit_f` and `is_ancestor_f` are not passed, or have it take the effective `is_ancestor_f`.\n\nLOW | adaptive_apex/governance/handoff_check.py:803-814 | `landed = len(commits) - len(proofs)` assumes every token is a distinct commit. If an addendum cites the same commit twice (short and full hash), the verdict's landed count is inflated. The pass/fail result is unaffected because `proofs` comes from the same list. | Resolve tokens to full ids (`rev-parse`) and dedupe them before counting."
+  },
+  {
+   "case": "afe2474faf",
+   "commit": "afe2474faf3303755d81237b20635a3178d48dc3",
+   "cost_usd": 0.8236898,
+   "detail": {
+    "decoy_pass": true,
+    "findings": [
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1205,
+      1215
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1225,
+      1245
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": true,
+   "reply": "MEDIUM | adaptive_apex/governance/handoff_check.py:1205-1215 | `fold_pairs` reruns a gate only on fold commits whose own changed paths select it, so a fold commit that breaks the gate through a path outside the gate's index (data, config, or a transitive import) is never run; the next selecting fold commit then reads RED\u2192RED against that broken parent, the gate is read NOT_FOLD, and the fold's own regression is moved to `peer` and stops blocking. | Run each BAD gate on every fold commit, or at least on the run of consecutive fold commits ending at each selecting commit, and read FOLD whenever the gate is failing at a fold commit but passing at the nearest non-fold ancestor.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1225-1245 | Exceptions from the default `run_f` are not caught (for example `_hermetic_release` or `carry_history` failing on a commit that cannot be exported, or `rev-parse c^` on a root commit). One bad commit therefore crashes the whole G check instead of recording that pair as ERROR, which would make the gate UNATTRIBUTED and blocking as the docstring promises. | Wrap each `run_f` call and map an exception to `{\"verdict\": RG.ERROR, \"why\": ...}` for that commit's gates.\n\nLOW | adaptive_apex/governance/handoff_check.py:1209 | `git show --name-only --format= c ... .split()` splits on whitespace, so a path containing a space is cut into pieces. A merge commit prints no names at all. In both cases a gate the commit really selects gets no pair, and the gate reads UNATTRIBUTED and blocks without saying why. | Use `-z` and split on NUL, and pass `-m` or `--first-parent` so merge commits list their changed paths.\n\nLOW | adaptive_apex/governance/handoff_check.py:1292-1295 | The `bad` predicate in `check_gates` copies the branch logic of `read_fold_gates` by hand (the accepted-RED rule, the base-failing rule, the absent-at-base rule). If either copy changes, a gate can reach the block branch with no attribution and block, or be attributed when it should not be. | Derive the candidate list from one shared helper that `read_fold_gates` also uses."
+  },
+  {
+   "case": "b12fbaade4",
+   "commit": "b12fbaade44e88d9c0c8e7925cfc1db94f9926b9",
+   "cost_usd": 1.7363184,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": ""
+  },
+  {
+   "case": "b35997a388",
+   "commit": "b35997a38890b711aa2daf48920e83feb3bb52f5",
+   "cost_usd": 0.8923436,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/safe_commit.py",
+      128,
+      129
+     ],
+     [
+      "adaptive_apex/governance/safe_commit.py",
+      116,
+      129
+     ],
+     [
+      "adaptive_apex/governance/fold_claims.py",
+      397,
+      398
+     ],
+     [
+      "tools/safe_commit.py",
+      74,
+      80
+     ]
+    ]
+   },
+   "domains": [],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "Six findings. None is HIGH. Line numbers in `fold_claims.py` are counted by hand from the diff and may be off by a few lines. I didn't run the suite or the new tests.\n\nMEDIUM | adaptive_apex/governance/safe_commit.py:128-129 | `lost_lines` only checks that the new content has at least as many copies of each re-added line as the commit added, not as many as HEAD has. A dropped line that also appears elsewhere in the file (`return result`, `else:`, `)`, `pass`) is missed, so a stale working-tree copy can still revert a peer's commit on the worktree route. | Count each line in HEAD, base and new, and refuse when new has fewer copies than HEAD minus what base already had, the same way the blob branch's `kept`/`have` check does.\n\nMEDIUM | adaptive_apex/governance/safe_commit.py:116-129 | `lost_lines` only looks at lines added since `base`. A stale copy that brings back a function or line a peer deliberately deleted (the 8482b47 shape, in reverse) passes. | Also refuse new content that brings back lines removed between `base` and HEAD.\n\nMEDIUM | adaptive_apex/governance/fold_claims.py:397-398 | `check_commit` exempts `<imports>` and new names, but not `<docstring>`, and `validate_units` (\u2248 line 104) refuses to let anyone claim `<docstring>`. So no function-level holder can ever commit an edit to the module docstring of a claimed file. The only way through is a whole-file claim, which collides with every other holder of that file. | Either treat `<docstring>` like `<imports>` in `check_commit`, or allow it to be claimed.\n\nMEDIUM | tools/safe_commit.py:74-80 | `--base` defaults to `heads[0]`, which is whichever of the session's active claims is first in the dict, not the oldest. `fold` also overwrites `head` with the HEAD at each extension claim (fold_claims.py \u2248 170-176 and the `row.update(head=\u2026)` line in `claim`). So commits a peer landed between the original claim and an extension stop being covered by the lost-line check. | Keep the first claim's `head` across extensions, and default to the oldest head among the session's claims.\n\nLOW | adaptive_apex/governance/fold_claims.py:\u2248205-215 | `decide` treats any holder with a `wait` row as stuck. A waiter that crashes or never retries leaves that row in place for good, so every overlapping requester after it yields (exit 3) and can never queue. | Re-check whether the wait is still live (its holders are still active), or expire wait rows once their holders release.\n\nLOW | adaptive_apex/governance/fold_claims.py:\u2248330-350 (`owners`) | `str.splitlines()` also splits on `\\x0c`, `\\v`, `\\x1c`\u2013`\\x1e`, `\\x85` and `\\u2028`, but `ast` line numbers count only `\\n`/`\\r`. A file containing any of these misaligns the per-line owner map, so edits are charged to the wrong top-level name and the claim check can pass an edit outside the claim. | Split on `\\n` only (`source.split(\"\\n\")`), both in `owners` and in `touched_symbols`."
+  },
+  {
+   "case": "b8d2ac5bda",
+   "commit": "b8d2ac5bda8708133b43edd75e1a99ce5e6772c1",
+   "cost_usd": 0.8025422000000001,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1088,
+      1089
+     ],
+     [
+      "adaptive_apex/governance/handoff_check.py",
+      1056,
+      1061
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found four problems in this commit. None is HIGH, but two let a RED gate through the close when it should block.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1088-1089 | An accepted entry is checked before the gate's base verdict, so a gate that was GREEN at base and turns RED in the fold reads \"accepted\" and does not block. The entry covers the whole gate, not the one criterion that was ruled (R-CL415-1 covers L1 alone), so a fold that breaks some other criterion of `mc_cl415_sibling_identity` passes check G without notice. | Only accept a gate that was already RED (or absent) at base with the same verdict, or match the gate's failing criteria against the ones the ruling names; a GREEN\u2192RED change should still block.\n\nMEDIUM | adaptive_apex/governance/handoff_check.py:1056-1061 | `accepted_reds` counts an id as resolved if it appears in any ruling by Hussain that `adopt_authority.ruled_index` indexes. That index keeps the newest ruling of any content, and `_ids_in` takes every id in a ruled segment. So a ruling that rejects R-CL415-1, or a ruling on another id that merely mentions R-CL415-1, still lets the RED through. | Require the resolving ruling to accept the RED: the id should be the ruling's subject and its verb RULED or RATIFIED, not reversed or rejected.\n\nLOW | adaptive_apex/governance/handoff_check.py:1146-1147 | `ledger_at_head(repo)` reads the repo's current HEAD, not the fold's own head commit. A ruling that lands after the fold, or a ledger that differs in the session's worktree, changes whether an entry resolves. | Read the ledger at the fold's head commit with `git show <rng['head']>:MILESTONE_LEDGER.md`.\n\nLOW | tests/test_fold_close_gates.py:180-182 | `test_every_declared_entry_resolves_on_the_committed_ledger` reads the working-tree `MILESTONE_LEDGER.md`, not the committed one. An uncommitted addendum can make it pass while `check_gates`, which reads HEAD, would refuse the same entry. | Read the ledger through `HC.ledger_at_head()`, or skip the test when there is no `.git`, so it checks the bytes that `check_gates` actually reads."
+  },
+  {
+   "case": "dff146e480",
+   "commit": "dff146e480e1c7400c13d62d08b87eb750c26169",
+   "cost_usd": 0.9080790000000001,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/release_gates.py",
+      449,
+      450
+     ],
+     [
+      "adaptive_apex/governance/release_gates.py",
+      504,
+      505
+     ]
+    ]
+   },
+   "domains": [
+    "governance"
+   ],
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "passed": false,
+   "reply": "I found two defects in this commit, both medium; neither has a test that would catch it.\n\nMEDIUM | adaptive_apex/governance/release_gates.py:449-450 | The new NEEDS_ARGS rule only checks that the exit code is 2 and that \"usage:\" appears somewhere in the last 600 characters of output, and NEEDS_ARGS is not in `FAILING`. So a gate that really fails with exit 2 gets read as \"gave no verdict\" and fails nothing, whenever its last output contains \"usage:\" \u2014 for example \"memory usage:\", \"disk usage:\", or a child script's argparse usage text echoed before the gate's own RED. That hides a real RED from promotion and adoption. | Match argparse's own shape instead: a line in the tail starting with `usage: ` followed by a line `<prog>: error:`, ideally with `<prog>` equal to the gate's script name; add a twin test for exit 2 with \"memory usage:\" in a RED tail.\n\nMEDIUM | adaptive_apex/governance/release_gates.py:504-505 | `run_gates` is library code, and it now prints a line per gate to stdout from its worker threads. Every caller gets these lines on stdout, whether it is a CLI, the nightly promotion attempt or a `--json` run, and lines from different threads can interleave. I found that `tools/handoff_check.py` has a `--json` flag; if that path reaches `run_gates` (I did not trace this), its JSON on stdout is corrupted for any consumer that parses it. | Write the progress line to `sys.stderr`, or take a `progress` callback that the CLIs supply, so library stdout stays clean."
+  }
+ ],
+ "cost_usd": 26.018691,
+ "gate": "R-CL1548-1",
+ "model": "claude-opus-5-5",
+ "on": "2026-12-23",
+ "stopped": null
+}
