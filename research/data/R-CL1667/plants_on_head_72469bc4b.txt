@@ -1,0 +1,5 @@
+PASSED tests/test_cl1667_kill_gate_world.py::test_the_live_stop_switch_reader_is_restored
+FAILED tests/test_cl1667_kill_gate_world.py::test_the_gate_measures_the_kill_reading_under_the_ruled_gates
+FAILED tests/test_cl1667_kill_gate_world.py::test_a_foreign_gate_makes_the_world_invalid_and_is_named
+FAILED tests/test_cl1667_kill_gate_world.py::test_green_twin_no_foreign_gate_no_w0
+3 failed, 1 passed in 20.37s

@@ -24,6 +24,18 @@ ARMS, on the same world:
   H3  P1 and P3 false-pass rates > 0.02; P2 error rate > 0.02 (each plant RED).
 
 Run: py -3.14 scripts/mc_cl796_kill_scope.py [--seed N ...]
+
+Dated note, 2026-12-24 (F204 / CL-1667, session A6, research/R-CL1667-kill-gate-world.md):
+three order-path gates ruled after this gate was written hold an order for reasons of their
+own, and the world gave none of them its precondition, so every arm read 0.4406 false-hold and
+0 false-pass (H2 RED, H3's plants blinded): the bar loop's live stop switch (F28 / CL-1085,
+R-CL1085-1, addendum 1911: OFF, every live ENTRY refused), an exit's filled quantity (F268 /
+CL-1180) and the pilot envelope (F268 / CL-1168). The world now carries each precondition
+exactly as the consumer tests do (tests/test_cl796_kill_scope_consumers.py: the switch read ON,
+a stop declared, the ruled envelope file under the root) plus a filled quantity per open
+position; H1-H3, their thresholds and the seeds are unchanged. W0 (new): a hold whose reasons
+name any gate other than the kill switch makes the world INVALID and the gate fails naming
+that gate, so the next ruled gate on this path reads as itself, never as kill over-blocking.
 """
 from __future__ import annotations
 
@@ -71,6 +83,14 @@ STRATEGIES = ("S-A", "S-B", "S-C", "S-D")
 VENUES = ("kraken", "ibkr", "binance")
 INSTRUMENTS = ("BTC-USD.CC", "ETH-USD.CC", "AMD.US", "EURUSD.FOREX", "ISUS")
 INTENTS = 6
+#: CL-1667: each strategy's declared stop and dry order, as a READY T2 record carries them, and the
+#: ruled pilot envelope (the CL-796 consumer tests' values); chosen a priori, they only satisfy the
+#: gates W0 names and are never compared with anything.
+STOP_BPS = 150.0
+NOTIONAL_GBP = 10.0
+FILLED_QTY = 0.001
+ENVELOPE = {"pilot_notional_gbp": 25.0, "max_concurrent_pilots": 40, "pilot_capital_ceiling_gbp": 1000.0}
+KILL_REASON = "kill switch:"
 WORLDS = 600
 CLOSE = dt.datetime(2026, 11, 19, 15, 0, tzinfo=dt.timezone.utc)
 
@@ -100,6 +120,9 @@ def _writer_spelling(rng, scope, sid):
 def world(rng, root: Path):
     data = root / "data"
     data.mkdir(parents=True)
+    # CL-1667 / CL-1168: the ruled pilot envelope, as a real root carries it
+    (data / "tester").mkdir()
+    (data / "tester" / "t2_envelope_v1.json").write_text(json.dumps(ENVELOPE), encoding="utf-8")
     gp = data / "kill_switch.json"
     g = "ok" if rng.random() < P_GLOBAL_OK else rng.choice(("false", "missing", "corrupted"))
     if g == "ok":
@@ -153,19 +176,38 @@ def _raw_reading(gp):
 
 
 def _held(root, decs, prior, reading):
-    ready = {"status": {d["strategy_id"].split("|", 1)[0]: {"state": bo.T2_READY}
-                        for d in decs}}
-    rows = lb.order_step(root, decs, {"position": dict(prior)}, live_act=True,
+    # CL-1667: a READY record declares its stop (CL-1085) and dry order; an open position
+    # carries the quantity its entry filled (CL-1180)
+    ready = {"status": {d["strategy_id"].split("|", 1)[0]: {
+        "state": bo.T2_READY, "stop_bps": STOP_BPS, "dry_order": {"notional_gbp": NOTIONAL_GBP}}
+        for d in decs}}
+    qty = {k: FILLED_QTY for k, v in prior.items() if v == 1}
+    rows = lb.order_step(root, decs, {"position": dict(prior), "live_qty": qty}, live_act=True,
                          t2_status=ready, kill_switch=reading,
                          live_root_verdict={"ok": True}, send=lambda p: [])
-    return {r["strategy_id"]: r["state"] == bo.HELD for r in rows if r["module"] == "order"}
+    held = {r["strategy_id"]: r["state"] == bo.HELD for r in rows if r["module"] == "order"}
+    foreign = [x for r in rows if r["module"] == "order" and r["state"] == bo.HELD
+               for x in r["reasons"] if not str(x).startswith(KILL_REASON)]
+    return held, foreign
 
 
-def run(seed: int) -> dict:
+def _switch_on(sender, path=None):
+    """CL-1667: the bar loop's live stop switch read ON for the gate's worlds, as the consumer
+    tests read it; the switch itself is tested in tests/test_cl1085_live_stops.py."""
+    from adaptive_apex.runtime import live_stops
+    return live_stops.Switch(sender, True, "gate: ON (mc_cl796, CL-1667)")
+
+
+def run(seed: int, worlds=None) -> dict:
+    worlds = WORLDS if worlds is None else int(worlds)   # read at call time, so a test may shrink it
     rng = random.Random(seed)
     tally = {a: {"n": 0, "false_pass": 0, "false_hold": 0} for a in ("SHIP", "P1", "P2", "P3")}
     fails = []
+    foreign_n, foreign_why = 0, {}
     here = os.getcwd()
+    from adaptive_apex.runtime import live_stops
+    real_switch = live_stops.read_switch
+    live_stops.read_switch = _switch_on
     # the ruled 0.3 s re-read (CL-268) is SLEPT by `kill_switch.time.sleep`;
     # the gate keeps the re-read and skips only the wait, for every arm alike
     real_time = ksm.time
@@ -174,7 +216,7 @@ def run(seed: int) -> dict:
         cwd = Path(td) / "cwd"
         (cwd / "data").mkdir(parents=True)
         try:
-            for w in range(WORLDS):
+            for w in range(worlds):
                 root = Path(td) / f"w{w}"
                 gp, decs, prior, truth = world(rng, root)
                 # P2's cwd switch: the opposite of the root's GLOBAL reading
@@ -190,7 +232,10 @@ def run(seed: int) -> dict:
                     "P3": _raw_reading(gp),
                 }
                 for arm, reading in arms.items():
-                    held = _held(root, decs, prior, reading)
+                    held, foreign = _held(root, decs, prior, reading)
+                    foreign_n += len(foreign)
+                    for x in foreign:
+                        foreign_why[str(x)[:100]] = foreign_why.get(str(x)[:100], 0) + 1
                     for sid, want in truth.items():
                         got = held[sid]
                         t = tally[arm]
@@ -202,19 +247,27 @@ def run(seed: int) -> dict:
         finally:
             os.chdir(here)
             ksm.time = real_time
+            live_stops.read_switch = real_switch
     rate = {a: {"false_pass": t["false_pass"] / t["n"], "false_hold": t["false_hold"] / t["n"]}
             for a, t in tally.items()}
+    head = []
+    if foreign_n:
+        top = sorted(foreign_why.items(), key=lambda kv: -kv[1])[:3]
+        head.append(f"W0: world INVALID: {foreign_n} hold reason(s) name a gate other than the kill "
+                    f"switch, so H1-H3 do not measure the kill reading: {top}")
     if tally["SHIP"]["false_pass"]:
-        fails.insert(0, f"H1: SHIP sent {tally['SHIP']['false_pass']} held order(s)")
+        head.append(f"H1: SHIP sent {tally['SHIP']['false_pass']} held order(s)")
     if tally["SHIP"]["false_hold"]:
-        fails.insert(0, f"H2: SHIP held {tally['SHIP']['false_hold']} order(s) no stop names")
+        head.append(f"H2: SHIP held {tally['SHIP']['false_hold']} order(s) no stop names")
     for arm in ("P1", "P3"):
         if not rate[arm]["false_pass"] > 0.02:
-            fails.append(f"H3: plant {arm} false-pass {rate[arm]['false_pass']:.4f}, not RED")
+            head.append(f"H3: plant {arm} false-pass {rate[arm]['false_pass']:.4f}, not RED")
     p2 = rate["P2"]["false_pass"] + rate["P2"]["false_hold"]
     if not p2 > 0.02:
-        fails.append(f"H3: plant P2 error {p2:.4f}, not RED")
-    return {"seed": seed, "worlds": WORLDS, "intents": tally["SHIP"]["n"],
+        head.append(f"H3: plant P2 error {p2:.4f}, not RED")
+    # CL-1667: the invariant lines first, so a long world list never cuts them off
+    fails = head + fails
+    return {"seed": seed, "worlds": worlds, "foreign_holds": foreign_n, "intents": tally["SHIP"]["n"],
             "tally": tally, "rates": {a: {k: round(v, 4) for k, v in r.items()}
                                       for a, r in rate.items()},
             "fails": fails[:20], "PASS": not fails}
