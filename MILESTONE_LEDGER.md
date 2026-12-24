@@ -134398,3 +134398,18 @@ LEFTOVERS:
 - ML for creation's learning (supervised, reinforcement), four steps against the current allocator and the no-learning control — `CL-1652`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2039 — R-CL1652-1 (CL-1652) RULED by Hussain: a LIVE no-learning control at 35% of creation's looks, the learning arm at 65%, monitored weekly, the split changed by tier on analysis; starting high and working down (F283, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A2's four-step note `research/R-CL1652-1-learning-efficacy.md`, READY on `tools/ask_readiness.py` (prereg b18288d0, module afe7f03c UNWIRED, gate deb94dc8 alone, results 8501b971). Put to him in plain words: the former "learning is improving" GREEN graded the focus arms against their own leftovers and said "learning works" in 12.5-24.5% of no-help worlds (A2 has since read it UNMEASURED, CL-1656); the honest test keeps a share of looks seeded at random as a no-learning control; at about 2.8 finds per 21-day phase a 20% control reaches about 80% power near phase 16 (about eleven months, analytic, stated as understated) at about a fifth of finds; options (1) live control at 20%, (2) planted-world test only, (3) both, planted first (recommended). His answer, verbatim: "20% is too low of a thrshold lt's start from high and work our way down if it doesnt work up to our expecation. since both are their own ways of creating strategy, we should start from a level playing field. the learning group should get 65% and non learning should get 35% and we monitor the prformance on weekly basis and change tiers based on analysis".*
+
+RULINGS: R-CL1652-1 (CL-1652) — RULED by Hussain, 2026-12-24: *"the learning group should get 65% and non learning should get 35% and we monitor the prformance on weekly basis and change tiers based on analysis"* (a live no-learning control at 35% of creation's looks, seeded at random, against a learning arm at 65%; performance compared weekly and the split moved by tier on that analysis, starting high and working down "if it doesnt work up to our expecation". This re-sizes the ratified shadow slice's share, its rule kept. Engineering also builds the planted-world test, which spends no looks. The weekly tier-change rule, and what "expectation" means numerically, is the part still open: it returns to him designed so that weekly looks at a low find rate do not move the split on noise.)
+
+**Basis.** 65/35 is his figure, chosen a priori by him ("a level playing field" between two ways of creating strategy). Stated with it: at about 2.8 finds per 21-day phase (derived from data, A2's step 1), a weekly comparison sees about one find a week in total, so the tier rule must be sequential and pre-registered.
+
+LEFTOVERS:
+- wire the 65/35 seeded control into the creation daemon's allocation, and the weekly comparison report — `CL-1652`
+- the weekly tier-change rule (sequential, pre-registered) and the expectation it tests, returned to him — `CL-1652`
+- the planted-world learning test — `CL-1652`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
