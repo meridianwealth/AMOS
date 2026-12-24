@@ -309,7 +309,7 @@ seeds 1655, 20261225 and the fresh 3073152000. The record is
 |---|---|---|
 | **J = O2' + K1 (recommended)** | **2.42% / 2.45% / 2.49%** | holds |
 | O0 + K1 (narrower hold alone) | 6.65% / 6.53% / 6.84% | fails (reported, not required) |
-| O2' + K3 (fill wait cut to 8 s) | 32.4% / 32.5% / 32.7% | reds, as registered |
+| O2' + K3 (fill wait cut to 8 s) | ~~32.4%~~ 32.3% / 32.5% / 32.7% | reds, as registered |
 | O2' + K0 (R-CL1334-1 alone) | 58.5% / 58.5% / 59.0% | reds, as registered |
 | O0 + K0 (today) | 68.8% / 69.3% / 69.7% | reds, as registered |
 
@@ -395,7 +395,7 @@ as re-committed, on seeds 1655, 20261225 and the fresh 1912681424. The record is
 |---|---|---|
 | **J = O2' + K1 (recommended)** | **2.42% / 2.45% / 2.56%** | holds |
 | O0 + K1 | 6.65% / 6.53% / 7.06% | fails (reported) |
-| O2' + K3 | 32.4% / 32.5% / 32.6% | reds, as registered |
+| O2' + K3 | ~~32.4%~~ 32.3% / 32.5% / 32.6% | reds, as registered |
 | O2' + K0 | 58.5% / 58.5% / 58.6% | reds, as registered |
 | O0 + K0 (today) | 68.8% / 69.3% / 69.2% | reds, as registered |
 
@@ -426,3 +426,23 @@ and `data/tester/probe_runs.jsonl` (no send timings).
 gate agree on J. They disagree only on whether Kraken's `hold_trade` nets a resting order. The
 venue's text does not say, and the full hold does not cure it (resting ratio 1.00). It is carried
 as a LEFTOVER to confirm at the first live Kraken order.
+
+## Dated note, 2026-12-24: two corrections from the record checks (session A3)
+
+* **A rounding error, struck in place in sections 7 and 9.** `tools/verify_claims.py` found seed
+  1655's O2' + K3 loss written as 32.4%. The record reads 0.32345, which is 32.3%. No verdict
+  moves: H1's bar is 5%.
+* **The sources of step 2 are NOT USED under Hussain's full-text rule (addendum 1833).**
+  `tools/refetch_check.py` graded all three rows SUMMARY-ONLY. I read them through a fetch agent's
+  quoted report, not the pages themselves, and the re-fetch says the CERT page's EX0 wording was
+  truncated. The three rows are: Kraken BalanceEx
+  (https://docs.kraken.com/api/docs/rest-api/get-extended-balance), CERT LCK09-J
+  (https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/rules/locking-lck/lck09-j)
+  and MITRE CWE-367 (https://cwe.mitre.org/data/definitions/367.html). Their citations go to
+  amos-assistant. **No claim rests on them.** Step 2 already found no A source and let the rows
+  only shape the design. The recommendation stands on the code audit (section 1: every check T2
+  acts on stays inside the narrower hold; the pilot book counts T2's order from its pre-send
+  intent; the journal has its own lock) and on the gate (runs 1 and 2). The one open point,
+  whether Kraken's `hold_trade` nets a resting order, was never settled by the venue's text, and
+  the gate shows the full hold does not cure it. It stays a LEFTOVER for the first live Kraken
+  order.

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1655-1-t2-lock-hold.md",
+ "rows": [
+  {
+   "key": "791a26195f49b337",
+   "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/rules/locking-lck/lck09-j",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes via summary; EX0 truncated, full wording unseen",
+   "run": "ed8fd06e-2759-4c07-9732-bc3b73703518"
+  },
+  {
+   "key": "9d4a51a369ef401b",
+   "url": "https://docs.kraken.com/api/docs/rest-api/get-extended-balance",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes and hold_trading seen only via fetch-tool summary",
+   "run": "ed8fd06e-2759-4c07-9732-bc3b73703518"
+  },
+  {
+   "key": "bcd8ef67fbc90504",
+   "url": "https://cwe.mitre.org/data/definitions/367.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Title and three quotes seen only via summary",
+   "run": "ed8fd06e-2759-4c07-9732-bc3b73703518"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ed8fd06e-2759-4c07-9732-bc3b73703518",
+   "cost_usd": 0.09974679999999998,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
