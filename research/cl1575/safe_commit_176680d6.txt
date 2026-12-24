@@ -1,0 +1,22 @@
+base: 7e32f2df0 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7e32f2df0
+  MILESTONE_LEDGER.md  +43 -0  from worktree
+    bytes 13,446,808 -> 13,450,487, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  research/R-CL1575-arb-usd-identity.md  +39 -0  from worktree
+    bytes 6,927 -> 10,199, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1575/measure_collisions.out  +23 -0  from worktree
+    bytes 0 -> 2,283, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1575/measure_collisions.py  +36 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::PARK_SPAN, module::daily, module::recs, module::root, module::rows  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::PARK_SPAN, module::daily, module::recs, module::root, module::rows]
+    bytes 0 -> 2,282, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1575/safe_commit_vault.txt  +5 -0  from worktree
+    bytes 0 -> 344, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1575/settle_cl1575.py  +55 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::NOTE_1612, module::V  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::NOTE_1612, module::V]
+    bytes 0 -> 3,816, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 176680d61a663a3402ef4dcd1b0221683b765d32 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  this tree: fast-forwarded to 176680d61
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/R-CL1575-arb-usd-identity.md: MERGED
+  shared tree research/cl1575/measure_collisions.out: CREATED
+  shared tree research/cl1575/measure_collisions.py: CREATED
+  shared tree research/cl1575/safe_commit_vault.txt: CREATED
+  shared tree research/cl1575/settle_cl1575.py: CREATED

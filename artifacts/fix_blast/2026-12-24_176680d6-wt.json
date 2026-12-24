@@ -1,0 +1,36 @@
+{
+ "after": "working tree",
+ "after_run": {
+  "rc": 0,
+  "seconds": 2316.2,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 2395.1,
+  "stderr_tail": ""
+ },
+ "after_sha": null,
+ "appeared": [],
+ "base": "176680d6",
+ "base_sha": "176680d61",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4542.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/handoff_check.py",
+  "tests/test_cl1576_close_reads_ruled_acts.py (untracked)"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 784,
+ "questions_before": 784,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

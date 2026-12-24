@@ -1,0 +1,3 @@
+FIX BLAST 176680d61 -> working tree, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 4542.4s, after rc=0 2316.2s)
+  code differing from 176680d61: adaptive_apex/governance/handoff_check.py, tests/test_cl1576_close_reads_ruled_acts.py (untracked)
+written: C:\dev\AdaptiveApex\wt-A13\artifacts\fix_blast\2026-12-24_176680d6-wt.json

@@ -841,6 +841,37 @@ def _row_home(row: str, state, clusters) -> Tuple[Optional[str], Optional[dict]]
     return home, ev
 
 
+def check_ruled_acts(rows: Sequence[str], *, repo: Path = REPO, ledger: str = "",
+                     acts_f=None) -> Tuple[bool, str]:
+    """F345 / CL-1576 (addendum 1557 LEFTOVERS): part of check R. The declared held switches on `rows`
+    (`ruled_acts.owed_by_rows`, read over `repo` against the `ledger` the close reads) fail R when one is
+    UNAPPLIED (its ruling is recorded and the literal still reads held) or MISSING (the literal is gone: the
+    registry is stale), the two states on which `tools/ruled_acts.py --cluster` exits 1. Each is named with the
+    act it owes. HELD, ON_CONDITION and APPLIED owe nothing at the close.
+
+    Returns (ok, detail); detail is "" when no switch sits on these rows, so R's line is unchanged for the many
+    clusters with none. A census that cannot be read is SAID ("ruled acts UNREAD") and does not by itself refuse,
+    as with R's other attribution legs (CL-890, CL-961): never read as "no act owed". `acts_f(rows, root,
+    ledger_text)` is the seam; by default the module attribute is looked up at call time."""
+    try:
+        if acts_f is None:
+            from adaptive_apex.governance import ruled_acts as _RA
+            readings = _RA.owed_by_rows(rows, str(repo), ledger)
+        else:
+            readings = acts_f(rows, str(repo), ledger)
+    except Exception as exc:                                    # noqa: BLE001 - named, never read as none owed
+        return True, f"ruled acts UNREAD ({type(exc).__name__}: {exc}); run tools/ruled_acts.py --rows " \
+                     + ",".join(rows)
+    if not readings:
+        return True, ""
+    owed = [r for r in readings if r.state in ("UNAPPLIED", "MISSING")]
+    lines = [r.line().split("; owner ")[0] for r in (owed or readings)]
+    if owed:
+        return False, (f"ruled act(s) owed on this hand's rows (CL-1045's census; the act is this hand's, "
+                       f"`tools/ruled_acts.py --cluster` exits 1): " + " | ".join(lines))
+    return True, f"ruled acts: none owed ({len(readings)} declared switch(es) read)"
+
+
 def check_rows(c, a, live: set, clusters: Dict[str, object],
                state: Optional[Dict[str, list]] = None, *, copy_notes: Optional[Dict[str, str]] = None,
                copies_unread: str = "", orphans: Optional[List[dict]] = None) -> Tuple[bool, str]:
@@ -2404,7 +2435,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            gates_at: Optional[str] = None, static_tests: bool = False, phase_f=None,
            copies_f=None, orphans_f=None, fold_f=None, book_f=None,
            submitted_at: Optional[str] = None, submitted_t: Optional[str] = None,
-           three_point_f=None) -> dict:
+           three_point_f=None, acts_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}.
 
@@ -2474,7 +2505,12 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     copies_unread = "; ".join(x for x in (copies_unread, orphans_unread) if x)
     checks["R"] = check_rows(c, a, live, clusters, state, copy_notes=copy_notes, copies_unread=copies_unread,
                              orphans=orphans)
-    checks["B"] = ((cluster in done), "board DONE" if cluster in done
+    # F345 / CL-1576: the acts a recorded ruling owes on R's own rows (the board's and the hand's) refuse R too
+    acts_rows = sorted({"CL-" + str(r).replace("CL-", "") for r in tuple(getattr(c, "rows", ())) + tuple(a.all_rows)})
+    acts_ok, acts_why = check_ruled_acts(acts_rows, repo=repo, ledger=ledger, acts_f=acts_f)
+    if acts_why:
+        checks["R"] = (checks["R"][0] and acts_ok, f"{checks['R'][1]}; {acts_why}")
+    checks["B"] =((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
     records = handoff_rows if handoff_rows is not None else AS.handoffs(root)
     block = closing_addendum(ledger, cluster, a.handed_on,

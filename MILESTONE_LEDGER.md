@@ -134326,3 +134326,47 @@ LEFTOVERS:
 FILES. fe580568: `adaptive_apex/research/complexity_record.py` (new), `scripts/complexity_profile.py` (new), `scripts/loop_background.py`, `tests/test_cl1315_complexity_record.py` (new), `research/R-CL1315-complexity-penalty.md` (new), `research/data/R-CL1315/`. Vault 78411166: `05-build/open-items.md` (CL-1315 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1315), `research/data/R-CL1315/safe_commit_build.out`, `research/data/R-CL1315/safe_commit_vault.out`.
 
 *Dated correction, 2026-12-24 (session A15): one LEFTOVERS tag above is struck. `tools/handoff_check.py` check L read it under FIX_DRILL's 2026-10-13 rule 1(a): CL-1315's Where cell names `adaptive_apex/research/parameter_plateau.py`, `adaptive_apex/research/robustness_gate.py` and `adaptive_apex/research/creation_feedback.py`, and build fe580568 changed none of them on purpose: the count is recorded on the judged row in `scripts/loop_background.py` `judge_survivor` through the new `adaptive_apex/research/complexity_record.py`, which reuses `parameter_plateau.discover_axes` unchanged, and no gate in `robustness_gate.py` reads it (a penalty there would move a verdict, which this build does not do). So the fix cannot be shown inside the build's own diff, and its tag is the bare id, as in the 2026-12-22 correction under CL-779 (A12). Nothing else moves.*
+
+## Addendum 2036 — F345 / CL-1576 BUILT: the close's check R reads the acts a recorded ruling owes on the hand's rows, and refuses while one is UNAPPLIED or MISSING (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1576 carried CL-1045's leftover (addendum
+1557 LEFTOVERS: "tools/handoff_check.py does not yet refuse a close while tools/ruled_acts.py --cluster exits 1").
+
+**The gap (R3).** `adaptive_apex/governance/ruled_acts.py` reads, per declared held switch, whether a recorded
+ruling still owes its act, and says of itself "It flips nothing and refuses nothing". No reader at the close
+consumed it (`git grep ruled_acts`: only `tools/ruled_acts.py` and `tools/record_ruling.py`), so a cluster could
+close with a ruled switch still held and the census then listed the act under "NO OPEN HAND".
+
+**The build.** `adaptive_apex/governance/handoff_check.py`: new `check_ruled_acts(rows, repo, ledger, acts_f)`,
+called by `verify` over R's own rows (the board's and the hand's) and ANDed into check R. UNAPPLIED and MISSING
+fail R and name the act (file::literal, the ruled value, the held test to retire); HELD, ON_CONDITION and
+APPLIED owe nothing; a hand with no declared switch leaves R's line unchanged; a census that cannot be read is
+said ("ruled acts UNREAD") and does not by itself refuse, as with R's CL-890 and CL-961 legs. What it does that
+the check did not require: names the act, refuses a stale registry (MISSING), reads a row moved in by a hand.
+
+**Measured on our stores** (`tools/ruled_acts.py` in the shared tree, 2026-12-24): 0 of 9 declared switches owe
+an act, so no queued close is refused today.
+
+**Proof.** `tests/test_cl1576_close_reads_ruled_acts.py`: plants (unapplied act named, missing switch refused,
+unread census said, rows read are board plus hand); twin (APPLIED, HELD, ON_CONDITION pass). On HEAD 176680d6:
+5 collected, 4 failed (the plants), 1 passed (`research/cl1576/plants_on_head_176680d6.txt`). Built, with
+`tests/test_cl961_fold_orphans.py`, `tests/test_f91_session_accountability.py` and
+`tests/test_cl1045_ruled_acts.py`: 152 collected, 152 passed; after sync onto 0ccf1a90, the plant file 5/5.
+Focused (`tools/suite_time.py focused --paths`, 55 files): focused: 848 collected, 848 passed
+(`research/cl1576/focused_build.txt`). `scripts/fix_blast.py --base 176680d6`: 0 moved beyond noise, 0 appeared,
+0 vanished (`artifacts/fix_blast/2026-12-24_176680d6-wt.json`, `research/cl1576/blast.txt`).
+
+Note `research/R-CL1576-close-reads-ruled-acts.md`.
+
+LEFTOVERS:
+- a ruled BUILD (not a literal) still has no byte the census reads, so the close cannot refuse on it — `LIMIT — CL-1045's stated limit; owned by the row's cluster`
+- the refusal is live for closes once a release carrying this commit is adopted — `LIMIT — adoption is Hussain's act`
+
+RULINGS: none yet. None raised: engineering, an existing reading wired into the close.
+
+Tests: tests/test_cl1576_close_reads_ruled_acts.py 5 collected, 5 passed; focused: 848 collected, 848 passed.
+
+FILES. `adaptive_apex/governance/handoff_check.py` (`check_ruled_acts`, `verify`);
+`tests/test_cl1576_close_reads_ruled_acts.py`; `research/R-CL1576-close-reads-ruled-acts.md`; `research/cl1576/`;
+`artifacts/fix_blast/2026-12-24_176680d6-wt.json`; `research/cl1575/safe_commit_176680d6.txt` (CL-1575's landing
+record); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1576's Status cell).

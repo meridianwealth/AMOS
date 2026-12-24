@@ -1,0 +1,8 @@
+
+tests\test_cl1576_close_reads_ruled_acts.py:88: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1576_close_reads_ruled_acts.py::test_plant_an_unapplied_act_on_the_hands_row_refuses_the_close_and_names_the_act
+FAILED tests/test_cl1576_close_reads_ruled_acts.py::test_plant_a_missing_switch_refuses_the_close
+FAILED tests/test_cl1576_close_reads_ruled_acts.py::test_plant_an_unreadable_census_is_said_never_read_as_none
+FAILED tests/test_cl1576_close_reads_ruled_acts.py::test_twin_the_switches_read_are_the_rows_r_reads
+4 failed, 1 passed in 4.58s
