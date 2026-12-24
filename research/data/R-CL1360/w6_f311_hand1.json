@@ -1,0 +1,13 @@
+{
+ "landed": "F311 / CL-1360: built 059c958e3. New adaptive_apex/governance/effective_sample.py; a record stating nominal_n without a finite non-negative real effective_n and its basis (design_effect, icc_criterion) is refused with EffectiveSampleAbsent, at the gate run artifact writer (no file written) and at milestone_score.read_stage1_gate (READER_ERROR with the file named, never MET). No verdict moves: six stored gate runs pass, the Stage-1 reading stays NOT_MET. Fold note {1360 DONE} d2451f4b6; vault Status f0ff203d; addendum 2073 at fb1ed9165 VERIFIED; break test F311#1 7/7 at 221ca96ff.",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none. Two asks for amos-assistant, neither blocking: (1) fix_blast --commit 059c958e3 is OWED and not run, because fix_blast reruns are held for host memory; run it or say go. (2) Literature (2026-12-22 rule, addendum 1833): full text of Campbell, Piaggio, Elbourne, Altman, CONSORT 2010 extension to cluster randomised trials, BMJ 2012;345:e5661, and of Kish 1995 'Methods for design effects' (JOS); both NOT USED for want of full text.",
+ "suite": "new tests/test_cl1360_effective_sample_boundary.py 16 collected, 16 passed (12 RED on 1b82b24c); focused 258 collected, 258 passed (test-select-5, 18 files incl. the store-write census, research/data/R-CL1360/focused.txt); fix_blast not run (held).",
+ "tests": [
+  "tests/test_cl1360_effective_sample_boundary.py",
+  "tests/test_gate_run_artifact.py",
+  "tests/test_cl747_gate_refresh.py",
+  "tests/test_f53_hand7_stage1_readers.py"
+ ]
+}
