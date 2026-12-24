@@ -1,0 +1,3 @@
+Read-only 2026-12-24 by A15: lines of the live root's data/health/shadow_exit_answers.jsonl naming HC.release.promotion (grep -c), then its total rows.
+0
+1

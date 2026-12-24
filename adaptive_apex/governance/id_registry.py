@@ -3718,6 +3718,9 @@ CL_DISPOSITION: dict = {
     "1632": FOLDED_DONE,
     "1635": FOLDED_DONE,
     "1636": FOLDED_DONE,
+    # F119 (session A15): CL-1302 built 5e06961e (addendum 2000); CL-1303 built f962cf6f (session A10, addendum 1785)
+    "1302": FOLDED_DONE,
+    "1303": FOLDED_DONE,
 }
 
 

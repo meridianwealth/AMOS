@@ -3143,6 +3143,8 @@ FOLDED_CL_IDS = frozenset({
     "1632",  # FOLDED_DONE - a released WAITING claim tells the claims behind it (F252, 86cc60f2, addendum 1983)
     "1635",  # FOLDED_DONE - a hand made by the assistant is a hand to launch onto (F252, bd52486d, addendum 1983)
     "1636",  # FOLDED_DONE - a vanished builder holding a hand is flagged and restarted (F252, bd52486d + cbc4e4f8, addendum 1983)
+    "1302",  # FOLDED_DONE - a loop's first error episode on a release names the adoption and the rollback check (F119, 5e06961e, addendum 2000)
+    "1303",  # FOLDED_DONE - the rollback drill, HC.release.rollback (F119, f962cf6f, session A10, addendum 1785)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

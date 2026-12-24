@@ -633,3 +633,5 @@ or policy moves, so no new trial is counted.
 **Agreement (step 15):** the code (one `current`), the stores (M5 replayed live, attributed) and the ruling (O5''
 with its wording) agree. The one disagreement is the one section 9 carries: the attribution rests on the temporal
 leg alone.
+
+**Simulation leg:** scripts/mc_cl1302_2_named_release.py (run 2, GREEN; run 1 scripts/mc_cl1302_adopt_attribution.py RED), declared by path on 2026-12-24 (A15) for tools/verify_citations.py's R-24 leg reader; sections 6 and 9 carry the runs.

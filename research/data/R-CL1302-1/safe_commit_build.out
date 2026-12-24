@@ -1,0 +1,41 @@
+base: 898ae6348 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7c4a2f614
+  adaptive_apex/alerts/rules.py  +13 -5  from worktree  touches loop_recorded_error
+    bytes 97,220 -> 97,690, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/rollback_drill.py  +9 -0  from worktree  touches module::SHADOW_SCOPE  [new: module::SHADOW_SCOPE]
+    bytes 14,205 -> 14,800, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/loop_error.py  +147 -31  from worktree  touches <docstring>, <imports>, Adoption, LoopErrorRun, _release_of, _rows_backward, adopted_on, adoption_line, attribute, first_on_release, loop_error_runs, module::ROLLBACK_CHECK, open_error_run  [new: Adoption, _release_of, _rows_backward, adopted_on, adoption_line, attribute, first_on_release, module::ROLLBACK_CHECK]
+    bytes 7,088 -> 12,957, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/loop_stages.py  +15 -7  from worktree  touches cap_for_recorded_failure, grade
+    bytes 41,763 -> 42,190, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1302-1-staged-adoption.md  +116 -0  from worktree
+    bytes 44,460 -> 52,750, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/focused_build.txt  +80 -0  from worktree
+    bytes 0 -> 6,894, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/live_attribution_898ae634.txt  +4 -0  from worktree
+    bytes 0 -> 371, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/plants_on_head_898ae634.txt  +215 -0  from worktree
+    bytes 0 -> 13,580, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/worst_case_scan_creation.txt  +2 -0  from worktree
+    bytes 0 -> 397, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_background.py  +7 -1  from worktree  touches mark
+    bytes 365,091 -> 365,519, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1302_adopt_attribution.py  +227 -0  from worktree  touches <docstring>, <imports>, _clean, _err, _root, _runs, _script, _writes_release, module::<assign>, module::FABRIC, module::M5, module::PROGRESS_WRITERS, module::REPO, module::STATE, test_adopt_day_unread_is_said_never_guessed, test_attribute_leaves_the_tail_reading_unchanged, test_pin_every_standing_loop_progress_writer_stamps_the_release, test_plant_creation_progress_rows_carry_the_release, test_plant_first_episode_many_clean_cycles_after_the_adopt_is_attributed, test_plant_m5_first_episode_on_the_new_release_is_attributed, test_plant_the_census_cap_names_the_first_episode, test_plant_the_page_names_the_first_episode_and_the_rollback_readiness, test_plant_the_shadow_pair_says_what_it_does_not_read, test_twin_a_fault_crossing_an_adopt_is_not_attributed, test_twin_a_run_on_an_older_release_than_the_newest_row_is_not_attributed, test_twin_a_second_episode_on_one_release_is_not_attributed, test_twin_an_earlier_crossing_episode_does_not_take_the_first_place, test_twin_an_earlier_episode_at_the_start_of_the_file_counts, test_twin_rows_without_a_release_are_never_attributed, test_twin_the_census_cap_of_an_unattributed_run_is_as_before, test_twin_the_page_of_a_second_episode_names_no_adoption  [new: <docstring>, <imports>, _clean, _err, _root, _runs, _script, _writes_release, module::<assign>, module::FABRIC, module::M5, module::PROGRESS_WRITERS, module::REPO, module::STATE, test_adopt_day_unread_is_said_never_guessed, test_attribute_leaves_the_tail_reading_unchanged, test_pin_every_standing_loop_progress_writer_stamps_the_release, test_plant_creation_progress_rows_carry_the_release, test_plant_first_episode_many_clean_cycles_after_the_adopt_is_attributed, test_plant_m5_first_episode_on_the_new_release_is_attributed, test_plant_the_census_cap_names_the_first_episode, test_plant_the_page_names_the_first_episode_and_the_rollback_readiness, test_plant_the_shadow_pair_says_what_it_does_not_read, test_twin_a_fault_crossing_an_adopt_is_not_attributed, test_twin_a_run_on_an_older_release_than_the_newest_row_is_not_attributed, test_twin_a_second_episode_on_one_release_is_not_attributed, test_twin_an_earlier_crossing_episode_does_not_take_the_first_place, test_twin_an_earlier_episode_at_the_start_of_the_file_counts, test_twin_rows_without_a_release_are_never_attributed, test_twin_the_census_cap_of_an_unattributed_run_is_as_before, test_twin_the_page_of_a_second_episode_names_no_adoption]
+    bytes 0 -> 10,962, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/rollback_drill.py  +2 -1  from worktree  touches cmd_run
+    bytes 6,022 -> 6,115, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 38 module(s), 54.3 s
+COMMITTED 5e06961ef77b88fa3ffbfa1a2bc5015876d0a9a8 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 5e06961ef
+  shared tree adaptive_apex/alerts/rules.py: MERGED
+  shared tree adaptive_apex/governance/rollback_drill.py: MERGED
+  shared tree adaptive_apex/health/loop_error.py: MERGED
+  shared tree adaptive_apex/health/loop_stages.py: MERGED
+  shared tree research/R-CL1302-1-staged-adoption.md: MERGED
+  shared tree research/data/R-CL1302-1/focused_build.txt: CREATED
+  shared tree research/data/R-CL1302-1/live_attribution_898ae634.txt: CREATED
+  shared tree research/data/R-CL1302-1/plants_on_head_898ae634.txt: CREATED
+  shared tree research/data/R-CL1302-1/worst_case_scan_creation.txt: CREATED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree tests/test_cl1302_adopt_attribution.py: CREATED
+  shared tree tools/rollback_drill.py: MERGED

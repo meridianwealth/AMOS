@@ -132748,3 +132748,71 @@ LEFTOVERS:
 RULINGS: none yet. CL-1603 needs no ruling (eng); no number moved in a decision path (the act keys on the process table).
 
 FILES. `MILESTONE_LEDGER.md` (this addendum), `adaptive_apex/governance/fold_notes/F247-CLAIM-RULING-CHECK-NEW-CLUSTER.json` (1603 DONE), `research/data/R-CL1603/fix_blast.txt`, `research/data/R-CL1603/fix_blast.json`.
+
+## Addendum 2000 — F119 / CL-1302 BUILT at 5e06961e: a loop's first error episode on a release is paged and census-capped naming the adoption and the rollback readiness, creation's rows carry the release, and the shadow pair says what it does not read (R-CL1302-1, RULED); CL-1303 folded; CL-1298 still waits on its reader's answer (session A15, worktree wt-A15, 2026-12-24)
+
+*Session A15, worktree wt-A15. Cluster F119-S28-RELEASE-FLOW#9, rows CL-1298, CL-1302, CL-1303. Note `research/R-CL1302-1-staged-adoption.md`, section 11, which carries the drill's build leg.*
+
+**The ruling built.** R-CL1302-1 was RULED by Hussain on 2026-12-22 (addendum 1863, *"ys"*):
+- O5'' with its wording ("first error episode on release X (adopted D)", never "caused by X");
+- the shadow on request (O3), kept as wording;
+- no required shadow (O2) and no partial adoption (O4), so adopt is unchanged;
+- it depends on R-CL1248-1.
+
+**The claim, with its file and quote (R4).** `tools/release.py` line 52 says adopt is *"current and previous swap. Same mechanism, one word"*: every loop takes a release in one act. CL-1248's page (`alerts.rules.loop_recorded_error`) said *"LOOP RECORDING ITS OWN FAILURE"* for the fabric's run since 2026-12-08. Nothing on it said that the run opened on r20261207-0ba5bb7's adoption day, as its second cycle on that release (M9). Step 6, the ledger, answered with addendum 1863's ruled shape.
+
+**The gap (R3).** No reading joined a loop's own failure record to the act that changed its code. In the absence of that join, the one adoption fault on record (M5) was found by an audit a day after the adopt. Creation's ledger carried no `release` on any of its 555,881 rows (measured 2026-12-23), so no join was possible for one loop in three.
+
+**What is built, at 5e06961e.**
+- **`adaptive_apex/health/loop_error.py`:**
+  - `_rows_backward` is now the one backward reader. `open_error_run`'s reading and bytes read are unchanged.
+  - `LoopErrorRun` gains `onset_release`, `newest_release` and `adoption`.
+  - `first_on_release` is O5'': the onset row is on R, R is the newest row's release, and no earlier run's onset is on R. It reads backward through R's span only.
+  - `adopted_on` reads `data/governance/releases.json`, as `rollback_drill.adopted_on` does.
+  - `attribute` sets the adoption. `adoption_line` is the one wording: "first error episode on release X (adopted D); rollback readiness: HC.release.rollback".
+  - `loop_error_runs` attributes each run it returns.
+- **`adaptive_apex/alerts/rules.py` `loop_recorded_error`:** the page carries that line second. Its key is unchanged, so one episode is still one alert.
+- **`adaptive_apex/health/loop_stages.py`:** `cap_for_recorded_failure` adds the line, and its outcome is unchanged (AMBER either way). `grade` attributes the census's run.
+- **`scripts/loop_background.py` `mark`:** creation's rows are stamped through `live_root.stamp_row`, as the tester's are (B5f).
+- **`adaptive_apex/governance/rollback_drill.py` `SHADOW_SCOPE`:** "exit codes of one pass on a copy; recorded errors and cross-loop vocabulary are not read". It is printed on `tools/rollback_drill.py run --candidate`'s SHADOW line and written into its record (O3, B3a).
+
+**What the mechanism does that the check does not require (R3).**
+- It attributes for every standing loop, not only the fabric.
+- It names the adopt day from the release record, and says so when the record is silent.
+- It points both consumers at the rollback readiness check.
+- A pin fails any loop in `loop_stages.LOOPS` whose progress writer drops `release`, including a loop added later.
+
+**Measured on the live stores (read-only, 2026-12-23).**
+- The fabric's open run is attributed: 301 cycles, onset 2026-12-08, release r20261207-0ba5bb7, adopted 2026-12-08, read in 0.026 s. This is M5 on the live ledger (`research/data/R-CL1302-1/live_attribution_898ae634.txt`).
+- Creation's worst case is 3.5 s for all 119,532,763 bytes, every row on one release. Its real rate is 1,125 to 2,595 rows a day (`research/data/R-CL1302-1/worst_case_scan_creation.txt`).
+
+**Contract (written in the note; `scripts/fix_loop.py` refuses CL rows).**
+- Nothing goes quiet: this is an attribution, not M5's fix, which is CL-1155's at 1973bd47 and not yet on a release.
+- The fabric's `loop_error` page gains the line on the first release built from this code.
+- Must not move: the page key, the census outcomes, and `open_error_run`'s fields and bytes read.
+
+**Evidence.**
+- `tests/test_cl1302_adopt_attribution.py` on 898ae634, before the build: 15 failed, 3 passed (`research/data/R-CL1302-1/plants_on_head_898ae634.txt`).
+  - The 3 that passed are the tester and fabric pins: those loops already stamp `release`.
+  - The O3 plant, written after that run, is RED on 898ae634 by construction, because HEAD's `adaptive_apex/governance/rollback_drill.py` holds no `SHADOW_SCOPE`.
+- After the build: 19 collected, 19 passed. With `tests/test_cl1303_rollback_drill.py` and `tests/test_cl1248_loop_recorded_error.py`: 50 collected, 50 passed.
+- Focused (`tools/suite_time.py focused`, 7 paths): 3266 collected, 3263 passed, 2 skipped, 1 failed (`research/data/R-CL1302-1/focused_build.txt`).
+  - The failure is `tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named`. It passes alone (1 passed) and reads none of the changed files. It is an order-dependent result in the focused run, not attributed to this change and not logged as a fault: one run is not enough to log.
+- Live lane: 45 collected, 44 passed, 1 failed. The failure is `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other` (`KeyError: 'creation'`), which the tool reports RED at 898ae634 before this change too.
+- `tests/test_one_register.py`: 20 collected, 20 passed, before and after the fold.
+
+**Simulation.** The licence is the R-CL1302-1 gate's run 2, GREEN (pre-registration 5b4861f1, gate 128a7d82). Run 1 (4fa9f2c6) stays RED on the record, and two trials are counted. No figure, threshold or policy moved in the build, so no new trial was run.
+
+**Fold.** CL-1302 (5e06961e, this addendum) and CL-1303 (f962cf6f, session A10, addendum 1785, FIXED in the register since 2026-12-18 but never folded) are entered in `CL_DISPOSITION` and `FOLDED_CL_IDS`. Vault 02d214cb carries CL-1302's FIXED cell, with the old OPEN text struck.
+
+**CL-1298 is not built here, and nothing is re-asked (R2).** Addendum 1785 recorded it as not a build: the remaining act is the reader's "caught" answer on `HC.release.promotion` since 2026-10-30, held for Hussain under addendum 1609 item 15. A14's note `research/R-CL1298-promotion-shadow-line.md` is READY, and went to amos-assistant on 2026-12-18. Neither the live answers store (0 rows naming `HC.release.promotion`, copied read-only to `research/data/R-CL1302-1/shadow_exit_answers_promotion_2026-12-24.txt`) nor the ledger after 1785 carries an answer.
+
+**Two items carried from the previous context, routed and found not to be faults (drill step 23: R4 step 6, the commit record, answered both).**
+- (a) A6's start text at about 20:15Z named F236 as work for CL-1566, a same-day joined row that was already BUILT and noted. `fold_clusters.open_rows` read a noted row without `CL_DISPOSITION` as open until CL-1626 (433c603e, A8, 21:41:43Z). At 22:50Z the same reader read it closed. This was CL-1626's fault, fixed before it was logged twice.
+- (b) A notice told A15 that its F252 wait was freed. The live claims ledger (its rows copied read-only to `research/data/R-CL1302-1/claims_a15_f252_wait_2026-12-23.txt`) shows A15 waiting behind A3 at 22:37:59Z, A3's release telling A15 at 22:38:15Z, and the grant at 22:38:49Z. The notice was correct when sent.
+
+RULINGS: R-CL1302-1 (CL-1302), RULED by Hussain 2026-12-22, *"ys"* (addendum 1863), is built here as ruled. CL-1298 waits on Hussain's answer under addendum 1609 item 15 and is not re-asked. Nothing new is asked.
+
+LEFTOVERS: CL-1298 (the reader's answer, Hussain's). The F16 close F16-20261222T214414Z-618, the F47 close F47-20261222T191218Z-602 and the F252 close F252-20261223T224602Z-676 stay QUEUED and are not resubmitted.
+
+FILES. `adaptive_apex/health/loop_error.py`, `adaptive_apex/health/loop_stages.py` (`cap_for_recorded_failure`, `grade`), `adaptive_apex/alerts/rules.py` (`loop_recorded_error`), `scripts/loop_background.py` (`mark`), `adaptive_apex/governance/rollback_drill.py` (`SHADOW_SCOPE`), `tools/rollback_drill.py` (`cmd_run`), `tests/test_cl1302_adopt_attribution.py`, `research/R-CL1302-1-staged-adoption.md` (section 11), `research/data/R-CL1302-1/` (with the two store copies), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`), vault `05-build/open-items.md` (row CL-1302, 02d214cb), `MILESTONE_LEDGER.md` (this addendum).
