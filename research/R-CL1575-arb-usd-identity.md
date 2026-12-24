@@ -99,3 +99,42 @@ derived from the venue intraday at the ruled close), with ARB as its first insta
 (1) list the 22 from `series/sibling_identity` on the live cache; (2) for O1, one EODHD crypto catalogue
 read to find each coin's own code; (3) break-test O1 vs O2 (O2 inherits Binance's listing date as
 history depth; O1 inherits the vendor's composite); (4) plant RED/GREEN on the catalogue stage.
+
+## Answered and settled, 2026-12-24 (A13): no build; the cure is CL-1612's
+
+**Route (R4).** The claim: CL-1026's leftover, add. 1545 LEFTOVERS, "ARB-USD.CC 2015-16 carries 9 zero-volume
+bars ... LIMIT - not built, an identity question". Answered at step 5 (the store that records what happened):
+`data/loop_state/bg_data_gate.json` refuses `ARB-USD.CC@1d@eodhd` (above). The 9 bars are the other token's;
+the whole file is refused, so no bar of it is judged.
+
+**Own measurement, the whole class (derived from data: `research/cl1575/measure_collisions.py` over the live
+`bg_data_gate.json` and `data/cache/*_1h.csv`, as of 2026-12-24; output `research/cl1575/measure_collisions.out`).**
+21 of 322 crypto daily series read as collisions by CL-415's `sibling_identity`. 20 are REFUSED by a GATING
+check (identity, splice_seam or stale_age_days); the 21st, BTT-USD.CC, is not refused and its DAILY file is
+the one the venue witnesses (the 1h file is the older token), so nothing judges a wrong token. 0 collision
+dailies are unrefused and unwitnessed. STRK-USD.CC's daily is witnessed true yet refused on one seam (its own
+splice_seam route, not an identity question).
+
+**Does a cure move a verdict? (R3: where a build does not move the verdict, that is the finding.)** The depth
+line is interval-free: a cell parks under a 4.81y span (`adaptive_apex/research/required_depth.py`: "Total span under which the park line parks at kappa 1: 4.81 years."; the live park
+store reads "the line parks under 4.81y" on 1d and 15m cells alike). ARB's real history is its venue 1h file,
+from 2023-03-23: 3.76y. A re-sourced ARB daily would park on DEPTH exactly as its four Binance cells do
+(`bg_parked.jsonl`: "door power 0.424 at Sharpe 1.5 over 0.94 holdout years (span 3.75y; the line parks under
+4.81y)"). **So for ARB, CL-1575's own subject, no build moves anything.** Across the class, 9 refused
+collision dailies belong to coins whose venue history clears the line (GTC, LIT, LUNA, MASK, ONE, RARE, STX,
+SUPER, UNI); of those, LIT's venue 1h ends 2025-02-10 and LUNA's crosses the 2022 Terra re-issue, so about 7
+coins lose a judgeable 1d cell that a venue-sourced daily would restore.
+
+**Differential, closed.** G-a (nothing re-sources a refused collision series) is real for those ~7 coins and
+is NOT this row's to build: it is CL-213's CLEAN_SERIES "where from" gap, whose venue route is already carried
+by OPEN CL-1612 (logged 2026-12-23: "the venue route for parked CLEAN_SERIES series (141 crypto at
+Kraken/Binance ...)"). A refetch from EODHD (`remedy_routes.walk(DEFECT_REFETCH)`, "marked for REFETCH")
+cannot cure a collision: the vendor serves the same other token. That is the evidence CL-1612's builder
+needs, so it goes to CL-1612's evidence cell as a dated note. G-b (frozen feed undetected): rejected, the gate
+reads frozen_feed GATING on 12 of the 20. G-c (ungated readers): none found (above).
+
+**LIMIT, not a defect:** the opportunity trace's data stage lists `1d` among ARB's bar sizes. The catalogue
+names what the vendor offers, not what passed the gate, and the stage's verdict rests on the 1h and 15m
+routes, which are Arbitrum; the listing does not change a verdict.
+
+**Disposition:** CL-1575 DONE, Residual: CL-1612. No plant, no code: nothing was built.

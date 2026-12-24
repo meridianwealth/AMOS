@@ -1,0 +1,23 @@
+symbol	refused_by	gating_breaches	daily_witnessed	venue_1h_first	venue_1h_last	span_y	clears_depth_line
+ACT-USD.CC	identity	frozen_feed,identity,quantised	False	2024-11-11	2026-12-08	2.12	False
+APE-USD.CC	splice_seam	splice_seam	False	2022-03-17	2026-12-24	4.77	False
+APT-USD.CC	stale_age_days	frozen_feed,identity,stale_age_days,stale_missing_bars	False	2022-10-19	2026-12-24	4.18	False
+ARB-USD.CC	splice_seam	frozen_feed,identity,quantised,splice_seam	False	2023-03-23	2026-12-08	3.76	False
+BTT-USD.CC	None		True	2019-01-31	2022-01-17	7.9	True
+CYBER-USD.CC	identity	identity	False	2023-08-15	2026-12-24	3.36	False
+GTC-USD.CC	stale_age_days	frozen_feed,identity,stale_age_days	False	2021-06-10	2026-11-11	5.54	True
+JUP-USD.CC	splice_seam	identity,splice_seam	False	2024-01-31	2026-11-11	2.9	False
+LAYER-USD.CC	stale_age_days	frozen_feed,identity,quantised,stale_age_days,stale_missing_bars	False	2025-02-11	2026-12-24	1.86	False
+LIT-USD.CC	stale_age_days	identity,stale_age_days,stale_missing_bars	False	2021-02-04	2025-02-10	5.88	True
+LUNA-USD.CC	splice_seam	identity,splice_seam,stale_age_days,stale_missing_bars	False	2020-08-21	2026-12-24	6.34	True
+MASK-USD.CC	stale_age_days	frozen_feed,identity,stale_age_days	False	2021-05-25	2026-11-11	5.58	True
+NTRN-USD.CC	splice_seam	frozen_feed,splice_seam,stale_age_days	False	2023-10-10	2026-04-01	3.21	False
+OMNI-USD.CC	splice_seam	frozen_feed,quantised,splice_seam,stale_age_days	False	2024-04-17	2025-09-29	2.69	False
+ONE-USD.CC	splice_seam	identity,splice_seam	False	2019-06-01	2026-12-14	7.56	True
+RARE-USD.CC	splice_seam	frozen_feed,identity,quantised,splice_seam,stale_age_days	False	2021-10-11	2026-11-11	5.2	True
+STRK-USD.CC	splice_seam	splice_seam	True	2024-02-20	2026-11-11	2.84	False
+STX-USD.CC	splice_seam	frozen_feed,identity,splice_seam,stale_age_days	False	2019-10-25	2026-12-08	7.16	True
+SUPER-USD.CC	splice_seam	frozen_feed,identity,splice_seam,stale_age_days	False	2021-03-25	2026-11-11	5.75	True
+UNI-USD.CC	splice_seam	frozen_feed,identity,splice_seam,stale_age_days	False	2020-09-17	2026-11-11	6.27	True
+ZKP-USD.CC	identity	identity	False	2026-01-07	2026-11-11	0.96	False
+# 21 collision dailies of 322 crypto daily series; refused 20; daily witnessed 2; unrefused and not witnessed 0; refused with span >= 4.81y 9

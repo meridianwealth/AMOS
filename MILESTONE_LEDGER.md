@@ -134139,3 +134139,46 @@ LEFTOVERS:
 - ratifications in a third written form, if any, among the 165 still unsettled — `LIMIT — not measured; each new form is a reader change with its own plant`
 
 FILES. `adaptive_apex/health/governance_interval.py` (`defined_rids`, `_DEF_RID`, `own_note_rulings`, `_OWN_NOTE`, `rid_settled`, `confirmed_in_ledger`, `ledger_provisionals`); `tests/test_cl1562_ratified_provisionals_settle.py`; `research/R-CL1562-ratified-provisionals-settle.md`; `research/cl1562/`; `artifacts/fix_blast/2026-12-24_3c07cdeb-wt.json`; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1562's Status cell).
+
+## Addendum 2030 — F345 / CL-1575 DONE, no build: ARB-USD.CC's daily file is another token over its whole span and the data gate already refuses it whole; a re-sourced ARB daily moves no verdict (3.76y of real history, under the 4.81y depth line); the class cure is OPEN CL-1612's (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1575 carried CL-1026's leftover
+(addendum 1545 LEFTOVERS: "ARB-USD.CC 2015-16 carries 9 zero-volume bars ... an identity question").
+
+**Answered (R4 step 5, the store that records what happened).** `data/cache/ARB-USD_CC_daily.csv` is
+Arbitrum only between its two seams, 2023-07-19..2023-12-06, and an older token everywhere else, frozen at
+0.000629 since 2026-07-31 (derived from data: the file; CL-415's `series/sibling_identity.reading_for`
+reads 13 of 15 measured quarters CONTRADICTED). The 9 bars are the other token's. `data/loop_state/bg_data_gate.json`
+REFUSES `ARB-USD.CC@1d@eodhd` (splice_seam, with identity, frozen_feed and quantised also GATING), and the
+creation loop judges ARB only on its Binance files. No reader outside the gate ranks or backtests the daily
+file whole (positive search in the note; the KC5 draft that would have admitted it is already excluded by
+A12's R-CL1672-1 note).
+
+**The class, measured** (derived from data: `research/cl1575/measure_collisions.py` over the live gate store
+and the venue 1h cache, output `research/cl1575/measure_collisions.out`): 21 of 322 crypto daily series read
+as collisions; 20 are refused by a GATING check; the 21st (BTT-USD.CC) is the file the venue witnesses; 0 are
+unrefused and unwitnessed.
+
+**Does a cure move a verdict (R3).** The depth line parks a cell under a 4.81y span whatever its interval
+(`adaptive_apex/research/required_depth.py`: "Total span under which the park line parks at kappa 1: 4.81 years."). ARB's venue history begins 2023-03-23 (3.76y); its four Binance
+cells already park on DEPTH ("span 3.75y; the line parks under 4.81y", `bg_parked.jsonl`), so a re-sourced
+ARB daily would park the same way. 9 refused collision dailies belong to coins whose venue history clears the
+line (GTC LIT LUNA MASK ONE RARE STX SUPER UNI; LIT's venue file ends 2025-02-10 and LUNA's crosses the 2022
+re-issue), so about 7 coins lose a judgeable 1d cell. Their cure is a venue-sourced daily, never an EODHD
+refetch, which `adaptive_apex/research/remedy_routes.py` routes as "marked for REFETCH; a refetch writes a new sidecar" (the vendor serves the same other token): that is CL-213's CLEAN_SERIES venue route, carried by OPEN
+CL-1612, whose evidence cell now carries this measurement.
+
+**Settled.** Vault a390a0b6: CL-1575 `DONE ... Residual: CL-1612`; CL-1612's evidence cell a dated note.
+Note `research/R-CL1575-arb-usd-identity.md` (research commits a3387ee4, 555c1556, 7e32f2df and this one).
+
+LEFTOVERS:
+- the opportunity trace's data stage lists `1d` among ARB's bar sizes although the gate refuses that file — `LIMIT — the catalogue names what the vendor offers; the stage's verdict rests on the 1h and 15m routes, which are Arbitrum`
+- about 7 long-history collision coins have no judgeable 1d cell — `LIMIT — CL-1612's build, the venue route for parked CLEAN_SERIES series`
+
+RULINGS: none yet. None raised: a settle with no build and no number moved.
+
+Tests: none run (no code changed; research and register only).
+
+FILES. `research/R-CL1575-arb-usd-identity.md`; `research/cl1575/measure_collisions.py` and `.out`;
+`research/cl1575/settle_cl1575.py`; `research/cl1575/safe_commit_vault.txt`; `MILESTONE_LEDGER.md` (this
+addendum); vault `05-build/open-items.md` (CL-1575's Status cell, CL-1612's evidence cell).
