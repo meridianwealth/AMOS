@@ -1,0 +1,33 @@
+nightly pairs 23, events 117
+the shipped `tests` arm, pooled as each option reads it:
+  O1 as ruled (co-change + every live nightly event): n 412, hits 372, recall 0.9029, lower 0.8755, passes 0.95/0.90: False
+  O2 co-change only (nightly read beside, never pooled): n 295, hits 282, recall 0.9559, lower 0.9308, passes 0.95/0.90: True
+  O4a nightly less live-lane tests: n 404, hits 369, recall 0.9134, lower 0.8868, passes 0.95/0.90: False
+  O4b nightly less live-lane, pair span <= median 240 files: n 354, hits 319, recall 0.9011, lower 0.8711, passes 0.95/0.90: False
+per pair: span files, events, missed, live
+  300370030b..be4a4175e9 span 1030 events 1 missed 0 live 0
+  93d7e6e945..dc4f1b4f26 span 792 events 3 missed 0 live 0
+  c1991be5ba..a9335a96dc span 689 events 5 missed 0 live 1
+  26d5ab34fd..a6459912f0 span 573 events 15 missed 0 live 0
+  9b2be5d7d4..1a251a245d span 411 events 16 missed 0 live 0
+  abbc1beaaa..93d7e6e945 span 386 events 4 missed 0 live 0
+  a3738fd460..b3f44a3af8 span 265 events 5 missed 0 live 1
+  53fd4051b1..c1991be5ba span 261 events 3 missed 0 live 0
+  a9335a96dc..300370030b span 240 events 7 missed 0 live 0
+  3bd21c500b..481c7dfe8b span 224 events 7 missed 0 live 0
+  b3f44a3af8..694423ee02 span 211 events 2 missed 0 live 1
+  1a251a245d..1eb1feb715 span 170 events 1 missed 0 live 0
+  dc4f1b4f26..3bd21c500b span 157 events 1 missed 0 live 0
+  cd072c0aab..53fd4051b1 span 128 events 4 missed 0 live 0
+  694423ee02..cd072c0aab span 76 events 2 missed 0 live 0
+  0ba5bb7ee0..000b8f02dd span 65 events 8 missed 2 live 0
+  b9bdd1cf5b..0ba5bb7ee0 span 35 events 10 missed 7 live 2
+  000b8f02dd..c14bfb3ecd span 8 events 2 missed 2 live 2
+  c14bfb3ecd..abbc1beaaa span 8 events 6 missed 3 live 0
+  2b0dafe951..f1519d9136 span 2 events 3 missed 3 live 0
+  f1519d9136..ac8dccde5c span 2 events 3 missed 1 live 0
+  be4a4175e9..2b0dafe951 span 1 events 7 missed 7 live 1
+  481c7dfe8b..26d5ab34fd span 1 events 2 missed 2 live 0
+  O4c nightly on code-touching pairs only (21 of 23 pairs): n 402, hits 372, recall 0.9254, lower 0.9001, passes 0.95/0.90: False
+  O4d O4c less live-lane tests: n 395, hits 369, recall 0.9342, lower 0.9098, passes 0.95/0.90: False
+O3 (freeze the nightly stream at a snapshot) pools the same events as O1 today: its verdict is O1's
