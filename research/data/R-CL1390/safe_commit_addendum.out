@@ -1,0 +1,10 @@
+base: ba170db2b (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ba170db2b
+  MILESTONE_LEDGER.md  +41 -0  from worktree
+    bytes 13,426,032 -> 13,432,834, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json  +3 -1  from worktree
+    bytes 309 -> 345, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 7abb813885679ef2dc6e829fbc13f71a264d5a10 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 7abb81388
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json: MERGED
