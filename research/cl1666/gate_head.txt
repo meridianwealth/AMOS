@@ -1,0 +1,48 @@
+{
+ "gate": "mc_cl536_t2_unknown_order",
+ "seeds": [
+  135,
+  536,
+  1135
+ ],
+ "plant": null,
+ "arm": "built",
+ "worlds": 450,
+ "invariants": {
+  "U1": true,
+  "U2": true,
+  "U3": true,
+  "U4": false,
+  "U5": true
+ },
+ "failing_worlds": {
+  "U1": 0,
+  "U2": 0,
+  "U3": 0,
+  "U4": 367,
+  "U5": 0
+ },
+ "unresolvable_worlds": 1,
+ "first_send_refused_before_venue": 367,
+ "held_at_horizon": 368,
+ "runs_to_verdict": {
+  "ibkr|none": {
+   "n": 43,
+   "median_runs": 3,
+   "max_runs": 6,
+   "in_one_run": 0
+  },
+  "kraken|none": {
+   "n": 39,
+   "median_runs": 3,
+   "max_runs": 6,
+   "in_one_run": 0
+  }
+ }
+}
+VERDICT RED (as built; U1 ok, U2 ok, U3 ok, U4 FAIL, U5 ok; 3 seeds)
+
+real	0m6.442s
+user	0m0.031s
+sys	0m0.062s
+rc=1

@@ -1,0 +1,8 @@
+
+tests\test_cl1666_t2_gate_world_cache.py:84: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1666_t2_gate_world_cache.py::test_plant_no_healthy_world_is_refused_before_the_venue
+FAILED tests/test_cl1666_t2_gate_world_cache.py::test_plant_a_world_reads_only_its_own_cache
+FAILED tests/test_cl1666_t2_gate_world_cache.py::test_plant_the_gates_own_plants_are_caught_on_their_own_clause
+FAILED tests/test_cl1666_t2_gate_world_cache.py::test_plant_the_real_edge_guard_still_refuses_a_wrong_price_world
+4 failed, 2 passed in 14.77s

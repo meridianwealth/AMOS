@@ -1,0 +1,11 @@
+fresh seed 2022070419
+VERDICT GREEN (as built; U1 ok, U2 ok, U3 ok, U4 ok, U5 ok; 3 seeds)
+rc=0
+VERDICT GREEN (as built; U1 ok, U2 ok, U3 ok, U4 ok, U5 ok; 4 seeds)
+ARM before: RED on U3 and U4 (the fault)
+PLANT per-lookup-count: RED on U2
+PLANT undecidable-empty: NOT FIRED on U5
+PLANT no-book: RED on U3
+PLANT unverified-deadline: RED on U2
+PLANT resend-unknown: NOT FIRED on U1
+PLANT ended-adopted: RED on U2

@@ -1149,6 +1149,17 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F118 / CL-1666 (2026-12-24, A4): the T2 unknown-order gate's planted world cache. Each world's daily bar,
+    # OHLCV and GBP cross are written into `<tmp>/cache`, where `run` makes tmp with tempfile.mkdtemp and removes
+    # it after scoring (a test passes its own tmp_path); the record goes only through write_record
+    'scripts/mc_cl536_t2_unknown_order.py': {
+        '(folder / f"{safe}_daily.csv").write_text(':
+            "one world's planted daily decision bar, inside the run's tempfile.mkdtemp cache folder, removed with it; never a live store, never under artifacts/",
+        '(folder / f"{safe}_ohlcv.csv").write_text(':
+            "one world's planted OHLCV for the auction cap, inside the run's tempfile.mkdtemp cache folder; never a live store, never under artifacts/",
+        '(folder / "GBPUSD_FOREX_daily.csv").write_text("date,close\\n2020-01-01,1.0\\n", encoding="utf-8")':
+            "one world's planted GBP cross at parity, inside the run's tempfile.mkdtemp cache folder; never a live store, never under artifacts/",
+    },
     # F280 / CL-1129 O2 (2026-12-23, A2): the one `.env` writer. It targets the live tree's untracked credential
     # file (or a path a caller names), never a record and never under artifacts/; refused under a test
     'adaptive_apex/secret_env.py': {

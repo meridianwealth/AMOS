@@ -196,6 +196,19 @@ class _Adapter:
     def connect(self):
         return {"ok": True}
 
+    # F118 / CL-1666: CL-1501 reads the venue account BEFORE the CL-524/536 hold, so a world
+    # without one refused every later send there and the hold (U1) was never reached.
+    def get_account_snapshot(self):
+        if self.w.venue == "kraken":
+            from adaptive_apex.execution import live_kraken_adapter as k
+            quotes = {q for _b, q in getattr(k, "_ASSETS", {}).values() if q}
+            return {"venue": "kraken", "balances": {q: WORLD_CASH for q in quotes},
+                    "held": {}, "basis": "the gate's world"}
+        return {"equity": WORLD_CASH, "cash": WORLD_CASH, "currency": "USD"}
+
+    def get_open_positions(self):
+        return []
+
     def get_latest_market_event(self, instrument):
         px = 70000.0 if self.w.venue == "kraken" else 1.08
         return {"last": px, "bid": px * 0.9999, "ask": px * 1.0001}
@@ -326,6 +339,54 @@ def _unbooked_existing(w):
             if o["state"] in ("FILLED", "OPEN") and o["oid"] not in booked]
 
 
+#: F118 / CL-1666: the days of bars a world's cache holds before its first send. DERIVED from the
+#: send path's own readers: the auction cap's full window (`auction_capacity.ADV_WINDOW`, 252, of
+#: which it needs ADV_MIN_DAYS, 60), which covers the pilot's ADV window (20) and the decision
+#: bar's last 5.
+from adaptive_apex.execution import auction_capacity as _ac  # noqa: E402
+CACHE_DAYS = _ac.ADV_WINDOW
+#: Chosen a priori, far above a GBP 25 pilot, so the venue's cash never binds in a world. CL-1501's
+#: cash check itself is tested by tests/test_f268_account_cash.py, not here.
+WORLD_CASH = 10_000.0
+#: Chosen a priori, the order of a liquid US name's daily share volume. With the world's 1.08 quote
+#: it gives a traded value far above a GBP 25 pilot, so the auction cap admits it, as it would live.
+OHLCV_VOLUME = 50_000_000
+
+
+def plant_world_cache(w, folder) -> None:
+    """F118 / CL-1666 (session A4, 2026-12-24): the data a send reads, planted in the WORLD's cache.
+
+    The send runs the REAL `_live_order_held`, which since CL-1510 refuses a send with no decision
+    bar (`_decision_bar`, the cache's daily file) and since CL-479 sizes an IBKR opening-auction
+    order from the cache's OHLCV file (`auction_capacity`), and sizes a pilot at the cached GBP
+    cross (CL-1118). The worlds held none of them, so in a tree with no live cache 367 of 450
+    first sends were refused before the venue. Each file is the world's own:
+      * `<held>_daily.csv`: CACHE_DAYS closed days before the first send, each at the price the
+        world's venue quotes (read from `_Adapter`, the one source), so the CL-1510 band passes
+        because the prices agree, and a world whose bar disagrees is still refused (the plant in
+        tests/test_cl1666_t2_gate_world_cache.py);
+      * `<held>_ohlcv.csv`: the same days, at OHLCV_VOLUME;
+      * `GBPUSD_FOREX_daily.csv` at parity, as the gate's own unit fixture plants it (A3, CL-1118:
+        "a world, not a criterion")."""
+    from adaptive_apex.testing.t0_parity import held_series
+    folder = pathlib.Path(folder)
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    px = float(_Adapter(w).get_latest_market_event(w.symbol)["last"])
+    sym = held_series(w.symbol)[0]
+    safe = sym.replace("/", "-").replace(".", "_")
+    first = dt.datetime.fromtimestamp(w.t0, dt.timezone.utc).date()
+    days = [first - dt.timedelta(days=k) for k in range(CACHE_DAYS, 0, -1)]
+    (folder / f"{safe}_daily.csv").write_text(
+        "date,close\n" + "".join(f"{d.isoformat()},{px}\n" for d in days), encoding="utf-8")
+    (folder / f"{safe}_ohlcv.csv").write_text(
+        "date,open,high,low,close,adjusted_close,volume\n"
+        + "".join(f"{d.isoformat()},{px},{px},{px},{px},{px},{OHLCV_VOLUME}\n" for d in days),
+        encoding="utf-8")
+    (folder / "GBPUSD_FOREX_daily.csv").write_text("date,close\n2020-01-01,1.0\n", encoding="utf-8")
+
+
 def world_run(rng, tmp, plant, arm):
     w = World(rng, plant)
     jp = pathlib.Path(tmp) / "order_events.jsonl"
@@ -335,6 +396,12 @@ def world_run(rng, tmp, plant, arm):
             p.unlink()
     saved = (t2.LIVE_ORDERS, t2._await_fill, tuo.resolve_one, oel.unanswered_intents,
              t2._book_adopted, sr.resolve)
+    # CL-1666: both cache roots a send reads are the world's for the run, and handed back after it
+    from adaptive_apex.data_vendors import market_data as _md
+    _caches = (t2.CACHE_DIR, _md.CACHE)
+    _cache = pathlib.Path(tmp) / "cache"
+    plant_world_cache(w, _cache)
+    t2.CACHE_DIR, _md.CACHE = _cache, _cache
     t2.LIVE_ORDERS = lo
     t2._await_fill = lambda a, r: (None, "the gate does not wait")
     if plant == "per-lookup-count":
@@ -391,6 +458,7 @@ def world_run(rng, tmp, plant, arm):
     finally:
         (t2.LIVE_ORDERS, t2._await_fill, tuo.resolve_one, oel.unanswered_intents,
          t2._book_adopted, sr.resolve) = saved
+        t2.CACHE_DIR, _md.CACHE = _caches                  # CL-1666
         if plant == "ended-adopted":
             tuo.ENDED_UNFILLED = _ended
     rows = oel.read(str(jp)).rows
