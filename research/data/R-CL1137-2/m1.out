@@ -1,0 +1,7 @@
+on 2027-01-01: hand-offs 8627 over 18 patches
+report: {"credited": 5, "not_yet_open": 5, "no_paper_record": 8617, "d1_counts": {"NOT_YET": 5, "NO_PAPER_RECORD": 8617, "OPEN": 5}, "not_yet_sample": {"HOLD-005930.KO-1d": "opens at the first boundary on or after 2027-01-02 (two calendar months)", "HOLD-1308.HK-1d": "opens at the first boundary on or after 2027-01-02 (two calendar months)", "HOLD-ASML.AS-1d": "opens at the first boundary on or after 2027-01-02 (two calendar months)", "HOLD-AVGO.US-1d": "opens at the first boundary on or after 2027-01-02 (two calendar months)", "HOLD-LRCX.US-1d": "opens at the first boundary on or after 2027-01-02 (two calendar months)"}, "w0_shadow": {"matured": 0, "immature": 0, "unrecorded": 10, "counts": {"UNRECORDED": 10, "NO_PAPER_RECORD": 8617}}}
+routed: {'routed': 5, 'refused': {}}
+  patch equity/KR/unclassified: n 1 raw -0.000328 shrunk -0.000066
+  patch equity/US/semis: n 2 raw -0.000544 shrunk -0.000181
+  patch forex/global/majors: n 2 raw +0.000041 shrunk +0.000014
+credits: n 5, mean -0.000166, sd 0.000254, min -0.000589, max +0.000063
