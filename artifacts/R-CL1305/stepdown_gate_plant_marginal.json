@@ -1,0 +1,141 @@
+{
+ "gate": "mc_cl1305_stepdown",
+ "prereg": "d8f43153",
+ "plant": true,
+ "reps": 300,
+ "alpha": 0.05,
+ "T": 250,
+ "B": 400,
+ "seeds": {
+  "1305": {
+   "worlds": {
+    "k4_E0": {
+     "fwe": 0.4633333333333333,
+     "fwe_single": 0.4633333333333333,
+     "power": null,
+     "power_single": null,
+     "invariants": true
+    },
+    "k4_E1": {
+     "fwe": 0.25333333333333335,
+     "fwe_single": 0.25333333333333335,
+     "power": 0.9233333333333333,
+     "power_single": 0.9233333333333333,
+     "invariants": true
+    },
+    "k4_E2": {
+     "fwe": 0.19333333333333333,
+     "fwe_single": 0.19333333333333333,
+     "power": 0.8066666666666666,
+     "power_single": 0.8066666666666666,
+     "invariants": true
+    },
+    "k4_E3": {
+     "fwe": 0.11333333333333333,
+     "fwe_single": 0.11333333333333333,
+     "power": 0.6466666666666662,
+     "power_single": 0.6466666666666662,
+     "invariants": true
+    },
+    "k12_E0": {
+     "fwe": 0.77,
+     "fwe_single": 0.77,
+     "power": null,
+     "power_single": null,
+     "invariants": true
+    },
+    "k12_E1": {
+     "fwe": 0.5666666666666667,
+     "fwe_single": 0.5666666666666667,
+     "power": 0.9,
+     "power_single": 0.9,
+     "invariants": true
+    },
+    "k12_E2": {
+     "fwe": 0.5333333333333333,
+     "fwe_single": 0.5333333333333333,
+     "power": 0.8266666666666667,
+     "power_single": 0.8266666666666667,
+     "invariants": true
+    },
+    "k12_E3": {
+     "fwe": 0.45666666666666667,
+     "fwe_single": 0.45666666666666667,
+     "power": 0.6288888888888889,
+     "power_single": 0.6288888888888889,
+     "invariants": true
+    }
+   },
+   "score": {
+    "bound": 0.07516611478423584,
+    "a": false,
+    "red_breach_E0_k12": true
+   }
+  },
+  "20261224": {
+   "worlds": {
+    "k4_E0": {
+     "fwe": 0.46,
+     "fwe_single": 0.46,
+     "power": null,
+     "power_single": null,
+     "invariants": true
+    },
+    "k4_E1": {
+     "fwe": 0.29333333333333333,
+     "fwe_single": 0.29333333333333333,
+     "power": 0.9033333333333333,
+     "power_single": 0.9033333333333333,
+     "invariants": true
+    },
+    "k4_E2": {
+     "fwe": 0.17666666666666667,
+     "fwe_single": 0.17666666666666667,
+     "power": 0.8183333333333334,
+     "power_single": 0.8183333333333334,
+     "invariants": true
+    },
+    "k4_E3": {
+     "fwe": 0.1,
+     "fwe_single": 0.1,
+     "power": 0.6866666666666666,
+     "power_single": 0.6866666666666666,
+     "invariants": true
+    },
+    "k12_E0": {
+     "fwe": 0.78,
+     "fwe_single": 0.78,
+     "power": null,
+     "power_single": null,
+     "invariants": true
+    },
+    "k12_E1": {
+     "fwe": 0.49333333333333335,
+     "fwe_single": 0.49333333333333335,
+     "power": 0.9166666666666666,
+     "power_single": 0.9166666666666666,
+     "invariants": true
+    },
+    "k12_E2": {
+     "fwe": 0.5433333333333333,
+     "fwe_single": 0.5433333333333333,
+     "power": 0.8266666666666667,
+     "power_single": 0.8266666666666667,
+     "invariants": true
+    },
+    "k12_E3": {
+     "fwe": 0.5433333333333333,
+     "fwe_single": 0.5433333333333333,
+     "power": 0.6377777777777776,
+     "power_single": 0.6377777777777776,
+     "invariants": true
+    }
+   },
+   "score": {
+    "bound": 0.07516611478423584,
+    "a": false,
+    "red_breach_E0_k12": true
+   }
+  }
+ }
+}

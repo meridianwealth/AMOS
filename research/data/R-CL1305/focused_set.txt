@@ -1,0 +1,14 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 73%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+292 passed in 432.40s (0:07:12)
+focused (test-select-5 direct): 14 test file(s) for 6 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/hansen_spa.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/eb_evaluation.py, adaptive_apex/research/hansen_spa.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+exit 0

@@ -1,0 +1,19 @@
+1305 {"bound": 0.07516611478423584, "a": false, "b_ge": true, "b_gain": false, "c": true, "pass": false}
+  k4_E0: {"fwe": 0.056666666666666664, "fwe_single": 0.056666666666666664, "power": null, "power_single": null, "invariants": true}
+  k4_E1: {"fwe": 0.05333333333333334, "fwe_single": 0.043333333333333335, "power": 0.83, "power_single": 0.83, "invariants": true}
+  k4_E2: {"fwe": 0.07333333333333333, "fwe_single": 0.056666666666666664, "power": 0.7233333333333334, "power_single": 0.7, "invariants": true}
+  k4_E3: {"fwe": 0.05, "fwe_single": 0.02666666666666667, "power": 0.49111111111111116, "power_single": 0.4522222222222221, "invariants": true}
+  k12_E0: {"fwe": 0.06666666666666667, "fwe_single": 0.06666666666666667, "power": null, "power_single": null, "invariants": true}
+  k12_E1: {"fwe": 0.07666666666666666, "fwe_single": 0.07333333333333333, "power": 0.7533333333333333, "power_single": 0.7533333333333333, "invariants": true}
+  k12_E2: {"fwe": 0.07666666666666666, "fwe_single": 0.07333333333333333, "power": 0.6333333333333333, "power_single": 0.6266666666666667, "invariants": true}
+  k12_E3: {"fwe": 0.05, "fwe_single": 0.04666666666666667, "power": 0.361111111111111, "power_single": 0.3577777777777777, "invariants": true}
+20261224 {"bound": 0.07516611478423584, "a": true, "b_ge": true, "b_gain": false, "c": true, "pass": false}
+  k4_E0: {"fwe": 0.04666666666666667, "fwe_single": 0.04666666666666667, "power": null, "power_single": null, "invariants": true}
+  k4_E1: {"fwe": 0.06333333333333334, "fwe_single": 0.05, "power": 0.8133333333333334, "power_single": 0.8133333333333334, "invariants": true}
+  k4_E2: {"fwe": 0.07333333333333333, "fwe_single": 0.06, "power": 0.74, "power_single": 0.7133333333333334, "invariants": true}
+  k4_E3: {"fwe": 0.06, "fwe_single": 0.02666666666666667, "power": 0.5233333333333335, "power_single": 0.4733333333333332, "invariants": true}
+  k12_E0: {"fwe": 0.04666666666666667, "fwe_single": 0.04666666666666667, "power": null, "power_single": null, "invariants": true}
+  k12_E1: {"fwe": 0.06666666666666667, "fwe_single": 0.06666666666666667, "power": 0.76, "power_single": 0.76, "invariants": true}
+  k12_E2: {"fwe": 0.06666666666666667, "fwe_single": 0.06666666666666667, "power": 0.6283333333333333, "power_single": 0.6216666666666667, "invariants": true}
+  k12_E3: {"fwe": 0.06666666666666667, "fwe_single": 0.05333333333333334, "power": 0.36333333333333334, "power_single": 0.3544444444444444, "invariants": true}
+exit 1

@@ -1,0 +1,23 @@
+1306 {"a": false, "b": false, "pass": false, "red_breach": true}
+  m40_pi0.0_mu2.0: {"m": 40, "pi1": 0.0, "mu": 2.0, "bias": 39.9895, "bias_bound": 1.0, "calls_mean": 1.5275, "false_call_share": 1.0}
+  m40_pi0.1_mu2.0: {"m": 40, "pi1": 0.1, "mu": 2.0, "bias": 36.015, "bias_bound": 1.0, "calls_mean": 4.346, "false_call_share": 0.5862862402208928}
+  m40_pi0.1_mu3.0: {"m": 40, "pi1": 0.1, "mu": 3.0, "bias": 35.9285, "bias_bound": 1.0, "calls_mean": 5.316, "false_call_share": 0.39080135440180586}
+  m40_pi0.3_mu2.0: {"m": 40, "pi1": 0.3, "mu": 2.0, "bias": 27.912, "bias_bound": 3.0, "calls_mean": 11.526, "false_call_share": 0.3160246399444734}
+  m40_pi0.3_mu3.0: {"m": 40, "pi1": 0.3, "mu": 3.0, "bias": 27.847, "bias_bound": 3.0, "calls_mean": 13.5315, "false_call_share": 0.17802904334331004}
+  m120_pi0.0_mu2.0: {"m": 120, "pi1": 0.0, "mu": 2.0, "bias": 119.995, "bias_bound": 1.0, "calls_mean": 3.152, "false_call_share": 1.0}
+  m120_pi0.1_mu2.0: {"m": 120, "pi1": 0.1, "mu": 2.0, "bias": 107.8805, "bias_bound": 3.0, "calls_mean": 9.7855, "false_call_share": 0.5454499003627816}
+  m120_pi0.1_mu3.0: {"m": 120, "pi1": 0.1, "mu": 3.0, "bias": 107.945, "bias_bound": 3.0, "calls_mean": 12.766, "false_call_share": 0.25673664421118597}
+  m120_pi0.3_mu2.0: {"m": 120, "pi1": 0.3, "mu": 2.0, "bias": 83.9575, "bias_bound": 9.0, "calls_mean": 28.574, "false_call_share": 0.20707636312731853}
+  m120_pi0.3_mu3.0: {"m": 120, "pi1": 0.3, "mu": 3.0, "bias": 83.927, "bias_bound": 9.0, "calls_mean": 38.534, "false_call_share": 0.13921471946852132}
+20261224 {"a": false, "b": false, "pass": false, "red_breach": true}
+  m40_pi0.0_mu2.0: {"m": 40, "pi1": 0.0, "mu": 2.0, "bias": 39.987, "bias_bound": 1.0, "calls_mean": 1.352, "false_call_share": 1.0}
+  m40_pi0.1_mu2.0: {"m": 40, "pi1": 0.1, "mu": 2.0, "bias": 36.034, "bias_bound": 1.0, "calls_mean": 4.294, "false_call_share": 0.581858407079646}
+  m40_pi0.1_mu3.0: {"m": 40, "pi1": 0.1, "mu": 3.0, "bias": 35.9005, "bias_bound": 1.0, "calls_mean": 5.248, "false_call_share": 0.3748094512195122}
+  m40_pi0.3_mu2.0: {"m": 40, "pi1": 0.3, "mu": 2.0, "bias": 28.0115, "bias_bound": 3.0, "calls_mean": 11.5195, "false_call_share": 0.3234515386952559}
+  m40_pi0.3_mu3.0: {"m": 40, "pi1": 0.3, "mu": 3.0, "bias": 28.062, "bias_bound": 3.0, "calls_mean": 13.2825, "false_call_share": 0.1808770939205722}
+  m120_pi0.0_mu2.0: {"m": 120, "pi1": 0.0, "mu": 2.0, "bias": 119.992, "bias_bound": 1.0, "calls_mean": 3.1075, "false_call_share": 1.0}
+  m120_pi0.1_mu2.0: {"m": 120, "pi1": 0.1, "mu": 2.0, "bias": 108.1075, "bias_bound": 3.0, "calls_mean": 10.1085, "false_call_share": 0.5728842063609834}
+  m120_pi0.1_mu3.0: {"m": 120, "pi1": 0.1, "mu": 3.0, "bias": 108.018, "bias_bound": 3.0, "calls_mean": 12.8045, "false_call_share": 0.2694755749931665}
+  m120_pi0.3_mu2.0: {"m": 120, "pi1": 0.3, "mu": 2.0, "bias": 83.9715, "bias_bound": 9.0, "calls_mean": 28.2565, "false_call_share": 0.2023605188186789}
+  m120_pi0.3_mu3.0: {"m": 120, "pi1": 0.3, "mu": 3.0, "bias": 83.9325, "bias_bound": 9.0, "calls_mean": 38.5905, "false_call_share": 0.1392829841541312}
+exit 0

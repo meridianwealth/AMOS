@@ -71,7 +71,7 @@ import math
 import random
 import statistics as st
 from dataclasses import dataclass
-from typing import Mapping, Optional, Sequence
+from typing import Mapping, Optional, Sequence, Tuple
 
 
 #: KC4's ruled significance level. **R-KILL-4 (Hussain, 2026-08-22)**, which
@@ -458,6 +458,9 @@ def spa_candidate_test(*, candidate: str,
     `tests/test_cl219_cross_rule_kc4.py` — two implementations of one
     computation held together by a test, `spa_decompose`'s precedent. If they
     ever disagree, this function is wrong, not `spa_test`.
+
+    CL-1305: the bootstrap is `_consistent_null`, shared with `spa_stepdown_test`; a pure move of
+    the arithmetic, pinned by the same equality tests.
     """
     import numpy as np
 
@@ -465,24 +468,47 @@ def spa_candidate_test(*, candidate: str,
         raise SPAMisuse(f"{candidate}: no return series to test")
     if not pool_returns:
         raise SPAMisuse(f"{candidate}: an empty pool is not a search")
+    if candidate in pool_returns:
+        raise SPAMisuse(f"{candidate} is in its own pool")
+    models = {candidate: list(candidate_returns)}
+    models.update({k: list(v) for k, v in pool_returns.items()})
+    names, t, null = _consistent_null(models, benchmark_returns, block_length=block_length,
+                                      resamples=resamples, seed=seed)
+    null_max = np.maximum(0.0, null.max(axis=1))
+    stat = max(0.0, float(t.max()))
+    c = names.index(candidate)
+    t_c = float(t[c])
+    return CandidateSPAResult(
+        candidate=candidate, n_periods=len(models[candidate]), pool_size=len(pool_returns),
+        candidate_statistic=t_c, global_statistic=stat,
+        argmax=names[int(np.argmax(t))],
+        p_candidate=float((null_max >= max(0.0, t_c)).mean()),
+        p_global=float((null_max >= stat).mean()),
+        block_length=block_length, resamples=resamples, seed=seed)
+
+
+def _consistent_null(models: Mapping[str, Sequence[float]],
+                     benchmark_returns: Optional[Sequence[float]], *,
+                     block_length: float, resamples: int, seed: int):
+    """THE ONE BOOTSTRAP of the candidate and step-down tests: (names, t, null).
+
+    `t` is each model's studentised mean loss differential; `null[b, j]` is model j's studentised
+    resampled mean on draw b, recentred under Hansen's consistent rule. Draws come from
+    `_stationary_bootstrap_indices` on `random.Random(seed)`, so they are `spa_test`'s draws."""
+    import numpy as np
+
     if block_length <= 0:
         raise SPAMisuse("block_length must be positive")
     if resamples < 100:
         raise SPAMisuse(f"resamples={resamples} is too few for a bootstrap p-value")
-    n = len(candidate_returns)
-    for name, series in pool_returns.items():
-        if len(series) != n:
-            raise SPAMisuse(f"{name} spans {len(series)} periods against the "
-                            f"candidate's {n}")
-    if candidate in pool_returns:
-        raise SPAMisuse(f"{candidate} is in its own pool")
+    names = sorted(models)
+    n = len(models[names[0]])
+    for name in names:
+        if len(models[name]) != n:
+            raise SPAMisuse(f"{name} spans {len(models[name])} periods against {n}")
     bench = list(benchmark_returns) if benchmark_returns is not None else [0.0] * n
     if len(bench) != n:
         raise SPAMisuse("benchmark spans a different number of periods")
-
-    models = {candidate: list(candidate_returns)}
-    models.update({k: list(v) for k, v in pool_returns.items()})
-    names = sorted(models)
     D = np.array([[r - b for r, b in zip(models[k], bench)] for k in names]).T
     mu = np.array([st.mean(D[:, j].tolist()) for j in range(len(names))])
 
@@ -500,14 +526,85 @@ def spa_candidate_test(*, candidate: str,
     t = math.sqrt(n) * mu / safe
     thr = -(0.25 * n ** -0.25) * omega
     g = np.where(mu >= thr, mu, 0.0)
-    null_max = np.maximum(0.0, (math.sqrt(n) * (B - g) / safe).max(axis=1))
-    stat = max(0.0, float(t.max()))
-    c = names.index(candidate)
-    t_c = float(t[c])
-    return CandidateSPAResult(
-        candidate=candidate, n_periods=n, pool_size=len(pool_returns),
-        candidate_statistic=t_c, global_statistic=stat,
-        argmax=names[int(np.argmax(t))],
-        p_candidate=float((null_max >= max(0.0, t_c)).mean()),
-        p_global=float((null_max >= stat).mean()),
+    return names, t, math.sqrt(n) * (B - g) / safe
+
+
+def _stepdown_p(names, t, null) -> dict:
+    """Romano-Wolf step-down adjusted p per model (Algorithm 3.1's p-value form): order by t, best
+    first; step i compares the i-th t with the bootstrapped maximum over the models NOT yet passed
+    (rank i onward), floored at 0 as Hansen's statistic is; the adjusted p is the running maximum,
+    so it is monotone in the order and rejecting at alpha is the step-down procedure."""
+    import numpy as np
+
+    order = sorted(range(len(names)), key=lambda j: (-float(t[j]), names[j]))
+    out, run = {}, 0.0
+    for i, j in enumerate(order):
+        rest = null[:, order[i:]]
+        tail_max = np.maximum(0.0, rest.max(axis=1))
+        p = float((tail_max >= max(0.0, float(t[j]))).mean())
+        run = max(run, p)
+        out[names[j]] = run
+    return out
+
+
+# ─────────────────────── the step-down (CL-1305) ───────────────────────────
+
+#: **THE STEP-DOWN'S GATE IS RED; IT IS WIRED NOWHERE.** The registered gate
+#: `scripts/mc_cl1305_stepdown.py` (pre-registration d8f43153, run research/data/R-CL1305/gate1_run.txt)
+#: held its invariants (p_stepdown <= p_single; step 1 = the global p) and failed two green criteria:
+#: (a) family-wise error 0.077 at k 12 on the fixed seed against a bound of 0.075 (the ruled single
+#: step read 0.073 in the same world), (b) a power gain under 0.01 at k 12, below the registered 0.02.
+#: By the pre-registration no door records it. It stays as the seam (S5) a variant is built in.
+STEPDOWN_GATE_STATE = "RED"
+
+
+@dataclass(frozen=True)
+class StepdownSPAResult:
+    """Every model's step-down p over one pool, and the single-step p beside it.
+
+    THE GAP (R3; CL-1305, F301). `spa_candidate_test` is the FIRST step of the stepwise SPA: a
+    weaker real rule is compared with a maximum that includes the stronger one, and no later step
+    re-tests it. This carries the later steps (Romano & Wolf 2005, the StepM, under Hansen's
+    consistent recentring, which is the stepwise SPA's form). On the same draws, `p_stepdown <=
+    p_single` for every model and the first model's step-down p is the global p, pinned by
+    `tests/test_cl1305_stepdown_spa.py`. **No `passed` field**, for `SPAResult`'s reason:
+    `stepdown_rejections` applies a level that it REQUIRES. Its gate is RED
+    (`STEPDOWN_GATE_STATE`): no number from it is evidence until a variant passes its own gate."""
+
+    order: Tuple[str, ...]
+    statistic: Mapping[str, float]
+    p_stepdown: Mapping[str, float]
+    p_single: Mapping[str, float]
+    n_periods: int
+    block_length: float
+    resamples: int
+    seed: int
+
+
+def spa_stepdown_test(*, models: Mapping[str, Sequence[float]],
+                      benchmark_returns: Optional[Sequence[float]] = None,
+                      block_length: float, resamples: int, seed: int) -> StepdownSPAResult:
+    """The step-down over `models` (every model compared, the candidate among them)."""
+    import numpy as np
+
+    if len(models) < 2:
+        raise SPAMisuse("a step-down needs at least two models: one model is not a search")
+    if any(not v for v in models.values()):
+        raise SPAMisuse("a model with no return series")
+    names, t, null = _consistent_null(models, benchmark_returns, block_length=block_length,
+                                      resamples=resamples, seed=seed)
+    null_max = np.maximum(0.0, null.max(axis=1))
+    single = {k: float((null_max >= max(0.0, float(t[j]))).mean()) for j, k in enumerate(names)}
+    sd = _stepdown_p(names, t, null)
+    return StepdownSPAResult(
+        order=tuple(sorted(sd, key=lambda k: (sd[k], -float(t[names.index(k)]), k))),
+        statistic={k: float(t[j]) for j, k in enumerate(names)},
+        p_stepdown=sd, p_single=single, n_periods=len(models[names[0]]),
         block_length=block_length, resamples=resamples, seed=seed)
+
+
+def stepdown_rejections(result: StepdownSPAResult, *, alpha: float) -> Tuple[str, ...]:
+    """The models the step-down rejects at `alpha`. **`alpha` is required**, `kc4_verdict`'s rule."""
+    if not 0.0 < alpha < 1.0:
+        raise SPAMisuse(f"alpha={alpha} is not a significance level")
+    return tuple(k for k in result.order if result.p_stepdown[k] <= alpha)

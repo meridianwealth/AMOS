@@ -1,0 +1,8 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_cl1306_eb_evaluation.py:9: in <module>
+    from adaptive_apex.research import eb_evaluation as EB
+E   ImportError: cannot import name 'eb_evaluation' from 'adaptive_apex.research' (C:\dev\AdaptiveApex\wt-A6\adaptive_apex\research\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_cl1306_eb_evaluation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.21s

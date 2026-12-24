@@ -5,6 +5,8 @@ dispatched from batch B-2026-12-24a.
 
 **Four-step: step 3 of 4**
 
+*(Dated note, 2026-12-24, A6: the declaration above is superseded; the gates ran, and section 10 carries the results and the Agreement line, so the note conforms.)*
+
 ## 1. Route (R4)
 
 **CL-1305, the claim with its file and quote.** `adaptive_apex/research/hansen_spa.py`, `CandidateSPAResult`'s
@@ -160,3 +162,50 @@ Worlds: m in {40, 120} rows in 3 families, non-null share pi1 in {0, 0.1, 0.3}, 
 A breach of a GREEN criterion is the finding (R3): it is recorded and the reading it gates is not wired.
 
 RULINGS: none yet. R-CL1305-1 and R-CL1306-1 are raised in section 5 as PROVISIONAL, record only.
+
+## 10. Results (session A6, 2026-12-24) — BOTH GATES RED ON THEIR GREEN CRITERIA; NOTHING IS WIRED
+
+Runs kept: `research/data/R-CL1305/gate1_run.txt`, `gate1_plant_run.txt`, `gate2_run.txt`,
+`gate2_plant_refused.txt`, `gate2_plant_noshrink.txt`; records under `artifacts/R-CL1305/`. Seeds 1305 /
+1306 (fixed) and 20261224 (fresh). Plants on HEAD: `research/data/R-CL1305/plants_on_head.txt` (the plant
+file fails to import on HEAD: no step-down and no EB module existed).
+
+**Gate 1, the step-down (CL-1305).** (c) the invariants held on every replicate of both seeds
+(p_stepdown <= p_single; step 1 = the global p). The RED plant breached as registered: own-p testing gave
+FWE 0.77 / 0.78 in E0 at k 12. **(a) FAILED on the fixed seed**: FWE 0.077 in k12 E1 and E2 against the
+bound 0.075; the RULED single step read 0.073 in the same worlds, so most of the excess is the bootstrap's
+own finite-sample liberality at T 250 and B 400, which the ruled door shares (not a defect claim: at
+R-KILL-4's B 10,000 it is UNMEASURED, R4 (c)). The fresh seed held (a). **(b) FAILED on both seeds**:
+the step-down's power gain was 0.02 to 0.05 at k 4 and at most 0.009 at k 12, below the registered 0.02.
+
+**Gate 2, the EB reading (CL-1306).** Both RED plants breached as registered. **(a) FAILED**: with no real
+edge the missed-edge estimate read 2.4 to 2.5 rows at m 40 and 4.1 to 4.4 at m 120 (bound 1): the floors
+min(1, pi0) and max(0, missed) leave only upward noise. **(b) FAILED**: the normal-normal calls landed on
+true nulls in 13% to 100% of calls (bound 10%): a point mass of nulls is not a normal prior.
+
+**What this means (R3: the build did not move the verdict, and that is the finding).**
+* CL-1305: the gap was MISIDENTIFIED as stated. The masking case is common in the store (1,401 of 1,462
+  FAILED verdicts), but on pools of the store's shape a step-down recovers almost nothing at k 12: the
+  real edges are lost to their own weakness at the level (D2), not to a stronger pool member (D1). The
+  step-down is built in `hansen_spa` (`spa_stepdown_test`, valid by its invariants), wired nowhere, its
+  gate state named on the module (`STEPDOWN_GATE_STATE`). The single-step door, ruled, is unchanged.
+* CL-1306: the gap is LARGER than the build. A missed-edge reading needs an estimator without the
+  floors' upward bias, and EB calls need a two-group prior (a null point mass plus a non-null
+  component), not a normal one. `eb_evaluation` is built, wired nowhere (`GATE_STATE`), and is the seam a
+  variant is built in against a new pre-registration. The two-group literature (Efron's local fdr;
+  Storey 2002) was not read in full; it is ASKED of Hussain through amos-assistant (addendum 1833).
+* The W51 store reading (pi0 0.42, m 43) stands as a descriptive measurement only. The null-world bias
+  at m 40 is about 2.5 rows, so 25 is far outside it, but door_p's body calibration is UNMEASURED and no
+  reading from this module is evidence until a variant passes.
+
+**Agreement:** the three legs AGREE that a step-down is valid (the code's invariants hold on every
+replicate; Romano and Wolf's full text; R-CL697 R-5) and that strict control misses real edges (JKP;
+Harvey and Liu 2020; W51's 0 of 43). They DISAGREE on the size of what is recoverable. The literature's
+power gain did not appear on pools shaped like ours (gate 1 (b)), and the store's masking count does not
+say the masked rules were real. **Why:** the literature's gains come from several strong edges near the
+threshold, while our simulated edges at Sharpe 2 over 250 bars sit mostly below it. Which shape the
+estate's pools have is the open question, and the forward store answers it only once a variant that
+passes its gate is recorded.
+
+RULINGS: none. R-CL1305-1 and R-CL1306-1 (section 5) are WITHDRAWN without being asked: nothing is
+recorded or decided by either reading, so there is no provisional to rule on.
