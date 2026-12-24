@@ -5,29 +5,47 @@
   {
    "key": "01e6e827cb747b80",
    "claim": "H4 fails, and that is a finding against step 1, not against the recommendation. Step 1 broke O2 by the longest gap BETWEEN comparator closes (4 days for AMD.US, 5 for 009150.KO).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "research/data/R-CL1503/measure_gaps_2026-12-24.json",
-   "why": "AMD.US gap 4, 009150.KO gap 5; H4 false",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Gap figures 4 and 5 days only in note data",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
+  },
+  {
+   "key": "02f3c4686e78e91e",
+   "claim": "This session's own raw read of S1 finds all four quoted spans verbatim (research/data/R-F357/s1_quotes_in_raw.txt, sha256 recorded there).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-F357/s1_quotes_in_raw.txt",
+   "why": "Four FOUND lines, but session-written research file only",
+   "run": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d"
   },
   {
    "key": "0301bc1da2c65a0d",
    "claim": "CL-1337 already accepted that cost for a missing close.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/health/s42_instruments.py",
-   "why": "book_gaps docstring: CL-1337 refuses window with missing comparator",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1337 acceptance not located in ledger",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "03d6118afc50472d",
    "claim": "Graded rows in R-24 form (the read sources of section 2's table, grade first; the unread ones stay in section 2):",
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
-   "file": "",
-   "why": "heading only; no checkable assertion",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "none",
+   "why": "Heading fragment with no checkable content",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
+  },
+  {
+   "key": "1d5ad182d059ccc1",
+   "claim": "Nothing in the recommendation rests on S2 alone: O3' stands on step 1's measurement and the gate.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F357-book-input-records.md",
+   "why": "Judgement stated only in the research note itself",
+   "run": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d"
   },
   {
    "key": "2090843df36a83ac",
@@ -35,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "max excess 0.00090/0.00112/0.00128; 2000 unrecorded each",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "O1 max excess 0.00090, 0.00112, 0.00128; unrecorded 2000",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "3d59eb89acb53e6c",
@@ -44,8 +62,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "both named files exist with matching results",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Record exists; gate_run1.txt console file exists",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "423fd04b787ece05",
@@ -53,26 +71,35 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "three seeds, 2000 worlds each; gate committed 38234ec71",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Seeds 1503, 20261224, 31415; 2000 worlds each recorded",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "44ad2a738e71f23d",
    "claim": "The alternative, recomputing venue_book.read_book at w.end, was broken: it needs that day's marks and fx and reads the repository's live stores, not the scorer's root (CL-1502's own measurement), so it cannot reproduce a past reading from t",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/milestone_score.py",
-   "why": "read_book behaviour and CL-1502 measurement not traced",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1502 measurement cited only via note; not located",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
+  },
+  {
+   "key": "4ef28560b8ee34ba",
+   "claim": "Step 3's sentence \"step 1 broke k = 3 on two real calendars\" is retracted with section 1's O2 paragraph (section 5's dated correction).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-F357-book-input-records.md",
+   "why": "Retraction and section 5 correction only in note",
+   "run": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d"
   },
   {
    "key": "51febf54d12fed82",
    "claim": "Recommendation: O3' with O4'. Reason: it closes the gap the row names (a stale comparator read as a measured zero) with the leg's own calendar as the bound, so it adds no number to a decision path; on today's stores it refuses 0 of 2,197 in",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "research/data/R-CL1503/measure_stale_2026-12-24.json",
-   "why": "0 of 2,197 intervals carried; gate O3' passes",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Recommendation and 0 of 2,197 figure only in note data",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "547e8b8f835b41f9",
@@ -80,8 +107,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "seed 1503 H1-H3 true, H4 false",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Seed 1503 H1-H3 true, H4 false, 0 refused",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "54b42779ea29c1ce",
@@ -89,62 +116,71 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "18/13/12 named, 63/50/52 unrecorded, excess figures match",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "O2 named 18/13/12, unrecorded 63/50/52, excess matches",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
+  },
+  {
+   "key": "58ca6b823bc976f8",
+   "claim": "S2's page answered a raw fetch with a Cloudflare challenge, so S2's quotes stand on the research leg's fetch-tool excerpts only; the GIPS 2020 PDF is asked of Hussain through amos-assistant with the stale-price literature.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-F357/s1_quotes_in_raw.txt",
+   "why": "Cloudflare line is session-written; ask routing only in note",
+   "run": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d"
   },
   {
    "key": "5d467cda5b75ada2",
    "claim": "The bound is the leg's own bar calendar, read from its own bar path: this is S2 2.A.23's calendar-tied valuation applied to the comparator, and no number is introduced.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "adaptive_apex/health/s42_instruments.py",
-   "why": "bound is a proposal; shipped code has no such bound",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "research/data/R-CL1503/measure_stale_2026-12-24.json",
+   "why": "Design choice stated only in research note",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "60f00673f0787bc0",
    "claim": "O4' (how it acts). A stale leg-date leaves the comparator exactly as a missing one does, so book_gaps records it and the window it touches reads PARTIAL with the leg-date named (CL-1337's route, no new refusal path). book_gaps says WHY per ",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "adaptive_apex/health/milestone_score.py",
-   "why": "PARTIAL route exists; per-date WHY text not yet built",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "scripts/mc_cl1503_comparator_fresh.py",
+   "why": "O4' design described only in note; script models it",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "6349970918686bbd",
    "claim": "So a k = 3 limit refuses no healthy world here (0 of 2,000 on every seed), and step 1's holiday argument against O2 was wrong.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "O2_k3 healthy_refused 0 on every seed",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "0 of 2000 refused supports; step-1 wrongness from note",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "74f33ffa32fb5be5",
    "claim": "O3' named every stale leg-date in every planted world, read every hold book at exactly 0, and refused no healthy world on either calendar, over closures of 1 to 5 trading days or leg bar gaps up to 9 days.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1503_comparator_fresh.py",
-   "why": "O3' 2000 named, excess 0, none refused; ranges match",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "artifacts/mc_cl1503_comparator_fresh.json",
+   "why": "O3' all named 2000, excess 0, healthy refused 0",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "77892a5a47bddd5c",
    "claim": "Agreement: the code (O1 carries a stale close as a measured zero, reproduced on HEAD), the stores (0 of 2,197 intervals stale today, every leg on its own calendar) and the sources (S2: a carried price only under a written, reconciled, calen",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "adaptive_apex/health/s42_instruments.py",
-   "why": "code and stores agree; S2 source not in repo",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "research/data/R-CL1503/measure_stale_2026-12-24.json",
+   "why": "Agreement synthesis in note; HEAD reproduction not re-run",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "7b395f737431d058",
    "claim": "Reconciled. The code (what runs) carries any close forward as a measured return; the record (what was ruled) names the carry a defect in CL-1337's row and CL-1503's, and says a bound is Hussain's; the one standard read (S2) accepts a carrie",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "adaptive_apex/health/s42_instruments.py",
-   "why": "code carry and CL-1337 confirmed; S2 and CL-1503 row text unread",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "research/data/R-CL1503/measure_stale_2026-12-24.json",
+   "why": "Reconciliation narrative only in research note; code reading unconfirmed",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "7b4f431cbdcbe492",
@@ -152,8 +188,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "seed 31415 H1-H3 true, H4 false",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Seed 31415 results match exactly",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "814d5b44d0021df8",
@@ -161,8 +197,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "gate supports O1/O2 failing, O3' passing; recommendation in note",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Gate supports O1/O2 fail, O3' passes; recommendation in note",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "82f25da39976436f",
@@ -170,8 +206,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "seed 20261224 H1-H3 true, H4 false",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Seed 20261224 results match exactly",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "87aaf9c339d54ef9",
@@ -179,53 +215,62 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1503_comparator_fresh.py",
-   "why": "script exists and produced the record",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "why": "Script exists and implements the gate",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "9b6aba4c85cbc155",
    "claim": "O2 is dropped: any k is chosen a priori and step 1 broke k = 3 on two real calendars; a k loose enough for a KO holiday week lets a crypto comparator go stale for that long on a 7-day calendar.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "O2 k=3 leaves planted worlds unnamed; step-1 gaps measured",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1503/measure_gaps_2026-12-24.json",
+   "why": "Design reasoning in note; gate H4 partly contradicts step 1",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "9d320446232b74fb",
    "claim": "CL-1502 (eng, no ruling, recorded here for one note). The build is a dated, append-only record of each venue book's GBP equity, one row per venue per T2 run (data/tester/venue_equity.jsonl, written by scripts/t2_live_run.py beside the snaps",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/health/milestone_score.py",
-   "why": "proposed store; venue_equity.jsonl does not exist yet",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "venue_equity.jsonl does not exist; ledger says store missing",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "a758c704e2464206",
    "claim": "That is not what an age limit reads: it reads the age of close(<= d) at the bar date d, and on a healthy leg the instrument has a close ON each bar date, so the age is 0 whatever the holiday.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl1503_comparator_fresh.py",
-   "why": "healthy legs have close on each bar date",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1503_comparator_fresh.json",
+   "why": "Gate consistent; explanation itself only in note",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "ac40ab477908809c",
    "claim": "Scenario coverage, checked after the run: a stopped feed (planted), holidays on a 5-day calendar, a 7-day calendar, and leg bar gaps over daily closes (healthy) were all covered.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_cl1503_comparator_fresh.py",
-   "why": "planted stop, 5-day, 7-day, bar-gap scenarios present",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "artifacts/mc_cl1503_comparator_fresh.json",
+   "why": "R24 lists stopped-feed plant and holiday, calendar, gap twins",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
   },
   {
    "key": "e21ab3c851238e37",
    "claim": "(Dated correction to section 1's O2 paragraph, 2026-12-24, A15: its \"k = 3 refuses true closes on 3 legs\" is retracted; the gate's H4 is the evidence.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "artifacts/mc_cl1503_comparator_fresh.json",
+   "why": "H4 false supports retraction; correction text in note",
+   "run": "42a39dfd-8ebf-47f1-835c-ee15606a171c"
+  },
+  {
+   "key": "e6d90eca672e5869",
+   "claim": "Dated addition, 2026-12-24 (A15), after the results: the R1 and V1 records. tools/refetch_check.py read S1 and S2 as SUMMARY-ONLY (its reader got tool summaries, not page text).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1503_comparator_fresh.json",
-   "why": "H4 evidence supports the retraction",
-   "run": "61e49457-e59c-4367-bd5f-f2d7cdbf4ec2"
+   "file": "research/R-F357-book-input-records.refetch.json",
+   "why": "Checker output rows show both URLs SUMMARY-ONLY",
+   "run": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d"
   }
  ],
  "runs": [
@@ -236,6 +281,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "42a39dfd-8ebf-47f1-835c-ee15606a171c",
+   "cost_usd": 0.27578689999999995,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "11ab0eed-1f3d-4028-bdd0-4d81b83e6d8d",
+   "cost_usd": 0.2521513,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
    "as_of": "2026-12-24"
   }
  ]
