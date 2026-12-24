@@ -2886,7 +2886,7 @@ CLUSTERS = (
     Cluster(
         key="F301-MULTIPLE-TESTING-DEPTH",
         mechanism="multiple-testing control stops at the SPA test's first step and the weekly BHY over judged rows; no step-down procedure names WHICH rules beat the benchmark, and no Bayesian or empirical-Bayes evaluation weighs power against false discovery",
-        rows=("1305", "1306"),
+        rows=("1305", "1306", "1693"),
         founded_on=("1305",),
         files=("adaptive_apex/research/hansen_spa.py", "adaptive_apex/research/cross_rule_door.py", "adaptive_apex/research/batch_control.py"),
         tier=3,

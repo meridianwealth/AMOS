@@ -4521,6 +4521,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's plant and a later guard (CL-1187) both own the double-send
     # stop; the plant's target no longer isolates its mechanism
     "CL-1692": "K05",
+    # residual of CL-1306: a two-group estimator owed against a new
+    # pre-registration
+    "CL-1693": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

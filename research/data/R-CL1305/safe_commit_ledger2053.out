@@ -1,0 +1,11 @@
+base: a8397f4a8 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 452c13d78
+  MILESTONE_LEDGER.md  +25 -0  from worktree
+    bytes 13,531,987 -> 13,536,755, CR 107,834 -> 107,834, 0 unchanged line(s) re-terminated
+  research/data/R-CL1305/verify_citations_2053.txt  +30 -0  from worktree
+    bytes 0 -> 1,225, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  addendum 2053 was not issued by tools/addendum_number.py take; a peer may write it too. Take the number before citing it next time (CL-1069)
+COMMITTED e37086e0d4df7b911132ac147621c8bac417e38d on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to e37086e0d
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-CL1305/verify_citations_2053.txt: CREATED
