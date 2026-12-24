@@ -1,0 +1,59 @@
+base: 3c07cdeb2 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 36e31f394
+  MILESTONE_LEDGER.md  +21 -0  from worktree
+    bytes 13,442,496 -> 13,446,808, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/governance_interval.py  +61 -5  from worktree  touches confirmed_in_ledger, defined_rids, ledger_provisionals, module::_DEF_RID, module::_OWN_CACHE, module::_OWN_NOTE, own_note_rulings, rid_settled  [new: defined_rids, module::_DEF_RID, module::_OWN_CACHE, module::_OWN_NOTE, own_note_rulings]
+    bytes 33,369 -> 36,446, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/fix_blast/2026-12-24_3c07cdeb-wt.json  +60 -0  from worktree
+    bytes 0 -> 2,413, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1562-ratified-provisionals-settle.md  +143 -0  from worktree
+    bytes 0 -> 8,947, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/_gi_head_3c07cdeb.py.txt  +605 -0  from worktree
+    bytes 0 -> 33,369, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/audit_own_notes.out  +16 -0  from worktree
+    bytes 0 -> 2,871, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/audit_own_notes.py  +14 -0  from worktree  touches <docstring>, <imports>, module::<for>, module::ps, module::t  [new: <docstring>, <imports>, module::<for>, module::ps, module::t]
+    bytes 0 -> 772, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/audit_settles.out  +36 -0  from worktree
+    bytes 0 -> 8,367, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/audit_settles.py  +19 -0  from worktree  touches <docstring>, <imports>, module::<for>, module::S, module::t  [new: <docstring>, <imports>, module::<for>, module::S, module::t]
+    bytes 0 -> 1,187, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/blast.txt  +3 -0  from worktree
+    bytes 0 -> 1,875, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/focused_build.txt  +10 -0  from worktree
+    bytes 0 -> 700, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/inventory_ratified.txt  +12 -0  from worktree
+    bytes 0 -> 372, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/live_effect.out  +4 -0  from worktree
+    bytes 0 -> 243, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/live_effect.py  +17 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::OLD, module::p, module::spec, module::t, read  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::OLD, module::p, module::spec, module::t, read]
+    bytes 0 -> 1,224, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/measure_defined.out  +154 -0  from worktree
+    bytes 0 -> 13,219, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/measure_defined.py  +53 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::A, module::DEF, module::NOTE, module::k, module::ps, module::rows, module::t, own_notes_ruled  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::A, module::DEF, module::NOTE, module::k, module::ps, module::rows, module::t, own_notes_ruled]
+    bytes 0 -> 2,514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1562/plants_on_head_3c07cdeb.txt  +5 -0  from worktree
+    bytes 0 -> 502, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1562_ratified_provisionals_settle.py  +98 -0  from worktree  touches <docstring>, <imports>, _add, _ledger, _settled, module::NOTE_1139, module::OLD_1139, module::OLD_1159, test_p1_a_later_rid_ratification_settles_an_old_wording_provisional, test_p2_a_dated_note_in_its_own_addendum_settles_it, test_p3_two_defined_ids_one_ruled_later_one_in_its_own_note, test_t1_an_own_note_that_keeps_it_waiting_settles_nothing, test_t2_the_rulings_line_saying_ratified_of_something_else_settles_nothing, test_t3_a_later_open_mention_outranks_the_own_note_ruling, test_t4_a_mentioned_id_ruled_does_not_settle_the_defined_one, test_t5_one_of_two_defined_ids_ruled_leaves_it_waiting, test_t6_the_defined_ids_are_carried_and_the_mentioned_are_not  [new: <docstring>, <imports>, _add, _ledger, _settled, module::NOTE_1139, module::OLD_1139, module::OLD_1159, test_p1_a_later_rid_ratification_settles_an_old_wording_provisional, test_p2_a_dated_note_in_its_own_addendum_settles_it, test_p3_two_defined_ids_one_ruled_later_one_in_its_own_note, test_t1_an_own_note_that_keeps_it_waiting_settles_nothing, test_t2_the_rulings_line_saying_ratified_of_something_else_settles_nothing, test_t3_a_later_open_mention_outranks_the_own_note_ruling, test_t4_a_mentioned_id_ruled_does_not_settle_the_defined_one, test_t5_one_of_two_defined_ids_ruled_leaves_it_waiting, test_t6_the_defined_ids_are_carried_and_the_mentioned_are_not]
+    bytes 0 -> 5,416, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 4 module(s), 18.2 s
+COMMITTED 219e76701fb267ac4ab15f0d3e8342d53f8121bc on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  this tree: fast-forwarded to 219e76701
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/health/governance_interval.py: MERGED
+  shared tree artifacts/fix_blast/2026-12-24_3c07cdeb-wt.json: CREATED
+  shared tree research/R-CL1562-ratified-provisionals-settle.md: CREATED
+  shared tree research/cl1562/_gi_head_3c07cdeb.py.txt: CREATED
+  shared tree research/cl1562/audit_own_notes.out: CREATED
+  shared tree research/cl1562/audit_own_notes.py: CREATED
+  shared tree research/cl1562/audit_settles.out: CREATED
+  shared tree research/cl1562/audit_settles.py: CREATED
+  shared tree research/cl1562/blast.txt: CREATED
+  shared tree research/cl1562/focused_build.txt: CREATED
+  shared tree research/cl1562/inventory_ratified.txt: CREATED
+  shared tree research/cl1562/live_effect.out: CREATED
+  shared tree research/cl1562/live_effect.py: CREATED
+  shared tree research/cl1562/measure_defined.out: CREATED
+  shared tree research/cl1562/measure_defined.py: CREATED
+  shared tree research/cl1562/plants_on_head_3c07cdeb.txt: CREATED
+  shared tree tests/test_cl1562_ratified_provisionals_settle.py: CREATED
