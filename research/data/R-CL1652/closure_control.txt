@@ -1,0 +1,121 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+...............................................s........................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+.....................x.................................................. [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...................................                                      [100%]
+4497 passed, 1 skipped, 1 xfailed in 1276.31s (0:21:16)
+
+CL-664: the suite's scratch root kept 1 path(s), e.g. C:\Users\info\AppData\Local\Temp\as-6tksneb9\pt9gbvos0j\pytest-of-info\pytest-0\popen-gw3\test_plant_a_long_path_prefixe0\scratch\sub\spaced.txt ; the next session's sweep retries
+test-select-5: 307 of 1555 test file(s) for 6 changed path(s)
+live lane: NOT RUN (--no-live): 50 live-state test(s) of this set were deselected by this tree's lane and run nowhere before landing; name them in the hand-off as not run:
+  tests/test_band_bound_is_declared.py::test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE
+  tests/test_cl118_rejudge_spawn_ids.py::test_spawn_and_respawn_ids_are_distinct_over_the_real_population
+  tests/test_cl140_holdout_discipline.py::test_the_recorded_book_carries_no_fail_to_pass_flip_for_the_clamp_to_undo
+  tests/test_cl279_money_path_source.py::test_both_readers_return_the_resolvers_rows_for_a_declared_proxy
+  tests/test_cl279_money_path_source.py::test_the_held_book_report_names_each_members_file
+  tests/test_cl279_money_path_source.py::test_the_live_cache_reads_one_series_per_instrument_and_the_kept_stems_are_byte_identical
+  tests/test_cl577_rule_programme.py::test_scope_is_the_admitted_cells[nr7_close-SPY.US-1d-True]
+  tests/test_cost_block_symbol_namespace.py::test_the_two_routes_together_span_the_whole_published_block_set
+  tests/test_cost_coverage.py::test_the_gap_is_reported_by_asset_class_so_it_can_be_ordered
+  tests/test_cost_coverage.py::test_the_targeted_and_registered_universes_are_DISJOINT
+  tests/test_cost_coverage.py::test_zero_of_the_targeted_rows_is_priceable_and_the_line_says_so
+  tests/test_creation_cost_block_as_of.py::test_a_date_is_the_baseline_and_loads_the_published_blocks
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03 04:00:00]
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03 04:00]
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03 18:30]
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03T04:00:00Z]
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03_0]
+  tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error[2026-10-03_1]
+  tests/test_creation_cost_block_as_of.py::test_the_sentinel_is_never_returned_as_an_instrument_for_any_shape
+  tests/test_creation_reads_cost_block.py::test_a_measured_instrument_resolves_DEARER_than_the_flat_constant
+  tests/test_creation_reads_cost_block.py::test_the_error_sentinel_can_never_be_read_as_an_instrument
+  tests/test_creation_reads_cost_block.py::test_the_loader_actually_loads_and_reports_no_error
+  tests/test_data_need.py::test_a_state_is_never_invented
+  tests/test_data_need.py::test_the_live_cache_carries_short_and_unreadable_rows
+  tests/test_f43_trusted_prefix.py::test_the_live_cache_excludes_at_most_one_bar_anywhere
+  tests/test_f43_trusted_prefix.py::test_the_resolver_names_the_file_get_bars_actually_reads
+  tests/test_f47_held_book_series.py::test_no_member_already_in_the_book_moves
+  tests/test_f47_held_book_series.py::test_the_live_book_admits_every_declared_cached_member
+  tests/test_fx_per_pair_cost.py::test_a_priced_fx_block_yields_a_band_so_R6_can_abstain
+  tests/test_fx_per_pair_cost.py::test_an_fx_failure_does_not_cost_the_crypto_blocks
+  tests/test_fx_per_pair_cost.py::test_an_unidentified_pair_carries_no_cost_and_says_why
+  tests/test_fx_per_pair_cost.py::test_the_judge_reads_a_per_pair_fx_cost_and_not_the_class_constant
+  tests/test_fx_per_pair_cost.py::test_the_measurement_publishes_a_figure_only_where_roll_identifies
+  tests/test_fx_per_pair_cost.py::test_the_measurement_refuses_to_read_the_future
+  tests/test_fx_per_pair_cost.py::test_the_measurement_threads_its_date_and_reads_no_clock
+  tests/test_health_baseline_integrity.py::test_the_live_baselines_hold_only_observations_of_the_estate
+  tests/test_health_false_alarms.py::test_the_fault_log_is_on_the_h63_ledger_and_the_self_detected_one_is_not
+  tests/test_health_grounded_live.py::test_the_nightly_grounds_the_live_emitters_not_a_constant
+  tests/test_health_write_boundary.py::test_reading_the_live_store_is_allowed
+  tests/test_held_book.py::test_replay_reproduces_the_measurement_scripts_net_for_a_real_strategy
+  tests/test_held_book.py::test_the_live_held_book_loads_and_names_what_it_excluded
+  tests/test_hunt_floor_interval_aware.py::test_the_fix_EXCLUDES_a_large_share_of_what_the_bare_floor_admitted
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[ADA]
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[BTC]
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[ETH]
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[LINK]
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[SOL]
+  tests/test_hunt_floor_interval_aware.py::test_the_six_majors_are_ADMITTED_at_15m[XRP]
+  tests/test_overlay_adoption_2026_09_03.py::test_the_live_table_carries_stamps_without_ranking_by_them
+  tests/test_pool_witness.py::test_the_marker_is_a_token_and_the_live_pool_carries_none_of_it

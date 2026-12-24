@@ -140,6 +140,11 @@ _CONVENTIONS = None
 #: carries the look, chosen by `presence.choose_quota_member` from the
 #: per-instrument presence detail. Empty = the sweep-order behaviour.
 _QUOTA_MEMBER: dict = {}
+#: F283 / CL-1652 (R-CL1652-1 RULED, ledger addendum 2039): this sweep's no-learning control,
+#: the plan's `control` block plus its running counts; empty = no control. `_CONTROL_ARM` maps a
+#: cell key to the tag its progress rows carry ("control" or "learned"), written at admission.
+_CONTROL: dict = {}
+_CONTROL_ARM: dict = {}
 BUCKET_RECORD = REPO / "data" / "loop_state" / "bg_bucket_verdicts.jsonl"
 HUNT_PLANS = REPO / "data" / "loop_state" / "bg_hunt_allocation.jsonl"   # R-A: one plan per sweep
 _EFFECT_ORDER: dict = {}     # F07 / CL-24: arm -> family priors, set only once ADOPTED
@@ -270,7 +275,12 @@ def hunt_plan(queues, run_on):
                          on=run_on, phase=phase, density_gate=gate,
                          quota=quota, split=_split, cap_split=_cap_split,
                          split_basis="R-CL48-1 decision record (bg_tier_rerule.json)",
-                         day=_day)
+                         day=_day, control_share=ha.CONTROL_SHARE)
+    # F283 / CL-1652 (addendum 2039): the control's draw for this sweep, read
+    # at the defer gate; its counts are written on the sweep-end record.
+    global _CONTROL, _CONTROL_ARM
+    _CONTROL = {**plan.get("control", {}), "run": 0, "truncated": 0}
+    _CONTROL_ARM = {}
     plan["tier_switchback"] = _tier_block
     plan["family_prior"] = _family_block
     plan["progress_rows_at_start"] = len(rows)
@@ -2202,6 +2212,10 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     # at every attempt mark and written nowhere on the row).
     if trial_id is not None:
         row["trial_id"] = trial_id
+    # F283 / CL-1652 (addendum 2039): which arm looked, learned or the
+    # no-learning control, so the weekly comparison reads it off the row.
+    if cell in _CONTROL_ARM:
+        row["control"] = dict(_CONTROL_ARM[cell])
     from adaptive_apex.governance.locked_append import open_append
     with open_append(PROGRESS, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -4310,6 +4324,10 @@ def main() -> None:
                 # F08 / CL-975: what each half spent (R-CL975-1, provisional)
                 "queue_ab": (_AB.record(predicted=_PRED_SEAM is not None)
                              if _AB is not None else None),
+                # F283 / CL-1652 (addendum 2039): the control's spend this
+                # sweep; `truncated` > 0 says the walk order touched the sample
+                "control": {k: _CONTROL.get(k) for k in
+                            ("share", "cells", "p", "run", "truncated", "seed")},
                 "note": "deferred cells were not marked; they are eligible "
                         "on the next pass"})
             log(f"hunt allocation sweep end: run {_run_by_arm}; deferred "
@@ -5069,14 +5087,28 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # assigned; with no assignment, the first queued member (as before).
         _is_quota = (_qkey in _quota_pending
                      and _QUOTA_MEMBER.get(_qkey, sym) == sym)
-        if (not _is_quota
+        # F283 / CL-1652 (R-CL1652-1 RULED, addendum 2039): the no-learning
+        # control. A cell is a CONTROL look with probability p by a seeded hash
+        # of its dateless key, wherever it sits in the learned walk; it skips
+        # the learner's arm and tier caps and stops at the control's own cells
+        # (a designated cell the control budget refuses is counted and goes to
+        # the learner's path). Quota looks are neither arm.
+        _ctl = False
+        if not _is_quota and _CONTROL.get("p"):
+            from adaptive_apex.health.learning_control import control_uniform as _cu
+            if _cu(int(_CONTROL["seed"]), int(_CONTROL["tick_ordinal"]), base) < _CONTROL["p"]:
+                if _CONTROL["run"] < _CONTROL["cells"]:
+                    _ctl = True
+                else:
+                    _CONTROL["truncated"] += 1
+        if (not _ctl and not _is_quota
                 and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
             _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1
             continue          # deferred, NOT marked: next pass
         # F07 / CL-53: R-CL-14's split SPENT — the cell's tier share inside its
         # arm (R-F07-1 releases the UU share while no UU lane runs). Deferred
         # the same way: not marked, eligible next pass. Quota cells exempt.
-        if (not _is_quota and _tier_caps is not None and _tier_state is not None
+        if (not _ctl and not _is_quota and _tier_caps is not None and _tier_state is not None
                 and not ha.tier_admit(_tier_state, _arm, tier,
                                       _tier_caps.get(_arm, {}),
                                       uu_lane=ha.UU_LANE_IN_LOOP)[0]):
@@ -5084,7 +5116,14 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 _deferred_by_tier[f"{_arm}|{tier}"] = (
                     _deferred_by_tier.get(f"{_arm}|{tier}", 0) + 1)
             continue          # deferred by its tier share, NOT marked
-        _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
+        if _ctl:
+            _CONTROL["run"] += 1
+            _CONTROL_ARM[cell] = {"arm": "control", "c": _CONTROL["share"], "p": _CONTROL["p"],
+                                  "seed": _CONTROL["seed"], "tick": _CONTROL["tick_ordinal"]}
+        else:
+            _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
+            if not _is_quota and _CONTROL.get("p"):
+                _CONTROL_ARM[cell] = {"arm": "learned", "c": _CONTROL["share"]}
         if _is_quota:
             _quota_pending.discard(_qkey)
             _quota_spent.append(list(_qkey))

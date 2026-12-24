@@ -74,6 +74,9 @@ def test_no_false_learning_in_an_equal_world(reading):
 
 
 def test_unwired_nothing_on_the_sweep_path_imports_it():
-    hits = [p for p in list((ROOT / "adaptive_apex").rglob("*.py")) + [ROOT / "scripts" / "loop_background.py"]
+    """Dated change, 2026-12-24 (CL-1652, R-CL1652-1 RULED, addendum 2039): the control is now WIRED,
+    and only the creation sweep imports the module (`control_uniform` at its defer gate);
+    `hunt_allocation` names it in its basis text. Before the ruling this asserted no importer."""
+    hits = [p.name for p in list((ROOT / "adaptive_apex").rglob("*.py")) + [ROOT / "scripts" / "loop_background.py"]
             if p.name != "learning_control.py" and "learning_control" in p.read_text(encoding="utf-8")]
-    assert hits == []
+    assert sorted(hits) == ["hunt_allocation.py", "loop_background.py"]

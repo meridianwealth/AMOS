@@ -140,6 +140,20 @@ SHORT = {"known_known": "KK", "known_unknown": "KU", "unknown_unknown": "UU"}
 #: open item (b): "no loop runs the finder". Pinned against the loop's own
 #: source by tests/test_f07_hunt_allocator.py, so it cannot go stale.
 UU_LANE_IN_LOOP = False
+#: F283 / CL-1652, R-CL1652-1 RULED by Hussain (ledger addendum 2039): "the learning group should
+#: get 65% and non learning should get 35%". Chosen a priori by him ("a level playing field"). The
+#: share of each sweep's budget looked at by the NO-LEARNING control: cells drawn by a seeded hash,
+#: never by a yield, index, credit or rank (research/R-CL1652-1-learning-efficacy.md section 6).
+CONTROL_SHARE = 0.35
+#: The control draw's seed, chosen a priori (the addendum's number). Fixed, so every draw can be
+#: recomputed from the record (S8).
+CONTROL_SEED = 2039
+CONTROL_BASIS = ("R-CL1652-1 RULED (ledger addendum 2039): a no-learning control at 35% of each "
+                 "sweep's budget; a walked cell is a control look when "
+                 "learning_control.control_uniform(seed, tick, sym|effect|@interval) < p, "
+                 "p = min(1, control cells / queued cells), so the learned walk order cannot pick the "
+                 "sample; the learner water-fills the other 65% (its 10% shadow slice inside it) and "
+                 "never reads a control look (fold_arms skips them)")
 RESERVE_POLICY = ("R-F07-1 (provisional, 2026-11-02): with no UU lane the UU "
                   "share is released first-come to KK/KU once a tier's own "
                   "share is full, never taken from KK's or KU's own share; "
@@ -207,6 +221,10 @@ def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
             continue
         if not is_charged(r):
             continue
+        # F283 / CL-1652 (addendum 2039): a CONTROL look is the learner's
+        # counterfactual, never its evidence (R-CL1652-1 section 3 and 6).
+        if is_control_row(r):
+            continue
         # F10 / CL-802 (G23 CP-RELOOK, pin 7): a relook re-asks a parked
         # cell's SAME window at a new cost. Its pass increments a RELOOK
         # counter, never the arm's looks or finds, which drive the
@@ -221,6 +239,23 @@ def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
         if "FINAL PASS" in str(r.get("outcome", "")):
             d["finds"] += 1
     return out
+
+
+def is_control_row(row: Mapping) -> bool:
+    """Is this progress row a look of the no-learning control (CL-1652)?"""
+    c = row.get("control")
+    return isinstance(c, Mapping) and c.get("arm") == "control"
+
+
+def control_block(budget: int, queued_cells: int, *, share: float, tick_ordinal: int) -> dict:
+    """The control's part of one sweep's budget (CL-1652): round(share x budget) cells, drawn per
+    walked cell with probability p = min(1, cells / queued cells). Zero share = no control."""
+    cells = int(round(share * max(0, int(budget)))) if share > 0 else 0
+    n = max(0, int(queued_cells))
+    p = min(1.0, cells / n) if (cells and n) else 0.0
+    return {"share": share, "cells": cells, "queued_cells": n, "p": p, "seed": CONTROL_SEED,
+            "tick_ordinal": tick_ordinal, "basis": CONTROL_BASIS if share > 0 else
+            "no control this sweep (share 0)"}
 
 
 def find_instruments(progress_rows: Sequence[Mapping]) -> Dict[str, int]:
@@ -539,7 +574,8 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
                split: Optional[Mapping[str, float]] = None,
                split_basis: str = "R-CL-14 opening split",
                cap_split: Optional[Mapping[str, float]] = None,
-               day: Optional[Mapping] = None) -> dict:
+               day: Optional[Mapping] = None,
+               control_share: float = 0.0) -> dict:
     """`day` (R-CL475-1): {"budget", "basis", "spent", "spent_basis"} from
     `day_budget` and `spent_on_day`. With it, this sweep water-fills what the
     day has left, each arm clamped to its own capacity left today. Without it
@@ -558,14 +594,18 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
     day_block = None
     if budget_override is not None:
         budget, budget_basis = int(budget_override), "override supplied by the caller"
-        cells = water_fill(sh, budget, cap)
+        ctrl = control_block(budget, sum(cells_by_arm.values()), share=control_share,
+                             tick_ordinal=tick_ordinal)
+        cells = water_fill(sh, budget - ctrl["cells"], cap)
     elif day is not None:
         b_day = int(day["budget"])
         spent = {a: int(n) for a, n in dict(day.get("spent") or {}).items()}
         spent_total = sum(spent.values())
         budget = max(0, b_day - spent_total)
         cap_left = {a: max(0.0, cap[a] - spent.get(a, 0)) for a in cap}
-        cells = water_fill(sh, budget, cap_left)
+        ctrl = control_block(budget, sum(cells_by_arm.values()), share=control_share,
+                             tick_ordinal=tick_ordinal)
+        cells = water_fill(sh, budget - ctrl["cells"], cap_left)
         budget_basis = (f"R-CL475-1: what the day has left, {b_day} - "
                         f"{spent_total} charged earlier on {on} = {budget}")
         day_block = {"budget": b_day, "basis": str(day.get("basis", "")),
@@ -575,7 +615,9 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
     else:
         budget, budget_basis = budget_per_sweep(progress_rows, on=on,
                                                 fallback=sum(cap.values()))
-        cells = water_fill(sh, budget, cap)
+        ctrl = control_block(budget, sum(cells_by_arm.values()), share=control_share,
+                             tick_ordinal=tick_ordinal)
+        cells = water_fill(sh, budget - ctrl["cells"], cap)
     q_rows, q_rep = quota
     ok, why = density_gate
     # F217 / CL-1065 (R-2): recorded beside `finds`, read by nothing that decides
@@ -599,13 +641,16 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
         "kind": "plan", "run_on": on, "tick_ordinal": tick_ordinal,
         "phase": phase, "budget_per_sweep": budget, "budget_basis": budget_basis,
         "budget_day": day_block,
+        # F283 / CL-1652 (addendum 2039): the no-learning control's cells, taken
+        # off the budget BEFORE the learner water-fills the rest.
+        "control": ctrl,
         "pool_yield_per_cell": pool, "arms": arms,
         "focus": focus, "shadow": {"slice": SHADOW_SLICE, "arms": shadow,
                                    "rotation_seed": tick_ordinal,
                                    "cells": sum(cells[a] for a in shadow),
-                                   "floor_cells": int(round(SHADOW_SLICE * budget)),
+                                   "floor_cells": int(round(SHADOW_SLICE * (budget - ctrl["cells"]))),
                                    "overflow_cells": max(0, sum(cells[a] for a in shadow)
-                                                         - int(round(SHADOW_SLICE * budget))),
+                                                         - int(round(SHADOW_SLICE * (budget - ctrl["cells"])))),
                                    "overflow_note": ("cells above the 10% floor are "
                                                      "the water-filling overflow from "
                                                      "focus arms at capacity (item 9: "

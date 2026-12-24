@@ -1,4 +1,9 @@
-"""A no-learning control for creation's allocator (F283 / CL-1652, session A2). UNWIRED.
+"""A no-learning control for creation's allocator (F283 / CL-1652, session A2). ~~UNWIRED.~~
+*(Dated note, 2026-12-24: R-CL1652-1 RULED by Hussain, ledger addendum 2039, 65% learning against
+35% no-learning control. The draw is now WIRED: `hunt_allocation.CONTROL_SHARE` and the creation
+sweep call `control_uniform`. `weekly_report` below is the weekly comparison, and it states no
+verdict: the tier-change rule is still his. The text below describes the module as built, before the
+ruling.)*
 
 THE GAP, NAMED BEFORE THE BUILD (R3). No arm of creation runs without the learner. H32's "improving"
 compares the focus arms with their own earlier rate (`learning_health._improving_trend`), and the
@@ -108,3 +113,67 @@ def verdict(finds_learned: int, looks_learned: int, finds_control: int, looks_co
     if s is not None and s < level:
         return HARMS
     return INCONCLUSIVE
+
+
+# --------------------------------------------------------------------------
+# The weekly comparison (CL-1652, R-CL1652-1 RULED, ledger addendum 2039). Read-only, decides nothing.
+# --------------------------------------------------------------------------
+
+NO_RULE_YET = ("no verdict: the weekly tier-change rule and the expectation it tests are not yet "
+               "ruled (ledger addendum 2039 leaves them OPEN); a weekly p-value read without a "
+               "sequential rule inflates false positives (Johari et al. 2022), so these numbers move "
+               "nothing")
+
+
+def _week(t: str) -> Optional[str]:
+    import datetime as _dt
+    try:
+        d = _dt.date.fromisoformat(str(t)[:10])
+    except ValueError:
+        return None
+    y, w, _ = d.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def _arm_counts() -> dict:
+    return {"learned": {"looks": 0, "finds": 0}, "control": {"looks": 0, "finds": 0}}
+
+
+def _read(c: dict) -> dict:
+    lo, co = c["learned"], c["control"]
+    per_k = lambda a: (round(1000.0 * a["finds"] / a["looks"], 4) if a["looks"] else None)  # noqa: E731
+    return {**c, "finds_per_1000": {"learned": per_k(lo), "control": per_k(co)},
+            "p_learned_greater": conditional_p(lo["finds"], lo["looks"], co["finds"], co["looks"],
+                                               "greater"),
+            "p_learned_less": conditional_p(lo["finds"], lo["looks"], co["finds"], co["looks"],
+                                            "less")}
+
+
+def weekly_report(progress_rows) -> dict:
+    """Looks and finds of the learned and control arms per ISO week and cumulative, from the
+    creation progress rows that carry a `control` tag (rows before the wiring carry none and are
+    counted apart). A look is a charged, non-relook family cell (`hunt_allocation`'s own rule)."""
+    from adaptive_apex.research.cost_relook import is_relook_row
+    from adaptive_apex.research.hunt_allocation import arm_of_cell_key, is_charged
+    weeks: dict = {}
+    total = _arm_counts()
+    untagged = 0
+    for r in progress_rows:
+        cell = str(r.get("cell", ""))
+        if "|" not in cell or arm_of_cell_key(cell) is None or not is_charged(r) or is_relook_row(r):
+            continue
+        tag = r.get("control")
+        arm = tag.get("arm") if isinstance(tag, dict) else None
+        if arm not in ("learned", "control"):
+            untagged += 1
+            continue
+        wk = _week(r.get("t", ""))
+        if wk is None:
+            continue
+        find = "FINAL PASS" in str(r.get("outcome", ""))
+        for c in (weeks.setdefault(wk, _arm_counts()), total):
+            c[arm]["looks"] += 1
+            c[arm]["finds"] += int(find)
+    return {"weeks": {w: _read(c) for w, c in sorted(weeks.items())},
+            "cumulative": _read(total), "untagged_looks": untagged, "verdict": None,
+            "note": NO_RULE_YET}
