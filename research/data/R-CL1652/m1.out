@@ -1,0 +1,25 @@
+plans 692 from 2026-09-18 to 2026-12-23
+newest focus ['equity@1d', 'forex@1d'] shadow {'slice': 0.1, 'arms': ['forex@4h', 'forex@8h', 'crypto@15m', 'crypto@1d', 'crypto@1h', 'crypto@4h', 'crypto@8h', 'equity@15m', 'equity@1h', 'equity@4h', 'equity@8h', 'forex@15m', 'forex@1h'], 'rotation_seed': 466, 'cells': 208, 'floor_cells': 112, 'overflow_cells': 96, 'overflow_note': "cells above the 10% floor are the water-filling overflow from focus arms at capacity (item 9: 'capacity-aware water-filling as in the MC')", 'note': 'focus = arms above the pool average (MVT, P-R3)'}
+  arm crypto@15m: looks 32732 finds 0 share 0.0077 focus=False
+  arm crypto@1d: looks 8215 finds 0 share 0.0077 focus=False
+  arm crypto@1h: looks 31822 finds 0 share 0.0077 focus=False
+  arm crypto@4h: looks 17826 finds 0 share 0.0077 focus=False
+  arm crypto@8h: looks 15068 finds 0 share 0.0077 focus=False
+  arm equity@15m: looks 4263 finds 0 share 0.0077 focus=False
+  arm equity@1d: looks 24907 finds 18 share 0.3408 focus=True
+  arm equity@1h: looks 3606 finds 0 share 0.0077 focus=False
+  arm equity@4h: looks 2876 finds 0 share 0.0077 focus=False
+  arm equity@8h: looks 2467 finds 0 share 0.0077 focus=False
+  arm forex@15m: looks 4259 finds 0 share 0.0077 focus=False
+  arm forex@1d: looks 9250 finds 7 share 0.5592 focus=True
+  arm forex@1h: looks 3855 finds 0 share 0.0077 focus=False
+  arm forex@4h: looks 3357 finds 0 share 0.0077 focus=False
+  arm forex@8h: looks 3007 finds 0 share 0.0077 focus=False
+focus arms: 25 finds / 34157 looks = 7.32e-04; other arms: 0 / 133353 = 0.00e+00
+distinct focus sets over all plans: 2
+   467 ('equity@1d', 'forex@1d')
+   225 ()
+fabric events {'LOOK': 114997, 'ACQUISITION_PROPOSAL': 27404, 'INDEX_VALUE': 5247, 'FOCUS_DECISION': 1064, 'SHADOW_CHALLENGE': 134, 'BUDGET_REALLOCATION': 2, 'SHADOW_PROMOTION': 31, 'ACQUISITION_FETCH': 27954}
+distinct strategies with a hand_off LOOK: 8627
+plans by (kind, has focus): {('plan', True): 467, ('sweep_end', False): 225}
+router_credits rows: 1
