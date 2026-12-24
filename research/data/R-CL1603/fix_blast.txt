@@ -1,0 +1,5 @@
+FIX BLAST fc423293f -> f7769ae5f, run day 2026-12-23: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 5437.7s, after rc=0 7401.3s)
+  noise (flaps run to run): ARCH.append_only.launches.jsonl
+  code differing from fc423293f: adaptive_apex/governance/build_progress.py, adaptive_apex/governance/fold_claims.py, scripts/fix_loop.py, tests/test_cl1603_dead_waiter.py, tools/fold_claim.py
+written: C:\dev\AdaptiveApex\wt-A14\research\data\R-CL1603\fix_blast.json
+exit 0

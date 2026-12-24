@@ -1,0 +1,41 @@
+{
+ "after": "f7769ae5",
+ "after_run": {
+  "rc": 0,
+  "seconds": 7401.3,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4936.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "f7769ae5f",
+ "appeared": [],
+ "base": "f7769ae5^",
+ "base_sha": "fc423293f",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision f7769ae5f",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5437.7,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/build_progress.py",
+  "adaptive_apex/governance/fold_claims.py",
+  "scripts/fix_loop.py",
+  "tests/test_cl1603_dead_waiter.py",
+  "tools/fold_claim.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl"
+ ],
+ "questions_after": 772,
+ "questions_before": 772,
+ "reading": "READING",
+ "run_on": "2026-12-23",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

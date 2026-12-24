@@ -1,9 +1,10 @@
 {
- "addendum": 1875,
+ "addendum": 1965,
  "cluster": "F247-CLAIM-RULING-CHECK-NEW-CLUSTER",
  "dispositions": {
   "1466": "DONE",
-  "1521": "DONE"
+  "1521": "DONE",
+  "1603": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A14"

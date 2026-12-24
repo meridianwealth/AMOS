@@ -132723,3 +132723,28 @@ LEFTOVERS:
 - a census of every `hashlib.sha256(` applied to a `private_values` result, so a new writer cannot re-add a digest — `CL-1638`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); the build is in fd7c4545, 2a24301e and 22b8c14f.
+
+
+## Addendum 1965 — F247 / CL-1603 BUILT at f7769ae5: a WAITING claim whose session has stopped leaves the claim queue on the operating system's word, and the claims queued behind it are told (session A14, worktree wt-A14, 2026-12-23)
+
+**The gap (R3).** A waiter whose session had stopped kept its place and reserved the units it wanted against every later claimant (`fold_claims.decide` reads no liveness; `fold` keeps a waiter whose holders released), `dead-holders` read holders only, and nothing told the claims behind it anything. Measured on the live claims ledger (read-only, `research/data/R-CL1603/measure_2026-12-23.txt`): A13/F345 waited 13:32:26Z to 17:06:50Z with four claims behind it; its job timeline is empty 13:57:06Z to 17:06:44Z and its registry entry restarted at 17:06:21Z under the same session id. A12/F35 and A3/F268 were as silent and were alive, so silence cannot tell a stopped waiter from an idle one; the operating system can.
+
+**What was built (f7769ae5).** `fold_claims.gone_waiters` (pure) reads a registry reading taken at the CLI edge (`tools/fold_claim.py` `registry_reading`: `session_identity.read_registry` and `is_alive`, creation time checked so a reused pid is not the session). A PURE waiter is read as stopped only when its recorded window AND its name have no running entry, the reading is whole, and the wait recorded a window. `claim` and `release` drop every such waiter under the same lock before deciding (a `release` row carrying `dropped` {by, why, window, source}) and post `claim_wait_dropped` notices to the claims queued behind it; `drop_gone` and `tools/fold_claim.py drop-gone --by NAME` do the same for a caller that neither claims nor releases. `decide` is unchanged. A waiter that also holds is never dropped: a dead holder is reported, never released (CL-615). `build_progress.dead_holders` and `scripts/fix_loop.py dead-holders` now read waiters (a role column); `status` prints GONE beside such a waiter.
+
+**What the mechanism does that the check does not require:** it tells the claims behind a dropped wait to claim again; it acts on the release that tells a stopped waiter as well as on any claim; it gives an outside caller the same act; it writes who dropped which wait, on which reading.
+
+**Research.** `research/R-CL1603-dead-waiter.md`: Hunt et al. 2010 (ZooKeeper, USENIX ATC, A, read in full): a crashed process's lock requests are removed and the next waiter is woken to re-check; Kleppmann 2016 (B, sells a book, read in full) argues the other way on timeouts, which is why the act keys on the process table, not on silence, and why holders are left alone.
+
+**Gate, as registered (pre-registration committed with the gate at 5a407789; `scripts/mc_cl1603_dead_waiter.py`, output `research/data/R-CL1603/gate_2026-12-23.txt`): FAIL on G2.** G1 safety 0 unsafe in both arms; G3 live-waiter ticks behind a stopped waiter, mean SHIPPED 44.8 vs PLANT 504.9 (seed 1603) and 47.0 vs 529.1 (seed 1604), paired differences 460.1 and 482.1, se 8.0 each; G4 the plant bites. G2 counted 4 and 3 drops of sessions alive at the END of their tick. Diagnosed, not re-gated (`research/data/R-CL1603/diag_g2_2026-12-23.txt`): 0 of 2,172 drops named a session the reading showed running at the moment of the drop; the 4 are sessions resumed later in the same tick, the restart race (A13's own case to the second), whose only cost is the waiter's queue place, regained by its re-claim. Adopted with that stated (note, Results).
+
+**Proof.** Plants: `tests/test_cl1603_dead_waiter.py` 11 RED on d3fe8d1e (`research/data/R-CL1603/plants_on_head_d3fe8d1e.out`), 13 collected, 13 passed after. Focused: 634 collected, 634 passed (`research/data/R-CL1603/focused_build.txt`). Live read through the built code (`live_read_2026-12-23.txt`): the registry read whole, 17 of 18 entries running, 0 waiters read as stopped; every claims name since 2026-12-16 is a running registry name; 152 of 156 wait rows carry a window. Fix blast fc423293f -> f7769ae5f (`research/data/R-CL1603/fix_blast.txt`, `.json`): 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside.
+
+LEFTOVERS:
+- FIXED CL-1603 (built f7769ae5; gate FAIL on G2 as registered, the same-tick restart race, stated above)
+- LIMIT — a stopped HOLDER still keeps its units (reported by dead-holders, released by nobody), by design (CL-615): its worktree may hold edits
+- LIMIT — a queue where no live session claims or releases is not cleared until someone runs drop-gone (gate: stranded ticks about 58% of the plant's)
+- LIMIT — a waiter that runs but never re-claims (silence) is not acted on: that needs a bound, a ruling (CL-1521's LEFTOVER, unchanged)
+
+RULINGS: none yet. CL-1603 needs no ruling (eng); no number moved in a decision path (the act keys on the process table).
+
+FILES. `MILESTONE_LEDGER.md` (this addendum), `adaptive_apex/governance/fold_notes/F247-CLAIM-RULING-CHECK-NEW-CLUSTER.json` (1603 DONE), `research/data/R-CL1603/fix_blast.txt`, `research/data/R-CL1603/fix_blast.json`.
