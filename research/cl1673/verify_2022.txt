@@ -1,0 +1,31 @@
+
+Addendum 2022 — VERIFIED
+  ## Addendum 2022 — F01 / CL-1673 FIXED: McLean-Pontiff's three decay plateaus form on a judged row w
+  code files named (9):
+      tests/test_cl1673_plateaus.py
+      tests/test_cl1065_readback_census.py
+      adaptive_apex/research/replay_record.py
+      adaptive_apex/research/uu_finder.py
+      adaptive_apex/research/validation_shadow.py
+      scripts/loop_background.py
+      adaptive_apex/research/readback_census.py
+      adaptive_apex/health/benchmark.py
+      tools/fold_clusters.py
+  quoted spans considered: 41
+  VERIFIED (20):
+      tests/test_cl1673_plateaus.py
+        research/R-CL1673-decay-plateaus.md
+      tests/test_cl1673_plateaus.py
+        sample_start
+      tests/test_cl1673_plateaus.py
+        sample_market
+      adaptive_apex/research/uu_finder.py
+        research/cl1673/sample_periods_2026-12-24.md
+      tests/test_cl1673_plateaus.py
+        published_on
+      tests/test_cl1673_plateaus.py
+        competed_away
+      adaptive_apex/research/validation_shadow.py
+        judge_survivor
+      scripts/loop_background.py
+        dated[:dev_n]
