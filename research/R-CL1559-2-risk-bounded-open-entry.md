@@ -373,3 +373,98 @@ volatility cap at k = 4 inside the 0.20 outer limit. **They disagree on the inst
 calls average volatility a coarse metric, and our cap uses exactly a 20-day average. The store
 says the coarseness costs nothing measurable at k = 4 and a great deal at k = 1 to 2. That
 disagreement, and the change to market-on-open for buys, is what Hussain is asked to rule.
+
+## 8. Step 4: re-registration for run 3, the strategies' ACTUAL entries with a held-back period (Hussain's send-back, addendum 2044; before the gate is written or run)
+
+**Four-step: step 4 of 4, re-registration.** Session A3, 2026-12-24. Committed before
+**scripts/mc_cl1559_2_entries.py** exists; that gate is then committed alone and run once.
+Sections 1 to 7 stand as recorded. Run 2's GREEN is not re-scored.
+
+**Why this run exists.** Hussain sent R-CL1559-2 back (addendum 2044) on the weakness section 7
+named: *"this weaknessis a bit costly if it doesnt follow the strategy's entries??"* Entries cluster
+on momentum days with bigger opening gaps, so the cap may bind more often there and block the
+continuation. Runs 1 and 2 read every day as an entry, and on a store that step 1 had already read.
+This run reads only the days a T2 strategy's own frozen rule enters, and it reads them on a period
+that k = 4 never saw.
+
+**The held-back period.** Step 1 and runs 1 and 2 read the last 1,000 entries of each roster
+series (W, H) and of each declared series (D). The earliest bar any of them read, counting each
+entry's 20-day sigma window, is **2022-11-29** (AAPL.US). **Holdout = entries whose decision day
+is before 2022-11-29.** Entries on or after it are the in-sample leg, reported only. I computed the
+cutoff and the entry counts below before writing this section. No miss, gap or return was read.
+
+**The strategies (set A, the gating set):** every T2 strategy in `data/tester/t2_status.json` that
+trades a listed equity and has an OHLCV cache with opens, with its frozen family and params from
+`data/tester/t0_frozen.jsonl`. Entries come from `held_book._rule_signals` on the adjusted close.
+An entry is a day whose signal is True while the position is flat. The decision price d is that
+day's adjusted close, and the open o is the next session's adjusted open. sigma_20 and the
+h-session closes are as in section 4.
+
+| strategy | family | instrument | holdout entries | in-sample entries |
+|---|---|---|---|---|
+| S-BG-0238 | breakout (N 20, M 10) | AMD.US | 168 | 23 |
+| S-BG-0239 | ma_cross (N 200) | AMD.US | 102 | 15 |
+| S-BG-10696 | divergence | AIQUY.US | 92 | 17 |
+| S-BG-10924 | macd | ATEYY.US | 192 | 47 |
+| S-BG-11265 | rsi_reversion | CHRW.US | 73 | 14 |
+| S-BG-14325 | stoch_rsi | MCK.US | 309 | 45 |
+| S-BG-15164 | stretch_reversion | PSO.US | 138 | 20 |
+
+**Excluded, named:**
+* the FOREX strategies (S-BG-7669, -7685, -7900, -7903): a currency pair has no opening auction;
+* S-BG-8878 (ABBN.SW), S-BG-10385 (009150.KO) and S-BG-12567 (DPLM.LSE): their caches carry closes
+  only (`date,value`), so no open exists to test;
+* the buy_and_hold strategies: one entry each, not a family of entries.
+
+**Set B, the family breadth (gating per family):** each of set A's seven frozen rules, applied to
+every listed-equity series the gate can read with opens. That is the run-2 roster with an OHLCV
+cache, the declared set, and set A's own instruments, holdout entries only. This set gives each
+family, breakout above all, enough entries to read a miss rate. It answers whether the family's
+entry days carry bigger gaps, not only one instrument's.
+
+**Set P, the paper record (reported only):** each set-A strategy's entries in
+`data/tester/t1_state.jsonl` (a `held` change from 0 to 1, decision day `last_date`). It is all
+in-sample and few, so it gates nothing.
+
+**The baseline, for Hussain's exact question:** on the same holdout, for the same instruments, the
+miss rate with every day read as an entry. The ratio of the entry-day miss rate to the every-day
+rate says whether the cap binds more often on entries. It is reported per family.
+
+**Arms:** V4 (recommended), V5 (the fallback), V3, O1' and O0, as in section 4, on tick 0.01.
+Exits are not tested: they stay market-on-open in every arm.
+
+**Hypotheses on V4, holdout only:**
+* **H5 (binds rarely on entries):** in set B, for each family, V4's miss rate on entries is at
+  most **1.0%**. Materiality is chosen a priori. 1% is about four to eight times the every-day rate
+  measured in run 2 (0.13% to 0.27%), so a family past it is one where the cap binds materially
+  more often on entry days, which is the concern. The Clopper-Pearson 95% upper bound is reported
+  beside each rate.
+* **H6 (costs nothing measurable on entries):** V4's net cost against O0 is at most **+0.5 bp per
+  entry** at h = 5 and at h = 20, measured three ways: in set B per family, in set B pooled, and in
+  set A pooled. Net cost is the forgone open-to-close_h return of each miss, minus the overpayment
+  avoided, per entry, as in H1. This is H1's bar, unchanged.
+* Each set-A strategy's misses are listed one by one (date, gap, sigma_20, forgone at h = 5 and
+  h = 20), so a costly miss is visible however small the cell.
+
+**Decision rule, fixed now:** GREEN iff V4 holds H5 for every family in set B and H6 on all three
+readings at both horizons. Then V4 is re-presented with these figures. If V4 fails and V5 holds
+every leg, V5 is re-presented as the recommendation, with V4's failure stated. If neither holds,
+the verdict is RED, and the recommendation returns to step 3 with the failing family and figure.
+In that case the default stays O0, market-on-open, as addendum 1995 holds.
+
+**Small N, named now:** set A's cells hold 73 to 309 entries, and a single miss with a large
+continuation can move a cell's cost by several bp. That is why the per-family gate reads set B,
+and why set A gates only pooled. A set-B family with fewer than 300 holdout entries is reported as
+thin, with its Clopper-Pearson bound, and it still gates.
+
+**Counted trials:** step 1's 11 arms, runs 1 and 2 of `mc_cl1559_2_vol_cap.py`, and this gate's
+counted run 3. There is no sampling: every entry is enumerated, so no seed applies. The five arms
+are read once.
+
+**What this run cannot test, stated now:** entries the venue would have refused for other reasons;
+whether a missed entry is re-sent at the next open (CL-493's re-read records the miss, and the cost
+here assumes the whole h-session continuation is lost, as in H1, which is the conservative
+reading); and the opening cross against the vendor's daily open (R-CL1559-1).
+
+**Record:** `artifacts/mc_cl1559_2_entries.json`, through `gate_report.write_record`; output
+`research/data/R-CL1559-2/gate_run_3.txt`.
