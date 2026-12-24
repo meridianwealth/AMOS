@@ -4527,6 +4527,9 @@ FAULT_CLASS: Dict[str, str] = {
     # K00:design: a missing method (overlap-robust SEM in the calibration
     # statistics), no store to plant against
     "CL-1694": "K00:design",
+    # the screen's calibrated p carries no Monte Carlo band or seed rerun
+    # (F302 residual of CL-1309)
+    "CL-1695": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

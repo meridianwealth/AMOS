@@ -2895,7 +2895,7 @@ CLUSTERS = (
     Cluster(
         key="F302-PERFORMANCE-RESAMPLING",
         mechanism="the resampling machinery feeds significance and a retired drawdown door only; no confidence interval on a selected strategy's Sharpe or returns, no trade-sequence Monte Carlo, and no measurement of how much a seeded stochastic gate moves across seeds",
-        rows=("1307", "1308", "1309"),
+        rows=("1307", "1308", "1309", "1695"),
         founded_on=("1307",),
         files=("adaptive_apex/research/monte_carlo.py", "adaptive_apex/research/robustness_gate.py"),
         tier=3,

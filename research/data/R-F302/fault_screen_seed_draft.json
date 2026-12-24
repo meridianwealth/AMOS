@@ -1,0 +1,9 @@
+{"fault": "**[TESTING]** The screen's 999-draw calibrated p gates a look at the 5% line on ONE fixed seed and records no Monte Carlo band: a look whose p sits within its own simulation error of 0.05 is passed or refused by the seed, and nothing says so",
+ "where": "`adaptive_apex/research/screen_core.py` (`calibrated_p`, `run_screen`, `CALIBRATION_DRAWS = 999`, `FALSE_PASS_LEVEL = 0.05`) `adaptive_apex/research/performance_resampling.py` (`mc_p_band`, `seed_stability`)",
+ "today": "F302 / CL-1309 put the band and fixed-seed reruns on KC4's SPA p (sweep rows, `kc4_seed_stability`). The screen's p is computed by `screen_core.calibrated_p` on one seed and read against `FALSE_PASS_LEVEL`; no band is recorded, and the phase index that would hold it (`phase_looks.jsonl`, `phase_ledger.INDEX_BASENAME`) does not exist under the live data root, so the store cannot say how many looks were marginal.",
+ "evidence": "measured 2026-12-24 at 30885d8f (session A9, F302): `scripts/measure_f302_seed_stability.py` over the live data root reads 0 screen rows (no `phase_looks.jsonl`); the binomial half-width at p 0.05 with 999 draws is 0.0135 (`mc_p_band(0.05, 999, 0.05)`), six times KC4's 0.0043 at B 10,000. Unlike the SPA, the screen's statistic is fixed on the real series, so the binomial band is its error (Phipson & Smyth 2010, A; Davidson & MacKinnon 2000 s5, A), and a band-selected rerun is sound there (research/R-F302-performance-resampling.md s10).",
+ "why": "A screen look near the line is admitted or refused by one draw of 999; at 0.0135 of half-width the band around 0.05 is wide, and a marginal admission is a coin that the record cannot distinguish from evidence.",
+ "owner": "eng", "needs_ruling": "no",
+ "fault_class": "K00:design", "class_comment": "the screen's calibrated p carries no Monte Carlo band or seed rerun (F302 residual of CL-1309)",
+ "owner_module": "adaptive_apex/research/screen_core.py",
+ "cluster": "F302-PERFORMANCE-RESAMPLING"}

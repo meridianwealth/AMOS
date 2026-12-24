@@ -1,0 +1,47 @@
+base: a8406baf0 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7d04f2992
+  adaptive_apex/research/hold_route.py  +18 -0  from worktree  touches _resampling_record, judge_hold  [new: _resampling_record]
+    bytes 17,624 -> 18,650, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/performance_resampling.py  +25 -12  from worktree  touches <docstring>, SeedStability, seed_stability
+    bytes 24,069 -> 24,790, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-F302/gate.json  +223 -0  from worktree
+    bytes 0 -> 6,923, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F302-performance-resampling.md  +51 -0  from worktree
+    bytes 16,600 -> 20,856, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/final_bytes_targeted.txt  +3 -0  from worktree
+    bytes 0 -> 181, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/focused_after.txt  +163 -0  from worktree
+    bytes 0 -> 11,521, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/gate_run.txt  +223 -0  from worktree
+    bytes 0 -> 6,923, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/plant_iid.txt  +225 -0  from worktree
+    bytes 0 -> 6,929, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/plant_realised.txt  +225 -0  from worktree
+    bytes 0 -> 6,956, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/plant_same-seed.txt  +225 -0  from worktree
+    bytes 0 -> 6,942, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/plants_before_wiring.txt  +13 -0  from worktree
+    bytes 0 -> 1,264, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_background.py  +40 -0  from worktree  touches judge_survivor
+    bytes 371,108 -> 373,460, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/measure_f302_seed_stability.py  +103 -0  from worktree  touches <docstring>, <imports>, _rows, _tally, main, measure, module::LIVE_DATA, module::__main__  [new: <docstring>, <imports>, _rows, _tally, main, measure, module::LIVE_DATA, module::__main__]
+    bytes 0 -> 3,991, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f302_performance_resampling.py  +199 -0  from worktree  touches <docstring>, <imports>, _judge_survivor_src, _pr, _series, module::REPO, test_cl1307_interval_widens_under_autocorrelation, test_cl1307_plant_a_point_estimate_alone_is_refused_as_a_record, test_cl1307_twin_interval_brackets_the_point_and_is_seeded, test_cl1308_plant_a_lucky_realised_order_is_shown_as_lucky, test_cl1308_refuses_a_single_trade_and_a_wipeout, test_cl1308_twin_permutation_keeps_terminal_and_enumerates_small_n, test_cl1309_always_reruns_a_clear_p, test_cl1309_clear_p_is_not_rerun, test_cl1309_inclusive_reads_kc4s_own_rule_at_the_line, test_cl1309_plant_same_seed_rerun_cannot_see_a_flip, test_cl1309_twin_band_matches_the_binomial_error, test_wiring_hold_route_row_carries_the_interval, test_wiring_kc4_reruns_every_row_because_the_band_is_a_floor, test_wiring_plant_judged_row_carries_the_three_records, test_wiring_twin_verdict_formed_before_the_records  [new: <docstring>, <imports>, _judge_survivor_src, _pr, _series, module::REPO, test_cl1307_interval_widens_under_autocorrelation, test_cl1307_plant_a_point_estimate_alone_is_refused_as_a_record, test_cl1307_twin_interval_brackets_the_point_and_is_seeded, test_cl1308_plant_a_lucky_realised_order_is_shown_as_lucky, test_cl1308_refuses_a_single_trade_and_a_wipeout, test_cl1308_twin_permutation_keeps_terminal_and_enumerates_small_n, test_cl1309_always_reruns_a_clear_p, test_cl1309_clear_p_is_not_rerun, test_cl1309_inclusive_reads_kc4s_own_rule_at_the_line, test_cl1309_plant_same_seed_rerun_cannot_see_a_flip, test_cl1309_twin_band_matches_the_binomial_error, test_wiring_hold_route_row_carries_the_interval, test_wiring_kc4_reruns_every_row_because_the_band_is_a_floor, test_wiring_plant_judged_row_carries_the_three_records, test_wiring_twin_verdict_formed_before_the_records]
+    bytes 0 -> 8,234, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 17 module(s), 23.1 s
+COMMITTED 30885d8f4e49eb634a2f3fdad849e33ac9381d33 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 30885d8f4
+  shared tree adaptive_apex/research/hold_route.py: MERGED
+  shared tree adaptive_apex/research/performance_resampling.py: MERGED
+  shared tree artifacts/R-F302/gate.json: CREATED
+  shared tree research/R-F302-performance-resampling.md: MERGED
+  shared tree research/data/R-F302/final_bytes_targeted.txt: CREATED
+  shared tree research/data/R-F302/focused_after.txt: CREATED
+  shared tree research/data/R-F302/gate_run.txt: CREATED
+  shared tree research/data/R-F302/plant_iid.txt: CREATED
+  shared tree research/data/R-F302/plant_realised.txt: CREATED
+  shared tree research/data/R-F302/plant_same-seed.txt: CREATED
+  shared tree research/data/R-F302/plants_before_wiring.txt: CREATED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree scripts/measure_f302_seed_stability.py: CREATED
+  shared tree tests/test_f302_performance_resampling.py: CREATED
