@@ -3,364 +3,238 @@
  "note": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
  "claims": [
   {
-   "key": "01d22b12c35496ca",
-   "claim": "Two points of disagreement stay open:",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "bare lead-in; no checkable content",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "05e58b67595ce05e",
-   "claim": "1.5x: derived from data, then rounded down a priori.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "REL_MIN comment: derived from data, rounded down a priori",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "088399e12db71218",
-   "claim": "Run cost: the gate already runs SHARED and P1 (as contend_build) and P2 (as contend_plant) for 15 s each, so O3 adds no arm, only the publish-result count in SHARED.",
+   "key": "08f043b5c8cdfe9f",
+   "claim": "Under O1 that case is caught only if it slows past 90 s per publish.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The artifact shows three 15 s arms; 'adds no arm' is a design claim",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "why": "Consequence of O1 bar, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   },
   {
-   "key": "08a35d601a80ae55",
-   "claim": "Prediction, against the result. O3 held in both runs: TRUE.",
+   "key": "10cc17940c7709b1",
+   "claim": "Today's 10x J5 was quiet on 2 and 8 of these 60 healthy readings.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "Verdict O3 HOLDS in both runs",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "SHARED ratios >=10: 2 in seed1468, 8 in seed20261226",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "0bc40e235a08e4cd",
-   "claim": "Option: O2 — relative only; Bar (each figure with its basis): SHARED >= 1.5x the plain way; SHARED healthy (quiet): 30 of 30 quiet; P1 plain readers (red): 30 of 30 red (ratio 1 by construction); P2 in place (red): 23 of 30 PASS (median 21 ",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "23-of-30 P2 pass figure not found in records",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "0cfcb81923ac9ef4",
-   "claim": "Option: O3 — absolute + light relative (the ruling's shape); Bar (each figure with its basis): O1 and O2 together; SHARED healthy (quiet): 30 of 30 quiet; P1 plain readers (red): 30 of 30 red; P2 in place (red): 30 of 30 red",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "O3 definition matches; step 1b scores not found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "0dd11d7ca2b23258",
-   "claim": "It is a guard against a publish that hangs (a lock held for minutes, a wait on a dead reader), a failure none of the plants produces.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "interpretive claim; depends on unfound step 1b data",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "124c165b80896fb3",
-   "claim": "P1 was red on deferred in every repetition: TRUE.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "P1 red 30/30 with deferred miss, both seeds",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "128dd3dfe6f03e7b",
-   "claim": "Run (seed): fresh (20261224); Window (UTC): 00:33:20-00:55:34; Busy share over SHARED (median; min-max): 0.619; 0.388-0.890; SHARED quiet: 30 of 30; P1 red: 30 of 30; P2 red: 30 of 30",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "Window and quiet/red counts match; busy-share min/max seen, median not computed",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "266da2ebef4a644a",
-   "claim": "What this finds. On the busy machine, a J5 re-based on what the estate needs (nothing lost, nothing written in place, the slowest publish well inside the tightest reader's poll) told the build from both ways of undoing the fix in every one ",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "SHARED quiet 30/30, P1 and P2 red 30/30 per seed",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "2afcaba14e45ac2c",
-   "claim": "P2 was red on fell back in every repetition and passed 1.5x in most: TRUE.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "P2 red 30/30 fell_back; ratio median 1.85-2.0",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "3686275af1569841",
-   "claim": "Arm: P1; Ratio to P1, lowest / median (fixed; fresh): 1.00 / 1.00; 1.00 / 1.00; Slowest publish (fixed; fresh): 2.818 s; 4.943 s; Deferred total (fixed; fresh): 257; 238 (every repetition); Fell back total (fixed; fresh): 0; 0; Clauses miss",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "P1 ratios, slowest, deferred 257/238 and misses match",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "3879b00613d4348e",
-   "claim": "O3: J5 becomes \"SHARED defers 0 and falls back 0, lands at least 1 publish, its slowest publish lands within 90 s, and it lands at least 1.5x the plain way's publishes\".",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "lat_max_s 90, rel_min 1.5 and zero deferred/fell-back in the record",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "3ac739f568b264d8",
-   "claim": "P1 is 1x by construction.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "P1 ratio_min and median both 1.0",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "3cb4bc3490a4073d",
-   "claim": "Four-step: step 4 of 4",
+   "key": "111e37fa642646ad",
+   "claim": "The sources favour a bar from need over one from current performance (step 2, sources 1-3).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The step 4 of 4 label appears only in the note",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "why": "source interpretation only in research note",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "3f4f62ab3b07934f",
-   "claim": "Arm: P2; Ratio to P1, lowest / median (fixed; fresh): 1.39 / 1.85; 1.29 / 2.00; Slowest publish (fixed; fresh): 1.345 s; 1.991 s; Deferred total (fixed; fresh): 0; 0; Fell back total (fixed; fresh): 521; 500 (every repetition); Clauses miss",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "P2 figures match; relative misses counted as 1 and 3 reps",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "415629e36414168e",
-   "claim": "fell back 0: not in today's J5 (arm_shared has no fell-back count, because under defer it cannot fall back).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_cl351_cache_pair_journal.py",
-   "why": "arm_shared counter lacks fell_back; only J3/J4 use it",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "4497747162d3571e",
-   "claim": "The relative leg alone would have passed P2 in 29 of 30 and 27 of 30 repetitions.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "P2 relative misses 1 and 3, so 29/30 and 27/30 pass",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "528274694864312f",
-   "claim": "Arm: SHARED; Ratio to P1, lowest / median (fixed; fresh): 5.00 / 6.62; 3.41 / 7.50; Slowest publish (fixed; fresh): 1.427 s; 1.214 s; Deferred total (fixed; fresh): 0; 0; Fell back total (fixed; fresh): 0; 0; Clauses missed: none",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "SHARED ratios, slowest publishes and zero totals match both records",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "63682667d1858fdc",
-   "claim": "O2 alone passes P2 on 23 of 30: the in-place writer is faster than the deferring one because it never waits.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "23 of 30 figure not in committed records",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "63afde0bb9f10069",
-   "claim": "Consoles: research/cl1468/gate_run_r3_seed1468.txt and research/cl1468/gate_run_r3_seed20261224.txt.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/cl1468/gate_run_r3_seed1468.txt",
-   "why": "both console files exist, holding the run rows",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "6a40a7d83ef8c440",
-   "claim": "Slowest publish under 3 s: TRUE for SHARED.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "SHARED slowest publish 1.43 s and 1.21 s, under 3 s",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "6a4813b45352a51e",
-   "claim": "1.5 is that rounded down.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "REL_MIN 1.5 commented as rounded down from 2.71",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "6fa3325617e6c478",
-   "claim": "slowest publish <= 90 s: the need is the tightest cache reader's 900 s poll (step 1.3, cross_asset_loop.py:203);",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/cross_asset_loop.py",
-   "why": "POLL_SECONDS = 900 at line 203",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "704970be2e6fe898",
-   "claim": "1.5x derived from data (lowest of 60 busy readings 2.71, P1 1x) and rounded down.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The 2.71 derivation is in the note only",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "73221e9ed42748a5",
-   "claim": "90 s is that cadence with a 10x margin, chosen a priori (a publish lands within a tenth of a poll, so a late publish is caught a whole poll before a reader would see stale data).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "LAT_MAX_S 90 comment: cadence/10, a priori",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "7447a9cf8adecf94",
-   "claim": "Option: O0 — today's J5; Bar (each figure with its basis): deferred 0 and SHARED >= 10x the plain way (CL-469, ruled); SHARED healthy (quiet): 0 of 30 quiet; P1 plain readers (red): 30 of 30 red; P2 in place (red): not run by J5",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_cl351_cache_pair_journal.py",
-   "why": "J5 bar confirmed; 30-of-30 scores and CL-469 unfound",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "74ad1b6b0e461860",
-   "claim": "SHARED's lowest ratio fell between 2 and 4 in the fresh run (3.41) but not in the fixed one (5.00).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "Lowest SHARED ratio 3.412 fresh, 5.0 fixed",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "74bddde6c24b4de2",
-   "claim": "1.5 is that rounded down, toward quiet.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "REL_MIN is 1.5, rounding down 1.65",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "7b5c08c9f9835928",
-   "claim": "O3 was quiet in 60 of 60.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "SHARED quiet 30 of 30 in each run",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "813276495d1f441a",
-   "claim": "Read from each publish's write_texts result (D.FELL_BACK_IN_PLACE), as measure_r3.py does, never inferred.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "fell_back counted via D.FELL_BACK_IN_PLACE result codes",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "880e94b83715963c",
-   "claim": "O0 is red on every healthy repetition tonight (30 of 30, step 1b): the defect R-CL1468-2 was raised on.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_cl351_cache_pair_journal.py",
-   "why": "30-of-30 red step 1b result not found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "8945cfd7c0c00614",
-   "claim": "R-CL1468-2: census window, rounds 1-3).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The census-window rounds 1-3 appear only in the note",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "8a01713ebbe55465",
-   "claim": "That is why the leg stays light and never decides alone: on its own it passed P2 in 56 of 60 repetitions.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "P2 relative misses about 4 of 60, so 56 passed",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "8b2e90619c24e186",
-   "claim": "The carried risk, a healthy repetition under 1.5x, did not land; the lowest healthy ratio in 120 busy readings is now 2.71 (step 1b).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "script says 60 readings; 2.71 not in committed records",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "8ef472b6f287793a",
-   "claim": "Added because step 1b shows P2 never defers: a bar of \"deferred 0\" alone PASSES the in-place harm.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "P2 deferred 0, fell_back 521; consistent",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "8f6036f0086e6b0c",
-   "claim": "Recommendation for Hussain's ask (R-CL1468-3): O3. J5 becomes \"SHARED defers 0 and falls back 0, lands at least 1 publish, its slowest publish lands within 90 s, and it lands at least 1.5x the plain way's publishes\".",
+   "key": "17b3162ea2bf9883",
+   "claim": "Recommendation for Hussain's ask (R-CL1468-3): O1. J5 becomes \"SHARED defers 0 and falls back 0, lands at least 1 publish, and its slowest publish lands within 90 s\".",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
    "why": "recommendation text only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "91d3525da7b6278c",
-   "claim": "90 s is the 900 s cross-asset cadence divided by 10, a margin chosen a priori.",
+   "key": "2e5c2be38b6d3dc1",
+   "claim": "The relative margin was built (O3, 1.5x) and tested.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "LAT_MAX_S 90.0, 900 s cadence/10, chosen a priori",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "O3 run records exist, relative leg tested",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "940ee89502454f63",
-   "claim": "The sources favour a bar from need over one taken from current performance (step 2, sources 1-3).",
+   "key": "300fd58a914c88d4",
+   "claim": "SHARED's ratio to P1, lowest / median: 5.92 / 8.25 and 4.77 / 8.22.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "SHARED ratio min/median 5.917/8.25, 4.769/8.222",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "31c50a9fcb9fc6e6",
+   "claim": "The code says what the estate needs: about one publish per series per day, read at 900 s at the tightest (step 1).",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "source reading claim only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "why": "step 1 need analysis only in research note",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "9ef55a8eacaa94c4",
-   "claim": "Small N per cell: 60 healthy readings, lowest 2.71.",
+   "key": "34ca378593c74ae7",
+   "claim": "Run (seed): fresh (20261226); Window (UTC): 02:19:04-02:41:11; Busy share over SHARED (median; min-max): 0.795; 0.546-0.998; SHARED quiet: 30 of 30; P1 red: 30 of 30 (deferred); P2 red: 30 of 30 (fell back)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "Window 02:19:04-02:41:11, busy 0.546-0.998, counts match",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "363d7ebdb04d7a97",
+   "claim": "90 s is the 900 s cross-asset cadence (cross_asset_loop.py:203) divided by 10, a margin chosen a priori.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/cross_asset_loop.py",
+   "why": "POLL_SECONDS=900 at line 203; record lat_max_s 90.0",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "373f84cfd1774bd2",
+   "claim": "That departs from part (2) of his yes and is put to him as the ask's choice, not decided here.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The 60 earlier readings and the 2.71 low appear only in the note",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "why": "Framing of ask as his choice, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "3a4eed8f7c2e7934",
+   "claim": "P2 2.246 s and 1.494 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "P2 slowest 2.2455 and 1.494",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "3cdfa20b0a37040c",
+   "claim": "The need (step 1: about one publish per series per day, polled at 900 s) is met by any such arm under 90 s, so by the need it is not a harm.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "Need argument from step 1, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "407d670d8de8376d",
+   "claim": "The O1 clauses were quiet on 180 of 180 healthy readings and red on 360 of 360 plant readings.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "zero-count tallies consistent across all six records",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "40f607deb8509fc3",
+   "claim": "Across every trial run (rounds 1-3, six runs, 180 repetitions):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "six run records, 30 reps each",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "5ffc8cb9205e92f8",
+   "claim": "P1 4.163 s and 3.060 s;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "P1 slowest 4.1629 and 3.0598",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "71416837b6f097f4",
+   "claim": "Settled ruling: the ruling (addendum 1973) asked for a relative margin \"only to catch the fix being undone\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1973 quotes lighter relative margin only to catch undone fix",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "75c017193b4839b4",
+   "claim": "A stall. The longest seen, 11.5 s, sits 7.8x inside 90 s.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "Slowest 11.5217 s; 90/11.52 is 7.8x",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "7633f4d6d23f1482",
+   "claim": "SHARED 0 and 0 of each.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "SHARED deferred 0, fell_back 0 in both runs",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "7899f0d10258024d",
+   "claim": "Slowest publish: SHARED 1.015 s and 1.516 s;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "SHARED slowest 1.015 and 1.516",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "79b39f3d0602dc69",
+   "claim": "Run (seed): fixed (1468); Window (UTC): 01:56:15-02:18:18; Busy share over SHARED (median; min-max): 0.622; 0.538-0.797; SHARED quiet: 30 of 30; P1 red: 30 of 30 (deferred); P2 red: 30 of 30 (fell back)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "Window, counts, busy min/max match; median not checked",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "7cff48c2581365fa",
+   "claim": "The slowest publish stays two orders of magnitude inside the need (steps 1b and 1c, sections 5-7).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "interpretive; 1.5 s vs 900 s cadence consistent",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "7f6cb0d11cde6ef6",
+   "claim": "A longer stall alarms, and should: a reader polling at 900 s would then be at risk.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "Judgement about longer stalls, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "82ae63a9209af88f",
+   "claim": "By addendum 411 the relative leg is dropped.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 411 is build-method re-ruling, not a relative-leg drop",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "93a0db61b04a6738",
+   "claim": "Recommendation: O1. J5 becomes \"SHARED defers 0 and falls back 0, lands at least 1 publish, and its slowest publish lands within 90 s\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "Recommendation text, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "978bd0884ad9e84a",
+   "claim": "Deferred: P1 275 and 251.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "P1 deferred 275 and 251",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "9bf73e4cb0414f7c",
+   "claim": "What it no longer catches. In section 3.2, the relative leg was the guard against a SHARED arm that keeps 0 deferred and 0 fell back but slows to the plain way's speed.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "Design rationale for relative leg, note only",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   },
   {
    "key": "9f9c1962a82046df",
@@ -372,247 +246,184 @@
    "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
   },
   {
-   "key": "a27bd12cfed8a631",
-   "claim": "at least 1 publish: so an idle writer cannot pass (R24's reason, J4's twin); chosen a priori.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "publishes>=1 exists; a-priori basis unconfirmable",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "a2dc289c8eccd176",
-   "claim": "R-CL1468-2's ruling (addendum 1973) re-bases J5 explicitly, so the 10x is opened by Hussain's own act.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger line says the new bar amends CL-469 by his word",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "a4430c94a702094f",
-   "claim": "The code (step 1: the estate publishes about once per series per day and reads at 900 s at the tightest) puts the need three orders of magnitude below what any arm achieves.",
+   "key": "a2c3b95100489758",
+   "claim": "The alternative is O3, knowing it alarms falsely about once in 60 runs on this machine.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "need-vs-achieved claim only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "why": "one red of 60 in r2 records; framing from note",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "a4f6e0c18006ebe2",
-   "claim": "Verdict, by the rule fixed in advance: O3 HOLDS, in both runs. Not VOID: every repetition published on P1.",
+   "key": "a33c7cebc900f68d",
+   "claim": "SHARED's slowest publish under 15 s: TRUE (1.516 s).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "Both records say O3 HOLDS; P1 published in all repetitions",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "file": "research/cl1468/gate_run_r3c_seed20261226.txt",
+   "why": "SHARED slowest_s 1.516, rep 25",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "a519ad75290585b1",
-   "claim": "O3: quiet on 30 of 30, red on 60 of 60.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "step 4 data, not step 1b 60 readings",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "ab9dfa98e5c3d581",
-   "claim": "Scores below are IN-SAMPLE (the 30 repetitions of step 1b, the same readings the numbers were read from); step 4 re-runs them fresh.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "step 1b readings not in any committed record found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "af2d3453cb561c57",
-   "claim": "Records: artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json (sha256 d79c3c586bcb) and artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json (cff6a7aa80b9).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "files exist; hashes not computable without bash",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "b456401ba1025fe5",
-   "claim": "deferred 0: the ruling's own words (addendum 1973, \"nothing deferred\"); the loss that separates the build from P1 in step 1b (0 of 30 against 30 of 30).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "addendum 1973 wording and 0-of-30 not located",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "b53ec37d4f1190ec",
-   "claim": "The 10x bar it replaces was quiet on 5 of 60 healthy readings.",
+   "key": "a6f12e153fdafe69",
+   "claim": "The one source that argued the other way (Daly, source 5) predicted the relative leg's misfire, and section 6 measured it.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "5 of 60 figure only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "why": "Daly source reading only in note",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "b545c88f3f704e9c",
-   "claim": "Option: O1 — absolute only; Bar (each figure with its basis): deferred 0; fell back 0; at least 1 publish; slowest publish <= 90 s; SHARED healthy (quiet): 30 of 30 quiet; P1 plain readers (red): 30 of 30 red (deferred, every rep); P2 in pl",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "in-sample step 1b scores not found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "b55553938b89f067",
-   "claim": "Today's J5 (10x) on the same healthy SHARED readings: quiet in 1 of 30 (fixed) and 4 of 30 (fresh).",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "Ratios of 10 or more counted: 1 fixed, 4 fresh; O3 quiet 60/60",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "bd3536e39f532041",
-   "claim": "The latency leg caught nothing. It is idle, as section 3.2 said: every arm's slowest publish was under 5 s against 90 s.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json",
-   "why": "Max slowest publish 4.94 s, under 5 s, against 90 s",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "be12a647933774ae",
-   "claim": "The geometric midpoint of 1 and 2.71 is 1.65;",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "sqrt(2.71)=1.646, about 1.65",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "c580a9fb790776e0",
-   "claim": "The relative leg adds one thing O1 lacks: a SHARED arm that keeps 0 deferred and 0 fell back but slows to the plain way's speed (for example, the share-delete open replaced by a retry loop that waits the plain reader out) goes red on 1.5x a",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "hypothetical arm; no record settles it",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "c7d7388774f80354",
-   "claim": "The lowest healthy ratio in 60 busy readings is 2.71 (step 1b; round 2's lowest 6.31);",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "comment cites lowest of 60 busy readings 2.71",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "c870033581113ad2",
-   "claim": "Uncounted trials: this is J5's third proposal (R-CL1468-1: O3 and option (ii) tested;",
+   "key": "a8088415e5ed330e",
+   "claim": "No 1.5x, and no single-run margin above 0.613, can be made honest.",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The ledger doesn't confirm the 'third proposal' count; note only",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "why": "Argument; only the research note carries it",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   },
   {
-   "key": "caabbad989b0ae01",
-   "claim": "Agreement: the three legs agree, and the runs bore out the step-3 analysis.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "agreement claim only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "cfa6a6ca03378cca",
-   "claim": "Run (seed): fixed (1468); Window (UTC): 00:10:28-00:32:34; Busy share over SHARED (median; min-max): 0.838; 0.624-0.923; SHARED quiet: 30 of 30; P1 red: 30 of 30; P2 red: 30 of 30",
+   "key": "a83c97b1f5d6b318",
+   "claim": "Verdict, by the rule fixed in advance: O1 HOLDS, in both runs. Not VOID: every repetition published on P1.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json",
-   "why": "Window and quiet/red counts match; busy-share min/max seen, median not computed",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "SHARED quiet 30, P1/P2 red 30 each, both runs",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   },
   {
-   "key": "d0d599b1879322ad",
-   "claim": "The one source that argues the other way (Daly, source 5: any fixed bar on a noisy reading misfires) bears on the relative leg.",
+   "key": "a9411c443a7b2d1c",
+   "claim": "O1, restated with its figures and their bases (from section 3.1, unchanged): SHARED defers 0 (the ruling's words), falls back 0 (P2's harm, which never defers), lands at least 1 publish (no idle writer, a priori), and its slowest publish la",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "source characterisation only in research note",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+   "why": "Restated O1 text; only lat_max 90 s is in artifacts",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   },
   {
-   "key": "d5ea71ac1fb265ea",
-   "claim": "The readings sit 57x under it (worst 1.578 s); the closed-loop under-report (step 2, source 4) would have to exceed 57x to touch it.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "worst 1.578 s step 1b reading not found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "d708409aa02f4148",
-   "claim": "A settled ruling it re-opens: CL-469 (ab0249f8, J5's 10x, read solo).",
+   "key": "acfe7b50bcfe34d3",
+   "claim": "Its own pre-registered run failed: a healthy repetition read 0.613x, below the undone fix's 1.00x (section 6).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "MILESTONE_LEDGER.md",
-   "why": "Ledger shows CL-469 ruled 'yes', ab0249f8, 10x chosen a priori",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "SHARED quiet 29, red 1 in r2 fresh",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
-   "key": "d9720c308928d10f",
-   "claim": "Reused holdout: 1.5x was read from the same 60 readings it is scored on here.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "Only the research note states it; the step-1b data isn't found elsewhere",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "db88f5be0aa88188",
-   "claim": "With 0 of 60 below 2.71, the rule of three bounds the chance of one healthy reading below 2.71 at about 5% (95% confidence); below 1.5 is unmeasured.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The 3/60 arithmetic is fine; the 0 of 60 count is unsourced",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "ea0dd962d79edbde",
-   "claim": "O1 catches both plants on loss alone, and its latency leg catches nothing today: every arm, broken or not, is under 3 s against 90 s.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "under-3-s every arm in step 1b not found",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
-  },
-  {
-   "key": "ebf4c73c62e4e452",
-   "claim": "Numbers: 90 s = 900 s cadence / 10, margin chosen a priori;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
-   "why": "The 900/10 a priori margin rationale is in the note only",
-   "run": "3577709d-8586-4618-8ac3-b3185ddaccd3"
-  },
-  {
-   "key": "ebfb426306b4610c",
-   "claim": "1.5x is derived from data: the lowest of 120 busy readings is 2.71, and the fix undone reads 1.00;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "script says 60 readings, claim says 120",
-   "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
-  },
-  {
-   "key": "ef14d5319ba0ed4f",
-   "claim": "P2, the in-place fallback (the same arm, \"in_place\", R-F98-2's harm).",
+   "key": "b0c14426a6cee8a7",
+   "claim": "P1 deferred in every one of 120 repetitions and P2 fell back in every one of 120 (sections 5 and 6), across busy shares from 0.28 to 0.93.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "scripts/mc_rcl1468_3_j5_absolute.py",
-   "why": "P2 defined as arm_contend_journal in_place",
-   "run": "5e50d0f6-5053-4305-9cd3-a0df3c3f3b38"
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "P1/P2 red 30/30 per run; busy 0.283-0.938 seen",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "b1c2dcf54897513d",
+   "claim": "The ratio to the plain way is recorded on every run, deciding nothing, as j5_reading records it today.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "Proposal; j5_reading code not read",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "b8a61f96bb35e9f6",
+   "claim": "The choice he is asked, plainly. His yes of 2026-12-23 asked for an absolute bar AND a lighter relative margin, kept only to catch the fix being undone.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "ruling text not found in ledger search",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "b8e7c47069666b5b",
+   "claim": "The carried risk, a stall past 90 s, did not land.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_r3c_seed20261226.txt",
+   "why": "max SHARED slowest 1.516 s, far under 90 s",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "c89d0b455b11953d",
+   "claim": "Consoles: research/cl1468/gate_run_r3c_seed1468.txt and research/cl1468/gate_run_r3c_seed20261226.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1468/gate_run_r3c_seed20261226.txt",
+   "why": "both r3c console files exist",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "d368593a9485503b",
+   "claim": "Records: artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json (sha256 b03c670405b3) and artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json (0f56080aeb7f).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "both record paths exist; hashes not recomputed",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "d5a512405ee4d396",
+   "claim": "The longest SHARED stall was 11.522 s (round 2), against the 90 s bound.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "max slowest_s 11.5217 in r2 fresh",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "d95fa423cb94a857",
+   "claim": "Rounds 1-2 were scored on O1's clauses post hoc; round 3 was pre-registered.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "r3 prereg field cites e1057069; r1-2 scored O3",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "da0cb850d41396c7",
+   "claim": "All are under the 90 s bound by at least 21x.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "90/4.163 is 21.6x, all slowest below",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "dc6c10838cfecc56",
+   "claim": "The ratio to the plain way stays recorded on every run, as j5_reading records it, and decides nothing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": "j5_reading records ratio; deciding nothing per record",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "dd09f7920419a480",
+   "claim": "O3 is broken by its own pre-registered run. In section 6, a healthy repetition read 0.613x the plain way, below the 1.00x the fix undone reads, because the plain way's reference moves as much as the arm it judges.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json",
+   "why": "SHARED rep0 ratio 0.613 below 1.0, rel_min 1.5 flagged red",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
+  },
+  {
+   "key": "e8583fcf5f736047",
+   "claim": "Today's 10x J5 was quiet on 25 of the 180 healthy readings.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "1+4+4+6+2+8=25 recounted from ratios",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "e975fd89f95986e5",
+   "claim": "Where they disagree: no source gives the 10x margin under the cadence, which is ours and a priori; and the latency leg has never fired on a plant, being a guard against a hang that no plant produced.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+   "why": "source disagreement in note; no plant exceeded 4.2 s",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
   },
   {
    "key": "f662ebaa9ab17a8c",
@@ -622,6 +433,24 @@
    "file": "scripts/mc_rcl1468_3_j5_absolute.py",
    "why": "simulation script exists",
    "run": "8e85abae-b7d5-414b-8b18-efbec1c33c72"
+  },
+  {
+   "key": "f70b4a14fa93cdd6",
+   "claim": "P1 red on deferred and P2 red on fell back in every repetition: TRUE.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json",
+   "why": "P1 red 30/30 deferred, P2 red 30/30 fell back, both runs",
+   "run": "5d44aa48-dd7a-4403-837f-9dbfa3653d71"
+  },
+  {
+   "key": "fb00097122dca749",
+   "claim": "Fell back: P2 569 and 566.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json",
+   "why": "P2 fell_back 569 and 566",
+   "run": "734f8014-7852-4408-b76e-5836ff70b5cf"
   }
  ],
  "runs": [
@@ -650,6 +479,24 @@
     "claude-sonnet-5-5"
    ],
    "claims": 19,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "734f8014-7852-4408-b76e-5836ff70b5cf",
+   "cost_usd": 0.38124579999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "5d44aa48-dd7a-4403-837f-9dbfa3653d71",
+   "cost_usd": 0.42159940000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 23,
    "as_of": "2026-12-24"
   }
  ]

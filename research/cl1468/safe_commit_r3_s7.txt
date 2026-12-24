@@ -1,0 +1,24 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b75d2e071
+  artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json  +1264 -0  from worktree
+    bytes 0 -> 21,139, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json  +1264 -0  from worktree
+    bytes 0 -> 21,106, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1468-3-j5-absolute-bar-four-steps.md  +72 -0  from worktree
+    bytes 42,803 -> 48,135, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/gate_run_r3c_seed1468.txt  +32 -0  from worktree
+    bytes 0 -> 15,142, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/gate_run_r3c_seed20261226.txt  +32 -0  from worktree
+    bytes 0 -> 15,109, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_gate3.txt  +9 -0  from worktree
+    bytes 0 -> 768, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_s4c.txt  +9 -0  from worktree
+    bytes 0 -> 675, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 022bebe3d64d7203e91b1f1f95d545a9e8976b39 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 022bebe3d
+  shared tree artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json: CREATED
+  shared tree artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json: CREATED
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.md: MERGED
+  shared tree research/cl1468/gate_run_r3c_seed1468.txt: CREATED
+  shared tree research/cl1468/gate_run_r3c_seed20261226.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_gate3.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_s4c.txt: CREATED

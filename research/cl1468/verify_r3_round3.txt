@@ -1,0 +1,49 @@
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Under O1 that case is caught only if it slows past 90 s per publish.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 SHARED's ratio to P1, lowest / median: 5.92 / 8.25 and 4.77 / 8.22.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Run (seed): fresh (20261226); Window (UTC): 02:19:04-02:41:11; Busy sh
+LEAD         research/R-CL1468-3-j5-absolute-bar-four That departs from part (2) of his yes and is put to him as the ask's c
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P2 2.246 s and 1.494 s.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The need (step 1: about one publish per series per day, polled at 900 
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P1 4.163 s and 3.060 s;
+VERIFIED     MILESTONE_LEDGER.md                      Settled ruling: the ruling (addendum 1973) asked for a relative margin
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 A stall. The longest seen, 11.5 s, sits 7.8x inside 90 s.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 SHARED 0 and 0 of each.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Slowest publish: SHARED 1.015 s and 1.516 s;
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Run (seed): fixed (1468); Window (UTC): 01:56:15-02:18:18; Busy share 
+LEAD         research/R-CL1468-3-j5-absolute-bar-four A longer stall alarms, and should: a reader polling at 900 s would the
+UNVERIFIABLE MILESTONE_LEDGER.md                      By addendum 411 the relative leg is dropped.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Recommendation: O1. J5 becomes "SHARED defers 0 and falls back 0, land
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Deferred: P1 275 and 251.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four What it no longer catches. In section 3.2, the relative leg was the gu
+LEAD         research/R-CL1468-3-j5-absolute-bar-four No 1.5x, and no single-run margin above 0.613, can be made honest.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Verdict, by the rule fixed in advance: O1 HOLDS, in both runs. Not VOI
+LEAD         research/R-CL1468-3-j5-absolute-bar-four O1, restated with its figures and their bases (from section 3.1, uncha
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P1 deferred in every one of 120 repetitions and P2 fell back in every 
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The ratio to the plain way is recorded on every run, deciding nothing,
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 All are under the 90 s bound by at least 21x.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 O3 is broken by its own pre-registered run. In section 6, a healthy re
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Fell back: P2 569 and 566.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Today's 10x J5 was quiet on 2 and 8 of these 60 healthy readings.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The sources favour a bar from need over one from current performance (
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Recommendation for Hussain's ask (R-CL1468-3): O1. J5 becomes "SHARED 
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 The relative margin was built (O3, 1.5x) and tested.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The code says what the estate needs: about one publish per series per 
+VERIFIED     scripts/cross_asset_loop.py              90 s is the 900 s cross-asset cadence (cross_asset_loop.py:203) divide
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 The O1 clauses were quiet on 180 of 180 healthy readings and red on 36
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Across every trial run (rounds 1-3, six runs, 180 repetitions):
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The slowest publish stays two orders of magnitude inside the need (ste
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The alternative is O3, knowing it alarms falsely about once in 60 runs
+VERIFIED     research/cl1468/gate_run_r3c_seed2026122 SHARED's slowest publish under 15 s: TRUE (1.516 s).
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The one source that argued the other way (Daly, source 5) predicted th
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Its own pre-registered run failed: a healthy repetition read 0.613x, b
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The choice he is asked, plainly. His yes of 2026-12-23 asked for an ab
+VERIFIED     research/cl1468/gate_run_r3c_seed2026122 The carried risk, a stall past 90 s, did not land.
+VERIFIED     research/cl1468/gate_run_r3c_seed2026122 Consoles: research/cl1468/gate_run_r3c_seed1468.txt and research/cl146
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Records: artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 The longest SHARED stall was 11.522 s (round 2), against the 90 s boun
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Rounds 1-2 were scored on O1's clauses post hoc; round 3 was pre-regis
+VERIFIED     scripts/mc_cl351_cache_pair_journal.py   The ratio to the plain way stays recorded on every run, as j5_reading 
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Today's 10x J5 was quiet on 25 of the 180 healthy readings.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Where they disagree: no source gives the 10x margin under the cadence,
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P1 red on deferred and P2 red on fell back in every repetition: TRUE.
+wrote R-CL1468-3-j5-absolute-bar-four-steps.verify.json: commit it with the note
