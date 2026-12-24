@@ -267,3 +267,12 @@ bar loop waits for the account lock until decision + `DEADLINE_SECONDS` - `GRACE
 and CL-1510's band re-reads the quote at the send. The readers keep 5 s and skip, and CL-122's
 start-up refusal keeps 5 s. No new number: each wait is a sum of ruled or existing constants. The
 ask and the default (O0) are section 3's.
+
+## 8. Step 4: re-registration of the R-CL1334-1 gate for run 2 (unchanged from section 4)
+
+**Four-step: step 4 of 4, pre-registration (re-registered).** Section 4 is re-registered
+WITHOUT change: the same world, arms, hypotheses H1 to H4, competing reds, decision rule and
+record path, on the gate at d68725be. Run 2 uses seeds 1334 and 20261224 plus a new fresh seed.
+**Counted trials:** run 1 (GREEN, section 5) and run 2. The reason is procedural only (steps 2
+and 3 restated in their own commits, sections 6 and 7), and a different run-2 verdict would be
+reported as a disagreement with run 1, not chosen between.
