@@ -1,0 +1,19 @@
+base: 818a4124c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 5fc4127e1
+  artifacts/R-CL1379/gate.json  +77 -0  from worktree
+    bytes 0 -> 1,936, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-CL1379/plant_no_route.json  +75 -0  from worktree
+    bytes 0 -> 1,905, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-CL1379/plant_no_unit.json  +75 -0  from worktree
+    bytes 0 -> 1,865, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1379-framework-unit-feasibility.md  +23 -0  from worktree
+    bytes 18,715 -> 20,350, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1379/gate_run.txt  +9 -0  from worktree
+    bytes 0 -> 919, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 1b82b24cf0bc574398f6894a4184e965430a49a7 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to 1b82b24cf
+  shared tree artifacts/R-CL1379/gate.json: CREATED
+  shared tree artifacts/R-CL1379/plant_no_route.json: CREATED
+  shared tree artifacts/R-CL1379/plant_no_unit.json: CREATED
+  shared tree research/R-CL1379-framework-unit-feasibility.md: MERGED
+  shared tree research/data/R-CL1379/gate_run.txt: CREATED

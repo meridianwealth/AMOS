@@ -135737,3 +135737,55 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `tools/close_queue.py` (`cmd_status`, `cmd_report`, `peer_drafts`, `process_alive`, `run_runner`, `main`, the docstring; new `_pid_alive`, `runner_state`, `runner_line`, `cmd_start`); `adaptive_apex/governance/close_queue.py` (one docstring line); `tests/test_cl1286_close_queue_read_only.py` (new); `research/R-CL1286-status-read-only.md` (new); `research/data/R-CL1286/` (measure_queue.py, measure_queue.txt, plants_on_head.txt, restart_paths.py, restart_paths.txt, one_register.txt, safe_commit outputs); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold); vault `05-build/open-items.md` (CL-1286 FIXED, 3b9280bc); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2072 — F317 / CL-1379 BUILT at 8e22bdc56 (gate pre-registered in the same commit, results 1b82b24cf): the capital framework no longer gives a share of the book to a leg with no live route, or to a leg whose share buys less than one unit the venue takes to open a position; the row's own reading of IBKR's `sizeIncrement` as that unit is corrected (session A6, worktree wt-A6; 2026-12-24)
+
+**Context.** Session A6, F317-FRAMEWORK-UNIT-FEASIBILITY, dispatched from batch B-2026-12-24a. `fix_loop.py take CL-1379` refuses (*"not a live row in the queue (state absent); only the checker opens rows"*): a register row, so the drill's sections, the contract among them, are in `research/R-CL1379-framework-unit-feasibility.md`. Numbered 2072 by `tools/addendum_number.py take`.
+
+**THE GAP (R3).** `testing/framework_deployment.deploy` excluded a leg only for an absent cost dial, a seam-refused series or a missing risk series. It never read the recorded live-route absence (`execution.live_route`, which `promotion_judge` reads as `e_live_route_exists`), and never asked whether a book share buys one opening unit. Measured on the live tree's `data/tester/t2_status.json`, as of 2026-12-24: S-BG-7669 (CHFSGD.FOREX, research-only under G26) SIZED at GBP 1,838.47, 18.4% of the IBKR book of GBP 9,999.79; HOLD-1308.HK-1d SIZED at GBP 153.91, 0.036 of one SEHK board lot (one lot about GBP 4,317).
+
+**BUILT.**
+- `deploy` puts a leg with a recorded route absence in state `NOT_ROUTABLE`, outside both the risk-only and the economic solve.
+- A leg whose risk-only share buys less than one MEASURED opening unit is dropped ONE AT A TIME, the smallest fraction of a unit first, and the book is re-solved after each drop (`size_book`'s own fixed-point shape). Its state is `NOT_FUNDABLE_AT_FRAMEWORK_SIZE`, with a `unit_check` record. The economic solve runs over the fundable legs only.
+- Every SIZED leg carries `venue_quantity`: the units bought, the quantity held whole and its GBP, or UNDECLARED or UNMEASURED with the reason. Neither is ever read as a pass. The venue record lists `not_routable` and `not_fundable`. No new state reaches a consumer as a size: T2 reads a deployed size only from a SIZED record, so `scripts/t2_live_run.py` is unchanged (it is under A10's claim).
+- New `execution/venue_units.py` declares an opening unit only where the venue read (`audit/venue_reads/ibkr_contract_details_2026-12-10.json`, addendum 1654) shows whole units AND a grade-A source binds the lot: 1308.HK 1,000 (HKEX: automatic odd-lot matching "earliest by the third quarter of 2027"), BHP.AU and PME.AU 1. HKD has no cached rate, so it is priced at the HKMA band's weak side (7.85 per USD). That is the side giving the most units, so it can fund a leg and never drop one.
+- `scenarios/decline_staleness.VERIFIED_SURFACE` gains `execution/venue_units.py`, harvest NIL (J2-3 stays BLOCKED on an order path).
+
+**CORRECTION TO THE ROW (R4 step 5, then research).** The row's fix read IBKR's `sizeIncrement` as the unit. On the read, AAPL is 40, AZO 10 and TJX 100: the SEC's tiered US round lots (Cboe Reg NMS FAQ, grade A), a quoting unit. An odd lot is still an order (89 FR 81620, grade A). TSX takes odd lots (grade A). Reading the field as the unit would have dropped every US leg. The read also lists fractional order types for every US, Euronext, LSE, SIX and TSX leg. So the row's ASML claim ("about 0.13 of a share") is NOT established, and ASML reads UNDECLARED. The row's route half and its 1308.HK half stand.
+
+**What the mechanism does that the check does not require:**
+- It re-solves one drop at a time, so a leg another drop would fund is never lost (gate G4).
+- It writes every SIZED leg's venue quantity, or the reason it cannot be read.
+- It prices a pegged currency from its published band, on the side that can only fund.
+- It refuses the row's own unit reading.
+
+**MEASURED (read-only, live cache, shipped `unit_reading`; `research/data/R-CL1379/live_unit_readings_2026-12-24.txt`; the T2 status read is evidence@04a800c83bb9:data/tester/t2_status.json).** HOLD-1308.HK-1d 0.0357 of a lot; BHP.AU 12 shares, PME.AU 1.40 (1 held); the other 30 HOLD legs UNDECLARED by name. The next T2 cycle drops S-BG-7669 and HOLD-1308.HK-1d and re-solves the IBKR book; every remaining IBKR leg's share, and with it its dial, SESOI and budget, rises by design. The Kraken book does not move.
+
+**GATE (`scripts/mc_cl1379_unit_feasibility.py`, pre-registered in 8e22bdc56 before either seed ran; `artifacts/R-CL1379/gate.json`).**
+- GREEN on seeds 1379 and 20261224, 120 worlds each: G1 (no SIZED leg below one measured unit), G2 (no SIZED routeless leg), G3 (the SIZED legs are the book), G4 (no over-drop) and G5 (a bare world is sized whole), all 0.
+- Plants: `--plant-no-route` breaches G2 (68, 61); `--plant-no-unit` breaches G1 (216, 240).
+- **Deviation, disclosed:** under no-route, G4 also breaches (6, 6), because its re-deploy runs the unplanted path. G3's equivalent breach was disclosed before the run; G4's was not.
+
+**Research.** Note section Research. IBKR's own pages (Client Portal contract rules, ibkb 4418, the odd-lot, fractional and KRX FAQs) returned HTTP 403 and are NOT USED. Decided on A (Cboe, SEC, TSX, HKEX, HKMA). B shapes the record: the IBKR TWS API's three size fields, and Stake on the ASX A$500 opening parcel, which is NOT declared because the same page says it applies to CHESS-sponsored trades only. The full texts are asked for through amos-assistant.
+
+**Classification.** Engineering; the row names the owner "eng" and no ruling.
+- No money moves, and no venue order is placed or changed (the pilot path and `pilot_quantity` are untouched).
+- G26 is applied, not re-opened; R-F02-6 (risk-only sizing) is kept.
+- No new number: each unit is the venue's or a primary source's, and the drop rule is `size_book`'s own shape.
+
+**SUITE.**
+- `tests/test_cl1379_framework_unit_feasibility.py`: 6 collected, 6 passed. On 818a4124c: 5 RED, the route twin green (`research/data/R-CL1379/plants_on_head_818a4124c.txt`).
+- Focused: 141 collected, 140 passed. The 1 red was mine (`test_decline_staleness`, venue_units.py ARRIVED); re-read and fixed before landing, rerun 8 of 8.
+- Live lane: 1 collected, 1 passed.
+
+**LEARN.** Drill step 2 (R4 step 5): the row's evidence quoted the venue's field for the two legs it named and did not read the same field for the other 41. Reading it across the whole read is what exposed the round lots. A defect claim's proposed fix is a claim too, and is routed like one.
+
+**LIMITS.**
+- Only 3 listings are declared. The rest are UNDECLARED by name, pending IBKR's own pages.
+- The HKEX board-lot framework changes in phases from 2 July 2026; 1308's lot must be re-read after a change.
+- Kraken's increments stay the adapter's, read live at order time (`pilot_quantity`). The framework declares none.
+- `pilot_quantity` still declares IBKR increments absent. It could read `venue_units`; that is F268's to decide, named in the hand-off.
+
+RULINGS: none yet. None raised by this build.
+
+FILES. `adaptive_apex/execution/venue_units.py` (new); `adaptive_apex/testing/framework_deployment.py` (`deploy`, `unit_reading`, `NOT_ROUTABLE`, `NOT_FUNDABLE`); `adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_SURFACE`); `scripts/mc_cl1379_unit_feasibility.py` (new); `tests/test_cl1379_framework_unit_feasibility.py` (new); `research/R-CL1379-framework-unit-feasibility.md` (new); `research/data/R-CL1379/`; `artifacts/R-CL1379/gate.json`, `plant_no_route.json`, `plant_no_unit.json`; vault `05-build/open-items.md` (CL-1379 FIXED, 51d192a1); `MILESTONE_LEDGER.md` (this addendum).

@@ -1,0 +1,28 @@
+
+Addendum 2072 — VERIFIED
+  ## Addendum 2072 — F317 / CL-1379 BUILT at 8e22bdc56 (gate pre-registered in the same commit, result
+  code files named (6):
+      scripts/t2_live_run.py
+      adaptive_apex/execution/venue_units.py
+      scripts/mc_cl1379_unit_feasibility.py
+      tests/test_cl1379_framework_unit_feasibility.py
+      adaptive_apex/testing/framework_deployment.py
+      adaptive_apex/scenarios/decline_staleness.py
+  quoted spans considered: 42
+  VERIFIED (21):
+      adaptive_apex/execution/venue_units.py
+        earliest by the third quarter of 2027
+      adaptive_apex/execution/venue_units.py
+        sizeIncrement
+      adaptive_apex/execution/venue_units.py
+        research/R-CL1379-framework-unit-feasibility.md
+      adaptive_apex/execution/venue_units.py
+        testing/framework_deployment.deploy
+      scripts/t2_live_run.py
+        execution.live_route
+      scripts/t2_live_run.py
+        promotion_judge
+      tests/test_cl1379_framework_unit_feasibility.py
+        venue_quantity
+      adaptive_apex/testing/framework_deployment.py
+        not_routable
