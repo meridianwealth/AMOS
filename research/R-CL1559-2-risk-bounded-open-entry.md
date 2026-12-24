@@ -303,3 +303,73 @@ below 0.20), so each must still red H2, and V3 misses them, as it should.
 the fail-closed plants, H1 to H4 as stated, the decision rule and the competing arms' named reds.
 **Seeds for run 2:** 1559, 20261224 and one new fresh seed recorded at the run. **Counted trials:**
 run 1 (RED, section 5), its uncounted diagnostic re-read, and run 2.
+
+## 7. Step 4: results of the R-CL1559-2 gate, run 2, against the re-registration at 11912215 (gate a18d1191)
+
+**Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1559_2_vol_cap.py` as amended (the
+gate's counted run 2), seeds 1559, 20261224 and the fresh 2327972422, on the live tree's store.
+Record `artifacts/mc_cl1559_2_vol_cap_run2.json` (run 1's record is kept unchanged); output
+`research/data/R-CL1559-2/gate_run_2.txt`. Legs as run 1. **Verdict GREEN.**
+
+| arm | H1 net bp/entry h=5 / h=20, W; H; D | misses W / H / D | beyond-cap plants filled (of 52,896; 552 rows skipped, cap >= 0.19) | holds |
+|---|---|---|---|---|
+| V4 (recommended) | -0.40 / -0.09; -0.22 / +0.33; -1.20 / -0.05 | 18 / 36 / 8 (0.13% / 0.27% / 0.16%) | **0** | H1 H2 H3 H4 |
+| O0 | 0 / 0; 0 / 0; 0 / 0 | 0 / 0 / 0 | 52,896 | reds H2 as registered |
+| O1' | -0.07 / -0.06; 0 / 0; -0.45 / -0.09 | 1 / 0 / 1 | 52,896 | reds H2 as registered |
+| V3 | -0.62 / +0.18; -0.52 / +0.34; -1.37 / **+0.93** | 39 / 49 / 20 | 0 | reds H1 as registered |
+| V5 | -0.27 / -0.13; -0.06 / +0.20; -0.99 / -0.09 | 9 / 21 / 6 | 3,414 (beyond V4's cap, within V5's) | H1 H3 H4 |
+
+For V4: 0 real buys filled above its cap; 0 of 27,000 +25% plants filled; 0 of 27,000 2-sigma
+twins missed; 0 limits off the grid; 0 sells missed; 0 of 54,000 fail-closed plants filled.
+
+**Decision, by the rule of section 4:** V4 is presented as recommended.
+
+**Break-test, the method's seven items (addendum 411):**
+* **Reused holdout:** step 1 read W, H and D before k was chosen, and the gate checks k on the
+  same store (sections 4 and 6 say so). No leg is a holdout. k = 4 was chosen against an a-priori
+  cost bar, not fitted to maximise anything, and V3 failing that bar on D is the binding fact.
+* **Hindsight labels:** none. A gap, a trailing sigma and a later close are prices on dates. The
+  sigma is causal, ending on the decision day.
+* **Small N per cell:** the misses are 18, 36 and 8. The cost figures' sign is not reliable at that
+  N, which is why the bar is a ceiling of +0.5 bp and not a claim of saving. The thin cell is named:
+  D has 8 misses.
+* **Uncounted trials:** step 1's 11 arms are counted. Gate runs 1 (RED) and 2 (GREEN) are
+  counted. Run 1's diagnostic re-read is stated as uncounted, and it changed no hypothesis or bar,
+  only the plant that could not test one.
+* **Cost differences:** a missed LOO costs no fee (the venue cancels it). Its cost is the forgone
+  return, measured at h = 5 and h = 20 with AMD-type continuations counted, as Hussain asked.
+* **A settled ruling it re-opens:** R-CL479-2 item 1 for BUY entries only, as addendum 1995
+  already directs. R-CL1510-1's 0.20 is re-used, not re-opened. R-CL286-1 (the realtime feed) is
+  untouched: V4 reads only the daily closes the decision already read.
+* **An existing module it duplicates:** none. Nothing bounds the auction price today (R-CL1559-1).
+  The trailing sigma would be computed from the decision's own series. Whether an estate module
+  already computes a causal close-to-close sigma is checked at build (`capability_inventory
+  --check volatility`) and re-used if one exists.
+
+**Does it miss a scenario the research covered?**
+* SEC, LULD Amendment 23 order §IV.C, on average volatility under-reading an extraordinary move:
+  the cap fails closed on a sigma it cannot read, and the 0.20 outer limit holds when sigma is
+  stale-high. It does not cure a sigma read low the day before news. That residual is named; it
+  is why k is 4 and not 1 to 2.
+* Information-driven moves continue (fn 73): measured as the forgone continuation (H1), and still
+  within the bar at k = 4.
+* NYSE Rule 15's delayed open and 13(c)(3)'s *"opens on a quote"* behave as under R-CL1559-1: a
+  LOO waits like a MOO, and a cancellation is a recorded MISS.
+* Not covered, named: the strategies' own entries (every day is read as an entry), and whether
+  IBKR accepts LMT + OPG per contract (read at the send, refusing when unread).
+
+**Simulation leg (planted run):** scripts/mc_cl1559_2_vol_cap.py, run 2. Opens beyond V4's cap
+RED O0 and O1' (52,896 filled). The real entries' cost RED V3 on D (+0.93 bp). The real entries
+of W, H and D, the +25%, 2-sigma, sell and fail-closed plants GREEN on V4.
+
+**Own measurement:** derived from data on the live tree's `data/cache/*_ohlcv.csv` for T2's
+roster and the five declared auction listings (step 1 and both runs).
+
+**Agreement:** the store (V4 costs at most +0.33 bp per entry and binds on 0.13% to 0.27% of
+entries, the quiet name's 10% gap among them), the regulator's text (bands commensurate with
+volatility are the venues' own aim, and too tight a band cuts off information-driven moves) and
+the code (one session decision, a cancellation already recorded as a MISS) agree on a
+volatility cap at k = 4 inside the 0.20 outer limit. **They disagree on the instrument:** the SEC
+calls average volatility a coarse metric, and our cap uses exactly a 20-day average. The store
+says the coarseness costs nothing measurable at k = 4 and a great deal at k = 1 to 2. That
+disagreement, and the change to market-on-open for buys, is what Hussain is asked to rule.

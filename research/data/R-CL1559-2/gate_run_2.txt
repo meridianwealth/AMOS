@@ -1,0 +1,300 @@
+[gate_report] artifacts/mc_cl1559_2_vol_cap.json is a record and this run differs from it: the record is kept and this run is at C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_cl1559_2_vol_cap.json. To keep this run as a NEW record: py -3.14 -m adaptive_apex.governance.gate_report keep mc_cl1559_2_vol_cap.json artifacts/<new name> (CL-205)
+{
+  "arms": {
+    "O0": {
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": false
+      },
+      "legs": {
+        "D": {
+          "avoided_bp": 0.0,
+          "entries": 5000,
+          "filled_above_cap": 0,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "H": {
+          "avoided_bp": 0.0,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "W": {
+          "avoided_bp": 0.0,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "plants": {
+        "big_filled": 52896,
+        "big_skipped": 552,
+        "failclosed_filled": 54000,
+        "off_grid": 0,
+        "outer_filled": 27000,
+        "rows": 27000,
+        "sell_missed": 0,
+        "twin_missed": 0
+      },
+      "real_filled_above_cap": 0
+    },
+    "O1'": {
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": false
+      },
+      "legs": {
+        "D": {
+          "avoided_bp": 0.35028845569927725,
+          "entries": 5000,
+          "filled_above_cap": 0,
+          "misses": 1,
+          "net_bp": {
+            "5": -0.452255820843131,
+            "20": -0.08819390735420451
+          },
+          "refused": 0
+        },
+        "H": {
+          "avoided_bp": 0.0,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "W": {
+          "avoided_bp": 0.0454100284388512,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 1,
+          "net_bp": {
+            "5": -0.0707071718093225,
+            "20": -0.05800041731132975
+          },
+          "refused": 0
+        }
+      },
+      "plants": {
+        "big_filled": 52896,
+        "big_skipped": 552,
+        "failclosed_filled": 54000,
+        "off_grid": 0,
+        "outer_filled": 0,
+        "rows": 27000,
+        "sell_missed": 0,
+        "twin_missed": 0
+      },
+      "real_filled_above_cap": 0
+    },
+    "V3": {
+      "holds": {
+        "H1": false,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "legs": {
+        "D": {
+          "avoided_bp": 1.644342961807688,
+          "entries": 5000,
+          "filled_above_cap": 0,
+          "misses": 20,
+          "net_bp": {
+            "5": -1.37495517012225,
+            "20": 0.9297301887775579
+          },
+          "refused": 0
+        },
+        "H": {
+          "avoided_bp": 0.7353612851162074,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 49,
+          "net_bp": {
+            "5": -0.5217292137047612,
+            "20": 0.33888797715827684
+          },
+          "refused": 0
+        },
+        "W": {
+          "avoided_bp": 0.7230554285991027,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 39,
+          "net_bp": {
+            "5": -0.6160937468272383,
+            "20": 0.1790502397277762
+          },
+          "refused": 0
+        }
+      },
+      "plants": {
+        "big_filled": 0,
+        "big_skipped": 552,
+        "failclosed_filled": 0,
+        "off_grid": 0,
+        "outer_filled": 0,
+        "rows": 27000,
+        "sell_missed": 0,
+        "twin_missed": 0
+      },
+      "real_filled_above_cap": 0
+    },
+    "V4": {
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "legs": {
+        "D": {
+          "avoided_bp": 1.2748121424839192,
+          "entries": 5000,
+          "filled_above_cap": 0,
+          "misses": 8,
+          "net_bp": {
+            "5": -1.202688806059709,
+            "20": -0.04922983836015992
+          },
+          "refused": 0
+        },
+        "H": {
+          "avoided_bp": 0.4132651177706239,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 36,
+          "net_bp": {
+            "5": -0.22259285708489168,
+            "20": 0.3253056970609655
+          },
+          "refused": 0
+        },
+        "W": {
+          "avoided_bp": 0.378830829494138,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 18,
+          "net_bp": {
+            "5": -0.39939781719508666,
+            "20": -0.09344994808157935
+          },
+          "refused": 0
+        }
+      },
+      "plants": {
+        "big_filled": 0,
+        "big_skipped": 552,
+        "failclosed_filled": 0,
+        "off_grid": 0,
+        "outer_filled": 0,
+        "rows": 27000,
+        "sell_missed": 0,
+        "twin_missed": 0
+      },
+      "real_filled_above_cap": 0
+    },
+    "V5": {
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": true
+      },
+      "legs": {
+        "D": {
+          "avoided_bp": 1.1098361917357653,
+          "entries": 5000,
+          "filled_above_cap": 0,
+          "misses": 6,
+          "net_bp": {
+            "5": -0.9918530055595771,
+            "20": -0.0900754069930641
+          },
+          "refused": 0
+        },
+        "H": {
+          "avoided_bp": 0.1857257918767022,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 21,
+          "net_bp": {
+            "5": -0.061058960208353406,
+            "20": 0.20442211845721878
+          },
+          "refused": 0
+        },
+        "W": {
+          "avoided_bp": 0.24133574937462285,
+          "entries": 13500,
+          "filled_above_cap": 0,
+          "misses": 9,
+          "net_bp": {
+            "5": -0.26996748176356267,
+            "20": -0.13184859418961806
+          },
+          "refused": 0
+        }
+      },
+      "plants": {
+        "big_filled": 3414,
+        "big_skipped": 552,
+        "failclosed_filled": 0,
+        "off_grid": 0,
+        "outer_filled": 0,
+        "rows": 27000,
+        "sell_missed": 0,
+        "twin_missed": 0
+      },
+      "real_filled_above_cap": 0
+    }
+  },
+  "competing_arms_red": {
+    "O0 reds H2": true,
+    "O1' reds H2": true,
+    "V3 reds H1": true
+  },
+  "gate": "mc_cl1559_2_vol_cap",
+  "legs": {
+    "D": 5000,
+    "H": 13500,
+    "W": 13500,
+    "roster_used": 27
+  },
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "seeds": [
+    1559,
+    20261224,
+    2327972422
+  ],
+  "verdict": "GREEN"
+}
+record: C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_cl1559_2_vol_cap.json
