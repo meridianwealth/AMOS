@@ -133286,3 +133286,39 @@ LEFTOVERS:
 - the vault path census red on scripts/mc_r_cl1103_2_k3_windows.py:37 — `PEER A7 477db65b, F140 / CL-1103`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum); `tools/release.py`; `tests/test_cl1658_release_new_failure_outcomes.py`; `research/R-CL1658-release-new-failure-outcomes.md`; `research/data/R-CL1658/` (plants_on_head_d7ebd8760.txt, plants_on_fix.txt, focused_d7ebd8760.txt, real_stamp_r20261223-7f9cd1f.txt). Vault `05-build/open-items.md` row CL-1658.
+
+## Addendum 2009 — F27 / CL-1668 FIXED at e57d36632: the CL-505 gate's live arm replays a founder LEAVING its cluster, so a correctly re-pointed `founded_on` reads GREEN and a stale one reads RED; and CL-1669's door record landed (session A11, worktree wt-A11, 2026-12-24)
+
+*Session A11, worktree wt-A11. CL-1668 was logged by A5 (the gate's author) and routed to A11 by amos-assistant under F27-FAULT-INTAKE. Note `research/R-CL1668-moved-founder.md` carries the drill's sections.*
+
+**The gap (R3).** `scripts/mc_cl505_mechanism_reading.py` `history_founding` derived each cluster's founders from the rows at its formation commit, or at its last mechanism rewrite, and never let a row leave. Addendum 1798's move-out rule (a kept-kind row moves into its own parked cluster, and `founded_on` is re-pointed) came after the gate.
+- Measured at e776a1c19, the gate's own run (`research/data/R-CL1668/head_run.out`): *"mismatch 2 ... written-for-folded tool 29 oracle 28; I5 False ... door prefix accepted False"*, RED. Both mismatches are a founder that left: F85 (`[['711'], ['286']]`, CL-286 moved to F350) and F360 (CL-1524 moved back to F345).
+- The plants found a second face of the same cause: on HEAD a STALE map, one that keeps a departed founder in `founded_on`, read GREEN.
+
+**The build (e57d36632).**
+- `_advance` steps each commit. A formation or a mechanism rewrite founds the cluster on its rows, as before.
+- Otherwise a founder that left `rows` leaves the founding set. Where none remain, the set is re-pointed to the remaining rows, and `live_compare` accepts any non-empty prefix of them. This covers both practices on record: F85's "first remaining row", and A3's re-founding with a restated mechanism.
+- A join never widens the set.
+- What the mechanism does that the check does not require: it reads a stale map as RED, which the RED-on-a-correct-map check never asked for.
+- After the build (`research/data/R-CL1668/build_run.out`, seeds 11, 505 and 20261224, 300 worlds): mismatch 0, tool 29 oracle 29, I5 True, door prefix accepted True, plants P1-P4 RED, I6 hermetic. Verdict GREEN.
+- Graded source: Buneman, Chapman & Cheney 2006 (SIGMOD), read in full. Current lineage follows only what is still present after a delete. The paper's own counter-view, that history must be kept, is met: git and the map's notes are untouched.
+
+**CL-1669 door record.** Vault row d22717ee, repo door lines 920f3136e, landed on a record claim that was then released.
+
+**Learn (step 23).** The sync before landing conflicted twice on `FAULT_CLASS`, because peers append to the same dict tail. Each conflict was resolved by keeping both sides; no peer line was dropped.
+
+RULINGS: none yet; none needed. No figure, threshold or ruling moves.
+
+LEFTOVERS:
+- a founder that REJOINS its cluster is not re-founded by the replay — `LIMIT — no instance on record`
+- fold_claims reads the vault register under three spellings as three units that never collide (05-build/open-items.md, vault:05-build/open-items.md, C:/Users/info/Documents/AMOS-vault/05-build/open-items.md; claims rows 03:06-03:23Z 2026-12-24) — `FAULT — to be logged through the door under F247 by A11`
+
+FILES:
+- `scripts/mc_cl505_mechanism_reading.py` (`_advance`, `history_founding`, `live_compare` docstring)
+- `tests/test_cl1668_moved_founder.py` (new)
+- `research/R-CL1668-moved-founder.md`, `research/data/R-CL1668/` (new)
+- `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (CL-1669 door lines, 920f3136e)
+- vault `05-build/open-items.md` (CL-1669 row d22717ee; CL-1668 Status 55d41374)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: `tests/test_cl1668_moved_founder.py` 6 collected, 6 passed (4 failed on HEAD e776a1c19, 2 passed); focused 22 collected, 22 passed; `tests/test_artifact_records.py` and `tests/test_environment_pins.py` 64 collected, 64 passed; `tests/test_one_register.py` and `tests/test_id_registry.py` 38 collected, 38 passed (door lines).
