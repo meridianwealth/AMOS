@@ -1,0 +1,32 @@
+base: ec0a81617 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 77178ad4d
+  adaptive_apex/research/screen_core.py  +28 -0  from worktree  touches CalibratedResult, ScreenOutcome
+    bytes 58,540 -> 60,184, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F302-performance-resampling.md  +36 -0  from worktree
+    bytes 20,856 -> 23,827, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/cl1695_plants_on_head.txt  +7 -0  from worktree
+    bytes 0 -> 573, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/cl1695_screen_seed_spread.txt  +2 -0  from worktree
+    bytes 0 -> 220, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/focused_cl1695.txt  +156 -0  from worktree
+    bytes 0 -> 9,725, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/seed_band_live.json  +64 -0  from worktree
+    bytes 1,284 -> 2,200, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F302/vault_cells.json  +6 -0  from worktree
+    bytes 0 -> 2,752, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/measure_f302_seed_stability.py  +42 -1  from worktree  touches <docstring>, <imports>, _pool_screen, _tally_mixed, measure, module::_DRAWS  [new: _pool_screen, _tally_mixed, module::_DRAWS]
+    bytes 3,991 -> 5,691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f302_performance_resampling.py  +33 -0  from worktree  touches _screen_result, test_cl1695_plant_a_marginal_screen_p_says_it_could_cross, test_cl1695_summary_clause_keeps_the_parsers_whole, test_cl1695_twin_a_clear_screen_p_does_not_straddle  [new: _screen_result, test_cl1695_plant_a_marginal_screen_p_says_it_could_cross, test_cl1695_summary_clause_keeps_the_parsers_whole, test_cl1695_twin_a_clear_screen_p_does_not_straddle]
+    bytes 8,234 -> 9,677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 10 module(s), 21.6 s
+COMMITTED 008a38e920ce4d2bf7fee02933714cea4712099a on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 008a38e92
+  shared tree adaptive_apex/research/screen_core.py: MERGED
+  shared tree research/R-F302-performance-resampling.md: MERGED
+  shared tree research/data/R-F302/cl1695_plants_on_head.txt: CREATED
+  shared tree research/data/R-F302/cl1695_screen_seed_spread.txt: CREATED
+  shared tree research/data/R-F302/focused_cl1695.txt: CREATED
+  shared tree research/data/R-F302/seed_band_live.json: MERGED
+  shared tree research/data/R-F302/vault_cells.json: CREATED
+  shared tree scripts/measure_f302_seed_stability.py: MERGED
+  shared tree tests/test_f302_performance_resampling.py: MERGED

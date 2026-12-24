@@ -1,0 +1,31 @@
+
+Addendum 2059 — VERIFIED
+  ## Addendum 2059 — F302 / CL-1307, CL-1308, CL-1309 BUILT at 30885d8f and CL-1695 BUILT at 008a38e9:
+  code files named (9):
+      scripts/loop_background.py
+      adaptive_apex/research/performance_resampling.py
+      scripts/measure_f302_seed_stability.py
+      scripts/mc_f302_performance_resampling.py
+      tests/test_f302_performance_resampling.py
+      adaptive_apex/research/hold_route.py
+      adaptive_apex/research/screen_core.py
+      adaptive_apex/health/benchmark.py
+      tools/fold_clusters.py
+  quoted spans considered: 30
+  VERIFIED (20):
+      scripts/loop_background.py
+        research/R-F302-performance-resampling.md
+      scripts/loop_background.py
+        loop_background.py
+      adaptive_apex/research/performance_resampling.py
+        sharpe_interval
+      adaptive_apex/research/performance_resampling.py
+        trade_sequence_risk
+      scripts/loop_background.py
+        seed_stability
+      scripts/loop_background.py
+        scripts/loop_background.py
+      scripts/loop_background.py
+        judge_survivor
+      scripts/loop_background.py
+        kc4_seed_stability

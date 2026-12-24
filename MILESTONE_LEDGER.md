@@ -135005,3 +135005,76 @@ LEFTOVERS:
 FILES. 869a2ce7: `adaptive_apex/research/bucket_model.py`, `adaptive_apex/research/calibration_dataset.py`, `tests/test_cl1236_bucket_model_cost.py` (new), `research/R-CL1236-bucket-model-cost.md` (new), `research/data/R-CL1236/`. Vault 7f0e2068: `05-build/open-items.md` (CL-1236 FIXED, CL-1694 row). 4f561edf: the same three code and test files, the note, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1694 door lines), `research/data/R-CL1236/`. This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1236).
 
 *Dated correction, 2026-12-24 (session A5): the second LEFTOVERS line above carried the tag `LOGGED CL-1694`, which is struck in place and re-written as the bare `CL-1694` tag. `tools/handoff_check.py` check L read it as untagged: `LOGGED` is not one of addendum 700's tags (`FIXED CL-n`, `RULING CL-n`, `CL-n`, `LIMIT`). The claim is unchanged: CL-1694 is logged through the door, cluster F361-CALIBRATION-T-OVERLAP, owner A11. Nothing else moves.*
+
+## Addendum 2059 — F302 / CL-1307, CL-1308, CL-1309 BUILT at 30885d8f and CL-1695 BUILT at 008a38e9: a judged row carries its Sharpe and mean WITH a 95% interval, its closed trades' order distribution and KC4's p beside its seed reruns, and a screen look carries its p's Monte Carlo band; every one a RECORD that gates nothing (session A9, worktree wt-A9; 2026-12-24)
+
+**Context.** Session A9, F302-PERFORMANCE-RESAMPLING, dispatched from batch B-2026-12-24a. `fix_loop.py take` refuses unfolded door rows, so the note carries the drill's sections: `research/R-F302-performance-resampling.md` (pre-registered with its gate at a8406baf, results in sections 10 and 11). The claim waited on A2 (`loop_background.py`) and then A5 (the door constants); both released through amos-assistant.
+
+**THE GAPS (R3).**
+- CL-1307: a pass carried point estimates only; no interval on the selected strategy's Sharpe or mean.
+- CL-1308: nothing reordered a strategy's own trades; forward drawdown was read from one realised order.
+- CL-1309: every gating p ran on one fixed seed, and only same-seed determinism was checked.
+- CL-1695, logged by this build through the door (vault dbb8ca26, code ec0a8161): the screen's 999-draw p gates a look at 0.05 and recorded no band.
+
+**BUILT.**
+- `adaptive_apex/research/performance_resampling.py` (new):
+  - `sharpe_interval`: Ledoit & Wolf (2008)'s studentised circular block bootstrap, one ratio, with the iid skew-kurtosis interval beside it.
+  - `trade_sequence_risk`: an order-only permutation (exact when n! <= paths) and a composition bootstrap, with a runs test and lag-1 autocorrelation as its own exchangeability check.
+  - `mc_p_band` and `seed_stability`: rerun seeds are fixed, and the fixed-seed verdict stands.
+- `scripts/loop_background.py` `judge_survivor` writes two blocks:
+  - `resampling`, over both windows.
+  - `kc4_seed_stability`: the SPA reruns on every row, at KC4's own p <= alpha.
+- `hold_route.judge_hold` writes `resampling`.
+- `screen_core.CalibratedResult.band` and `band_clause`; `ScreenOutcome.result_summary` appends the band clause. It carries no verdict phrase, and `p=` stays first.
+- Every block is formed after the verdict and is `gates: False`. Tests pin that order.
+
+**What the mechanism does that the check does not require:**
+- the interval is dependence-robust and shows the iid interval beside it;
+- the trade leg tests its own exchangeability assumption;
+- KC4 reruns every row because the gate showed the band cannot choose which rows to rerun;
+- the screen needs no reruns, because its band is its exact error.
+
+**MEASURED (live stores, read-only, `scripts/measure_f302_seed_stability.py`, `research/data/R-F302/seed_band_live.json`; evidence@b0eeceefc2f8:data/trials/kc4_pool.jsonl, snapshot taken after the reading).**
+- `data/loop_state/bg_*.jsonl`: 7,018 KC4 rows, 1,374 passes. 147 rows sit inside 1.96 binomial SE of 0.05, and 67 of them are passes (4.9% of passes).
+- `data/trials/kc4_pool.jsonl`: 2,012 screen resolutions carry their p, all at 999 draws; 451 are admissions, and 51 of the 451 (11.3%) sit inside the band.
+- Cost of the KC4 reruns: at most 22 judged rows a day on the live store in December, times 4 SPA runs of about 0.6 s.
+
+**GATE (`scripts/mc_f302_performance_resampling.py`, seeds 302 and 20261224; `artifacts/R-F302/gate.json`).** RED on three pre-registered criteria, recorded not edited:
+- G1(a), seed 302 only, by 0.0007: W4 (AR(1), t5) coverage is 0.9275 against 0.928. The iid interval covers 0.87 to 0.89 there, so the two A sources' disagreement settles for Ledoit & Wolf.
+- G3(a), both seeds: the SPA p's seed sd is 1.34x and 1.35x the binomial SE, because omega is estimated from the same draws. Hence the always-rerun.
+- G3(b), seed 302: 22 of 57 straddling bases flipped.
+
+GREEN:
+- G1(b);
+- G2 (a) to (d): the runs test flags clustered trades at 0.95 to 0.97;
+- G3(c).
+
+Reported:
+- When trades cluster, the fresh drawdown is covered by the bootstrap p95 only 0.66 to 0.69 of the time.
+- The screen p's seed sd is 0.93 to 0.98x the binomial SE over 200 seeds.
+
+Every RED plant breached its target on both seeds (iid, realised, same-seed).
+
+**PROOF.**
+- `tests/test_f302_performance_resampling.py`: 18 collected, 18 passed. The 3 wiring plants were RED before the wiring, and the 3 CL-1695 plants were RED on HEAD's `screen_core`.
+- Final bytes, targeted: 218 collected, 218 passed (the source readers of `judge_survivor` and the `hold_route` tests).
+- Focused, for the build: 3,775 collected, 3,771 passed, 3 failed: 2 PEER at HEAD, routed; 1 load flake that passes alone.
+- Focused, for CL-1695: 1,345 collected, 1,340 passed, 3 failed, 2 xfailed. 2 were mine (`test_cl1402_long_leg`'s duck-typed calibration); I fixed them and the 31 tests rerun 31 of 31. 1 is PEER (`test_vault_path`, A12's CL-1680). Live lane: 4 collected, 4 passed.
+
+**Research** (full texts; local copies by sha prefix in the note's section 7).
+- A, read: Ledoit & Wolf 2008 (ba13470c), Lo 2002 (2042a699), Bailey & Lopez de Prado 2012 (7a756315), Davidson & MacKinnon 2000, Gandy 2009, Andrews & Buchinsky CFDP 1141R, Phipson & Smyth 2010.
+- Against: Phipson & Smyth on validity; Feigenbaum and Johansen & Sornette on shuffling; Picard on seed-shopping.
+- NOT USED (not read in full): Opdyke 2007, Mertens 2002, Magdon-Ismail et al. 2004, the triple penance paper, Burghardt et al. 2003.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite, or number in a decision path.
+
+**LIMITS.**
+- The bootstrap block is T^(1/3), chosen a priori; Ledoit & Wolf's calibration is not run.
+- The trade-order record assumes non-overlapping single-position trades.
+- Gating on any of these readings would be a ruling. None is taken here.
+
+RULINGS: none yet. None raised by this build; making any reading gate a verdict would be Hussain's.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/research/performance_resampling.py` (new); `adaptive_apex/research/hold_route.py`; `adaptive_apex/research/screen_core.py`; `scripts/loop_background.py` (`judge_survivor`); `scripts/mc_f302_performance_resampling.py` (new); `scripts/measure_f302_seed_stability.py` (new); `tests/test_f302_performance_resampling.py` (new); `research/R-F302-performance-resampling.md` (new); `research/data/R-F302/`; `artifacts/R-F302/gate.json`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1695 door lines); vault `05-build/open-items.md` (CL-1695 row dbb8ca26; four cells cf989359); `MILESTONE_LEDGER.md` (this addendum).
