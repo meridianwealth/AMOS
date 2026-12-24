@@ -1,0 +1,13 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "cluster": "F252-HANDSOFF-LAUNCHER",
+ "fault": "**[GOVERNANCE]** The launcher's agent_missing notice tells amos-assistant 'Nothing restarts it: start it ... or release the hand' while the same pass then REVIVES the session (addendum 1975), so the assistant acting on the notice starts a duplicate builder",
+ "where": "`adaptive_apex/governance/launcher.py` (`missing_agent_due`, the notice text: 'Nothing restarts it: start it in {tree} (claude --bg -n {session} /build-method) or release the hand') `tools/launcher.py` (`main`: `flag_missing` posts before `L.revive` decides and `act_start` starts, lines 267-273)",
+ "today": "Every revive of a vanished builder is preceded by a notice saying no restart will happen; the notice is written before the revive decision, so it cannot say whether the pass restarted the session or why it did not (cap, HELD, already launched).",
+ "evidence": "reported by amos-assistant 2026-12-24 ~03:40Z: notice N2393 for A9 said 'Nothing restarts it', the same launcher pass revived A9 at 03:35:02Z (new_id 39987af6); the assistant, acting on the notice, started a duplicate A9 (196c288e) and stopped it. Routed (R4 step 2, the code): `missing_agent_due`'s docstring still reads 'It FLAGS and starts nothing', written at bd52486d before revive (cbc4e4f8, addendum 1975, whose ruling keeps 'the agent_missing notice still sent'); `tools/launcher.py` calls flag_missing at line 267 and L.revive at 269. Built by this session (A15) under F252: a correction of my own; the skipped step is drill step 17's 'what the mechanism does', read against the notice text when revive landed.",
+ "why": "A notice whose words contradict the act the same pass takes leads its reader to a duplicate start, which two builders on one hand and one tree then race.",
+ "class_comment": "a notice's text and the act its own pass takes say different things about one session",
+ "owner_module": "adaptive_apex/governance/launcher.py"
+}

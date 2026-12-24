@@ -1,0 +1,116 @@
+diff --git a/adaptive_apex/governance/launcher.py b/adaptive_apex/governance/launcher.py
+index 41a8cb0bd..c58b24398 100644
+--- a/adaptive_apex/governance/launcher.py
++++ b/adaptive_apex/governance/launcher.py
+@@ -360,12 +360,19 @@ def held_hand(busy: Sequence[Tuple[str, str]]) -> Hand:
+ 
+ 
+ def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
+-                      busy: Sequence[Tuple[str, str]], notices: Sequence[Mapping], tree: str
+-                      ) -> Optional[Tuple[str, str]]:
++                      busy: Sequence[Tuple[str, str]], notices: Sequence[Mapping], tree: str,
++                      revived: Optional[Mapping] = None) -> Optional[Tuple[str, str]]:
+     """(the notice's text, its ref) for amos-assistant when `session`, a builder with a bound tree, holds a hand
+     still its work, NO live agent bears its name, and its newest states row is at least `IDLE_S` old; once per
+-    newest row (the ref), never every tick. Pure. It FLAGS and starts nothing: starting a session that has no live
+-    agent is not what R-CL935-1 rules (it rules the stop and the start of a declared, idle, live one)."""
++    newest row (the ref), never every tick. Pure; it starts nothing itself.
++
++    F252 / CL-1679 (2026-12-24, A15; reported by amos-assistant): as built at bd52486d this said "It FLAGS and
++    starts nothing" and the notice said "Nothing restarts it", which addendum 1975's revive (cbc4e4f8) made false:
++    the same pass then revived the session, and the assistant, acting on the notice, started a duplicate A9. The
++    pass now decides the revive FIRST and passes what happened as `revived` ({"verb": STARTED | FAILED | None,
++    "reason", "new_id", "at"}), so the one notice says the session was REVIVED (with its job id: do not start it
++    again) or NOT revived and why (a cap, HELD, already launched, a failed start, a read-only pass), with the start
++    command only then. `revived` None reads as "no revive was decided" and keeps the start command."""
+     if session == SS.ASSISTANT or not tree or not busy:
+         return None
+     if any(a.get("name") == session for a in agents):
+@@ -379,10 +386,18 @@ def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], st
+     if any(r.get("verb") == "notice" and r.get("kind") == MISSING_KIND and r.get("ref") == ref for r in notices):
+         return None
+     hands = ", ".join(str(k).split("#", 1)[0] for k, _ in busy)
+-    text = (f"{session} holds {hands} and no live agent bears its name; its newest state row is "
+-            f"{(newest or {}).get('state') or (newest or {}).get('act')} at {at}. Nothing restarts it: start it "
+-            f"in {tree} (claude --bg -n {session} /build-method) or release the hand. F252, the launcher's pass.")
+-    return text, ref
++    head = (f"{session} holds {hands} and no live agent bore its name; its newest state row is "
++            f"{(newest or {}).get('state') or (newest or {}).get('act')} at {at}. ")
++    rv = dict(revived or {})
++    start = f"start it in {tree} (claude --bg -n {session} /build-method) or release the hand"
++    if rv.get("verb") == STARTED:
++        body = (f"The launcher REVIVED it at {rv.get('at') or iso(now)} (job {rv.get('new_id') or 'id not printed'}) "
++                f"in {tree} (addendum 1975): do NOT start it again; a further vanish is told again.")
++    elif rv.get("verb") == FAILED:
++        body = f"The launcher's revive FAILED: {rv.get('reason') or 'no reason printed'}. Nothing else restarts it: {start}."
++    else:
++        body = f"NOT revived: {rv.get('reason') or 'no revive was decided'}. Nothing else restarts it: {start}."
++    return head + body + " F252, the launcher's pass.", ref
+ 
+ 
+ #: Addendum 1975, RULED by Hussain 2026-12-23, "yes": *"a bound builder session that holds an open hand and has no
+diff --git a/tools/launcher.py b/tools/launcher.py
+index 1af7963d6..8d023e373 100644
+--- a/tools/launcher.py
++++ b/tools/launcher.py
+@@ -82,7 +82,7 @@ def _busy(session, live):
+     return AS.busy_hands(session, jobs=jobs, open_of=open_of)
+ 
+ 
+-def act_start(d, *, live, now, run=None, record=None) -> str:
++def act_start(d, *, live, now, run=None, record=None, out=None) -> str:
+     """Addendum 1975 (RULED, "yes"): START a vanished builder holding a hand (`launcher.revive`): `claude --bg -n
+     <name> /build-method` in its bound tree, no stop (there is no agent), one row of the launch record counted
+     against the same caps. Its hand was already its own, so nothing is handed and nothing is given back."""
+@@ -90,18 +90,24 @@ def act_start(d, *, live, now, run=None, record=None) -> str:
+     record = record or L.record
+     rc, words = run(d.start_argv(), cwd=d.tree)
+     verb = L.STARTED if rc == 0 else L.FAILED
+-    record(live, L.row_for(d, verb=verb, now=now, new_id=L.new_job_id(words) if rc == 0 else "", words=words))
++    new_id = L.new_job_id(words) if rc == 0 else ""
++    record(live, L.row_for(d, verb=verb, now=now, new_id=new_id, words=words))
++    if out is not None:                     # F252 / CL-1679: what the one agent_missing notice says
++        out.update(verb=verb, new_id=new_id, at=L.iso(now), reason="" if rc == 0 else words[-200:])
+     print(f"  {verb.upper()} (revive): {d.session} in {d.tree}" + ("" if rc == 0 else f"; {words[-200:]}"))
+     return verb
+ 
+ 
+-def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None):
++def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None,
++                 revived=None):
+     """F252 (A11, 2026-12-23): a builder holding a hand with NO live agent is flagged once to amos-assistant
+-    (`launcher.missing_agent_due`); nothing is started. Read-only (`post` False) prints what it would send."""
++    (`launcher.missing_agent_due`). F252 / CL-1679: sent AFTER the pass's revive, whose outcome (`revived`) the
++    notice states. Read-only (`post` False) prints what it would send."""
+     if any(a.get("name") == session for a in agents):
+         return None
+     due = L.missing_agent_due(session, now=now, agents=agents, states=states,
+-                              busy=busy if busy is not None else _busy(session, live), notices=notices, tree=tree)
++                              busy=busy if busy is not None else _busy(session, live), notices=notices, tree=tree,
++                              revived=revived)
+     if due is None:
+         return None
+     text, ref = due
+@@ -264,14 +270,19 @@ def main(argv=None) -> int:
+                   tree=trees.get(d.session, ""), post=a.run)
+             if d.reason == L.NO_AGENT:
+                 busy = _busy(d.session, live)
+-                flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
+-                             tree=trees.get(d.session, ""), post=a.run, busy=busy)
+                 r = L.revive(d.session, now=now, agents=agents, states=states, launches=launches, busy=busy,
+                              tree=trees.get(d.session, ""))
+                 print(f"  revive: {'START' if r.launch else 'no'} - {r.reason}")
++                # F252 / CL-1679: the revive is decided (and acted) FIRST, so the one notice says what happened
++                got = {"verb": None, "reason": r.reason}
++                if r.launch and not a.run:
++                    got["reason"] = "a read-only pass would revive it"
+                 if r.launch and a.run:
+-                    act_start(r, live=live, now=now)
++                    act_start(r, live=live, now=now, out=got)
+                     acted += 1
++                flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
++                             tree=trees.get(d.session, ""), post=a.run, busy=busy, revived=got)
++                if r.launch and a.run:
+                     continue
+         if not a.run:
+             continue
