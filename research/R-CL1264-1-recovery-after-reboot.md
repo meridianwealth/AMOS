@@ -5,7 +5,7 @@ row (an ARCH-06 ratification he kept) and touches a venue-order path, so it is a
 steps, READY on `tools/ask_readiness.py`, and NOT built provisionally (`adaptive_apex/governance/provisional_build.py`
 `KEPT_CLUSTERS = ("F203-",)`). Engineering builds the mechanism once he rules.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -144,3 +144,54 @@ external side effect. Every source that requires a person (2006/42/EC 1.2.3; RTS
 one for the path that acts outside the system. Read together, they draw O2's line: restart what has no external
 effect, and hold what does until a person re-grants. No source states that split in one sentence. It is the
 reconciled reading.
+
+## 4. Step 3 — refine, and the recommendation
+
+Step 1 left O2 with one open edge, the crash restart. Step 2 draws O2's line: hold what acts outside, restart the
+rest. Three refinements of O2, each broken:
+
+- **O2a, enter RECOVERY on a BOOT only.** Broken at the edge step 1 measured. The manager's own self-heal of a dead
+  order-capable loop (the probe, 2026-12-14, down 198 s) restores its authority with no person. That is a
+  restart after a fault, which §28 calls recovery whatever the cause, and so does 2006/42/EC 1.2.3 (*"whatever the
+  cause"*).
+- **O2b, enter RECOVERY on every START of an order-capable process.** Over-reaches. An adopt restarts every loop,
+  and an adopt is already a person's act on recorded authority (`governance/adopt_authority.py`). Recovery is
+  entered by a fault, not by a deliberate change. It would demand a second act for one decision.
+- **O2c, enter RECOVERY on a fault-caused restart.** A BOOT enters RECOVERY estate-wide. The manager's SELF-HEAL of
+  a loop it found dead enters RECOVERY for that loop alone. An ADOPT's restart does not enter it. Survives. The
+  manager already tells the three apart: a boot is the OS boot epoch, a self-heal is the `self_healed` path, and an
+  adopt is `RESTART_RELEASE`.
+
+**Recommendation, in two parts, matching the two the ruling asks:**
+
+1. **(i) Standing paper, shadow and collection loops: §28's clause does NOT hold them at A0 after a boot or logon
+   restart.** They restart as today (R-CL780-1 D1, addendum 1609, stands). A boot or self-heal is still RECORDED as
+   a RECOVERY entry and exit, so the record shows each restart. Reason: they act on nothing outside the estate.
+   Holding them is O1's cost (paper evidence lost about 1.6 times a week) with no hazard removed, and every
+   source that endorses automatic restart endorses it for exactly this class. **This is a reading of the clause's
+   scope.** Its words *"never automatically restores any authority class ... above A0"* cover PAPER's A2 if read
+   literally. Whether he RULES the reading, or wants it written into §28 by a §51 amendment, is his.
+2. **(ii) An ARMED order path, the probe or any `--live` loop or live bot: the clause DOES apply, built as O2c.**
+   `money_path.require_live_root`, the one check every live send passes first, also refuses while RECOVERY is open
+   for this boot, or for the calling loop after its self-heal. A person closes it with a re-grant, recorded with
+   who and when (a `tools/` command, the arm file's pattern, never written by a session on its own). The arm file
+   stays where it is. Nothing is deleted (O3's break), and a re-grant does not re-arm anything that was not armed.
+
+**What the mechanism does that the check does not require.** CL-1264's check reads "the boot restart restores
+authority". O2c also covers the crash self-heal the row never named. It records every restart, paper ones
+included, as a RECOVERY entry, so the record shows each one. It holds the one choke point, so a future order path
+is held without being enumerated.
+
+**Pre-adoption break-test (addendum 411's seven), on O2c:**
+- reused holdout, hindsight labels: none. The rates are counts from the stores, not fitted.
+- small N per cell: 16 boot episodes and ONE probe crash restart. The crash edge rests on n = 1, so step 4
+  simulates it over a range of rates and does not read the one figure as a rate.
+- uncounted trials: four options and three refinements, all listed here.
+- cost differences: none (no venue cost moves).
+- a settled ruling it re-opens: O1 re-opens R-CL780-1 D1. O2c does not. CL-792 (addendum 1517) is extended to a
+  runtime trigger, not reversed.
+- an existing module it duplicates: `RecoverySession` is the A0 MODEL and stays so. O2c reuses
+  `authority_after_recovery` for its ceiling and adds the trigger the module's docstring says is absent (*"nothing
+  put the runtime into it"*). Nothing is rebuilt.
+
+**Overturn:** revert the build commit. The arm file and the loops are untouched by it.
