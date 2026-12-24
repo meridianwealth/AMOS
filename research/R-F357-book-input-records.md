@@ -15,7 +15,7 @@ Session A15, worktree wt-A15, F357-S1-BOOK-INPUT-RECORDS, 2026-12-24. Dispatched
 **The question put to the sitting (R-CL1503-1).** When is a comparator close too old to stand for the leg's
 own bar date, and what does S1-1 do with a leg-date whose comparator close is too old?
 
-**Four-step: step 3 of 4** (pre-registration landed; results to follow)
+**Four-step: complete** (results in section 5)
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -208,3 +208,55 @@ two dropped options break as step 1 found.
 **Scenario coverage, checked after the run:** the research covered a feed that stops (H2), holidays and
 calendar mismatch (H3, H4), and a carried price under a reconciled policy (S2 2.A.21): the reconciliation is
 not simulated, it is a property of recomputing from the cache, and is pinned by a test of the build.
+
+## 5. Results of the R-CL1503-1 gate (pre-registration c4d9c29f, gate 38234ec7, 2026-12-24)
+
+Run by session A15 on the committed gate, seeds 1503 and 20261224 (fixed) and 31415 (fresh), 2,000 healthy and
+2,000 planted worlds each. Record `artifacts/mc_cl1503_comparator_fresh.json`; console
+`research/data/R-CL1503/gate_run1.txt`.
+
+| Seed | H1 (O1 unrecorded) | H2 (O3' names all, excess 0) | H3 (O3' healthy refused) | H4 (O2 k=3 healthy refused) |
+|---|---|---|---|---|
+| 1503 | HOLDS, 2,000 of 2,000 | HOLDS, 2,000 of 2,000, 0.0 | HOLDS, 0 | FAILS, 0 |
+| 20261224 | HOLDS, 2,000 of 2,000 | HOLDS, 2,000 of 2,000, 0.0 | HOLDS, 0 | FAILS, 0 |
+| 31415 | HOLDS, 2,000 of 2,000 | HOLDS, 2,000 of 2,000, 0.0 | HOLDS, 0 | FAILS, 0 |
+
+O1's largest |mean excess| on a planted hold book: 0.00090, 0.00112, 0.00128 a period (where it must be 0), and
+`book_gaps` empty in every planted world. O3' named every stale leg-date in every planted world, read every
+hold book at exactly 0, and refused no healthy world on either calendar, over closures of 1 to 5 trading days
+or leg bar gaps up to 9 days.
+
+**H4 fails, and that is a finding against step 1, not against the recommendation.** Step 1 broke O2 by the
+longest gap BETWEEN comparator closes (4 days for AMD.US, 5 for 009150.KO). That is not what an age limit reads:
+it reads the age of close(<= d) at the bar date d, and on a healthy leg the instrument has a close ON each bar
+date, so the age is 0 whatever the holiday. So a k = 3 limit refuses no healthy world here (0 of 2,000 on every
+seed), and step 1's holiday argument against O2 was wrong. *(Dated correction to section 1's O2 paragraph,
+2026-12-24, A15: its "k = 3 refuses true closes on 3 legs" is retracted; the gate's H4 is the evidence. Section 1
+is not rewritten.)* What the gate does show against O2 is in the planted worlds: a k-day limit reads the first k
+days after a feed stops as measured returns, so only 18, 13 and 12 of 2,000 planted worlds had every stale
+leg-date named, and 63, 50 and 52 recorded nothing at all; its largest |mean excess| was 0.00031, 0.00022,
+0.00022 a period. O2 is broken by the fault itself, more slowly than O1, and still adds a number.
+
+**Scenario coverage, checked after the run:** a stopped feed (planted), holidays on a 5-day calendar, a 7-day
+calendar, and leg bar gaps over daily closes (healthy) were all covered. Not simulated: a leg whose bar path is
+on a different calendar from its own instrument (none on our stores, step 1), a basket leg (none on our stores),
+and S2's reconciliation, which is a property of recomputing from the cache and is pinned by the build's tests.
+
+**The recommendation stands: O3' with O4'.** No step changed it: O1 and O2 both fail on the planted fault, O3'
+passes both arms of its claim, and the step-1 error concerned a reason for dropping O2 that the gate replaced
+with a stronger one.
+
+**Agreement:** the code (O1 carries a stale close as a measured zero, reproduced on HEAD), the stores (0 of 2,197
+intervals stale today, every leg on its own calendar) and the sources (S2: a carried price only under a written,
+reconciled, calendar-tied policy) agree on O3'. They DISAGREE in one place: step 1's reading of the calendars
+against O2, which the gate overturned (H4).
+
+**Simulation leg:** scripts/mc_cl1503_comparator_fresh.py
+
+**Graded rows in R-24 form** (the read sources of section 2's table, grade first; the unread ones stay in
+section 2):
+
+| Grade | Source | Read |
+|---|---|---|
+| A | 17 CFR 275.204-2(a)(16), (e)(3)(i), Cornell LII copy | the paragraphs quoted, in full |
+| A | GIPS 2020 Standards for Firms 1.A.25, 2.A.10, 2.A.21, 2.A.23, 2.A.24, in the GIPS Handbook for Firms | the provisions quoted and their discussion, in full |

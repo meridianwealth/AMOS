@@ -1,0 +1,123 @@
+{
+ "R24": {
+  "green": [
+   "O3' names every stale leg-date and reads the hold as a hold (H2)",
+   "O3' refuses no healthy world (H3)"
+  ],
+  "plants": [
+   "one leg's comparator series stops at a bar drawn inside the window while its bar path keeps marking"
+  ],
+  "red": [
+   "O1 leaves book_gaps empty on planted worlds (H1)",
+   "O2 k=3 refuses healthy worlds (H4)"
+  ],
+  "same_path": "the shipped s42_instruments.book_series and book_gaps over each arm's comparator",
+  "seeds": {
+   "fixed": [
+    1503,
+    20261224
+   ],
+   "fresh": "passed as a third --seed and recorded"
+  },
+  "twin": "the same worlds with no stop: holidays (1-5 trading days, no close and no bar) on 5-day calendars, 7-day calendars, and leg bar gaps up to 9 days over daily closes"
+ },
+ "gate": "mc_cl1503_comparator_fresh",
+ "prereg": "c4d9c29f",
+ "results": [
+  {
+   "H1": true,
+   "H2": true,
+   "H3": true,
+   "H4": false,
+   "seed": 1503,
+   "tally": {
+    "O1": {
+     "healthy_refused": 0,
+     "planted_all_named": 0,
+     "planted_max_abs_excess": 0.0009029054339537633,
+     "planted_unrecorded": 2000
+    },
+    "O2_k3": {
+     "healthy_refused": 0,
+     "planted_all_named": 18,
+     "planted_max_abs_excess": 0.0003058734656712849,
+     "planted_unrecorded": 63
+    },
+    "O3'": {
+     "healthy_refused": 0,
+     "planted_all_named": 2000,
+     "planted_max_abs_excess": 0.0,
+     "planted_unrecorded": 0
+    }
+   },
+   "worlds": 2000
+  },
+  {
+   "H1": true,
+   "H2": true,
+   "H3": true,
+   "H4": false,
+   "seed": 20261224,
+   "tally": {
+    "O1": {
+     "healthy_refused": 0,
+     "planted_all_named": 0,
+     "planted_max_abs_excess": 0.0011213949391451893,
+     "planted_unrecorded": 2000
+    },
+    "O2_k3": {
+     "healthy_refused": 0,
+     "planted_all_named": 13,
+     "planted_max_abs_excess": 0.00021811020429832726,
+     "planted_unrecorded": 50
+    },
+    "O3'": {
+     "healthy_refused": 0,
+     "planted_all_named": 2000,
+     "planted_max_abs_excess": 0.0,
+     "planted_unrecorded": 0
+    }
+   },
+   "worlds": 2000
+  },
+  {
+   "H1": true,
+   "H2": true,
+   "H3": true,
+   "H4": false,
+   "seed": 31415,
+   "tally": {
+    "O1": {
+     "healthy_refused": 0,
+     "planted_all_named": 0,
+     "planted_max_abs_excess": 0.001280345084901919,
+     "planted_unrecorded": 2000
+    },
+    "O2_k3": {
+     "healthy_refused": 0,
+     "planted_all_named": 12,
+     "planted_max_abs_excess": 0.0002167415257645837,
+     "planted_unrecorded": 52
+    },
+    "O3'": {
+     "healthy_refused": 0,
+     "planted_all_named": 2000,
+     "planted_max_abs_excess": 0.0,
+     "planted_unrecorded": 0
+    }
+   },
+   "worlds": 2000
+  }
+ ],
+ "seeds": [
+  1503,
+  20261224,
+  31415
+ ],
+ "verdict": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": false
+ }
+}
