@@ -38,7 +38,8 @@ R24 = {
                   "differ, and every arm is scored by the same O3 rule from the same wrapped result codes"),
     "seeds": {"fixed": [1468], "fresh": "--seed N, any integer (reorders the arms in each repetition)"},
 }
-PREREG = "42ea6eca (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4)"
+PREREG = ("1ca5729a (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4b, re-registering section 4 of "
+          "42ea6eca; the J5 file under test pinned at blob 294203ca)")
 LAT_MAX_S = 90.0     # 900 s cross-asset cadence / 10, margin chosen a priori (section 3.1)
 REL_MIN = 1.5        # derived from data (lowest of 60 busy readings 2.71), rounded down a priori (section 3.1)
 REPS = 30
