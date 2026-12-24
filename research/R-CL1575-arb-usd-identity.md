@@ -45,3 +45,46 @@ the data gate.
    by a volume rule.
 4. The gap, once (1)-(2) are read: what the system does with a symbol whose daily file is a different
    asset than its venue's.
+
+## Step 1 continued, 2026-12-24 (A13): the file's shape and its readers
+
+**Shape (derived from data, `data/cache/ARB-USD_CC_daily.csv`).** Two seams above |log return| 3:
+2023-07-19 (0.000434 -> 1.293) and 2023-12-07 (1.070 -> 0.000433). So the file is ARBITRUM only between
+them (2023-07-19..2023-12-06, which is exactly CL-415's two CONSISTENT quarters 2023Q3-Q4) and the OTHER
+token everywhere else, 2015-05-21..2023-07-18 and 2023-12-07..2026-12-07. The other token is dead: the
+file is FROZEN at 0.00062902878022 from 2026-07-31 through 2026-12-07 (130 bars).
+
+**Readers checked (positive search, S4).**
+- Creation loop data gate: REFUSES `@1d@eodhd` (splice_seam GATING). Judges ARB on Binance only.
+- Prospecting sentinel: identity ratio 3x vs venue (`IDENTITY_MAX_RATIO`) fails quality; ARB named in
+  the collision class since 2026-09-01.
+- KC5 electorate (A12, F01 / R-CL1672-1): A12's own note drops the cache-length ranking BECAUSE it admits
+  ARB (`research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md` lines 96, 194). Covered there.
+- Opportunity list (`data/health/opportunity_list.json`, OPP-2026-09-05-2, ARB-USD +3,434 bps): NOT from
+  the daily file (flat at 0.000629 on 2026-09-03..06); the 1h file reads 0.131-0.145 those days.
+- Direct `{sym}_daily.csv` readers `alerts/activity.py`, `health/watcher.py`,
+  `health/forward_separation.py`, `prospecting/emission.py`: freshness / last-bar readers; none ranks or
+  backtests a crypto daily series whole.
+- BUT the opportunity trace's data stage reads "catalogue: ARB-USD.CC bars=['1d', '1h', '15m']" as
+  PASSED: a 1d series is counted present for ARB that is not ARB's.
+
+## Differential (draft)
+
+- **G-a (leading): nothing re-sources a refused collision series.** Both gates refuse the EODHD daily
+  file, so ARB, a Group A screened coin, has NO valid daily series, while catalogue-level readers still
+  count `1d` present. Separates from G-b by: the refusal is on record, the cure is not.
+- **G-b: a dead frozen series is not detected.** Rejected as the cause here: the creation gate already
+  refuses on splice before `frozen_feed` is reached; a frozen-feed reading exists (`dd.frozen`).
+- **G-c: readers outside the gates read the whole file.** Positive search above found none that ranks or
+  backtests a crypto daily series whole except the KC5 draft, which A12 already excludes. Not supported.
+
+## Candidate builds (to break-test next)
+
+- O1 re-source ARB's daily from Arbitrum's own EODHD code (EODHD gives colliding coins distinct codes;
+  no crypto catalogue is cached here, so this needs `scripts/fetch_catalogues.py` or one catalogue call).
+- O2 derive ARB's daily from the Binance 1h file at the ruled close (`series_clock.anchor_close_utc`), as
+  CL-415's pair reading already aligns them.
+- O3 record the collision per (symbol, vendor, interval) so the catalogue stage stops counting `1d`
+  present; pairs with O1/O2, never instead of them.
+Classification to check before choosing: O1/O2 change which data series represents an instrument in the
+universe; read FIX_DRILL step 6 ("the universe") against that before building.
