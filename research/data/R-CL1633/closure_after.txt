@@ -1,0 +1,999 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................F............................... [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+....................E.F................................................. [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+...................F.F..................F.E............................. [ 26%]
+...........................................................F............ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+...............................s........................................ [ 29%]
+........................................................................ [ 30%]
+...........................F............................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+.........................E.............................................. [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+..E..................................................................... [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+....................................E................................... [ 45%]
+........................................................................ [ 46%]
+...........................................................s............ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+.........F.............................................................. [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+.......................................................................s [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+.......................................................                  [100%]
+=================================== ERRORS ====================================
+______ ERROR at setup of test_a_carried_entry_without_a_fault_id_refuses ______
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw7/test_a_carried_entry_without_a0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        r = tmp_path / "repo"
+        r.mkdir()
+        _g(r, "init", "-q", "-b", "work")
+        _g(r, "config", "user.name", "t")
+        _g(r, "config", "user.email", "t@example.invalid")
+        _g(r, "config", "commit.gpgsign", "false")
+        _g(r, "config", "tag.gpgsign", "false")
+        (r / "a.txt").write_text("1\n", encoding="utf-8")
+        _g(r, "add", "a.txt")
+>       _g(r, "commit", "-q", "-m", "c1")
+
+tests\test_promotion.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_promotion.py:18: in _g
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_a_carried_entry_without_a0\\repo', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/23/24d623606a8936135276092a0c8de00c355d27: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_a_carried_entry_without_a0\\repo', 'commit', '-q', '-m', 'c1']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+____ ERROR at setup of test_repo_watch_reads_a_real_promotion_as_expected _____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw7/test_repo_watch_reads_a_real_p0')
+
+    @pytest.fixture
+    def repo(tmp_path):
+        r = tmp_path / "repo"
+        r.mkdir()
+        _g(r, "init", "-q", "-b", "work")
+        _g(r, "config", "user.name", "t")
+        _g(r, "config", "user.email", "t@example.invalid")
+        _g(r, "config", "commit.gpgsign", "false")
+        _g(r, "config", "tag.gpgsign", "false")
+        (r / "a.txt").write_text("1\n", encoding="utf-8")
+        _g(r, "add", "a.txt")
+>       _g(r, "commit", "-q", "-m", "c1")
+
+tests\test_promotion.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_promotion.py:18: in _g
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_repo_watch_reads_a_real_p0\\repo', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/e1/373102aa5f8d7ec58d1c4dd4680ba73098c30b: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_repo_watch_reads_a_real_p0\\repo', 'commit', '-q', '-m', 'c1']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+_ ERROR at setup of test_plant_a_carrier_open_only_in_the_working_copy_is_refused _
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw1/test_plant_a_carrier_open_only0')
+
+    @pytest.fixture()
+    def vault(tmp_path):
+        repo = tmp_path / "vault"
+        (repo / "05-build").mkdir(parents=True)
+>       _git(tmp_path, "init", "-q", str(repo))
+
+tests\test_cl1459_residual_backlog.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl1459_residual_backlog.py:193: in _git
+    return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\t...\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_plant_a_carrier_open_only0\\vault'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = "error: could not write config file C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/po...est_plant_a_carrier_open_only0/vault/.git/config: Permission denied\nfatal: could not set 'core.filemode' to 'false'\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_plant_a_carrier_open_only0', 'init', '-q', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_plant_a_carrier_open_only0\\vault']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+__ ERROR at setup of test_an_unregistered_cluster_shaped_value_still_refuses __
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw0/test_an_unregistered_cluster_s0')
+
+    @pytest.fixture
+    def vault(tmp_path):
+        """A vault-shaped repo: notes only, NO tools/fold_clusters.py, a declared remote."""
+        r = tmp_path / "vault"
+        _init(r, "master")
+        (r / "05-build").mkdir()
+        (r / "05-build" / "open-items.md").write_text("| CL-1 | a row |\n", encoding="utf-8")
+        _git(r, "add", "-A")
+>       _git(r, "commit", "-q", "-m", "base")
+
+tests\test_cl1105_vault_registered_skip.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_cl1105_vault_registered_skip.py:31: in _git
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw0\\test_an_unregistered_cluster_s0\\vault', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/ed/6765937a4d4bf682d22204d229bbf93b4c81ed: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw0\\test_an_unregistered_cluster_s0\\vault', 'commit', '-q', '-m', 'base']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+________ ERROR at setup of test_twin_close_causes_names_the_peer_turn _________
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw4/test_twin_close_causes_names_t0')
+
+    @pytest.fixture()
+    def history(tmp_path):
+        """A code repo of 1 commit before the hand-out day and 40 after; a vault of 1 before and 0 after."""
+        t0 = RP.day_start("2026-11-19")
+        code, vault = tmp_path / "code", tmp_path / "vault"
+        before = _repo(code, 1, t0 - 7200)
+        shas = []
+        for i in range(40):
+            (code / f"g{i}.txt").write_text(str(i))
+            _git(code, "add", "-A")
+            when = f"{t0 + 60 * (i + 1)} +0000"
+>           _git(code, "commit", "-q", "-m", f"g{i}\n\nCommit-Session: {'PEERX' if i != 25 else 'PEERY'}",
+                 env={"GIT_COMMITTER_DATE": when, "GIT_AUTHOR_DATE": when})
+
+tests\test_cl878_close_localisation_cost.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw4/test_twin_close_causes_names_t0/code')
+env = {'GIT_AUTHOR_DATE': '1795048020 +0000', 'GIT_COMMITTER_DATE': '1795048020 +0000'}
+a = ('commit', '-q', '-m', 'g26\n\nCommit-Session: PEERX')
+git_env = <module 'adaptive_apex.governance.git_env' from 'C:\\dev\\AdaptiveApex\\wt-A9\\adaptive_apex\\governance\\git_env.py'>
+e = {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}
+
+    def _git(repo, *a, env=None):
+        from adaptive_apex.governance import git_env
+        e = git_env.scratch_env(repo, **(env or {}))
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, env=e)
+>       assert r.returncode == 0, r.stderr
+E       AssertionError: error: unable to write file .git/objects/36/5fe4b212a23073dfda024c025fcf09ecc74dce: Permission denied
+E         fatal: failed to write commit object
+E         
+E       assert 128 == 0
+E        +  where 128 = CompletedProcess(args=['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\p...ile .git/objects/36/5fe4b212a23073dfda024c025fcf09ecc74dce: Permission denied\nfatal: failed to write commit object\n').returncode
+
+tests\test_cl878_close_localisation_cost.py:79: AssertionError
+================================== FAILURES ===================================
+________ test_plant_the_route_merges_forward_with_the_commits_endings _________
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw4\\test_plant_the_route_merges_fo0\\r'
+
+    def test_plant_the_route_merges_forward_with_the_commits_endings(repo):
+        """A blob commit through tools/safe_commit.py, a peer line in the working copy:
+        after the merge-forward the copy is the peer's line plus HEAD byte for byte."""
+        Path(repo, DOC).write_bytes(b"peer line\r\n" + MIXED)
+        f = blob(repo, MIXED + b"my line\n")
+        code, out = tool(repo, "-m", "x", "--base", "HEAD", "--blob", f"{DOC}={f}")
+>       assert code == 0 and f"working tree {DOC}: MERGED" in out, out
+E       AssertionError: SAFE COMMIT on refs/heads/main over 8c89ce928
+E           notes.md  +1 -0  from blob:C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\ptc235klco\pytest-of-info\pytest-0\popen-gw4\test_plant_the_route_merges_fo0\r\.git\mine
+E             bytes 84 -> 92, CR 9 -> 9, 0 unchanged line(s) re-terminated
+E         REFUSED: git commit-tree 30340087b00af8fb292e39d655dfb6ead06f272b -p 8c89ce9288f51244cd91b0ebeff5484a22736ff3 -F C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\safe_commit__8e1gvgj\MSG: error: unable to write file .git/objects/39/b0577a1cae969e28e79c85c31e092ca91fe9fa: Permission denied
+E         Nothing committed.
+E         
+E       assert (1 == 0)
+
+tests\test_cl820_merged_line_endings.py:120: AssertionError
+________________ test_a_carried_fault_that_is_not_open_refuses ________________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw7/test_a_carried_fault_that_is_n0/repo')
+
+    def test_a_carried_fault_that_is_not_open_refuses(repo):
+>       c = _commit(repo, "2\n", carried=[{"node": "tests/t.py::x", "fault": "CL-1"}])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_promotion.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_promotion.py:45: in _commit
+    _g(repo, "commit", "-q", "-m", text.strip())
+tests\test_promotion.py:18: in _g
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_a_carried_fault_that_is_n0\\repo', 'commit', '-q', '-m', ...],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/be/35f8fa445aee85d10f468e9f29d8dd2544686d: Permission denied\nfatal: failed to write commit object\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_a_carried_fault_that_is_n0\\repo', 'commit', '-q', '-m', '2']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+____ test_plant_a_peer_landing_after_my_build_no_longer_refuses_my_ledger _____
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw0\\test_plant_a_peer_landing_afte0\\r'
+
+    def test_plant_a_peer_landing_after_my_build_no_longer_refuses_my_ledger(repo):
+        """RED on HEAD before the build: "changed since your base ... rebuild it on the current HEAD". Now the route
+        re-applies my block onto the moved line, and both blocks land, the peer's first."""
+        base = SC.rev(repo, "HEAD")
+        f = _mine(repo, SEED.encode(), 12, "me")
+>       _peer_lands(repo, 11)
+
+tests\test_cl1069_addendum_number.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+d = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw0\\test_plant_a_peer_landing_afte0\\r'
+n = 11
+
+    def _peer_lands(d, n: int):
+        """A peer's addendum lands through the route, moving the line."""
+        head = SC.raw_blob(d, f"HEAD:{L}")
+        f = _mine(d, head, n, "peer")
+        code, out = _tool(d, "-m", f"peer {n}", "--blob", f"{L}={f}", "--base", SC.rev(d, "HEAD"),
+                          "--mine", str(n), session="peer")
+>       assert code == 0, out
+E       AssertionError: SAFE COMMIT on refs/heads/main over 2c5e959f9
+E           MILESTONE_LEDGER.md  +5 -0  from blob:C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\ptc235klco\pytest-of-info\pytest-0\popen-gw0\test_plant_a_peer_landing_afte0\r\.git\mine-peer
+E             bytes 74 -> 135, CR 4 -> 4, 0 unchanged line(s) re-terminated
+E           addendum 11 was not issued by tools/addendum_number.py take; a peer may write it too. Take the number before citing it next time (CL-1069)
+E         REFUSED: git commit-tree c357ff4d18126d07bc098dfd70832c76d4b7cc2c -p 2c5e959f93b240c4f9cf26c28a4fe23f8ebb411b -F C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\safe_commit_ywtpnj2g\MSG: error: unable to write file .git/objects/b7/c30f3df953418deca8ec8b9c895542708a1ec4: Permission denied
+E         Nothing committed.
+E         
+E       assert 1 == 0
+
+tests\test_cl1069_addendum_number.py:269: AssertionError
+__________ test_twin_an_unmoved_line_lands_my_bytes_without_a_rebase __________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw0\\test_twin_an_unmoved_line_land0\\r'
+
+    def test_twin_an_unmoved_line_lands_my_bytes_without_a_rebase(repo):
+        base = SC.rev(repo, "HEAD")
+        f = _mine(repo, SEED.encode(), 12, "me")
+        code, out = _tool(repo, "-m", "mine 12", "--blob", f"{L}={f}", "--base", base, "--mine", "12")
+>       assert code == 0, out
+E       AssertionError: REFUSED: git hash-object -w --path=MILESTONE_LEDGER.md C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\ptc235klco\pytest-of-info\pytest-0\popen-gw0\test_twin_an_unmoved_line_land0\r\.git\mine-me: error: unable to write file .git/objects/da/a4dd49504a8b93f8c926d090a78e8ad7371369: Permission denied
+E         fatal: Unable to add MILESTONE_LEDGER.md to database
+E         
+E       assert 1 == 0
+
+tests\test_cl1069_addendum_number.py:289: AssertionError
+__________ test_the_tag_subject_is_exactly_promotion_of_the_full_sha __________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw7/test_the_tag_subject_is_exactl0/repo')
+
+    def test_the_tag_subject_is_exactly_promotion_of_the_full_sha(repo):
+        """git's subject is the first PARAGRAPH; repo_watch recognises a promotion
+        tag by it (CL-431). Without the blank line it read UNRECOGNISED."""
+        c = _g(repo, "rev-parse", "HEAD")
+>       out = P.promote(repo, repo, c, _record(repo, c), on="2026-10-28", session="s")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_promotion.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\promotion.py:621: in promote
+    _git(repo, "tag", "-a", name, full, "-m", tag_body(full, tree, digest, f"chain seq {row['seq']}"))
+adaptive_apex\governance\promotion.py:124: in _git
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_the_tag_subject_is_exactl0\\repo', 'tag', '-a', 'live/r20261028-9a715e4', ...],)
+kwargs = {'encoding': 'utf-8', 'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'errors': 'replace', 'stderr': -1, ...}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = ''
+stderr = 'error: unable to write file .git/objects/b4/64d6c4167932b3dcd0467ba4327136ec9b781b: Permission denied\nerror: unable to write tag file\nThe tag message has been left in .git/TAG_EDITMSG\n'
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw7\\test_the_tag_subject_is_exactl0\\repo', 'tag', '-a', 'live/r20261028-9a715e4', '9a715e40f18a39d4af63ab89004da76d38a1c664', '-m', 'promotion of 9a715e40f18a39d4af63ab89004da76d38a1c664\n\ntree 02bdfa7bef60afbeb20ae09bb3145e2a4b1cb977\ngate-record-sha256 409345f52619dd266755a765db7fc3dd0d6caf5e512746eb54f31fa3c90fc146\nclause ARCH-06 §28.A–28.B (v1.7, ledger addendum 932)\nchain seq 0\n']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+____ test_a_travelling_addendum_without_its_seams_is_refused_unless_named _____
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+repo = ('C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\commit_route_test_lrp46y75', <function repo.<locals>.g at 0x00000243FCE44D50>)
+capsys = <_pytest.capture.CaptureFixture object at 0x0000024382143410>
+
+    def test_a_travelling_addendum_without_its_seams_is_refused_unless_named(repo, capsys):
+        d, g = repo
+        _ledger_repo(d, g)
+        bare = "\n## Addendum 902 — a peer's, unfinished (2026-10-09)\n\nbody three\n"
+        assert _commit_ledger(d, LEDGER_HEAD + ADD2 + bare, "--mine", "901") == 1
+>       assert "REFUSED: MILESTONE_LEDGER.md" in capsys.readouterr().out
+E       AssertionError: assert 'REFUSED: MILESTONE_LEDGER.md' in 'REFUSED: git hash-object -w --path=MILESTONE_LEDGER.md C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\commit_rou...s/37/6c3e1d2664550d2ae1930731da028b41018e5e: Permission denied\nfatal: Unable to add MILESTONE_LEDGER.md to database\n'
+E        +  where 'REFUSED: git hash-object -w --path=MILESTONE_LEDGER.md C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\commit_rou...s/37/6c3e1d2664550d2ae1930731da028b41018e5e: Permission denied\nfatal: Unable to add MILESTONE_LEDGER.md to database\n' = CaptureResult(out='REFUSED: git hash-object -w --path=MILESTONE_LEDGER.md C:\\Users\\info\\AppData\\Local\\Temp\\as-kj...1d2664550d2ae1930731da028b41018e5e: Permission denied\nfatal: Unable to add MILESTONE_LEDGER.md to database\n', err='').out
+E        +    where CaptureResult(out='REFUSED: git hash-object -w --path=MILESTONE_LEDGER.md C:\\Users\\info\\AppData\\Local\\Temp\\as-kj...1d2664550d2ae1930731da028b41018e5e: Permission denied\nfatal: Unable to add MILESTONE_LEDGER.md to database\n', err='') = readouterr()
+E        +      where readouterr = <_pytest.capture.CaptureFixture object at 0x0000024382143410>.readouterr
+
+tests\test_commit_route.py:205: AssertionError
+__________________ test_every_third_party_import_is_declared __________________
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_every_third_party_import_is_declared():
+        """A distribution imported under adaptive_apex/, scripts/, tools/ or tests/
+        and declared in no requirements file fails here (four were, until F108)."""
+        c = E.declaration_census(REPO, E.snapshot(sys.executable))
+>       assert c.undeclared == {}, {k: v[:3] for k, v in c.undeclared.items()}
+E       AssertionError: {'deap': ['scripts/mc_cl1565_mined_rules.py'], 'gymnasium': ['scripts/mc_cl1565_rl_agents.py'], 'stable_baselines3': ['scripts/mc_cl1565_rl_agents.py'], 'torch': ['scripts/mc_cl1565_rl_agents.py']}
+E       assert {'deap': ['sc...l_agents.py']} == {}
+E         
+E         Left contains 4 more items:
+E         {'deap': ['scripts/mc_cl1565_mined_rules.py'],
+E          'gymnasium': ['scripts/mc_cl1565_rl_agents.py'],
+E          'stable_baselines3': ['scripts/mc_cl1565_rl_agents.py'],
+E          'torch': ['scri...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_environment_pins.py:276: AssertionError
+__ test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched ___
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+a = ('C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_cl1571_red_a_commit_route0\\vault', [])
+k = {'base': '80f992018be177cf03b78ee59c5499957cda9a20', 'blobs': {'05-build/open-items.md': 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ruling_record_blob_7r7vkj33.md'}, 'estate': False, 'session': 'record_ruling'}
+
+    def refusing(*a, **k):
+>       sp = real_plan(*a, **k)
+             ^^^^^^^^^^^^^^^^^^
+
+tests\test_cl1570_1571_ruling_record_wc.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+adaptive_apex\governance\safe_commit.py:513: in plan
+    sha = git(repo, "hash-object", "-w", f"--path={p}",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_cl1571_red_a_commit_route0\\vault'
+env = None, check = True, text = True
+args = ('hash-object', '-w', '--path=05-build/open-items.md', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ruling_record_blob_7r7vkj33.md')
+
+    def git(repo: str, *args: str, env: Optional[dict] = None, check: bool = True,
+            text: bool = True) -> subprocess.CompletedProcess:
+        e = dict(os.environ)
+        e.update(env or {})
+        r = subprocess.run(["git", *args], cwd=repo, capture_output=True,
+                           text=text, encoding="utf-8" if text else None,
+                           errors="replace" if text else None, env=e)
+        if check and r.returncode != 0:
+>           raise Refused(f"git {' '.join(args)}: {(r.stderr or '').strip()}")
+E           adaptive_apex.governance.safe_commit.Refused: git hash-object -w --path=05-build/open-items.md C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\ruling_record_blob_7r7vkj33.md: error: unable to write file .git/objects/17/a52951ca854d8b3bd576c7db5659f95d0ddcbd: Permission denied
+E           fatal: Unable to add 05-build/open-items.md to database
+
+adaptive_apex\governance\safe_commit.py:183: Refused
+
+During handling of the above exception, another exception occurred:
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw1/test_c.../as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw1/test_cl1571_red_a_commit_route0/repo'), 'row': 'CL-778', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6F4DB8B40>
+
+    def test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched(world, monkeypatch):
+        real_plan = SC.plan
+    
+        def refusing(*a, **k):
+            sp = real_plan(*a, **k)
+            sp.reasons = list(sp.reasons) + ["planted refusal"]
+            return sp
+    
+        monkeypatch.setattr(SC, "plan", refusing)
+        with pytest.raises(RR.RulingRefused, match="planted refusal"):
+>           RR.commit(str(world["vault"]), world["plan"], message="test\n")
+
+tests\test_cl1570_1571_ruling_record_wc.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+vault = 'C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ptc235klco\\pytest-of-info\\pytest-0\\popen-gw1\\test_cl1571_red_a_commit_route0\\vault'
+p = Plan(addendum=99001, rows=['CL-778'], quote='yes, do it', cells={'CL-778': ('**YES** — the route and the act are his *...t still open, Hussain\'s act after F269 (P) lands.'}, on='2026-10-17', deferred_to='', quotes={'CL-778': 'yes, do it'})
+
+    def commit(vault: str, p: Plan, *, message: str, author_env: Optional[dict] = None,
+               session: Optional[str] = None, lock=None) -> str:
+        """The HEAD-plus-mine blob THROUGH THE COMMIT ROUTE
+        (`adaptive_apex/governance/safe_commit.py`, `--repo` form, CL-241 / F21): its revert
+        refusal and `Commit-Route: safe_commit` trailer apply to the vault commit too, so the
+        nightly's `HC.governance.commit_route` does not name it (it did, before 2026-10-19: the
+        writer's first form landed a private-index commit with no trailer). The ref moves by
+        compare-and-swap inside the route, so a moved HEAD refuses.
+    
+        CL-1571 (F35, 2026-12-23): a refusal leaves the working copy as it found it. The working
+        copy used to be written first and left written, so a `vault HEAD moved` or commit-route
+        refusal left ruled cells in it that HEAD did not carry (CL-100, CL-894, CL-1154, committed by
+        hand at vault 07e9d0ff). Now: HEAD is checked BEFORE anything is written; the working copy
+        is still written before the landing, because the route refuses a blob that drops a line HEAD
+        and the working copy both carry (measured: it refused this module's first, commit-first form
+        of this fix); and if the route then refuses, or anything raises before the ref moves, the
+        bytes this write replaced are put back (`_restore_wc`). The HEAD check, the write, the
+        landing with its merge-forward, and any restore all run inside ONE hold of the fault door's
+        lock (CL-1570), so no door row lands between them."""
+        from adaptive_apex.governance import safe_commit as SC
+        fd, blob_path = tempfile.mkstemp(prefix="ruling_record_blob_", suffix=".md")
+        os.close(fd)
+        try:
+            with open(blob_path, "wb") as fh:
+                fh.write(p.head_after.encode("utf-8"))
+            with _door_lock(lock):
+                head_now = _git(vault, "rev-parse", "HEAD").decode().strip()
+                if head_now != p.head:
+                    raise RulingRefused(f"vault HEAD moved ({p.head[:8]} -> {head_now[:8]}): re-plan")
+                old_blob = _git(vault, "rev-parse", f"{p.head}:{OPEN_ITEMS_GIT}").decode().strip()
+                wrote = _write_working_copy_locked(vault, p)
+                try:
+                    try:
+                        sp = SC.plan(vault, [], blobs={OPEN_ITEMS_GIT: blob_path}, base=p.head,
+                                     session=session or "record_ruling", estate=False)
+                        if sp.reasons:
+                            raise RulingRefused("the commit route refused: " + "; ".join(sp.reasons))
+                        new = SC.land(vault, sp, message)
+                    except SC.Refused as e:
+>                       raise RulingRefused(f"the commit route refused: {e}")
+E                       adaptive_apex.governance.ruling_record.RulingRefused: the commit route refused: git hash-object -w --path=05-build/open-items.md C:\Users\info\AppData\Local\Temp\as-kjk6k7ox\ruling_record_blob_7r7vkj33.md: error: unable to write file .git/objects/17/a52951ca854d8b3bd576c7db5659f95d0ddcbd: Permission denied
+E                       fatal: Unable to add 05-build/open-items.md to database
+
+adaptive_apex\governance\ruling_record.py:1544: RulingRefused
+
+During handling of the above exception, another exception occurred:
+
+world = {'lock': WindowsPath('C:/Users/info/AppData/Local/Temp/as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw1/test_c.../as-kjk6k7ox/ptc235klco/pytest-of-info/pytest-0/popen-gw1/test_cl1571_red_a_commit_route0/repo'), 'row': 'CL-778', ...}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6F4DB8B40>
+
+    def test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched(world, monkeypatch):
+        real_plan = SC.plan
+    
+        def refusing(*a, **k):
+            sp = real_plan(*a, **k)
+            sp.reasons = list(sp.reasons) + ["planted refusal"]
+            return sp
+    
+        monkeypatch.setattr(SC, "plan", refusing)
+>       with pytest.raises(RR.RulingRefused, match="planted refusal"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'planted refusal'
+E         Actual message: 'the commit route refused: git hash-object -w --path=05-build/open-items.md C:\\Users\\info\\AppData\\Local\\Temp\\as-kjk6k7ox\\ruling_record_blob_7r7vkj33.md: error: unable to write file .git/objects/17/a52951ca854d8b3bd576c7db5659f95d0ddcbd: Permission denied\nfatal: Unable to add 05-build/open-items.md to database'
+
+tests\test_cl1570_1571_ruling_record_wc.py:195: AssertionError
+============================== warnings summary ===============================
+tests/test_one_register.py::test_the_unfolded_fault_set_may_only_shrink
+  C:\dev\AdaptiveApex\wt-A9\tests\test_one_register.py:3301: UserWarning: CL-335 (non-gating): 566 fault row(s) on the vault working copy are not at the ratchet pin 906d964: CL-1085, CL-1086, CL-1087, CL-1088, CL-1089, CL-1090, CL-1091, CL-1092, CL-1093, CL-1094, CL-1095, CL-1096, CL-1097, CL-1098, CL-1099, CL-1100, CL-1101, CL-1102, CL-1103, CL-1104, CL-1105, CL-1106, CL-1107, CL-1108, CL-1109, CL-1110, CL-1111, CL-1112, CL-1113, CL-1114, CL-1115, CL-1116, CL-1117, CL-1118, CL-1119, CL-1120, CL-1121, CL-1122, CL-1123, CL-1124, CL-1125, CL-1126, CL-1127, CL-1128, CL-1129, CL-1130, CL-1131, CL-1132, CL-1133, CL-1134, CL-1135, CL-1136, CL-1137, CL-1138, CL-1139, CL-1140, CL-1141, CL-1142, CL-1143, CL-1144, CL-1145, CL-1146, CL-1147, CL-1148, CL-1149, CL-1150, CL-1151, CL-1152, CL-1153, CL-1154, CL-1155, CL-1156, CL-1157, CL-1158, CL-1159, CL-1160, CL-1161, CL-1162, CL-1163, CL-1164, CL-1165, CL-1166, CL-1167, CL-1168, CL-1169, CL-1170, CL-1171, CL-1172, CL-1173, CL-1174, CL-1175, CL-1176, CL-1177, CL-1178, CL-1179, CL-1180, CL-1181, CL-1182, CL-1183, CL-1184, CL-1185, CL-1186, CL-1187, CL-1188, CL-1189, CL-1190, CL-1191, CL-1192, CL-1193, CL-1194, CL-1195, CL-1196, CL-1197, CL-1198, CL-1199, CL-1200, CL-1201, CL-1202, CL-1203, CL-1204, CL-1205, CL-1206, CL-1207, CL-1208, CL-1209, CL-1210, CL-1211, CL-1212, CL-1213, CL-1214, CL-1215, CL-1216, CL-1217, CL-1218, CL-1219, CL-1220, CL-1221, CL-1222, CL-1223, CL-1224, CL-1225, CL-1226, CL-1227, CL-1228, CL-1229, CL-1230, CL-1231, CL-1232, CL-1233, CL-1234, CL-1235, CL-1236, CL-1237, CL-1238, CL-1239, CL-1240, CL-1241, CL-1242, CL-1243, CL-1244, CL-1245, CL-1246, CL-1247, CL-1248, CL-1249, CL-1250, CL-1251, CL-1252, CL-1253, CL-1254, CL-1255, CL-1256, CL-1257, CL-1258, CL-1259, CL-1260, CL-1261, CL-1262, CL-1263, CL-1264, CL-1265, CL-1266, CL-1267, CL-1268, CL-1269, CL-1270, CL-1271, CL-1272, CL-1273, CL-1274, CL-1275, CL-1276, CL-1277, CL-1278, CL-1279, CL-1280, CL-1281, CL-1282, CL-1283, CL-1284, CL-1285, CL-1286, CL-1287, CL-1288, CL-1289, CL-1290, CL-1291, CL-1292, CL-1293, CL-1294, CL-1295, CL-1296, CL-1297, CL-1298, CL-1299, CL-1300, CL-1301, CL-1302, CL-1303, CL-1304, CL-1305, CL-1306, CL-1307, CL-1308, CL-1309, CL-1310, CL-1311, CL-1312, CL-1313, CL-1314, CL-1315, CL-1316, CL-1317, CL-1318, CL-1319, CL-1320, CL-1321, CL-1322, CL-1323, CL-1324, CL-1325, CL-1326, CL-1327, CL-1328, CL-1329, CL-1330, CL-1331, CL-1332, CL-1333, CL-1334, CL-1335, CL-1336, CL-1337, CL-1338, CL-1339, CL-1340, CL-1341, CL-1342, CL-1343, CL-1344, CL-1345, CL-1346, CL-1347, CL-1348, CL-1349, CL-1350, CL-1351, CL-1352, CL-1353, CL-1354, CL-1355, CL-1356, CL-1357, CL-1358, CL-1359, CL-1360, CL-1361, CL-1362, CL-1363, CL-1364, CL-1365, CL-1366, CL-1367, CL-1368, CL-1369, CL-1370, CL-1371, CL-1372, CL-1373, CL-1374, CL-1375, CL-1376, CL-1377, CL-1378, CL-1379, CL-1380, CL-1381, CL-1382, CL-1383, CL-1384, CL-1385, CL-1386, CL-1387, CL-1388, CL-1389, CL-1390, CL-1391, CL-1392, CL-1393, CL-1394, CL-1395, CL-1396, CL-1397, CL-1398, CL-1399, CL-1400, CL-1401, CL-1402, CL-1403, CL-1404, CL-1405, CL-1406, CL-1407, CL-1408, CL-1409, CL-1410, CL-1411, CL-1412, CL-1413, CL-1414, CL-1415, CL-1416, CL-1417, CL-1418, CL-1419, CL-1420, CL-1421, CL-1422, CL-1423, CL-1424, CL-1425, CL-1426, CL-1427, CL-1428, CL-1429, CL-1430, CL-1431, CL-1432, CL-1433, CL-1434, CL-1435, CL-1436, CL-1437, CL-1438, CL-1439, CL-1440, CL-1441, CL-1442, CL-1443, CL-1444, CL-1445, CL-1446, CL-1447, CL-1448, CL-1449, CL-1450, CL-1451, CL-1452, CL-1453, CL-1454, CL-1455, CL-1456, CL-1457, CL-1458, CL-1459, CL-1460, CL-1461, CL-1462, CL-1463, CL-1464, CL-1465, CL-1466, CL-1467, CL-1468, CL-1469, CL-1470, CL-1471, CL-1472, CL-1473, CL-1474, CL-1475, CL-1476, CL-1477, CL-1478, CL-1479, CL-1480, CL-1481, CL-1482, CL-1483, CL-1484, CL-1485, CL-1486, CL-1487, CL-1488, CL-1489, CL-1490, CL-1491, CL-1492, CL-1493, CL-1494, CL-1495, CL-1496, CL-1497, CL-1498, CL-1499, CL-1500, CL-1501, CL-1502, CL-1503, CL-1504, CL-1505, CL-1506, CL-1507, CL-1508, CL-1509, CL-1510, CL-1511, CL-1512, CL-1513, CL-1514, CL-1515, CL-1516, CL-1517, CL-1518, CL-1519, CL-1520, CL-1521, CL-1522, CL-1523, CL-1524, CL-1525, CL-1526, CL-1527, CL-1528, CL-1529, CL-1530, CL-1531, CL-1532, CL-1533, CL-1534, CL-1535, CL-1536, CL-1537, CL-1538, CL-1539, CL-1540, CL-1541, CL-1542, CL-1543, CL-1544, CL-1545, CL-1546, CL-1547, CL-1548, CL-1549, CL-1550, CL-1551, CL-1552, CL-1553, CL-1554, CL-1555, CL-1556, CL-1557, CL-1558, CL-1559, CL-1560, CL-1561, CL-1562, CL-1563, CL-1564, CL-1565, CL-1566, CL-1567, CL-1568, CL-1569, CL-1570, CL-1571, CL-1572, CL-1573, CL-1574, CL-1575, CL-1576, CL-1577, CL-1578, CL-1579, CL-1580, CL-1581, CL-1582, CL-1583, CL-1584, CL-1585, CL-1586, CL-1587, CL-1588, CL-1589, CL-1590, CL-1591, CL-1592, CL-1593, CL-1594, CL-1595, CL-1596, CL-1597, CL-1598, CL-1599, CL-1600, CL-1601, CL-1602, CL-1603, CL-1604, CL-1605, CL-1606, CL-1607, CL-1608, CL-1609, CL-1610, CL-1611, CL-1612, CL-1613, CL-1614, CL-1615, CL-1616, CL-1617, CL-1618, CL-1619, CL-1620, CL-1621, CL-1622, CL-1623, CL-1624, CL-1625, CL-1626, CL-1627, CL-1628, CL-1629, CL-1630, CL-1631, CL-1632, CL-1633, CL-1634, CL-1635, CL-1636, CL-1637, CL-1638, CL-1639, CL-1640, CL-1641, CL-1642, CL-1643, CL-1644, CL-1645, CL-1646, CL-1647, CL-1648, CL-1649, CL-1650 - each is its own cluster's to fold; the next fold re-pins.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_cl820_merged_line_endings.py::test_plant_the_route_merges_forward_with_the_commits_endings
+FAILED tests/test_promotion.py::test_a_carried_fault_that_is_not_open_refuses
+FAILED tests/test_cl1069_addendum_number.py::test_plant_a_peer_landing_after_my_build_no_longer_refuses_my_ledger
+FAILED tests/test_cl1069_addendum_number.py::test_twin_an_unmoved_line_lands_my_bytes_without_a_rebase
+FAILED tests/test_promotion.py::test_the_tag_subject_is_exactly_promotion_of_the_full_sha
+FAILED tests/test_commit_route.py::test_a_travelling_addendum_without_its_seams_is_refused_unless_named
+FAILED tests/test_environment_pins.py::test_every_third_party_import_is_declared
+FAILED tests/test_cl1570_1571_ruling_record_wc.py::test_cl1571_red_a_commit_route_refusal_leaves_the_working_copy_untouched
+ERROR tests/test_promotion.py::test_a_carried_entry_without_a_fault_id_refuses
+ERROR tests/test_promotion.py::test_repo_watch_reads_a_real_promotion_as_expected
+ERROR tests/test_cl1459_residual_backlog.py::test_plant_a_carrier_open_only_in_the_working_copy_is_refused
+ERROR tests/test_cl1105_vault_registered_skip.py::test_an_unregistered_cluster_shaped_value_still_refuses
+ERROR tests/test_cl878_close_localisation_cost.py::test_twin_close_causes_names_the_peer_turn
+8 failed, 7455 passed, 3 skipped, 1 warning, 5 errors in 3848.05s (1:04:08)
+test-select-5: 512 of 1517 test file(s) for 3 changed path(s)
+live lane: 74 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 74 collected, 74 passed (sealed, read-only, snapshot 55775fc391fe, 450.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it
+EXIT=1

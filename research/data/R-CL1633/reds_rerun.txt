@@ -1,0 +1,23 @@
+......F......                                                            [100%]
+================================== FAILURES ===================================
+__________________ test_every_third_party_import_is_declared __________________
+
+    def test_every_third_party_import_is_declared():
+        """A distribution imported under adaptive_apex/, scripts/, tools/ or tests/
+        and declared in no requirements file fails here (four were, until F108)."""
+        c = E.declaration_census(REPO, E.snapshot(sys.executable))
+>       assert c.undeclared == {}, {k: v[:3] for k, v in c.undeclared.items()}
+E       AssertionError: {'deap': ['scripts/mc_cl1565_mined_rules.py'], 'gymnasium': ['scripts/mc_cl1565_rl_agents.py'], 'stable_baselines3': ['scripts/mc_cl1565_rl_agents.py'], 'torch': ['scripts/mc_cl1565_rl_agents.py']}
+E       assert {'deap': ['sc...l_agents.py']} == {}
+E         
+E         Left contains 4 more items:
+E         {'deap': ['scripts/mc_cl1565_mined_rules.py'],
+E          'gymnasium': ['scripts/mc_cl1565_rl_agents.py'],
+E          'stable_baselines3': ['scripts/mc_cl1565_rl_agents.py'],
+E          'torch': ['scripts/mc_cl1565_rl_agents.py']}
+E         Use -v to get more diff
+
+tests\test_environment_pins.py:276: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_environment_pins.py::test_every_third_party_import_is_declared
+1 failed, 12 passed in 129.85s (0:02:09)

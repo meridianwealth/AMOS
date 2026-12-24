@@ -226,6 +226,20 @@ def _steps_reading(live: str) -> str:
         return f"steps unreadable: {type(exc).__name__}: {str(exc)[:160]}"
 
 
+def _margin_reading(live: str, limit: Optional[str]) -> Tuple[str, str]:
+    """F275 / CL-1633 (R-CL1633-1): `nightly_phases.margin_reading` over runner.log against the
+    task's OWN limit; never raises (an unreadable log is UNMEASURED, never AMBER)."""
+    try:
+        from adaptive_apex.health import nightly_phases as _NP
+        path = os.path.join(live, RUNNER_LOG_REL)
+        if not os.path.exists(path):
+            return "UNMEASURED", f"margin UNMEASURED: no runner.log at {path}"
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return _NP.margin_reading(fh.read(), limit_seconds(limit), limit_label=str(limit or ""))
+    except Exception as exc:
+        return "UNMEASURED", f"margin unreadable: {type(exc).__name__}: {str(exc)[:160]}"
+
+
 def task_receipt(run_on: str, live: str = ".", shadow: bool = False, *,
                  observed_at: Optional[str] = None, probe_f: Optional[Callable[[], Optional[dict]]] = None,
                  store: Optional[str] = None) -> Tuple[CheckReceipt, str]:
@@ -243,6 +257,13 @@ def task_receipt(run_on: str, live: str = ".", shadow: bool = False, *,
     # F120 / CL-1029: where the last ended night's hours went, from its own
     # step stamps in runner.log (`nightly_phases`). Words only: no colour.
     line = f"{line} || {_steps_reading(live)}"
+    # F275 / CL-1633 (R-CL1633-1, RULED addendum 1991): the ONE colour the stamps carry, the
+    # whole night's share of the task's own limit, read from the task now. OVER raises a GREEN or
+    # SKIPPED reading to AMBER and never lowers one; it obeys the same shadow cap below.
+    m_state, m_line = _margin_reading(live, (now or {}).get("limit"))
+    line = f"{line} || {m_line}"
+    if m_state == "OVER" and outcome in ("GREEN", "SKIPPED"):
+        outcome = "AMBER"
     detail = line
     if shadow and outcome == "AMBER":
         outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; "

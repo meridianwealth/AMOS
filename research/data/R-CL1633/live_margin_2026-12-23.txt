@@ -1,0 +1,2 @@
+('UNDER', "margin: last night 2026-12-23T02:30:01Z took 7516 s, 42% of the task's limit PT5H = 18000 s, under the 75% line (7516 of the 13500 s line)")
+('UNDER', "margin: last night 2026-12-23T02:30:01Z took 7516 s, 70% of the task's limit PT3H = 10800 s, under the 75% line (7516 of the 8100 s line)")

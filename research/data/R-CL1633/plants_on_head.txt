@@ -1,0 +1,12 @@
+
+tests\test_cl1633_night_margin.py:94: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1633_night_margin.py::test_plant_a_night_past_three_quarters_of_its_limit_reads_amber
+FAILED tests/test_cl1633_night_margin.py::test_twin_a_night_under_the_line_stays_green_and_states_its_share
+FAILED tests/test_cl1633_night_margin.py::test_twin_the_line_moves_with_the_tasks_limit
+FAILED tests/test_cl1633_night_margin.py::test_twin_no_limit_is_never_amber
+FAILED tests/test_cl1633_night_margin.py::test_twin_an_unstamped_log_is_unmeasured_not_amber
+FAILED tests/test_cl1633_night_margin.py::test_the_margin_amber_obeys_the_shadow_cap
+FAILED tests/test_cl1633_night_margin.py::test_no_step_carries_a_budget_of_its_own
+FAILED tests/test_cl1633_night_margin.py::test_the_margin_reading_on_the_record_shape
+8 failed in 2.89s
