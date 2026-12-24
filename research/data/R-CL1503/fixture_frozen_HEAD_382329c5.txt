@@ -1,0 +1,2 @@
+live comparator: 11 book dates, zero comparator returns on 0, mean excess +0.000000, gaps {}
+frozen comparator: 11 book dates, zero comparator returns on 8, mean excess +0.002909, gaps {}

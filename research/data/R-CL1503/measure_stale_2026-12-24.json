@@ -1,0 +1,576 @@
+{
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "run_on": "2026-12-24",
+ "totals": {
+  "legs": 47,
+  "intervals": 2197,
+  "carried": 0,
+  "carried_nonzero": 0
+ },
+ "legs": [
+  {
+   "sid": "S-BG-0238",
+   "syms": [
+    "AMD.US"
+   ],
+   "intervals": 74,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-0239",
+   "syms": [
+    "AMD.US"
+   ],
+   "intervals": 74,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "BH-ISUS-001",
+   "syms": [
+    "ISUS"
+   ],
+   "intervals": 69,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-07",
+   "last_close": "2026-12-07",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-7669",
+   "syms": [
+    "CHFSGD.FOREX"
+   ],
+   "intervals": 87,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-24",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-7685",
+   "syms": [
+    "CHFZAR.FOREX"
+   ],
+   "intervals": 88,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-24",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-8878",
+   "syms": [
+    "ABBN.SW"
+   ],
+   "intervals": 71,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-22",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-10385",
+   "syms": [
+    "009150.KO"
+   ],
+   "intervals": 63,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-10696",
+   "syms": [
+    "AIQUY.US"
+   ],
+   "intervals": 66,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-10924",
+   "syms": [
+    "ATEYY.US"
+   ],
+   "intervals": 66,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-11265",
+   "syms": [
+    "CHRW.US"
+   ],
+   "intervals": 65,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-12567",
+   "syms": [
+    "DPLM.LSE"
+   ],
+   "intervals": 66,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-14325",
+   "syms": [
+    "MCK.US"
+   ],
+   "intervals": 63,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "S-BG-15164",
+   "syms": [
+    "PSO.US"
+   ],
+   "intervals": 61,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-LRCX.US-1d",
+   "syms": [
+    "LRCX.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-AAPL.US-1d",
+   "syms": [
+    "AAPL.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-MSFT.US-1d",
+   "syms": [
+    "MSFT.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-AVGO.US-1d",
+   "syms": [
+    "AVGO.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-BTC-USD.CC-1d",
+   "syms": [
+    "BTC-USD.CC"
+   ],
+   "intervals": 54,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-COST.US-1d",
+   "syms": [
+    "COST.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-TJX.US-1d",
+   "syms": [
+    "TJX.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-LIN.US-1d",
+   "syms": [
+    "LIN.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-CAT.US-1d",
+   "syms": [
+    "CAT.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-DE.US-1d",
+   "syms": [
+    "DE.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-005930.KO-1d",
+   "syms": [
+    "005930.KO"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-1308.HK-1d",
+   "syms": [
+    "1308.HK"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-ADI.US-1d",
+   "syms": [
+    "ADI.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-AI.PA-1d",
+   "syms": [
+    "AI.PA"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-22",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-ASML.AS-1d",
+   "syms": [
+    "ASML.AS"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-22",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-AZO.US-1d",
+   "syms": [
+    "AZO.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-BHP.AU-1d",
+   "syms": [
+    "BHP.AU"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-CAH.US-1d",
+   "syms": [
+    "CAH.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-COR.US-1d",
+   "syms": [
+    "COR.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-CTAS.US-1d",
+   "syms": [
+    "CTAS.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-DOL.TO-1d",
+   "syms": [
+    "DOL.TO"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-DPLM.LSE-1d",
+   "syms": [
+    "DPLM.LSE"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-EXPD.US-1d",
+   "syms": [
+    "EXPD.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-FAST.US-1d",
+   "syms": [
+    "FAST.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-GWW.US-1d",
+   "syms": [
+    "GWW.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-IMO.TO-1d",
+   "syms": [
+    "IMO.TO"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-ORLY.US-1d",
+   "syms": [
+    "ORLY.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-PME.AU-1d",
+   "syms": [
+    "PME.AU"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-RSG.US-1d",
+   "syms": [
+    "RSG.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-SCCO.US-1d",
+   "syms": [
+    "SCCO.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-STN.TO-1d",
+   "syms": [
+    "STN.TO"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-TIH.TO-1d",
+   "syms": [
+    "TIH.TO"
+   ],
+   "intervals": 38,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-TT.US-1d",
+   "syms": [
+    "TT.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  },
+  {
+   "sid": "HOLD-WM.US-1d",
+   "syms": [
+    "WM.US"
+   ],
+   "intervals": 37,
+   "carried": 0,
+   "carried_nonzero": 0,
+   "last_bar": "2026-12-23",
+   "last_close": "2026-12-23",
+   "examples": []
+  }
+ ]
+}
