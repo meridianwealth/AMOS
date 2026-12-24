@@ -353,3 +353,49 @@ def test_a_virtual_environment_is_never_asked_for_the_marker(tmp_path):
     target reads VENV, never UNMARKED, so B's release environments are not
     read as a missing barrier."""
     assert E.marker_reading(tmp_path, in_venv=True).status == E.VENV
+
+
+# ------------------------------------------------------------------ CL-1654: research-only gates
+def _research_tree(tmp_path, files, research=("unrelated",)):
+    for rel, text in files.items():
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    (tmp_path / "requirements.txt").write_text("numpy\n", encoding="utf-8")
+    (tmp_path / "requirements-research.txt").write_text(
+        "\n".join(research) + "\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_plant_cl1654_a_research_declared_import_outside_scripts_stays_undeclared(tmp_path):
+    """CL-1654 RED plant: a distribution declared only in
+    requirements-research.txt covers research gates under scripts/ and nothing
+    else. Imported from adaptive_apex/ or tools/ it is still UNDECLARED, naming
+    only those files, so the research list can never let the loops import an
+    unpinned library."""
+    root = _research_tree(tmp_path, {
+        "adaptive_apex/loop.py": "import unrelated\n",
+        "tools/t.py": "import unrelated\n",
+        "scripts/mc_gate.py": "import unrelated\n"})
+    c = E.declaration_census(root, planted(), roots=("adaptive_apex", "scripts", "tools"))
+    assert c.undeclared == {"unrelated": ["adaptive_apex/loop.py", "tools/t.py"]}, c
+
+
+def test_twin_cl1654_a_research_declared_import_under_scripts_reads_clean_and_is_named(tmp_path):
+    """CL-1654 GREEN twin: the same distribution imported only by a research
+    gate under scripts/ reads clean, and the census names it as research-only
+    rather than hiding it."""
+    root = _research_tree(tmp_path, {"scripts/mc_gate.py": "import unrelated\n"})
+    c = E.declaration_census(root, planted(), roots=("adaptive_apex", "scripts", "tools"))
+    assert c.undeclared == {}, c
+    assert c.research_only == {"unrelated": ["scripts/mc_gate.py"]}
+
+
+def test_cl1654_the_research_list_is_never_a_lock_root(tmp_path):
+    """The research list is outside the lock by design: it is not one of the
+    lock's requirement files and `declared()` (the lock's roots) never reads
+    it, so a research library's closure is never pinned and never gates an
+    adoption."""
+    assert E.RESEARCH_REQUIREMENTS not in E.REQUIREMENT_FILES
+    root = _research_tree(tmp_path, {"scripts/mc_gate.py": "import unrelated\n"})
+    assert "unrelated" not in {n for names in E.declared(root).values() for n in names}

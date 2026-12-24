@@ -1,0 +1,24 @@
+# Research-only dependencies (CL-1654, F112; added 2026-12-24, session A11).
+#
+# A name here is imported ONLY by research Monte Carlo gates under scripts/
+# (adaptive_apex/governance/environment.py RESEARCH_ROOTS), which no standing
+# loop runs. The import census (`tools/environment.py census`,
+# tests/test_environment_pins.py) accepts these for scripts/ files only; imported
+# from adaptive_apex/, tools/ or tests/ they still read UNDECLARED.
+#
+# NOT a lock root, by design: `requirements.txt` and `requirements-dev.txt` are
+# the lock's roots, and this file is neither, so these libraries' closures
+# (torch alone brings sympy, networkx, jinja2, filelock, fsspec and others) are
+# never pinned in requirements.lock and never gate a release adoption.
+# Measured 2026-12-24: declaring the four below in requirements-dev.txt would
+# have added 17 pins and moved none.
+#
+# Install by hand to run the gates:  pip install -r requirements-research.txt
+
+# scripts/mc_cl1565_mined_rules.py (CL-1565 simulation 6): genetic programming
+deap
+
+# scripts/mc_cl1565_rl_agents.py (CL-1565 simulation 7): RL environment, agents
+gymnasium
+stable-baselines3
+torch

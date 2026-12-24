@@ -68,6 +68,13 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 SCHEMA = "environment-1"
 LOCK_NAME = "requirements.lock"
 REQUIREMENT_FILES = ("requirements.txt", "requirements-dev.txt")
+#: CL-1654: the research-only list. A distribution named here satisfies the
+#: import census for files under RESEARCH_ROOTS only (the Monte Carlo gates in
+#: scripts/, which no loop runs) and is NOT a lock root: `declared()` and the
+#: lock never read it, so a research library's closure is never pinned and
+#: never gates an adoption. Imported anywhere else it reads UNDECLARED.
+RESEARCH_REQUIREMENTS = "requirements-research.txt"
+RESEARCH_ROOTS = ("scripts",)
 #: The code roots whose imports the declaration census reads: the package,
 #: the loop and gate scripts, the tools and the tests.
 CENSUS_ROOTS = ("adaptive_apex", "scripts", "tools", "tests")
@@ -569,6 +576,7 @@ class Census:
     undeclared: Dict[str, List[str]]               # module: files (imported, no declaring distribution)
     unused: List[str]                              # declared distributions no module imports
     unmapped: List[str]                            # imported modules no distribution is known to provide
+    research_only: Dict[str, List[str]] = field(default_factory=dict)  # CL-1654: module: research-gate files
 
 
 #: Standard-library module -> the distribution it loads as DATA, never by an
@@ -622,7 +630,9 @@ def declaration_census(root, snap: dict, *, roots: Sequence[str] = CENSUS_ROOTS)
         imp.setdefault(mod, set()).update(files)
         md_[mod] = {IMPLIED_DISTS[mod]}
     decl = {d for names in declared(root).values() for d in names}
+    research = set(read_requirements(Path(root) / RESEARCH_REQUIREMENTS))
     undeclared: Dict[str, List[str]] = {}
+    research_only: Dict[str, List[str]] = {}
     unmapped: List[str] = []
     used: Set[str] = set()
     for mod, files in sorted(imp.items()):
@@ -631,9 +641,20 @@ def declaration_census(root, snap: dict, *, roots: Sequence[str] = CENSUS_ROOTS)
             unmapped.append(mod)
             continue
         used |= dists
-        if not (dists & decl):
-            undeclared[mod] = sorted(files)
-    return Census(undeclared, sorted(decl - used - PLUGINS), sorted(unmapped))
+        if dists & decl:
+            continue
+        if dists & research:
+            # CL-1654: covered for research gates only; every other importer
+            # is still undeclared, named by file
+            gate = sorted(f for f in files if f.split("/", 1)[0] in RESEARCH_ROOTS)
+            other = sorted(f for f in files if f.split("/", 1)[0] not in RESEARCH_ROOTS)
+            if gate:
+                research_only[mod] = gate
+            if other:
+                undeclared[mod] = other
+            continue
+        undeclared[mod] = sorted(files)
+    return Census(undeclared, sorted(decl - used - PLUGINS), sorted(unmapped), research_only)
 
 
 #: Declared distributions no `import` names because they load as plugins:
