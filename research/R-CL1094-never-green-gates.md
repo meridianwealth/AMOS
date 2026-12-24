@@ -188,8 +188,52 @@ What each reading routes to:
 alone). **So CL-1148's gate is an accepted RED, and it now finishes**: 3,823.0 s alone at the 14,400 s cap
 (section 9). Its only fault in a release batch is the default budget's TIMEOUT.
 
-The cure that addendum 984 gives is ceil(3 x 3,823.0) = **11,469 s**. CL-1093's own test, however, takes budgets
+The cure that addendum 984 gives is ceil(3 x 3,823.0) = **11,469 s**. ~~CL-1093's own test, however, takes budgets
 only from GREEN-alone readings ("not green alone gets no budget from this record"). Giving a budget to an
 accepted-RED gate applies 984 to a class that test kept out. It is therefore a ruling, routed as R-CL1148-1 through
 the four steps (FIX_DRILL step 6), and built provisionally under the standing rule that a ruling never parks a
-build. Owed next.
+build. Owed next.~~ *(struck 2026-12-24, session A4: the record already settles it, section 9.2.)*
+
+
+### 9.2 The ruling already on the record: no R-CL1148-1 (dated correction, 2026-12-24, session A4)
+
+Section 9.1 called a budget for an accepted-RED gate a departure, and routed it as a ruling. R2 says to check the
+record for an existing disposition before raising a ruling. The check, read today:
+- `adaptive_apex/governance/release_gates.py`, comment above `GATE_BUDGETS_S`: *"mc_cl410_series_clock added
+  2026-10-28 by session prod-07 so the gate reaches the RED that R-CL410-1 (addendum 952) accepts under CL-444
+  (addendum 979): run alone with no limit ... RED on I4b alone ... 4374 s"*. Its entry today is 13,122 =
+  ceil(3 x 4,374): ruling 984 (Hussain, *"yes"*) moved the multiple for that table, cl410 included, and addendum
+  989 built it (*"each of the fourteen entries is now math.ceil(3 x measured)"*).
+- The same comment: *"mc_cl404 RED as built (H1 FAIL, its own record's reading), 1010.5 s"*, budgeted under 984 the
+  next day.
+- CL-1093's twin (`tests/test_cl1093_solo_budgets.py`, `test_twin_gates_not_green_alone_get_no_budget_from_this_record`)
+  names what it kept out: cl226 and cl404 *"reached the 3,600 s cap (no length measured)"* and cl730 *"read RED
+  alone (a stale mutant, not time)"*. Capped or broken runs, not accepted REDs. My reading in 9.1 took its scope
+  wider than its own docstring (R4 step 3, the provenance AND ITS SCOPE).
+
+So 984 applies as written to cl245, on cl410's precedent. **No ruling is raised; R-CL1148-1 is withdrawn** (it was
+never sent to amos-assistant). Built: `GATE_BUDGETS_S["scripts/mc_cl245_weekly_cadence.py"] = 11469` (measured
+3,823.0 s, recorded 2026-12-24).
+
+Classification: no money, venue, universe or compliance; no criterion changed; no new number: 984's rule on a recorded
+measurement, as for CL-1093.
+
+Pre-mortem: (1) cl245's RED later gains a clause outside {I3}: the budget lets it finish, and `accepted_reds.judge`
+then reads FAIL naming the clause, the right outcome (a TIMEOUT would hide it). (2) The run was on the busy
+machine, so the figure is wide, the safe direction. (3) The budgeted lane gains about 3.2 h solo; capacity is
+CL-990's route, not changed here.
+
+Break-test: reused holdout, hindsight labels, uncounted trials: N/A, no statistic; small N: one solo run, which is
+what 984 rules; cost: section 9.2 (3); a settled ruling it re-opens: none (it follows 984 and cl410); an existing
+module it duplicates: none (`GATE_BUDGETS_S` is the one table).
+
+Proof: `tests/test_cl1148_accepted_red_budget.py`, 6 collected: on 8bbf0398c the 2 plants FAIL and the 4 twins pass
+(`research/cl1148/plants_on_8bbf0398c.txt`); after, 6/6. `tests/test_release_gate_budgets.py`: 8 test functions
+before and after, its count struck 57 -> 58 by its own practice. Budget and accepted-RED neighbours (12 files):
+246 collected, 246 passed (`research/cl1148/neighbours_after.txt`).
+
+**Simulation leg (planted run):** tests/test_cl1148_accepted_red_budget.py
+
+**Agreement:** the measurement (RED on I3 alone, 3,823.0 s), the ruled record (R-CL245-1 add. 981; 984 with cl410's
+accepted-RED budget in its table) and the code (no budget, so TIMEOUT) agree on the cure. **Disagreement:** my own
+section 9.1, which read CL-1093's twin wider than its scope; struck above.

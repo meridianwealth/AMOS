@@ -293,6 +293,10 @@ GATE_BUDGETS_S = {
     # R-CL958-2, RATIFIED in addendum 1542 (F120, session A6, 2026-12-03): 984's rule on one SOLO run each
     "scripts/mc_cl616_robust_szz.py": 20912,     # measured 6970.6 s, recorded 2026-12-01
     "scripts/mc_cl894_world_inputs.py": 18436,   # measured 6145.3 s, recorded 2026-12-01
+    # F118 / CL-1148 (session A4, 2026-12-24): alone at fcbad6b2, cap 14,400 s (research/cl1094/solo_2026-12-24.out.jsonl),
+    # RED on I3 alone (whole output research/cl1094/cl245_full_2026-12-24.txt) = R-CL245-1's accepted set (add. 981);
+    # 984 as written on an accepted RED, cl410's precedent above (research/R-CL1094-never-green-gates.md s. 9.2)
+    "scripts/mc_cl245_weekly_cadence.py": 11469,  # measured 3823.0 s, recorded 2026-12-24
 }
 #: F74 / CL-958, R-CL958-2, PROVISIONAL (session A6, 2026-12-02; Hussain's standing rule, ledger 0766b79b:
 #: a ruling never parks a build, only the live act waits). The two never-GREEN default-budget gates that

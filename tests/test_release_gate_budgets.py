@@ -72,7 +72,10 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # criterion unchanged
     # ~~49~~ -> 57, dated 2026-12-22 (session A4, F118 / CL-1094 + CL-1148): the 8 gates that read GREEN alone in
     # research/cl1094/solo_2026-12-21.out.jsonl budgeted under addendum 984's rule; criterion unchanged
-    assert len(named) == 57
+    # ~~57~~ -> 58, dated 2026-12-24 (session A4, F118 / CL-1148): mc_cl245_weekly_cadence budgeted under addendum
+    # 984's rule on its solo run (research/cl1094/solo_2026-12-24.out.jsonl), an accepted RED as cl410; criterion
+    # unchanged
+    assert len(named) == 58
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]

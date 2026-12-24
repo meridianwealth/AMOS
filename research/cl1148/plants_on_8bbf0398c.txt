@@ -1,0 +1,30 @@
+FF....                                                                   [100%]
+================================== FAILURES ===================================
+___________ test_plant_cl245_takes_its_984_budget_from_its_solo_run ___________
+
+    def test_plant_cl245_takes_its_984_budget_from_its_solo_run():
+        r = _solo()[CL245]
+        assert r["verdict"] == "RED" and r["seconds"] == 3823.0
+>       assert G.GATE_BUDGETS_S.get(CL245) == math.ceil(G.BUDGET_MULTIPLE * r["seconds"]) == 11469
+E       AssertionError: assert None == 11469
+E        +  where None = <built-in method get of dict object at 0x0000020B4537F080>('scripts/mc_cl245_weekly_cadence.py')
+E        +    where <built-in method get of dict object at 0x0000020B4537F080> = {'scripts/mc_adopt_under_cooldown.py': 8219, 'scripts/mc_cl1035_parked_release.py': 8025, 'scripts/mc_cl172_retire_option.py': 10996, 'scripts/mc_cl226_inflight_poll.py': 12300, ...}.get
+E        +      where {'scripts/mc_adopt_under_cooldown.py': 8219, 'scripts/mc_cl1035_parked_release.py': 8025, 'scripts/mc_cl172_retire_option.py': 10996, 'scripts/mc_cl226_inflight_poll.py': 12300, ...} = G.GATE_BUDGETS_S
+E        +  and   11469 = <built-in function ceil>((3 * 3823.0))
+E        +    where <built-in function ceil> = math.ceil
+E        +    and   3 = G.BUDGET_MULTIPLE
+
+tests\test_cl1148_accepted_red_budget.py:42: AssertionError
+________ test_plant_cl245s_budget_rests_on_an_accepted_red_read_whole _________
+
+    def test_plant_cl245s_budget_rests_on_an_accepted_red_read_whole():
+        """The budget is given BECAUSE the RED is accepted: the whole output's clauses are exactly the entry's."""
+>       assert CL245 in G.GATE_BUDGETS_S
+E       AssertionError: assert 'scripts/mc_cl245_weekly_cadence.py' in {'scripts/mc_adopt_under_cooldown.py': 8219, 'scripts/mc_cl1035_parked_release.py': 8025, 'scripts/mc_cl172_retire_option.py': 10996, 'scripts/mc_cl226_inflight_poll.py': 12300, ...}
+E        +  where {'scripts/mc_adopt_under_cooldown.py': 8219, 'scripts/mc_cl1035_parked_release.py': 8025, 'scripts/mc_cl172_retire_option.py': 10996, 'scripts/mc_cl226_inflight_poll.py': 12300, ...} = G.GATE_BUDGETS_S
+
+tests\test_cl1148_accepted_red_budget.py:47: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1148_accepted_red_budget.py::test_plant_cl245_takes_its_984_budget_from_its_solo_run
+FAILED tests/test_cl1148_accepted_red_budget.py::test_plant_cl245s_budget_rests_on_an_accepted_red_read_whole
+2 failed, 4 passed in 1.31s
