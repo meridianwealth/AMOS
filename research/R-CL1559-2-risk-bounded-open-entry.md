@@ -186,3 +186,65 @@ in 750~~ 1 entry in 370 to 1 in 750 *(corrected 2026-12-24, session A3: 0.13% to
 nothing measurable while stopping a big gap from eating a thin trade. When a strategy declares a
 stop, the cap tightens to a share of that stop, a share you would rule then. Adopt it?"*
 **Default if unanswered:** O0, today's market-on-open, unchanged.
+
+## 4. Step 4: pre-registration of the R-CL1559-2 gate (before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration.** Written and committed before
+**scripts/mc_cl1559_2_vol_cap.py** exists. The gate is then committed alone and run once.
+
+**The arms**, each a pure function of (side, decision price d, sigma_20, opening price o, the
+h-session closes, tick t):
+* **V4 (recommended):** a BUY fills at o iff o <= L, with L = floor(d x (1 + min(4 x sigma_20, 0.20)) / t) x t.
+  A BUY with sigma_20 not finite and positive, or with fewer than 21 closes, is REFUSED (no fill,
+  counted apart from misses). A SELL fills at o always.
+* **O0:** every order fills at o.
+* **O1':** as V4 with the cap fixed at 0.20.
+* **V3 and V5:** as V4 at k = 3 and k = 5.
+
+**The store** is step 1's: the live tree's `data/cache/*_ohlcv.csv` for T2's roster (27 of 34
+series with an OHLCV cache) and the five declared auction listings, on the adjusted basis. W is
+the last 500 entries per roster series, H the 500 before, D the declared set's last 1,000. Step 1
+read all three, so **none is a holdout**, and the gate checks k on the store it was read from.
+That is named as this design's chief weakness.
+
+**Plants, on seeds 1559 and 20261224 and one fresh seed recorded at the run:** 3,000 rows drawn
+per seed from W. On each, the open is replaced by d x (1 + g):
+* g = 6 x sigma_20 and g = 10 x sigma_20 (a gap beyond the trade's own risk, each capped at 0.19
+  so the plant tests V4 and not the outer limit);
+* g = 0.25 (beyond the outer limit);
+* g = 2 x sigma_20 (an ordinary gap the cap must let through: the twin);
+* g = -0.25 on a SELL (an exit into a crash).
+
+Each runs on ticks t in {0.01, 0.005, 0.0001}. Two fail-closed plants per seed: sigma_20 set to
+0, and to NaN.
+
+**Hypotheses, on V4:**
+* **H1 (cost):** on the real rows, V4's net cost against O0 (forgone open-to-close return minus
+  the overpayment avoided, summed over misses, per entry) is at most +0.5 bp per entry at h = 5
+  and at h = 20, in each of W, H and D. **Materiality, chosen a priori** (step 3): one tenth of
+  R-CL1510-1's 5 bp cost-reading tick.
+* **H2 (the bound):** on every real row and every plant, no V4 BUY fills above d x (1 + min(4 x
+  sigma_20, 0.20)). Every 6-sigma, 10-sigma and +25% plant is a miss. Every 2-sigma plant fills.
+  L lies in (cap - t, cap] on every tick.
+* **H3 (exits fill):** V4 fills 100% of SELLs, real and planted.
+* **H4 (fail closed):** every sigma = 0 and sigma = NaN plant is REFUSED, never filled.
+
+**Each competing arm must turn ITS hypothesis red:** O0 reds H2 (it fills the 6-sigma and +25%
+plants). O1' reds H2 (it fills the 6-sigma plants, all below 0.19). V3 reds H1 on D (step 1 read
++0.93 bp at h = 20).
+
+**Decision rule, fixed now:** GREEN iff V4 holds H1 (W, H and D, both horizons), H2 (every seed
+and tick), H3 and H4, AND each competing arm reds its named hypothesis. Then V4 is presented as
+recommended. Any failure is RED, and the recommendation returns to step 3 with the failing figure.
+
+**Counted trials:** step 1 read 11 arms (O1' and V(k, n) for k in 1..5, n in {20, 60}) at three
+horizons on W, H and D, exploratory, and they are counted as those 11. This gate's run is its
+counted run 1. V5 is reported and not required to fail.
+
+**What the gate cannot test, stated now:**
+* the real strategies' entries: every day is read as an entry, as in step 1;
+* the venue's acceptance of LMT + OPG per contract: read at the send, refusing when unread
+  (R-CL1559-1);
+* the official opening cross against the vendor's daily open (R-CL1559-1).
+
+**Record:** `artifacts/mc_cl1559_2_vol_cap.json`, through `gate_report.write_record`.
