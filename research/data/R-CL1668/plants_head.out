@@ -1,0 +1,12 @@
+E         
+E         Left contains 1 more item:
+E         {'F99-PLANTED': [['711'], ['286']]}
+E         Use -v to get more diff
+
+tests\test_cl1668_moved_founder.py:108: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1668_moved_founder.py::test_red_plant_founder_moved_out_and_repointed_reads_no_mismatch
+FAILED tests/test_cl1668_moved_founder.py::test_red_plant_one_founder_of_many_moved_out
+FAILED tests/test_cl1668_moved_founder.py::test_a_departed_founder_left_in_founded_on_still_reads_as_a_mismatch
+FAILED tests/test_cl1668_moved_founder.py::test_a_join_after_a_repoint_does_not_widen_the_founding_set
+4 failed, 2 passed in 1.81s

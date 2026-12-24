@@ -1,0 +1,190 @@
+{
+  "I6_hermetic": true,
+  "gate": "mc_cl505_mechanism_reading",
+  "live": {
+    "I5": true,
+    "P6_mismatches": 159,
+    "P6_red": true,
+    "clusters": 328,
+    "commits": 844,
+    "founded_on_mismatch": {},
+    "not_in_history": [],
+    "prefix_accepted": true,
+    "written_for_folded_oracle": [
+      "F01-JUDGE-VALIDATION-SET",
+      "F02-GATES-THAT-CANNOT-FAIL",
+      "F04-SHAPE-MAP-COVERAGE",
+      "F104-NO-BACKUP",
+      "F107-CODE-IDENTITY",
+      "F108-ENVIRONMENT-PINS",
+      "F109-ADOPT-AUTHORITY",
+      "F118-RELEASE-GATE-CLEARING",
+      "F119-S28-RELEASE-FLOW",
+      "F121-AGENT-LAW-HOOKS",
+      "F13-BREADTH-AND-THEME",
+      "F139-SUITE-TIME-ONE-RUNNER",
+      "F140-CLOSE-COST",
+      "F182-LIVE-DISK-UNWATCHED",
+      "F20-HEALTH-ESTATE",
+      "F203-ARCH-RATIFICATIONS-UNRULED",
+      "F22-HARNESS-HYGIENE",
+      "F249-ASK-READINESS-UNREADABLE-NO-CURE",
+      "F268-LIVE-ORDER-PATH-RESIDUE",
+      "F27-FAULT-INTAKE",
+      "F28-LIVE-PATH-RESIDUE",
+      "F283-ROUTER-MATURATION-UNREACHABLE",
+      "F35-SITTING-RULING-ROUTE",
+      "F357-S1-BOOK-INPUT-RECORDS",
+      "F50-PASS-CANNOT-BE-REVOKED",
+      "F68-FORWARD-COST-BASIS",
+      "F72-FILL-CAPTURE-UNSCHEDULED",
+      "F79-VENUE-FILL-FIELDS",
+      "F85-US-REALTIME-ENTITLEMENT"
+    ],
+    "written_for_folded_tool": [
+      "F01-JUDGE-VALIDATION-SET",
+      "F02-GATES-THAT-CANNOT-FAIL",
+      "F04-SHAPE-MAP-COVERAGE",
+      "F104-NO-BACKUP",
+      "F107-CODE-IDENTITY",
+      "F108-ENVIRONMENT-PINS",
+      "F109-ADOPT-AUTHORITY",
+      "F118-RELEASE-GATE-CLEARING",
+      "F119-S28-RELEASE-FLOW",
+      "F121-AGENT-LAW-HOOKS",
+      "F13-BREADTH-AND-THEME",
+      "F139-SUITE-TIME-ONE-RUNNER",
+      "F140-CLOSE-COST",
+      "F182-LIVE-DISK-UNWATCHED",
+      "F20-HEALTH-ESTATE",
+      "F203-ARCH-RATIFICATIONS-UNRULED",
+      "F22-HARNESS-HYGIENE",
+      "F249-ASK-READINESS-UNREADABLE-NO-CURE",
+      "F268-LIVE-ORDER-PATH-RESIDUE",
+      "F27-FAULT-INTAKE",
+      "F28-LIVE-PATH-RESIDUE",
+      "F283-ROUTER-MATURATION-UNREACHABLE",
+      "F35-SITTING-RULING-ROUTE",
+      "F357-S1-BOOK-INPUT-RECORDS",
+      "F50-PASS-CANNOT-BE-REVOKED",
+      "F68-FORWARD-COST-BASIS",
+      "F72-FILL-CAPTURE-UNSCHEDULED",
+      "F79-VENUE-FILL-FIELDS",
+      "F85-US-REALTIME-ENTITLEMENT"
+    ]
+  },
+  "planted": {
+    "11": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 168,
+          "NO_OPEN_ROWS": 105,
+          "WRITTEN_FOR_FOLDED": 27
+        },
+        "worlds": 300
+      }
+    },
+    "20261224": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 169,
+          "NO_OPEN_ROWS": 96,
+          "WRITTEN_FOR_FOLDED": 35
+        },
+        "worlds": 300
+      }
+    },
+    "505": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 174,
+          "NO_OPEN_ROWS": 93,
+          "WRITTEN_FOR_FOLDED": 33
+        },
+        "worlds": 300
+      }
+    }
+  },
+  "plants": {
+    "P1": {
+      "off": {
+        "I1": 27,
+        "I2": 0,
+        "I3": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P2": {
+      "off": {
+        "I1": 0,
+        "I2": 149,
+        "I3": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P3": {
+      "off": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 27
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P4": {
+      "off": {
+        "I1": 0,
+        "I2": 195,
+        "I3": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    }
+  },
+  "seeds": [
+    11,
+    505,
+    20261224
+  ],
+  "verdict": "GREEN - 3 seed(s), 4 plant(s) run"
+}

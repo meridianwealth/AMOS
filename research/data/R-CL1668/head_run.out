@@ -1,0 +1,10 @@
+seed 11: {'worlds': 300, 'off': {'I1': 0, 'I2': 0, 'I3': 0}, 'truth_words': {'DESCRIBES_OPEN': 168, 'NO_OPEN_ROWS': 105, 'WRITTEN_FOR_FOLDED': 27}}  deterministic True
+seed 505: {'worlds': 300, 'off': {'I1': 0, 'I2': 0, 'I3': 0}, 'truth_words': {'NO_OPEN_ROWS': 93, 'DESCRIBES_OPEN': 174, 'WRITTEN_FOR_FOLDED': 33}}  deterministic True
+seed 20261224: {'worlds': 300, 'off': {'I1': 0, 'I2': 0, 'I3': 0}, 'truth_words': {'NO_OPEN_ROWS': 96, 'DESCRIBES_OPEN': 169, 'WRITTEN_FOR_FOLDED': 35}}  deterministic True
+plant P1: RED {'I1': 27, 'I2': 0, 'I3': 0}
+plant P2: RED {'I1': 0, 'I2': 149, 'I3': 0}
+plant P3: RED {'I1': 0, 'I2': 0, 'I3': 27}
+plant P4: RED {'I1': 0, 'I2': 195, 'I3': 0}
+live: 328 clusters over 844 commits; mismatch 2, not in history []; written-for-folded tool 29 oracle 28; I5 False; P6 RED True (160 clusters); door prefix accepted False
+I6 hermetic: True
+RED - 3 seed(s), 4 plant(s) run

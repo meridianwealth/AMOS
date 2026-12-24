@@ -1,0 +1,7 @@
+bringing up nodes...
+bringing up nodes...
+
+......................                                                   [100%]
+22 passed in 8.94s
+focused (test-select-5 direct): 2 test file(s) for 2 changed path(s)
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

@@ -176,9 +176,28 @@ def _git(*a):
                           check=True).stdout.decode("utf-8", "replace")
 
 
+def _advance(state, key, rows, mech):
+    """One commit's step of the founding replay (CL-1668). A formation or a
+    mechanism rewrite founds the cluster on the rows it then holds. Otherwise
+    a founder that LEFT the cluster (a move-out: F85's CL-286, F360's CL-1524)
+    leaves the founding set too, and where every founder has left the set is
+    re-pointed to the rows that remain (the map's rule, e.g. F85's note:
+    'founded_on re-pointed to CL-711, the first remaining row'; any non-empty
+    prefix of them is accepted by `live_compare`). A join never widens it."""
+    s = state.get(key)
+    if s is None or s[1] != mech:
+        state[key] = (rows, mech)
+        return
+    kept = tuple(r for r in s[0] if r in rows)
+    if kept != s[0]:
+        state[key] = (kept or rows, mech)
+
+
 def history_founding():
-    """Each cluster's rows at its formation commit, or at the last commit that
-    rewrote its mechanism text (whitespace aside). Written here, from git."""
+    """Each cluster's founding rows replayed from git: its rows at its
+    formation commit, or at the last commit that rewrote its mechanism text
+    (whitespace aside), less any founder that later left the cluster
+    (`_advance`). Written here, from git."""
     log = [l.split() for l in _git("log", "--reverse", "--format=%H", "HEAD", "--",
                                    "tools/fold_clusters.py").split("\n") if l.strip()]
     state = {}
@@ -197,9 +216,7 @@ def history_founding():
                 mech = " ".join(ast.literal_eval(kw["mechanism"]).split())
             except Exception:
                 continue
-            s = state.get(key)
-            if s is None or s[1] != mech:
-                state[key] = (rows, mech)
+            _advance(state, key, rows, mech)
     return {k: v[0] for k, v in state.items()}, len(log)
 
 
@@ -207,7 +224,9 @@ def live_compare(clusters, founding, live, reading):
     """I5 over one map. The door writes one row at a time, so a draft that
     forms a cluster and joins a second row in ONE commit leaves `founded_on`
     a non-empty PREFIX of the rows that commit shows (F133's shape): that is
-    finer than git can see, never a disagreement. Anything else is one."""
+    finer than git can see, never a disagreement. Anything else is one,
+    including a `founded_on` that still names a founder which has left the
+    cluster: `history_founding` drops it (CL-1668)."""
     mismatch, oracle_stale = {}, []
     for c in clusters:
         hist = founding.get(c.key)
