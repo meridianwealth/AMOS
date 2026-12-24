@@ -135000,6 +135000,8 @@ RULINGS: none yet. No ruling raised or self-resolved.
 
 LEFTOVERS:
 * `BucketModel` fitted its buckets at 80 bps whatever cost it was built with: built 869a2ce7 and 4f561edf. `FIXED CL-1236`
-* The bucket t-statistics' IID SEM over overlapping windows: logged, handed to A11. `LOGGED CL-1694`
+* The bucket t-statistics' IID SEM over overlapping windows: logged, handed to A11. ~~`LOGGED CL-1694`~~ `CL-1694`
 
 FILES. 869a2ce7: `adaptive_apex/research/bucket_model.py`, `adaptive_apex/research/calibration_dataset.py`, `tests/test_cl1236_bucket_model_cost.py` (new), `research/R-CL1236-bucket-model-cost.md` (new), `research/data/R-CL1236/`. Vault 7f0e2068: `05-build/open-items.md` (CL-1236 FIXED, CL-1694 row). 4f561edf: the same three code and test files, the note, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1694 door lines), `research/data/R-CL1236/`. This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1236).
+
+*Dated correction, 2026-12-24 (session A5): the second LEFTOVERS line above carried the tag `LOGGED CL-1694`, which is struck in place and re-written as the bare `CL-1694` tag. `tools/handoff_check.py` check L read it as untagged: `LOGGED` is not one of addendum 700's tags (`FIXED CL-n`, `RULING CL-n`, `CL-n`, `LIMIT`). The claim is unchanged: CL-1694 is logged through the door, cluster F361-CALIBRATION-T-OVERLAP, owner A11. Nothing else moves.*
