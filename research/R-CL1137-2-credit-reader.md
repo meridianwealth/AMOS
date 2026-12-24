@@ -78,3 +78,45 @@ form would steer 18 patches from 3 to 5 noisy numbers.
 
 **What every option shares.** None can move budget on evidence until the hand-off-to-paper rate
 rises. The design question Hussain asked can be answered, and the answer has to say this.
+
+## 2. Step 2 — graded sources on steering an allocator from sparse, delayed, noisy credits (session A2, 2026-12-24)
+
+**Four-step: step 2 of 4**
+
+The sources were read by a research leg (Claude subagent, 2026-12-24). Each FULL TEXT was read through
+ar5iv's HTML rendering, because the fetcher could not decode the arXiv PDFs. Coverage is partial where
+stated, and section numbers were not checked against the PDFs. Grades: A peer-reviewed and replicated;
+B practitioner-measured, self-published by someone selling something (what is named); C marketing or
+anecdote; E worth pre-registering.
+
+| # | Source | Grade | Finding used, with its place | Scope against our case |
+|---|---|---|---|---|
+| S1 | Joulani, Gyorgy, Szepesvari, "Online Learning under Delayed Feedback", ICML 2013, arXiv 1306.0686 | A | Delayed-UCB1 regret: the undelayed bound plus the sum of Delta_i E[G*_i,n], where G* counts outstanding feedbacks (Theorem 7; Lemma 2 for i.i.d. delays). *"delay increases the regret in a multiplicative way in adversarial problems, and in an additive way in stochastic problems."* | Asymptotic and stationary, with many outcomes. Silent on about 5 rewards a quarter, and on arms that may not differ. Regret is not inference. |
+| S2 | Russo, Van Roy, Kazerouni, Osband, Wen, "A Tutorial on Thompson Sampling", arXiv 1707.02038 (Foundations and Trends in ML) | A | Batched updates suit TS, but it learns more slowly because the posterior is updated only after the batch (section 6.4). Misspecified priors raise regret (section 6.1, Fig. 6.2). *"TS is a poor choice for problems where learning does not require active exploration"*, with financial backtesting as the example (section 8.2.1). | Read to 200,000 of 260,987 characters; sections 6.2 and 8.2.3 not read in full. No figure for very low signal-to-noise. |
+| S3 | Armstrong, Kolesár, Plagborg-Møller, "Robust Empirical Bayes Confidence Intervals", arXiv 2004.03448, Econometrica 2022 | A | The EB weight is w = mu2 / (mu2 + sigma_i^2) (section 3.1), so mu2 = 0 shrinks every unit fully to the mean. The moment estimate is truncated below at a strictly positive term *"to avoid small-sample coverage issues when μ2 and κ are near their theoretical lower bounds"* (Remark 3.4). *"The potential undercoverage is increasing in the degree of shrinkage"* (section 1); a parametric 95% EB interval can cover only 74% (section 2). | Normal means with known variances, and asymptotics in many units; we have 3 credited patches of 18. Read to 100,000 of 184,967 characters. |
+| S4 | Nie, Tian, Taylor, Zou, "Why Adaptively Collected Data Have Negative Bias", arXiv 1708.01977, AISTATS 2018 | A | **Argues against any adaptive reader on inference grounds.** Under its Exploit and IIO conditions, E[sample mean] <= the true mean (Theorem 1), for UCB, greedy and epsilon-greedy (Proposition 1) and Thompson sampling (Appendix H): *"then the sample mean of the collected data is negatively biased as an estimator for the true mean"*. Remedies: data splitting (*"unbiased but suffers larger MSE because it ignores half of the samples"*), randomised decisions with known probabilities, and a conditional MLE. | Sign only; the size under our delays is not given. |
+
+**NOT USED.**
+- Brown 2008, "In-season prediction of batting averages" (arXiv 0803.3697): NOT USED, full text not
+  available (ar5iv conversion failed, the PDF did not decode, the Project Euclid page came back empty).
+- Efron, Large-Scale Inference; Efron & Morris 1975; Chapelle & Li 2011; Kasy & Sautmann 2021: NOT
+  USED, not fetched.
+
+**What the sources settle, and what they leave to us.**
+1. **An EB reader is a no-op at tau^2 <= 0, by construction (S3 section 3.1).** RD2's P(mean > 0) is
+   then the same for every patch, so its multiplier is the same everywhere. That is the self-gating of
+   step 1. S3's caution is the converse: near that boundary, a TRUNCATED estimate keeps a small
+   positive weight, so a small tilt survives. Its intervals undercover, worst as shrinkage grows.
+2. **RD1 is not self-gating.** Its n/(n+4) shrink is a priori and does not depend on the spread, so it
+   tilts on noise. This is our derivation; it follows from S3's weight formula.
+3. **Delay is not the binding problem (S1): it adds to regret, it does not multiply it.** The count of
+   rewards is the problem, and no source read bounds behaviour at about 5 rewards a quarter.
+4. **Thompson sampling (RD3) is argued against by its own tutorial** wherever outcomes can be learned
+   without active exploration (S2 section 8.2.1), and by the estate's settled S8 choice of SW-UCB.
+5. **Any adaptive reader biases the very credits it reads downward, worst for the patches it starved
+   (S4).** That is the case for keeping part of the budget assigned with known probabilities. The
+   R-CL1652-1 control (35% uniform, logged, 588d2d9c) already does exactly that for creation's
+   looks. A reader should leave the control untouched, and the control's own credits are the unbiased
+   comparison.
+6. **No source supplies the "about 13 outcomes" of RD4.** It stays what A13 recorded: our own
+   exploration (grade D), never a pre-registered bar.
