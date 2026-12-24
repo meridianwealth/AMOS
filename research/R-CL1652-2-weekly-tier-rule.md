@@ -236,3 +236,65 @@ anecdote; E worth pre-registering.
 - **An existing module it duplicates:** none (step 1's inventory). It sits in `learning_control` beside
   `conditional_p`. It shares Ville's inequality with `eb_width`, not its estimator (that one is a
   bounded mean).
+
+## 4. Step 4 — pre-registration, committed alone before the engine, the gate and any run (session A2, 2026-12-24)
+
+**Four-step: step 4 of 4 (pre-registration)**
+
+**What is built first, unwired.** In `adaptive_apex/health/learning_control.py`, pure functions beside
+`conditional_p`, called by nothing on the sweep's path or the weekly report:
+- `find_factor(rho, s, learned)`: the per-find factor of step 2 (point 1).
+- `EProcess`: a running mixture over a rho grid, updated one find at a time with that week's s. It
+  exposes `works()` and `harms()` (each side's mixture at or above 1 / ALPHA_SIDE), and
+  `meets(rho_min)` / `below(rho_min)` (the one-sided tests of H0: rho at or below rho_min, and H0: rho
+  at or above rho_min, each a mixture over the grid points on the far side of rho_min, against
+  rho_min).
+- `next_tier(c, state, rho_min)`: R's rule. It steps down one tier on `meets`, holds otherwise, and
+  never goes below the floor.
+- The constants, each with its basis: `TIERS = (0.35, 0.20, 0.10, 0.05)` (0.35 is Hussain's, addendum
+  2039; the rest a priori, halving towards a 0.05 floor); `RHO_GRID = (1.5, 2, 3, 5, 10)` (a priori,
+  step 3); `ALPHA_SIDE = 0.025` (ALPHA split two ways).
+
+**Gate:** `scripts/mc_r_cl1652_2_tier.py`, committed alone after the engine and before any scored run.
+Same path: `learning_control.EProcess`, `next_tier`, `conditional_p`.
+
+**World (grade D where measured, E where chosen).**
+- Weekly. 156 weeks (three years; E). 2,000 replicates a cell (E).
+- The learned arm's find rate is lambda a week at full looks; the control's is lambda / rho a week at
+  full looks. In a week at learned share s, learned finds ~ Poisson(s lambda), control finds ~
+  Poisson((1 - s) lambda / rho).
+- **lambda = 0.222 (D: m1.out, today) and 1.15 (D: R-CL1652-1's gate pace, 3.46 a 21-day phase,
+  scaled to a week).** The first is the headline; the second shows the rule at the earlier pace.
+- **rho in {1 (W0), 1.5, 2, 3, 5, 10}** (E: the grid's span).
+- **Reversal (Wr):** rho 3 for 52 weeks, then 1/3 (E: learning turns harmful).
+
+**The engines.**
+- **R:** `EProcess` read every week; tiers by `next_tier` with rho_min = 1.5, also reported at 1.25 and
+  2.
+- **O1 (the RED):** each week, the cumulative `conditional_p` in each direction at 0.025. The first
+  crossing is a verdict and it steps down.
+- **F (a comparator, not a rule):** one exact conditional read at week 156, at 0.025 a side, at a fixed
+  s = 0.65. It is the power a single fixed-horizon test has; the gap to R is R's price for weekly reads.
+- **Adversarial tiers (validity only):** under W0, s each week is 0.95 if the newest find was learned,
+  else 0.65. That is a data-chosen share built to break a test that assumes a fixed share.
+
+**Criteria, fixed now.**
+- **(a) REQUIRED, every seed.** Under W0, at both lambdas, with R's own tiers and with the adversarial
+  tiers: the share of replicates where R ever reads WORKS is at most 0.025 + 3 standard errors
+  (3 x sqrt(0.025 x 0.975 / 2000) = 0.0105, so 0.0355). The same bound applies to HARMS, and to `meets(1.5)`
+  when the true rho is 1.5 (the supermartingale claim of step 2, point 5).
+- **(b) THE RED, every seed.** O1's share ever reading WORKS under W0 at lambda 1.15 is above 0.05.
+  If O1 is not caught, the gate cannot tell a valid rule from an invalid one, and the run is void.
+- **(c) REPORTED, not pass or fail.** For R at each (lambda, rho): P(first step down by weeks 52, 104
+  and 156), the median week of the first step down, the share of control looks over three years, and
+  F's power at week 156. Under Wr: P(HARMS by week 104), and the median week.
+- **Outcome.** PASS if (a) and (b) hold on every seed. FAIL otherwise: R is not offered, and the note
+  returns to step 3.
+
+**Seeds.** Fixed 1652 and 2039; fresh = the run day as YYYYMMDD. One counted run. A crash-only smoke on
+seed 0 with 20 replicates may precede it, and is stated if run.
+
+**What would change the recommendation.** If (a) fails, R is unsound and is withdrawn. If (a) holds and
+(c) shows no step down by week 156 at rho 5 and lambda 0.222, the ask says plainly that on today's
+counts the tiers will not move for three years whatever the rule, and offers the secondary read's
+question (step 3, ask 3) in that light.
