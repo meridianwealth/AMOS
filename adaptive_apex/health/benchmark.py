@@ -4512,6 +4512,9 @@ FAULT_CLASS: Dict[str, str] = {
     # edge_decay material flag recorded on judged rows is ~40% noise at
     # development lengths, unmarked
     "CL-1688": "K16",
+    # the ask tier assumes free text from the configured chat; the configured
+    # chat is a privacy-mode group, and a DM is dropped as foreign, silently
+    "CL-1689": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

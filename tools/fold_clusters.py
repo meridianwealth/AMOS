@@ -1162,7 +1162,7 @@ CLUSTERS = (
     Cluster(
         key="F78-ASK-TIER-RATCHET",
         mechanism="the ask tier's standing ratchet (ruling e) cannot leave COMMANDS: its only re-earn path needs ratings the stood-down gate prevents",
-        rows=("270",),
+        rows=("270", "1689"),
         founded_on=("270",),
         files=("adaptive_apex/alerts/ask.py", "adaptive_apex/alerts/telegram.py", "scripts/loop_alerts.py"),
         tier=2,
