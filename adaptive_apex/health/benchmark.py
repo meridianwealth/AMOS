@@ -4515,6 +4515,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the ask tier assumes free text from the configured chat; the configured
     # chat is a privacy-mode group, and a DM is dropped as foreign, silently
     "CL-1689": "K05",
+    # no pre-registered weekly rule moves the learning/control split on
+    # evidence
+    "CL-1691": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
