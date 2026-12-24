@@ -4414,6 +4414,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1651": "K00:design",
     # no no-learning control measures whether paper credit improves creation
     "CL-1652": "K00:design",
+    # the drill store is written nightly and read by no health question, so an
+    # overdue or failed drill turns nothing AMBER
+    "CL-1653": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

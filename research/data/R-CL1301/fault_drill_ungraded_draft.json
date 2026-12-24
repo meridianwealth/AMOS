@@ -1,0 +1,13 @@
+{
+ "fault": "**[HEALTH]** No health question grades MX-08's quarterly kill drill: the drill's rows in `data/health/adversarial_runs.jsonl` are written (now by the nightly, CL-1301) and read only by the L report's calendar line, so a drill that stops firing again, or one that FAILS a leg, turns nothing AMBER and reaches no alert; the gap CL-1301 closed (the drill silently never ran for 99 days) can recur without anything noticing",
+ "where": "`adaptive_apex/health/scheduled_drills.py` (`drill_due`, `last_drill`: the due rule and the store read, with no receipt), `scripts/run_health_checker.py` (calls `run_nightly_hooks` and only prints its lines), `amos_health_checker_v10.yaml` (no question reads the drill store)",
+ "today": "`run_nightly_hooks` returns lines such as `quarterly kill drill: FAIL (...); failed legs: latch` and the nightly prints them; `reporting/l_emitter._cal` shows the last drill and next due date. No CheckReceipt is produced, so the freeze board, the alerts and the fix loop never see an overdue or failed drill",
+ "evidence": "read 2026-12-24 by session A3 at 2063f3fb while building CL-1301 (research/R-CL1301-kill-drill-schedule.md, LEFTOVERS; ledger addendum 2002): `grep -n -i 'kill.drill|kill_drill|MX-08|adversarial_runs'` over `amos_health_checker_v10.yaml` and `adaptive_apex/health/*.py` finds no question or checker reading the store, outside the new hook module itself. Before CL-1301 the drill went unrun from 2026-09-16 to 2026-12-24 (due 2026-12-15) and nothing flagged it",
+ "why": "an emergency stop is evidence only while its drill is current and passing; a drill whose lapse or failure is printed to a log nobody reads is the same assumption CL-1301 removed, one step further down (RTS 6 Art. 14(4) and 16(4): kill and contact arrangements are periodically tested; MX-08 quarterly)",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K07",
+ "class_comment": "the drill store is written nightly and read by no health question, so an overdue or failed drill turns nothing AMBER",
+ "owner_module": "adaptive_apex/health/scheduled_drills.py",
+ "cluster": "F20-HEALTH-ESTATE"
+}
