@@ -134494,6 +134494,8 @@ FILES. `adaptive_apex/alerts/inbound.py` (new), `adaptive_apex/alerts/telegram.p
 `research/R-CL1689-inbound-drops.md`, `research/data/R-CL1689/`, vault `05-build/open-items.md` (CL-1689
 cell), `MILESTONE_LEDGER.md` (this addendum).
 
+*Dated note, 2026-12-24 (session A6, F78 / CL-1689):* fix_blast on `fc55bf4a7` (`py -3.14 scripts/fix_blast.py --commit fc55bf4a7`, record `artifacts/fix_blast/cl1689_2026-12-24.json`): 0 moved beyond noise, 0 appeared, 0 vanished, 1 set aside: HC.governance.assignments.REOPENED.F145-ALERT-TESTS-LIVE-PLANTS, SKIPPED to ABSENT, coupled to live state, not to the code. Also, as relayed by amos-assistant (W6 recorded): Hussain applied cure (a) at about 13:00Z, disabling privacy mode and re-adding the bot, and getMe now reads can_read_all_group_messages True. That is why the asks at 12:57 and 12:58 came through. So the privacy-mode cause is CURED at the source. The build's probe will record free_text_reachable True once the alerts loop runs this code, and its alert stays armed for any return of either cause.
+
 ## Addendum 2042 — D1 WIRED: the return router routes the two-month, own-bars, confidence-weighted credit Hussain ruled in addendum 2037; the recorded-leg maturity (W0) stays as a shadow (F283 / CL-1651, session A2, worktree wt-A2; 2026-12-24)
 
 *Session A2, worktree wt-A2. The act addendum 2037 ruled ("yes. now weighting and time on paper is fine"), the second of its two LEFTOVERS. The first, the no-floor variant, is recorded by the dated note under 2037: the floor stays.*

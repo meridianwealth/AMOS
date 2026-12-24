@@ -1,0 +1,45 @@
+{
+ "after": "fc55bf4a7",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4070.1,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4034.3,
+  "stderr_tail": ""
+ },
+ "after_sha": "fc55bf4a7",
+ "appeared": [],
+ "base": "fc55bf4a7^",
+ "base_sha": "704bb9678",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision fc55bf4a7",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4065.8,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/alerts/inbound.py",
+  "adaptive_apex/alerts/rules.py",
+  "adaptive_apex/alerts/telegram.py",
+  "scripts/loop_alerts.py",
+  "tests/test_cl1689_inbound_drops.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 775,
+ "questions_before": 776,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {
+  "HC.governance.assignments.REOPENED.F145-ALERT-TESTS-LIVE-PLANTS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}
