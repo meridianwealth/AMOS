@@ -135120,3 +135120,39 @@ FILES. `scripts/mc_f168_falling_rule.py` (`R24`, docstring); `tests/test_cl1591_
 `research/R-CL1591-mc-f168-r24-dict.md`; `research/cl1591/`; `artifacts/fix_blast/2026-12-24_00174aed-wt.json`;
 `research/cl1609/` (CL-1609's landing records and settle helper); `MILESTONE_LEDGER.md` (this addendum); vault
 `05-build/open-items.md` (CL-1591's Status cell).
+
+## Addendum 2062 — F309 / CL-1358 BUILT: a torn label or learning input no longer stops the whole T1 paper book; the legs step, the label reads absent with why, and the tester pages it under an error-named field (session A10, worktree wt-A10; 2026-12-24)
+
+**Context.** Session A10, F309-T1-COMMON-MODE-INPUTS, dispatched from batch B-2026-12-24a. `scripts/fix_loop.py take CL-1358` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row. The note carries the drill's sections: `research/R-CL1358-t1-label-isolation.md`.
+
+**THE GAP (R3).** `scripts/t1_paper_run.py` `main` read `data/prospecting/bucket_cut_v1.json` with a bare `json.loads` and `data/loop_state/bg_passes.jsonl` through the strict reader, and built the F25 `RunningScoreLedger`, all outside any guard, beside two records (`_record_consumed`, `_record_inputs`) whose docstrings say they *"must not stop a paper step"*. These inputs feed only telemetry labels and the period row's `learning` block; the row's ablation changed 0 of 43 decisions without them. Yet one torn file or one raising wire stopped all 43 legs (the row's replay), so every strategy's book date was lost at once until a person repaired a store another loop owns.
+
+**BUILT.**
+- `t1_paper_run.label_read(errors, name, read, absent)`: a label or learning read, isolated. On a raise the error goes into `errors[name]`, is printed, and `absent` is returned. `main` uses it for the bucket cut, bg_passes, the F25 ledger, and the three per-strategy learning wires (`rate_for`, `ledger_update`, `composition_for`). A failed label reads ABSENT, never as a default that looks like a measurement: `membership_version: "unread"`, `rate: None`, `{"unread": why}`.
+- `blocked_snapshot_t1.json` carries `label_errors` (empty on a clean run).
+- `loop_tester.t1_label_errors(on)` reads this cycle's snapshot only, and `one_cycle` writes `t1_label_errors` onto the progress row when it is non-empty. `health/loop_error.error_fields` reads any `*_errors` field, so `alerts.rules.loop_recorded_error` (F211 / CL-1248) pages it after RUN_FLOOR cycles. No new rule; `t1_rc` stays 0 because no leg was lost.
+- PROTECTIVE inputs (the registry, T0 pins, screening register) are untouched and still halt the book when torn.
+
+**What the mechanism does that the check does not require:** each failed label is marked absent with its reason on the row it would have filled; one strategy's wire failure no longer stops the strategies after it; the degraded run stays observable (snapshot, progress row, page) although it exits 0.
+
+**MEASURED (live tree, read-only, 2026-12-24; evidence@b0eeceefc2f8:data/loop_state/bg_passes.jsonl).** The cut parses (ebkt-2026-10-01, 185 members). bg_passes reads 57 rows, 0 unreadable. `data/tester/loop_run.log` has 2,345 lines and 0 `UnparsableRow`/`JSONDecodeError` lines. The defect is latent; the consequence is the row's 2026-12-10 replay (n = 1 window, 43 legs).
+
+**PROOF.**
+- `tests/test_cl1358_t1_label_isolation.py`: 12 collected (6 plants, 6 twins), end to end through `main`. On f43cee9f9: 11 failed and 1 passed (the protective twin). The six plants raised out of `main` (JSONDecodeError, UnparsableRow, the planted RuntimeError); see `research/cl1358/plants_on_head.txt`. After the build: 12 passed.
+- Neighbours (56 files naming `t1_paper_run`, `loop_tester` or `loop_recorded_error`): 927 collected, 926 passed, 1 failed, 4 deselected.
+- Focused (`tools/suite_time.py focused --run`, 3 changed paths, 55 files): 924 collected, 923 passed, 1 failed (`research/cl1358/focused_after.txt`). Live lane: 2 collected, 2 passed.
+- The one failure in both runs is a PEER's: `test_cost_registry_conformance::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory` names `scripts/mc_cl1232_judged_leg.py` (A1, F287 / CL-1232, f9c043a74), a file this build does not touch.
+
+**Research.** Gray 1985, fail-fast (A, quoted in R-CL123) ARGUES THE OTHER WAY: stop on a bad input. It is kept for decision inputs. Candea & Fox 2003 (A): contain at the component that owns the state. Huang et al. 2017 (A, quoted in R-CL1248): a degraded run must stay observable. All three are cited from earlier notes' full-text quotes, not re-read here.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite or decision-path number. No stored row changes.
+
+**LIMITS.**
+- The page fires after 3 in-error cycles (RUN_FLOOR, borrowed); a label unread for 1 or 2 cycles shows only in the snapshot and the printed line.
+- No live occurrence to re-score; the replay is the evidence.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `scripts/t1_paper_run.py`; `scripts/loop_tester.py`; `tests/test_cl1358_t1_label_isolation.py` (new); `research/R-CL1358-t1-label-isolation.md` (new); `research/cl1358/`; vault `05-build/open-items.md` (CL-1358 cell); `MILESTONE_LEDGER.md` (this addendum).

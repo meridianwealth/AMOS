@@ -1,0 +1,44 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 77%]
+.....................................................F.................. [ 85%]
+........................................................................ [ 93%]
+............................................................             [100%]
+================================== FAILURES ===================================
+_____ test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory _____
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory():
+        """Section 39's "source" is more than adaptive_apex/ (CL-1359): the loops
+        run scripts/ too (scripts/t1_paper_run.py is the tester's). Frozen as T1b
+        is: may shrink, never grow."""
+        found = _scan_cost_rates(_t1_scope_files()["scripts"])
+        new_files, grown = _inventory_breaches(found, _KNOWN_COST_RATES_IN_SCRIPTS)
+>       assert not new_files, (
+            f"cost rate written in a script the inventory does not list: {new_files}. "
+            "Read it from the registry, or list the file in "
+            "_KNOWN_COST_RATES_IN_SCRIPTS with the reason it is not a second source")
+E       AssertionError: cost rate written in a script the inventory does not list: ['scripts/mc_cl1232_judged_leg.py']. Read it from the registry, or list the file in _KNOWN_COST_RATES_IN_SCRIPTS with the reason it is not a second source
+E       assert not ['scripts/mc_cl1232_judged_leg.py']
+
+tests\test_cost_registry_conformance.py:440: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory
+1 failed, 923 passed in 827.79s (0:13:47)
+focused (test-select-5 direct): 55 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): scripts/loop_tester.py, scripts/t1_paper_run.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads scripts/loop_tester.py, scripts/t1_paper_run.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 2 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 2 collected, 2 passed (sealed, read-only, snapshot cf2243d62ee2, 9.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

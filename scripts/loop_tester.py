@@ -301,6 +301,27 @@ def _timed(timing: dict, name: str):
             timing[name] = {"start": round(start, 3), "end": round(clock(), 3)}
 
 
+#: F309 / CL-1358: T1's snapshot, which names the label reads it could not do.
+T1_SNAPSHOT = REPO / "data" / "tester" / "blocked_snapshot_t1.json"
+
+
+def t1_label_errors(on: str, path=None) -> dict:
+    """The label and learning reads T1 recorded as failed on THIS cycle day
+    (`t1_paper_run.label_read`); {} when it recorded none. A snapshot of another
+    day says nothing about this cycle. An unreadable snapshot is itself recorded,
+    never raised: the cycle row must still be written."""
+    p = pathlib.Path(path or T1_SNAPSHOT)
+    if not p.exists():
+        return {}
+    try:
+        snap = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as exc:                                    # noqa: BLE001
+        return {"t1_snapshot": f"unreadable: {type(exc).__name__}: {str(exc)[:120]}"}
+    if not isinstance(snap, dict) or snap.get("as_of") != on:
+        return {}
+    return dict(snap.get("label_errors") or {})
+
+
 def run_stations(fetched_on: str) -> dict:
     out = {}
     for script, flag in (("t0_parity_run.py", "--fetched-on"),
@@ -420,6 +441,12 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
            "t2_rc": stations["t2_live_run.py"]["rc"],
            "station_tails": stations,
            "forward_learning": learning}
+    # F309 / CL-1358: T1 isolates its label and learning reads and steps the legs;
+    # what it could not read rides here under an error-named field, so
+    # alerts.rules.loop_recorded_error still pages it (rc stays 0: no leg was lost).
+    t1_label = t1_label_errors(on)
+    if t1_label:
+        row["t1_label_errors"] = t1_label
     if refresh is not None:
         row["bar_refresh"] = refresh
     if witness is not None:

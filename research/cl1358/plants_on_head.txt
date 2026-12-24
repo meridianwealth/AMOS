@@ -1,0 +1,22 @@
+E   json.decoder.JSONDecodeError: Expecting ':' delimiter: line 1 column 30 (char 29)
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py:361: json.decoder.JSONDecodeError: Expecting ':' delimiter: line 1 column 30 (char 29)
+E   RuntimeError: planted
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:79: RuntimeError: planted
+E   RuntimeError: planted
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:79: RuntimeError: planted
+E   RuntimeError: planted
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:79: RuntimeError: planted
+E   RuntimeError: planted
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:79: RuntimeError: planted
+E   KeyError: 'label_errors'
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:138: KeyError: 'label_errors'
+E   KeyError: 'label_errors'
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:147: KeyError: 'label_errors'
+E   AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:171: AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+E   AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:182: AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+E   AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+C:\dev\AdaptiveApex\wt-A10\tests\test_cl1358_t1_label_isolation.py:192: AttributeError: module 'scripts.loop_tester' has no attribute 't1_label_errors'
+FAILED tests/test_cl1358_t1_label_isolation.py::test_twin_an_absent_cut_is_not_an_error
+FAILED tests/test_cl1358_t1_label_isolation.py::test_the_tester_carries_todays_label_errors_under_an_error_named_field

@@ -108,6 +108,36 @@ def session_closures(clock, close_at, *, reach_days=14):
     return fc.session_closures(clock, close_at, reach_days=reach_days)
 
 
+#: F309 / CL-1358: the snapshot field, and the value a label takes when its read failed.
+LABEL_ERRORS_FIELD = "label_errors"
+LABEL_UNREAD = "unread"
+
+
+def label_read(errors: dict, name: str, read, absent):
+    """F309 / CL-1358 (audit R06 depth, W11.06): a LABEL or LEARNING read, isolated.
+
+    Only for inputs and wires no paper decision stands on: the bucket cut (T-R20's
+    telemetry label, prospecting's store), bg_passes (creation scores, the creation
+    loop's store), the F25 ledger, the exchange-rate field and the composition
+    verdict. Ablating them changed 0 of 43 decisions; torn, two of them stopped all
+    43 legs. On a raise: the error is put in `errors[name]`, printed, and `absent`
+    is returned, so the legs step and the label reads absent. It is NOT for
+    PROTECTIVE inputs (the screening register, the T0 pins, the registry): those
+    stay outside it and halt the book when torn, as designed."""
+    try:
+        return read()
+    except Exception as exc:                                # noqa: BLE001
+        errors[name] = f"{type(exc).__name__}: {str(exc)[:160]}"
+        print(f"LABEL READ FAILED {name}: {errors[name][:120]} "
+              f"(legs step; the label reads absent)")
+        return absent
+
+
+def label_absent(errors: dict, name: str) -> dict:
+    """The field a failed learning wire leaves on the period row: absent, and why."""
+    return {LABEL_UNREAD: errors.get(name) or "not computed"}
+
+
 def _record_consumed(inst, interval, spec, fs, start_after, on) -> None:
     """F16 / CL-480: the forward stage's FIRST-CONSUMED record. Each forward
     bar's value as this step first saw it, the previous bar of the same
@@ -292,13 +322,24 @@ def main() -> None:
     _void = _voided(str(REPO))
     strategies = [s for s in strategies
                   if s.get("strategy_id") not in _void]
+    # F309 / CL-1358: what a label or learning read could not do this run. Each
+    # one is printed, written to the snapshot, and carried by the tester onto its
+    # progress row as `t1_label_errors`, where alerts.rules.loop_recorded_error
+    # pages it; the legs step regardless.
+    label_errors: dict = {}
     # T-R20: bucket id + membership version ride per-instrument telemetry.
-    bucket_of, bucket_version = {}, "none"
+    # ~~cut = json.loads(cut_path.read_text(...)) unguarded~~ (CL-1358: a torn cut,
+    # prospecting's store, raised out of main and no leg stepped): a LABEL read.
     cut_path = REPO / "data" / "prospecting" / "bucket_cut_v1.json"
-    if cut_path.exists():
+
+    def _read_cut():
+        if not cut_path.exists():
+            return {}, "none"
         cut = json.loads(cut_path.read_text(encoding="utf-8"))
-        bucket_of = cut.get("bucket_of", {})
-        bucket_version = cut.get("version", "none")
+        return dict(cut.get("bucket_of") or {}), str(cut.get("version", "none"))
+
+    bucket_of, bucket_version = label_read(label_errors, "bucket_cut", _read_cut,
+                                           ({}, LABEL_UNREAD))
     blocked: dict = {}
     interval_basis: dict = {}     # CL-1130: every interval NOT declared by its row
     from adaptive_apex.testing.intake import (UndeclaredInterval, declared_interval,
@@ -308,11 +349,14 @@ def main() -> None:
     # exchange rate the score is weighted by (T-R8, read from T2's
     # measurement), and the composition verdict (T-R19). The ledger is
     # per-process by design; the durable record is the period row.
-    ledger = RunningScoreLedger()
-    creation_of = {}
-    for _r in _jr.rows(PASSES):
-        creation_of[_r.get("strategy_id")] = (
-            _r.get("g2_creation_score"), _r.get("run_on"))
+    # CL-1358: both are LEARNING reads (0 of 43 decisions changed with the wires
+    # removed, the row's ablation); a failure leaves the F25 gate unread, never the book.
+    ledger = label_read(label_errors, "running_score_ledger", RunningScoreLedger, None)
+    # bg_passes is the creation loop's store, read here only for creation scores.
+    creation_of = label_read(
+        label_errors, "bg_passes",
+        lambda: {_r.get("strategy_id"): (_r.get("g2_creation_score"), _r.get("run_on"))
+                 for _r in _jr.rows(PASSES)}, {})
     t2_status = load_t2_status(T2_STATUS)
     previous_on = previous_tick_on(LOOP_PROGRESS, before=args.fetched_on,
                                    require=None)
@@ -579,22 +623,39 @@ def main() -> None:
         period_end = r["last_date"] or args.fetched_on
         # `G13`: the second copy of the same two-way ternary.
         cls0 = asset_class_of(legs[0])
-        rate, ruling_ref, replaced = rate_for(
-            t2_status, family=family, venue=VENUE_BY_CLASS.get(cls0, "?"))
+        # CL-1358: the three learning wires are LABEL work: one that raises marks
+        # its own field absent (with why) on this period row, and the next
+        # strategy is still stepped.
+        rate, ruling_ref, replaced = label_read(
+            label_errors, f"exchange_rate:{sid}",
+            lambda: rate_for(t2_status, family=family,
+                             venue=VENUE_BY_CLASS.get(cls0, "?")),
+            (None, LABEL_UNREAD, False))
         c_score, judged_on = creation_of.get(sid, (None, None))
-        gate = ledger_update(
-            ledger, strategy_id=sid, creation_score=c_score,
-            judged_on=judged_on, new_score=score, effective_at=period_end,
-            trade_evidence_ref=("data/tester/telemetry.jsonl period "
-                                + sid + " " + period_end),
-            exchange_rate_ruling=ruling_ref)
-        agg_rets = [x for _, x in paper_daily_returns(eq_rows, sid)]
-        composition = composition_for(
-            strategy_id=sid, n_legs=len(legs),
-            singles_paper_returns=agg_rets, m_paper_returns=None,
-            distinct_periods=len({row.get("last_date") for row in eq_rows
-                                  if row["strategy_id"] in leg_keys}),
-            on=args.fetched_on, previous_on=previous_on)
+        gate = (label_absent(label_errors, "running_score_ledger") if ledger is None
+                else label_read(
+                    label_errors, f"f25_ledger:{sid}",
+                    lambda: ledger_update(
+                        ledger, strategy_id=sid, creation_score=c_score,
+                        judged_on=judged_on, new_score=score, effective_at=period_end,
+                        trade_evidence_ref=("data/tester/telemetry.jsonl period "
+                                            + sid + " " + period_end),
+                        exchange_rate_ruling=ruling_ref),
+                    None))
+        if gate is None:
+            gate = label_absent(label_errors, f"f25_ledger:{sid}")
+        composition = label_read(
+            label_errors, f"composition:{sid}",
+            lambda: composition_for(
+                strategy_id=sid, n_legs=len(legs),
+                singles_paper_returns=[x for _, x in paper_daily_returns(eq_rows, sid)],
+                m_paper_returns=None,
+                distinct_periods=len({row.get("last_date") for row in eq_rows
+                                      if row["strategy_id"] in leg_keys}),
+                on=args.fetched_on, previous_on=previous_on),
+            None)
+        if composition is None:
+            composition = label_absent(label_errors, f"composition:{sid}")
         write_period(TELEMETRY, strategy_id=sid,
                      period_end=period_end,
                      stage="T1",
@@ -650,7 +711,8 @@ def main() -> None:
     from adaptive_apex.runtime.durable_replace import write_json as _write_json
     _write_json(str(REPO / "data" / "tester" / "blocked_snapshot_t1.json"),
                 json.loads(json.dumps({"as_of": args.fetched_on, "station": "T1",
-                                       "blocked": blocked, "interval_basis": interval_basis}, sort_keys=True)), indent=2)
+                                       "blocked": blocked, "interval_basis": interval_basis,
+                                       LABEL_ERRORS_FIELD: label_errors}, sort_keys=True)), indent=2)
 
 
 if __name__ == "__main__":
