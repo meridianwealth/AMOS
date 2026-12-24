@@ -1,0 +1,263 @@
+200 co-change commit(s), 295 event(s); 23 nightly pair(s), 117 event(s)
+{
+ "selector_version": "test-select-5",
+ "prereg": "ae24543896da5e468581886380cb19eb2c6f3387",
+ "start": "e9d17888cab02f72436ef5384cd91b53e3fa5fbb",
+ "arms": {
+  "none": {
+   "n": 412,
+   "hits": 363,
+   "recall": 0.8810679611650486,
+   "lower": 0.851556876019763,
+   "median_fraction": 0.15330520393811534,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_cl439_major_second_read.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_release_rows.py"
+    },
+    {
+     "commit": "4ad53b4cb4",
+     "test": "tests/test_f10_cost_knowledge_and_bounds.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_release_gates.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_suite_compare.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_health_benchmark.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0f2d6e1d61",
+     "test": "tests/test_weekly_probe.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_conid_resolution.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_cl304_vault_route.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_cl616_szz_challenges.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_cl749_remote_restore_drill.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_cl874_landing_turn.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_cl878_close_localisation_cost.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_f58_live_stores.py"
+    },
+    {
+     "commit": "2b0dafe951",
+     "test": "tests/test_repo_watch.py"
+    },
+    {
+     "commit": "f1519d9136",
+     "test": "tests/test_cl616_szz_challenges.py"
+    },
+    {
+     "commit": "f1519d9136",
+     "test": "tests/test_cl832_gate_seams.py"
+    },
+    {
+     "commit": "f1519d9136",
+     "test": "tests/test_cl874_landing_turn.py"
+    },
+    {
+     "commit": "ac8dccde5c",
+     "test": "tests/test_cl616_szz_challenges.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl1041_privileged_temp_entry.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl1074_reserved_name_snapshot.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl279_money_path_source.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl467_size_verdict_arm2.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl699_hermetic_aux.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_cl853_tool_console_utf8.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_decline_staleness.py"
+    },
+    {
+     "commit": "0ba5bb7ee0",
+     "test": "tests/test_health_loop_stages.py"
+    },
+    {
+     "commit": "000b8f02dd",
+     "test": "tests/test_command_executor.py"
+    },
+    {
+     "commit": "000b8f02dd",
+     "test": "tests/test_repo_watch.py"
+    },
+    {
+     "commit": "c14bfb3ecd",
+     "test": "tests/test_band_bound_is_declared.py"
+    },
+    {
+     "commit": "c14bfb3ecd",
+     "test": "tests/test_cost_coverage.py"
+    },
+    {
+     "commit": "abbc1beaaa",
+     "test": "tests/test_cl616_szz_challenges.py"
+    },
+    {
+     "commit": "abbc1beaaa",
+     "test": "tests/test_daemon_manager.py"
+    },
+    {
+     "commit": "abbc1beaaa",
+     "test": "tests/test_single_history_channel.py"
+    },
+    {
+     "commit": "26d5ab34fd",
+     "test": "tests/test_adopt_authority.py"
+    },
+    {
+     "commit": "26d5ab34fd",
+     "test": "tests/test_release_promotion.py"
+    }
+   ]
+  },
+  "tests": {
+   "n": 412,
+   "hits": 372,
+   "recall": 0.9029126213592233,
+   "lower": 0.8754950425107496,
+   "median_fraction": 0.20245398773006135,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+ 
+rc=0

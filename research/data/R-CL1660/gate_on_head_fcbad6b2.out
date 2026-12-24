@@ -1,0 +1,10 @@
+CL-554 gate: 11 invariant(s), failing: none
+  plant P1 closure direct only: RED ['I1_transitive', 'I2_string']
+  plant P2 key ignores digest: RED ['I8_digest_keyed']
+  plant P3 any verdict read: RED ['I5_red_never']
+  plant P4 a GREEN crosses a day: RED ['I6_date_keyed']
+  plant P5 state gate read: RED ['I7_state_never']
+  plant P6 durations overwrite: RED ['I11_interleaved_sum']
+  plant P7 string edges dropped: RED ['I2_string']
+  no replay on record: UNMEASURED, and the recall is what this gate exists to hold
+CL-554 gate: RED

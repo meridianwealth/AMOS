@@ -1,0 +1,22 @@
+F139 selector-reach gate: 6 invariant(s), failing: none
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_f139_selector_reach.py", line 379, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_f139_selector_reach.py", line 364, in main
+    for name, res in plants().items():
+                     ~~~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_f139_selector_reach.py", line 250, in plants
+    out["P3 import-time only"] = all_checks()
+                                 ~~~~~~~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A14\scripts\mc_f139_selector_reach.py", line 191, in all_checks
+    res["I1_subpackage"] = TS.select(["tools/hooks/pre.py"], r1)["tests"] == ["tests/test_dotted.py",
+                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A14\adaptive_apex\governance\test_select.py", line 422, in select
+    idx = index or Index(root)
+                   ~~~~~^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A14\adaptive_apex\governance\test_select.py", line 363, in __init__
+    self.harness = (harness(self.root, self.imports, self.text, graph=self.graph, below=below)
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plants.<locals>.eager_only() got an unexpected keyword argument 'below'
+rc=1

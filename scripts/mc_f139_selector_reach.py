@@ -234,6 +234,19 @@ def _old_modules_of(root):
     return one
 
 
+def eager_only_harness(root, imports, text, rule=None, graph=None, below=None):
+    """P3's plant: the harness with its one-hop ring removed (import-time edges only).
+
+    F139 / CL-1659: it takes EVERY parameter `test_select.harness` takes, in the same order and
+    with the same defaults, and passes `below` through as the real one does. The planted defect is
+    the missing ring, never the call contract; when CL-1252 added `below` to the real harness this
+    plant's narrower signature crashed the whole gate with a TypeError before it judged anything.
+    `tests/test_cl1659_selector_reach_plant.py` holds the signature to the real harness's."""
+    start = TS.import_time_edges(root, "conftest.py", text["conftest.py"], below)
+    e = {f: TS.import_time_edges(root, f, t, below) for f, t in text.items()}
+    return IG.closure(start, e) | {"conftest.py"}
+
+
 def plants() -> dict:
     out = {}
     with mock.patch.object(TS, "ROOTS", ()):
@@ -241,12 +254,7 @@ def plants() -> dict:
     with mock.patch.object(TS, "HARNESS_RULE", "static"):
         out["P2 static harness"] = all_checks()
     real = TS.harness
-
-    def eager_only(root, imports, text, rule=None, graph=None):
-        start = TS.import_time_edges(root, "conftest.py", text["conftest.py"])
-        e = {f: TS.import_time_edges(root, f, t) for f, t in text.items()}
-        return IG.closure(start, e) | {"conftest.py"}
-    with mock.patch.object(TS, "harness", eager_only):
+    with mock.patch.object(TS, "harness", eager_only_harness):
         out["P3 import-time only"] = all_checks()
     assert TS.harness is real
     out["P4 level-0 attribution"] = all_checks(modules_of=_old_modules_of)

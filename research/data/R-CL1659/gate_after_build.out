@@ -1,0 +1,13 @@
+F139 selector-reach gate: 6 invariant(s), failing: none
+  plant P1 subpackage resolver removed: RED ['I1_subpackage']
+  plant P2 static harness: RED ['I2_not_harness']
+  plant P3 import-time only: RED ['I3_harness']
+  plant P4 level-0 attribution: RED ['I4_attributed']
+  plant P5 regex beside the closure: RED ['I5_close_by_reach']
+  plant P6 nightly by regex: RED ['I6_nightly_direct']
+  no H1 probe on record for this selector version: run --probe
+  no CL-554 replay on record for this selector version (H2)
+  no CL-625 nightly-arm measurement on record for this selector version: run --nightly
+  no CL-554 dynamic sample on record for this selector version (H4)
+F139 selector-reach gate: RED
+rc=1

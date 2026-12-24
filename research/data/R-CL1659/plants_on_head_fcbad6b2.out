@@ -1,0 +1,4 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1659_selector_reach_plant.py::test_plant_takes_every_parameter_the_real_harness_takes
+FAILED tests/test_cl1659_selector_reach_plant.py::test_plant_runs_under_the_index_call_shape
+2 failed, 1 passed in 2.60s

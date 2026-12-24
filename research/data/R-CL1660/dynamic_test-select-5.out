@@ -1,0 +1,215 @@
+{
+ "seed": 554,
+ "n": 60,
+ "ran": 59,
+ "arm": "tests",
+ "tests_with_python_miss": 59,
+ "python_misses": {
+  "tests/test_f69_ghost_identity.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl832_gate_seams.py": [
+   "adaptive_apex/governance/accepted_reds.py",
+   "adaptive_apex/governance/handoff_check.py",
+   "adaptive_apex/research/forward_edge_check.py",
+   "adaptive_apex/testing/stopout_distance.py",
+   "adaptive_apex/token_owner.py",
+   "scripts/mc_cl172_frozen_stop.py",
+   "scripts/mc_cl172_retire_option.py",
+   "scripts/mc_cl199_forward_stopout.py",
+   "scripts/mc_cl313_ruling_anchor.py",
+   "scripts/mc_cl400_live_store_head.py",
+   "scripts/mc_cl730_one_hand.py",
+   "scripts/mc_f21_governance_tooling.py",
+   "scripts/mc_f65_occasion_size.py",
+   "scripts/mc_per_strategy_limits.py"
+  ],
+  "tests/test_cl1557_door_asks_the_lens.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl896_copy_baseline.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl404_receipt_chain_store.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl936_package_imports.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_order_book_depth.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1448_close_only_park.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_addendum_citations_are_quote_verified.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl616_role_registry.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_spawn_provenance.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl699_hermetic_aux.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl906_mc_cl50_plant.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1094_class_entries.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1488_k13_release_model.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl707_deferred_board_view.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_register_row_shape.py": [
+   "(no reading: timed out or died)"
+  ],
+  "tests/test_cl1082_answered_later.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl245_weekly_cadence.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_hold_selection.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f199_replay_proof.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1155_presence_vocabulary.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_stale_inputs.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl250_f4_switch_leg.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1512_metal_class_from_universe.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f43_krx_calendar.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f14l1_keep_replaced.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1406_unmetered_cost.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f68_forward_cost_basis.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_spec_requirements.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl663_params_provenance.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl662_breadth_pause.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_command_executor.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1150_1152_gate_records.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1088_fix_blast_after_rev.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_watcher.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_third_sweep.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl521_per_bar_writes.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl1143_cl1144_exposure_and_coverage.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl758_pooled_label.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_capability.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_execution_probe_ruling_2026_09_17.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_kernel_decision.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_freeze_board.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_mechanism_proposer.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_structure.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f153_rerun.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_pool_witness.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f15_premium_bucket_route.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_health_write_boundary.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_regime_assess_seam.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_impact_measure_reporting.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_trial_registry.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_live_bot_restart_discipline.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_r24_two_way.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_catalogue_discovery.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl957_barclose_world.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_f192_control_bytes.py": [
+   "adaptive_apex/token_owner.py"
+  ],
+  "tests/test_cl97_print_repair.py": [
+   "adaptive_apex/token_owner.py"
+  ]
+ },
+ "tests_with_data_miss": 3,
+ "data_misses": {
+  "tests/test_health_spec_requirements.py": [
+   "amos_health_checker_v6_review.yaml",
+   "amos_health_checker_v7.yaml",
+   "amos_health_checker_v8.yaml"
+  ],
+  "tests/test_cl1150_1152_gate_records.py": [
+   "research/f35_runs/mc_r_cl1082_1_run.txt",
+   "research/f35_runs/mc_r_cl995_1_run.txt"
+  ],
+  "tests/test_r24_two_way.py": [
+   "artifacts/r24_ratchet/2026-10-19-01.json"
+  ]
+ }
+}
+rc=0

@@ -1,0 +1,1 @@
+{'selector_version': 'test-select-5', 'clusters': 327, 'N0_total': 12443, 'N1_total': 12251, 'budget_ok': True, 'direct_lost': [], 'reach_ok': True, 'prereg': 'research/R-F139-selector-reach.md section 9.3, commit 01744ddb'}
