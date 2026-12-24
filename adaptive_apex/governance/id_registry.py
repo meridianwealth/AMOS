@@ -3757,6 +3757,11 @@ CL_DISPOSITION: dict = {
     # F291 (session A5): CL-1236 built 869a2ce7 (addendum 2058), BucketModel fits at its own round-trip cost and
     # refuses bucket statistics computed at another; the stale cost and edge-bar defaults are removed
     "1236": FOLDED_DONE,
+    # F303 (session A7): CL-1310 and CL-1311 built ffa20c4a, a judged calendar rule records its timing luck (its
+    # calendar lagged 0..20 trading days; a basket at every phase of its cycle) and every judged row its path
+    # through ten named, sourced crisis windows; records, gates False
+    "1310": FOLDED_DONE,
+    "1311": FOLDED_DONE,
 }
 
 
