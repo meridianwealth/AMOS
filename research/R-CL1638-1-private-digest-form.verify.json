@@ -1,0 +1,215 @@
+{
+ "version": 1,
+ "note": "research/R-CL1638-1-private-digest-form.md",
+ "claims": [
+  {
+   "key": "058bc066fc7f776b",
+   "claim": "Run 2026-12-24 ~07:55Z from the committed gate, on this tree's HEAD (the guard as built at 2a24301e), both seeds: artifacts/R-CL1638-1/gate_fixed1638.json (seed 1638) and artifacts/R-CL1638-1/gate_20261224.json (fresh, 20261224).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "both records exist, seeds 1638 and 20261224, prereg ce1cf2f8",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "1c4f329cec9596f6",
+   "claim": "Arm: (d) no value, digest or 8-hex prefix in the record; Seed 1638: PASS; Seed 20261224: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "d pass true both seeds",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "1c64fac9b5c83f3c",
+   "claim": "B is out: S2 ¶89 offers slow hashing only as a part of a KEYED transformation, never in place of the secret (¶88), and step 1 measured it as a delay (~19.5 h across 64 cores).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1638-1-private-digest-form.md",
+   "why": "reasoning and quotes only in note; quote_check confirms quotes",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "25cc9439444c53d1",
+   "claim": "Arm: (a3) each entry acknowledges exactly its own hits; line+1, path, commit perturbations acknowledge none; Seed 1638: PASS (3 of 3 entries); Seed 20261224: PASS (3 of 3)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "a3_exact true; 3 rows, perturbations all none",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "2dfae3d2d09eb3d2",
+   "claim": "Arm: (b1) plain sha256 recovered by search; Seed 1638: yes, 0.228 s into its block (~51 s for 10^8 on one core); Seed 20261224: yes, 0.205 s (~56 s)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "0.228/51.3 and 0.205/55.5 recovered true",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "3dbb5678cad80863",
+   "claim": "Arm: (a4) armed values on each acknowledged line; Seed 1638: 1, 1, 1; Seed 20261224: 1, 1, 1",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "armed_values_on_line 1,1,1 in both records",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "43d6a4912ca25105",
+   "claim": "(c) shows A's cost in its plainest form: a rotated key leaves every private-kind entry unmatched, so the backup would refuse until each is re-keyed and re-ruled.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "rotated key matched 0 of 3 entries",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "58f086f378741fb7",
+   "claim": "S2 ¶108 extends the confidentiality duty to the key itself.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1638-1-private-digest-form.md",
+   "why": "¶108 interpretation exists only in research note",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "655ade6cccc952e4",
+   "claim": "(b) Exactness is kept: a commit's line is immutable, so (commit, path, line, kind) names one text, and an entry still passes only that location (CL-727's exactness, moved from the digest to the location for these two kinds only).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "a3 exactness holds; perturbations acknowledge none",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "6d115f61ef8cda8e",
+   "claim": "Arm: (b2) digest on a private entry refused; Seed 1638: yes; Seed 20261224: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "b2 refused true both seeds",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "871058312691aed5",
+   "claim": "3 entries to re-key and re-rule on rotation, the backup refusing meanwhile).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "gate shows entries_keyed 3; rotation matched 0",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "992afd7430a95b19",
+   "claim": "Under the decision rule: (a), (b) and (d) PASS, so the recommendation of step 3 stands as stated: confirm R-CL1638-1, form C as built. (a3) shows the location alone keeps CL-727's exactness on the real commits (the 04a8a99a commit carries 2",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "a,b,d pass; 04a8a99a hits_in_commit 2, own_hits 1",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "a5dbc229d68f4749",
+   "claim": "Arm: (a1) private entries carry \"\" and the list validates; Seed 1638: PASS; Seed 20261224: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "a1_entries_empty_and_valid true both seeds",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "a937bac1ba898b4d",
+   "claim": "(b1) re-measures, through the gate, the reversibility step 1 measured (~51-56 s against 78 s there: same order, the search here stops on finding).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "51-56 s gate versus 78.3 s step-1 measurement",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "ae5a920841540be7",
+   "claim": "The digest prefixes already in history (two artifacts/ records, three research files, one fault draft, ledger addendum 1972) stay where S6 keeps them; the remote already holds the value itself (R-CL1629-1 step 1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "addendum 1999 lists the same six digest-prefix files",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "afb9ec4f4add8068",
+   "claim": "29 of 32 worktrees cannot compute the digest, so G4's private-kind matching would differ between the live tree and every builder's and sealed tree;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1638-1/options_2026-12-24.json",
+   "why": "29 of 32 worktrees from research measurement; total 32 confirmed",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "ccf8afe3407a8495",
+   "claim": "Alternative: A, if he wants value-exact acknowledgements for a future with more than one private value, accepting a second secret held beside the first, a G4 that only the live tree can run in full, and a refusing backup on any key loss unt",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1638-1-private-digest-form.md",
+   "why": "alternative's cost statement only in note",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "d2e3e0be62a4ca1a",
+   "claim": "Four-step: step 3 of 4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1638-1-private-digest-form.md",
+   "why": "step label appears only in research note",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "d557dd11b1d59616",
+   "claim": "Arm: (b3) \"\" on a shape-rule entry refused; Seed 1638: yes; Seed 20261224: yes",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "b3 empty-on-shape refused true both seeds",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "ebf414500ceb378d",
+   "claim": "Arm: (a2) synthetic private hit carries \"\"; Seed 1638: PASS; Seed 20261224: PASS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "a2_synthetic_hit_empty true both seeds",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "fc9981a28dfa4a6d",
+   "claim": "RECOMMEND: C, as built at 2a24301e — a private_id / private_id_message finding and its Acknowledged entry carry no digest (value_sha256 is \"\"), and validate_acknowledged refuses a private-kind entry that carries one. Confirm R-CL1638-1 as P",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "private kinds carry empty digest; validate refuses digest; add. 1999",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  },
+  {
+   "key": "ff7c32b513191759",
+   "claim": "Arm: (c) HMAC entries matched after a key rotation (recorded only); Seed 1638: 0 of 3; Seed 20261224: 0 of 3",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1638-1/gate_20261224.json",
+   "why": "c matched_after_rotation 0 of 3 both",
+   "run": "394022e5-8d0f-44f6-9195-7df28f0b7389"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "394022e5-8d0f-44f6-9195-7df28f0b7389",
+   "cost_usd": 0.40919710000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 22,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

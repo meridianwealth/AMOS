@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1638-1-private-digest-form.md",
+ "rows": [
+  {
+   "key": "256c039a9f0e8061",
+   "url": "https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as binary; no verbatim text readable",
+   "run": "ffb830e9-28d9-4b6e-93f7-18c5534b03ed"
+  },
+  {
+   "key": "41d7c28886fd5410",
+   "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as binary; no verbatim text readable",
+   "run": "ffb830e9-28d9-4b6e-93f7-18c5534b03ed"
+  },
+  {
+   "key": "89d830ed38b83e1c",
+   "url": "https://support.google.com/google-ads/answer/7474263?hl=en",
+   "verdict": "SUMMARY-ONLY",
+   "why": "SHA256-for-security wording seen only via tool summary",
+   "run": "ffb830e9-28d9-4b6e-93f7-18c5534b03ed"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ffb830e9-28d9-4b6e-93f7-18c5534b03ed",
+   "cost_usd": 0.1449777,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
