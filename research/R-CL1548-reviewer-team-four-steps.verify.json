@@ -3,13 +3,22 @@
  "note": "research/R-CL1548-reviewer-team-four-steps.md",
  "claims": [
   {
+   "key": "0ab76694f933eff8",
+   "claim": "R4 (once per hand, at first submit, about USD 8 a day): KEPT. ~~The measured cost was USD 76.32 for 51 commit-reviews per model pair: about USD 1.5 a commit for two models, as the pilot said.~~ (struck 2026-12-24, V1 finding WRONG, see sect",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "76.32 total confirmed; KEPT and USD 8/day only in note",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
+  },
+  {
    "key": "18cf9efb1e2fd4b0",
    "claim": "Every hand also gets one cross-cutting brief: correctness and side effects (today's REVIEWER_BRIEF) with security (S11, secrets, external sends) and performance (time budgets, as CL-423) added to it, because neither has its own tag.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1548/step3_domains.json",
-   "why": "design proposal, no primary source",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design proposal; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "30ba8bf7d5349df3",
@@ -17,8 +26,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "B1 true; team 8 vs best single 5",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "B1 true; 8 against single best 5, margin 3",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "3c0561e2e8cf27d6",
@@ -27,7 +36,7 @@
    "said": "VERIFIED",
    "file": "research/data/R-CL1548/step3_domains.json",
    "why": "sha prefix 0eb9f1144f50 and 1523 rows match",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "440b1f1b2c5ed705",
@@ -35,8 +44,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "team 8 real versus 5 decoy cases, as stated",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "team 8 and decoy 5 match; chance reading is interpretation",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "56038b4338b5e2f3",
@@ -44,8 +53,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "8/27, 5, 6, 6/22, 3.0, 5, 38.25 match",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "D arm figures all match",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "564d6cd49b02c7b1",
@@ -53,8 +62,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1548-reviewer-team-four-steps.md",
-   "why": "3/case matches score; 13-15% only from cited literature",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "per-case counts match score; 13-15% literature figure only in note",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "5873ee17b6c4aa57",
@@ -62,8 +71,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "B3 false, decoy 5 per arm; bar 2 not seen",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "B3 false; decoy_cases 5 in each arm",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "5a56e5640d32fef7",
@@ -71,8 +80,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1548/step1_close_volume.json",
-   "why": "232 clusters, 47 days, about USD 8/day",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "232 clusters, 47 days; pilot costs 1.12+0.44 give 1.56",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "62cef3d2af77c33e",
@@ -80,17 +89,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "B3 false; decoy hit in 5 of 27 cases",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "B3 false; decoy cases 5 of 27, about one in five",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "65b9d53890cf3fbd",
    "claim": "What it does not re-open: reviewer_at_submit's ruled purpose (\"inform the owner and never change a verdict\") is kept for the finding.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
    "file": "adaptive_apex/governance/agent_roles.py",
-   "why": "ruled purpose wording not found",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "purpose text: inform the owner, never change a verdict",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "677bdcff2db418e3",
@@ -98,17 +107,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "B2 false; D team 8 equals G team 8",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "B2 false in score; team 8 equals G team 8",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "70039b0b6b94766c",
    "claim": "S1's scope is not ours, and the result stands as measured.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL1548-reviewer-team-four-steps.md",
-   "why": "S1 scope judgement appears only in research note",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "judgement about S1 scope, no primary record",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "7318e45175e5ebd0",
@@ -116,8 +125,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "B1 true; team 8 vs best single 5",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "B1 true in score; KEPT is recommendation",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "73a67269fee31023",
@@ -125,8 +134,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1548-reviewer-team-four-steps.md",
-   "why": "estimate in research note only",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "extrapolated daily rate only in note, commit rate unchecked",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "8ad4ab9dac5190e6",
@@ -135,34 +144,25 @@
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
    "why": "38.07 + 38.25 = 76.32",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
-  },
-  {
-   "key": "8f05f02d2da32f6b",
-   "claim": "R4 (once per hand, at first submit, about USD 8 a day): KEPT. The measured cost was USD 76.32 for 51 commit-reviews per model pair: about USD 1.5 a commit for two models, as the pilot said.",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "USD 76.32 right; 51 reviews matches neither 54 nor 48",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "906448f960c2f221",
    "claim": "No row carries a SECURITY or PERFORMANCE tag. Performance defects exist (CL-423 is tagged GOVERNANCE), so a tag is not a domain census; but it says the row's five names do not match where this estate's defects are filed.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/data/R-CL1548/step3_domains.json",
-   "why": "no SECURITY/PERFORMANCE row tag; CL-423 is GOVERNANCE",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "C:/Users/info/Documents/AMOS-vault/05-build/open-items.md",
+   "why": "Three [SECURITY] rows exist: CL-1204, CL-1246, CL-1387",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "914a57336b5cb4c7",
    "claim": "The pilot cannot say a domain brief finds CL-423, CL-589 or CL-497, only that general briefs on Claude did not.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "limitation statement; no source for CL-589/497 cases",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "pilot-limitation claim; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "92944f13d34aeeea",
@@ -170,8 +170,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "scripts/mc_cl1548_reviewer_team.py",
-   "why": "script exists at that path",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "script exists in repository",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "9516046f03ec3fe9",
@@ -179,17 +179,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "opus 3 to 5, sonnet 5 to 6, 2.91 to 3.0",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "opus 3 to 5, sonnet 5 to 6, findings 2.91 to 3.0",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "9d775f4631978220",
    "claim": "A review blocks only through EVIDENCE, never through a severity word. Step 1's O5 break (no HIGH on a real hit) and S7 (21.3% \"Won't Fix\", merge time up 42%) rule out a severity gate.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1548/step1_noise.json",
-   "why": "design rule; O5 and S7 not rechecked",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design rationale; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "cb1f25da44260865",
@@ -197,8 +197,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "both arms stopped after 24 cases at USD 12 cap",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "both arms stopped after 24 cases at the USD 12 cap",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "d195d8b9d12006c5",
@@ -206,17 +206,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1548/step3_domains.json",
-   "why": "tag counts match exactly",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "tag counts and order match the listed tags",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "d2a97658df6788ca",
    "claim": "The briefs are by DOMAIN, read from the register, not a fixed five. S1: a reviewer pointed at a fault class finds more of it and no fewer of the rest; a shared checklist adds nothing.",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "research/data/R-CL1548/step3_domains.json",
-   "why": "design proposal; S1 evidence only in research note",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design proposal; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "da2b77de5b325e38",
@@ -224,17 +224,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "8/27, 3, 5, 6/22, 2.91, 5, 38.07 match",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "G arm figures all match",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "dd8a9381e97cb3dd",
    "claim": "Hand-out and report, W6-style: the assistant hands the review as it hands a build (assignments.py hand with a reviewer session), and the reviewer reports LANDED (findings with file, quote, mechanism, fix), PLANTS (the red tests offered), an",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/governance/agent_roles.py",
-   "why": "proposed hand-out format, not implemented",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design proposal; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "e3ecbb942bc0bfce",
@@ -242,17 +242,17 @@
    "verdict": "UNVERIFIABLE",
    "said": "UNVERIFIABLE",
    "file": "research/R-CL1548-reviewer-team-four-steps.md",
-   "why": "fragment; only research-note citations of S2 and pilot",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "fragment citing external S2 literature, unreadable here",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "e603d8b0fcbe06ad",
    "claim": "A second vendor: not built now, pre-registered. S6 argues errors correlate across vendors too;",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/governance/agent_roles.py",
-   "why": "pre-registration claim and S6 not found",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design position citing S6; only the note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "eadfc358b0dc39d9",
@@ -260,17 +260,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "MILESTONE_LEDGER.md",
-   "why": "addendum 1982 records 'yes', up to USD 95",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "Addendum 1982 records Hussain's yes, up to USD 95",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "eb3d22f27d5c8ec9",
    "claim": "A finding blocks a close only when the owner accepts it as a RED plant that the close then runs.",
-   "verdict": "LEAD",
-   "said": "LEAD",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
    "file": "research/R-CL1548-reviewer-team-four-steps.md",
-   "why": "recommendation in research note, no ledger adoption found",
-   "run": "9bd2dea6-4e5f-4168-9136-b24b273c913a"
+   "why": "design recommendation, no ruling or record settles it",
+   "run": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718"
   },
   {
    "key": "ee5aa2329537a6c2",
@@ -279,7 +279,7 @@
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
    "why": "B2 false; D team 8 equals G team 8",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "f191e81ac3b0210c",
@@ -287,17 +287,17 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1548/step1_close_volume.json",
-   "why": "21.9 submits/day and 174 NOT_CLOSED shown",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "21.9 submits a day; NOT_CLOSED 174 of 269 finished",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "f7a2428175a5092e",
    "claim": "Instead a reviewer's finding becomes a RED plant (a failing test naming the defect).",
-   "verdict": "UNVERIFIABLE",
-   "said": "UNVERIFIABLE",
-   "file": "adaptive_apex/governance/agent_roles.py",
-   "why": "proposed design, not implemented anywhere",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1548-reviewer-team-four-steps.md",
+   "why": "design proposal; only the research note states it",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "f9fbbf2cb7c2479a",
@@ -305,8 +305,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "artifacts/cl1548_reviewer_team/score_2026-12-23.json",
-   "why": "all five record files exist at those paths",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "all four record files and the score file exist",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   },
   {
    "key": "fae492f4e9571145",
@@ -314,8 +314,8 @@
    "verdict": "VERIFIED",
    "said": "VERIFIED",
    "file": "research/data/R-CL1548/step1_close_volume.json",
-   "why": "5 clusters/day times USD 1.56 gives about 8",
-   "run": "045941fb-6714-485a-ab3b-1cd7f1216d14"
+   "why": "232 clusters over 47 days at 1.56 each is about 8",
+   "run": "7bf3fcc1-7be3-489b-af86-5ff137785f95"
   }
  ],
  "runs": [
@@ -331,6 +331,24 @@
   {
    "session_id": "9bd2dea6-4e5f-4168-9136-b24b273c913a",
    "cost_usd": 0.2915633,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 10,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "7bf3fcc1-7be3-489b-af86-5ff137785f95",
+   "cost_usd": 0.37513769999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "a6b46412-55dc-4e3c-bf3a-f40d54aa1718",
+   "cost_usd": 0.2758636,
    "model_ids": [
     "claude-sonnet-5-5"
    ],
