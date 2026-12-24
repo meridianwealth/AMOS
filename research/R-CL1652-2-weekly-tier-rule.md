@@ -472,3 +472,63 @@ smoke on seed 0 with 20 replicates may come first, and is stated if run.
 
 The sweep then reads its control share from that tier state, in place of the constant
 `hunt_allocation.CONTROL_SHARE`. Live behaviour changes only at the next adopted release (CL-244).
+
+## 7. Section 6 results (session A2, 2026-12-24)
+
+Read against the section 6 pre-registration (7d28a591). The gate `scripts/mc_r_cl1652_2_restart.py`
+(d397bcaf) was committed alone and run once, on seeds 1652, 2039 and 20261224, with 2,000 replicates
+over 156 weeks. A crash-only smoke on seed 0 with 20 replicates came first; it printed only the cell
+count. The record is `artifacts/R-CL1652-2/restart_gate.json` and the printed output is
+`research/data/R-CL1652-2/restart_gate_run.txt`. The figures below come from
+`research/data/R-CL1652-2/restart_table.py` (output `restart_table.out`). Ranges are over the three
+seeds.
+
+**Outcome: PASS.**
+- **(a1) holds on every seed. The bound is 0.0355.** A fresh step product held at each tier's share
+  meets(1.25) in at most 0.004 of replicates under rho 1, at both paces.
+  - At the null boundary, rho 1.25, the share is at most 0.009 at lambda 0.222.
+  - At lambda 1.15 it is 0.011 to 0.018 at s 0.65, 0.80 and 0.90, and 0.005 at 0.95.
+  - So each step spends no more than its 0.025 at any tier.
+- **(a2) holds on every seed.** Under W0 the standing product reads WORKS in 0.009 to 0.021 of
+  replicates and HARMS in 0.004 to 0.018. R-B takes any step in 0.001 to 0.004. With the adversarial
+  shares, WORKS reads 0.000 to 0.017 and HARMS 0.005 to 0.017.
+- **(b) The RED is caught on every seed.** At lambda 1.15 and rho 5, the carried-over rule R-A
+  reaches the floor within 4 weeks of its first step in 0.930 to 0.942 of its stepped replicates.
+  R-B does so in 0.000.
+
+**(c) Reported. The headline is at today's pace, lambda = 0.222 finds a week.**
+
+| true rho | R-B: first step by week 52 / 104 / 156 | R-B: a second step in 3 years | mean control share |
+|---|---|---|---|
+| 1 (W0) | 0.000-0.001 / 0.002-0.003 / 0.003-0.004 | none | 0.350 |
+| 1.25 | 0.000-0.002 / 0.003-0.007 / 0.004-0.011 | none | 0.349-0.350 |
+| 1.5 | 0.000-0.001 / 0.004-0.010 / 0.014-0.022 | none | 0.349-0.350 |
+| 2 | 0.001 / 0.022-0.027 / 0.048-0.059 | none | 0.347-0.348 |
+| 3 | 0.001-0.003 / 0.054-0.063 / 0.157-0.172 | none | 0.343-0.344 |
+| 5 | 0.001-0.004 / 0.134-0.142 / 0.366-0.383 | none | 0.334-0.335 |
+| 10 | 0.000-0.004 / 0.239-0.248 / 0.626-0.634 | none | 0.323-0.324 |
+
+At R-CL1652-1's earlier pace, lambda = 1.15, R-B steps once and then needs new evidence:
+- **rho 5:** the first step comes by week 156 in 0.998 to 1.000 of replicates, at a median of week 35
+  to 36, and the second at a median of week 94 to 96. The final tiers are 0.20 in 0.13, 0.10 in
+  0.72, and the 0.05 floor in 0.14 to 0.15.
+- **rho 3:** first step 0.89 to 0.90 by week 156; 0.05 floor in 0.013 to 0.019.
+- **rho 10:** the 0.05 floor in 0.54 to 0.57.
+
+The carried-over R-A, at the same rho_min, ends at the floor in every replicate where it steps.
+
+**Reversal world (Wr), learning helps three to one for a year and then harms one to three.**
+- At lambda 0.222, HARMS is read by week 104 in 0.052 to 0.065 of replicates.
+- At lambda 1.15 it is read in 0.39 to 0.43, and 0.34 to 0.37 of replicates stepped once in the
+  first year while learning was genuinely helping.
+- Below-expectation is read in 0.62 to 0.65 at the slow pace and 0.99 at the faster. Both go to
+  Hussain and move no tier.
+
+**What the result says.**
+1. **B does what it was ruled to do.** Each step now spends its own evidence. At today's pace the
+   control does not go below 0.20 in three years whatever the true ratio. A step to 0.20 inside three
+   years needs learning to find about five times as often as chance (0.37) or more.
+2. **rho_min 1.25 against 1.5 (section 5).** The first step is about 1.5 to 2 times as likely at the
+   same true ratio (rho 5: 0.37 against 0.21). That is what Hussain chose it for.
+3. **Nothing in the run changes what was registered to be built** (section 6), so the build goes ahead
+   as registered.

@@ -1,0 +1,2452 @@
+{
+ "gate": "mc_r_cl1652_2_restart",
+ "outcome": "PASS",
+ "criteria": {
+  "bound": 0.0355,
+  "a_failures": {
+   "1652": [],
+   "2039": [],
+   "20261224": []
+  },
+  "a_every_seed": true,
+  "b_red_caught": {
+   "1652": true,
+   "2039": true,
+   "20261224": true
+  },
+  "b_every_seed": true
+ },
+ "per_seed": {
+  "1652": {
+   "lam0.222|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.0025,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.002,
+      "156": 0.0025
+     },
+     "median_first_step_week_of_stepped": 93,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 5,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.9975,
+      "0.2": 0.0025,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3498,
+     "P_works_ever": 0.01,
+     "P_harms_ever": 0.0125,
+     "P_below_ever": 0.033,
+     "P_harms_by_104": 0.011
+    },
+    "RA": {
+     "P_step_ever": 0.0005,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0,
+      "156": 0.0005
+     },
+     "median_first_step_week_of_stepped": 144,
+     "median_second_step_week_of_stepped": 145,
+     "P_two_or_more_steps": 0.0005,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 1,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.9995,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.0005
+     },
+     "mean_control_share": 0.35
+    },
+    "RB_adv": {
+     "P_works_ever": 0.0,
+     "P_harms_ever": 0.007,
+     "P_meets_ever": 0.0
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.002,
+     "0.2": 0.0,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.0045,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0025,
+      "156": 0.0045
+     },
+     "median_first_step_week_of_stepped": 96,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 9,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.9955,
+      "0.2": 0.0045,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3498,
+     "P_works_ever": 0.0325,
+     "P_harms_ever": 0.002,
+     "P_below_ever": 0.012,
+     "P_harms_by_104": 0.002
+    },
+    "RA": {
+     "P_step_ever": 0.0055,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0035,
+      "156": 0.0055
+     },
+     "median_first_step_week_of_stepped": 90,
+     "median_second_step_week_of_stepped": 91,
+     "P_two_or_more_steps": 0.0055,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 11,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9945,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.0055
+     },
+     "mean_control_share": 0.3494
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.004,
+     "0.2": 0.003,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.014,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0035,
+      "156": 0.014
+     },
+     "median_first_step_week_of_stepped": 133,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 28,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.986,
+      "0.2": 0.014,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3496,
+     "P_works_ever": 0.064,
+     "P_harms_ever": 0.0005,
+     "P_below_ever": 0.002,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.0205,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0095,
+      "156": 0.0205
+     },
+     "median_first_step_week_of_stepped": 107,
+     "median_second_step_week_of_stepped": 108,
+     "P_two_or_more_steps": 0.0205,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9756,
+     "n_stepped": 41,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.9795,
+      "0.2": 0.0,
+      "0.1": 0.0005,
+      "0.05": 0.02
+     },
+     "mean_control_share": 0.3482
+    }
+   },
+   "lam0.222|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.048,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.022,
+      "156": 0.048
+     },
+     "median_first_step_week_of_stepped": 106,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 96,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.952,
+      "0.2": 0.048,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3478,
+     "P_works_ever": 0.1615,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0015,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.056,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0315,
+      "156": 0.056
+     },
+     "median_first_step_week_of_stepped": 101,
+     "median_second_step_week_of_stepped": 102,
+     "P_two_or_more_steps": 0.0555,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9911,
+     "n_stepped": 112,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.944,
+      "0.2": 0.0005,
+      "0.1": 0.0,
+      "0.05": 0.0555
+     },
+     "mean_control_share": 0.3446
+    }
+   },
+   "lam0.222|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.1625,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.063,
+      "156": 0.1625
+     },
+     "median_first_step_week_of_stepped": 113,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 325,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.8375,
+      "0.2": 0.1625,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3431,
+     "P_works_ever": 0.3705,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.174,
+     "P_first_step_by": {
+      "52": 0.0015,
+      "104": 0.063,
+      "156": 0.174
+     },
+     "median_first_step_week_of_stepped": 114,
+     "median_second_step_week_of_stepped": 115,
+     "P_two_or_more_steps": 0.173,
+     "floor_within_4wk_of_first_step_of_stepped": 0.977,
+     "n_stepped": 348,
+     "P_step_in_first_year": 0.0015,
+     "final_c": {
+      "0.35": 0.826,
+      "0.2": 0.001,
+      "0.1": 0.0025,
+      "0.05": 0.1705
+     },
+     "mean_control_share": 0.3359
+    }
+   },
+   "lam0.222|rho5.0": {
+    "RB": {
+     "P_step_ever": 0.3665,
+     "P_first_step_by": {
+      "52": 0.0035,
+      "104": 0.136,
+      "156": 0.3665
+     },
+     "median_first_step_week_of_stepped": 116,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 733,
+     "P_step_in_first_year": 0.0035,
+     "final_c": {
+      "0.35": 0.6335,
+      "0.2": 0.3665,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3354,
+     "P_works_ever": 0.6155,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.3595,
+     "P_first_step_by": {
+      "52": 0.003,
+      "104": 0.124,
+      "156": 0.3595
+     },
+     "median_first_step_week_of_stepped": 117,
+     "median_second_step_week_of_stepped": 118,
+     "P_two_or_more_steps": 0.356,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9694,
+     "n_stepped": 719,
+     "P_step_in_first_year": 0.003,
+     "final_c": {
+      "0.35": 0.6405,
+      "0.2": 0.0035,
+      "0.1": 0.007,
+      "0.05": 0.349
+     },
+     "mean_control_share": 0.3224
+    }
+   },
+   "lam0.222|rho10.0": {
+    "RB": {
+     "P_step_ever": 0.6345,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.2435,
+      "156": 0.6345
+     },
+     "median_first_step_week_of_stepped": 112,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1269,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.3655,
+      "0.2": 0.6345,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3234,
+     "P_works_ever": 0.8355,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.631,
+     "P_first_step_by": {
+      "52": 0.0025,
+      "104": 0.261,
+      "156": 0.631
+     },
+     "median_first_step_week_of_stepped": 110,
+     "median_second_step_week_of_stepped": 111,
+     "P_two_or_more_steps": 0.6235,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9754,
+     "n_stepped": 1262,
+     "P_step_in_first_year": 0.0025,
+     "final_c": {
+      "0.35": 0.369,
+      "0.2": 0.0075,
+      "0.1": 0.008,
+      "0.05": 0.6155
+     },
+     "mean_control_share": 0.2967
+    }
+   },
+   "lam0.222|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.0015,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0015,
+      "156": 0.0015
+     },
+     "median_first_step_week_of_stepped": 53,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 3,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9985,
+      "0.2": 0.0015,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3498,
+     "P_works_ever": 0.0235,
+     "P_harms_ever": 0.3825,
+     "P_below_ever": 0.6495,
+     "P_harms_by_104": 0.065
+    },
+    "RA": {
+     "P_step_ever": 0.006,
+     "P_first_step_by": {
+      "52": 0.0045,
+      "104": 0.006,
+      "156": 0.006
+     },
+     "median_first_step_week_of_stepped": 47,
+     "median_second_step_week_of_stepped": 48,
+     "P_two_or_more_steps": 0.006,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9167,
+     "n_stepped": 12,
+     "P_step_in_first_year": 0.0045,
+     "final_c": {
+      "0.35": 0.994,
+      "0.2": 0.0,
+      "0.1": 0.0005,
+      "0.05": 0.0055
+     },
+     "mean_control_share": 0.3488
+    }
+   },
+   "lam1.15|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.002,
+     "P_first_step_by": {
+      "52": 0.002,
+      "104": 0.002,
+      "156": 0.002
+     },
+     "median_first_step_week_of_stepped": 27,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 4,
+     "P_step_in_first_year": 0.002,
+     "final_c": {
+      "0.35": 0.998,
+      "0.2": 0.002,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3497,
+     "P_works_ever": 0.015,
+     "P_harms_ever": 0.013,
+     "P_below_ever": 0.109,
+     "P_harms_by_104": 0.0115
+    },
+    "RA": {
+     "P_step_ever": 0.003,
+     "P_first_step_by": {
+      "52": 0.003,
+      "104": 0.003,
+      "156": 0.003
+     },
+     "median_first_step_week_of_stepped": 27,
+     "median_second_step_week_of_stepped": 28,
+     "P_two_or_more_steps": 0.002,
+     "floor_within_4wk_of_first_step_of_stepped": 0.6667,
+     "n_stepped": 6,
+     "P_step_in_first_year": 0.003,
+     "final_c": {
+      "0.35": 0.997,
+      "0.2": 0.001,
+      "0.1": 0.0,
+      "0.05": 0.002
+     },
+     "mean_control_share": 0.3494
+    },
+    "RB_adv": {
+     "P_works_ever": 0.017,
+     "P_harms_ever": 0.01,
+     "P_meets_ever": 0.001
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.002,
+     "0.2": 0.0045,
+     "0.1": 0.002,
+     "0.05": 0.001
+    }
+   },
+   "lam1.15|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.012,
+     "P_first_step_by": {
+      "52": 0.009,
+      "104": 0.0105,
+      "156": 0.012
+     },
+     "median_first_step_week_of_stepped": 33,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 24,
+     "P_step_in_first_year": 0.009,
+     "final_c": {
+      "0.35": 0.988,
+      "0.2": 0.012,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3487,
+     "P_works_ever": 0.109,
+     "P_harms_ever": 0.0025,
+     "P_below_ever": 0.0115,
+     "P_harms_by_104": 0.0025
+    },
+    "RA": {
+     "P_step_ever": 0.0145,
+     "P_first_step_by": {
+      "52": 0.009,
+      "104": 0.013,
+      "156": 0.0145
+     },
+     "median_first_step_week_of_stepped": 45,
+     "median_second_step_week_of_stepped": 46,
+     "P_two_or_more_steps": 0.013,
+     "floor_within_4wk_of_first_step_of_stepped": 0.6207,
+     "n_stepped": 29,
+     "P_step_in_first_year": 0.009,
+     "final_c": {
+      "0.35": 0.9855,
+      "0.2": 0.0015,
+      "0.1": 0.0025,
+      "0.05": 0.0105
+     },
+     "mean_control_share": 0.3473
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.014,
+     "0.2": 0.0175,
+     "0.1": 0.012,
+     "0.05": 0.005
+    }
+   },
+   "lam1.15|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.0705,
+     "P_first_step_by": {
+      "52": 0.0375,
+      "104": 0.0525,
+      "156": 0.0705
+     },
+     "median_first_step_week_of_stepped": 42,
+     "median_second_step_week_of_stepped": 113,
+     "P_two_or_more_steps": 0.0035,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 141,
+     "P_step_in_first_year": 0.0375,
+     "final_c": {
+      "0.35": 0.9295,
+      "0.2": 0.067,
+      "0.1": 0.0035,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3437,
+     "P_works_ever": 0.354,
+     "P_harms_ever": 0.001,
+     "P_below_ever": 0.0035,
+     "P_harms_by_104": 0.001
+    },
+    "RA": {
+     "P_step_ever": 0.058,
+     "P_first_step_by": {
+      "52": 0.0225,
+      "104": 0.0415,
+      "156": 0.058
+     },
+     "median_first_step_week_of_stepped": 67,
+     "median_second_step_week_of_stepped": 66,
+     "P_two_or_more_steps": 0.054,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8017,
+     "n_stepped": 116,
+     "P_step_in_first_year": 0.0225,
+     "final_c": {
+      "0.35": 0.942,
+      "0.2": 0.004,
+      "0.1": 0.001,
+      "0.05": 0.053
+     },
+     "mean_control_share": 0.3412
+    }
+   },
+   "lam1.15|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.359,
+     "P_first_step_by": {
+      "52": 0.1015,
+      "104": 0.232,
+      "156": 0.359
+     },
+     "median_first_step_week_of_stepped": 83,
+     "median_second_step_week_of_stepped": 126,
+     "P_two_or_more_steps": 0.049,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 718,
+     "P_step_in_first_year": 0.1015,
+     "final_c": {
+      "0.35": 0.641,
+      "0.2": 0.31,
+      "0.1": 0.049,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.324,
+     "P_works_ever": 0.809,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.3585,
+     "P_first_step_by": {
+      "52": 0.112,
+      "104": 0.239,
+      "156": 0.3585
+     },
+     "median_first_step_week_of_stepped": 80,
+     "median_second_step_week_of_stepped": 82,
+     "P_two_or_more_steps": 0.3475,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8494,
+     "n_stepped": 717,
+     "P_step_in_first_year": 0.112,
+     "final_c": {
+      "0.35": 0.6415,
+      "0.2": 0.011,
+      "0.1": 0.009,
+      "0.05": 0.3385
+     },
+     "mean_control_share": 0.3008
+    }
+   },
+   "lam1.15|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.901,
+     "P_first_step_by": {
+      "52": 0.358,
+      "104": 0.714,
+      "156": 0.901
+     },
+     "median_first_step_week_of_stepped": 63,
+     "median_second_step_week_of_stepped": 112,
+     "P_two_or_more_steps": 0.365,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1802,
+     "P_step_in_first_year": 0.358,
+     "final_c": {
+      "0.35": 0.099,
+      "0.2": 0.536,
+      "0.1": 0.3455,
+      "0.05": 0.0195
+     },
+     "mean_control_share": 0.2642,
+     "P_works_ever": 0.9945,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.898,
+     "P_first_step_by": {
+      "52": 0.3475,
+      "104": 0.697,
+      "156": 0.898
+     },
+     "median_first_step_week_of_stepped": 65,
+     "median_second_step_week_of_stepped": 67,
+     "P_two_or_more_steps": 0.889,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8875,
+     "n_stepped": 1796,
+     "P_step_in_first_year": 0.3475,
+     "final_c": {
+      "0.35": 0.102,
+      "0.2": 0.009,
+      "0.1": 0.0075,
+      "0.05": 0.8815
+     },
+     "mean_control_share": 0.2063
+    }
+   },
+   "lam1.15|rho5.0": {
+    "RB": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.715,
+      "104": 0.976,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 36,
+     "median_second_step_week_of_stepped": 94,
+     "P_two_or_more_steps": 0.87,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.715,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.13,
+      "0.1": 0.727,
+      "0.05": 0.143
+     },
+     "mean_control_share": 0.2085,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.9985,
+     "P_first_step_by": {
+      "52": 0.722,
+      "104": 0.974,
+      "156": 0.9985
+     },
+     "median_first_step_week_of_stepped": 37,
+     "median_second_step_week_of_stepped": 38,
+     "P_two_or_more_steps": 0.9975,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9359,
+     "n_stepped": 1997,
+     "P_step_in_first_year": 0.722,
+     "final_c": {
+      "0.35": 0.0015,
+      "0.2": 0.001,
+      "0.1": 0.001,
+      "0.05": 0.9965
+     },
+     "mean_control_share": 0.1359
+    }
+   },
+   "lam1.15|rho10.0": {
+    "RB": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.9525,
+      "104": 0.999,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 26,
+     "median_second_step_week_of_stepped": 70,
+     "P_two_or_more_steps": 0.9955,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.9525,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.0045,
+      "0.1": 0.452,
+      "0.05": 0.5435
+     },
+     "mean_control_share": 0.1722,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.943,
+      "104": 1.0,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 25,
+     "median_second_step_week_of_stepped": 27,
+     "P_two_or_more_steps": 1.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9675,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.943,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 1.0
+     },
+     "mean_control_share": 0.1082
+    }
+   },
+   "lam1.15|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.3445,
+     "P_first_step_by": {
+      "52": 0.34,
+      "104": 0.3445,
+      "156": 0.3445
+     },
+     "median_first_step_week_of_stepped": 31,
+     "median_second_step_week_of_stepped": 51,
+     "P_two_or_more_steps": 0.006,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 689,
+     "P_step_in_first_year": 0.34,
+     "final_c": {
+      "0.35": 0.6555,
+      "0.2": 0.3385,
+      "0.1": 0.006,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3088,
+     "P_works_ever": 0.626,
+     "P_harms_ever": 0.9415,
+     "P_below_ever": 0.9925,
+     "P_harms_by_104": 0.414
+    },
+    "RA": {
+     "P_step_ever": 0.357,
+     "P_first_step_by": {
+      "52": 0.3525,
+      "104": 0.357,
+      "156": 0.357
+     },
+     "median_first_step_week_of_stepped": 31,
+     "median_second_step_week_of_stepped": 33,
+     "P_two_or_more_steps": 0.3395,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8655,
+     "n_stepped": 714,
+     "P_step_in_first_year": 0.3525,
+     "final_c": {
+      "0.35": 0.643,
+      "0.2": 0.0175,
+      "0.1": 0.0125,
+      "0.05": 0.327
+     },
+     "mean_control_share": 0.2684
+    }
+   }
+  },
+  "2039": {
+   "lam0.222|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.003,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.0025,
+      "156": 0.003
+     },
+     "median_first_step_week_of_stepped": 63,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 6,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.997,
+      "0.2": 0.003,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3498,
+     "P_works_ever": 0.009,
+     "P_harms_ever": 0.0115,
+     "P_below_ever": 0.0375,
+     "P_harms_by_104": 0.009
+    },
+    "RA": {
+     "P_step_ever": 0.001,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0005,
+      "156": 0.001
+     },
+     "median_first_step_week_of_stepped": 109,
+     "median_second_step_week_of_stepped": 110,
+     "P_two_or_more_steps": 0.001,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 2,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.999,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.001
+     },
+     "mean_control_share": 0.3499
+    },
+    "RB_adv": {
+     "P_works_ever": 0.0,
+     "P_harms_ever": 0.005,
+     "P_meets_ever": 0.0
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.003,
+     "0.2": 0.001,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.011,
+     "P_first_step_by": {
+      "52": 0.002,
+      "104": 0.007,
+      "156": 0.011
+     },
+     "median_first_step_week_of_stepped": 95,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 22,
+     "P_step_in_first_year": 0.002,
+     "final_c": {
+      "0.35": 0.989,
+      "0.2": 0.011,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3493,
+     "P_works_ever": 0.031,
+     "P_harms_ever": 0.003,
+     "P_below_ever": 0.0115,
+     "P_harms_by_104": 0.003
+    },
+    "RA": {
+     "P_step_ever": 0.0075,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0035,
+      "156": 0.0075
+     },
+     "median_first_step_week_of_stepped": 107,
+     "median_second_step_week_of_stepped": 108,
+     "P_two_or_more_steps": 0.007,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9333,
+     "n_stepped": 15,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9925,
+      "0.2": 0.0005,
+      "0.1": 0.0,
+      "0.05": 0.007
+     },
+     "mean_control_share": 0.3492
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0065,
+     "0.2": 0.003,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.022,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.01,
+      "156": 0.022
+     },
+     "median_first_step_week_of_stepped": 110,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 44,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.978,
+      "0.2": 0.022,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3489,
+     "P_works_ever": 0.0715,
+     "P_harms_ever": 0.0015,
+     "P_below_ever": 0.0035,
+     "P_harms_by_104": 0.0015
+    },
+    "RA": {
+     "P_step_ever": 0.0145,
+     "P_first_step_by": {
+      "52": 0.0,
+      "104": 0.0055,
+      "156": 0.0145
+     },
+     "median_first_step_week_of_stepped": 106,
+     "median_second_step_week_of_stepped": 106,
+     "P_two_or_more_steps": 0.0135,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8966,
+     "n_stepped": 29,
+     "P_step_in_first_year": 0.0,
+     "final_c": {
+      "0.35": 0.9855,
+      "0.2": 0.001,
+      "0.1": 0.0005,
+      "0.05": 0.013
+     },
+     "mean_control_share": 0.3487
+    }
+   },
+   "lam0.222|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.0535,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.023,
+      "156": 0.0535
+     },
+     "median_first_step_week_of_stepped": 109,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 107,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.9465,
+      "0.2": 0.0535,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3476,
+     "P_works_ever": 0.1435,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.065,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.029,
+      "156": 0.065
+     },
+     "median_first_step_week_of_stepped": 109,
+     "median_second_step_week_of_stepped": 109,
+     "P_two_or_more_steps": 0.0635,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9692,
+     "n_stepped": 130,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.935,
+      "0.2": 0.0015,
+      "0.1": 0.0005,
+      "0.05": 0.063
+     },
+     "mean_control_share": 0.3444
+    }
+   },
+   "lam0.222|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.1715,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.06,
+      "156": 0.1715
+     },
+     "median_first_step_week_of_stepped": 118,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 343,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.8285,
+      "0.2": 0.1715,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3432,
+     "P_works_ever": 0.3525,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.166,
+     "P_first_step_by": {
+      "52": 0.0025,
+      "104": 0.0655,
+      "156": 0.166
+     },
+     "median_first_step_week_of_stepped": 111,
+     "median_second_step_week_of_stepped": 112,
+     "P_two_or_more_steps": 0.1615,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9608,
+     "n_stepped": 332,
+     "P_step_in_first_year": 0.0025,
+     "final_c": {
+      "0.35": 0.834,
+      "0.2": 0.0045,
+      "0.1": 0.002,
+      "0.05": 0.1595
+     },
+     "mean_control_share": 0.3361
+    }
+   },
+   "lam0.222|rho5.0": {
+    "RB": {
+     "P_step_ever": 0.3825,
+     "P_first_step_by": {
+      "52": 0.003,
+      "104": 0.1425,
+      "156": 0.3825
+     },
+     "median_first_step_week_of_stepped": 113,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 765,
+     "P_step_in_first_year": 0.003,
+     "final_c": {
+      "0.35": 0.6175,
+      "0.2": 0.3825,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3342,
+     "P_works_ever": 0.613,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.374,
+     "P_first_step_by": {
+      "52": 0.0025,
+      "104": 0.134,
+      "156": 0.374
+     },
+     "median_first_step_week_of_stepped": 115,
+     "median_second_step_week_of_stepped": 116,
+     "P_two_or_more_steps": 0.368,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9693,
+     "n_stepped": 748,
+     "P_step_in_first_year": 0.0025,
+     "final_c": {
+      "0.35": 0.626,
+      "0.2": 0.006,
+      "0.1": 0.0045,
+      "0.05": 0.3635
+     },
+     "mean_control_share": 0.3205
+    }
+   },
+   "lam0.222|rho10.0": {
+    "RB": {
+     "P_step_ever": 0.632,
+     "P_first_step_by": {
+      "52": 0.0035,
+      "104": 0.2485,
+      "156": 0.632
+     },
+     "median_first_step_week_of_stepped": 111,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1264,
+     "P_step_in_first_year": 0.0035,
+     "final_c": {
+      "0.35": 0.368,
+      "0.2": 0.632,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3236,
+     "P_works_ever": 0.8325,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.633,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.2395,
+      "156": 0.633
+     },
+     "median_first_step_week_of_stepped": 114,
+     "median_second_step_week_of_stepped": 114,
+     "P_two_or_more_steps": 0.624,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9779,
+     "n_stepped": 1266,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.367,
+      "0.2": 0.009,
+      "0.1": 0.0045,
+      "0.05": 0.6195
+     },
+     "mean_control_share": 0.2994
+    }
+   },
+   "lam0.222|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.003,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.003,
+      "156": 0.003
+     },
+     "median_first_step_week_of_stepped": 55,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 6,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.997,
+      "0.2": 0.003,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3497,
+     "P_works_ever": 0.0245,
+     "P_harms_ever": 0.363,
+     "P_below_ever": 0.6325,
+     "P_harms_by_104": 0.0585
+    },
+    "RA": {
+     "P_step_ever": 0.0045,
+     "P_first_step_by": {
+      "52": 0.003,
+      "104": 0.0045,
+      "156": 0.0045
+     },
+     "median_first_step_week_of_stepped": 45,
+     "median_second_step_week_of_stepped": 46,
+     "P_two_or_more_steps": 0.004,
+     "floor_within_4wk_of_first_step_of_stepped": 0.7778,
+     "n_stepped": 9,
+     "P_step_in_first_year": 0.003,
+     "final_c": {
+      "0.35": 0.9955,
+      "0.2": 0.0005,
+      "0.1": 0.0005,
+      "0.05": 0.0035
+     },
+     "mean_control_share": 0.3492
+    }
+   },
+   "lam1.15|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.0005,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0005,
+      "156": 0.0005
+     },
+     "median_first_step_week_of_stepped": 12,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9995,
+      "0.2": 0.0005,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3499,
+     "P_works_ever": 0.015,
+     "P_harms_ever": 0.0175,
+     "P_below_ever": 0.093,
+     "P_harms_by_104": 0.0165
+    },
+    "RA": {
+     "P_step_ever": 0.002,
+     "P_first_step_by": {
+      "52": 0.002,
+      "104": 0.002,
+      "156": 0.002
+     },
+     "median_first_step_week_of_stepped": 36,
+     "median_second_step_week_of_stepped": 37,
+     "P_two_or_more_steps": 0.002,
+     "floor_within_4wk_of_first_step_of_stepped": 0.5,
+     "n_stepped": 4,
+     "P_step_in_first_year": 0.002,
+     "final_c": {
+      "0.35": 0.998,
+      "0.2": 0.0,
+      "0.1": 0.0005,
+      "0.05": 0.0015
+     },
+     "mean_control_share": 0.3495
+    },
+    "RB_adv": {
+     "P_works_ever": 0.009,
+     "P_harms_ever": 0.0165,
+     "P_meets_ever": 0.001
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.001,
+     "0.2": 0.0035,
+     "0.1": 0.002,
+     "0.05": 0.001
+    }
+   },
+   "lam1.15|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.0145,
+     "P_first_step_by": {
+      "52": 0.009,
+      "104": 0.012,
+      "156": 0.0145
+     },
+     "median_first_step_week_of_stepped": 36,
+     "median_second_step_week_of_stepped": 91,
+     "P_two_or_more_steps": 0.0005,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 29,
+     "P_step_in_first_year": 0.009,
+     "final_c": {
+      "0.35": 0.9855,
+      "0.2": 0.014,
+      "0.1": 0.0005,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3486,
+     "P_works_ever": 0.11,
+     "P_harms_ever": 0.0025,
+     "P_below_ever": 0.014,
+     "P_harms_by_104": 0.0025
+    },
+    "RA": {
+     "P_step_ever": 0.016,
+     "P_first_step_by": {
+      "52": 0.0125,
+      "104": 0.0135,
+      "156": 0.016
+     },
+     "median_first_step_week_of_stepped": 32,
+     "median_second_step_week_of_stepped": 28,
+     "P_two_or_more_steps": 0.013,
+     "floor_within_4wk_of_first_step_of_stepped": 0.75,
+     "n_stepped": 32,
+     "P_step_in_first_year": 0.0125,
+     "final_c": {
+      "0.35": 0.984,
+      "0.2": 0.003,
+      "0.1": 0.0,
+      "0.05": 0.013
+     },
+     "mean_control_share": 0.347
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0115,
+     "0.2": 0.0125,
+     "0.1": 0.013,
+     "0.05": 0.005
+    }
+   },
+   "lam1.15|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.0785,
+     "P_first_step_by": {
+      "52": 0.035,
+      "104": 0.061,
+      "156": 0.0785
+     },
+     "median_first_step_week_of_stepped": 61,
+     "median_second_step_week_of_stepped": 129,
+     "P_two_or_more_steps": 0.0035,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 157,
+     "P_step_in_first_year": 0.035,
+     "final_c": {
+      "0.35": 0.9215,
+      "0.2": 0.075,
+      "0.1": 0.0035,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3435,
+     "P_works_ever": 0.3455,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0045,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.0755,
+     "P_first_step_by": {
+      "52": 0.0325,
+      "104": 0.054,
+      "156": 0.0755
+     },
+     "median_first_step_week_of_stepped": 62,
+     "median_second_step_week_of_stepped": 64,
+     "P_two_or_more_steps": 0.071,
+     "floor_within_4wk_of_first_step_of_stepped": 0.7616,
+     "n_stepped": 151,
+     "P_step_in_first_year": 0.0325,
+     "final_c": {
+      "0.35": 0.9245,
+      "0.2": 0.0045,
+      "0.1": 0.0045,
+      "0.05": 0.0665
+     },
+     "mean_control_share": 0.3383
+    }
+   },
+   "lam1.15|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.383,
+     "P_first_step_by": {
+      "52": 0.12,
+      "104": 0.2525,
+      "156": 0.383
+     },
+     "median_first_step_week_of_stepped": 78,
+     "median_second_step_week_of_stepped": 117,
+     "P_two_or_more_steps": 0.034,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 766,
+     "P_step_in_first_year": 0.12,
+     "final_c": {
+      "0.35": 0.617,
+      "0.2": 0.349,
+      "0.1": 0.0335,
+      "0.05": 0.0005
+     },
+     "mean_control_share": 0.3216,
+     "P_works_ever": 0.8065,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0005,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.3765,
+     "P_first_step_by": {
+      "52": 0.101,
+      "104": 0.236,
+      "156": 0.3765
+     },
+     "median_first_step_week_of_stepped": 87,
+     "median_second_step_week_of_stepped": 88,
+     "P_two_or_more_steps": 0.36,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8154,
+     "n_stepped": 753,
+     "P_step_in_first_year": 0.101,
+     "final_c": {
+      "0.35": 0.6235,
+      "0.2": 0.0165,
+      "0.1": 0.01,
+      "0.05": 0.35
+     },
+     "mean_control_share": 0.3011
+    }
+   },
+   "lam1.15|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.901,
+     "P_first_step_by": {
+      "52": 0.356,
+      "104": 0.7185,
+      "156": 0.901
+     },
+     "median_first_step_week_of_stepped": 65,
+     "median_second_step_week_of_stepped": 114,
+     "P_two_or_more_steps": 0.3445,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1802,
+     "P_step_in_first_year": 0.356,
+     "final_c": {
+      "0.35": 0.099,
+      "0.2": 0.5565,
+      "0.1": 0.3295,
+      "0.05": 0.015
+     },
+     "mean_control_share": 0.2658,
+     "P_works_ever": 0.995,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.902,
+     "P_first_step_by": {
+      "52": 0.351,
+      "104": 0.7065,
+      "156": 0.902
+     },
+     "median_first_step_week_of_stepped": 65,
+     "median_second_step_week_of_stepped": 67,
+     "P_two_or_more_steps": 0.8955,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8891,
+     "n_stepped": 1804,
+     "P_step_in_first_year": 0.351,
+     "final_c": {
+      "0.35": 0.098,
+      "0.2": 0.0065,
+      "0.1": 0.0085,
+      "0.05": 0.887
+     },
+     "mean_control_share": 0.2048
+    }
+   },
+   "lam1.15|rho5.0": {
+    "RB": {
+     "P_step_ever": 0.998,
+     "P_first_step_by": {
+      "52": 0.717,
+      "104": 0.9755,
+      "156": 0.998
+     },
+     "median_first_step_week_of_stepped": 36,
+     "median_second_step_week_of_stepped": 96,
+     "P_two_or_more_steps": 0.8675,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1996,
+     "P_step_in_first_year": 0.717,
+     "final_c": {
+      "0.35": 0.002,
+      "0.2": 0.1305,
+      "0.1": 0.7145,
+      "0.05": 0.153
+     },
+     "mean_control_share": 0.2083,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.9995,
+     "P_first_step_by": {
+      "52": 0.706,
+      "104": 0.9725,
+      "156": 0.9995
+     },
+     "median_first_step_week_of_stepped": 38,
+     "median_second_step_week_of_stepped": 39,
+     "P_two_or_more_steps": 0.9995,
+     "floor_within_4wk_of_first_step_of_stepped": 0.93,
+     "n_stepped": 1999,
+     "P_step_in_first_year": 0.706,
+     "final_c": {
+      "0.35": 0.0005,
+      "0.2": 0.0,
+      "0.1": 0.0005,
+      "0.05": 0.999
+     },
+     "mean_control_share": 0.1373
+    }
+   },
+   "lam1.15|rho10.0": {
+    "RB": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.948,
+      "104": 1.0,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 26,
+     "median_second_step_week_of_stepped": 70,
+     "P_two_or_more_steps": 0.9965,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.948,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.0035,
+      "0.1": 0.449,
+      "0.05": 0.5475
+     },
+     "mean_control_share": 0.1721,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.9385,
+      "104": 1.0,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 26,
+     "median_second_step_week_of_stepped": 28,
+     "P_two_or_more_steps": 1.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9695,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.9385,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 1.0
+     },
+     "mean_control_share": 0.1104
+    }
+   },
+   "lam1.15|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.3475,
+     "P_first_step_by": {
+      "52": 0.3425,
+      "104": 0.3475,
+      "156": 0.3475
+     },
+     "median_first_step_week_of_stepped": 32,
+     "median_second_step_week_of_stepped": 49,
+     "P_two_or_more_steps": 0.0095,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 695,
+     "P_step_in_first_year": 0.3425,
+     "final_c": {
+      "0.35": 0.6525,
+      "0.2": 0.338,
+      "0.1": 0.0095,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3083,
+     "P_works_ever": 0.6255,
+     "P_harms_ever": 0.944,
+     "P_below_ever": 0.9895,
+     "P_harms_by_104": 0.432
+    },
+    "RA": {
+     "P_step_ever": 0.371,
+     "P_first_step_by": {
+      "52": 0.3675,
+      "104": 0.371,
+      "156": 0.371
+     },
+     "median_first_step_week_of_stepped": 33,
+     "median_second_step_week_of_stepped": 33,
+     "P_two_or_more_steps": 0.3485,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8504,
+     "n_stepped": 742,
+     "P_step_in_first_year": 0.3675,
+     "final_c": {
+      "0.35": 0.629,
+      "0.2": 0.0225,
+      "0.1": 0.0135,
+      "0.05": 0.335
+     },
+     "mean_control_share": 0.2661
+    }
+   }
+  },
+  "20261224": {
+   "lam0.222|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.004,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.002,
+      "156": 0.004
+     },
+     "median_first_step_week_of_stepped": 113,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 8,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.996,
+      "0.2": 0.004,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3498,
+     "P_works_ever": 0.0125,
+     "P_harms_ever": 0.0045,
+     "P_below_ever": 0.0215,
+     "P_harms_by_104": 0.003
+    },
+    "RA": {
+     "P_step_ever": 0.0025,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0015,
+      "156": 0.0025
+     },
+     "median_first_step_week_of_stepped": 92,
+     "median_second_step_week_of_stepped": 93,
+     "P_two_or_more_steps": 0.0025,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 5,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9975,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.0025
+     },
+     "mean_control_share": 0.3497
+    },
+    "RB_adv": {
+     "P_works_ever": 0.0,
+     "P_harms_ever": 0.007,
+     "P_meets_ever": 0.0
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0025,
+     "0.2": 0.0005,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.0075,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.004,
+      "156": 0.0075
+     },
+     "median_first_step_week_of_stepped": 102,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 15,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9925,
+      "0.2": 0.0075,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3496,
+     "P_works_ever": 0.0285,
+     "P_harms_ever": 0.0025,
+     "P_below_ever": 0.0115,
+     "P_harms_by_104": 0.0025
+    },
+    "RA": {
+     "P_step_ever": 0.0075,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0045,
+      "156": 0.0075
+     },
+     "median_first_step_week_of_stepped": 91,
+     "median_second_step_week_of_stepped": 92,
+     "P_two_or_more_steps": 0.0075,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 15,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9925,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.0075
+     },
+     "mean_control_share": 0.3492
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0085,
+     "0.2": 0.0035,
+     "0.1": 0.0,
+     "0.05": 0.0
+    }
+   },
+   "lam0.222|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.018,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.008,
+      "156": 0.018
+     },
+     "median_first_step_week_of_stepped": 111,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 36,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.982,
+      "0.2": 0.018,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3492,
+     "P_works_ever": 0.0655,
+     "P_harms_ever": 0.002,
+     "P_below_ever": 0.003,
+     "P_harms_by_104": 0.002
+    },
+    "RA": {
+     "P_step_ever": 0.0165,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.0085,
+      "156": 0.0165
+     },
+     "median_first_step_week_of_stepped": 103,
+     "median_second_step_week_of_stepped": 104,
+     "P_two_or_more_steps": 0.0165,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 33,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.9835,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.0165
+     },
+     "mean_control_share": 0.3484
+    }
+   },
+   "lam0.222|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.059,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.027,
+      "156": 0.059
+     },
+     "median_first_step_week_of_stepped": 109,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 118,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.941,
+      "0.2": 0.059,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3473,
+     "P_works_ever": 0.164,
+     "P_harms_ever": 0.001,
+     "P_below_ever": 0.001,
+     "P_harms_by_104": 0.001
+    },
+    "RA": {
+     "P_step_ever": 0.055,
+     "P_first_step_by": {
+      "52": 0.0015,
+      "104": 0.024,
+      "156": 0.055
+     },
+     "median_first_step_week_of_stepped": 111,
+     "median_second_step_week_of_stepped": 111,
+     "P_two_or_more_steps": 0.0515,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8818,
+     "n_stepped": 110,
+     "P_step_in_first_year": 0.0015,
+     "final_c": {
+      "0.35": 0.945,
+      "0.2": 0.0035,
+      "0.1": 0.0025,
+      "0.05": 0.049
+     },
+     "mean_control_share": 0.3454
+    }
+   },
+   "lam0.222|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.1565,
+     "P_first_step_by": {
+      "52": 0.0025,
+      "104": 0.054,
+      "156": 0.1565
+     },
+     "median_first_step_week_of_stepped": 116,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 313,
+     "P_step_in_first_year": 0.0025,
+     "final_c": {
+      "0.35": 0.8435,
+      "0.2": 0.1565,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3436,
+     "P_works_ever": 0.3595,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.001,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.168,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.0595,
+      "156": 0.168
+     },
+     "median_first_step_week_of_stepped": 117,
+     "median_second_step_week_of_stepped": 116,
+     "P_two_or_more_steps": 0.162,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9435,
+     "n_stepped": 336,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.832,
+      "0.2": 0.006,
+      "0.1": 0.0035,
+      "0.05": 0.1585
+     },
+     "mean_control_share": 0.3371
+    }
+   },
+   "lam0.222|rho5.0": {
+    "RB": {
+     "P_step_ever": 0.3715,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.134,
+      "156": 0.3715
+     },
+     "median_first_step_week_of_stepped": 116,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 743,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.6285,
+      "0.2": 0.3715,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3353,
+     "P_works_ever": 0.6255,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.3765,
+     "P_first_step_by": {
+      "52": 0.002,
+      "104": 0.148,
+      "156": 0.3765
+     },
+     "median_first_step_week_of_stepped": 113,
+     "median_second_step_week_of_stepped": 114,
+     "P_two_or_more_steps": 0.367,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9615,
+     "n_stepped": 753,
+     "P_step_in_first_year": 0.002,
+     "final_c": {
+      "0.35": 0.6235,
+      "0.2": 0.0095,
+      "0.1": 0.005,
+      "0.05": 0.362
+     },
+     "mean_control_share": 0.3195
+    }
+   },
+   "lam0.222|rho10.0": {
+    "RB": {
+     "P_step_ever": 0.626,
+     "P_first_step_by": {
+      "52": 0.0035,
+      "104": 0.2395,
+      "156": 0.626
+     },
+     "median_first_step_week_of_stepped": 112,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1252,
+     "P_step_in_first_year": 0.0035,
+     "final_c": {
+      "0.35": 0.374,
+      "0.2": 0.626,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3238,
+     "P_works_ever": 0.828,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.6285,
+     "P_first_step_by": {
+      "52": 0.0045,
+      "104": 0.253,
+      "156": 0.6285
+     },
+     "median_first_step_week_of_stepped": 111,
+     "median_second_step_week_of_stepped": 112,
+     "P_two_or_more_steps": 0.6205,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9753,
+     "n_stepped": 1257,
+     "P_step_in_first_year": 0.0045,
+     "final_c": {
+      "0.35": 0.3715,
+      "0.2": 0.008,
+      "0.1": 0.006,
+      "0.05": 0.6145
+     },
+     "mean_control_share": 0.298
+    }
+   },
+   "lam0.222|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.0035,
+     "P_first_step_by": {
+      "52": 0.001,
+      "104": 0.0035,
+      "156": 0.0035
+     },
+     "median_first_step_week_of_stepped": 53,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 7,
+     "P_step_in_first_year": 0.001,
+     "final_c": {
+      "0.35": 0.9965,
+      "0.2": 0.0035,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3497,
+     "P_works_ever": 0.024,
+     "P_harms_ever": 0.3535,
+     "P_below_ever": 0.623,
+     "P_harms_by_104": 0.052
+    },
+    "RA": {
+     "P_step_ever": 0.003,
+     "P_first_step_by": {
+      "52": 0.002,
+      "104": 0.003,
+      "156": 0.003
+     },
+     "median_first_step_week_of_stepped": 51,
+     "median_second_step_week_of_stepped": 52,
+     "P_two_or_more_steps": 0.003,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8333,
+     "n_stepped": 6,
+     "P_step_in_first_year": 0.002,
+     "final_c": {
+      "0.35": 0.997,
+      "0.2": 0.0,
+      "0.1": 0.0005,
+      "0.05": 0.0025
+     },
+     "mean_control_share": 0.3494
+    }
+   },
+   "lam1.15|rho1.0": {
+    "RB": {
+     "P_step_ever": 0.0035,
+     "P_first_step_by": {
+      "52": 0.0035,
+      "104": 0.0035,
+      "156": 0.0035
+     },
+     "median_first_step_week_of_stepped": 16,
+     "median_second_step_week_of_stepped": null,
+     "P_two_or_more_steps": 0.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 7,
+     "P_step_in_first_year": 0.0035,
+     "final_c": {
+      "0.35": 0.9965,
+      "0.2": 0.0035,
+      "0.1": 0.0,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3496,
+     "P_works_ever": 0.0205,
+     "P_harms_ever": 0.0175,
+     "P_below_ever": 0.1095,
+     "P_harms_by_104": 0.0155
+    },
+    "RA": {
+     "P_step_ever": 0.001,
+     "P_first_step_by": {
+      "52": 0.0005,
+      "104": 0.001,
+      "156": 0.001
+     },
+     "median_first_step_week_of_stepped": 55,
+     "median_second_step_week_of_stepped": 56,
+     "P_two_or_more_steps": 0.001,
+     "floor_within_4wk_of_first_step_of_stepped": 1.0,
+     "n_stepped": 2,
+     "P_step_in_first_year": 0.0005,
+     "final_c": {
+      "0.35": 0.999,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.001
+     },
+     "mean_control_share": 0.3498
+    },
+    "RB_adv": {
+     "P_works_ever": 0.0155,
+     "P_harms_ever": 0.014,
+     "P_meets_ever": 0.004
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0035,
+     "0.2": 0.002,
+     "0.1": 0.002,
+     "0.05": 0.0005
+    }
+   },
+   "lam1.15|rho1.25": {
+    "RB": {
+     "P_step_ever": 0.0155,
+     "P_first_step_by": {
+      "52": 0.011,
+      "104": 0.0145,
+      "156": 0.0155
+     },
+     "median_first_step_week_of_stepped": 35,
+     "median_second_step_week_of_stepped": 140,
+     "P_two_or_more_steps": 0.0005,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 31,
+     "P_step_in_first_year": 0.011,
+     "final_c": {
+      "0.35": 0.9845,
+      "0.2": 0.015,
+      "0.1": 0.0005,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3483,
+     "P_works_ever": 0.113,
+     "P_harms_ever": 0.0035,
+     "P_below_ever": 0.015,
+     "P_harms_by_104": 0.0035
+    },
+    "RA": {
+     "P_step_ever": 0.016,
+     "P_first_step_by": {
+      "52": 0.011,
+      "104": 0.014,
+      "156": 0.016
+     },
+     "median_first_step_week_of_stepped": 27,
+     "median_second_step_week_of_stepped": 36,
+     "P_two_or_more_steps": 0.0145,
+     "floor_within_4wk_of_first_step_of_stepped": 0.7812,
+     "n_stepped": 32,
+     "P_step_in_first_year": 0.011,
+     "final_c": {
+      "0.35": 0.984,
+      "0.2": 0.0015,
+      "0.1": 0.0015,
+      "0.05": 0.013
+     },
+     "mean_control_share": 0.3468
+    },
+    "fixed_start_P_meets_ever": {
+     "0.35": 0.0145,
+     "0.2": 0.0145,
+     "0.1": 0.0135,
+     "0.05": 0.005
+    }
+   },
+   "lam1.15|rho1.5": {
+    "RB": {
+     "P_step_ever": 0.07,
+     "P_first_step_by": {
+      "52": 0.032,
+      "104": 0.0555,
+      "156": 0.07
+     },
+     "median_first_step_week_of_stepped": 59,
+     "median_second_step_week_of_stepped": 142,
+     "P_two_or_more_steps": 0.0005,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 140,
+     "P_step_in_first_year": 0.032,
+     "final_c": {
+      "0.35": 0.93,
+      "0.2": 0.0695,
+      "0.1": 0.0005,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3441,
+     "P_works_ever": 0.3645,
+     "P_harms_ever": 0.001,
+     "P_below_ever": 0.0035,
+     "P_harms_by_104": 0.001
+    },
+    "RA": {
+     "P_step_ever": 0.0655,
+     "P_first_step_by": {
+      "52": 0.0345,
+      "104": 0.049,
+      "156": 0.0655
+     },
+     "median_first_step_week_of_stepped": 46,
+     "median_second_step_week_of_stepped": 47,
+     "P_two_or_more_steps": 0.0605,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8092,
+     "n_stepped": 131,
+     "P_step_in_first_year": 0.0345,
+     "final_c": {
+      "0.35": 0.9345,
+      "0.2": 0.005,
+      "0.1": 0.0035,
+      "0.05": 0.057
+     },
+     "mean_control_share": 0.3392
+    }
+   },
+   "lam1.15|rho2.0": {
+    "RB": {
+     "P_step_ever": 0.363,
+     "P_first_step_by": {
+      "52": 0.108,
+      "104": 0.248,
+      "156": 0.363
+     },
+     "median_first_step_week_of_stepped": 77,
+     "median_second_step_week_of_stepped": 115,
+     "P_two_or_more_steps": 0.0295,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 726,
+     "P_step_in_first_year": 0.108,
+     "final_c": {
+      "0.35": 0.637,
+      "0.2": 0.3335,
+      "0.1": 0.029,
+      "0.05": 0.0005
+     },
+     "mean_control_share": 0.3229,
+     "P_works_ever": 0.8025,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0015,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.374,
+     "P_first_step_by": {
+      "52": 0.106,
+      "104": 0.238,
+      "156": 0.374
+     },
+     "median_first_step_week_of_stepped": 83,
+     "median_second_step_week_of_stepped": 84,
+     "P_two_or_more_steps": 0.3605,
+     "floor_within_4wk_of_first_step_of_stepped": 0.8302,
+     "n_stepped": 748,
+     "P_step_in_first_year": 0.106,
+     "final_c": {
+      "0.35": 0.626,
+      "0.2": 0.0135,
+      "0.1": 0.012,
+      "0.05": 0.3485
+     },
+     "mean_control_share": 0.3
+    }
+   },
+   "lam1.15|rho3.0": {
+    "RB": {
+     "P_step_ever": 0.891,
+     "P_first_step_by": {
+      "52": 0.366,
+      "104": 0.7,
+      "156": 0.891
+     },
+     "median_first_step_week_of_stepped": 61,
+     "median_second_step_week_of_stepped": 113,
+     "P_two_or_more_steps": 0.353,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1782,
+     "P_step_in_first_year": 0.366,
+     "final_c": {
+      "0.35": 0.109,
+      "0.2": 0.538,
+      "0.1": 0.3405,
+      "0.05": 0.0125
+     },
+     "mean_control_share": 0.265,
+     "P_works_ever": 0.992,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.906,
+     "P_first_step_by": {
+      "52": 0.3595,
+      "104": 0.7255,
+      "156": 0.906
+     },
+     "median_first_step_week_of_stepped": 63,
+     "median_second_step_week_of_stepped": 64,
+     "P_two_or_more_steps": 0.895,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9001,
+     "n_stepped": 1812,
+     "P_step_in_first_year": 0.3595,
+     "final_c": {
+      "0.35": 0.094,
+      "0.2": 0.011,
+      "0.1": 0.0085,
+      "0.05": 0.8865
+     },
+     "mean_control_share": 0.201
+    }
+   },
+   "lam1.15|rho5.0": {
+    "RB": {
+     "P_step_ever": 0.998,
+     "P_first_step_by": {
+      "52": 0.709,
+      "104": 0.9745,
+      "156": 0.998
+     },
+     "median_first_step_week_of_stepped": 35,
+     "median_second_step_week_of_stepped": 94,
+     "P_two_or_more_steps": 0.861,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 1996,
+     "P_step_in_first_year": 0.709,
+     "final_c": {
+      "0.35": 0.002,
+      "0.2": 0.137,
+      "0.1": 0.717,
+      "0.05": 0.144
+     },
+     "mean_control_share": 0.2079,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 0.997,
+     "P_first_step_by": {
+      "52": 0.7075,
+      "104": 0.975,
+      "156": 0.997
+     },
+     "median_first_step_week_of_stepped": 36,
+     "median_second_step_week_of_stepped": 38,
+     "P_two_or_more_steps": 0.997,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9418,
+     "n_stepped": 1994,
+     "P_step_in_first_year": 0.7075,
+     "final_c": {
+      "0.35": 0.003,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 0.997
+     },
+     "mean_control_share": 0.1362
+    }
+   },
+   "lam1.15|rho10.0": {
+    "RB": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.9445,
+      "104": 0.9995,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 26,
+     "median_second_step_week_of_stepped": 70,
+     "P_two_or_more_steps": 0.996,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.9445,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.004,
+      "0.1": 0.4315,
+      "0.05": 0.5645
+     },
+     "mean_control_share": 0.1717,
+     "P_works_ever": 1.0,
+     "P_harms_ever": 0.0,
+     "P_below_ever": 0.0,
+     "P_harms_by_104": 0.0
+    },
+    "RA": {
+     "P_step_ever": 1.0,
+     "P_first_step_by": {
+      "52": 0.9335,
+      "104": 1.0,
+      "156": 1.0
+     },
+     "median_first_step_week_of_stepped": 26,
+     "median_second_step_week_of_stepped": 27,
+     "P_two_or_more_steps": 1.0,
+     "floor_within_4wk_of_first_step_of_stepped": 0.9675,
+     "n_stepped": 2000,
+     "P_step_in_first_year": 0.9335,
+     "final_c": {
+      "0.35": 0.0,
+      "0.2": 0.0,
+      "0.1": 0.0,
+      "0.05": 1.0
+     },
+     "mean_control_share": 0.1098
+    }
+   },
+   "lam1.15|rhoWr": {
+    "RB": {
+     "P_step_ever": 0.3715,
+     "P_first_step_by": {
+      "52": 0.367,
+      "104": 0.3715,
+      "156": 0.3715
+     },
+     "median_first_step_week_of_stepped": 32,
+     "median_second_step_week_of_stepped": 46,
+     "P_two_or_more_steps": 0.0095,
+     "floor_within_4wk_of_first_step_of_stepped": 0.0,
+     "n_stepped": 743,
+     "P_step_in_first_year": 0.367,
+     "final_c": {
+      "0.35": 0.6285,
+      "0.2": 0.362,
+      "0.1": 0.0095,
+      "0.05": 0.0
+     },
+     "mean_control_share": 0.3053,
+     "P_works_ever": 0.6525,
+     "P_harms_ever": 0.9395,
+     "P_below_ever": 0.9905,
+     "P_harms_by_104": 0.3875
+    },
+    "RA": {
+     "P_step_ever": 0.361,
+     "P_first_step_by": {
+      "52": 0.354,
+      "104": 0.361,
+      "156": 0.361
+     },
+     "median_first_step_week_of_stepped": 32,
+     "median_second_step_week_of_stepped": 33,
+     "P_two_or_more_steps": 0.339,
+     "floor_within_4wk_of_first_step_of_stepped": 0.856,
+     "n_stepped": 722,
+     "P_step_in_first_year": 0.354,
+     "final_c": {
+      "0.35": 0.639,
+      "0.2": 0.022,
+      "0.1": 0.015,
+      "0.05": 0.324
+     },
+     "mean_control_share": 0.2686
+    }
+   }
+  }
+ },
+ "r24": {
+  "red": [
+   "R-A: section 4's carried-over next_tier at rho_min 1.25; (b) requires that more than 0.5 of its stepped replicates reach the floor within 4 weeks of the first step at lambda 1.15, rho 5"
+  ],
+  "green": [
+   "R-B: step product restarted at each tier, standing product never restarted; (a1) a fresh step product at each tier's share meets(1.25) at most 0.0355 under rho 1 and 1.25; (a2) standing WORKS/HARMS and any step at most 0.0355 under W0"
+  ],
+  "same_path": "scripts/mc_r_cl1652_2_tier.py (blob 9c8cedda): find_factor, EProcess, next_tier, poisson, rho_at, TIERS, ALPHA_SIDE; to move unchanged into learning_control",
+  "seeds": {
+   "fixed": [
+    1652,
+    2039
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "reps": 2000,
+ "weeks": 156,
+ "rho_min": 1.25
+}
