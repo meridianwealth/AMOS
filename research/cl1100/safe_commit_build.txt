@@ -1,0 +1,61 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a8397f4a8
+  adaptive_apex/governance/gate_report.py  +7 -0  from worktree  touches _publish
+    bytes 168,186 -> 168,738, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1100-hermetic-lane-record-and-account.md  +134 -0  from worktree
+    bytes 0 -> 8,294, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1149-noop-gate-homes-and-partial.md  +166 -0  from worktree
+    bytes 0 -> 11,090, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/cl1041_collected_after.txt  +1 -0  from worktree
+    bytes 0 -> 27, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/cl1041_collected_before.txt  +2 -0  from worktree
+    bytes 0 -> 28, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/commit_msg_build.txt  +7 -0  from worktree
+    bytes 0 -> 1,892, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/focused.txt  +13 -0  from worktree
+    bytes 0 -> 932, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/hermetic_env_repro.txt  +168 -0  from worktree
+    bytes 0 -> 8,362, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/lane_after_fix.txt  +6 -0  from worktree
+    bytes 0 -> 205, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1100/plants_on_head.txt  +8 -0  from worktree
+    bytes 0 -> 807, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1149/gate_fixed_fresh_allplants.txt  +707 -0  from worktree
+    bytes 0 -> 120,617, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1149/gate_fixed_with_stores.txt  +108 -0  from worktree
+    bytes 0 -> 18,542, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1149/gate_head.txt  +111 -0  from worktree
+    bytes 0 -> 19,065, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1149/gate_head_with_stores.txt  +118 -0  from worktree
+    bytes 0 -> 19,720, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1149/plants_on_head.txt  +12 -0  from worktree
+    bytes 0 -> 670, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_loop_stage_noop.py  +35 -1  from worktree  touches <imports>, _stable, drive, module::_ADDRESS  [new: module::_ADDRESS]
+    bytes 72,481 -> 74,760, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1041_privileged_temp_entry.py  +17 -2  from worktree  touches _this_account, test_owner_of_answers_for_an_entry_this_account_made, test_real_acl_plant_is_named_locked_with_this_owner  [new: _this_account]
+    bytes 5,691 -> 6,533, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1100_hermetic_lane.py  +110 -0  from worktree  touches <docstring>, <imports>, _no_write_in, _sandbox, module::REPO, test_plant_an_existing_record_with_other_text_goes_to_scratch_writing_nothing_beside_it, test_plant_an_existing_record_with_the_same_text_writes_nothing_beside_it, test_plant_the_account_is_read_from_the_token_with_no_name_in_the_environment, test_twin_a_record_made_between_the_look_and_the_link_is_still_never_replaced, test_twin_an_absent_record_is_still_created_whole  [new: <docstring>, <imports>, _no_write_in, _sandbox, module::REPO, test_plant_an_existing_record_with_other_text_goes_to_scratch_writing_nothing_beside_it, test_plant_an_existing_record_with_the_same_text_writes_nothing_beside_it, test_plant_the_account_is_read_from_the_token_with_no_name_in_the_environment, test_twin_a_record_made_between_the_look_and_the_link_is_still_never_replaced, test_twin_an_absent_record_is_still_created_whole]
+    bytes 0 -> 5,526, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1149_noop_gate_homes.py  +117 -0  from worktree  touches <docstring>, <imports>, _closure, _drive, _norm, module::HOMES_STAGE, module::REPO, module::SEED, test_plant_a_partial_renders_the_same_in_two_processes, test_plant_an_object_known_only_by_its_address_renders_stably, test_plant_the_library_readers_resolve_their_stores_in_the_world, test_twin_a_partial_still_shows_what_it_binds, test_twin_the_drive_hands_both_readers_back  [new: <docstring>, <imports>, _closure, _drive, _norm, module::HOMES_STAGE, module::REPO, module::SEED, test_plant_a_partial_renders_the_same_in_two_processes, test_plant_an_object_known_only_by_its_address_renders_stably, test_plant_the_library_readers_resolve_their_stores_in_the_world, test_twin_a_partial_still_shows_what_it_binds, test_twin_the_drive_hands_both_readers_back]
+    bytes 0 -> 4,866, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 131 module(s), 29.5 s
+COMMITTED 1a093b1cd42f0261f9180dff76731d4ef6f03cf8 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 1a093b1cd
+  shared tree adaptive_apex/governance/gate_report.py: MERGED
+  shared tree research/R-CL1100-hermetic-lane-record-and-account.md: CREATED
+  shared tree research/R-CL1149-noop-gate-homes-and-partial.md: CREATED
+  shared tree research/cl1100/cl1041_collected_after.txt: CREATED
+  shared tree research/cl1100/cl1041_collected_before.txt: CREATED
+  shared tree research/cl1100/commit_msg_build.txt: CREATED
+  shared tree research/cl1100/focused.txt: CREATED
+  shared tree research/cl1100/hermetic_env_repro.txt: CREATED
+  shared tree research/cl1100/lane_after_fix.txt: CREATED
+  shared tree research/cl1100/plants_on_head.txt: CREATED
+  shared tree research/cl1149/gate_fixed_fresh_allplants.txt: CREATED
+  shared tree research/cl1149/gate_fixed_with_stores.txt: CREATED
+  shared tree research/cl1149/gate_head.txt: CREATED
+  shared tree research/cl1149/gate_head_with_stores.txt: CREATED
+  shared tree research/cl1149/plants_on_head.txt: CREATED
+  shared tree scripts/mc_loop_stage_noop.py: MERGED
+  shared tree tests/test_cl1041_privileged_temp_entry.py: MERGED
+  shared tree tests/test_cl1100_hermetic_lane.py: CREATED
+  shared tree tests/test_cl1149_noop_gate_homes.py: CREATED
