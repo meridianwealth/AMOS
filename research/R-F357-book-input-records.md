@@ -15,7 +15,7 @@ Session A15, worktree wt-A15, F357-S1-BOOK-INPUT-RECORDS, 2026-12-24. Dispatched
 **The question put to the sitting (R-CL1503-1).** When is a comparator close too old to stand for the leg's
 own bar date, and what does S1-1 do with a leg-date whose comparator close is too old?
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -129,3 +129,43 @@ flow) and leaves the carry to a written policy reconciled against the final valu
 that would size the stale-price bias (S3-S5) was not read, so no figure for it is cited here.
 
 **Graded leg:** S1 and S2 read in full for the provisions quoted (A); S3, S4, S5 and S6 NOT USED.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Reconciled.** The code (what runs) carries any close forward as a measured return; the record (what was ruled)
+names the carry a defect in CL-1337's row and CL-1503's, and says a bound is Hussain's; the one standard read
+(S2) accepts a carried price only as a WRITTEN policy that is reconciled when the true value arrives, and ties
+valuation to the calendar, not to an age in days. They disagree on the code only because the code has no policy
+at all: the carry is an artefact of `bisect` returning the newest key, not a choice anyone made.
+
+**Refined.**
+- O1 is dropped: it is the fault, reproduced in step 1, and S2 does not cover it (no policy, no reconciliation).
+- O2 is dropped: any k is chosen a priori and step 1 broke k = 3 on two real calendars; a k loose enough for a KO
+  holiday week lets a crypto comparator go stale for that long on a 7-day calendar.
+- **O3' (refined O3).** A comparator close counts for the leg's bar date d only when it is dated after the leg's
+  previous bar p: the close(<= d) must lie in (p, d]. A close that does not is a STALE comparator for that
+  leg-date. The bound is the leg's own bar calendar, read from its own bar path: this is S2 2.A.23's
+  calendar-tied valuation applied to the comparator, and no number is introduced. The leg's first bar has no
+  previous bar and is taken as dated (one interval per leg, stated as a limit).
+- **O4' (how it acts).** A stale leg-date leaves the comparator exactly as a missing one does, so `book_gaps`
+  records it and the window it touches reads PARTIAL with the leg-date named (CL-1337's route, no new refusal
+  path). `book_gaps` says WHY per leg-date (no close, or a stale close dated X), so the repair goes to the feed.
+- **The reconciliation S2 asks for is automatic.** The comparator is recomputed from the cached series on every
+  scoring run, so when a late close lands in the cache the leg-date stops being stale and the window re-reads.
+  Nothing is overwritten and no stale reading is kept.
+
+**Recommendation: O3' with O4'.** Reason: it closes the gap the row names (a stale comparator read as a measured
+zero) with the leg's own calendar as the bound, so it adds no number to a decision path; on today's stores it
+refuses 0 of 2,197 intervals (step 1), so no reading moves now; and when a feed does stop, the window is held
+PARTIAL by name instead of reading the leg's drift as excess. What it costs: a stopped feed holds S1-1 (and S1-5,
+S1-6, which read the same windows) PARTIAL until the feed is repaired; CL-1337 already accepted that cost for a
+missing close. Hussain's call is whether "the leg's own bar interval" is the bound, or whether he wants a number.
+
+**CL-1502 (eng, no ruling, recorded here for one note).** The build is a dated, append-only record of each
+venue book's GBP equity, one row per venue per T2 run (`data/tester/venue_equity.jsonl`, written by
+`scripts/t2_live_run.py` beside the snapshot), and `read_continuation` reads the newest row dated INSIDE the
+window (`w.start <= as_of <= w.end`) for every venue in the book; with none it falls back to the snapshot and
+says so, as today. S1 and S2 both say a past figure must be recomputable from a value kept as of its own date.
+The alternative, recomputing `venue_book.read_book` at `w.end`, was broken: it needs that day's marks and fx and
+reads the repository's live stores, not the scorer's root (CL-1502's own measurement), so it cannot reproduce a
+past reading from the scorer's stores.
