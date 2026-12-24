@@ -1134,10 +1134,16 @@ def _as_of_date(as_of):
 def cost_blocks_for(as_of):
     """`instrument -> cost block` for every targeted row, as of `as_of`.
 
-    Returns an EMPTY dict where the stores are missing, which makes every cell
-    fall back to the per-class interim with its reason stated. That is the
-    declared behaviour rather than a crash: the creation loop must keep running
-    on a machine that has never fetched a targeting table.
+    Where a store is missing or unreadable it returns the one-key sentinel
+    `{"__error__": {"reason": "<ExceptionType>: <message>"}}`, never an empty
+    dict (F22 / CL-1684: this docstring said EMPTY until 2026-12-24, while the
+    code below has recorded the failure since its first build). `.get(sym)`
+    never returns the sentinel, so every cell falls back to the per-class
+    interim with its reason stated; a caller that asks whether the map holds
+    blocks must skip keys that begin `__`. That is the declared behaviour
+    rather than a crash: the creation loop must keep running on a machine that
+    has never fetched a targeting table. An fx-only failure leaves the other
+    blocks and adds `__fx_error__` beside them.
 
     `as_of` may be a `date`, a `datetime` or a string with or without a time —
     see `_as_of_date`, which is where this loop's string `run_on` is reconciled

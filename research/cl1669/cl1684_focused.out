@@ -1,0 +1,178 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+..................................F..................................... [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+..................................................................F..... [ 37%]
+........................................................................ [ 40%]
+............................................F........................... [ 43%]
+........................................................................ [ 45%]
+....F................................................................... [ 48%]
+.........................F.............................................F [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+.............................s.......................................... [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+..................................................x..................... [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+.........................................................F.              [100%]
+================================== FAILURES ===================================
+__________________________ test_the_tree_reads_clean __________________________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+
+    def test_the_tree_reads_clean(sources):
+        r = rc.check(sources)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ES')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [0m[([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m), ([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)][90m[39;49;00m != [0m[][90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:30: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/screen_core.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/screen_core.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ES')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [0m[([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m), ([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)][90m[39;49;00m != [0m[][90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/shape_prior.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/shape_prior.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ES')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [0m[([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m), ([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)][90m[39;49;00m != [0m[][90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/parameter_plateau.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/parameter_plateau.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ES')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [0m[([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m), ([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)][90m[39;49;00m != [0m[][90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/pilot_test.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ES')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [0m[([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m), ([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)][90m[39;49;00m != [0m[][90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+__________________ test_plant_an_undeclared_reader_is_named ___________________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+
+    def test_plant_an_undeclared_reader_is_named(sources):
+        path = "adaptive_apex/research/trial_registry.py"
+        assert path in sources and path not in rc.DECLARED
+        s = dict(sources)
+        s[path] += _plant("planted_reader", "g1_state")
+>       assert rc.check(s)["undeclared"] == [(path, "planted_reader")]
+E       AssertionError: assert [('adaptive_a...nted_reader')] == [('adaptive_a...nted_reader')]
+E         
+E         At index 0 diff: [0m([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmanifest_rows[39;49;00m[33m'[39;49;00m)[90m[39;49;00m != [0m([33m'[39;49;00m[33madaptive_apex/research/trial_registry.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mplanted_reader[39;49;00m[33m'[39;49;00m)[90m[39;49;00m
+E         Left contains 2 more items, first extra item: [0m([33m'[39;49;00m[33madaptive_apex/research/replay_record.py[39;49;00m[33m'[39;49;00m, [33m'[39;49;00m[33mmodule::STORES[39;49;00m[33m'[39;49;00m)[90m[39;49;00m
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:55: AssertionError
+_________________ test_no_row_in_the_register_is_a_false_done _________________
+[gw6] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+verdicts = (DoneVerdict(item='REG-40', state='BUILT-AND-VERIFIED', claimed_on='2026-09-25', addenda=(413,), files=('adaptive_apex...ect names this claim', register='open-items.md', line=91, declared='BUILT', built_in_prose=False, basis='LINKED'), ...)
+
+    def test_no_row_in_the_register_is_a_false_done(verdicts):
+        """The one state that causes damage in both directions.
+    
+        A BUILT claim with no commit touching the file it names means either
+        work rebuilt, or work believed done that never happened.
+        """
+        bad = false_dones(verdicts)
+>       assert not bad, "\n".join(f"{v.item} ({v.register}:{v.line}) — {v.why}"
+                                  for v in bad)
+E       AssertionError: CL-1638 (open-items.md:2233) — claims BUILT on 2026-12-24 and no commit touches any of the 1 file(s) it names on or after that date, and none of them is changed in the working tree either
+E       assert not (DoneVerdict(item='CL-1638', state='CLAIMED-NOT-VERIFIED', claimed_on='2026-12-24', addenda=(1999,), files=('adaptive_...d in the working tree either', register='open-items.md', line=2233, declared='BUILT', built_in_prose=False, basis=''),)
+
+tests\test_done_index.py:193: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1065_readback_census.py::test_the_tree_reads_clean - Asse...
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/screen_core.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/shape_prior.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/parameter_plateau.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py]
+FAILED tests/test_cl1065_readback_census.py::test_plant_an_undeclared_reader_is_named
+FAILED tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done
+7 failed, 2498 passed, 1 skipped, 1 xfailed in 999.54s (0:16:39)
+focused (test-select-5 direct): 151 test file(s) for 2 changed path(s)
+  loop census added (CL-706, 24e394f9): scripts/loop_background.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads scripts/loop_background.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 41 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 41 collected, 41 passed (sealed, read-only, snapshot 5d6c53f2ceaa, 88.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it
+exit 1

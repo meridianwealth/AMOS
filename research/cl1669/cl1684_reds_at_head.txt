@@ -1,0 +1,8 @@
+FAILED tests/test_cl1065_readback_census.py::test_the_tree_reads_clean - Asse...
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/screen_core.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/shape_prior.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/parameter_plateau.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py]
+FAILED tests/test_cl1065_readback_census.py::test_plant_an_undeclared_reader_is_named
+FAILED tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done
+7 failed, 58 passed in 681.70s (0:11:21)
