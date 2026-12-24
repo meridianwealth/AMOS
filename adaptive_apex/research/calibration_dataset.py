@@ -282,9 +282,15 @@ def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: f
         std = var ** 0.5
         sem = std / (n ** 0.5)
         t_stat = avg_return / sem if sem > 0.0 else 0.0
+        # CL-1236: the same SEM tested against the NET mean. `t_stat` above
+        # tests the GROSS mean against zero and is kept unchanged (printed by
+        # run_calibration); a gross t says nothing about clearing the cost.
+        # Both use an IID SEM, which overlapping forward windows understate.
+        t_stat_net = avg_net_return / sem if sem > 0.0 else 0.0
     else:
         sem = 0.0
         t_stat = 0.0
+        t_stat_net = 0.0
 
     return {
         "count": n,
@@ -297,6 +303,10 @@ def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: f
         "hit_stop_rate": hit_stop_rate,
         "sem_bps": sem,
         "t_stat": t_stat,
+        "t_stat_net": t_stat_net,
+        # CL-1236: the cost these figures were computed at, so a consumer
+        # can refuse statistics computed at a cost other than its own.
+        "round_trip_cost_bps": float(round_trip_cost_bps),
     }
 
 # =========================

@@ -1,0 +1,6 @@
+  Loaded 1238 bars from C:\dev\AdaptiveApex\wt-A5\data\markets\real\BTCUSDT_BINANCE_1d.jsonl
+  Loaded 7427 bars from C:\dev\AdaptiveApex\wt-A5\data\markets\real\BTCUSDT_BINANCE_4h.jsonl
+bars 1238 2023-01-01 2026-05-22 7427
+ema_regime_v3: no horizon_days, run_calibration cannot run it either (skipped)
+mean_reversion_v2: rows=436 buckets=14 tradable@HEAD(model160,stats80)=0 tradable@fix(160)=0 flipped=[]
+trend_breakout_v1: rows=32 buckets=8 tradable@HEAD(model160,stats80)=0 tradable@fix(160)=0 flipped=[]
