@@ -375,3 +375,58 @@ strategy's results, with a leaver's later days counted as 0. Measured against W0
 better by 0.38 to 0.50 of rank correlation, and its credits are closer to the edge by 1.0 to 1.8 bp/day
 on W0's own credits. Beside it: M3, stiffer, which ranks worse and is slightly more accurate under
 clustering, and M1, the raw read, about twice the error. Nothing is wired before his ruling.
+
+## 6. The no-floor variant — pre-registration, committed alone before its gate and any run (session A2, 2026-12-24)
+
+**Why.** Addendum 2037 adopts D1 as run and asks for the same gate on a variant with no two-month floor
+(credit from the first boundary after paper starts). If that variant is no less accurate on every world and
+seed, it replaces the floor. This section fixes how "no less accurate" is read before any variant run.
+
+**The variant, NF.** It is D1 in every respect except when it opens: at the first quarterly boundary at
+which the strategy has at least two paper returns (`capped_credit.credit` answers None below two, so that
+is the earliest any credit exists). The weight, the re-statement and the leaver rule (later days count as
+0, re-stated) are unchanged. In the wiring this is `opening_boundary(..., months=0)`.
+
+**Gate:** `scripts/mc_r_cl1651_1_nofloor.py`, committed alone after this section and before any scored run.
+It does NOT re-implement the world. It imports the existing gate `scripts/mc_r_cl1651_1_credit.py`, refuses
+unless that file's git blob is `78446a39b876e21eb41bc9cbb85d2c7d26dc1e44` (d2630195, the gate section 5 was
+read from), and calls its `run_world` twice per draw: once with `CAP_BARS = 42` (D1 as ruled) and once
+with `CAP_BARS = 2` (NF). The two calls take two `random.Random` objects with the same seed, advanced in
+lockstep. `run_world` draws randomness only inside `strategies()`, so both rules see the same strategies
+and returns. The gate checks this rather than assuming it: on every draw the two strategy lists must be
+equal, and every D1 pair at age >= 42 must equal NF's pair on the same (boundary, strategy).
+
+**Worlds, seeds and draws:** those of section 4, unchanged: I, D, C; 6 draws of each per seed; seeds 1651
+and 2026 fixed, plus the run day as YYYYMMDD.
+
+**Metrics, per world and seed, pooled over the 6 draws.**
+- **E_common:** the RMSE against T2 (bp/day), taken over the strategy-boundary pairs NF credits. On a
+  pair where NF credits and D1 has not opened yet, D1's credit is read as **0**, because that is what
+  the router holds for an unopened strategy. So both rules are scored on the same pairs, and D1 pays
+  its own silence.
+- **R:** the patch rank correlation of section 4, from each rule's own `run_world` output.
+- **B_NF:** NF's mean (credit - T2), bp/day, over all its pairs.
+- **Reported, no bar:** E and B on the early pairs alone (age < 42: NF against 0), NF's and D1's
+  strategies credited by year 1, and the number of early pairs.
+
+**Criteria, fixed now.**
+- **(n1) Accuracy:** NF's E_common <= D1's E_common, in every world on every seed.
+- **(n2) Ranking:** NF's R >= D1's R, in every world on every seed.
+- **(n3) No chasing:** NF's B_NF <= +0.5 bp/day, in every world on every seed. This is section 4 (a)'s bound.
+- **(n0) Same world (validity):** the strategy lists are equal and the pairs at age >= 42 are identical, on
+  every draw. If n0 fails, the run is INVALID and decides nothing.
+- **NF REPLACES THE FLOOR if n0, n1, n2 and n3 all hold.** Otherwise D1 as ruled stands, and the
+  criterion that failed is the finding.
+- **No tie allowance.** The two rules are scored on the same strategies and returns, so a difference
+  between them is not sampling noise between worlds. "No less accurate" (addendum 2037) is read
+  strictly. The 0.5 bp/day bound is section 4's, unchanged.
+
+**RED.** `--plant-raw-early`: on pairs at age < 42, NF's credit is the raw mean (M1, weight 1), not
+D1's weight. That is the unshrunk early read that section 5 measured at about twice D1's error.
+(n1) must FAIL on at least one seed.
+
+**Break-test (step 14's seven).** Reused holdout: none, the world is synthetic and new per draw. Hindsight
+labels: none; the opening rule is fixed before any return. Small N per cell: the early pairs are a
+minority of the pairs (reported). Uncounted trials: two rules and one plant, all reported. Cost differences:
+none. A settled ruling it re-opens: none. Addendum 2037 asks for this test and rules on its outcome in
+advance. An existing module it duplicates: none; the gate reuses section 4's `run_world` by import.
