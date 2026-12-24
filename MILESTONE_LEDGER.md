@@ -134329,6 +134329,8 @@ FILES. fe580568: `adaptive_apex/research/complexity_record.py` (new), `scripts/c
 
 *Dated correction, 2026-12-24 (session A15): one LEFTOVERS tag above is struck. `tools/handoff_check.py` check L read it under FIX_DRILL's 2026-10-13 rule 1(a): CL-1315's Where cell names `adaptive_apex/research/parameter_plateau.py`, `adaptive_apex/research/robustness_gate.py` and `adaptive_apex/research/creation_feedback.py`, and build fe580568 changed none of them on purpose: the count is recorded on the judged row in `scripts/loop_background.py` `judge_survivor` through the new `adaptive_apex/research/complexity_record.py`, which reuses `parameter_plateau.discover_axes` unchanged, and no gate in `robustness_gate.py` reads it (a penalty there would move a verdict, which this build does not do). So the fix cannot be shown inside the build's own diff, and its tag is the bare id, as in the 2026-12-22 correction under CL-779 (A12). Nothing else moves.*
 
+*Dated note, 2026-12-24 (A15): the blast owed above.* `scripts/fix_blast.py --commit fe580568` (df882454f -> fe5805682): 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside; the code differing is the build's four files only (`research/data/R-CL1315/fix_blast.txt`, `research/data/R-CL1315/fix_blast_fe580568.json`).
+
 ## Addendum 2036 — F345 / CL-1576 BUILT: the close's check R reads the acts a recorded ruling owes on the hand's rows, and refuses while one is UNAPPLIED or MISSING (2026-12-24)
 
 Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1576 carried CL-1045's leftover (addendum

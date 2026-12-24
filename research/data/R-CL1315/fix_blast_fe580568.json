@@ -1,0 +1,38 @@
+{
+ "after": "fe5805682",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4245.2,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4067.5,
+  "stderr_tail": ""
+ },
+ "after_sha": "fe5805682",
+ "appeared": [],
+ "base": "fe5805682^",
+ "base_sha": "df882454f",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision fe5805682",
+ "before_run": {
+  "rc": 0,
+  "seconds": 3940.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/research/complexity_record.py",
+  "scripts/complexity_profile.py",
+  "scripts/loop_background.py",
+  "tests/test_cl1315_complexity_record.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 776,
+ "questions_before": 776,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
