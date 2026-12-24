@@ -466,3 +466,31 @@ They DISAGREE with step 3's relative leg. The sources argued that a relative bar
 step 3 kept it light anyway, and the run found the misfire. The ruling asked for that leg "only to catch the fix
 being undone". The absolute legs caught both undo plants in every reading, so on this evidence the leg adds a false
 alarm and no catch. That disagreement goes to Hussain with step 3c's recommendation; it is not resolved here.
+
+## 3c. Step 3 (restated after section 6, dated addition 2026-12-24, session A4) — the recommendation moves from O3 to O1
+
+**O3 is broken by its own pre-registered run.** In section 6, a healthy repetition read 0.613x the plain way, below
+the 1.00x the fix undone reads, because the plain way's reference moves as much as the arm it judges. No 1.5x, and
+no single-run margin above 0.613, can be made honest. By addendum 411 the relative leg is dropped.
+
+**O1, restated with its figures and their bases (from section 3.1, unchanged):** SHARED defers 0 (the ruling's words),
+falls back 0 (P2's harm, which never defers), lands at least 1 publish (no idle writer, a priori), and its slowest
+publish lands within 90 s (the 900 s cross-asset cadence / 10, margin a priori). There is no ratio to the plain way.
+
+**O1 broken again:**
+- **Does it catch the fix undone?** Both plants, yes, and on a mechanism, not a speed. P1 deferred in every one of 120
+  repetitions and P2 fell back in every one of 120 (sections 5 and 6), across busy shares from 0.28 to 0.93.
+- **What it no longer catches.** In section 3.2, the relative leg was the guard against a SHARED arm that keeps 0
+  deferred and 0 fell back but slows to the plain way's speed. Under O1 that case is caught only if it slows past
+  90 s per publish. That is stated as O1's limit. The need (step 1: about one publish per series per day, polled at
+  900 s) is met by any such arm under 90 s, so by the need it is not a harm.
+- **A stall.** The longest seen, 11.5 s, sits 7.8x inside 90 s. A longer stall alarms, and should: a reader polling at
+  900 s would then be at risk.
+- **Break-test, as it changes.** Reused holdout: O1 has been scored only post hoc, on section 6's readings, so
+  section 7 runs it fresh. Settled ruling: the ruling (addendum 1973) asked for a relative margin "only to catch the
+  fix being undone". O1 drops that margin on the evidence that it misfires and that the absolute legs catch both
+  undo plants. **That departs from part (2) of his yes and is put to him as the ask's choice, not decided here.**
+
+**Recommendation: O1.** J5 becomes "SHARED defers 0 and falls back 0, lands at least 1 publish, and its slowest
+publish lands within 90 s". The ratio to the plain way is recorded on every run, deciding nothing, as `j5_reading`
+records it today. It is Hussain's to rule (J5's bar, §46.3); J5 stays unchanged until he does.
