@@ -2,6 +2,8 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 F01-JUDGE-VALIDATION-SET / CL-1672 (K03), session A12, worktree wt-A12, 2026-12-24. Residual of CL-1294
 (addendum 2006): `judge_survivor`'s validation block records KC5 as a stated absence
 (`research/validation_shadow.kc5_reading`), so a crypto cell is judged without the question KC5 asks.
@@ -118,3 +120,62 @@ Derived from data. The stores are `data/loop_state/bg_failures.jsonl`, `bg_passe
 * Does the cross-asset replication literature choose its universe by history, by a fixed list, or by
   liquidity?
 * Does it take votes over a common window or over each asset's own span?
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Read in full by a research leg on 2026-12-24. Quotes are as the fetch returned them.
+
+| Grade | Source | Read from | At which break | Scope |
+|---|---|---|---|---|
+| A (published J. Finance 77(2), 2022; **read: the April 2019 working paper**) | Liu, Tsyvinski & Wu, *Common Risk Factors in Cryptocurrency* | cowles.yale.edu working-paper PDF, full text | O1/O2 against O3: how the universe is chosen | cross-sectional factor portfolios, not a single-asset rule replicated; no Sharia screen |
+| A (two authors at AQR, which sells trend funds) | Moskowitz, Ooi & Pedersen, *Time series momentum*, JFE 104, 2012 | fairmodel.econ.yale.edu PDF, full text | O3 and S2: a fixed liquid list over a common window. **It also argues the other way** (a pooled panel, not a vote) | futures, not crypto |
+| B (Lund WP 2025:9, not peer-reviewed; both authors at Hilbert Group, which sells investment management) | Bermin & Holm, *Limiting Distribution of the Maximum Drawdown for Brownian Motion with Positive Drift* | lup.lub.lu.se PDF, full text | S1 against S2: the length defect | arithmetic Brownian motion, constant drift and volatility |
+
+**NOT USED** (full text not obtained): Hudson & Urquhart, Ann. Oper. Res. 297 (2021); Hsu, Taylor & Wang, J.
+Int. Econ. 102 (2016); Magdon-Ismail et al., J. Appl. Prob. 41 (2004), abstract only.
+
+### At the breaks of O1 and O2: does any source rank its universe by history length?
+
+* **No source read does.**
+* Liu, Tsyvinski & Wu use a size threshold that includes dead coins: *"We consider all of the coins with market
+  capitalizations above one million dollars"* and *"Coinmarketcap lists both active and defunct
+  cryptocurrencies, thus alleviating concerns about survivorship bias."*
+* Moskowitz, Ooi & Pedersen use a fixed list: *"These instruments are among the most liquid futures contracts
+  in the world"* (s2.1, Appendix A).
+* Liu et al. also show the universe moves the answer: *"the long-short momentum strategy in the below median
+  size group only generates 0.6 percent weekly returns which is not statistically significant"* (s5.2). So the
+  choice of universe is a choice about results, and it must be fixed before them.
+* That supports O3's form: a list fixed in advance. It does not support O3's particular ten. Neither source
+  screens for Sharia, and the ten are §8's.
+
+### At the break of S1: is the length defect real?
+
+* **Yes, in the stated model.** Bermin & Holm (B), quoting Magdon-Ismail et al. (2004, NOT USED): *"E[D̄(T)] ∼
+  σ²/2μ (ln μ²T/2σ² + C)"*, where expected maximum drawdown grows with the horizon.
+* Their worked example puts the 90% quantile at about 52.3% at ten years and about 70.5% at a hundred years.
+* So on unequal spans (S1), members with equal drift and volatility cast different KC1 votes. This corroborates
+  the module's own statement.
+* A common window (S2) removes the span term. It does not remove differences in drift or volatility, and it
+  should not: those are what the vote is about.
+* **Scope:** this holds in Brownian motion with Gaussian increments. Crypto's fat tails are outside it, so the
+  grade is B, and it shapes the choice but does not decide it.
+
+### The other way
+
+* Moskowitz, Ooi & Pedersen's headline is pooled: *"Stacking all futures contracts and dates, we run a pooled
+  panel regression"* (s3.1). Each instrument also enters with whatever months it has inside the common window
+  (*"each available month from January 1985 to December 2009"*, s4.1).
+* That argues against a strict S2, which drops a member that does not cover the whole window. It argues for
+  "a common outer window, members entering as their data allows".
+* It also argues that a per-asset vote is not the only form of cross-asset evidence. The vote form, though, is
+  R-KILL-6's ruled METHOD and is not re-opened here.
+
+### By option
+
+* **O1:** no source supports it, and the length defect applies.
+* **O2:** the same rank-by-length objection applies.
+* **O3:** the form (a fixed, pre-declared list) is supported by Moskowitz et al. and by Liu et al.'s finding
+  that the universe moves results. The membership is §8's.
+* **O4:** no source speaks to it. It leaves the question unasked.
+* **S2:** supported by both A sources' common window. Moskowitz et al. let members enter as data allows, which
+  is S2's partial-coverage cost (step 1) recast as a refinement for step 3.
