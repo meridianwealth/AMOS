@@ -84,7 +84,9 @@ not by a general result. The internal sources are the lock's own docstring (5 s 
 crash-restart lag, R-F28 measurement) and R-CL479's ruled IOC with a 10 s deadline (addendum
 1065, cited in `scripts/loop_bars.py`'s docstring).
 
-## 3. Step 3: the options refined, and the recommendation
+## 3. Step 3: the options refined, and the recommendation (step 3 re-committed apart from step 2)
+
+*(Dated note, 2026-12-24, session A3: steps 2 and 3 first landed together in 8cda77c8; this heading is re-committed alone so each step is its own commit (ask_readiness O3). The text below is unchanged.)*
 
 **Four-step: step 3 of 4**
 
