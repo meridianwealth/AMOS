@@ -258,3 +258,12 @@ changes.)* The graded source is section 2's: B, Kraken "Add Order", read in full
 in presence of latency or order queueing: min now() + 2 seconds, max now() + 60 seconds."* It
 bounds a bar order's life at decision + 8 s, and argues the other way that the deadline is a send
 latency guard, not a freshness bound.
+
+## 7. Step 3 (restated): the recommendation, as in section 3
+
+**Four-step: step 3 of 4, restated.** The recommendation is section 3's, unchanged: **O2'.** The
+bar loop waits for the account lock until decision + `DEADLINE_SECONDS` - `GRACE_SECONDS`
+(8 s). T2 waits up to `FILL_WAIT_S` + `FILL_POLL_S` + `DEADLINE_SECONDS` + `GRACE_SECONDS` (44 s),
+and CL-1510's band re-reads the quote at the send. The readers keep 5 s and skip, and CL-122's
+start-up refusal keeps 5 s. No new number: each wait is a sum of ruled or existing constants. The
+ask and the default (O0) are section 3's.
