@@ -154,7 +154,16 @@ class RuntimePipeline:
         config_resolver=None,
         conflict_registry=None,
         universe_observer=None,
+        clock=None,
     ):
+        # F345 / CL-1580 (the leftover of CL-1282, addendum 1694): the
+        # decision clock, THREADED (S8) and never read unasked. A callable
+        # returning epoch seconds, or None. With one, every bar shown to the
+        # data-integrity gate is bounded by it, so a stamp from the future is
+        # refused as FUTURE_TIMESTAMP and does not become the stream position
+        # that makes every later true bar read FROZEN. None (every replay,
+        # backtest and tester) keeps the gate clockless, exactly as before.
+        self.clock = clock
         cfg = load_yaml(config_path)
         # F288 / CL-1233, CL-1325: the file's SHAPE is checked before anything is built from it.
         # A typo, a wrong type (`bool("false")` is True) or a key no code reads set to a value the
@@ -881,6 +890,24 @@ class RuntimePipeline:
             authority_held=resolution.authority_granted)
         return outcome.record_fields if outcome is not None else {}
 
+    def _gate_now(self):
+        """The bound the integrity gate judges an event's `ts` against
+        (F345 / CL-1580): the injected clock, plus
+        `venue_guard.SKEW_TOLERANCE_S`: the clock is OURS and a venue-stamped
+        `ts` is the venue's, and that constant is the estate's one stated
+        bound on how far the two may disagree before the clock is unverified
+        (chosen a priori in venue_guard; host_clock reuses it the same way).
+        Without the allowance a venue clock a fraction of a second ahead of
+        ours would refuse every live bar. PROVISIONAL R-CL1580-1. No clock:
+        None, and the gate runs no future check. There is deliberately no
+        per-call `now=`: `process_market_event`'s signature carries no
+        parameter that could switch a check off (CL-800's H2, pinned by
+        tests/test_cl800_venue_identity.py)."""
+        if self.clock is None:
+            return None
+        from adaptive_apex.runtime.venue_guard import SKEW_TOLERANCE_S
+        return float(self.clock()) + SKEW_TOLERANCE_S
+
     def observe(self, market_event: dict):
         """Show the ingest gate a bar without asking for a decision.
 
@@ -900,7 +927,8 @@ class RuntimePipeline:
         Returns the verdict so a caller can record a genuine fault found while
         holding, rather than discarding it — but it never decides anything.
         """
-        return self.data_integrity_gate.evaluate(market_event)
+        return self.data_integrity_gate.evaluate(
+            market_event, now=self._gate_now())
 
     @staticmethod
     def _venue_identity_halt(instrument: InstrumentSpec, venue) -> str | None:
@@ -1561,7 +1589,8 @@ class RuntimePipeline:
                     "evidence_revisit": self.evidence_ledger.decisions_to_revisit(),
                 }
 
-        integrity = self.data_integrity_gate.evaluate(market_event)
+        integrity = self.data_integrity_gate.evaluate(
+            market_event, now=self._gate_now())
 
         # ── SESSION — THE REFUSAL, NOT ONLY THE READING (CP-SESSION) ─────
         #

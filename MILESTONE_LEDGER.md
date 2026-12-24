@@ -135861,3 +135861,55 @@ LEFTOVERS:
 RULINGS: none yet. Nothing is self-resolved: T10 and Fix 4 section 4.2 are the ruling, and CL-1253's m question is left with its own row.
 
 FILES. `adaptive_apex/governance/effective_sample.py` (new), `adaptive_apex/scenarios/gate_artifact.py` (`GATE_BASIS_KEYS`, `gate_run_artifact`), `adaptive_apex/health/milestone_score.py` (`read_stage1_gate`), `tests/test_cl1360_effective_sample_boundary.py` (new), `research/R-CL1360-effective-sample-boundary.md` (new), `research/data/R-CL1360/` (measurements, decision table, plants, focused, safe_commit output), vault `05-build/open-items.md` (the CL-1360 cell, f0ff203d), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2074 — F345 / CL-1580 BUILT: `RuntimePipeline(clock=)` threads the decision clock into the data-integrity gate, so a future-stamped bar on the pipeline path is refused as FUTURE_TIMESTAMP and no longer freezes the symbol's stream (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1580 carried settled CL-1282's leftover
+(addendum 1694 LEFTOVERS: "no caller passes now to DataIntegrityGate.evaluate yet ... Threading the clock through
+RuntimePipeline.process_market_event is wiring this build did not do").
+
+**The gap (R3).** F286 gave `DataIntegrityGate.evaluate` a `now=` that refuses a `ts` later than the decision clock
+without moving the stream position, but `adaptive_apex/runtime/pipeline.py` called `evaluate(market_event)` in both
+`observe` and `process_market_event`. On the pipeline path a future stamp was still admitted, recorded as the stream
+position, and every later true bar of the symbol read STALENESS_DETECTED (CL-1282's measurement).
+
+**The build.** `RuntimePipeline.__init__` takes `clock=None` (a callable giving epoch seconds, threaded under S8, never
+read unasked); `_gate_now()` returns `clock() + venue_guard.SKEW_TOLERANCE_S`, or None with no clock; both gate calls
+pass it. `LiveBot`'s default pipeline gets the bot's own `clock` (which `run_live_loop.py` already passes as
+`time.time`); a pipeline passed in is left alone. Every clockless caller (replay, backtest, T1 tester, paper bot,
+harnesses) behaves exactly as before. What it does that the check did not require: the clock reaches the gate by
+default with no caller having to remember it, `observe` (the skipped-bar path) is covered as well as decisions, and a
+venue clock up to the estate's stated skew bound ahead of ours does not refuse every live bar. A keyword-only per-call
+`now=` was built first and dropped: `tests/test_cl800_venue_identity.py::test_plant_the_check_is_wired_and_takes_no_switch`
+pins the call's parameters as `["self", "instrument", "market_event"]` (CL-800's H2), and R3 forbids changing that
+check for this build.
+
+**PROVISIONAL R-CL1580-1 (self-resolved, routed to amos-assistant).** The 1.0 s allowance is `venue_guard.SKEW_TOLERANCE_S`
+(chosen a priori there: "half of Kraken's 2-second minimum deadline"), reused for the meaning it was chosen for, as
+`health/host_clock.py` already reuses it. Recommendation: keep the reuse. Basis: Corbett et al. 2012 (Spanner, OSDI,
+§3, A): a "definitely not arrived" judgement is made against now plus the clock's uncertainty; RFC 5905 §1 (A) puts
+NTP hosts within tens of milliseconds, so 1.0 s is generous, and a stamp admitted up to 1 s early cannot freeze a
+5-second or daily stream. Break-test: section 11 of the note.
+
+**Measured on this tree.** Every clocked `LiveBot(...)` in tests and harnesses passes its own `pipeline=`, so only
+`run_live_loop.py`'s production bot gets the clocked default; the Kraken live adapter stamps `ts` as the origin on our
+own clock, so `ts <= now` there. Exposure today: the RuntimePipeline path is dormant on the standing loops (CL-1282).
+
+**Proof.** `tests/test_cl1580_pipeline_threads_gate_clock.py`: on 1b82b24cf's bytes 8 collected, 5 failed (the plants),
+3 passed (the twins) (`research/cl1580/plants_on_head_1b82b24c.txt`); built, with `tests/test_cl800_venue_identity.py`,
+19 collected, 19 passed (`research/cl1580/built.txt`). Focused (`tools/suite_time.py focused`, 44 files): 868
+collected, 868 passed (`research/cl1580/focused_build.txt`; the first run, with `now=`, had the one CL-800 red above).
+`scripts/fix_blast.py` OWED: held until amos-assistant gives this session its turn (host memory; reruns go one at a
+time).
+
+Note `research/R-CL1580-pipeline-threads-gate-clock.md` (carries addendum 411's seven-item break-test list).
+
+LEFTOVERS:
+- fix_blast --base 1b82b24cf for this build — `OWED — held for amos-assistant's turn (host memory), with 2061's`
+- paper_bot and the T1 tester build their pipeline with no clock — `LIMIT — they replay or paper-trade on the event's own time; a clock there is a separate wiring with its own caller`
+
+RULINGS: PROVISIONAL R-CL1580-1 (the 1.0 s allowance reuses SKEW_TOLERANCE_S), self-resolved with its recommendation and break-test, routed to amos-assistant.
+
+Tests: tests/test_cl1580_pipeline_threads_gate_clock.py 8 collected, 8 passed; with tests/test_cl800_venue_identity.py 19 collected, 19 passed; focused: 868 collected, 868 passed.
+
+FILES. `adaptive_apex/runtime/pipeline.py` (`RuntimePipeline.__init__` `clock=`, new `_gate_now`, `observe`, `process_market_event`); `adaptive_apex/runtime/live_bot.py` (`LiveBot.__init__`, the default pipeline); `tests/test_cl1580_pipeline_threads_gate_clock.py` (new); `research/R-CL1580-pipeline-threads-gate-clock.md` (new); `research/cl1580/`; `research/cl1540/` (CL-1540's landing records and settle helper); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1580's Status cell).

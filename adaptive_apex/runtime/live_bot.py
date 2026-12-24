@@ -147,10 +147,15 @@ class LiveBot:
         self.capital_state = capital_state or CapitalState()
         self.pause_ledger = pause_ledger or PauseLedger()
 
+        # F345 / CL-1580: the bot's own threaded clock reaches the default
+        # pipeline's integrity gate, so a future-stamped live bar is refused
+        # rather than becoming the stream position. A pipeline passed in is
+        # its owner's, and is left alone.
         self.pipeline = pipeline or RuntimePipeline(
             source_health=self.source_health, ambiguity=self.ambiguity,
             capital_state=self.capital_state,
-            pause_ledger=self.pause_ledger)
+            pause_ledger=self.pause_ledger,
+            clock=clock)
         self.order_router = order_router or LiveOrderRouter()
         self.live_risk = live_risk or LiveRiskManager()
         self.order_book = order_book or LiveOrderBook()

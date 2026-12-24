@@ -1,0 +1,43 @@
+base: f43cee9f9 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on f43cee9f9, re-applied onto the line's b5e60dc23 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b5e60dc23
+  MILESTONE_LEDGER.md  +63 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-nboduyjw\ledger-rebased
+    bytes 13,629,049 -> 13,635,095, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/close_phases.py  +89 -0  from worktree  touches _median, module::PROBE, module::PROBE_KEYS, module::PROBE_NAMES, module::PROBE_PHASES, probe_line, probe_total, read_probes  [new: _median, module::PROBE, module::PROBE_KEYS, module::PROBE_NAMES, module::PROBE_PHASES, probe_line, probe_total, read_probes]
+    bytes 9,128 -> 14,492, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/handoff_check.py  +25 -4  from worktree  touches Reds, module::_DURATION, run_pytest  [new: module::_DURATION]
+    bytes 147,376 -> 148,708, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/pytest_launch.py  +3 -0  from worktree  touches module::BOUNDED_SPLATS
+    bytes 7,714 -> 7,943, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/red_cause_probe.py  +92 -15  from worktree  touches _Laps, _node_seconds, close_causes, default_probe  [new: _Laps, _node_seconds]
+    bytes 20,036 -> 23,761, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1540-O4-probe-phase-timing.md  +153 -0  from worktree
+    bytes 0 -> 11,981, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/focused_build.txt  +23 -0  from worktree
+    bytes 0 -> 1,823, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/one_live_probe_f43cee9f.txt  +2 -0  from worktree
+    bytes 0 -> 251, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/plants_on_head_f43cee9f.txt  +16 -0  from worktree
+    bytes 0 -> 1,579, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1591/safe_commit.txt  +41 -0  from worktree
+    bytes 0 -> 3,296, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1540_probe_phase_timing.py  +298 -0  from worktree  touches <docstring>, <imports>, _Clock, _staged, _tiny, _tool, module::NODE, module::REPO, test_an_absent_node_needs_no_worktree_timed_or_not, test_plant_a_node_pytest_does_not_report_reads_start_and_node_unread, test_plant_a_phase_not_reached_is_not_read_never_zero, test_plant_a_probe_line_reads_back_as_its_phases, test_plant_a_probe_that_raises_still_prints_its_line_and_reads_no_run, test_plant_a_probe_whose_worktree_fails_prints_the_phases_it_reached, test_plant_a_timed_close_times_its_own_default_probes, test_plant_a_timed_probe_prints_each_phase, test_plant_run_pytest_reports_each_nodes_own_seconds_when_asked, test_plant_the_line_maker_refuses_a_phase_its_reader_does_not_know, test_plant_the_tool_reads_the_probe_phases_of_every_run, test_plant_the_total_says_where_the_time_went_over_the_probes_that_read_each_phase, test_the_close_phase_reader_is_unchanged_by_a_probe_line, test_twin_a_caller_probe_is_never_replaced, test_twin_an_untimed_probe_prints_nothing_and_reads_the_same, test_twin_run_pytest_unasked_reads_the_same_and_reports_no_seconds  [new: <docstring>, <imports>, _Clock, _staged, _tiny, _tool, module::NODE, module::REPO, test_an_absent_node_needs_no_worktree_timed_or_not, test_plant_a_node_pytest_does_not_report_reads_start_and_node_unread, test_plant_a_phase_not_reached_is_not_read_never_zero, test_plant_a_probe_line_reads_back_as_its_phases, test_plant_a_probe_that_raises_still_prints_its_line_and_reads_no_run, test_plant_a_probe_whose_worktree_fails_prints_the_phases_it_reached, test_plant_a_timed_close_times_its_own_default_probes, test_plant_a_timed_probe_prints_each_phase, test_plant_run_pytest_reports_each_nodes_own_seconds_when_asked, test_plant_the_line_maker_refuses_a_phase_its_reader_does_not_know, test_plant_the_tool_reads_the_probe_phases_of_every_run, test_plant_the_total_says_where_the_time_went_over_the_probes_that_read_each_phase, test_the_close_phase_reader_is_unchanged_by_a_probe_line, test_twin_a_caller_probe_is_never_replaced, test_twin_an_untimed_probe_prints_nothing_and_reads_the_same, test_twin_run_pytest_unasked_reads_the_same_and_reports_no_seconds]
+    bytes 0 -> 14,243, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/close_phases.py  +62 -0  from worktree  touches <docstring>, main, module::LONG_PROBE_S, probe_block, probe_report  [new: module::LONG_PROBE_S, probe_block, probe_report]
+    bytes 5,278 -> 8,450, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 18 module(s), 13.5 s
+COMMITTED 8600ad76b8cb975fdf74dd2fda1372e02dffd5de on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 8600ad76b
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/close_phases.py: MERGED
+  shared tree adaptive_apex/governance/handoff_check.py: MERGED
+  shared tree adaptive_apex/governance/pytest_launch.py: MERGED
+  shared tree adaptive_apex/governance/red_cause_probe.py: MERGED
+  shared tree research/R-CL1540-O4-probe-phase-timing.md: CREATED
+  shared tree research/cl1540/focused_build.txt: CREATED
+  shared tree research/cl1540/one_live_probe_f43cee9f.txt: CREATED
+  shared tree research/cl1540/plants_on_head_f43cee9f.txt: CREATED
+  shared tree research/cl1591/safe_commit.txt: CREATED
+  shared tree tests/test_cl1540_probe_phase_timing.py: CREATED
+  shared tree tools/close_phases.py: MERGED

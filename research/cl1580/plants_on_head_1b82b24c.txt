@@ -1,0 +1,62 @@
+FFFFF...                                                                 [100%]
+================================== FAILURES ===================================
+_ test_plant_cl1580_injected_clock_refuses_a_future_stamp_and_stream_survives _
+
+    def test_plant_cl1580_injected_clock_refuses_a_future_stamp_and_stream_survives():
+        box = [T0]
+>       p = RuntimePipeline(clock=lambda: box[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: RuntimePipeline.__init__() got an unexpected keyword argument 'clock'
+
+tests\test_cl1580_pipeline_threads_gate_clock.py:47: TypeError
+______ test_plant_cl1580_clocked_gate_runs_the_future_check_on_every_bar ______
+
+    def test_plant_cl1580_clocked_gate_runs_the_future_check_on_every_bar():
+        """With a clock, the gate's own record of what it ran names the future
+        check on an admitted bar too, not only on the refusal."""
+        box = [T0]
+>       p = RuntimePipeline(clock=lambda: box[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: RuntimePipeline.__init__() got an unexpected keyword argument 'clock'
+
+tests\test_cl1580_pipeline_threads_gate_clock.py:63: TypeError
+_______________ test_plant_cl1580_observe_threads_the_clock_too _______________
+
+    def test_plant_cl1580_observe_threads_the_clock_too():
+        box = [T0]
+>       p = RuntimePipeline(clock=lambda: box[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: RuntimePipeline.__init__() got an unexpected keyword argument 'clock'
+
+tests\test_cl1580_pipeline_threads_gate_clock.py:70: TypeError
+________ test_plant_cl1580_skew_allowance_is_the_venue_guard_tolerance ________
+
+    def test_plant_cl1580_skew_allowance_is_the_venue_guard_tolerance():
+        from adaptive_apex.runtime.venue_guard import SKEW_TOLERANCE_S
+        box = [T0]
+>       p = RuntimePipeline(clock=lambda: box[0])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: RuntimePipeline.__init__() got an unexpected keyword argument 'clock'
+
+tests\test_cl1580_pipeline_threads_gate_clock.py:83: TypeError
+______ test_plant_cl1580_live_bot_default_pipeline_carries_the_bot_clock ______
+
+    def test_plant_cl1580_live_bot_default_pipeline_carries_the_bot_clock():
+        from adaptive_apex.runtime.live_bot import LiveBot
+    
+        def clock():
+            return 1.0
+    
+        bot = LiveBot(adapter=object(), clock=clock)
+>       assert bot.pipeline.clock is clock
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'RuntimePipeline' object has no attribute 'clock'
+
+tests\test_cl1580_pipeline_threads_gate_clock.py:104: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1580_pipeline_threads_gate_clock.py::test_plant_cl1580_injected_clock_refuses_a_future_stamp_and_stream_survives
+FAILED tests/test_cl1580_pipeline_threads_gate_clock.py::test_plant_cl1580_clocked_gate_runs_the_future_check_on_every_bar
+FAILED tests/test_cl1580_pipeline_threads_gate_clock.py::test_plant_cl1580_observe_threads_the_clock_too
+FAILED tests/test_cl1580_pipeline_threads_gate_clock.py::test_plant_cl1580_skew_allowance_is_the_venue_guard_tolerance
+FAILED tests/test_cl1580_pipeline_threads_gate_clock.py::test_plant_cl1580_live_bot_default_pipeline_carries_the_bot_clock
+5 failed, 3 passed in 4.81s
