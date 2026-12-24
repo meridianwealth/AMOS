@@ -1,0 +1,16 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** The McLean-Pontiff decay plateaus (`edge_decay.three_plateau`) and the durability check (`contradicts_durability_claim`) cannot run on any judged row because no store records a strategy's sample end or publication date: `uu_finder.PUBLISHED_EFFECTS` is named as the input by a docstring and has no dated store, so the judged row records both as stated absences",
+ "where": "`adaptive_apex/research/uu_finder.py` (`PUBLISHED_EFFECTS`: no sample-end or publication date per effect) `adaptive_apex/research/edge_decay.py` (`three_plateau`, `contradicts_durability_claim`: no caller) `adaptive_apex/research/validation_shadow.py` (`block`: plateaus and durability as stated absences)",
+ "today": "every judged row's validation block carries plateaus and durability as stated absences naming the seam; edge_decay.trend runs on the development window only",
+ "evidence": "read session A12 2026-12-23/24: research/R-CL1294-testing-components-unreached.md s4, s6 pre-mortem 5 ('three_plateau is not called without a sample end'), s11 'the decay root's store (an input, a separate row if confirmed)'; git grep three_plateau / contradicts_durability_claim outside edge_decay.py finds no caller",
+ "why": "post-publication decay is one of the questions the estate's own testing literature says must be asked before scaling; without a dated publication root it can only ever read as absent",
+ "fault_class": "K16",
+ "class_comment": "no dated publication/sample-end store for decay plateaus",
+ "owner_module": "adaptive_apex/research/uu_finder.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET",
+ "related": {
+  "CL-1294": "CL-1294 is the parent row; builds 1-3 (4c7488e8, b0d9befa, 72469bc4) wired components 2, 3 (trend), 5 and 6, and this row is the residual that wiring cannot close: the plateaus need a dated publication or sample-end root that no store records, a missing input, not a missing call"
+ }
+}

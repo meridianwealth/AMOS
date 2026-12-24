@@ -1,0 +1,25 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** KC5 cross-instrument validation is still not reached at judgement for the cells where it has a ruled electorate (crypto, R-KILL-6): the judged row's validation block records it as a stated absence because `judge_survivor` is not handed the electorate's series, so a crypto candidate is judged without the question KC5 asks",
+ "where": "`scripts/loop_background.py` (`judge_survivor`: the validation block's `kc5` is the stated absence) `adaptive_apex/research/validation_shadow.py` (`block`) `adaptive_apex/research/cross_asset_validation.py` (`evaluate`)",
+ "today": "every judged row carries validation.kc5 as a stated absence naming the seam; KC5 runs only offline (run_specifications, measurement_runner)",
+ "evidence": "built and read session A12 2026-12-24: research/R-CL1294-testing-components-unreached.md s10 item 1(c) and s11 'component 1 in the loop for a crypto cell, which needs the electorate's series handed to the judge'; data/backtests post_test.jsonl carries a KC5 key in 777 of 1,369 rows (s9), the loop's rows in none",
+ "why": "KC5 asks whether an edge holds on related instruments before capital scales; unasked at the point of judgement it informs no creation decision, which is the gap CL-1294 named, left open for this one component",
+ "fault_class": "K03",
+ "class_comment": "KC5 not handed its electorate at judgement; recorded as absence",
+ "owner_module": "scripts/loop_background.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET",
+ "break_tests": {
+  "F176-MULTI-INSTRUMENT-LANE": "unrelated: its break test covered the sub-day basket cost door ruling; KC5's electorate at judgement is not a mechanism that build touched",
+  "F199-PIT-REPLAY-PROOFS": "unrelated: its break test covered point-in-time replay timing on pit_replays rows; KC5's electorate at judgement is not a mechanism that build touched",
+  "F332-FAMILY-QUOTA-UNSPENT": "unrelated: its break test covered the family-coverage quota rows; KC5's electorate at judgement is not a mechanism that build touched",
+  "F336-CREATION-OFF-TABLE-SOURCE": "unrelated: its break test covered creation's targeting-table joins; KC5's electorate at judgement is not a mechanism that build touched",
+  "F339-VARIANT-CAP-COUNTS-UNTRIED": "unrelated: its break test covered the MinBTL variant cap counting; KC5's electorate at judgement is not a mechanism that build touched",
+  "F62-BOUNDARY-OWNER-CALLERS": "unrelated: its break test covered the holdout boundary cut on creation revisits; which series reach the judge for KC5 is not that mechanism",
+  "F67-LIBRARY-RULE-FIDELITY": "unrelated: its break test covered ruled convention versions reaching a spawn; KC5's electorate at judgement is a different input"
+ },
+ "related": {
+  "CL-1294": "CL-1294 is the parent row; builds 1-3 (4c7488e8, b0d9befa, 72469bc4) wired components 2, 3 (trend), 5 and 6, and this row is the residual that wiring cannot close: KC5 needs the electorate's series handed to judge_survivor, a data path into the loop, not a call"
+ }
+}

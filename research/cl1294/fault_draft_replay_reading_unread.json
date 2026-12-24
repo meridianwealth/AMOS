@@ -1,0 +1,17 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[HEALTH]** The nightly replay's agreement rate (`replay_record.reading`, F01 / CL-1294 build 2) has no health-checker reader: the job prints it into its own run log each night, but no step of `scripts/run_health_checker.py` asks it, so a fall in verdict agreement or a run of UNREPLAYABLE replays turns nothing AMBER",
+ "where": "`scripts/run_health_checker.py` (no step reads `data/loop_state/replay_nightly.jsonl`) `adaptive_apex/research/replay_record.py` (`reading`, the declared reader)",
+ "today": "the record is written (once a release carrying b0d9befa0 is adopted) and read only by `scripts/replay_nightly.py --reading` and the job's run log; the health checker is silent on it",
+ "evidence": "read session A12 2026-12-24: git grep replay_record / replay_nightly in adaptive_apex/health and scripts/run_health_checker.py finds nothing; research/R-CL1294-testing-components-unreached.md s6 pre-mortem 6 named the health reading as the mitigation and s12 records it unbuilt",
+ "why": "the replay exists to see a silent verdict change at the next night; a record nobody's checker reads is the CL-1294 shape again one level up (recorded, unread), and the replay itself had been broken for a day unseen for exactly that reason",
+ "fault_class": "K07",
+ "class_comment": "replay agreement rate written nightly, no health step reads it",
+ "owner_module": "scripts/run_health_checker.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET",
+ "break_tests": {
+  "F120-NIGHTLY-OVER-ITS-LIMIT": "unrelated: its break test covered the emit lock serialising seq mint and write, not which stores the nightly reads; a missing reader step is outside that build's scope",
+  "F245-AUTHORITY-LADDER-NEVER-STEPS": "unrelated: its break test covered the authority ladder stepping nightly; the replay record did not exist then, so no lens item could have met it"
+ }
+}

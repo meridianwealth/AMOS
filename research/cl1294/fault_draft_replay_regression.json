@@ -1,0 +1,13 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** The judged-row replay (CL-827) could not replay any row on any release from d7cd61107 (F17 / CL-1625, 2026-12-23): its child, which runs THIS tree's code against a release's loop, called `lb.spawn_candidate` and `lb.e_fields_for`, which no release on disk ships, so every arm raised AttributeError; and its shape lookup lacked the loop's `faber_sma` branch, so every ma_cross row raised KeyError on every root",
+ "where": "`scripts/replay_judged_row.py` (`child`: `lb.spawn_candidate(...)`, `lb.e_fields_for(...)`, `lb.known_knowns.by_name(eff).shape`) `scripts/loop_background.py` (the cell screen's `if eff_name == \"faber_sma\": ... shape=\"ma_cross\"`)",
+ "today": "FIXED in b0d9befa0 (F01 / CL-1294 build 2): a root that ships the function is read through it; an older root's E_FIELDS via e_fields_for; no stored candidate on an older root is refused by name (RootPredatesConvention); shape_for carries the faber branch. Before the fix every replay printed UNREPLAYABLE with three AttributeErrors, and nothing ran the replay, so nobody saw it",
+ "evidence": "measured session A12 2026-12-24 on the live store: research/cl1294/replay/S-BG-35313.json before the fix, 'AttributeError: module loop_background has no attribute e_fields_for' on all three arms on release r20261207-0ba5bb7; S-BG-35329 'KeyError: faber_sma is not in the published-effect inventory'; git show 0ba5bb7:scripts/loop_background.py defines neither name; 5 of 93 manifest rows are ma_cross; after the fix all three arms ran on 3 rows (research/R-CL1294-testing-components-unreached.md s12); plants tests/test_cl1294_replay_nightly.py 15 RED on d68725be4",
+ "why": "a replay that raises on every release is the reproducibility check silently gone: a code change that moved verdicts could not be attributed, and CL-1625's own prove ran the tree only, never the replay against a release",
+ "fault_class": "K06",
+ "class_comment": "replay child called functions no older release ships; every arm raised (fixed b0d9befa0)",
+ "owner_module": "scripts/replay_judged_row.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET"
+}

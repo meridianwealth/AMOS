@@ -1,0 +1,27 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over fcbad6b27
+  adaptive_apex/testing/twin_shortfall.py  +166 -0  from worktree  touches <docstring>, <imports>, _client_id, _num, _sid, _twin_fill, decompose, intent_index, module::GATES, one  [new: <docstring>, <imports>, _client_id, _num, _sid, _twin_fill, decompose, intent_index, module::GATES, one]
+    bytes 0 -> 7,957, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1294-testing-components-unreached.md  +55 -0  from worktree
+    bytes 30,210 -> 34,870, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/focused_after_build3.txt  +5 -0  from worktree
+    bytes 0 -> 453, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/plants_on_head_build3.txt  +13 -0  from worktree
+    bytes 0 -> 1,403, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/safe_commit_build2.out.txt  +63 -0  from worktree
+    bytes 0 -> 7,329, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +18 -0  from worktree  touches main
+    bytes 124,412 -> 125,680, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1294_twin_shortfall.py  +115 -0  from worktree  touches <docstring>, <imports>, _live, _t2_src, _twin, module::REPO, test_plant_a_live_fill_is_decomposed_against_its_twin, test_plant_every_missing_input_is_stated_never_a_zero, test_plant_t2_status_records_the_twin_shortfall_beside_the_gap_count, test_plant_the_decision_is_joined_from_the_journal_by_client_id, test_twin_a_part_fill_with_a_close_is_decomposed, test_twin_another_strategys_trade_is_never_the_twin, test_twin_nothing_decides_on_it, test_twin_the_live_row_shape_is_unchanged  [new: <docstring>, <imports>, _live, _t2_src, _twin, module::REPO, test_plant_a_live_fill_is_decomposed_against_its_twin, test_plant_every_missing_input_is_stated_never_a_zero, test_plant_t2_status_records_the_twin_shortfall_beside_the_gap_count, test_plant_the_decision_is_joined_from_the_journal_by_client_id, test_twin_a_part_fill_with_a_close_is_decomposed, test_twin_another_strategys_trade_is_never_the_twin, test_twin_nothing_decides_on_it, test_twin_the_live_row_shape_is_unchanged]
+    bytes 0 -> 5,210, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1294-testing-components-unreached.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 20.9 s
+COMMITTED 72469bc4b06f13cbb0fe58c0b7dda06bf58c32d9 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to 72469bc4b
+  shared tree adaptive_apex/testing/twin_shortfall.py: CREATED
+  shared tree research/R-CL1294-testing-components-unreached.md: MERGED
+  shared tree research/cl1294/focused_after_build3.txt: CREATED
+  shared tree research/cl1294/plants_on_head_build3.txt: CREATED
+  shared tree research/cl1294/safe_commit_build2.out.txt: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1294_twin_shortfall.py: CREATED

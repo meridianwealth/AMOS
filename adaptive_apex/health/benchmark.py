@@ -4455,6 +4455,15 @@ FAULT_CLASS: Dict[str, str] = {
     # the gate's founding-prefix rule and the cluster map's move-out rule
     # disagree
     "CL-1668": "K05",
+    # replay child called functions no older release ships; every arm raised
+    # (fixed b0d9befa0)
+    "CL-1670": "K06",
+    # replay agreement rate written nightly, no health step reads it
+    "CL-1671": "K07",
+    # KC5 not handed its electorate at judgement; recorded as absence
+    "CL-1672": "K03",
+    # no dated publication/sample-end store for decay plateaus
+    "CL-1673": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
