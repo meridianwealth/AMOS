@@ -1,0 +1,16 @@
+==========================================================================================
+ADD-1088 rids ('R-F140-1',) own-note ruled ['R-F140-1']
+  RULINGS: none raised. R-F140-1 PROVISIONAL, researched and break-tested, in force and awaiting presentation: the exact rule for setting a commit aside (`own_commits`), which Hussain approved in general terms and which reads narrower than addendum 937's "the fold's changed paths". FILES: adaptive_apex/governa
+  NOTE: *Dated note, 2026-11-06, same day (session adaptive-apex-oneclick-prod-18):* R-F140-1 RATIFIED by Hussain at this session's terminal, verbatim: *"recommendation taken"*, to option 1 of the three presented: keep the rule as built in `own_commits`. Declined: option 2, back to the session's whole range; option 3, a cluster trailer 
+==========================================================================================
+ADD-1152 rids ('R-CL536-1',) own-note ruled ['R-CL536-1']
+  RULINGS: none owed. R-CL536-1 SELF-RESOLVED, PROVISIONAL (in force, awaiting presentation; sent to amos-assistant): T2 sends Kraken's engine deadline (`submit_resolution.DEADLINE_SECONDS`, 10 s) on its own orders only when its clock is verified against the venue's within `venue_guard`'s 1 s, as the live bot 
+  NOTE: *Dated note under addendum 1152, 2026-11-11 (session amos-assistant): R-CL536-1 RATIFIED by Hussain in the assistant session, "yes", option (a) as built.* T2 sends Kraken's 10-second deadline (submit_resolution.DEADLINE_SECONDS) on an order only while our clock agrees with Kraken's within 1 s, so a lost answer is proven absent a
+==========================================================================================
+ADD-1584 rids ('R-CL780-1',) own-note ruled ['R-CL780-1']
+  RULINGS: none yet. R-CL780-1 (d) D1 PROVISIONAL, self-resolved under ledger 0766b79b and sent to amos-assistant with its break-test. (b) and (c) are engineering.
+  NOTE: *Dated note, 2026-12-04 (F211 / CL-780, session A6), under addendum 1584: PROVISIONAL lifted.* Addendum 1609 (amos-assistant, b08508b1), item 2, records Hussain's ruling of R-CL780-1 (d), verbatim *"yes."*: D1, both regime loops stay standing processes under `scripts/daemon_manager.py`, no behaviour change. This addendum's RULIN
+==========================================================================================
+ADD-1628 rids ('R-CL1072-1',) own-note ruled ['R-CL1072-1']
+  RULINGS: R-CL1072-1 PROVISIONAL, self-resolved under the provisional-build rule and sent to amos-assistant with its break-test. - **What it decides:** - the trigger: the nightly when the tip moved, plus the same function on demand; - retention: the newest 7 tool-marked exports, never the newest, never an unm
+  NOTE: *Dated note, 2026-12-04 (session A4, F58 / CL-1072):* **R-CL1072-1 is RULED by Hussain, "yes", as built** (relayed by amos-assistant). What he ruled:

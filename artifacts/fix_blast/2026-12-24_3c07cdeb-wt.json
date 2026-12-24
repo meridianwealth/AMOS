@@ -1,0 +1,60 @@
+{
+ "after": "working tree",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4515.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4656.5,
+  "stderr_tail": ""
+ },
+ "after_sha": null,
+ "appeared": [],
+ "base": "HEAD",
+ "base_sha": "3c07cdeb2",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5206.1,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/health/governance_interval.py",
+  "tests/test_cl1562_ratified_provisionals_settle.py (untracked)"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.MILESTONE_LEDGER.md",
+  "HC.governance.assignments.STOPPED_HOLDER.F01-JUDGE-VALIDATION-SET",
+  "HC.governance.assignments.STOPPED_HOLDER.F115-BASKET-PAPER-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F14-VENDOR-FETCH-AND-TIME",
+  "HC.governance.assignments.STOPPED_HOLDER.F157-SERIAL-TEST-UNGATED",
+  "HC.governance.assignments.STOPPED_HOLDER.F174-SWING-OVERLAY-SIZING",
+  "HC.governance.assignments.STOPPED_HOLDER.F196-SIGNAL-DELAY-UNMEASURED",
+  "HC.governance.assignments.STOPPED_HOLDER.F200-MULTI-WRITER-APPEND-CENSUS",
+  "HC.governance.assignments.STOPPED_HOLDER.F207-TRADED-UNIVERSE-ONE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F21-GOVERNANCE-TOOLING",
+  "HC.governance.assignments.STOPPED_HOLDER.F213-PRICEABLE-SPAN",
+  "HC.governance.assignments.STOPPED_HOLDER.F22-HARNESS-HYGIENE",
+  "HC.governance.assignments.STOPPED_HOLDER.F231-BREAKTEST-LENS-UNWRITTEN",
+  "HC.governance.assignments.STOPPED_HOLDER.F233-CLOSE-LOCALISATION-COST",
+  "HC.governance.assignments.STOPPED_HOLDER.F24-EVIDENCE-NOT-IN-THE-TREE",
+  "HC.governance.assignments.STOPPED_HOLDER.F257-CLOSE-QUEUE-BACKLOG",
+  "HC.governance.assignments.STOPPED_HOLDER.F260-TURNOVER-TABLE-STALE",
+  "HC.governance.assignments.STOPPED_HOLDER.F276-SWING-HELDOUT-LESSONS",
+  "HC.governance.assignments.STOPPED_HOLDER.F336-CREATION-OFF-TABLE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED",
+  "HC.governance.assignments.STOPPED_HOLDER.F347-CLOSE-T-BASE-READING",
+  "HC.governance.assignments.STOPPED_HOLDER.F35-SITTING-RULING-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F91-SESSION-ACCOUNTABILITY"
+ ],
+ "questions_after": 701,
+ "questions_before": 701,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

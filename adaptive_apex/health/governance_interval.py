@@ -118,6 +118,18 @@ def provisional_rids(line: str) -> Set[str]:
     return out
 
 
+#: CL-1562 (F345, session A13, 2026-12-24; research/R-CL1562-ratified-provisionals-settle.md): the ids an older-
+#: wording provisional DEFINES in its RULINGS line, "R-CL530-1:", "**R-CL282-1:**", "**R-CL544-1**:",
+#: "R-CL638-1 (provisional)" or "R-X-n —": an id followed by its own colon, parenthesis or dash. An id merely
+#: mentioned ("This opens R-F72-3's hole") is not the provisional's and never settles it.
+_DEF_RID = re.compile(r"(?<![\w-])\**(R-[A-Z][A-Z0-9]*-\d+[a-z]?)\**\s*(?::|\(|—|–)")
+
+
+def defined_rids(line: str) -> Set[str]:
+    """CL-1562: the structured R-ids this RULINGS text defines (see `_DEF_RID`)."""
+    return set(_DEF_RID.findall(line))
+
+
 def made_provisional(line: str) -> bool:
     """CL-105: does this RULINGS text MAKE a self-resolution? True when any occurrence of the making words is
     not governed by a near negator (the old `_NEGATED` rule is kept as one case of it)."""
@@ -245,8 +257,11 @@ def ledger_provisionals(ledger_text: str, known_ids: Iterable[str] = ()) -> List
             continue
         if _ids_in(line) & known:
             continue
+        # CL-1562: a provisional the making words made, naming no new R-id beside PROVISIONAL, is settled by the
+        # ids it DEFINES; before, it carried none and no ruling of its own ids could settle it (ADD-1159)
+        rids = new or defined_rids(line)
         out.append(Provisional(f"ADD-{n}", "ledger", _addendum_date(body), line[:300], standing(body), line,
-                               tuple(sorted(new))))
+                               tuple(sorted(rids))))
     return out
 
 
@@ -390,11 +405,51 @@ def _ruled_in(sentence: str) -> Set[str]:
     return out
 
 
-def rid_settled(ledger_text: str, rid: str, after: int) -> bool:
+#: CL-1562: a dated note appended inside an addendum, after its RULINGS line ("*Dated note under addendum 1139,
+#: 2026-11-11 (session amos-assistant): R-CL530-1 RATIFIED by Hussain ...*").
+_OWN_NOTE = re.compile(r"^\W*Dated (?:note|correction|addition)\b", re.I)
+_OWN_CACHE: Dict[str, Tuple[Dict[int, str], Dict[int, Set[str]]]] = {}
+
+
+def own_note_rulings(ledger_text: str, n: int) -> Set[str]:
+    """CL-1562: the R-ids ruled by dated notes inside addendum `n`'s own body, AFTER its RULINGS line, read with
+    the same sentence rules as `_rid_confirm_hits` (a waiting, not-ruled or partial sentence holds its ids open,
+    and an id held open in any of those notes is not ruled by them). The RULINGS line and the text before it
+    are never read here, so a provisional's own words cannot settle it."""
+    if ledger_text not in _OWN_CACHE:
+        if len(_OWN_CACHE) >= 4:
+            _OWN_CACHE.clear()
+        _OWN_CACHE[ledger_text] = (dict(_addenda(ledger_text)), {})
+    bodies, cache = _OWN_CACHE[ledger_text]
+    if n not in cache:
+        body = bodies.get(n, "")
+        m = _RULINGS_LINE.search(body)
+        ruled: Set[str] = set()
+        held: Set[str] = set()
+        for para in (body[m.end():] if m else "").split("\n"):
+            if not _OWN_NOTE.match(para):
+                continue
+            for sentence in re.split(r"(?<=[.;])\s+", para):
+                if "R-" not in sentence:
+                    continue
+                if _WAITING.search(sentence) or _NOT_RULED.search(sentence) or _PARTIAL.search(sentence):
+                    held |= set(_SRID.findall(sentence))
+                    continue
+                ruled |= _ruled_in(sentence)
+        cache[n] = ruled - held
+    return cache[n]
+
+
+def rid_settled(ledger_text: str, rid: str, after: int, own: Iterable[str] = ()) -> bool:
     """CL-1523: is this R-id ruled after addendum `after`, and not held open by any LATER or equal sentence? The
     newest ruling must be strictly newer than the newest open mention; a tie (one addendum that rules part and
-    keeps part open, as 1931 does R-CL77-2) reads open, the safe direction for a list that asks."""
-    last_ruled = last_open = 0
+    keeps part open, as 1931 does R-CL77-2) reads open, the safe direction for a list that asks.
+
+    CL-1562: `own` names ids ruled by a dated note inside addendum `after` itself (`own_note_rulings`); such a
+    ruling stands between `after` and the next addendum, so any later open mention still outranks it."""
+    last_ruled = last_open = 0.0
+    if rid in set(own):
+        last_ruled = after + 0.5
     for k, ids, held in _rid_confirm_hits(ledger_text):
         if k <= after:
             continue
@@ -416,7 +471,8 @@ def confirmed_in_ledger(ledger_text: str, p: Provisional) -> bool:
         n = int(p.id.split("-")[1])
         if any(p.id in ids for k, hits in _confirm_hits(ledger_text, True) if k > n for ids in hits):
             return True
-        return bool(p.rids) and all(rid_settled(ledger_text, r, n) for r in p.rids)
+        own = own_note_rulings(ledger_text, n) if p.rids else set()     # CL-1562: its own dated notes too
+        return bool(p.rids) and all(rid_settled(ledger_text, r, n, own) for r in p.rids)
     return any(p.id in ids for ids in _confirm_hits(ledger_text, False))
 
 

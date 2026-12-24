@@ -1,0 +1,12 @@
+158 module(s) already touch 'ratified'. **READ THESE BEFORE BUILDING.**
+  alerts/ask.py
+  alerts/queue.py
+  alerts/rulings.py
+  compliance/crypto_category_screen.py
+  compliance/crypto_screening.py
+  compliance/eligibility_registry.py
+  compliance/g1_cert.py
+  compliance/shortlist.py
+  contracts/regime.py
+  data_vendors/bar_completeness.py
+  data_vendors/market_data.py
