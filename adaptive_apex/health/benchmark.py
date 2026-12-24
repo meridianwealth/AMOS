@@ -4488,6 +4488,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a vault-register claim spelled absolute or vault: is a different unit
     # from the path the commit route checks
     "CL-1680": "K05",
+    # validation_shadow kc5_reading names the open section 8 qualifier ruled
+    "CL-1681": "K05",
+    # cross_asset_validation length-defect sign contradicts the measured KC1
+    # vote
+    "CL-1682": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

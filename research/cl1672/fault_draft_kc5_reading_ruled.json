@@ -1,0 +1,13 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** The judged row's KC5 absence calls an unruled universe ruled: `validation_shadow.kc5_reading` writes into every judged row that the electorate is *\"KC5's ruled electorate (R-KILL-6; §8 Phase 2, top-10 coins by history length)\"*, while R-KILL-6's own text says it *\"does NOT repair SS8's universe qualifier, which stays open as a SS46.3/SS51 act\"*",
+ "where": "`adaptive_apex/research/validation_shadow.py` (`kc5_reading`, the reason text) `adaptive_apex/governance/ruling_register.py` (R-KILL-6)",
+ "today": "every judged row's validation.kc5 reason states a ruling that does not exist, so a reader of the record takes the history-length qualifier as settled",
+ "evidence": "read session A12 2026-12-24: validation_shadow.py kc5_reading's reason string against ruling_register.py R-KILL-6 text; verified by tools/verify_claims.py run on research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md (38d11198), finding (a)",
+ "why": "a record that names a ruling it does not have is the R4 (a) shape (two owners disagree): the next build would read the qualifier as ruled and wire it, which R-CL1672-1 asks Hussain to decide",
+ "fault_class": "K05",
+ "class_comment": "validation_shadow kc5_reading names the open section 8 qualifier ruled",
+ "owner_module": "adaptive_apex/research/validation_shadow.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET"
+}

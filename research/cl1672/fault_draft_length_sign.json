@@ -1,0 +1,13 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** `cross_asset_validation`'s docstring states KC5's length defect with the wrong sign for the vote: it says the history-length qualifier *\"systematically penalises the longest-history assets on the very metric KC1 measures\"*; measured on KC1's own rule, a longer span makes a member MORE likely to pass on the same edge (+0.18 to +0.27 on six seeds)",
+ "where": "`adaptive_apex/research/cross_asset_validation.py` (module docstring, `length_comparability_warning`) `scripts/mc_rcl1672_1_kc5_span.py`",
+ "today": "the docstring and the warning printed on every KC5 evaluation tell a reader that long-history members are penalised; the drawdown grows with span, but KC1's return-over-drawdown ratio against buy-and-hold rises with it under an edge",
+ "evidence": "measured session A12 2026-12-24: scripts/mc_rcl1672_1_kc5_span.py (pre-registered 55d5636b, registration 2 a9f6406a2), M1 held on all six seeds, research/cl1672/gate_run_2026-12-24.txt and gate_run2_2026-12-24.txt; grade E world (i.i.d. normal returns, one timing-edge model)",
+ "why": "the warning is the only statement of the defect a reader of a KC5 result sees, and it points the wrong way: it would argue for longer-history electorates, which the measurement shows favour passing",
+ "fault_class": "K05",
+ "class_comment": "cross_asset_validation length-defect sign contradicts the measured KC1 vote",
+ "owner_module": "adaptive_apex/research/cross_asset_validation.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET"
+}
