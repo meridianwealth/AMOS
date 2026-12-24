@@ -365,3 +365,21 @@ full hold buys nothing on cash) agree on J. **They disagree on one point:** whet
 `hold_trade` nets a resting order, which the venue's text leaves unsaid. The gate shows the full
 hold does not cure that, so it does not decide between K0 and K1. It is carried as a LEFTOVER to
 check at the first live Kraken order.
+
+## 8. Step 4: pre-registration of the R-CL1655-1 gate, scripts/mc_cl1655_1_lock_hold.py, for run 2 (sections 4 and 6 re-registered unchanged)
+
+**Four-step: step 4 of 4, pre-registration.** `tools/ask_readiness.py` (O4) read run 1 as run
+BEFORE the restated step 3 (section 5, ffe030d3), because section 5 landed after section 4's
+pre-registration (0572925d). The cure is to register again AFTER every step, change nothing, and
+run again. This section is committed after section 5. The gate is then re-committed after it, and
+run 2 is made once.
+
+**Unchanged, registered here by reference:** section 4's worlds L and C, draws, regimes, H2, H3
+and their bars, as amended by section 6. That is: the arms J = O2' + K1, O2' + K0, O0 + K1, O0 +
+K0 and O2' + K3; H1 at most 5% on J; and the decision rule GREEN iff J holds H1 on every seed, K1
+holds H2 and H3 on every seed, AND O2' + K0, O0 + K0 and O2' + K3 each red H1.
+
+**Seeds for run 2:** 1655, 20261225, and one new fresh seed recorded at the run.
+
+**Counted trials:** run 1 (GREEN, section 7, counted) and run 2. Run 1's figures are known, which
+is stated. Nothing in the design changed after them.
