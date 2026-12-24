@@ -248,3 +248,38 @@ counted run 1. V5 is reported and not required to fail.
 * the official opening cross against the vendor's daily open (R-CL1559-1).
 
 **Record:** `artifacts/mc_cl1559_2_vol_cap.json`, through `gate_report.write_record`.
+
+## 5. Step 4: results of the R-CL1559-2 gate against the pre-registration at 94734dee (gate b2bdc5f2), run 1
+
+**Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1559_2_vol_cap.py` (the gate's
+counted run 1), seeds 1559, 20261224 and the fresh 2954955149, on the live tree's store. Record
+`artifacts/mc_cl1559_2_vol_cap.json`; output `research/data/R-CL1559-2/gate_run_1.txt`. Legs: W
+13,500 and H 13,500 entries (27 roster series), D 5,000. **Verdict RED, as registered.**
+
+| arm | H1 net bp/entry h=5 / h=20, W; H; D | misses W / H / D | 6/10-sigma plants filled (of 54,000) | holds |
+|---|---|---|---|---|
+| V4 (recommended) | -0.40 / -0.09; -0.22 / +0.33; -1.20 / -0.05 | 18 / 36 / 8 | **1,116** | H1 H3 H4 (**H2 RED**) |
+| O0 | 0 / 0; 0 / 0; 0 / 0 | 0 / 0 / 0 | 54,000 | H1 H3, reds H2 as registered |
+| O1' | -0.07 / -0.06; 0 / 0; -0.45 / -0.09 | 1 / 0 / 1 | 54,000 | H1 H3, reds H2 as registered |
+| V3 | -0.62 / +0.18; -0.52 / +0.34; -1.37 / **+0.93** | 39 / 49 / 20 | 216 | reds H1 as registered |
+| V5 | -0.27 / -0.13; -0.06 / +0.20; -0.99 / -0.09 | 9 / 21 / 6 | 2,322 | H1 H3 H4 |
+
+The other H2 legs held for V4: 0 real buys filled above the cap, 0 of 27,000 +25% plants filled, 0
+of 27,000 2-sigma twins missed, 0 limits off the grid. H3: 0 sells missed. H4: 0 of 54,000
+fail-closed plants filled.
+
+**Why H2 is red: the plant, not the bound.** The registered 6- and 10-sigma plants were capped at
+a gap of 0.19 "so the plant tests V4 and not the outer limit". On a row with sigma_20 >= 4.75%,
+V4's own cap, min(4 x sigma_20, 0.20), is already >= 0.19, so the capped plant lies AT OR BELOW
+the cap and correctly fills. Re-read on the same three seeds (an uncounted diagnostic, stated):
+**all 1,116 V4 fills are plants whose gap was at or below V4's own cap; 0 lay beyond it.** V3's 216
+and V5's 2,322 have the same cause. The registered H2 cannot pass for ANY volatility-capped arm on
+a high-sigma row, so it was mis-specified. This is a defect in the check, found by its run.
+
+**What follows, by the decision rule.** RED stands for run 1, and the result is not re-scored.
+Under R3 nothing about the check is changed in the same act as a verdict. The plant defect goes
+to a re-registration (a new section, committed before any run 2), which draws the 6- and
+10-sigma plants as a gap strictly beyond each row's V4 cap and below the outer limit, on rows
+where such a gap exists. The recommendation is not presented until a registered run is GREEN.
+H1, V4's cost, held on every leg and horizon: the largest net cost is +0.33 bp at h = 20 on H,
+under the 0.5 bp bar.
