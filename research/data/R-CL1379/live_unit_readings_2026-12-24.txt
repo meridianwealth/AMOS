@@ -1,0 +1,34 @@
+t2_status as_of 2026-12-24 (read-only; shipped unit_reading at wt-A6, cache = live tree)
+HOLD-005930.KO-1d      GBP   211.90 UNDECLARED ibkr 005930.KO: no opening unit is declared for this listing. On the 2
+HOLD-1308.HK-1d        GBP   153.91 MEASURED   {'min_open_unit': 1000.0, 'units_of_one': 0.03565, 'quantity_held': 0.0, 'one_unit_gbp': 4317.26}
+HOLD-AAPL.US-1d        GBP   134.62 UNDECLARED ibkr AAPL.US: no opening unit is declared for this listing. On the 202
+HOLD-ADI.US-1d         GBP   111.68 UNDECLARED ibkr ADI.US: no opening unit is declared for this listing. On the 2026
+HOLD-AI.PA-1d          GBP   278.39 UNDECLARED ibkr AI.PA: no opening unit is declared for this listing. On the 2026-
+HOLD-ASML.AS-1d        GBP   132.50 UNDECLARED ibkr ASML.AS: no opening unit is declared for this listing. On the 202
+HOLD-AVGO.US-1d        GBP   115.34 UNDECLARED ibkr AVGO.US: no opening unit is declared for this listing. On the 202
+HOLD-AZO.US-1d         GBP   196.18 UNDECLARED ibkr AZO.US: no opening unit is declared for this listing. On the 2026
+HOLD-BHP.AU-1d         GBP   357.18 MEASURED   {'min_open_unit': 1.0, 'units_of_one': 12.017686, 'quantity_held': 12.0, 'one_unit_gbp': 29.72}
+HOLD-CAH.US-1d         GBP   169.26 UNDECLARED ibkr CAH.US: no opening unit is declared for this listing. On the 2026
+HOLD-CAT.US-1d         GBP   123.03 UNDECLARED ibkr CAT.US: no opening unit is declared for this listing. On the 2026
+HOLD-COR.US-1d         GBP   209.72 UNDECLARED ibkr COR.US: no opening unit is declared for this listing. On the 2026
+HOLD-COST.US-1d        GBP   199.93 UNDECLARED ibkr COST.US: no opening unit is declared for this listing. On the 202
+HOLD-CTAS.US-1d        GBP   140.08 UNDECLARED ibkr CTAS.US: no opening unit is declared for this listing. On the 202
+HOLD-DE.US-1d          GBP   149.88 UNDECLARED ibkr DE.US: no opening unit is declared for this listing. On the 2026-
+HOLD-DOL.TO-1d         GBP   223.85 UNDECLARED ibkr DOL.TO: no opening unit is declared for this listing. On the 2026
+HOLD-DPLM.LSE-1d       GBP   178.05 UNDECLARED ibkr DPLM.LSE: no opening unit is declared for this listing. On the 20
+HOLD-EXPD.US-1d        GBP   169.09 UNDECLARED ibkr EXPD.US: no opening unit is declared for this listing. On the 202
+HOLD-FAST.US-1d        GBP   155.79 UNDECLARED ibkr FAST.US: no opening unit is declared for this listing. On the 202
+HOLD-GWW.US-1d         GBP   146.92 UNDECLARED ibkr GWW.US: no opening unit is declared for this listing. On the 2026
+HOLD-IMO.TO-1d         GBP   197.91 UNDECLARED ibkr IMO.TO: no opening unit is declared for this listing. On the 2026
+HOLD-LIN.US-1d         GBP   167.91 UNDECLARED ibkr LIN.US: no opening unit is declared for this listing. On the 2026
+HOLD-LRCX.US-1d        GBP    84.59 UNDECLARED ibkr LRCX.US: no opening unit is declared for this listing. On the 202
+HOLD-MSFT.US-1d        GBP   160.65 UNDECLARED ibkr MSFT.US: no opening unit is declared for this listing. On the 202
+HOLD-ORLY.US-1d        GBP   182.92 UNDECLARED ibkr ORLY.US: no opening unit is declared for this listing. On the 202
+HOLD-PME.AU-1d         GBP   190.33 MEASURED   {'min_open_unit': 1.0, 'units_of_one': 1.39787, 'quantity_held': 1.0, 'one_unit_gbp': 136.16}
+HOLD-RSG.US-1d         GBP   236.36 UNDECLARED ibkr RSG.US: no opening unit is declared for this listing. On the 2026
+HOLD-SCCO.US-1d        GBP   125.22 UNDECLARED ibkr SCCO.US: no opening unit is declared for this listing. On the 202
+HOLD-STN.TO-1d         GBP   203.36 UNDECLARED ibkr STN.TO: no opening unit is declared for this listing. On the 2026
+HOLD-TIH.TO-1d         GBP   214.15 UNDECLARED ibkr TIH.TO: no opening unit is declared for this listing. On the 2026
+HOLD-TJX.US-1d         GBP   174.58 UNDECLARED ibkr TJX.US: no opening unit is declared for this listing. On the 2026
+HOLD-TT.US-1d          GBP   140.45 UNDECLARED ibkr TT.US: no opening unit is declared for this listing. On the 2026-
+HOLD-WM.US-1d          GBP   233.56 UNDECLARED ibkr WM.US: no opening unit is declared for this listing. On the 2026-

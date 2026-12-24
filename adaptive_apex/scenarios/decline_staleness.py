@@ -1638,6 +1638,7 @@ VERIFIED_SURFACE = (
                                             # placed still ['G1-3']
     "execution/venue_fee_per_share.py",      # arrived 2026-09-26, harvest NIL
     "execution/venue_symbol.py",          # arrived 2026-12-22 (F268 / CL-1166), harvest NIL
+    "execution/venue_units.py",           # arrived 2026-12-24 (F317 / CL-1379), harvest NIL: J2-3 stays BLOCKED on an order path; it places none
     "runtime/account_cash.py",           # arrived 2026-12-22 (F268 / CL-1501; re-read 2026-12-23, CL-1599), harvest NIL
     "runtime/account_lock.py",           # arrived 2026-10-07 (L23), harvest NIL
     "runtime/account_sync.py",           # arrived 2026-10-07 (F23), harvest NIL
