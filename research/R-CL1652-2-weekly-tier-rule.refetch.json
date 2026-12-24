@@ -5,37 +5,44 @@
   {
    "key": "22998876ca6989b5",
    "url": "https://arxiv.org/abs/1708.08278",
-   "verdict": "VERIFIED",
-   "why": "Quote found in section 4; 5.2 claims unchecked",
-   "run": "75fc1daa-1eac-46f8-9eaf-943cc2b14b36"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer matched quote in section 4 and 5.2 claims",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
   },
   {
    "key": "2e88ac96a37fd90e",
    "url": "https://arxiv.org/abs/1810.08240",
-   "verdict": "VERIFIED",
-   "why": "Both quotes found in section 4.2",
-   "run": "75fc1daa-1eac-46f8-9eaf-943cc2b14b36"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer matched both quotes; no verbatim text seen",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+  },
+  {
+   "key": "5ad25da04c645e6f",
+   "url": "https://arxiv.org/abs/1512.04922",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer only; reports Theorem 1 exists, conflicting with correction",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
   },
   {
    "key": "9722fd298202b576",
    "url": "https://arxiv.org/abs/2011.03567",
-   "verdict": "VERIFIED",
-   "why": "654/37 in Fig 12 caption; obvious extension in Conclusion",
-   "run": "75fc1daa-1eac-46f8-9eaf-943cc2b14b36"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer reported all items matching; no verbatim text seen",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
   },
   {
-   "key": "9a8e23be579f0d4e",
-   "url": "https://arxiv.org/abs/1512.04922",
-   "verdict": "PARTIAL",
-   "why": "Quote in 6.1; arXiv v3 lacks Koomen and Theorem 1",
-   "run": "75fc1daa-1eac-46f8-9eaf-943cc2b14b36"
+   "key": "b530fa5937482ca4",
+   "url": "https://engineering.atspotify.com/2023/3/choosing-sequential-testing-framework-comparisons-and-discussions",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer table; mSPRT range 0.67-0.77 across phi",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
   },
   {
    "key": "fb15bfe6e5e7d3ed",
    "url": "https://arxiv.org/abs/2210.01948",
-   "verdict": "VERIFIED",
-   "why": "Both quotes found; section numbers unchecked",
-   "run": "75fc1daa-1eac-46f8-9eaf-943cc2b14b36"
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summarizer gave both quotes and equations; PDF undecodable",
+   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
   }
  ],
  "runs": [
@@ -47,6 +54,24 @@
     "claude-sonnet-5-5"
    ],
    "rows": 5
+  },
+  {
+   "session_id": "2e0dc504-0f25-463c-9b07-75e21b752a9a",
+   "cost_usd": 0.2076151,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  },
+  {
+   "session_id": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6",
+   "cost_usd": 0.1652528,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
   }
  ]
 }

@@ -1,0 +1,64 @@
+LEAD         research/R-CL1652-1-learning-efficacy.md O1 (uncorrected weekly read) is kept only as the RED that step 4 must 
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            The weekly product is mixed over a grid of rho with equal weights, cho
+VERIFIED     tests/test_cl1652_planted_c4.py          rho_min is Hussain's number. Offered as the anchor: 1.5, chosen a prio
+LEAD         research/R-CL1652-1-learning-efficacy.md The honest limit, stated with the ask. At today's 0.222 finds a week (
+VERIFIED     git:4d0e19a65                            Read against pre-registration 372aef5d, with its dated note 4d0e19a6.
+UNVERIFIABLE -                                        The grid, the thresholds, the tiers and the floor are fixed here, befo
+VERIFIED     MILESTONE_LEDGER.md                      A settled ruling it re-opens: addendum 2039's 65/35 split stands as th
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            HARMS when the HARMS-side mixture reaches 40.
+UNVERIFIABLE -                                        Four-step: step 3 of 4
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            That is 0.05 in total split two ways, the estate's ALPHA (learning_con
+VERIFIED     artifacts/R-CL1652-2/gate.json           It was run once, on seeds 1652, 2039 and 20261224, with 2,000 replicat
+LEAD         research/R-CL1652-1-learning-efficacy.md O3 (group-sequential spending) would be the most powerful at a fixed h
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            12, inverting the test of H0: rho at or below r for each r) reaches rh
+UNVERIFIABLE -                                        Below 0.05 needs his ruling.
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            The gate is scripts/mc_r_cl1652_2_tier.py (6b17604b, committed alone).
+LEAD         research/R-CL1652-1-learning-efficacy.md It loses most power under many looks (S5: 0.40 when streaming), and st
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            The tier rule, high to low as ruled. Tiers c in {0.35, 0.20, 0.10, 0.0
+LEAD         research/R-CL1652-1-learning-efficacy.md The engine is exact per find, with no CLT (unlike S1 on binary data), 
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            The thresholds. WORKS when the WORKS-side mixture reaches 1 / 0.025 = 
+LEAD         research/R-CL1652-1-learning-efficacy.md It needs that horizon fixed in finds (about 81 at rho 2, seven years),
+VERIFIED     adaptive_apex/health/learning_control.py ALPHA 0.05 is kept. learning_control.HORIZON_READS = 8 serves the phas
+LEAD         research/R-CL1652-1-learning-efficacy.md The floor is 0.05, a standing control, because markets drift (R-CL1652
+LEAD         research/R-CL1652-1-learning-efficacy.md The control's price is finds forgone, measured in R-CL1652-1 and re-sc
+VERIFIED     adaptive_apex/research/hunt_allocation.p The learner never reads control finds (fold_arms skips control rows, 5
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            The evidence. Each week, for each find: the factor rho s_t / (rho s_t 
+VERIFIED     research/data/R-CL1652-2/table.out       true rho: 10; R: steps down by week 52 / 104 / 156: 0.001 / 0.095-0.10
+VERIFIED     research/data/R-CL1652-2/table.out       true rho: 5; R: steps down by week 52 / 104 / 156: 0.000-0.001 / 0.047
+VERIFIED     research/data/R-CL1652-2/table.out       Under the adversarial tiers: WORKS 0.000 to 0.0155, HARMS 0.0035 to 0.
+VERIFIED     research/data/R-CL1652-2/table.out       true rho: 1.5; R: steps down by week 52 / 104 / 156: 0.000 / 0.003-0.0
+VERIFIED     research/data/R-CL1652-2/table.out       rho 5: 0.98 to 0.99, at a median of week 47 to 50.
+VERIFIED     scripts/mc_r_cl1652_2_tier.py            A lower rho_min (1.25) moves sooner; the gate reports P_meets at 1.25 
+VERIFIED     research/data/R-CL1652-2/table.out       meets(1.5) is false at most 0.001 under W0, and 0.007 to 0.0165 when t
+VERIFIED     research/data/R-CL1652-2/table.out       true rho: 2; R: steps down by week 52 / 104 / 156: 0.000 / 0.006-0.009
+WRONG        research/data/R-CL1652-2/table.out       At lambda 0.222 it is 0.066 to 0.068.
+VERIFIED     research/data/R-CL1652-2/gate_run.txt    The bound is 0.0355.
+VERIFIED     research/data/R-CL1652-2/table.out       Under W0, R ever reads WORKS in 0.009 to 0.022 of replicates and HARMS
+VERIFIED     research/data/R-CL1652-2/table.out       rho 2: 0.14.
+VERIFIED     research/data/R-CL1652-2/table.out       (b) The RED is caught on every seed. O1, the uncorrected weekly read, 
+VERIFIED     research/data/R-CL1652-2/table.out       R as built is a one-way move to the floor, in weekly steps, once the e
+VERIFIED     research/data/R-CL1652-2/table.out       true rho: 3; R: steps down by week 52 / 104 / 156: 0.000 / 0.018-0.019
+VERIFIED     research/data/R-CL1652-2/table.out       The rule is sound and the counts are the limit, as step 1 predicted. A
+VERIFIED     research/data/R-CL1652-2/table.out       The headline is at today's pace, lambda = 0.222 finds a week. Ranges a
+VERIFIED     research/data/R-CL1652-2/gate_run.txt    The record is artifacts/R-CL1652-2/gate.json, the printed output resea
+VERIFIED     research/data/R-CL1652-2/table.out       In the final tiers almost every stepped replicate ends at 0.05.
+VERIFIED     research/data/R-CL1652-2/table.out       The fixed single read F is more powerful (0.80 against R's 0.62 WORKS 
+VERIFIED     research/data/R-CL1652-2/table.out       "Learning works" comes far sooner than "learning meets 1.5". At rho 5 
+UNVERIFIABLE research/data/R-CL1652-2/table.out       Whether each step should instead need fresh evidence (restart the prod
+VERIFIED     research/data/R-CL1652-2/table.out       rho 3: R steps down by week 156 in 0.67 to 0.68 of replicates, at a me
+VERIFIED     git:6b17604b0                            A crash-only smoke on seed 0 with 20 replicates came first; it printed
+VERIFIED     research/data/R-CL1652-2/table.out       At R-CL1652-1's earlier pace, lambda = 1.15:
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  That choice would be registered and run before it is built.
+VERIFIED     research/data/R-CL1652-2/table.out       At 1.15, 0.20 to 0.22 of replicates had already stepped down in the fi
+VERIFIED     research/data/R-CL1652-2/table.out       At 1.5 and today's pace, the chance of any step in three years runs fr
+VERIFIED     research/R-CL1652-2-weekly-tier-rule.ref Its quote "Extensions to other allocation policies, such as data-depen
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  Name rho_min, the number "expectation" stands for.
+VERIFIED     research/R-CL1652-2-weekly-tier-rule.ref Corrections found in the re-fetch (tools/refetch_check.py run, record 
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  Anchor 1.5 (the C4 planted test's ratio).
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  Recommendation, restated after the results: adopt R with rho_min = 1.5
+VERIFIED     research/data/R-CL1652-2/table.out       Harm is seen slowly at today's pace. In the reversal world (learning h
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  Once the expectation is met, fall to the floor or step one tier at a t
+VERIFIED     research/data/R-CL1652-2/table.out       Below-expectation (below(1.5)) is read in 0.80 to 0.84.
+VERIFIED     research/data/R-CL1652-2/table.out       The control costs a third of looks for as long as it cannot conclude. 
+LEAD         research/R-CL1652-2-weekly-tier-rule.md  It adds point 3 and the plain figure that today's find rate, not the r
+wrote R-CL1652-2-weekly-tier-rule.verify.json: commit it with the note

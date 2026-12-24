@@ -1,0 +1,7 @@
+S01 SUMMARY-ONLY  https://arxiv.org/abs/1512.04922  ar5iv summary only; says Theorem 1 exists, contradicting correction
+S02 SUMMARY-ONLY  https://arxiv.org/abs/2011.03567  Theorems and 654/37 seen only via summary
+S03 SUMMARY-ONLY  https://arxiv.org/abs/2210.01948  Quotes returned by summarizer; PDF unreadable, page partly unread
+S04 SUMMARY-ONLY  https://arxiv.org/abs/1810.08240  Quotes via summarizer; section 4.2 placement unchecked
+S05 SUMMARY-ONLY  https://engineering.atspotify.com/2023/3/choosing-sequential-testing-framework-comparisons-and-discussions  Summary shows mSPRT 0.67-0.77, not 0.72-0.77; likely partial
+S06 SUMMARY-ONLY  https://arxiv.org/abs/1708.08278  Quote via summarizer; section numbers and Gunel-Dickey unverified
+wrote R-CL1652-2-weekly-tier-rule.refetch.json: commit it with the note

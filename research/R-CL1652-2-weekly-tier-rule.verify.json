@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "note": "research/R-CL1652-2-weekly-tier-rule.md",
+ "claims": [
+  {
+   "key": "05b28ce8e25a3d78",
+   "claim": "true rho: 10; R: steps down by week 52 / 104 / 156: 0.001 / 0.095-0.104 / 0.422-0.426; R: WORKS ever (rho above 1): 0.822-0.833; F: one fixed read at week 156: 0.95",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "matches; step52 0.000-0.001 rounding trivial",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "1624e1b7452e3b94",
+   "claim": "true rho: 5; R: steps down by week 52 / 104 / 156: 0.000-0.001 / 0.047-0.053 / 0.212-0.222; R: WORKS ever (rho above 1): 0.607-0.624; F: one fixed read at week 156: 0.80-0.81",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho5 ranges match all columns",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "1ed6c1cc30c21e5a",
+   "claim": "Under the adversarial tiers: WORKS 0.000 to 0.0155, HARMS 0.0035 to 0.0135.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "adv works 0-0.0155, harms 0.0035-0.0135",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "219e15851868d73e",
+   "claim": "true rho: 1.5; R: steps down by week 52 / 104 / 156: 0.000 / 0.003-0.005 / 0.007-0.009; R: WORKS ever (rho above 1): 0.065-0.079; F: one fixed read at week 156: 0.11-0.13",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho1.5 steps, works, F ranges match",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "26713476a14183f7",
+   "claim": "O1 (uncorrected weekly read) is kept only as the RED that step 4 must catch (S2 A.9; addendum 293's V-gate).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "Option disposition and S2/addendum 293 citation only in note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "2c4c02bcccd972ca",
+   "claim": "The weekly product is mixed over a grid of rho with equal weights, chosen a priori: WORKS side {1.5, 2, 3, 5, 10}, HARMS side their reciprocals.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "RHO_GRID equal-weight fmean mixture, reciprocals for HARMS",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "2f6c78f5c453614d",
+   "claim": "rho_min is Hussain's number. Offered as the anchor: 1.5, chosen a priori as the ratio the shipped C4 planted test already demands of credit against frozen (tests/test_cl1652_planted_c4.py, 588d2d9c).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1652_planted_c4.py",
+   "why": "asserts on >= 1.5 * frozen and control",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "3377561f82a6b31f",
+   "claim": "rho 5: 0.98 to 0.99, at a median of week 47 to 50.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho5 0.9815-0.990, median 47-50",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "33d9d553df929620",
+   "claim": "A lower rho_min (1.25) moves sooner; the gate reports P_meets at 1.25 and 2 in the record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "P_meets_ever reported for 1.25, 1.5, 2.0",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "34337950df6fa981",
+   "claim": "meets(1.5) is false at most 0.001 under W0, and 0.007 to 0.0165 when the true rho is exactly 1.5.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "meets1.5 max 0.001 W0; 0.007-0.0165 at rho1.5",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "38ff6724b12d9d67",
+   "claim": "The honest limit, stated with the ask. At today's 0.222 finds a week (step 1), the primary read will not move a tier for about two years if rho is 5, and much longer below that.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "rho5 at 0.222: step by 104 weeks only 0.0485",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "3a68df0c3d14a6ec",
+   "claim": "Read against pre-registration 372aef5d, with its dated note 4d0e19a6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:372aef5d1",
+   "why": "Pre-registration commit and dated note 4d0e19a65 exist",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "3b5edd97e8151fe6",
+   "claim": "The grid, the thresholds, the tiers and the floor are fixed here, before any control look exists.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "Control live-status contradicts learning_control wiring note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "466d5582f9def414",
+   "claim": "That choice would be registered and run before it is built.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:0fa98be23",
+   "why": "statement of future intent; no source settles it",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "4db3fbbe925e6d67",
+   "claim": "A settled ruling it re-opens: addendum 2039's 65/35 split stands as the start tier.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "CONTROL_BASIS cites addendum 2039; start tier 0.35",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "4e017e00bec7a0c9",
+   "claim": "HARMS when the HARMS-side mixture reaches 40.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "harms() threshold 1/0.025 = 40 on reciprocal grid",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "Only the research note states the step label",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "4e6960660c87be94",
+   "claim": "true rho: 2; R: steps down by week 52 / 104 / 156: 0.000 / 0.006-0.009 / 0.018-0.025; R: WORKS ever (rho above 1): 0.153-0.172; F: one fixed read at week 156: 0.27-0.29",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho2 ranges match all columns",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "53b37a808dafad32",
+   "claim": "That is 0.05 in total split two ways, the estate's ALPHA (learning_control.ALPHA) kept, with Ville's inequality in place of Bonferroni.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "ALPHA=0.05 kept; gate splits 0.025 per side",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "54762cd455f72947",
+   "claim": "It was run once, on seeds 1652, 2039 and 20261224, with 2,000 replicates over 156 weeks.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "per_seed 1652, 2039, 20261224; reps 2000; weeks 156",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "55b8356762fbbdc6",
+   "claim": "At 1.15, 0.20 to 0.22 of replicates had already stepped down in the first year, while learning was genuinely helping.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "lam1.15 rhoWr step_by 52 is 0.2015-0.213",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "561b0db914e9c0c0",
+   "claim": "The bound is 0.0355.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "criteria bound 0.0355, PASS",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "5ad541d5f145577d",
+   "claim": "Under W0, R ever reads WORKS in 0.009 to 0.022 of replicates and HARMS in 0.007 to 0.0145.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "W0 R works 0.009-0.022, harms 0.007-0.0145",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "69a0c27318cd5f22",
+   "claim": "At 1.5 and today's pace, the chance of any step in three years runs from 0.01 (true rho 1.5) to 0.42 (true rho 10).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "step_by 156: 0.007-0.009 at rho1.5; 0.42 at rho10",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "7055da79892f4958",
+   "claim": "O3 (group-sequential spending) would be the most powerful at a fixed horizon (S5, grade B).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "S5 grade B power claim only in note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "72beba37c126755f",
+   "claim": "rho 2: 0.14.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho2 step156 0.1375-0.142",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "79bb00c33f883383",
+   "claim": "12, inverting the test of H0: rho at or below r for each r) reaches rho_min.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "meets(rho_min) is mixture test inverting H0 at rho_min",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "882ffb093f8bcca7",
+   "claim": "Its quote \"Extensions to other allocation policies, such as data-dependent bandit schemes, will be the subject of future work\" is in section 6.1, not where step 2 implied. arXiv v3 does not list Koomen, and its always-valid p-value result i",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/R-CL1652-2-weekly-tier-rule.refetch.json",
+   "why": "PARTIAL row: quote in 6.1; v3 lacks Koomen, Theorem 1",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "897647ab508e5f11",
+   "claim": "Below 0.05 needs his ruling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "Ruling requirement stated only in note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "918d0d2d52121add",
+   "claim": "(b) The RED is caught on every seed. O1, the uncorrected weekly read, reads WORKS under W0 in 0.119 to 0.136 of replicates at lambda 1.15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "o1W 0.119-0.136 at lam1.15; red caught all seeds",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "92b181034e4c66d3",
+   "claim": "The gate is scripts/mc_r_cl1652_2_tier.py (6b17604b, committed alone).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:6b17604b0",
+   "why": "Gate script commit message says committed alone",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "93fd4eb84c855d69",
+   "claim": "It loses most power under many looks (S5: 0.40 when streaming), and step 1 shows it cannot move a tier on our counts.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "S5 figure 0.40 and dropping O2 only in note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "999fad657cbde8a3",
+   "claim": "The tier rule, high to low as ruled. Tiers c in {0.35, 0.20, 0.10, 0.05}, read each ISO week.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "TIERS = (0.35, 0.20, 0.10, 0.05), next_tier steps down",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "9b94176392c0b289",
+   "claim": "The engine is exact per find, with no CLT (unlike S1 on binary data), and step 4 measures power at 0.222 finds a week.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "Per-find exact factors; LAMBDAS includes 0.222",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "9d034effa2ec31e1",
+   "claim": "Name rho_min, the number \"expectation\" stands for.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "git:0fa98be23",
+   "why": "an instruction to name a number, not a checkable fact",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "a015ccc307b043b2",
+   "claim": "Corrections found in the re-fetch (tools/refetch_check.py run, record R-CL1652-2-weekly-tier-rule.refetch.json): four sources VERIFIED;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/R-CL1652-2-weekly-tier-rule.refetch.json",
+   "why": "four VERIFIED rows, one PARTIAL, as stated",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "a767a7be874ea5b3",
+   "claim": "Anchor 1.5 (the C4 planted test's ratio).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1652_planted_c4.py",
+   "why": "planted C4 test asserts 1.5 ratio; commit names anchor 1.5",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "acad8e3ca1118b16",
+   "claim": "The thresholds. WORKS when the WORKS-side mixture reaches 1 / 0.025 = 40;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "works() threshold 1/ALPHA_SIDE = 40",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "adc43955ddfb45b8",
+   "claim": "Recommendation, restated after the results: adopt R with rho_min = 1.5 and fresh evidence for each step, judge reach reported only. The run does not change step 3's choice of engine.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0fa98be23",
+   "why": "commit ask: adopt R, rho_min 1.5, fresh evidence, judge reach report-only",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "ae7c97ae16528754",
+   "claim": "Harm is seen slowly at today's pace. In the reversal world (learning helps three to one for a year, then harms one to three), R reads HARMS by week 104 in 0.05 to 0.06 of replicates at lambda 0.222, and 0.41 to 0.43 at lambda 1.15.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "harms_by_104 0.05-0.06 at 0.222; 0.41-0.43 at 1.15",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "b10a34e87b129b59",
+   "claim": "Once the expectation is met, fall to the floor or step one tier at a time on fresh evidence each step (point 3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0fa98be23",
+   "why": "results commit: tiers fall to floor once meets holds",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "b247d5dcbdd4df29",
+   "claim": "It needs that horizon fixed in finds (about 81 at rho 2, seven years), and S5 found its Type I broke when run past the plan.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "81 finds, seven years, S5 Type I only in note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "b67f8b83435abae8",
+   "claim": "R as built is a one-way move to the floor, in weekly steps, once the expectation is met.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "next_tier steps down weekly while meets holds; no upward",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "bf39f38ff13ced39",
+   "claim": "true rho: 3; R: steps down by week 52 / 104 / 156: 0.000 / 0.018-0.019 / 0.077-0.082; R: WORKS ever (rho above 1): 0.362-0.385; F: one fixed read at week 156: 0.55-0.58",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho3 ranges match all columns",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "bfd4c0cc501d2b58",
+   "claim": "The rule is sound and the counts are the limit, as step 1 predicted. At today's pace, no tier moves inside a year at any rho up to 10.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "step52 at most 0.001 for all rho at lam0.222",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "c3f3045d7a8d4719",
+   "claim": "ALPHA 0.05 is kept. learning_control.HORIZON_READS = 8 serves the phase-read verdict;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "ALPHA=0.05 and HORIZON_READS=8 present",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "c9552e5e4f194456",
+   "claim": "The headline is at today's pace, lambda = 0.222 finds a week. Ranges are over the three seeds.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "lam0.222 rows with three seeds present",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "ce1844d173070047",
+   "claim": "The record is artifacts/R-CL1652-2/gate.json, the printed output research/data/R-CL1652-2/gate_run.txt, and the table below comes from research/data/R-CL1652-2/table.py (output table.out).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "all four named files exist",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "ce1f7f1eb090ce15",
+   "claim": "The floor is 0.05, a standing control, because markets drift (R-CL1652-1 step 2, S6 there).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "0.05 is last tier; next_tier never goes below",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "d0043ce1f4c85806",
+   "claim": "In the final tiers almost every stepped replicate ends at 0.05.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "finalc 0.05 dominates stepped replicates",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "d2df10236ff29d17",
+   "claim": "The fixed single read F is more powerful (0.80 against R's 0.62 WORKS at rho 5), which is S5's grade-B finding (group-sequential and fixed designs beat always-valid ones) borne out on our counts.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "F 0.80-0.81 vs R works 0.61-0.62 at rho5",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "dd10e1f900b0b8a6",
+   "claim": "\"Learning works\" comes far sooner than \"learning meets 1.5\". At rho 5 and today's pace, R reads WORKS in 0.61 of replicates over three years, but meets(1.5) in only 0.21.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho5 works 0.61-0.62, meets1.5 0.21-0.22",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "e72f5995688dea45",
+   "claim": "Whether each step should instead need fresh evidence (restart the product at each tier, spending 0.025 per step) is a design choice for Hussain.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:0fa98be23",
+   "why": "commit ask lists fresh evidence per step as Hussain's choice",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "e75471b72445eea5",
+   "claim": "At lambda 0.222 it is ~~0.066~~ 0.0635 to 0.068 (dated correction 2026-12-24, tools/verify_claims.py read WRONG: seed 1652 reads 0.0635).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "o1W at lam0.222 is 0.0635, 0.068, 0.066",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "ea3a7e5fd2d553d9",
+   "claim": "Below-expectation (below(1.5)) is read in 0.80 to 0.84.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "P_below_ever rhoWr 0.799-0.8395 across seeds and paces",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "ea7f8aa54cc9b6d7",
+   "claim": "The control costs a third of looks for as long as it cannot conclude. At today's pace the mean control share over three years is 0.32 to 0.35 at every rho.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "mean_control_share 0.3225-0.35 for R at lambda 0.222",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "eaa05dea3c112fb7",
+   "claim": "The control's price is finds forgone, measured in R-CL1652-1 and re-scaled in step 4.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-2-weekly-tier-rule.md",
+   "why": "Cost claim rests on R-CL1652-1 note",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "ef946d4fdfec1c31",
+   "claim": "The learner never reads control finds (fold_arms skips control rows, 588d2d9c).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/hunt_allocation.py",
+   "why": "fold_arms skips rows where is_control_row is true",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "f050e80d1e0944c8",
+   "claim": "It adds point 3 and the plain figure that today's find rate, not the rule, keeps the split at 65/35.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-2/gate.json",
+   "why": "control share stays about 0.35 at today's pace",
+   "run": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c"
+  },
+  {
+   "key": "f441213ed1f03dff",
+   "claim": "rho 3: R steps down by week 156 in 0.67 to 0.68 of replicates, at a median of week 110 to 112.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "rho3 0.671-0.6775, median 110-112",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "f66373ef42388c68",
+   "claim": "A crash-only smoke on seed 0 with 20 replicates came first; it printed only the cell count.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:6b17604b0",
+   "why": "commit message states seed 0, 20 replicates, only cell count",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  },
+  {
+   "key": "fb9d91c30b9c1952",
+   "claim": "The evidence. Each week, for each find: the factor rho s_t / (rho s_t + 1 - s_t) over s_t if it is in the learned arm, and 1 / (rho s_t + 1 - s_t) if in the control. s_t is that week's learned share of looks, fixed by the tier before the we",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1652_2_tier.py",
+   "why": "find_factor matches rho/d learned, 1/d control",
+   "run": "54a20e1d-67c4-4e74-a246-65f6e4352661"
+  },
+  {
+   "key": "ff28df1c7c1b3579",
+   "claim": "At R-CL1652-1's earlier pace, lambda = 1.15:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652-2/table.out",
+   "why": "lam1.15 rows exist as the earlier pace",
+   "run": "ca842781-31b5-4f31-897b-0f36eb021b3f"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "dcde676f-6d63-45e2-aa55-353819c1229e",
+   "cost_usd": 0.3841597,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "664fa6ee-479d-4576-9b9a-9ddc66e34aae",
+   "cost_usd": 0.28991459999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "1681c0f9-819c-4421-87bb-1c3c54772c66",
+   "cost_usd": 0.35213920000000004,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "54a20e1d-67c4-4e74-a246-65f6e4352661",
+   "cost_usd": 0.2058267,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "ca842781-31b5-4f31-897b-0f36eb021b3f",
+   "cost_usd": 0.31924099999999994,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "0b25a48d-3e02-4d36-a0ae-7c5dd646219c",
+   "cost_usd": 0.18111259999999998,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-24"
+  }
+ ]
+}
