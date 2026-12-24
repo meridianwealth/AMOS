@@ -95,9 +95,12 @@ def decay_reading(dev_returns: Sequence[float]) -> dict:
 def kc5_reading(inst_key) -> dict:
     """KC5 is not formed in the loop, and why."""
     return {"formed": False, "instrument": str(inst_key),
-            "reason": ("KC5's ruled electorate (R-KILL-6; §8 Phase 2, top-10 coins by history "
-                       "length) is a set of OTHER series the judge is not handed; choosing an "
-                       "electorate for any other class is a §46.3 act"),
+            # F01 / CL-1681 (2026-12-24): this read "KC5's ruled electorate"; R-KILL-6
+            # ruled the METHOD and left §8's universe qualifier open
+            "reason": ("KC5's METHOD is ruled (R-KILL-6) but its electorate is not: §8's "
+                       "qualifier (top-10 coins by history length) is left open by R-KILL-6 as "
+                       "a §46.3 act, asked as R-CL1672-1; the judge is handed no other series, "
+                       "and choosing an electorate for any class is that act"),
             "method": "research/cross_asset_validation.evaluate (offline: run_specifications.py)"}
 
 

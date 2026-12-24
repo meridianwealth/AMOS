@@ -45,6 +45,14 @@ systematically penalises the longest-history assets on the very metric KC1
 measures. `length_comparability_warning()` reports it on every evaluation.
 Fixing it is a §46.3/§51 act, not this build.
 
+*Dated correction, 2026-12-24 (F01 / CL-1682, session A12):* the SIGN above is wrong for
+the VOTE. Drawdown does grow with span, but KC1 votes on a ratio against buy-and-hold on
+the same span, and measured on KC1's own rule (`scripts/mc_rcl1672_1_kc5_span.py`,
+pre-registered 55d5636b, M1 on six seeds, grade E world) a longer span makes a member MORE
+likely to pass on the same edge (+0.18 to +0.27). The defect stands (span moves the vote),
+in the other direction: a history-length rank favours passing. The text above is kept as
+written, for the record.
+
 DETERMINISM
 ===========
 No clock, no randomness. Correlations come from the shortlist's date-aligned
@@ -148,11 +156,12 @@ class CrossAssetResult:
 
 
 def length_comparability_warning(history_lengths: dict) -> Optional[str]:
-    """§8's qualifier penalises the assets it selects for.
+    """Unequal spans make KC1 votes incomparable (F01 / CL-1682, corrected
+    2026-12-24: this said §8's qualifier penalises the assets it selects for).
 
-    Maximum drawdown only ever grows with more history, so ranking assets by
-    history length and then comparing them on return-per-maxDD compares a
-    long record against a short one on a metric the long one cannot win.
+    Maximum drawdown grows with history, but KC1 compares the strategy's
+    return-per-maxDD with buy-and-hold's on the same span, and under an edge
+    the longer span passes MORE often (scripts/mc_rcl1672_1_kc5_span.py).
     """
     if not history_lengths:
         return None
@@ -160,10 +169,11 @@ def length_comparability_warning(history_lengths: dict) -> Optional[str]:
     if lo <= 0 or hi / lo < 1.5:
         return None
     return (f"LENGTH-COMPARABILITY DEFECT: histories span {lo} to {hi} bars "
-            f"({hi / lo:.1f}x). Maximum drawdown is monotonically "
-            "non-decreasing in span, so KC1 systematically penalises the "
-            "longest-history assets — and §8 qualifies assets BY history "
-            "length. Raised 2026-08-21; a §46.3/§51 act, not repaired here.")
+            f"({hi / lo:.1f}x). Span moves the KC1 vote: under an edge a "
+            "longer history passes MORE often (measured, "
+            "scripts/mc_rcl1672_1_kc5_span.py, CL-1682) — and §8 qualifies "
+            "assets BY history length. Raised 2026-08-21; a §46.3/§51 act, "
+            "not repaired here.")
 
 
 def evaluate(*, kc1_by_asset: dict, returns: dict,

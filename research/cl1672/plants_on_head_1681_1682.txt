@@ -1,0 +1,3 @@
+FAILED tests/test_cl1681_1682_kc5_texts.py::test_plant_kc5_absence_does_not_call_the_open_qualifier_ruled
+FAILED tests/test_cl1681_1682_kc5_texts.py::test_plant_length_warning_states_the_measured_direction
+2 failed, 2 passed in 1.87s
