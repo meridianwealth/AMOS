@@ -322,8 +322,15 @@ def verdict(res: dict) -> dict:
 
 
 def main(argv):
-    cache = pathlib.Path(argv[1])
-    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    # F140 / CL-1661: argparse positionals, so a bare run (as the release and promotion gate runner runs it)
+    # exits 2 with its usage, which release_gates.read_run reads NEEDS_ARGS (CL-543), never an IndexError read RED
+    import argparse
+    ap = argparse.ArgumentParser(description="R-CL1200-1 gate, pre-registered at d9a79991")
+    ap.add_argument("cache")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv[1:])
+    cache = pathlib.Path(a.cache)
+    out = a.out
     res = run(cache)
     res.update(verdict(res))
     res["preregistration"] = "d9a79991"

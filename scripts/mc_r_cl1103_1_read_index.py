@@ -129,8 +129,16 @@ def cover(evs, secs, B):
 
 
 def main(argv) -> int:
-    rec, close_runs = Recording(argv[1]), argv[2]
-    out_path = argv[argv.index("--out") + 1] if "--out" in argv else None
+    # F140 / CL-1661: argparse positionals, so a bare run (as the release and promotion gate runner runs it)
+    # exits 2 with its usage, which release_gates.read_run reads NEEDS_ARGS (CL-543), never an IndexError read RED
+    import argparse
+    ap = argparse.ArgumentParser(description="R-CL1103-1 gate, pre-registered at 7824fd53")
+    ap.add_argument("recording_dir")
+    ap.add_argument("close_runs_dir")
+    ap.add_argument("--out")
+    a = ap.parse_args(argv[1:])
+    rec, close_runs = Recording(a.recording_dir), a.close_runs_dir
+    out_path = a.out
     from adaptive_apex.governance import test_durations as TD
     secs = {r["id"]: r["s"] for r in TD.slowest(TD.read(), n=10 ** 6, by_file=True)}
     ev_d, ev_h = events(close_runs, rec)
@@ -172,7 +180,9 @@ def main(argv) -> int:
     text = json.dumps(res, indent=1, sort_keys=True)
     print(text)
     if out_path:
-        Path(out_path).write_text(text + "\n", encoding="utf-8")
+        # CL-1661: the record goes through write_record, never over an existing record that says something else
+        from adaptive_apex.governance.gate_report import write_record
+        write_record(text + "\n", out_path)
     return 0 if res["verdict"] == "GREEN" else 1
 
 
