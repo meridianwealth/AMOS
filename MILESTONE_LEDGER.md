@@ -133103,3 +133103,36 @@ FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/mileston
 `scripts/mc_cl1503_comparator_fresh.py`, `artifacts/mc_cl1503_comparator_fresh.json`,
 `research/R-F357-book-input-records.md` (+ `.refetch.json`, `.verify.json`), `research/data/R-CL1503/`,
 `research/data/R-F357/`, `MILESTONE_LEDGER.md` (this addendum), vault `05-build/open-items.md`.
+
+## Addendum 2006 — F01 / CL-1294 BUILT in three builds: the rolling walk-forward and the decay trend on the judged row, the nightly replay of judged rows (and the replay found broken on every release since d7cd61107, CL-1670, fixed), and T-R2 per live fill against the paper twin; all recorded only, gates False; the residual logged as CL-1671, CL-1672 and CL-1673 (session A12, worktree wt-A12, 2026-12-24)
+
+**The hand.** F01-JUDGE-VALIDATION-SET, row CL-1294, dispatched to A12 on 2026-12-23 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"); built once F21's ALONE hold lifted. Research `research/R-CL1294-testing-components-unreached.md` (stations 1-3 at 6f6900103; build sections 11, 12, 13). No ruling: every reading is written beside a verdict and read by none (note section 5; its STOP lines: KC5 as a door, a decay figure as a retirement trigger, a replay disagreement as a verdict reversal, a T-R2 bound as a demotion).
+
+**Build 1, 4c7488e87 (note section 11).** The judged row gains a `validation` block, gates False: the rolling walk-forward (`fold_refit.refit_reading(anchored=False)`, the door still reads the anchored reading), `edge_decay.trend` on the development window, and KC5, the plateaus and the durability check as stated absences naming their seams. Route correction at step 2: `run_specifications.walk_forward_score`'s own comment, *"nothing is fitted, so the training window is unused and both configurations score identically by construction"*, so the refit was generalised rather than the offline arm wired. Plants 8 RED on bf04e77ce; focused 727 collected, 726 passed, 1 error before (a subprocess error, before any edit), 737/737 after.
+
+**Build 2, b0d9befa0 (note section 12).** The nightly replay: `adaptive_apex/research/replay_record.py` (3 a night, newest first, none already replayed on today's release; the declared reader `reading`, unreplayable counted apart and never in the denominator) and `scripts/replay_nightly.py`, registered as the standing loop `replay_nightly` (86400 s, R-CL780-1 D1). 3 a night is CHOSEN A PRIORI, a cost bound on a record, with its cost measured: 4 min 31 s, 4 min 33 s and 7 min 54 s a replay. **Found at step 10, run on the live store:** from F17 / CL-1625 (d7cd61107) every arm of every replay raised AttributeError on every release on disk, and every ma_cross row raised KeyError; logged as CL-1670 and fixed in the same build (a root shipping the function is read through it; an older root's E_FIELDS through `e_fields_for`, the CL-1624 pin's declared owner; no stored candidate on an older root is refused by name, never the book's GRIDS point, because R3 forbids moving CL-1624's pin). First readings, three live rows: 3 of 3 agree on the verdict; 0 of 3 reproduce the door values (two UNATTRIBUTABLE on the unrecorded reservation, one DATA). Plants 15 of 16 RED on d68725be4. Focused 47 files: 753 collected, 751 passed, 2 failed, both mine (the CL-1624 pin, the runtime_reach ROOTS pin extended on purpose), the five touched files 90/90 after.
+
+**Build 3, 72469bc4b (note section 13).** `adaptive_apex/testing/twin_shortfall.py`: each live fill decomposed against its paper twin's trade (same strategy, same decision bar) through `t2_live_gate.shortfall_vs_twin`, every missing input stated; `t2_live_run` records it as `twin_shortfall` beside `live_rows_without_shortfall`. The live row carries no decision, so the decision bar and price come from the order journal's SUBMIT_INTENT by client id. A first form wrote them onto the row and turned F132's J6 red (*"the `live_orders.jsonl` row equals what the code before F132 wrote"*); J6 was not widened. Plants 11 of 13 RED on fc596b842; focused 61 files 1,001 collected, 999 passed, 2 failed (J6, mine, cured); the twin and F132 files 58/58 after; every file naming t2_live_run, 59 files, 927 passed.
+
+**Break test** (each build, note sections 11-13): no reused holdout (development window only; the replay opens no look), no hindsight labels, counts beside every rate, no uncounted trial (replay ids are scratch, never counted), no cost difference, no settled ruling re-opened (the door still anchored; T-R2 and CL-1197's denominator unchanged), no module duplicated.
+
+**Vault.** 891ec3c: CL-1294 FIXED for components 2, 3 (trend), 5 and 6, Residual CL-1671, CL-1672, CL-1673 and CL-1165; CL-1670 FIXED; CL-1671..CL-1673 OPEN, owner A12, cluster F01.
+
+RULINGS: none yet. No ruling was needed or taken (note section 5). The bound of 3 replays a night is chosen a priori and recorded here as such, outside every decision path.
+
+LEFTOVERS:
+- the replay's door values do not reproduce on manifests written before CL-1269 — `LIMIT — by design: the ladder names the one unrecorded input (reservation); it thins as the book turns over, and the job's record is where that is read`
+- the replay child called functions no older release ships, and missed the faber shape — `FIXED CL-1670`
+- the replay agreement rate has no health-checker reader — `CL-1671`
+- KC5 is not handed its electorate at judgement — `CL-1672`
+- the decay plateaus have no dated publication root — `CL-1673`
+- the scale-up ramp (component 4) — `ROW CL-1165`
+
+FILES.
+- Build 1 (4c7488e87): `adaptive_apex/research/fold_refit.py`, `adaptive_apex/research/validation_shadow.py`, `scripts/loop_background.py`, `tests/test_cl1294_validation_shadow.py`.
+- Build 2 (b0d9befa0): `scripts/replay_judged_row.py`, `adaptive_apex/research/replay_record.py`, `scripts/replay_nightly.py`, `scripts/daemon_manager.py`, `adaptive_apex/health/runtime_reach.py`, `adaptive_apex/governance/trading_constraint.py`, `tests/test_cl1294_replay_nightly.py`, `tests/test_release_rows.py`, `tests/test_runtime_reach.py`.
+- Build 3 (72469bc4b): `adaptive_apex/testing/twin_shortfall.py`, `scripts/t2_live_run.py`, `tests/test_cl1294_twin_shortfall.py`.
+- Door lines (f5216bb81): `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; drafts `research/cl1294/fault_draft_*.json`.
+- Research: `research/R-CL1294-testing-components-unreached.md`; records `research/cl1294/`.
+- Vault: 891ec3c (`05-build/open-items.md`).
+- This addendum: `MILESTONE_LEDGER.md`.
