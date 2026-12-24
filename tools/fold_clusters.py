@@ -2409,7 +2409,7 @@ CLUSTERS = (
     Cluster(
         key="F238-WC-HEAD-DISAGREE",
         mechanism="the dispatcher and the close's R/B checks read the vault WORKING COPY alone, and nothing names a disagreement between the working copy and HEAD, so a stale working-copy cell hands out a phantom cluster",
-        rows=("890", "1222", "1563", "1626"),
+        rows=("890", "1222", "1563", "1626", "1683"),
         founded_on=("890",),
         files=("adaptive_apex/governance/dispatcher.py", "adaptive_apex/governance/handoff_check.py"),
         tier=2,

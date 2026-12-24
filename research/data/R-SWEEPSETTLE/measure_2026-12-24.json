@@ -1,0 +1,4024 @@
+{
+ "since": "2026-12-22",
+ "clusters_released": 112,
+ "stranded": [
+  {
+   "cluster": "F28-LIVE-PATH-RESIDUE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "R-CL1085-1 built (add. 1943); only CL-1622 open, unreachable until a T2 or bar-loop strate",
+   "rows": {
+    "SETTLED": 16,
+    "NOTED": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1085",
+    "1109"
+   ],
+   "hand": "A9#7 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F182-LIVE-DISK-UNWATCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "CL-1467 FIXED PROVISIONAL (f5c7e957, addendum 1856); CL-1519 (leak page) needs trial 3 on ",
+   "rows": {
+    "SETTLED": 2,
+    "STATUSONLY": 1,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1467"
+   ],
+   "hand": "A12#4 CLOSED",
+   "newest_close": "F182-20261117T154735Z-247 DONE",
+   "stranded": true
+  },
+  {
+   "cluster": "F46-REGISTER-SHAPE-UNWATCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "788",
+    "1009",
+    "1014",
+    "1496"
+   ],
+   "hand": "A11#3 CLOSED",
+   "newest_close": "F46-20261222T021718Z-588 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F57-ISUS-RESEARCH-PROXY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1250",
+    "1343",
+    "1361"
+   ],
+   "hand": "A1#3 CLOSED",
+   "newest_close": "F57-20261210T230210Z-485 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F58-TRACKED-LIVE-STORES",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 9,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "1071",
+    "1072",
+    "1074",
+    "1203",
+    "1423",
+    "1428"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F58-20261221T171426Z-565 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F94-ROLL-READS-PRINT-BOUNCE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "331"
+   ],
+   "hand": "A8#6 CLOSED",
+   "newest_close": "F94-20261221T171337Z-563 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F95-PAPER-FX-NOTIONAL-FREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "801"
+   ],
+   "hand": "A13#5 CLOSED",
+   "newest_close": "F95-20261202T225945Z-430 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F98-IN-PLACE-STORE-WRITES",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1418",
+    "1475",
+    "1486"
+   ],
+   "hand": "A8#8 CLOSED",
+   "newest_close": "F98-20261222T171919Z-595 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F101-SIZER-OMITS-DEPLOYED-FLAT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1039",
+    "1183",
+    "1384"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F101-20261204T144205Z-463 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F130-F59-GATE-REGISTRATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1194",
+    "1385"
+   ],
+   "hand": "A13#3 CLOSED",
+   "newest_close": "F130-20261211T202053Z-512 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F160-LIVE-DISPATCHER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 14,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1439",
+    "1448",
+    "1491"
+   ],
+   "hand": "A5#6 CLOSED",
+   "newest_close": "F160-20261222T183852Z-599 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F168-TRADING-FIRST",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1158",
+    "1377"
+   ],
+   "hand": "A12#3 CLOSED",
+   "newest_close": "F168-20261211T193001Z-509 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F171-SESSION-ROUTING-REMAINDER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "691"
+   ],
+   "hand": "A12#2 CLOSED",
+   "newest_close": "F171-20261202T183319Z-417 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F193-GATE-MEASUREMENT-UNCALLED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1139",
+    "1210"
+   ],
+   "hand": "A9#4 CLOSED",
+   "newest_close": "F193-20261222T003734Z-584 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F232-COMMIT-STARVATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "991"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F232-20261201T135223Z-383 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F241-CLOSE-READS-ITS-ENVIRONMENT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "899",
+    "900"
+   ],
+   "hand": "A13#2 CLOSED",
+   "newest_close": "F241-20261201T134249Z-382 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F244-PYTEST-SHARED-BASETEMP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "915"
+   ],
+   "hand": "A4#3 CLOSED",
+   "newest_close": "F244-20261202T121950Z-398 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F246-RULED-BEHAVIOUR-UNPLANTED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 9
+   },
+   "unsettled": [
+    "920",
+    "925",
+    "934",
+    "1054",
+    "1055",
+    "1326",
+    "1382",
+    "1389",
+    "1421"
+   ],
+   "hand": "A15#4 CLOSED",
+   "newest_close": "F246-20261211T125142Z-490 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F249-ASK-READINESS-UNREADABLE-NO-CURE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "CL-1602 and CL-1079 BUILT by A11 (9647b333, add. 1950); close waits on the CL-1079 vault c",
+   "rows": {
+    "SETTLED": 5,
+    "STATUSONLY": 1,
+    "OPEN": 3
+   },
+   "unsettled": [
+    "1079"
+   ],
+   "hand": "A11#3 CLOSED",
+   "newest_close": "F249-20261203T124620Z-453 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F251-COPY-ARTIFACTS-UNCOPIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "931",
+    "950"
+   ],
+   "hand": "A10#3 CLOSED",
+   "newest_close": "F251-20261202T102925Z-396 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F253-MOVED-REFUSAL-OUTSIDE-TURN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "872"
+   ],
+   "hand": "A15#2 CLOSED",
+   "newest_close": "F253-20261201T143638Z-385 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F256-RULED-BEHAVIOUR-RESIDUE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1296",
+    "1472"
+   ],
+   "hand": "A9#3 CLOSED",
+   "newest_close": "F256-20261222T142908Z-591 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F259-PREREG-CRITERION-INFEASIBLE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "951"
+   ],
+   "hand": "A11#2 CLOSED",
+   "newest_close": "F259-20261202T170855Z-404 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F263-FIGURE-CHECK-WEEK-EXIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "989"
+   ],
+   "hand": "A15#1 CLOSED",
+   "newest_close": "F263-20261202T185828Z-418 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F265-QUEUED-CLOSE-REOPEN-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1489"
+   ],
+   "hand": "A2#1 CLOSED",
+   "newest_close": "F265-20261221T220108Z-580 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F267-PRIVILEGED-TEMP-ENTRY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1041"
+   ],
+   "hand": "A4#1 CLOSED",
+   "newest_close": "F267-20261203T012015Z-436 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F274-NIGHTLY-SCRATCH-UNREMOVABLE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1049"
+   ],
+   "hand": "A4#1 CLOSED",
+   "newest_close": "F274-20261203T103838Z-443 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F277-D-GATE-CALIBRATION",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "CL-1513 residual is Hussain's confirm of R-CL1086-2's numbers (ask sent to amos-assistant ",
+   "rows": {
+    "STATUSONLY": 1,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1086"
+   ],
+   "hand": "A14#3 CLOSED",
+   "newest_close": "F277-20261221T181400Z-571 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F310-COST-SCAN-BLIND",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1359"
+   ],
+   "hand": "A1#2 CLOSED",
+   "newest_close": "F310-20261211T170614Z-501 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F320-T1-EQUITY-UNMARKED-STEP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1397"
+   ],
+   "hand": "A11#4 CLOSED",
+   "newest_close": "F320-20261211T192710Z-508 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F332-FAMILY-QUOTA-UNSPENT",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A10 at its F338 submit, not started; released so A10 takes Hussain's review",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1413"
+   ],
+   "hand": "A10#3 CLOSED",
+   "newest_close": "F332-20261211T175133Z-503 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F346-GHOST-SWEEP-FAILS-OPEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1462"
+   ],
+   "hand": "A10#2 CLOSED",
+   "newest_close": "F346-20261222T173735Z-596 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F353-LEGACY-SIDECARS-NEVER-REFETCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1477"
+   ],
+   "hand": "A11#2 CLOSED",
+   "newest_close": "F353-20261222T163420Z-592 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F68-FORWARD-COST-BASIS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "CL-1484 only open row: R-CL1484-1 four steps READY (61b7f0f2) and ASKED (N0+ rec, N2b alt)",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 5,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1102",
+    "1185",
+    "1192",
+    "1197",
+    "1272"
+   ],
+   "hand": "A2#4 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F08-HUNT-BY-SHAPE",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "CL-1555 built (add. 1930); CL-77's rest waits on Hussain's period for R-CL77-2 (returned '",
+   "rows": {
+    "SETTLED": 12,
+    "OPEN": 1,
+    "STATUSONLY": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "975",
+    "1555"
+   ],
+   "hand": "A9#3 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F85-US-REALTIME-ENTITLEMENT",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "CL-797 re-verified (6ec40040); its only mechanism, the realtime entitlement, lives in F350",
+   "rows": {
+    "SETTLED": 1,
+    "STATUSONLY": 3,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "741",
+    "1044",
+    "1455"
+   ],
+   "hand": "A6#13 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F119-S28-RELEASE-FLOW",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "CL-1302 DONE (addendum 2000, ed4ca0d1); CL-1303 folded; the only open row CL-1298 waits on",
+   "rows": {
+    "SETTLED": 17,
+    "NOTED": 4,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "953",
+    "960",
+    "1027",
+    "1031"
+   ],
+   "hand": "A15#9 CLOSED",
+   "newest_close": "F119-20261202T173903Z-412 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F358-SCREENING-KEPT-KINDS",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "kept-kind asks READY a7ef7bc14, nothing to build before his rulings; no research note (CL-",
+   "rows": {
+    "OPEN": 3,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1441"
+   ],
+   "hand": "A8#1 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  }
+ ],
+ "unsettled_but_covered": [
+  {
+   "cluster": "F06-TRIAL-REGISTRY-BLANK-SLOTS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1469",
+    "1479",
+    "1498"
+   ],
+   "hand": "amos-assistant#7 OPEN",
+   "newest_close": "F06-20261222T202745Z-607 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F357-S1-BOOK-INPUT-RECORDS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "handed to the coordinator by the dispatcher on a close-only submit (CL-1491); the coordina",
+   "rows": {
+    "SETTLED": 1,
+    "STATUSONLY": 1
+   },
+   "unsettled": [
+    "1503"
+   ],
+   "hand": "A15#2 OPEN",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F53-MILESTONE-UNSCORED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "every row built or DONE (addenda 1820, 1838, 1840); CL-1253 waits on R-CL1253-1, the \u00a746.3",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 25
+   },
+   "unsettled": [
+    "825",
+    "1122",
+    "1123",
+    "1124",
+    "1125",
+    "1126",
+    "1127",
+    "1157",
+    "1159",
+    "1160",
+    "1172",
+    "1173",
+    "1174",
+    "1182",
+    "1193",
+    "1219",
+    "1220",
+    "1221",
+    "1227",
+    "1253",
+    "1275",
+    "1276",
+    "1277",
+    "1337",
+    "1347"
+   ],
+   "hand": "A10#8 OPEN",
+   "newest_close": "F53-20261222T201053Z-604 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F43-TRUSTED-PREFIX-UNENFORCED",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 8,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "957",
+    "1115",
+    "1200",
+    "1266",
+    "1267",
+    "1500"
+   ],
+   "hand": "A1#16 OPEN",
+   "newest_close": "F43-20261223T013229Z-637 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F90-METAL-CLASS-BY-SUFFIX",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1364",
+    "1512"
+   ],
+   "hand": "amos-assistant#5 OPEN",
+   "newest_close": "F90-20261222T202403Z-606 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F05-SPAWN-ROUTE-AND-EDGE-MAP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 7,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1090"
+   ],
+   "hand": "A1#3 OPEN",
+   "newest_close": "F05-20261222T201815Z-605 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F10-LOOP-COST-INPUT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 36,
+    "NOTED": 5
+   },
+   "unsettled": [
+    "1006",
+    "1061",
+    "1080",
+    "1155",
+    "1460"
+   ],
+   "hand": "A11#15 OPEN",
+   "newest_close": "F10-20261222T203348Z-613 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F11-REGIME-MODULES-UNREACHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "782",
+    "1195",
+    "1370",
+    "1371"
+   ],
+   "hand": "amos-assistant#3 OPEN",
+   "newest_close": "F11-20261222T202834Z-608 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F14-VENDOR-FETCH-AND-TIME",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 20,
+    "NOTED": 9
+   },
+   "unsettled": [
+    "856",
+    "984",
+    "1111",
+    "1113",
+    "1201",
+    "1217",
+    "1374",
+    "1517",
+    "1674"
+   ],
+   "hand": "A5#19 OPEN",
+   "newest_close": "F14-20261224T043251Z-685 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F16-PAPER-AND-FORWARD-EVIDENCE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 10,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1116"
+   ],
+   "hand": "A15#10 OPEN",
+   "newest_close": "F16-20261222T214414Z-618 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F17-CREATION-FEEDBACK-CIRCUIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 5
+   },
+   "unsettled": [
+    "1138",
+    "1146",
+    "1211",
+    "1624",
+    "1625"
+   ],
+   "hand": "A10#4 OPEN",
+   "newest_close": "F17-20261223T223650Z-674 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F18-STATISTICAL-POLICY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1112",
+    "1128"
+   ],
+   "hand": "amos-assistant#4 OPEN",
+   "newest_close": "F18-20261222T203038Z-610 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F20-HEALTH-ESTATE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "assistant's close-only hand; CL-1653 and CL-1657 joined OPEN and need a builder; no resear",
+   "rows": {
+    "SETTLED": 23,
+    "STATUSONLY": 14,
+    "OPEN": 2
+   },
+   "unsettled": [
+    "1141",
+    "1175",
+    "1213",
+    "1214",
+    "1247",
+    "1265",
+    "1273",
+    "1328",
+    "1339",
+    "1352",
+    "1353",
+    "1378",
+    "1419",
+    "1488"
+   ],
+   "hand": "A11#15 OPEN",
+   "newest_close": "F20-20261222T203226Z-611 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F22-HARNESS-HYGIENE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "assistant's close-only hand; CL-1669 joined OPEN and needs a builder; no research note (CL",
+   "rows": {
+    "SETTLED": 42,
+    "STATUSONLY": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1297",
+    "1336"
+   ],
+   "hand": "A5#14 OPEN",
+   "newest_close": "F22-20261222T203333Z-612 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F23-TESTING-ENGINE-LOG",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "785"
+   ],
+   "hand": "amos-assistant#4 OPEN",
+   "newest_close": "F23-20261222T203416Z-614 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F26-ORDER-RACE-CLASSIFIER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "810",
+    "1034"
+   ],
+   "hand": "amos-assistant#6 OPEN",
+   "newest_close": "F26-20261222T232808Z-627 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F27-FAULT-INTAKE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "re-hand so the hand covers CL-834, 939, 942, 986, 1420 (A10's hand #8 closed 12-22 without",
+   "rows": {
+    "SETTLED": 14,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "834",
+    "939",
+    "942",
+    "986",
+    "1420",
+    "1668"
+   ],
+   "hand": "A11#10 OPEN",
+   "newest_close": "F27-20261224T045302Z-687 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F35-SITTING-RULING-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 17,
+    "NOTED": 23,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "876",
+    "945",
+    "968",
+    "971",
+    "995",
+    "999",
+    "1007",
+    "1066",
+    "1082",
+    "1147",
+    "1150",
+    "1151",
+    "1152",
+    "1216",
+    "1340",
+    "1342",
+    "1391",
+    "1422",
+    "1451",
+    "1495",
+    "1523",
+    "1570",
+    "1571"
+   ],
+   "hand": "A12#13 OPEN",
+   "newest_close": "F35-20261223T173959Z-656 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F62-BOUNDARY-OWNER-CALLERS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A2 at its F131 submit, not started, no claim; released so A2 can own the fi",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1269",
+    "1447"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F62-20261223T012504Z-634 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F67-LIBRARY-RULE-FIDELITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "1131",
+    "1132",
+    "1133",
+    "1295"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F67-20261223T225500Z-678 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F91-SESSION-ACCOUNTABILITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 33,
+    "NOTED": 6,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "908",
+    "982",
+    "983",
+    "985",
+    "1000",
+    "1002"
+   ],
+   "hand": "A12#12 OPEN",
+   "newest_close": "F91-20261223T205222Z-672 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F103-CACHE-PAIR-JOINT-READ",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "807"
+   ],
+   "hand": "A2#6 OPEN",
+   "newest_close": "F103-20261223T022255Z-643 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F104-NO-BACKUP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 7
+   },
+   "unsettled": [
+    "974",
+    "1038",
+    "1073",
+    "1105",
+    "1198",
+    "1429",
+    "1665"
+   ],
+   "hand": "A9#11 OPEN",
+   "newest_close": "F104-20261224T045344Z-688 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F115-BASKET-PAPER-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "401"
+   ],
+   "hand": "A12#6 OPEN",
+   "newest_close": "F115-20261223T181612Z-661 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F120-NIGHTLY-OVER-ITS-LIMIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1029"
+   ],
+   "hand": "A9#4 OPEN",
+   "newest_close": "F120-20261223T201335Z-671 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F131-INTRADAY-HORIZON",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1130",
+    "1179"
+   ],
+   "hand": "A2#9 OPEN",
+   "newest_close": "F131-20261222T221906Z-623 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F139-SUITE-TIME-ONE-RUNNER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "STATUSONLY": 4,
+    "OPEN": 4
+   },
+   "unsettled": [
+    "1251",
+    "1252",
+    "1329",
+    "1504"
+   ],
+   "hand": "A14#4 OPEN",
+   "newest_close": "F139-20261222T023700Z-589 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F199-PIT-REPLAY-PROOFS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 8,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1070"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F199-20261222T215044Z-620 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F200-MULTI-WRITER-APPEND-CENSUS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1396"
+   ],
+   "hand": "A12#2 OPEN",
+   "newest_close": "F200-20261223T200155Z-670 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F204-KILL-SCOPE-UNCONSULTED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "STATUSONLY": 5,
+    "SETTLED": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "796",
+    "885",
+    "886",
+    "887",
+    "889",
+    "1667"
+   ],
+   "hand": "A6#5 OPEN",
+   "newest_close": "F204-20261221T211654Z-578 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F208-ATTENTION-INDEX-SURROGATE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "729"
+   ],
+   "hand": "A2#2 OPEN",
+   "newest_close": "F208-20261223T124321Z-649 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F213-PRICEABLE-SPAN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "779"
+   ],
+   "hand": "A12#2 OPEN",
+   "newest_close": "F213-20261222T220801Z-622 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "774",
+    "1030",
+    "1063",
+    "1065"
+   ],
+   "hand": "A11#6 OPEN",
+   "newest_close": "F217-20261222T214611Z-619 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F230-REJECTED-CELL-OUTCOMES",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "A15 takes F252 / CL-1553, fast-tracked by Hussain 2026-12-22; F230 returns to the pool; no",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "880",
+    "1003",
+    "1016",
+    "1556"
+   ],
+   "hand": "A11#5 OPEN",
+   "newest_close": "F230-20261223T003018Z-630 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F231-BREAKTEST-LENS-UNWRITTEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2,
+    "SETTLED": 2
+   },
+   "unsettled": [
+    "881",
+    "1033"
+   ],
+   "hand": "A12#3 OPEN",
+   "newest_close": "F231-20261222T225506Z-625 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F233-CLOSE-LOCALISATION-COST",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2,
+    "SETTLED": 2
+   },
+   "unsettled": [
+    "878",
+    "1348"
+   ],
+   "hand": "A12#5 OPEN",
+   "newest_close": "F233-20261223T193108Z-667 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F234-LIVE-LANE-UNCHECKED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "837"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F234-20261223T231634Z-679 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F235-EXECUTION-DELAY-REFRESH",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "869"
+   ],
+   "hand": "A11#3 OPEN",
+   "newest_close": "F235-20261223T015937Z-639 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F238-WC-HEAD-DISAGREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "890",
+    "1222",
+    "1563",
+    "1626"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F238-20261223T224251Z-675 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F257-CLOSE-QUEUE-BACKLOG",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "amos-assistant 2026-12-23 option (a): unstarted, auto-handed at A9's F120 close submit; ba",
+   "rows": {
+    "NOTED": 5
+   },
+   "unsettled": [
+    "946",
+    "1081",
+    "1087",
+    "1223",
+    "1637"
+   ],
+   "hand": "A12#12 OPEN",
+   "newest_close": "F257-20261223T225257Z-677 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F258-DATA-GATE-CAN-TEST-CONSTANT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "949"
+   ],
+   "hand": "A14#3 OPEN",
+   "newest_close": "F258-20261223T174350Z-657 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F272-FOUR-STEP-ENFORCEMENT-GAP",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "the coordinator holds no build; CL-1550 goes to a builder from batch B-2026-12-22c; no res",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1051",
+    "1550"
+   ],
+   "hand": "A1#4 OPEN",
+   "newest_close": "F272-20261211T193804Z-510 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F273-RULED-NOT-APPLIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1045"
+   ],
+   "hand": "A8#2 OPEN",
+   "newest_close": "F273-20261223T184628Z-664 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F276-SWING-HELDOUT-LESSONS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A8, not started, no claim; released so A8 can own the noted_reader tree fau",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1076"
+   ],
+   "hand": "A5#3 OPEN",
+   "newest_close": "F276-20261224T043932Z-686 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F280-ACCOUNT-ID-IN-PUBLIC-TREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1129",
+    "1629",
+    "1638"
+   ],
+   "hand": "A2#4 OPEN",
+   "newest_close": "F280-20261222T184747Z-600 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F281-PROVENANCE-VENUE-LABEL",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1154",
+    "1381"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F281-20261223T125702Z-651 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F319-REPEATED-BAR-STAMPS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A12, no commit or claim, read-only checks only; released so A12 builds W3 (",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1393"
+   ],
+   "hand": "A6#4 OPEN",
+   "newest_close": "F319-20261223T195420Z-669 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F321-INDEX-EXTRACTABILITY-UNMEASURED",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A11, not started; released so A11 owns Hussain's research programme on algo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1440"
+   ],
+   "hand": "A10#6 OPEN",
+   "newest_close": "F321-20261223T022854Z-644 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F322-TABLE-CUT-BY-VOLATILITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1403",
+    "1426"
+   ],
+   "hand": "A10#3 OPEN",
+   "newest_close": "F322-20261223T020550Z-641 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F324-COLD-START-CLASS-KEY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1404"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F324-20261223T125446Z-650 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F325-EXPIRED-APPROVAL-TO-CREATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1405"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F325-20261223T182753Z-662 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F326-UNMETERED-COST-AS-ZERO",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1406"
+   ],
+   "hand": "A10#4 OPEN",
+   "newest_close": "F326-20261223T173903Z-655 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F330-SHADOW-SLICE-OFF-PREREG",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A11 at a close submit, not started (A11 not running); released so A11 owns ",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1411",
+    "1435"
+   ],
+   "hand": "A8#8 OPEN",
+   "newest_close": "F330-20261223T173653Z-654 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F331-VINDICATION-INPUTS-UNWRITTEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1412"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F331-20261223T024643Z-645 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F333-PRESENCE-ATTEMPT-IDENTITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1414"
+   ],
+   "hand": "A6#3 OPEN",
+   "newest_close": "F333-20261223T012609Z-635 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F335-HANDOFF-SPAWN-DATE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "auto-handed to A15 at its F252 -626 submit, not started, no claim; released to the pool so",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1415"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F335-20261223T010659Z-631 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F337-DAILY-FIELD-READ",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1268",
+    "1290"
+   ],
+   "hand": "A11#2 OPEN",
+   "newest_close": "F337-20261222T210916Z-616 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F323-TABLE-ROW-PROVENANCE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A8, not started; released so A8 owns the launcher never-idle fault (F252); ",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1417"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F323-20261223T141807Z-652 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F339-VARIANT-CAP-COUNTS-UNTRIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1349"
+   ],
+   "hand": "A5#2 OPEN",
+   "newest_close": "F339-20261223T010800Z-632 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F338-COLD-START-SEED-UNRECORDED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1427"
+   ],
+   "hand": "A10#3 OPEN",
+   "newest_close": "F338-20261223T180314Z-660 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F341-INDEX-CROWDING-ABSENT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1436"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F341-20261223T180237Z-659 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F355-VERIFICATION-GATE-REACH",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1481",
+    "1482"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F355-20261223T014217Z-638 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F149-AGENT-ROLE-REGISTRY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "the coordinator holds no build; CL-1548 (reviewer-team design) needs a builder's four step",
+   "rows": {
+    "OPEN": 3,
+    "SETTLED": 3,
+    "NOTED": 11
+   },
+   "unsettled": [
+    "690",
+    "763",
+    "1062",
+    "1077",
+    "1153",
+    "1212",
+    "1215",
+    "1274",
+    "1327",
+    "1341",
+    "1373"
+   ],
+   "hand": "A10#17 OPEN",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F252-HANDSOFF-LAUNCHER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'yes' to fast-tracking CL-1553 (no manual renames); A2 is busy on F117,",
+   "rows": {
+    "SETTLED": 9,
+    "NOTED": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1553",
+    "1558"
+   ],
+   "hand": "A15#3 OPEN",
+   "newest_close": "F252-20261223T224602Z-676 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F283-ROUTER-MATURATION-UNREACHABLE",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A14 at its F327 submit, not started; released so A14 owns the fabric tail-l",
+   "rows": {
+    "NOTED": 5,
+    "OPEN": 3
+   },
+   "unsettled": [
+    "1134",
+    "1137",
+    "1401",
+    "1443",
+    "1458"
+   ],
+   "hand": "A2#6 OPEN",
+   "newest_close": "F283-20261223T191308Z-665 CANCELED",
+   "stranded": false
+  }
+ ],
+ "all": [
+  {
+   "cluster": "F28-LIVE-PATH-RESIDUE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "R-CL1085-1 built (add. 1943); only CL-1622 open, unreachable until a T2 or bar-loop strate",
+   "rows": {
+    "SETTLED": 16,
+    "NOTED": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1085",
+    "1109"
+   ],
+   "hand": "A9#7 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F06-TRIAL-REGISTRY-BLANK-SLOTS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1469",
+    "1479",
+    "1498"
+   ],
+   "hand": "amos-assistant#7 OPEN",
+   "newest_close": "F06-20261222T202745Z-607 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F357-S1-BOOK-INPUT-RECORDS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "handed to the coordinator by the dispatcher on a close-only submit (CL-1491); the coordina",
+   "rows": {
+    "SETTLED": 1,
+    "STATUSONLY": 1
+   },
+   "unsettled": [
+    "1503"
+   ],
+   "hand": "A15#2 OPEN",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F53-MILESTONE-UNSCORED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "every row built or DONE (addenda 1820, 1838, 1840); CL-1253 waits on R-CL1253-1, the \u00a746.3",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 25
+   },
+   "unsettled": [
+    "825",
+    "1122",
+    "1123",
+    "1124",
+    "1125",
+    "1126",
+    "1127",
+    "1157",
+    "1159",
+    "1160",
+    "1172",
+    "1173",
+    "1174",
+    "1182",
+    "1193",
+    "1219",
+    "1220",
+    "1221",
+    "1227",
+    "1253",
+    "1275",
+    "1276",
+    "1277",
+    "1337",
+    "1347"
+   ],
+   "hand": "A10#8 OPEN",
+   "newest_close": "F53-20261222T201053Z-604 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F175-REVERSION-EXITS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "close-only hand; close cancelled because R-CL696-1 returns to step 1 at Hussain's ask; re-",
+   "rows": {
+    "SETTLED": 1
+   },
+   "unsettled": [],
+   "hand": "amos-assistant#3 CLOSED",
+   "newest_close": "F175-20261221T174941Z-568 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F113-RECEIPT-CHAIN-LOCK",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "held by adaptive-apex-oneclick-prod-2f, a session not running since 2026-11-06 (stall_read",
+   "rows": {
+    "SETTLED": 1
+   },
+   "unsettled": [],
+   "hand": "adaptive-apex-oneclick-prod-2f#2 CLOSED",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F43-TRUSTED-PREFIX-UNENFORCED",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 8,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "957",
+    "1115",
+    "1200",
+    "1266",
+    "1267",
+    "1500"
+   ],
+   "hand": "A1#16 OPEN",
+   "newest_close": "F43-20261223T013229Z-637 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F182-LIVE-DISK-UNWATCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "CL-1467 FIXED PROVISIONAL (f5c7e957, addendum 1856); CL-1519 (leak page) needs trial 3 on ",
+   "rows": {
+    "SETTLED": 2,
+    "STATUSONLY": 1,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1467"
+   ],
+   "hand": "A12#4 CLOSED",
+   "newest_close": "F182-20261117T154735Z-247 DONE",
+   "stranded": true
+  },
+  {
+   "cluster": "F90-METAL-CLASS-BY-SUFFIX",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1364",
+    "1512"
+   ],
+   "hand": "amos-assistant#5 OPEN",
+   "newest_close": "F90-20261222T202403Z-606 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F05-SPAWN-ROUTE-AND-EDGE-MAP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 7,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1090"
+   ],
+   "hand": "A1#3 OPEN",
+   "newest_close": "F05-20261222T201815Z-605 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F10-LOOP-COST-INPUT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 36,
+    "NOTED": 5
+   },
+   "unsettled": [
+    "1006",
+    "1061",
+    "1080",
+    "1155",
+    "1460"
+   ],
+   "hand": "A11#15 OPEN",
+   "newest_close": "F10-20261222T203348Z-613 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F11-REGIME-MODULES-UNREACHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "782",
+    "1195",
+    "1370",
+    "1371"
+   ],
+   "hand": "amos-assistant#3 OPEN",
+   "newest_close": "F11-20261222T202834Z-608 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F14-VENDOR-FETCH-AND-TIME",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 20,
+    "NOTED": 9
+   },
+   "unsettled": [
+    "856",
+    "984",
+    "1111",
+    "1113",
+    "1201",
+    "1217",
+    "1374",
+    "1517",
+    "1674"
+   ],
+   "hand": "A5#19 OPEN",
+   "newest_close": "F14-20261224T043251Z-685 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F16-PAPER-AND-FORWARD-EVIDENCE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 10,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1116"
+   ],
+   "hand": "A15#10 OPEN",
+   "newest_close": "F16-20261222T214414Z-618 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F17-CREATION-FEEDBACK-CIRCUIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 5
+   },
+   "unsettled": [
+    "1138",
+    "1146",
+    "1211",
+    "1624",
+    "1625"
+   ],
+   "hand": "A10#4 OPEN",
+   "newest_close": "F17-20261223T223650Z-674 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F18-STATISTICAL-POLICY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1112",
+    "1128"
+   ],
+   "hand": "amos-assistant#4 OPEN",
+   "newest_close": "F18-20261222T203038Z-610 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F20-HEALTH-ESTATE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "assistant's close-only hand; CL-1653 and CL-1657 joined OPEN and need a builder; no resear",
+   "rows": {
+    "SETTLED": 23,
+    "STATUSONLY": 14,
+    "OPEN": 2
+   },
+   "unsettled": [
+    "1141",
+    "1175",
+    "1213",
+    "1214",
+    "1247",
+    "1265",
+    "1273",
+    "1328",
+    "1339",
+    "1352",
+    "1353",
+    "1378",
+    "1419",
+    "1488"
+   ],
+   "hand": "A11#15 OPEN",
+   "newest_close": "F20-20261222T203226Z-611 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F22-HARNESS-HYGIENE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "assistant's close-only hand; CL-1669 joined OPEN and needs a builder; no research note (CL",
+   "rows": {
+    "SETTLED": 42,
+    "STATUSONLY": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1297",
+    "1336"
+   ],
+   "hand": "A5#14 OPEN",
+   "newest_close": "F22-20261222T203333Z-612 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F23-TESTING-ENGINE-LOG",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "785"
+   ],
+   "hand": "amos-assistant#4 OPEN",
+   "newest_close": "F23-20261222T203416Z-614 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F26-ORDER-RACE-CLASSIFIER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "810",
+    "1034"
+   ],
+   "hand": "amos-assistant#6 OPEN",
+   "newest_close": "F26-20261222T232808Z-627 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F27-FAULT-INTAKE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "re-hand so the hand covers CL-834, 939, 942, 986, 1420 (A10's hand #8 closed 12-22 without",
+   "rows": {
+    "SETTLED": 14,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "834",
+    "939",
+    "942",
+    "986",
+    "1420",
+    "1668"
+   ],
+   "hand": "A11#10 OPEN",
+   "newest_close": "F27-20261224T045302Z-687 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F35-SITTING-RULING-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 17,
+    "NOTED": 23,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "876",
+    "945",
+    "968",
+    "971",
+    "995",
+    "999",
+    "1007",
+    "1066",
+    "1082",
+    "1147",
+    "1150",
+    "1151",
+    "1152",
+    "1216",
+    "1340",
+    "1342",
+    "1391",
+    "1422",
+    "1451",
+    "1495",
+    "1523",
+    "1570",
+    "1571"
+   ],
+   "hand": "A12#13 OPEN",
+   "newest_close": "F35-20261223T173959Z-656 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F46-REGISTER-SHAPE-UNWATCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "788",
+    "1009",
+    "1014",
+    "1496"
+   ],
+   "hand": "A11#3 CLOSED",
+   "newest_close": "F46-20261222T021718Z-588 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F57-ISUS-RESEARCH-PROXY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1250",
+    "1343",
+    "1361"
+   ],
+   "hand": "A1#3 CLOSED",
+   "newest_close": "F57-20261210T230210Z-485 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F58-TRACKED-LIVE-STORES",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 9,
+    "NOTED": 6
+   },
+   "unsettled": [
+    "1071",
+    "1072",
+    "1074",
+    "1203",
+    "1423",
+    "1428"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F58-20261221T171426Z-565 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F62-BOUNDARY-OWNER-CALLERS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A2 at its F131 submit, not started, no claim; released so A2 can own the fi",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1269",
+    "1447"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F62-20261223T012504Z-634 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F67-LIBRARY-RULE-FIDELITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 4
+   },
+   "unsettled": [
+    "1131",
+    "1132",
+    "1133",
+    "1295"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F67-20261223T225500Z-678 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F91-SESSION-ACCOUNTABILITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 33,
+    "NOTED": 6,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "908",
+    "982",
+    "983",
+    "985",
+    "1000",
+    "1002"
+   ],
+   "hand": "A12#12 OPEN",
+   "newest_close": "F91-20261223T205222Z-672 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F94-ROLL-READS-PRINT-BOUNCE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "331"
+   ],
+   "hand": "A8#6 CLOSED",
+   "newest_close": "F94-20261221T171337Z-563 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F95-PAPER-FX-NOTIONAL-FREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "801"
+   ],
+   "hand": "A13#5 CLOSED",
+   "newest_close": "F95-20261202T225945Z-430 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F98-IN-PLACE-STORE-WRITES",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1418",
+    "1475",
+    "1486"
+   ],
+   "hand": "A8#8 CLOSED",
+   "newest_close": "F98-20261222T171919Z-595 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F101-SIZER-OMITS-DEPLOYED-FLAT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1039",
+    "1183",
+    "1384"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F101-20261204T144205Z-463 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F103-CACHE-PAIR-JOINT-READ",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "807"
+   ],
+   "hand": "A2#6 OPEN",
+   "newest_close": "F103-20261223T022255Z-643 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F104-NO-BACKUP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 7
+   },
+   "unsettled": [
+    "974",
+    "1038",
+    "1073",
+    "1105",
+    "1198",
+    "1429",
+    "1665"
+   ],
+   "hand": "A9#11 OPEN",
+   "newest_close": "F104-20261224T045344Z-688 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F115-BASKET-PAPER-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "401"
+   ],
+   "hand": "A12#6 OPEN",
+   "newest_close": "F115-20261223T181612Z-661 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F120-NIGHTLY-OVER-ITS-LIMIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1029"
+   ],
+   "hand": "A9#4 OPEN",
+   "newest_close": "F120-20261223T201335Z-671 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F130-F59-GATE-REGISTRATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1194",
+    "1385"
+   ],
+   "hand": "A13#3 CLOSED",
+   "newest_close": "F130-20261211T202053Z-512 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F131-INTRADAY-HORIZON",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1130",
+    "1179"
+   ],
+   "hand": "A2#9 OPEN",
+   "newest_close": "F131-20261222T221906Z-623 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F139-SUITE-TIME-ONE-RUNNER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "STATUSONLY": 4,
+    "OPEN": 4
+   },
+   "unsettled": [
+    "1251",
+    "1252",
+    "1329",
+    "1504"
+   ],
+   "hand": "A14#4 OPEN",
+   "newest_close": "F139-20261222T023700Z-589 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F160-LIVE-DISPATCHER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 14,
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1439",
+    "1448",
+    "1491"
+   ],
+   "hand": "A5#6 CLOSED",
+   "newest_close": "F160-20261222T183852Z-599 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F168-TRADING-FIRST",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 5,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1158",
+    "1377"
+   ],
+   "hand": "A12#3 CLOSED",
+   "newest_close": "F168-20261211T193001Z-509 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F171-SESSION-ROUTING-REMAINDER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "691"
+   ],
+   "hand": "A12#2 CLOSED",
+   "newest_close": "F171-20261202T183319Z-417 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F193-GATE-MEASUREMENT-UNCALLED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1139",
+    "1210"
+   ],
+   "hand": "A9#4 CLOSED",
+   "newest_close": "F193-20261222T003734Z-584 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F199-PIT-REPLAY-PROOFS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 8,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1070"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F199-20261222T215044Z-620 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F200-MULTI-WRITER-APPEND-CENSUS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1396"
+   ],
+   "hand": "A12#2 OPEN",
+   "newest_close": "F200-20261223T200155Z-670 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F204-KILL-SCOPE-UNCONSULTED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "STATUSONLY": 5,
+    "SETTLED": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "796",
+    "885",
+    "886",
+    "887",
+    "889",
+    "1667"
+   ],
+   "hand": "A6#5 OPEN",
+   "newest_close": "F204-20261221T211654Z-578 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F208-ATTENTION-INDEX-SURROGATE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "729"
+   ],
+   "hand": "A2#2 OPEN",
+   "newest_close": "F208-20261223T124321Z-649 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F213-PRICEABLE-SPAN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "779"
+   ],
+   "hand": "A12#2 OPEN",
+   "newest_close": "F213-20261222T220801Z-622 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F217-TIMING-LEAK-AND-ROLLING-HOLDOUT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "774",
+    "1030",
+    "1063",
+    "1065"
+   ],
+   "hand": "A11#6 OPEN",
+   "newest_close": "F217-20261222T214611Z-619 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F230-REJECTED-CELL-OUTCOMES",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "A15 takes F252 / CL-1553, fast-tracked by Hussain 2026-12-22; F230 returns to the pool; no",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "880",
+    "1003",
+    "1016",
+    "1556"
+   ],
+   "hand": "A11#5 OPEN",
+   "newest_close": "F230-20261223T003018Z-630 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F231-BREAKTEST-LENS-UNWRITTEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2,
+    "SETTLED": 2
+   },
+   "unsettled": [
+    "881",
+    "1033"
+   ],
+   "hand": "A12#3 OPEN",
+   "newest_close": "F231-20261222T225506Z-625 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F232-COMMIT-STARVATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "991"
+   ],
+   "hand": "A4#2 CLOSED",
+   "newest_close": "F232-20261201T135223Z-383 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F233-CLOSE-LOCALISATION-COST",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2,
+    "SETTLED": 2
+   },
+   "unsettled": [
+    "878",
+    "1348"
+   ],
+   "hand": "A12#5 OPEN",
+   "newest_close": "F233-20261223T193108Z-667 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F234-LIVE-LANE-UNCHECKED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "837"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F234-20261223T231634Z-679 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F235-EXECUTION-DELAY-REFRESH",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "869"
+   ],
+   "hand": "A11#3 OPEN",
+   "newest_close": "F235-20261223T015937Z-639 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F238-WC-HEAD-DISAGREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 4
+   },
+   "unsettled": [
+    "890",
+    "1222",
+    "1563",
+    "1626"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F238-20261223T224251Z-675 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F241-CLOSE-READS-ITS-ENVIRONMENT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "899",
+    "900"
+   ],
+   "hand": "A13#2 CLOSED",
+   "newest_close": "F241-20261201T134249Z-382 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F244-PYTEST-SHARED-BASETEMP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "915"
+   ],
+   "hand": "A4#3 CLOSED",
+   "newest_close": "F244-20261202T121950Z-398 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F246-RULED-BEHAVIOUR-UNPLANTED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 9
+   },
+   "unsettled": [
+    "920",
+    "925",
+    "934",
+    "1054",
+    "1055",
+    "1326",
+    "1382",
+    "1389",
+    "1421"
+   ],
+   "hand": "A15#4 CLOSED",
+   "newest_close": "F246-20261211T125142Z-490 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F249-ASK-READINESS-UNREADABLE-NO-CURE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "CL-1602 and CL-1079 BUILT by A11 (9647b333, add. 1950); close waits on the CL-1079 vault c",
+   "rows": {
+    "SETTLED": 5,
+    "STATUSONLY": 1,
+    "OPEN": 3
+   },
+   "unsettled": [
+    "1079"
+   ],
+   "hand": "A11#3 CLOSED",
+   "newest_close": "F249-20261203T124620Z-453 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F251-COPY-ARTIFACTS-UNCOPIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "931",
+    "950"
+   ],
+   "hand": "A10#3 CLOSED",
+   "newest_close": "F251-20261202T102925Z-396 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F253-MOVED-REFUSAL-OUTSIDE-TURN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "872"
+   ],
+   "hand": "A15#2 CLOSED",
+   "newest_close": "F253-20261201T143638Z-385 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F256-RULED-BEHAVIOUR-RESIDUE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 3,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1296",
+    "1472"
+   ],
+   "hand": "A9#3 CLOSED",
+   "newest_close": "F256-20261222T142908Z-591 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F257-CLOSE-QUEUE-BACKLOG",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "amos-assistant 2026-12-23 option (a): unstarted, auto-handed at A9's F120 close submit; ba",
+   "rows": {
+    "NOTED": 5
+   },
+   "unsettled": [
+    "946",
+    "1081",
+    "1087",
+    "1223",
+    "1637"
+   ],
+   "hand": "A12#12 OPEN",
+   "newest_close": "F257-20261223T225257Z-677 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F04-SHAPE-MAP-COVERAGE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "why": "add. 1958 work done (add. 2003): sims 6-7 admit none; lane ask R-CL1565-7 READY and queued",
+   "rows": {
+    "SETTLED": 9,
+    "OPEN": 5
+   },
+   "unsettled": [],
+   "hand": "A11#7 CLOSED",
+   "newest_close": "F04-20261109T115921Z-7 DONE",
+   "stranded": false
+  },
+  {
+   "cluster": "F258-DATA-GATE-CAN-TEST-CONSTANT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "949"
+   ],
+   "hand": "A14#3 OPEN",
+   "newest_close": "F258-20261223T174350Z-657 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F259-PREREG-CRITERION-INFEASIBLE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "951"
+   ],
+   "hand": "A11#2 CLOSED",
+   "newest_close": "F259-20261202T170855Z-404 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F263-FIGURE-CHECK-WEEK-EXIT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "989"
+   ],
+   "hand": "A15#1 CLOSED",
+   "newest_close": "F263-20261202T185828Z-418 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F265-QUEUED-CLOSE-REOPEN-ROUTE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1489"
+   ],
+   "hand": "A2#1 CLOSED",
+   "newest_close": "F265-20261221T220108Z-580 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F267-PRIVILEGED-TEMP-ENTRY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1041"
+   ],
+   "hand": "A4#1 CLOSED",
+   "newest_close": "F267-20261203T012015Z-436 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F272-FOUR-STEP-ENFORCEMENT-GAP",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "the coordinator holds no build; CL-1550 goes to a builder from batch B-2026-12-22c; no res",
+   "rows": {
+    "SETTLED": 4,
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1051",
+    "1550"
+   ],
+   "hand": "A1#4 OPEN",
+   "newest_close": "F272-20261211T193804Z-510 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F273-RULED-NOT-APPLIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1045"
+   ],
+   "hand": "A8#2 OPEN",
+   "newest_close": "F273-20261223T184628Z-664 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F274-NIGHTLY-SCRATCH-UNREMOVABLE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1049"
+   ],
+   "hand": "A4#1 CLOSED",
+   "newest_close": "F274-20261203T103838Z-443 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F276-SWING-HELDOUT-LESSONS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A8, not started, no claim; released so A8 can own the noted_reader tree fau",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1076"
+   ],
+   "hand": "A5#3 OPEN",
+   "newest_close": "F276-20261224T043932Z-686 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F277-D-GATE-CALIBRATION",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-24"
+   ],
+   "why": "CL-1513 residual is Hussain's confirm of R-CL1086-2's numbers (ask sent to amos-assistant ",
+   "rows": {
+    "STATUSONLY": 1,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1086"
+   ],
+   "hand": "A14#3 CLOSED",
+   "newest_close": "F277-20261221T181400Z-571 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F280-ACCOUNT-ID-IN-PUBLIC-TREE",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 3
+   },
+   "unsettled": [
+    "1129",
+    "1629",
+    "1638"
+   ],
+   "hand": "A2#4 OPEN",
+   "newest_close": "F280-20261222T184747Z-600 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F281-PROVENANCE-VENUE-LABEL",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1154",
+    "1381"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F281-20261223T125702Z-651 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F310-COST-SCAN-BLIND",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1359"
+   ],
+   "hand": "A1#2 CLOSED",
+   "newest_close": "F310-20261211T170614Z-501 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F319-REPEATED-BAR-STAMPS",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A12, no commit or claim, read-only checks only; released so A12 builds W3 (",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1393"
+   ],
+   "hand": "A6#4 OPEN",
+   "newest_close": "F319-20261223T195420Z-669 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F320-T1-EQUITY-UNMARKED-STEP",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1397"
+   ],
+   "hand": "A11#4 CLOSED",
+   "newest_close": "F320-20261211T192710Z-508 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F321-INDEX-EXTRACTABILITY-UNMEASURED",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A11, not started; released so A11 owns Hussain's research programme on algo",
+   "rows": {
+    "SETTLED": 2,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1440"
+   ],
+   "hand": "A10#6 OPEN",
+   "newest_close": "F321-20261223T022854Z-644 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F322-TABLE-CUT-BY-VOLATILITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1403",
+    "1426"
+   ],
+   "hand": "A10#3 OPEN",
+   "newest_close": "F322-20261223T020550Z-641 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F324-COLD-START-CLASS-KEY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1404"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F324-20261223T125446Z-650 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F325-EXPIRED-APPROVAL-TO-CREATION",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1405"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F325-20261223T182753Z-662 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F326-UNMETERED-COST-AS-ZERO",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1406"
+   ],
+   "hand": "A10#4 OPEN",
+   "newest_close": "F326-20261223T173903Z-655 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F330-SHADOW-SLICE-OFF-PREREG",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A11 at a close submit, not started (A11 not running); released so A11 owns ",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1411",
+    "1435"
+   ],
+   "hand": "A8#8 OPEN",
+   "newest_close": "F330-20261223T173653Z-654 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F331-VINDICATION-INPUTS-UNWRITTEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1412"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F331-20261223T024643Z-645 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F332-FAMILY-QUOTA-UNSPENT",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A10 at its F338 submit, not started; released so A10 takes Hussain's review",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1413"
+   ],
+   "hand": "A10#3 CLOSED",
+   "newest_close": "F332-20261211T175133Z-503 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F333-PRESENCE-ATTEMPT-IDENTITY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1414"
+   ],
+   "hand": "A6#3 OPEN",
+   "newest_close": "F333-20261223T012609Z-635 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F335-HANDOFF-SPAWN-DATE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-22"
+   ],
+   "why": "auto-handed to A15 at its F252 -626 submit, not started, no claim; released to the pool so",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1415"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F335-20261223T010659Z-631 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F337-DAILY-FIELD-READ",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1268",
+    "1290"
+   ],
+   "hand": "A11#2 OPEN",
+   "newest_close": "F337-20261222T210916Z-616 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F323-TABLE-ROW-PROVENANCE",
+   "released_on": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A8, not started; released so A8 owns the launcher never-idle fault (F252); ",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1417"
+   ],
+   "hand": "A1#5 OPEN",
+   "newest_close": "F323-20261223T141807Z-652 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F339-VARIANT-CAP-COUNTS-UNTRIED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1349"
+   ],
+   "hand": "A5#2 OPEN",
+   "newest_close": "F339-20261223T010800Z-632 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F338-COLD-START-SEED-UNRECORDED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1427"
+   ],
+   "hand": "A10#3 OPEN",
+   "newest_close": "F338-20261223T180314Z-660 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F341-INDEX-CROWDING-ABSENT",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1436"
+   ],
+   "hand": "A8#3 OPEN",
+   "newest_close": "F341-20261223T180237Z-659 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F346-GHOST-SWEEP-FAILS-OPEN",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1462"
+   ],
+   "hand": "A10#2 CLOSED",
+   "newest_close": "F346-20261222T173735Z-596 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F353-LEGACY-SIDECARS-NEVER-REFETCHED",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1477"
+   ],
+   "hand": "A11#2 CLOSED",
+   "newest_close": "F353-20261222T163420Z-592 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F355-VERIFICATION-GATE-REACH",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'do': stale close sweep - the cluster has open rows, so this queued clo",
+   "rows": {
+    "NOTED": 2
+   },
+   "unsettled": [
+    "1481",
+    "1482"
+   ],
+   "hand": "A11#4 OPEN",
+   "newest_close": "F355-20261223T014217Z-638 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F68-FORWARD-COST-BASIS",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "CL-1484 only open row: R-CL1484-1 four steps READY (61b7f0f2) and ASKED (N0+ rec, N2b alt)",
+   "rows": {
+    "SETTLED": 6,
+    "NOTED": 5,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1102",
+    "1185",
+    "1192",
+    "1197",
+    "1272"
+   ],
+   "hand": "A2#4 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F149-AGENT-ROLE-REGISTRY",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "the coordinator holds no build; CL-1548 (reviewer-team design) needs a builder's four step",
+   "rows": {
+    "OPEN": 3,
+    "SETTLED": 3,
+    "NOTED": 11
+   },
+   "unsettled": [
+    "690",
+    "763",
+    "1062",
+    "1077",
+    "1153",
+    "1212",
+    "1215",
+    "1274",
+    "1327",
+    "1341",
+    "1373"
+   ],
+   "hand": "A10#17 OPEN",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F347-CLOSE-T-BASE-READING",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "four steps READY (research/R-CL1463-close-t-base-reading-four-steps.md, e8a458db; sources ",
+   "rows": {
+    "SETTLED": 1
+   },
+   "unsettled": [],
+   "hand": "A12#3 OPEN",
+   "newest_close": "F347-20261223T031241Z-646 QUEUED",
+   "stranded": false
+  },
+  {
+   "cluster": "F252-HANDSOFF-LAUNCHER",
+   "released_on": [
+    "2026-12-22"
+   ],
+   "why": "Hussain 2026-12-22 'yes' to fast-tracking CL-1553 (no manual renames); A2 is busy on F117,",
+   "rows": {
+    "SETTLED": 9,
+    "NOTED": 2,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "1553",
+    "1558"
+   ],
+   "hand": "A15#3 OPEN",
+   "newest_close": "F252-20261223T224602Z-676 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F283-ROUTER-MATURATION-UNREACHABLE",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "auto-handed to A14 at its F327 submit, not started; released so A14 owns the fabric tail-l",
+   "rows": {
+    "NOTED": 5,
+    "OPEN": 3
+   },
+   "unsettled": [
+    "1134",
+    "1137",
+    "1401",
+    "1443",
+    "1458"
+   ],
+   "hand": "A2#6 OPEN",
+   "newest_close": "F283-20261223T191308Z-665 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F08-HUNT-BY-SHAPE",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "CL-1555 built (add. 1930); CL-77's rest waits on Hussain's period for R-CL77-2 (returned '",
+   "rows": {
+    "SETTLED": 12,
+    "OPEN": 1,
+    "STATUSONLY": 1,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "975",
+    "1555"
+   ],
+   "hand": "A9#3 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F122-SIZE-BY-EVIDENCE-RULING",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "close -392 NOT CLOSED; 6 of 7 shared reds now pass; the last is A6's F236 fix_blast record",
+   "rows": {
+    "SETTLED": 1
+   },
+   "unsettled": [],
+   "hand": "A8#2 CLOSED",
+   "newest_close": "F122-20261201T220448Z-392 DONE",
+   "stranded": false
+  },
+  {
+   "cluster": "F359-FABRIC-TAXONOMY-LINKAGE-SCOPE",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "CL-1569 four steps done, both step-4 gates VOID; ask as it stands landed 27bb58fd6 and rou",
+   "rows": {
+    "OPEN": 1
+   },
+   "unsettled": [],
+   "hand": "A14#1 CLOSED",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F349-COMPLIANCE-GATE-KEPT-KINDS",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "both rows RULED NOT ADOPTED 2026-12-22 (addenda 1834-1836, 'leave it as it is') and stay o",
+   "rows": {
+    "OPEN": 2
+   },
+   "unsettled": [],
+   "hand": "A6#2 CLOSED",
+   "newest_close": null,
+   "stranded": false
+  },
+  {
+   "cluster": "F85-US-REALTIME-ENTITLEMENT",
+   "released_on": [
+    "2026-12-23"
+   ],
+   "why": "CL-797 re-verified (6ec40040); its only mechanism, the realtime entitlement, lives in F350",
+   "rows": {
+    "SETTLED": 1,
+    "STATUSONLY": 3,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "741",
+    "1044",
+    "1455"
+   ],
+   "hand": "A6#13 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F119-S28-RELEASE-FLOW",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "CL-1302 DONE (addendum 2000, ed4ca0d1); CL-1303 folded; the only open row CL-1298 waits on",
+   "rows": {
+    "SETTLED": 17,
+    "NOTED": 4,
+    "OPEN": 1
+   },
+   "unsettled": [
+    "953",
+    "960",
+    "1027",
+    "1031"
+   ],
+   "hand": "A15#9 CLOSED",
+   "newest_close": "F119-20261202T173903Z-412 CANCELED",
+   "stranded": true
+  },
+  {
+   "cluster": "F203-ARCH-RATIFICATIONS-UNRULED",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "CL-1264 four steps READY (83c1c2d8), ask R-CL1264-1 queued for Hussain via amos-assistant;",
+   "rows": {
+    "SETTLED": 7,
+    "OPEN": 2
+   },
+   "unsettled": [],
+   "hand": "A6#9 CLOSED",
+   "newest_close": "F203-20261203T021706Z-438 CANCELED",
+   "stranded": false
+  },
+  {
+   "cluster": "F358-SCREENING-KEPT-KINDS",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "kept-kind asks READY a7ef7bc14, nothing to build before his rulings; no research note (CL-",
+   "rows": {
+    "OPEN": 3,
+    "NOTED": 1
+   },
+   "unsettled": [
+    "1441"
+   ],
+   "hand": "A8#1 CLOSED",
+   "newest_close": null,
+   "stranded": true
+  },
+  {
+   "cluster": "F214-CYCLE-STATION-STUBS",
+   "released_on": [
+    "2026-12-24"
+   ],
+   "why": "close resubmit waits only on CL-1463 (W3) being live; nothing buildable meanwhile; no rese",
+   "rows": {
+    "SETTLED": 1
+   },
+   "unsettled": [],
+   "hand": "A5#1 CLOSED",
+   "newest_close": "F214-20261201T020015Z-376 DONE",
+   "stranded": false
+  }
+ ]
+}

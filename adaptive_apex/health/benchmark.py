@@ -4496,6 +4496,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a selector version bump landed without the replay record its own gate
     # reads
     "CL-1660": "K05",
+    # done_keys reads a fold-noted row as finished with no close active or
+    # owed; a cancelled close strands it
+    "CL-1683": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
