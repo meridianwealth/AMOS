@@ -1,0 +1,205 @@
+{
+ "judged_crypto_rows_by_month": {
+  "2022-01": 9,
+  "2022-02": 1,
+  "2022-05": 1,
+  "2022-06": 1,
+  "2022-07": 1,
+  "2022-09": 1,
+  "2022-10": 3,
+  "2023-01": 1,
+  "2023-06": 3,
+  "2023-09": 1,
+  "2024-02": 2,
+  "2024-09": 1,
+  "2024-10": 1,
+  "2024-12": 7,
+  "2025-03": 1,
+  "2025-04": 5,
+  "2025-07": 1,
+  "2025-11": 1,
+  "2025-12": 2,
+  "2026-03": 1,
+  "2026-04": 13,
+  "2026-05": 1,
+  "2026-08": 66,
+  "2026-09": 1937,
+  "2026-10": 87,
+  "2026-11": 67,
+  "2026-12": 13
+ },
+ "with_manifest": 4,
+ "crypto_daily_caches": 355,
+ "top14_by_history": [
+  {
+   "asset": "BTC",
+   "bars": 6008,
+   "first": "2010-07-13",
+   "last": "2026-12-23",
+   "group": "A"
+  },
+  {
+   "asset": "LTC",
+   "bars": 5550,
+   "first": "2011-10-13",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "XRP",
+   "bars": 4888,
+   "first": "2013-08-05",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "DOGE",
+   "bars": 4741,
+   "first": "2013-12-15",
+   "last": "2026-12-07",
+   "group": "B"
+  },
+  {
+   "asset": "DASH",
+   "bars": 4694,
+   "first": "2014-02-15",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "XMR",
+   "bars": 4582,
+   "first": "2014-05-22",
+   "last": "2026-12-07",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  },
+  {
+   "asset": "OMNI",
+   "bars": 4575,
+   "first": "2013-12-24",
+   "last": "2026-07-09",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  },
+  {
+   "asset": "XLM",
+   "bars": 4522,
+   "first": "2014-08-06",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "USDT",
+   "bars": 4313,
+   "first": "2015-02-26",
+   "last": "2026-12-22",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  },
+  {
+   "asset": "ETH",
+   "bars": 4157,
+   "first": "2015-08-07",
+   "last": "2026-12-23",
+   "group": "A"
+  },
+  {
+   "asset": "ARB",
+   "bars": 4147,
+   "first": "2015-05-21",
+   "last": "2026-12-07",
+   "group": "A"
+  },
+  {
+   "asset": "TX",
+   "bars": 4142,
+   "first": "2015-08-21",
+   "last": "2026-12-22",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  },
+  {
+   "asset": "SC",
+   "bars": 4135,
+   "first": "2015-08-27",
+   "last": "2026-12-22",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  },
+  {
+   "asset": "DCR",
+   "bars": 3968,
+   "first": "2016-02-11",
+   "last": "2026-12-22",
+   "group": "unscreened (AssetNotCoveredBySection8)"
+  }
+ ],
+ "group_a_by_history": [
+  {
+   "asset": "BTC",
+   "bars": 6008,
+   "first": "2010-07-13",
+   "last": "2026-12-23",
+   "group": "A"
+  },
+  {
+   "asset": "XRP",
+   "bars": 4888,
+   "first": "2013-08-05",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "XLM",
+   "bars": 4522,
+   "first": "2014-08-06",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "ETH",
+   "bars": 4157,
+   "first": "2015-08-07",
+   "last": "2026-12-23",
+   "group": "A"
+  },
+  {
+   "asset": "LINK",
+   "bars": 3381,
+   "first": "2017-09-20",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "ADA",
+   "bars": 3369,
+   "first": "2017-10-02",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "ATOM",
+   "bars": 2825,
+   "first": "2019-03-15",
+   "last": "2026-12-07",
+   "group": "A"
+  },
+  {
+   "asset": "SOL",
+   "bars": 2447,
+   "first": "2020-04-11",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "DOT",
+   "bars": 2315,
+   "first": "2020-08-21",
+   "last": "2026-12-22",
+   "group": "A"
+  },
+  {
+   "asset": "AVAX",
+   "bars": 2314,
+   "first": "2020-08-07",
+   "last": "2026-12-07",
+   "group": "A"
+  }
+ ]
+}
