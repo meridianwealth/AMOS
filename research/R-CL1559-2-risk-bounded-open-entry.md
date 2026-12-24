@@ -113,3 +113,76 @@ k. So that leg rests on our own store alone (step 1), and it is named as the thi
   ordinary up-gaps.
 * The flat outer limit (0.20) is the shape the US venues use (5% / 10% / 20% by tier), so keeping
   `QUOTE_DECISION_BAND` as the outer net matches venue practice.
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: V(4, 20), a buy limit-on-open capped by the trade's own volatility inside the
+ruled outer limit; exits unchanged.** When `order_session.resolve` returns NEXT_OPEN_AUCTION for an
+ENTRY (a BUY), the order goes as LMT + OPG at
+
+    limit = d x (1 + min(4 x sigma_20, QUOTE_DECISION_BAND)), rounded DOWN to the contract's increment
+
+where d is the decision close and sigma_20 is the standard deviation of the 20 daily log returns of
+the adjusted close ending on the decision day (causal, the same series the decision read). Then:
+* an open at or below the limit fills at the opening price, exactly as a market-on-open would;
+* an open above it is cancelled by the venue (B, NYSE Rule 13(c)(3); B, IBKR, both carried from
+  R-CL1559-1), and CL-493's re-read records the MISS with the venue's word;
+* **exits stay market-on-open**, as ruled (addendum 1995), and so do IN_SESSION and CONTINUOUS
+  orders, which CL-1510's band checks at the send;
+* **fail closed:** a series with fewer than 21 adjusted closes up to d, or a sigma that is not
+  finite and positive, REFUSES the send (no order), as an unreadable `tifTypes` or increment
+  already does. It never falls back to the flat 0.20.
+
+**Provenance of each figure.**
+* **k = 4: derived from data** (step 1, the live store's roster W and H and the declared set D),
+  against a materiality bar chosen a priori before the gate: the cap may cost at most 0.5 bp per
+  entry against market-on-open, at h = 5 and h = 20, in each of W, H and D. That is one tenth of
+  the 5 bp tick of R-CL1510-1's cost reading, a cost below anything the pilot's fills can resolve.
+  k = 4 is the tightest k on the measured grid {1, ..., 5} that meets it (k = 3 fails on D, +0.93
+  bp at h = 20). The tightest is chosen because Hussain's direction is to protect the thin-margin
+  trade.
+* **n = 20: chosen a priori** (one trading month, the conventional short window), and checked by
+  step 1: n = 60 reads within a few hundredths at k >= 3.
+* **0.20: ruled** (`QUOTE_DECISION_BAND`, R-CL1510-1, addendum 1949), kept as the outer limit only.
+
+**What it means in his terms.** On a quiet name (sigma_20 about 1.5%, the roster median) the cap
+is about 6% above the decision price, not 20%. On a volatile one (sigma_20 3%, the roster p90) it
+is about 12%. At 5% or more it is the 20% outer limit. So a 10% gap on a quiet name is refused,
+which is the case Hussain named: the gap would have eaten a thin-margin trade's edge.
+
+**The stop and target form, specified and dormant.** When a strategy declares a stop distance s
+(entry to stop, as a fraction of entry), the cap becomes min(f x s, 4 x sigma_20, 0.20): the gap
+may use at most a share f of the stop. Today no strategy declares one, so f cannot be derived from
+data, and it is not proposed. It returns as its own ruling when the first stop is declared,
+measured then on that strategy's own stops.
+
+**What V(4, 20) does that the row's check does not require:**
+* It prices the bound in each trade's own risk units, so one rule protects the quiet name and the
+  volatile one alike, which a single flat band cannot.
+* It keeps the trade set: it misses 0.13% to 0.27% of entries, at a measured return cost within
+  noise of zero (net -0.09 to +0.33 bp at h = 20).
+
+**Why not the others, the honest case for each:**
+* *O0 (today, the default if unanswered):* the expected cost of the unbounded tail is 0.05 to 0.35
+  bp per entry (R-CL1559-1). But it lets a quiet name's 10% gap through, which is Hussain's
+  objection.
+* *O1' flat 20%:* ruled out by addendum 1995.
+* *k = 1 to 3:* costlier. On D, k = 3 forgoes +0.93 bp per entry at h = 20, and k = 1 to 2 is the
+  gap logic R-CL479-2 ruled out. The SEC's warning on tight bands (step 2) applies.
+* *k = 5:* also costless, and binds less often (0.07% to 0.16%). It is the fallback if Hussain
+  wants the bound to bind still less.
+
+**The settled ruling, named:** like O1', this changes item 1 of R-CL479-2 (*"market-on-open,
+unchanged"*) for BUY entries only. Addendum 1995 already directs that change in kind, so it is
+named, not re-asked.
+
+**The ask for Hussain (one question):** *"For an entry sent to the opening auction, cap the price
+it may fill at by the stock's own recent volatility: no more than 4 times its normal daily move
+above the decision price (about 6% on a typical name, 12% on a volatile one), never more than the
+20% outer limit, and never on exits. On our names' history that refuses about 1 entry in 500 to 1
+in 750, and the trades it refuses would, on average, have made about what they saved, so it costs
+nothing measurable while stopping a big gap from eating a thin trade. When a strategy declares a
+stop, the cap tightens to a share of that stop, a share you would rule then. Adopt it?"*
+**Default if unanswered:** O0, today's market-on-open, unchanged.
