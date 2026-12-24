@@ -55,3 +55,56 @@ acknowledged for it; both values would be the same owner's ids on a line already
 **Common to every option:** none changes what G4 refuses (any armed value on an added line still refuses
 unless that exact location is acknowledged), and none rewrites what history already holds (S6; the remote
 already holds the value, R-CL1629-1 step 1).
+
+## 2. Step 2 — sources, fetched and quoted from full text
+
+**Four-step: step 2 of 4.** Fetched 2026-12-24 ~07:30Z, whole documents, text extracted locally with pypdf
+(PDFs) or from the page HTML; every quote below is checked against that text by
+`research/data/R-CL1638-1/quote_check.py` (record `quote_check.out`, which carries each document's sha256).
+
+| # | Source | Grade | Full text | Bears on |
+|---|---|---|---|---|
+| S1 | Garfinkel, Near, Dajani, Singer, Guttman, *De-Identifying Government Datasets: Techniques and Governance*, NIST SP 800-188, September 2023, doi 10.6028/NIST.SP.800-188 (122 pp.) | B (standards agency, public-comment review, sells nothing; not a replicated study) | yes | D, A, B against C |
+| S2 | EDPB, *Guidelines 01/2025 on Pseudonymisation*, adopted 16 January 2025, version for public consultation (46 pp.) | B (EU regulator's guidance, sells nothing; a consultation draft, not final) | yes | D, A, B; what a keyed form must keep secret |
+| S3 | Google Ads Help, "About the customer matching process" (support.google.com/google-ads/answer/7474263) | C (vendor; sells ad matching on hashed identifiers) | yes | **argues the other way**: plain SHA-256 as security |
+| — | ENISA, *Pseudonymisation techniques and best practices*, November 2019 | **NOT USED**: the English PDF returned HTTP 404 at three addresses and then 429 (rate limited), 2026-12-24 | (B) | the build note's S1 read it only through a summarising proxy; nothing here rests on it |
+| — | Demir, Kumar, Cunche, Lauradoux, "The Pitfalls of Hashing for Privacy", IEEE COMST 20(1) 2018, doi 10.1109/COMST.2017.2747598 | **NOT USED**: not fetched (bot challenge at every route, 2026-12-23) | (would be A) | nothing here rests on it |
+
+**S1, NIST SP 800-188, §4.3.1 (techniques for direct identifiers), verbatim:** *"Masking. Replace identifiers
+with a repeating character, such as XXXXXX or 999999."* and, of a keyed hash: *"The hash key should have
+sufficient randomness to defeat a brute force attack aimed at recovering the hash key"* and *"Hashing without a
+key generally does not confer security because an attacker can brute force all possible values to be hashed."*
+**§4.3.2, verbatim:** *"errors in procedure or the release of the key used in the encryption or hashing operation
+can compromise identities for the entire dataset. There is no way to verify that a key has not been released."*
+and *"If a hashing key is not used or is discovered by an attacker, it is possible for an attacker to perform a
+brute force search and determine the original values of identifiers that have been hashed."* and *"the use of
+encryption or hashing to protect direct identifiers is not recommended"*.
+Scope: government datasets released to the public; the account id is a direct identifier in exactly its sense.
+
+**S2, EDPB Guidelines 01/2025, ¶88, verbatim:** *"the transformation needs to involve information that the
+pseudonymising controller keeps secret and an unauthorised person cannot use."* and *"In order to limit the
+likelihood of a successful guess or brute-force searching, the secrets should have sufficient entropy."*
+**Footnote 23:** *"if you know the transformation is merely a SHA256 hash of a name, you could apply this to all
+names you have elsewhere and then see which hashes match in the pseudonymised dataset."* **¶89:** *"If hash
+functions are used as building blocks for the cryptographic one-way functions used in the pseudonymising
+transformation, then it is advisable to use specialized hash functions designed for secure password
+authentication."* **¶107:** *"it must not be possible with reasonable effort to reverse the chosen pseudonymising
+transformation based on its output alone."* **¶108:** *"this confidentiality requirement holds for all types of
+pseudonymisation secrets"*. Scope: pseudonymised data a controller must still LINK back to a person; it does not
+weigh dropping the identifier.
+
+**S3, Google Ads, verbatim (the other way):** *"To keep your data secure, you can hash your customer data
+yourself using the SHA256 algorithm, or Google Ads will hash the data for you using the same SHA256 algorithm,
+which is the industry standard for one-way hashing"*. Scope: the page's own use is MATCHING against a party that
+already holds the identifiers (*"Google Ads will compare each hashed string on your customer list with the hashed
+string for email address or phone number of Google accounts"*); it claims nothing against an outsider who
+enumerates a small space, and the seller's interest is in customers uploading.
+
+**What the sources say of each option.** D: S1 §4.3.1 and S2 ¶88 / fn 23 reject an unkeyed hash of a guessable
+identifier outright; only S3 calls it secure, for matching. A: S1 and S2 both make a keyed form depend on a
+secret of sufficient entropy kept apart, and S1 §4.3.2 says its release compromises every identity and cannot be
+detected. B: S2 ¶89 advises password-hashing functions as a building block INSIDE a keyed transformation, not as
+a substitute for the secret (¶88). C: S1 §4.3.1 lists masking, removing the identifier, as a technique in its own
+right, and §4.3.2 recommends against encryption or hashing of direct identifiers.
+
+**Graded leg:** S1 and S2 are B, read in full; S3 is C and is never leaned on. No A source was read in full.

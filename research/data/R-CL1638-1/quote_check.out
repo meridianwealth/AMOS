@@ -1,0 +1,18 @@
+OK   S1 Masking. Replace identifiers with a repeating character, such as XXXXXX or 999999.
+OK   S1 The hash key should have sufficient randomness to defeat a brute force attack aimed at rec
+OK   S1 Hashing without a key generally does not confer security because an attacker can brute for
+OK   S1 errors in procedure or the release of the key used in the encryption or hashing operation 
+OK   S1 If a hashing key is not used or is discovered by an attacker, it is possible for an attack
+OK   S1 the use of encryption or hashing to protect direct identifiers is not recommended
+OK   S2 the transformation needs to involve information that the pseudonymising controller keeps s
+OK   S2 In order to limit the likelihood of a successful guess or brute-force searching, the secre
+OK   S2 if you know the transformation is merely a SHA256 hash of a name, you could apply this to 
+OK   S2 If hash functions are used as building blocks for the cryptographic one-way functions used
+OK   S2 it must not be possible with reasonable effort to reverse the chosen pseudonymising transf
+OK   S2 this confidentiality requirement holds for all types of pseudonymisation secrets
+OK   S3 To keep your data secure, you can hash your customer data yourself using the SHA256 algori
+OK   S3 Google Ads will compare each hashed string on your customer list with the hashed string fo
+sha256 ae50872a59d8fdd287d46baaf324da204d019849c03f13ad1d9bf76ab9be81c0 nist800188.pdf
+sha256 db1b9931b3403fab8bab846cb5868df776c415589ad925477117bc6b062bd085 edpb.pdf
+sha256 3bebceec95c8cc7b5686ccf597344f3055251c6b46b804ae4ffd894deb986537 gads.html
+14 quotes found, 0 missing
