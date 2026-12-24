@@ -357,3 +357,26 @@ difference of two rates at n = 500 each, near 0.5 (√(2 · 0.25 / 500) ≈ 0.03
 * O3 stands: nothing in run 1 touches the choice of members.
 
 **Four-step: step 4 results run 1 recorded; re-registration owed before READY.**
+
+## 6. Step 4 — second registration (trial 2 of this question)
+
+* **When and where:** written and committed BEFORE the gate takes it. The gate is the same file, with
+  `--registration 2`. Registration 1's constants are kept unchanged, so run 1 reproduces as it was.
+* **Unchanged from section 4:** the path, the world, the spans, μ and σ, EDGE and NULL, and M1 and M4 with their
+  thresholds.
+* **Changed, each with its basis:**
+  * **n = 2,000 assets per span** (was 500). Chosen a priori to narrow the sampling spread, and fixed before
+    any run of registration 2.
+  * **The band for M2 and M3 is 0.05.**
+    * Derived: under equal true rates, the widest pairwise gap among four independent rates is the RANGE of
+      four normals.
+    * Its 99% point is 4.406 standard deviations, computed by simulation in this session (200,000 draws, seed
+      5). The tabled studentized-range value for k = 4 with infinite degrees of freedom is about 4.40.
+    * The standard deviation of one rate at the worst case p = 0.5 is √(0.25 / 2,000) = 0.0112.
+    * 4.406 × 0.0112 = 0.049, rounded up to 0.05.
+    * So a correct S2′ fails a seed with chance at most about 1%, and fails one of three seeds with chance at
+      most about 3%.
+  * **Seeds:** fixed 16722 and 20261225, plus one fresh seed. Registration 1's seeds are refused.
+* **The decision rule is section 4's,** read against these criteria.
+* **Trials counted:** this is the second registration of the question. Both runs are reported, and whichever
+  way run 2 goes, run 1's M2 failure stays on the record beside it.
