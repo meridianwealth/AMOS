@@ -179,3 +179,67 @@ FOUND). Each source is cited by its PDF's sha256 prefix; the texts are kept out 
   the cross-section and our stores cannot yet (step 1), must be set a priori and tested for robustness.
 - **Unsourced.** No source found on the best floor for tau when the cross-section gives tau^2 <= 0.
   Searched: S5 (positive-part rule sets the shrink to 0), nothing else. Stated as a gap, not an absence.
+
+## 3. Step 3 — the options refined, and the recommendation (session A2, 2026-12-24)
+
+**Four-step: step 3 of 4**
+
+**Refined with step 2.**
+- **M1 (unweighted at the cap)** is the raw early read S5 measures as 3.5x worse in aggregate than the
+  shrunk one, and gate 2's early-credit proxy (+1.8 to +3.1 bp/day). Carried to step 4 only as the
+  bound on what "no weighting" costs.
+- **M2 (PSR weight)** is dropped: its weight follows the observed sign, so its credits are biased upward
+  by construction (step 1), and no source makes a significance probability an estimator.
+- **M3 (share of MinTRL)** and **M4 (EB shrink)** are one family (step 1's algebra). M4 is S5's estimator
+  and has a target to be unbiased for; M3 is the same count ratio about 2.7x stiffer with no target.
+  M3 is carried to step 4 as the stiff alternative.
+- **M5 (own bars, clustering)** is carried inside every capped option. S6 says dependence overstates and
+  re-orders; Geyer's truncation in `effective_samples` only ever discounts.
+
+**Recommendation: D1 = M4 + M5 inside a two-month cap, re-stated at each boundary.**
+1. **When.** A handed-off strategy first credits at the first phase boundary on or after its first paper
+   period plus two calendar months (Hussain's cap, addendum 1994 (1); calendar, so a 24/7 and a weekday
+   series wait the same time and the 24/7 one simply has more bars). W0's own maturity, where recorded and
+   earlier, also opens it (it never is: W0's minimum is 704 days).
+2. **What is counted.** The strategy's own bar returns, `forward_exposure.bar_returns`, read through the
+   registry's void view; n_eff = `execution.quote_windows.effective_samples` of those returns (S6; the
+   function is pure and imported, not copied, so there is no fourth `effective_n`).
+3. **The weight (S5, per strategy, positive part).** b = tau^2 / (tau^2 + s^2 / n_eff), where s is the
+   strategy's own per-bar sd. **tau is set a priori so the spread of TRUE edges equals an annual Sharpe
+   of `RETRY_TARGET_SHARPE_ANNUAL` = 1.0** (R-CL774-1, ratified; carried here as a scope extension, as
+   R-CL1134-1 carried it to the MinTRL leg): tau = 1.0 x s / sqrt(q), q the series' own bars per year.
+   Then b = n_eff / (n_eff + q / 1.0^2). For a daily series, q is about 252: b = 0.14 at two months, 0.50 at
+   a year, 0.80 at four years. The weight depends on how much evidence there is, never on its sign.
+4. **The credit.** contribution = b x (mean bar return), the posterior mean of the strategy's edge under
+   a zero-centred prior (an edge is presumed absent until shown). The router's patch shrink n/(n+K)
+   is unchanged and applies after.
+5. **Rising.** Each boundary RE-STATES every opened strategy's credit from all its results to date, so b
+   rises as n_eff grows. The router row then carries the patch credit as a SNAPSHOT, marked
+   `restated: true`, which supersedes the earlier row; a reader that sums rows double counts, which is
+   pre-mortem (c), and the row says so in its basis. CL-1137's tripwire found no reader today, so the
+   shape change breaks none.
+6. **Leaving.** Intention to treat, as W0: a strategy that leaves before its cap credits at the cap with
+   its missing days counted as 0; one that leaves after keeps its last re-stated credit, frozen.
+7. **The cross-section.** The method-of-moments tau^2 over opened strategies is RECORDED beside the a
+   priori tau on each row (step 1: -8.5e-06 today). It does not govern. Letting it govern, once it is
+   positive on enough strategies, is a later ruling with its own evidence.
+
+**What Hussain is asked.** "Credit each strategy two months after it starts paper, at about one seventh
+of its full weight, rising to half at a year, with the weight set by how much evidence there is and the
+prior that a true edge is about Sharpe 1 a year?" Beside it: M3 (stiffer: about one twentieth at two
+months) and M1 (full weight at two months), each with step 4's measured cost against W0.
+
+**Break-test of the recommendation (step 14's seven).**
+- **Reused holdout:** none. The credit reads paper results only, after hand-off.
+- **Hindsight labels:** none. The cap is fixed at the first paper period; the prior is fixed a priori;
+  b depends on n_eff and q, never on the outcome's sign or size.
+- **Small N per cell:** 10 handed-off strategies over 5 patches today, at most 4 in one. The router's
+  own n/(n+K) is what guards that, unchanged. Stated.
+- **Uncounted trials:** five weightings (M1 to M5) and one rejected (M2), all listed; step 4 runs M1, M3,
+  D1 and W0, and reports every one.
+- **Cost differences:** none; paper returns are net of registry costs.
+- **A settled ruling it re-opens:** Q13's "no credit while a leg is unrecorded" and R-CL1134-1's
+  all-or-nothing window. Both are superseded in direction by addendum 1994 (R-CL1137-1 RULED); the
+  design itself is his to rule, which is why it is not wired.
+- **An existing module it duplicates:** none. It reuses `bar_returns`, `effective_samples`, the void view
+  and `RETRY_TARGET_SHARPE_ANNUAL`, and adds only the cap, the weight and the re-statement.
