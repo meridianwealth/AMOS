@@ -826,6 +826,14 @@ class PremiumStage:
                 # account holds: the mean of log returns).
                 judged_path = bh.judge_returns(Rn, [fees[m] for m in members])
                 basket = np.array(judged_path.returns)
+                # F303 / CL-1310: the same basket at every phase of its
+                # 21-bar cycle (timing luck). A RECORD carried on the judged
+                # object; the verdict reads `basket` above and never this.
+                from adaptive_apex.research import timing_luck as _tl
+                _phase_luck = _tl.phase_sweep(
+                    path_for=lambda _p, _R=Rn, _f=[fees[m] for m in members]:
+                        bh.judge_returns(_R, _f, phase=_p).returns,
+                    every=bh.EVERY, base_phase=bh.PHASE, dev_n=dev_n)
                 self._member_fees[tuple(members)] = fees
                 self._nominate_and_judge(
                     sym=f"BASKET:{bucket}:{cls}", members=tuple(members),
@@ -842,7 +850,8 @@ class PremiumStage:
                         "every": bh.EVERY, "phase": bh.PHASE, "bar": bh.BAR,
                         "turnover_cost": judged_path.turnover_cost,
                         "convention": bh.VERSION, "ruling": bh.RULING,
-                        "requirements": req_rec})
+                        "requirements": req_rec,
+                        "timing_luck": _phase_luck})
         return rows
 
     def line(self) -> str:

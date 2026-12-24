@@ -3636,6 +3636,41 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     except Exception as exc:                            # noqa: BLE001
         _complexity = {"state": "RAISED", "gates": False,
                        "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    # F303 / CL-1310, CL-1311: a calendar rule's timing luck (the same rule,
+    # its calendar lagged k trading days, `timing_luck`) and the judged
+    # object's path through each named crisis window (`stress_replay`).
+    # Formed after `final`; RECORDS that gate nothing and never raise
+    # (research/R-F303-stress-scenarios.md).
+    _f303_dev_end = dated[dev_n][0] if len(dated) > dev_n else None
+    try:
+        from adaptive_apex.research import timing_luck as _tl
+        _timing_luck = _tl.reading(
+            family=family, interval=interval, series=series,
+            step=lambda _s: rs.single_returns({inst_key: _s}, family,
+                                              candidate, cost,
+                                              fills=_fills),
+            first_index=rs.WARMUP, dates=[d for d, _ in dated],
+            dev_end_date=_f303_dev_end)
+        if _sb is not None:
+            _timing_luck["object_note"] = (
+                "the cited grid point's rule at the cell's fill plan; the "
+                "judged station averages the grid")
+    except Exception as exc:                            # noqa: BLE001
+        _timing_luck = {"state": "RAISED", "gates": False,
+                        "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    try:
+        from adaptive_apex.research import stress_replay as _sr
+        try:
+            from adaptive_apex.testing import asset_access as _aa
+            _f303_class = _aa.asset_class_of(inst_key)
+        except Exception:                               # noqa: BLE001
+            _f303_class = None
+        _stress_replay = _sr.replay(
+            dated=dated, closes=[(b[0], b[1]) for b in series],
+            dev_end_date=_f303_dev_end, asset_class=_f303_class)
+    except Exception as exc:                            # noqa: BLE001
+        _stress_replay = {"state": "RAISED", "gates": False,
+                          "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
     f25 = (cf.initialise_f25(_F25_LEDGER, strategy_id=sid,
                              creation_score=g2.deflated_sharpe if g2 else None,
                              judged_on=run_on)
@@ -3673,6 +3708,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "kc4_seed_stability": _kc4_seed,
         # F302 / CL-1307, CL-1308: intervals and trade-order risk, both windows
         "resampling": _resampling,
+        # F303 / CL-1310, CL-1311: timing luck and the crisis replay (records)
+        "timing_luck": _timing_luck, "stress_replay": _stress_replay,
         # CL-219 (F08): the cross-rule door — what it compared, at what
         # level, which rules it could not see, and whether it decided.
         "kc4_cross_rule": _xr.as_record(),

@@ -180,3 +180,58 @@ seasonality spread is the size of an edge). They DISAGREE on what the shifted ru
 offsets as equally valid schedules (luck), STW treats nearby placements as snooped alternatives, and
 this record reads them as placebos; G1 measures whether the placebo reading separates an effect from no
 effect on the shipped path. The regulators and the vault agree that a replay is a report, not a bound.
+
+## 10. Results (session A7, 2026-12-24): the gate is GREEN on every pre-registered criterion on both seeds; each RED plant breaches its target
+
+Run on the shipped code at 2d76a667f, seeds 303 (fixed) and 20261224 (fresh): `research/data/R-F303/gate_run.txt`
+(record `artifacts/R-F303/gate.json`). Plants: `research/data/R-F303/plant_same-calendar.txt`,
+`plant_whole-series.txt`. The criteria were not edited.
+
+**Plants.** `--plant-same-calendar`: G1(b) 0.00 on both seeds (no replicate is SWEPT: one calendar reads
+CALENDAR_FREE), G1(a), (c) and G2 unmoved. `--plant-whole-series`: G2(a) 2,000 mismatches of 2,000 on
+both seeds, G1 unmoved. The gate sees each fault, and only it.
+
+**G1 (CL-1310).** Seed 303 / fresh: (a) NULL top-alignment rate 0.045 / 0.060 against the line 0.0774
+(1/21 + 2 se); (b) EFFECT high-share rate 0.920 / 0.965 against 0.80; (c) 0 lead violations. REPORTED:
+NULL median holdout Sharpe spread 0.148 / 0.144 per bar (about 600 holdout bars), base share deciles
+0.14 / 0.52 / 0.90 (uniform, as a placebo should be); EFFECT median spread 0.19, base share deciles 0.86-0.90
+/ 1.0 / 1.0. **The placebo reading separates a planted calendar effect from none on the shipped path.**
+
+**G2 (CL-1311).** 0 mismatches over 2,000 window readings per seed: coverage, the judgement window, and
+both paths' total log return and max drawdown equal the independent recomputation.
+
+**Crisis coverage on the live store** (`research/data/R-F303/measured_live.json`): of 1,533 judged rows with
+a dated `data` block, the judged span FULLY covers GFC_RECESSION 961, GFC_EQUITY 959,
+CNY_DEVALUATION_2015 1,092, VOLMAGEDDON_2018 1,124, CRYPTO_BEAR_2018 1,121, COVID_EQUITY and COVID_CRYPTO
+1,165, RATE_SHOCK_2022 1,527, TERRA_LUNA_2022 and FTX_2022 1,533. Older rows (5,689) carry no dated block
+and are not counted: an absence on the store, not a zero.
+
+**Reading the live timing-luck figures against the gate.** The NULL world's base-share median is 0.52;
+the live seasonality median is 0.62 over 335 cells, opex_week 0.19 over 128. Nothing here decides
+whether those cells hold a calendar effect; the record now says, row by row, where the judged alignment
+sits among its own shifts.
+
+**Agreement:** the three legs AGREE that both readings were absent and are now on every judged row;
+the simulation leg confirms the placebo reading separates effect from no effect (G1) and that the replay is
+exact (G2). They still DISAGREE on what a shifted run IS (B: an equally valid schedule; STW: a snooped
+alternative; here: a placebo); the record reports the base's rank and the spread, and takes no side.
+**The basket's phase, built in the same act.** The row names a fixed cadence ("cs_momentum's 21-bar
+rebalance"); the bucket stage judges a basket rebalanced every 21 bars at phase 0 (`basket_hold`,
+R-CL401-1). `timing_luck.phase_sweep` re-judges the same basket at every phase 0..20 through
+`basket_hold.judge_returns`'s own `phase`, and `premium_stage` carries it on the row's `judged_object`
+as `timing_luck`; the verdict reads `basket` and never this (a test pins that `_phase_luck` is read only
+there). The shipped `judge_returns` is unchanged. The gate's G1 world is the stepped rule; the basket leg
+is proven by its plant test (phase 0 equals the judged path). cs_momentum and r_low_vol_rank have no
+judged rows on the live store (0 of 7,222) and are not wired. Residual: none in these rows.
+
+**Two reds of my own, found by the focused set and fixed before landing** (`research/data/R-F303/focused_after.txt`:
+7 failed, 2,609 passed). (1) `tests/test_fill_convention.py::test_every_return_the_judge_and_its_pool_read_is_handed_the_plan`:
+the timing-luck step called `single_returns` without the cell's fill plan, so its offset 0 would not have been
+the judged figure. Fixed: the step passes `fills=_fills` (the lag moves labels only, so the plan's bar indices
+stay aligned) and offset 0 IS the judged pricing. The live measurement in section 4 was taken at the close
+convention and says so. (2) `tests/test_cl1065_readback_census.py` (6 nodes): the census reads a quoted
+"holdout" as a held-out read; here it is each record's own window key. Declared RECORD in
+`readback_census.DECLARED` with that reason. **LEARN (drill step 23):** both were step 3 (check what exists)
+skipped for the judge's own contracts, the fill plan and the read-back census: A9's sibling wiring reads
+returns the judge had already priced, while this one re-steps the rule, which is the path the fill contract
+covers. I copied its shape without checking which contracts a re-step owes.

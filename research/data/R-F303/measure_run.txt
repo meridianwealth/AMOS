@@ -1,0 +1,32 @@
+{
+ "judged_rows": 7222,
+ "rows_with_dated_data": 1533,
+ "window_full_coverage": {
+  "GFC_RECESSION": 961,
+  "GFC_EQUITY": 959,
+  "CNY_DEVALUATION_2015": 1092,
+  "VOLMAGEDDON_2018": 1124,
+  "CRYPTO_BEAR_2018": 1121,
+  "COVID_EQUITY": 1165,
+  "COVID_CRYPTO": 1165,
+  "RATE_SHOCK_2022": 1527,
+  "TERRA_LUNA_2022": 1533,
+  "FTX_2022": 1533
+ },
+ "calendar_cells": 463,
+ "swept": 463,
+ "seasonality": {
+  "cells": 335,
+  "base_share_median": 0.6190476190476191,
+  "base_top_alignment_share": 0.1253731343283582,
+  "base_bottom_half_share": 0.3880597014925373,
+  "holdout_sharpe_spread_median": 0.07328837836556473
+ },
+ "opex_week": {
+  "cells": 128,
+  "base_share_median": 0.19047619047619047,
+  "base_top_alignment_share": 0.0234375,
+  "base_bottom_half_share": 0.7421875,
+  "holdout_sharpe_spread_median": 0.06082609503832277
+ }
+}

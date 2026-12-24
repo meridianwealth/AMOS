@@ -1,0 +1,5 @@
+=========================== short test summary info ===========================
+FAILED tests/test_f303_stress_scenarios.py::test_cl1311_every_named_window_carries_its_dates_basis
+FAILED tests/test_f303_stress_scenarios.py::test_wiring_plant_judged_row_carries_both_records
+FAILED tests/test_f303_stress_scenarios.py::test_wiring_twin_verdict_formed_before_the_records
+3 failed, 11 passed in 2.22s

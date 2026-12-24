@@ -1,0 +1,189 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+............................................F........................... [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........F...................................F........................... [ 35%]
+......F................................................................. [ 38%]
+........................................................................ [ 41%]
+.....................................................F.................. [ 44%]
+.........F.............................................................. [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+...........................................................F..........s. [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+.................................x...................................... [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+__________________________ test_the_tree_reads_clean __________________________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+
+    def test_the_tree_reads_clean(sources):
+        r = rc.check(sources)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ng')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [('adaptive_apex/research/stress_replay.py', 'replay'), ('adaptive_apex/research/timing_luck.py', 'phase_sweep'), ('adaptive_apex/research/timing_luck.py', 'reading')] != []
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:30: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/screen_core.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/screen_core.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ng')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [('adaptive_apex/research/stress_replay.py', 'replay'), ('adaptive_apex/research/timing_luck.py', 'phase_sweep'), ('adaptive_apex/research/timing_luck.py', 'reading')] != []
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/shape_prior.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/shape_prior.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ng')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [('adaptive_apex/research/stress_replay.py', 'replay'), ('adaptive_apex/research/timing_luck.py', 'phase_sweep'), ('adaptive_apex/research/timing_luck.py', 'reading')] != []
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/parameter_plateau.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/parameter_plateau.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ng')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [('adaptive_apex/research/stress_replay.py', 'replay'), ('adaptive_apex/research/timing_luck.py', 'phase_sweep'), ('adaptive_apex/research/timing_luck.py', 'reading')] != []
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+_ test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py] _
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+chooser = 'adaptive_apex/research/pilot_test.py'
+
+    @pytest.mark.parametrize("chooser", rc.RULE_CHOOSERS)
+    def test_twin_a_development_read_on_the_same_path_is_silent(sources, chooser):
+        s = dict(sources)
+        s[chooser] += _plant("planted_reader", "stage")
+        r = rc.check(s)
+>       assert (r["undeclared"], r["forbidden"], r["stale"]) == ([], [], [])
+E       AssertionError: assert ([('adaptive_...ng')], [], []) == ([], [], [])
+E         
+E         At index 0 diff: [('adaptive_apex/research/stress_replay.py', 'replay'), ('adaptive_apex/research/timing_luck.py', 'phase_sweep'), ('adaptive_apex/research/timing_luck.py', 'reading')] != []
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:47: AssertionError
+__________________ test_plant_an_undeclared_reader_is_named ___________________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+sources = {'adaptive_apex/prospecting/__init__.py': '"""The Edge Prospecting Fabric — the fourth loop, upstream of the creation\...  return (f"AVAILABILITY GATE (M14-32b): {body} of {total} refusal(s). "\n            + verdict_basis(counts))\n', ...}
+
+    def test_plant_an_undeclared_reader_is_named(sources):
+        path = "adaptive_apex/research/trial_registry.py"
+        assert path in sources and path not in rc.DECLARED
+        s = dict(sources)
+        s[path] += _plant("planted_reader", "g1_state")
+>       assert rc.check(s)["undeclared"] == [(path, "planted_reader")]
+E       AssertionError: assert [('adaptive_a...nted_reader')] == [('adaptive_a...nted_reader')]
+E         
+E         At index 0 diff: ('adaptive_apex/research/stress_replay.py', 'replay') != ('adaptive_apex/research/trial_registry.py', 'planted_reader')
+E         Left contains 3 more items, first extra item: ('adaptive_apex/research/timing_luck.py', 'phase_sweep')
+E         Use -v to get more diff
+
+tests\test_cl1065_readback_census.py:55: AssertionError
+______ test_every_return_the_judge_and_its_pool_read_is_handed_the_plan _______
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_every_return_the_judge_and_its_pool_read_is_handed_the_plan():
+        """CENSUS (ruling (i)): inside `judge_survivor` and `cross_rule_pool`,
+        every `single_returns` call carries `fills=`, every `trades_for` call
+        `fill_path=`, the station build `fills=` and its timing pairs
+        `fill_path=`; the row carries the block; the cell pipeline builds the plan
+        and hands it to both."""
+        src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+        import re
+        for name, need in (("judge_survivor", ("single_returns(", "trades_for(")),
+                           ("cross_rule_pool", ("single_returns(",))):
+            body = _body(src, name)
+            for call in need:
+                kw = "fills=" if call == "single_returns(" else "fill_path="
+                sites = [m.start() for m in re.finditer(re.escape("rs." + call), body)]
+                assert sites, (name, call)
+                for at in sites:
+>                   assert kw in body[at:at + 260], (name, call, body[at:at + 260])
+E                   AssertionError: ('judge_survivor', 'single_returns(', 'rs.single_returns({inst_key: _s}, family,
+E                                                         ...=[d for d, _ in dated],
+E                                 dev_end_date=_f303_dev_end)
+E                             if _sb is not None:
+E                                 _timing_lu')
+E                   assert 'fills=' in 'rs.single_returns({inst_key: _s}, family,\n                                              candidate, cost),\n         ...s=[d for d, _ in dated],\n            dev_end_date=_f303_dev_end)\n        if _sb is not None:\n            _timing_lu'
+
+tests\test_fill_convention.py:570: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1065_readback_census.py::test_the_tree_reads_clean - Asse...
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/screen_core.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/shape_prior.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/parameter_plateau.py]
+FAILED tests/test_cl1065_readback_census.py::test_twin_a_development_read_on_the_same_path_is_silent[adaptive_apex/research/pilot_test.py]
+FAILED tests/test_cl1065_readback_census.py::test_plant_an_undeclared_reader_is_named
+FAILED tests/test_fill_convention.py::test_every_return_the_judge_and_its_pool_read_is_handed_the_plan
+7 failed, 2609 passed, 1 skipped, 1 xfailed in 785.66s (0:13:05)
+focused (test-select-5 direct): 163 test file(s) for 7 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/premium_stage.py, adaptive_apex/research/stress_replay.py, adaptive_apex/research/timing_luck.py, scripts/loop_background.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/premium_stage.py, adaptive_apex/research/stress_replay.py, adaptive_apex/research/timing_luck.py, scripts/loop_background.py, scripts/measure_f303_stress_scenarios.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 42 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 42 collected, 42 passed (sealed, read-only, snapshot 7bf88b87f2ff, 120.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

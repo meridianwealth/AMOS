@@ -1,0 +1,116 @@
+{
+ "R24": {
+  "red": [
+   "--plant-same-calendar: timing_luck.lagged returns the series unshifted (the rule judged on one calendar only, CL-1310's fault); MUST breach G1(b)",
+   "--plant-whole-series: the replay reads every judged date as inside every window (a path that is not the window's, CL-1311's fault); MUST breach G2(a)"
+  ],
+  "green": [
+   "G1 (a) NULL world (iid normal daily returns, no calendar effect): the share of replicates whose holdout base alignment is the best of its 21 offsets (base_share_at_or_below == 1) <= 1/21 + 2 se_R; (b) EFFECT world (0.003 added to the last trading day and the first three of each month): the share of replicates SWEPT with holdout base_share_at_or_below >= 18/21 is >= 0.80; (c) every lagged series labels every bar with a date <= its own, on every offset of every replicate",
+   "G2 (a) on random series, random truncation and a random boundary, every window's coverage, judgement_window, strategy and buy-and-hold total_log and max_drawdown equal an independent recomputation (abs 1e-9) on every window of every replicate"
+  ],
+  "reported_not_gated": [
+   "NULL and EFFECT worlds: the median holdout Sharpe spread across offsets and the distribution of the base's share"
+  ],
+  "same_path": "timing_luck.reading over run_specifications.single_returns; stress_replay.replay",
+  "seeds": {
+   "fixed": [
+    303
+   ],
+   "fresh": "the run day"
+  },
+  "replicates": {
+   "G1": 200,
+   "G2": 200
+  }
+ },
+ "plants": [],
+ "runs": {
+  "303": {
+   "G1": {
+    "worlds": {
+     "NULL": {
+      "reps": 200,
+      "swept": 200,
+      "top_rate": 0.045,
+      "high_rate": 0.155,
+      "line_a": 0.07773597771588932,
+      "median_spread": 0.14752577587924287,
+      "share_deciles": [
+       0.14285714285714285,
+       0.5238095238095238,
+       0.9047619047619048
+      ]
+     },
+     "EFFECT": {
+      "reps": 200,
+      "swept": 200,
+      "top_rate": 0.695,
+      "high_rate": 0.92,
+      "line_a": 0.07773597771588932,
+      "median_spread": 0.1897286201765691,
+      "share_deciles": [
+       0.8571428571428571,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "lead_violations": 0,
+    "a": true,
+    "b": true,
+    "c": true,
+    "green": true
+   },
+   "G2": {
+    "checked": 2000,
+    "mismatches": 0,
+    "a": true,
+    "green": true
+   }
+  },
+  "20261224": {
+   "G1": {
+    "worlds": {
+     "NULL": {
+      "reps": 200,
+      "swept": 200,
+      "top_rate": 0.06,
+      "high_rate": 0.19,
+      "line_a": 0.07773597771588932,
+      "median_spread": 0.1435339786235121,
+      "share_deciles": [
+       0.09523809523809523,
+       0.5238095238095238,
+       0.9523809523809523
+      ]
+     },
+     "EFFECT": {
+      "reps": 200,
+      "swept": 200,
+      "top_rate": 0.67,
+      "high_rate": 0.965,
+      "line_a": 0.07773597771588932,
+      "median_spread": 0.19238790339399053,
+      "share_deciles": [
+       0.9047619047619048,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "lead_violations": 0,
+    "a": true,
+    "b": true,
+    "c": true,
+    "green": true
+   },
+   "G2": {
+    "checked": 2000,
+    "mismatches": 0,
+    "a": true,
+    "green": true
+   }
+  }
+ },
+ "green": true
+}

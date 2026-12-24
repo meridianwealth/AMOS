@@ -96,6 +96,11 @@ DECLARED: Dict[str, Dict[str, str]] = {
     # (the full path, not _R +: CL-1294's twin reads any other spelling as an import)
     "adaptive_apex/research/replay_record.py": {"manifest_rows": "RECORD", "module::STORES": "RECORD"},
     _R + "selection_overfit.py": {"SelectionOverfit": "RECORD"},
+    # F303 / CL-1310, CL-1311 (session A7, 2026-12-24): "holdout" here is the KEY of each record's
+    # own window, written beside "development"; they read no verdict, holdout block or judged store
+    # and choose no rule (research/R-F303-stress-scenarios.md).
+    _R + "stress_replay.py": {"replay": "RECORD"},
+    _R + "timing_luck.py": {"phase_sweep": "RECORD", "reading": "RECORD"},
     _R + "spawn_priors.py": {"family_prior_reading": "ALLOCATION", "pooled_family_prior": "ALLOCATION"},
     _R + "sufficiency_attribution.py": {"load_rows": "RECORD", "module::STORE": "RECORD"},
     # F283 / CL-1134, CL-1401 (session A13, 2026-12-11, 85ff6479; declared late, at amos-assistant's S1

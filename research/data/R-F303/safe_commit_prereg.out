@@ -1,0 +1,17 @@
+base: f43cee9f9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f43cee9f9
+  adaptive_apex/research/stress_replay.py  +159 -0  from worktree  touches <docstring>, <imports>, Window, _path, module::ROLE, module::WINDOWS, module::_FRED_SP, module::__all__, replay  [new: <docstring>, <imports>, Window, _path, module::ROLE, module::WINDOWS, module::_FRED_SP, module::__all__, replay]
+    bytes 0 -> 9,340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/timing_luck.py  +174 -0  from worktree  touches <docstring>, <imports>, _moves, _summary, _window_stats, lagged, module::ANNUAL_STEP, module::CYCLE_BARS, module::DAILY, module::MIN_BARS, module::ROLE, module::__all__, offsets_for, reading  [new: <docstring>, <imports>, _moves, _summary, _window_stats, lagged, module::ANNUAL_STEP, module::CYCLE_BARS, module::DAILY, module::MIN_BARS, module::ROLE, module::__all__, offsets_for, reading]
+    bytes 0 -> 9,420, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F303-stress-scenarios.md  +182 -0  from worktree
+    bytes 0 -> 15,347, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_f303_stress_scenarios.py  +203 -0  from worktree  touches <docstring>, <imports>, _ref_path, _weekdays, _world, g1, g2, main, module::R24, module::REPO, module::__main__  [new: <docstring>, <imports>, _ref_path, _weekdays, _world, g1, g2, main, module::R24, module::REPO, module::__main__]
+    bytes 0 -> 9,187, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 21.9 s
+COMMITTED 2d76a667fed2d2c987fcd36bf65567a5f7c02a63 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 2d76a667f
+  shared tree adaptive_apex/research/stress_replay.py: CREATED
+  shared tree adaptive_apex/research/timing_luck.py: CREATED
+  shared tree research/R-F303-stress-scenarios.md: CREATED
+  shared tree scripts/mc_f303_stress_scenarios.py: CREATED

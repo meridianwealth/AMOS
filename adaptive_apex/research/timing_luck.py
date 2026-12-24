@@ -128,7 +128,8 @@ def reading(*, family: str, interval: str, series: Sequence,
     `dev_end_date` the first holdout date (None: no holdout window)."""
     base = {**ROLE, "family": family, "interval": interval, "basis": (
         "F303 / CL-1310: the same rule, prices and cost, with every bar's date label lagged k bars; "
-        "per-offset Sharpe per bar at the close convention (no fill plan), split at the judged "
+        "per-offset Sharpe per bar at the step's own pricing (the judge passes the cell's fill plan; "
+        "the lag moves labels only, so bar indices and the plan stay aligned), split at the judged "
         "boundary date. A record, never a gate.")}
     if interval not in DAILY:
         return {**base, "state": "NOT_MEASURED",
@@ -171,4 +172,35 @@ def reading(*, family: str, interval: str, series: Sequence,
                                                     for k, v in per_hold.items()}}}
 
 
-__all__ = ["ANNUAL_STEP", "CYCLE_BARS", "MIN_BARS", "lagged", "offsets_for", "reading"]
+def phase_sweep(*, path_for: Callable[[int], Sequence[float]], every: int, base_phase: int,
+                dev_n: int) -> dict:
+    """The same record for an object whose cadence is a bar count, not a calendar: a basket
+    rebalanced every `every` bars at `base_phase` (`basket_hold.rebalanced`'s own `phase`).
+
+    `path_for(phase) -> log returns` re-judges the object at that phase over the same dates; the
+    windows split at bar `dev_n`. Every phase 0..every-1 is run (one per distinct schedule, as the
+    sources do). A record, never a gate; it never raises."""
+    base = {**ROLE, "state": "SWEPT", "cycle_bars": every, "base_phase": base_phase,
+            "basis": ("F303 / CL-1310: the same basket, members and fees, rebalanced at every "
+                      "phase of its cycle; per-phase Sharpe per bar, split at the judged "
+                      "boundary. A record, never a gate.")}
+    per_dev: Dict[int, Optional[dict]] = {}
+    per_hold: Dict[int, Optional[dict]] = {}
+    try:
+        for k in range(every):
+            rets = list(path_for(k))
+            per_dev[k] = _window_stats(rets[:dev_n])
+            per_hold[k] = _window_stats(rets[dev_n:])
+    except Exception as exc:                                    # noqa: BLE001
+        return {**ROLE, "state": "RAISED", "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    return {**base, "offsets": list(range(every)),
+            "development": {**_summary(per_dev, base_phase),
+                            "per_offset_sharpe": {str(k): (v["sharpe"] if v else None)
+                                                  for k, v in per_dev.items()}},
+            "holdout": {**_summary(per_hold, base_phase),
+                        "per_offset_sharpe": {str(k): (v["sharpe"] if v else None)
+                                              for k, v in per_hold.items()}}}
+
+
+__all__ = ["ANNUAL_STEP", "CYCLE_BARS", "MIN_BARS", "lagged", "offsets_for", "phase_sweep",
+           "reading"]
