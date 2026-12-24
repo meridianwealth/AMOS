@@ -1,0 +1,70 @@
+paper strategies 49; live registry 47; hand_off LOOK ids 8627; paper AND hand_off 10
+sid | interval | live | handoff | n_bar_returns | first | last | q | SR_per_bar | rho1
+BH-ISUS-001 |  | True | False | 69 | 2026-09-01 | 2026-12-07 | 259.8170 | -0.0300 | -0.0985
+HOLD-005930.KO-1d | 1d | True | True | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | -0.1352 | -0.0114
+HOLD-1308.HK-1d | 1d | True | True | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | -0.0717 | -0.0064
+HOLD-AAPL.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0287 | -0.0665
+HOLD-ADI.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0383 | -0.3272
+HOLD-AI.PA-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-22 | 254.9858 | 0.0333 | 0.3273
+HOLD-ASML.AS-1d | 1d | True | True | 37 | 2026-10-30 | 2026-12-22 | 254.9858 | -0.0657 | -0.1406
+HOLD-AVGO.US-1d | 1d | True | True | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.1492 | 0.1288
+HOLD-AZO.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.1028 | -0.1199
+HOLD-BHP.AU-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | 0.0327 | -0.0261
+HOLD-BTC-USD.CC-1d | 1d | True | False | 54 | 2026-10-30 | 2026-12-23 | 365.2500 | -0.2921 | 0.0370
+HOLD-CAH.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.1669 | 0.1510
+HOLD-CAT.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0202 | -0.0113
+HOLD-COR.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.1120 | -0.0184
+HOLD-COST.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0757 | 0.0030
+HOLD-CTAS.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0132 | -0.0994
+HOLD-DE.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0511 | -0.0929
+HOLD-DOL.TO-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | 0.0787 | -0.2467
+HOLD-DPLM.LSE-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | 0.0578 | 0.1188
+HOLD-EXPD.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0202 | 0.1935
+HOLD-FAST.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0104 | -0.1087
+HOLD-GWW.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0598 | 0.0011
+HOLD-IMO.TO-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | -0.1152 | 0.2079
+HOLD-LIN.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0608 | -0.0337
+HOLD-LRCX.US-1d | 1d | True | True | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0695 | -0.1207
+HOLD-MSFT.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0945 | 0.0999
+HOLD-ORLY.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0371 | 0.0192
+HOLD-PME.AU-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | 0.2492 | 0.1895
+HOLD-RSG.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0083 | 0.1201
+HOLD-SCCO.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.1488 | -0.1542
+HOLD-STN.TO-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | 0.2055 | -0.1673
+HOLD-TIH.TO-1d | 1d | True | False | 38 | 2026-10-30 | 2026-12-23 | 257.0278 | -0.0054 | -0.2722
+HOLD-TJX.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0011 | -0.2042
+HOLD-TT.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | -0.0351 | -0.0587
+HOLD-WM.US-1d | 1d | True | False | 37 | 2026-10-30 | 2026-12-23 | 250.2639 | 0.0287 | 0.0595
+S-BG-0238 |  | True | True | 74 | 2026-09-01 | 2026-12-23 | 239.1903 | 0.0070 | 0.0189
+S-BG-0239 |  | True | True | 74 | 2026-09-01 | 2026-12-23 | 239.1903 | -0.0516 | -0.0361
+S-BG-10385 | 1d | True | True | 63 | 2026-09-21 | 2026-12-23 | 247.4274 | -0.0808 | -0.0384
+S-BG-10696 | 1d | True | False | 66 | 2026-09-21 | 2026-12-23 | 259.2097 | -0.0167 | 0.1860
+S-BG-10924 | 1d | True | False | 66 | 2026-09-21 | 2026-12-23 | 259.2097 | -0.0995 | -0.1293
+S-BG-11265 | 1d | True | False | 65 | 2026-09-21 | 2026-12-23 | 255.2823 | 0.0028 | -0.0884
+S-BG-12567 | 1d | True | False | 66 | 2026-09-22 | 2026-12-23 | 262.0272 | -0.0059 | 0.0584
+S-BG-14325 | 1d | True | False | 63 | 2026-09-24 | 2026-12-23 | 255.6750 | 0.2288 | -0.0729
+S-BG-15164 | 1d | True | False | 61 | 2026-09-28 | 2026-12-23 | 259.0727 | 0.1268 | 0.1643
+S-BG-7669 | 1d | True | True | 87 | 2026-09-12 | 2026-12-23 | 311.5368 | -0.0659 | 0.3329
+S-BG-7685 | 1d | True | True | 88 | 2026-09-12 | 2026-12-23 | 315.1176 | 0.1622 | 0.4109
+S-BG-7900 |  | False | False | 26 | 2026-09-12 | 2026-10-12 | 316.5500 | 0.1961 | -0.0416
+S-BG-7903 |  | False | False | 26 | 2026-09-12 | 2026-10-12 | 316.5500 | -0.2287 | 0.2667
+S-BG-8878 | 1d | True | False | 71 | 2026-09-14 | 2026-12-22 | 261.9470 | -0.0922 | 0.2274
+bar returns per strategy: min 26 median 37 max 88
+intervals: {None: 5, '1d': 44}
+rho1 over 49 strategies with >=20 returns: median -0.011, q25 -0.098, q75 0.120
+void ids excluded from the EB estimate (config/void_evidence.yaml via the registry view): ['S-BG-7900', 'S-BG-7903']
+EB over 47 paper strategies (>=20 bar returns): variance of per-strategy means 7.515e-06, mean sampling variance 1.601e-05, tau^2 = -8.494e-06 (NON-POSITIVE: the spread of paper means is no wider than noise)
+grand mean of per-strategy daily means -2.27 bp; median per-strategy (mean / its se) -0.048
+median per-bar sd (non-void) 0.0181
+  prior spread = annual Sharpe 0.5: shrink factor tau^2/(tau^2+s^2/n) at n=21 -> 0.020
+  prior spread = annual Sharpe 0.5: shrink factor tau^2/(tau^2+s^2/n) at n=42 -> 0.040
+  prior spread = annual Sharpe 0.5: shrink factor tau^2/(tau^2+s^2/n) at n=63 -> 0.059
+  prior spread = annual Sharpe 0.5: shrink factor tau^2/(tau^2+s^2/n) at n=252 -> 0.200
+  prior spread = annual Sharpe 1.0: shrink factor tau^2/(tau^2+s^2/n) at n=21 -> 0.077
+  prior spread = annual Sharpe 1.0: shrink factor tau^2/(tau^2+s^2/n) at n=42 -> 0.143
+  prior spread = annual Sharpe 1.0: shrink factor tau^2/(tau^2+s^2/n) at n=63 -> 0.200
+  prior spread = annual Sharpe 1.0: shrink factor tau^2/(tau^2+s^2/n) at n=252 -> 0.500
+  prior spread = annual Sharpe 2.0: shrink factor tau^2/(tau^2+s^2/n) at n=21 -> 0.250
+  prior spread = annual Sharpe 2.0: shrink factor tau^2/(tau^2+s^2/n) at n=42 -> 0.400
+  prior spread = annual Sharpe 2.0: shrink factor tau^2/(tau^2+s^2/n) at n=63 -> 0.500
+  prior spread = annual Sharpe 2.0: shrink factor tau^2/(tau^2+s^2/n) at n=252 -> 0.800
