@@ -181,3 +181,76 @@ authors built the method for a commercial platform (named). S5 rests on simulati
   learned quantity moves, the logged probability of each look, and a comparison pre-registered with its
   counts and dates fixed. The tier switchback's measured power warns that the find leg may need
   quarters, and the paper leg years.
+
+## 3. Step 3 — the options refined, and the recommendation (session A2, 2026-12-24)
+
+**Four-step: step 3 of 4**
+
+**Measured for this step (derived from data).** `research/data/R-CL1652/m2.py`, read-only on the live
+tree's `data/loop_state/bg_progress.jsonl` through `exploration_slice.measured_throughput`, 2026-12-24;
+output `research/data/R-CL1652/m2.out`: 3,456.7 visits a day over 71 stamped days, screen reach 0.0264.
+**The ratified formula today gives a slice of 0.200**, a fifth of creation, at 21 phase days.
+
+**The ratified formula is out of scope here (R4 step 3).** Its N_FLOOR = 384 is *"worst-case-variance
+attempts for a +-5-point read"* of a yield measured at 0.567. Creation's find rate is 7.3e-04 a look
+(step 1), so a 5-point read of it is meaningless. The control's size must come from the power to see a
+difference in FINDS at our counts. Step 4 measures that. The formula is reused for what it is ratified
+for (yield never enters the size), not for its figure.
+
+**Refined with step 2.**
+- **C0 (what runs)** stays, as the comparator that must be shown wrong. Step 4 plants it as the RED.
+- **C2 (off-policy evaluation)** is dropped. It has no support at zero-find arms (S2), and it needs
+  randomised logging (S1), which is C1 anyway.
+- **C3 (switchback)** is carried only in its valid form: seeded randomised phases, OFF phases restarting
+  from a frozen allocation (S3's bounded carryover). It is the alternative. It costs half the phases'
+  learning, and the estate's own tier switchback reads INCONCLUSIVE at its pace.
+- **C1 (randomised control slice)** is S5's protected-control shape inside an adaptive design. S6's
+  drift point makes a standing slice useful, not waste.
+- **C4 (planted world)** is kept as a separate leg. It is the only one that can test PAPER credit before
+  a reader exists.
+
+**Recommendation: D = C1 with a power-sized share, a fixed reading schedule, and C4 beside it.**
+1. **The draw.** Each sweep, before the learner allocates, each creatable cell's look is assigned to
+   CONTROL with probability c, by a seeded hash of (seed, tick ordinal, cell). That is tier_budget's
+   precedent (*"a hash of (seed, phase, sweep pair), never a random draw"*), deterministic under S8.
+   Control looks are spread UNIFORMLY over cells. No yield, index, credit or table rank moves the draw
+   or c. Each look row carries its arm and c.
+2. **The share c.** The smallest of {0.05, 0.10, 0.20} at which step 4's gate finds power >= 0.8 by
+   phase 8 in the learning-helps world, at today's measured rates. If none reaches it, the finding is
+   the c needed and how long it takes. c is a new number in a decision path, so it is HIS.
+3. **The comparison.** Finds per look, learned against control: an exact conditional binomial test.
+   Given k = finds in both arms, the learned arm's share of k is Binomial(k, n_L / (n_L + n_C)) under
+   equal rates, one-sided. It is read at each phase boundary and nowhere else, with 0.05 spent over a
+   fixed 8-phase horizon by Bonferroni (R-F07-2's precedent; S4's peeking). Three states: WORKS (equal
+   rates rejected, learned higher), HARMS (rejected the other way), INCONCLUSIVE.
+4. **The null is a finding.** At the horizon's end an INCONCLUSIVE reading is recorded as "learning not
+   shown at n", with the counts. It is never "not yet powered" (pre-mortem (d)).
+5. **The paper leg.** Each strategy carries its arm to paper. Its outcome is compared only once each arm
+   holds a pre-registered count. At about ten paper outcomes a quarter and c of them in control, that is
+   years. Stated now, with its date, so nobody reads it early (pre-mortem (c)).
+6. **C4, the planted leg.** The shipped allocator on planted worlds, credit ON against a frozen twin, with
+   shuffled credit as its RED. It runs in days. It tests whether the mechanism CAN learn, never whether
+   it does on our markets.
+
+**What Hussain is asked.** "Set aside a share c of creation's looks (step 4's figure) drawn at random
+over all cells, so that every phase we can say whether learning finds more than not learning, with a
+dated verdict and no early reads?" Beside it: C3's switchback (no budget share, half the phases unlearned,
+measured power) and C0 as it stands (cannot show learning).
+
+**Break-test of the recommendation (step 14's seven).**
+- **Reused holdout:** none. Control looks are fresh draws each sweep; the learner never reads their
+  finds (they are its counterfactual, not its evidence). Stated as a design rule.
+- **Hindsight labels:** none. c, the horizon and the alpha are fixed before any control look.
+- **Small N per cell:** the binding limit (step 2: no source covers our counts). The test is exact
+  conditional, not asymptotic, and step 4 measures its power.
+- **Uncounted trials:** the reading is one pre-registered test over 8 looks, Bonferroni-spent. Re-ruling c
+  after a read is a new KC4 trial.
+- **Cost differences:** a control look costs what a learned look costs. Its price is the finds the learner
+  would have made, which step 4 measures.
+- **A settled ruling it re-opens:** the ratified exploration slice (2026-09-04). D keeps its rule (yield
+  never sizes the sample) and departs from its figure, out of scope (above). The pre-registered shadow
+  (SHADOW_SLICE 0.10) is untouched: control looks come out before the learner allocates. Both stated
+  for his ruling.
+- **An existing module it duplicates:** none. It reuses tier_budget's seeded-hash idea, exploration_slice's
+  measured throughput and the R-F07-2 alpha spend, and adds only the uniform draw, the logged arm and
+  the conditional test.
