@@ -133900,3 +133900,44 @@ LEFTOVERS:
 RULINGS: none yet. CL-1684 is engineering ("no" in Needs-a-ruling); no ruling is asked.
 
 FILES. d86f1a691: `scripts/loop_background.py` (`cost_blocks_for` docstring), `tests/test_cl1684_cost_blocks_docstring.py`, `research/cl1669/cl1684_focused.out`, `research/cl1669/cl1684_reds_at_head.txt`. 62589c26d: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines). This commit: `adaptive_apex/governance/fold_notes/F22-HARNESS-HYGIENE.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2024 — F140 / CL-1661 BUILT at 0e41cded2: a gate that needs positional inputs refuses a bare run with an argparse usage exit, which the release and promotion gate runner reads NEEDS_ARGS, instead of crashing on IndexError and reading RED; a census keeps the shape out of every `scripts/mc_*.py`. CL-1104 folded (2026-12-24)
+
+Session A7, worktree wt-A7, F140-CLOSE-COST (dispatched 2026-12-23 from batch B-2026-12-22c). Base bfd3e7f39.
+
+**The gap (R3).** `scripts/mc_r_cl1103_1_read_index.py` `main` read `argv[1]`, `argv[2]` with no usage check. The release build and the nightly promotion run each selected gate bare (`release_gates.run_gates`), so this gate died with `IndexError: list index out of range`, rc 1. `release_gates.read_run` reads that as RED. It was a permanent red on every release and close that selected it since c385efad, and no fix of the code it gates could clear it. An AST census of every `scripts/mc_*.py` `main` found one more gate of the same shape: `scripts/mc_cl1200_settle_lag.py` (A8, F43 / CL-1200, whose run of record is done, addendum 1774), "cache = pathlib.Path(argv[1])".
+
+**The build.** Both gates now parse their inputs with argparse positionals. Run bare, each prints its usage and exits 2, which `read_run` reads NEEDS_ARGS (F118 / CL-543). The scored paths are unchanged, and both docstrings' usage lines parse the same. The first gate's `--out` record now goes through `gate_report.write_record`; the commit route's record_writers check refused the old `write_text`.
+
+**What it does that the check does not require.** `tests/test_cl1661_gate_argv_refusal.py::test_census_no_gate_main_indexes_argv_positionally_unguarded` refuses an unguarded `argv[k]`, k >= 1, in any `scripts/mc_*.py` `main`. A future gate written this way goes red in its own build, before a release runs it. The census reads `main` only: a module-level `sys.argv` read is its stated limit (research/R-CL1661-gate-argv-refusal.md, Pre-mortem).
+
+**PROOF.**
+- **Plants:** `tests/test_cl1661_gate_argv_refusal.py`, 6 collected. On the HEAD bytes, 3 failed (both twins and the census) and 3 passed (both plants and the census reader's own check). After the fix, 6 passed.
+  - RED plant: `test_plant_the_unguarded_argv_shape_run_bare_reads_red` (an unguarded positional read put back as main's first statement, run bare: IndexError, RED).
+  - GREEN twin: `test_twin_the_gate_run_bare_reads_needs_args` (the shipped gate, same bare run: NEEDS_ARGS).
+- **Closure set** (`tools/suite_time.py select --paths`, test-select-5): 1 file, 6 collected, 6 passed (`research/data/R-CL1661/closure.txt`).
+- **Focused:** `tests/test_cl1661_gate_argv_refusal.py`, `tests/test_cl956_gate_argument_refusal.py`, `tests/test_cl1094_exit_refusal.py`, `tests/test_release_gates.py`, `tests/test_cl1445_glob_module_scans.py`: 71 collected, 71 passed (`research/data/R-CL1661/focused.txt`).
+- **Fold:** `tests/test_one_register.py` 20 collected, 20 passed (`research/data/R-CL1661/one_register.txt`).
+
+**Break-test.** There is no figure, holdout, trial or cost. No settled ruling is re-opened: CL-543 and CL-1094 D4 are used as ruled, and the two gates' pre-registrations (7824fd53, d9a79991) are untouched in what they score. No module is duplicated: the CL-956 and CL-1094 tests census the refusals the runner reads, not the crash shape.
+
+**The fold.** CL-1661 and CL-1104 are FOLDED_DONE in `id_registry.CL_DISPOSITION` and FOLDED_CL_IDS (9e7d37017), and DONE in `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json`.
+- CL-1104 is A12's build 4d7bf9fb (addendum 1692). Its provisional R-CL1104-1 reads SETTLED in `alerts/rulings.provisionals` (2026-12-23, after CL-1523).
+- Vault cf62f6be: CL-1661 FIXED, and a dated fold note on CL-1104.
+
+**Still open in this cluster.**
+- **CL-1103 and CL-1390:** R-CL1103-2 is NOT READY. Its K3' gate came back RED at 27fb869b, so nothing is built on it and it is not presented.
+- **No F140 close is submitted** while those two rows are open.
+
+LEFTOVERS:
+* a gate needing positional inputs crashed on a bare run and read RED on every release that selected it: fixed in 0e41cded2 for both gates of that shape. `FIXED CL-1661`
+* CL-1104's provisional settled, so it is folded in 9e7d37017. `FIXED CL-1104`
+* R-CL1103-2's K3' gate is RED, so the selection fix stays unbuilt and the budget class routes to CL-878 and CL-1540. `OPEN CL-1103`
+* CL-1390 rides with CL-1103. `OPEN CL-1390`
+
+RULINGS: none yet. CL-1661 is engineering ("no" in Needs-a-ruling); no ruling is asked.
+
+FILES.
+- 0e41cded2: `scripts/mc_r_cl1103_1_read_index.py` (`main`), `scripts/mc_cl1200_settle_lag.py` (`main`), `tests/test_cl1661_gate_argv_refusal.py` (new), `research/R-CL1661-gate-argv-refusal.md` (new), `research/data/R-CL1661/closure.txt`, `research/data/R-CL1661/focused.txt`.
+- 9e7d37017: `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (FOLDED_CL_IDS), `research/data/R-CL1661/safe_commit_build.out`, `research/data/R-CL1661/safe_commit_vault.out`, `research/data/R-CL1661/one_register.txt`.
+- This commit: `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json`, `MILESTONE_LEDGER.md` (this addendum).
