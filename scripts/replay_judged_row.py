@@ -67,6 +67,56 @@ def step_view(root: str):
     return mod.StepView, which
 
 
+# F01 / CL-1294 (2026-12-24, session A12): the arm runs THIS script's child against
+# ANOTHER tree's loop, so every name it calls on that loop must exist there or be
+# read the way that code read it. F17 / CL-1625 (d7cd61107) made the child call
+# `spawn_candidate` and `e_fields_for`, which no release built before it ships, and
+# from then on every arm of every replay raised AttributeError (measured 2026-12-24
+# on the live store, research/cl1294/replay/). The reservation branch below already
+# took this form (a release without the argument is handed none). For an older root
+# the fallback IS what that code did: the R arm replays the recorded code, so
+# reading that code's own rule is the replay, not an approximation of it.
+
+class RootPredatesConvention(RuntimeError):
+    """The row stored no candidate and the root ships no `spawn_candidate`."""
+
+
+def candidate_for(lb, rs, family: str, sym: str, iv: str, run_on: str) -> dict:
+    """The candidate where the row stored none: the root's `spawn_candidate` (the
+    convention in force on the day, CL-1625). A root that ships none is REFUSED,
+    by name, and the arm reads as its error: no creation path reads the book's
+    candidate (tests/test_cl1624_convention_in_force.py), and a guess would be a
+    reconstruction the ladder could not name. Every manifest row stores its
+    candidate, so the nightly (manifest rows only) never reaches this."""
+    fn = getattr(lb, "spawn_candidate", None)
+    if fn is None:
+        raise RootPredatesConvention(
+            f"{family}: the row stored no candidate and this root predates "
+            "spawn_candidate (F17 / CL-1625); not reconstructed")
+    return fn(family, sym, iv, run_on)
+
+
+def e_fields_for(lb, family: str, candidate) -> dict:
+    """The §E fields AS RUN: the root's `e_fields_for` where it ships one, else
+    its `E_FIELDS[family]` (the book), as a root before CL-1625 spawned."""
+    fn = getattr(lb, "e_fields_for", None)
+    return fn(family, candidate) if fn is not None else lb.E_FIELDS[family]
+
+
+def shape_for(lb, family: str) -> str:
+    """The spawn shape the loop gives `family`, by the loop's own three branches
+    (`loop_background` cell screen): `faber_sma` is the known-unknown `ma_cross`
+    by name (no KU_HYPS row, not in the KK inventory), a KU_HYPS effect takes its
+    own shape, a known-known its inventory's. The faber branch was missing here,
+    so every ma_cross row raised KeyError (5 of the 93 manifest rows)."""
+    eff = [e for e, f in dict(lb.EFFECTS).items() if f == family][0]
+    if eff == "faber_sma":
+        return "ma_cross"
+    if eff in getattr(lb, "KU_HYPS", {}):
+        return lb.KU_HYPS[eff][0]
+    return lb.known_knowns.by_name(eff).shape
+
+
 def child(root: str, arm: str, spec: dict) -> dict:
     """One arm, run INSIDE `root`'s code. Never imports this tree's modules."""
     sys.path.insert(0, root)
@@ -91,7 +141,7 @@ def child(root: str, arm: str, spec: dict) -> dict:
                                   prior_rows=None)["consumed"]["digest"]
     labels = W["labels"]([{"ts": d, "close": p} for d, p in series])
     # F17 / CL-1625: without a stored candidate, the convention in force on the row's day
-    candidate = spec.get("candidate") or lb.spawn_candidate(family, sym, iv, run_on)
+    candidate = spec.get("candidate") or candidate_for(lb, rs, family, sym, iv, run_on)
     trips = spec.get("trips")
     stepping = None
     if trips is None:
@@ -127,9 +177,7 @@ def child(root: str, arm: str, spec: dict) -> dict:
                                     "total_bars", "boundary_index",
                                     "boundary_date", "reserved_on")},
             basis="replayed from the judged row's inputs manifest (CL-827)")
-    eff = [e for e, f in dict(lb.EFFECTS).items() if f == family][0]
-    shape = (lb.KU_HYPS[eff][0] if eff in getattr(lb, "KU_HYPS", {})
-             else lb.known_knowns.by_name(eff).shape)
+    shape = shape_for(lb, family)
     from adaptive_apex.research import write_fence
     write_fence.arm(cf._fence_roots(scratch), coordination=True)
     sid = f"S-CL827-{arm}-{spec['strategy_id']}"
@@ -141,7 +189,7 @@ def child(root: str, arm: str, spec: dict) -> dict:
                  origin_reference=f"CL-827 replay arm {arm} of "
                                   f"{spec['strategy_id']} (scratch, never counted)",
                  mechanism_stated=True, route="harness",
-                 e_fields={**lb.E_COMMON, **lb.e_fields_for(family, candidate)})
+                 e_fields={**lb.E_COMMON, **e_fields_for(lb, family, candidate)})
         W["pool_ids"].add(sid)
         final, row = lb.judge_survivor(sid, family, sym, series, labels, cost,
                                        trips, candidate, run_on, W["pool_ids"],
@@ -227,28 +275,42 @@ def main(argv=None) -> int:
         return 0
     sys.path.insert(0, str(HERE))
     from adaptive_apex.governance.live_root import live_root
+    out = replay(a.strategy_id, pathlib.Path(live_root(HERE)), a.today_root)
+    if "refused" in out:
+        print(out["refused"])
+        return 2
+    print(json.dumps(out, indent=1, default=str))
+    return 0
+
+
+def replay(strategy_id: str, live, today_root=None, *, run=None) -> dict:
+    """The three arms and the ladder for ONE judged row of the live root
+    `live`, as a dict (F01 / CL-1294: the nightly replay calls this; `main`
+    prints it). `run` is the arm runner, `run_arm` unless a test hands one.
+    A row not found returns {"refused": ...}."""
+    sys.path.insert(0, str(HERE))
     from adaptive_apex.research import judged_replay as jr
     from adaptive_apex.research.loop_record import read_events
-    live = pathlib.Path(live_root(HERE))
-    needle = f'"{a.strategy_id}"'
+    run = run or run_arm
+    live = pathlib.Path(live)
+    needle = f'"{strategy_id}"'
     rows = [r for s in STORES for r in _rows(live / s, needle)
-            if r.get("strategy_id") == a.strategy_id]
+            if r.get("strategy_id") == strategy_id]
     if not rows:
-        print(f"REFUSED: no judged row for {a.strategy_id} in {STORES}")
-        return 2
+        return {"refused": f"REFUSED: no judged row for {strategy_id} in {STORES}"}
     row = rows[-1]
     code = jr.code_of(row, read_events(live / EVENTS))
     releases = live.parent / "releases"
     rec_root = (releases / code["release_id"]) if code.get("release_id") else None
-    today = pathlib.Path(a.today_root) if a.today_root else (releases / "current")
+    today = pathlib.Path(today_root) if today_root else (releases / "current")
     spec, made = recorded_spec(row)
     arms = {}
     if rec_root is not None and rec_root.is_dir():
-        arms["R"] = run_arm(str(rec_root), "R", spec)
-    arms["N"] = run_arm(str(today), "N", spec)
+        arms["R"] = run(str(rec_root), "R", spec)
+    arms["N"] = run(str(today), "N", spec)
     fspec = {**spec, "fill_plan": True,
              "order_charge": (row.get("cost") or {}).get("source") == "registry"}
-    arms["F"] = run_arm(str(today), "F", fspec)
+    arms["F"] = run(str(today), "F", fspec)
     def doors(x):
         return None if x is None or "doors" not in x else x["doors"]
     verdict = jr.attribute(
@@ -259,12 +321,10 @@ def main(argv=None) -> int:
         today_manifest=(arms["F"] or {}).get("inputs"),
         swapped=[k for k in ("fill_plan", "order_charge")
                  if bool(fspec.get(k)) != bool(spec.get(k))])
-    print(json.dumps({"strategy_id": a.strategy_id, "code": code,
-                      "recorded_root": str(rec_root) if rec_root else None,
-                      "today_root": str(today), "reconstructed": made,
-                      "arms": arms, "attribution": verdict},
-                     indent=1, default=str))
-    return 0
+    return {"strategy_id": strategy_id, "code": code,
+            "recorded_root": str(rec_root) if rec_root else None,
+            "today_root": str(today), "reconstructed": made,
+            "arms": arms, "attribution": verdict}
 
 
 if __name__ == "__main__":

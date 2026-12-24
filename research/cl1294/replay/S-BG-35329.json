@@ -1,0 +1,305 @@
+{
+ "strategy_id": "S-BG-35329",
+ "code": {
+  "state": "ATTRIBUTED",
+  "run_id": "bg-20261219T143013Z-60444",
+  "release_id": "r20261207-0ba5bb7",
+  "loop_file_digest": "8824e8be3beebb52",
+  "commit_short": "0ba5bb7"
+ },
+ "recorded_root": "C:\\dev\\AdaptiveApex\\releases\\r20261207-0ba5bb7",
+ "today_root": "C:\\dev\\AdaptiveApex\\releases\\current",
+ "reconstructed": [],
+ "arms": {
+  "R": {
+   "arm": "R",
+   "root": "C:\\dev\\AdaptiveApex\\releases\\r20261207-0ba5bb7",
+   "digest": "7da4d441d61e9552",
+   "bars": 9289,
+   "hermetic": true,
+   "g1_state": "FAILED",
+   "inputs": {
+    "schema": 1,
+    "gates": false,
+    "basis": "CL-827: what the judge took, by identity; code is the run's (journal run_start), never the row's",
+    "labels": {
+     "supplied": true,
+     "n": 9017,
+     "labeller": "FILTERED-2",
+     "first": "1991-03-04",
+     "last": "2026-12-22",
+     "digest": "e08cd292d0a01d4d"
+    },
+    "cost": 0.001402,
+    "trips": 0.022721910940725072,
+    "candidate": {
+     "N": 200
+    },
+    "interval": "1d",
+    "bars_per_year": 252,
+    "capture_per_trip_bps": null,
+    "cost_basis": null,
+    "prior_judgements": null,
+    "discipline": {
+     "supplied": false,
+     "meaning": "no gate consulted"
+    },
+    "cross_rule": {
+     "supplied": false,
+     "meaning": "door NOT CONSULTED"
+    },
+    "prior_rows": null,
+    "judged_object": "station",
+    "fill_plan": {
+     "supplied": true,
+     "digest": "c49b4b2d52205e20",
+     "venue_class": "session",
+     "target": "next_open",
+     "n_executable": 9288,
+     "n_fallback": 0
+    },
+    "fold_select": {
+     "supplied": false,
+     "meaning": "holdout-only reading"
+    },
+    "order_charge": {
+     "supplied": false,
+     "meaning": "no per-order charge: cost charged as a rate"
+    }
+   },
+   "doors": {
+    "sample_sufficiency": [
+     "FAILED",
+     2255.0,
+     15423.448892066328
+    ],
+    "parameter_plateau": [
+     "PASSED",
+     null,
+     null
+    ],
+    "regime_lag": [
+     "PASSED",
+     null,
+     null
+    ],
+    "cost_speed_limit": [
+     "PASSED",
+     0.034344919177256364,
+     0.07768257557131585
+    ],
+    "kc1_risk_gate": [
+     "FAILED",
+     0.6877723361473155,
+     1.0
+    ],
+    "kc2_return_floor": [
+     "PASSED",
+     0.5679195508782511,
+     0.5
+    ],
+    "kc3_fragility": [
+     "FAILED",
+     0.6121578667531662,
+     4.958723883669973
+    ]
+   }
+  },
+  "N": {
+   "arm": "N",
+   "root": "C:\\dev\\AdaptiveApex\\releases\\current",
+   "digest": "7da4d441d61e9552",
+   "bars": 9289,
+   "hermetic": true,
+   "g1_state": "FAILED",
+   "inputs": {
+    "schema": 1,
+    "gates": false,
+    "basis": "CL-827: what the judge took, by identity; code is the run's (journal run_start), never the row's",
+    "labels": {
+     "supplied": true,
+     "n": 9017,
+     "labeller": "FILTERED-2",
+     "first": "1991-03-04",
+     "last": "2026-12-22",
+     "digest": "e08cd292d0a01d4d"
+    },
+    "cost": 0.001402,
+    "trips": 0.022721910940725072,
+    "candidate": {
+     "N": 200
+    },
+    "interval": "1d",
+    "bars_per_year": 252,
+    "capture_per_trip_bps": null,
+    "cost_basis": null,
+    "prior_judgements": null,
+    "discipline": {
+     "supplied": false,
+     "meaning": "no gate consulted"
+    },
+    "cross_rule": {
+     "supplied": false,
+     "meaning": "door NOT CONSULTED"
+    },
+    "prior_rows": null,
+    "judged_object": "station",
+    "fill_plan": {
+     "supplied": true,
+     "digest": "c49b4b2d52205e20",
+     "venue_class": "session",
+     "target": "next_open",
+     "n_executable": 9288,
+     "n_fallback": 0
+    },
+    "fold_select": {
+     "supplied": false,
+     "meaning": "holdout-only reading"
+    },
+    "order_charge": {
+     "supplied": false,
+     "meaning": "no per-order charge: cost charged as a rate"
+    }
+   },
+   "doors": {
+    "sample_sufficiency": [
+     "FAILED",
+     2255.0,
+     15423.448892066328
+    ],
+    "parameter_plateau": [
+     "PASSED",
+     null,
+     null
+    ],
+    "regime_lag": [
+     "PASSED",
+     null,
+     null
+    ],
+    "cost_speed_limit": [
+     "PASSED",
+     0.034344919177256364,
+     0.07768257557131585
+    ],
+    "kc1_risk_gate": [
+     "FAILED",
+     0.6877723361473155,
+     1.0
+    ],
+    "kc2_return_floor": [
+     "PASSED",
+     0.5679195508782511,
+     0.5
+    ],
+    "kc3_fragility": [
+     "FAILED",
+     0.6121578667531662,
+     4.958723883669973
+    ]
+   }
+  },
+  "F": {
+   "arm": "F",
+   "root": "C:\\dev\\AdaptiveApex\\releases\\current",
+   "digest": "7da4d441d61e9552",
+   "bars": 9289,
+   "hermetic": true,
+   "g1_state": "FAILED",
+   "inputs": {
+    "schema": 1,
+    "gates": false,
+    "basis": "CL-827: what the judge took, by identity; code is the run's (journal run_start), never the row's",
+    "labels": {
+     "supplied": true,
+     "n": 9017,
+     "labeller": "FILTERED-2",
+     "first": "1991-03-04",
+     "last": "2026-12-22",
+     "digest": "e08cd292d0a01d4d"
+    },
+    "cost": 0.001402,
+    "trips": 0.022721910940725072,
+    "candidate": {
+     "N": 200
+    },
+    "interval": "1d",
+    "bars_per_year": 252,
+    "capture_per_trip_bps": null,
+    "cost_basis": null,
+    "prior_judgements": null,
+    "discipline": {
+     "supplied": false,
+     "meaning": "no gate consulted"
+    },
+    "cross_rule": {
+     "supplied": false,
+     "meaning": "door NOT CONSULTED"
+    },
+    "prior_rows": null,
+    "judged_object": "station",
+    "fill_plan": {
+     "supplied": true,
+     "digest": "c49b4b2d52205e20",
+     "venue_class": "session",
+     "target": "next_open",
+     "n_executable": 9288,
+     "n_fallback": 0
+    },
+    "fold_select": {
+     "supplied": false,
+     "meaning": "holdout-only reading"
+    },
+    "order_charge": {
+     "supplied": false,
+     "meaning": "no per-order charge: cost charged as a rate"
+    }
+   },
+   "doors": {
+    "sample_sufficiency": [
+     "FAILED",
+     2255.0,
+     15423.448892066328
+    ],
+    "parameter_plateau": [
+     "PASSED",
+     null,
+     null
+    ],
+    "regime_lag": [
+     "PASSED",
+     null,
+     null
+    ],
+    "cost_speed_limit": [
+     "PASSED",
+     0.034344919177256364,
+     0.07768257557131585
+    ],
+    "kc1_risk_gate": [
+     "FAILED",
+     0.6877723361473155,
+     1.0
+    ],
+    "kc2_return_floor": [
+     "PASSED",
+     0.5679195508782511,
+     0.5
+    ],
+    "kc3_fragility": [
+     "FAILED",
+     0.6121578667531662,
+     4.958723883669973
+    ]
+   }
+  }
+ },
+ "attribution": {
+  "recorded_g1": "FAILED",
+  "unrecorded_inputs": [
+   "reservation"
+  ],
+  "cause": "UNATTRIBUTABLE",
+  "reason": "recorded code on recorded inputs does not reproduce the row; inputs were RECONSTRUCTED, not read: reservation"
+ }
+}

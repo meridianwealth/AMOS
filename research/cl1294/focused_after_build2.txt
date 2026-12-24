@@ -1,0 +1,6 @@
+FAILED tests/test_cl1624_convention_in_force.py::test_red_no_spawn_path_reads_the_book_candidate_or_e_fields[replay_judged_row]
+FAILED tests/test_runtime_reach.py::test_the_declared_roots_are_the_three_standing_loops_plus_the_nightly
+2 failed, 751 passed, 1 warning in 652.94s (0:10:52)
+--- 2026-12-24, after fixing both reds (both mine): candidate_for no longer reads GRIDS[..][1] (refuses by name, CL-1624's pin unchanged); test_runtime_reach's ROOTS pin extended on purpose for replay_nightly.
+py -3.14 -m pytest tests/test_cl1294_replay_nightly.py tests/test_runtime_reach.py tests/test_cl1624_convention_in_force.py tests/test_cl827_judged_replay.py tests/test_cl1339_runtime_reach_roots.py -q
+90 passed in 6.60s

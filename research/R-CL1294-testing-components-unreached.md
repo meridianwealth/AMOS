@@ -267,3 +267,92 @@ Component 4 is CL-1165.
 that none of the readings should gate; they DISAGREE only on where the readings live (an unbuilt intent), and
 the estate's own record disagrees with itself on the decay-root input, which has a caller in a docstring and
 no store.
+
+## 12. Build 2 (drill step 17), 2026-12-24, session A12 — component 6, the nightly replay
+
+**Route correction, found at step 10 during the build (R4).** s9 measured the stores the replay reads but
+never RAN the replay. Run on the newest live manifest rows (2026-12-24, `research/cl1294/replay/`), every arm
+of every replay raised before judging anything, two ways:
+
+* `scripts/replay_judged_row.py` `child()` ran `lb.spawn_candidate(...)` and `lb.e_fields_for(...)`, added by
+  F17 / CL-1625 (d7cd61107, 2026-12-23). The child runs THIS tree's code against ANOTHER tree's loop (a
+  release under `releases/`), and no release on disk ships either name (`git show 0ba5bb7:scripts/
+  loop_background.py`: neither defined). Quote: *"AttributeError: module 'loop_background' has no attribute
+  'e_fields_for'"* (`research/cl1294/replay/S-BG-35313.json`, before the fix). From that commit on, no row was
+  replayable on any release. Nobody noticed because nothing ran the replay — which is this component's gap.
+* The shape lookup missed the loop's own `faber_sma` branch (`loop_background.py`, the cell screen: *"if
+  eff_name == "faber_sma": ... shape="ma_cross""*), so every `ma_cross` row raised *"KeyError: 'faber_sma'
+  is not in the published-effect inventory"* (5 of the 93 manifest rows), on every root.
+
+Both are fixed in the child, in the form its reservation branch already took for older code: a root that
+ships the function is read through it. For an older root the §E fields are read from its own `E_FIELDS`
+book inside `e_fields_for` (that pin's declared owner), which for the R arm IS the recorded code's rule; a
+row with no stored candidate on an older root is REFUSED by name (`RootPredatesConvention`) rather than given
+`GRIDS[family][1]`, because CL-1624's pin forbids a spawn path reading the book's candidate and R3 forbids
+moving the pin for the build. Every manifest row stores its candidate, so the nightly never reaches it. Skipped step: CL-1625's build did not
+run the replay against a release (step 18's prove ran the tree only).
+
+**What was built.**
+* `scripts/replay_judged_row.py`: `candidate_for`, `e_fields_for`, `shape_for` (the root's reach, above);
+  the parent factored into `replay(strategy_id, live, today_root=None, *, run=None) -> dict`, `main` prints it.
+* `adaptive_apex/research/replay_record.py` (new): `manifest_rows`, `select` (newest first, none already
+  replayed on TODAY's release, at most `NIGHTLY_ROWS`), `row_for` (the ladder's cause, each arm's verdict,
+  `verdict_agrees` = today's code on today's inputs reaches the recorded verdict, `reproduces_values`, errors,
+  hermetic flags), `reading` (the declared reader: per release, replays, unreplayable apart and outside the
+  denominator, verdict agreement, values reproduced, causes). `GATES` False.
+* `scripts/replay_nightly.py` (new): the job, in `run_phase_ledger.py`'s shape (`--on` required, `--continuous`
+  reads the clock only at the edge, one job at a time through `pair_lock`, a refused second job recorded, a
+  replay that raises is its own row, a cycle that raises is an error row, every row `stamp_row`ed). Writes
+  `data/loop_state/replay_nightly.jsonl` under the live root (classed E-EVIDENCE-LEDGER by `live_stores`
+  already; the run log L-LOG).
+* Registered as the standing loop `replay_nightly` (86400 s): `daemon_manager.LOOPS` and its ghost pattern,
+  `runtime_reach.ROOTS`, `trading_constraint.STAGE_PATHS` (1, creation: it replays the creation judge),
+  `tests/test_release_rows.py`'s writer map — the five places CL-1555 named for the same act.
+
+**The bound, re-stated (R1).** s5's *"3 per night, newest first, plus any row whose run's code differs from
+releases/current"* is unbounded on its second clause (after an adopt every row differs). Built instead: 3 a
+night from the rows NOT YET replayed on today's release, newest first — after an adopt the book is walked again
+3 a night, and a night with nothing new replays nothing. **3 is chosen a priori** (a cost bound on a record,
+outside every decision path), now with its cost measured: one replay took 4 min 31 s, 4 min 33 s and 7 min 54 s
+on this machine (`research/cl1294/replay/*.time`), so a night is 14 to 24 minutes of one process at a time.
+
+**First readings (the job's own record will continue them).** Three newest manifest rows, fixed code, today's
+release r20261207-0ba5bb7 (`research/cl1294/replay/S-BG-35329.json`, `-35313`, `-35311`): every arm ran and was
+hermetic except N on S-BG-35313 (NOT HERMETIC: its doors withheld, as the script specifies). **3 of 3 agree on
+the verdict** (FAILED). **0 of 3 reproduce the door values on the recorded code**: two UNATTRIBUTABLE, the
+ladder naming the one unrecorded input, *"inputs were RECONSTRUCTED, not read: reservation"* — measured on
+S-BG-35329, `sample_sufficiency` 5025 observations recorded against 2255 replayed, on byte-identical data
+(digest 7da4d441d61e9552 both), so the development boundary moved, and the boundary is exactly the input
+these pre-CL-1269 manifests did not carry; one DATA (S-BG-35311, *"consumed digest bb1e774eaac2c181 vs
+recorded c64bcce2ab5ebf58"*: the vendor's bytes moved since the judgement). These are findings for a person
+and gate nothing. Rows judged after CL-1269's manifest field is in the running release carry the reservation,
+so the UNATTRIBUTABLE class should thin as the book turns over; the job's record is where that is seen.
+
+**Simulation leg (planted run):** tests/test_cl1294_replay_nightly.py
+
+(Counted apart, CL-888: the bound is a cost on a record; no figure, threshold or policy in a decision path
+moves. Plants on HEAD d68725be4, a scratch `git archive` export: 15 of 16 fail
+(`research/cl1294/plants_on_head_build2.txt`); the one green is the invariant twin
+`test_twin_no_door_reads_the_replay_record`.)
+
+**Break-test (drill step 14).** Reused holdout: no — the replay re-runs the judge exactly as it ran, it opens
+no new look, and its result is read by no door. Hindsight labels: none; the labels are the row's, by digest.
+Small N per cell: the reading reports counts beside every rate and `verdict_agreement` is None at zero
+compared. Uncounted trials: none — the arms spawn `S-CL827-*` ids in scratch pools only (the re-judge's fence),
+*"never counted"* (the script's own origin reference). Cost differences: the F arm uses today's charge by
+design (that is the INPUT rung); nothing new. A settled ruling it re-opens: none; R-CL780-1 D1 is followed
+(registration is the alarm). An existing module it duplicates: none — it calls `replay_judged_row` and
+`judged_replay` and reimplements neither; the job shape is copied from `run_phase_ledger.py`, not shared,
+because a shared job runner would touch a peer's file for no reader.
+
+**Agreement:** code, vault and research agree a replay that nobody runs is not a check; they disagreed on
+whether the replay WORKED — the vault and the script's docstring said it did (*"Measured first on
+S-BG-22042"*), and the code, run on 2026-12-24, said it had not since d7cd61107. The code wins; that
+disagreement is the finding of this build.
+
+**Still open on this row after build 2:** component 5, `shortfall_vs_twin` per live fill in `t2_live_run`
+(build 3); the agreement rate as a HEALTH reading (pre-mortem 6): the reader `replay_record.reading` exists and
+the job prints it each night into its run log, but no `run_health_checker.py` step asks it yet — a governed
+checker edit, left as a LEFTOVER rather than folded into this build; component 1 in the loop for a crypto
+cell; the decay root's store. The loop starts only when a release built from a commit carrying this is
+adopted (CL-244).

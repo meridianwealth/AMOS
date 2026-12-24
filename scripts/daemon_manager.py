@@ -252,6 +252,17 @@ LOOPS = {
     "phase_ledger": (["scripts/run_phase_ledger.py", "--run-on", LAUNCH_DATE,
                       "--continuous", "--interval-seconds", "86400"],
                      "data/loop_state/phase_ledger_run.log"),
+    # F01 / CL-1294 (2026-12-24, session A12): the nightly replay of judged rows
+    # (research/R-CL1294-testing-components-unreached.md s12, PROVISIONAL, no
+    # ruling: recorded only). Each cycle replays `replay_record.NIGHTLY_ROWS`
+    # manifest rows not yet replayed on today's release, through
+    # replay_judged_row's three fenced arms, and records the ladder's cause and
+    # the verdict agreement. RECORD-ONLY: no door, promotion or verdict reads it.
+    # 86400 s is the note's "nightly"; a second job is refused (pair_lock).
+    # Registered per R-CL780-1 D1: registration IS the alarm (daemons_down).
+    "replay_nightly": (["scripts/replay_nightly.py", "--run-on", LAUNCH_DATE,
+                        "--continuous", "--interval-seconds", "86400"],
+                       "data/loop_state/replay_nightly_run.log"),
 }
 
 
@@ -830,7 +841,7 @@ def _cim_python_read():
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py|loop_bars\\.py|run_phase_ledger\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py|loop_bars\\.py|run_phase_ledger\\.py|replay_nightly\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

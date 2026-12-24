@@ -136,6 +136,7 @@ STAGE_PATHS: Dict[str, Tuple[int, ...]] = {
     "scripts/cost_sensitivity_weekly.py": (1,),         # research/cost_sensitivity.py: the creation judge's costs
     "scripts/loop_fabric.py": (1,),                     # prospecting/: screening and the learning inputs
     "scripts/run_phase_ledger.py": (1,),                # research/phase_ledger.py (F08 / CL-1555, A9)
+    "scripts/replay_nightly.py": (1,),                  # research/replay_record.py: the judge replayed (F01 / CL-1294, A12)
     # standing runners that are estate, BY DECISION (each listed so it is not read as forgotten):
     "scripts/loop_alerts.py": (),                       # alerts and the weekly record's writer
     "scripts/loop_shared_watch.py": (),                 # the shared-file watcher

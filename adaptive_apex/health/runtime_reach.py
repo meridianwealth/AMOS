@@ -150,6 +150,7 @@ ROOTS: Tuple[str, ...] = (
     "cost_sensitivity", "venue_fees", "executor", "alerts", "regime", "cross_asset", "bar_loop",
     "fill_capture", "kappa_collector", "major_cost", "probe_weekly", "shared_watch",
     "phase_ledger",    # scripts/run_phase_ledger.py (F08 / CL-1555, 2026-12-23, A9)
+    "replay_nightly",  # scripts/replay_nightly.py (F01 / CL-1294, 2026-12-24, A12)
     "watcher",         # scripts/run_health_watcher.py (every five minutes)
     "backup",          # scripts/run_backup.py (nightly)
 )
