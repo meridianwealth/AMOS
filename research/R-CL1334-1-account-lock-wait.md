@@ -247,3 +247,14 @@ now + 2 s), the code (the senders hold the lock per order, for 12 s and 32 s) an
 cost:** the venue treats the deadline as a latency guard that could be re-stamped, and the gate
 shows the larger loss (bar behind T2) is the hold's length, not the wait's. That is why the
 narrower hold is named as its own row and not folded into this ask.
+
+## 6. Step 2 (restated): the sources, as graded in section 2
+
+**Four-step: step 2 of 4, restated.** *(Dated note, 2026-12-24, session A3: steps 2 and 3 first
+landed in one commit, 8cda77c8, which ask_readiness O3 refuses. Each is restated in its own commit
+here, a re-registration follows, and the gate runs again as counted run 2. Nothing in either step
+changes.)* The graded source is section 2's: B, Kraken "Add Order", read in full (sha256
+42a0c28be861). `deadline`: *"after which the matching engine should reject the new order request,
+in presence of latency or order queueing: min now() + 2 seconds, max now() + 60 seconds."* It
+bounds a bar order's life at decision + 8 s, and argues the other way that the deadline is a send
+latency guard, not a freshness bound.
