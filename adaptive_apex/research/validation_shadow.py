@@ -23,6 +23,10 @@ only when a human ran `run_specifications.py` or a `backtest_*.py`.
     its series are not the judge's inputs; McLean-Pontiff's middle plateau needs a paper's SAMPLE
     END, which no store carries (`uu_finder.PUBLISHED_EFFECTS` carries publication dates for two
     clusters, the seam); `contradicts_durability_claim` needs a decay root that has no store.
+    *(Dated note, 2026-12-24, F01 / CL-1673: the plateaus now FORM where a citation carries its
+    sample as read in full (Bianchi, Babiak & Dickerson 2022: crypto, 2017-03-01..2022-03-01),
+    on a cell of the market it sampled; everywhere else they stay a stated absence naming the
+    missing input. The durability check stays absent: no store of the panel's decay root exists.)*
 
 **WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE.** The row asks only that the components be reached.
 This also (a) says on the row WHY a component did not run; (b) cannot move a door: `gates` is the
@@ -104,16 +108,74 @@ def kc5_reading(inst_key) -> dict:
             "method": "research/cross_asset_validation.evaluate (offline: run_specifications.py)"}
 
 
-def plateau_reading(family) -> dict:
-    """McLean-Pontiff's three plateaus are not formed, and which seam would form them."""
+def _market(inst_key) -> Optional[str]:
+    """The market a paper's sample must match. R1 — chosen a priori: `.CC` is the estate's
+    crypto vendor suffix (`compliance/crypto_screening.SECTION8_VENDOR_SUFFIXES`); every
+    other spelling is read as NOT crypto, which forms nothing, never a wrong plateau."""
+    from adaptive_apex.compliance.crypto_screening import SECTION8_VENDOR_SUFFIXES
+    return "crypto" if str(inst_key or "").upper().endswith(SECTION8_VENDOR_SUFFIXES) else None
+
+
+def plateau_reading(family, inst_key=None, dev_dated: Optional[Sequence] = None) -> dict:
+    """McLean-Pontiff's three plateaus over the DEVELOPMENT returns, where a paper's sample is on
+    record (F01 / CL-1673), else a stated absence naming what is missing.
+
+    The boundaries are the paper's: in-sample = its own sample (`sample_start`..`sample_end`),
+    out-of-sample = after its sample and up to publication, post-publication = after
+    `published_on`. Bars before `sample_start` belong to no plateau and are counted apart.
+    R1 — chosen a priori: a paper bounds only the market it sampled (`_market`), and where two
+    papers apply the EARLIEST published is taken (McLean & Pontiff date a predictor by its
+    original study). The reading is the strategy's OWN returns split on the paper's dates; it
+    records counts and decides nothing.
+    """
     from adaptive_apex.research import uu_finder as uu
+    from adaptive_apex.research import edge_decay as ed
     dated = sorted({f for e in uu.PUBLISHED_EFFECTS.values() for f in e.known_families})
-    return {"formed": False, "family": str(family),
-            "reason": ("no store carries a paper's SAMPLE END, which the out-of-sample plateau "
-                       "needs; feeding pre/post publication as in-sample/out-of-sample would "
-                       "mislabel the two causes the design separates"),
+    base = {"formed": False, "family": str(family), "instrument": str(inst_key),
             "publication_dates_on_record_for": dated,
-            "seam": "research/uu_finder.PUBLISHED_EFFECTS (published_on per citation)"}
+            "seam": ("research/uu_finder.PUBLISHED_EFFECTS (sample_start, sample_end, "
+                     "sample_market per citation)")}
+    cites = [c for e in uu.PUBLISHED_EFFECTS.values() if str(family) in e.known_families
+             for c in e.citations]
+    if not cites:
+        return {**base, "reason": f"no published effect on record names the family {family!r}"}
+    sampled = [c for c in cites if c.sample_end]
+    if not sampled:
+        return {**base, "reason": (
+            "no citation for this family carries a SAMPLE END read in full ("
+            + "; ".join(c.label() for c in cites) + "), which the out-of-sample plateau "
+            "needs; feeding pre/post publication as in-sample/out-of-sample would mislabel the "
+            "two causes the design separates")}
+    market = _market(inst_key)
+    fit = sorted((c for c in sampled if c.sample_market == market), key=lambda c: c.published_on)
+    if not fit:
+        return {**base, "reason": (
+            "the papers with a sample on record sampled "
+            + ", ".join(sorted({c.sample_market for c in sampled})) + "; this instrument's market "
+            f"is {market or 'not one of them'}, and a paper's dates bound only the market it sampled")}
+    c = fit[0]
+    bnd = {"sample_start": c.sample_start, "sample_end": c.sample_end,
+           "published_on": c.published_on}
+    pre, ins, oos, post = [], [], [], []
+    for d, r in (dev_dated or ()):
+        day = str(d)[:10]
+        (pre if c.sample_start and day < c.sample_start else
+         ins if day <= c.sample_end else
+         oos if day <= c.published_on else post).append(float(r))
+    counts = {"pre_sample_excluded": len(pre), "in_sample": len(ins),
+              "out_of_sample": len(oos), "post_publication": len(post)}
+    out = {**base, "citation": c.label(), "boundaries": bnd, "counts": counts,
+           "window": "development only (the holdout is the judge's, so post-publication excludes it)"}
+    if not ins or not oos:
+        return {**out, "reason": ("the development window does not reach both the paper's sample "
+                                  "and the span after it; with one plateau there is no drop to "
+                                  "attribute")}
+    tp = ed.three_plateau(in_sample=ins, out_of_sample=oos, post_publication=post or None)
+    return {**out, "formed": True, "in_sample_mean": tp.in_sample_mean,
+            "out_of_sample_mean": tp.out_of_sample_mean,
+            "post_publication_mean": tp.post_publication_mean,
+            "fitting_illusion": tp.fitting_illusion, "competed_away": tp.competed_away,
+            "summary": tp.summary()}
 
 
 def durability_reading() -> dict:
@@ -124,15 +186,16 @@ def durability_reading() -> dict:
 
 
 def block(*, family, inst_key, dev_returns: Sequence[float],
-          anchored=None, rolling=None) -> dict:
-    """The judged row's `validation` block. Recorded; `gates` is False and no door reads it."""
+          anchored=None, rolling=None, dev_dated: Optional[Sequence] = None) -> dict:
+    """The judged row's `validation` block. Recorded; `gates` is False and no door reads it.
+    `dev_dated` (F01 / CL-1673): the development returns WITH their dates, for the plateaus."""
     return {
         "version": VERSION,
         "gates": False,
         "rolling": _guard(lambda: rolling_reading(anchored, rolling)),
         "decay": _guard(lambda: decay_reading(dev_returns)),
         "kc5": _guard(lambda: kc5_reading(inst_key)),
-        "plateaus": _guard(lambda: plateau_reading(family)),
+        "plateaus": _guard(lambda: plateau_reading(family, inst_key, dev_dated)),
         "durability": _guard(durability_reading),
         "basis": "research/R-CL1294-testing-components-unreached.md",
     }

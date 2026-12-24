@@ -3729,7 +3729,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "validation": _vs.block(
             family=family, inst_key=inst_key,
             dev_returns=[r for _, r in dated[:dev_n]],
-            anchored=_val_anch, rolling=_val_roll),
+            anchored=_val_anch, rolling=_val_roll,
+            dev_dated=list(dated[:dev_n])),          # F01 / CL-1673: the plateaus
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "

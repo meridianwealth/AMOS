@@ -88,6 +88,10 @@ DECLARED: Dict[str, Dict[str, str]] = {
     _R + "presample_rejudge.py": {"_rows": "COUNTED_RETRY", "module::FAILURES": "COUNTED_RETRY",
                                   "module::PASSES": "COUNTED_RETRY"},
     _R + "queue_ab.py": {"tally": "RECORD"},
+    # F01 / CL-1294 (b0d9befa0), declared 2026-12-24 under CL-1673: the nightly replay SELECTS
+    # judged rows to re-run and records whether they reproduce; GATES False, chooses no rule.
+    # (the full path, not _R +: CL-1294's twin reads any other spelling as an import)
+    "adaptive_apex/research/replay_record.py": {"manifest_rows": "RECORD", "module::STORES": "RECORD"},
     _R + "selection_overfit.py": {"SelectionOverfit": "RECORD"},
     _R + "spawn_priors.py": {"family_prior_reading": "ALLOCATION", "pooled_family_prior": "ALLOCATION"},
     _R + "sufficiency_attribution.py": {"load_rows": "RECORD", "module::STORE": "RECORD"},

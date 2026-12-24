@@ -1,0 +1,15 @@
+E       TypeError: plateau_reading() takes 1 positional argument but 3 were given
+
+tests\test_cl1673_plateaus.py:121: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1673_plateaus.py::test_plant_the_crypto_volume_citation_carries_its_read_sample
+FAILED tests/test_cl1673_plateaus.py::test_twin_unread_papers_carry_no_sample
+FAILED tests/test_cl1673_plateaus.py::test_plant_plateaus_form_on_a_crypto_volume_spike_row
+FAILED tests/test_cl1673_plateaus.py::test_plant_the_block_carries_formed_plateaus_from_dated_dev_returns
+FAILED tests/test_cl1673_plateaus.py::test_twin_an_equity_volume_spike_row_stays_absent_naming_the_market
+FAILED tests/test_cl1673_plateaus.py::test_twin_lead_lag_stays_absent_naming_the_sample_end_seam
+FAILED tests/test_cl1673_plateaus.py::test_twin_a_family_no_paper_names_stays_absent
+FAILED tests/test_cl1673_plateaus.py::test_twin_a_dev_window_that_misses_a_plateau_is_absent_with_counts
+FAILED tests/test_cl1673_plateaus.py::test_twin_no_dated_returns_is_absent - ...
+FAILED tests/test_cl1673_plateaus.py::test_twin_the_reading_is_deterministic
+10 failed in 1.71s

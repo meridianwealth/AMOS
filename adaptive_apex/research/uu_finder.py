@@ -149,6 +149,13 @@ class Citation:
     venue: str
     published_on: str
     note: str = ""
+    #: F01 / CL-1673: the paper's OWN sample, as read in its full text, and the market it
+    #: sampled ("crypto"). McLean & Pontiff's out-of-sample plateau runs from `sample_end`
+    #: to `published_on`. Empty means NOT READ in full (never guessed from an abstract,
+    #: addendum 1833), and the plateaus stay a stated absence for that paper.
+    sample_start: str = ""
+    sample_end: str = ""
+    sample_market: str = ""
 
     def label(self) -> str:
         return f"{self.authors} ({self.year}), {self.venue}, published {self.published_on}"
@@ -190,7 +197,12 @@ PUBLISHED_EFFECTS: Dict[str, PublishedEffect] = {
                   "reading taken"),
          Citation("Bianchi, Babiak & Dickerson", 2022,
                   "Journal of Banking & Finance 142, 106547", "2022-09-30",
-                  "cover September 2022; a single study in crypto, not yet replicated")),
+                  "cover September 2022; a single study in crypto, not yet replicated",
+                  # F01 / CL-1673: R1 primary source, read in full 2026-12-24 (Riksbank
+                  # WP 413, May 2022, s2.1: "sampled daily from March 1, 2017 to March 1,
+                  # 2022"); research/cl1673/sample_periods_2026-12-24.md
+                  sample_start="2017-03-01", sample_end="2022-03-01",
+                  sample_market="crypto")),
         ("volume_spike",)),
 }
 #: CL-249 ruling (4): considered and kept OFF, by name.
