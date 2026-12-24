@@ -262,3 +262,78 @@ going to Hussain with the ask; J5 changes only on his ruling.
 publish under 3 s; P1 RED on deferred in every repetition; P2 RED on fell back in every repetition and passing 1.5x in
 most. The risk, carried: a heavier machine than step 1b's pushes a healthy SHARED repetition under 1.5x, which fails
 O3 and is reported as it lands.
+
+## 5. Step 4 results (2026-12-24 00:10Z to 00:55Z), against the pre-registration 42ea6eca, gate 1cfe5b35
+
+**Verdict, by the rule fixed in advance: O3 HOLDS, in both runs.** Not VOID: every repetition published on P1.
+
+| Run (seed) | Window (UTC) | Busy share over SHARED (median; min-max) | SHARED quiet | P1 red | P2 red |
+|---|---|---|---|---|---|
+| fixed (1468) | 00:10:28-00:32:34 | 0.838; 0.624-0.923 | **30 of 30** | **30 of 30** | **30 of 30** |
+| fresh (20261224) | 00:33:20-00:55:34 | 0.619; 0.388-0.890 | **30 of 30** | **30 of 30** | **30 of 30** |
+
+Reported, deciding nothing:
+
+| Arm | Ratio to P1, lowest / median (fixed; fresh) | Slowest publish (fixed; fresh) | Deferred total (fixed; fresh) | Fell back total (fixed; fresh) | Clauses missed |
+|---|---|---|---|---|---|
+| SHARED | 5.00 / 6.62; 3.41 / 7.50 | 1.427 s; 1.214 s | 0; 0 | 0; 0 | none |
+| P1 | 1.00 / 1.00; 1.00 / 1.00 | 2.818 s; 4.943 s | 257; 238 (every repetition) | 0; 0 | deferred, relative |
+| P2 | 1.39 / 1.85; 1.29 / 2.00 | 1.345 s; 1.991 s | 0; 0 | 521; 500 (every repetition) | fell_back (all); relative also in 1 and 3 reps |
+
+- **Today's J5 (10x) on the same healthy SHARED readings:** quiet in 1 of 30 (fixed) and 4 of 30 (fresh). O3 was
+  quiet in 60 of 60.
+- **The relative leg alone would have passed P2** in 29 of 30 and 27 of 30 repetitions. P2 is caught by fell_back,
+  as section 3.2 found in-sample.
+- **The latency leg caught nothing.** It is idle, as section 3.2 said: every arm's slowest publish was under 5 s
+  against 90 s.
+- **Prediction, against the result.** O3 held in both runs: TRUE. SHARED's lowest ratio fell between 2 and 4 in the
+  fresh run (3.41) but not in the fixed one (5.00). Slowest publish under 3 s: TRUE for SHARED. P1 was red on deferred
+  in every repetition: TRUE. P2 was red on fell back in every repetition and passed 1.5x in most: TRUE. The carried
+  risk, a healthy repetition under 1.5x, did not land; the lowest healthy ratio in 120 busy readings is now 2.71
+  (step 1b).
+- **Records:** `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json` (sha256 d79c3c586bcb) and
+  `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json` (cff6a7aa80b9). Consoles:
+  `research/cl1468/gate_run_r3_seed1468.txt` and `research/cl1468/gate_run_r3_seed20261224.txt`.
+
+**What this finds.** On the busy machine, a J5 re-based on what the estate needs (nothing lost, nothing written in
+place, the slowest publish well inside the tightest reader's poll) told the build from both ways of undoing the fix
+in every one of 180 arm readings. The 10x bar it replaces was quiet on 5 of 60 healthy readings.
+
+**Recommendation for Hussain's ask (R-CL1468-3): O3.** J5 becomes "SHARED defers 0 and falls back 0, lands at least 1
+publish, its slowest publish lands within 90 s, and it lands at least 1.5x the plain way's publishes". 90 s is the
+900 s cross-asset cadence divided by 10, a margin chosen a priori. 1.5x is derived from data: the lowest of 120 busy
+readings is 2.71, and the fix undone reads 1.00; 1.5 is that rounded down.
+
+On his ruling, the build is:
+- J5's line in `scripts/mc_cl351_cache_pair_journal.py`;
+- a fell-back count in `arm_shared`;
+- P2 scored against J5 beside its J4 use.
+
+Kept out of this ask: whether J5 leaves `release_gates.SOLO_GATES`. That is a separate step after the ruling
+(section 3.3).
+
+**Simulation leg:** scripts/mc_rcl1468_3_j5_absolute.py
+
+**Agreement:** the three legs agree, and the runs bore out the step-3 analysis.
+- The code (step 1: the estate publishes about once per series per day and reads at 900 s at the tightest) puts the
+  need three orders of magnitude below what any arm achieves.
+- The measurements (step 1b, and both runs here) show that loss and in-place writes, not speed, separate the build
+  from the fix undone.
+- The sources favour a bar from need over one taken from current performance (step 2, sources 1-3). The one source
+  that argues the other way (Daly, source 5: any fixed bar on a noisy reading misfires) bears on the relative leg. That
+  is why the leg stays light and never decides alone: on its own it passed P2 in 56 of 60 repetitions.
+
+Two points of disagreement stay open:
+- No source gives either margin. Both margins are ours, stated with their bases.
+- The latency leg is need-derived but idle on every plant. It guards against a hang, which no plant produced.
+
+### 5.1 The graded legs, in the grade-first form R-24 (c) reads (the sources of section 2, restated, none new)
+
+| Grade | Source (read in full in section 2; bytes and sha256 there) | Bears on the result |
+|---|---|---|
+| A | Daly et al., change-point detection in CI, ICPE '20 (peer-reviewed, not replicated) | a fixed bar on a noisy reading misfires: the side that argued the other way; it is why the relative leg is light and never decides alone |
+| B | Jones, Wilkes, Murphy & Smith, "Service Level Objectives", SRE book ch. 4 (Google, sells cloud services) | the bar from what readers need, read at the tail, not the mean |
+| B | Alvidrez, "Embracing Risk", SRE book ch. 3 (Google, as above) | no more reliable than needed: J5's 10x measured far past the need |
+| B | Thurgood & Ferguson, "Implementing SLOs", SRE Workbook ch. 2 (Google, as above) | against a bar from current performance, which the 10x ratio is |
+| B | Tene, wrk2 README (Azul Systems, sells JVMs and latency tooling) | a closed-loop writer's latency is a floor; the 90 s bound sits 18x over the slowest reading (4.94 s, P1, fresh run) and 63x over SHARED's slowest (1.43 s) |
+| C | bheisler, "Are Benchmarks From Cloud CI Services Reliable?" (sells nothing; one practitioner's runs) | relative comparisons on shared machines swing widely: not leaned on |

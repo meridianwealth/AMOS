@@ -1,0 +1,5 @@
+R-CL1468-3 step 4 results (session A4, F118 / CL-1468): O3 HOLDS in both runs of the trial gate 1cfe5b35 against the pre-registration 42ea6eca: fixed seed 1468 and fresh seed 20261224, 30 reps each on the busy machine (busy share median 0.838, 0.619). SHARED quiet 60/60; P1 (plain readers) red 60/60 on deferred; P2 (in place) red 60/60 on fell back. Today's 10x J5 was quiet on 5 of the same 60 healthy readings. Recommendation for the ask: O3 (deferred 0, fell back 0, >= 1 publish, slowest <= 90 s, >= 1.5x the plain way). J5 and its gate unchanged until ruled. Records under artifacts/mc_rcl1468_3_j5_absolute/.
+
+Tests: none run (research and gate records; the gate run is the test).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

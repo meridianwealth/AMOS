@@ -1,0 +1,20 @@
+  landing turn WAIT A4 safe_commit: 30 s; held by pid 36900 A2 safe_commit since 2026-12-24T00:05:24Z
+  landing turn TAKEN after 38 s
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 477db65ba
+  research/R-CL1468-3-j5-absolute-bar-four-steps.md  +74 -0  from worktree
+    bytes 6,149 -> 14,271, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/commit_msg_r3_s2.txt  +5 -0  from worktree
+    bytes 0 -> 731, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/measure_r3.py  +126 -0  from worktree  touches <docstring>, <imports>, _q, _summ, _timed_lock, _timed_write, main, module::<assign>, module::REPO, module::__main__, module::_rec, module::_tl, one  [new: <docstring>, <imports>, _q, _summ, _timed_lock, _timed_write, main, module::<assign>, module::REPO, module::__main__, module::_rec, module::_tl, one]
+    bytes 0 -> 5,051, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/measure_r3_2026-12-24.json  +1327 -0  from worktree
+    bytes 0 -> 26,563, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/measure_r3_2026-12-24.txt  +30 -0  from worktree
+    bytes 0 -> 21,314, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 614e753a760fc2567c68b1c76bdca570227dd7bb on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 614e753a7
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.md: MERGED
+  shared tree research/cl1468/commit_msg_r3_s2.txt: CREATED
+  shared tree research/cl1468/measure_r3.py: CREATED
+  shared tree research/cl1468/measure_r3_2026-12-24.json: CREATED
+  shared tree research/cl1468/measure_r3_2026-12-24.txt: CREATED

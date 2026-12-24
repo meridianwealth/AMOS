@@ -1,0 +1,7 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3645aec08
+  scripts/mc_rcl1468_3_j5_absolute.py  +168 -0  from worktree  touches <docstring>, <imports>, _arm_reading, _timed_lock, _timed_write, decide, main, module::<assign>, module::FIXED_SEED, module::LAT_MAX_S, module::PREREG, module::R24, module::REL_MIN, module::REPO, module::REPS, module::SECS, module::__main__, module::_pubs, module::_tl, o3, one_rep  [new: <docstring>, <imports>, _arm_reading, _timed_lock, _timed_write, decide, main, module::<assign>, module::FIXED_SEED, module::LAT_MAX_S, module::PREREG, module::R24, module::REL_MIN, module::REPO, module::REPS, module::SECS, module::__main__, module::_pubs, module::_tl, o3, one_rep]
+    bytes 0 -> 7,501, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 31.2 s
+COMMITTED 1cfe5b35e933ae4d9d1db3c3698cfe80bb3e1246 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 1cfe5b35e
+  shared tree scripts/mc_rcl1468_3_j5_absolute.py: CREATED

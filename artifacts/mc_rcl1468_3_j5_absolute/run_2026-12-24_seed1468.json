@@ -1,0 +1,1297 @@
+{
+ "R24": {
+  "green": [
+   "SHARED, the build (mc_cl351_cache_pair_journal.arm_shared): QUIET on O3 in every repetition"
+  ],
+  "red": [
+   "P1, the readers back to plain (kill_trial.arm_contend_journal 'defer'): RED on O3 in every repetition",
+   "P2, the in-place fallback (kill_trial.arm_contend_journal 'in_place'): RED on O3 in every repetition"
+  ],
+  "same_path": "all three arms publish the same 120,000-row cache pair under pair_lock through durable_replace.write_texts, 15 s each, in one repetition; only the readers' open and if_refused differ, and every arm is scored by the same O3 rule from the same wrapped result codes",
+  "seeds": {
+   "fixed": [
+    1468
+   ],
+   "fresh": "--seed N, any integer (reorders the arms in each repetition)"
+  }
+ },
+ "gate": "mc_rcl1468_3_j5_absolute",
+ "lat_max_s": 90.0,
+ "per_arm": {
+  "P1": {
+   "deferred": 257,
+   "fell_back": 0,
+   "misses": [
+    "deferred",
+    "relative"
+   ],
+   "quiet": 0,
+   "ratio_median": 1.0,
+   "ratio_min": 1.0,
+   "red": 30,
+   "slowest_s": 2.8177
+  },
+  "P2": {
+   "deferred": 0,
+   "fell_back": 521,
+   "misses": [
+    "fell_back",
+    "relative"
+   ],
+   "quiet": 0,
+   "ratio_median": 1.846,
+   "ratio_min": 1.385,
+   "red": 30,
+   "slowest_s": 1.3451
+  },
+  "SHARED": {
+   "deferred": 0,
+   "fell_back": 0,
+   "misses": [],
+   "quiet": 30,
+   "ratio_median": 6.615,
+   "ratio_min": 5.0,
+   "red": 0,
+   "slowest_s": 1.4266
+  }
+ },
+ "prereg": "42ea6eca (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4)",
+ "rel_min": 1.5,
+ "reps": 30,
+ "rows": [
+  {
+   "P1": {
+    "busy_share": 0.84,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.6928
+   },
+   "P2": {
+    "busy_share": 0.905,
+    "deferred": 0,
+    "fell_back": 17,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 2.2,
+    "slowest_s": 0.8799
+   },
+   "SHARED": {
+    "busy_share": 0.836,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 68,
+    "ratio": 6.8,
+    "slowest_s": 1.4266
+   },
+   "at_utc": "2026-12-24T00:10:28Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 0
+  },
+  {
+   "P1": {
+    "busy_share": 0.896,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 2.0189
+   },
+   "P2": {
+    "busy_share": 0.798,
+    "deferred": 0,
+    "fell_back": 14,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 2.556,
+    "slowest_s": 0.8912
+   },
+   "SHARED": {
+    "busy_share": 0.849,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 74,
+    "ratio": 8.222,
+    "slowest_s": 0.7114
+   },
+   "at_utc": "2026-12-24T00:11:13Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 1
+  },
+  {
+   "P1": {
+    "busy_share": 0.893,
+    "deferred": 6,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 2.8177
+   },
+   "P2": {
+    "busy_share": 0.782,
+    "deferred": 0,
+    "fell_back": 13,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 1.9,
+    "slowest_s": 1.3412
+   },
+   "SHARED": {
+    "busy_share": 0.814,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 7.6,
+    "slowest_s": 0.9821
+   },
+   "at_utc": "2026-12-24T00:11:59Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 2
+  },
+  {
+   "P1": {
+    "busy_share": 0.782,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 2.681
+   },
+   "P2": {
+    "busy_share": 0.796,
+    "deferred": 0,
+    "fell_back": 11,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 1.583,
+    "slowest_s": 1.3451
+   },
+   "SHARED": {
+    "busy_share": 0.796,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 66,
+    "ratio": 5.5,
+    "slowest_s": 1.2132
+   },
+   "at_utc": "2026-12-24T00:12:46Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 3
+  },
+  {
+   "P1": {
+    "busy_share": 0.835,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 2.5152
+   },
+   "P2": {
+    "busy_share": 0.845,
+    "deferred": 0,
+    "fell_back": 13,
+    "misses": [
+     "fell_back",
+     "relative"
+    ],
+    "publishes": 18,
+    "ratio": 1.385,
+    "slowest_s": 1.3342
+   },
+   "SHARED": {
+    "busy_share": 0.911,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 77,
+    "ratio": 5.923,
+    "slowest_s": 0.7317
+   },
+   "at_utc": "2026-12-24T00:13:31Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 4
+  },
+  {
+   "P1": {
+    "busy_share": 0.929,
+    "deferred": 11,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 1.602
+   },
+   "P2": {
+    "busy_share": 0.862,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 1.615,
+    "slowest_s": 1.1194
+   },
+   "SHARED": {
+    "busy_share": 0.853,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 77,
+    "ratio": 5.923,
+    "slowest_s": 0.8719
+   },
+   "at_utc": "2026-12-24T00:14:17Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 5
+  },
+  {
+   "P1": {
+    "busy_share": 0.825,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 1.4982
+   },
+   "P2": {
+    "busy_share": 0.851,
+    "deferred": 0,
+    "fell_back": 17,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 21,
+    "ratio": 1.909,
+    "slowest_s": 0.9551
+   },
+   "SHARED": {
+    "busy_share": 0.836,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 80,
+    "ratio": 7.273,
+    "slowest_s": 0.8395
+   },
+   "at_utc": "2026-12-24T00:15:03Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 6
+  },
+  {
+   "P1": {
+    "busy_share": 0.829,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 1.2711
+   },
+   "P2": {
+    "busy_share": 0.852,
+    "deferred": 0,
+    "fell_back": 15,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 1.538,
+    "slowest_s": 1.1795
+   },
+   "SHARED": {
+    "busy_share": 0.859,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 5.846,
+    "slowest_s": 0.7688
+   },
+   "at_utc": "2026-12-24T00:15:48Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 7
+  },
+  {
+   "P1": {
+    "busy_share": 0.872,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 1.5749
+   },
+   "P2": {
+    "busy_share": 0.826,
+    "deferred": 0,
+    "fell_back": 15,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 1.818,
+    "slowest_s": 1.3081
+   },
+   "SHARED": {
+    "busy_share": 0.865,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 6.909,
+    "slowest_s": 0.6362
+   },
+   "at_utc": "2026-12-24T00:16:34Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 8
+  },
+  {
+   "P1": {
+    "busy_share": 0.833,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 10,
+    "ratio": 1.0,
+    "slowest_s": 1.0294
+   },
+   "P2": {
+    "busy_share": 0.865,
+    "deferred": 0,
+    "fell_back": 15,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 19,
+    "ratio": 1.9,
+    "slowest_s": 1.0356
+   },
+   "SHARED": {
+    "busy_share": 0.869,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 80,
+    "ratio": 8.0,
+    "slowest_s": 0.7669
+   },
+   "at_utc": "2026-12-24T00:17:19Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 9
+  },
+  {
+   "P1": {
+    "busy_share": 0.905,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 8,
+    "ratio": 1.0,
+    "slowest_s": 1.2744
+   },
+   "P2": {
+    "busy_share": 0.887,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 3.0,
+    "slowest_s": 0.8775
+   },
+   "SHARED": {
+    "busy_share": 0.916,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 74,
+    "ratio": 9.25,
+    "slowest_s": 1.1302
+   },
+   "at_utc": "2026-12-24T00:18:06Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 10
+  },
+  {
+   "P1": {
+    "busy_share": 0.863,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 9,
+    "ratio": 1.0,
+    "slowest_s": 1.4488
+   },
+   "P2": {
+    "busy_share": 0.885,
+    "deferred": 0,
+    "fell_back": 17,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 2.556,
+    "slowest_s": 0.8379
+   },
+   "SHARED": {
+    "busy_share": 0.923,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 95,
+    "ratio": 10.556,
+    "slowest_s": 0.4216
+   },
+   "at_utc": "2026-12-24T00:18:51Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 11
+  },
+  {
+   "P1": {
+    "busy_share": 0.802,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.9587
+   },
+   "P2": {
+    "busy_share": 0.846,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 2.0,
+    "slowest_s": 1.0724
+   },
+   "SHARED": {
+    "busy_share": 0.838,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 88,
+    "ratio": 7.333,
+    "slowest_s": 0.4775
+   },
+   "at_utc": "2026-12-24T00:19:37Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 12
+  },
+  {
+   "P1": {
+    "busy_share": 0.898,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.1447
+   },
+   "P2": {
+    "busy_share": 0.895,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 1.833,
+    "slowest_s": 0.9694
+   },
+   "SHARED": {
+    "busy_share": 0.896,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 96,
+    "ratio": 8.0,
+    "slowest_s": 0.4209
+   },
+   "at_utc": "2026-12-24T00:20:22Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 13
+  },
+  {
+   "P1": {
+    "busy_share": 0.871,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 14,
+    "ratio": 1.0,
+    "slowest_s": 2.0714
+   },
+   "P2": {
+    "busy_share": 0.898,
+    "deferred": 0,
+    "fell_back": 20,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 1.643,
+    "slowest_s": 1.1382
+   },
+   "SHARED": {
+    "busy_share": 0.882,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 85,
+    "ratio": 6.071,
+    "slowest_s": 0.9682
+   },
+   "at_utc": "2026-12-24T00:21:08Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 14
+  },
+  {
+   "P1": {
+    "busy_share": 0.876,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 2.3186
+   },
+   "P2": {
+    "busy_share": 0.868,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.846,
+    "slowest_s": 0.7068
+   },
+   "SHARED": {
+    "busy_share": 0.859,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 82,
+    "ratio": 6.308,
+    "slowest_s": 0.6797
+   },
+   "at_utc": "2026-12-24T00:21:54Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 15
+  },
+  {
+   "P1": {
+    "busy_share": 0.846,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 0.3838
+   },
+   "P2": {
+    "busy_share": 0.843,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 26,
+    "ratio": 2.364,
+    "slowest_s": 0.7669
+   },
+   "SHARED": {
+    "busy_share": 0.843,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 93,
+    "ratio": 8.455,
+    "slowest_s": 0.6089
+   },
+   "at_utc": "2026-12-24T00:22:40Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 16
+  },
+  {
+   "P1": {
+    "busy_share": 0.875,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 11,
+    "ratio": 1.0,
+    "slowest_s": 2.6793
+   },
+   "P2": {
+    "busy_share": 0.842,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.273,
+    "slowest_s": 0.8475
+   },
+   "SHARED": {
+    "busy_share": 0.909,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 6.909,
+    "slowest_s": 0.8038
+   },
+   "at_utc": "2026-12-24T00:23:26Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 17
+  },
+  {
+   "P1": {
+    "busy_share": 0.728,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 14,
+    "ratio": 1.0,
+    "slowest_s": 1.776
+   },
+   "P2": {
+    "busy_share": 0.754,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 22,
+    "ratio": 1.571,
+    "slowest_s": 1.1031
+   },
+   "SHARED": {
+    "busy_share": 0.809,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 70,
+    "ratio": 5.0,
+    "slowest_s": 0.7576
+   },
+   "at_utc": "2026-12-24T00:24:11Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 18
+  },
+  {
+   "P1": {
+    "busy_share": 0.758,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 14,
+    "ratio": 1.0,
+    "slowest_s": 1.1937
+   },
+   "P2": {
+    "busy_share": 0.76,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 23,
+    "ratio": 1.643,
+    "slowest_s": 0.9925
+   },
+   "SHARED": {
+    "busy_share": 0.843,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 76,
+    "ratio": 5.429,
+    "slowest_s": 0.7654
+   },
+   "at_utc": "2026-12-24T00:24:57Z",
+   "order": [
+    "P2",
+    "P1",
+    "SHARED"
+   ],
+   "rep": 19
+  },
+  {
+   "P1": {
+    "busy_share": 0.791,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.8698
+   },
+   "P2": {
+    "busy_share": 0.835,
+    "deferred": 0,
+    "fell_back": 16,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 20,
+    "ratio": 1.667,
+    "slowest_s": 1.1632
+   },
+   "SHARED": {
+    "busy_share": 0.799,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 71,
+    "ratio": 5.917,
+    "slowest_s": 0.7342
+   },
+   "at_utc": "2026-12-24T00:25:43Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 20
+  },
+  {
+   "P1": {
+    "busy_share": 0.706,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 2.1417
+   },
+   "P2": {
+    "busy_share": 0.721,
+    "deferred": 0,
+    "fell_back": 17,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.846,
+    "slowest_s": 0.8821
+   },
+   "SHARED": {
+    "busy_share": 0.729,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 82,
+    "ratio": 6.308,
+    "slowest_s": 0.855
+   },
+   "at_utc": "2026-12-24T00:26:28Z",
+   "order": [
+    "SHARED",
+    "P2",
+    "P1"
+   ],
+   "rep": 21
+  },
+  {
+   "P1": {
+    "busy_share": 0.652,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 14,
+    "ratio": 1.0,
+    "slowest_s": 1.1937
+   },
+   "P2": {
+    "busy_share": 0.687,
+    "deferred": 0,
+    "fell_back": 22,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.714,
+    "slowest_s": 0.8451
+   },
+   "SHARED": {
+    "busy_share": 0.689,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 75,
+    "ratio": 5.357,
+    "slowest_s": 0.8221
+   },
+   "at_utc": "2026-12-24T00:27:15Z",
+   "order": [
+    "SHARED",
+    "P1",
+    "P2"
+   ],
+   "rep": 22
+  },
+  {
+   "P1": {
+    "busy_share": 0.664,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 1.6649
+   },
+   "P2": {
+    "busy_share": 0.685,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.846,
+    "slowest_s": 0.9043
+   },
+   "SHARED": {
+    "busy_share": 0.728,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 84,
+    "ratio": 6.462,
+    "slowest_s": 0.458
+   },
+   "at_utc": "2026-12-24T00:28:00Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 23
+  },
+  {
+   "P1": {
+    "busy_share": 0.811,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 0.7975
+   },
+   "P2": {
+    "busy_share": 0.751,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.846,
+    "slowest_s": 0.8847
+   },
+   "SHARED": {
+    "busy_share": 0.797,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 86,
+    "ratio": 6.615,
+    "slowest_s": 0.5796
+   },
+   "at_utc": "2026-12-24T00:28:46Z",
+   "order": [
+    "P1",
+    "SHARED",
+    "P2"
+   ],
+   "rep": 24
+  },
+  {
+   "P1": {
+    "busy_share": 0.684,
+    "deferred": 10,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.0293
+   },
+   "P2": {
+    "busy_share": 0.685,
+    "deferred": 0,
+    "fell_back": 19,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.083,
+    "slowest_s": 0.8808
+   },
+   "SHARED": {
+    "busy_share": 0.698,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 78,
+    "ratio": 6.5,
+    "slowest_s": 0.5958
+   },
+   "at_utc": "2026-12-24T00:29:32Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 25
+  },
+  {
+   "P1": {
+    "busy_share": 0.673,
+    "deferred": 7,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 2.2867
+   },
+   "P2": {
+    "busy_share": 0.637,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.083,
+    "slowest_s": 0.962
+   },
+   "SHARED": {
+    "busy_share": 0.681,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 78,
+    "ratio": 6.5,
+    "slowest_s": 0.773
+   },
+   "at_utc": "2026-12-24T00:30:17Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 26
+  },
+  {
+   "P1": {
+    "busy_share": 0.726,
+    "deferred": 11,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 13,
+    "ratio": 1.0,
+    "slowest_s": 0.7258
+   },
+   "P2": {
+    "busy_share": 0.586,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 1.846,
+    "slowest_s": 0.7211
+   },
+   "SHARED": {
+    "busy_share": 0.624,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 75,
+    "ratio": 5.769,
+    "slowest_s": 0.6737
+   },
+   "at_utc": "2026-12-24T00:31:03Z",
+   "order": [
+    "P2",
+    "SHARED",
+    "P1"
+   ],
+   "rep": 27
+  },
+  {
+   "P1": {
+    "busy_share": 0.726,
+    "deferred": 9,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 2.036
+   },
+   "P2": {
+    "busy_share": 0.641,
+    "deferred": 0,
+    "fell_back": 21,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 24,
+    "ratio": 2.0,
+    "slowest_s": 0.8149
+   },
+   "SHARED": {
+    "busy_share": 0.642,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 101,
+    "ratio": 8.417,
+    "slowest_s": 0.3601
+   },
+   "at_utc": "2026-12-24T00:31:48Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 28
+  },
+  {
+   "P1": {
+    "busy_share": 0.585,
+    "deferred": 8,
+    "fell_back": 0,
+    "misses": [
+     "deferred",
+     "relative"
+    ],
+    "publishes": 12,
+    "ratio": 1.0,
+    "slowest_s": 1.8783
+   },
+   "P2": {
+    "busy_share": 0.599,
+    "deferred": 0,
+    "fell_back": 18,
+    "misses": [
+     "fell_back"
+    ],
+    "publishes": 25,
+    "ratio": 2.083,
+    "slowest_s": 0.8791
+   },
+   "SHARED": {
+    "busy_share": 0.686,
+    "deferred": 0,
+    "fell_back": 0,
+    "misses": [],
+    "publishes": 80,
+    "ratio": 6.667,
+    "slowest_s": 0.5698
+   },
+   "at_utc": "2026-12-24T00:32:34Z",
+   "order": [
+    "P1",
+    "P2",
+    "SHARED"
+   ],
+   "rep": 29
+  }
+ ],
+ "secs": 15.0,
+ "seed": 1468,
+ "verdict": "O3 HOLDS"
+}
