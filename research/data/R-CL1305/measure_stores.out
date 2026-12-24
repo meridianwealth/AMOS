@@ -1,0 +1,7 @@
+cross-rule records {('FAILED', 'GATE'): 1462, ('PASSED', 'GATE'): 76} FAILED 1462 stronger model in pool 1401 p/level<=2 54 <=4 150
+2026-W47 m 116 pi0 0.759 est non-null 28.0
+2026-W48 m 87 pi0 0.943 est non-null 5.0
+2026-W49 m 52 pi0 0.923 est non-null 4.0
+2026-W50 m 55 pi0 0.764 est non-null 13.0
+2026-W51 m 43 pi0 0.419 est non-null 25.0
+2026-W52 m 3 pi0 0.0 est non-null 3.0
