@@ -1,6 +1,6 @@
 # R-CL1186-1 — may the release gate compare against a base side that ran only part of its suite? (F352-RELEASE-GATE-KEPT-KINDS, session A8, worktree wt-A8, 2026-12-24)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Row CL-1186 (vault `05-build/open-items.md`; audit R06, W02.03 / W02.04). Moved into F352 by A4 on
 2026-12-21 as a kept kind under addendum 1798 ("live orders or money, order path": the release gate decides
@@ -168,4 +168,69 @@ branch, and the installed versions were checked here afterwards: pytest 9.0.3 an
    report at least 65 items; a collection error is exit 2. The mechanism stays unknown (D2); K3 does not
    depend on it.
 
-Step 3 refines K1-K4 and recommends; step 4 pre-registers and runs the gate.
+## 8. Step 3: options refined, and the recommendation
+
+### 8.1 The options after the sources
+
+- **K0 status quo.** A partial side with GREEN items reads PASS (6.2) and a plain adopt takes it. Dropped.
+- **K1 display.** The printed gate line carries the comparison's own status and both sides' collected
+  (and, under K3, enumerated) counts. Dropped as a remedy alone (6.3), KEPT as a part of every remedy:
+  0ba5bb7's UNGATED was hidden behind the mc gates' FAIL.
+- **K2 the base commit's own earlier count, tolerance t.** No source supplies t (7, point 3); the census
+  shows drift of +1 between builds of one commit (6.1); no reference exists for the first release's
+  commit. Refined to **K2' ADVISORY**: record the base side's count beside the base release's stamped
+  candidate count, and print the gap; never a verdict. It costs nothing and gives the adopting human a
+  second, independent reading.
+- **K3 the same-call witness.** Refined to **K3'**: in `run_compared`, before each side's run, the same
+  side's `--collect-only -q` with the SAME argv and deselections (the pool's, plus the serial tail's
+  enumeration), read as a set of distinct node ids; after the run, a side whose REPORTED distinct ids
+  (`len(outcomes)`, already keyed by id) are fewer than its ENUMERATED ids reads **INCOMPLETE**, the
+  comparison's existing word for a side that did not finish (CL-366's rule extended from "no result file"
+  to "a result file short of its own enumeration"), with the shortfall's count and its first 20 ids. Both
+  sides are witnessed: a short candidate today reads FAIL with every unreached item MISSING, which is a
+  refusal for the wrong reason. An enumeration that itself fails (exit not 0) is recorded and the side
+  reads INCOMPLETE (no witness, no comparison). A witness that over-reports (reported ids not in the
+  enumeration, row 6's process variation) is NAMED and does not move the status: only a shortfall does.
+- **K4 a ratio against the candidate.** Healthy ratios fell to 0.840 (6.1); no source supplies r. Dropped.
+
+### 8.2 RECOMMENDATION: K3' + K1 + K2' (advisory)
+
+K3' decides, K1 makes the decision visible on the line Hussain reads, K2' is a second reading that never
+decides. **What it does that the check does not require:** it witnesses the CANDIDATE too, so a truncated
+candidate reads INCOMPLETE rather than a FAIL listing thousands of false regressions; it records the
+shortfall's ids, so the next partial side names where the run stopped (the evidence D2 lacked); and it
+adds no tunable number.
+
+What it does not do: it does not explain or prevent the truncation (D2 stays open), and `--interim`
+still adopts an INCOMPLETE gate as today (ruled path, untouched). It does not change CL-422's rule (a
+NEW item never moves the status) or CL-370's regression definition.
+
+### 8.3 Break-test before adopting (addendum 411's seven items)
+
+1. **Reused holdout.** 0ba5bb7 found the defect; step 4's gate must not be scored on it alone. Its worlds
+   plant truncation at many points (from 0.07% to 99.9% of the suite), on either side, with and without a
+   regression in the unreached part, and healthy worlds with id variation and +1 / -1 count drift.
+2. **Hindsight labels.** The planted truth (truncated or not) is fixed by construction before the
+   verdict is read; the gate never infers it from the outcome.
+3. **Small N per cell.** One real incident and nine real comparisons. The gate's verdict rests on planted
+   worlds, at least 60 per cell (the count A4's R-CL1468-3 gate used, chosen a priori for comparability),
+   reported per cell.
+4. **Uncounted trials.** Five options (K0-K4) and three refinements (K2', K3', K1) counted here; the gate
+   scores K0, K2 (t = 0, 1, 10), K3', K4 (r = 0.84, 0.90) side by side, all pre-registered.
+5. **Cost differences.** K3' adds one collect-only pass per side: 38 s for 21,214 items (6.3), about 76 s
+   per gate against base runs of 693 to 9,909 s. K1, K2': none.
+6. **A settled ruling it re-opens.** CL-370 (R-CL244-12, ruled addendum 869) defines the comparison and
+   CL-366's INCOMPLETE word. K3' extends INCOMPLETE's scope from "no result file" to "short of its own
+   enumeration": an extension of a ruled rule's scope, which is why this goes to Hussain rather than being
+   self-resolved. It re-opens no clause: the regression, FLAKY, UNSTABLE and blind-spot rules are unchanged.
+7. **An existing module it duplicates.** `tools/capability_inventory.py --check` for "collect-only",
+   "collect_only" and "partial run" matched nothing; "incomplete" matched modules for bar completeness,
+   fees, ledger staging, the live lane and promotion, none of which reads a test side's completeness.
+   `promotion.py`'s verdict judges failures against a carried list, not a base side, so it does not share
+   this hole (read 2026-12-24, its `Verdict` and `accepted_problems`). No grep of the code found any
+   `collect-only` call. K3' lives in `suite_compare`, the owner, and duplicates nothing.
+
+Nothing broke that could not be made honest; K2 and K4 were dropped as deciders (no sourced number), K2'
+kept advisory.
+
+Step 4 pre-registers the gate (committed alone), then runs it.
