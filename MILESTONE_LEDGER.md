@@ -135313,3 +135313,63 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/health/host_clock.py` (new); `adaptive_apex/alerts/rules.py`; `adaptive_apex/alerts/wording.py`; `scripts/loop_alerts.py`; `scripts/mc_cl1288_host_clock.py` (new); `tests/test_cl1288_host_clock.py` (new); `research/R-CL1288-host-clock.md` (new); `research/data/R-CL1288/`; vault `05-build/open-items.md` (CL-1288 cell); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2057 — CL-1691 BUILT: creation's no-learning control now steps down its tiers by R, as Hussain ruled in addendum 2048 (rho_min 1.25, fresh evidence for each step, judge reach reported only), and HARMS or below-expectation pages him (F283, session A2, worktree wt-A2; 2026-12-24)
+
+*Session A2, worktree wt-A2. This builds the LEFTOVERS line of addendum 2048: the fresh-evidence variant registered and run as its own gate, then R built in `learning_control`.*
+
+**THE GAP (R3).** The control ran at a constant 0.35 (`hunt_allocation.CONTROL_SHARE`, addendum 2045). Nothing read the two arms' finds as evidence, so no tier could ever move, and a learner doing harm would show up only as a number in a report nobody is paged about.
+
+**THE VARIANT, REGISTERED AND RUN FIRST.** `research/R-CL1652-2-weekly-tier-rule.md` section 6 (7d28a591, committed alone). Gate `scripts/mc_r_cl1652_2_restart.py` (d397bcaf, committed alone; it imports section 4's gate pinned by blob 9c8cedda). Results are section 7 (2af2eccb), and the record is `artifacts/R-CL1652-2/restart_gate.json`. **PASS on seeds 1652, 2039 and 20261224.**
+- (a1) A fresh step product meets(1.25) in at most 0.018 of replicates at every tier's share, under rho 1 and rho 1.25. The bound is 0.0355.
+- (a2) Under W0 the standing product reads WORKS at most 0.021 and HARMS at most 0.018, and any step is taken at most 0.004.
+- (b) The RED is caught. The carried-over rule falls to the floor within 4 weeks of its first step in 0.93 to 0.94 of stepped replicates; R-B never does.
+- At today's 0.222 finds a week, the first step comes inside three years in 0.37 of replicates at rho 5. No replicate takes a second step.
+
+**WHAT IS BUILT** (42f9c897).
+- `learning_control`: `find_factor`, `EProcess` and `next_tier` are moved UNCHANGED from the section 4 gate; a test pins the source text equal.
+  - The constants come with their basis. TIERS 0.35 is Hussain's (2039); 0.20, 0.10 and 0.05 were chosen a priori. RHO_GRID was chosen a priori. ALPHA_SIDE is ALPHA split two ways. RHO_MIN = 1.25 is Hussain's (2048).
+  - `tier_state(progress_rows, on=)` is R-B on the progress record alone. It reads completed ISO weeks before `on` only, never the wall clock (S8).
+  - Each find's learned share is its own sweep's share of tagged looks. A one-arm sweep's finds are counted as uninformative.
+  - The step product restarts at every step. The standing product is never restarted: it reports WORKS, and its HARMS and below-expectation reads go into `to_hussain`.
+  - The judge-reach read runs on the same engine, with `moves_tier: False`.
+  - `weekly_report(rows, on=)` carries the rule, and its verdict is the standing product's.
+- `hunt_allocation.control_share_now(rows, on=)` returns the share and the tier block.
+- `scripts/loop_background.py`:
+  - The sweep runs at that share in place of the constant and writes `control_tier` on its plan.
+  - An unreadable tier runs the start tier 0.35, and the plan says so.
+  - A learned row's tag now names its sweep (`tick`), as a control row's already did.
+- `alerts/rules.py` `learning_control_reads`, worded for the phone in `alerts/wording.py`, polled by `evaluate`:
+  - It reads the newest plan's `control_tier` and raises one P1 per HARMS or BELOW_EXPECTATION read.
+  - The alert is keyed on the read and its finds, so new evidence pages again and an unchanged read does not.
+  - Component 50 (H32's). No tier moves on these reads; whether the learner is switched off is his.
+
+**WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE.** Every tier is recomputable from the progress store alone: the rule keeps no state of its own that could drift from the record. Harm reaches him on his phone, not only in a report. The judge-reach read is computed and shown but structurally cannot move a tier.
+
+**MEASURED ON THIS TREE.** On the live `bg_progress.jsonl` (556,898 rows), `control_share_now(on=2026-12-24)` reads 0.35 with no tagged rows, because the control is not live until adoption. It takes 0.27 s. `learning_control_reads` on the live root says the newest plan carries no control tier (`research/data/R-CL1652-2/live_tier_read.txt`).
+
+**PROOF.**
+- Plants first: `tests/test_cl1691_tier_rule.py` (11) all FAIL on d397bcaf (`research/data/R-CL1652-2/plants_red_on_d397bcaf.txt`), and `tests/test_cl1691_harms_alert.py` (4) all FAIL on 2af2eccb. All 15 pass on the build.
+- Updated by function identity, each with a dated note:
+  - `tests/test_cl1652_live_control.py::test_the_sweep_draws_per_cell_tags_rows_and_records_the_spend` now pins the tier share, not the constant;
+  - `tests/test_cl1652_learning_control.py::test_unwired_nothing_on_the_sweep_path_imports_it` now names `rules.py`.
+  - Collected before 17, after 17.
+- Closure set `tools/suite_time.py select --base 9428b00d8 --paths <the 8 changed paths> --run --no-live -n 8` (test-select-5, 740 of 1,558 test files): 10,592 passed, 4 failed, 4 skipped, 1 xfailed, 1 error (`research/data/R-CL1652-2/closure_build.txt`).
+  - Two reds were mine: the new rule had no phone wording (`test_cl539`), and its tail read did not go through `jsonl_rows` (`test_cl544`). Both are fixed (`wording._learning`; `_newest_plan` uses `jsonl_rows.parse_lines`), and the rerun of those three files passed 39 of 39.
+  - The importer pin then also named `wording.py`. The focused set after that is 31 passed and 1 strict xfail (`plants_green_after.txt`).
+  - Two reds are peers', and were left as they are: `test_cl699` names `scripts/mc_cl1559_2_entries.py` (A3, bb2c074c), and `test_vault_path`'s census names `fold_claims.py:152` and `tests/test_cl1680_claim_path_spelling.py` (A12, df638708).
+  - The `test_adopt_authority` error did not repeat on rerun.
+  - The 70 live-state tests the lane deselects were run nowhere before landing.
+- `scripts/fix_blast.py --commit 42f9c897`: f1192fc9 -> 42f9c897 on 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (`research/data/R-CL1652-2/fix_blast_42f9c897.json`).
+
+**STATED LIMITS.**
+- It goes live only at the next release adoption (CL-244).
+- Finds in one sweep are drawn without replacement from its looks. At about one find a week among thousands of looks the gap is below what the gate can see; it is stated, not simulated (section 6).
+- At today's pace the tier will almost certainly stay at 0.35 for more than two years. The binding lever is the find rate, not the rule.
+- "Start with 1.25": a later change to rho_min restarts the products and is recorded as a new trial.
+
+RULINGS: none new. R, rho_min 1.25, fresh evidence per step and judge reach reported only are Hussain's (addendum 2048).
+
+LEFTOVERS: none for CL-1691.
+
+FILES. `adaptive_apex/health/learning_control.py`, `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/wording.py`, `tests/test_cl1691_tier_rule.py` (new), `tests/test_cl1691_harms_alert.py` (new), `tests/test_cl1652_live_control.py`, `tests/test_cl1652_learning_control.py`, `research/R-CL1652-2-weekly-tier-rule.md` (sections 6 and 7), `scripts/mc_r_cl1652_2_restart.py` (new), `artifacts/R-CL1652-2/restart_gate.json`, `research/data/R-CL1652-2/` (restart run, table, plants, live read, closure, fix_blast), `MILESTONE_LEDGER.md` (this addendum).
