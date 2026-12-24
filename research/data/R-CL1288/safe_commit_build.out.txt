@@ -1,0 +1,60 @@
+base: 87c19ee23 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on 87c19ee23, re-applied onto the line's 755b31a5f on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 755b31a5f
+  MILESTONE_LEDGER.md  +38 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-juq8ivjo\ledger-rebased
+    bytes 13,588,209 -> 13,595,301, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/rules.py  +34 -0  from worktree  touches <docstring>, digest, evaluate, host_clock  [new: host_clock]
+    bytes 100,514 -> 102,712, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/wording.py  +11 -1  from worktree  touches _host_clock, module::WORDED  [new: _host_clock]
+    bytes 14,771 -> 15,386, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/host_clock.py  +335 -0  from worktree  touches <docstring>, <imports>, _from_ntp, _measured, _segment, _slope, _to_ntp, _udp, assess, bound_at, combine, describe, module::<assign>, module::MAX_DELAY_S, module::MIN_SERVERS, module::P1, module::REFUSE_LIVE_NTP_ENV, module::SAMPLE_EVERY_S, module::SERVERS, module::STALE_S, module::STEP_S, module::STORE_REL, module::TIMEOUT_S, module::TOLERANCE_S, module::_NTP_EPOCH, observe, read, sntp_query, usable  [new: <docstring>, <imports>, _from_ntp, _measured, _segment, _slope, _to_ntp, _udp, assess, bound_at, combine, describe, module::<assign>, module::MAX_DELAY_S, module::MIN_SERVERS, module::P1, module::REFUSE_LIVE_NTP_ENV, module::SAMPLE_EVERY_S, module::SERVERS, module::STALE_S, module::STEP_S, module::STORE_REL, module::TIMEOUT_S, module::TOLERANCE_S, module::_NTP_EPOCH, observe, read, sntp_query, usable]
+    bytes 0 -> 17,449, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1288-host-clock.md  +232 -0  from worktree
+    bytes 0 -> 16,905, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/focused_run1.txt  +35 -0  from worktree
+    bytes 0 -> 2,469, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/focused_run2.txt  +8 -0  from worktree
+    bytes 0 -> 516, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/mc_gate_run1.txt  +24 -0  from worktree
+    bytes 0 -> 2,594, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/mc_gate_run2.txt  +24 -0  from worktree
+    bytes 0 -> 2,608, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/own_measurement_2026-12-24.txt  +24 -0  from worktree
+    bytes 0 -> 1,921, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/plants_built.txt  +1 -0  from worktree
+    bytes 0 -> 19, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/plants_on_head.txt  +7 -0  from worktree
+    bytes 0 -> 483, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/sntp_first_reading.py  +18 -0  from worktree  touches <imports>, module::<for>, module::NTP_DELTA, q  [new: <imports>, module::<for>, module::NTP_DELTA, q]
+    bytes 0 -> 940, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1288/verify_citations_2064.txt  +28 -0  from worktree
+    bytes 0 -> 1,069, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_alerts.py  +6 -0  from worktree  touches cycle
+    bytes 25,987 -> 26,378, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1288_host_clock.py  +199 -0  from worktree  touches <docstring>, <imports>, HostClock, main, module::DAYS, module::EPOCH, module::R24, module::T0, module::TOL, module::__main__, run, run_world, transport_for, true_offset, world  [new: <docstring>, <imports>, HostClock, main, module::DAYS, module::EPOCH, module::R24, module::T0, module::TOL, module::__main__, run, run_world, transport_for, true_offset, world]
+    bytes 0 -> 8,914, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1288_host_clock.py  +190 -0  from worktree  touches <docstring>, <imports>, Clock, _observe, fake_transport, module::EPOCH, module::NOW, test_a_newer_thin_reading_inside_tolerance_withholds_a_stale_page, test_a_reply_that_does_not_echo_our_transmit_does_not_vote, test_a_sync_starts_a_new_drift_segment, test_a_test_never_queries_a_real_server, test_bound_at_answers_an_audit_from_the_record, test_digest_carries_the_host_clock_line, test_drift_rate_and_hours_to_tolerance_reach_the_digest_line, test_green_twin_inside_tolerance_pages_nothing, test_loop_alerts_cycle_samples_the_host_clock, test_negative_offset_beyond_tolerance_pages_too, test_no_answer_at_all_is_a_row_on_the_record, test_one_falseticker_is_outvoted_not_averaged, test_red_plant_host_clock_beyond_tolerance_pages_p1, test_samples_at_most_hourly, test_stale_reading_is_a_diagnostic_and_never_pages, test_the_page_is_put_in_plain_words, test_the_rule_is_in_evaluate, test_thin_reading_is_kept_and_never_pages, test_tolerance_is_the_live_paths_not_a_new_number, test_unsynchronised_or_slow_servers_do_not_vote  [new: <docstring>, <imports>, Clock, _observe, fake_transport, module::EPOCH, module::NOW, test_a_newer_thin_reading_inside_tolerance_withholds_a_stale_page, test_a_reply_that_does_not_echo_our_transmit_does_not_vote, test_a_sync_starts_a_new_drift_segment, test_a_test_never_queries_a_real_server, test_bound_at_answers_an_audit_from_the_record, test_digest_carries_the_host_clock_line, test_drift_rate_and_hours_to_tolerance_reach_the_digest_line, test_green_twin_inside_tolerance_pages_nothing, test_loop_alerts_cycle_samples_the_host_clock, test_negative_offset_beyond_tolerance_pages_too, test_no_answer_at_all_is_a_row_on_the_record, test_one_falseticker_is_outvoted_not_averaged, test_red_plant_host_clock_beyond_tolerance_pages_p1, test_samples_at_most_hourly, test_stale_reading_is_a_diagnostic_and_never_pages, test_the_page_is_put_in_plain_words, test_the_rule_is_in_evaluate, test_thin_reading_is_kept_and_never_pages, test_tolerance_is_the_live_paths_not_a_new_number, test_unsynchronised_or_slow_servers_do_not_vote]
+    bytes 0 -> 7,950, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1288-host-clock.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 18 module(s), 34.3 s
+COMMITTED 894f36016172cf2d70f3401806fdba4564838d47 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 894f36016
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/alerts/rules.py: MERGED
+  shared tree adaptive_apex/alerts/wording.py: MERGED
+  shared tree adaptive_apex/health/host_clock.py: CREATED
+  shared tree research/R-CL1288-host-clock.md: CREATED
+  shared tree research/data/R-CL1288/focused_run1.txt: CREATED
+  shared tree research/data/R-CL1288/focused_run2.txt: CREATED
+  shared tree research/data/R-CL1288/mc_gate_run1.txt: CREATED
+  shared tree research/data/R-CL1288/mc_gate_run2.txt: CREATED
+  shared tree research/data/R-CL1288/own_measurement_2026-12-24.txt: CREATED
+  shared tree research/data/R-CL1288/plants_built.txt: CREATED
+  shared tree research/data/R-CL1288/plants_on_head.txt: CREATED
+  shared tree research/data/R-CL1288/sntp_first_reading.py: CREATED
+  shared tree research/data/R-CL1288/verify_citations_2064.txt: CREATED
+  shared tree scripts/loop_alerts.py: MERGED
+  shared tree scripts/mc_cl1288_host_clock.py: CREATED
+  shared tree tests/test_cl1288_host_clock.py: CREATED
