@@ -1,0 +1,3 @@
+R-CL1218-1 step 4a pre-registration (session A4): gate scripts/mc_rcl1218_1_d3_retire.py to be committed alone next; code under test pinned (gate_retirement.py blob 7571b862, release_gates.py blob 5b3c0e5f); K1-K4, a twin and four plants with predictions, K4 FAIL for round2 declared in advance. Tests: none run (research).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

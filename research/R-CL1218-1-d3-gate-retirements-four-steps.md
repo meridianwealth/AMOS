@@ -125,3 +125,38 @@ their own terms.
 **The recommendation: retire all six on their rulings, each as its own "yes", and retire meta_plants_fire as an
 engineering act on its row.** Before any ask goes: the entries are proven against the route's own `refusals` and
 the census's coverage reading (step 4).
+
+**Four-step: step 4 of 4**
+
+## 4. Step 4a — pre-registration (committed before the gate script exists)
+
+**The gate:** `scripts/mc_rcl1218_1_d3_retire.py`, committed ALONE after this section, not edited before the results.
+It does not change `RETIRED`. It builds the seven proposed entries in memory and reads them through the route's own
+code, which is under test and pinned here by blob, as it stands at this commit:
+`adaptive_apex/governance/gate_retirement.py` at blob 7571b862, `adaptive_apex/governance/release_gates.py` at blob
+5b3c0e5f. The gate refuses to run (rc 2) if either blob differs.
+
+**Inputs.** The tree at the gate's commit. The live verdict store `data/governance/gate_verdicts.jsonl`, read-only,
+head-side rows whose `on` is on or before 2026-12-24 (the cut, threaded in as `--as-of`; no clock is read). The live
+ledger, read-only, for the authority reading. No randomness: every reading is deterministic, so a fixed and a fresh
+seed are the same run, and that is stated rather than simulated.
+
+**The proposed entries** are step 3's table: six with ruling authorities R-CL1218-1 to R-CL1218-6, addendum the
+placeholder 0 (not yet ruled), and meta_plants_fire with row authority CL-1094 (addendum 2033), each with its
+reason and successor as in step 3.
+
+| Id | Criterion | Prediction |
+|---|---|---|
+| K1 | the real index (`release_gates.gate_index` on the tree) passed through `gate_retirement.retire` with the proposed entries drops EXACTLY the seven, and every other gate stays, each named successor included | PASS: 7 dropped, every successor kept |
+| K2 | `refusals` on the proposed entries returns exactly one refusal for each of the six, and each says the ruling is not RULED by Hussain; meta_plants_fire draws none | PASS: 6 refusals, all "not RULED"; 0 for meta_plants_fire |
+| K2-twin | the same six, read against a synthetic ledger whose addendum 9999 carries `RULINGS: R-CL1218-1 ... R-CL1218-6 RULED by Hussain` with addendum 9999 on the entries: zero refusals | PASS: 0 |
+| P1 (plant) | cl780's entry with row authority CL-1218 instead of its ruling: refused as Hussain's per gate (its source cites a pre-registration) | RED as required: 1 refusal naming "per gate" |
+| P2 (plant) | rf193's successor renamed to a gate that does not exist | RED: "does not exist" |
+| P3 (plant) | cl780's successor set to rf193 (itself in the list) | RED: "is itself retired" |
+| P4 (plant) | cl994 also put in `accepted_reds.ACCEPTED` | RED: "one list may not accept what another retires" |
+| K3 | `census(...)["orphaned_by_retirement"]` with the seven entries, under the real index: every module that only a retired gate reached. Material: any module under `adaptive_apex/`, `tools/` or `scripts/` (not `scripts/mc_`) that no remaining gate reaches is NAMED in the ask, and blocks a "retire" recommendation for the gate that leaves it until it is named | PASS: none orphaned |
+| K4 | each named successor has at least one GREEN head verdict on or before the cut, and its class is not NEVER_GREEN or NEVER_VERDICT | PASS for cl780 _r2, rf193 v2, f12_station; **FAIL, declared now, for rcl978_1's round2** (NEEDS_ARGS 34 of 34): recorded in R-CL1218-2's ask, and it does not block, because NO_VERDICT needs no successor to carry a verdict |
+
+**Decision rule.** Each ask R-CL1218-k goes to Hussain READY only if K1, K2, K2-twin, every plant and K3 hold for its
+gate. K4 is reported per gate. A K3 orphan blocks that gate's ask until the orphan is named. meta_plants_fire's entry
+is built only if K1, K2 and K3 hold for it.
