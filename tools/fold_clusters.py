@@ -2949,7 +2949,7 @@ CLUSTERS = (
     Cluster(
         key="F308-ENGINE-ORACLES",
         mechanism="the backtest and paper engines are checked by unit tests and planted gates but have no oracle on their OUTPUTS: no pinned verdicts that fail on change, no end-to-end run of a standing loop, and no metamorphic relation over prices or dates",
-        rows=("1322", "1323", "1324", "1697"),
+        rows=("1322", "1323", "1324"),
         founded_on=("1322",),
         files=("scripts/run_specifications.py", "adaptive_apex/testing/t1_paper.py", "scripts/replay_decisions.py", "conftest.py"),
         tier=3,
@@ -3431,6 +3431,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/calibration_dataset.py", "adaptive_apex/research/run_calibration.py"),
         tier=3,
         note="logged 2026-12-24 by A5 as CL-1236's residual (F291); latent (no decision path reads the t) DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 hunts strategy shapes and owns screen_core's HAC t; this is the calibration statistics' SEM, sharing screen_core.py only as the seam it would call; F291-BUCKET-COST-IGNORED: F291 is a dropped cost argument; this is the standard error of the mean, a different mechanism that shares calibration_dataset.py by file only.",
+    ),
+    Cluster(
+        key="F362-CREATION-CYCLE-E2E",
+        mechanism="no test runs one creation-loop cycle through its real stages on a planted estate, so a store one stage writes and the next never reads is found only by the live loop",
+        rows=("1697",),
+        founded_on=("1697",),
+        files=("scripts/loop_background.py",),
+        tier=3,
+        note="logged 2026-12-24 by A9 as CL-1323's residual (F308): the tester loop's twelve-cycle test (tests/test_f308_tester_cycle_e2e.py) is the pattern; moved out of F308-ENGINE-ORACLES the same day so F308 can close on its built rows, as F361 was for F291. DECLINED PROPOSALS at intake — F308-ENGINE-ORACLES: F308 built the engine oracles and the tester cycle; the creation loop is a separate build over a 6,600-line main, carried apart.",
     ),
 )
 

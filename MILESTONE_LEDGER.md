@@ -135244,7 +135244,9 @@ FILES. `adaptive_apex/research/timing_luck.py` (new); `adaptive_apex/research/st
 RULINGS: none yet. None raised; making the replay or the golden file block a release would be a governance threshold and Hussain's.
 
 LEFTOVERS:
-- the creation loop (`scripts/loop_background.py` `main`) run end to end on a planted estate: CL-1697
-- the release replay's `unchanged`/`unmeasured` lists split leg keys on `|`, not `::`: CL-1696
+- the creation loop (`scripts/loop_background.py` `main`) run end to end on a planted estate: ~~CL-1697~~ `CL-1697`
+- the release replay's `unchanged`/`unmeasured` lists split leg keys on `|`, not `::`: ~~CL-1696~~ `CL-1696`
 
 FILES. `adaptive_apex/governance/promotion.py`; `tests/engine_oracles.py`, `tests/test_f308_engine_golden.py`, `tests/test_f308_engine_metamorphic.py`, `tests/test_f308_tester_cycle_e2e.py`, `tests/test_f308_replay_counts.py`, `tests/fixtures/f308_engine_series.csv`, `tests/fixtures/f308_engine_golden.json` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-1696 and CL-1697 lines); `research/R-F308-engine-oracles.md` and `research/data/R-F308/` (new); vault `05-build/open-items.md` (3720ca81, 72b7300d, c557d495); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated correction, 2026-12-24 (session A9): the two LEFTOVERS lines above carried their ids bare, which `tools/handoff_check.py` check L read as untagged; each is struck in place and re-written as the backticked tag it reads, as A5 did under addendum 2058. CL-1697 was logged into F308-ENGINE-ORACLES, which kept this cluster open on a row it did not build; it is moved to a new cluster, F362-CREATION-CYCLE-E2E (`tools/fold_clusters.py`), as F361 was made for F291's residual.*

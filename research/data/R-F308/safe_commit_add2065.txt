@@ -1,0 +1,28 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 1ce73e368
+  MILESTONE_LEDGER.md  +40 -0  from worktree
+    bytes 13,577,131 -> 13,583,140, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 299,165 -> 299,285, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F308-engine-oracles.md  +1 -1  from worktree
+    bytes 16,041 -> 16,104, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/safe_commit_build.out.txt  +68 -0  from worktree
+    bytes 0 -> 8,973, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/safe_commit_vault_cells.txt  +5 -0  from worktree
+    bytes 0 -> 340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/safe_commit_vault_fix.txt  +5 -0  from worktree
+    bytes 0 -> 338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/settle_f308.py  +50 -0  from worktree  touches <docstring>, <imports>, add_rows, edit, module::<expr>, module::<with>, module::CELLS, module::COMMON, module::NEW_ROWS, module::V  [new: <docstring>, <imports>, add_rows, edit, module::<expr>, module::<with>, module::CELLS, module::COMMON, module::NEW_ROWS, module::V]
+    bytes 0 -> 4,514, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 453,177 -> 453,185, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 33.1 s
+COMMITTED 237d0c95a2381564052d4ba18a2474c0ee3d241a on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 237d0c95a
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/R-F308-engine-oracles.md: MERGED
+  shared tree research/data/R-F308/safe_commit_build.out.txt: CREATED
+  shared tree research/data/R-F308/safe_commit_vault_cells.txt: CREATED
+  shared tree research/data/R-F308/safe_commit_vault_fix.txt: CREATED
+  shared tree research/data/R-F308/settle_f308.py: CREATED
+  shared tree tools/fold_clusters.py: MERGED
