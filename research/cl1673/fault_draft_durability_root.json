@@ -1,0 +1,16 @@
+{
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault": "**[TESTING]** The durability check (`edge_decay.DecayTrend.contradicts_durability_claim`) cannot run on any judged row because no store records a strategy's DECAY ROOT (the scorecard's dimension 4: structural-durable / behavioural-crowdable / risk-premium-semi-durable / macro-regime-dependent), so the judged row's validation block records it as a stated absence and the calibration loop the module describes (a measured decay checked against the panel's prediction) never runs",
+ "where": "`adaptive_apex/research/validation_shadow.py` (`durability_reading`: a stated absence) `adaptive_apex/research/edge_decay.py` (`DURABILITY_EXPECTS_DECAY`, `contradicts_durability_claim`: no caller)",
+ "today": "every judged row's validation.durability reads formed False, reason 'needs the scorecard's decay root (dimension 4); no store of it exists'; the plateaus beside it now form where a paper's sample is on record (CL-1673, 4a52a20ff)",
+ "evidence": "read session A12 2026-12-24: tools/capability_inventory.py --check 'decay root' finds only edge_decay.py and validation_shadow.py; git grep -i 'dimension 4|behavioural-crowdable' in adaptive_apex scripts tools config outside edge_decay.py finds only validation_shadow.py's absence text; research/R-CL1673-decay-plateaus.md s2, s3",
+ "why": "edge_decay's own docstring names this as what the module does that no check requires: a structural-durable strategy decaying fast is a finding about the judges as well as the strategy; with no root on record that finding can never be made",
+ "fault_class": "K16",
+ "class_comment": "no store of the panel's decay root for the durability check",
+ "owner_module": "adaptive_apex/research/validation_shadow.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET",
+ "related": {
+  "CL-1673": "CL-1673 is the parent row: its plateaus half is built (4a52a20ff); the durability half needs a different input, a panel judgement of each family's decay root rather than a paper's dates, so it is carried here as the residual"
+ }
+}

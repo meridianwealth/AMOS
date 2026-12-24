@@ -1,0 +1,37 @@
+base: bfd3e7f39 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over fd4907d1b
+  adaptive_apex/research/readback_census.py  +4 -0  from worktree  touches module::DECLARED
+    bytes 11,869 -> 12,248, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/uu_finder.py  +13 -1  from worktree  touches Citation, module::PUBLISHED_EFFECTS
+    bytes 30,237 -> 31,027, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/validation_shadow.py  +73 -10  from worktree  touches <docstring>, _market, block, plateau_reading  [new: _market]
+    bytes 8,144 -> 12,284, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1673-decay-plateaus.md  +185 -0  from worktree
+    bytes 0 -> 13,631, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1673/census_fix.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1673/focused_after.txt  +178 -0  from worktree
+    bytes 0 -> 13,100, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1673/plants_on_head.txt  +15 -0  from worktree
+    bytes 0 -> 1,154, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1673/reach_2026-12-24.txt  +3 -0  from worktree
+    bytes 0 -> 144, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_background.py  +2 -1  from worktree  touches judge_survivor
+    bytes 366,541 -> 366,623, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1673_plateaus.py  +122 -0  from worktree  touches <docstring>, <imports>, _crypto_dev, _days, test_plant_plateaus_form_on_a_crypto_volume_spike_row, test_plant_the_block_carries_formed_plateaus_from_dated_dev_returns, test_plant_the_crypto_volume_citation_carries_its_read_sample, test_twin_a_dev_window_that_misses_a_plateau_is_absent_with_counts, test_twin_a_family_no_paper_names_stays_absent, test_twin_an_equity_volume_spike_row_stays_absent_naming_the_market, test_twin_lead_lag_stays_absent_naming_the_sample_end_seam, test_twin_no_dated_returns_is_absent, test_twin_the_reading_is_deterministic, test_twin_unread_papers_carry_no_sample  [new: <docstring>, <imports>, _crypto_dev, _days, test_plant_plateaus_form_on_a_crypto_volume_spike_row, test_plant_the_block_carries_formed_plateaus_from_dated_dev_returns, test_plant_the_crypto_volume_citation_carries_its_read_sample, test_twin_a_dev_window_that_misses_a_plateau_is_absent_with_counts, test_twin_a_family_no_paper_names_stays_absent, test_twin_an_equity_volume_spike_row_stays_absent_naming_the_market, test_twin_lead_lag_stays_absent_naming_the_sample_end_seam, test_twin_no_dated_returns_is_absent, test_twin_the_reading_is_deterministic, test_twin_unread_papers_carry_no_sample]
+    bytes 0 -> 5,211, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1673-decay-plateaus.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 14 module(s), 21.8 s
+COMMITTED 4a52a20fff3ff4721a22c2f8b9047527d73a9607 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to 4a52a20ff
+  shared tree adaptive_apex/research/readback_census.py: MERGED
+  shared tree adaptive_apex/research/uu_finder.py: MERGED
+  shared tree adaptive_apex/research/validation_shadow.py: MERGED
+  shared tree research/R-CL1673-decay-plateaus.md: CREATED
+  shared tree research/cl1673/census_fix.txt: CREATED
+  shared tree research/cl1673/focused_after.txt: CREATED
+  shared tree research/cl1673/plants_on_head.txt: CREATED
+  shared tree research/cl1673/reach_2026-12-24.txt: CREATED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree tests/test_cl1673_plateaus.py: CREATED

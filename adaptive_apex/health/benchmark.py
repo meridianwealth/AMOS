@@ -4502,6 +4502,10 @@ FAULT_CLASS: Dict[str, str] = {
     # cost_blocks_for docstring says empty dict, code returns the __error__
     # sentinel
     "CL-1684": "K05",
+    # no store of the panel's decay root for the durability check
+    "CL-1685": "K16",
+    # published-effect citations without a full-text sample period
+    "CL-1686": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
