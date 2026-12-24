@@ -134021,9 +134021,11 @@ FILES.
 That is 12 LSE sessions (2026-12-08 to 2026-12-23) missing from the leg nearest a first live order. The mechanism is CL-1450, *"`refresh_due` writes no ask row for it"*. It is logged, OPEN, and a founding row of F343-VENDOR-KEPT-KINDS. This hand does not build it, because its mechanism is not F57's (which series stands for ISUS), and it is routed to amos-assistant in the W6 report.
 
 LEFTOVERS:
-* BH-ISUS-001's T1 leg has been frozen at 2026-12-07 for 12 LSE sessions, because the refresher never asks ISUS.LSE. `OPEN CL-1450 (F343)`
-* A1's fold note named CL-813, which is outside the current hand, so the note disposed nothing. The note is re-written for the hand. `FIXED`
+* BH-ISUS-001's T1 leg has been frozen at 2026-12-07 for 12 LSE sessions, because the refresher never asks ISUS.LSE. ~~`OPEN CL-1450 (F343)`~~ `CL-1450`
+* A1's fold note named CL-813, which is outside the current hand, so the note disposed nothing. The note is re-written for the hand. ~~`FIXED`~~ `LIMIT — a fold-note re-spelling with no fault row of its own`
 
 RULINGS: none yet. Nothing in this hand asks one; R-CL1343-1 was ruled under addendum 1677.
 
 FILES. This commit: `adaptive_apex/governance/fold_notes/F57-ISUS-RESEARCH-PROXY.json` (CL-1250, CL-1343, CL-1361 DONE; session A5; addendum 2025) and `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note, 2026-12-24, same day (session A5):* the two LEFTOVERS tags above first read `OPEN CL-1450 (F343)` and a bare `FIXED`, which are outside addendum 700's tag grammar, so `tools/handoff_check.py` check L read both lines untagged. Each old tag is struck on its own line and the grammar's form follows it; the checker reads the trailing backticked tag. No claim changed.
