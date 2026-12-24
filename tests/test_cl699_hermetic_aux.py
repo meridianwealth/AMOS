@@ -213,6 +213,10 @@ PRICE_ONLY = {
     # F67 / CL-1131 (session A11, 2026-12-21): RED since the gate landed at d11b17df.
     "mc_f67_rule_forms": "its FAMILIES_I1 tuple and six price families (stoch_rsi, breakout, macd, "
                          "rsi_reversion, ma_cross, ma_crossover, bollinger_squeeze)",
+    # F268 / CL-1559 (session A3, 2026-12-24, reported by A10 via amos-assistant): RED since 779e267d.
+    "mc_cl1559_2_entries": "the T2 listed-equity strategies' frozen families from t0_frozen.jsonl "
+                           "(breakout, ma_cross, divergence, macd, rsi_reversion, stoch_rsi, "
+                           "stretch_reversion), price families only; no rs.GRIDS / rs.SINGLE draw",
 }
 
 _FORWARD = re.compile(r"station_positions|run_parity|_rule_signals|with_inputs"
