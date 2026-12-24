@@ -1,7 +1,8 @@
 """R-CL1655-1 gate: should T2 hold the venue account lock only through its checks and send (K1),
 not through its fill wait (K0), and jointly with R-CL1334-1's wait rule O2'? (F268 / CL-1655;
 pre-registered in research/R-CL1655-1-t2-lock-hold.md section 4 at 0572925d, the joint arm
-re-registered in section 6 at 500d0e02, both before this file existed.)
+re-registered in section 6 at 500d0e02, both before this file existed; re-registered unchanged
+for run 2 in section 8 at d68cf899, after the restated step 3, and this file re-committed after it.)
 
 World L: T2 holds p ~ U[1, 10] (checks and send; the REST timeout bounds it) then f ~ U[0, 32]
 (fill wait); a bar order arrives at a ~ U(0, p + f), decided at a - u, u ~ U[0, 2]; under O2' it
