@@ -298,3 +298,12 @@ seed 0 with 20 replicates may precede it, and is stated if run.
 (c) shows no step down by week 156 at rho 5 and lambda 0.222, the ask says plainly that on today's
 counts the tiers will not move for three years whatever the rule, and offers the secondary read's
 question (step 3, ask 3) in that light.
+
+*Dated note to the pre-registration, 2026-12-24, before the gate and any run (session A2):* the engine
+is NOT built in `adaptive_apex/health/learning_control.py` first. The claim for it was refused
+(`tools/fold_claim.py`: *"F283-ROUTER-MATURATION-UNREACHABLE is ruling-blocked by CL-1691 — a blocked
+cluster holds no claim"*), correctly: the rule is the ruling. `find_factor`, `EProcess` and
+`next_tier` are therefore written INSIDE the gate, with the constants named above, and nothing else in
+the pre-registration changes. If Hussain adopts R, the build moves those functions into
+`learning_control` unchanged, and a test pins them against the gate's copies, so what is wired is what
+was simulated. `conditional_p` is imported from `learning_control` as registered.
