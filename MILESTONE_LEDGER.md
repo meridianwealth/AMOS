@@ -133136,3 +133136,89 @@ FILES.
 - Research: `research/R-CL1294-testing-components-unreached.md`; records `research/cl1294/`.
 - Vault: 891ec3c (`05-build/open-items.md`).
 - This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 2007 — F268 / CL-1118, CL-1260 FIXED at e7e17af6: a live pilot is sent as a quantity in the listing's own currency and price unit, rounded to the venue's declared increment, on both senders (session A3, worktree wt-A3, 2026-12-24)
+
+**The hand.** F268-LIVE-ORDER-PATH-RESIDUE (batch B-2026-12-18, Hussain "approved"). Both CL-1118 and CL-1260 read `Needs a ruling: no` and are owned by eng. CL-1260 is CL-1118's defect on the second sender, built in the same act so that neither sender is left wrong. The claim was taken with `--no-ruling-check`: the cluster's open rulings, R-CL1559-2 (an order-type change) and R-CL1334-1 (the account lock's wait), are untouched here. The tree was synced to 72469bc4 before landing. Peer lines from A12 (F01 / CL-1294) and A15 (F357) in `scripts/t2_live_run.py` sit in `main()`, apart from this build's lines.
+
+**The route (R4).** Steps 2 and 4: the failing line's own comment and its consumer.
+- `t2_live_run.py`: *"qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative"*.
+- `loop_bars.py`: *"bo.order_request(it, float(notional) / float(px), sess)"*.
+- `runtime/account_cash.py`: *"The conversion is CL-1118's, and it changes both sides together."*
+
+Clause (c) applies: "a priori" declared no measurement and bounded no error. The error is measured below: 100x for a pence line.
+
+**The gap (R3) and the build.** Missing: any conversion from the GBP pilot to the listing's currency and price unit, and any rounding to the venue's increment. Today a pence line gets 1/100 of the pilot and a USD line about 0.77 of it.
+- `adaptive_apex/runtime/pilot_quantity.py` (new) holds one function both senders call:
+  - GBP to the listing currency at `budget_estimator.cached_gbp_rate`, on or before the decision day, dated.
+  - The price unit from `cost_registry.PRICE_UNITS_PER_LISTING_UNIT`.
+  - `runtime/sizing.SizingStage` rounds DOWN where the adapter declares increments. Below the minimum is SKIPPED, never inflated.
+  - Refused by name: no cross; no listing currency; a GBP, ZAR or ILS listing with no declared factor (pence cannot be told from pounds by price). FX and crypto pairs are exempt, because a rate is in the major unit.
+- `live_kraken_adapter.volume_increments` reads AssetPairs `lot_decimals`, `lot_multiplier`, `ordermin` and `costmin`.
+- `t2_live_run._live_order_held` and `loop_bars._live_sender` call it.
+- CL-1501's cash check is given the cost in the cash's own currency: the quote asset on Kraken, GBP on IBKR.
+- `bar_orders` SUBMIT_INTENT now carries `quantity` and `sizing`. It carried no quantity before.
+
+**What it does that the check does not require:**
+- One module serves both senders.
+- Every figure a size stands on is journalled, including the cross's age in days.
+- A unit it cannot tell is refused, never guessed.
+- The venue's own minimum skips an order rather than inflating it.
+- The cash check moves with the size.
+
+**Classification.** It sends the GBP 25 pilot envelope v1 already rules. A USD line's order grows from about USD 25 to about GBP 25, which is what the envelope means. Every other change is a refusal.
+
+No new number:
+- The cross is the reader CL-1185 and CL-1192 use, as ruled (addendum 1809).
+- The pence factors are the registry's, derived from the account's IBKR what-ifs.
+- The increments are the venue's.
+- `MINOR_UNIT_CURRENCIES` is a refusal list, chosen a priori.
+
+**Deliberately NOT applied:** `sizing.MAX_FX_RATE_AGE_DAYS` (one day, *"PROVISIONAL and UNMEASURED"*). On this cache it would refuse every Monday order, and today every order, and choosing a live bound is a new number in a decision path. The age is recorded on every order, and the store's staleness goes to LEFTOVERS below.
+
+**Proof.**
+- `tests/test_f268_pilot_quantity.py`: 15 collected. On e1057069's code (git archive), 13 RED (12 plants, plus the new module's own twin, absent there) and 2 sender twins GREEN (`research/data/R-F268-pilot-quantity/plants_on_head_e1057069.txt`). After the build, 15 passed.
+- Closure set (selector over the changed paths, working tree): 1,351 passed, 0 failed. Live lane: 1 collected, 1 passed.
+- On the synced tree (72469bc4 plus this build), the sender tests: 209 passed.
+
+**Worlds amended by dated note, criteria unchanged.** Each sender world is given the crosses it needs at parity. Collected before and after:
+- `tests/test_cl1510_order_edge_refusal.py`: 13 and 13.
+- `tests/test_cl536_t2_unknown_order.py`: 20 and 20.
+- `tests/test_f268_account_cash.py`: 9 and 9.
+- `tests/test_f268_pilot_book.py`: 13 and 13.
+- `tests/test_f268_quote_grade_and_collar.py`: 18 and 18.
+- `tests/test_f268_venue_symbol_and_price.py`: 7 and 7.
+- `tests/test_f132_t2_reads_and_journal.py`: 45 and 45. The `order_world` of `scripts/mc_f132_t2_reads_and_journal.py` answers the cross reader in memory, so the gate writes no file.
+
+**Own measurement** (live tree, read-only), over 38 instruments of the live T2 book:
+- 35 size. AAPL.US goes from 0.0739 shares (about GBP 19.3) to 0.0959 (GBP 25.00).
+- 3 refuse by name: 005930.KO and 1308.HK (no KRW or HKD cross cached), and DPLM.LSE (no declared pence factor).
+- Every cross is 15 to 16 days old (`research/data/R-F268-pilot-quantity/live_book_measured_2026-12-24.txt`).
+
+**Simulation leg (planted run):** the test file. No ruled figure moves, so no `scripts/mc_` gate is owed.
+
+**Break-test.**
+- No holdout, label, N or trial applies.
+- Cost differences: the order is now the size CL-1185's dial prices at.
+- No ruling re-opened: envelope v1, R-CL1510-1's band and CL-1372's higher-of price stand.
+- No module duplicated: `SizingStage`, `cached_gbp_rate`, `listing_currency` and the pence table are called, not restated.
+- Found and fixed: the first build refused CHFZAR.FOREX as a minor-unit listing (twin added).
+
+Research note: `research/R-F268-pilot-quantity.md`. B: Kraken AssetPairs, read whole, sha256 prefix `7f999be9fe94`. IBKR's contract rules are NOT USED (HTTP 403).
+
+**Agreement:** code, vault and venue agree on the conversion. They disagree on FX staleness: the code's provisional one-day bound against the ruled readers' "on or before" and a store 16 days stale. The live path follows the ruled readers and records the age.
+
+**LEFTOVERS**, logged through the door (`tools/log_fault.py`), each the residual of both rows:
+- **CL-1674**: the GBP leg of the daily fx cache is 16 days stale, and `cache_usd_leg` prefers a stale `CADUSD` over a fresh `USDCAD` (K04, F14-VENDOR-FETCH-AND-TIME, owned by A5).
+- **CL-1675**: IBKR declares no volume increment, so an IBKR quantity is never rounded (K00:venue, F268, owned by A3).
+
+**Learn (step 23).** The first commit was refused twice:
+- The tree was behind on a file I build in. Cure: set my diff aside, put HEAD's bytes back by `git show`, `tools/worktree.py sync`, re-apply.
+- A gate world that writes files trips the record-writer check. Cure: answer the reader in memory.
+
+
+*Numbering:* this addendum was written as 2006 and renumbered 2007 at landing, because a peer (F01 / CL-1294) landed 2006 first. The vault cells for CL-1118 and CL-1260 at a2d5074 cite 2006; they are corrected by strike to 2007 at vault 1e231f9. Door lines d6e81fc4; vault rows a2d5074.
+
+RULINGS: none yet.
+
+FILES. `adaptive_apex/runtime/pilot_quantity.py` (new), `adaptive_apex/execution/live_kraken_adapter.py`, `adaptive_apex/runtime/bar_orders.py`, `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `scripts/mc_f132_t2_reads_and_journal.py`, `tests/test_f268_pilot_quantity.py` (new), the seven amended test files above, `research/R-F268-pilot-quantity.md`, `research/data/R-F268-pilot-quantity/`, `MILESTONE_LEDGER.md` (this addendum); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door lines for CL-1674 and CL-1675); vault `05-build/open-items.md` (the CL-1674 and CL-1675 rows, and the CL-1118 and CL-1260 Status cells, `Residual: CL-1674, CL-1675`).
