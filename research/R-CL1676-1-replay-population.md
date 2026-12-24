@@ -9,6 +9,8 @@ score the shipped selector. It is a repair of a ruled check (§46.3's route), ne
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 Companion: `research/R-CL1659-1660-selector-gate-records.md` (the build that wrote the record this reads).
 
 ## 1. Step 1 — each option broken ALONE on our stores
@@ -51,3 +53,35 @@ one-sided 95% Clopper-Pearson lower bound >= 0.90).
 the diff caused and failures it did not (history-reading tests, live state, order or timing). The variable that
 separates them is not a property of the diff but of the failure: whether it REPRODUCES, failing at the later
 commit and passing at the earlier one, on a clean tree with the live stores sealed. No option above reads that.
+
+## 2. Step 2 — sources, fetched and read in full, quoted
+
+Read 2026-12-24 by a research leg of this session (full text of each PDF; Lam et al. 2020 was fetched, not
+read, and is NOT USED). Grades on the A/B/C/E scale (addendum 411).
+
+| Source | Read | Grade | Verbatim | Scope |
+|---|---|---|---|---|
+| Luo, Hariri, Eloussi, Marinov 2014, "An empirical analysis of flaky tests", FSE, doi 10.1145/2635868.2635920 | full text, mir.cs.illinois.edu | A | §4: "rerun the failing test multiple times on the same code to find whether it will pass (and thus is definitely flaky) or will not pass (and thus may be a real deterministic failure or might be still a flaky test that did not manifest in a pass in those multiple runs)". Table 1, F.12: "Some fixes to flaky tests (24%) modify the CUT, and most of these cases (94%) fix a bug in the CUT." | 201 fixed-flaky commits, 51 Apache (Java) projects; no RTS recall |
+| Gligoric, Eloussi, Marinov 2015, "Practical regression test selection with dynamic file dependencies" (Ekstazi), ISSTA | full text, author page | A | §1: "RTS is safe if it guarantees that the subset of selected tests includes all tests whose behavior may be affected by the changes." §2: "when tests depend not only on the code under test but also on external files [17, 43], collecting only the classes is not safe, and hence Ekstazi uses files as dependencies." | 615 revisions, 32 Java projects; safety argued, recall against failures not measured |
+| Memon et al. 2017, "Taming Google-scale continuous testing", ICSE-SEIP, doi 10.1109/ICSE-SEIP.2017.16 | full text, course-hosted copy | peer-reviewed, proprietary data, unreplicated (not A, not B: nothing sold) | §IV-A: "There are two sources of noise ... The first is due to the presence of flaky test targets". §I: "we could not rely on regression test selection heuristics such as 'rerun tests that failed recently' ... as we would end up mostly re-running flaky tests" | Google TAP, ~500K changelists, one month |
+| Bell, Legunsen, Hilton, Eloussi, Yung, Marinov 2018, "DeFlaker", ICSE, doi 10.1145/3180155.3180164 | full text, author page | A | abstract: "marks as flaky any newly failing test that did not execute any of the changes." §3.1: "this approach only resulted in 23% of test failures eventually passing ... even if we allowed for up to five reruns!" §2.3: "If any non-code files changed since the last run, DeFlaker warns that the failing test might be flaky and that the non-code changes may have caused the failure." | 26 Maven projects, 5,966 commits, 5,328 new failures; reruns escalated same JVM / fresh JVM / reboot |
+| Machalica, Samylkin, Porth, Chandra 2019, "Predictive Test Selection", ICSE-SEIP, arXiv 1810.05286 | full text | peer-reviewed, proprietary data, unreplicated | §V: "we consider a failure that is not caused by the change as one caused by test flakiness ... every failed test target is exercised up to ten times or until it reports a successful result". §V: "our estimate on the number of test failures that are not related to the underlying code change should be treated as lower-bound." §VI-C: "TestRecallWithFlakes(sB) ≈ 0.9 but TestRecall(sB) ≈ 0.7" | Facebook mobile monorepo |
+| ARGUES THE OTHER WAY on reruns as proof: Gruber, Lukasczyk, Kroiß, Fraser 2021, "An Empirical Study of Flaky Tests in Python", arXiv 2101.09077v1 | full text | A-pending (preprint as read; venue unverified) | §III-D2: "infrastructure flakiness often appears in failure bulks, where all runs executed on the same machine within a short period of time fail." Abstract: "A 95 % confidence that a passing test case is not flaky on average would require 170 reruns." | 22,352 PyPI projects (pytest); 59% of flaky tests order-dependent, 28% infrastructure |
+
+**What the sources settle (A):** scoring a selector's recall on raw CI failures mixes in failures the change did not
+cause, and the mixture moves recall by a large margin (Machalica: 0.9 against 0.7 at one selection rate). The
+literature's discriminator is the one step 1 found: whether the failure is tied to the change, by rerun (Luo,
+Machalica) or by whether the failing test executed the changed code (DeFlaker).
+
+**What argues the other way, and must shape step 3:**
+- a REPEATED failure is not proof the change caused it: same-environment reruns keep most flakes failing (DeFlaker,
+  77% still failing in the same JVM), and infrastructure failures come in bulk on one machine (Gruber). A
+  reproduction test must therefore rerun at BOTH commits, in a fresh process each, and count only fail-at-c1 AND
+  pass-at-c0;
+- excluding flaky failures can drop real bugs (Luo F.12: 24% of flaky fixes changed the code under test);
+- a non-code change CAN cause a failure when the test reads that file (Ekstazi §2, DeFlaker §2.3). Our one-note
+  pair is such a case only if a missed test reads that note or the history it lands in; `test_cl616_szz_challenges`
+  reads git history, so a commit of any file can move it.
+
+**Not covered by any source:** recall scored on co-change events; Python file-dependency selection. Every RTS
+source is Java or a build graph. **Graded leg: decide on A** (Luo, Ekstazi, DeFlaker), let the industrial pair shape.
