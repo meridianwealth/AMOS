@@ -1,0 +1,13 @@
+{
+ "landed": "CL-1683 FIXED (F238 hand #3): build dd0f27e9, addendum 2021 (fd4907d1, VERIFIED), fold note F238 1683 DONE (fd4907d1), vault cell 93f1faac (door row f9e6382d, door lines 7d367c08). A built, fold-noted cluster whose close was cancelled or never submitted reads CLOSE OWED, never done (fold_clusters.close_owed; dispatcher.owed_closes, pick_next, propose_batch); amos-assistant's session start prints one CLOSE OWED line with each cluster's age and builder; every new hand records fold_clusters.hand_rows (open + note-only rows), so a re-hand or close-only hand never makes its note refused (F22 hand #15, CL-1669). No hand written by the dispatcher (addendum 7 kept). Live: 29 CLOSE OWED, the measured 29 plain releases",
+ "rulings": "none",
+ "provisionals": "none (form agreed with amos-assistant: naming only; a dispatcher writing close-only hands itself is a routing change, not built, for Hussain separately if wanted)",
+ "still_open": "none in F238 (CL-890, CL-1222, CL-1563, CL-1626, CL-1683 all DONE in the fold note); LEFTOVERS LIMITS: a parked cluster's noted rows wait for its re-hand; an old hand (F22 #15) is not rewritten, release and re-hand it; the age counts from the board, not the queue",
+ "suite": "tests/test_cl1683_close_owed.py 18 collected, 18 passed (18 RED on HEAD 7d367c08); focused (suite_time focused --paths) run 1 1259 collected, 1259 passed, run 2 with tools/assignments.py 1316 collected, 1316 passed; neighbours test_cl1035/test_cl1491/test_cl1626 with the plants 56/56 on 0e41cded",
+ "tests": [
+  "tests/test_cl1683_close_owed.py",
+  "tests/test_cl1626_fold_note_read.py",
+  "tests/test_cl1035_parked_release.py",
+  "tests/test_cl1491_coordinator_hand.py"
+ ]
+}

@@ -1,0 +1,10 @@
+base: 7d367c089 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over dd0f27e9c
+  MILESTONE_LEDGER.md  +78 -0  from worktree
+    bytes 13,395,648 -> 13,405,733, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json  +2 -1  from worktree
+    bytes 196 -> 214, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED fd4907d1b8d456a6f22b0a76b762bd28d7963282 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A8)
+  this tree: fast-forwarded to fd4907d1b
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json: MERGED
