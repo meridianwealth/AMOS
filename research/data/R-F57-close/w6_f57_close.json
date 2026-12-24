@@ -1,0 +1,11 @@
+{
+ "landed": "F57-ISUS-RESEARCH-PROXY close-only hand: CL-1250, CL-1343, CL-1361 stay FIXED at ba4e7b19 (A1, addendum 1684). Fold note re-written for the current hand (A1's named CL-813, outside the hand, so fold_note.check refused it and BAD R read all three open). Addendum 2025 (8e6aed59f, verify_citations VERIFIED, evidence@ee410be86c6f).",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in F57. Outside the hand: BH-ISUS-001 T1 leg frozen at 2026-12-07, 12 LSE sessions (0 ISUS rows in data/tester/bar_refresh.jsonl; ISUS_LSE_daily.csv last written 2026-12-08) = CL-1450, OPEN, founding row of F343-VENDOR-KEPT-KINDS; not built here",
+ "suite": "tests/test_cl1343_held_series.py + tests/test_health_watcher_data_freshness.py 25 collected, 25 passed at 6dce0d399; no code changed (fold note and addendum only)",
+ "tests": [
+  "tests/test_cl1343_held_series.py",
+  "tests/test_health_watcher_data_freshness.py"
+ ]
+}

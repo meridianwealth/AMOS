@@ -1,0 +1,10 @@
+base: 6dce0d399 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 6dce0d399
+  MILESTONE_LEDGER.md  +31 -0  from worktree
+    bytes 13,421,546 -> 13,425,126, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F57-ISUS-RESEARCH-PROXY.json  +2 -3  from worktree
+    bytes 198 -> 181, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 8e6aed59f6a8db889e10a2603765d408082123a1 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A5)
+  this tree: fast-forwarded to 8e6aed59f
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F57-ISUS-RESEARCH-PROXY.json: MERGED
