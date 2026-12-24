@@ -240,7 +240,7 @@ key. So **B1's pass is a pass with that caveat**: two reviewers find more than o
 noisy. That agrees with S5 and S2 (about 13-15% of review findings are true defects), and with step 1's noise
 count (about 3 findings a case).
 
-## 6. What the gate's results mean for the recommendation
+### 5.1 What the gate's results mean for the recommendation
 
 - **R1 (two reviewers on two models): KEPT.** B1 passed. The second reviewer added three defects, the effect S2
   and S3 report.
