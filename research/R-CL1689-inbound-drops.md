@@ -160,3 +160,12 @@ also makes the adapter's docstring true: `Telegram.ignored_chats` now counts.
 live record DISAGREES with "every ask is lost": two asks arrived today. The build does not depend on
 which is current, because it records reachability from now on, so the next reading settles it. Cvach
 disagrees with adding alarms; the episode keying answers that.
+
+### Break test F78-ASK-TIER-RATCHET#1
+- attack the check's own claim :: a probe that FAILS must never read as reachable: `tests/test_cl1689_inbound_drops.py::test_a_failed_probe_is_named_unknown_never_reachable` (getMe 401 -> free_text_reachable None, a named diagnostic, no candidate)
+- include files I did not write :: `adaptive_apex/alerts/ask_plants.py:110` (plant_foreign_chat, A-tier plant) still RED-catches with the build in: `tests/test_cl1689_inbound_drops.py::test_the_existing_foreign_chat_plant_still_holds_handle_answers_nothing`
+- vary the world size :: chat types group, supergroup and private, plus a privacy-off group, in `tests/test_cl1689_inbound_drops.py::test_twin_a_group_with_privacy_off_or_a_private_chat_is_reachable_and_quiet`; the probe cadence across 1, 2 and PROBE_EVERY_S+1 cycles in `test_plant_a_privacy_mode_group_is_probed_and_alerted_as_unreachable`
+- try the obvious fix and show it is wrong :: the obvious fix is to answer the foreign chat, or to treat its text as an ask. That is a send to an unverified chat, and it breaks the one-chat rule the plant at `adaptive_apex/alerts/ask_plants.py:110` enforces. It would also never see the privacy-mode case, where no update arrives at all, as `research/data/R-CL1689/plants_on_head_c6e8e3f74.txt` shows (no probe, nothing counted)
+- run it where I did not write the tests :: the focused set, 984 collected, 983 passed, 1 skipped, including `tests/test_alerts.py` and every rules consumer: `research/data/R-CL1689/focused_after.txt`
+- reproduce on the unchanged code first :: HEAD c6e8e3f74 with the module present but unwired, 5 of 7 RED for the named reasons: `research/data/R-CL1689/plants_on_head_c6e8e3f74.txt`
+- walk it on the AST, not on a string :: NOT PERFORMED: this build classifies no code by its text. Its inputs are Telegram JSON fields read by name (`chat.type`, `can_read_all_group_messages`), not source strings
