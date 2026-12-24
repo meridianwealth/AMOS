@@ -1,0 +1,5 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 0ccf1a90e
+  MILESTONE_LEDGER.md  +3 -1  from worktree
+    bytes 13,468,358 -> 13,469,235, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  REFUSED: MILESTONE_LEDGER.md: addendum(s) [2035] named as yours are not new in the working tree
+Nothing committed.
