@@ -1,0 +1,3 @@
+full base, regression on t3: status FAIL, collected {'base': 18505, 'candidate': 18505}, regressions 1, note every base item GREEN
+10-item base, none GREEN (0ba5bb7's shape): status UNGATED, collected {'base': 10, 'candidate': 18505}, regressions 0, note regressions possible but invisible: 10 item(s) not GREEN at base
+10-item base, 9 GREEN, t3 unreached: status PASS, collected {'base': 10, 'candidate': 18505}, regressions 0, note regressions possible but invisible: 1 item(s) not GREEN at base

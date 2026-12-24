@@ -1,0 +1,6 @@
+R-CL1186-1 step 1: py -3.14 -m pytest tests/ --collect-only -q -p no:cacheprovider at HEAD 53fdf2247, wt-A8, 2026-12-24; the 21,214 node lines are omitted, the summary kept:
+21214/21401 tests collected (187 deselected) in 30.39s
+
+real	0m37.979s
+user	0m0.031s
+sys	0m0.016s
