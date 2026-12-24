@@ -212,6 +212,7 @@ NEW item never moves the status) or CL-370's regression definition.
    regression in the unreached part, and healthy worlds with id variation and +1 / -1 count drift.
 2. **Hindsight labels.** The planted truth (truncated or not) is fixed by construction before the
    verdict is read; the gate never infers it from the outcome.
+   *Dated note, 2026-12-24 (session A8):* round 1's gate BROKE this item: it labelled a world truncated from its cell's name, so `round(0.999 x 500) = 500` was scored truncated when nothing was unreported (section 10). Round 2 reads the truth from the world (amendment 9.1, 5f05c0f4); the item holds from round 2 on. Left as written above, corrected here.
 3. **Small N per cell.** One real incident and nine real comparisons. The gate's verdict rests on planted
    worlds, at least 60 per cell (the count A4's R-CL1468-3 gate used, chosen a priori for comparability),
    reported per cell.
@@ -412,3 +413,5 @@ real-suite check of the enumeration's equality before it lands.
   K2' (advisory): yes.** Basis: CL-366's "no result file" rule extended to "short of its own enumeration"
   (12), the census (6.1), the plant (6.4), the sources (7), and the gate GREEN in round 2 (11). It adds no
   tunable number and about 76 s a gate. `--interim` is untouched.
+
+*Dated note, 2026-12-24 (session A8):* `tools/refetch_check.py` read all nine A rows of section 7 SUMMARY-ONLY (its fetcher summarises; record `R-CL1186-1-partial-base-four-steps.refetch.json`). The four code rows' quotes were then checked against the INSTALLED source, pytest 9.0.3 and pytest-xdist 3.8.0: every quoted line is present, and master's `_report_tests_not_run` is absent, as section 7 states (`research/data/R-CL1186/installed_source_quotes.txt`). `tools/verify_claims.py`: 0 WRONG, 20 VERIFIED, 20 UNVERIFIABLE, 2 LEAD (record `R-CL1186-1-partial-base-four-steps.verify.json`).

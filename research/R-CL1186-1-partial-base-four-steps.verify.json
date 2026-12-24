@@ -1,0 +1,404 @@
+{
+ "version": 1,
+ "note": "research/R-CL1186-1-partial-base-four-steps.md",
+ "claims": [
+  {
+   "key": "04419cad891b603f",
+   "claim": "Its 17 UNMEASURED are truncated candidates, which a base-only rule cannot see.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K2(0) UNMEASURED 4+6+1+6=17 in candidate cells",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "0ac92cdedb518000",
+   "claim": "The mean count of its MISSING \"regressions\" runs from 14,840.3 at f = 0.0007 down to 15.3 at f = 0.999.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "means 14840.3 and 15.3 in seed 1186",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "13ef090241ba8a3f",
+   "claim": "Cost differences. K3' adds one collect-only pass per side: 38 s for 21,214 items (6.3), about 76 s per gate against base runs of 693 to 9,909 s.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Timing figures not found in primary source",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "15019f90b5c3618a",
+   "claim": "policy: K4(0.90); MISSED: 356; UNMEASURED: 733; REFUSED (healthy): 180",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K4(0.90) cells identical to K4(0.84) in seed 1186",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "1778522170af3c71",
+   "claim": "Raising t to 1 or 10 removes the refusals and lets short bases through (C3).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K2(10) refuses none, UNMEASURED 60 on all-but-one base",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "18abeedf72ac3b2e",
+   "claim": "This includes f = 0.0007, the nearest cell to 0ba5bb7.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "f=0.0007 none cell K0 UNMEASURED 60",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "1d46783921cea4d4",
+   "claim": "Reused holdout. 0ba5bb7 found the defect; step 4's gate must not be scored on it alone.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Pre-registration claim; prereg not read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "20bb454ccb1ce6a8",
+   "claim": "An enumeration that itself fails (exit not 0) is recorded and the side reads INCOMPLETE (no witness, no comparison).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposed design rule; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "24f55989a79d3eb5",
+   "claim": "Uncounted trials. Five options (K0-K4) and three refinements (K2', K3', K1) counted here; the gate scores K0, K2 (t = 0, 1, 10), K3', K4 (r = 0.84, 0.90) side by side, all pre-registered.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Policies K0,K3',K2(0,1,10),K4 present; counts unchecked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "29bb41b64cff8ec4",
+   "claim": "policy: K2(1); MISSED: 236; UNMEASURED: 493; REFUSED (healthy): 0",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Counts 236 and 493 not summed",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "3004556d5669728b",
+   "claim": "policy: K3'; MISSED: 0; UNMEASURED: 0; REFUSED (healthy): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d7c75b5ae",
+   "why": "Commit message: K3' zero missed, unmeasured, refused",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "4101a229a233a88b",
+   "claim": "Simulation leg: scripts/mc_r_cl1186_1_partial_base.py (R24 literal; plants K0, K2(0), K2(10), K4; green K3'; same path through suite_compare.compare; fixed and fresh seeds).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1186_1_partial_base.py",
+   "why": "R24, policies, compare path, seeds all present",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "4271625bd28be700",
+   "claim": "Its worlds plant truncation at many points (from 0.07% to 99.9% of the suite), on either side, with and without a regression in the unreached part, and healthy worlds with id variation and +1 / -1 count drift.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Cells seen, plant ranges not confirmed",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "4547fb34bb5c63c7",
+   "claim": "K3' extends INCOMPLETE's scope from \"no result file\" to \"short of its own enumeration\": an extension of a ruled rule's scope, which is why this goes to Hussain rather than being self-resolved.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Scope-extension argument; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "4b48230c17a2f13f",
+   "claim": "K4 a ratio against the candidate. Healthy ratios fell to 0.840 (6.1); no source supplies r.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Option description; no primary source read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "4d6bf7395ebcb817",
+   "claim": "py -3.14 scripts/mc_r_cl1186_1_partial_base.py, seeds 1186, 20261224 and the new fresh seed 3037748383; record artifacts/mc_r_cl1186_1/round2_3525e28e.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Record lists the three seeds, fresh seed marked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "54f58f6ac2c8f308",
+   "claim": "K0 status quo. A partial side with GREEN items reads PASS (6.2) and a plain adopt takes it.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design-note claim; no primary source read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "57b7093315630748",
+   "claim": "Verdict: GREEN. C1, C2, C3 and C4 hold on all three seeds, as predicted in 9.1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Verdict GREEN; C1-C4 true seen for seed 1186",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "58a80b9b6b89169f",
+   "claim": "A settled ruling it re-opens. CL-370 (R-CL244-12, ruled addendum 869) defines the comparison and CL-366's INCOMPLETE word.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 869 rules R-CL244-12/CL-370; definition unread",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "58b79ab588a30ba3",
+   "claim": "The gate's verdict rests on planted worlds, at least 60 per cell (the count A4's R-CL1468-3 gate used, chosen a priori for comparability), reported per cell.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Cells show 59-60 worlds; A4 reference unchecked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "5e5a883a19383da7",
+   "claim": "K0 reads PASS on a partial base in 60 of 60 worlds in every truncated-base cell (C2).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K0 UNMEASURED 60/60 in all no-regression base cells",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "7082c97a2cae92aa",
+   "claim": "It does not change CL-422's rule (a NEW item never moves the status) or CL-370's regression definition.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design scope statement; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "744153863e92c83b",
+   "claim": "K4 refuses every release that grew 25% (H-grow) and passes a base at 0.999 or all-but-one (C4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K4 REFUSED 60 on H-grow; UNMEASURED 60 at 0.999",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "8444de6078d110b9",
+   "claim": "In the all-but-one cell, K0 reads FAIL in 54 of 60.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "all-but-one candidate n=15000 K0 FAIL 54",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "866d15f2bb2ce7ed",
+   "claim": "C5 (recorded, not gating), n = 15,000, a truncated candidate with no regression: K0 reads FAIL in 60 of 60 worlds at every f from 0.0007 to 0.999.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K0 FAIL 60 in n=15000 candidate none cells",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "86bc8545905cf73a",
+   "claim": "It misses the regression in every world whose regressed item the base never reported, but for 2: on seed 20261224, at n = 500 and f = 0.0007, 58 of 60 worlds are MISSED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "seed 20261224 base 0.0007 unreported K0 MISSED 58 of 60",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "891cd6c617e480a1",
+   "claim": "What it does not do: it does not explain or prevent the truncation (D2 stays open), and --interim still adopts an INCOMPLETE gate as today (ruled path, untouched).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design scope statement; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "89705dc6713b2c76",
+   "claim": "policy: K2(0); MISSED: 0; UNMEASURED: 17; REFUSED (healthy): 180",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Counts 17 and 180 not summed",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "8f682568393d3514",
+   "claim": "policy: K0 (today); MISSED: 1,076; UNMEASURED: 2,173; REFUSED (healthy): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:d7c75b5ae",
+   "why": "Commit message gives K0 1,076 missed, 2,173 unmeasured",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "91865738241998a7",
+   "claim": "policy: K2(10); MISSED: 296; UNMEASURED: 613; REFUSED (healthy): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "seed 1186 K2(10) cells sum to 296/613/0",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "a880f25db3fd227b",
+   "claim": "In the other 6 worlds the one unreported item was a NEW test, so K0 read PASS (UNMEASURED).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1186_1_partial_base.py",
+   "why": "6 PASS worlds; dropped new id is no regression",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "aad3acb6cfdb2d23",
+   "claim": "Totals over every cell, seed 1186 (7,346 worlds; the other two seeds are within 9 on every count; worlds whose plant had no item to act on are skipped, as section 9 specified):",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "Totals not summed; 7,346 unconfirmed",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "ab7923b0060abc1a",
+   "claim": "K3 the same-call witness. Refined to K3': in run_compared, before each side's run, the same side's --collect-only -q with the SAME argv and deselections (the pool's, plus the serial tail's enumeration), read as a set of distinct node ids; a",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposed design; not checked against code",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "ad8788aff4a7551c",
+   "claim": "A witness that over-reports (reported ids not in the enumeration, row 6's process variation) is NAMED and does not move the status: only a shortfall does.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Proposed design rule; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "c39acbe91557e125",
+   "claim": "policy: K4(0.84); MISSED: 356; UNMEASURED: 733; REFUSED (healthy): 180",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "seed 1186 K4(0.84) sums 356/733/180",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "cde630f94e6cd815",
+   "claim": "Dropped as a remedy alone (6.3), KEPT as a part of every remedy: 0ba5bb7's UNGATED was hidden behind the mc gates' FAIL.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design-note claim about 0ba5bb7; not checked",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "d2adfc26dd19919c",
+   "claim": "K3' reads all 60 INCOMPLETE.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K3' INCOMPLETE 60 in that cell",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "d40db4b21413a87e",
+   "claim": "\"incomplete\" matched modules for bar completeness, fees, ledger staging, the live lane and promotion, none of which reads a test side's completeness. promotion.py's verdict judges failures against a carried list, not a base side, so it does",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "promotion.py not read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "dabc162ede95677b",
+   "claim": "K2(0)'s 180 refusals are H-drift-minus (3 x 60): a reference one count high refuses every healthy base.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_r_cl1186_1/round2_3525e28e.json",
+   "why": "K2(0) REFUSED 60 in each of three drift-minus cells",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  },
+  {
+   "key": "dc020d0d5fb175fb",
+   "claim": "Hindsight labels. The planted truth (truncated or not) is fixed by construction before the verdict is read; the gate never infers it from the outcome.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Design claim; gate script not read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "f9f2d3247efb7a41",
+   "claim": "K2 the base commit's own earlier count, tolerance t. No source supplies t (7, point 3); the census shows drift of +1 between builds of one commit (6.1); no reference exists for the first release's commit.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Option description; no primary source read",
+   "run": "2ae24669-2eec-461a-a3a1-7110c9d68312"
+  },
+  {
+   "key": "fb1a0ef816b39520",
+   "claim": "The equality of a real side's enumeration with its finished report rests on 6.4 and section 7 rows 4 to 6, and is owed again at build (9, last paragraph).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1186-1-partial-base-four-steps.md",
+   "why": "only the research note describes those sections",
+   "run": "fc632377-63fa-4df6-a7b9-92e1e19d5393"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "2ae24669-2eec-461a-a3a1-7110c9d68312",
+   "cost_usd": 0.34040110000000007,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "fc632377-63fa-4df6-a7b9-92e1e19d5393",
+   "cost_usd": 0.6007364,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

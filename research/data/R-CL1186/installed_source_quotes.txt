@@ -1,0 +1,12 @@
+R-CL1186-1 step 2 quotes checked against the INSTALLED source (pytest 9.0.3, xdist 3.8.0), 2026-12-24, session A8; comment text compared with '#' and whitespace runs collapsed
+PRESENT  _pytest.main: 'return ExitCode.TESTS_FAILED'
+PRESENT  _pytest.main: 'session.testscollected == 0'
+PRESENT  _pytest.junitxml: 'self.stats["passed"]'
+PRESENT  _pytest.junitxml: 'cnt_double_fail_tests'
+PRESENT  _pytest.junitxml: 'We need to open new testcase in case we have failure in call and error in teardown in order to follow junit schema.'
+PRESENT  xdist.dsession: 'numprocesses * 4'
+PRESENT  xdist.dsession: 'maximum crashed workers reached'
+PRESENT  xdist.dsession: 'triggershutdown'
+PRESENT  xdist.dsession: 'crashed while running'
+ABSENT   xdist.dsession: '_report_tests_not_run'
+ABSENT _report_tests_not_run: master's 'N not run because no worker was left' summary is NOT in the installed xdist 3.8.0

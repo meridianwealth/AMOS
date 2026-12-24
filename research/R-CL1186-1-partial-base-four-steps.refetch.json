@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "note": "research/R-CL1186-1-partial-base-four-steps.md",
+ "rows": [
+  {
+   "key": "05771d685809f4dd",
+   "url": "https://bazel.build/reference/test-encyclopedia",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Passage split and reassembled by extractor",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "08083238f7c5899f",
+   "url": "https://pytest-xdist.readthedocs.io/en/stable/known-limitations.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence seen only via extractor output",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "1dc8baa6731b0248",
+   "url": "https://raw.githubusercontent.com/pytest-dev/pytest-xdist/master/src/xdist/dsession.py",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor output; triggershutdown and terminal-only claim unseen",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "4ffe7d7574b73fef",
+   "url": "https://raw.githubusercontent.com/pytest-dev/pytest/main/src/_pytest/junitxml.py",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes split by extractor; two-testcase claim unseen",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "80f2d12b71ec7d8a",
+   "url": "https://bazel.googlesource.com/bazel/+/797325f77839b1e141d4fe19d816ab6307ee8234",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Sentence seen only via extractor output",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "883ad017b5022dc6",
+   "url": "https://raw.githubusercontent.com/pytest-dev/pytest/main/src/_pytest/main.py",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Code snippet seen only via extractor output",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "b6e4d27cdd9c2bd6",
+   "url": "https://docs.pytest.org/en/stable/how-to/failures.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and commands seen only via extractor output",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "f038e88e48a21ad8",
+   "url": "https://pytest-xdist.readthedocs.io/en/stable/crash.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via extractor; not full page verbatim",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  },
+  {
+   "key": "f62a9f54c67918b0",
+   "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Both quotes seen only via extractor summary",
+   "run": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "a89b0199-3463-4d10-a7f5-7d43fd3d0c60",
+   "cost_usd": 0.15726340000000003,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 9
+  }
+ ]
+}
