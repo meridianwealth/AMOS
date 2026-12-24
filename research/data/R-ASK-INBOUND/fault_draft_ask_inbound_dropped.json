@@ -1,0 +1,13 @@
+{
+ "fault": "**[ALERTS]** Hussain's phone asks never reach the ask tier: the bot's configured chat is a Telegram GROUP and the bot runs in privacy mode, so plain text typed in the group is never delivered to the bot, and a direct message to the bot comes from his private chat, which `telegram.handle` drops as a foreign chat; both drops leave no record, so the loop reads healthy while every ask is lost",
+ "where": "`adaptive_apex/alerts/telegram.py` (`handle`: `if _chat_of(update) != str(chat_id): return None`; free text routed to `ask_text`) `scripts/loop_alerts.py` (the poll loop: a None reply is `continue` with no count; a cycle prints only when something was sent, answered or asked) `adaptive_apex/alerts/ask.py`",
+ "today": "The ask tier is built on FREE TEXT from the configured chat (telegram.py: 'free text is an investigation'). The configured chat is a group (getChat type 'group'); the bot reports can_read_all_group_messages False (privacy mode), under which Telegram delivers only /commands, replies to the bot and @mentions from a group. A DM arrives from a different chat id and `handle` returns None. The offset still advances, nothing is logged, and heartbeat reads ask_rung ASK, asks_today 0.",
+ "evidence": "measured 2026-12-24 by session A10, read-only on the live tree: data/alerts/asks.jsonl last non-plant ask 2026-10-08 13:14; alerts_run.log last line with asks or commands > 0 is 2026-10-08T14:14:42, none since; updates_offset.json advanced 2026-12-23 12:50 (updates were received and consumed); getWebhookInfo: no webhook, 0 pending; getChat on the configured chat: type group; getMe: can_read_all_group_messages False; the configured chat id is negative (a group), read through Telegram.from_env, value not printed; sitting.json awaiting None (the rulings sitting is not taking the text); .env modified 2026-12-23 20:17.",
+ "why": "The owner's phone channel to the system is dead in silence: he asks, nothing replies, and no store, receipt or health check shows that his messages arrived and were dropped. A drop that leaves no trace cannot be noticed by anyone but him.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "the ask tier assumes free text from the configured chat; the configured chat is a privacy-mode group, and a DM is dropped as foreign, silently",
+ "owner_module": "adaptive_apex/alerts/telegram.py",
+ "cluster": "F78-ASK-TIER-RATCHET"
+}
