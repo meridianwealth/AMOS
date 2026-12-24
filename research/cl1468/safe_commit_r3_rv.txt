@@ -1,0 +1,18 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b2bdc5f2d
+  research/R-CL1468-3-j5-absolute-bar-four-steps.refetch.json  +59 -0  from worktree
+    bytes 0 -> 1,755, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1468-3-j5-absolute-bar-four-steps.verify.json  +656 -0  from worktree
+    bytes 0 -> 27,677, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/refetch_r3.txt  +7 -0  from worktree
+    bytes 0 -> 803, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_s5.txt  +30 -0  from worktree
+    bytes 0 -> 2,148, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/verify_r3.txt  +70 -0  from worktree
+    bytes 0 -> 8,226, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED cc66af87541a34c14ca4c5e6f306b058b420d890 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to cc66af875
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.refetch.json: CREATED
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.verify.json: CREATED
+  shared tree research/cl1468/refetch_r3.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_s5.txt: CREATED
+  shared tree research/cl1468/verify_r3.txt: CREATED

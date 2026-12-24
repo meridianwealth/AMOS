@@ -337,3 +337,33 @@ Two points of disagreement stay open:
 | B | Thurgood & Ferguson, "Implementing SLOs", SRE Workbook ch. 2 (Google, as above) | against a bar from current performance, which the 10x ratio is |
 | B | Tene, wrk2 README (Azul Systems, sells JVMs and latency tooling) | a closed-loop writer's latency is a floor; the 90 s bound sits 18x over the slowest reading (4.94 s, P1, fresh run) and 63x over SHARED's slowest (1.43 s) |
 | C | bheisler, "Are Benchmarks From Cloud CI Services Reliable?" (sells nothing; one practitioner's runs) | relative comparisons on shared machines swing widely: not leaned on |
+
+## 1c. Step 1 (returned to, dated addition 2026-12-24, session A4) — the order replayed, and every busy reading pooled
+
+**Why this section exists.** `tools/ask_readiness.py` read this note NOT READY after section 5. Step 3 and the
+pre-registration landed in one commit (42ea6eca), and step 1b and step 2 landed in one commit (614e753a); each step
+is its own commit (O1, O3). It also held the J5 file `scripts/mc_cl351_cache_pair_journal.py` to G1. That file is
+the gate UNDER TEST, imported unedited, and was never pinned by its blob. Nothing in sections 1-5 is struck; their
+readings stand. The order is replayed:
+- this step 1, in its own commit;
+- a restated step 3 (section 3b);
+- a re-registration that pins the J5 file at its blob (section 4b);
+- the trial gate re-committed alone;
+- one fresh run.
+
+Section 5's run is kept as evidence, NOT as the test: it was scored against a pre-registration that did not land
+after its own step 3.
+
+**Every busy-machine reading of the healthy SHARED arm, pooled (derived from data; the stores named):**
+
+| Reading | Store | N | SHARED / plain, lowest | Deferred | Fell back |
+|---|---|---|---|---|---|
+| R-CL1468-2 round 2 controls | `research/cl1468/census_window_r2_2026-12-23.jsonl` | 30 | 6.31 | 0 | not counted |
+| step 1b | `research/cl1468/measure_r3_2026-12-24.json` | 30 | 2.71 | 0 | 0 |
+| section 5, fixed seed | `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json` | 30 | 5.00 | 0 | 0 |
+| section 5, fresh seed | `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json` | 30 | 3.41 | 0 | 0 |
+
+**120 healthy readings; the lowest ratio is 2.71; none deferred; none fell back where counted.** On the plant side,
+P1's ratio is 1.00 by construction in all 90 of its readings, and P2 fell back in all 90 of its readings (1b plus
+section 5). The J5 file stands at blob 294203ca107624ff094cb5cc15680994a8e04870, last changed in 9c06f151 (CL-981, a
+UTF-8 console change, A5). The trial imports it at that blob.
