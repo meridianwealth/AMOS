@@ -134567,3 +134567,16 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 RULINGS: none new. c = 0.35 is Hussain's (addendum 2039). OPEN and back to him: the weekly tier-change rule and the numeric expectation, as a four-step ask through amos-assistant.
 
 FILES. `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `adaptive_apex/health/learning_control.py`, `tests/test_cl1652_live_control.py` (new), `tests/test_cl1652_planted_c4.py` (new), `tests/test_cl1652_learning_control.py`, `research/R-CL1652-1-learning-efficacy.md` (section 6), `research/data/R-CL1652/closure_control.txt`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2047 — R-CL1540 (CL-1540) RULED by Hussain: the whole-localisation wall-time budget (O2) is DECLINED; no number is set now; engineering times each close probe's phases for one week first (O4) (F360, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A13's four-step note `research/R-CL1540-close-localisation-budget-four-steps.md`, READY on `tools/ask_readiness.py` (results 184f0e47; gate `scripts/mc_cl1540_budget_replay.py`, prereg 3d7ba96c, GREEN). Put to him in plain words: since 2026-11-19, 70 closes localised 230 reds, median 1.9 h a close, 30% of the time ending UNKNOWN; the long tail is single probes of about an hour (median 3,964 s a probe on reds over an hour, against 71 s), not long bisections, so a budget on the whole localisation stops the next red, not the slow probe; at a one-hour budget 82.7% of the excess is inside a red already running (95% interval 0.778 to 0.866), it saves about 17%, and it would leave 8 PEER attributions unstarted. Disclosed: 11 claims rest only on the note, 1 is unverifiable; the gate ran once. He asked what the break-test found and was told the step-1 per-option breaks and the gate's attempt to break the "mis-aimed" claim, and that this note carries no separate addendum-411 seven-item break-test list. Asked "Do you decline the whole-search time limit, and let engineering time the probes for a week first?" His answer, verbatim: "ys".*
+
+RULINGS: R-CL1540 (CL-1540) — RULED by Hussain, 2026-12-24: *"ys"* (O2, a whole-localisation budget, declined as mis-aimed by the record; no number set; O4 first: one week of per-probe phase timing on the existing Cause.seconds path; any later per-probe bound returns to him as a numbered proposal with its basis, and a timed-out probe never reads RED.)
+
+**Basis.** No figure ruled. The figures quoted are derived from data: `data/governance/close_runs/*run*.txt` since 2026-11-19, as read by `research/data/R-CL1540/localisation_time.py` and the gate record `artifacts/mc_cl1540_budget_replay/run_2026-12-23.json`.
+
+LEFTOVERS:
+- O4: time each close probe's phases (worktree made, vault copy, pytest start, the node itself) for one week of closes, then report where the hour goes — `CL-1540`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
