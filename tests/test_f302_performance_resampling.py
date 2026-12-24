@@ -197,3 +197,36 @@ def test_cl1309_inclusive_reads_kc4s_own_rule_at_the_line():
     st = PR.seed_stability(0.05, draws=10_000, line=0.05, base_seed=1,
                            rerun=lambda s: 0.0501, inclusive=True)
     assert st.verdicts == (False,) * PR.RERUN_SEEDS and st.flips is True
+
+
+# ---------------------------------------------------------------- CL-1695
+def _screen_result(p, draws=999):
+    from adaptive_apex.research import screen_core as SC
+    cal = SC.CalibratedResult(statistic=1.0, p_value=p, draws=draws,
+                              floor=1 / (draws + 1), null_model="block", seed=7)
+    return SC, cal, None
+
+
+def test_cl1695_plant_a_marginal_screen_p_says_it_could_cross():
+    """RED on HEAD: the screen's summary carried the p and no Monte Carlo band,
+    so a look admitted at p 0.049 of 999 draws read like one at 0.001."""
+    SC, cal, _ = _screen_result(0.049)
+    band = cal.band(SC.FALSE_PASS_LEVEL)
+    assert band.straddles
+    assert band.se == pytest.approx(math.sqrt(0.049 * 0.951 / 999))
+
+
+def test_cl1695_twin_a_clear_screen_p_does_not_straddle():
+    SC, cal, _ = _screen_result(0.002)
+    assert not cal.band(SC.FALSE_PASS_LEVEL).straddles
+
+
+def test_cl1695_summary_clause_keeps_the_parsers_whole():
+    """The band clause carries neither verdict phrase and leaves `p=` first."""
+    from adaptive_apex.research import screen_core as SC
+    from adaptive_apex.research.look_ledger import p_from_summary
+    _, cal, _ = _screen_result(0.049)
+    clause = cal.band_clause(SC.FALSE_PASS_LEVEL)
+    assert "edge present" not in clause and "edge absent" not in clause
+    assert "straddles" in clause and "0.013" in clause
+    assert p_from_summary("p=0.0490 " + clause) == pytest.approx(0.049)

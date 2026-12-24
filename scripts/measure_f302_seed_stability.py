@@ -18,6 +18,10 @@ Stores read (read-only):
     carrying `p999`, the screen's 999-draw p (`screen_core.CALIBRATION_DRAWS`),
     read against `screen_core.FALSE_PASS_LEVEL`. On 2026-12-24 no such file
     existed on the live tree; the report then says rows 0.
+  * `trials/kc4_pool.jsonl`: every screen resolution whose `result_summary`
+    carries the screen's p (`look_ledger.p_from_summary`) and its draw count
+    (`(floor ..., N draws`), read against `screen_core.FALSE_PASS_LEVEL`
+    (CL-1695). Rows whose draw count cannot be read are counted apart.
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ import argparse
 import glob
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -34,6 +39,7 @@ from adaptive_apex.research.hansen_spa import (KC4_RESAMPLES,  # noqa: E402
                                                KC4_SIGNIFICANCE_LEVEL)
 from adaptive_apex.research.performance_resampling import (  # noqa: E402
     BAND_Z, mc_p_band)
+from adaptive_apex.research.look_ledger import p_from_summary  # noqa: E402
 from adaptive_apex.research.phase_ledger import INDEX_BASENAME  # noqa: E402
 from adaptive_apex.research.screen_core import (CALIBRATION_DRAWS,  # noqa: E402
                                                FALSE_PASS_LEVEL)
@@ -54,6 +60,39 @@ def _rows(path):
                     continue
     except OSError:
         return
+
+
+_DRAWS = re.compile(r"\(floor [0-9.]+, (\d+) draws")
+
+
+def _pool_screen(path):
+    """(p, draws) of every screen resolution in the trial pool that states both."""
+    got, undrawn = [], 0
+    for r in _rows(path):
+        summ = r.get("result_summary")
+        p = p_from_summary(summ) if isinstance(summ, str) else None
+        if p is None:
+            continue
+        m = _DRAWS.search(summ)
+        if not m:
+            undrawn += 1
+            continue
+        got.append((p, int(m.group(1))))
+    return got, undrawn
+
+
+def _tally_mixed(pairs, line, undrawn):
+    near = [(p, d) for p, d in pairs if mc_p_band(p, d, line).straddles]
+    by_draws = {}
+    for _, d in pairs:
+        by_draws[d] = by_draws.get(d, 0) + 1
+    return {"rows": len(pairs), "line": line, "band_z": BAND_Z,
+            "draws_counts": {str(k): v for k, v in sorted(by_draws.items())},
+            "rows_without_draws": undrawn,
+            "rejecting": sum(1 for p, _ in pairs if p <= line),
+            "within_band": len(near),
+            "within_band_rejecting": sum(1 for p, _ in near if p <= line),
+            "within_band_p": sorted(p for p, _ in near)[:50]}
 
 
 def _tally(ps, line, draws):
@@ -80,9 +119,11 @@ def measure(root: Path) -> dict:
             p = r.get("p999")
             if isinstance(p, (int, float)):
                 screen.append(float(p))
+    pool_pairs, pool_undrawn = _pool_screen(root / "trials" / "kc4_pool.jsonl")
     return {"root": str(root),
             "kc4": _tally(kc4, KC4_SIGNIFICANCE_LEVEL, KC4_RESAMPLES),
-            "screen_p999": _tally(screen, FALSE_PASS_LEVEL, CALIBRATION_DRAWS)}
+            "screen_p999": _tally(screen, FALSE_PASS_LEVEL, CALIBRATION_DRAWS),
+            "screen_pool": _tally_mixed(pool_pairs, FALSE_PASS_LEVEL, pool_undrawn)}
 
 
 def main(argv=None) -> int:

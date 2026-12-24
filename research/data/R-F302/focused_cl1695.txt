@@ -1,0 +1,156 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+.......................................................F.F.............. [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+..................................x.............x....................... [ 32%]
+........................................................................ [ 37%]
+................F....................................................... [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+.................................................                        [100%]
+================================== FAILURES ===================================
+__________ test_plant_d_calibrated_line_carries_legs_the_fold_reads ___________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_plant_d_calibrated_line_carries_legs_the_fold_reads():
+        """PLANT: on HEAD the calibrated line kept only "on-off ..."."""
+        from adaptive_apex.research.screen_core import on_off
+        from adaptive_apex.prospecting.long_leg import screen_legs
+>       line = _outcome(on_off([0.01, 0.03, -0.02, -0.04], [1, 1, 0, 0])).result_summary()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cl1402_long_leg.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ScreenOutcome(instrument='X', shape='s', statistic='direction', trial_id='T', calibration=namespace(p_value=0.01, floo...05, sufficient=True, n_on=2, n_off=2, mean_on=0.02, mean_off=-0.03), cost=None, persistence=None, notes=(), phase=None)
+
+    def result_summary(self) -> str:
+        """The line the trial registry records. Carries the p-value.
+    
+        Measured 2026-10-06: 0 of 9,542 screen resolutions in
+        `data/trials/kc4_pool.jsonl` carry a p-value, which is why CL-77
+        component (5)'s phase-end BHY control over the vector of looks is not
+        computable from anything on disk. This string is where that changes,
+        and the p-value is first so a reader cannot miss it.
+        """
+        return (
+            f"p={self.calibration.p_value:.4f} "
+            f"(floor {self.calibration.floor:.4f}, "
+            f"{self.calibration.draws} draws, "
+            f"null {self.calibration.null_model}, "
+            f"seed {self.calibration.seed}) "
+            f"{'edge present' if self.present else 'edge absent'} "
+            f"at level {self.level:.3f}: {self.statistic} on {self.shape}, "
+            f"statistic {self.calibration.statistic:.4f}, "
+            f"{self.observations} dev observations of {self.dev_bars} bars; "
+            f"on-off {self.on_off_reported.difference * 1e4:.2f} bps/day "
+            f"(reported, not the verdict)"
+            + self._legs_clause()
+            # F302 / CL-1695: the p's own simulation error at the level
+>           + f"; {self.calibration.band_clause(self.level)}"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            + (f"; {self.phase.summary()}" if self.phase is not None else ""))
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'band_clause'
+
+adaptive_apex\research\screen_core.py:1209: AttributeError
+____________ test_twin_d_legs_clause_never_says_present_or_absent _____________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_twin_d_legs_clause_never_says_present_or_absent():
+        """`loop_background` reads the verdict by substring; the clause must not
+        change it."""
+        from adaptive_apex.research.screen_core import on_off
+        absent = _outcome(on_off([0.01, 0.03, -0.02, -0.04], [1, 1, 0, 0]), p=0.5)
+>       line = absent.result_summary()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_cl1402_long_leg.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ScreenOutcome(instrument='X', shape='s', statistic='direction', trial_id='T', calibration=namespace(p_value=0.5, floor...05, sufficient=True, n_on=2, n_off=2, mean_on=0.02, mean_off=-0.03), cost=None, persistence=None, notes=(), phase=None)
+
+    def result_summary(self) -> str:
+        """The line the trial registry records. Carries the p-value.
+    
+        Measured 2026-10-06: 0 of 9,542 screen resolutions in
+        `data/trials/kc4_pool.jsonl` carry a p-value, which is why CL-77
+        component (5)'s phase-end BHY control over the vector of looks is not
+        computable from anything on disk. This string is where that changes,
+        and the p-value is first so a reader cannot miss it.
+        """
+        return (
+            f"p={self.calibration.p_value:.4f} "
+            f"(floor {self.calibration.floor:.4f}, "
+            f"{self.calibration.draws} draws, "
+            f"null {self.calibration.null_model}, "
+            f"seed {self.calibration.seed}) "
+            f"{'edge present' if self.present else 'edge absent'} "
+            f"at level {self.level:.3f}: {self.statistic} on {self.shape}, "
+            f"statistic {self.calibration.statistic:.4f}, "
+            f"{self.observations} dev observations of {self.dev_bars} bars; "
+            f"on-off {self.on_off_reported.difference * 1e4:.2f} bps/day "
+            f"(reported, not the verdict)"
+            + self._legs_clause()
+            # F302 / CL-1695: the p's own simulation error at the level
+>           + f"; {self.calibration.band_clause(self.level)}"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            + (f"; {self.phase.summary()}" if self.phase is not None else ""))
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'band_clause'
+
+adaptive_apex\research\screen_core.py:1209: AttributeError
+_____ test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand _____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand():
+        offenders, used = [], set()
+        for rel, p in _census_files():
+            try:
+                src = p.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if VAULT_DIR_NAME not in src and not any(s in src for s in SETTINGS):
+                continue
+            for line, v in hand_spellings(src):
+                if (rel, v) in EXEMPT:
+                    used.add((rel, v))
+                    continue
+                offenders.append(f"{rel}:{line} {v!r}")
+>       assert offenders == [], (
+            "a vault path or setting spelled by hand - route it through "
+            "adaptive_apex/governance/vault_path.py (vault_root / vault_file):\n  "
+            + "\n  ".join(offenders))
+E       AssertionError: a vault path or setting spelled by hand - route it through adaptive_apex/governance/vault_path.py (vault_root / vault_file):
+E           adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:27 'AMOS-vault'
+E           tests/test_cl1680_claim_path_spelling.py:30 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:31 'APEX_VAULT_ROOT'
+E       assert ["adaptive_ap..._VAULT_ROOT'"] == []
+E         
+E         Left contains 4 more items, first extra item: "adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'"
+E         Use -v to get more diff
+
+tests\test_vault_path.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1402_long_leg.py::test_plant_d_calibrated_line_carries_legs_the_fold_reads
+FAILED tests/test_cl1402_long_leg.py::test_twin_d_legs_clause_never_says_present_or_absent
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+3 failed, 1340 passed, 2 xfailed in 918.75s (0:15:18)
+focused (test-select-5 direct, with scanners): 91 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/screen_core.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/screen_core.py, scripts/measure_f302_seed_stability.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot b14eee8fd267, 12.8 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

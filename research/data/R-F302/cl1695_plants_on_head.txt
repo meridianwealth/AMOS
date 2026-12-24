@@ -1,0 +1,7 @@
+E       AttributeError: 'CalibratedResult' object has no attribute 'band'
+E       AttributeError: 'CalibratedResult' object has no attribute 'band'
+E       AttributeError: 'CalibratedResult' object has no attribute 'band_clause'
+FAILED tests/test_f302_performance_resampling.py::test_cl1695_plant_a_marginal_screen_p_says_it_could_cross
+FAILED tests/test_f302_performance_resampling.py::test_cl1695_twin_a_clear_screen_p_does_not_straddle
+FAILED tests/test_f302_performance_resampling.py::test_cl1695_summary_clause_keeps_the_parsers_whole
+3 failed, 15 deselected in 1.63s

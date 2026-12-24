@@ -235,3 +235,39 @@ passes) and simulation (77 of 85 near bases flip on fresh) agree the seed band i
 DISAGREES with the binomial formula the literature gives for an exceedance p (D&M s5): for SPA it is 1.34x
 too narrow, because SPA is not a fixed-statistic Monte Carlo test. The interval leg itself still
 undercovers by 0.0007 in one world on one seed.
+
+## 11. CL-1695 (logged by this build, same cluster): the screen's p carries its band (session A9, 2026-12-24)
+
+**Route.** CL-1309 named three stochastic components. KC4's SPA is built above. `path_risk`'s p95 gates
+nothing: its door is retired (`robustness_gate.py:170`, RETIRED_DOORS). The screen's 999-draw p DOES gate a
+look (`ScreenOutcome.present`: `p_value <= level`), and the build above did not reach it, so it was logged
+through the door as CL-1695 (vault dbb8ca26, door lines ec0a8161) and built here rather than left open.
+
+**Measured on this tree** (derived from data, `scripts/measure_f302_seed_stability.py` over the live
+`data/trials/kc4_pool.jsonl`, `research/data/R-F302/seed_band_live.json`): **2,012 screen resolutions carry
+their p, all at 999 draws; 451 are admissions (p <= 0.05); 99 sit inside 1.96 binomial standard errors of
+0.05 (half-width 0.0135), including 51 of the 451 admissions (11.3%)**, more than twice KC4's share (4.9%).
+
+**Why the binomial band is right here and was not for SPA.** `calibrated_p` computes the statistic once on
+the real series; only the null draws move with the seed, so the exceedance count is binomial and its error
+is the p's seed error (Phipson & Smyth 2010 s4, A; Davidson & MacKinnon 2000 s5, A). Measured: over 200
+seeds on one fixed series, the p's sd is 0.976 and 0.933 times the binomial se
+(`research/data/R-F302/cl1695_screen_seed_spread.txt`; scope: a mean statistic under the block-resample
+null at p 0.55-0.60, not at the line). So the screen needs no reruns: its band is its error.
+
+**Built.** `CalibratedResult.band(line)` and `band_clause(line)`; `ScreenOutcome.result_summary` appends the
+clause ("Monte Carlo band +/-0.0135 (se 0.0069, 999 draws) straddles the level: another seed could cross
+it"). It carries neither verdict phrase and never comes first, so `loop_background`'s substring read and
+`look_ledger.p_from_summary` are unchanged (test-pinned). A RECORD: `present` reads the p, never the band.
+**Simulation leg (planted run):** tests/test_f302_performance_resampling.py: the three CL-1695 tests failed
+on HEAD's `screen_core` (no `band`, `research/data/R-F302/cl1695_plants_on_head.txt`) and pass after.
+
+**Agreement:** for the screen, the literature (binomial error of a fixed-statistic MC p), the simulation
+(sd ratio 0.93-0.98) and the store (51 marginal admissions) agree. For SPA they disagree (section 10), and
+that is why KC4 reruns every row while the screen records its band only.
+
+Focused set for the `screen_core` change (`research/data/R-F302/focused_cl1695.txt`): 1,345 collected, 1,340
+passed, 3 failed, 2 xfailed; live lane 4 collected, 4 passed. Two failures were MINE:
+`tests/test_cl1402_long_leg.py` hands `ScreenOutcome` a duck-typed calibration (`p_value`, `draws`, no
+methods). `band_clause` now reads only those two fields, and the file reran 13 of 13 with this one (31 of
+31). The third is the PEER census red already routed (`test_vault_path`, A12's CL-1680).

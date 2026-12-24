@@ -639,6 +639,32 @@ class CalibratedResult:
     seed: int
     asymptotic_p: Optional[float] = None
 
+    def band(self, line: float):
+        """The p's Monte Carlo error against `line` (F302 / CL-1695).
+
+        The screen's statistic is computed ONCE on the real series and only
+        the null draws move with the seed, so the exceedance count is
+        binomial and sqrt(p(1 - p) / draws) IS the p's seed error
+        (Phipson & Smyth 2010; Davidson & MacKinnon 2000 s5) -- unlike
+        KC4's SPA, whose omega is re-estimated per seed (research/
+        R-F302-performance-resampling.md s10). A RECORD: `present` reads
+        the p, never the band."""
+        from adaptive_apex.research.performance_resampling import mc_p_band
+        return mc_p_band(self.p_value, self.draws, line)
+
+    def band_clause(self, line: float) -> str:
+        """The summary's band clause. It carries neither verdict phrase
+        (`loop_background` reads the verdict by substring) and is never
+        first (`look_ledger.p_from_summary` reads the `p=` prefix)."""
+        # read as a plain function of `p_value` and `draws`, so any calibration
+        # record carrying those two (a test's namespace too) states its band
+        from adaptive_apex.research.performance_resampling import mc_p_band
+        b = mc_p_band(self.p_value, self.draws, line)
+        tail = ("straddles the level: another seed could cross it"
+                if b.straddles else "clear of the level")
+        return (f"Monte Carlo band +/-{b.half_width:.4f} "
+                f"(se {b.se:.4f}, {self.draws} draws) {tail}")
+
 
 def calibrated_p(statistic_of: Callable[[np.ndarray], float],
                  returns: Sequence[float], *, seed: int,
@@ -1182,6 +1208,8 @@ class ScreenOutcome:
             f"on-off {self.on_off_reported.difference * 1e4:.2f} bps/day "
             f"(reported, not the verdict)"
             + self._legs_clause()
+            # F302 / CL-1695: the p's own simulation error at the level
+            + f"; {CalibratedResult.band_clause(self.calibration, self.level)}"
             + (f"; {self.phase.summary()}" if self.phase is not None else ""))
 
 
