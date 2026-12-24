@@ -3773,6 +3773,9 @@ CL_DISPOSITION: dict = {
     # F296 (session A7): CL-1286 built b7070901, tools/close_queue.py status and report are reads (neither starts the
     # close runner); the runner's state is read from its stamp and the new `start` verb is the named act
     "1286": FOLDED_DONE,
+    # F295 (session A2): CL-1285 built 5fc4127e1, every finished register row has a REACH against the adopted
+    # release (fix_adoption.py, by git ancestry of its cited commits), and the daily digest carries the counts
+    "1285": FOLDED_DONE,
 }
 
 

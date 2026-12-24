@@ -1,0 +1,50 @@
+base: 818a4124c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 10d039ce4
+  POINTERS.md  +6 -0  from worktree
+    bytes 164,739 -> 165,792, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/rules.py  +7 -0  from worktree  touches digest
+    bytes 102,712 -> 103,183, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fix_adoption.py  +282 -0  from worktree  touches <docstring>, <imports>, Census, Reach, _git, _live_text, _reachable, _recorder, _resolver, _stamp_commit, cited_tokens, describe, digest_lines, is_record_path, module::<assign>, module::NAMED_MAX, module::RECORD_PREFIXES, module::RECORD_SUFFIXES, module::STATES, module::_HEX, module::_STRUCK, module::_WORD, reach_of, reaches, read_census, register_rows, status_word  [new: <docstring>, <imports>, Census, Reach, _git, _live_text, _reachable, _recorder, _resolver, _stamp_commit, cited_tokens, describe, digest_lines, is_record_path, module::<assign>, module::NAMED_MAX, module::RECORD_PREFIXES, module::RECORD_SUFFIXES, module::STATES, module::_HEX, module::_STRUCK, module::_WORD, reach_of, reaches, read_census, register_rows, status_word]
+    bytes 0 -> 14,503, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1285-fixed-not-adopted.md  +173 -0  from worktree
+    bytes 0 -> 11,827, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/audit_rows.txt  +43 -0  from worktree
+    bytes 0 -> 1,418, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/census.json  +19623 -0  from worktree
+    bytes 0 -> 404,893, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/census.txt  +4 -0  from worktree
+    bytes 0 -> 500, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/false_live_screen.txt  +2 -0  from worktree
+    bytes 0 -> 286, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/focused.txt  +24 -0  from worktree
+    bytes 0 -> 2,030, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/measure.txt  +33 -0  from worktree
+    bytes 0 -> 982, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/measure2.txt  +8 -0  from worktree
+    bytes 0 -> 291, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/measure_rows.json  +6956 -0  from worktree
+    bytes 0 -> 76,371, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1285/plants_on_head.txt  +4 -0  from worktree
+    bytes 0 -> 217, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/fix_adoption.py  +62 -0  from worktree  touches <docstring>, <imports>, main, module::__main__  [new: <docstring>, <imports>, main, module::__main__]
+    bytes 0 -> 2,843, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1285_fix_adoption.py  +152 -0  from worktree  touches <docstring>, <imports>, _git, module::<assign>, test_a_build_not_on_the_line_reads_off_line_never_live, test_a_record_only_commit_outside_the_release_is_set_aside_not_read_as_the_fix, test_a_row_citing_no_resolvable_commit_reads_uncited_not_live, test_describe_names_the_adopted_release_the_counts_and_the_carrying_release, test_no_adopted_release_is_said_never_read_as_all_live, test_open_rows_are_not_read_and_unresolvable_tokens_are_dropped, test_plant_fixed_row_whose_build_is_after_the_adopted_release_reads_not_adopted, test_read_census_on_a_scratch_repository_and_release_folder, test_read_census_sets_aside_a_record_commit_on_a_scratch_repository, test_record_paths_are_notes_artifacts_tests_and_markdown_and_nothing_a_loop_runs, test_some_builds_in_and_some_out_reads_partly_and_no_built_release_carries_it, test_struck_text_cites_nothing_and_the_status_word_is_read_after_striking, test_the_newest_built_release_carrying_every_outside_commit_is_named, test_the_register_readers_still_read_a_fixed_row_as_not_open, test_twin_fixed_row_whose_build_is_in_the_adopted_release_reads_live  [new: <docstring>, <imports>, _git, module::<assign>, test_a_build_not_on_the_line_reads_off_line_never_live, test_a_record_only_commit_outside_the_release_is_set_aside_not_read_as_the_fix, test_a_row_citing_no_resolvable_commit_reads_uncited_not_live, test_describe_names_the_adopted_release_the_counts_and_the_carrying_release, test_no_adopted_release_is_said_never_read_as_all_live, test_open_rows_are_not_read_and_unresolvable_tokens_are_dropped, test_plant_fixed_row_whose_build_is_after_the_adopted_release_reads_not_adopted, test_read_census_on_a_scratch_repository_and_release_folder, test_read_census_sets_aside_a_record_commit_on_a_scratch_repository, test_record_paths_are_notes_artifacts_tests_and_markdown_and_nothing_a_loop_runs, test_some_builds_in_and_some_out_reads_partly_and_no_built_release_carries_it, test_struck_text_cites_nothing_and_the_status_word_is_read_after_striking, test_the_newest_built_release_carrying_every_outside_commit_is_named, test_the_register_readers_still_read_a_fixed_row_as_not_open, test_twin_fixed_row_whose_build_is_in_the_adopted_release_reads_live]
+    bytes 0 -> 7,617, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 17 module(s), 24.1 s
+COMMITTED 5fc4127e10da5c90a15574619683008fa798c8b8 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A2)
+  this tree: fast-forwarded to 5fc4127e1
+  shared tree POINTERS.md: MERGED
+  shared tree adaptive_apex/alerts/rules.py: MERGED
+  shared tree adaptive_apex/governance/fix_adoption.py: CREATED
+  shared tree research/R-CL1285-fixed-not-adopted.md: CREATED
+  shared tree research/data/R-CL1285/audit_rows.txt: CREATED
+  shared tree research/data/R-CL1285/census.json: CREATED
+  shared tree research/data/R-CL1285/census.txt: CREATED
+  shared tree research/data/R-CL1285/false_live_screen.txt: CREATED
+  shared tree research/data/R-CL1285/focused.txt: CREATED
+  shared tree research/data/R-CL1285/measure.txt: CREATED
+  shared tree research/data/R-CL1285/measure2.txt: CREATED
+  shared tree research/data/R-CL1285/measure_rows.json: CREATED
+  shared tree research/data/R-CL1285/plants_on_head.txt: CREATED
+  shared tree scripts/fix_adoption.py: CREATED
+  shared tree tests/test_cl1285_fix_adoption.py: CREATED
