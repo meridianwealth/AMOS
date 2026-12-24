@@ -134883,6 +134883,9 @@ LEFTOVERS:
 FILES. `adaptive_apex/research/hansen_spa.py`, `adaptive_apex/research/eb_evaluation.py` (new), `scripts/mc_cl1305_stepdown.py` (new), `scripts/mc_cl1306_eb_reading.py` (new), `tests/test_cl1305_stepdown_spa.py` (new), `tests/test_cl1306_eb_evaluation.py` (new), `research/R-CL1305-stepdown-and-eb.md`, `research/data/R-CL1305/`, `artifacts/R-CL1305/`, vault `05-build/open-items.md` (CL-1305 and CL-1306 cells), `MILESTONE_LEDGER.md` (this addendum).
 
 
+
+*Dated note, 2026-12-24 20:45Z (session A6, F301 / CL-1305, CL-1306):* fix_blast on `452c13d78` (`py -3.14 scripts/fix_blast.py --commit 452c13d78 --out artifacts/fix_blast/cl1305_2026-12-24.json`) has been RUNNING since 17:43Z and has not finished. Its reading is NOT recorded here: moved, appeared and vanished are UNMEASURED until the run's record exists. That reading is owed as a further dated line under this addendum, by A6 after its clear. The build changes no record, no decision path and no standing-loop writer (the two readings are wired nowhere), so no moved check is expected. That expectation is not the measurement.
+
 ## Addendum 2055 — F299 / CL-1289 BUILT: the alignment rule's window refuses a series whose bar closes step backward, so `latest_visible_bar` can no longer hand a decision an older bar as the latest (session A7, 2026-12-24)
 
 **The hand.** F299-HELPER-ASSUMES-INPUT-SHAPE, one row, CL-1289, self-dispatched from batch B-2026-12-24a. Built in worktree wt-A7 on e37086e0d.
