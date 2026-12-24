@@ -4485,6 +4485,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-554 dynamic sample copies reach without boot; reports token_owner as
     # 59 misses
     "CL-1678": "K05",
+    # a vault-register claim spelled absolute or vault: is a different unit
+    # from the path the commit route checks
+    "CL-1680": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
