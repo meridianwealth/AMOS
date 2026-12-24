@@ -246,3 +246,22 @@ G4 must hold on all four. **Trials counted:** round 1 (one run, two seeds) and r
 four filters of step 1 were run and not adopted.
 
 **What would make me drop O5:** G1 or G2 failing on any of the four seeds.
+
+## 8. Round 2 results, against the round-2 pre-registration at 61919217 (gate blob c9e6fd6a, unchanged since b8becd49)
+
+Output `research/data/R-CL1676/gate_round2_2026-12-24.txt`, every seed rc 0, **PASS on all four**.
+
+| Seed | O5 within 0.02 / agrees | O1 within 0.02 | P-O5k1 within 0.02 |
+|---|---|---|---|
+| 1676 (registered) | 1.0000 / 1.0000 | 0.2685 | 0.9325 |
+| 1677 (registered) | 1.0000 / 1.0000 | 0.2600 | 0.9450 |
+| 1678 (fresh) | 1.0000 / 1.0000 | 0.2705 | 0.9460 |
+| 1679 (fresh) | 1.0000 / 1.0000 | 0.2665 | 0.9430 |
+
+- **Identity check:** the two registered seeds reproduce section 5 line for line (a diff of the per-arm lines is empty).
+- **G1, G2 PASS** for O5 on every seed. **G3 holds:** O1 fails G1 on every seed. **G4 holds:** the plant fails G1 on
+  every seed, 0.9325 to 0.9460 against 0.95, a margin no wider than 0.018.
+- The limit stated in section 5 stands unchanged: the model cannot separate O2 from O5.
+
+**RECOMMENDATION, restated: O5.** Until he rules: `test_select.ARM` stays `tests`, `handoff_check.REGEX_RETIRED`
+stays True, and the CL-554 gate reads RED on the record committed at 072021a4.
