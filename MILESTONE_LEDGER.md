@@ -133866,3 +133866,37 @@ LEFTOVERS:
 RULINGS: none yet. CL-1683 is engineering with no ruling, and there is no provisional. A dispatcher that writes close-only hands itself is NOT built; amos-assistant routes it to Hussain separately if wanted.
 
 FILES. `tools/fold_clusters.py`, `tools/assignments.py`, `adaptive_apex/governance/dispatcher.py`, `tools/hooks/session_start.py`, `tests/test_cl1683_close_owed.py` (new), `research/R-CL1683-close-owed.md` (new), `research/data/R-CL1683/` (plants on head and fix, focused runs 1 and 2, the live close-owed reading and line, dispatch next, batch propose, research leg), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1683 DONE), vault `05-build/open-items.md` (the CL-1683 cell), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2023 — F22 / CL-1684 FIXED at d86f1a691: `cost_blocks_for`'s docstring now states the `__error__` sentinel its code returns where a store is missing, not an empty dict; and F22's four rows are noted for the fold (session A5, worktree wt-A5, 2026-12-24)
+
+*Session A5, worktree wt-A5. F22-HARNESS-HYGIENE, re-handed by amos-assistant after A8's CL-1683 (dd0f27e9) with CL-1297, CL-1336, CL-1669 and CL-1684. Built on 4a52a20ff.*
+
+**The row.** CL-1684 was found at Route step 2 of CL-1669 (addendum 2019) and logged through the door at amos-assistant's ask: vault row 3d883ac, door lines 62589c26d, K05. It joined F22, not F10: F10's mechanism is the cost figures and admission, and joining F10 would have cancelled A11's queued close over a docstring.
+
+**Route (R4), clause (a).** At 8259e3c87, `scripts/loop_background.py` `cost_blocks_for`'s docstring said *"Returns an EMPTY dict where the stores are missing"*. Its `except` branch returns `blocks = {"__error__": {"reason": f"{type(exc).__name__}: {exc}"}}`, under its own comment *"THE FAILURE IS RECORDED, because hiding it cost this feature a whole build"*. These are two owners of one contract, and the code is the deliberate one: a stale document.
+
+**Gap (R3).** The function's stated contract did not match its return. A caller reading the contract tests `if not blocks` and proceeds on a one-key map, as the F22 FX arm effectively did (CL-1669).
+
+**FIXED (d86f1a691).** The docstring now names the one-key `{"__error__": {"reason": "<ExceptionType>: <message>"}}` sentinel. It says that `.get(sym)` never returns it, and that a caller asking whether the map holds blocks must skip keys beginning `__`. It also names the fx-only `__fx_error__` case, and dates the correction. The code is unchanged.
+
+**What it does that the check does not require.** It states the `__fx_error__` partial case and the skip-`__` rule a caller needs, not only the shape the plant asserts.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1684_cost_blocks_docstring.py`, 2 collected. On 8259e3c87 the plant failed (the docstring lacks `"__error__"`) and the twin passed (`research/cl1669/cl1684_plants_on_head.txt`). After the fix, 2 passed; on 4a52a20ff with CL-1669's six, 8 passed.
+- **Focused** (`tools/suite_time.py focused`, test-select-5 direct, 151 files): 2,507 collected, 2,498 passed, 1 skipped, 1 xfailed, 7 failed (`research/cl1669/cl1684_focused.out`). The same 7 fail with this edit reversed (`research/cl1669/cl1684_reds_at_head.txt`, 7 failed and 58 passed in those two files):
+  - six in `tests/test_cl1065_readback_census.py`, naming readers in `adaptive_apex/research/replay_record.py`;
+  - `tests/test_done_index.py::test_no_row_in_the_register_is_a_false_done`, on CL-1638.
+  None is this edit's.
+- **Live lane:** 41 collected, 41 passed.
+
+**Break-test.** There is no figure, holdout, trial or cost. No settled ruling is re-opened, since the code's recorded-failure behaviour is kept, and no module is duplicated.
+
+**The fold.** The fold note `adaptive_apex/governance/fold_notes/F22-HARNESS-HYGIENE.json` now carries CL-1297, CL-1336, CL-1669 and CL-1684 as DONE. CL-1297 and CL-1336 were FIXED under addendum 1808; their close was cancelled twice and is now re-handed.
+
+LEFTOVERS:
+* `cost_blocks_for`'s docstring stated an empty dict where the code returns the `__error__` sentinel: corrected in d86f1a691. `FIXED CL-1684`
+* the seven focused reds are pre-existing and not this hand's: the CL-1065 census on `replay_record.py`, and the done index on CL-1638. `LIMIT — pre-existing, red with this edit reversed`
+
+RULINGS: none yet. CL-1684 is engineering ("no" in Needs-a-ruling); no ruling is asked.
+
+FILES. d86f1a691: `scripts/loop_background.py` (`cost_blocks_for` docstring), `tests/test_cl1684_cost_blocks_docstring.py`, `research/cl1669/cl1684_focused.out`, `research/cl1669/cl1684_reds_at_head.txt`. 62589c26d: `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (door lines). This commit: `adaptive_apex/governance/fold_notes/F22-HARNESS-HYGIENE.json`, `MILESTONE_LEDGER.md` (this addendum).

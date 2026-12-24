@@ -1,8 +1,11 @@
 {
- "addendum": 2019,
+ "addendum": 2023,
  "cluster": "F22-HARNESS-HYGIENE",
  "dispositions": {
-  "1669": "DONE"
+  "1297": "DONE",
+  "1336": "DONE",
+  "1669": "DONE",
+  "1684": "DONE"
  },
  "schema": "fold-note-1",
  "session": "A5"
