@@ -420,3 +420,61 @@ year. And the live control is the only leg that measures our markets. Its size a
 with option 1's figures as the measured anchor. **In any case, H32's current GREEN should be read as
 unmeasured** (the RED shows it can be false). That is a health-report change, not a creation change, and
 it is engineering's to make under addendum 1994. It is offered here, not done.
+
+## 6. The ruled build: how the 65/35 control is wired (session A2, 2026-12-24)
+
+**Ruling.** Ledger addendum 2039, Hussain, 2026-12-24: *"the learning group should get 65% and non learning
+should get 35% and we monitor the prformance on weekly basis and change tiers based on analysis"*. So
+c = 0.35 is his number, chosen a priori by him as "a level playing field". Built: the live control, a
+weekly report, and C4. NOT built, and back to him: the weekly tier-change rule, and what "expectation"
+means numerically.
+
+**What the code showed, and how it changes section 3 (1).** The sweep (`scripts/loop_background.py`,
+the defer gate `_run_by_arm >= _cap_by_arm`) walks cells in the queue's order, and that order is
+learned (the targeting table, the stage head's draw). Section 3 (1)'s per-cell hash was meant to be
+"spread UNIFORMLY over cells". If control looks were admitted in walk order until a control budget runs
+out, the learned order would choose which control cells run. So:
+1. **Budget.** Each sweep, the day's remaining budget B (what `build_plan` water-fills today) is split
+   into a control budget round(0.35 B) and a learner budget of the rest. The learner water-fills its
+   65% exactly as today: focus arms by index, plus SHADOW_SLICE 0.10 of ITS share (that rule is kept).
+2. **The draw.** A walked cell is a CONTROL look when
+   `learning_control.control_uniform(seed, tick, base) < p`, where base is the cell key without its data
+   date (`sym|effect|@interval`) and p = min(1, 0.35 B / N). N is the number of queued creatable cells
+   this sweep (the sum of `cells_by_arm`). So each cell is chosen with the same probability wherever
+   it sits in the walk, and about 0.35 B are expected. Control looks bypass the arm and tier caps,
+   which are the learner's, and stop at the control budget. A designated cell that the budget refused
+   is COUNTED on the plan (`control.truncated`): a non-zero count says the walk order touched the sample.
+3. **Tagging.** Every progress row a control look writes carries `control: {"arm": "control", "c": 0.35,
+   "p": p, "seed": ..., "tick": ...}`. A learned look carries `"arm": "learned"`. A row before the
+   wiring carries neither, and the report counts it as neither.
+4. **The learner never reads a control look** (section 3's break-test rule). `hunt_allocation.fold_arms`
+   skips rows tagged control, so the arm indices, focus and budget are the learner's own evidence. Other
+   readers of the progress store (presence, family prior, fabric index) are NOT changed. That is stated
+   as a limit: they may learn from control finds, which helps the learned arm and cannot bias the control,
+   because the control's draw reads none of them.
+5. **Weekly report** (`learning_control.weekly_report`): per ISO week and cumulative since the wiring,
+   looks and finds in each arm, finds per 1,000 looks, and the exact conditional one-sided p in each
+   direction. **It states no verdict and moves nothing.** Until Hussain rules the tier rule, a weekly
+   p is a number with no decision attached, and the report says so in its own text. Peeking at an
+   unsequential test inflates false positives (Johari et al. 2022, step 2).
+6. **C4, the planted world.** The shipped `build_plan` drives a planted world of arms with known find
+   rates, for 16 phases, credit ON against a twin whose allocation is frozen at phase 0. The RED twin
+   shuffles credit across arms. The pass is that credit ON finds more than the frozen twin in the
+   world where yields differ, and no more than chance in the world where they are equal. It spends no
+   real looks.
+
+**The open half, designed for his ruling (not decided here).** The tier rule must be sequential, so that
+weekly reads at about one find a week cannot move the split on noise. The candidate is an
+alpha-spending boundary over a fixed number of weekly reads (Bonferroni, as section 3, or an
+always-valid mixture test, Johari 2022). Each tier move needs WORKS for "less control" and HARMS for
+"more control"; INCONCLUSIVE keeps the split. "Expectation" is the minimum learned/control ratio of find
+rates he would call working. It goes to him through the assistant as a four-step ask before any tier
+moves.
+
+**Break-test (step 14's seven).** Reused holdout: none, control draws are fresh each sweep. Hindsight
+labels: none; c, p's formula and the seed are fixed before any control look. Small N per cell: about one
+find a week, the binding limit; that is why the report decides nothing. Uncounted trials: one live
+control, and the tier rule is not yet run. Cost differences: a control look costs a learned look, and
+the price is the learner's finds forgone, which is what he ruled to pay. A settled ruling it re-opens:
+the ratified shadow slice is kept inside the learner's share; the 2026-09-04 exploration slice formula
+is untouched. An existing module it duplicates: none; it extends `learning_control` and `build_plan`.
