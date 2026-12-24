@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 233, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 223, in main
+    rec = run(a.live_root)
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 179, in run
+    out["baseline"] = {a: leg(a, every) for a in ("V4", "V5")}
+                          ~~~^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 111, in leg
+    r["miss_rate_cp95_upper"] = cp_upper(r["misses"], n)
+                                ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 100, in cp_upper
+    if cdf(mid) > a / 2:
+       ~~~^^^^^
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 96, in cdf
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+  File "C:\dev\AdaptiveApex\wt-A3\scripts\mc_cl1559_2_entries.py", line 96, in <genexpr>
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+               ~~~~~~~~~~~~~~~~^~~~~~~~
+OverflowError: int too large to convert to float

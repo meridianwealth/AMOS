@@ -93,7 +93,10 @@ def cp_upper(k, n, a=0.05):
         return 1.0
 
     def cdf(p):
-        return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+        # in log space: the first attempt of run 3 overflowed on the every-day baseline (n ~ 10^5)
+        lp, lq = math.log(p), math.log1p(-p)
+        return sum(math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1)
+                            + i * lp + (n - i) * lq) for i in range(k + 1))
     lo, hi = k / n, 1.0
     for _ in range(80):
         mid = (lo + hi) / 2
