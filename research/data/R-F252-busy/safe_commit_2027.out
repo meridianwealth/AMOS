@@ -1,0 +1,23 @@
+base: a2213a132 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7abb81388
+  MILESTONE_LEDGER.md  +21 -0  from worktree
+    bytes 13,432,834 -> 13,436,500, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/id_registry.py  +3 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 273,411 -> 273,579, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F252-launcher-context.md  +55 -0  from worktree
+    bytes 20,872 -> 25,154, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/safe_commit_cl1679.out  +17 -0  from worktree
+    bytes 0 -> 1,976, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F252-busy/safe_commit_vault_cl1679.out  +5 -0  from worktree
+    bytes 0 -> 347, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +1 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 409,539 -> 409,671, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 22.2 s
+COMMITTED d0d5d403cbe4712ba1288750285bd3e7caa52e64 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to d0d5d403c
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree research/R-F252-launcher-context.md: MERGED
+  shared tree research/data/R-F252-busy/safe_commit_cl1679.out: CREATED
+  shared tree research/data/R-F252-busy/safe_commit_vault_cl1679.out: CREATED
+  shared tree tests/test_one_register.py: MERGED

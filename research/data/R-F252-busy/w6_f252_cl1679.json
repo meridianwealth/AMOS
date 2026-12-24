@@ -1,0 +1,11 @@
+{
+ "landed": "F252-HANDSOFF-LAUNCHER / CL-1679 FIXED: the launcher decides the revive of a vanished builder BEFORE the agent_missing notice, which now says REVIVED (job id, do NOT start it again) or NOT revived with the reason (cap, HELD, already launched, read-only pass) or a FAILED start's words, the start command only then. Build a2213a13, vault 944f3e29, addendum 2027 + fold 1679 d0d5d403 (verify_citations VERIFIED). Landed from the parked patch 8e77b2e7 unchanged.",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in F252. Owed: fix_blast --commit a2213a13 result as a dated line under addendum 2027 (running). Close -676 was cancelled (join rule): a FRESH close is submitted now.",
+ "suite": "tests/test_cl1679_notice_after_revive.py 4 collected, 3 RED / 1 GREEN on 8e77b2e7, 4/4 after; focused 65 collected, 65 passed at ce1cf2f81; tests/test_one_register.py 20 collected, 20 passed. handoff_check --no-tests: all ok but T (the close's).",
+ "tests": [
+  "tests/test_cl1679_notice_after_revive.py",
+  "tests/test_one_register.py"
+ ]
+}
