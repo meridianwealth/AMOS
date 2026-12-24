@@ -85,3 +85,31 @@ Roster sigma_20: median 1.52% (W), 1.27% (H); p90 3.03% / 2.14%.
 form specified but dormant. Still owed: which k (step 3), the causal sigma window's failure modes
 (a sigma read on a halted or stale series, an earnings day, a name with under 21 sessions), and
 the read on the strategies' own entries rather than every day.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| A | SEC, Order Disapproving the Twenty-Third Amendment to the LULD NMS Plan, Release 34-101036 (16 Sept 2024), 89 FR 77203-77208, https://www.govinfo.gov/content/pkg/FR-2024-09-20/html/2024-21508.htm. Primary regulatory text, **read in full** 2026-12-24 by this session (53,085 bytes, sha256 7cc21f0dfd78; 7,553 words as text) | §II: the US price bands are FLAT percentages by tier, *"5% for Tier 1 NMS Stocks with a Reference Price more than $3.00"*, *"10% for Tier 2 NMS Stocks with a Reference Price of more than $3.00"*. Fn 51, the plan participants: *"the purpose of having different LULD tiers is to assign Price Bands that are commensurate with a security's underlying volatility"*. §IV.C, the Commission: *"volatility is an imprecise metric for determining Price Bands. This is because volatility is averaged over many days and many stocks, while the Price Bands are meant to curb extraordinary volatility (e.g., the velocity of significant price moves). Average levels of volatility, therefore, are a coarse metric in determining whether a stock can sustain tighter Price Bands."* §IV.C: tighter bands *"would unduly interrupt trading activity driven by fundamental value changes"*. Fn 73: price changes *"driven by new information rather than a temporary liquidity gap"* are *"less likely to revert"*. | BOTH WAYS. **For** the risk form: the venues' own aim is a band *"commensurate with a security's underlying volatility"*. **Against** it (the source that argues the other way): a trailing average volatility is a coarse guide to a single extraordinary move, and a band too tight cuts off moves driven by new information, which continue rather than revert. That is the missed-winner cost step 1 measured: at k = 1 to 2, the forgone 20-session continuation exceeds the overpayment avoided. **Scope:** a market-wide intraday trading-pause mechanism on US NMS stocks and ETPs, judged on about 2,000 Tier 2 ETPs; not an entry cap, not the opening auction, no measured forgone return. Whether its point carries to a 20-day sigma used as an auction cap is this note's reading, not the order's claim |
+| — | Janse van Rensburg & Van Zyl, "Price Gaps and Volatility: Do Weekend Gaps Tend to Close?", J. Risk Financial Manag. 18(3):132 (2025), https://www.mdpi.com/1911-8074/18/3/132 | not read in full by this session (a research leg read it through a summarising fetch, which is not a full read under addendum 1833) | **NOT USED.** Scope noted for a later read: weekend gaps on three indices, not single stocks |
+| — | Glasserman, Krstovski, Laliberte & Mamaysky, "Does Overnight News Explain Overnight Returns?", arXiv:2507.04481v1 (2025) | as above: a summarising fetch, tables not reached | **NOT USED** |
+| — | the LULD Plan text and its Appendix A (PDF); Kaminski & Lo, "When do stop-loss rules stop losses?", J. Financial Markets 2014; CME Globex dynamic circuit breakers (Rule 589); Lou, Polk & Skouras, "A tug of war", JFE 2019 | not reachable as full text by this session (PDF undecodable, 403 or 405, or timed out) | **NOT USED.** To be asked of amos-assistant under addendum 1833: Kaminski & Lo bears on the dormant stop-share form; Lou, Polk & Skouras on overnight-to-intraday reversal |
+
+**Graded leg: one A source read in full (the SEC order above).** No source read in full measures
+a 20-session continuation after a large single-stock opening gap, or prices an auction cap at any
+k. So that leg rests on our own store alone (step 1), and it is named as the thin leg.
+
+**What the sources change in step 1.**
+* The risk form is the venues' own stated aim (fn 51), so Hussain's direction is not novel market
+  design. But the regulator's warning (§IV.C) is the exact failure mode of a TIGHT k: a trailing
+  sigma is an average, and it under-reads the day news arrives. The cap must therefore not be
+  tight. Step 1's k = 1 to 2 result (net cost +0.4 to +9.2 bp at h = 20) is this warning,
+  measured on our names.
+* Fn 73 (information-driven moves continue) is the mechanism behind step 1's largest misses
+  continuing: AMD +37.5% then +13.1%, and +15.3% then +32.5%. A cap at k = 4 to 5 still binds on
+  those. It is a bound on a catastrophe priced in the trade's own risk units, not a filter on
+  ordinary up-gaps.
+* The flat outer limit (0.20) is the shape the US venues use (5% / 10% / 20% by tier), so keeping
+  `QUOTE_DECISION_BAND` as the outer net matches venue practice.
