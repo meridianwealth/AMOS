@@ -134526,3 +134526,16 @@ LEFTOVERS:
 - build B' in `scripts/mc_f139_selector_reach.py`'s H1 and re-plant G4 so its premise is loaded — `CL-1677`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2044 — R-CL1559-2 (CL-1559) SENT BACK by Hussain for a re-test on the strategies' ACTUAL entries with held-back data, before he rules the 4x volatility cap (F268, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A3's four-step note `research/R-CL1559-2-risk-bounded-open-entry.md`, READY on `tools/ask_readiness.py`: an opening-auction buy capped at 4 x the share's 20-day daily sigma above the decision price, never above the 0.20 outer limit, never on exits; refuses about 1 entry in 370 to 750 at about zero net cost; weakness stated: every day read as an entry, not the strategies' own entries, and no holdout. He answered, quoting the weakness: "this weaknessis a bit costly if it doesnt follow the strategy's entries??" He was told yes: strategy entries cluster on momentum days when opening gaps are larger, so for breakout-type families the cap could bind more often and block the continuations, and k = 4 was chosen and checked on the same history; recommended a re-test on the strategies' actual entry dates from the T2 backtests and paper record, per family, with a held-back period the choice of k never saw, at little cost since no instrument is on a real order path today. Asked "Send it back to A3 for a re-test on actual entries with held-back data?" His answer, verbatim: "yes".*
+
+RULINGS: none yet; R-CL1559-2 is not ruled. Hussain's direction, 2026-12-24, "yes": A3 re-tests the volatility cap on the T2 strategies' actual entry dates per family with a held-back period, pre-registered, and returns the ask. Opening-auction buys stay O0 (market-on-open) meanwhile, as addendum 1995 already holds.
+
+**Basis.** No figure ruled.
+
+LEFTOVERS:
+- the re-test of R-CL1559-2 on actual entries with a holdout, and the re-presented ask — `CL-1559`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
