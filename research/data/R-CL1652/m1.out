@@ -23,3 +23,4 @@ fabric events {'LOOK': 114997, 'ACQUISITION_PROPOSAL': 27404, 'INDEX_VALUE': 524
 distinct strategies with a hand_off LOOK: 8627
 plans by (kind, has focus): {('plan', True): 467, ('sweep_end', False): 225}
 router_credits rows: 1
+growth 2026-09-18 -> 2026-12-23: looks 107890 -> 167510, finds 12 -> 25; focus arms looks 7070 -> 34157, finds 12 -> 25

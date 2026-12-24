@@ -254,3 +254,61 @@ measured power) and C0 as it stands (cannot show learning).
 - **An existing module it duplicates:** none. It reuses tier_budget's seeded-hash idea, exploration_slice's
   measured throughput and the R-F07-2 alpha spend, and adds only the uniform draw, the logged arm and
   the conditional test.
+
+## 4. Step 4 — pre-registration, committed alone before the module, the gate and any run (session A2, 2026-12-24)
+
+**Four-step: step 4 of 4 (pre-registration)**
+
+**The pace it is sized on (derived from data).** `research/data/R-CL1652/m1.py`'s growth line (m1.out),
+between the first and newest plan rows (2026-09-18 to 2026-12-23, 96 days): 59,620 new looks and 13 new
+finds. All 13 were on the two focus arms (27,087 looks, 4.8e-04 a look); the other 13 arms took 32,533
+looks and found 0. **Per 21-day phase: about 13,040 looks and 2.8 finds.**
+
+**What is built first, unwired.** `adaptive_apex/health/learning_control.py`: pure functions for the
+seeded control draw (a sha256 hash of seed, tick ordinal and cell, compared with c), the one-sided exact
+conditional binomial p-value for each direction, and the three-state verdict under a Bonferroni spend of
+0.05 over 8 phase reads. Nothing on the sweep's path calls it.
+
+**Gate:** `scripts/mc_r_cl1652_1_control.py`, committed after this section and before any scored run.
+Same path: `learning_control` (draw, test, verdict) and `hunt_allocation.focus_and_shadow` (the learner's
+focus, MVT, with the shadow rotated by tick).
+
+**World (grade E unless marked D).**
+- 15 arms. 13,040 looks a phase (D, above), 8 phases. Finds per look are Bernoulli at each arm's rate.
+- **W+ (learning can help):** 2 arms at 4.8e-04 (D), 13 at 0 (D: 0 in 32,533).
+- **W+lo:** as W+, but the 13 at 3.1e-05, one find in 32,533 (E: a nonzero floor, so the zero is not
+  assumed).
+- **W0 (learning cannot help):** all 15 at the pooled 2.18e-04 (D: 13 in 59,620).
+- **Wd (drift):** W+, with the two good arms' rate halved from phase 5 (E: the docstring's "halved").
+- **The learner.** Each phase it reads only its OWN looks' cumulative finds per arm (control finds are
+  never its evidence), takes focus and shadow from `focus_and_shadow`, and splits its looks: 0.90 equally
+  over focus and 0.10 equally over shadow (`SHADOW_SLICE`). Where every arm is focus (no find yet), it
+  splits equally. Phase 1 starts with no finds.
+- **The control (D).** A share c of each phase's looks, before the learner, spread equally over the 15
+  arms, assigned by the shipped draw.
+
+**Settings.** c in {0.05, 0.10, 0.20}. 200 replicate worlds per world, c and seed.
+
+**Metrics, per world, c and seed.**
+- **P_W4, P_W8:** share of replicates read WORKS by phase 4 and by phase 8.
+- **P_H:** share ever read HARMS.
+- **Cost:** mean finds per phase lost against the same world with c = 0, the learner alone.
+
+**Criteria, fixed now.**
+- **(a) No false learning:** under W0, D's P_W8 <= 0.05 at every c on every seed.
+- **(b) The share:** the recommended c is the smallest with P_W8 >= 0.80 in W+ on every seed. If no c
+  reaches it, D is not recommended at a phase-8 horizon, and the finding is each c's P_W8 and the phase
+  at which the best c would reach 0.80 if the horizon were longer (extrapolated, stated as such).
+- **(c) Reported, no bar:** W+lo and Wd at each c, P_H in every world.
+- Thresholds are a priori (grade E): 0.05 and 0.80 are the conventional alpha and power, and S5 uses
+  80% power.
+
+**RED.** `--plant-c0`: the reading is C0, the focus arms' cumulative finds per look against the shadow
+arms' (all the learner's own looks, the arms named by the newest focus), with the same exact test and
+spend. Under W0, its P_W8 must exceed 0.05 on at least one seed, so (a) fails for C0.
+
+**Not run, counted.** C3 (switchback) and C4 (planted credit) are not simulated in this gate. C3's power
+at our pace is the estate's measured R-CL48-1 gap (step 2). C4 needs a credit reader, which does not
+exist yet.
+
+**Seeds.** Fixed: 1652 and 2026. Fresh: the run day as YYYYMMDD.

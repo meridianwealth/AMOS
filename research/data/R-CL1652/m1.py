@@ -44,3 +44,9 @@ ek = collections.Counter((p.get("kind"), bool(p.get("focus"))) for p in plans)
 print("plans by (kind, has focus):", dict(ek))
 rc = root / "data/prospecting/router_credits.jsonl"
 print("router_credits rows:", len(rows("data/prospecting/router_credits.jsonl")) if rc.exists() else "absent")
+pl = [p for p in plans if p.get("kind") == "plan"]
+tl = lambda r, k: sum(int(v.get(k) or 0) for v in (r.get("arms") or {}).values())
+fa = lambda r, k: sum(int((r["arms"].get(a) or {}).get(k) or 0) for a in ("equity@1d", "forex@1d"))
+print(f"growth {pl[0]['run_on']} -> {pl[-1]['run_on']}: looks {tl(pl[0],'looks')} -> {tl(pl[-1],'looks')}, "
+      f"finds {tl(pl[0],'finds')} -> {tl(pl[-1],'finds')}; focus arms looks {fa(pl[0],'looks')} -> {fa(pl[-1],'looks')}, "
+      f"finds {fa(pl[0],'finds')} -> {fa(pl[-1],'finds')}")
