@@ -133630,3 +133630,73 @@ LEFTOVERS:
 RULINGS: R-CL1550-1 — PROVISIONAL, self-resolved (four-step note research/R-CL1550-1-kept-kinds-over-open-rows.md READY at 6e18d64e), built at 28752f94, routed to amos-assistant for Hussain's confirm. The A12 clear of CL-1550 is listed under R-CL1083-1 for his review. No other ruling is raised.
 
 FILES. `adaptive_apex/governance/provisional_build.py` (`reach_keeps`, `admit`, `admit_self_resolved`), `tools/fold_claim.py` (`_reach`, both admissions), `tests/test_cl1550_kept_kinds_open_rows.py` (new), `adaptive_apex/governance/fold_notes/F272-FOUR-STEP-ENFORCEMENT-GAP.json`, `scripts/mc_cl1550_kept_rows.py` (new), `scripts/mc_cl1550_kept_rows_rep.py` (new), `research/R-CL1550-1-kept-kinds-over-open-rows.md` (new, with its `.refetch.json` and `.verify.json`), `research/data/R-CL1550/` (measurement, gate runs, focused run), vault `05-build/open-items.md` (CL-1550 Status), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2018 — F01 / CL-1294 follow-up and CL-1671, CL-1681, CL-1682 FIXED: the replay's row-store reads take the NUL-tail guard, the nightly replay of judged rows gains its health reader (HC.replay.judged_rows, SHADOW), and two KC5 texts are made to agree with the ruling and the measurement; R-CL1672-1 asked (session A12, worktree wt-A12, 2026-12-24)
+
+**The hand.** F01-JUDGE-VALIDATION-SET, continuing addendum 2006 (residual CL-1671, CL-1672, CL-1673).
+
+**The NUL-tail red, d2204c948 (a CL-1294 follow-up; no new row, by amos-assistant).**
+- What went red: `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, on b0d9befa0, reported from A14's and A5's suites.
+- The four reads at fault: `research/replay_record.py` `manifest_rows` and `read`, and `scripts/replay_judged_row.py` `_rows` and `run_arm`. Each iterated raw lines with `json.loads`, outside `governance/jsonl_rows.lines`. The fix routes all four through it.
+- A NUL run is split off, so the row a restarted loop appended onto it is kept. An unreadable row is named, and a torn child result is the arm's error.
+- Plant: `test_plant_a_nul_tail_drops_no_row_the_loop_appended_after_it`, RED on HEAD code (1 failed, 16 passed). Afterwards the census and replay tests ran 31 collected, 31 passed.
+- **Step skipped (step 23):** build 2's focused set never ran the loop census for `replay_record.py`. Its paths were listed by hand, not through `suite_time.py focused`, which adds the census for a path in a loop's reach (CL-706).
+
+**CL-1671, 477372875 (note `research/R-CL1671-replay-reading.md`).**
+- `adaptive_apex/health/replay_reading.py` asks `HC.replay.judged_rows`, component 41, born in SHADOW. It reads `data/loop_state/replay_nightly.jsonl` through `jsonl_rows` and never imports the writer.
+- It grades the newest release in the record by the ladder's own cause:
+  - **AMBER** on CODE, on NONDETERMINISTIC (every input recorded), or on an arm of today's code erroring (the CL-1670 shape).
+  - **Counted apart and quiet:** UNATTRIBUTABLE on the reservation alone. That is a manifest written before CL-1269, whose door values cannot reproduce. Measured: 93 of 93 live manifests are of this kind, and this is the split amos-assistant asked for. Also counted apart: other unrecorded inputs (named), DATA, INPUT, and the recorded code absent.
+  - The record absent reads UNMEASURED. On 2026-12-24 the record is absent on the live root (evidence@e72eaac89b14:data/loop_state/replay_nightly.jsonl, recorded ABSENT).
+- `replay_record.row_for` now carries the ladder's `unrecorded_inputs`.
+- Research: Ancker et al. 2017 and Chromik et al. 2022 (full text) argue against alarms that cannot be acted on, and the actionable/non-actionable split follows them.
+- Tests:
+  - `tests/test_cl1671_replay_reading.py`: 15 collected, 15 passed. It fails at collection on HEAD.
+  - focused: 900 collected, 900 passed.
+  - live lane: 4 collected, 4 passed.
+
+**CL-1672: four steps for R-CL1672-1, READY at 38d11198 (`research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md`). ASKED via amos-assistant; nothing built.**
+- **The question:** which electorate KC5 is handed at judgement. R-KILL-6 leaves §8's universe qualifier open as a §46.3 act.
+- **Recommendation O3 + S2′:** the Approval Pack's ten spot-route coins, each KC1 vote over the intersection of the candidate's development window and every member's history.
+- **Gate `scripts/mc_rcl1672_1_kc5_span.py`, two registrations, both on the record:**
+  - Run 1: M2 FAILED on two of three seeds against its band.
+  - Registration 2 (written before it ran) held on all criteria.
+  - M1 held on all six seeds: a member's own span moves its KC1 vote by +0.18 to +0.27, toward PASSING.
+- **Default until ruled:** O4, the stated absence.
+
+**CL-1681 and CL-1682, 328d09fce (door e06cf5e02, vault 9c9b800d).**
+- `validation_shadow.kc5_reading` no longer calls the open qualifier "ruled" (CL-1681).
+- `cross_asset_validation`'s length warning and docstring state the measured direction (CL-1682). The warning keeps its tag, and the docstring carries a dated correction.
+- Tests: `tests/test_cl1681_1682_kc5_texts.py`, 4 collected, 4 passed. On HEAD the 2 plants failed and the 2 twins passed. focused: 94 collected, 94 passed.
+- R-CL1672-1's third finding (the cached `ARB-USD.CC` is a different asset before 2023) joins OPEN CL-1575, A13's, with the evidence sent through amos-assistant.
+
+**CL-1673 (not built).** Sources recorded at 09615b451 (`research/cl1673/sample_periods_2026-12-24.md`).
+- Bianchi, Babiak & Dickerson 2022 was read in full: sample 2017-03-01 to 2022-03-01.
+- Lo & MacKinlay 1990, Hou 2007 and Llorente et al. 2002 are NOT USED. They are on Hussain's reading list with Crossref-checked DOIs.
+- The build (a dated sample-end store, plateaus on dated development returns at `judge_survivor`) follows after a clear.
+
+**Break test.** Note s11 for CL-1671, and step 3 of the four-step note for R-CL1672-1:
+- no reused holdout;
+- no hindsight label;
+- counts beside every rate;
+- no uncounted trial (the second registration is counted as trial 2);
+- no settled ruling re-opened;
+- no module duplicated (`HC.door.replay` and `opportunity_replay` ask other questions).
+
+RULINGS: none yet. R-CL1672-1 is ASKED (four steps READY 38d11198). Until ruled, the stated absence stands and nothing is built on it.
+
+LEFTOVERS:
+- KC5 is handed no electorate at judgement — `CL-1672` (waits on R-CL1672-1)
+- the decay plateaus have no dated sample-end store; three papers' full texts are owed — `CL-1673`
+- a claim on the vault register spelled `05-build/open-items.md` was granted over A8's reservation (the commit route still honoured it) — `CL-1680`
+- the cached ARB-USD.CC is another asset before 2023 — `CL-1575`
+
+FILES.
+- NUL fix (d2204c948): `adaptive_apex/research/replay_record.py`, `scripts/replay_judged_row.py`, `tests/test_cl1294_replay_nightly.py`, `research/cl1294/plants_on_head_nul.txt`, `research/cl1294/nul_fix_tests.txt`.
+- CL-1671 (477372875): `adaptive_apex/health/replay_reading.py`, `adaptive_apex/research/replay_record.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `scripts/run_health_checker.py`, `amos_health_checker_v10.yaml`, `tests/test_cl1671_replay_reading.py`, `research/R-CL1671-replay-reading.md`, `research/cl1671/`.
+- R-CL1672-1 (3ff5406a7 through 38d111985): `research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md` (with its `.refetch.json` and `.verify.json`), `scripts/mc_rcl1672_1_kc5_span.py`, `research/cl1672/`.
+- Door (e06cf5e02): `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `research/cl1672/fault_draft_*.json`.
+- CL-1681/1682 (328d09fce): `adaptive_apex/research/validation_shadow.py`, `adaptive_apex/research/cross_asset_validation.py`, `tests/test_cl1681_1682_kc5_texts.py`.
+- CL-1673 sources (09615b451): `research/cl1673/sample_periods_2026-12-24.md`.
+- Vault: 9c9b800d (CL-1681, CL-1682 rows) and ac84fcd7 (the status cells of CL-1671, CL-1681 and CL-1682, FIXED).
+- This addendum: `MILESTONE_LEDGER.md`.
