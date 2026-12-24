@@ -234,3 +234,60 @@ move unchanged into the fabric, pinned by a test against the gate's copies.
 
 **Seeds.** Fixed 1137 and 2038; fresh = the run day as YYYYMMDD. One counted run. A crash-only smoke on
 seed 0 with 20 replicates may precede it, and is stated if run.
+
+## 5. Step 4 results (session A2, 2026-12-24)
+
+Read against pre-registration 7c64aac0. The gate is `scripts/mc_r_cl1137_2_reader.py` (f00b4e7d,
+committed alone). It was run once, on seeds 1137, 2038 and 20261224, with 2,000 replicates. A
+crash-only smoke on seed 0 with 20 replicates came first; it printed only the cell count. The record is
+`artifacts/R-CL1137-2/gate.json`, the printed output `research/data/R-CL1137-2/gate_run.txt`, and the
+per-cell table `research/data/R-CL1137-2/table.out`.
+
+**Outcome: VOID-RED-NOT-CAUGHT. (a) also fails on every seed at both N.** By the registration, **RX is
+not offered.** The note returns to step 3.
+
+**The figures (ranges over the three seeds).** Mean total-variation distance of attention from uniform
+at boundary 12 under W0, where no patch differs:
+
+| N credits a quarter | RX | RD1 | RD0 |
+|---|---|---|---|
+| 5 | 0.034-0.037 | 0.046-0.047 | 0 |
+| 50 | 0.018-0.019 | 0.031 | 0 |
+
+- **(b) fails.** RD1 tilts on noise by 0.046, under the registered 0.05. The bar was set a priori and
+  was slightly too high for what the RED does. It is NOT moved after the run: the run is void as
+  registered.
+- **(a) fails.** RX tilts on noise by 0.034 to 0.037, about three quarters of RD1's, not half. **Step
+  2's "a no-op at tau^2 <= 0" holds only when the ESTIMATE is at or below zero.** With 3 to 18 patches
+  holding a few credits, the moment estimate comes out positive by chance in a large share of W0
+  worlds, and then RX tilts. Step 3's claim that RX "moves nothing" on noise is wrong as a statement
+  about the reader. It is true only of the one estimate m1 measured.
+- **(c) Reported.** The 3 good patches' attention at boundaries 4 / 8 / 12, against 0.167 uniform:
+  - At N = 5: RX 0.181 / 0.188 / 0.192 to 0.193, and RD1 to 0.196.
+  - At N = 50: RX 0.212 / 0.220 / 0.223, and RD1 0.225.
+  - The bad patches fall to 0.137 (N 5) and 0.097 (N 50) under RX.
+  - **At N = 5, the tilt the true signal earns in three years (TV about 0.06) is less than twice the
+    tilt noise alone produces (0.035).** No reader of these credits separates a real difference from
+    chance at today's count.
+- **S4's bias.** The special patches' mean estimate stays within about 0.1 bp of the truth in every
+  world, so adaptive collection did not visibly bias it at these tilts. This is reported, not a
+  criterion.
+
+**What the result says.**
+1. **The recommendation does not stand.** Under R3, where a build does not move the verdict, that is
+   the finding: at about 5 paper credits a quarter across 18 patches, the EB reader is not separable
+   from the a-priori reader it was meant to improve on, and both move attention on noise about half as
+   much as on a one-sigma truth.
+2. **It agrees with A13's rounds from a different direction.** The binding quantity is credits per
+   patch. The two-month maturation raised them, but only to 5 a quarter, because 10 of 8,627
+   hand-offs reach paper.
+3. **What a re-registered step 3 would need, stated and not done here:** a reader that tilts only when
+   the spread is shown beyond noise (for example a test of tau^2 > 0 at a stated level before any
+   tilt), registered with a RED bar measured from this run (RD1's 0.046), not chosen a priori. That is
+   a new registration and a new counted run.
+
+**What goes to Hussain, through amos-assistant.** No reader is recommended for adoption yet. The
+measured reason: at today's 5 credits a quarter, any reader moves attention on noise nearly as much as
+on signal. The lever that changes this is the hand-off-to-paper rate (0.12%), not the reader. A
+re-registered self-gating reader can be designed and run next if he wants it, in the knowledge that it
+will mostly do nothing until paper volume rises.

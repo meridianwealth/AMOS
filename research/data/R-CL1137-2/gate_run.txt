@@ -1,0 +1,26 @@
+{
+ "outcome": "VOID-RED-NOT-CAUGHT",
+ "criteria": {
+  "a": {
+   "1137": {
+    "5": false,
+    "50": false
+   },
+   "2038": {
+    "5": false,
+    "50": false
+   },
+   "20261224": {
+    "5": false,
+    "50": false
+   }
+  },
+  "a_every_seed": false,
+  "b_red_caught": {
+   "1137": false,
+   "2038": false,
+   "20261224": false
+  },
+  "b_every_seed": false
+ }
+}
