@@ -143,3 +143,35 @@ the release's argv), the vault (R-CL958-1 ratified for settled rows; the 11-30 e
 only, and those rows have since settled) and the research (S3/S4: a declared class under a named
 expectation; S7's rot bounded by fail-closed readers) agree for D1. They disagree on the register's
 CL-1006 Status (stale PROVISIONAL against 1542 item 15), recorded in section 8.
+
+## 9. The capped gates re-timed with a 4-hour cap (dated addition, 2026-12-24, session A4)
+
+Section 7's run of 2026-12-21 capped each gate at 3,600 s, and `mc_meta_plants_fire` and CL-1148's
+`mc_cl245_weekly_cadence` reached that cap. They were run again, ALONE and serially, through `gate_copy.run` at
+fcbad6b2 with the cap raised to 14,400 s (`research/cl1094/measure_solo.py --cap 14400`), together with
+`mc_cl409_g4_intraday` (CL-1470's flip). Started 2026-12-24 ~03:00Z, on the busy machine. Raw:
+`research/cl1094/solo_2026-12-24.out.jsonl`, where the JSON lines are interleaved with the harness's own progress
+lines, and `research/cl1094/solo_2026-12-24.err.txt`.
+
+| Gate | Verdict alone | Gate seconds | Wall (with copy and slot wait) | Budget today |
+|---|---|---|---|---|
+| `mc_meta_plants_fire` | **TIMEOUT** at the 14,400 s cap | 14,410.9 | 18,120.0 | the default |
+| `mc_cl245_weekly_cadence` | **RED** | 3,823.0 | 5,910.2 | the default |
+| `mc_cl409_g4_intraday` | GREEN (slot wait about 35 min, outside its seconds) | 3,930.7 | 7,016.3 | 9,403 (on 3,134.1 s, 2026-10-29) |
+
+What each reading routes to:
+- **cl409:** 3,930.7 s sits inside its 9,403 s budget. **No change**; recorded only.
+- **cl245 (CL-1148):** it now finishes, and it is RED. R-CL245-1 (addendum 981) accepts its RED on I3 alone. The
+  measurer keeps only the last 6,000 characters of output, which do not include the `twin (the build):` tally, so
+  `accepted_reds.red_clauses` reads the tail as unreadable. The twin lines that are visible all show I3 broken. Under
+  the CL-1093 precedent (`tests/test_cl1093_solo_budgets.py`, "not green alone gets no budget from this record"), no
+  budget is taken from this record. It is being re-run directly with its whole output kept
+  (`research/cl1094/cl245_full_2026-12-24.txt`). If its clauses are exactly {I3}, it is an accepted RED, and the
+  984 budget (ceil(3 x 3,823.0) = 11,469 s) is proposed as an accepted-RED's budget. That is a departure from the
+  GREEN-only precedent, and it is routed to Hussain as such, not decided here.
+- **meta_plants_fire:** this is not a budget question. Its own docstring says it runs every `scripts/mc_*.py` clean
+  and once per declared plant (861 gate scripts in the tree today), each up to `--timeout 150` s. So its length
+  grows with the estate, and no one solo reading stays true. Addendum 984's "3x one solo run" cannot give it an
+  honest budget: by the time a 12 h run finished, the next gates would have lengthened it. **Routed as a finding**
+  (a gate whose runtime scales with the number of gates, read in a release batch), for its own row. It is not
+  budgeted, and it is not re-run longer here.
