@@ -1,0 +1,7 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 69a82584f
+  scripts/mc_rcl1218_1_d3_retire.py  +145 -0  from worktree  touches <docstring>, <imports>, _blob, entries, main, module::<expr>, module::LIVE, module::META, module::PINS, module::PROPOSED, module::REPO, module::S, module::SIX, module::__main__  [new: <docstring>, <imports>, _blob, entries, main, module::<expr>, module::LIVE, module::META, module::PINS, module::PROPOSED, module::REPO, module::S, module::SIX, module::__main__]
+    bytes 0 -> 7,354, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 12.6 s
+COMMITTED 2661c29fb78126d029e4c630397cb945e3070a40 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 2661c29fb
+  shared tree scripts/mc_rcl1218_1_d3_retire.py: CREATED

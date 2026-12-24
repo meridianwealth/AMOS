@@ -160,3 +160,51 @@ reason and successor as in step 3.
 **Decision rule.** Each ask R-CL1218-k goes to Hussain READY only if K1, K2, K2-twin, every plant and K3 hold for its
 gate. K4 is reported per gate. A K3 orphan blocks that gate's ask until the orphan is named. meta_plants_fire's entry
 is built only if K1, K2 and K3 hold for it.
+
+## 5. Step 4 results (2026-12-24), against the pre-registration 69a82584, gate 2661c29f
+
+**The run.** `py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24` at head 2661c29f9 (the gate committed
+alone after 69a82584, not edited since; both pins matched). One run, no smoke run before it (only `py_compile` and a
+check that the shipped `_ruled_in` reads the synthetic RULINGS line, neither of which reads an outcome). Console and
+record: `research/rcl1218_1/gate_run_2026-12-24.txt`. exit 0, `VERDICT: GREEN`. Deterministic: no seed.
+
+| Id | Prediction | Result | Held |
+|---|---|---|---|
+| K1 | 7 dropped, every successor kept | dropped exactly the seven; `successors_kept: true` | yes |
+| K2 | 6 refusals, all "not RULED"; 0 for meta_plants_fire | 6 refusals, each *"R-CL1218-k is not RULED by Hussain in the RULINGS seam of addendum 0"*; none for meta_plants_fire | yes |
+| K2-twin | 0 | 0 refusals | yes |
+| P1 | RED, "per gate" | *"cites 'Pre-regist', so its retirement is Hussain's per gate (CL-1218)"* | yes |
+| P2 | RED, "does not exist" | *"successor scripts/mc_rf193_readings_v9.py does not exist"* | yes |
+| P3 | RED, "is itself retired" | *"successor scripts/mc_rf193_readings.py is itself retired"* | yes |
+| P4 | RED, "one list may not accept" | *"also in accepted_reds.ACCEPTED: one list may not accept what another retires"* | yes |
+| K3 | none orphaned | `orphaned: []`: every module the seven reach is reached by a remaining gate | yes |
+| K4 | PASS for _r2, v2, f12_station; FAIL declared for round2 | _r2 ALWAYS_GREEN (40), v2 ALWAYS_GREEN (24), f12_station MIXED (GREEN 47, RED 13, TIMEOUT 33); round2 NEVER_VERDICT (NEEDS_ARGS 34) | yes, as declared |
+
+**By the decision rule:** K1, K2, K2-twin, every plant and K3 hold for each gate. So asks R-CL1218-1 to R-CL1218-6
+are READY to go, each on its own, recommending retirement. meta_plants_fire's entry may be built on CL-1094. K4
+is reported per gate: round2 is NEVER_VERDICT, which R-CL1218-2's ask states. f12_station is MIXED, not
+ALWAYS_GREEN. Its REDs and TIMEOUTs belong to its own rows (CL-990, CL-1094), not to S1.
+
+**Simulation leg (planted run):** scripts/mc_rcl1218_1_d3_retire.py
+
+**Agreement:** three legs agree on all seven.
+- **The code:** today's runs reproduce each note's recorded reason, and the route's own `refusals` and census accept
+  the entries once ruled.
+- **The vault and the ledger:** five of the six questions are ruled (1542, 1609), and each note itself calls its
+  gate superseded or answered.
+- **The research:** retire only what is superseded or answered, keep the file, and keep a record (Kim, Bhatta).
+
+They **disagree** on two points, and both are stated in the asks rather than smoothed over:
+- Graves and Shi argue against removing tests at all. They are answered gate by gate (s.2.1): none of the seven can
+  detect anything on today's code.
+- rcl978_1 is retired while its question stays unruled. Its own pre-registered rule reads no verdict, so the
+  retirement takes nothing from R-CL978-1.
+
+### 5.1 The graded legs, in the grade-first form R-24 (c) reads (section 2's sources, restated, none new)
+
+| Grade | Source (read in full; section 2) | Bears on |
+|---|---|---|
+| A | Graves, Harrold, Kim, Porter, Rothermel, TOSEM 2001, doi:10.1145/367008.367020 | against removal: the file stays, the entry is reversible |
+| A | Shi, Gyori, Gligoric, Zaytsev, Marinov, FSE 2014, doi:10.1145/2635868.2635921 | against removal as code evolves: answered per gate (none can detect on today's code) |
+| B | Luo, Hariri, Eloussi, Marinov, FSE 2014, doi:10.1145/2635868.2635920 (one study; sells nothing) | failing is not the reason: each RED is its note's recorded reason |
+| B | Kim, Yang, Yang, Chen, ESEC/FSE 2021, doi:10.1145/3468264.3468609 (one study; sells nothing) | each entry carries its record, printed by every census |

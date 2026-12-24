@@ -1,0 +1,103 @@
+# head 2661c29fb py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24
+{
+ "K1": {
+  "dropped": [
+   "scripts/mc_cl780_regime_stall.py",
+   "scripts/mc_cl993_reach_two_tiers.py",
+   "scripts/mc_cl994_nested_count.py",
+   "scripts/mc_meta_plants_fire.py",
+   "scripts/mc_r_cl1021_1_s1_break.py",
+   "scripts/mc_rcl978_1_walk_forward_basis.py",
+   "scripts/mc_rf193_readings.py"
+  ],
+  "pass": true,
+  "successors_kept": true
+ },
+ "K2": {
+  "pass": true,
+  "refusals": [
+   "scripts/mc_cl780_regime_stall.py: R-CL1218-1 is not RULED by Hussain in the RULINGS seam of addendum 0",
+   "scripts/mc_cl993_reach_two_tiers.py: R-CL1218-5 is not RULED by Hussain in the RULINGS seam of addendum 0",
+   "scripts/mc_cl994_nested_count.py: R-CL1218-6 is not RULED by Hussain in the RULINGS seam of addendum 0",
+   "scripts/mc_r_cl1021_1_s1_break.py: R-CL1218-4 is not RULED by Hussain in the RULINGS seam of addendum 0",
+   "scripts/mc_rcl978_1_walk_forward_basis.py: R-CL1218-2 is not RULED by Hussain in the RULINGS seam of addendum 0",
+   "scripts/mc_rf193_readings.py: R-CL1218-3 is not RULED by Hussain in the RULINGS seam of addendum 0"
+  ]
+ },
+ "K2_twin": {
+  "pass": true,
+  "refusals": []
+ },
+ "K3": {
+  "orphaned": [],
+  "pass": true
+ },
+ "K4": {
+  "scripts/mc_cl780_regime_stall_r2.py": {
+   "class": "ALWAYS_GREEN",
+   "pass": true,
+   "verdicts": {
+    "GREEN": 40
+   }
+  },
+  "scripts/mc_f12_station.py": {
+   "class": "MIXED",
+   "pass": true,
+   "verdicts": {
+    "GREEN": 47,
+    "RED": 13,
+    "TIMEOUT": 33
+   }
+  },
+  "scripts/mc_rcl978_1_round2.py": {
+   "class": "NEVER_VERDICT",
+   "pass": false,
+   "verdicts": {
+    "NEEDS_ARGS": 34
+   }
+  },
+  "scripts/mc_rf193_readings_v2.py": {
+   "class": "ALWAYS_GREEN",
+   "pass": true,
+   "verdicts": {
+    "GREEN": 24
+   }
+  }
+ },
+ "K4_declared_fail": [
+  "scripts/mc_rcl978_1_round2.py"
+ ],
+ "P1": {
+  "red": true,
+  "refusals": [
+   "scripts/mc_cl780_regime_stall.py: cites 'Pre-regist', so its retirement is Hussain's per gate (CL-1218): the authority must be a ruling id, not the row CL-1218"
+  ]
+ },
+ "P2": {
+  "red": true,
+  "refusals": [
+   "scripts/mc_rf193_readings.py: successor scripts/mc_rf193_readings_v9.py does not exist"
+  ]
+ },
+ "P3": {
+  "red": true,
+  "refusals": [
+   "scripts/mc_cl780_regime_stall.py: successor scripts/mc_rf193_readings.py is itself retired"
+  ]
+ },
+ "P4": {
+  "red": true,
+  "refusals": [
+   "scripts/mc_cl994_nested_count.py: also in accepted_reds.ACCEPTED: one list may not accept what another retires"
+  ]
+ },
+ "as_of": "2026-12-24",
+ "pins": {
+  "adaptive_apex/governance/gate_retirement.py": "7571b862",
+  "adaptive_apex/governance/release_gates.py": "5b3c0e5f"
+ },
+ "prereg": "69a82584",
+ "verdict": "GREEN"
+}
+VERDICT: GREEN
+# rc 0
