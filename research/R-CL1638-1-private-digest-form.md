@@ -64,9 +64,9 @@ already holds the value, R-CL1629-1 step 1).
 
 | # | Source | Grade | Full text | Bears on |
 |---|---|---|---|---|
-| S1 | Garfinkel, Near, Dajani, Singer, Guttman, *De-Identifying Government Datasets: Techniques and Governance*, NIST SP 800-188, September 2023, doi 10.6028/NIST.SP.800-188 (122 pp.) | B (standards agency, public-comment review, sells nothing; not a replicated study) | yes | D, A, B against C |
-| S2 | EDPB, *Guidelines 01/2025 on Pseudonymisation*, adopted 16 January 2025, version for public consultation (46 pp.) | B (EU regulator's guidance, sells nothing; a consultation draft, not final) | yes | D, A, B; what a keyed form must keep secret |
-| S3 | Google Ads Help, "About the customer matching process" (support.google.com/google-ads/answer/7474263) | C (vendor; sells ad matching on hashed identifiers) | yes | **argues the other way**: plain SHA-256 as security |
+| S1 | Garfinkel, Near, Dajani, Singer, Guttman, *De-Identifying Government Datasets: Techniques and Governance*, NIST SP 800-188, September 2023, doi 10.6028/NIST.SP.800-188, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf (122 pp.) | B (standards agency, public-comment review, sells nothing; not a replicated study) | yes | D, A, B against C |
+| S2 | EDPB, *Guidelines 01/2025 on Pseudonymisation*, adopted 16 January 2025, version for public consultation (46 pp.), https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf | B (EU regulator's guidance, sells nothing; a consultation draft, not final) | yes | D, A, B; what a keyed form must keep secret |
+| S3 | Google Ads Help, "About the customer matching process", https://support.google.com/google-ads/answer/7474263?hl=en | C (vendor; sells ad matching on hashed identifiers) | yes | **argues the other way**: plain SHA-256 as security |
 | — | ENISA, *Pseudonymisation techniques and best practices*, November 2019 | **NOT USED**: the English PDF returned HTTP 404 at three addresses and then 429 (rate limited), 2026-12-24 | (B) | the build note's S1 read it only through a summarising proxy; nothing here rests on it |
 | — | Demir, Kumar, Cunche, Lauradoux, "The Pitfalls of Hashing for Privacy", IEEE COMST 20(1) 2018, doi 10.1109/COMST.2017.2747598 | **NOT USED**: not fetched (bot challenge at every route, 2026-12-23) | (would be A) | nothing here rests on it |
 
