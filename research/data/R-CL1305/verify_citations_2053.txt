@@ -1,0 +1,30 @@
+
+Addendum 2053 — VERIFIED
+  ## Addendum 2053 — F301 / CL-1305 and CL-1306 BUILT AND GATED, BOTH GATES RED: the step-down SPA and
+  code files named (7):
+      adaptive_apex/research/cross_rule_door.py
+      adaptive_apex/research/eb_evaluation.py
+      scripts/mc_cl1305_stepdown.py
+      scripts/mc_cl1306_eb_reading.py
+      adaptive_apex/research/hansen_spa.py
+      tests/test_cl1305_stepdown_spa.py
+      tests/test_cl1306_eb_evaluation.py
+      EVIDENCE  research/data/R-CL1305/measure_stores.py  (tracked, outside the code roots)
+  quoted spans considered: 24
+  VERIFIED (13):
+      adaptive_apex/research/hansen_spa.py
+        This is the first step of the stepwise SPA of Hsu, Hsu & Kuan (2010)
+      adaptive_apex/research/cross_rule_door.py
+        CROSS_RULE_POLICY = POLICY_GATE
+      scripts/mc_cl1305_stepdown.py
+        hansen_spa.spa_stepdown_test
+      scripts/mc_cl1305_stepdown.py
+        stepdown_rejections
+      scripts/mc_cl1305_stepdown.py
+        _consistent_null
+      scripts/mc_cl1305_stepdown.py
+        scripts/mc_cl1305_stepdown.py
+      adaptive_apex/research/eb_evaluation.py
+        scripts/mc_cl1306_eb_reading.py
+      adaptive_apex/research/hansen_spa.py
+        STEPDOWN_GATE_STATE

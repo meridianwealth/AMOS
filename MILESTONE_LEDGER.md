@@ -134856,3 +134856,28 @@ FILES. `scripts/mc_cl536_t2_unknown_order.py`; `adaptive_apex/governance/gate_re
 `tests/test_cl1666_t2_gate_world_cache.py`; `research/R-CL1666-t2-gate-world-cache.md`; `research/cl1666/`;
 `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1692's door lines, f1192fc9);
 `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2053 — F301 / CL-1305 and CL-1306 BUILT AND GATED, BOTH GATES RED: the step-down SPA and an empirical-Bayes batch reading exist and are wired nowhere; no decision and no record changes (session A6, worktree wt-A6; 2026-12-24)
+
+**The gaps (R3).** CL-1305: the cross-rule door (`cross_rule_door.py`, `CROSS_RULE_POLICY = POLICY_GATE`) decides on the FIRST step of the stepwise SPA. A weaker real rule is compared with a maximum that includes a stronger one, and no later step re-tests it (`hansen_spa.CandidateSPAResult`: *"This is the first step of the stepwise SPA of Hsu, Hsu & Kuan (2010)"*). CL-1306: every selection statistic is frequentist and per-candidate (`batch_control.PROCEDURE`, BHY at q 0.05). Nothing estimates what the week's control discards. Measured on the live stores (read-only, `research/data/R-CL1305/measure_stores.py`): 1,401 of the 1,462 FAILED cross-rule verdicts had a stronger model in the pool, and week 2026-W51 promoted 0 of 43 rows while its door_p values read a Storey pi0 of 0.42.
+
+**Built.** `hansen_spa.spa_stepdown_test` and `stepdown_rejections`: Romano-Wolf StepM under Hansen's consistent recentring, with alpha required. The candidate test's bootstrap moved into `_consistent_null`, which both tests share; the existing equality tests pin the move. `adaptive_apex/research/eb_evaluation.py` (new): a Storey-pi0 missed-edge reading and a normal-normal EB per family. Pre-registration `d8f43153` was committed alone before either gate.
+
+**Gated, both RED on their green criteria** (seeds 1305 / 1306 fixed, 20261224 fresh; every RED plant breached as registered):
+- `scripts/mc_cl1305_stepdown.py`: the invariants held on every replicate. **(a)** the family-wise error read 0.077 at k 12 on the fixed seed, against a bound of 0.075. The ruled single step read 0.073 in the same worlds, so most of the excess is the bootstrap's own at T 250, B 400. At R-KILL-4's B 10,000 that excess is UNMEASURED, and no defect claim is made. **(b)** the power gain at k 12 was at most 0.009, below the registered 0.02.
+- `scripts/mc_cl1306_eb_reading.py`: **(a)** the null-world missed-edge bias read 2.4 to 4.4 rows, against a bound of 1. **(b)** 13% to 100% of EB calls landed on true nulls, against a bound of 10%.
+
+**By the pre-registration, neither is wired.** The door's record and the week record are byte-for-byte HEAD's. Each module names its gate state (`STEPDOWN_GATE_STATE`, `GATE_STATE` = "RED"), and a test pins the unwired state. **The findings (R3: the build did not move the verdict):** CL-1305's gap was MISIDENTIFIED. Masking is common in the store, but on pools of its shape a step-down recovers almost nothing: real edges are lost to their own weakness at the level, not to a stronger pool member. CL-1306's gap is LARGER than the build. An estimator without the floors' upward bias is needed, and so is a two-group prior (a null point mass plus a non-null part). Note `research/R-CL1305-stepdown-and-eb.md` section 10.
+
+**What the mechanism does that the check does not require:** it proves the step-down cannot drift from the ruled door (p_stepdown <= p_single, and step 1 equals the global p, on the same draws). It also leaves both readings as named seams (S5), each carrying its RED gate, so the nearest number cannot stand in for one.
+
+**Classification.** No decision path, record or ruled level moves. The provisionals raised in the note (R-CL1305-1, R-CL1306-1) are WITHDRAWN unasked, because nothing records or decides. ASKED of Hussain through amos-assistant (addendum 1833): full texts of Hsu, Hsu & Kuan (2010), Storey (2002) and Efron's local-fdr work, for the two-group variant.
+
+**Tests.** Focused, the 21 files that touch the three modules plus the 2 new: 375 collected, 375 passed before the build; 389 collected, 389 passed after. Ruled focused set (`tools/suite_time.py focused --run`): focused: 292 collected, 292 passed (`research/data/R-CL1305/focused_set.txt`). Plants on HEAD: `research/data/R-CL1305/plants_on_head.txt` (import fails: nothing existed).
+
+RULINGS: none yet. Nothing here needs one: the provisionals are withdrawn, and the literature is an ask, not a ruling.
+
+LEFTOVERS:
+- a two-group variant of the missed-edge and EB reading, against a new pre-registration, once the literature asked for is supplied — `CL-1306`
+
+FILES. `adaptive_apex/research/hansen_spa.py`, `adaptive_apex/research/eb_evaluation.py` (new), `scripts/mc_cl1305_stepdown.py` (new), `scripts/mc_cl1306_eb_reading.py` (new), `tests/test_cl1305_stepdown_spa.py` (new), `tests/test_cl1306_eb_evaluation.py` (new), `research/R-CL1305-stepdown-and-eb.md`, `research/data/R-CL1305/`, `artifacts/R-CL1305/`, vault `05-build/open-items.md` (CL-1305 and CL-1306 cells), `MILESTONE_LEDGER.md` (this addendum).
