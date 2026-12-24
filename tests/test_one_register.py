@@ -3161,6 +3161,8 @@ FOLDED_CL_IDS = frozenset({
     "1310",  # FOLDED_DONE - a judged calendar rule records its timing luck over its own lagged calendars (F303, ffa20c4a)
     "1311",  # FOLDED_DONE - a judged row records its path through ten named, sourced crisis windows (F303, ffa20c4a)
     "1696",  # FOLDED_DONE - the release replay's unchanged and unmeasured lists name strategies, not leg keys (F16, 28a82827, addendum 2066)
+    "1233",  # FOLDED_DONE - a config key no code reads is legal only at the value the code implements (F288, f322a558)
+    "1325",  # FOLDED_DONE - the decision configuration is validated against a declared schema; code switches are censused (F288, f322a558, d02565f2)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

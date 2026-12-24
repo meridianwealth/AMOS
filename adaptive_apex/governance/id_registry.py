@@ -3765,6 +3765,11 @@ CL_DISPOSITION: dict = {
     # F16 (session A15): CL-1696 built 28a82827 (addendum 2066), the release replay's unchanged and unmeasured lists
     # name strategies through leg_keys.strategy_of
     "1696": FOLDED_DONE,
+    # F288 (session A7): CL-1233 and CL-1325 built f322a558 and d02565f2, config/system.yaml is validated against
+    # config_schema.SYSTEM_SCHEMA at RuntimePipeline construction (the two dead economics keys INERT at their
+    # implemented value), and switch_census lists every code-level switch
+    "1233": FOLDED_DONE,
+    "1325": FOLDED_DONE,
 }
 
 
