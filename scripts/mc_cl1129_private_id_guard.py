@@ -65,8 +65,11 @@ def _sha(v: str) -> str:
 
 
 def live_value() -> str:
-    """The value at `config/system.yaml` ibkr.account_id, read as the build's reader reads it. Never printed."""
-    vals = B.private_values(str(HERE), env={})
+    """The value at `config/system.yaml` ibkr.account_id, read as the build's reader reads it. Never printed.
+    F280 / CL-1638 (session A2, 2026-12-24): since O2 (addendum 1863) the build's reader reads `IBKR_ACCOUNT_ID`
+    from the environment and the live tree's `.env` (env None), not the config; with `env={}` this gate read 0
+    values and could not rerun ("expected one armed value from the config, read 0")."""
+    vals = B.private_values(str(HERE))
     if len(vals) != 1:
         raise SystemExit(f"expected one armed value from the config, read {len(vals)}")
     return vals[0]
@@ -121,7 +124,7 @@ def arm_plants(seed: int, worlds: int, disarmed: bool) -> dict:
             if k == "added":
                 if hits:
                     out["flagged_added"] += 1
-                    out["wrong_hash"] += any(h.value_sha256 != _sha(v) for h in hits)
+                    out["wrong_hash"] += any(h.value_sha256 != "" for h in hits)   # CL-1638: a private_id hit carries no digest
                 else:
                     out["missed_added"] += 1
             else:
@@ -301,7 +304,7 @@ def main(argv=None):
     red = all(p["plants"]["flagged_added"] == 0 and repos_ok(p["repos"], True) for p in planted)
     outcome = "PASS" if green and red else ("INCONCLUSIVE" if green else "FAIL")
     rec = {"gate": "mc_cl1129_private_id_guard", "prereg": "4a120973", "seeds": seeds,
-           "worlds_per_seed": a.worlds, "repos_per_seed": a.repos, "value_sha256_prefix": _sha(v)[:12],
+           "worlds_per_seed": a.worlds, "repos_per_seed": a.repos, 
            "replay": rep, "healthy": healthy, "planted": planted, "outcome": outcome}
     text = json.dumps(rec, indent=1, sort_keys=True)
     if v in text:                                       # (f): the record itself never carries the value

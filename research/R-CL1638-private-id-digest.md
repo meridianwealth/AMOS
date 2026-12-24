@@ -205,3 +205,18 @@ entries). Edited by function identity to name all five entries with their own ru
 **To apply (after the 05:30Z push is confirmed and Hussain's word in A2's session):** copy each `*.new` over
 its file, run `tools/suite_time.py select --base <base> --run`, the two gates, `run_backup --dry-run` from the
 live tree, then land through `safe_commit`.
+
+## 14. Applied and proved (2026-12-24 ~00:20Z; Hussain "do it" at A2's terminal, 2026-12-23 ~23:37Z)
+
+Applied the `*.new` bytes (rebuilt from fd7c4545: identical) and landed them at 2a24301e. Two more found on the way:
+`tests/test_cl1629_ack_private_id.py`'s plant also pinned the digest form (edited by function identity), and the
+CL-1129 gate could not rerun since O2 (its `live_value` read `env={}`, so 0 values; now read as the build reads
+it). `run_backup --dry-run` with this code: repo 361 outgoing PASS, vault 85 outgoing PASS. Gates, `--fresh
+20261224`: `mc_r_cl1629_1_ack` PASS (`artifacts/R-CL1638/gate_r_cl1629_1_after.json`), `mc_cl1129_private_id_guard`
+PASS, wrong_hash 0, leaks 0 (`artifacts/R-CL1638/gate_cl1129_after.json`); neither record carries a digest prefix
+of the value (checked by a prefix search, not printed). Focused: 185 collected, 182 passed, 2 skipped, 1 failed
+(the CL-1629 plant, then fixed); the four private-id test files after: 40 collected, 38 passed, 2 skipped.
+
+**The tracked prefixes left in place, and why:** six files carry a digest prefix (two `artifacts/` records,
+append-only by S6; three research notes and data files; one fault draft). History holds every one, so masking
+them forward changes nothing a reader of the remote can recover, and would re-owe V1 on the notes. Not rewritten.

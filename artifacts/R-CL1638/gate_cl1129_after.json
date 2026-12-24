@@ -1,0 +1,373 @@
+{
+ "gate": "mc_cl1129_private_id_guard",
+ "healthy": [
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 300,
+    "leaks": 0,
+    "missed_added": 0,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "env_only": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "file": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "message": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "unarmed": 4
+    },
+    "refused": {
+     "env_only": 4,
+     "file": 4,
+     "message": 4
+    }
+   },
+   "seed": 1129
+  },
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 300,
+    "leaks": 0,
+    "missed_added": 0,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "env_only": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "file": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "message": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "unarmed": 4
+    },
+    "refused": {
+     "env_only": 4,
+     "file": 4,
+     "message": 4
+    }
+   },
+   "seed": 7
+  },
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 300,
+    "leaks": 0,
+    "missed_added": 0,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "env_only": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "file": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "message": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "unarmed": 4
+    },
+    "refused": {
+     "env_only": 4,
+     "file": 4,
+     "message": 4
+    }
+   },
+   "seed": 20261224
+  }
+ ],
+ "outcome": "PASS",
+ "planted": [
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 0,
+    "leaks": 0,
+    "missed_added": 300,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "env_only": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "file": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "message": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "env_only": 4,
+     "file": 4,
+     "message": 4,
+     "unarmed": 4
+    },
+    "refused": {}
+   },
+   "seed": 1129
+  },
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 0,
+    "leaks": 0,
+    "missed_added": 300,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "env_only": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "file": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "message": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "env_only": 4,
+     "file": 4,
+     "message": 4,
+     "unarmed": 4
+    },
+    "refused": {}
+   },
+   "seed": 7
+  },
+  {
+   "plants": {
+    "false_masked": 0,
+    "false_other": 0,
+    "false_removed": 0,
+    "flagged_added": 0,
+    "leaks": 0,
+    "missed_added": 300,
+    "wrong_hash": 0
+   },
+   "repos": {
+    "armed": {
+     "clean": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "env_only": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "file": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "message": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "unarmed": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "leaks": 0,
+    "not_refused": {
+     "clean": 4,
+     "env_only": 4,
+     "file": 4,
+     "message": 4,
+     "unarmed": 4
+    },
+    "refused": {}
+   },
+   "seed": 20261224
+  }
+ ],
+ "prereg": "4a120973",
+ "replay": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "commits": 8433,
+  "flagged": 14,
+  "flagged_outside_s": [
+   "393c361840",
+   "660b60e596",
+   "6fc9e308c1"
+  ],
+  "g": true,
+  "leaks": 0,
+  "msg_rule": [
+   "241a36e01f"
+  ],
+  "msg_truth": [
+   "241a36e01f"
+  ],
+  "rose": 11,
+  "rose_missed": [],
+  "s_set": 16,
+  "unarmed_hits": 0
+ },
+ "repos_per_seed": 20,
+ "seeds": [
+  1129,
+  7,
+  20261224
+ ],
+ "worlds_per_seed": 300
+}
