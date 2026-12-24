@@ -1,0 +1,30 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d97870a81
+  artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json  +1297 -0  from worktree
+    bytes 0 -> 21,590, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json  +1299 -0  from worktree
+    bytes 0 -> 21,620, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1468-3-j5-absolute-bar-four-steps.md  +75 -0  from worktree
+    bytes 23,124 -> 28,827, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/commit_msg_r3_s5.txt  +5 -0  from worktree
+    bytes 0 -> 746, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/gate_run_r3_seed1468.txt  +32 -0  from worktree
+    bytes 0 -> 15,542, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/gate_run_r3_seed20261224.txt  +32 -0  from worktree
+    bytes 0 -> 15,562, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_gate.txt  +7 -0  from worktree
+    bytes 0 -> 1,093, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_s2.txt  +20 -0  from worktree
+    bytes 0 -> 1,699, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_s3.txt  +9 -0  from worktree
+    bytes 0 -> 672, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 53d1e754a1a976522d5d147600b7d574c2e53822 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 53d1e754a
+  shared tree artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.json: CREATED
+  shared tree artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed20261224.json: CREATED
+  shared tree research/R-CL1468-3-j5-absolute-bar-four-steps.md: MERGED
+  shared tree research/cl1468/commit_msg_r3_s5.txt: CREATED
+  shared tree research/cl1468/gate_run_r3_seed1468.txt: CREATED
+  shared tree research/cl1468/gate_run_r3_seed20261224.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_gate.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_s2.txt: CREATED
+  shared tree research/cl1468/safe_commit_r3_s3.txt: CREATED

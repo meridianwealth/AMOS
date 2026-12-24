@@ -1,0 +1,70 @@
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      1.5x: derived from data, then rounded down a priori.
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      Option: O2 — relative only; Bar (each figure with its basis): SHARED >
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      Option: O3 — absolute + light relative (the ruling's shape); Bar (each
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      It is a guard against a publish that hangs (a lock held for minutes, a
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P1 is 1x by construction.
+VERIFIED     scripts/mc_cl351_cache_pair_journal.py   fell back 0: not in today's J5 (arm_shared has no fell-back count, bec
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      O2 alone passes P2 on 23 of 30: the in-place writer is faster than the
+VERIFIED     scripts/cross_asset_loop.py              slowest publish <= 90 s: the need is the tightest cache reader's 900 s
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      90 s is that cadence with a 10x margin, chosen a priori (a publish lan
+UNVERIFIABLE scripts/mc_cl351_cache_pair_journal.py   Option: O0 — today's J5; Bar (each figure with its basis): deferred 0 
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      1.5 is that rounded down, toward quiet.
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      Read from each publish's write_texts result (D.FELL_BACK_IN_PLACE), as
+UNVERIFIABLE scripts/mc_cl351_cache_pair_journal.py   O0 is red on every healthy repetition tonight (30 of 30, step 1b): the
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Added because step 1b shows P2 never defers: a bar of "deferred 0" alo
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      at least 1 publish: so an idle writer cannot pass (R24's reason, J4's 
+UNVERIFIABLE artifacts/mc_rcl1468_3_j5_absolute/run_2 O3: quiet on 30 of 30, red on 60 of 60.
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      Scores below are IN-SAMPLE (the 30 repetitions of step 1b, the same re
+UNVERIFIABLE MILESTONE_LEDGER.md                      deferred 0: the ruling's own words (addendum 1973, "nothing deferred")
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      Option: O1 — absolute only; Bar (each figure with its basis): deferred
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      The geometric midpoint of 1 and 2.71 is 1.65;
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      The relative leg adds one thing O1 lacks: a SHARED arm that keeps 0 de
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      The lowest healthy ratio in 60 busy readings is 2.71 (step 1b; round 2
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      The readings sit 57x under it (worst 1.578 s); the closed-loop under-r
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      O1 catches both plants on loss alone, and its latency leg catches noth
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      P2, the in-place fallback (the same arm, "in_place", R-F98-2's harm).
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Run cost: the gate already runs SHARED and P1 (as contend_build) and P
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Prediction, against the result. O3 held in both runs: TRUE.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Run (seed): fresh (20261224); Window (UTC): 00:33:20-00:55:34; Busy sh
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Arm: P1; Ratio to P1, lowest / median (fixed; fresh): 1.00 / 1.00; 1.0
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 O3: J5 becomes "SHARED defers 0 and falls back 0, lands at least 1 pub
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Four-step: step 4 of 4
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Arm: P2; Ratio to P1, lowest / median (fixed; fresh): 1.39 / 1.85; 1.2
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 The relative leg alone would have passed P2 in 29 of 30 and 27 of 30 r
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Arm: SHARED; Ratio to P1, lowest / median (fixed; fresh): 5.00 / 6.62;
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Slowest publish under 3 s: TRUE for SHARED.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four 1.5x derived from data (lowest of 60 busy readings 2.71, P1 1x) and ro
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 SHARED's lowest ratio fell between 2 and 4 in the fresh run (3.41) but
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 O3 was quiet in 60 of 60.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four R-CL1468-2: census window, rounds 1-3).
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Small N per cell: 60 healthy readings, lowest 2.71.
+VERIFIED     MILESTONE_LEDGER.md                      R-CL1468-2's ruling (addendum 1973) re-bases J5 explicitly, so the 10x
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Verdict, by the rule fixed in advance: O3 HOLDS, in both runs. Not VOI
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Today's J5 (10x) on the same healthy SHARED readings: quiet in 1 of 30
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 The latency leg caught nothing. It is idle, as section 3.2 said: every
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Uncounted trials: this is J5's third proposal (R-CL1468-1: O3 and opti
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 Run (seed): fixed (1468); Window (UTC): 00:10:28-00:32:34; Busy share 
+VERIFIED     MILESTONE_LEDGER.md                      A settled ruling it re-opens: CL-469 (ab0249f8, J5's 10x, read solo).
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Reused holdout: 1.5x was read from the same 60 readings it is scored o
+LEAD         research/R-CL1468-3-j5-absolute-bar-four With 0 of 60 below 2.71, the rule of three bounds the chance of one he
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Numbers: 90 s = 900 s cadence / 10, margin chosen a priori;
+UNVERIFIABLE research/R-CL1468-3-j5-absolute-bar-four Two points of disagreement stay open:
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P1 was red on deferred in every repetition: TRUE.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 What this finds. On the busy machine, a J5 re-based on what the estate
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 P2 was red on fell back in every repetition and passed 1.5x in most: T
+VERIFIED     research/cl1468/gate_run_r3_seed1468.txt Consoles: research/cl1468/gate_run_r3_seed1468.txt and research/cl1468
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      1.5 is that rounded down.
+VERIFIED     artifacts/mc_rcl1468_3_j5_absolute/run_2 That is why the leg stays light and never decides alone: on its own it
+UNVERIFIABLE scripts/mc_rcl1468_3_j5_absolute.py      The carried risk, a healthy repetition under 1.5x, did not land; the l
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Recommendation for Hussain's ask (R-CL1468-3): O3. J5 becomes "SHARED 
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      90 s is the 900 s cross-asset cadence divided by 10, a margin chosen a
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The sources favour a bar from need over one taken from current perform
+VERIFIED     scripts/mc_cl351_cache_pair_journal.py   J5's line in scripts/mc_cl351_cache_pair_journal.py;
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The code (step 1: the estate publishes about once per series per day a
+UNVERIFIABLE artifacts/mc_rcl1468_3_j5_absolute/run_2 Records: artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_seed1468.js
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The 10x bar it replaces was quiet on 5 of 60 healthy readings.
+LEAD         research/R-CL1468-3-j5-absolute-bar-four Agreement: the three legs agree, and the runs bore out the step-3 anal
+LEAD         research/R-CL1468-3-j5-absolute-bar-four The one source that argues the other way (Daly, source 5: any fixed ba
+LEAD         scripts/mc_rcl1468_3_j5_absolute.py      1.5x is derived from data: the lowest of 120 busy readings is 2.71, an
+VERIFIED     scripts/mc_rcl1468_3_j5_absolute.py      Simulation leg: scripts/mc_rcl1468_3_j5_absolute.py
+wrote R-CL1468-3-j5-absolute-bar-four-steps.verify.json: commit it with the note

@@ -1,0 +1,7 @@
+S01 SUMMARY-ONLY  https://sre.google/sre-book/service-level-objectives/  all three quotes returned only via WebFetch model output
+S02 SUMMARY-ONLY  https://sre.google/sre-book/embracing-risk/  both quotes returned only via summarizing fetch tool
+S03 SUMMARY-ONLY  https://sre.google/workbook/implementing-slos/  quotes returned via summary; first quote truncated by tool
+S04 SUMMARY-ONLY  https://github.com/giltene/wrk2  phrases returned via summary, no raw README text seen
+S05 SUMMARY-ONLY  https://ar5iv.labs.arxiv.org/html/2003.00584  single quote returned only through fetch tool summary
+S06 SUMMARY-ONLY  https://bheisler.github.io/post/benchmarking-in-the-cloud  quote returned via summary; sentence tail cut off
+wrote R-CL1468-3-j5-absolute-bar-four-steps.refetch.json: commit it with the note

@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1468-3-j5-absolute-bar-four-steps.md",
+ "rows": [
+  {
+   "key": "478e073f3b4e0a90",
+   "url": "https://sre.google/workbook/implementing-slos/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quotes returned via summary; first quote truncated by tool",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  },
+  {
+   "key": "61a238b1146e7876",
+   "url": "https://sre.google/sre-book/service-level-objectives/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "all three quotes returned only via WebFetch model output",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  },
+  {
+   "key": "67070f832341216e",
+   "url": "https://github.com/giltene/wrk2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "phrases returned via summary, no raw README text seen",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  },
+  {
+   "key": "69c9347bf05731fa",
+   "url": "https://sre.google/sre-book/embracing-risk/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "both quotes returned only via summarizing fetch tool",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  },
+  {
+   "key": "c226e19a945076c8",
+   "url": "https://bheisler.github.io/post/benchmarking-in-the-cloud",
+   "verdict": "SUMMARY-ONLY",
+   "why": "quote returned via summary; sentence tail cut off",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  },
+  {
+   "key": "f165180dc9a43fdf",
+   "url": "https://ar5iv.labs.arxiv.org/html/2003.00584",
+   "verdict": "SUMMARY-ONLY",
+   "why": "single quote returned only through fetch tool summary",
+   "run": "c2781011-4796-47a4-93c3-1e19b2bab55c"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "c2781011-4796-47a4-93c3-1e19b2bab55c",
+   "cost_usd": 0.119436,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
