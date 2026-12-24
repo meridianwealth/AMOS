@@ -132657,3 +132657,69 @@ LEFTOVERS:
 - revisit O5 (imputation from the nearest MEASURED schedule) once measured schedules carry flat minimums — `LIMIT — R-CL1530-1 §3`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1999 — F280 / CL-1638 BUILT: a private-id finding carries no digest of the live account id, since its sha256 is the id (reversed by search over 10^8 candidates in about a minute on one core); acknowledgements of one carry none and the guard refuses one that does; the two gate scripts stop recording a prefix; an own S1 red fixed (session A2, worktree wt-A2, 2026-12-24)
+
+**The row (R4, with file and quote).** CL-1638, logged by A2 through the door (door lines 1224de71, vault row
+7beb5ac3; owner eng, no ruling needed by the row). `adaptive_apex/governance/backup.py`, class `Hit`: *"The value
+is carried only as its sha256: it is never printed or recorded."* For a `private_id` hit that sha256 is the value:
+the id is a letter and eight digits. The same file's later `private_landing_reasons` already said *"a hash of a
+short id is reversible by search"*: two owners in one file disagreeing, which is the finding (R4 clause a). Four-step
+note `research/R-CL1638-private-id-digest.md` (route, differential, gap, classification, pre-mortem, graded
+sources, reconciliation, own measurement, break-test, agreement).
+
+**Measured (derived from data, this machine, synthetic candidates, the live value never read for it):** 10^6
+sha256 of `U%08d` in 0.515 s, so the 10^8 space in about 51 s on one core and about 1 s on this machine's 64.
+Agrees by order with ENISA 2019 Table 5 (the 2^32 IPv4 space in about 2 minutes on an 8-core laptop; grade B).
+
+**Authority.** Hussain typed *"do it"* at A2's terminal, 2026-12-23 ~23:37Z, after amos-assistant had asked the
+edit wait for the 05:30Z push. It was made before that push. That is safe because tonight's backup runs from
+`releases\current`, not this branch, and these commits add no account-id line (the commit-time refusal, 49ff141e,
+checked each landing).
+
+**What was built.**
+* **fd7c4545** — the note, the plants `tests/test_cl1638_private_digest.py` (on HEAD 1224de71: 8 collected,
+  7 failed, 1 passed; twin 1 is also red on HEAD, which refuses the digest-less form, stated), and the build as
+  bytes from HEAD (`research/data/R-CL1638/make_build.py`, never spelling the digest).
+* **2a24301e** — `backup.py`: `PRIVATE_KINDS`; a `private_id` / `private_id_message` hit carries `""`;
+  `validate_acknowledged` refuses a digest on a private-kind entry and still requires one on every other kind; the
+  three R-CL1629-1 entries (addendum 1985) acknowledge what they did, digest field emptied. `scripts/mc_r_cl1629_1_ack.py`
+  records no `sha256_prefix`. Tests that pinned the old form, edited by function identity: two in
+  `tests/test_cl1129_private_id_guard.py`, the plant in `tests/test_cl1629_ack_private_id.py`.
+* **22b8c14f** — `scripts/mc_cl1129_private_id_guard.py` records no `value_sha256_prefix`, and its `live_value`
+  reads the id as the build's reader does since O2 (addendum 1863): with `env={}` it read 0 values and could not
+  rerun. Records under `artifacts/R-CL1638/`.
+
+**What it does that the check does not require (R3).** The plants ask that a hit carry nothing recoverable. The
+build also refuses, at validation, any future private-value acknowledgement that carries a digest, so the next
+ruling cannot re-introduce it, and removes the prefix from the gate scripts' code path, not only from tonight's records.
+
+**Why no digest, rather than a keyed one (PROVISIONAL R-CL1638-1, self-resolved, routed to amos-assistant).** A
+commit's line is immutable, so (commit, path, line, kind) already names one text: the digest added only WHICH armed
+value matched, and every armed value is the same owner's id. A keyed hash (ENISA 2019 §5.1.4, grade B) keeps a
+value match we do not need, at the cost of a new secret whose loss or rotation would leave every acknowledgement
+unmatched and the backup refusing (OWASP: a pepper cannot be changed without the inputs, grade C). A slow KDF is a
+delay, not a mask (about 4 h on one GPU, derived from a hashcat benchmark, grade B). Demir et al. 2018 and AEPD-EDPS
+2019: NOT USED (full text not reached; on his reading list through amos-assistant).
+
+**Proof.** `scripts/run_backup.py --dry-run` with this code: repo 361 outgoing PASS, vault 85 outgoing PASS. Gates,
+`--fresh 20261224`: `mc_r_cl1629_1_ack` PASS; `mc_cl1129_private_id_guard` PASS, wrong_hash 0, leaks 0; neither record
+carries a digest prefix of the value. Tests: focused 185 collected, 182 passed, 2 skipped, 1 failed (the CL-1629
+plant, then fixed); after the fix the four private-id test files 40 collected, 38 passed, 2 skipped. fix_blast not run.
+
+**An own regression, found and fixed (S1; drill step skipped: 18's focused set at 03841242).**
+`tests/test_cl727_g4_acknowledged.py::test_the_ruled_list_is_valid_and_names_exactly_the_two_routed_findings` had
+been red since 03841242 (A2's R-CL1629-1 entries, addendum 1985); it now names all five entries with their own
+rulings (fd7c4545; the file 14 passed, 1 skipped).
+
+**Left as they are, with reasons.** Six tracked files carry a digest prefix: two `artifacts/` records (append-only, S6),
+three research notes and data files, one fault draft, and this ledger's addendum 1972. History holds every one, so
+masking forward changes nothing a reader of the remote can recover. **That prefix is reversible: never repeat it.**
+
+RULINGS: R-CL1638-1 PROVISIONAL (no digest for the private kinds), routed to amos-assistant for his confirm list; no
+ruling outstanding on the row itself.
+
+LEFTOVERS:
+- a census of every `hashlib.sha256(` applied to a `private_values` result, so a new writer cannot re-add a digest — `CL-1638`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum); the build is in fd7c4545, 2a24301e and 22b8c14f.
