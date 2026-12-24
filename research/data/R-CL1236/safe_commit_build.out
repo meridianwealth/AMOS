@@ -1,0 +1,25 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a7ef48e08
+  adaptive_apex/research/bucket_model.py  +43 -2  from worktree  touches <imports>, BucketModel, BucketStatsCostMismatch  [new: BucketStatsCostMismatch]
+    bytes 2,322 -> 4,412, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/calibration_dataset.py  +10 -0  from worktree  touches compute_bucket_statistics
+    bytes 14,727 -> 15,361, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1236-bucket-model-cost.md  +173 -0  from worktree
+    bytes 0 -> 11,593, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1236/closure_after.txt  +15 -0  from worktree
+    bytes 0 -> 1,146, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1236/measure_cached_bars.txt  +6 -0  from worktree
+    bytes 0 -> 508, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1236/plants_on_head.txt  +4 -0  from worktree
+    bytes 0 -> 241, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1236_bucket_model_cost.py  +128 -0  from worktree  touches <docstring>, <imports>, _dataset, _row, module::E01, test_model_refuses_a_cost_that_is_not_a_cost, test_model_refuses_statistics_computed_at_another_cost, test_model_refuses_statistics_with_no_recorded_cost, test_net_t_stat_tests_the_net_mean_with_the_same_sem, test_plant_model_built_at_160_judges_e01_at_160, test_statistics_record_the_cost_they_were_computed_at, test_twin_model_at_default_80_still_admits_e01  [new: <docstring>, <imports>, _dataset, _row, module::E01, test_model_refuses_a_cost_that_is_not_a_cost, test_model_refuses_statistics_computed_at_another_cost, test_model_refuses_statistics_with_no_recorded_cost, test_net_t_stat_tests_the_net_mean_with_the_same_sem, test_plant_model_built_at_160_judges_e01_at_160, test_statistics_record_the_cost_they_were_computed_at, test_twin_model_at_default_80_still_admits_e01]
+    bytes 0 -> 4,640, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 14.0 s
+COMMITTED 869a2ce7afc50cc3162dcb9b50cac9c5bf67fcb8 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A5)
+  this tree: fast-forwarded to 869a2ce7a
+  shared tree adaptive_apex/research/bucket_model.py: MERGED
+  shared tree adaptive_apex/research/calibration_dataset.py: MERGED
+  shared tree research/R-CL1236-bucket-model-cost.md: CREATED
+  shared tree research/data/R-CL1236/closure_after.txt: CREATED
+  shared tree research/data/R-CL1236/measure_cached_bars.txt: CREATED
+  shared tree research/data/R-CL1236/plants_on_head.txt: CREATED
+  shared tree tests/test_cl1236_bucket_model_cost.py: CREATED

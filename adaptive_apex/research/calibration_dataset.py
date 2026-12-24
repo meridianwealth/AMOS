@@ -256,7 +256,9 @@ class CalibrationDataset:
 # Aggregation Utilities (Phase 9 core)
 # =========================
 
-def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: float = 80.0) -> dict:
+def compute_bucket_statistics(rows: list[CalibrationRow], round_trip_cost_bps: float) -> dict:
+    # CL-1236: the cost carries no default (it was 80.0, the round trip of a
+    # superseded schedule); every caller passes its own.
     if not rows:
         return {}
 
@@ -347,7 +349,7 @@ def group_by_bucket(rows: List[CalibrationRow]) -> dict[str, List[CalibrationRow
     return buckets
 
 
-def compute_all_bucket_stats(dataset: CalibrationDataset, round_trip_cost_bps: float = 80.0) -> dict:
+def compute_all_bucket_stats(dataset: CalibrationDataset, round_trip_cost_bps: float) -> dict:
     grouped = group_by_bucket(dataset.rows)
 
     results = {}

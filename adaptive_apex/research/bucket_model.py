@@ -43,10 +43,17 @@ class BucketModel:
 
     def __init__(
         self,
-        round_trip_cost_bps: float = 80.0,
+        round_trip_cost_bps: float,
+        min_edge_to_cost: float,
         min_samples_per_bucket: int = 5,
-        min_edge_to_cost: float = 1.5,
     ):
+        # CL-1236: `round_trip_cost_bps` and `min_edge_to_cost` carry NO
+        # default. They were 80.0 and 1.5: the first is the round trip of the
+        # Kraken schedule superseded on 2026-07-31 (the registry charges 160
+        # now) and the second is not config's `gates.economics.min_edge_to_cost`
+        # (2.0). A default would be a second, undated owner of both figures;
+        # the caller passes them from their owners, as the cost registry's own
+        # rule has it -- no default, no nearest match, no silent zero.
         cost = float(round_trip_cost_bps)
         # CL-1236: a NaN, infinite or negative cost would pass silently into
         # every bucket's net return and edge-to-cost; refused at construction.

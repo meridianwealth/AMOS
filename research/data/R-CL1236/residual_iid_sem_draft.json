@@ -1,0 +1,31 @@
+{
+ "fault": "**[FORECAST]** The calibration bucket statistics test their means with an IID standard error, `std / sqrt(n)`, over forward-return windows that overlap: `compute_bucket_statistics` records `t_stat` (gross) and, since CL-1236, `t_stat_net` on that SEM, and `run_calibration` prints the gross t against a comment that reads |t| > 2.5 as the project's bar to act on. Overlapping windows make the returns serially correlated, so the IID SEM understates the error and both t-statistics are overconfident by an amount nobody has measured here",
+ "where": "`adaptive_apex/research/calibration_dataset.py` (`compute_bucket_statistics`: `sem = std / (n ** 0.5)`, the comment \"|t| > 2.5 is the bar this project uses for act on it\") `adaptive_apex/research/run_calibration.py` (`report_buckets` prints `t_stat`) `adaptive_apex/research/screen_core.py` (`hac_t_mean`, the HAC t of a mean, the seam)",
+ "today": "Each bucket's t is the mean over an IID SEM. The rows are entries a strategy fires on 4h bars with a 15-day forward horizon (`run_calibration`, `forward_horizon_bars = horizon_days * 6`), so consecutive entries share most of their outcome window. No decision path reads either t today: `run_calibration` prints it and `BucketModel.predict_row` does not use it; `EmpiricalBucketForecastModel` is registered nowhere",
+ "evidence": "code-read 2026-12-24 by session A5 building CL-1236 (build 869a2ce7). Source (B, Fed IFDP 853, Hjalmarsson 2008, first 100k of 184k characters read): overlapping windows make residuals serially correlated and \"these robust estimators tend to perform poorly in finite samples\"; the IID error is smaller still. The tree already says it (`research/R-CL762-delay-sweep.md`: \"The iid standard error understates true error under overlapping holds (Lo 2002)\"). The size of the understatement at this horizon and stride is unmeasured: no store holds fitted bucket statistics (research/R-CL1236-bucket-model-cost.md, Own measurement)",
+ "why": "A t-statistic is the figure a reader acts on when deciding a bucket is real. If the bucket forecaster is ever registered, or `run_calibration`'s printout is used to pick a bucket, an overconfident t admits noise as edge. `hac_t_mean` exists and is not used here",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "K00:design: a missing method (overlap-robust SEM in the calibration statistics), no store to plant against",
+ "owner_module": "adaptive_apex/research/calibration_dataset.py",
+ "new_cluster": {
+  "key": "F361-CALIBRATION-T-OVERLAP",
+  "mechanism": "the calibration bucket statistics test a mean of overlapping forward-return windows with an IID standard error, so every bucket t is overconfident",
+  "files": [
+   "adaptive_apex/research/calibration_dataset.py",
+   "adaptive_apex/research/run_calibration.py"
+  ],
+  "tier": 3,
+  "note": "logged 2026-12-24 by A5 as CL-1236's residual (F291); latent (no decision path reads the t)"
+ },
+ "not_joined": {
+  "F291-BUCKET-COST-IGNORED": "F291 is a dropped cost argument; this is the standard error of the mean, a different mechanism that shares calibration_dataset.py by file only",
+  "F08-HUNT-BY-SHAPE": "F08 hunts strategy shapes and owns screen_core's HAC t; this is the calibration statistics' SEM, sharing screen_core.py only as the seam it would call"
+ },
+ "assign_to": {
+  "session": "A11",
+  "handed_by": "A5",
+  "tree": "C:/dev/AdaptiveApex/wt-A11"
+ }
+}

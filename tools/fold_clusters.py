@@ -3423,6 +3423,15 @@ CLUSTERS = (
         tier=3,
         note="split from F120 / CL-1029 by A6 on 2026-12-03 at amos-assistant's route (1): F120 closes on the record half; 7 stamped nights now exist (17 on 2026-12-23), so its four steps can run DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: F107 is which code a run used and where it came from; this is how long each nightly step may take, a time budget, not code identity; F118-RELEASE-GATE-CLEARING: F118 clears release gates and their own run budgets (GATE_BUDGETS_S); this is a budget per step of the health nightly, which no release gate runs; F120-NIGHTLY-OVER-ITS-LIMIT: F120 is the whole-run bound and the step record, both built; this is a per-step budget that cannot be derived until the record has run for a week.",
     ),
+    Cluster(
+        key="F361-CALIBRATION-T-OVERLAP",
+        mechanism="the calibration bucket statistics test a mean of overlapping forward-return windows with an IID standard error, so every bucket t is overconfident",
+        rows=("1694",),
+        founded_on=("1694",),
+        files=("adaptive_apex/research/calibration_dataset.py", "adaptive_apex/research/run_calibration.py"),
+        tier=3,
+        note="logged 2026-12-24 by A5 as CL-1236's residual (F291); latent (no decision path reads the t) DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 hunts strategy shapes and owns screen_core's HAC t; this is the calibration statistics' SEM, sharing screen_core.py only as the seam it would call; F291-BUCKET-COST-IGNORED: F291 is a dropped cost argument; this is the standard error of the mean, a different mechanism that shares calibration_dataset.py by file only.",
+    ),
 )
 
 

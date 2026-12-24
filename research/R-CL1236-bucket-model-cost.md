@@ -73,9 +73,9 @@ prints it.
 
 Not in the delegation interval's stop list: no money, venue order, universe or compliance change;
 no §51/§46.3 amendment; no append-only rewrite; no external send. **No new number in a decision
-path:** the fix makes the model use the number its caller already passes; the 80 bps default and
+path:** the fix makes the model use the number its caller already passes; ~~the 80 bps default and
 the 1.5 `min_edge_to_cost` default are left as they are (changing either would be a new number;
-see Limits). The consumer is unregistered, so no decision path reaches it today.
+see Limits).~~ *(Struck the same day: both defaults are REMOVED, not moved; see Limits.)* The consumer is unregistered, so no decision path reaches it today.
 
 ## Pre-mortem
 
@@ -162,12 +162,20 @@ before count is the same 119 files less the 9 new tests.
 
 ## Limits
 
-- The 80 bps default on `BucketModel.__init__` and `compute_all_bucket_stats` is stale against
+- ~~The 80 bps default on `BucketModel.__init__` and `compute_all_bucket_stats` is stale against
   today's 160 round trip, and `min_edge_to_cost` 1.5 differs from config's
   `gates.economics.min_edge_to_cost` 2.0. Both are new numbers in a would-be decision path; not
-  moved here. Whoever registers `EmpiricalBucketForecastModel` must build the model from the
-  registry or config cost.
+  moved here.~~ *(Struck the same day, second commit of this build: the vault's register refused
+  the close without a declared residual, and on re-reading the defaults are not a number to MOVE
+  but a second, undated owner to REMOVE. `round_trip_cost_bps` (in `BucketModel`,
+  `compute_bucket_statistics` and `compute_all_bucket_stats`) and `min_edge_to_cost` (in
+  `BucketModel`) now carry no default, as the cost registry's own rule has it. No number is
+  added; every in-tree caller already passed the cost (`run_calibration.py:400`), and nothing in
+  the tree constructs `BucketModel`. Pinned by
+  `test_model_and_statistics_carry_no_default_cost_or_edge_bar`.)* Whoever registers
+  `EmpiricalBucketForecastModel` must pass the registry or config figures.
 - `t_stat` and `t_stat_net` use an IID SEM; overlapping forward windows make both overconfident
-  (Hjalmarsson, B). `screen_core.hac_t_mean` is the seam.
+  (Hjalmarsson, B). `screen_core.hac_t_mean` is the seam. Logged as this row's residual through
+  the door (see the addendum).
 - `BucketModel` resolves no dated registry schedule; it takes one scalar, like the config scalar
   the Cost section already names as date-blind.

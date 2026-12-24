@@ -62,7 +62,7 @@ E01 = [130.0] * 5
 def test_plant_model_built_at_160_judges_e01_at_160():
     """RED on HEAD: the model fitted at 160 bps reported net +50 / 1.625 /
     tradable, the 80 bps default's answer."""
-    model = BucketModel(round_trip_cost_bps=160.0)
+    model = BucketModel(round_trip_cost_bps=160.0, min_edge_to_cost=1.5)
     model.fit(_dataset(E01))
     pred = model.predict_row(_row(0.0))
     assert pred is not None
@@ -72,9 +72,9 @@ def test_plant_model_built_at_160_judges_e01_at_160():
 
 
 def test_twin_model_at_default_80_still_admits_e01():
-    """GREEN twin, same path: at the 80 bps default the same fixture is net
-    +50 and tradable, before and after the fix."""
-    model = BucketModel()
+    """GREEN twin, same path: at 80 bps (HEAD's default, now passed) the same
+    fixture is net +50 and tradable, before and after the fix."""
+    model = BucketModel(round_trip_cost_bps=80.0, min_edge_to_cost=1.5)
     model.fit(_dataset(E01))
     pred = model.predict_row(_row(0.0))
     assert pred is not None
@@ -93,14 +93,14 @@ def test_model_refuses_statistics_computed_at_another_cost():
     """`bucket_stats` is a public attribute and `run_calibration` produces the
     same dicts at its own configured cost: statistics carried across at a
     different cost are refused at the read, never silently re-labelled."""
-    model = BucketModel(round_trip_cost_bps=160.0)
+    model = BucketModel(round_trip_cost_bps=160.0, min_edge_to_cost=1.5)
     model.bucket_stats = compute_all_bucket_stats(_dataset(E01), round_trip_cost_bps=80.0)
     with pytest.raises(BucketStatsCostMismatch):
         model.predict_row(_row(0.0))
 
 
 def test_model_refuses_statistics_with_no_recorded_cost():
-    model = BucketModel(round_trip_cost_bps=80.0)
+    model = BucketModel(round_trip_cost_bps=80.0, min_edge_to_cost=1.5)
     stats = compute_all_bucket_stats(_dataset(E01), round_trip_cost_bps=80.0)
     for s in stats.values():
         del s["round_trip_cost_bps"]
@@ -112,7 +112,20 @@ def test_model_refuses_statistics_with_no_recorded_cost():
 @pytest.mark.parametrize("bad", [float("nan"), float("inf"), -1.0])
 def test_model_refuses_a_cost_that_is_not_a_cost(bad):
     with pytest.raises(ValueError):
-        BucketModel(round_trip_cost_bps=bad)
+        BucketModel(round_trip_cost_bps=bad, min_edge_to_cost=1.5)
+
+
+def test_model_and_statistics_carry_no_default_cost_or_edge_bar():
+    """The 80 bps and 1.5 defaults were a second, undated owner of figures
+    the registry (160 round trip) and config (2.0) own; none remains."""
+    with pytest.raises(TypeError):
+        BucketModel()
+    with pytest.raises(TypeError):
+        BucketModel(round_trip_cost_bps=160.0)
+    with pytest.raises(TypeError):
+        compute_all_bucket_stats(_dataset(E01))
+    with pytest.raises(TypeError):
+        compute_bucket_statistics([_row(130.0)])
 
 
 def test_net_t_stat_tests_the_net_mean_with_the_same_sem():

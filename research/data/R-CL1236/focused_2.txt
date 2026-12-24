@@ -1,0 +1,66 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+.............................E.......................................... [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 84%]
+........................................................................ [ 90%]
+........................................................................ [ 96%]
+..............................................                           [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_plant_an_unplanted_copy_reads_no_committed_record_as_deleted _
+[gw5] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-naeveuiz/pt5n1dzp90/pytest-of-info/pytest-0/popen-gw5/test_plant_an_unplanted_copy_r0')
+
+    @pytest.fixture()
+    def live(tmp_path):
+        L = tmp_path / "live"
+        L.mkdir()
+        _g(L, "init", "-q", "-b", "work")
+        _g(L, "config", "core.autocrlf", "false")
+        for rel, body in FILES.items():
+            p = L / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(body)
+>       _g(L, "add", "-A")
+
+tests\test_cl931_copy_scope.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+d = WindowsPath('C:/Users/info/AppData/Local/Temp/as-naeveuiz/pt5n1dzp90/pytest-of-info/pytest-0/popen-gw5/test_plant_an_unplanted_copy_r0/live')
+check = True, raw = False, a = ('add', '-A')
+r = CompletedProcess(args=['git', 'add', '-A'], returncode=128, stdout='', stderr="error: unable to write file .git/object...n: failed to insert into database\nerror: unable to index file 'artifacts/other/r.json'\nfatal: adding files failed\n")
+
+    def _g(d, *a, check=True, raw=False):
+        r = subprocess.run(["git", *a], cwd=str(d), capture_output=True, text=True,
+                           env=git_env.scratch_env(d, **ID))
+        if check:
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: error: unable to write file .git/objects/b4/181311235857f001ea2755ec811539249bb706: Permission denied
+E             error: artifacts/other/r.json: failed to insert into database
+E             error: unable to index file 'artifacts/other/r.json'
+E             fatal: adding files failed
+E             
+E           assert 128 == 0
+E            +  where 128 = CompletedProcess(args=['git', 'add', '-A'], returncode=128, stdout='', stderr="error: unable to write file .git/object...n: failed to insert into database\nerror: unable to index file 'artifacts/other/r.json'\nfatal: adding files failed\n").returncode
+
+tests\test_cl931_copy_scope.py:47: AssertionError
+=========================== short test summary info ===========================
+ERROR tests/test_cl931_copy_scope.py::test_plant_an_unplanted_copy_reads_no_committed_record_as_deleted
+1197 passed, 1 error in 1412.10s (0:23:32)
+focused (test-select-5 direct): 63 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/health/benchmark.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/health/benchmark.py, adaptive_apex/research/bucket_model.py, adaptive_apex/research/calibration_dataset.py, tools/fold_clusters.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

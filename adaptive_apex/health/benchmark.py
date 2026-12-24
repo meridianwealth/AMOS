@@ -4524,6 +4524,9 @@ FAULT_CLASS: Dict[str, str] = {
     # residual of CL-1306: a two-group estimator owed against a new
     # pre-registration
     "CL-1693": "K00:design",
+    # K00:design: a missing method (overlap-robust SEM in the calibration
+    # statistics), no store to plant against
+    "CL-1694": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
