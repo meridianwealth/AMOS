@@ -3273,7 +3273,7 @@ CLUSTERS = (
     Cluster(
         key="F345-SETTLED-RESIDUAL-BACKLOG",
         mechanism="remaining work written into fault-log rows settled before the CL-1223 guard sits in cells no open-row reader counts, and nothing reads the historical settled cells for it",
-        rows=("1459", "1514", "1515", "1516", "1526", "1529", "1531", "1532", "1533", "1537", "1538", "1539", "1542", "1543", "1545", "1546", "1547", "1562", "1575", "1576", "1578", "1580", "1581", "1582", "1583", "1584", "1585", "1588", "1589", "1590", "1591", "1592", "1593", "1594", "1595", "1596", "1597", "1598", "1605", "1606", "1607", "1609", "1610", "1611", "1612", "1613", "1614", "1616", "1618", "1619", "1620", "1621", "1634"),
+        rows=("1459", "1514", "1515", "1516", "1526", "1529", "1531", "1532", "1533", "1537", "1538", "1539", "1540", "1542", "1543", "1545", "1546", "1547", "1562", "1575", "1576", "1578", "1580", "1581", "1582", "1583", "1584", "1585", "1588", "1589", "1590", "1591", "1592", "1593", "1594", "1595", "1596", "1597", "1598", "1605", "1606", "1607", "1609", "1610", "1611", "1612", "1613", "1614", "1616", "1618", "1619", "1620", "1621", "1634"),
         founded_on=("1459",),
         files=("adaptive_apex/governance/register_schema.py",),
         tier=3,
@@ -3282,11 +3282,11 @@ CLUSTERS = (
     Cluster(
         key="F360-SETTLED-RESIDUAL-ASKS",
         mechanism="questions for Hussain that settled rows left behind (CL-1459 backlog, R-CL1459-1 O5 (iii)) are each carried by an OPEN ask row; the build that answers each waits on his ruling after its four steps, and nothing else in F345 does",
-        rows=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544", "1574", "1577", "1579", "1586", "1587", "1608", "1615", "1617", "1639", "1640", "1641", "1642", "1643", "1644", "1645", "1646", "1647", "1648", "1649", "1650"),
-        founded_on=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1540", "1541", "1544"),
+        rows=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1541", "1544", "1574", "1577", "1579", "1586", "1587", "1608", "1615", "1617", "1639", "1640", "1641", "1642", "1643", "1644", "1645", "1646", "1647", "1648", "1649", "1650"),
+        founded_on=("1525", "1527", "1528", "1530", "1534", "1535", "1536", "1541", "1544"),
         files=(),
         tier=3,
-        note="Split out of F345-SETTLED-RESIDUAL-BACKLOG by A13 on 2026-12-23, at Hussain's word that rulings must not block builds: these carrier rows made F345 block itself. Ask-only; four-step notes research/R-CL1524-*, R-CL1527-*, R-CL1528-* and others to follow; amos-assistant presents each READY note.",
+        note="Split out of F345-SETTLED-RESIDUAL-BACKLOG by A13 on 2026-12-23, at Hussain's word that rulings must not block builds: these carrier rows made F345 block itself. Ask-only; four-step notes research/R-CL1524-*, R-CL1527-*, R-CL1528-* and others to follow; amos-assistant presents each READY note. *Dated 2026-12-24 (A13, at amos-assistant's word as F360's holder):* CL-1540 moved to F345-SETTLED-RESIDUAL-BACKLOG, R-CL1540 RULED (addendum 2047): its O4 measurement is a build, no longer an ask.",
     ),
     Cluster(
         key="F346-GHOST-SWEEP-FAILS-OPEN",
