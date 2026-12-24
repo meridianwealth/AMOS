@@ -105,3 +105,24 @@ about 10 s if the venue stalls.
   full text, and a source on lock-scope practice (hold a lock across I/O waits or not);
 * (step 4) the bar-behind-T2 loss under K1 against K0, and a world where the cash read does NOT
   net open orders, to measure what K0's hold buys there.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+All three pages were read in full on 2026-12-24 (a fetch of each whole page; none truncated).
+
+| Grade | Source (full text) | Quoted | What it carries here |
+|---|---|---|---|
+| B | Kraken, Spot REST API, "Get Extended Balance" (BalanceEx), https://docs.kraken.com/api/docs/rest-api/get-extended-balance. **Kraken sells the venue.** | *"available balance = balance + credit - credit_used - hold_trade"*; `hold_trade`: *"Total held amount for an asset"*; *"Note that held amounts only include spot non margin orders."* | Holds are by orders ("spot non margin orders"), which supports CL-1501's reading for a spot order. But **the page never says in words that a RESTING, unfilled order's reserve is in `hold_trade`.** The page also once names the field `hold_trading` (its Earn section), an inconsistency in the venue's own text. Item 3 of step 1 therefore stays a claim to TEST. |
+| B | SEI CERT Oracle Coding Standard for Java, LCK09-J, "Do not perform operations that can block while holding a lock", https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/rules/locking-lck/lck09-j (moved from the wiki URL, same title). **SEI/CMU sells secure-coding training and certification.** | *"Blocking operations include network, file, and console I/O"*; *"programs must not perform blocking operations while holding a lock"*; the fix: *"Perform network calls in a separate unsynchronized method."* Exception EX0: *"Classes that provide an appropriate termination mechanism to callers are permitted to violate this rule"*. | T2's fill wait is up to 30 s of network polling under the account lock: the pattern the rule names. EX0 is why K0 is not WRONG as built (the wait is bounded at 32 s), only costly. |
+| B | **ARGUES THE OTHER WAY:** MITRE, CWE-367, "Time-of-check Time-of-use (TOCTOU) Race Condition", https://cwe.mitre.org/data/definitions/367.html. **MITRE is a federally funded operator; it sells nothing to us here.** | *"the resource's state can change between the check and the use in a way that invalidates the results of the check"*; *"Ensure that locking occurs before the check, as opposed to afterwards"*; *"Recheck the resource after the use call to verify that the action was taken appropriately."* | The case for holding: the lock should cover a check and the act it licenses. **Applied to K1:** T2's check (the cash, the pilot book) and its use (the send) both stay under the lock in K1. Only the wait AFTER the use is released. What a peer's own check reads during that wait is its own TOCTOU, guarded by its own lock-and-check, and it is correct only if the venue's cash read and the journal show T2's order (step 1, items 1 and 3). The "recheck after use" advice is what `_settle_held` already does. |
+
+**No A-grade source exists for this question.** It is an engineering choice about our own lock's
+scope. No peer-reviewed study bears on it, and none was found. The decision rests on our code (step
+1) and the gate (step 4), and the sources shape it.
+
+**What the sources change:** the CWE reading draws the line where it belongs. K1 must keep every
+check T2 acts on (quote, cash, pilot book, unknown-order lookup, intent) inside the lock with the
+send, and release only after the send's answer is journaled. Kraken's text leaves item 3 open, so
+the gate models a venue whose cash read does NOT net an open order as a plant.
