@@ -134771,3 +134771,17 @@ FILES. `scripts/mc_loop_stage_noop.py`; `adaptive_apex/governance/gate_report.py
 `tests/test_cl1041_privileged_temp_entry.py`; `tests/test_cl1149_noop_gate_homes.py`; `tests/test_cl1100_hermetic_lane.py`;
 `research/R-CL1149-noop-gate-homes-and-partial.md`; `research/R-CL1100-hermetic-lane-record-and-account.md`;
 `research/cl1149/`; `research/cl1100/`; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2051 — DIRECTED by Hussain: the Telegram ask bot's day budget becomes USD 200 (`adaptive_apex/alerts/ask.py` `DAY_BUDGET_USD`, today USD 10), so the bot can reply; it reaches the bot at the next release adoption (session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Hussain reported the bot would not talk to him. Read: `data/alerts/asks.jsonl` (evidence@2d1056be56fc) shows asks A-34, A-35 and A-36 of 2026-12-24 refused `budget_refused` at USD 10.0957 spent, 19 asks that day (`data/alerts/heartbeat.json`), against `DAY_BUDGET_USD = 10.00` (ruling c). He was told the cap is a constant with no override, that the bot runs the frozen release `releases/current` -> r20261207-0ba5bb7 so a code change reaches it only at the next adoption, and that editing the frozen release or the spend record is refused; the cap resets at local midnight; R-CL1535 (the caps ask) is READY in the queue. His answer, verbatim: "change the fixed number to 200 so it can reply".*
+
+RULINGS: none yet; R-CL1535 is not ruled by this. Hussain's direction, 2026-12-24: `DAY_BUDGET_USD` becomes USD 200. `RUN_BUDGET_USD` (USD 1, a stop trigger per CL-728) is unchanged.
+
+**Basis.** USD 200 a day: Hussain's number, chosen by him at this terminal so the bot can reply; no measurement behind it. For scale, derived from data: 19 asks on 2026-12-24 spent USD 10.10 (`data/alerts/asks.jsonl`).
+
+LEFTOVERS:
+- set `DAY_BUDGET_USD = 200.00` in `adaptive_apex/alerts/ask.py` with a dated provenance line; make `tests/test_alerts_ask.py::test_day_budget_refuses_and_records` and `adaptive_apex/alerts/ask_plants.py` `plant_day_budget` plant spend past the constant instead of a fixed USD 12, by function, collected recorded before and after — `CL-1535`
+- the change is live only after a release built from a commit carrying it is adopted (CL-244); the current release r20261207-0ba5bb7 keeps USD 10 until then — `CL-1535`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
