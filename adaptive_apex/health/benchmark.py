@@ -4493,6 +4493,9 @@ FAULT_CLASS: Dict[str, str] = {
     # cross_asset_validation length-defect sign contradicts the measured KC1
     # vote
     "CL-1682": "K05",
+    # a selector version bump landed without the replay record its own gate
+    # reads
+    "CL-1660": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

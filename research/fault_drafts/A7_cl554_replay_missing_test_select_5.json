@@ -1,0 +1,13 @@
+{
+ "fault": "**[HARNESS]** the CL-554 suite-time gate `scripts/mc_cl554_suite_time.py` reads RED at HEAD in every tree, \"no replay on record: UNMEASURED\": f03bd404 (F139 / CL-1251, CL-1252, CL-1329) bumped `test_select.VERSION` to `test-select-5` and landed no `artifacts/mc_cl554_suite_time/replay_test-select-5.json`, so the gate's recall check has no replay for the shipped selector",
+ "where": "`scripts/mc_cl554_suite_time.py` (main, line 473: `rp = RECORD_DIR / f\"replay_{TS.VERSION}.json\"`; line 476) `adaptive_apex/governance/test_select.py` (`VERSION = \"test-select-5\"`, line 67) `artifacts/mc_cl554_suite_time/` (replay_test-select-1..4.json only)",
+ "today": "the gate prints \"no replay on record: UNMEASURED, and the recall is what this gate exists to hold\" and reads RED; plants P6/P7 read RED as designed; the selector's recall at test-select-5 is unmeasured; a close whose machinery changes selects this gate and reads it red with no owner",
+ "evidence": "measured 2026-12-24 (session A7, at amos-assistant's relay of A5's triage, HEAD fcff959c in a worktree): `git log -S'VERSION = \"test-select-5\"'` names f03bd404 (2026-12-22, session A8); `ls artifacts/mc_cl554_suite_time/` in wt-A7 AND the live tree lists replay_test-select-1..4.json and dynamic_test-select-1..4.json, no -5. Not ENV: the record is a committed artifact absent from every tree.",
+ "why": "the gate's docstring: \"the default mode reads that record against the selector's version, so a selector changed without a new replay reads RED\"; the fix is the replay run (`--replay`, minutes) at test-select-5 and its record committed, or the version bump's own close owed it",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a selector version bump landed without the replay record its own gate reads",
+ "owner_module": "scripts/mc_cl554_suite_time.py",
+ "cluster": "F139-SUITE-TIME-ONE-RUNNER"
+}
