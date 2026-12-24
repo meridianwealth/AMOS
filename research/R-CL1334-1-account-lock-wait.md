@@ -268,7 +268,7 @@ and CL-1510's band re-reads the quote at the send. The readers keep 5 s and skip
 start-up refusal keeps 5 s. No new number: each wait is a sum of ruled or existing constants. The
 ask and the default (O0) are section 3's.
 
-## 8. Step 4: pre-registration of the R-CL1334-1 gate for run 2 (section 4 re-registered unchanged)
+## 8. Step 4: pre-registration of the R-CL1334-1 gate, scripts/mc_cl1334_1_lock_wait.py, for run 2 (section 4 re-registered unchanged)
 
 **Four-step: step 4 of 4, pre-registration (re-registered).** Section 4 is re-registered
 WITHOUT change: the same world, arms, hypotheses H1 to H4, competing reds, decision rule and
