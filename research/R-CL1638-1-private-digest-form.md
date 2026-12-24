@@ -108,3 +108,44 @@ a substitute for the secret (¶88). C: S1 §4.3.1 lists masking, removing the id
 right, and §4.3.2 recommends against encryption or hashing of direct identifiers.
 
 **Graded leg:** S1 and S2 are B, read in full; S3 is C and is never leaned on. No A source was read in full.
+
+## 3. Step 3 — refined, and the recommendation
+
+**Four-step: step 3 of 4.**
+
+**Refined against step 2.** D is out on every source but S3, whose scope (matching with a party that already
+holds the value) is not ours. B is out: S2 ¶89 offers slow hashing only as a part of a KEYED transformation,
+never in place of the secret (¶88), and step 1 measured it as a delay (~19.5 h across 64 cores). That leaves A
+against C, and they differ on one thing: whether the estate needs to know WHICH value matched a line.
+
+- **A** answers that, at the price S1 §4.3.2 names (a released key compromises every identity, undetectably) and
+  the price step 1 measured (a second secret; 29 of 32 worktrees cannot compute the digest, so G4's private-kind
+  matching would differ between the live tree and every builder's and sealed tree; 3 entries to re-key and
+  re-rule on rotation, the backup refusing meanwhile). S2 ¶108 extends the confidentiality duty to the key itself.
+- **C** does not answer it, and on our stores nothing asks it: one distinct value is armed, and each acknowledged
+  line carries exactly one (step 1). It is S1 §4.3.1's masking applied to the finding's record: the identifier is
+  removed, not transformed, so §4.3.2's recommendation against hashing direct identifiers is met by construction.
+
+**RECOMMEND: C, as built at 2a24301e — a `private_id` / `private_id_message` finding and its `Acknowledged`
+entry carry no digest (`value_sha256` is ""), and `validate_acknowledged` refuses a private-kind entry that
+carries one.** Confirm R-CL1638-1 as PROVISIONALLY built.
+
+**Why.** (a) Nothing carried means nothing to search, lose, rotate or leak (step 1; S1 §4.3.2). (b) Exactness is
+kept: a commit's line is immutable, so (commit, path, line, kind) names one text, and an entry still passes only
+that location (CL-727's exactness, moved from the digest to the location for these two kinds only). (c) G4 reads
+the same in every tree: no key is needed to match an entry. (d) The only thing given up, which value matched, is
+empty on our stores today.
+
+**The residue, stated:** if a second, different private value were ever armed (a second account) and appeared on
+an already-acknowledged line, that line would stay acknowledged for it (two values on one line yield two
+identical hits, `backup.scan_patch_hits`). Both would be the owner's own ids on a line already published. The gate
+counts the armed values on each acknowledged line so the record shows the residue is empty today; a second
+account is a change of the armed set and would be its own row.
+
+**Alternative: A,** if he wants value-exact acknowledgements for a future with more than one private value,
+accepting a second secret held beside the first, a G4 that only the live tree can run in full, and a refusing
+backup on any key loss until re-ruled.
+
+**What this does not do:** it recalls nothing. The digest prefixes already in history (two `artifacts/` records,
+three research files, one fault draft, ledger addendum 1972) stay where S6 keeps them; the remote already holds
+the value itself (R-CL1629-1 step 1).
