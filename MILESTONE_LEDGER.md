@@ -134370,3 +134370,17 @@ FILES. `adaptive_apex/governance/handoff_check.py` (`check_ruled_acts`, `verify`
 `tests/test_cl1576_close_reads_ruled_acts.py`; `research/R-CL1576-close-reads-ruled-acts.md`; `research/cl1576/`;
 `artifacts/fix_blast/2026-12-24_176680d6-wt.json`; `research/cl1575/safe_commit_176680d6.txt` (CL-1575's landing
 record); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1576's Status cell).
+
+## Addendum 2037 — R-CL1651-1 (CL-1651) RULED by Hussain: D1, the two-month confidence-weighted maturation credit, adopted; and A2 tests a start-immediately variant (no two-month floor) on the same gate, to be preferred if no less accurate (F283, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A2's four-step note `research/R-CL1651-1-two-month-credit.md`, READY on `tools/ask_readiness.py` (prereg 07b9f55d, module fc1cd815 UNWIRED, gate d2630195 alone, results c2dcdb01, R1/V1 b951c71a). Put to him in plain words: credit each handed-off strategy at the first quarterly boundary two calendar months after it starts paper, at weight n_eff/(n_eff+q), about 1/7 at two months, half at a year, 80% at four years, re-stated each boundary, a leaver's later days counted as 0; measured against W0 it ranks patches better by 0.38 to 0.50 rank correlation and its credits are 1.0 to 1.8 bp/day closer to the edge; M3 stiffer ranks worse; M1 full weight about twice the error; worked example +10 bp/day after two months counted as about +1.4. He asked "if the accuracy loss doesnt happen what if we start learning from it immediaely?" and was told the weight already makes early results count little (about 2% at a week, 8% at a month), the two-month start was his ceiling rather than a need of the maths, the start-immediately form is untested, and the early clustering discount is itself noise near 40 days; the suggestion was to adopt D1 now and have A2 re-run the same gate with no two-month floor, switching if no less accurate. His answer, verbatim: "yes. now weighting and time on paper is fine."*
+
+RULINGS: R-CL1651-1 (CL-1651) — RULED by Hussain, 2026-12-24: *"yes. now weighting and time on paper is fine."* (D1 as run is adopted: first credit at the first quarterly boundary two calendar months after paper starts, weight n_eff/(n_eff+q) with the prior at Sharpe 1.0 a year, re-stated at each boundary from all results, a leaver's later days counted as 0. A2 also runs the same pre-registered gate on a variant with no two-month floor (credit from the first boundary after paper starts); if it is no less accurate on every world and seed, it replaces the floor, recorded by dated note under this addendum.)
+
+**Basis.** The weights and accuracy figures are derived from data in A2's gate (seeds 1651, 2026, 20261224; worlds iid, 1y decay, AR 0.3; grade-E a-priori world). The prior (Sharpe 1.0) was chosen a priori, as stated in the note.
+
+LEFTOVERS:
+- wire D1 (`adaptive_apex/prospecting/capped_credit.py`) into the return router's maturation — `CL-1651`
+- the no-floor variant re-run on the same gate — `CL-1651`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
