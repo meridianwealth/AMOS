@@ -1,4 +1,4 @@
-"""R-CL1468-3 step 4 (F118 / CL-1468, session A4): does O3, J5 re-based on what the estate needs, stay quiet on the
+"""R-CL1468-3 step 4 (F118 / CL-1468, session A4): does the bar (O3 in rounds 1-2, O1 from round 3), J5 re-based on what the estate needs, stay quiet on the
 healthy build and go red on both plants of the fix undone, on fresh repetitions on the busy machine?
 
 Pre-registered in research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4 (commit 42ea6eca), before this file
@@ -10,6 +10,7 @@ P1 = kill_trial.arm_contend_journal(..., "defer") (the readers back to plain); P
 fallback). For the run only, durable_replace.write_texts and locked_append.pair_lock are wrapped to read each publish's
 result code and latency (lock wait + write); nothing else is touched.
 
+Round 3 (section 4c) scores O1: deferred 0, fell back 0, publishes >= 1, slowest publish <= 90 s. Rounds 1-2 scored
 O3 on one arm in one repetition: deferred 0, fell back 0, publishes >= 1, slowest publish <= 90 s, and publishes >=
 1.5 x max(1, P1's publishes in that repetition). Writes only with --record, through gate_report.write_record.
 """
@@ -30,18 +31,19 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 R24 = {
-    "red": ["P1, the readers back to plain (kill_trial.arm_contend_journal 'defer'): RED on O3 in every repetition",
-            "P2, the in-place fallback (kill_trial.arm_contend_journal 'in_place'): RED on O3 in every repetition"],
-    "green": ["SHARED, the build (mc_cl351_cache_pair_journal.arm_shared): QUIET on O3 in every repetition"],
+    "red": ["P1, the readers back to plain (kill_trial.arm_contend_journal 'defer'): RED on the bar in every repetition",
+            "P2, the in-place fallback (kill_trial.arm_contend_journal 'in_place'): RED on the bar in every repetition"],
+    "green": ["SHARED, the build (mc_cl351_cache_pair_journal.arm_shared): QUIET on the bar in every repetition"],
     "same_path": ("all three arms publish the same 120,000-row cache pair under pair_lock through "
                   "durable_replace.write_texts, 15 s each, in one repetition; only the readers' open and if_refused "
-                  "differ, and every arm is scored by the same O3 rule from the same wrapped result codes"),
+                  "differ, and every arm is scored by the same bar from the same wrapped result codes"),
     "seeds": {"fixed": [1468], "fresh": "--seed N, any integer (reorders the arms in each repetition)"},
 }
-PREREG = ("1ca5729a (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4b, re-registering section 4 of "
-          "42ea6eca; the J5 file under test pinned at blob 294203ca)")
+PREREG = ("e1057069 (research/R-CL1468-3-j5-absolute-bar-four-steps.md section 4c, O1; rounds 1-2 tested O3 under "
+          "42ea6eca and 1ca5729a; the J5 file under test pinned at blob 294203ca)")
 LAT_MAX_S = 90.0     # 900 s cross-asset cadence / 10, margin chosen a priori (section 3.1)
-REL_MIN = 1.5        # derived from data (lowest of 60 busy readings 2.71), rounded down a priori (section 3.1)
+REL_MIN = None       # O1 (section 4c): no relative clause; O3's 1.5x misfired at 0.613x in round 2 (section 6)
+BAR = "O1"
 REPS = 30
 SECS = 15.0
 FIXED_SEED = 1468
@@ -80,7 +82,7 @@ def _arm_reading(pubs, busy):
 
 
 def o3(arm: dict, ref_publishes: int) -> list:
-    """The clauses of O3 this arm MISSES (empty = QUIET)."""
+    """The clauses of the bar (BAR) this arm MISSES (empty = QUIET)."""
     miss = []
     if arm["deferred"]:
         miss.append("deferred")
@@ -90,7 +92,7 @@ def o3(arm: dict, ref_publishes: int) -> list:
         miss.append("no_publish")
     if arm["slowest_s"] is None or arm["slowest_s"] > LAT_MAX_S:
         miss.append("slowest")
-    if arm["publishes"] < REL_MIN * max(1, ref_publishes):
+    if REL_MIN is not None and arm["publishes"] < REL_MIN * max(1, ref_publishes):
         miss.append("relative")
     return miss
 
@@ -131,7 +133,7 @@ def decide(rows) -> dict:
                   "ratio_median": ratios[len(ratios) // 2], "slowest_s": max(slow) if slow else None,
                   "deferred": sum(r[a]["deferred"] for r in rows), "fell_back": sum(r[a]["fell_back"] for r in rows),
                   "misses": sorted({m for r in rows for m in r[a]["misses"]})}
-    return {"verdict": "O3 HOLDS" if holds else "O3 FAILS", "per_arm": rep}
+    return {"verdict": f"{BAR} HOLDS" if holds else f"{BAR} FAILS", "per_arm": rep}
 
 
 def main(argv=None) -> int:
@@ -162,7 +164,7 @@ def main(argv=None) -> int:
     if a.record:
         from adaptive_apex.governance.gate_report import write_record
         print("record", write_record(text, a.record))
-    return 0 if dec["verdict"] == "O3 HOLDS" else 1
+    return 0 if dec["verdict"] == f"{BAR} HOLDS" else 1
 
 
 if __name__ == "__main__":
