@@ -1,0 +1,245 @@
+{
+ "gate": "mc_r_cl1651_1_nofloor",
+ "outcome": "PASS",
+ "criteria": {
+  "n0_valid": {
+   "1651": true,
+   "2026": true,
+   "20261224": true
+  },
+  "n1_every_seed": false,
+  "n1": {
+   "1651": true,
+   "2026": true,
+   "20261224": false
+  },
+  "n2_every_seed": false,
+  "n2": {
+   "1651": true,
+   "2026": true,
+   "20261224": false
+  },
+  "n3_every_seed": true,
+  "n3": {
+   "1651": true,
+   "2026": true,
+   "20261224": true
+  },
+  "verdict": "D1 AS RULED STANDS"
+ },
+ "per_seed": {
+  "1651": {
+   "I": {
+    "D1": {
+     "E_common_bp": 2.8326,
+     "R": 0.6585,
+     "credited_y1_per_world": 71.2
+    },
+    "NF": {
+     "E_common_bp": 2.83,
+     "R": 0.666,
+     "B_bp": -0.5765,
+     "credited_y1_per_world": 85.7
+    },
+    "early_pairs": {
+     "n": 684,
+     "NF_E_bp": 4.6597,
+     "NF_B_bp": -2.3196,
+     "D1_zero_E_bp": 4.6897,
+     "D1_zero_B_bp": -2.4049
+    },
+    "common_pairs": 12718
+   },
+   "D": {
+    "D1": {
+     "E_common_bp": 2.5968,
+     "R": 0.4149,
+     "credited_y1_per_world": 71.2
+    },
+    "NF": {
+     "E_common_bp": 2.5908,
+     "R": 0.4249,
+     "B_bp": -0.0687,
+     "credited_y1_per_world": 84.2
+    },
+    "early_pairs": {
+     "n": 637,
+     "NF_E_bp": 4.3346,
+     "NF_B_bp": -2.0141,
+     "D1_zero_E_bp": 4.4052,
+     "D1_zero_B_bp": -2.3083
+    },
+    "common_pairs": 12647
+   },
+   "C": {
+    "D1": {
+     "E_common_bp": 2.6663,
+     "R": 0.4417,
+     "credited_y1_per_world": 69.8
+    },
+    "NF": {
+     "E_common_bp": 2.6652,
+     "R": 0.4507,
+     "B_bp": -0.2253,
+     "credited_y1_per_world": 84.0
+    },
+    "early_pairs": {
+     "n": 672,
+     "NF_E_bp": 4.5453,
+     "NF_B_bp": -2.1027,
+     "D1_zero_E_bp": 4.5578,
+     "D1_zero_B_bp": -2.2369
+    },
+    "common_pairs": 12622
+   }
+  },
+  "2026": {
+   "I": {
+    "D1": {
+     "E_common_bp": 2.9312,
+     "R": 0.594,
+     "credited_y1_per_world": 71.8
+    },
+    "NF": {
+     "E_common_bp": 2.9289,
+     "R": 0.6059,
+     "B_bp": -0.586,
+     "credited_y1_per_world": 83.8
+    },
+    "early_pairs": {
+     "n": 595,
+     "NF_E_bp": 4.9309,
+     "NF_B_bp": -2.6556,
+     "D1_zero_E_bp": 4.9597,
+     "D1_zero_B_bp": -2.8062
+    },
+    "common_pairs": 12638
+   },
+   "D": {
+    "D1": {
+     "E_common_bp": 2.5279,
+     "R": 0.4171,
+     "credited_y1_per_world": 68.8
+    },
+    "NF": {
+     "E_common_bp": 2.5232,
+     "R": 0.4302,
+     "B_bp": -0.1652,
+     "credited_y1_per_world": 81.8
+    },
+    "early_pairs": {
+     "n": 633,
+     "NF_E_bp": 4.4525,
+     "NF_B_bp": -2.3026,
+     "D1_zero_E_bp": 4.5057,
+     "D1_zero_B_bp": -2.4741
+    },
+    "common_pairs": 12459
+   },
+   "C": {
+    "D1": {
+     "E_common_bp": 2.593,
+     "R": 0.4643,
+     "credited_y1_per_world": 70.7
+    },
+    "NF": {
+     "E_common_bp": 2.5844,
+     "R": 0.4703,
+     "B_bp": -0.2482,
+     "credited_y1_per_world": 82.8
+    },
+    "early_pairs": {
+     "n": 639,
+     "NF_E_bp": 4.6543,
+     "NF_B_bp": -2.3442,
+     "D1_zero_E_bp": 4.7478,
+     "D1_zero_B_bp": -2.6049
+    },
+    "common_pairs": 12566
+   }
+  },
+  "20261224": {
+   "I": {
+    "D1": {
+     "E_common_bp": 2.9473,
+     "R": 0.6581,
+     "credited_y1_per_world": 71.2
+    },
+    "NF": {
+     "E_common_bp": 2.9403,
+     "R": 0.6675,
+     "B_bp": -0.5623,
+     "credited_y1_per_world": 83.3
+    },
+    "early_pairs": {
+     "n": 616,
+     "NF_E_bp": 4.7078,
+     "NF_B_bp": -2.3358,
+     "D1_zero_E_bp": 4.7965,
+     "D1_zero_B_bp": -2.5741
+    },
+    "common_pairs": 12575
+   },
+   "D": {
+    "D1": {
+     "E_common_bp": 2.6588,
+     "R": 0.4724,
+     "credited_y1_per_world": 70.8
+    },
+    "NF": {
+     "E_common_bp": 2.6559,
+     "R": 0.4799,
+     "B_bp": -0.017,
+     "credited_y1_per_world": 83.7
+    },
+    "early_pairs": {
+     "n": 602,
+     "NF_E_bp": 4.5492,
+     "NF_B_bp": -2.4381,
+     "D1_zero_E_bp": 4.5842,
+     "D1_zero_B_bp": -2.552
+    },
+    "common_pairs": 12604
+   },
+   "C": {
+    "D1": {
+     "E_common_bp": 2.6545,
+     "R": 0.4683,
+     "credited_y1_per_world": 70.8
+    },
+    "NF": {
+     "E_common_bp": 2.6632,
+     "R": 0.4645,
+     "B_bp": -0.1835,
+     "credited_y1_per_world": 83.3
+    },
+    "early_pairs": {
+     "n": 630,
+     "NF_E_bp": 4.668,
+     "NF_B_bp": -2.0817,
+     "D1_zero_E_bp": 4.5683,
+     "D1_zero_B_bp": -2.2673
+    },
+    "common_pairs": 12646
+   }
+  }
+ },
+ "base_gate_blob": "78446a39b876e21eb41bc9cbb85d2c7d26dc1e44",
+ "r24": {
+  "red": [
+   "--plant-raw-early: NF's credit on pairs younger than 42 bars is the raw mean; (n1) must fail"
+  ],
+  "green": [
+   "healthy: n0 (validity), n1, n2, n3 decide; NF replaces the floor only if all hold"
+  ],
+  "same_path": "mc_r_cl1651_1_credit.run_world (blob 78446a39) over capped_credit.credit",
+  "seeds": {
+   "fixed": [
+    1651,
+    2026
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "plant_raw_early": false
+}

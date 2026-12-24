@@ -430,3 +430,56 @@ labels: none; the opening rule is fixed before any return. Small N per cell: the
 minority of the pairs (reported). Uncounted trials: two rules and one plant, all reported. Cost differences:
 none. A settled ruling it re-opens: none. Addendum 2037 asks for this test and rules on its outcome in
 advance. An existing module it duplicates: none; the gate reuses section 4's `run_world` by import.
+
+## 7. The no-floor variant — results (session A2, 2026-12-24)
+
+These results are read against pre-registration 8af5ef0a (section 6). The gate is
+`scripts/mc_r_cl1651_1_nofloor.py` (d7a85e57, committed alone), over the base gate's blob 78446a39. It ran
+on seeds 1651, 2026 and 20261224, 6 draws of each world per seed.
+
+Records:
+- `artifacts/R-CL1651-1/nofloor_healthy.json`: PASS (valid), verdict **D1 AS RULED STANDS**.
+- `artifacts/R-CL1651-1/nofloor_red_raw_early.json`: RED-AS-EXPECTED.
+
+**(n0) Valid on every draw:** the strategy lists were equal, and every pair at age >= 42 was identical.
+
+Each cell reads D1 / NF. E_common is in bp/day over NF's pairs, where D1's unopened pairs read 0. "Early"
+covers NF's pairs at age < 42 only: n, then NF's E against D1's 0.
+
+| seed | world | E_common | R | NF's B | early n | early E | credited y1 |
+|---|---|---|---|---|---|---|---|
+| 1651 | I | 2.8326 / 2.8300 | 0.6585 / 0.6660 | -0.58 | 684 | 4.69 / 4.66 | 71.2 / 85.7 |
+| 1651 | D | 2.5968 / 2.5908 | 0.4149 / 0.4249 | -0.07 | 637 | 4.41 / 4.33 | 71.2 / 84.2 |
+| 1651 | C | 2.6663 / 2.6652 | 0.4417 / 0.4507 | -0.23 | 672 | 4.56 / 4.55 | 69.8 / 84.0 |
+| 2026 | I | 2.9312 / 2.9289 | 0.5940 / 0.6059 | -0.59 | 595 | 4.96 / 4.93 | 71.8 / 83.8 |
+| 2026 | D | 2.5279 / 2.5232 | 0.4171 / 0.4302 | -0.17 | 633 | 4.51 / 4.45 | 68.8 / 81.8 |
+| 2026 | C | 2.5930 / 2.5844 | 0.4643 / 0.4703 | -0.25 | 639 | 4.75 / 4.65 | 70.7 / 82.8 |
+| 20261224 | I | 2.9473 / 2.9403 | 0.6581 / 0.6675 | -0.56 | 616 | 4.80 / 4.71 | 71.2 / 83.3 |
+| 20261224 | D | 2.6588 / 2.6559 | 0.4724 / 0.4799 | -0.02 | 602 | 4.58 / 4.55 | 70.8 / 83.7 |
+| 20261224 | C | **2.6545 / 2.6632** | **0.4683 / 0.4645** | -0.18 | 630 | **4.57 / 4.67** | 70.8 / 83.3 |
+
+**Criteria.**
+- **(n1) FAILS on seed 20261224, world C.** NF's E_common is 0.0087 bp/day above D1's. In the other 8 cells
+  NF is lower, by 0.001 to 0.009 bp/day.
+- **(n2) FAILS in the same cell.** NF's R is 0.0038 below D1's. In the other 8 cells NF is higher, by 0.006
+  to 0.013.
+- **(n3) PASS in every cell.** NF's B runs from -0.59 to -0.02 bp/day.
+- **Verdict, by section 6's rule: D1 AS RULED STANDS. The two-month floor is kept.**
+- **RED caught on every seed.** With the raw early read, NF's E_common is 6.3 to 9.2 bp/day, against D1's
+  2.5 to 2.9, and its early E is 26 to 38 bp/day.
+
+**What the result says, beyond the criteria.**
+- The failing cell is world C, the AR(1) world with clustered bars. Addendum 2037's own basis predicted
+  this failure: "the early clustering discount is itself noise near 40 days". With fewer than 42 bars,
+  `effective_samples` reads a noisy autocorrelation. Where bars really cluster, NF's early weight is then
+  sometimes too high. Under independent bars and decay (worlds I and D), NF is never worse.
+- **Either way the gain or loss is small.** E moves by at most 0.009 bp/day, against an E of about
+  2.6 bp/day. R moves by at most 0.013. Dropping the floor would credit about 13 more strategies per
+  world by year 1 (about 84 against 71), and in 8 of 9 cells it would do so slightly more accurately.
+  It is still not "no less accurate on every world and seed". Section 6 fixed a strict reading before
+  the run, so the floor stays. Re-running with a tie allowance now would change the check to fit the
+  result (R3).
+- What would change this: a gate that conditions early credit on a clustering diagnostic, or a floor
+  shorter than two months. Either is a new pre-registration and a new ask. Neither is recommended here,
+  because the stake is under 0.01 bp/day.
+- The world is grade E, chosen a priori, as in section 4.
