@@ -217,6 +217,13 @@ def _max_new_bars(cell: str, since: str, on: str):
 #: see a recent one). Disclosed: the live plan ledger was measured at all three
 #: before this was written (2026-12-21: 14d p=0.56, 28d p=0.18, 56d p=3.9e-6).
 IMPROVING_WINDOWS_DAYS = (14, 28, 56)
+#: F283 / CL-1656 (session A2, 2026-12-24): the reason both H32 "improving" receipts give when they
+#: would have read GREEN. No arm of creation runs without the learner, so no pass of either check is
+#: evidence that learning helps (R-CL1652-1's gate: grading focus against its own residual reads WORKS
+#: in 0.125 to 0.245 of worlds where learning cannot help). GREEN returns only with a no-learning
+#: control's verdict (CL-1652).
+UNMEASURED_IMPROVING = ("UNMEASURED - waiting on: a no-learning control (CL-1652, "
+                        "research/R-CL1652-1-learning-efficacy.md); no arm runs without the learner")
 #: One-sided lower control limit: the Shewhart three-sigma tail (0.00135),
 #: chosen a priori, Bonferroni-divided over the windows actually measured.
 IMPROVING_ALPHA = 0.00135
@@ -513,6 +520,12 @@ def analyze_creation_learning(run_on: str, root: str = ".",
                f"plan_run_on={newest.get('run_on')}", (20, "Edge screen"))
         else:
             outcome, detail = _improving_trend(plans, newest, focus)
+            if outcome == "GREEN":
+                # F283 / CL-1656 (session A2): the self-control can catch a stall (AMBER) and
+                # cannot show learning, so its pass is UNMEASURED, never GREEN, until a
+                # no-learning control runs (CL-1652, research/R-CL1652-1-learning-efficacy.md).
+                outcome = "SKIPPED"
+                detail = (UNMEASURED_IMPROVING + "; the stall check found no stall: " + detail)
             cr("improving", outcome,
                detail + f". Recorded, not graded: focus {fy:.5f} ({ff}/{fl}) "
                f"vs shadow {sy:.5f} ({sf}/{sl}) finds per look - circular by "
@@ -620,8 +633,13 @@ def analyze_fabric_learning(run_on: str, root: str = ".",
     wired 2026-09-08 on operator instruction, same discipline as the
     creation analyzer: measured or NAMED-unmeasured, never defaulted.
 
-    * IMPROVING — the shadow mechanism IS the no-learning counterfactual
-      the spec demands: SHADOW_CHALLENGE pits a random/shadow allocation
+    * IMPROVING — *(dated correction 2026-12-24, F283 / CL-1656, session A2: the
+      next sentence is wrong. Since focus became MVT-chosen the shadow is the arms
+      at or below the pool average, the residual of the index's own choice, so it
+      is no counterfactual (research/R-CL1652-1-learning-efficacy.md step 1). A
+      win now reads SKIPPED, UNMEASURED with that reason; a loss stays AMBER.)*
+      ~~the shadow mechanism IS the no-learning counterfactual
+      the spec demands:~~ SHADOW_CHALLENGE pits a random/shadow allocation
       against the learned index; a SHADOW_PROMOTION means the learned
       index LOST. Incumbent win share is the vindication measurement.
       Floor: the index should beat its shadow more than half the time —
@@ -687,8 +705,13 @@ def analyze_fabric_learning(run_on: str, root: str = ".",
         win = 1.0 - pr_n / ch_n
         stats["shadow_challenges"] = ch_n
         stats["incumbent_win_share"] = round(win, 3)
-        r("improving", "GREEN" if win > 0.5 else "AMBER",
-          f"learned index beat its shadow in {win:.0%} of "
+        # F283 / CL-1656 (session A2): beating the residual of its own MVT choice is not
+        # evidence of learning, so a win reads UNMEASURED, never GREEN; losing (AMBER) stays.
+        r("improving", "SKIPPED" if win > 0.5 else "AMBER",
+          (UNMEASURED_IMPROVING + "; the shadow is the arms at or below the pool average "
+           "(hunt_allocation.focus_and_shadow), so beating it is not a control: "
+           if win > 0.5 else "")
+          + f"learned index beat its shadow in {win:.0%} of "
           f"{ch_n} challenges ({pr_n} promotions)" + tail
           + ("" if win > 0.5 else " — losing to a shadow more often than "
              "not is not learning"),

@@ -46,7 +46,10 @@ def test_fabric_improving_green_when_index_wins(tmp_path):
                 "displaced_patch_id": "p"}] * 2)
     _fx(tmp_path, rows)
     receipts, _ = analyze_fabric_learning("2026-09-08", root=str(tmp_path))
-    assert _get(receipts, "improving").outcome == "GREEN"
+    # Changed 2026-12-24 (F283 / CL-1656, session A2): the index winning over its residual shadow is not
+    # a control, so it reads SKIPPED with the reason, never GREEN; losing still ambers (test above).
+    imp = _get(receipts, "improving")
+    assert imp.outcome == "SKIPPED" and "no-learning control" in imp.detail and "80%" in imp.detail
 
 
 def test_fabric_frozen_index_ambers(tmp_path):

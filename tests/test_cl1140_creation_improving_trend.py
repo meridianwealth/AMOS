@@ -58,7 +58,11 @@ def test_plant_a_halved_find_rate_reads_amber(tmp_path):
 def test_twin_a_steady_find_rate_reads_green(tmp_path):
     _write(tmp_path, [_plan("2026-10-01", 10_000, 20), _plan("2026-12-01", 25_000, 50)])
     r, _ = _improving(tmp_path, "2026-12-01")
-    assert r.outcome == "GREEN", r.detail
+    # Changed 2026-12-24 (F283 / CL-1656, session A2): a steady rate passes the stall check, which is not
+    # learning, so it reads SKIPPED (UNMEASURED, no control) and never AMBER: the twin still proves the
+    # check does not cry stall on a steady rate.
+    assert r.outcome == "SKIPPED", r.detail
+    assert "no-learning control" in r.detail and "found no stall" in r.detail
 
 
 def test_twin_no_finds_at_all_stays_unmeasured(tmp_path):

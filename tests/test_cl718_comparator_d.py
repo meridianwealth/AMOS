@@ -316,7 +316,9 @@ def test_h32_reports_the_d_era_share_with_the_a_era_beside_it(tmp_path):
     _era_ledger(tmp_path)
     receipts, stats = analyze_fabric_learning("2026-11-17", root=str(tmp_path))
     (imp,) = [r for r in receipts if r.question_id == "H32.fabric.improving"]
-    assert imp.outcome == "GREEN"
+    # Changed 2026-12-24 (F283 / CL-1656, session A2): a win over the residual shadow reads SKIPPED,
+    # UNMEASURED with its reason, never GREEN; the d-era and (a)-era shares this test pins are unchanged.
+    assert imp.outcome == "SKIPPED" and "no-learning control" in imp.detail
     assert "comparator d" in imp.detail and "100%" in imp.detail
     assert "(a) era" in imp.detail and "25%" in imp.detail
     assert stats["incumbent_win_share"] == 1.0
