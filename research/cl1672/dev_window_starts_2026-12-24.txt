@@ -1,0 +1,14 @@
+crypto judged rows 2026-10..12 with a consumed span: 80
+first bar of the series handed to the judge, by year: [('2010', 1), ('2011', 1), ('2013', 1), ('2014', 7), ('2015', 3), ('2016', 5), ('2017', 13), ('2018', 13), ('2019', 15), ('2020', 15), ('2021', 4), ('2022', 2)]
+2010 O3 members covering from that year: 0
+2011 O3 members covering from that year: 1
+2013 O3 members covering from that year: 1
+2014 O3 members covering from that year: 2
+2015 O3 members covering from that year: 3
+2016 O3 members covering from that year: 4
+2017 O3 members covering from that year: 4
+2018 O3 members covering from that year: 6
+2019 O3 members covering from that year: 6
+2020 O3 members covering from that year: 7
+2021 O3 members covering from that year: 10
+2022 O3 members covering from that year: 10

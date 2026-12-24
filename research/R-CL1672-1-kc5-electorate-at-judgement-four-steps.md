@@ -4,6 +4,8 @@
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 F01-JUDGE-VALIDATION-SET / CL-1672 (K03), session A12, worktree wt-A12, 2026-12-24. Residual of CL-1294
 (addendum 2006): `judge_survivor`'s validation block records KC5 as a stated absence
 (`research/validation_shadow.kc5_reading`), so a crypto cell is judged without the question KC5 asks.
@@ -179,3 +181,81 @@ Int. Econ. 102 (2016); Magdon-Ismail et al., J. Appl. Prob. 41 (2004), abstract 
 * **O4:** no source speaks to it. It leaves the question unasked.
 * **S2:** supported by both A sources' common window. Moskowitz et al. let members enter as data allows, which
   is S2's partial-coverage cost (step 1) recast as a refinement for step 3.
+
+## 3. Step 3 — refine, and the recommendation
+
+### Dropped, with the step that dropped them
+
+* **O1** is dropped at step 1, and step 2 gives it no support:
+  * five non-spot-route members;
+  * a stablecoin that casts a structural no;
+  * a ticker collision;
+  * the length defect.
+* **O2** is dropped at step 1 (it ranks on cache length and so admits the ARB collision). No source ranks by
+  history (step 2).
+* **S1** is dropped at step 2: the length defect is corroborated (Bermin & Holm, B), and the module already
+  states it.
+
+### Refining S2: the cost measured, and a refinement
+
+* **The measurement.** Derived from data: `data/loop_state/bg_failures.jsonl`, the 80 crypto rows judged
+  2026-10 to 2026-12 that carry a consumed span. Output `research/cl1672/dev_window_starts_2026-12-24.txt`.
+  * The first bar of the series handed to the judge falls in these years: 2010 1; 2011 1; 2013 1; 2014 7;
+    2015 3; 2016 5; 2017 13; 2018 13; 2019 15; 2020 15; 2021 4; 2022 2.
+* **Under strict S2** (a member votes only if it covers the whole development window):
+  * the 10 cells whose window starts in 2014 or earlier have fewer than three O3 members, and
+    `MIN_ASSETS = 3` refuses them;
+  * a 2017 window has four members, and only a window from 2021 has all ten.
+  * So strict S2 discards most of the electorate on most cells.
+* **S2′ (the refinement): the common window.**
+  * The vote is taken over the intersection of the candidate's development window with every member's
+    history. For O3 that starts 2020-08-21, DOT's first bar.
+  * All ten members, and the candidate on its own asset where it is a member, vote on the SAME dates. The
+    span term of the length defect is absent by construction, and every cell keeps ten votes.
+  * An intersection shorter than 60 bars is reported as unevaluable with its length. The 60 is
+    `run_specifications`' own per-asset floor (`if len(d) < 60: continue`), reused, not chosen here.
+* **The cost of S2′** is that it reads only the shared part of the window, about five years on today's
+  data. The candidate's early span is not re-voted. KC5 asks whether the rule holds ELSEWHERE, not whether it
+  held early, so the cost falls on a question KC5 does not ask.
+* **Against Moskowitz et al.** (step 2, the other way): their members enter as data allows. That is the
+  partial-coverage form, and it puts unequal spans back, which is the defect. It is kept as the named
+  alternative S2″ and not recommended.
+
+### The recommendation
+
+* **RECOMMENDATION O3 + S2′:**
+  * the judged crypto cell's KC5 electorate is the Approval Pack's ten (`crypto_screening.GROUP_A_SPOT_ROUTE`,
+    cited to §8 row 1);
+  * each member's KC1 vote is taken over the intersection of the candidate's development window and every
+    member's history, at least 60 bars or unevaluable;
+  * the vote is weighted by R-KILL-6's ruled method, unchanged;
+  * the candidate's own asset votes only if it is one of the ten;
+  * it is recorded in the validation block, `gates` False;
+  * no door reads it; it is never computed on the holdout.
+* **For other classes,** the stated absence stays (no ruled electorate). For the record, the ruling would fix
+  §8's qualifier for the loop's use.
+* **Option O4 (keep the absence) is what holds until it is ruled. It is the default.**
+
+### Break-test before adopting (addendum 411's seven), on O3 + S2′
+
+1. **Reused holdout:** none. The window is the development window, and the holdout is read by the judge
+   only.
+2. **Hindsight labels:** the list was fixed by the Approval Pack before any KC5 result, and its basis is the
+   screen, not performance.
+3. **Small N per cell:** ten votes on a few blocs (crypto co-moves). The effective electorate may be two or
+   three, so the bar is one to one and a half votes. This is stated in the record (`effective_electorate`)
+   and not hidden, and it is a property of the ruled method, not of this choice.
+4. **Uncounted trials:** KC5 runs once per judged row, after the verdict. It is not a selection step, so it
+   adds no trial to the family.
+5. **Cost differences:** each member's KC1 is charged the member's own registry cost. An unregistered member
+   raises `CostScheduleAbsent` and is excluded and named, never charged zero (the registry's no-silent-zero
+   rule).
+6. **A settled ruling it re-opens:**
+   * R-KILL-6 leaves the qualifier open, so this is the open act, not a re-opening.
+   * It departs from §8's literal "top-10 by history length". **That departure is exactly what is asked.**
+7. **An existing module it duplicates:** none. It calls `cross_asset_validation.evaluate` and
+   `run_specifications`' KC1 ratio rule (`r_s / r_b >= KC1_MULTIPLE`). The build would lift that rule into a
+   shared function rather than copy it.
+
+**Ask R-CL1672-1, on this recommendation, to Hussain via amos-assistant.** Until it is ruled, nothing is
+built and the absence stands.
