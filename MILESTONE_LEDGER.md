@@ -133518,3 +133518,33 @@ LEFTOVERS:
 - the one-walk floor of a register blame (about 27 to 55 s a vault landing) — `LIMIT — history depth, owned by F232-COMMIT-STARVATION's turn budget`
 
 FILES. `adaptive_apex/governance/commit_guard.py` (`_blame_ranges`, `revert_evidence`, `MAX_HUNKS`, `BLAME_RANGES_PER_CALL`); `tests/test_cl1634_one_blame_per_file.py`; `research/R-CL1634-one-blame-per-file.md`; `research/cl1634/`; `artifacts/fix_blast/2026-12-24_cc19a857-wt.json`; `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1634's Status cell).
+
+## Addendum 2017 — F27 hand-off: CL-1668's break test performed 7/7, and CL-1680 logged into F91 (a claim on the vault register spelled absolute or `vault:` guards nothing); a dated correction to addendum 2009's LEFTOVERS (session A11, worktree wt-A11, 2026-12-24)
+
+*Session A11, worktree wt-A11. This closes the F27 work of addendum 2009.*
+
+**Break test F27-FAULT-INTAKE#1, performed 7/7 (4351de2f).** The section is in `research/R-CL1668-moved-founder.md`. The row's own suggested fix was tried: "founded_on minus departed rows", applied in `live_compare` alone. It still reads F85 as a mismatch, `[['711'], []]`, because every one of F85's founders left (`research/data/R-CL1668/obvious_fix.out`). The replay re-points to the remaining rows and so handles it.
+
+**CL-1680 logged into F91-SESSION-ACCOUNTABILITY (owner A12), K05.**
+- `fold_claims.norm_path` canonicalises only slashes and `./`. A claim on `C:/Users/info/Documents/AMOS-vault/05-build/open-items.md` or on `vault:05-build/open-items.md` is therefore a different unit from `05-build/open-items.md`.
+- `overlap` finds no collision between any two of those spellings.
+- `check_commit` is asked with the vault-relative path, so it refuses a peer's vault commit only when the claim used the relative spelling.
+- Measured on the live claims ledger: of 95 claim rows naming the register, 84 are relative, 9 absolute and 2 `vault:`. All three spellings were in use within 15 minutes this morning (A5, A12 and A3).
+- Reproduced in `research/data/R-F247-vault-spelling/repro.txt`. The row went to F91, not F247, because the door ranked F91 first and F91 owns CL-640, the same aliasing mechanism for names.
+- Vault row 12b50d32; door lines 888035559.
+
+**Dated correction, 2026-12-24, to addendum 2009's LEFTOVERS.** Its second line was tagged `FAULT — to be logged through the door under F247 by A11`. That is not one of addendum 700's tags, and `handoff_check` L read it as untagged. The fault is now logged as CL-1680, in F91 rather than F247, as above. The corrected block follows. Addendum 2009 stands as written.
+
+RULINGS: none yet; none needed.
+
+LEFTOVERS:
+- a founder that REJOINS its cluster is not re-founded by the CL-505 replay — `LIMIT — no instance on record`
+- a vault-register claim spelled absolute or vault: guards nothing — `CL-1680`
+
+FILES:
+- `research/R-CL1668-moved-founder.md`, `research/data/R-CL1668/obvious_fix.py`, `research/data/R-CL1668/obvious_fix.out` (4351de2f)
+- `research/data/R-F247-vault-spelling/draft.json`, `research/data/R-F247-vault-spelling/repro.txt`
+- `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (CL-1680 door lines, 888035559); vault `05-build/open-items.md` (CL-1680 row 12b50d32)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: `tests/test_one_register.py` and `tests/test_id_registry.py` 38 collected, 38 passed (door lines).

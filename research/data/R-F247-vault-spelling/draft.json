@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** A claim on the vault's ONE register guards nothing unless it is spelled exactly `05-build/open-items.md`: `fold_claims.norm_path` canonicalises only slashes and `./`, so the same file claimed as `C:/Users/info/Documents/AMOS-vault/05-build/open-items.md` or `vault:05-build/open-items.md` is a different unit, `overlap` finds no collision between any two spellings, and `check_commit` (asked by the commit route with the vault-relative path) refuses a peer's vault commit only under the relative spelling",
+ "where": "`adaptive_apex/governance/fold_claims.py` (`norm_path`, `split_unit`, `overlap`, `State.holdings_on`, `check_commit`) `adaptive_apex/governance/safe_commit.py` (line 608, `FCL.check_commit(st, session, p, ...)` with `p` relative to `--repo`)",
+ "today": "Three spellings are in use on the live claims ledger and each is granted beside the others: a session holding the absolute or `vault:` spelling is not protected from a peer's `safe_commit --repo <vault>` of the register, and two sessions can each hold the register at once under two spellings. Nothing warns the claimant that the spelling it used guards nothing.",
+ "evidence": "measured 2026-12-24 by session A11 on the live claims ledger data/governance/fold_claims/claims.jsonl (read-only): of 95 claim rows naming the register, 84 spell it relative, 9 absolute (C:/Users/info/Documents/AMOS-vault/...), 2 `vault:`; rows 2026-12-24T03:06:38Z (A5 wait, relative), 03:17:58Z (A12 claim, `vault:`), 03:21:47Z (A3 claim, absolute) show all three within 15 minutes. `fold_claims.overlap` on each pair of spellings returns set(); `check_commit(st, 'A11', '05-build/open-items.md', None)` with A3 holding the register refuses under the relative spelling and returns [] under the other two (research/data/R-F247-vault-spelling/repro.txt).",
+ "why": "The register is the most contended shared file in the estate and the claim is the only thing standing between two sessions' row edits; a claim that silently guards nothing is the lost-row race CL-678 and the claim route exist to stop, and the claimant believes it is protected.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K05",
+ "class_comment": "a vault-register claim spelled absolute or vault: is a different unit from the path the commit route checks",
+ "owner_module": "adaptive_apex/governance/fold_claims.py",
+ "cluster": "F91-SESSION-ACCOUNTABILITY"
+}

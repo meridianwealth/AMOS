@@ -1,0 +1,6 @@
+'05-build/open-items.md' check_commit refuses A11: ['05-build/open-items.md is claimed WHOLE by A3/F268', '05-build/open-items.md: this edit could not be mapped to functions — claim the file whole to commit it']
+'vault:05-build/open-items.md' check_commit refuses A11: []
+'C:/Users/info/Documents/AMOS-vault/05-build/open-items.md' check_commit refuses A11: []
+overlap '05-build/open-items.md' 'vault:05-build/open-items.md' set()
+overlap '05-build/open-items.md' 'C:/Users/info/Documents/AMOS-vault/05-build/open-items.md' set()
+overlap 'C:/Users/info/Documents/AMOS-vault/05-build/open-items.md' 'vault:05-build/open-items.md' set()
