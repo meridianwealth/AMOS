@@ -4464,6 +4464,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1672": "K03",
     # no dated publication/sample-end store for decay plateaus
     "CL-1673": "K16",
+    # the GBP fx leg is 16 days stale and the reader prefers a stale direct
+    # file over a fresh inverse
+    "CL-1674": "K04",
+    # IBKR declares no volume increment to the sizing stage, so its quantity
+    # is never rounded
+    "CL-1675": "K00:venue",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
