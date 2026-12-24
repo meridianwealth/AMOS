@@ -250,8 +250,7 @@ count (about 3 findings a case).
 - **R3 (block only through an accepted RED plant, never a severity word): STRENGTHENED.** B3 shows findings
   land on chance lines in about one case in five. A gate on any reviewer's word would block on noise, and only
   a reproducing test separates a real defect from it.
-- **R4 (once per hand, at first submit, about USD 8 a day): KEPT.** The measured cost was USD 76.32 for 51
-  commit-reviews per model pair: about USD 1.5 a commit for two models, as the pilot said.
+- **R4 (once per hand, at first submit, about USD 8 a day): KEPT.** ~~The measured cost was USD 76.32 for 51 commit-reviews per model pair: about USD 1.5 a commit for two models, as the pilot said.~~ *(struck 2026-12-24, V1 finding WRONG, see section 8)*
 - **R5 (W6-style report): KEPT.**
 - **R6 (a second vendor): still a separate trial.** This run cannot speak to it.
 
@@ -281,3 +280,15 @@ run, disclosed here:** the gate now declares `"seeds": {"fixed": [6163], "fresh"
 
 The chance baseline moves with the draw, from 2 to 5 of 27. B3's failure therefore rests on one seed's draw
 in D, but G fails it on both. Section 5's reading stands: real-defect hits are above chance, but not by much.
+
+## 8. Dated note, 2026-12-24 (A10): R1 and V1 run on this note
+
+- **V1** (`R-CL1548-reviewer-team-four-steps.verify.json`): 21 claims VERIFIED and 1 WRONG. The wrong one is
+  section 5.1's *"51 commit-reviews per model pair"*: the records hold **102 single-model reviews** (51 per arm:
+  27 opus and 24 sonnet). So the cost is about USD 0.75 a review, and about USD 1.5 a commit for two models. The
+  conclusion (about USD 8 a day at R4) is unchanged. The remaining rows are UNVERIFIABLE (design statements) or
+  LEAD.
+- **R1** (`R-CL1548-reviewer-team-four-steps.refetch.json`): the checker could not read S1-S5 (each PDF came
+  back as compressed binary) and confirmed S6-S8 only through a summary. The research leg read all eight in
+  full. That the re-fetch could not reproduce the reading is recorded, not explained away. Under addendum 1833,
+  S1-S5's verbatim quotes are owed a full-text re-read before this note may be leaned on.

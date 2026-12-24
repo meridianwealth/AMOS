@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "note": "research/R-CL1548-reviewer-team-four-steps.md",
+ "rows": [
+  {
+   "key": "0e788b96aaf173c4",
+   "url": "https://arxiv.org/abs/2505.20206v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote confirmed only via summary; Python confirmed, scope unchecked",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "2810b9219c01efb2",
+   "url": "https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "31baafb134ba7d73",
+   "url": "https://arxiv.org/abs/2506.07962",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes confirmed only via tool summary of arXiv HTML",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "33fbfb2de7e7a21a",
+   "url": "https://arxiv.org/pdf/2412.18531v2",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes confirmed only via tool summary of arXiv HTML",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "3adbeb718c24493f",
+   "url": "https://doi.org/10.1145/2491411.2491444",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF unreadable binary; search never surfaced the quote",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "45e73a1a2d541b69",
+   "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/332d6328-bdce-4726-9102-e00bac748f9a/content",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "6fbc826544f97978",
+   "url": "https://userweb.cs.txstate.edu/~rp31/papersSQ/PorterEtAl_TSE.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  },
+  {
+   "key": "77b1c2c1a2eeccd2",
+   "url": "https://microsoft.com/en-us/research/wp-content/uploads/2015/05/PID3556473.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "fc3bf728-a973-418e-afb6-763e2ffbf6a6"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "fc3bf728-a973-418e-afb6-763e2ffbf6a6",
+   "cost_usd": 0.233219,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 8
+  }
+ ]
+}
