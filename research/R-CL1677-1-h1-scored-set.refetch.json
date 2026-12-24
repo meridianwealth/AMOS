@@ -3,18 +3,25 @@
  "note": "research/R-CL1677-1-h1-scored-set.md",
  "rows": [
   {
+   "key": "19567cab722c8b6c",
+   "url": "https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "21d723ef-da49-4f88-ba04-76db1fb6f472"
+  },
+  {
    "key": "94fc01725c5ac3e5",
    "url": "https://doi.org/10.1145/3180155.3180164",
    "verdict": "UNFETCHABLE",
-   "why": "ACM returned 403; mirror was a different page",
-   "run": "b6059cdd-1101-4267-932f-51061de0db8f"
+   "why": "ACM 403; mirror PDFs binary or empty",
+   "run": "21d723ef-da49-4f88-ba04-76db1fb6f472"
   },
   {
    "key": "a9d8b848e51a095e",
    "url": "https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf",
    "verdict": "UNFETCHABLE",
    "why": "PDF returned compressed binary; no verbatim text readable",
-   "run": "b6059cdd-1101-4267-932f-51061de0db8f"
+   "run": "21d723ef-da49-4f88-ba04-76db1fb6f472"
   }
  ],
  "runs": [
@@ -26,6 +33,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 2
+  },
+  {
+   "session_id": "21d723ef-da49-4f88-ba04-76db1fb6f472",
+   "cost_usd": 0.2093908,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
   }
  ]
 }
