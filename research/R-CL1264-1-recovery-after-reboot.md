@@ -5,7 +5,6 @@ row (an ARCH-06 ratification he kept) and touches a venue-order path, so it is a
 steps, READY on `tools/ask_readiness.py`, and NOT built provisionally (`adaptive_apex/governance/provisional_build.py`
 `KEPT_CLUSTERS = ("F203-",)`). Engineering builds the mechanism once he rules.
 
-**Four-step: step 3 of 4**
 
 ## 1. The question
 
@@ -242,3 +241,39 @@ deliberate start (adopt) and the repeated-execution trip (RTS 6 Art. 15(3); FIA 
 It is the kill switch and throttle path, which exists and is untouched. Stated, not modelled.
 
 One run per seed, no re-runs, no amendments. On any miss, O2c is not recommended as it stands.
+
+## 6. Step 4 — results
+
+The gate is `scripts/mc_r_cl1264_1_recovery.py` (03afcf00), committed alone after the pre-registration (48e0d3ee).
+It was compiled, never run, before that commit. Run once, output kept verbatim in
+`research/data/R-CL1264/gate_run.txt`: **GATE GREEN on both seeds** (1264 fixed, 20261224 fresh).
+
+| criterion | result (both seeds) |
+|---|---|
+| K0, plant | True: under O0 an armed probe sends at fault-restored authority in 100% of worlds in every cell |
+| K1 | True: O2c, V = 0 in every world |
+| K2 | True: O2c holds no paper hour |
+| K3 | True: mean re-grants O2c < O2b in every cell (e.g. 46.0 vs 58.9 at LB 1.6, LC 1/6) |
+| K4 | True: O2a (boot only) sends at restored authority in 99.8% of worlds at LC 1/2, and 86% even at the measured LC 1/6 |
+| K5 | True: the no-fault twin reads V = G = P = 0 under O2c |
+
+**What the run says beyond the criteria, stated because it is his cost:**
+- **O2c's price is the re-grant count while armed.** At the measured rates (LB 1.6, LC 1/6): about 46 re-grants
+  in 26 weeks, roughly 1.8 a week. At the stress cell (3.2, 2) it is about 136. Nothing is armed today, so the
+  price today is zero. Arming the probe would bring this burden with it.
+- **O1 holds the paper loops about 540 hours in 26 weeks at the measured rates (about 12% of the time).** That is
+  the evidence cost step 1 named, now measured in the model.
+- **Limit, stated:** K1 and K2 hold by the policy's construction in the model (a fault always opens a hold, and
+  only a re-grant closes it). They confirm the mechanism's logic, not its code. The build's own plants must show
+  it on `require_live_root` itself.
+
+Nothing was re-run or amended. **Recommendation stands as section 4, R-CL1264-1:** (i) paper, shadow and collection
+loops restart as today, each restart recorded as a RECOVERY entry and exit, a scope reading of §28 or a §51
+wording, his choice; (ii) an armed order path is held at `money_path.require_live_root` after a boot (estate-wide)
+or its own self-heal (per loop) until a person re-grants, O2c. It waits for his word (F203, kept, and an order
+path).
+
+**Agreement:** the stores (an armed file survives a boot, and one crash self-heal of the probe), the sources (restart
+what has no external effect, a person re-enables what acts outside) and the run (O2c alone holds V = 0 with P = 0;
+O2a misses the crash) agree. The one divergence is cost: the sources favour *timely* resumption (RTS 6 Art. 14(2)),
+and O2c's re-grant burden of about 1.8 a week while armed is that tension, measured and left to him.
