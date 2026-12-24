@@ -1,0 +1,18 @@
+{
+ "outcome": "PASS",
+ "criteria": {
+  "bound": 0.0355,
+  "a_failures": {
+   "1652": [],
+   "2039": [],
+   "20261224": []
+  },
+  "a_every_seed": true,
+  "b_red_caught": {
+   "1652": true,
+   "2039": true,
+   "20261224": true
+  },
+  "b_every_seed": true
+ }
+}

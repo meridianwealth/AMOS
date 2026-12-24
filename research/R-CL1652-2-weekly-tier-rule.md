@@ -307,3 +307,89 @@ cluster holds no claim"*), correctly: the rule is the ruling. `find_factor`, `EP
 the pre-registration changes. If Hussain adopts R, the build moves those functions into
 `learning_control` unchanged, and a test pins them against the gate's copies, so what is wired is what
 was simulated. `conditional_p` is imported from `learning_control` as registered.
+
+## 5. Step 4 results (session A2, 2026-12-24)
+
+Read against pre-registration 372aef5d, with its dated note 4d0e19a6. The gate is
+`scripts/mc_r_cl1652_2_tier.py` (6b17604b, committed alone). It was run once, on seeds 1652, 2039 and
+20261224, with 2,000 replicates over 156 weeks. A crash-only smoke on seed 0 with 20 replicates came
+first; it printed only the cell count. The record is `artifacts/R-CL1652-2/gate.json`, the printed
+output `research/data/R-CL1652-2/gate_run.txt`, and the table below comes from
+`research/data/R-CL1652-2/table.py` (output `table.out`).
+
+**Outcome: PASS.**
+- **(a) holds on every seed. The bound is 0.0355.**
+  - Under W0, R ever reads WORKS in 0.009 to 0.022 of replicates and HARMS in 0.007 to 0.0145.
+  - Under the adversarial tiers: WORKS 0.000 to 0.0155, HARMS 0.0035 to 0.0135.
+  - meets(1.5) is false at most 0.001 under W0, and 0.007 to 0.0165 when the true rho is exactly 1.5.
+  - **So the rule stays valid when the share is chosen from the data**, which step 2 could only claim
+    from general theory.
+- **(b) The RED is caught on every seed.** O1, the uncorrected weekly read, reads WORKS under W0 in
+  0.119 to 0.136 of replicates at lambda 1.15. At lambda 0.222 it is 0.066 to 0.068. That is five
+  times R's false alarm at the faster pace.
+
+**(c) Reported. The headline is at today's pace, lambda = 0.222 finds a week.** Ranges are over the
+three seeds.
+
+| true rho | R: steps down by week 52 / 104 / 156 | R: WORKS ever (rho above 1) | F: one fixed read at week 156 |
+|---|---|---|---|
+| 1.5 | 0.000 / 0.003-0.005 / 0.007-0.009 | 0.065-0.079 | 0.11-0.13 |
+| 2 | 0.000 / 0.006-0.009 / 0.018-0.025 | 0.153-0.172 | 0.27-0.29 |
+| 3 | 0.000 / 0.018-0.019 / 0.077-0.082 | 0.362-0.385 | 0.55-0.58 |
+| 5 | 0.000-0.001 / 0.047-0.053 / 0.212-0.222 | 0.607-0.624 | 0.80-0.81 |
+| 10 | 0.001 / 0.095-0.104 / 0.422-0.426 | 0.822-0.833 | 0.95 |
+
+At R-CL1652-1's earlier pace, lambda = 1.15:
+- rho 3: R steps down by week 156 in 0.67 to 0.68 of replicates, at a median of week 110 to 112.
+- rho 5: 0.98 to 0.99, at a median of week 47 to 50.
+- rho 2: 0.14.
+
+**What the result says.**
+1. **The rule is sound and the counts are the limit, as step 1 predicted.** At today's pace, no tier
+   moves inside a year at any rho up to 10. Inside three years one moves in about a fifth of worlds
+   where learning finds five times as often as chance. The fixed single read F is more powerful
+   (0.80 against R's 0.62 WORKS at rho 5), which is S5's grade-B finding (group-sequential and fixed
+   designs beat always-valid ones) borne out on our counts. That is R's price for reading weekly.
+   F cannot be read weekly, and Hussain asked for weekly.
+2. **"Learning works" comes far sooner than "learning meets 1.5".** At rho 5 and today's pace, R
+   reads WORKS in 0.61 of replicates over three years, but meets(1.5) in only 0.21. The expectation is
+   the costly part. A lower rho_min (1.25) moves sooner; the gate reports P_meets at 1.25 and 2 in
+   the record.
+3. **A finding the registration did not foresee: once meets(rho_min) holds, the tiers fall to the
+   floor within three weeks.** The evidence carries over, as step 3 said it would, so the next week's
+   read still meets and steps again. In the final tiers almost every stepped replicate ends at 0.05.
+   R as built is a one-way move to the floor, in weekly steps, once the expectation is met. Whether
+   each step should instead need fresh evidence (restart the product at each tier, spending 0.025 per
+   step) is a design choice for Hussain. It is not decided here, and choosing it would be a new
+   registration.
+4. **Harm is seen slowly at today's pace.** In the reversal world (learning helps three to one for a
+   year, then harms one to three), R reads HARMS by week 104 in 0.05 to 0.06 of replicates at
+   lambda 0.222, and 0.41 to 0.43 at lambda 1.15. Below-expectation (`below(1.5)`) is read in 0.80 to
+   0.84. At 1.15, 0.20 to 0.22 of replicates had already stepped down in the first year, while
+   learning was genuinely helping.
+5. **The control costs a third of looks for as long as it cannot conclude.** At today's pace the mean
+   control share over three years is 0.32 to 0.35 at every rho.
+
+**Corrections found in the re-fetch** (`tools/refetch_check.py run`, record
+`R-CL1652-2-weekly-tier-rule.refetch.json`): four sources VERIFIED; S1 is PARTIAL. Its quote *"Extensions
+to other allocation policies, such as data-dependent bandit schemes, will be the subject of future
+work"* is in section 6.1, not where step 2 implied. arXiv v3 does not list Koomen, and its
+always-valid p-value result is not numbered "Theorem 1". Nothing in step 3 rests on either detail:
+step 3 uses S1 only for its EXCLUSION of adaptive allocation, which the re-fetch confirms.
+
+**The ask, with its measured figures.**
+1. **Adopt R** as the weekly tier rule: an always-valid weekly read of finds, one tier down (0.35,
+   0.20, 0.10, 0.05) when the lower bound on the rate ratio reaches rho_min, HARMS and
+   below-expectation to him at once. Sound under data-chosen tiers (a). At today's pace it will
+   almost certainly not move a tier for over a year (c).
+2. **Name rho_min**, the number "expectation" stands for. Anchor 1.5 (the C4 planted test's ratio). At
+   1.5 and today's pace, the chance of any step in three years runs from 0.01 (true rho 1.5) to 0.42
+   (true rho 10).
+3. **Once the expectation is met, fall to the floor or step one tier at a time** on fresh evidence each
+   step (point 3). Recommended: fresh evidence each step, because his ruling was "tiers", in the
+   plural. That choice would be registered and run before it is built.
+4. **May the faster judge-reach read ever move a tier?** Recommended: no; reported only (step 3).
+
+**Recommendation, restated after the results: adopt R with rho_min = 1.5 and fresh evidence for each
+step, judge reach reported only.** The run does not change step 3's choice of engine. It adds point 3
+and the plain figure that today's find rate, not the rule, keeps the split at 65/35.

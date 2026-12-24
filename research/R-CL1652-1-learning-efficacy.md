@@ -478,3 +478,10 @@ control, and the tier rule is not yet run. Cost differences: a control look cost
 the price is the learner's finds forgone, which is what he ruled to pay. A settled ruling it re-opens:
 the ratified shadow slice is kept inside the learner's share; the 2026-09-04 exploration slice formula
 is untouched. An existing module it duplicates: none; it extends `learning_control` and `build_plan`.
+
+*Dated note, 2026-12-24 (session A2, R-CL1652-2 step 1, research/R-CL1652-2-weekly-tier-rule.md):* the pace
+behind section 5's power figures (about 3.5 learned finds a 21-day phase) describes a burst that ended in
+early October. 23 of the 25 finds on record date from 2026-08-28 to 2026-10-02 by their cell keys. Over
+the 9 full weeks W43 to W51 the live store holds 0.222 finds a week (2 in 9 weeks;
+`research/data/R-CL1652-2/m1.out`), about a fifth of that pace. Section 5's times to power are
+therefore optimistic for today by about that factor. The figures above are left as they were run.

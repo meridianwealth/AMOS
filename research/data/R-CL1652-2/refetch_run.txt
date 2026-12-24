@@ -1,0 +1,6 @@
+S01 PARTIAL       https://arxiv.org/abs/1512.04922  Quote in 6.1; arXiv v3 lacks Koomen and Theorem 1
+S02 VERIFIED      https://arxiv.org/abs/2011.03567  654/37 in Fig 12 caption; obvious extension in Conclusion
+S03 VERIFIED      https://arxiv.org/abs/2210.01948  Both quotes found; section numbers unchecked
+S04 VERIFIED      https://arxiv.org/abs/1810.08240  Both quotes found in section 4.2
+S05 VERIFIED      https://arxiv.org/abs/1708.08278  Quote found in section 4; 5.2 claims unchecked
+wrote R-CL1652-2-weekly-tier-rule.refetch.json: commit it with the note
