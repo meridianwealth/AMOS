@@ -92,3 +92,36 @@ they re-fetch each quote. Not one source studies Monte Carlo gates; the transfer
 - **Kim:** the risk of a retirement is losing track of it. The entry and the census are the tracking.
 - **No source supports option C (accept the RED).** Every source on keeping a failing test keeps it so that it
   gets FIXED. An accepted RED on an answered question keeps a test failing that nobody means to fix.
+
+**Four-step: step 3 of 4**
+
+## 3. Step 3 — refine, and the recommendation for each gate, with its reason
+
+Refined from step 1's breaks and step 2's sources:
+- B (repair) is dropped. It edits gates after their results, against G1, and for four of the gates the repair already
+  exists as the successor or the proof.
+- C (accept the RED) is dropped. No source keeps a test failing that nobody means to fix, and it cannot carry a crash
+  or a refusal.
+- D (leave as is) is the harm itself.
+- So the choice per gate is A (retire) or keep it, and each A names its REASON and its successor, as `refusals` reads them.
+
+**Each gate is its own ruling, numbered so that one "yes" cannot answer two:**
+
+| Ruling | Gate | Recommendation | Reason | Successor (or what carries the question) | What would make the answer wrong |
+|---|---|---|---|---|---|
+| R-CL1218-1 | `mc_cl780_regime_stall` | **retire** | SUPERSEDED | `scripts/mc_cl780_regime_stall_r2.py` (GREEN 40 of 40) | none on record: its own note left it *"superseded and never cited for a result"* |
+| R-CL1218-2 | `mc_rcl978_1_walk_forward_basis` | **retire** | NO_VERDICT | `scripts/mc_rcl978_1_round2.py` | its own pre-registered rule reads no verdict, today and every night (P-DEV3 mis-specified, recorded not re-run). **This does not decide R-CL978-1**, which stays unruled behind its switch. The round-2 gate reads NEEDS_ARGS in the release, which is a separate leftover |
+| R-CL1218-3 | `mc_rf193_readings` | **retire** | SUPERSEDED | `scripts/mc_rf193_readings_v2.py` (GREEN 24 of 24) | none on record: its T3 is the gate defect the note's s.5 found and v2 fixed |
+| R-CL1218-4 | `mc_r_cl1021_1_s1_break` | **retire** | ANSWERED | `scripts/mc_f12_station.py`, which carries S1 and its `--plant-linear-mix` on (GREEN 47 on record) | Shi 2014's case, a test that would catch a later fault: it cannot, because K4 refuses before it runs on any blob but 16ec6346 |
+| R-CL1218-5 | `mc_cl993_reach_two_tiers` | **retire** | ANSWERED | none as a gate. The shipped-path proof is its note's s.6, after build eb6ea4bf | its C6 measured the pre-build rule. On today's code it can only fail |
+| R-CL1218-6 | `mc_cl994_nested_count` | **retire** | ANSWERED | none as a gate. The after-build proof is `research/cl994/after_build_equivalence.py` (0 of 2,400) and `tests/test_cl994_nested_trial_count.py`, which run in the suite | its R2 arm stacks R2 on a reader that already is R2, RED *"by construction"* (its note's s.10) |
+| (engineering, row CL-1094) | `mc_meta_plants_fire` | **retire**, PROVISIONAL, reported, not asked | NO_VERDICT | none. The script stays runnable by hand (`--only`, `--list`) | it has never given a verdict in a release (TIMEOUT 18 of 18; 14,400 s alone was not enough). Retiring it loses no verdict the release ever had. Scoping it (option E) is a build of its own row |
+
+**Why retire rather than keep each one:** every night each is a FAIL that nobody owns on every close and promotion
+that selects it, and it re-reads a question already answered, or one it cannot answer. Retirement keeps the file and
+the records, prints the entry in every census, and is undone by taking the entry out. That answers Graves and Shi on
+their own terms.
+
+**The recommendation: retire all six on their rulings, each as its own "yes", and retire meta_plants_fire as an
+engineering act on its row.** Before any ask goes: the entries are proven against the route's own `refusals` and
+the census's coverage reading (step 4).

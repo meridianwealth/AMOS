@@ -1,0 +1,3 @@
+R-CL1218-1 step 3 (session A4): recommendation per gate, one ruling each (R-CL1218-1..6: retire cl780, rf193 SUPERSEDED; rcl978_1 NO_VERDICT; r_cl1021_1, cl993, cl994 ANSWERED), meta_plants_fire NO_VERDICT as engineering on CL-1094; options B, C, D dropped with reasons. Tests: none run (research).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
