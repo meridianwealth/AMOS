@@ -13,6 +13,8 @@ score the shipped selector. It is a repair of a ruled check (§46.3's route), ne
 
 **Four-step: step 3 of 4**
 
+**Four-step: step 4 of 4 under way (pre-registration landed; the gate and results follow, each in its own commit)**
+
 Companion: `research/R-CL1659-1660-selector-gate-records.md` (the build that wrote the record this reads).
 
 ## 1. Step 1 — each option broken ALONE on our stores
@@ -131,3 +133,49 @@ none of which reads it. Refined:
 which is what the ruled bar measures, while keeping and showing every failure it does not count. **Until he rules:
 nothing changes** — `test_select.ARM` stays `tests`, `handoff_check.REGEX_RETIRED` stays True, and the CL-554 gate
 reads RED on the record committed with this row, which is the honest reading of the rule as ruled.
+
+## 4. Step 4 — pre-registration (committed alone, before the gate exists)
+
+**Gate:** `scripts/mc_cl1676_reproduce.py` (to be committed alone, after this section). It simulates nightly event
+streams with a PLANTED truth and asks whether each option's recall estimate recovers the selector's true recall on
+change-caused failures. No live store is read; the shipped selector is not run.
+
+**World (each figure with its basis, R1):**
+- events per world: 117, the nightly count measured in step 1 (derived from data);
+- the fraction of events the change caused, drawn per world from {0.5, 0.7, 0.9}: chosen a priori to span the
+  unknown; step 1's 90 of 117 hit sits inside it;
+- the non-caused kinds and their weights, from Gruber 2021 (scope: pytest, PyPI): order-dependent 0.59 and
+  infrastructure 0.28 (primary source cited), the rest 0.13 split between non-order flaky and history-reading
+  tests (chosen a priori, the remainder of Gruber's split, with history-reading added because step 1 found it);
+- non-order flaky: fails each run with probability 0.5 (chosen a priori, the coin-flip worst case for a k-run
+  filter); order-dependent: fails in the nightly order and passes alone, at both commits (Gruber §IV-C's kind);
+  infrastructure: a bulk window failing every run in it, which covers one commit's three runs with probability 0.5
+  if not interleaved and 0.125 if interleaved (chosen a priori: a window that covers adjacent runs);
+  history-reading: fails at both commits;
+- caused but intermittent (Luo F.12's real bugs behind flakiness): 0.1 of caused events fail each run at the later
+  commit with probability 0.7 (chosen a priori; Luo gives the existence, not a rate);
+- the selector's true recall on caused events, drawn per world from {0.90, 0.93, 0.95, 0.97, 0.99} (chosen a priori
+  to straddle the ruled 0.95); its recall on non-caused events 0.4 (derived from data: step 1, the small-pair
+  misses, about 0.6 missed);
+- co-change events: 295 per world, all caused (the replay's own definition), at the same true recall.
+
+**Arms:** O1 pooled raw; O2 co-change only; O5 co-change plus events that fail 3 of 3 at the later commit and pass
+3 of 3 at the earlier, interleaved; plant **P-O5k1**: O5 with 1 run per commit and no interleave.
+
+**Criteria (each with its materiality):**
+- **G1** O5's recall estimate is within 0.02 of the true caused-event recall in at least 95% of worlds. 0.02 is the
+  ruled tie band `TIE_POINTS` (`scripts/mc_cl554_suite_time.py`), the smallest recall difference the ruled rule
+  treats as a difference; 95% is the conventional level the ruled lower bound already uses.
+- **G2** O5's verdict on the ruled bar (recall >= 0.95) equals the truth's verdict in at least 95% of worlds whose
+  true recall is at least 0.02 from 0.95 (worlds inside the tie band are excluded: no rule can call them).
+- **G3** O1 fails G1 (its error exceeds 0.02 in more than 5% of worlds): the plant that the step-1 defect is real in
+  the model. If O1 passes G1, the model does not carry the defect and the gate reads FAIL.
+- **G4** P-O5k1 fails G1 or G2: the filter's 3 interleaved runs are load-bearing. If it passes both, the gate
+  reports that 3 runs are not needed (a finding), and the gate reads PASS on G1 and G2 alone.
+- **Reported, not gated:** the share of caused events O5 drops (the intermittent real bugs, Luo F.12), and O2's
+  G1 and G2.
+
+**Seeds:** 1676 (fixed) and 1677 (fresh), 2,000 worlds each; both must pass. One trial; the four filters of step 1
+are counted as trials already run and not adopted.
+
+**What would make me drop O5 (decided now):** G1 or G2 failing on either seed.
