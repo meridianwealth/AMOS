@@ -327,7 +327,7 @@ build owes; until it lands, the record is kept and its absence is surfaced, not 
 - **Hindsight labels:** the "lapse" counts are computed from screen dates only, as a decision on
   the day would see them; no outcome is used.
 - **Small N per cell:** 46 forward members, 4 registry records, 92 overlaps; stated as censuses.
-  The 10-of-49 hold is exact for today's book and moves with it.
+  ~~The 10-of-49 hold is exact for today's book and moves with it.~~ *(restated 2026-12-24:)* The 10-of-49 hold is 6.3's strict count of a register-only lapse on today's book; under S-E's newest-across-shelves order it is an upper bound (section 10, leg B), and either count moves with the book.
 - **Uncounted trials:** five validity options, four source options, four sanctions options, each
   reported; nothing dropped silently.
 - **Cost differences:** V6 holds up to 10 forward strategies from 2026-12-29 until re-screened (a
@@ -407,9 +407,10 @@ not the criterion.
 
 ## 10. Step 4: results (against the pre-registration b8743eba)
 
-Gate `scripts/mc_r_f358_screening_validity.py`, committed alone at 67f75114 after the
-pre-registration b8743eba and not edited since; run from those committed bytes on 2026-12-23
-(23:5xZ), output saved whole as `artifacts/mc_r_f358/run_2026-12-24.json`. Seeds 358, 20261224 and
+~~Gate `scripts/mc_r_f358_screening_validity.py`, committed alone at 67f75114 after the pre-registration b8743eba and not edited since; run from those committed bytes on 2026-12-23 (23:5xZ), output saved whole as `artifacts/mc_r_f358/run_2026-12-24.json`.~~ *(restated 2026-12-24, see the last dated note:)* The gate is the file
+`scripts/mc_r_f358_screening_validity.py`. Its only commit is 67f75114, which carries that file alone and
+follows the pre-registration commit b8743eba. It was run unedited at 2026-12-23T23:58:30Z. Its whole
+stdout is the record file `artifacts/mc_r_f358/run_2026-12-24.json`. Seeds 358, 20261224 and
 fresh 2169503036. **Verdict GREEN, exit 0: every criterion held on every seed.**
 
 **Disclosed:** before the gate's commit, one smoke run of the uncommitted script (fresh seed 1) showed
@@ -495,3 +496,7 @@ our own bears on it beyond the absence census (6.5) and today's zero order-path 
 *Dated note, 2026-12-24 (session A8):* section 10's Leg A caption said the other two seeds were "within 0.6" of seed 358. `tools/verify_claims.py` read it WRONG against `artifacts/mc_r_f358/run_2026-12-24.json` (*"NONE differs by up to 2.1 across seeds"*). Checked by reading the record: V6 spans 3.65-4.18, 7.98-8.43, 14.37-14.89 (within 0.53); NONE spans 26.03-26.86, 54.71-56.50, 88.13-90.25 (up to 2.12); W184 up to 1.21. The caption is struck and restated; no criterion, ratio or recommendation changes (every V6/NONE ratio is 0.136-0.163).
 
 *Dated note, 2026-12-24 (session A8):* the gate record is named `artifacts/mc_r_f358/run_2026-12-24.json` but was written 2026-12-23T23:58:30Z (file mtime; results commit a7008e5e at 23:59:36Z): the name carries the wrong day, and the record is append-only so it is not renamed. `tools/verify_claims.py`'s second run read section 10's first sentence WRONG with *"Artifact path is mc_r_f358, not mc_f358"*; checked by grep: the note never writes `mc_f358`, and the cited path is the file's path, so that verdict is a misread, recorded here rather than argued with. R1 re-fetch: S01-S03 (MSCI, FTSE Yasaar, MPRA PDFs) and S09 (the UK list XML) UNFETCHABLE by the re-fetcher (compressed PDF, size cap); they were read in full by the research leg from the saved PDFs, and the quotes in section 7 are as that leg reported them.
+
+*Dated note, 2026-12-24 (session A8):* the verifier's misread of section 10's first sentence was left standing by the note above, and `tools/ask_readiness.py` holds a WRONG verdict until the claim is corrected and checked again; so that sentence is struck and restated in four plain sentences (same facts: the gate file, its one commit 67f75114 after b8743eba, the run time, the record path), and `tools/verify_claims.py` is run again.
+
+*Dated note, 2026-12-24 (session A8):* `tools/verify_claims.py`'s third run read 8.4's "The 10-of-49 hold is exact for today's book" WRONG (*"one shelf per member, so 10 is only an upper bound"*). Right: exact for the register-only lapse of 6.3, an upper bound under S-E. Struck and restated in place.
