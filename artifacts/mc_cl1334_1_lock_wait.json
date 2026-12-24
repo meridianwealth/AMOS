@@ -1,0 +1,137 @@
+{
+  "arms": {
+    "O0": {
+      "avoidable_losses": 63857,
+      "holds": {
+        "H1": false,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 14329,
+          "SENT": 45671,
+          "SENT-DEAD": 0,
+          "avoidable": 7441
+        },
+        "BAR->T2": {
+          "LOST": 14261,
+          "SENT": 45739,
+          "SENT-DEAD": 0,
+          "avoidable": 14261
+        },
+        "T2->BAR": {
+          "LOST": 35543,
+          "SENT": 24457,
+          "SENT-DEAD": 0,
+          "avoidable": 6770
+        },
+        "T2->T2": {
+          "LOST": 35385,
+          "SENT": 24615,
+          "SENT-DEAD": 0,
+          "avoidable": 35385
+        }
+      },
+      "sent_dead": 0
+    },
+    "O1": {
+      "avoidable_losses": 0,
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 0,
+          "SENT": 53112,
+          "SENT-DEAD": 6888,
+          "avoidable": 0
+        },
+        "BAR->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->BAR": {
+          "LOST": 0,
+          "SENT": 31227,
+          "SENT-DEAD": 28773,
+          "avoidable": 0
+        },
+        "T2->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        }
+      },
+      "sent_dead": 35661
+    },
+    "O2'": {
+      "avoidable_losses": 0,
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 6888,
+          "SENT": 53112,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "BAR->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->BAR": {
+          "LOST": 28773,
+          "SENT": 31227,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        }
+      },
+      "sent_dead": 0
+    }
+  },
+  "competing_arms_red": {
+    "O0 reds H1": true,
+    "O1 reds H2": true
+  },
+  "derived": {
+    "BAR_LIFE": 8.0,
+    "T2_WAIT": 44.0
+  },
+  "gate": "mc_cl1334_1_lock_wait",
+  "h4_startup_sites_passing_timeout": [],
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "seeds": [
+    1334,
+    20261224,
+    1823009569
+  ],
+  "verdict": "GREEN"
+}

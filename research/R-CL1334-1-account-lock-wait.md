@@ -184,3 +184,64 @@ orders, so the holds are the constants' worst cases drawn uniformly, a design as
 measurement. It also cannot test the OS lock's own fairness between two waiters (the 0.05 s poll).
 
 **Record:** `artifacts/mc_cl1334_1_lock_wait.json`, through `gate_report.write_record`.
+
+## 5. Step 4: results of the R-CL1334-1 gate against the pre-registration at a34018f9 (gate d68725be)
+
+**Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1334_1_lock_wait.py` (counted run 1),
+seeds 1334, 20261224 and the fresh 1823009569, 20,000 worlds per seed per (holder x arrival)
+pair, plus 2,000 hung-holder plants per pair per seed. Record `artifacts/mc_cl1334_1_lock_wait.json`;
+output `research/data/R-CL1334-1/gate_run_1.txt`. **Verdict GREEN.**
+
+| arm | avoidable losses (of 240,000 collisions) | bar orders sent past their life | hung holder not bounded | holds |
+|---|---|---|---|---|
+| O2' (recommended) | **0** | **0** | 0 | H1 H2 H3 H4 |
+| O0 (today, 5 s) | **63,857 (26.6%), RED as registered** | 0 | 0 | H2 H3 H4 |
+| O1 (40 s for all) | 0 | **35,661, RED as registered** | 0 | H1 H3 H4 |
+
+By pair, under O2' (sent / lost of 60,000): bar behind bar 53,112 / 6,888; T2 behind bar 60,000 / 0;
+bar behind T2 31,227 / 28,773; T2 behind T2 60,000 / 0. Every O2' loss is one whose lock stayed
+held past the order's own last sendable moment. H4: none of `adaptive_apex/run_live_bot.py`,
+`run_live_loop.py` or `run_paper_live_loop.py` passes a `timeout` to `AccountLock`, so CL-122's
+start-up refusal keeps its 5 s.
+
+**Decision, by the rule of section 4:** O2' is presented as recommended.
+
+**The finding the gate surfaced, named:** a bar order that arrives while T2 holds the lock is lost
+48% of the time (28,773 of 60,000) under ANY arm that does not send it dead. T2 holds the lock
+for its whole fill wait (up to 32 s), longer than a bar order lives (8 s). O2' does not cure that,
+and no wait can. The cure is a narrower hold: T2 releasing the lock after the send, before its
+fill wait. That is a different mechanism, with its own question (whether the fill wait needs
+exclusivity, CL-1501's cash check at the send says not), and it is not tested here. Recorded as a
+LEFTOVER for its own row rather than built on this reading.
+
+**Break-test, the method's seven items (addendum 411):**
+* **Reused holdout / hindsight labels:** none. The world is synthetic, built from ruled constants.
+* **Small N per cell:** 60,000 worlds per pair. The figures are exact consequences of the rule
+  under the drawn holds, not estimates of a rate.
+* **Uncounted trials:** none before run 1. During writing, before the gate was committed or
+  run, the H3 check was corrected from "every hung-holder arrival is LOST" to the registered
+  "refused exactly when the lock outlasts the finite wait" (a late arrival legitimately gets the
+  lock), as section 4 states H3.
+* **Cost differences:** a lost order costs its trade; a SENT-DEAD order costs a venue rejection
+  and a journal entry, no fill.
+* **A settled ruling it re-opens:** none. R-CL479's 10 s IOC is kept and not re-stamped; CL-122's
+  5 s start-up refusal is unchanged (H4).
+* **An existing module it duplicates:** none. `AccountLock` already takes a per-instance
+  `timeout`; the build passes one at the two sender sites.
+* **The holds are assumptions, named:** uniform up to each constant's worst case, because there
+  have been 0 live orders.
+
+**Simulation leg (planted run):** scripts/mc_cl1334_1_lock_wait.py. The hung-holder plants (300 s)
+are bounded on every arm. Collisions RED O0 (63,857 avoidable losses) and O1 (35,661 dead
+sends), and GREEN O2'.
+
+**Own measurement:** measured on this tree, the code at 2063f3fb: the hold windows and constants
+of `scripts/t2_live_run.py`, `scripts/loop_bars.py`, `adaptive_apex/runtime/bar_orders.py`,
+`submit_resolution.py` and `account_lock.py` (step 1). Store population: 0 live orders.
+
+**Agreement:** the venue page (a Kraken order is dead after its deadline, which must be at least
+now + 2 s), the code (the senders hold the lock per order, for 12 s and 32 s) and the simulation
+(O2' loses nothing avoidable and sends nothing dead) agree on O2'. **They disagree on the real
+cost:** the venue treats the deadline as a latency guard that could be re-stamped, and the gate
+shows the larger loss (bar behind T2) is the hold's length, not the wait's. That is why the
+narrower hold is named as its own row and not folded into this ask.
