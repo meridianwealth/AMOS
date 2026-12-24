@@ -1,6 +1,6 @@
 # R-CL1186-1 — may the release gate compare against a base side that ran only part of its suite? (F352-RELEASE-GATE-KEPT-KINDS, session A8, worktree wt-A8, 2026-12-24)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Row CL-1186 (vault `05-build/open-items.md`; audit R06, W02.03 / W02.04). Moved into F352 by A4 on
 2026-12-21 as a kept kind under addendum 1798 ("live orders or money, order path": the release gate decides
@@ -126,4 +126,46 @@ d7ebd8760 with a candidate of 18,505 items carrying one real regression (t3):
   64.3 s). It is NOT proof of that side's cause, whose output is gone (D2 stays unknown); it is proof that
   K3 separates a truncated side and that the exit code (1 in both) does not.
 
-Step 2 reads the sources; step 3 refines K1-K4 and recommends; step 4 pre-registers and runs the gate.
+## 7. Step 2: sources, fetched and quoted
+
+Read by a research leg on 2026-12-24 (one question: detecting a partial side in an item-by-item gate, and
+whether it may be a baseline). Every A row was read in full at its URL; code rows were read on the default
+branch, and the installed versions were checked here afterwards: pytest 9.0.3 and pytest-xdist 3.8.0
+(`py -3.14 -m pip show`; `requirements-dev.txt` line 34 pins no xdist version). In 3.8.0's
+`xdist/dsession.py` the default restart cap `numprocesses * 4` is present and master's
+`_report_tests_not_run` is absent (checked by `inspect.getsource`, 2026-12-24).
+
+| Grade | Source | Read | Quote (section) | Scope |
+|---|---|---|---|---|
+| A | pytest docs, Exit codes, https://docs.pytest.org/en/stable/reference/exit-codes.html | in full | "Exit code 1: Tests were collected and run but some of the tests failed"; "Exit code 5: No tests were collected" | says nothing of HOW MANY collected items ran: exit 1 covers a whole run and a truncated one alike (our census: exit 1 on all nine bases) |
+| A | pytest `src/_pytest/main.py` `_main`, https://raw.githubusercontent.com/pytest-dev/pytest/main/src/_pytest/main.py | the functions | `if session.testsfailed: return ExitCode.TESTS_FAILED` / `elif session.testscollected == 0: return ExitCode.NO_TESTS_COLLECTED` | main branch; the exit code is decided by any failure, never by completeness |
+| A | pytest-xdist docs, When tests crash, https://pytest-xdist.readthedocs.io/en/stable/crash.html | in full | "If a test crashes a worker, pytest-xdist will automatically restart that worker and report the test's failure." | silent on tests still pending once restarts run out |
+| A | pytest-xdist `src/xdist/dsession.py`, https://raw.githubusercontent.com/pytest-dev/pytest-xdist/master/src/xdist/dsession.py | the functions | `result = config.option.numprocesses * 4`; `msg = f"maximum crashed workers reached: {self._max_worker_restart}"` ... `self.triggershutdown()`; master only: `not_run = [nodeid for nodeid in self._collected_ids if nodeid not in self._reported_ids]` (terminal summary) | the not-run list is terminal-only on master and absent in our 3.8.0; nothing writes it to JUnit |
+| A | pytest `src/_pytest/junitxml.py` `LogXML`, https://raw.githubusercontent.com/pytest-dev/pytest/main/src/_pytest/junitxml.py | the functions | `numtests = (self.stats["passed"] + self.stats["failure"] + self.stats["skipped"] + self.stats["error"] - self.cnt_double_fail_tests)`; "We need to open new testcase in case we have failure in call and error in teardown in order to follow junit schema." | a testcase opens only for an item that REPORTED; one item can yield two testcase elements, so a witness must count distinct node ids, not elements |
+| A | pytest-xdist docs, Known limitations, https://pytest-xdist.readthedocs.io/en/stable/known-limitations.html | in full | "It is not possible to have tests that differ in order or their amount across workers." | collection that varies by process (unordered parametrisation) already breaks xdist itself; a separate collect-only process is exposed to the same variation |
+| A | Bazel Test Encyclopedia, https://bazel.build/reference/test-encyclopedia | in full | "In order to catch early exit, a test may create a file at the path specified by TEST_PREMATURE_EXIT_FILE" ... "it will assume that the test exited prematurely and mark it as having failed." | target-level, not case-level; completeness is detected by a positive signal, never by a tolerance |
+| A | Bazel commit 797325f7, https://bazel.googlesource.com/bazel/+/797325f77839b1e141d4fe19d816ab6307ee8234 | in full | "NO_STATUS would not allow us to distinguish cancelled tests from tests that were not run in the first place." | a design statement: not-run keeps its own status, never merged into pass or fail |
+| A | pytest docs, Handling test failures, https://docs.pytest.org/en/stable/how-to/failures.html (ARGUES THE OTHER WAY) | in full | "To stop the testing process after the first (N) failures:" (`-x`, `--maxfail=2`) | pytest treats a deliberately truncated run as normal, exit 1 and no completeness mark: "fewer reported than collected" is not by itself proof of a crash. It does not say such a run is a comparable baseline |
+| A | Memon et al. 2017, "Taming Google-Scale Continuous Testing", ICSE-SEIP, doi 10.1109/ICSE-SEIP.2017.16 | NOT USED: PDF undecodable at both mirrors | — | — |
+| A | Gligoric, Eloussi, Marinov 2015, "Practical Regression Test Selection with Dynamic File Dependencies", ISSTA (Ekstazi) | NOT USED: 404 and empty fetches; the intended other-way source (a dependency-chosen subset is safe) | — | — |
+| A | Elsner et al. 2021, ISSTA (RTS in CI, "unsafe RTS") | NOT USED: fetch blocked | — | — |
+
+**Graded leg.** Decided on the A rows read in full; nothing leaned on B or C. What they support:
+
+1. Neither the exit code nor the JUnit `tests` count records completeness (rows 1, 2, 5). A truncated side
+   leaves only the ABSENCE of items as evidence, which is what K3 reads.
+2. K3 in the form the sources support: the run's REPORTED distinct node ids against that same side's
+   COLLECTED node ids, by count of distinct ids (row 5: elements over-count), with the enumeration's
+   process variation named (row 6). `suite_compare.outcomes_from_junit` already keys by node id, so its
+   `len` is the distinct-id count.
+3. Bazel's design (rows 7, 8) keeps "not run" a status of its own and detects it positively, never by a
+   tolerance. No read source discusses K2's tolerance or K4's ratio: any value for either is unsourced.
+4. Against: `-x`/`--maxfail` (row 9) make a short side legitimate in pytest's own terms. Our SUITE_ARGV
+   passes neither (`tools/release.py` line 95), so a short side in the gate is never deliberate; K3 must
+   still name its shortfall rather than call it a crash.
+5. Open, carried to step 3: the observed "10 reported, exit 1" is NOT explained by the read sources. With
+   `-n 16` xdist's default cap is 64 restarts and every crash reports its item, so exhausting it should
+   report at least 65 items; a collection error is exit 2. The mechanism stays unknown (D2); K3 does not
+   depend on it.
+
+Step 3 refines K1-K4 and recommends; step 4 pre-registers and runs the gate.
