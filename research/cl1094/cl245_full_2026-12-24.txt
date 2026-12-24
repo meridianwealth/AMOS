@@ -1,0 +1,12 @@
+twin (the build): {'worlds': 362, 'I3': 4}
+plant no-guard: RED {'worlds': 32, 'I1': 32, 'I3': 22}
+plant start-record: RED {'worlds': 32, 'I2': 23}
+plant full-sleep: RED {'worlds': 32, 'I2': 31, 'I3': 1}
+plant count-dry: RED {'worlds': 32, 'I2': 32}
+plant folder-only: RED {'worlds': 32, 'I1': 8, 'I3': 1}
+plant dry-takes-record: RED {'worlds': 32, 'I1': 3}
+VERDICT: RED
+  twin broke: {'world': 'lambda=3.0 world=6', 'broke': 'I3', 'I1': True, 'I2': True, 'I3': False, 'min_gap_days': 7, 'max_gap_days': 7.126, 'runs_per_week': 1.538, 'completed': 26, 'killed': 14}
+  twin broke: {'world': 'lambda=3.0 world=19', 'broke': 'I3', 'I1': True, 'I2': True, 'I3': False, 'min_gap_days': 7, 'max_gap_days': 7.116, 'runs_per_week': 1.577, 'completed': 26, 'killed': 15}
+  twin broke: {'world': 'lambda=3.0 world=31', 'broke': 'I3', 'I1': True, 'I2': True, 'I3': False, 'min_gap_days': 7, 'max_gap_days': 7.11, 'runs_per_week': 1.692, 'completed': 26, 'killed': 18}
+  twin broke: {'world': 'lambda=3.0 world=19', 'broke': 'I3', 'I1': True, 'I2': True, 'I3': False, 'min_gap_days': 7, 'max_gap_days': 7.113, 'runs_per_week': 1.577, 'completed': 26, 'killed': 15}

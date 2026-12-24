@@ -175,3 +175,21 @@ What each reading routes to:
   honest budget: by the time a 12 h run finished, the next gates would have lengthened it. **Routed as a finding**
   (a gate whose runtime scales with the number of gates, read in a release batch), for its own row. It is not
   budgeted, and it is not re-run longer here.
+
+### 9.1 cl245's clauses, read whole (dated addition, 2026-12-24, session A4)
+
+`mc_cl245_weekly_cadence` was run directly in wt-A4 at fcbad6b2 with its whole output kept
+(`research/cl1094/cl245_full_2026-12-24.txt`, 1,164 bytes; exit 1). Its lines:
+- `twin (the build): {'worlds': 362, 'I3': 4}`;
+- every plant RED: no-guard, start-record, full-sleep, count-dry, folder-only, dry-takes-record;
+- `VERDICT: RED`.
+
+`accepted_reds.red_clauses` reads `['I3']`. That is exactly R-CL245-1's accepted set (addendum 981, RED on I3
+alone). **So CL-1148's gate is an accepted RED, and it now finishes**: 3,823.0 s alone at the 14,400 s cap
+(section 9). Its only fault in a release batch is the default budget's TIMEOUT.
+
+The cure that addendum 984 gives is ceil(3 x 3,823.0) = **11,469 s**. CL-1093's own test, however, takes budgets
+only from GREEN-alone readings ("not green alone gets no budget from this record"). Giving a budget to an
+accepted-RED gate applies 984 to a class that test kept out. It is therefore a ruling, routed as R-CL1148-1 through
+the four steps (FIX_DRILL step 6), and built provisionally under the standing rule that a ruling never parks a
+build. Owed next.

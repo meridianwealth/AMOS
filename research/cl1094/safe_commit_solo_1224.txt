@@ -1,0 +1,15 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 289347404
+  research/R-CL1094-never-green-gates.md  +32 -0  from worktree
+    bytes 10,457 -> 13,130, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/solo_2026-12-24.err.txt  +0 -0  from worktree
+    bytes 0 -> 0, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1094/solo_2026-12-24.out.jsonl  +33 -0  from worktree
+    bytes 0 -> 9,154, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1468/safe_commit_r3_v1b.txt  +12 -0  from worktree
+    bytes 0 -> 886, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 07e1dca20eb2e62b2b794d3644c398c2a6d8b6bd on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 07e1dca20
+  shared tree research/R-CL1094-never-green-gates.md: MERGED
+  shared tree research/cl1094/solo_2026-12-24.err.txt: CREATED
+  shared tree research/cl1094/solo_2026-12-24.out.jsonl: CREATED
+  shared tree research/cl1468/safe_commit_r3_v1b.txt: CREATED
