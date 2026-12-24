@@ -195,3 +195,50 @@ is held without being enumerated.
   put the runtime into it"*). Nothing is rebuilt.
 
 **Overturn:** revert the build commit. The arm file and the loops are untouched by it.
+
+## 5. Step 4 — pre-registration
+
+**Simulation leg:** scripts/mc_r_cl1264_1_recovery.py
+
+Written and committed BEFORE its gate. The gate is committed alone after this section. It reads no store and no
+clock, prints to stdout and writes nothing. It uses `random.Random(seed)` only.
+
+**The world.** 26 weeks in hours. The probe is ARMED throughout, the case the ask is about. Events:
+- **boots**: Poisson, rate LB per week in {0.8, 1.6, 3.2}. 0.84 is the 16-episode mean and 1.6 the last five
+  weeks (step 1, derived from data). 3.2 is a stress chosen a priori.
+- **probe crash self-heals**: Poisson, rate LC per week in {1/6, 1/2, 2}. 1/6 is the n = 1 measurement. The other
+  two are a priori, because one event is not a rate.
+- **adopts**: Poisson, 0.5 per week, derived from data (three releases r20261111, r20261118, r20261207 in six
+  weeks).
+- the probe tries a live send at each process start and at each weekly cycle. `cadence_decision` is honoured:
+  no send within 7 days of the last live one.
+- **a person's re-grant**, under policies that ask for one, arrives D hours after the RECOVERY entry, with D
+  uniform in [1, 24]. A priori: his next sitting, with three of eight boots overnight.
+- paper loops run all the time unless a policy holds them.
+
+**Policies:** O0, O1, O2a, O2b, O2c exactly as section 4 defines them. O1 holds the probe AND the paper loops after
+a boot or self-heal until re-grant.
+
+**Metrics, per world:**
+- **V**: live sends made by a process whose last start followed a FAULT (a boot or a self-heal), with no person's act
+  since that fault for that process. A person's act is a re-grant, or an adopt, which is his recorded act.
+- **P**: paper-loop hours held at A0.
+- **G**: re-grants asked of a person.
+
+**Cells:** 3 x 3 (LB x LC), 1000 worlds each, seed **1264** fixed and **20261224** fresh.
+
+**Criteria. GREEN iff all hold, on both seeds:**
+- **K0, plant RED.** Under O0, V > 0 in at least 95% of worlds in every cell. The metric must see the fault the row
+  names.
+- **K1.** Under O2c, V = 0 in every world of every cell.
+- **K2.** Under O2c, P = 0 in every world.
+- **K3.** In every cell, mean G under O2c is strictly below mean G under O2b (O2b double-asks adopts).
+- **K4, the crash edge.** Under O2a, V > 0 in at least one world of the cell LC = 1/2, LB = 1.6. Boot-only misses a
+  crash.
+- **K5, green twin.** In a world with LB = LC = 0 (adopts only), V = 0 and G = 0 under O2c, and P = 0.
+
+**Scenario coverage.** The sources cover the power interruption (boot), the crash restart (self-heal), the
+deliberate start (adopt) and the repeated-execution trip (RTS 6 Art. 15(3); FIA s3.2). The last is NOT simulated.
+It is the kill switch and throttle path, which exists and is untouched. Stated, not modelled.
+
+One run per seed, no re-runs, no amendments. On any miss, O2c is not recommended as it stands.
