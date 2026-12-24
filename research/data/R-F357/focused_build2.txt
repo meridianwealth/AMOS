@@ -1,0 +1,27 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 19%]
+........................................................................ [ 26%]
+........................................................................ [ 33%]
+........................................................................ [ 39%]
+........................................................................ [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+1083 passed in 547.56s (0:09:07)
+focused (test-select-5 direct): 70 test file(s) for 5 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/testing/venue_equity_record.py, scripts/t2_live_run.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/health/milestone_score.py, adaptive_apex/health/s42_instruments.py, adaptive_apex/testing/venue_equity_record.py, scripts/t2_live_run.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 1 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 1 collected, 1 passed (sealed, read-only, snapshot 447423fbbf02, 3.4 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

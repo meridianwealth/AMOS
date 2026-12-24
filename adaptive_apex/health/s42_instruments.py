@@ -110,7 +110,16 @@ def leg_comparator_returns(bar_dates: Sequence[str],
     `bar_dates` is the leg's equity path's dates (`forward_exposure.bar_path`), so the return dated d whose
     previous bar was p is matched by each instrument's close(<= d) / close(<= p) - 1 on its own series. An
     instrument with no close on or before p, or on or before d, leaves that date out of the comparator for
-    this leg (never a zero: R4 clause (c))."""
+    this leg (never a zero: R4 clause (c)).
+
+    F357 / CL-1503 (R-CL1503-1, PROVISIONAL, research/R-F357-book-input-records.md, O3' with O4'): the close
+    on or before d counts only when it is dated AFTER p, inside the leg's own bar interval. Before this a
+    comparator whose feed stopped carried its last close forward with no age limit and read a measured 0 while
+    the leg kept marking, so a hold leg's own drift read as excess (the gate's planted books: up to 0.00128 a
+    period where a hold reads 0). A stale close now leaves the date out, as a missing one does, so `book_gaps`
+    records it and the window is refused by name (CL-1337). The bound is the leg's own bar calendar: no age in
+    days is introduced. The first bar has no previous bar, so its close is taken as dated (one interval per
+    leg, a stated limit). `stale_comparator_dates` names the dates and the close each carried."""
     out: Dict[str, float] = {}
     if not closes:
         return out
@@ -122,7 +131,7 @@ def leg_comparator_returns(bar_dates: Sequence[str],
             rs = []
             for c, ks in zip(closes, keys):
                 a, b = _close_on_or_before(c, ks, prev), _close_on_or_before(c, ks, d)
-                if a is None or b is None or a <= 0:
+                if a is None or b is None or a <= 0 or _close_date(ks, d) <= prev:
                     rs = None
                     break
                 rs.append(b / a - 1.0)
@@ -130,6 +139,32 @@ def leg_comparator_returns(bar_dates: Sequence[str],
                 out[d] = sum(rs) / len(rs)
         prev = d
     return out
+
+
+def stale_comparator_dates(bar_dates: Sequence[str],
+                           closes: Sequence[Mapping[str, float]]) -> Dict[str, str]:
+    """{bar date d: the date of the close it would have carried} for every leg return date whose comparator close
+    on or before d is dated on or before the leg's previous bar (F357 / CL-1503, R-CL1503-1 PROVISIONAL). A
+    date with NO close at all is not stale (it is missing, CL-1337) and is not listed here."""
+    out: Dict[str, str] = {}
+    keys = [sorted(c) for c in closes or ()]
+    prev = None
+    for d in bar_dates:
+        if prev is not None:
+            for ks in keys:
+                kd = _close_date(ks, d)
+                if kd and kd <= prev:
+                    out[d] = kd
+                    break
+        prev = d
+    return out
+
+
+def _close_date(ks: Sequence[str], d: str) -> str:
+    """The key of the newest close dated on or before d, '' when there is none."""
+    import bisect
+    i = bisect.bisect_right(ks, d)
+    return ks[i - 1] if i else ""
 
 
 def _close_on_or_before(c: Mapping[str, float], ks: Sequence[str], d: str) -> Optional[float]:

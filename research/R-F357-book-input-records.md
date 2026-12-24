@@ -268,3 +268,64 @@ answered a raw fetch with a Cloudflare challenge, so S2's quotes stand on the re
 only; the GIPS 2020 PDF is asked of Hussain through amos-assistant with the stale-price literature. Nothing in
 the recommendation rests on S2 alone: O3' stands on step 1's measurement and the gate. Step 3's sentence "step 1
 broke k = 3 on two real calendars" is retracted with section 1's O2 paragraph (section 5's dated correction).
+
+## 6. The build (2026-12-24, A15): CL-1503 PROVISIONAL on R-CL1503-1 (O3' with O4'), CL-1502
+
+**Route (R4), each claim with its file and quote.** CL-1503: `adaptive_apex/health/s42_instruments.py`
+`_close_on_or_before`: `i = bisect.bisect_right(ks, d)` / `return float(c[ks[i - 1]]) if i else None`, with no
+age check; step 1 (the shipped readers on our cached data) answered: reproduced on HEAD (`fixture_frozen`), and
+the docstring of `leg_comparator_returns` names only a MISSING close as leaving the date out (step 2). CL-1502:
+`scripts/t2_live_run.py` `OUT = REPO / "data" / "tester" / "t2_status.json"`, written by `_write_json(str(OUT),
+...)` each run; `data/tester/` on the live tree holds no equity history (step 5, the store, newest-mtime listing
+2026-12-24: no venue equity file). Neither claim was explained away: clause (c), the live stores having no stale
+comparator today is the absence of the event, not a bound.
+
+**Differential.** CL-1503: (i) the carry is the fault (no freshness rule), versus (ii) the leg's bar calendar
+differs from its comparator's, so a "stale" close is only a calendar mismatch. Separated on the stores: 0 of
+2,197 intervals carried, every leg on its own instrument's calendar (step 1), so a stale close can only arise
+from a stopped feed: (i). CL-1502: (i) no dated store exists, versus (ii) the reader could recompute equity at
+the window's end (`venue_book.read_book`). (ii) was broken in step 3: it needs that day's marks and fx and
+reads the repository's live stores, not the scorer's root. So (i).
+
+**Gap (R3).** Missing: a freshness rule tying a comparator close to the leg's own bar interval, and a dated
+record of the venue books' equity. Today, without them: a stopped comparator feed reads as a measured 0 and the
+leg's drift as excess, unrecorded; and S1-6 prices any window at the newest snapshot's capital, unreproducibly.
+**What the mechanism does that the check does not require:** the stale leg-dates are NAMED with the close each
+carried (`stale_comparator_dates`, in S1-1's left-out list), so the repair goes to the feed; the refusal lifts by
+itself when a late close lands in the cache (S2 2.A.21's reconciliation); the equity record keeps every venue's
+row, an UNMEASURED one with its reason, never a zero, and a same-day re-run supersedes without deleting.
+
+**Classification.** No venue order, no sizing, no limit, no money moves (CL-1502's word-only keep cleared by
+amos-assistant on its reading, cells 23776553f5d6). No §51 or §46.3 amendment, no append-only rewrite, no
+external send. CL-1503's bound is Hussain's (its ruling cell YES): built PROVISIONAL on O3', which adds no
+number; CL-1502 is eng.
+
+**Pre-mortem: assume it failed in a month.** (1) "S1-1 reads PARTIAL for weeks": a vendor gap on one leg holds
+every window touching it. Mitigation: the reading names the leg-date and the carried close; the fix is at the
+feed; CL-1337 accepted the same cost. (2) "A leg's bar path moved onto a calendar its instrument does not have"
+(a series-key change): every weekend refused. Seen at once in the left-out list; measured 0 today. (3) "The
+equity append failed silently": the print names it and the reader falls back to the snapshot and SAYS it is not
+the window's own capital, so a missing day is visible in every S1-6 detail. (4) "Re-runs bloat the record": one
+row per venue per run, tens of rows a month.
+
+**Measured on this tree.** Plants: `tests/test_f357_book_input_records.py`, 9 RED and 3 twins GREEN on HEAD
+36733476 (the new module removed, `research/data/R-F357/plants_on_head_36733476.txt`); 12 of 12 after the build.
+Live stores (derived from data, step 1): 0 of 2,197 intervals stale, so no S1 reading moves today.
+
+Focused set (`tools/suite_time.py focused`, the five paths): 1,083 collected, 1,083 passed
+(`research/data/R-F357/focused_build2.txt`); live lane 1 collected, 1 passed. The first run
+(`focused_build.txt`) found two of this build's own faults, both fixed before landing: the record's reader read
+rows with a bare `json.loads` (CL-544's census: now `governance.jsonl_rows.rows`), and the T2 runner wrote the
+record at the repository while its tests redirect `OUT` (six runner tests touched a live store: the record now
+sits beside `OUT`).
+
+**Contract (written here; `scripts/fix_loop.py` refuses CL rows).** Goes quiet: nothing today (0 stale
+intervals; S1-6's "NOT the window's own capital" stays until the record holds a row inside S1-1's window, from
+the first T2 run on a release carrying this code). Must not move: every S1 reading on today's stores, the
+snapshot's bytes, `book_gaps`' type. By: the first release after this build, read at its first nightly.
+
+**Simulation leg:** scripts/mc_cl1503_comparator_fresh.py (section 5: H1, H2, H3 hold on three seeds; H4 fails
+and is recorded against step 1).
+
+**Agreement (step 15):** code, stores and sources agree on O3' and on a dated record read inside the window;
+they disagree only where section 5 records (step 1's calendar argument against O2).

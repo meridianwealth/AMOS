@@ -2237,6 +2237,14 @@ def main() -> int:
                                # F135 / CL-536: what the client-id lookups found
                                "unknown_order_resolution": _resolution},
                               sort_keys=True)), indent=2)
+    # F357 / CL-1502: the books' equity, DATED and appended (testing/venue_equity_record), so S1-6 can price a
+    # past window at its own capital; the status above is overwritten each run. After the run's own write and
+    # fail-open (amos-assistant, 2026-12-24): a failed append costs the record one day, never the run.
+    from adaptive_apex.testing.venue_equity_record import record_book_guarded
+    _n_eq, _eq_why = record_book_guarded(str(REPO), args.as_of, book,
+                                         path=str(OUT.parent / "venue_equity.jsonl"))
+    if _eq_why:
+        print(_eq_why)
     for sid, st in status.items():
         print(f"{sid:<14} {st['state']}: {st.get('why', st.get('dry_order'))}")
     return 0

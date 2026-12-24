@@ -475,7 +475,8 @@ def _partial(measure: str, w, missing: Sequence[str], criterion: str, sources) -
     book lost 5%)."""
     return Reading(measure, UNMEASURED, "NO_RECORD", None, w.end, sources, criterion,
                    f"window {w.start}..{w.end}: the book left out {len(missing)} leg-date(s) whose "
-                   f"comparator has no close ({', '.join(list(missing)[:4])}), so the survivors are not the "
+                   f"comparator has no close, or only a stale one (R-CL1503-1) ({', '.join(list(missing)[:4])}), "
+                   "so the survivors are not the "
                    "book and the window is not read (CL-1337)")
 
 
@@ -511,7 +512,15 @@ def s1_1_book(root: str, run_on: str):
             out.append(f"{sid} (no cached series)")
             legs[sid], comps[sid] = rets, {}
             continue
-        comp = S.leg_comparator_returns([d for d, _ in bar_path(state, sid)], series)
+        bdates = [d for d, _ in bar_path(state, sid)]
+        comp = S.leg_comparator_returns(bdates, series)
+        # F357 / CL-1503 (R-CL1503-1, PROVISIONAL): a comparator close dated on or before the leg's previous bar is
+        # stale; the date left the comparator above, so book_gaps refuses the window, and the count is named here.
+        stale = S.stale_comparator_dates(bdates, series)
+        if stale:
+            ds_ = sorted(stale)
+            out.append(f"{sid} ({len(ds_)} leg-date(s) on a stale comparator close, R-CL1503-1: "
+                       f"{', '.join(f'{d} carried {stale[d]}' for d in ds_[:4])})")
         # F18 / CL-1128, R-CL1112-1 (PROVISIONAL, ledger note 0766b79b): a bar the forward print
         # rule flags on the value the paper stage first consumed, unconfirmed by the 1h record,
         # leaves BOTH sides of the book with the leg's next date; the count is named.
@@ -620,8 +629,14 @@ def read_continuation(root: str, run_on: str, measure: str) -> Reading:
     if _window_gaps(gaps, w):
         return _partial(measure, w, _window_gaps(gaps, w), _S16, (T1_STATE_REL, T2_STATUS_REL))
     equity, why, eq_on = None, "no T2 status record", None
+    # F357 / CL-1502: the dated equity record first, read INSIDE the window (testing/venue_equity_record); the
+    # overwritten snapshot only when the record holds no row inside it, said by name below.
+    from adaptive_apex.testing.venue_equity_record import RECORD_REL, window_equity
+    rec_eq, rec_on, rec_why = window_equity(root, w.start, w.end)
     st = os.path.join(root, T2_STATUS_REL)
-    if os.path.exists(st):
+    if rec_on is not None:
+        equity, why, eq_on = rec_eq, rec_why, rec_on
+    elif os.path.exists(st):
         with open(st, encoding="utf-8") as fh:
             doc = json.load(fh)
         eq_on = str(doc.get("as_of", ""))[:10] or None
@@ -639,15 +654,16 @@ def read_continuation(root: str, run_on: str, measure: str) -> Reading:
         # equity is ONE snapshot (t2_status.json is overwritten each run), so a window is priced at the
         # capital of the snapshot's day, not the capital it held; and the excess is the unit-size paper
         # excess, so the pounds are a projection, never a P&L recorded at the deployed size.
-        on = (f"equity read {eq_on}, inside the window" if w.start <= eq_on <= w.end
-              else f"equity read {eq_on}, NOT the window's own capital: no dated equity record covers "
-                   f"{w.start}..{w.end}")
+        on = (f"equity read {eq_on} from the dated record, inside the window ({RECORD_REL})"
+              if rec_on is not None else
+              f"equity read {eq_on}, inside the window" if w.start <= eq_on <= w.end
+              else f"equity read {eq_on}, NOT the window's own capital: {rec_why}")
         c = S.Continuation(c.state, f"{c.detail}; {on}; the pounds are the unit-size paper excess projected "
                                     "onto that equity, not a P&L at the deployed size (CL-1122)",
                            c.improvement_low_gbp, c.cost_gbp)
     reason = "FAILED" if c.state == NOT_MET else (MET if c.state == MET else "NO_RECORD")
     return Reading(measure, c.state, reason, "PAPER" if c.state != UNMEASURED else None,
-                   w.end, (T1_STATE_REL, T2_STATUS_REL, S.COST_REL), _S16,
+                   w.end, (T1_STATE_REL, T2_STATUS_REL, RECORD_REL, S.COST_REL), _S16,
                    f"{c.detail}; {_witness_note(root)}")
 
 
