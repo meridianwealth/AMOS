@@ -132831,3 +132831,72 @@ LEFTOVERS:
 - build O3 at creation intake beside the FAIL-screened refusal, reading `prospecting/departures` per route — `CL-1528`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2002 — F268 / CL-1301 FIXED at 61911de7: MX-08's quarterly kill drill and the drift survey run from the nightly, through one due rule both callers share; the L report's drill line reads the store (session A3, worktree wt-A3, 2026-12-24)
+
+**The gap (R3).** Addendum 283 (2026-09-16) built the kill drill (G-05) and recorded that it
+*"rides the nightly on a 90-day gate"*. But the gate, and the drift survey's hook (G-18), were
+written only into `scripts/run_full_assurance.py`, the one-touch command. The nightly
+(`scripts/run_health_checker.py`) imports `adaptive_apex.health.full_assurance` and never ran
+that script, so neither hook ran after its hand-run of 2026-10-16. One drill is on record
+(`KD-2026-09-16-SHADOW`, PASS). The next, due 2026-12-15, never fired. The L report's calendar
+printed a literal `"quarterly (never yet run)"` beside that row.
+
+**Route (R4), answered at step 1.** Our own stores (evidence@ff0a207aa69a): live
+`data/health/adversarial_runs.jsonl` has 1 row, and `data/health/drift_surveys.jsonl` is newest 2026-10-16. Both stop on the script's last
+hand-run. At step 2, clause (a): `run_kill_drill.py` says *"This is the mode this script runs
+unattended"*, and the survey's row says `"by": "... (nightly via run_full_assurance)"`, yet no
+unattended caller existed. The cause is an **unbuilt intent**.
+
+**The build.**
+- New `adaptive_apex/health/scheduled_drills.py`. `drill_due` is the one due rule: the 90th day
+  after the newest `kill_drill` row, with `QUARTER_DAYS` moved unchanged; due at once with none
+  on record or an unreadable date, the script's behaviour kept. `run_nightly_hooks` runs the drill
+  when due, SHADOW only (`live=False` on every call), and the survey every night. Each is
+  guarded: a FAIL names its failed legs, and a raising hook is named without stopping the other
+  hook or the night. `calendar_line` gives the L line from the store.
+- The nightly calls `run_nightly_hooks(run_on, ".")` before `run_full_assurance`.
+  `run_full_assurance.py`'s own copies are replaced by the same call. The survey row's `by`
+  names its real caller. `l_emitter._cal` reads `calendar_line`.
+
+**What it does that the check does not require:** one copy of the due rule for both callers, so
+they cannot drift again. A failed or raising drill is said on the night's line. The survey
+resumes too. The L calendar states the last drill and the next due date. No new number (the 90
+days is MX-08's "quarterly", chosen a priori, moved, not changed). Nothing on the order path.
+
+**Research.** `research/R-CL1301-kill-drill-schedule.md`. A: RTS 6 (Commission Delegated
+Regulation (EU) 2017/589), read in full (sha256 73777e473d76). Art. 12(1) defines the kill
+function, Art. 14(2)(e) puts its usage policy in business continuity, and Art. 10 requires tests
+*"in such a way that they do not affect the production environment"*, which is the SHADOW mode.
+The same text sets **annual** testing (Art. 14(4)): the source that argues the other way. MX-08's
+quarterly clause is stricter and is kept. The SEC Knight order cited by the auditor was not read
+in full: NOT USED.
+
+**Proof.**
+- `tests/test_cl1301_scheduled_drills.py`, 13 collected. Against HEAD a29e32533, 12 plants RED
+  and 1 twin GREEN (`research/data/R-CL1301/plants_on_head.txt`). After the build, 13 passed.
+  Plant 2 runs the REAL drill on a tmp root with the live `config/system.yaml`: PASS on all four
+  legs.
+- Focused: the 99 test files naming `l_emitter`, `run_full_assurance`, `run_health_checker`,
+  `run_drift_survey`, `run_kill_drill` or `scheduled_drills`. 1,060 collected, 1,059 passed, 1
+  failed: `tests/test_f22_sixth_fold.py::test_cl644_plant_a_timeout_names_its_reason`. That red
+  is ENV: its own tmp-repo `git commit` exits 128 under `-n 6` load, it reads `order_freshness`
+  (untouched), and it passes alone.
+- `tests/test_cl1029_nightly_phases.py` passes: the new nightly lines add no numbered step.
+
+**The claim's ruling check was overridden** (`--no-ruling-check`). F268 carries ruling-held
+rows (CL-1120, CL-1196, CL-1464, split to F356, and CL-1559, ruled in addendum 1995 with a new
+ask owed). CL-1301's cell reads `Needs a ruling: no`, and this build touches none of those rows.
+
+**LEFTOVERS.** No health question grades the drill. A drill that stops firing again, or FAILS,
+shows on the nightly's line and the L calendar but turns nothing AMBER. It is a candidate fault
+row, to be drafted through the door (W5).
+
+RULINGS: none asked; none outstanding for CL-1301.
+
+FILES. Build 61911de7: `adaptive_apex/health/scheduled_drills.py` (new),
+`adaptive_apex/reporting/l_emitter.py`, `scripts/run_health_checker.py`,
+`scripts/run_full_assurance.py`, `scripts/run_drift_survey.py`,
+`tests/test_cl1301_scheduled_drills.py` (new), `research/R-CL1301-kill-drill-schedule.md` (new),
+`research/data/R-CL1301/plants_on_head.txt` (new). This commit: `MILESTONE_LEDGER.md` (this
+addendum).
