@@ -4420,6 +4420,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a research-only import with no declaration route outside the release
     # lock (the census and the lock share roots)
     "CL-1654": "K05",
+    # T2 holds the account lock through its fill wait, so a bar order behind
+    # it is lost
+    "CL-1655": "K00:venue",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

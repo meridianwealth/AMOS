@@ -1,0 +1,16 @@
+{
+ "fault": "**[LIVE]** T2 holds the venue account lock through its whole fill wait, not only its send: `_live_order` acquires the lock, sends, then polls `_await_fill` for up to `FILL_WAIT_S` (30 s) before releasing it, while a bar-loop order is only sendable until decision + 8 s (Kraken's deadline). So a bar order (an exit included) that arrives during a T2 fill wait is lost however long it waits: simulated, 47.8% to 48.0% of bar orders arriving behind a T2 hold, under every honest wait rule",
+ "where": "`scripts/t2_live_run.py` (`_live_order`: `lock.acquire` to `lock.release` in its `finally`, around `_live_order_held`, which sends and then calls `_await_fill`), `adaptive_apex/runtime/account_lock.py` (the per-order use), `scripts/loop_bars.py` (`send`)",
+ "today": "`_live_order` takes `account_lock.AccountLock(venue, ...)`, calls `_live_order_held` (send, then `_await_fill` polling every `FILL_POLL_S` up to `FILL_WAIT_S`), and releases only in `finally`; the bar loop's IOC carries `deadline_epoch` = decision + `DEADLINE_SECONDS` (10 s), and Kraken requires a deadline at least now + 2 s",
+ "evidence": "measured 2026-12-24 by session A3 under R-CL1334-1 (research/R-CL1334-1-account-lock-wait.md sections 5, 9 and 10): gate scripts/mc_cl1334_1_lock_wait.py, three runs, the bar-behind-T2 pair loses 28,704 to 28,773 of 60,000 under the recommended O2' and every arm that does not send dead; Kraken AddOrder `deadline` read in full (sha256 42a0c28be861). Population today: 0 live orders",
+ "why": "an exit the bar loop calls for is the order that must go; a lock held for a fill read, which sends nothing, should not cost it, and no wait can recover it (the cure is a narrower hold: release after the send, re-take for the settle, with CL-1501's cash check at the send already covering the race)",
+ "owner": "eng",
+ "needs_ruling": "**YES** — it changes when a live order holds and releases the venue account lock (a live-order kind, as R-CL1334-1 was)",
+ "fault_class": "K00:venue",
+ "class_comment": "T2 holds the account lock through its fill wait, so a bar order behind it is lost",
+ "owner_module": "scripts/t2_live_run.py",
+ "cluster": "F268-LIVE-ORDER-PATH-RESIDUE",
+ "break_tests": {
+  "F101-SIZER-OMITS-DEPLOYED-FLAT": "unrelated: that break test replayed the T2 sizer's deployed flat into fill charges; this fault is the account lock's hold window across the fill wait, which no sizing check reads"
+ }
+}
