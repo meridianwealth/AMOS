@@ -276,3 +276,43 @@ results go in a section of their own.
 what the test reads; Fonte's limit) and the gate's K1, K2 and K4 agree that C1 closes the selection gap at a cost of
 about 2 s per commit. They DISAGREE on readiness: the budget leg (K3) had no held-out data, so the recommendation
 stands untested on its cost in probes, and R-CL1103-2 is not READY to build or present.
+
+## 7. Step 4, second gate: pre-registration of K3' (committed alone, before its gate)
+
+Section 6's K3 stands as recorded (FAILED, empty population). K3' is a NEW criterion on a NEW population, written
+before any run of it, so the budget leg is measured rather than assumed. Nothing is built in between.
+
+**Gate:** `scripts/mc_r_cl1103_2_k3_windows.py`, committed ALONE after this section and before any scored run. It
+pins, besides section 5's four blobs:
+- `adaptive_apex/governance/red_cause_probe.py` at blob fdb0da14adf9c3fe98bb35909c4d1b021f6f4883
+- `adaptive_apex/governance/assignments.py` at blob 7448f7098481d6e6c6dd0d9a75992a4f0431dd5f
+
+**Population W', fixed now.** Every distinct (run file, red file) of a `RED CAUSE` test record in
+`data/governance/close_runs/*-run*.txt` labelled UNKNOWN with NO candidate list, whose red file is one of the nine
+file-reading tests named in this note: `test_cl1104_scheduled_store_writes`, `test_decline_staleness`,
+`test_single_history_channel`, `test_f199_stepping_view`, `test_cl1382_capability_inlet`, `test_cl1441_bare_key`,
+`test_cl853_tool_console_utf8`, `test_cl807_cache_pair_and_staleness`, `test_f200_append_census`.
+
+**The window, reconstructed as the finder builds it.** From the run file: the cluster, the session and the pinned
+HEAD of its `HANDOFF CHECK <cluster> (session <S>, HEAD <sha>)` line, and the run's instant from its file name. The
+hand-out day is the newest board hand (`assignments.load` over the live tree, read-only) of that cluster to that
+session handed on or before the run's day. Code events: `red_cause_probe.history(repo, head, day_start(handed_on),
+"code")`. Vault events: the vault's first-parent commits with commit time from the hand-out day's start to the
+run's instant (the vault head of the time is not in the run file; a stated approximation). A window whose cluster,
+session, head or hand cannot be read is COUNTED as unreadable and excluded, and the count is reported.
+
+**The arms, as in section 5.** For each window, n = (code events whose WIDE, resp. NARROW, selection holds the red
+file) + (vault events), and the head is counted once if not selected (`ending_at_head`). Probes needed =
+`red_cause.probes_needed(n)`.
+
+**Criteria, fixed now:**
+- **K3'a (budget).** The share of readable W' windows whose WIDE probes needed is at most `MAX_PROBES` = 14 is at
+  least 0.90 (the bar of K3, unchanged).
+- **K3'b (materiality).** WIDE selects at least one code commit for the red file in at least 0.90 of readable
+  windows (a window whose red was turned by a code commit must offer one); NARROW's share is reported beside it.
+- **K3'c (coverage of the population).** At most 0.25 of W' is unreadable; above that the result is reported and
+  not scored (the reconstruction failed, not C1).
+
+**Randomness.** None. The R24 literal lists a fixed seed only so the ratchet has a fixed run; no draw uses it.
+A failed K3'a or K3'b is recorded as found and C1 does not land; K3'c failing records the reconstruction as the
+finding.
