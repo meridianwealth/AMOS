@@ -135913,3 +135913,86 @@ RULINGS: PROVISIONAL R-CL1580-1 (the 1.0 s allowance reuses SKEW_TOLERANCE_S), s
 Tests: tests/test_cl1580_pipeline_threads_gate_clock.py 8 collected, 8 passed; with tests/test_cl800_venue_identity.py 19 collected, 19 passed; focused: 868 collected, 868 passed.
 
 FILES. `adaptive_apex/runtime/pipeline.py` (`RuntimePipeline.__init__` `clock=`, new `_gate_now`, `observe`, `process_market_event`); `adaptive_apex/runtime/live_bot.py` (`LiveBot.__init__`, the default pipeline); `tests/test_cl1580_pipeline_threads_gate_clock.py` (new); `research/R-CL1580-pipeline-threads-gate-clock.md` (new); `research/cl1580/`; `research/cl1540/` (CL-1540's landing records and settle helper); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1580's Status cell).
+
+## Addendum 2075 — F294 / CL-1284 BUILT: a SEEDED order's closure re-probe now reads the seed tonight's receipt ran on; a memorised or seedless re-probe waits instead of closing, and a run-day-shaped original seed no longer crashes the night (session A10, worktree wt-A10; 2026-12-24)
+
+**Context.** Session A10, F294-CLOSURE-REPROBE-UNEXECUTED, dispatched from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"). `scripts/fix_loop.py take CL-1284` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row. The drill's sections are in `research/R-CL1284-closure-reprobe.md`. Built on 10d039ce4.
+
+**ROUTE (R4).** `adaptive_apex/health/closure_chain.py` CLOSE branch, base: *"reprobe=lambda _seed, g=green: g, fresh_seed=fresh_seed,"* with `fresh_seed = int(run_on[:10].replace("-", ""))`, and the record *"fresh seed {fresh_seed}"* for a seeded order.
+- Step 2, the module's own docstring, declares the design: *"Mechanical findings come from record checks with seed None"*. That answers the claim for SEEDLESS orders, whose record says "seedless probe" in words.
+- Step 3, the provenance's scope: the premise lapsed on 2026-10-03, when I14 HC-DRILL-REAL made component 17's drill a seeded receipt.
+- By clause (c) the claim SURVIVES for seeded orders. It is narrower than the row reads.
+
+**THE GAP (R3).** A seeded order's close never read the seed its re-probe ran on. Today, in its absence, the close:
+- (a) writes a run-day seed no test used;
+- (b) closes on a receipt that re-ran the ORIGINAL seed (a memorised fix);
+- (c) closes on a seedless receipt;
+- (d) raises `ControllerMisuse` inside `advance_all` when the original seed equals the run-day integer, costing every order its night.
+
+**MEASURED (read-only, live tree, 2026-12-24; `research/data/R-CL1284/live_store_measure.txt`).**
+- findings.jsonl: 1,563 rows; 1 seeded (F-MECH-CORRECT-Q17.C1.drill, seed 1791250201).
+- closure_chain.jsonl: 1,524 orders; 0 carry `original_seed`. The seeded order's id WO-2026-10-04-0010 was minted twice and is shadowed by the other finding: CL-294, which affects 76 of 1,525 ids.
+- harness_ledger.jsonl: seeded receipts Q17.C1.drill 116 and Q50.C1 116. Q17.C1.drill ran on 115 distinct seeds: **seed 20260907 ran on both 2026-09-05 and 2026-09-07**, and September's seeds were date-shaped.
+- closure_acts.jsonl: 1 CLOSE ever, seedless, and its record is honest.
+- Exposure today: dormant. It is live the day CL-294 stops shadowing.
+
+**BUILT.** `adaptive_apex/health/closure_chain.py`:
+- `receipt_seeds`: the seed each question's last receipt of the night carried.
+- `reprobe_of`, H39(a)'s re-probe:
+  - seedless order: unchanged;
+  - seeded order: the fresh seeds are tonight's receipt seeds, named per question beside the original in the closure record;
+  - a seedless receipt, or one on the original seed: the close waits PENDING with ONE AMBER `H39.reprobe_unexecuted.<order>` receipt per act per night;
+  - the callback accepts only a seed a receipt carried.
+
+  A fresh-seeded RED and a silent night reopen exactly as before. The docstring carries a dated correction; its original text stands.
+
+**What the mechanism does that the check does not require:**
+- It refuses a memorised seed BEFORE the controller raises, so one order cannot cost the rest their night.
+- An unexecuted re-probe is a recorded wait: never a close, and never a false reopen, because no probe ran to fail.
+- Every question's seed is named in the record.
+
+**SIMULATION.** `scripts/mc_cl1284_closure_reprobe.py`.
+- Setup: R24 literal; the shipped `advance_all` in a temporary health root per world; 300 worlds per seed; seeds 1284, 20261224 and fresh 77125. Records in `research/data/R-CL1284/`.
+- Shipped arm, GREEN on every seed:
+  - I1 memorised fix closed: 0 / 143, 0 / 145, 0 / 163.
+  - I2 honest record: 87/87, 73/73, 74/74.
+  - I3 crashes: 0.
+  - I4 GOOD fix closed: 113/113, 105/105, 102/102.
+- Plants:
+  - `--plant-blind` (the base): I1 45/134 and 23/134, I2 0, I3 33 and 29 crashes. RED.
+  - `--plant-unchecked`: I1 54/143 and 34/145. RED.
+- Cost, stated: a GOOD fix under a pinned nightly seed never closes (0 of 44, 0 of 50). That is by design (H9), and the AMBER says why.
+- Disclosed: run 1's I2 reading counted a truly named ORIGINAL seed of 20260922 as dishonest. It was narrowed to the fresh-seed field before any figure was recorded; the invariant's words are unchanged, and the run-1 files are kept (`run1_*.txt`).
+
+**PROOF.**
+- `tests/test_f294_closure_reprobe.py`, 7 collected: 4 RED plants and 3 GREEN twins on the base 10d039ce4 (`research/data/R-CL1284/plants_on_10d039ce4.txt`); 7 passed built.
+  - Plants: `test_plant_the_closure_record_names_the_seed_tonights_receipt_ran_on`, `test_plant_a_memorised_seed_does_not_close`, `test_plant_a_seedless_receipt_does_not_close_a_seeded_order`, `test_plant_an_original_seed_equal_to_the_run_day_does_not_crash_the_night`.
+  - Twins: `test_twin_a_seedless_order_closes_on_tonights_fresh_run`, `test_twin_a_fresh_seeded_red_is_a_false_closure_caught`, `test_twin_a_silent_night_is_a_false_closure_caught`.
+- `tests/test_closure_chain.py`: 22 collected, 22 passed.
+- Focused (`tools/suite_time.py focused --run`, test-select-5 direct, 11 test files for 3 changed paths, loop and store-write census added): 150 collected, 149 passed, 1 failed; live lane 1 collected, 1 passed (`research/data/R-CL1284/focused.txt`).
+  - The red is a PEER's, not mine: `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery` reads *"('alerts', ['adaptive_apex/governance/release.py'])"*.
+  - This build adds no import (`git diff` shows no `+import` line), and `closure_chain.py` is not on the alerts path. The newest commit touching `governance/release.py` is e0cd9de5d (A9, F108).
+  - Reported to amos-assistant for its fault row.
+
+**Research** (full text through a research leg's HTML extractor, partial reads; note section 7).
+- Yu et al., arXiv 1810.10614 (A): a patch can fix *"only for the input point specified in this specific failing test"*; 26 of 42 overfit.
+- Ahmed et al., arXiv 2511.16858 (A, preprint): held-out overfitting of 21.8–33.0%.
+- Gruber et al., arXiv 2101.09077 (A): randomness APIs are a main cause of non-order flakiness.
+- ARGUING THE OTHER WAY: the Hypothesis API reference (B, the maintainers' own tool) says pin the failing input and run fresh randomness nightly. Reconciled: the chain's pinning-test act holds the pinned half, and H39(a) the fresh half.
+- NOT USED (the PDF did not decode): Smith et al. 2015, Claessen & Hughes 2000, Luo et al. 2014. Asked for through amos-assistant.
+- The decision rests on H39(a) and H9 as ratified.
+
+**Classification.** Engineering.
+- Health-checker code only: no money, venue order, universe, compliance, amendment, append-only rewrite or external send.
+- No new number in a decision path.
+
+**LIMITS.**
+- LIMIT — CL-294 hides the one seeded order, so the fix is exercised by plants and the gate only, until CL-294 lands.
+- LIMIT — no gate world has two seeded questions on one order. That path is covered by the code reading only.
+- LIMIT — `adaptive_apex/health/full_assurance.py`'s comment still says "the seedless re-probe". It is in a file this build did not claim; the correction is in `closure_chain.py`'s docstring.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/health/closure_chain.py`; `tests/test_f294_closure_reprobe.py` (new); `scripts/mc_cl1284_closure_reprobe.py` (new); `research/R-CL1284-closure-reprobe.md` (new); `research/data/R-CL1284/`; vault `05-build/open-items.md` (CL-1284 cell); `MILESTONE_LEDGER.md` (this addendum).

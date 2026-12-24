@@ -46,6 +46,20 @@ WHAT THIS MODULE DOES THAT THE CHECK DOES NOT REQUIRE:
     fresh RUN — every question id must carry a GREEN receipt tonight, a
     missing receipt is NOT green (never a silent pass), and the closure
     record says "seedless probe" in words.
+    *Dated correction, 2026-12-24 (F294 / CL-1284, session A10):* "record
+    checks with seed None" stopped being the whole of it on 2026-10-03,
+    when I14 HC-DRILL-REAL made component 17's drill a SEEDED receipt
+    (Q17.C1.drill; Q50.C1 is seeded too), and the CLOSE branch went on
+    handing the controller `reprobe=lambda _seed, g=green: g` with
+    `fresh_seed = int(run_on)`: the seed reached no test, and a seeded
+    order's record read "fresh seed <the run day>". A SEEDED order's
+    re-probe is now tonight's seeded run, read from tonight's receipts
+    (`reprobe_of`): the seed each receipt carried is the fresh seed and is
+    named in the record; a seedless receipt or one carrying the ORIGINAL
+    seed (a memorised seed) is not a fresh-seed re-probe, so the close
+    waits PENDING with an AMBER `H39.reprobe_unexecuted` receipt — it is
+    neither a close nor a false closure, because no probe ran to fail; a
+    fresh-seeded RED or a silent night reopens exactly as before.
   * EVERY CLOSE WRITES THREE LEDGERS: the work-order stream (a CLOSED
     row, closed_by = the git or page evidence), the runbook vindication
     ledger (did the cited entry's fix class resolve it — H15), and the
@@ -227,6 +241,64 @@ def all_green(day: Dict[str, str], qids: Sequence[str]) -> bool:
     green — a silent pass is the defect this whole chain exists to
     refuse."""
     return bool(qids) and all(day.get(q) == "GREEN" for q in qids)
+
+
+def receipt_seeds(ledger_rows: Iterable, qids: Sequence[str], run_on: str) -> Dict[str, Optional[int]]:
+    """{qid: the seed its LAST receipt of run_on carried}, for the qids that
+    have a receipt that day. A receipt without a seed maps to None."""
+    out: Dict[str, Optional[int]] = {}
+    want = set(qids)
+    for r in ledger_rows:
+        q = r.question_id if hasattr(r, "question_id") else r.get("question_id")
+        d = r.run_on if hasattr(r, "run_on") else r.get("run_on")
+        if q in want and str(d) == run_on:
+            s = r.seed if hasattr(r, "seed") else r.get("seed")
+            out[q] = None if s is None else int(s)
+    return out
+
+
+def reprobe_of(original_seed: Optional[int], qids: Sequence[str], green: bool,
+               seeds: Dict[str, Optional[int]], run_on: str):
+    """H39(a)'s re-probe for one CLOSE act (F294 / CL-1284). Returns
+    (fresh_seed, reprobe, probe_line, unexecuted): `unexecuted` is None
+    when the re-probe is honest to hand the controller, else the reason
+    the close must wait.
+
+    A SEEDLESS order (its finding carried no seed): the re-probe is
+    tonight's fresh run of its questions; the controller compares no seed,
+    so the run-day integer stands as the label it always was.
+
+    A SEEDED order: the fresh seeds are the seeds tonight's receipts ran
+    on, one per question. Every question with a receipt tonight must carry
+    a seed and none may equal the original (H9 applied to closure: a fix
+    can memorise a seed); otherwise the seeded probe did not re-run and
+    the close waits. A question with NO receipt tonight is silence, which
+    `green` already reads as not green, so the controller reopens as it
+    always has. The callback answers only for a seed a receipt carried."""
+    if original_seed is None:
+        fresh = int(run_on[:10].replace("-", ""))
+        line = ("seedless probe: the re-probe is tonight's fresh run of "
+                f"{list(qids)} (all GREEN on {run_on})")
+        return fresh, (lambda _seed, g=green: g), line, None
+    present = {q: s for q, s in seeds.items() if q in set(qids)}
+    unseeded = sorted(q for q, s in present.items() if s is None)
+    if unseeded:
+        return None, None, "", (f"tonight's receipt for {unseeded} carries no seed: the seeded "
+                                f"probe (original seed {original_seed}) did not re-run")
+    memorised = sorted(q for q, s in present.items() if s == original_seed)
+    if memorised:
+        return None, None, "", (f"tonight's receipt for {memorised} ran on the original seed "
+                                f"{original_seed}: a memorised seed is not a fresh-seed "
+                                "re-probe (H9 applied to closure)")
+    if not present:
+        # silence on every question: the controller's own reading (not green)
+        fresh = original_seed + 1
+        return fresh, (lambda _seed: False), "", None
+    ran_on = set(present.values())
+    fresh = present[sorted(present)[0]]
+    line = (f"fresh seed(s) {dict(sorted(present.items()))}: the seeds tonight's receipts "
+            f"ran on (original seed {original_seed}); all GREEN on {run_on}")
+    return fresh, (lambda seed, g=green, ok=frozenset(ran_on): g and seed in ok), line, None
 
 
 def green_days_after(days: Dict[str, Dict[str, str]], qids: Sequence[str],
@@ -448,6 +520,7 @@ def advance_all(run_on: str, *, health_root: str = HEALTH_DATA_DIR,
             refused = dict(row.get("acts_refused") or {})
         days = question_days(ledger_rows, qids)
         pending: List[str] = []
+        unexecuted_noted: set = set()
         closed_now = False
 
         def _try_acts() -> bool:
@@ -543,21 +616,32 @@ def advance_all(run_on: str, *, health_root: str = HEALTH_DATA_DIR,
                     cf = Counterfactual(**act["counterfactual"]) if act.get("counterfactual") else None
                     tonight = days.get(run_on, {})
                     green = all_green(tonight, qids)
-                    fresh_seed = int(run_on[:10].replace("-", ""))
+                    fresh_seed, reprobe, probe_line, unexecuted = reprobe_of(
+                        order.original_seed, qids, green,
+                        receipt_seeds(ledger_rows, qids, run_on), run_on)
+                    if unexecuted:
+                        # F294 / CL-1284: no fresh-seeded probe ran, so there is
+                        # nothing to close on and nothing that failed; wait.
+                        pending.append(aid)
+                        if aid in unexecuted_noted:
+                            continue
+                        unexecuted_noted.add(aid)
+                        receipts.append(capability_receipt(
+                            run_on=run_on, question_id=f"H39.reprobe_unexecuted.{oid}",
+                            outcome="AMBER", detail=(f"{oid}: CLOSE act {aid} waits — "
+                                                     f"{unexecuted}; re-tried every night"),
+                            inputs_note=f"questions {qids}; H39(a)"))
+                        continue
                     chart = chart_position(findings, order.finding_class, run_on)
-                    seedless = order.original_seed is None
                     final, rs, note = close_with_certificate(
                         order, run_on, certificate=cert, counterfactual=cf,
                         materiality=str(act.get("materiality", "M1")),
-                        reprobe=lambda _seed, g=green: g, fresh_seed=fresh_seed,
+                        reprobe=reprobe, fresh_seed=fresh_seed,
                         class_chart_position=chart)
                     receipts.extend(rs)
                     if final == "CLOSED":
                         order.closure_record = dict(order.closure_record or {})
-                        order.closure_record["probe"] = (
-                            "seedless probe: the re-probe is tonight's fresh run of "
-                            f"{qids} (all GREEN on {run_on})" if seedless else
-                            f"fresh seed {fresh_seed}")
+                        order.closure_record["probe"] = probe_line
                         order.closure_record["certificate"] = cert_d
                         order.closure_record["prediction_scored"] = note
                         closed_now = True

@@ -1,0 +1,5 @@
+FAILED tests/test_f294_closure_reprobe.py::test_plant_the_closure_record_names_the_seed_tonights_receipt_ran_on
+FAILED tests/test_f294_closure_reprobe.py::test_plant_a_memorised_seed_does_not_close
+FAILED tests/test_f294_closure_reprobe.py::test_plant_a_seedless_receipt_does_not_close_a_seeded_order
+FAILED tests/test_f294_closure_reprobe.py::test_plant_an_original_seed_equal_to_the_run_day_does_not_crash_the_night
+4 failed, 3 passed in 1.84s

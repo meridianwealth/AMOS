@@ -1,0 +1,2 @@
+{"I2_honest": 0.8378, "I4_good_closed": 1.0, "crash": 0, "fixed_good": 35, "fixed_good_closed": 0, "good_due": 102, "good_due_closed": 102, "memo": 163, "memo_closed": 0, "plant": "none", "seed": 77125, "seeded_closed": 74, "seeded_closed_honest": 62, "verdict": {"I1": "GREEN", "I2": "RED", "I3": "GREEN", "I4": "GREEN"}, "worlds": 300}
+GATE RED

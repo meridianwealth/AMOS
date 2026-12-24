@@ -1,0 +1,33 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 48%]
+....................................................................F... [ 96%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+___________ test_plant_no_standing_loop_reaches_the_close_machinery ___________
+[gw9] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_plant_no_standing_loop_reaches_the_close_machinery():
+        """RED on 9d98ae2e: `disk_space` imported estate_copies (a release estate's maker) to READ a census, and with
+        it scratch.make_root's write. Read by the census's own `loop_reach`, the walker F98 reads."""
+        from adaptive_apex.governance import store_write_census as C
+        loops = C.loop_scripts(REPO)
+        for name in ("alerts", "executor"):
+            files, _ = C.loop_reach(loops[name], REPO)
+>           assert not (set(files) & CLOSE_ALL), (name, sorted(set(files) & CLOSE_ALL))
+E           AssertionError: ('alerts', ['adaptive_apex/governance/release.py'])
+E           assert not ({'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...} & {'adaptive_apex/governance/estate_copies.py', 'adaptive_apex/governance/handoff_check.py', 'adaptive_apex/governance/r...e_apex/governance/release.py', 'adaptive_apex/governance/release_gates.py', 'adaptive_apex/governance/scratch.py', ...})
+E            +  where {'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...} = set({'adaptive_apex/__init__.py', 'adaptive_apex/alerts/__init__.py', 'adaptive_apex/alerts/activity.py', 'adaptive_apex/alerts/ask.py', 'adaptive_apex/alerts/ask_plants.py', 'adaptive_apex/alerts/content.py', ...})
+
+tests\test_cl731_loop_reach.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery
+1 failed, 149 passed in 422.72s (0:07:02)
+focused (test-select-5 direct): 11 test file(s) for 3 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/health/closure_chain.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/health/closure_chain.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 1 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 1 collected, 1 passed (sealed, read-only, snapshot 760cfc09c570, 2.5 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

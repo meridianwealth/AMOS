@@ -1,0 +1,3 @@
+{"I2_honest": 0.0, "I4_good_closed": 1.0, "crash": 33, "fixed_good": 32, "fixed_good_closed": 32, "good_due": 101, "good_due_closed": 101, "memo": 134, "memo_closed": 45, "plant": "blind", "seed": 1284, "seeded_closed": 152, "seeded_closed_honest": 0, "verdict": {"I1": "RED", "I2": "RED", "I3": "RED", "I4": "GREEN"}, "worlds": 300}
+{"I2_honest": 0.0, "I4_good_closed": 1.0, "crash": 29, "fixed_good": 43, "fixed_good_closed": 43, "good_due": 94, "good_due_closed": 94, "memo": 134, "memo_closed": 23, "plant": "blind", "seed": 20261224, "seeded_closed": 128, "seeded_closed_honest": 0, "verdict": {"I1": "RED", "I2": "RED", "I3": "RED", "I4": "GREEN"}, "worlds": 300}
+GATE RED

@@ -1,0 +1,7 @@
+measured 2026-12-24 ~23:5xZ over C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/health (read only)
+findings.jsonl rows 1563; seeded 1: [('F-MECH-CORRECT-Q17.C1.drill', 1791250201, '2026-10-04')]
+closure_chain.jsonl orders 1524; states {'DIAGNOSED': 1521, 'CLOSED': 1, 'REMEDIATION_DETERMINED': 2}; original_seed set 0
+work_orders.jsonl ids 1525; ids carrying >1 finding set 76 (CL-294); WO-2026-10-04-0010 carries [('F-CAP-adaptive_apex_health_order_freshness.py',), ('F-MECH-CORRECT-Q17.C1.drill',)]; chain row for it is F-CAP-adaptive_apex_health_order_freshness.py
+harness_ledger.jsonl rows 93894; seeded receipts by question {'Q50.C1': 116, 'Q17.C1.drill': 116, 'H39.close.WO-2026-09-05-0004': 1}; Q17.C1.drill receipts 116, distinct seeds 115, repeated [('2026-09-05', 20260907, 'GREEN'), ('2026-09-07', 20260907, 'GREEN')]; last ('2026-12-24', 1798079402, 'RED'); first ('2026-09-04', 20260904, 'GREEN')
+closure_acts.jsonl acts 16; by kind {'ADVANCE': 12, 'CLOSE': 1, 'RECLASSIFY': 3}; CLOSE [('WO-2026-09-05-0004', '2026-09-19')]
+the one CLOSED order WO-2026-09-05-0004 probe: seedless probe: the re-probe is tonight's fresh run of ['Q31.C1'] (all GREEN on 2026-09-22)
