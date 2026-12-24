@@ -134413,3 +134413,16 @@ LEFTOVERS:
 - the planted-world learning test — `CL-1652`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2041 — R-CL1676-1 (CL-1676) RULED by Hussain: O5. The CL-554 suite-time replay scores the selector's arm and regex rules on the co-change events plus only the nightly failures that REPRODUCE (fail 3 of 3 at the later commit, pass 3 of 3 at the earlier, fresh interleaved sealed processes); every non-reproducing event is written into the record and the event set is pinned (F139, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A14's four-step note `research/R-CL1676-1-replay-population.md`, READY on `tools/ask_readiness.py` (e41bd456; gate `scripts/mc_cl1676_round3.py`, prereg 549ec06f). Put to him in plain words: the replay counts every nightly failure as one the selector should have caught, many were not caused by the change (one note-only pair logged 7), and under the ruled rule the arm now reads `all`, moving every close from about 20% to about 77% of the suite; O5 counts only failures that repeat, within 0.02 of the true recall in every simulated world. He asked the caveats and the time cost and was told: minutes per replay (about 117 events x 6 runs of one test file), none on closes; a repeated failure is not proof of cause (about 1.25 non-caused events per world survive in the model); an intermittent real bug may not repeat (Luo 2014: 24% of flaky fixes were real bugs), so every dropped event is recorded; a non-code change can cause a failure if a test reads it; the model cannot separate O5 from O2'; the 3 reruns are from the literature (Gruber 2021), not tuned. He asked whether one failure crashes or finishes a close and was told the replay judges the selector only and never runs inside a close, and that a close's own check T is unchanged. He asked which replay it is and was told `scripts/mc_cl554_suite_time.py --replay`, run when the selector version changes and as a release gate, deciding TS.ARM. His answer, verbatim: "okay approved."*
+
+RULINGS: R-CL1676-1 (CL-1676) — RULED by Hussain, 2026-12-24: *"okay approved."* (O5 as the note states it; CL-554's R-SUITE-TIME population amended by the 46.3 route to co-change events plus reproducing nightly failures; non-reproducing events recorded with their runs and never silently dropped; the event set pinned; TS.ARM and HC.REGEX_RETIRED re-read under the new population.)
+
+**Basis.** The 3-of-3 rerun count is primary-source cited (Gruber, Lukasczyk, Kroiss, Fraser 2021, section IV-C), not tuned on our data.
+
+LEFTOVERS:
+- build the O5 reproduction leg in `scripts/mc_cl554_suite_time.py` (sealed reruns) and re-run the replay at test-select-5 — `CL-1676`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
