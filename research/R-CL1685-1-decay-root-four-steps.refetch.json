@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "note": "research/R-CL1685-1-decay-root-four-steps.md",
+ "rows": [
+  {
+   "key": "0c256a847700fac0",
+   "url": "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x",
+   "verdict": "UNFETCHABLE",
+   "why": "Row has no URL or quote to check",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "2ed4ca40c45e4838",
+   "url": "https://r.jina.ai/https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; later pages unread",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "3827b366e36eeea3",
+   "url": "https://doi.org/10.1093/rfs/hhs066",
+   "verdict": "UNFETCHABLE",
+   "why": "Row has no URL or quote to check",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "5d6a18d0dda02c05",
+   "url": "https://doi.org/10.2469/faj.v64.n2.11",
+   "verdict": "UNFETCHABLE",
+   "why": "Row truncated; no URL or quote to check",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "6c53a06558153605",
+   "url": "https://r.jina.ai/https://down.aefweb.net/WorkingPapers/w717.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "72f9639b2a9e937a",
+   "url": "https://r.jina.ai/https://www.aqr.com/-/media/AQR/Documents/AQR-Insight-Award/2015/AllSeasons20141219pdf.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; read stopped at 100000 of 106861 chars",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "81c8c09901cbf88f",
+   "url": "https://r.jina.ai/https://fairmodel.econ.yale.edu/ec439/jpde.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary; read stopped at 100000 of 103611 chars",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "9693f10734cefdb2",
+   "url": "https://doi.org/10.1093/rapstu/raaa021",
+   "verdict": "UNFETCHABLE",
+   "why": "Row has no URL or quote to check",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "a97c1fbeb057d6d3",
+   "url": "https://doi.org/10.1016/j.jfineco.2007.02.003",
+   "verdict": "UNFETCHABLE",
+   "why": "Row has no URL or quote to check",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "cb5f8dc2834f14c4",
+   "url": "https://r.jina.ai/https://www.gwern.net/doc/economics/2016-mclean.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "d7f5731906b69147",
+   "url": "https://r.jina.ai/https://www.nasdaq.com/docs/Seasonal%20Reversals%20in%20Expected%20Stock%20Returns.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  },
+  {
+   "key": "dc3a86f90aacc082",
+   "url": "https://r.jina.ai/https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote seen only via tool summary, not verbatim text",
+   "run": "e70522d7-8a9f-4899-9096-5ada71a73d22"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e70522d7-8a9f-4899-9096-5ada71a73d22",
+   "cost_usd": 0.1440478,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 12
+  }
+ ]
+}

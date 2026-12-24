@@ -1,0 +1,31 @@
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt L: 250; P(material), DURABLE: 0.370-0.403; P(material), CROWDABLE: 0.4
+VERIFIED     git:e55f65b71                            Effect: breakout; State: SETTLED; Root: behavioural-crowdable; Scope: 
+VERIFIED     git:2be601cf2                            Pre-registered at e9e489c05 (section 4). py -3.14 scripts/mc_rcl1685_1
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt At every development length tried, up to six years of daily bars, edge
+LEAD         research/cl1685/leg_trend_breakout_2026- Effect: trend; State: CONTESTED; Root: —; Scope: Moskowitz, Ooi & Pede
+VERIFIED     data/loop_state/bg_failures.jsonl        Judged rows by market suffix, measured read-only from the same two sto
+VERIFIED     adaptive_apex/research/edge_decay.py     A SETTLED root will meet few cells, and the durability reading on them
+LEAD         research/cl1685/leg_value_reversal_seaso Effect: seasonality; State: CONTESTED; Root: —; Scope: Keloharju et al
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt Against a real 58% decline, it fires at most 12 points more often.
+LEAD         research/R-CL1685-1-decay-root-four-step No A source names 17 of the families, and for three of the five that d
+VERIFIED     data/loop_state/bg_failures.jsonl        breakout: CC 210, US 135, FOREX 59, other equity markets 32.
+LEAD         research/cl1685/leg_trend_breakout_2026- Breakout's one A source (Sullivan, Timmermann & White 1999) tested cha
+VERIFIED     adaptive_apex/research/shape_family_map. The inventory's family map (shape-family-map-2) is not changed.
+VERIFIED     adaptive_apex/research/known_knowns.py   It extends PublishedEffect, the one inventory, and it scopes the same 
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt The output is research/cl1685/gate_run1_2026-12-24.txt, three seeds (1
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt L: 1,500; P(material), DURABLE: 0.394-0.402; P(material), CROWDABLE: 0
+LEAD         research/R-CL1685-1-decay-root-four-step It does not transfer to 210 crypto rows, 59 FX rows, or US single stoc
+LEAD         research/R-CL1685-1-decay-root-four-step The 17 lab-found families keep O5's stated absence, named as "lab-foun
+VERIFIED     research/cl1685/gate_run1_2026-12-24.txt L: 750; P(material), DURABLE: 0.405-0.421; P(material), CROWDABLE: 0.4
+LEAD         research/R-CL1685-1-decay-root-four-step the three-state vocabulary and the scope rule are chosen a priori: a r
+VERIFIED     data/loop_state/bg_failures.jsonl        stretch_reversion: US 305, FOREX 160, CC 26, other equity markets 73.
+LEAD         research/R-CL1685-1-decay-root-four-step Every other row records which of these failed, and names the input. CO
+LEAD         research/R-CL1685-1-decay-root-four-step O2 (a root for all 24 families): dropped at step 2.
+VERIFIED     git:e55f65b71                            Effect: value; State: SETTLED; Root: risk-premium-semi-durable; Scope:
+LEAD         research/cl1685/leg_value_reversal_seaso Effect: short-term reversal; State: CONTESTED; Root: —; Scope: Khandan
+LEAD         research/R-CL1685-1-decay-root-four-step Four-step: step 4 of 4
+LEAD         research/R-CL1685-1-decay-root-four-step If that block records material, it is recording a flag that is about 4
+LEAD         research/R-CL1685-1-decay-root-four-step It is to be logged through the door as a residual, not fixed inside th
+VERIFIED     adaptive_apex/research/validation_shadow The judged rows' validation block already records trend(...)'s reading
+LEAD         research/R-CL1685-1-decay-root-four-step The durability COMPARISON is a stated absence everywhere, with the rea
+wrote R-CL1685-1-decay-root-four-steps.verify.json: commit it with the note

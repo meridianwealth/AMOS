@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "note": "research/R-CL1685-1-decay-root-four-steps.md",
+ "claims": [
+  {
+   "key": "025a91acc9f9cbf1",
+   "claim": "L: 250; P(material), DURABLE: 0.370-0.403; P(material), CROWDABLE: 0.420-0.437; M1 separation (≥ 0.20): +0.017 to +0.067 FAILS; M2 false finding (≤ 0.20): 0.370-0.403 FAILS; M3 (≥ 0.20): FAILS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "Every L=250 range and flag matches the gate output.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "046ec3858937e0f4",
+   "claim": "Effect: breakout; State: SETTLED; Root: behavioural-crowdable; Scope: US equity index, channel rule (Sullivan, Timmermann & White 1999)",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:e55f65b71",
+   "why": "The commit message states breakout SETTLED, behavioural-crowdable, US equity index (Sullivan et al. 1999).",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "0cbe8d47f3788d73",
+   "claim": "Pre-registered at e9e489c05 (section 4). py -3.14 scripts/mc_rcl1685_1_durability_power.py --seed 7319 at gate 2be601cf2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:2be601cf2",
+   "why": "The prereg commit e9e489c05 and gate commit exist, and the gate output includes seed 7319.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "29044ca136e744bd",
+   "claim": "At every development length tried, up to six years of daily bars, edge_decay.trend's material flag fires on about 40% of cells whose edge never decayed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "DURABLE P(material) is 0.370-0.421 at all lengths; 1500 bars is about six years.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "Step 4 results section exists only in the note",
+   "run": "96fa2716-6dc9-45f9-a00c-5355615447ab"
+  },
+  {
+   "key": "3d387e01163e9871",
+   "claim": "Effect: trend; State: CONTESTED; Root: —; Scope: Moskowitz, Ooi & Pedersen 2012 against Huang et al. 2020",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1685/leg_trend_breakout_2026-12-24.md",
+   "why": "Trend CONTESTED is in the commit message; the named papers are only in the research leg.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "3fe630db43abb4b9",
+   "claim": "Judged rows by market suffix, measured read-only from the same two stores on 2026-12-24:",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_failures.jsonl",
+   "why": "Counts by suffix recomputed from the two stores; the market labels are right.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "45b8d0d8b70febf4",
+   "claim": "A SETTLED root will meet few cells, and the durability reading on them is a slope through at most a handful of sub-periods. edge_decay.MIN_SUBPERIODS (3) refuses a slope below its floor, and the reading records rather than gates.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/edge_decay.py",
+   "why": "MIN_SUBPERIODS = 3 and the refusal below it are in the code; 'records rather than gates' was not checked.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "5881861cf27fb583",
+   "claim": "If that block records material, it is recording a flag that is about 40% noise at these lengths.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "40% figure only in note table; gate unrunnable here",
+   "run": "96fa2716-6dc9-45f9-a00c-5355615447ab"
+  },
+  {
+   "key": "5bc2bdcfcddc4c96",
+   "claim": "Effect: seasonality; State: CONTESTED; Root: —; Scope: Keloharju et al. 2016 against Keloharju et al. 2021",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1685/leg_value_reversal_seasonality_2026-12-24.md",
+   "why": "Seasonality CONTESTED is in the commit message; the named papers are only in the research leg.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "5fbd450feeb79328",
+   "claim": "Against a real 58% decline, it fires at most 12 points more often.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "The largest separation is +0.121, about 12 points.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "6296d3e529001cf4",
+   "claim": "No A source names 17 of the families, and for three of the five that do have sources, the A sources do not settle a root.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "The source-count claim appears only in the research note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "63c0f07dace396c7",
+   "claim": "breakout: CC 210, US 135, FOREX 59, other equity markets 32.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_failures.jsonl",
+   "why": "Total 436 and US+FOREX+CC 404 both match; the split by suffix was not run.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "810079d4680b6012",
+   "claim": "Breakout's one A source (Sullivan, Timmermann & White 1999) tested channel rules on ONE US equity INDEX (DJIA) and on S&P futures.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1685/leg_trend_breakout_2026-12-24.md",
+   "why": "The Sullivan et al. scope appears only in the research leg.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "822d8b6ca5789c6e",
+   "claim": "The inventory's family map (shape-family-map-2) is not changed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/shape_family_map.py",
+   "why": "MAP_VERSION is still shape-family-map-2.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "98622d04a3f53dbf",
+   "claim": "It extends PublishedEffect, the one inventory, and it scopes the same way as CL-1673's Citation.sample_market.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/known_knowns.py",
+   "why": "PublishedEffect exists there; sample_market exists in uu_finder.py.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "99da405bcdf28433",
+   "claim": "The output is research/cl1685/gate_run1_2026-12-24.txt, three seeds (1685, 20261224, fresh 7319), 2,000 cells per (world, L).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "The file exists with seeds 1685, 20261224 and 7319 as claimed.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "9f609322ad02d4cd",
+   "claim": "L: 1,500; P(material), DURABLE: 0.394-0.402; P(material), CROWDABLE: 0.491-0.515; M1 separation (≥ 0.20): +0.089 to +0.121 FAILS; M2 false finding (≤ 0.20): 0.394-0.402 FAILS; M3 (≥ 0.20): FAILS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "Every L=1500 range and flag matches the gate output.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "a28e797dbcd9da30",
+   "claim": "It does not transfer to 210 crypto rows, 59 FX rows, or US single stocks.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "The CC, FX and US-stock counts match the stores, but the transfer judgement appears only in the note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "ab9dea24ff83e0c5",
+   "claim": "It is to be logged through the door as a residual, not fixed inside this ruling.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "Door logging stated only in note; no fault record found",
+   "run": "96fa2716-6dc9-45f9-a00c-5355615447ab"
+  },
+  {
+   "key": "ad46b94fa7e8d83e",
+   "claim": "The 17 lab-found families keep O5's stated absence, named as \"lab-found, no published effect\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "The O5 wording appears only in the research note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "da18ff7734b3d026",
+   "claim": "L: 750; P(material), DURABLE: 0.405-0.421; P(material), CROWDABLE: 0.459-0.480; M1 separation (≥ 0.20): +0.037 to +0.075 FAILS; M2 false finding (≤ 0.20): 0.405-0.421 FAILS; M3 (≥ 0.20): FAILS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1685/gate_run1_2026-12-24.txt",
+   "why": "Every L=750 range and flag matches the gate output.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "db9d2e09ebbc4ede",
+   "claim": "the three-state vocabulary and the scope rule are chosen a priori: a root predicts only for the object and market its source measured, which is Jacobs & Müller's (2020) market result applied to objects as well as markets.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "The a-priori rationale appears only in the research note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "e51cedc53fa2d76a",
+   "claim": "stretch_reversion: US 305, FOREX 160, CC 26, other equity markets 73.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/loop_state/bg_failures.jsonl",
+   "why": "US 305, FOREX 160 and CC 26 recomputed; the other-market count is 75, not 73.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "e640e6ded87ace08",
+   "claim": "The judged rows' validation block already records trend(...)'s reading (validation_shadow, line 92: t = ed.trend(list(dev_returns))).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/validation_shadow.py",
+   "why": "Line 92 calls ed.trend; block records material",
+   "run": "96fa2716-6dc9-45f9-a00c-5355615447ab"
+  },
+  {
+   "key": "ecadfdb7ffd8fc50",
+   "claim": "The durability COMPARISON is a stated absence everywhere, with the reason \"underpowered at every development length tried: separation ≤ 0.12, false-finding rate ≈ 0.40 (gate R-CL1685-1, 2be601cf2)\", until a longer window or a stronger test ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "Only the research note states this recommendation; no ledger entry",
+   "run": "96fa2716-6dc9-45f9-a00c-5355615447ab"
+  },
+  {
+   "key": "ee794a9a580086e6",
+   "claim": "Every other row records which of these failed, and names the input. CONTESTED compares as None, as contradicts_durability_claim already does for macro-regime-dependent, so a disagreement is never read as agreement.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "The design text appears only in the research note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "f798126ba8f55dd7",
+   "claim": "O2 (a root for all 24 families): dropped at step 2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1685-1-decay-root-four-steps.md",
+   "why": "O2 drop appears only in the research note.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "f937dfbff448423a",
+   "claim": "Effect: value; State: SETTLED; Root: risk-premium-semi-durable; Scope: US equities, fundamental-ratio sort (McLean & Pontiff 2016's valuation category); not stretch_reversion",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:e55f65b71",
+   "why": "The commit message states value SETTLED, risk-premium-semi-durable, and not transferring to stretch_reversion.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  },
+  {
+   "key": "fd9a692886fcb983",
+   "claim": "Effect: short-term reversal; State: CONTESTED; Root: —; Scope: Khandani & Lo 2011 (daily) against Drechsler et al. 2018 (unrefereed); Nagel 2012 UNREAD",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/cl1685/leg_value_reversal_seasonality_2026-12-24.md",
+   "why": "Reversal CONTESTED and Nagel NOT USED are in commits; the Khandani/Drechsler detail is only in the leg.",
+   "run": "3f71b3fe-a920-4c26-a596-6a2e569f2569"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "3f71b3fe-a920-4c26-a596-6a2e569f2569",
+   "cost_usd": 0.19583,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "96fa2716-6dc9-45f9-a00c-5355615447ab",
+   "cost_usd": 0.08003379999999999,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 5,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

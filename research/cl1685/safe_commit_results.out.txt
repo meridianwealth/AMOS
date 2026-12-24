@@ -1,0 +1,22 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2be601cf2
+  research/R-CL1685-1-decay-root-four-steps.md  +40 -0  from worktree
+    bytes 19,387 -> 21,884, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/gate_run1_2026-12-24.txt  +33 -0  from worktree
+    bytes 0 -> 2,107, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/safe_commit_gate.out.txt  +7 -0  from worktree
+    bytes 0 -> 857, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/safe_commit_prereg.out.txt  +15 -0  from worktree
+    bytes 0 -> 1,270, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1685-1-decay-root-four-steps.md's step headings as they land (tools/ask_readiness.py):
+    step 1: read ('1. Step 1 — each option broken alone on the stores')
+    step 2: read ('2. Step 2 — graded sources, full text, at each break')
+    step 3: read ('3. Step 3 — refine, and the recommendation')
+    pre-registration: read ('4. Step 4 — pre-registration')
+    results: read ('5. Step 4 results — run 1, recorded as found')
+    NOT READ as step 2: 'Left open for the sources (step 2)': begin the heading with 'Step 2' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+COMMITTED 4e49412346549008c51305ac4531db900641ed69 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to 4e4941234
+  shared tree research/R-CL1685-1-decay-root-four-steps.md: MERGED
+  shared tree research/cl1685/gate_run1_2026-12-24.txt: CREATED
+  shared tree research/cl1685/safe_commit_gate.out.txt: CREATED
+  shared tree research/cl1685/safe_commit_prereg.out.txt: CREATED

@@ -119,6 +119,20 @@ relied on.
 | short-term reversal (rsi_reversion) | Khandani & Lo 2011 (daily contrarian, decayed under *"increased competition"*) | crowdable, at a DAILY frequency | Drechsler et al. 2018 (unrefereed: five-day premium *"has not declined"*); Nagel 2012 NOT USED |
 | seasonality (seasonality) | Keloharju, Linnainmaa & Nyberg 2016 (risk-leaning) and 2021 (*"likely due to temporary mispricing"*) | **no single root.** The same authors read it both ways | turn-of-month decline papers NOT USED (Han, Han & Tian 2025; McConnell & Xu 2008) |
 
+*Dated addition, 2026-12-24 ~11:40Z (session A12):* the URLs each USED source was read from are listed here, so
+that `tools/refetch_check.py` re-reads the sources the table relies on, and not only the NOT USED DOIs. The
+quotes are in the two leg files.
+
+| Source | Read from (through the r.jina.ai text reader, as the legs read it) | Quote |
+|---|---|---|
+| Moskowitz, Ooi & Pedersen 2012 | https://r.jina.ai/https://fairmodel.econ.yale.edu/ec439/jpde.pdf | *"do not appear to be compensation for crash risk or tail events"* |
+| Huang, Li, Wang & Zhou 2020 | https://r.jina.ai/https://down.aefweb.net/WorkingPapers/w717.pdf | *"reveal little evidence of TSM, both in- and out-of-sample"* |
+| Sullivan, Timmermann & White 1999 | https://r.jina.ai/https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf | *"the superior performance of the best technical trading rule is not repeated"* |
+| McLean & Pontiff 2016 | https://r.jina.ai/https://www.gwern.net/doc/economics/2016-mclean.pdf | *"Valuation predictor returns have the smallest declines post-publication"* |
+| Khandani & Lo (2007 draft of JFM 2011) | https://r.jina.ai/https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf | *"increased competition"* |
+| Keloharju, Linnainmaa & Nyberg 2016 (Dec 2014 WP) | https://r.jina.ai/https://www.aqr.com/-/media/AQR/Documents/AQR-Insight-Award/2015/AllSeasons20141219pdf.pdf | *"the factors generating seasonalities are largely the same as those generating differences in average returns"* |
+| Keloharju, Linnainmaa & Nyberg 2021 (Oct 2018 draft) | https://r.jina.ai/https://www.nasdaq.com/docs/Seasonal%20Reversals%20in%20Expected%20Stock%20Returns.pdf | *"return seasonalities are likely due to temporary mispricing"* |
+
 ### At the break of O5: is "absent" honest where the sources disagree?
 
 * **Yes, and the module already has the honest value for it.** `DURABILITY_EXPECTS_DECAY["macro-regime-dependent"]`
@@ -291,7 +305,7 @@ there, and prints the fresh one.
 
 ## 5. Step 4 results — run 1, recorded as found
 
-`py -3.14 scripts/mc_rcl1685_1_durability_power.py --seed 7319` at gate 2be601cf2. The output is
+Pre-registered at e9e489c05 (section 4). `py -3.14 scripts/mc_rcl1685_1_durability_power.py --seed 7319` at gate 2be601cf2. The output is
 `research/cl1685/gate_run1_2026-12-24.txt`, three seeds (1685, 20261224, fresh 7319), 2,000 cells per (world, L).
 
 | L | P(material), DURABLE | P(material), CROWDABLE | M1 separation (≥ 0.20) | M2 false finding (≤ 0.20) | M3 (≥ 0.20) |

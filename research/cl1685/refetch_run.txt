@@ -1,0 +1,13 @@
+S01 SUMMARY-ONLY  https://r.jina.ai/https://fairmodel.econ.yale.edu/ec439/jpde.pdf  Quote seen only via tool summary; read stopped at 100000 of 103611 chars
+S02 SUMMARY-ONLY  https://r.jina.ai/https://down.aefweb.net/WorkingPapers/w717.pdf  Quote seen only via tool summary, not verbatim text
+S03 SUMMARY-ONLY  https://r.jina.ai/https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf  Quote seen only via tool summary, not verbatim text
+S04 SUMMARY-ONLY  https://r.jina.ai/https://www.gwern.net/doc/economics/2016-mclean.pdf  Quote seen only via tool summary, not verbatim text
+S05 SUMMARY-ONLY  https://r.jina.ai/https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf  Quote seen only via tool summary; later pages unread
+S06 SUMMARY-ONLY  https://r.jina.ai/https://www.aqr.com/-/media/AQR/Documents/AQR-Insight-Award/2015/AllSeasons20141219pdf.pdf  Quote seen only via tool summary; read stopped at 100000 of 106861 chars
+S07 SUMMARY-ONLY  https://r.jina.ai/https://www.nasdaq.com/docs/Seasonal%20Reversals%20in%20Expected%20Stock%20Returns.pdf  Quote seen only via tool summary, not verbatim text
+S08 UNFETCHABLE   https://doi.org/10.1093/rfs/hhs066  Row has no URL or quote to check
+S09 UNFETCHABLE   https://doi.org/10.1093/rapstu/raaa021  Row has no URL or quote to check
+S10 UNFETCHABLE   https://doi.org/10.1016/j.jfineco.2007.02.003  Row has no URL or quote to check
+S11 UNFETCHABLE   https://doi.org/10.1111/j.1540-6261.1992.tb04681.x  Row has no URL or quote to check
+S12 UNFETCHABLE   https://doi.org/10.2469/faj.v64.n2.11  Row truncated; no URL or quote to check
+wrote R-CL1685-1-decay-root-four-steps.refetch.json: commit it with the note
