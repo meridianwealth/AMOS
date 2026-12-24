@@ -4040,6 +4040,51 @@ def done_keys() -> set:
             and all(r not in live for r in c.rows)}
 
 
+def hand_rows(c: "Cluster", live: set = None) -> tuple:
+    """**CL-1683 (F238).** The rows a NEW hand of `c` carries: its open rows
+    (`open_in`) AND the rows its committed fold note alone disposes, whose close
+    is still to land (`noted_folded`, no `CL_DISPOSITION` line), in `c.rows`
+    order.
+
+    ~~the open rows alone~~: a hand is the unit `fold_note.check` judges a note
+    against (`refusals`: *"CL-n is not a row of {cluster}'s current hand"*), so a
+    re-hand that left a noted row out made the cluster's committed note refused
+    WHOLE. Check R then read every noted row open, and no note could pass both
+    readers (F22 hand #15, CL-1669, 2026-12-24). A close-only hand of a CLOSE OWED
+    cluster had no open row at all and would carry none. The noted rows are not
+    open WORK (`open_in` is unchanged): they are the rows the hand's close must
+    settle."""
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION
+    live = open_rows() if live is None else live
+    try:
+        pend = set(noted_folded()) - set(CL_DISPOSITION)
+    except Exception:                     # noqa: BLE001 - unread notes: the open rows, as before
+        pend = set()
+    return tuple(r for r in c.rows if r in live or r in pend)
+
+
+def close_owed() -> dict:
+    """**CL-1683 (F238).** cluster key -> the rows of a `done_keys` cluster that
+    rest on the committed fold note ALONE (`noted_folded`, no `CL_DISPOSITION`
+    line): built and noted, the close that settles them still to pass.
+
+    `done_keys` stays as CL-1626 made it, every row folded by check R's own
+    reading, because that is right while the close is queued. What it could not
+    say is that nothing may be queued: a close cancelled by the 2026-12-22
+    stale sweep, or a hand released without one, left 38 clusters reading done
+    and never closed (`research/data/R-SWEEPSETTLE/`). Whether a hand or a close
+    is positioned to settle them is the board's and the queue's, read by
+    `dispatcher.released_close_owed`; this is the register's half, in the same
+    view (`one_read`) as `done_keys`."""
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION
+    pend = set(noted_folded()) - set(CL_DISPOSITION)
+    if not pend:
+        return {}
+    done = done_keys()
+    return {c.key: tuple(r for r in c.rows if r in pend) for c in CLUSTERS
+            if c.key in done and any(r in pend for r in c.rows)}
+
+
 def open_in(c: "Cluster", live: set = None) -> tuple:
     """The cluster's rows that are still OPEN — the work a window is handed.
 
@@ -4733,11 +4778,19 @@ def main(argv=None) -> int:
             pending = sorted(noted_folded() - set(_disp), key=int)
             print(f"  ({len(pending)} rows read folded by their cluster's committed fold "
                   "note alone, the close's fold still to land: CL-1626)")
+            owed = close_owed()                                   # CL-1683
+            print(f"  ({len(owed)} of the {len(finished)} DONE clusters rest on such rows: each "
+                  "has a close to land; the dispatcher names CLOSE OWED those no hand or close is positioned for: CL-1683)")
         print()
+        try:                                                      # CL-1683: unread names nothing
+            owed_now = {} if notes_unread() else close_owed()
+        except Exception:                 # noqa: BLE001 - the DONE list then reads as before
+            owed_now = {}
         print("DONE — do not start a window on these:")
         for k in sorted(finished):
             rows = next(c.rows for c in CLUSTERS if c.key == k)
-            print(f"  {k:32s} {len(rows)} rows, all folded")
+            print(f"  {k:32s} {len(rows)} rows, all folded"
+                  + (f"; {len(owed_now[k])} on the fold note alone, its close to land (CL-1683)" if k in owed_now else ""))
         if not finished:
             print("  (none yet)")
         print()

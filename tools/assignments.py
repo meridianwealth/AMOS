@@ -97,12 +97,15 @@ def _report_body(path: Path) -> dict:
 
 
 def _open_rows(cluster: str):
-    from adaptive_apex.governance.handoff_check import cluster_table, live_open_rows
+    from adaptive_apex.governance.handoff_check import _tools_module, cluster_table
     c = cluster_table().get(cluster)
     if c is None:
         raise AS.AssignmentRefused(f"no cluster {cluster!r} on the board (tools/fold_clusters.py)")
-    live = live_open_rows()
-    return [f"CL-{r}" for r in c.rows if r in live]
+    # F238 / CL-1683: the open rows AND the rows its committed fold note alone disposes, so the hand's own close
+    # can pass R; ~~`live_open_rows()` alone~~ left them out and the note was refused whole (F22 hand #15)
+    fc = _tools_module("fold_clusters")
+    with fc.one_read():
+        return [f"CL-{r}" for r in fc.hand_rows(c)]
 
 
 def _park_rows(cluster: str, open_of=None):

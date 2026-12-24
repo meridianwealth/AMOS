@@ -425,6 +425,127 @@ def held_readings(state: dict, jobs: dict, open_of) -> Dict[str, Tuple[str, str]
     return out
 
 
+#: F238 / CL-1683: what a finished cluster reads when its rows are built and fold-noted but no close settled them.
+RELEASED_CLOSE_OWED = "CLOSE OWED"
+
+
+def _owed_since(hist) -> str:
+    """The date (YYYY-MM-DD) of the cluster's newest board event, or "" for a cluster never handed."""
+    if not hist:
+        return ""
+    ons = [str(e.get("on") or "")[:10] for a in hist for e in (getattr(a, "events", None) or [])]
+    ons = [o for o in ons if len(o) == 10]
+    return max(ons) if ons else str(getattr(hist[-1], "handed_on", "") or "")[:10]
+
+
+def _days(since: str, on: str) -> Optional[int]:
+    import datetime as _dt
+    try:
+        return (_dt.date.fromisoformat(on[:10]) - _dt.date.fromisoformat(since[:10])).days
+    except (TypeError, ValueError):
+        return None
+
+
+@dataclass(frozen=True)
+class OwedClose:
+    """F238 / CL-1683: one finished cluster whose close is owed and positioned nowhere (`owed_closes`)."""
+    key: str
+    rows: Tuple[str, ...]                  # "CL-n", the rows the fold note ALONE disposes
+    last: str                              # "A4 CLOSED", or "" when never handed
+    since: str                             # YYYY-MM-DD of its newest board event, or ""
+    age: Optional[int]                     # days from `since` to the threaded date, or None
+    builder: Optional[Tuple[str, str]]     # (session, hand date), `assignments.builder_from`'s
+
+    def words(self) -> str:
+        """The long form, for `pick_next`'s skipped line and `propose_batch`'s excluded line."""
+        last = f"last hand {self.last}" if self.last else "never handed"
+        if self.since:
+            last += f" {self.since}" + (f", {self.age} day{'' if self.age == 1 else 's'} ago"
+                                        if self.age is not None else "")
+        by = (f"built by {self.builder[0]} (handed {self.builder[1]})" if self.builder else
+              "no builder's report on record, so a close-only hand is refused: the coordinator routes it")
+        return (f"{RELEASED_CLOSE_OWED}: {', '.join(self.rows)} built and fold-noted, never closed ({last}, no close "
+                f"active); {by}; a close-only hand by {BATCH_WRITER} runs its close (addendum 7, CL-1683)")
+
+    def brief(self) -> str:
+        """The short form, one per cluster on `close_owed_line`."""
+        age = f"{self.age}d" if self.age is not None else (self.since or "age unread")
+        by = f"built by {self.builder[0]}" if self.builder else "NO BUILDER ON RECORD"
+        return f"{self.key} ({age}; {', '.join(self.rows)}; {by})"
+
+
+def owed_closes(owed: Dict[str, Sequence[str]], state: dict, jobs: dict,
+                builder=None, on: Optional[str] = None) -> Dict[str, OwedClose]:
+    """Pure (F238 / CL-1683). cluster -> `OwedClose`, for every cluster in `owed` (`fold_clusters.close_owed`: every
+    row folded, and some rows folded by the committed fold note ALONE, their `CL_DISPOSITION` never written) that
+    no hand holds OPEN and no close of the cluster's is QUEUED or RUNNING. Nothing is positioned to settle those
+    rows: the 2026-12-22 stale sweep cancelled their closes (R-CL1001-1 option A) or the hand was released without
+    one, and the board read the cluster `done`, so the dispatcher never offered it again and the close's checks
+    never ran on the build (38 clusters measured 2026-12-24, research/data/R-SWEEPSETTLE/).
+
+    An OPEN hand is `held_reading`'s (its own CLOSE_OWED kind); an active close is the close's. `builder(key)` is
+    `assignments.builder_from`'s (session, date) or None, named so the close-only hand (addendum 7) can be made:
+    none on record means `assignments.hand --close-only` refuses, and the words say so.
+
+    `on` (YYYY-MM-DD, threaded, never the wall clock: S8) gives the AGE, the days since the cluster's newest board
+    event (amos-assistant, 2026-12-24: a close owed must never sit unnamed, so its age is said where the
+    coordinator reads it, `close_owed_line`). None: no age."""
+    from adaptive_apex.governance import close_queue as CQ
+    active = {getattr(j, "cluster", None) for j in (jobs or {}).values()
+              if getattr(j, "state", None) in CQ.ACTIVE}
+    out: Dict[str, OwedClose] = {}
+    for key, rows in owed.items():
+        hist = state.get(key) or []
+        if (hist and hist[-1].state == "OPEN") or key in active:
+            continue
+        since = _owed_since(hist)
+        b = builder(key) if builder is not None else None
+        out[key] = OwedClose(
+            key=key, rows=tuple(f"CL-{str(r).replace('CL-', '')}" for r in sorted(rows, key=_rowkey)),
+            last=f"{hist[-1].session} {hist[-1].state}" if hist else "", since=since,
+            age=_days(since, on) if (on and since) else None,
+            builder=tuple(b) if b else None)
+    return out
+
+
+def released_close_owed(owed: Dict[str, Sequence[str]], state: dict, jobs: dict,
+                        builder=None, on: Optional[str] = None) -> Dict[str, str]:
+    """Pure (F238 / CL-1683). `owed_closes`, each as its words: what `pick_next` and `propose_batch` print."""
+    return {k: o.words() for k, o in owed_closes(owed, state, jobs, builder=builder, on=on).items()}
+
+
+def close_owed_line(owed: Dict[str, OwedClose]) -> Optional[str]:
+    """Pure (F238 / CL-1683). The ONE line the coordinator's session start prints while any cluster owes a close
+    nothing is positioned to run, each with its age, oldest first; None when none does. Asked by amos-assistant,
+    2026-12-24, so a cancelled close can never strand a build unnamed. Short per cluster, so the hook's budget
+    (`session_start.fit`) is not spent on it: 29 clusters measured 2026-12-24 read about 2,000 characters."""
+    if not owed:
+        return None
+    keys = sorted(owed, key=lambda k: (-(owed[k].age if owed[k].age is not None else -1), k))
+    return (f"{RELEASED_CLOSE_OWED} ({len(keys)}): built and fold-noted, never closed, no hand OPEN and no close "
+            f"active; for {BATCH_WRITER} to hand close-only (addendum 7, CL-1683), oldest first: "
+            + "; ".join(owed[k].brief() for k in keys))
+
+
+def read_close_owed(on: str, *, live=None, assign_root=None) -> Dict[str, OwedClose]:
+    """IO (F238 / CL-1683): `owed_closes` over the live register, board and close queue, for the start hook. `on`
+    is the caller's date (S8). Raises on an unreadable record; the hook names it in its unread list."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import close_queue as CQ
+    from adaptive_apex.governance import live_root as LR
+    live = Path(live) if live is not None else Path(LR.live_root(REPO))
+    fc = _tools_module("fold_clusters")      # CL-731: the board module, never handoff_check's
+    with fc.one_read():
+        owed_rows = fc.close_owed()
+    if not owed_rows:
+        return {}
+    state = AS.fold(AS._rows(AS.ledger_path(assign_root)))
+    jobs = CQ.fold(CQ.read(CQ.record_path(live)))
+    recs = AS.handoffs(assign_root)
+    return owed_closes(owed_rows, state, jobs, on=on,
+                       builder=lambda k: AS.builder_from(state.get(k) or [], recs, k))
+
+
 @dataclass
 class Proposal:
     """F265 / CL-1001: a DRAFT batch, never an approval: what may be put to Hussain and what is left out, why."""
@@ -438,7 +559,8 @@ def propose_batch(keys: Sequence[str], waves: Sequence[Sequence[str]], *, blocke
                   pooled: Optional[Dict[str, str]] = None, deferred: Optional[Dict[str, List[str]]] = None,
                   disputed: Optional[Dict[str, List[str]]] = None,
                   researched: Optional[Dict[str, List[str]]] = None,
-                  open_of=None, parked: Optional[Dict[str, str]] = None) -> Proposal:
+                  open_of=None, parked: Optional[Dict[str, str]] = None,
+                  owed: Optional[Dict[str, str]] = None) -> Proposal:
     """Pure (F265 / CL-1001). The batch the coordinator puts to Hussain, drafted from the register (`keys`, the
     board; `open_of`, its open rows) and `waves_view` (`waves`, `blocked`), with every cluster left out NAMED with
     its reason. Hand-drafting from assignment state left out every cluster OPEN to anyone, so 26 of 28 with a
@@ -449,15 +571,21 @@ def propose_batch(keys: Sequence[str], waves: Sequence[Sequence[str]], *, blocke
     owed). Kinds: BUILD (ready in `waves`), REOPENED, RESEARCH (ruling-blocked, no recorded note citing every open
     row), and none other. Excluded: pooled, deferred, disputed, held, researched (waiting only on rulings), and a
     cluster with no open row that is not finished. Finished clusters are counted, not listed. A cluster PARKED at
-    its release (`parked`, CL-1035) is excluded with its words until the record moves."""
+    its release (`parked`, CL-1035) is excluded with its words until the record moves. A finished cluster whose
+    close is OWED and positioned nowhere (`owed`, `released_close_owed`, F238 / CL-1683) is excluded with its
+    words, never counted finished: no build is put to him, and the coordinator sees the close it owes."""
     pooled, deferred, disputed = dict(pooled or {}), dict(deferred or {}), dict(disputed or {})
     parked = dict(parked or {})
+    owed = dict(owed or {})
     researched, finished = dict(researched or {}), set(finished)
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
     out = Proposal()
     avail = []
     for pos, key in enumerate(keys):
         rows = open_of(key) if open_of is not None else None
+        if key in owed:                                  # CL-1683: before `finished`, which it is a part of
+            out.excluded.append((key, owed[key]))
+            continue
         if key in finished:
             out.finished += 1
             continue
@@ -580,7 +708,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               disputed: Optional[Dict[str, List[str]]] = None,
               provisional: Optional[Dict[str, str]] = None,
               held_why: Optional[Dict[str, Tuple[str, str]]] = None,
-              parked: Optional[Dict[str, str]] = None) -> Pick:
+              parked: Optional[Dict[str, str]] = None,
+              owed: Optional[Dict[str, str]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -656,6 +785,7 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     disputed = dict(disputed or {})
     provisional = dict(provisional or {})
     parked = {k: w for k, w in dict(parked or {}).items() if k not in pooled}    # CL-1035: a pooling reads first
+    owed = dict(owed or {})                         # F238 / CL-1683: finished, its close owed, positioned nowhere
     prov: List[str] = []
     in_batch = set(batch.clusters)
     outside = [k for w in waves for k in w
@@ -670,6 +800,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     for pos, key in enumerate(batch.clusters):
         if key not in known:
             skipped.append((key, "not on the board"))
+        elif key in owed:                               # CL-1683: before `done`; no build to hand, a close owed
+            skipped.append((key, owed[key]))
         elif key in finished:
             skipped.append((key, "done"))
         elif key in pooled:                             # CL-911: before `held`, so a hand still OPEN is named
@@ -750,12 +882,15 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     left = [k for k in batch.clusters if k in pooled and k in known and k not in finished]   # CL-911
     waiting = [f"{k} ({parked[k]})" for k in batch.clusters if k in parked and k in known
                and k not in finished and k not in held]                                       # CL-1035
+    closes = [k for k in batch.clusters if k in owed and k in known]                          # CL-1683
     return Pick(None, skipped=skipped, outside=outside,
                 why=f"batch {batch.batch_id} has nothing left to hand"
                     + (f"; {n_res} ruling-blocked cluster(s) researched and waiting only on rulings" if n_res else "")
                     + (f"; POOLED by his ruling and waiting on his word, for {BATCH_WRITER} to put to him: "
                        f"{', '.join(left)}" if left else "")
                     + (f"; PARKED, each until the record moves: {'; '.join(waiting)}" if waiting else "")
+                    + (f"; {RELEASED_CLOSE_OWED}, built and never closed, for {BATCH_WRITER} to hand close-only "
+                       f"(addendum 7, CL-1683): {', '.join(closes)}" if closes else "")
                     + (f"; READY OUTSIDE the batch, never handed (R-CL658-1, ratified), for amos-assistant to put "
                        f"to Hussain: {', '.join(outside)}" if outside else ""))
 
@@ -1190,6 +1325,11 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     with fc.one_read():
         live_rows = fc.open_rows()
         finished = fc.done_keys()
+        try:                                                        # F238 / CL-1683: the same view as `finished`
+            owed_rows = fc.close_owed()
+        except Exception as exc:          # noqa: BLE001 - named in `unread`; such a cluster then reads done
+            owed_rows = {}
+            unread.append(f"the owed closes ({type(exc).__name__}: {exc}): a built, never-closed cluster reads done")
         try:                                                        # F238 / CL-890
             copies = copies_view(fc)
             if copies.unread:
@@ -1262,6 +1402,16 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
     # committed fold note disposes (CL-1019, check R's reading, given by the tool routes as `noted`)
     open_of = open_rows_reader(table, live_rows, fc.open_in, noted=noted, unread=unread)
     held_why = held_readings(state, jobs, open_of)
+    # F238 / CL-1683: a finished cluster whose rows rest on the fold note alone, with no hand OPEN and no close
+    # active, owes a close nothing is positioned to run; read from the same register view as `finished`
+    owed: Dict[str, str] = {}
+    try:
+        recs = AS.handoffs(assign_root) if owed_rows else []
+        owed = released_close_owed({k: v for k, v in owed_rows.items() if k in finished}, state, jobs,
+                                   builder=lambda k: AS.builder_from(state.get(k) or [], recs, k))
+    except Exception as exc:          # noqa: BLE001 - named in `unread`; such a cluster then reads done, as before
+        owed = {}
+        unread.append(f"the owed closes ({type(exc).__name__}: {exc}): a built, never-closed cluster reads done")
     # F160 / CL-1046: free and building read the SAME rows now, never the runner's stale snapshot alone
     free, why = freedom(session, state, jobs, open_of=open_of)
     # F160 / CL-1035: each release PARKED on what it waits for, standing while the record has not moved; read from
@@ -1280,7 +1430,7 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs, open_of=open_of), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
                      deferred=deferred, trading=trading, researched=researched, pooled=pooled,
-                     disputed=disputed, provisional=admitted, held_why=held_why, parked=parked)
+                     disputed=disputed, provisional=admitted, held_why=held_why, parked=parked, owed=owed)
     out = Reading(session, free, why, batch, pick, unread=unread, open_of=open_of, trading=trading,
                   trading_note=trading_note,
                   disputes=disputes)
@@ -1288,10 +1438,12 @@ def read_world(session: str, *, live=None, assign_root=None, notes=None, provisi
         out.proposal = propose_batch(list(table), waves, blocked=blocked, finished=finished, held=held_why,
                                      pooled=pooled, deferred=deferred, disputed=disputed,
                                      researched=researched if notes is not None else None, open_of=open_of,
-                                     parked=parked)
+                                     parked=parked, owed=owed)
     if pick.cluster:
         c = table[pick.cluster]
-        out.rows = [f"CL-{r}" for r in fc.open_in(c, live_rows)]
+        # F238 / CL-1683: with the rows its fold note alone disposes, so the note stays a note of this hand
+        with fc.one_read():
+            out.rows = [f"CL-{r}" for r in fc.hand_rows(c, set(live_rows))]
         claims = FC.fold(FC.load(str(live / FC.LEDGER_REL)))
         bk = set(fc.SHARED_WRITES) | {"tools/fold_clusters.py", "adaptive_apex/health/benchmark.py"}
         out.forecast = forecast(claims, session, pick.cluster, fc.claim_units(c),

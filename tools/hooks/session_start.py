@@ -313,6 +313,20 @@ def shadow_exit_lines(session, project: str, on: str) -> list:
     return SX.lines(SX.state(SX.read_rows(live, reg), SX.read_answers(live), on, reg))
 
 
+def close_owed_lines(session, project: str, on: str, reader=None) -> list:
+    """F238 / CL-1683: for amos-assistant only, ONE line naming every cluster built and fold-noted whose close is
+    owed and positioned nowhere (no hand OPEN, no close active), each with its age, and none when there is none.
+    Asked by amos-assistant, 2026-12-24, so a cancelled close can never strand a build unnamed again (38 did,
+    research/data/R-SWEEPSETTLE/). `reader(on)` is `dispatcher.read_close_owed`'s, a seam for the tests."""
+    if session != EXIT_READER:
+        return []
+    from adaptive_apex.governance import dispatcher as DSP
+    from adaptive_apex.governance import live_root
+    owed = (reader or (lambda d: DSP.read_close_owed(d, live=live_root.live_root(project))))(on)
+    line = DSP.close_owed_line(owed)
+    return [line] if line else []
+
+
 def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None,
             now=None) -> str:
     from adaptive_apex.governance import shell_law as SL
@@ -346,6 +360,10 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
             parts += shadow_exit_lines(session, project, now.date().isoformat())
         except Exception as e:              # noqa: BLE001
             unread.append(f"the shadow exits ({type(e).__name__}: {e})")
+        try:                                # F238 / CL-1683: a build whose close is owed and positioned nowhere
+            parts += close_owed_lines(session, project, now.date().isoformat())
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the owed closes ({type(e).__name__}: {e})")
     if session:
         try:                                # F148 / CL-615: where each open hand's build WAS
             parts += ["", progress_lines(session, cwd)]
