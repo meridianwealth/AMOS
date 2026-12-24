@@ -134539,3 +134539,29 @@ LEFTOVERS:
 - the re-test of R-CL1559-2 on actual entries with a holdout, and the re-presented ask — `CL-1559`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2045 — CL-1652 BUILT: creation's no-learning control WIRED at 35% of each sweep's budget, as Hussain ruled in addendum 2039, with a weekly comparison report that states no verdict and the planted-world test C4; the weekly tier-change rule stays his (F283, session A2, worktree wt-A2; 2026-12-24)
+
+*Session A2, worktree wt-A2. This builds the first and third LEFTOVERS of addendum 2039. The second, the weekly tier-change rule and the expectation it tests, returns to him as a four-step ask.*
+
+**THE GAP (R3).** No arm of creation ran without the learner, so nothing could say whether learning makes creation find more. H32's "improving" GREEN was biased (R-CL1652-1 step 4), and CL-1656 reads it UNMEASURED.
+
+**WHAT IS BUILT** (design: `research/R-CL1652-1-learning-efficacy.md` section 6, 10c99967, committed before the code; build 588d2d9c).
+- `hunt_allocation.CONTROL_SHARE = 0.35` (Hussain's, addendum 2039) and `CONTROL_SEED = 2039` (chosen a priori). `control_block` takes round(0.35 B) of each sweep's budget B BEFORE the learner water-fills the rest. The learner's 10% shadow slice is kept inside its own share. `fold_arms` skips control rows: the learner never reads a control look.
+- `scripts/loop_background.py`: the walk order is learned, so a control look is drawn PER CELL. A cell is a control look with probability p = min(1, control cells / queued cells), by `learning_control.control_uniform(seed, tick, sym|effect|@interval)`, wherever it sits in the walk. A control look skips the learner's arm and tier caps and stops at the control's cells. A designated cell refused by that cap is counted as `truncated` on the sweep_end record. Every progress row carries `control: {arm: control | learned, ...}`. Quota looks are neither.
+- `learning_control.weekly_report`: per ISO week and cumulative, looks, finds, finds per 1,000 and the exact conditional p each way. **`verdict` is None, and its note says why:** no sequential rule is ruled, and weekly peeking inflates false positives.
+- C4, the planted world, as a test (`tests/test_cl1652_planted_c4.py`). The shipped `build_plan` runs 16 phases at three seeds. Where yields differ, credit ON reaches at least 1.5x the frozen twin's and the control's expected find rate. The RED twin (shuffled credit) learns nothing. Where yields are equal, all three rates are identical.
+
+**WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE.** The draw cannot be steered by the learned walk order, and truncation is counted, so a reader can see if the order ever touched the sample. Every row carries its arm, so the comparison is recomputable from the store alone.
+
+**PROOF.** `tests/test_cl1652_live_control.py` (6) and `tests/test_cl1652_planted_c4.py` (3): all 9 FAIL on a `git archive` of 10c99967 and all 9 pass on the build. `tests/test_cl1652_learning_control.py::test_unwired_nothing_on_the_sweep_path_imports_it` is updated by function identity with a dated docstring (8 collected before and after). Closure set `tools/suite_time.py select --base 10c999676 --run --no-live` (test-select-5, 307 of 1,555 test files): 4,499 collected, 4,497 passed, 1 skipped, 1 xfailed. The 50 live-state tests the lane deselected were run nowhere before landing; they are listed in `research/data/R-CL1652/closure_control.txt`.
+
+**STATED LIMITS.**
+- It goes live at the next release adoption (CL-244). Until then the standing loop runs the old code.
+- Other readers of the progress store (presence, family prior, fabric index) may learn from control finds. That helps the learned arm and cannot bias the control, because the control's draw reads none of them.
+- `water_fill` rounds each arm on its own, so the learner's cells may exceed its share by one (pinned in the test).
+- At about one find a week the report will read INCONCLUSIVE-looking numbers for months. That is why it decides nothing.
+
+RULINGS: none new. c = 0.35 is Hussain's (addendum 2039). OPEN and back to him: the weekly tier-change rule and the numeric expectation, as a four-step ask through amos-assistant.
+
+FILES. `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `adaptive_apex/health/learning_control.py`, `tests/test_cl1652_live_control.py` (new), `tests/test_cl1652_planted_c4.py` (new), `tests/test_cl1652_learning_control.py`, `research/R-CL1652-1-learning-efficacy.md` (section 6), `research/data/R-CL1652/closure_control.txt`, `MILESTONE_LEDGER.md` (this addendum).
