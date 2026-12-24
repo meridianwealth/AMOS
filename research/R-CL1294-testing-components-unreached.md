@@ -356,3 +356,58 @@ the job prints it each night into its run log, but no `run_health_checker.py` st
 checker edit, left as a LEFTOVER rather than folded into this build; component 1 in the loop for a crypto
 cell; the decay root's store. The loop starts only when a release built from a commit carrying this is
 adopted (CL-244).
+
+## 13. Build 3 (drill step 17), 2026-12-24, session A12 — component 5, T-R2 per live fill
+
+**Route (R4 step 2 then step 5).** `exchange_rate_wire.realised_fill_cost`'s own docstring separates the two
+quantities: *"T-R2's `shortfall_vs_twin` is a different quantity (live minus the twin's fill) and is never
+this."* So the live cost T2 records (T-R8) does not stand in for T-R2. The store that records what happened,
+`live_orders.jsonl` as `_live_order` writes it, carried the strategy, side, quote and fill but **no decision
+bar and no decision price** — those went only to the order journal's SUBMIT_INTENT. So a live fill could not
+be joined to its twin's paper trade from the row at all: the gap was the join's input as well as the call.
+
+**What was built.**
+* `adaptive_apex/testing/twin_shortfall.py` (new): `one(live, trades)` and `decompose(live_rows, paper_rows)`.
+  The twin is the paper trade of the SAME strategy on the SAME decision bar (its volume-weighted fill); none or
+  several is said, never chosen. Parts from `t2_live_gate.shortfall_vs_twin`, `fees_bps` the venue fee over the
+  filled notional at the fill price (that function's convention). Every missing input is a stated absence:
+  no fill, no decision bar (neither on the row nor on the journal), no decision price, no twin, several twins, no priced
+  twin fill, no fee, no ordered quantity, and a part fill with no close after the decision to mark the remainder
+  at. `GATES` False.
+* `scripts/t2_live_run.py` `main`: `_ts.decompose(fold_settlements(live rows), the twin's current-series
+  telemetry trades, intents=the order journal's rows)` recorded in `t2_status` as `twin_shortfall`, beside
+  `live_rows_without_shortfall`; a decomposition that raises is recorded as its error, never a stop. The
+  decision bar and price are read from the journal's SUBMIT_INTENT for the row's `order.client_order_id`.
+
+*Correction in the same build (R3, the check not moved):* the first form wrote `decision_bar` and
+`decision_price` onto the live row in `_live_order`. The focused set's two reds were F132's gate
+(`tests/test_f132_t2_reads_and_journal.py`, J6: *"the `live_orders.jsonl` row equals what the code before
+F132 wrote in the same world, but for the order's client id and the fill block's venue time"*). Widening J6's
+exceptions would have changed another cluster's criterion to admit this build, so the row was left as it was
+and the join reads the journal, which already carried both fields keyed by the client id the row carries.
+
+**Reached on the first real fill.** `data/tester/live_orders.jsonl` is absent on the live store (s9), so today
+the record is `{"rows": [], "formed": 0, "absent": 0}`. A live row whose client id has no SUBMIT_INTENT on the journal (an
+order sent before CL-524 journalled intents) reads *"no decision bar: ... no SUBMIT_INTENT for its client id"*.
+
+**Simulation leg (planted run):** tests/test_cl1294_twin_shortfall.py
+
+(Counted apart, CL-888: no figure, threshold or policy in a decision path moves. Plants on HEAD fc596b842, a
+scratch `git archive` export, re-run after the journal join: 11 of 13 fail (`research/cl1294/plants_on_head_build3.txt`);
+the two greens are the invariant twins `test_twin_nothing_decides_on_it` and `test_twin_the_live_row_shape_is_unchanged`.
+After: the file 13/13; every test file naming `t2_live_run` (59 files) 927 passed.)
+
+**Break-test (drill step 14).** Reused holdout, hindsight labels: not applicable (an execution record). Small N:
+the record counts formed and absent; no rate is formed from it. Uncounted trials: none. Cost differences: the fee
+convention is `shortfall_vs_twin`'s own, stated; nothing is charged. A settled ruling it re-opens: none — T-R2
+is the ruled decomposition; CL-1197's denominator is used unchanged. An existing module it duplicates: none — it
+calls `shortfall_vs_twin` and `fold_settlements` and reimplements neither.
+
+**Agreement:** the ruled tester design (T-R2), the gate module and the runner agreed the comparison should exist;
+the runner's own docstring said the first fill *"starts the twin-vs-live Perold comparison"* and nothing did.
+The store disagreed with that docstring in a second way: the row could not have been joined. Both are closed here.
+
+**Still open on this row after build 3:** the health step reading `replay_record.reading` (pre-mortem 6), a
+governed checker edit (LEFTOVER); component 1 in the loop for a crypto cell (needs the electorate's series handed
+to the judge); the decay root's store; the replay's non-reproduction of door values on manifests written before
+CL-1269 (s12, a finding to re-read as the book turns over). Component 4 is CL-1165.

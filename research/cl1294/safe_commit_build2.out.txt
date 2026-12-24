@@ -1,0 +1,63 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over e10570695
+  adaptive_apex/governance/trading_constraint.py  +1 -0  from worktree  touches module::STAGE_PATHS
+    bytes 17,850 -> 17,975, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/runtime_reach.py  +1 -0  from worktree  touches module::ROOTS
+    bytes 27,953 -> 28,037, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/replay_record.py  +174 -0  from worktree  touches <docstring>, <imports>, _verdict, manifest_rows, module::BASENAME, module::GATES, module::NIGHTLY_ROWS, module::STORES, module::UNREPLAYED, read, reading, replayed_on, row_for, select  [new: <docstring>, <imports>, _verdict, manifest_rows, module::BASENAME, module::GATES, module::NIGHTLY_ROWS, module::STORES, module::UNREPLAYED, read, reading, replayed_on, row_for, select]
+    bytes 0 -> 7,963, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1294-testing-components-unreached.md  +89 -0  from worktree
+    bytes 22,561 -> 30,210, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/focused_after_build2.txt  +6 -0  from worktree
+    bytes 0 -> 718, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/focused_before_build2.txt  +15 -0  from worktree
+    bytes 0 -> 1,592, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/plants_on_head_build2.txt  +17 -0  from worktree
+    bytes 0 -> 1,585, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35311.json  +311 -0  from worktree
+    bytes 0 -> 6,640, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35311.time  +4 -0  from worktree
+    bytes 0 -> 43, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35313.json  +271 -0  from worktree
+    bytes 0 -> 6,070, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35313.time  +4 -0  from worktree
+    bytes 0 -> 43, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35329.json  +305 -0  from worktree
+    bytes 0 -> 6,602, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1294/replay/S-BG-35329.time  +4 -0  from worktree
+    bytes 0 -> 43, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/daemon_manager.py  +12 -1  from worktree  touches _cim_python_read, module::LOOPS
+    bytes 66,240 -> 67,093, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/replay_judged_row.py  +80 -20  from worktree  touches RootPredatesConvention, candidate_for, child, e_fields_for, main, replay, shape_for  [new: RootPredatesConvention, candidate_for, e_fields_for, replay, shape_for]
+    bytes 13,224 -> 16,269, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/replay_nightly.py  +170 -0  from worktree  touches <docstring>, <imports>, _say, _today, main, module::<for>, module::JOB_LOCK, module::LOCK_TIMEOUT_S, module::REPO, module::__main__, run_cycle, today_release  [new: <docstring>, <imports>, _say, _today, main, module::<for>, module::JOB_LOCK, module::LOCK_TIMEOUT_S, module::REPO, module::__main__, run_cycle, today_release]
+    bytes 0 -> 7,918, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1294_replay_nightly.py  +235 -0  from worktree  touches <docstring>, <imports>, _live, _old_root_lb, _row, module::<if>, module::REPO, module::RJ, test_plant_a_cycle_replays_the_bound_and_records_each, test_plant_an_older_root_without_e_fields_for_reads_its_book, test_plant_an_older_root_without_spawn_candidate_is_refused_by_name, test_plant_replay_is_callable_and_returns_the_ladder, test_plant_select_newest_first_skips_rows_replayed_on_todays_release, test_plant_the_child_calls_no_root_function_by_bare_attribute, test_plant_the_faber_family_has_the_loops_shape, test_plant_the_job_is_a_standing_loop, test_plant_the_reader_counts_an_unreplayable_replay_apart, test_twin_a_root_that_ships_the_functions_is_read_through_them, test_twin_a_second_job_is_refused_and_recorded, test_twin_every_family_the_loop_spawns_has_a_shape, test_twin_manifest_rows_keeps_only_rows_with_a_manifest_last_per_id, test_twin_no_door_reads_the_replay_record, test_twin_replay_refuses_a_row_it_cannot_find, test_twin_the_record_never_gates  [new: <docstring>, <imports>, _live, _old_root_lb, _row, module::<if>, module::REPO, module::RJ, test_plant_a_cycle_replays_the_bound_and_records_each, test_plant_an_older_root_without_e_fields_for_reads_its_book, test_plant_an_older_root_without_spawn_candidate_is_refused_by_name, test_plant_replay_is_callable_and_returns_the_ladder, test_plant_select_newest_first_skips_rows_replayed_on_todays_release, test_plant_the_child_calls_no_root_function_by_bare_attribute, test_plant_the_faber_family_has_the_loops_shape, test_plant_the_job_is_a_standing_loop, test_plant_the_reader_counts_an_unreplayable_replay_apart, test_twin_a_root_that_ships_the_functions_is_read_through_them, test_twin_a_second_job_is_refused_and_recorded, test_twin_every_family_the_loop_spawns_has_a_shape, test_twin_manifest_rows_keeps_only_rows_with_a_manifest_last_per_id, test_twin_no_door_reads_the_replay_record, test_twin_replay_refuses_a_row_it_cannot_find, test_twin_the_record_never_gates]
+    bytes 0 -> 10,500, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_release_rows.py  +1 -0  from worktree  touches test_every_loop_script_names_the_stamp
+    bytes 5,808 -> 5,895, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_runtime_reach.py  +6 -2  from worktree  touches test_the_declared_roots_are_the_three_standing_loops_plus_the_nightly
+    bytes 16,262 -> 16,484, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1294-testing-components-unreached.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 24 module(s), 21.8 s
+COMMITTED b0d9befa0b594ce761bae3e23ebd0181fbb79f54 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to b0d9befa0
+  shared tree adaptive_apex/governance/trading_constraint.py: MERGED
+  shared tree adaptive_apex/health/runtime_reach.py: MERGED
+  shared tree adaptive_apex/research/replay_record.py: CREATED
+  shared tree research/R-CL1294-testing-components-unreached.md: MERGED
+  shared tree research/cl1294/focused_after_build2.txt: CREATED
+  shared tree research/cl1294/focused_before_build2.txt: CREATED
+  shared tree research/cl1294/plants_on_head_build2.txt: CREATED
+  shared tree research/cl1294/replay/S-BG-35311.json: CREATED
+  shared tree research/cl1294/replay/S-BG-35311.time: CREATED
+  shared tree research/cl1294/replay/S-BG-35313.json: CREATED
+  shared tree research/cl1294/replay/S-BG-35313.time: CREATED
+  shared tree research/cl1294/replay/S-BG-35329.json: CREATED
+  shared tree research/cl1294/replay/S-BG-35329.time: CREATED
+  shared tree scripts/daemon_manager.py: MERGED
+  shared tree scripts/replay_judged_row.py: MERGED
+  shared tree scripts/replay_nightly.py: CREATED
+  shared tree tests/test_cl1294_replay_nightly.py: CREATED
+  shared tree tests/test_release_rows.py: MERGED
+  shared tree tests/test_runtime_reach.py: MERGED

@@ -1,0 +1,5 @@
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_worlds_hold_as_built
+FAILED tests/test_f132_t2_reads_and_journal.py::test_the_order_world_needs_no_live_cache_and_no_git_history
+2 failed, 999 passed in 658.07s (0:10:58)
+--- 2026-12-24, after the journal join (J6 cured): tests/test_cl1294_twin_shortfall.py + tests/test_f132_t2_reads_and_journal.py 58 passed; every test file naming t2_live_run (59 files):
+927 passed in 715.63s (0:11:55)

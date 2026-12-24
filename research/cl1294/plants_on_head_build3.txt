@@ -1,0 +1,13 @@
+plants on HEAD fc596b842 (scratch git-archive export), re-run after the journal join, 2026-12-24T02:48:50Z
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_a_live_fill_is_decomposed_against_its_twin
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live0-twins0-no fill in the wait]
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live1-twins1-no decision bar]
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live2-twins2-no paper twin trade]
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live3-twins3-is not chosen]
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live4-twins4-no fee]
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_every_missing_input_is_stated_never_a_zero[live5-twins5-part fill]
+FAILED tests/test_cl1294_twin_shortfall.py::test_twin_a_part_fill_with_a_close_is_decomposed
+FAILED tests/test_cl1294_twin_shortfall.py::test_twin_another_strategys_trade_is_never_the_twin
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_the_decision_is_joined_from_the_journal_by_client_id
+FAILED tests/test_cl1294_twin_shortfall.py::test_plant_t2_status_records_the_twin_shortfall_beside_the_gap_count
+11 failed, 2 passed in 1.94s

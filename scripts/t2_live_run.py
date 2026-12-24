@@ -1833,6 +1833,23 @@ def main() -> int:
     # CL-276 (2026-10-15): the same costs with each missing one's reason, for
     # T2's venue fidelity reading below — one input, never a second parse.
     _live_costs_by_sid, _live_cost_gaps = live_costs(_live_rows)
+    # F01 / CL-1294 build 3: T-R2, each live fill against its paper twin's trade in
+    # the four Perold parts, or the stated reason none is formed. Recorded beside
+    # the status only (twin_shortfall.GATES False): no verdict, dial or demotion reads it.
+    try:
+        from adaptive_apex.testing import twin_shortfall as _ts
+        from adaptive_apex.testing.exchange_rate_wire import fold_settlements as _fold
+        from adaptive_apex.testing.series_seam import on_current as _on_cur
+        from adaptive_apex.runtime import money_path as _mp
+        from adaptive_apex.runtime import order_event_log as _oel
+        # the decision bar and price are the journal's SUBMIT_INTENT's (keyed by the
+        # order's client id); the live row does not carry them (F132's J6 pins it)
+        _twin_shortfall = _ts.decompose(
+            _fold(_live_rows),
+            _on_cur(_jsonl_rows(TELEMETRY)) if TELEMETRY.exists() else [],
+            intents=_oel.read(str(_mp.paths("live").journal)).rows)
+    except Exception as exc:                                # a record, never a stop
+        _twin_shortfall = {"error": f"{type(exc).__name__}: {exc}"[:300], "gates": False}
     # ONE dial per pool for the pooled CI: the tightest member's (cost_dial.
     # pool_dial — min over members, a priori, UNRULED, conservative), with
     # every member's own dial recorded beside it.
@@ -2233,6 +2250,7 @@ def main() -> int:
                                "exchange_rates": exchange_rates,
                                "gbp_usd": _gbp_usd_rec,    # F68 / CL-1185
                                "live_rows_without_shortfall": _live_without,
+                               "twin_shortfall": _twin_shortfall,   # F01 / CL-1294 (T-R2)
                                "live_settlement": _settlement,
                                # F135 / CL-536: what the client-id lookups found
                                "unknown_order_resolution": _resolution},
