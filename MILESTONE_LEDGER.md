@@ -133753,3 +133753,36 @@ LEFTOVERS:
 RULINGS: none yet. CL-1669 is engineering ("no" in Needs-a-ruling); no ruling is asked.
 
 FILES. 1d8d7367b: `scripts/mc_f22_harness_hygiene.py`, `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl1669_fx_arm_absent_store.py`, `research/R-CL1669-fx-arm-absent-store.md`, `research/cl1669/`. This commit: `research/cl1669/gate_full_wt.out`, `research/cl1669/focused.out`, `adaptive_apex/governance/fold_notes/F22-HARNESS-HYGIENE.json`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2020 — F20 / CL-1653, CL-1657 BUILT: MX-08's quarterly kill drill is graded by a health receipt, HC.drill.kill_quarterly, born in SHADOW; Q41.C1's absent-ledger SKIPPED names its input (session A11, worktree wt-A11, 2026-12-24)
+
+*Session A11, worktree wt-A11. Hand F20-HEALTH-ESTATE, rows CL-1653 and CL-1657, dispatched from batch B-2026-12-22c. Build e2ff92650.*
+
+**CL-1653, routed (R4).** `adaptive_apex/health/scheduled_drills.py` says of itself: *"It grades nothing and adds no health question: a drill that stops firing again is visible on this line and the L calendar, not on a receipt"*. Step 2 answered: the gap is declared, and by clause (c) a declared gap explains the absence of a grade, never that nothing is wrong. Differential: Q46.C1 (`monitors.c46`) reads the sandbox record `data/loop_state/sim_kill_switch.json` and Q46.A1 the switch file; neither opens `data/health/adversarial_runs.jsonl` and neither has a due rule, so no existing monitor is mis-wired (rejected).
+
+**The gap (R3), and what was built.** Nothing produced a receipt for the drill: a lapse or a failed leg was a line on stdout. `adaptive_apex/health/kill_drill_reading.py` grades the newest `kill_drill` row from the STORE (not the hook's lines) by the one due rule, `scheduled_drills.drill_due_from` (QUARTER_DAYS 90, MX-08's "quarterly", carried, no new number):
+- RED when the outcome is not PASS or a leg is false or unrecorded, each named.
+- AMBER when the drill is owed after tonight's hook: at or past its 90th day, none on record, the store absent, or its date unreadable.
+- GREEN otherwise, next due named. Component 46, ALIVE lens. GATES False.
+- `scripts/run_health_checker.py` appends it right after `run_nightly_hooks` and before the ledger persist, guarded. Registered in `detector_changes.CHANGES` and `shadow_exit.REGISTERED_ON`; born in SHADOW (H68), so an AMBER or RED files as SKIPPED "it would read X".
+- **What it does that the check does not require:** a drill run by the one-touch script or by hand is graded the same as the nightly's; a renamed or missing leg is RED; the hook and the grade share one due rule and cannot disagree.
+
+Measured on the live store (evidence@bd183e73fe05:data/health/adversarial_runs.jsonl): GREEN on 2026-12-24 (KD-2026-12-24-SHADOW, next due 2027-03-24). The CL-1301 lapse, replayed on the store's rows as of each day, reads GREEN on 2026-12-14 and AMBER from 2026-12-15, its due day (`research/cl1653/replay_cl1301_lapse.json`).
+
+**CL-1657, routed (R4).** `promotion_judge_check.correct` returned SKIPPED with *"the verdict ledger is absent, so the trace and the records cannot be read"*, while the file's other three skips say *"UNMEASURED — waiting on: verdict ledger"* and `test_every_waiting_monitor_names_its_input` requires one of those words. Two owners contradict each other, which is the finding (clause (a)). Built: the branch now says *"UNMEASURED — waiting on: verdict ledger (data/tester/telemetry.jsonl absent)"*; the construction-case result and the `store=absent` inputs note are unchanged. In wt-A11 (no telemetry store, live lane) the four named tests failed on Q41.C1 before; after, one passes and three fail only on evaluation counts that need the live stores (`assert 43 >= 50`), compared by reason (`research/cl1657/`). In the sealed live lane all four pass.
+
+**Research.** RTS 6 (Reg. (EU) 2017/589, read in full by CL-1301), Ancker et al. 2017 and Chromik et al. 2022 (full text, read by CL-1671's research leg), graded in both notes. Ancker is the source that argues the other way (each repeat alarm costs acceptance), and the build answers it: one receipt a night, shadow first, only actionable states.
+
+RULINGS: none yet; none needed (no new number, no money or venue path, the drill stays SHADOW, adoption is the detector gate's).
+
+LEFTOVERS:
+- why the release twin's head side read the verdict ledger absent while its base side did not, on one estate copy, is not established (R4 clause (b), surviving; copier checked, see the CL-1657 note) — `LIMIT — the fix holds whichever side reads it absent`
+- until adopted from shadow, a FAILED drill is a printed line and a would-be-alarm episode, not a raised RED — `LIMIT — H68 shadow, as for every new detector`
+
+FILES:
+- `adaptive_apex/health/kill_drill_reading.py` (new), `adaptive_apex/health/scheduled_drills.py`, `adaptive_apex/health/promotion_judge_check.py`, `adaptive_apex/health/detector_changes.py`, `adaptive_apex/health/shadow_exit.py`, `scripts/run_health_checker.py`, `amos_health_checker_v10.yaml` (e2ff92650)
+- `tests/test_cl1653_kill_drill_reading.py`, `tests/test_cl1657_q41_named_skip.py` (e2ff92650)
+- `research/R-CL1653-kill-drill-receipt.md`, `research/R-CL1657-q41-named-skip.md`, `research/cl1653/`, `research/cl1657/` (e2ff92650)
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: `tests/test_cl1653_kill_drill_reading.py` 10 collected, 10 passed (on HEAD the file fails at collection); `tests/test_cl1657_q41_named_skip.py` 3 collected, 3 passed (on HEAD the plant fails); focused: 930 collected, 930 passed (62 files for 9 paths, loop and store-write census added); live lane: 4 collected, 4 passed (sealed, snapshot 36dea43aab0f).
