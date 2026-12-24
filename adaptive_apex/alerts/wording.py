@@ -276,6 +276,16 @@ def _learning(c):
             "Yours: whether the learner is switched off or the expectation changed is your ruling.")
 
 
+
+def _host_clock(c):
+    """F298 / CL-1288: the host clock is further from real time than the live path trusts."""
+    return ("This computer's clock is more than 1 second away from real time: " + _line(c, 0) + ".",
+            "Every time-stamped decision the loops make assumes this clock; the live order path stops trusting "
+            "its own deadlines beyond it. Windows Time on this machine syncs only now and then.",
+            "Yours, if you want it fixed now: run `w32tm /resync` in an administrator terminal, "
+            "or ask a session to set up a scheduled sync.")
+
+
 WORDED: Dict[str, Callable] = {
     "learning_control:": _learning,
     "zero_tolerance:": _zero_tolerance, "freeze:": _frozen,
@@ -289,7 +299,7 @@ WORDED: Dict[str, Callable] = {
     "shared_file:": _shared_file, "governing_copies:": _governing_copies,
     "receipt_chain:": _chain, "assignment:": _assignment,
     "convention_proposal:": _convention, "close_result:": _close_result,
-    "ibkr:": _ibkr, "nightly_task:": _nightly,
+    "ibkr:": _ibkr, "nightly_task:": _nightly, "host_clock:": _host_clock,
 }
 
 

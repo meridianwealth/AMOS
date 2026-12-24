@@ -1,0 +1,7 @@
+HEAD 87c19ee23, host_clock.py absent, rules.py and loop_alerts.py at HEAD
+    from adaptive_apex.health import host_clock as HCK
+E   ImportError: cannot import name 'host_clock' from 'adaptive_apex.health' (C:\dev\AdaptiveApex\wt-A10\adaptive_apex\health\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_cl1288_host_clock.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.21s

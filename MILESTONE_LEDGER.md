@@ -135275,3 +135275,41 @@ LEFTOVERS:
 * The release replay's `unchanged` and `unmeasured` lists split leg keys on the legacy separator, so a multi-leg strategy was listed by its leg keys: built 28a82827. `FIXED CL-1696`
 
 FILES. 28a82827: `adaptive_apex/testing/window_restart.py`, `tools/release.py`, `tests/test_cl1696_replay_lists_by_strategy.py` (new), `research/R-CL1696-replay-lists-by-strategy.md` (new), `research/data/R-CL1696/`. Vault 7a91b856: `05-build/open-items.md` (CL-1696 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1696), `research/data/R-CL1696/safe_commit_build.out`, `research/data/R-CL1696/safe_commit_vault.out`.
+
+## Addendum 2064 — F298 / CL-1288 BUILT: the host clock's offset is measured hourly against four NTP operators, recorded, paged beyond the live path's 1.0 s tolerance, and boundable at any past instant (session A10, worktree wt-A10; 2026-12-24)
+
+**Context.** Session A10, F298-HOST-CLOCK-UNRECORDED, dispatched from batch B-2026-12-24a. `scripts/fix_loop.py take CL-1288` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row. The note carries the drill's sections: `research/R-CL1288-host-clock.md`.
+
+**THE GAP (R3).** The only skew check, `runtime/venue_guard.ClockCheck`, runs on the live order path (which no standing loop runs today) against one source (the venue) and keeps its reading in memory; the order intents carry it, nothing else does. No store, rule or receipt held a measured host offset, so every known-at, bar-availability and deadline decision assumed the host clock unseen, and an audit could not bound it. Windows Time here is trigger-start (Manual, Stopped between syncs: Microsoft KB 2385818's workgroup default, not a fault).
+
+**MEASURED (this host, read-only, 2026-12-24; `research/data/R-CL1288/own_measurement_2026-12-24.txt`).** 20:58Z: the host was **0.47 s behind** five servers of four operators agreeing within 7.2 ms, 7.5 h after the last Windows Time sync (events 35/37 at 13:25). Two readings through the shipped module 21:03-21:07Z rose ~59 ms/h: at that rate the 1.0 s tolerance is crossed ~16 h after a sync. No store was written: `data/health/host_clock.jsonl` is ABSENT today (evidence@7830d33a4d8d:data/health/host_clock.jsonl); the alerts loop writes its first row once a release carries this commit.
+
+**BUILT.**
+- `adaptive_apex/health/host_clock.py` (new). `observe` sends one SNTP client request to each of Cloudflare, Google, Microsoft and the NTP pool at most hourly and appends one row to `data/health/host_clock.jsonl`: every reply's offset, delay, stratum, leap indicator, mode, origin echo and root delay/dispersion, and the reading. `combine`: the MEDIAN of the usable replies (mode 4, origin echoed, LI not 3, stratum 1-15, delay <= 0.5 s), MEASURED on >= 3, THIN on fewer (never paged), UNMEASURED on none (a row carrying why). `assess`: the newest measured offset, the drift rate since the last sync, the hours to tolerance, and P1 beyond `TOLERANCE_S` (= `venue_guard.SKEW_TOLERANCE_S`, reused); stale (> 24 h) is a diagnostic. `bound_at(rows, t)`: a bound on |offset| at any past instant from the readings either side. Under pytest or `AMOS_NO_LIVE_NTP` it queries no real server.
+- `adaptive_apex/alerts/rules.py`: `host_clock` rule (key `host_clock:P1`), appended to `evaluate`; the daily digest's host-clock line; the docstring's rule list.
+- `scripts/loop_alerts.py` `cycle`: samples the host clock beside the disk and resource samples; a failed sample is a diagnostic.
+- `adaptive_apex/alerts/wording.py`: `_host_clock`, the page in plain words for the phone (CL-539).
+
+**What the mechanism does that the check does not require:** each server's reply is kept, so a falseticker is visible and outvoted rather than averaged in; a reading is not called measured on fewer than three sources; the drift rate and hours to tolerance reach the digest every day, so a crossing is seen coming; `bound_at` answers an audit's "how wrong could the clock have been at that decision?" from the record.
+
+**SIMULATION.** `scripts/mc_cl1288_host_clock.py` (R24 literal; seeds 1288, 20261224, fresh 734221; 24 worlds x 30 days hourly through the shipped observe/assess/bound_at; `research/data/R-CL1288/mc_gate_run2.txt`): GREEN on every seed (I1 detection 1.0, I2 false page 0.0017-0.0025, I3 bound sound 1.0). Plants RED: `--plant-mean` I2 0.127-0.129, `--plant-one-server` I2 0.141-0.152, `--plant-no-drift-term` I3 0.899-0.905. Trial 1 (scratch seed 1, 4 worlds) was RED on the shipped arm (I2 0.022): a stale measured reading paged an hour past a sync when the newer sample was thin. Fixed in `assess` and pinned; no invariant or threshold of the gate changed.
+
+**PROOF.**
+- `tests/test_cl1288_host_clock.py`: 20 collected (RED plant `test_red_plant_host_clock_beyond_tolerance_pages_p1`, GREEN twin `test_green_twin_inside_tolerance_pages_nothing`, 18 more). On 87c19ee23 the file fails at collection (module absent; `research/data/R-CL1288/plants_on_head.txt`). Built: 20 passed.
+- Focused (`tools/suite_time.py focused --run`): run 1, 5 changed paths, 55 files: 986 collected, 984 passed, 1 skipped, 1 failed: my OWN red, `tests/test_cl539_alert_wording.py::test_every_rule_in_rules_py_has_a_wording` (*"AssertionError: host_clock:P1"*: a new rule had no phone wording), fixed by `wording._host_clock`; live lane 3 collected, 3 passed (`research/data/R-CL1288/focused_run1.txt`). Run 2, after the fix, `adaptive_apex/alerts/wording.py` and the plants, 13 files: 248 collected, 248 passed (`research/data/R-CL1288/focused_run2.txt`). No peer red.
+
+**Research** (full text, read by a research leg this session; note section 7). RFC 5905 (A): offset/delay formulas, NMIN = 3, majority selection. RFC 8633 §3.2 (A): "at least four independent, diverse sources". RFC 4330 §5 (A, obsolete): reply checks, never under one-minute intervals. NTP Pool terms 4(b), 4(d) (B, volunteer): SNTP no more than every 30 minutes, not top-of-hour. Microsoft S3-S5 (B, sells Windows). ARGUING THE OTHER WAY: RFC 4330 §7 ("not normally useful to use more than one server"), node_exporter (B: read the OS daemon, alarm at 0.05 s), Meinberg (B, sells time servers) and Mani et al. (E, preprint) on shared path bias. They changed the build: reply checks added, two provenance lines corrected (no "2m+1" in RFC 5905; the half-delay bound is DERIVED from §8's formulas, not cited). NOT READ: NIST "lucky packets" PDFs (binary).
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment or append-only rewrite. An external SEND: hourly 48-byte SNTP requests to four public time servers, carrying no estate data. No new number in a decision path: the page's threshold is the live path's own; no decision reads the offset.
+
+**LIMITS.**
+- LIMIT — no decision path reads the offset yet: `contracts/origin_time` and the availability rules still assume the host clock.
+- LIMIT — Windows Time's own view (`w32tm /query /status`) is not recorded beside ours; it refuses while the service is stopped.
+- LIMIT — one sample an hour; a sample with every server down costs the alerts cycle up to 8 s (4 x 2 s timeouts), once an hour.
+- LIMIT — a shared asymmetric-path bias across all servers is not detectable here (ms scale, far below 1.0 s).
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/health/host_clock.py` (new); `adaptive_apex/alerts/rules.py`; `adaptive_apex/alerts/wording.py`; `scripts/loop_alerts.py`; `scripts/mc_cl1288_host_clock.py` (new); `tests/test_cl1288_host_clock.py` (new); `research/R-CL1288-host-clock.md` (new); `research/data/R-CL1288/`; vault `05-build/open-items.md` (CL-1288 cell); `MILESTONE_LEDGER.md` (this addendum).

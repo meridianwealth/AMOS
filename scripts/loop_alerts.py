@@ -203,6 +203,12 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         _rw.observe(root, now=now)
     except Exception as e:                                  # noqa: BLE001
         disk_err = ((disk_err + "; ") if disk_err else "") + f"machine resource sample failed: {e!r}"[:200]
+    # F298 / CL-1288: measure the host clock's offset against NTP (at most hourly), before the rules read it
+    try:
+        from adaptive_apex.health import host_clock as _hck
+        _hck.observe(root, now=now)
+    except Exception as e:                                  # noqa: BLE001
+        disk_err = ((disk_err + "; ") if disk_err else "") + f"host clock sample failed: {e!r}"[:200]
     # F238 / CL-1222: compare the vault's governing text in both copies (at most every
     # 15 min) and write the record the governing_copies rule reads
     gov_err = None

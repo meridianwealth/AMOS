@@ -1,0 +1,28 @@
+
+Addendum 2064 — VERIFIED
+  ## Addendum 2064 — F298 / CL-1288 BUILT: the host clock's offset is measured hourly against four NTP
+  code files named (6):
+      adaptive_apex/health/host_clock.py
+      adaptive_apex/alerts/rules.py
+      scripts/loop_alerts.py
+      adaptive_apex/alerts/wording.py
+      scripts/mc_cl1288_host_clock.py
+      tests/test_cl1288_host_clock.py
+  quoted spans considered: 42
+  VERIFIED (18):
+      adaptive_apex/health/host_clock.py
+        how wrong could the clock have been at that decision?
+      adaptive_apex/health/host_clock.py
+        at least four independent, diverse sources
+      adaptive_apex/health/host_clock.py
+        research/R-CL1288-host-clock.md
+      adaptive_apex/health/host_clock.py
+        runtime/venue_guard.ClockCheck
+      adaptive_apex/health/host_clock.py
+        data/health/host_clock.jsonl
+      adaptive_apex/health/host_clock.py
+        venue_guard.SKEW_TOLERANCE_S
+      adaptive_apex/health/host_clock.py
+        bound_at(rows, t)
+      adaptive_apex/health/host_clock.py
+        AMOS_NO_LIVE_NTP

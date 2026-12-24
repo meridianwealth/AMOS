@@ -1,0 +1,24 @@
+Own measurement, session A10, 2026-12-24, host of the live estate (read-only: no store written, no clock set).
+
+1. 20:58:05Z, research/data/R-CL1288/sntp_first_reading.py (one SNTP client exchange per server, py -3.14 -I):
+{"host": "time.windows.com", "offset_s": 0.48, "delay_s": 0.0232, "stratum": 4, "li": 0}
+{"host": "time.cloudflare.com", "offset_s": 0.4728, "delay_s": 0.0133, "stratum": 3, "li": 0}
+{"host": "time.google.com", "offset_s": 0.473, "delay_s": 0.0172, "stratum": 1, "li": 0}
+{"host": "pool.ntp.org", "offset_s": 0.4768, "delay_s": 0.0212, "stratum": 2, "li": 0}
+{"host": "time.nist.gov", "offset_s": 0.474, "delay_s": 0.1191, "stratum": 1, "li": 0}
+   offset = server minus host: the host is ~0.47 s BEHIND; five servers, four operators, spread 7.2 ms.
+
+2. Windows Time, same minute (PowerShell): Get-Service W32Time -> Status Stopped, StartType Manual.
+   System log, Microsoft-Windows-Time-Service, newest 8: 13:25:25 id 35, 13:25:23 id 37 (sync),
+   10:00:51, 09:43:47, 09:26:43, 09:09:39 id 158, 08:52:19 id 37, 08:52:19 id 158 (local = UTC in December).
+   Last boot 2026-12-17 16:01:35. So 7.5 h since the last sync; 0.47 s over 7.5 h is ~63 ms/h if the
+   sync left the offset at ~0 (an assumption: the sync's residual was not recorded anywhere).
+
+3. Through the SHIPPED module (host_clock.observe into a scratch root, not the live store):
+   ~21:03Z MEASURED +0.4776 s, n 4, spread 13.2 ms (cloudflare 0.4878, google 0.4763, windows 0.4789, pool 0.4746)
+   21:07:46Z MEASURED +0.4825 s, n 4, every reply mode 4 and origin echoed; root delays 0-19 ms.
+   Between 20:58 and 21:07: +9.5 ms in ~9.7 min, ~59 ms/h, consistent with (2).
+
+Reading: at ~60 ms/h the venue guard's 1.0 s tolerance is crossed ~16 h after a sync; the service is
+trigger-start and syncs at irregular intervals (KB 2385818's default is a weekly task). Today's offset is
+inside tolerance; before this build no store held it.

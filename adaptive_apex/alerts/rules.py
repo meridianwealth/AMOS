@@ -40,6 +40,11 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              volume the estate writes is under 5 % free or fills within 7
              days while under 40 %, P0 under 3 % or within 24 h while under
              20 % (the thresholds' provenance is that module's).
+             THE HOST CLOCK BEYOND TOLERANCE (F298 / CL-1288, added 2026-12-24):
+             `health/host_clock.py`'s tier, P1 when the newest MEASURED offset
+             (the median of at least 3 NTP servers) is beyond the live path's
+             1.0 s skew tolerance; thin, stale or absent readings are
+             diagnostics and the digest's line, never a page.
              THE BACKUP NOT COPYING OFF THE DISK (F104 / CL-1073, added
              2026-12-04, R-CL1073-1 provisional): `governance/backup.py`'s own
              `reading`, told once per episode when the copy or push was refused
@@ -1330,6 +1335,26 @@ def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     return out, diags
 
 
+def host_clock(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F298 / CL-1288: the host clock's offset against NTP, as `health/host_clock.py`
+    ASSESSED it from its own record (the alerts loop takes the samples; this rule
+    reads, and queries nothing). Keyed on the tier alone, so one episode is one
+    alert and a reading back inside tolerance resolves it."""
+    try:
+        from adaptive_apex.health import host_clock as HCK
+        res = HCK.assess(HCK.read(root), now=now)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"host clock record unreadable: {e!r}"[:200]]
+    diags = [res["diag"]] if res.get("diag") else []
+    if res.get("tier") != P1:
+        return [], diags
+    lines = (HCK.describe(res), f"P1 because {res['reason']}",
+             "every known-at, bar-availability and deadline decision assumes this clock; "
+             "the live path switches its deadline proof off beyond it",
+             "Windows Time on this host syncs and stops (StartType Manual): `w32tm /resync` is the operator's act")
+    return [Candidate(P1, "host_clock:P1", "host", "HOST CLOCK BEYOND TOLERANCE", lines, HCK.STORE_REL, 50)], diags
+
+
 def machine_resources(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     """F182 / CL-1467: the machine's commit charge against its commit limit, as
     `health/resource_watch.py` ASSESSED it from its own record (the alerts loop
@@ -1610,6 +1635,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),
                  machine_resources(root, now=now),  # F182 / CL-1467, R-CL1467-1 provisional
+                 host_clock(root, now=now),  # F298 / CL-1288
                  backup_copy(root, now=now),
                  _inbound_rule(root, now=now)):  # F78 / CL-1689
         cands.extend(c); diags.extend(d)
@@ -1781,6 +1807,14 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
         lines.append(_RW.describe(_RW.assess(_rows, now=max(_ats))) if _ats else "machine: no resource record yet")
     except Exception as e:                                  # noqa: BLE001
         lines.append(f"machine: UNREAD ({e!r})"[:200])
+    # F298 / CL-1288: the host clock's offset, its drift and the hours to tolerance every day, paging or not
+    try:
+        from adaptive_apex.health import host_clock as _HCK
+        _rows = _HCK.read(root)
+        _ats = [float(r["at"]) for r in _rows if isinstance(r.get("at"), (int, float))]
+        lines.append(_HCK.describe(_HCK.assess(_rows, now=max(_ats))) if _ats else "host clock: no offset record yet")
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"host clock: UNREAD ({e!r})"[:200])
     # F246 / CL-1326 (RULED, addendum 1693): a shadow-exit line its reader has left unanswered for
     # AMBER_PERSISTENCE_DAYS is one digest line, aged; never a page, and no new channel
     try:

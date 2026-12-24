@@ -1,0 +1,24 @@
+== fixed 
+{"I1_detect": 1.0, "I2_false_page": 0.00236, "I3_bound_sound": 1.0, "n_b": 4799, "n_hi": 7151, "n_lo": 8470, "pages_hi": 7151, "pages_lo": 20, "plant": "none", "seed": 1288, "sound": 4799, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "GREEN"}, "worlds": 24}
+{"I1_detect": 1.0, "I2_false_page": 0.00173, "I3_bound_sound": 1.0, "n_b": 4797, "n_hi": 6578, "n_lo": 9229, "pages_hi": 6578, "pages_lo": 16, "plant": "none", "seed": 20261224, "sound": 4797, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "GREEN"}, "worlds": 24}
+GATE GREEN
+exit 0
+== fixed --plant-mean
+{"I1_detect": 0.9917, "I2_false_page": 0.1268, "I3_bound_sound": 1.0, "n_b": 4799, "n_hi": 7151, "n_lo": 8470, "pages_hi": 7092, "pages_lo": 1074, "plant": "mean", "seed": 1288, "sound": 4799, "verdict": {"I1": "GREEN", "I2": "RED", "I3": "GREEN"}, "worlds": 24}
+{"I1_detect": 0.9913, "I2_false_page": 0.12883, "I3_bound_sound": 1.0, "n_b": 4797, "n_hi": 6578, "n_lo": 9229, "pages_hi": 6521, "pages_lo": 1189, "plant": "mean", "seed": 20261224, "sound": 4797, "verdict": {"I1": "GREEN", "I2": "RED", "I3": "GREEN"}, "worlds": 24}
+GATE RED
+exit 1
+== fixed --plant-one-server
+{"I1_detect": 0.9989, "I2_false_page": 0.15183, "I3_bound_sound": 1.0, "n_b": 4799, "n_hi": 7953, "n_lo": 8470, "pages_hi": 7944, "pages_lo": 1286, "plant": "one-server", "seed": 1288, "sound": 4799, "verdict": {"I1": "GREEN", "I2": "RED", "I3": "GREEN"}, "worlds": 24}
+{"I1_detect": 0.9985, "I2_false_page": 0.14097, "I3_bound_sound": 1.0, "n_b": 4799, "n_hi": 7303, "n_lo": 9229, "pages_hi": 7292, "pages_lo": 1301, "plant": "one-server", "seed": 20261224, "sound": 4799, "verdict": {"I1": "GREEN", "I2": "RED", "I3": "GREEN"}, "worlds": 24}
+GATE RED
+exit 1
+== fixed --plant-no-drift-term
+{"I1_detect": 1.0, "I2_false_page": 0.00236, "I3_bound_sound": 0.9046, "n_b": 4799, "n_hi": 7151, "n_lo": 8470, "pages_hi": 7151, "pages_lo": 20, "plant": "no-drift-term", "seed": 1288, "sound": 4341, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "RED"}, "worlds": 24}
+{"I1_detect": 1.0, "I2_false_page": 0.00173, "I3_bound_sound": 0.8991, "n_b": 4797, "n_hi": 6578, "n_lo": 9229, "pages_hi": 6578, "pages_lo": 16, "plant": "no-drift-term", "seed": 20261224, "sound": 4313, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "RED"}, "worlds": 24}
+GATE RED
+exit 1
+== fresh
+{"I1_detect": 1.0, "I2_false_page": 0.00251, "I3_bound_sound": 1.0, "n_b": 4798, "n_hi": 7578, "n_lo": 7957, "pages_hi": 7578, "pages_lo": 20, "plant": "none", "seed": 734221, "sound": 4798, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "GREEN"}, "worlds": 24}
+GATE GREEN
+exit 0
