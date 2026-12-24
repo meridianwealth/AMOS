@@ -1,0 +1,330 @@
+{
+ "gate": "mc_r_cl1652_1_control",
+ "outcome": "RED-AS-EXPECTED",
+ "criteria": {
+  "a_every_seed": false,
+  "a": {
+   "1652": false,
+   "2026": false,
+   "20261224": false
+  },
+  "recommended_c": 0.05,
+  "best_c_min_P_W8": {
+   "c": 0.1,
+   "P_W8": 0.985
+  }
+ },
+ "per_seed": {
+  "1652": {
+   "W+": {
+    "0.05": {
+     "P_W4": 0.835,
+     "P_W8": 0.99,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.393,
+     "cost_finds_per_phase": 0.202
+    },
+    "0.1": {
+     "P_W4": 0.81,
+     "P_W8": 0.995,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.173,
+     "cost_finds_per_phase": 0.422
+    },
+    "0.2": {
+     "P_W4": 0.605,
+     "P_W8": 0.955,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.463,
+     "cost_finds_per_phase": 1.132
+    },
+    "learner_alone_finds_per_phase": 4.595
+   },
+   "W+lo": {
+    "0.05": {
+     "P_W4": 0.6,
+     "P_W8": 0.885,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.887,
+     "cost_finds_per_phase": 0.199
+    },
+    "0.1": {
+     "P_W4": 0.56,
+     "P_W8": 0.875,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.547,
+     "cost_finds_per_phase": 0.539
+    },
+    "0.2": {
+     "P_W4": 0.48,
+     "P_W8": 0.815,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.166,
+     "cost_finds_per_phase": 0.921
+    },
+    "learner_alone_finds_per_phase": 4.086
+   },
+   "W0": {
+    "0.05": {
+     "P_W4": 0.11,
+     "P_W8": 0.16,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.692,
+     "cost_finds_per_phase": 0.136
+    },
+    "0.1": {
+     "P_W4": 0.08,
+     "P_W8": 0.185,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.487,
+     "cost_finds_per_phase": 0.341
+    },
+    "0.2": {
+     "P_W4": 0.07,
+     "P_W8": 0.14,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.321,
+     "cost_finds_per_phase": 0.507
+    },
+    "learner_alone_finds_per_phase": 2.828
+   },
+   "Wd": {
+    "0.05": {
+     "P_W4": 0.805,
+     "P_W8": 0.94,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.055,
+     "cost_finds_per_phase": 0.116
+    },
+    "0.1": {
+     "P_W4": 0.79,
+     "P_W8": 0.925,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.911,
+     "cost_finds_per_phase": 0.26
+    },
+    "0.2": {
+     "P_W4": 0.635,
+     "P_W8": 0.825,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.491,
+     "cost_finds_per_phase": 0.68
+    },
+    "learner_alone_finds_per_phase": 3.171
+   }
+  },
+  "2026": {
+   "W+": {
+    "0.05": {
+     "P_W4": 0.8,
+     "P_W8": 1.0,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.258,
+     "cost_finds_per_phase": 0.217
+    },
+    "0.1": {
+     "P_W4": 0.725,
+     "P_W8": 0.985,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.149,
+     "cost_finds_per_phase": 0.326
+    },
+    "0.2": {
+     "P_W4": 0.615,
+     "P_W8": 0.975,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.509,
+     "cost_finds_per_phase": 0.966
+    },
+    "learner_alone_finds_per_phase": 4.475
+   },
+   "W+lo": {
+    "0.05": {
+     "P_W4": 0.62,
+     "P_W8": 0.87,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.821,
+     "cost_finds_per_phase": 0.289
+    },
+    "0.1": {
+     "P_W4": 0.595,
+     "P_W8": 0.87,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.663,
+     "cost_finds_per_phase": 0.447
+    },
+    "0.2": {
+     "P_W4": 0.405,
+     "P_W8": 0.83,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.069,
+     "cost_finds_per_phase": 1.041
+    },
+    "learner_alone_finds_per_phase": 4.109
+   },
+   "W0": {
+    "0.05": {
+     "P_W4": 0.105,
+     "P_W8": 0.195,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.684,
+     "cost_finds_per_phase": 0.155
+    },
+    "0.1": {
+     "P_W4": 0.08,
+     "P_W8": 0.185,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.49,
+     "cost_finds_per_phase": 0.349
+    },
+    "0.2": {
+     "P_W4": 0.07,
+     "P_W8": 0.125,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.265,
+     "cost_finds_per_phase": 0.574
+    },
+    "learner_alone_finds_per_phase": 2.839
+   },
+   "Wd": {
+    "0.05": {
+     "P_W4": 0.77,
+     "P_W8": 0.93,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.987,
+     "cost_finds_per_phase": 0.103
+    },
+    "0.1": {
+     "P_W4": 0.73,
+     "P_W8": 0.87,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.748,
+     "cost_finds_per_phase": 0.341
+    },
+    "0.2": {
+     "P_W4": 0.605,
+     "P_W8": 0.82,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.443,
+     "cost_finds_per_phase": 0.646
+    },
+    "learner_alone_finds_per_phase": 3.089
+   }
+  },
+  "20261224": {
+   "W+": {
+    "0.05": {
+     "P_W4": 0.78,
+     "P_W8": 0.98,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.282,
+     "cost_finds_per_phase": 0.199
+    },
+    "0.1": {
+     "P_W4": 0.75,
+     "P_W8": 1.0,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 4.107,
+     "cost_finds_per_phase": 0.374
+    },
+    "0.2": {
+     "P_W4": 0.65,
+     "P_W8": 0.99,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.531,
+     "cost_finds_per_phase": 0.95
+    },
+    "learner_alone_finds_per_phase": 4.481
+   },
+   "W+lo": {
+    "0.05": {
+     "P_W4": 0.65,
+     "P_W8": 0.91,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.928,
+     "cost_finds_per_phase": 0.332
+    },
+    "0.1": {
+     "P_W4": 0.615,
+     "P_W8": 0.88,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.675,
+     "cost_finds_per_phase": 0.585
+    },
+    "0.2": {
+     "P_W4": 0.5,
+     "P_W8": 0.855,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 3.194,
+     "cost_finds_per_phase": 1.066
+    },
+    "learner_alone_finds_per_phase": 4.26
+   },
+   "W0": {
+    "0.05": {
+     "P_W4": 0.135,
+     "P_W8": 0.245,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.773,
+     "cost_finds_per_phase": 0.041
+    },
+    "0.1": {
+     "P_W4": 0.13,
+     "P_W8": 0.225,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.5,
+     "cost_finds_per_phase": 0.314
+    },
+    "0.2": {
+     "P_W4": 0.06,
+     "P_W8": 0.125,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.331,
+     "cost_finds_per_phase": 0.483
+    },
+    "learner_alone_finds_per_phase": 2.814
+   },
+   "Wd": {
+    "0.05": {
+     "P_W4": 0.79,
+     "P_W8": 0.945,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.888,
+     "cost_finds_per_phase": 0.314
+    },
+    "0.1": {
+     "P_W4": 0.76,
+     "P_W8": 0.905,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.801,
+     "cost_finds_per_phase": 0.4
+    },
+    "0.2": {
+     "P_W4": 0.685,
+     "P_W8": 0.86,
+     "P_H": 0.0,
+     "learned_finds_per_phase": 2.547,
+     "cost_finds_per_phase": 0.654
+    },
+    "learner_alone_finds_per_phase": 3.201
+   }
+  }
+ },
+ "r24": {
+  "red": [
+   "--plant-c0: the reading grades focus against its own residual shadow; (a) must fail under W0"
+  ],
+  "green": [
+   "healthy: (a) holds under W0; (b) decides c, reported either way"
+  ],
+  "same_path": "learning_control.is_control, learning_control.verdict, hunt_allocation.focus_and_shadow",
+  "seeds": {
+   "fixed": [
+    1652,
+    2026
+   ],
+   "fresh": "the run day as YYYYMMDD"
+  }
+ },
+ "plant_c0": true
+}

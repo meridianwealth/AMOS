@@ -312,3 +312,111 @@ at our pace is the estate's measured R-CL48-1 gap (step 2). C4 needs a credit re
 exist yet.
 
 **Seeds.** Fixed: 1652 and 2026. Fresh: the run day as YYYYMMDD.
+
+## 5. Step 4 results (session A2, 2026-12-24)
+
+The results are read against pre-registration b18288d0 (section 4). The module is
+`adaptive_apex/health/learning_control.py` (afe7f03c, unwired); the gate is
+`scripts/mc_r_cl1652_1_control.py` (deb94dc8, committed alone), run on seeds 1652, 2026 and 20261224.
+Before the scored runs, one crash-only smoke on unregistered seed 0 printed two replicate tuples, which
+were seen (stated in the gate's commit).
+
+Records:
+- `artifacts/R-CL1652-1/gate_healthy.json`: PASS on (a); `recommended_c` none.
+- `artifacts/R-CL1652-1/gate_red_c0.json`: RED-AS-EXPECTED.
+
+Each cell gives P_W8 (share of 200 replicates read WORKS by phase 8) / P_H (any HARMS) / cost (finds a
+phase given up against the learner alone). "alone" is the learner's finds a phase with no control.
+
+| seed | world | alone | c 0.05: P_W8 / P_H / cost | c 0.10 | c 0.20 |
+|---|---|---|---|---|---|
+| 1652 | W+ | 4.59 | 0.000 / 0.000 / 0.20 | 0.030 / 0.000 / 0.42 | 0.345 / 0.000 / 1.13 |
+| 1652 | W+lo | 4.09 | 0.000 / 0.005 / 0.20 | 0.005 / 0.005 / 0.54 | 0.205 / 0.005 / 0.92 |
+| 1652 | W0 | 2.83 | 0.000 / 0.005 / 0.14 | 0.000 / 0.025 / 0.34 | 0.000 / 0.010 / 0.51 |
+| 1652 | Wd | 3.17 | 0.000 / 0.000 / 0.12 | 0.000 / 0.000 / 0.26 | 0.155 / 0.000 / 0.68 |
+| 2026 | W+ | 4.47 | 0.000 / 0.000 / 0.22 | 0.010 / 0.005 / 0.33 | 0.395 / 0.005 / 0.97 |
+| 2026 | W+lo | 4.11 | 0.000 / 0.010 / 0.29 | 0.020 / 0.005 / 0.45 | 0.230 / 0.000 / 1.04 |
+| 2026 | W0 | 2.84 | 0.000 / 0.020 / 0.15 | 0.000 / 0.020 / 0.35 | 0.005 / 0.010 / 0.57 |
+| 2026 | Wd | 3.09 | 0.000 / 0.005 / 0.10 | 0.000 / 0.000 / 0.34 | 0.160 / 0.005 / 0.65 |
+| 20261224 | W+ | 4.48 | 0.000 / 0.000 / 0.20 | 0.010 / 0.000 / 0.37 | 0.390 / 0.005 / 0.95 |
+| 20261224 | W+lo | 4.26 | 0.000 / 0.005 / 0.33 | 0.005 / 0.005 / 0.58 | 0.250 / 0.010 / 1.07 |
+| 20261224 | W0 | 2.81 | 0.000 / 0.020 / 0.04 | 0.000 / 0.005 / 0.31 | 0.005 / 0.010 / 0.48 |
+| 20261224 | Wd | 3.20 | 0.000 / 0.000 / 0.31 | 0.000 / 0.000 / 0.40 | 0.165 / 0.000 / 0.65 |
+
+**Criteria.**
+- **(a) PASS, every c, every seed.** Under W0, D's P_W8 is 0.000 to 0.005. The control never reads
+  learning that is not there.
+- **(b) NOT MET.** No c reaches P_W8 >= 0.80 in W+ by phase 8. At c = 0.05 it is 0.000; at 0.10, 0.010 to
+  0.030; at 0.20, 0.345 to 0.395. **So D is not recommended at a phase-8 horizon.**
+- **The extrapolation (pre-registered as stated, analytic, NOT simulated):** `research/data/R-CL1652/extrap.py`
+  (output `extrap.out`), at c = 0.20 in W+, with the gate's learned rate of 3.463 finds a phase, a single
+  read at phase n at the same 0.05 / 8 spend. It UNDERSTATES the gate (0.306 at phase 8 against the
+  gate's 0.345 to 0.395):
+
+```
+phase  4: approx power 0.008
+phase  6: approx power 0.130
+phase  8: approx power 0.306
+phase 10: approx power 0.461
+phase 12: approx power 0.600
+phase 14: approx power 0.716
+phase 16: approx power 0.805
+phase 18: approx power 0.872
+phase 20: approx power 0.919
+phase 22: approx power 0.950
+phase 24: approx power 0.969
+```
+
+  **c = 0.20 reaches about 0.80 at phase 16, about 336 days (eleven months), at a cost of 0.95 to 1.13
+  finds a phase out of 4.47 to 4.60 (about a fifth).** A 16-phase horizon would spend 0.05 over 16 reads,
+  so the real figure is somewhat later. That horizon is a new design and would need its own registration
+  and run (a counted trial).
+- **(c) Reported.** Wd (the edge halves at phase 5): c = 0.20 P_W8 0.155 to 0.165. W+lo: 0.205 to 0.250.
+  P_H is at most 0.025 in every world, which is inside the two-sided spend.
+- **RED: caught on every seed.** C0's own reading falsely reads WORKS under W0 in 0.125 to 0.245 of
+  replicates. (a) fails on all three seeds:
+
+| seed | world | alone | c 0.05: P_W8 / P_H / cost | c 0.10 | c 0.20 |
+|---|---|---|---|---|---|
+| 1652 | W+ | 4.59 | 0.990 / 0.000 / 0.20 | 0.995 / 0.000 / 0.42 | 0.955 / 0.000 / 1.13 |
+| 1652 | W+lo | 4.09 | 0.885 / 0.000 / 0.20 | 0.875 / 0.000 / 0.54 | 0.815 / 0.000 / 0.92 |
+| 1652 | W0 | 2.83 | 0.160 / 0.000 / 0.14 | 0.185 / 0.000 / 0.34 | 0.140 / 0.000 / 0.51 |
+| 1652 | Wd | 3.17 | 0.940 / 0.000 / 0.12 | 0.925 / 0.000 / 0.26 | 0.825 / 0.000 / 0.68 |
+| 2026 | W+ | 4.47 | 1.000 / 0.000 / 0.22 | 0.985 / 0.000 / 0.33 | 0.975 / 0.000 / 0.97 |
+| 2026 | W+lo | 4.11 | 0.870 / 0.000 / 0.29 | 0.870 / 0.000 / 0.45 | 0.830 / 0.000 / 1.04 |
+| 2026 | W0 | 2.84 | 0.195 / 0.000 / 0.15 | 0.185 / 0.000 / 0.35 | 0.125 / 0.000 / 0.57 |
+| 2026 | Wd | 3.09 | 0.930 / 0.000 / 0.10 | 0.870 / 0.000 / 0.34 | 0.820 / 0.000 / 0.65 |
+| 20261224 | W+ | 4.48 | 0.980 / 0.000 / 0.20 | 1.000 / 0.000 / 0.37 | 0.990 / 0.000 / 0.95 |
+| 20261224 | W+lo | 4.26 | 0.910 / 0.000 / 0.33 | 0.880 / 0.000 / 0.58 | 0.855 / 0.000 / 1.07 |
+| 20261224 | W0 | 2.81 | 0.245 / 0.000 / 0.04 | 0.225 / 0.000 / 0.31 | 0.125 / 0.000 / 0.48 |
+| 20261224 | Wd | 3.20 | 0.945 / 0.000 / 0.31 | 0.905 / 0.000 / 0.40 | 0.860 / 0.000 / 0.65 |
+
+**What the result says.**
+- **Today's reading cannot be trusted in either direction.** C0 reads WORKS in 0.955 to 1.000 of W+
+  replicates by phase 8. It looks powerful because it is biased: it reads WORKS in up to a quarter of
+  worlds where learning cannot help. Its GREEN today is not evidence.
+- **An honest control is slow at our pace.** About 2.8 finds a phase is the binding quantity, as matured
+  outcomes per group were for CL-1137. At 20% of looks the control needs about eleven months to say
+  "learning works" with 80% power, in a world where it truly does (W+ is our own measured contrast:
+  25 finds to 0).
+- **The paper leg is slower still.** About ten paper outcomes a quarter for both arms together
+  (section 3 (5)). No live test of PAPER credit can conclude inside a year at any c.
+- **No source covered counts like ours (step 2), and the gate measured why.** The control's power is set
+  by the finds it can see, not by its design.
+
+**The ask, with its measured cost.** Three ways, for his ruling.
+1. **A live control at c = 0.20 for 16 phases** (a new registration and gate run first). Cost: about a
+   fifth of finds for about eleven months. Gain: a dated WORKS / HARMS / "not shown" verdict on the
+   yield learner, with no false learning (a).
+2. **No live control. Build C4, the planted leg, now.** No budget. It says whether the mechanism CAN
+   learn, including from paper credit once CL-1651's design is wired, never whether it does on our
+   markets.
+3. **Both: C4 now, and the live control at a smaller c over a longer horizon**, registered and gated
+   first.
+
+**Recommendation: 3, with C4 built first.** His words (addendum 1994) make conviction ESSENTIAL. C4 is
+the only leg that can say anything about PAPER credit, which the live control cannot reach inside a
+year. And the live control is the only leg that measures our markets. Its size and horizon are his,
+with option 1's figures as the measured anchor. **In any case, H32's current GREEN should be read as
+unmeasured** (the RED shows it can be false). That is a health-report change, not a creation change, and
+it is engineering's to make under addendum 1994. It is offered here, not done.
