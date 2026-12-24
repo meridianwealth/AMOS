@@ -1,0 +1,59 @@
+{
+ "code": "C:\\Users\\info\\.claude\\jobs\\e0d5f026\\tmp\\head",
+ "ids": 48,
+ "registry": 49,
+ "pass_rows": 57,
+ "pool_sha256_16": "8b2ae15de4d28a6a",
+ "passes_sha256_16": "a4759651543b1045",
+ "registry_sha256_16": "59c4aad40204a2c3",
+ "results": {
+  "production:control": {
+   "ADMITTED": 48
+  },
+  "production:drop_family": {
+   "ADMITTED": 48
+  },
+  "production:drop_instrument": {
+   "ADMITTED": 48
+  },
+  "production:family_swapped": {
+   "ADMITTED": 47,
+   "HALTED": 1
+  },
+  "production:instrument_swapped": {
+   "ADMITTED": 48
+  },
+  "production:instruments_injected": {
+   "ADMITTED": 48
+  },
+  "production:interval_15m": {
+   "HALTED": 48
+  },
+  "production:interval_4h": {
+   "HALTED": 48
+  },
+  "separate_feed:drop_family": {
+   "ADMITTED": 48
+  },
+  "separate_feed:drop_instrument": {
+   "ADMITTED": 48
+  },
+  "separate_feed:family_swapped": {
+   "HALTED": 48
+  },
+  "separate_feed:instrument_swapped": {
+   "HALTED": 48
+  },
+  "separate_feed:instruments_injected": {
+   "ADMITTED": 48
+  },
+  "separate_feed:interval_15m": {
+   "HALTED": 48
+  },
+  "separate_feed:interval_4h": {
+   "HALTED": 48
+  }
+ },
+ "control_differs_from_registry": [],
+ "seconds": 68.6
+}

@@ -167,6 +167,12 @@ def verify(adm: Mapping, *, passes: Sequence[Mapping], failures: Sequence[Mappin
                                       spawn_bar=it.spawn_bar_sizes(pool_path).get(sid))
     except it.UndeclaredInterval as exc:
         no(str(exc))
+    # F312 / CL-1365: the three rows above are one loop's; the re-run's spawn row is
+    # the witness none of them wrote, read by intake's one compare.
+    _wrong = it.identity_disagreements(r, it.spawn_identity(pool_path, sid), interval=_iv)
+    if _wrong:
+        no("the re-run row describes another strategy than its spawn record (CL-1365): "
+           + "; ".join(_wrong))
     return it.VerifiedStrategy(
         strategy_id=sid, family=str(r.get("family") or ""),
         instrument=str(r.get("instrument") or ""), spec_hash=spec,

@@ -1,0 +1,5 @@
+pool trials 136302 pass rows 57 registry 49
+{('fam', True): 51, ('ins', True): 57, ('has_instruments', False): 57, ('keys_univ', False): 57, ('fam', False): 6}
+Counter({(2, False, False): 57})
+fam 6 [('S-BG-7903', 'stoch_rsi', 'rsi_reversion'), ('S-BG-10696', 'divergence', 'stretch_reversion'), ('S-BG-10924', 'macd', 'ma_cross'), ('S-BG-12567', 'ma_crossover', 'ma_cross'), ('S-BG-14325', 'stoch_rsi', 'rsi_reversion'), ('S-BG-17971', 'stoch_rsi', 'rsi_reversion')]
+registry {('fam', True): 44, ('ins', True): 49, ('bar', False): 3, ('instruments', False): 49, ('bar', True): 46, ('fam', False): 5}

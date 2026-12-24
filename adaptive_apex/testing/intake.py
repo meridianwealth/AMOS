@@ -66,6 +66,7 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
+import re as _re
 from dataclasses import asdict, dataclass
 from typing import Optional
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
@@ -216,6 +217,12 @@ def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
     and E-fields) and deliberately excludes resolution fields, which
     record what HAPPENED to it.
     """
+    return _spec_hash_of(_spawn_row(pool_path, strategy_id))
+
+
+def _spawn_row(pool_path, strategy_id: str):
+    """The FIRST spawn row of the id, the one the spec hash has always hashed.
+    CL-1365: one read serves the hash and the identity witness."""
     from adaptive_apex.research.trial_registry import read
     rows = [t for t in read(pool_path) if t.trial_id == strategy_id]
     if not rows:
@@ -223,7 +230,10 @@ def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
             f"{strategy_id}: no spawn record in the trial pool — a "
             "strategy with no registered specification cannot be tested, "
             "because there is nothing frozen to test against")
-    t = rows[0]
+    return rows[0]
+
+
+def _spec_hash_of(t) -> str:
     identity = {
         "trial_id": t.trial_id, "date": t.date,
         "trial_type": t.trial_type.value, "strategy_id": t.strategy_id,
@@ -232,6 +242,128 @@ def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
     }
     canonical = json.dumps(identity, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+
+# ----------------------------------------------------------------------------
+# F312 / CL-1365: THE INDEPENDENT IDENTITY WITNESS.
+#
+# THE GAP (R3). I47 compared the feed row with the ledger row, and in
+# production the feed row IS the ledger row (`scripts/loop_tester.py` feeds each
+# `bg_passes.jsonl` row and verifies it against `bg_passes.jsonl`), so the compare
+# read a row against itself. The spawn row is the one record of WHAT the strategy
+# is that the pass did not write: registered before the look, append-only, and
+# already hashed into `spec_hash`, but never compared. A registry row could carry
+# a family, instrument or legs its own spec_hash does not describe. These two
+# functions are the compare, and both doors (`verify` here, `reentry.verify`)
+# run it.
+#
+# WHAT THE WITNESS CAN AND CANNOT SAY. The spawn row and the pass row are written
+# by the same loop, at two times, so the witness is independent in TIME and in
+# STORE, not in code: a defect in the loop's one notion of a family would be
+# written to both (section 8 of research/R-CL1365-intake-identity-witness.md).
+# And under shape-family-map-1 the spawn row filed every widened rule under its
+# SHAPE's canonical family (fault CL-30; F19 never re-files it), so for such a
+# row the witness is the shape the spawn row records, and it cannot tell two
+# rules of one shape apart.
+# ----------------------------------------------------------------------------
+
+#: The spawn basis's own statement of the shape and the map that filed it, as
+#: `scripts/loop_background.py` `spawn` writes it. A re-run spawn writes the
+#: shape without a map version, and is read as rule-keyed (map-2 onward).
+_SPAWN_SHAPE = _re.compile(r"spawned from shape '([^']+)'(?: via (shape-family-map-\d+))?")
+
+
+@dataclass(frozen=True)
+class SpawnIdentity:
+    """What the spawn row says the strategy IS (CL-1365)."""
+
+    trial_id: str
+    family: str
+    instrument: str
+    bar_size: str
+    shape: Optional[str]
+    map_version: Optional[str]
+    #: `spec_hash_from_pool`'s value, computed from the same row in the same read.
+    spec_hash: str = ""
+
+
+def spawn_identity(pool_path, strategy_id: str) -> SpawnIdentity:
+    """The spawn row `spec_hash_from_pool` hashes (the FIRST row of the id),
+    read as an identity. `instrument_bar_size` is split at its last token only
+    where that token is an interval the estate serves; otherwise the instrument
+    and bar size are '' and the compare refuses, because a witness that states
+    nothing readable is silence, not agreement (R4 (b))."""
+    from adaptive_apex.data_vendors.market_data import INTERVALS
+    t = _spawn_row(pool_path, strategy_id)
+    ibs = str(t.instrument_bar_size or "").strip()
+    inst, _, bar = ibs.rpartition(" ")
+    if bar not in INTERVALS:
+        inst, bar = "", ""
+    m = _SPAWN_SHAPE.search(t.basis or "")
+    return SpawnIdentity(trial_id=t.trial_id, family=str(t.family or "").strip(),
+                         instrument=inst.strip(), bar_size=bar,
+                         shape=(m.group(1) if m else None),
+                         map_version=(m.group(2) if m else None),
+                         spec_hash=_spec_hash_of(t))
+
+
+def _norm_id(v) -> str:
+    return str(v or "").strip().lower()
+
+
+def _family_witnessed(family: str, spawn: SpawnIdentity) -> bool:
+    if _norm_id(family) == _norm_id(spawn.family):
+        return True
+    # CL-30: map-1 filed a rule under its shape's canonical family. The rule is
+    # witnessed when its declared shape is the shape the spawn row was screened
+    # on AND the spawn row's family is that shape's canonical family.
+    if spawn.map_version == "shape-family-map-1" and spawn.shape:
+        from adaptive_apex.research.shape_family_map import FAMILY_SHAPE, SHAPE_TO_FAMILY
+        return (FAMILY_SHAPE.get(str(family).strip()) == spawn.shape
+                and SHAPE_TO_FAMILY.get(spawn.shape) == spawn.family)
+    return False
+
+
+def identity_disagreements(row: dict, spawn: SpawnIdentity, *, interval: str) -> list:
+    """Every way `row` (the authority's row for the strategy) describes another
+    strategy than its spawn row does; [] when they agree. The bar size itself is
+    `declared_interval`'s (CL-1130), and its resolved `interval` is read here
+    only to recompute a basket's id."""
+    out = []
+    sid = str(row.get("strategy_id") or spawn.trial_id)
+    fam = str(row.get("family") or "").strip()
+    inst = str(row.get("instrument") or "").strip()
+    if not fam:
+        out.append(f"the row carries no family, so the strategy admitted would be '' and "
+                   f"not the {spawn.family or '(unstated)'} its spawn record registered")
+    elif not spawn.family:
+        out.append("its spawn record states no family, so the row's family "
+                   f"{fam!r} has no witness")
+    elif not _family_witnessed(fam, spawn):
+        how = (f" (filed under {spawn.map_version} from shape {spawn.shape!r})"
+               if spawn.map_version == "shape-family-map-1" else "")
+        out.append(f"the row's family is {fam!r} but its spawn record states "
+                   f"{spawn.family!r}{how}")
+    if not inst:
+        out.append("the row carries no instrument, so the strategy admitted would trade ''")
+    elif not spawn.instrument:
+        out.append("its spawn record states no instrument in a form this door reads, so "
+                   f"the row's instrument {inst!r} has no witness")
+    elif _norm_id(inst) != _norm_id(spawn.instrument):
+        out.append(f"the row's instrument is {inst!r} but its spawn record states "
+                   f"{spawn.instrument!r}")
+    legs = [str(x) for x in (row.get("instruments") or ())]
+    if spawn.instrument.upper().startswith("BASKET:") or sid.startswith("HOLD-BASKET-"):
+        from adaptive_apex.research import hold_route as hr
+        want = hr.basket_trial_id(str(row.get("bucket") or ""), str(row.get("cut_version") or ""),
+                                  legs, interval) if legs else None
+        if want != sid:
+            out.append(f"the row's legs {legs} are not the members its trial id {sid} "
+                       "was registered on (`hold_route.basket_trial_id`)")
+    elif legs and [_norm_id(x) for x in legs] != [_norm_id(spawn.instrument)]:
+        out.append(f"the row carries legs {legs} but its spawn record registered the "
+                   f"single instrument {spawn.instrument!r}")
+    return out
 
 
 #: ~~def scorecard_status(...)~~ — RETIRED 2026-10-19 (F97 / CL-334, ledger addendum 810): the
@@ -401,6 +533,11 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
     # compare reads the SAME row the status came from; case and whitespace
     # are not a mismatch (one loop writes both); a feed row without the field
     # has nothing to compare and says so rather than passing silently.
+    # *(CL-1365, 2026-12-24: "says so" was not true — a feed without the field was
+    # skipped and admitted as ''. A feed that leaves a field out still has nothing
+    # to compare, but the admitted identity is now the LEDGER row's, and the ledger
+    # row is read against its spawn record below, which refuses a missing field.
+    # `instruments` is compared like the other two.)*
     def _norm(v):
         return str(v or "").strip().lower()
     for field_name in ("family", "instrument"):
@@ -411,6 +548,12 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
             _halt(f"the feed row's {field_name} is {feed_v!r} but the ledger row that passed this "
                   f"id says {led_v!r}. The ledger is the authority; a feed row that disagrees with "
                   "it about WHAT the strategy is does not enter, and the defect is reported.")
+    feed_legs, led_legs = feed_row.get("instruments"), ledger_row.get("instruments")
+    if feed_legs is not None and [_norm(x) for x in (feed_legs or ())] != \
+            [_norm(x) for x in (led_legs or ())]:
+        _halt(f"the feed row's instruments are {feed_legs!r} but the ledger row that passed "
+              f"this id says {led_legs!r}. The ledger is the authority; a feed row that "
+              "disagrees with it about WHAT the strategy trades does not enter.")
 
     # F102 (CL-348): the judged object comes from the LEDGER row, the
     # authority; a feed row that names another object is a mismatch like any
@@ -432,13 +575,26 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
     # would duplicate that module (the break test's last item).
     # CL-1130: the bar size the pass was judged on, read once from its owner, after
     # the spawn record is known to exist (its absence keeps its own halt, above all).
-    spec_hash = spec_hash_from_pool(pool_path, sid)
+    # CL-1365: one read of the pool gives the spec hash, the spawn record's bar size
+    # and the identity witness (it was two reads before, now one; the pool is
+    # ~136k rows). `spawn_bar_sizes` is read only where the first spawn row states
+    # no bar size, exactly as it resolved before.
+    spawn = spawn_identity(pool_path, sid)
+    spec_hash = spawn.spec_hash
     try:
         interval, _iv_basis = declared_interval(
             feed_row, dated_by="run_on",
-            spawn_bar=spawn_bar_sizes(pool_path).get(sid))
+            spawn_bar=(spawn.bar_size or spawn_bar_sizes(pool_path).get(sid)))
     except UndeclaredInterval as exc:
         _halt(str(exc))
+    # CL-1365: the ledger row, the authority, against its spawn record, the one
+    # witness the pass did not write. Any disagreement halts with both sides quoted.
+    _wrong = identity_disagreements(ledger_row, spawn, interval=interval)
+    if _wrong:
+        _halt("the pass row describes another strategy than its spawn record "
+              "(CL-1365): " + "; ".join(_wrong) + ". A strategy entered under an identity "
+              "other than the one registered and judged carries that one's evidence "
+              "and hash, and does not enter.")
     judged_params, judged_on = None, None
     if isinstance(led_obj, dict) and led_obj.get("kind") == "candidate":
         judged_params = dict(led_obj.get("params") or {})
@@ -462,14 +618,17 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
                   "strategy admitted on params it was not judged on, or "
                   "judged on params the estate cannot re-derive, does not "
                   "enter (R-CL486-1)")
+    # CL-1365: the admitted identity is the ledger row's (witnessed above), never
+    # a feed's that left a field out. Where the feed carries the field it equals
+    # the ledger's (I47); in production the two are one row.
     return VerifiedStrategy(
-        strategy_id=sid, family=str(feed_row.get("family") or ""),
-        instrument=str(feed_row.get("instrument") or ""),
+        strategy_id=sid, family=str(ledger_row.get("family") or ""),
+        instrument=str(ledger_row.get("instrument") or ""),
         spec_hash=spec_hash, scorecard_status=str(status),
         verified_on=verified_on,
         source_batch=str(feed_row.get("batch_id") or ""),
         interval=interval,
-        instruments=tuple(feed_row.get("instruments") or ()),
+        instruments=tuple(ledger_row.get("instruments") or ()),
         judged_object=(dict(led_obj) if is_station_object(led_obj) else None),
         judged_params=judged_params, judged_on=judged_on)
 

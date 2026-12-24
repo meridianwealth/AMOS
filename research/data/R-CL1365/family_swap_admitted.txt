@@ -1,0 +1,2 @@
+family_swapped ADMITTED: S-BG-10924 macd -> ma_cross | spawn ma_cross ma_cross shape-family-map-1
+family_swapped ADMITTED: S-BG-12567 ma_crossover -> ma_cross | spawn ma_cross ma_cross shape-family-map-1
