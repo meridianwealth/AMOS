@@ -1,0 +1,2683 @@
+{
+  "arms": {
+    "O0": {
+      "A_pooled_holdout": {
+        "avoided_bp": 0.0,
+        "entries": 1074,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00343,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "A_pooled_in_sample": {
+        "avoided_bp": 0.0,
+        "entries": 181,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.02017,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "B_pooled": {
+        "avoided_bp": 0.0,
+        "entries": 41041,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 9e-05,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "holds": {
+        "H5": true,
+        "H6": true
+      }
+    },
+    "O1'": {
+      "A_pooled_holdout": {
+        "avoided_bp": 0.0,
+        "entries": 1074,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00343,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "A_pooled_in_sample": {
+        "avoided_bp": 0.0,
+        "entries": 181,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.02017,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "B_pooled": {
+        "avoided_bp": 0.03248710199755807,
+        "entries": 41041,
+        "filled_above_cap": 0,
+        "miss_rate": 5e-05,
+        "miss_rate_cp95_upper": 0.00018,
+        "misses": 2,
+        "net_bp": {
+          "5": -0.054088088573526795,
+          "20": 0.003957215204791914
+        },
+        "refused": 0
+      },
+      "holds": {
+        "H5": true,
+        "H6": true
+      }
+    },
+    "V3": {
+      "A_pooled_holdout": {
+        "avoided_bp": 1.2696881414964143,
+        "entries": 1074,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00652,
+        "miss_rate_cp95_upper": 0.01338,
+        "misses": 7,
+        "net_bp": {
+          "5": -1.542233832938425,
+          "20": 3.2278374365869085
+        },
+        "refused": 0
+      },
+      "A_pooled_in_sample": {
+        "avoided_bp": 3.5977584189723313,
+        "entries": 181,
+        "filled_above_cap": 0,
+        "miss_rate": 0.01105,
+        "miss_rate_cp95_upper": 0.03934,
+        "misses": 2,
+        "net_bp": {
+          "5": 4.151870625702226,
+          "20": 6.4608654707334185
+        },
+        "refused": 0
+      },
+      "B_pooled": {
+        "avoided_bp": 0.349098520487961,
+        "entries": 41041,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00519,
+        "miss_rate_cp95_upper": 0.00593,
+        "misses": 213,
+        "net_bp": {
+          "5": -0.3022095241466743,
+          "20": 0.5793617762002998
+        },
+        "refused": 0
+      },
+      "holds": {
+        "H5": true,
+        "H6": false
+      }
+    },
+    "V4": {
+      "A_pooled_holdout": {
+        "avoided_bp": 0.7714368132470761,
+        "entries": 1074,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00186,
+        "miss_rate_cp95_upper": 0.00671,
+        "misses": 2,
+        "net_bp": {
+          "5": -1.3710548601142334,
+          "20": 1.1459016739019667
+        },
+        "refused": 0
+      },
+      "A_pooled_in_sample": {
+        "avoided_bp": 0.36499041484909583,
+        "entries": 181,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00552,
+        "miss_rate_cp95_upper": 0.0304,
+        "misses": 1,
+        "net_bp": {
+          "5": 1.5399445458365844,
+          "20": 5.199127466306781
+        },
+        "refused": 0
+      },
+      "B_pooled": {
+        "avoided_bp": 0.29894936460964533,
+        "entries": 41041,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00183,
+        "miss_rate_cp95_upper": 0.00229,
+        "misses": 75,
+        "net_bp": {
+          "5": -0.24272238424204204,
+          "20": 0.501791472032524
+        },
+        "refused": 0
+      },
+      "holds": {
+        "H5": true,
+        "H6": false
+      }
+    },
+    "V5": {
+      "A_pooled_holdout": {
+        "avoided_bp": 0.5844632815668308,
+        "entries": 1074,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00186,
+        "miss_rate_cp95_upper": 0.00671,
+        "misses": 2,
+        "net_bp": {
+          "5": -1.184081328433988,
+          "20": 1.3328752055822122
+        },
+        "refused": 0
+      },
+      "A_pooled_in_sample": {
+        "avoided_bp": 0.0,
+        "entries": 181,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.02017,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "B_pooled": {
+        "avoided_bp": 0.13872522182212044,
+        "entries": 41041,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00127,
+        "miss_rate_cp95_upper": 0.00166,
+        "misses": 52,
+        "net_bp": {
+          "5": -0.19213082850387703,
+          "20": 0.44959669477360853
+        },
+        "refused": 0
+      },
+      "holds": {
+        "H5": true,
+        "H6": false
+      }
+    }
+  },
+  "baseline": {
+    "V4": {
+      "avoided_bp": 0.07379856981803658,
+      "entries": 250572,
+      "filled_above_cap": 0,
+      "miss_rate": 0.00218,
+      "miss_rate_cp95_upper": 0.00237,
+      "misses": 545,
+      "net_bp": {
+        "5": 0.05233753438719342,
+        "20": 0.6509388102226129
+      },
+      "refused": 0
+    },
+    "V5": {
+      "avoided_bp": 0.11044587484220726,
+      "entries": 250572,
+      "filled_above_cap": 0,
+      "miss_rate": 0.00109,
+      "miss_rate_cp95_upper": 0.00123,
+      "misses": 274,
+      "net_bp": {
+        "5": -0.025425508043986512,
+        "20": 0.3929584068539754
+      },
+      "refused": 0
+    }
+  },
+  "cutoff": "2022-11-29",
+  "gate": "mc_cl1559_2_entries",
+  "legs": {
+    "A_holdout": 1074,
+    "A_in_sample": 181,
+    "A_strategies": 7,
+    "B_holdout": 41041,
+    "B_universe": 35,
+    "baseline_days": 250572
+  },
+  "set_A": {
+    "S-BG-0238": {
+      "family": "breakout",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 168,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02172,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 168,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02172,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 168,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02172,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 168,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02172,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 168,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02172,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 23,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.14819,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 23,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.14819,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 23,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.14819,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 23,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.14819,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 23,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.14819,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "AMD.US",
+      "params": {
+        "M": 10,
+        "N": 20
+      },
+      "v4_misses_holdout": [],
+      "v4_misses_in_sample": []
+    },
+    "S-BG-0239": {
+      "family": "ma_cross",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 102,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.03552,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 102,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.03552,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 102,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.03552,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 102,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.03552,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 102,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.03552,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 15,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.21802,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 15,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.21802,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 15,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.21802,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 15,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.21802,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 15,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.21802,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "AMD.US",
+      "params": {
+        "N": 200
+      },
+      "v4_misses_holdout": [],
+      "v4_misses_in_sample": []
+    },
+    "S-BG-10696": {
+      "family": "divergence",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 92,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.0393,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 92,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.0393,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 5.500220091668969,
+          "entries": 92,
+          "filled_above_cap": 0,
+          "miss_rate": 0.03261,
+          "miss_rate_cp95_upper": 0.09235,
+          "misses": 3,
+          "net_bp": {
+            "5": -13.471035496081274,
+            "20": 8.459839098951587
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 3.744062196946377,
+          "entries": 92,
+          "filled_above_cap": 0,
+          "miss_rate": 0.01087,
+          "miss_rate_cp95_upper": 0.05908,
+          "misses": 1,
+          "net_bp": {
+            "5": -3.3464856590069827,
+            "20": 2.1460141516149016
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 3.006344905550264,
+          "entries": 92,
+          "filled_above_cap": 0,
+          "miss_rate": 0.01087,
+          "miss_rate_cp95_upper": 0.05908,
+          "misses": 1,
+          "net_bp": {
+            "5": -2.6087683676108697,
+            "20": 2.883731443011015
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 17,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.19506,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 17,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.19506,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 17,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.19506,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 17,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.19506,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 17,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.19506,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "AIQUY.US",
+      "params": {
+        "N": 20,
+        "vol_window": 21
+      },
+      "v4_misses_holdout": [
+        {
+          "cap": 0.02715,
+          "entry": "2017-04-24",
+          "forgone_bp": {
+            "5": 36.6,
+            "20": 541.9
+          },
+          "gap": 0.06159,
+          "sigma_20": 0.00679
+        }
+      ],
+      "v4_misses_in_sample": []
+    },
+    "S-BG-10924": {
+      "family": "macd",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 192,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01903,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 192,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01903,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.47971996795786165,
+          "entries": 192,
+          "filled_above_cap": 0,
+          "miss_rate": 0.00521,
+          "miss_rate_cp95_upper": 0.02868,
+          "misses": 1,
+          "net_bp": {
+            "5": 4.308379691401217,
+            "20": 4.392157066029536
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 192,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01903,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 192,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01903,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 47,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07549,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 47,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07549,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 11.463655335948978,
+          "entries": 47,
+          "filled_above_cap": 0,
+          "miss_rate": 0.02128,
+          "miss_rate_cp95_upper": 0.11294,
+          "misses": 1,
+          "net_bp": {
+            "5": -4.127629210755188,
+            "20": 9.964117780842798
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 1.4056013848443905,
+          "entries": 47,
+          "filled_above_cap": 0,
+          "miss_rate": 0.02128,
+          "miss_rate_cp95_upper": 0.11294,
+          "misses": 1,
+          "net_bp": {
+            "5": 5.930424740349399,
+            "20": 20.022171731947388
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 47,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07549,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "ATEYY.US",
+      "params": {
+        "fast": 12,
+        "signal": 9,
+        "slow": 26
+      },
+      "v4_misses_holdout": [],
+      "v4_misses_in_sample": [
+        {
+          "cap": 0.18909,
+          "entry": "2026-04-08",
+          "forgone_bp": {
+            "5": 344.8,
+            "20": 1007.1
+          },
+          "gap": 0.1957,
+          "sigma_20": 0.04727
+        }
+      ]
+    },
+    "S-BG-11265": {
+      "family": "rsi_reversion",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 73,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.04928,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 73,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.04928,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 73,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.04928,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 73,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.04928,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 73,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.04928,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 14,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.23164,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 14,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.23164,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 14,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.23164,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 14,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.23164,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 14,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.23164,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "CHRW.US",
+      "params": {
+        "lower": 30,
+        "n": 14,
+        "upper": 70
+      },
+      "v4_misses_holdout": [],
+      "v4_misses_in_sample": []
+    },
+    "S-BG-14325": {
+      "family": "stoch_rsi",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 309,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01187,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 309,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01187,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.23004421406629919,
+          "entries": 309,
+          "filled_above_cap": 0,
+          "miss_rate": 0.00324,
+          "miss_rate_cp95_upper": 0.0179,
+          "misses": 1,
+          "net_bp": {
+            "5": 0.14794459338798377,
+            "20": 0.08143017827052924
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 309,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01187,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 309,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.01187,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 45,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07871,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 45,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07871,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 2.497832734319777,
+          "entries": 45,
+          "filled_above_cap": 0,
+          "miss_rate": 0.02222,
+          "miss_rate_cp95_upper": 0.1177,
+          "misses": 1,
+          "net_bp": {
+            "5": 21.01082569239104,
+            "20": 15.580069211180827
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 45,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07871,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 45,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.07871,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "MCK.US",
+      "params": {
+        "lower": 0.2,
+        "n": 14,
+        "upper": 0.8
+      },
+      "v4_misses_holdout": [],
+      "v4_misses_in_sample": []
+    },
+    "S-BG-15164": {
+      "family": "stretch_reversion",
+      "holdout": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 138,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02638,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 138,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.02638,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 5.032137098110202,
+          "entries": 138,
+          "filled_above_cap": 0,
+          "miss_rate": 0.01449,
+          "miss_rate_cp95_upper": 0.05137,
+          "misses": 2,
+          "net_bp": {
+            "5": -9.34744674668342,
+            "20": 13.187942956721225
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 3.507749386291979,
+          "entries": 138,
+          "filled_above_cap": 0,
+          "miss_rate": 0.00725,
+          "miss_rate_cp95_upper": 0.03971,
+          "misses": 1,
+          "net_bp": {
+            "5": -8.439393037203219,
+            "20": 7.487428230595229
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 2.5444190803779136,
+          "entries": 138,
+          "filled_above_cap": 0,
+          "miss_rate": 0.00725,
+          "miss_rate_cp95_upper": 0.03971,
+          "misses": 1,
+          "net_bp": {
+            "5": -7.476062731289154,
+            "20": 8.450758536509294
+          },
+          "refused": 0
+        }
+      },
+      "in_sample": {
+        "O0": {
+          "avoided_bp": 0.0,
+          "entries": 20,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.16843,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "O1'": {
+          "avoided_bp": 0.0,
+          "entries": 20,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.16843,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V3": {
+          "avoided_bp": 0.0,
+          "entries": 20,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.16843,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V4": {
+          "avoided_bp": 0.0,
+          "entries": 20,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.16843,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        },
+        "V5": {
+          "avoided_bp": 0.0,
+          "entries": 20,
+          "filled_above_cap": 0,
+          "miss_rate": 0.0,
+          "miss_rate_cp95_upper": 0.16843,
+          "misses": 0,
+          "net_bp": {
+            "5": 0.0,
+            "20": 0.0
+          },
+          "refused": 0
+        }
+      },
+      "instrument": "PSO.US",
+      "params": {
+        "N": 20,
+        "k": 2.0
+      },
+      "v4_misses_holdout": [
+        {
+          "cap": 0.05318,
+          "entry": "2022-02-25",
+          "forgone_bp": {
+            "5": -680.6,
+            "20": 1517.3
+          },
+          "gap": 0.10158,
+          "sigma_20": 0.01329
+        }
+      ],
+      "v4_misses_in_sample": []
+    }
+  },
+  "set_B": {
+    "breakout": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 6020,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00061,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.11073946454167614,
+        "entries": 6020,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00017,
+        "miss_rate_cp95_upper": 0.00093,
+        "misses": 1,
+        "net_bp": {
+          "5": -0.18437119959685325,
+          "20": 0.013489042294008718
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.2438525035354452,
+        "entries": 6020,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00432,
+        "miss_rate_cp95_upper": 0.00632,
+        "misses": 26,
+        "net_bp": {
+          "5": 0.32331784748297976,
+          "20": 1.3392427522968293
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.3132918734488796,
+        "entries": 6020,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00133,
+        "miss_rate_cp95_upper": 0.00262,
+        "misses": 8,
+        "net_bp": {
+          "5": -0.29719505116529066,
+          "20": 0.3492026051727736
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.1671837598446808,
+        "entries": 6020,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00083,
+        "miss_rate_cp95_upper": 0.00194,
+        "misses": 5,
+        "net_bp": {
+          "5": -0.13550111704597798,
+          "20": 0.23421096070803885
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.14359,
+          "entry": "1999-01-06",
+          "forgone_bp": {
+            "5": -443.3,
+            "20": 747.9
+          },
+          "gap": 0.26667,
+          "sigma_20": 0.0359
+        },
+        {
+          "cap": 0.03124,
+          "entry": "2009-09-30",
+          "forgone_bp": {
+            "5": -259.4,
+            "20": 30.8
+          },
+          "gap": 0.03458,
+          "sigma_20": 0.00781
+        },
+        {
+          "cap": 0.05842,
+          "entry": "1991-01-17",
+          "forgone_bp": {
+            "5": -483.1,
+            "20": 531.4
+          },
+          "gap": 0.08946,
+          "sigma_20": 0.0146
+        },
+        {
+          "cap": 0.03211,
+          "entry": "1993-08-20",
+          "forgone_bp": {
+            "5": 49.8,
+            "20": 200.4
+          },
+          "gap": 0.02038,
+          "sigma_20": 0.00803
+        },
+        {
+          "cap": 0.03474,
+          "entry": "2015-05-19",
+          "forgone_bp": {
+            "5": -536.3,
+            "20": -652.2
+          },
+          "gap": 0.03955,
+          "sigma_20": 0.00869
+        },
+        {
+          "cap": 0.06439,
+          "entry": "1991-03-06",
+          "forgone_bp": {
+            "5": 701.9,
+            "20": 2193.2
+          },
+          "gap": 0.07546,
+          "sigma_20": 0.0161
+        },
+        {
+          "cap": 0.00755,
+          "entry": "1991-09-05",
+          "forgone_bp": {
+            "5": 1864.4,
+            "20": 1525.5
+          },
+          "gap": 0.01724,
+          "sigma_20": 0.00189
+        },
+        {
+          "cap": 0.03327,
+          "entry": "2018-07-27",
+          "forgone_bp": {
+            "5": -797.2,
+            "20": -588.7
+          },
+          "gap": 0.05058,
+          "sigma_20": 0.00832
+        }
+      ]
+    },
+    "divergence": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 4203,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00088,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.0,
+        "entries": 4203,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00088,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.12877378971367331,
+        "entries": 4203,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0069,
+        "miss_rate_cp95_upper": 0.00989,
+        "misses": 29,
+        "net_bp": {
+          "5": -0.11449841793029933,
+          "20": 0.7744128397016321
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.19626338617674696,
+        "entries": 4203,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0019,
+        "miss_rate_cp95_upper": 0.00375,
+        "misses": 8,
+        "net_bp": {
+          "5": -0.009189556448235528,
+          "20": 0.7347866378084971
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.03447925490332605,
+        "entries": 4203,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00119,
+        "miss_rate_cp95_upper": 0.00277,
+        "misses": 5,
+        "net_bp": {
+          "5": 0.047045395745357675,
+          "20": 0.7596412473034294
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.03948,
+          "entry": "2014-01-27",
+          "forgone_bp": {
+            "5": 233.2,
+            "20": 604.8
+          },
+          "gap": 0.06499,
+          "sigma_20": 0.00987
+        },
+        {
+          "cap": 0.02144,
+          "entry": "2014-09-30",
+          "forgone_bp": {
+            "5": 341.7,
+            "20": 544.4
+          },
+          "gap": 0.02487,
+          "sigma_20": 0.00536
+        },
+        {
+          "cap": 0.08646,
+          "entry": "1991-08-20",
+          "forgone_bp": {
+            "5": 1152.5,
+            "20": 1251.4
+          },
+          "gap": 0.03237,
+          "sigma_20": 0.02161
+        },
+        {
+          "cap": 0.03408,
+          "entry": "2005-04-29",
+          "forgone_bp": {
+            "5": -215.8,
+            "20": -355.3
+          },
+          "gap": 0.03442,
+          "sigma_20": 0.00852
+        },
+        {
+          "cap": 0.04555,
+          "entry": "2006-07-06",
+          "forgone_bp": {
+            "5": 317.7,
+            "20": 386.4
+          },
+          "gap": 0.04814,
+          "sigma_20": 0.01139
+        },
+        {
+          "cap": 0.04028,
+          "entry": "2022-04-26",
+          "forgone_bp": {
+            "5": -399.0,
+            "20": -577.7
+          },
+          "gap": 0.06213,
+          "sigma_20": 0.01007
+        },
+        {
+          "cap": 0.02715,
+          "entry": "2017-04-24",
+          "forgone_bp": {
+            "5": 36.6,
+            "20": 541.9
+          },
+          "gap": 0.06159,
+          "sigma_20": 0.00679
+        },
+        {
+          "cap": 0.05318,
+          "entry": "2022-02-25",
+          "forgone_bp": {
+            "5": -680.6,
+            "20": 1517.3
+          },
+          "gap": 0.10158,
+          "sigma_20": 0.01329
+        }
+      ]
+    },
+    "ma_cross": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 4019,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00092,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.16587498794249572,
+        "entries": 4019,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00025,
+        "miss_rate_cp95_upper": 0.00139,
+        "misses": 1,
+        "net_bp": {
+          "5": -0.276166862794988,
+          "20": 0.020205034737480088
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.7556248908035452,
+        "entries": 4019,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00423,
+        "miss_rate_cp95_upper": 0.00676,
+        "misses": 17,
+        "net_bp": {
+          "5": -0.5147125336713629,
+          "20": 1.5896075504416562
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.5898627623228421,
+        "entries": 4019,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00149,
+        "miss_rate_cp95_upper": 0.00325,
+        "misses": 6,
+        "net_bp": {
+          "5": -0.7474850223891838,
+          "20": -0.03481309242727254
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.3590192954363615,
+        "entries": 4019,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00124,
+        "miss_rate_cp95_upper": 0.0029,
+        "misses": 5,
+        "net_bp": {
+          "5": -0.2167621523932248,
+          "20": 0.3998666888956178
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.14359,
+          "entry": "1999-01-06",
+          "forgone_bp": {
+            "5": -443.3,
+            "20": 747.9
+          },
+          "gap": 0.26667,
+          "sigma_20": 0.0359
+        },
+        {
+          "cap": 0.06522,
+          "entry": "2019-10-11",
+          "forgone_bp": {
+            "5": 563.0,
+            "20": 955.5
+          },
+          "gap": 0.09929,
+          "sigma_20": 0.0163
+        },
+        {
+          "cap": 0.07243,
+          "entry": "2018-04-26",
+          "forgone_bp": {
+            "5": 178.9,
+            "20": 639.4
+          },
+          "gap": 0.11978,
+          "sigma_20": 0.01811
+        },
+        {
+          "cap": 0.04037,
+          "entry": "1999-12-17",
+          "forgone_bp": {
+            "5": -91.0,
+            "20": -0.1
+          },
+          "gap": 0.0476,
+          "sigma_20": 0.01009
+        },
+        {
+          "cap": 0.04537,
+          "entry": "2007-10-31",
+          "forgone_bp": {
+            "5": 364.0,
+            "20": 707.3
+          },
+          "gap": 0.06968,
+          "sigma_20": 0.01134
+        },
+        {
+          "cap": 0.04805,
+          "entry": "2017-10-26",
+          "forgone_bp": {
+            "5": -1205.2,
+            "20": -819.2
+          },
+          "gap": 0.04908,
+          "sigma_20": 0.01201
+        }
+      ]
+    },
+    "macd": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 10506,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00035,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.0,
+        "entries": 10506,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00035,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.2506320612709341,
+        "entries": 10506,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00419,
+        "miss_rate_cp95_upper": 0.00562,
+        "misses": 44,
+        "net_bp": {
+          "5": -0.14455790870008792,
+          "20": 0.1726668516391115
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.19535299289090416,
+        "entries": 10506,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00152,
+        "miss_rate_cp95_upper": 0.00247,
+        "misses": 16,
+        "net_bp": {
+          "5": -0.1394153718968558,
+          "20": 0.6505109266540852
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.05802197890814653,
+        "entries": 10506,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00095,
+        "miss_rate_cp95_upper": 0.00175,
+        "misses": 10,
+        "net_bp": {
+          "5": -0.17401548417590132,
+          "20": 0.5974065271008614
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.05236,
+          "entry": "2007-04-26",
+          "forgone_bp": {
+            "5": -118.9,
+            "20": 1111.4
+          },
+          "gap": 0.06555,
+          "sigma_20": 0.01309
+        },
+        {
+          "cap": 0.07518,
+          "entry": "1998-02-25",
+          "forgone_bp": {
+            "5": -230.6,
+            "20": 434.3
+          },
+          "gap": 0.09064,
+          "sigma_20": 0.01879
+        },
+        {
+          "cap": 0.05227,
+          "entry": "2017-04-25",
+          "forgone_bp": {
+            "5": -85.5,
+            "20": -57.3
+          },
+          "gap": 0.0627,
+          "sigma_20": 0.01307
+        },
+        {
+          "cap": 0.04315,
+          "entry": "2007-07-26",
+          "forgone_bp": {
+            "5": -840.2,
+            "20": -669.0
+          },
+          "gap": 0.07984,
+          "sigma_20": 0.01079
+        },
+        {
+          "cap": 0.01662,
+          "entry": "2014-07-24",
+          "forgone_bp": {
+            "5": 116.8,
+            "20": 6.2
+          },
+          "gap": 0.04037,
+          "sigma_20": 0.00415
+        },
+        {
+          "cap": 0.05842,
+          "entry": "1991-01-17",
+          "forgone_bp": {
+            "5": -483.1,
+            "20": 531.4
+          },
+          "gap": 0.08946,
+          "sigma_20": 0.0146
+        },
+        {
+          "cap": 0.03817,
+          "entry": "2017-11-22",
+          "forgone_bp": {
+            "5": 200.0,
+            "20": 607.4
+          },
+          "gap": 0.04525,
+          "sigma_20": 0.00954
+        },
+        {
+          "cap": 0.08352,
+          "entry": "1991-01-17",
+          "forgone_bp": {
+            "5": 281.2,
+            "20": 3801.6
+          },
+          "gap": 0.02872,
+          "sigma_20": 0.02088
+        },
+        {
+          "cap": 0.03107,
+          "entry": "1993-10-04",
+          "forgone_bp": {
+            "5": 769.2,
+            "20": 1828.0
+          },
+          "gap": 0.0,
+          "sigma_20": 0.00777
+        },
+        {
+          "cap": 0.05071,
+          "entry": "2018-07-11",
+          "forgone_bp": {
+            "5": 687.8,
+            "20": 1021.9
+          },
+          "gap": 0.05673,
+          "sigma_20": 0.01268
+        },
+        {
+          "cap": 0.07243,
+          "entry": "2018-04-26",
+          "forgone_bp": {
+            "5": 178.9,
+            "20": 639.4
+          },
+          "gap": 0.11978,
+          "sigma_20": 0.01811
+        },
+        {
+          "cap": 0.08611,
+          "entry": "2020-11-09",
+          "forgone_bp": {
+            "5": -195.7,
+            "20": 832.0
+          },
+          "gap": 0.12755,
+          "sigma_20": 0.02153
+        },
+        {
+          "cap": 0.09038,
+          "entry": "2011-07-22",
+          "forgone_bp": {
+            "5": 465.4,
+            "20": -1833.6
+          },
+          "gap": 0.09077,
+          "sigma_20": 0.0226
+        },
+        {
+          "cap": 0.0637,
+          "entry": "2003-04-30",
+          "forgone_bp": {
+            "5": 826.8,
+            "20": 1221.6
+          },
+          "gap": 0.08005,
+          "sigma_20": 0.01593
+        },
+        {
+          "cap": 0.03426,
+          "entry": "2011-01-19",
+          "forgone_bp": {
+            "5": -187.3,
+            "20": -0.0
+          },
+          "gap": 0.05887,
+          "sigma_20": 0.00856
+        },
+        {
+          "cap": 0.03327,
+          "entry": "2018-07-27",
+          "forgone_bp": {
+            "5": -797.2,
+            "20": -588.7
+          },
+          "gap": 0.05058,
+          "sigma_20": 0.00832
+        }
+      ]
+    },
+    "rsi_reversion": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 2682,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00137,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.0,
+        "entries": 2682,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00137,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.5781499586384646,
+        "entries": 2682,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00485,
+        "miss_rate_cp95_upper": 0.00827,
+        "misses": 13,
+        "net_bp": {
+          "5": -2.0293827829338738,
+          "20": -3.504233238795736
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.22231984282584744,
+        "entries": 2682,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00149,
+        "miss_rate_cp95_upper": 0.00381,
+        "misses": 4,
+        "net_bp": {
+          "5": -0.3333779136332974,
+          "20": -0.43961145418737135
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.021764742038618955,
+        "entries": 2682,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00112,
+        "miss_rate_cp95_upper": 0.00327,
+        "misses": 3,
+        "net_bp": {
+          "5": 0.07008082488300284,
+          "20": 0.1162168880167176
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.08681,
+          "entry": "2012-04-25",
+          "forgone_bp": {
+            "5": -544.2,
+            "20": -952.8
+          },
+          "gap": 0.09879,
+          "sigma_20": 0.0217
+        },
+        {
+          "cap": 0.07451,
+          "entry": "2014-04-24",
+          "forgone_bp": {
+            "5": 55.9,
+            "20": 377.0
+          },
+          "gap": 0.09645,
+          "sigma_20": 0.01863
+        },
+        {
+          "cap": 0.04718,
+          "entry": "2012-10-25",
+          "forgone_bp": {
+            "5": 224.5,
+            "20": 700.1
+          },
+          "gap": 0.05765,
+          "sigma_20": 0.01179
+        },
+        {
+          "cap": 0.04555,
+          "entry": "2007-12-06",
+          "forgone_bp": {
+            "5": -34.0,
+            "20": -707.1
+          },
+          "gap": 0.06078,
+          "sigma_20": 0.01139
+        }
+      ]
+    },
+    "stoch_rsi": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 9075,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00041,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.0,
+        "entries": 9075,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00041,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.37739677056628745,
+        "entries": 9075,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00529,
+        "miss_rate_cp95_upper": 0.00701,
+        "misses": 48,
+        "net_bp": {
+          "5": -0.18649194265142585,
+          "20": 1.1056781179708877
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.26517927034563193,
+        "entries": 9075,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00231,
+        "miss_rate_cp95_upper": 0.00354,
+        "misses": 21,
+        "net_bp": {
+          "5": -0.1499952199015437,
+          "20": 0.23709406064652344
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.20223324105696985,
+        "entries": 9075,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00165,
+        "miss_rate_cp95_upper": 0.00272,
+        "misses": 15,
+        "net_bp": {
+          "5": -0.27355624781850396,
+          "20": 0.05327860576706446
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.08918,
+          "entry": "1992-01-17",
+          "forgone_bp": {
+            "5": -512.7,
+            "20": -549.8
+          },
+          "gap": 0.08347,
+          "sigma_20": 0.0223
+        },
+        {
+          "cap": 0.03353,
+          "entry": "2010-04-21",
+          "forgone_bp": {
+            "5": 125.1,
+            "20": -248.9
+          },
+          "gap": 0.0581,
+          "sigma_20": 0.00838
+        },
+        {
+          "cap": 0.03834,
+          "entry": "2012-01-25",
+          "forgone_bp": {
+            "5": 44.9,
+            "20": 1289.5
+          },
+          "gap": 0.08095,
+          "sigma_20": 0.00959
+        },
+        {
+          "cap": 0.03113,
+          "entry": "2017-08-02",
+          "forgone_bp": {
+            "5": 50.2,
+            "20": 268.1
+          },
+          "gap": 0.06151,
+          "sigma_20": 0.00778
+        },
+        {
+          "cap": 0.04451,
+          "entry": "2019-02-26",
+          "forgone_bp": {
+            "5": -280.7,
+            "20": 374.7
+          },
+          "gap": 0.07901,
+          "sigma_20": 0.01113
+        },
+        {
+          "cap": 0.03255,
+          "entry": "2015-04-30",
+          "forgone_bp": {
+            "5": -283.7,
+            "20": -340.9
+          },
+          "gap": 0.04402,
+          "sigma_20": 0.00814
+        },
+        {
+          "cap": 0.02759,
+          "entry": "2019-03-08",
+          "forgone_bp": {
+            "5": 370.8,
+            "20": 839.1
+          },
+          "gap": 0.04008,
+          "sigma_20": 0.0069
+        },
+        {
+          "cap": 0.06553,
+          "entry": "1996-10-08",
+          "forgone_bp": {
+            "5": 980.5,
+            "20": 947.5
+          },
+          "gap": 0.08515,
+          "sigma_20": 0.01638
+        },
+        {
+          "cap": 0.07698,
+          "entry": "1991-08-09",
+          "forgone_bp": {
+            "5": 206.8,
+            "20": 1564.7
+          },
+          "gap": 0.0,
+          "sigma_20": 0.01925
+        },
+        {
+          "cap": 0.04028,
+          "entry": "2007-04-12",
+          "forgone_bp": {
+            "5": 1064.3,
+            "20": 1503.2
+          },
+          "gap": 0.0432,
+          "sigma_20": 0.01007
+        },
+        {
+          "cap": 0.0413,
+          "entry": "2015-10-23",
+          "forgone_bp": {
+            "5": 202.7,
+            "20": 383.1
+          },
+          "gap": 0.0889,
+          "sigma_20": 0.01032
+        },
+        {
+          "cap": 0.07092,
+          "entry": "1994-10-12",
+          "forgone_bp": {
+            "5": 390.6,
+            "20": -197.6
+          },
+          "gap": 0.04065,
+          "sigma_20": 0.01773
+        },
+        {
+          "cap": 0.03892,
+          "entry": "1995-06-01",
+          "forgone_bp": {
+            "5": 94.2,
+            "20": 466.6
+          },
+          "gap": 0.02861,
+          "sigma_20": 0.00973
+        },
+        {
+          "cap": 0.0352,
+          "entry": "2013-07-25",
+          "forgone_bp": {
+            "5": 102.3,
+            "20": -149.2
+          },
+          "gap": 0.05263,
+          "sigma_20": 0.0088
+        },
+        {
+          "cap": 0.05821,
+          "entry": "1997-10-01",
+          "forgone_bp": {
+            "5": -254.1,
+            "20": -42.8
+          },
+          "gap": 0.07762,
+          "sigma_20": 0.01455
+        },
+        {
+          "cap": 0.04286,
+          "entry": "1999-02-02",
+          "forgone_bp": {
+            "5": -44.8,
+            "20": -1110.8
+          },
+          "gap": 0.04648,
+          "sigma_20": 0.01072
+        },
+        {
+          "cap": 0.02584,
+          "entry": "1999-12-13",
+          "forgone_bp": {
+            "5": 588.4,
+            "20": 1029.8
+          },
+          "gap": 0.01993,
+          "sigma_20": 0.00646
+        },
+        {
+          "cap": 0.05709,
+          "entry": "2020-02-26",
+          "forgone_bp": {
+            "5": -547.4,
+            "20": -3599.5
+          },
+          "gap": 0.07368,
+          "sigma_20": 0.01427
+        },
+        {
+          "cap": 0.08746,
+          "entry": "1991-12-19",
+          "forgone_bp": {
+            "5": 225.6,
+            "20": 1203.0
+          },
+          "gap": 0.10834,
+          "sigma_20": 0.02187
+        },
+        {
+          "cap": 0.03327,
+          "entry": "2018-07-27",
+          "forgone_bp": {
+            "5": -797.2,
+            "20": -588.7
+          },
+          "gap": 0.05058,
+          "sigma_20": 0.00832
+        },
+        {
+          "cap": 0.05318,
+          "entry": "2022-02-25",
+          "forgone_bp": {
+            "5": -680.6,
+            "20": 1517.3
+          },
+          "gap": 0.10158,
+          "sigma_20": 0.01329
+        }
+      ]
+    },
+    "stretch_reversion": {
+      "O0": {
+        "avoided_bp": 0.0,
+        "entries": 4536,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00081,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "O1'": {
+        "avoided_bp": 0.0,
+        "entries": 4536,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.00081,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "V3": {
+        "avoided_bp": 0.3687507310597786,
+        "entries": 4536,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00794,
+        "miss_rate_cp95_upper": 0.01097,
+        "misses": 36,
+        "net_bp": {
+          "5": -0.693461994438156,
+          "20": 0.7985322002342274
+        },
+        "refused": 0
+      },
+      "V4": {
+        "avoided_bp": 0.4701208334983373,
+        "entries": 4536,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00265,
+        "miss_rate_cp95_upper": 0.00462,
+        "misses": 12,
+        "net_bp": {
+          "5": -0.3107727228415239,
+          "20": 1.7055933034916912
+        },
+        "refused": 0
+      },
+      "V5": {
+        "avoided_bp": 0.13138053938948088,
+        "entries": 4536,
+        "filled_above_cap": 0,
+        "miss_rate": 0.00198,
+        "miss_rate_cp95_upper": 0.00376,
+        "misses": 9,
+        "net_bp": {
+          "5": -0.501172059632158,
+          "20": 1.1398945253383768
+        },
+        "refused": 0
+      },
+      "thin": false,
+      "v4_misses": [
+        {
+          "cap": 0.05917,
+          "entry": "1997-06-13",
+          "forgone_bp": {
+            "5": -195.1,
+            "20": -544.9
+          },
+          "gap": 0.00035,
+          "sigma_20": 0.01479
+        },
+        {
+          "cap": 0.03948,
+          "entry": "2014-01-27",
+          "forgone_bp": {
+            "5": 233.2,
+            "20": 604.8
+          },
+          "gap": 0.06499,
+          "sigma_20": 0.00987
+        },
+        {
+          "cap": 0.03113,
+          "entry": "2017-11-07",
+          "forgone_bp": {
+            "5": -56.9,
+            "20": 916.4
+          },
+          "gap": 0.03931,
+          "sigma_20": 0.00778
+        },
+        {
+          "cap": 0.07444,
+          "entry": "2019-08-06",
+          "forgone_bp": {
+            "5": -875.4,
+            "20": -988.3
+          },
+          "gap": 0.11779,
+          "sigma_20": 0.01861
+        },
+        {
+          "cap": 0.08646,
+          "entry": "1991-08-20",
+          "forgone_bp": {
+            "5": 1152.5,
+            "20": 1251.4
+          },
+          "gap": 0.03237,
+          "sigma_20": 0.02161
+        },
+        {
+          "cap": 0.08128,
+          "entry": "2009-10-29",
+          "forgone_bp": {
+            "5": 21.4,
+            "20": 648.5
+          },
+          "gap": 0.10364,
+          "sigma_20": 0.02032
+        },
+        {
+          "cap": 0.0491,
+          "entry": "2001-10-15",
+          "forgone_bp": {
+            "5": -1313.1,
+            "20": 1819.5
+          },
+          "gap": 0.16471,
+          "sigma_20": 0.01228
+        },
+        {
+          "cap": 0.14686,
+          "entry": "2004-10-18",
+          "forgone_bp": {
+            "5": 2194.1,
+            "20": 3901.3
+          },
+          "gap": 0.17152,
+          "sigma_20": 0.03672
+        },
+        {
+          "cap": 0.0336,
+          "entry": "2018-08-09",
+          "forgone_bp": {
+            "5": -111.7,
+            "20": -185.1
+          },
+          "gap": 0.03466,
+          "sigma_20": 0.0084
+        },
+        {
+          "cap": 0.04555,
+          "entry": "2006-07-06",
+          "forgone_bp": {
+            "5": 317.7,
+            "20": 386.4
+          },
+          "gap": 0.04814,
+          "sigma_20": 0.01139
+        },
+        {
+          "cap": 0.02715,
+          "entry": "2017-04-24",
+          "forgone_bp": {
+            "5": 36.6,
+            "20": 541.9
+          },
+          "gap": 0.06159,
+          "sigma_20": 0.00679
+        },
+        {
+          "cap": 0.05318,
+          "entry": "2022-02-25",
+          "forgone_bp": {
+            "5": -680.6,
+            "20": 1517.3
+          },
+          "gap": 0.10158,
+          "sigma_20": 0.01329
+        }
+      ]
+    }
+  },
+  "set_P": {
+    "S-BG-0238": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 3,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.7076,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 3,
+      "readable": 3,
+      "v4_misses": []
+    },
+    "S-BG-0239": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 5,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.52182,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 5,
+      "readable": 5,
+      "v4_misses": []
+    },
+    "S-BG-10696": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 1,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.975,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 1,
+      "readable": 1,
+      "v4_misses": []
+    },
+    "S-BG-10924": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 4,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.60236,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 4,
+      "readable": 4,
+      "v4_misses": []
+    },
+    "S-BG-11265": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 1,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.975,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 1,
+      "readable": 1,
+      "v4_misses": []
+    },
+    "S-BG-14325": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 3,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.7076,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 3,
+      "readable": 3,
+      "v4_misses": []
+    },
+    "S-BG-15164": {
+      "V4": {
+        "avoided_bp": 0.0,
+        "entries": 2,
+        "filled_above_cap": 0,
+        "miss_rate": 0.0,
+        "miss_rate_cp95_upper": 0.84189,
+        "misses": 0,
+        "net_bp": {
+          "5": 0.0,
+          "20": 0.0
+        },
+        "refused": 0
+      },
+      "entries": 2,
+      "readable": 2,
+      "v4_misses": []
+    }
+  },
+  "verdict": "RED"
+}

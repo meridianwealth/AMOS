@@ -468,3 +468,86 @@ reading); and the opening cross against the vendor's daily open (R-CL1559-1).
 
 **Record:** `artifacts/mc_cl1559_2_entries.json`, through `gate_report.write_record`; output
 `research/data/R-CL1559-2/gate_run_3.txt`.
+
+## 9. Step 4: results of run 3 against the re-registration at 8ca222ea (gate 779e267d, bound fix bb2c074c)
+
+**Four-step: step 4 of 4, results.** One counted run of `scripts/mc_cl1559_2_entries.py` on the
+live tree's store. The record is `artifacts/mc_cl1559_2_entries.json` and the output is
+`research/data/R-CL1559-2/gate_run_3.txt`. A first attempt crashed in the Clopper-Pearson bound
+(an overflow on the every-day baseline) before it printed any figure or wrote any record. Its
+traceback is kept at `gate_run_3_crash.txt`. The bound was moved to log space in bb2c074c, with no
+arm, set, hypothesis, bar or cutoff changed, and the run was then made once. The cutoff
+re-derived as 2022-11-29, as registered.
+
+The legs: set A has 7 strategies with 1,074 holdout entries and 181 in-sample entries. Set B
+has 41,041 holdout entries on 35 listed series. The baseline has 250,572 holdout days.
+**Verdict RED, as registered: V4 holds H5 and fails H6; V5 fails H6 as well.**
+
+**H5, the frequency Hussain asked about, holds.** On the strategies' actual entry days the cap
+binds no more often than on an ordinary day, and on breakout it binds less often:
+
+| family (set B, holdout) | entries | V4 misses | V4 miss rate (CP95 upper) | ratio to every-day 0.218% | V4 net bp h=5 / h=20 | V5 net bp h=5 / h=20 |
+|---|---|---|---|---|---|---|
+| breakout | 6,020 | 8 | 0.13% (0.26%) | 0.61 | -0.30 / +0.35 | -0.14 / +0.23 |
+| divergence | 4,203 | 8 | 0.19% (0.38%) | 0.87 | -0.01 / **+0.73** | +0.05 / **+0.76** |
+| ma_cross | 4,019 | 6 | 0.15% (0.33%) | 0.68 | -0.75 / -0.03 | -0.22 / +0.40 |
+| macd | 10,506 | 16 | 0.15% (0.25%) | 0.70 | -0.14 / **+0.65** | -0.17 / **+0.60** |
+| rsi_reversion | 2,682 | 4 | 0.15% (0.38%) | 0.68 | -0.33 / -0.44 | +0.07 / +0.12 |
+| stoch_rsi | 9,075 | 21 | 0.23% (0.35%) | 1.06 | -0.15 / +0.24 | -0.27 / +0.05 |
+| stretch_reversion | 4,536 | 12 | 0.26% (0.46%) | 1.22 | -0.31 / **+1.71** | -0.50 / **+1.14** |
+| **B pooled** | 41,041 | 75 | 0.18% | 0.84 | -0.24 / **+0.502** | -0.19 / +0.45 |
+
+The every-day baseline on the same 35 series and period: V4 545 of 250,572 (0.218%), V5 274
+(0.109%).
+
+**H6, the cost, fails at h = 20.** The h = 5 cost is negative (a saving) in every family. At
+h = 20 the entries the cap refuses go on to rise by more than the overpayment it avoided, by
++0.65 to +1.71 bp per entry in divergence, macd and stretch_reversion. B pooled is +0.502 bp,
+just over the bar. Hussain's concern is borne out in COST, not in frequency: the cap does not
+bind more often on entries, but when it binds on an entry, the trade it blocks tends to run.
+
+**Set A, the strategies themselves (holdout):** 2 V4 misses in 1,074 entries. Pooled net is
+-1.37 / **+1.15** bp at h = 5 / h = 20 (V5 -1.18 / +1.33). The two misses, one by one:
+* S-BG-10696 (divergence, AIQUY.US), 2017-04-24: gap +6.2% against a cap of 2.7% (sigma_20 0.68%).
+  The forgone return was +37 bp at h = 5 and **+542 bp at h = 20**.
+* S-BG-15164 (stretch_reversion, PSO.US), 2022-02-25: gap +10.2% against a cap of 5.3% (sigma_20
+  1.33%). The forgone return was **-681 bp at h = 5** and **+1,517 bp at h = 20**.
+
+The breakout strategy (S-BG-0238, AMD.US): 0 misses in 168 holdout and 23 in-sample entries. In
+set A, 1 in-sample miss (S-BG-10924, macd). **Set P (paper):** 19 entries across the 7
+strategies, all readable, 0 V4 misses.
+
+**What the decision rule gives.** RED: neither V4 nor V5 holds every leg. The recommendation
+returns to step 3 with the failing figures: divergence, macd and stretch_reversion at h = 20, and
+set A pooled at +1.15 bp. **Opening-auction buys stay O0, market-on-open, as addendum 1995 holds.**
+Run 3 is not re-scored.
+
+**Break-test of this run:**
+* **Reused holdout:** none. Every gating figure is dated before the first bar any earlier run read.
+* **Hindsight labels:** none. Entries are the frozen rules' own signals, sigma is causal, and h is
+  forward.
+* **Small N per cell:** the h = 20 costs rest on 8 to 16 misses per failing family, and set A on 2.
+  One miss with a large continuation (PSO, +1,517 bp) moves a cell by bp. The sign at h = 20 is
+  consistent across five of seven families and across V4 and V5, which is why it is read as a
+  finding and not as noise. Its size is not precise.
+* **Uncounted trials:** none. One counted run; the crashed attempt produced no figure.
+* **Cost differences:** as H1, a missed entry pays no fee. The cost assumes the whole h-session
+  continuation is lost (no re-send at the next open), which is the conservative reading named in
+  section 8.
+* **A settled ruling it re-opens:** none. Addendum 1995's O0 stands.
+* **An existing module it duplicates:** none. The fill rule is imported from the run-2 gate, and the
+  entries come from `held_book._rule_signals`.
+
+**Simulation leg (planted run):** scripts/mc_cl1559_2_entries.py, run 3. Entry days in set B
+are GREEN on H5 for every family. V4 and V5 go RED on H6 at h = 20 in divergence, macd and
+stretch_reversion and in set A pooled. The every-day baseline is the twin.
+
+**Own measurement:** derived from data. The sources are the live tree's `data/cache/*_ohlcv.csv`,
+`data/tester/t0_frozen.jsonl`, `data/tester/t2_status.json` and `data/tester/t1_state.jsonl`.
+
+**Agreement:** the store and Hussain's reading agree that the cap is costly where it binds on an
+entry. On frequency they disagree, and the store answers his first worry: entries do not gap past
+the cap more often than ordinary days do. Step 3 is reopened on that basis. The open question is
+what the cap would need, if anything, to let an information-driven continuation through. One
+candidate is a re-send at the next open after a miss, which this run did not model. Until then,
+the default is O0.
