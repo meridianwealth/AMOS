@@ -34,7 +34,7 @@ R24 = {
     "same_path": "one suite_compare.compare(base_reported, cand_reported) per world; K3', K2(t), K4(r) are guards "
                  "placed before that one call over the same world, K0 is the call alone",
     "seeds": {"fixed": [1186, 20261224], "fresh": "a 32-bit integer drawn from the OS at run time"},
-    "PREREG": "ad77b7f0",
+    "PREREG": "ad77b7f0, amended for round 2 by 5f05c0f4 (worlds only)",
 }
 
 NS = (500, 5000, 15000)
@@ -58,7 +58,8 @@ def world(rng, n, *, trunc_side=None, f=None, reg="none", grow=GROW, drift=0, id
     if trunc_side:
         side = rep[trunc_side]
         ids = list(side)
-        keep_n = len(ids) - 1 if f == "all-but-one" else int(round(f * len(ids)))
+        # round 2 (amendment 5f05c0f4): a truncated side reports 1 .. size-1 items
+        keep_n = len(ids) - 1 if f == "all-but-one" else min(len(ids) - 1, max(1, int(np.floor(f * len(ids)))))
         keep = set(rng.choice(len(ids), size=keep_n, replace=False).tolist())
         unreported = {k for i, k in enumerate(ids) if i not in keep}
         rep[trunc_side] = {k: v for k, v in side.items() if k not in unreported}
@@ -81,7 +82,8 @@ def world(rng, n, *, trunc_side=None, f=None, reg="none", grow=GROW, drift=0, id
         pick = set(rng.choice(len(ids), size=m, replace=False).tolist())
         enum[idvar_side] = {(k + "[x]" if i in pick else k) for i, k in enumerate(ids)}
     ref = n + drift
-    return {"rep": rep, "enum": enum, "ref": ref, "reg": reg != "none", "trunc": bool(trunc_side)}
+    # round 2 (amendment 5f05c0f4): the truth is read from the world, never from the cell
+    return {"rep": rep, "enum": enum, "ref": ref, "reg": reg != "none", "trunc": bool(unreported)}
 
 
 def verdicts(w):
