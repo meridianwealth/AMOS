@@ -213,8 +213,24 @@ def child(root: str, arm: str, spec: dict) -> dict:
 def _rows(path: pathlib.Path, needle: str):
     if not path.is_file():
         return []
-    with path.open(encoding="utf-8") as fh:
-        return [json.loads(l) for l in fh if needle in l]
+    # F01 (2026-12-24): replay_nightly is a standing loop, so a NUL tail or a torn
+    # row (a hard stop mid-append) is skipped and named, never raised (CL-544).
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from adaptive_apex.governance import jsonl_rows as JR
+    out, bad = [], 0
+    with path.open(encoding="utf-8", errors="replace") as fh:
+        for l in JR.lines(fh, str(path)):          # CL-672: a NUL run split off
+            if needle not in l:
+                continue
+            try:
+                out.append(json.loads(l))
+            except ValueError:
+                bad += 1
+    if bad:
+        print(f"replay_judged_row: {bad} unreadable row(s) naming {needle} in {path} "
+              "skipped", file=sys.stderr, flush=True)
+    return out
 
 
 def recorded_spec(row: dict) -> tuple:
@@ -252,9 +268,15 @@ def run_arm(root: str, arm: str, spec: dict) -> dict:
                         "--child", root, arm, json.dumps(spec)],
                        capture_output=True, text=True, encoding="utf-8",
                        errors="replace")
-    for line in reversed(p.stdout.splitlines()):
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from adaptive_apex.governance import jsonl_rows as JR
+    for line in JR.lines(reversed(p.stdout.splitlines())):   # identity on a clean stream
         if line.startswith(SENTINEL):
-            return json.loads(line[len(SENTINEL):])
+            try:
+                return json.loads(line[len(SENTINEL):])
+            except ValueError as exc:            # a torn child line is the arm's error
+                return {"arm": arm, "error": f"unreadable child result: {exc}"}
     return {"arm": arm, "error": f"exit {p.returncode}: "
                                  + (p.stderr or p.stdout)[-600:]}
 

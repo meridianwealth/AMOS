@@ -233,3 +233,17 @@ def test_plant_the_job_is_a_standing_loop():
     assert "replay_nightly\\\\.py" in src          # the ghost walker sees it
     from adaptive_apex.health import runtime_reach
     assert "replay_nightly" in runtime_reach.ROOTS
+
+
+def test_plant_a_nul_tail_drops_no_row_the_loop_appended_after_it(tmp_path):
+    """F01 / CL-544 census (peer red, 2026-12-24): a hard stop leaves a NUL run and the
+    restarted loop appends onto it. Every replay reader of a row store keeps that row."""
+    from adaptive_apex.research import replay_record as RR
+    a = {"strategy_id": "S-A", "run_on": "2026-12-20", "inputs": {"trips": 1}}
+    b = {"strategy_id": "S-B", "run_on": "2026-12-21", "inputs": {"trips": 2}}
+    store = tmp_path / "data" / "loop_state" / "bg_failures.jsonl"
+    store.parent.mkdir(parents=True)
+    store.write_bytes((json.dumps(a) + "\n").encode() + b"\x00" * 40 + (json.dumps(b) + "\n").encode())
+    assert [r["strategy_id"] for r in RR.manifest_rows(tmp_path)] == ["S-A", "S-B"]
+    assert [r["strategy_id"] for r in RR.read(store)] == ["S-A", "S-B"]
+    assert [r["strategy_id"] for r in RJ._rows(store, '"S-B"')] == ["S-B"]

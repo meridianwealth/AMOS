@@ -40,6 +40,8 @@ import json
 import pathlib
 from typing import Iterable, List, Mapping, Optional, Sequence
 
+from adaptive_apex.governance import jsonl_rows as JR
+
 #: recorded only: nothing reads this record to decide (note s5)
 GATES = False
 
@@ -68,8 +70,8 @@ def manifest_rows(live_root) -> List[dict]:
         p = pathlib.Path(live_root) / rel
         if not p.is_file():
             continue
-        with p.open(encoding="utf-8") as fh:
-            for line in fh:
+        with p.open(encoding="utf-8", errors="replace") as fh:
+            for line in JR.lines(fh, str(p)):      # CL-672: a NUL run split off
                 if '"inputs"' not in line:
                     continue
                 try:
@@ -136,8 +138,8 @@ def read(path) -> List[dict]:
     if not p.is_file():
         return []
     out = []
-    with p.open(encoding="utf-8") as fh:
-        for line in fh:
+    with p.open(encoding="utf-8", errors="replace") as fh:
+        for line in JR.lines(fh, str(p)):          # CL-672: a NUL run split off
             try:
                 out.append(json.loads(line))
             except ValueError:
