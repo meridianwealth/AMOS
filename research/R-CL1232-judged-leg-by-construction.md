@@ -122,3 +122,15 @@ GREEN on 1232, 20261224 and fresh 4242:
 - LIMIT: pooling spans releases. `pooled_releases` names them; it does not separate them.
 - LIMIT: the leg resolves no crypto point at today's budget (6,684 need against 114 at 160). Raising the budget or retiring the leg is Hussain's, under addendum 320's route.
 - LIMIT: `measured_throughput` still reads rt33_full (0.0036 judged/s/worker), while recent runs measure 0.0005 to 0.003, so `cells_per_point` 20 buys about 10 judged. Stated, not built here.
+
+### Break test F287-SENSITIVITY-LEG-UNRESOLVABLE#1
+
+*Dated addition, 2026-12-24 (session A1, appended after the build and the addendum; nothing above changed). The break test was registered in the lens record (`tools/breaktest_register.py prescribe`) after addendum 2054 landed. These are its seven lens items; section 9's seven pre-adoption items stand beside them.*
+
+- attack the check's own claim :: the row's check is "the needed count". The plants go past it: `tests/test_cl1232_judged_leg.py::test_red_a_crypto_zero_is_censored_by_the_crypto_rate_not_the_all_class_rate` shows 400 judged reading CENSORED, where the all-class need is 330, so reaching the old need is not enough. `test_red_a_point_reads_the_pooled_count_with_a_twice_judged_cell_once` shows the pooled count does not double-count.
+- include files I did not write :: the neighbours `tests/test_cl245_weekly_cadence.py`, `tests/test_pool_witness.py` and `tests/test_f66b_scratch_and_sites.py` at b5e60dc23: 65 passed, 1 deselected.
+- vary the world size :: the gate at three seeds, 4,000 worlds each, pooled n drawn from 100 to 3,000 (`research/data/R-CL1232/mc_gate_run2.txt`), and the live read over all ten points and 36 runs (`research/data/R-CL1232/live_pooled_read.txt`).
+- try the obvious fix and show it is wrong :: the obvious fix is the row's own, "size the sample to the needed count". At crypto's rate the need is 6,684 judged a point. At the measured 60 to 130 judged per run, that is about 70 weeks for one point (section 6). It is also wrong without the rate fix: at the all-class need of 375 it reads a crypto zero RESOLVED in 0.79 to 0.81 of worlds (gate P3, `research/data/R-CL1232/mc_gate_run2.txt`).
+- run it where I did not write the tests :: the focused set over the seven paths, 100+ files mostly not mine: 1,500 collected, 1,496 passed, 2 PEER (`research/data/R-CL1232/focused_build.txt`). A peer's focused run (A10) found the T1c literal, fixed at edb8f4b32.
+- reproduce on the unchanged code first :: the plants on f1192fc9: 7 failed, 1 passed (`research/data/R-CL1232/plants_on_head_f1192fc9.txt`). The fixed seed and the skip pattern were reproduced on the live store before any code (section 1).
+- walk it on the AST, not on a string :: `ast.walk` over `scripts/cost_sensitivity_weekly.py` at b5e60dc23: the one `rj(...)` call (line 163) passes `cs.point_seed(sample_seed, run_on, cost)`; `summarise` (line 192) passes `pooled_by_cost`; `judging_order` orders the grid (line 136).
