@@ -4,6 +4,8 @@
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 F01-JUDGE-VALIDATION-SET / CL-1685 (K16), session A12, worktree wt-A12, 2026-12-24. Residual of CL-1673
 (addendum 2022). Routed by amos-assistant on 2026-12-24 (~07:00Z) as a RULING for Hussain: *"propose a decay
 root per family from the literature read ... each with R1 provenance, break it, bring the ask READY"*.
@@ -143,3 +145,98 @@ relied on.
   doi 10.1016/j.frl.2024.106461: turn-of-month persistence
 
 Each DOI resolved on Crossref when the legs checked it.
+
+## 3. Step 3 — refine, and the recommendation
+
+### The measurement this step adds
+
+Judged rows by market suffix, measured read-only from the same two stores on 2026-12-24:
+* **stretch_reversion:** US 305, FOREX 160, CC 26, other equity markets 73.
+* **breakout:** CC 210, US 135, FOREX 59, other equity markets 32.
+
+### Dropped, with the step that dropped them
+
+* **O3** (root from measured decay): dropped at step 1, as a hindsight label.
+* **O2** (a root for all 24 families): dropped at step 2. No A source names 17 of the families, and for three
+  of the five that do have sources, the A sources do not settle a root.
+* **O4** (a root at registration): collapses to O1 or O2 (step 1).
+
+### Refining O1: two further breaks
+
+* **The object must match, not only the market.**
+  * McLean & Pontiff's "valuation" predictors are fundamental ratios (book, earnings or cash flow to price)
+    across firms.
+  * `stretch_reversion` is a single-series price-stretch rule that the inventory files under "value". A root
+    measured on the first is not a prediction about the second.
+  * So value's root does not transfer to any judged row today.
+* **Breakout's one A source** (Sullivan, Timmermann & White 1999) tested channel rules on ONE US equity INDEX
+  (DJIA) and on S&P futures. Its decay reading transfers at most to US equity-index breakout cells. It does not
+  transfer to 210 crypto rows, 59 FX rows, or US single stocks.
+
+### O1′ — the refined option
+
+* **A `decay_root` on each `known_knowns.PublishedEffect`, with three more fields:**
+  * the root's **source** (an A source read in full);
+  * its **scope** (market and object, as the source tested them);
+  * a **state**: `SETTLED`, `CONTESTED` (naming the disagreeing A sources) or `UNREAD` (naming the NOT USED
+    papers).
+* **A judged row reads a root only when three things hold:** its family's effect is SETTLED, its market matches
+  the scope, and its rule is the object the source tested.
+* **Every other row records which of these failed, and names the input.** CONTESTED compares as None, as
+  `contradicts_durability_claim` already does for `macro-regime-dependent`, so a disagreement is never read as
+  agreement.
+* The 17 lab-found families keep O5's stated absence, named as "lab-found, no published effect".
+
+### The recommendation
+
+* **O1′, with the roots on today's evidence:**
+
+  | Effect | State | Root | Scope |
+  |---|---|---|---|
+  | breakout | SETTLED | `behavioural-crowdable` | US equity index, channel rule (Sullivan, Timmermann & White 1999) |
+  | value | SETTLED | `risk-premium-semi-durable` | US equities, fundamental-ratio sort (McLean & Pontiff 2016's valuation category); **not** stretch_reversion |
+  | trend | CONTESTED | — | Moskowitz, Ooi & Pedersen 2012 against Huang et al. 2020 |
+  | seasonality | CONTESTED | — | Keloharju et al. 2016 against Keloharju et al. 2021 |
+  | short-term reversal | CONTESTED | — | Khandani & Lo 2011 (daily) against Drechsler et al. 2018 (unrefereed); Nagel 2012 UNREAD |
+
+* **R1 provenance:**
+  * each root is **primary source cited** (the table);
+  * the three-state vocabulary and the scope rule are **chosen a priori**: a root predicts only for the object
+    and market its source measured, which is Jacobs & Müller's (2020) market result applied to objects as well
+    as markets.
+* **Reach, stated plainly:**
+  * **today, zero or nearly zero judged rows receive a root.** The value root matches no judged family, and the
+    breakout root matches only US equity-index breakout cells, which step 4 counts.
+  * The rest of the build is honest absences, each one named.
+  * The value of the recommendation is that the durability check becomes runnable, and that every absence says
+    why.
+* **What this does that the check does not require:**
+  * it records, per effect, WHY no root applies (contested, unread, or out of scope), so the six papers asked for
+    move named states when they arrive;
+  * it never lets a root measured on one object predict another.
+
+### Break-test before adopting (addendum 411's seven), on O1′
+
+* **Reused holdout:** none. No judged row's outcome is read to set a root.
+* **Hindsight labels:** none. Every root comes from a source published before any judged row, and O3 is dropped.
+* **Small N per cell:** this is the real cost. A SETTLED root will meet few cells, and the durability reading on
+  them is a slope through at most a handful of sub-periods. `edge_decay.MIN_SUBPERIODS` (3) refuses a slope
+  below its floor, and the reading records rather than gates.
+* **Uncounted trials:** none. No configuration is searched.
+* **Cost differences:** none.
+* **A settled ruling it re-opens:**
+  * `edge_decay`'s four-root vocabulary is kept, and its None for a conditional root is reused for CONTESTED.
+  * The inventory's family map (`shape-family-map-2`) is not changed. The object rule refuses the transfer and
+    does not re-map.
+* **An existing module it duplicates:** none. It extends `PublishedEffect`, the one inventory, and it scopes the
+  same way as CL-1673's `Citation.sample_market`.
+
+**Agreement:**
+* The code wants a root to check against.
+* The vault (the scorecard's intent) wanted a panel to supply one, and no panel's record survives outside
+  `legend/`.
+* The research settles a root for two effects and only in scope.
+* **They disagree on reach:**
+  * the code's docstring assumes every strategy has a root;
+  * the research supports almost none on today's rows.
+* The recommendation follows the research, and says so.
