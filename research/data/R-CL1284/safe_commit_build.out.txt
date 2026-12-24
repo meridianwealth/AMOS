@@ -1,0 +1,57 @@
+base: bdbdb1e24 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 10d039ce4, re-applied onto the line's 18bbdc581 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 18bbdc581
+  MILESTONE_LEDGER.md  +83 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-q6od8kkc\ledger-rebased
+    bytes 13,671,166 -> 13,678,894, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/closure_chain.py  +91 -7  from worktree  touches <docstring>, advance_all, receipt_seeds, reprobe_of  [new: receipt_seeds, reprobe_of]
+    bytes 37,425 -> 42,365, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1284-closure-reprobe.md  +297 -0  from worktree
+    bytes 0 -> 20,326, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/focused.txt  +33 -0  from worktree
+    bytes 0 -> 3,206, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/gate_fixed.txt  +3 -0  from worktree
+    bytes 0 -> 687, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/gate_fresh_77125.txt  +2 -0  from worktree
+    bytes 0 -> 348, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/live_store_measure.txt  +7 -0  from worktree
+    bytes 0 -> 1,182, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/plant_blind.txt  +3 -0  from worktree
+    bytes 0 -> 679, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/plant_unchecked.txt  +3 -0  from worktree
+    bytes 0 -> 700, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/plants_on_10d039ce4.txt  +5 -0  from worktree
+    bytes 0 -> 446, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/run1_gate_fixed.txt  +3 -0  from worktree
+    bytes 0 -> 687, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/run1_gate_fresh_77125.txt  +2 -0  from worktree
+    bytes 0 -> 347, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/run1_plant_blind.txt  +3 -0  from worktree
+    bytes 0 -> 679, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1284/run1_plant_unchecked.txt  +3 -0  from worktree
+    bytes 0 -> 700, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1284_closure_reprobe.py  +223 -0  from worktree  touches <docstring>, <imports>, _plant_blind, _plant_unchecked, _play, _receipt, _setup, _world, main, module::FID, module::NIGHTS, module::OID, module::QID, module::R24, module::REAL_REPROBE_OF, module::__main__, run  [new: <docstring>, <imports>, _plant_blind, _plant_unchecked, _play, _receipt, _setup, _world, main, module::FID, module::NIGHTS, module::OID, module::QID, module::R24, module::REAL_REPROBE_OF, module::__main__, run]
+    bytes 0 -> 11,654, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f294_closure_reprobe.py  +176 -0  from worktree  touches <docstring>, <imports>, _act, _cert, _greens_before, _plant, _r, _run, _walk_and_close, module::DAY, module::FID, module::GIT_OK, module::OID, module::ORIGINAL, module::QID, module::REPO, test_plant_a_memorised_seed_does_not_close, test_plant_a_seedless_receipt_does_not_close_a_seeded_order, test_plant_an_original_seed_equal_to_the_run_day_does_not_crash_the_night, test_plant_the_closure_record_names_the_seed_tonights_receipt_ran_on, test_twin_a_fresh_seeded_red_is_a_false_closure_caught, test_twin_a_seedless_order_closes_on_tonights_fresh_run, test_twin_a_silent_night_is_a_false_closure_caught  [new: <docstring>, <imports>, _act, _cert, _greens_before, _plant, _r, _run, _walk_and_close, module::DAY, module::FID, module::GIT_OK, module::OID, module::ORIGINAL, module::QID, module::REPO, test_plant_a_memorised_seed_does_not_close, test_plant_a_seedless_receipt_does_not_close_a_seeded_order, test_plant_an_original_seed_equal_to_the_run_day_does_not_crash_the_night, test_plant_the_closure_record_names_the_seed_tonights_receipt_ran_on, test_twin_a_fresh_seeded_red_is_a_false_closure_caught, test_twin_a_seedless_order_closes_on_tonights_fresh_run, test_twin_a_silent_night_is_a_false_closure_caught]
+    bytes 0 -> 8,274, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1284-closure-reprobe.md's step headings as they land (tools/ask_readiness.py):
+    NOT READ as step 3: '2. Check what exists (drill step 3)': begin the heading with 'Step 3' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+  landed-tree imports (CL-533): CLEAN, 6 module(s), 14.1 s
+COMMITTED a7ac5e5d17f609006cedb5d140dd19ca8c698a7e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to a7ac5e5d1
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/health/closure_chain.py: MERGED
+  shared tree research/R-CL1284-closure-reprobe.md: CREATED
+  shared tree research/data/R-CL1284/focused.txt: CREATED
+  shared tree research/data/R-CL1284/gate_fixed.txt: CREATED
+  shared tree research/data/R-CL1284/gate_fresh_77125.txt: CREATED
+  shared tree research/data/R-CL1284/live_store_measure.txt: CREATED
+  shared tree research/data/R-CL1284/plant_blind.txt: CREATED
+  shared tree research/data/R-CL1284/plant_unchecked.txt: CREATED
+  shared tree research/data/R-CL1284/plants_on_10d039ce4.txt: CREATED
+  shared tree research/data/R-CL1284/run1_gate_fixed.txt: CREATED
+  shared tree research/data/R-CL1284/run1_gate_fresh_77125.txt: CREATED
+  shared tree research/data/R-CL1284/run1_plant_blind.txt: CREATED
+  shared tree research/data/R-CL1284/run1_plant_unchecked.txt: CREATED
+  shared tree scripts/mc_cl1284_closure_reprobe.py: CREATED
+  shared tree tests/test_f294_closure_reprobe.py: CREATED
