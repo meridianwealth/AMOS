@@ -1,0 +1,8 @@
+HANDOFF CHECK F317-FRAMEWORK-UNIT-FEASIBILITY (session A6, HEAD 46109f7d7): FAIL
+  ok  R  every row folded
+  ok  B  board DONE
+  BAD T  161 test file(s) selected, NOT RUN
+  ok  A  addendum 2072, 3 cited commit(s) at HEAD
+  BAD L  the addendum carries no LEFTOVERS block (addendum 700)
+  ok  H  report received 2026-12-24
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F317-FRAMEWORK-UNIT-FEASIBILITY registered NO break test in the lens record; FIX_DRILL step 14 asks for one (tools/breaktest_register.py prescribe)

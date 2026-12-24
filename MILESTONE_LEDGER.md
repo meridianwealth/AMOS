@@ -135789,3 +135789,11 @@ FILES. `tools/close_queue.py` (`cmd_status`, `cmd_report`, `peer_drafts`, `proce
 RULINGS: none yet. None raised by this build.
 
 FILES. `adaptive_apex/execution/venue_units.py` (new); `adaptive_apex/testing/framework_deployment.py` (`deploy`, `unit_reading`, `NOT_ROUTABLE`, `NOT_FUNDABLE`); `adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_SURFACE`); `scripts/mc_cl1379_unit_feasibility.py` (new); `tests/test_cl1379_framework_unit_feasibility.py` (new); `research/R-CL1379-framework-unit-feasibility.md` (new); `research/data/R-CL1379/`; `artifacts/R-CL1379/gate.json`, `plant_no_route.json`, `plant_no_unit.json`; vault `05-build/open-items.md` (CL-1379 FIXED, 51d192a1); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 2072, 2026-12-24 (session A6, F317): the LEFTOVERS block this addendum owed (handoff_check L), and the fold, 46109f7d7.*
+
+LEFTOVERS:
+- `scripts/fix_blast.py --commit 8e22bdc56` running, its record `artifacts/fix_blast/cl1379_2026-12-24.json`. Its dated line goes under this addendum when it exits — `CL-1379`
+- IBKR's Client Portal contract-rules page, ibkb 4418 and the odd-lot, fractional and KRX FAQs returned HTTP 403. The full texts are asked for through amos-assistant, so that `execution/venue_units.py` can declare more listings. 30 HOLD legs read UNDECLARED by name until then — `LIMIT — a declared unit needs a source read in full`
+- `runtime/pilot_quantity.py` still declares IBKR increments absent at the order path and could read `venue_units` — `LIMIT — the order path is F268's, named in the W6 report`
+- the HKEX board-lot framework changes in phases from 2 July 2026, so 1308's lot of 1,000 must be re-read after a change — `LIMIT — stated in venue_units.MIN_OPEN_UNIT's basis`
