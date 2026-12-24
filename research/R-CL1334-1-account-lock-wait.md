@@ -133,3 +133,54 @@ until 8 seconds after its decision (Kraken rejects it after that anyway), a T2 o
 seconds (the longest the other can hold), with the 20% price check still applied at the send.
 Nothing new is chosen: every number is one we already use. Adopt it?"*
 **Default if unanswered:** O0, today's 5 s refusal.
+
+## 4. Step 4: pre-registration of the R-CL1334-1 gate (before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration.** Written and committed before
+**scripts/mc_cl1334_1_lock_wait.py** exists. The gate is committed alone, then run once.
+
+**The world.** One venue account and two senders. A holder takes the lock at time 0 and holds it
+for h seconds. A second sender arrives at time a, in (0, h). Its order has a last sendable moment
+s, relative to its own arrival. Kinds:
+* holder T2: h uniform in [2, 32] (one send, then a fill wait of up to `FILL_WAIT_S` + `FILL_POLL_S`);
+* holder bar batch: h uniform in [1, 12] (`DEADLINE_SECONDS` + `GRACE_SECONDS`);
+* arriving bar order: decided at a - u, u uniform in [0, 2] (the send follows the decision within
+  the bar loop's own pass), so s = decision + 8 s - a;
+* arriving T2 order: s = infinity (a market order on a daily decision; its freshness is CL-1510's
+  band at the send).
+
+A plant world adds a HUNG holder (h = 300 s, a venue call that never returns).
+
+**The arms**, each a function of (arriving kind, a, h): wait w(kind), then send iff the lock frees
+within w (at h - a) AND the order is still sendable at that moment.
+* **O2' (recommended):** w = s for a bar order (to decision + 8 s); w = 44 s for T2.
+* **O0:** w = 5 s for both.
+* **O1:** w = 40 s for both, and a bar order sent past its life is counted SENT-DEAD (the venue
+  rejects it).
+
+**Hypotheses, on O2':**
+* **H1 (no avoidable loss):** an order is lost only when the lock is not free before its own last
+  sendable moment. Zero avoidable losses, over every world.
+* **H2 (never past its life):** zero bar orders sent past decision + 8 s.
+* **H3 (bounded on a hung holder):** in the hung-holder plants, every arriving order is refused
+  by its bound (a bar order by decision + 8 s, T2 by 44 s); none waits unbounded.
+* **H4 (CL-122 unchanged):** a second live RUNNER at start-up is still refused within 5 s. The
+  start-up path passes no per-order timeout; this is checked on the code, by the gate reading
+  that the start-up acquire passes none.
+
+**Competing arms must red their hypothesis:** O0 reds H1 (it drops orders that could still be
+sent); O1 reds H2 (SENT-DEAD bar orders).
+
+**Seeds:** 1334 and 20261224, plus one fresh seed recorded at the run; 20,000 worlds per seed per
+(holder kind x arriving kind) pair.
+
+**Decision rule, fixed now:** GREEN iff O2' holds H1 to H4 on every seed, AND O0 reds H1, AND O1
+reds H2. Any failure is RED, and the recommendation returns to step 3.
+
+**Counted trials:** none before this run (step 1 read code, not data). This is counted run 1.
+
+**What the gate cannot test, stated now:** the real senders' hold times. There have been 0 live
+orders, so the holds are the constants' worst cases drawn uniformly, a design assumption, not a
+measurement. It also cannot test the OS lock's own fairness between two waiters (the 0.05 s poll).
+
+**Record:** `artifacts/mc_cl1334_1_lock_wait.json`, through `gate_report.write_record`.
