@@ -1,0 +1,13 @@
+{
+ "fault": "**[LEARNING]** Nothing measures whether credit from paper results makes creation measurably better: H32.creation.improving compares the focus arms with their own earlier rate, by its own docstring because the shadow slice 'cannot be that counterfactual here: it is chosen by the same yields it is compared with', so the estate has no no-learning control, which R-CL1137-1 (ledger addendum 1994) names ESSENTIAL",
+ "where": "`adaptive_apex/health/learning_health.py` (analyze_creation_learning, _improving_trend, the vindication_trend_up seam 'None = unmeasured') `adaptive_apex/prospecting/return_router.py` `adaptive_apex/prospecting/boundary_learning.py`",
+ "today": "learning_health.py records vindication_trend_up 'vs no-learning counterfactual; None = unmeasured', and _improving_trend tests a stall against the arms' own control limits, which cannot show that learning helps; no arm of creation runs without the paper credit.",
+ "evidence": "ledger addendum 1994 (R-CL1137-1 RULED by Hussain 2026-12-23), his words: 'whats essential is for us to know with conviction that our learning loop is actually enabling our creation to learn and get intelligent'; its LEFTOVERS name 'the learning-efficacy measurement: does credit from paper results measurably improve what creation proposes (a pre-registered test with a no-learning control)'. Read in code 2026-12-24 by A2: learning_health.py lines 44, 239-248.",
+ "why": "The two-month window was accepted as slightly less accurate on the condition that the loop's learning is measured with conviction, so the window can be lengthened on evidence; without a control arm no result can say the learning works.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "no no-learning control measures whether paper credit improves creation",
+ "owner_module": "adaptive_apex/health/learning_health.py",
+ "cluster": "F283-ROUTER-MATURATION-UNREACHABLE"
+}

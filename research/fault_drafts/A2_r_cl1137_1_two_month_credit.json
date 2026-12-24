@@ -1,0 +1,13 @@
+{
+ "fault": "**[LEARNING]** The return router's maturation rule is W0 (R-CL1134-1: max of the triple-penance horizon and the family MinTRL at 95%), which Hussain RULED is not to govern (R-CL1137-1, ledger addendum 1994): its medians are 704 to 6,512 paper days, an intraday strategy can never mature because only 1d rows convert, and nothing implements the ruled two-month cap, own-bars conversion or confidence-weighted credit",
+ "where": "`adaptive_apex/prospecting/maturation_legs.py` (maturity, triple_penance_leg, family_mintrl_leg, the 1d-only conversion) `adaptive_apex/prospecting/return_router.py` (route, apply_at_boundary) `research/R-CL1137-1-maturation-window.md`",
+ "today": "maturation_legs.py's own LIMITS say 'Only 1d pass rows convert: a paper period is a day and a 1d bar is a day. An intraday row's bars have no recorded bars-per-paper-period conversion here, so its legs read UNRECORDED'; credit is all-or-nothing at maturity under W0, so no strategy credits for years and intraday never does.",
+ "evidence": "ledger addendum 1994 (R-CL1137-1 RULED by Hussain 2026-12-23): direction (1) wait at most two months of paper time, (2) each strategy in its own bars with clustered bars discounted, (3) credit at the cap weighted by the read's confidence, rising as results accrue, (4) slight accuracy loss accepted; its LEFTOVERS name 'design and test the two-month, own-bars, confidence-weighted maturation credit against W0 and bring its measured cost back'. Medians from research/R-CL1137-1-maturation-window.md: 704 / 1,720 / 6,512 paper days by dev-Sharpe band.",
+ "why": "Without the ruled rule the router keeps crediting nothing, so the fabric's scope receives no outcome feedback (F283's mechanism); the design must return to Hussain with its measured cost before the router's live behaviour changes.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "the ruled two-month own-bars confidence-weighted maturation credit was never designed",
+ "owner_module": "adaptive_apex/prospecting/maturation_legs.py",
+ "cluster": "F283-ROUTER-MATURATION-UNREACHABLE"
+}

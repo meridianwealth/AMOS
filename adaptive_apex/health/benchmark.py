@@ -4409,6 +4409,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1649": "K07",
     # provisional of settled CL-981 invisible to the list (CL-1459)
     "CL-1650": "K07",
+    # the ruled two-month own-bars confidence-weighted maturation credit was
+    # never designed
+    "CL-1651": "K00:design",
+    # no no-learning control measures whether paper credit improves creation
+    "CL-1652": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
