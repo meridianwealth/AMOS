@@ -167,3 +167,12 @@ failure list can no longer hide H3, as it did here.
 reading's, by 1,586 of 1,586. The vault disagrees only through a stale "gate PASS" left by an unbuilt
 intent. Fowler disagrees with stubbing as such. The repair answers him with W0 and with each
 neutralised gate's own test, rather than dismissing him.
+
+### Break test F204-KILL-SCOPE-UNCONSULTED#1
+- attack the check's own claim :: `tests/test_cl1667_kill_gate_world.py::test_a_foreign_gate_makes_the_world_invalid_and_is_named` plants a new gate holding every ENTRY; the gate fails with W0 naming it first
+- include files I did not write :: `tests/test_cl796_kill_scope_consumers.py` (A9's, with A3's and A9's dated notes) run with mine: 30 collected, 30 passed
+- vary the world size :: 40 worlds per test run (`tests/test_cl1667_kill_gate_world.py`) and 600 per seed in `research/data/R-CL1667/gate_run.txt`, both PASS
+- try the obvious fix and show it is wrong :: the first shape (live stop ON and exit quantity only) still held 257 of 1,200 entries on CL-1168's envelope; recorded under "uncounted trials" above, with the probe `research/data/R-CL1667/attribution_on_head.py` as the method
+- run it where I did not write the tests :: NOT PERFORMED (run only in wt-A6; the close's linked tree runs it at check T)
+- reproduce on the unchanged code first :: `research/data/R-CL1667/attribution_on_head.json` and `research/data/R-CL1667/plants_on_head_72469bc4b.txt` (3 RED on 72469bc4b)
+- walk it on the AST, not on a string :: NOT PERFORMED. W0 reads a hold reason by its `kill switch:` prefix, a string match on `bar_orders.preflight`'s message: a reworded kill reason would read as foreign and fail LOUD (W0), never pass silently
