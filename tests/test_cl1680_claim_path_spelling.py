@@ -21,14 +21,16 @@ from pathlib import Path
 import pytest
 
 from adaptive_apex.governance import fold_claims as FC
+from adaptive_apex.governance import vault_path as VP
 
 
 def _vault(tmp_path, monkeypatch) -> Path:
-    v = tmp_path / "AMOS-vault"
+    v = tmp_path / VP.HOME_PARTS[-1]
     (v / "05-build").mkdir(parents=True)
     (v / "05-build" / "open-items.md").write_text("x\n", encoding="utf-8")
-    monkeypatch.setenv("AMOS_VAULT", str(v))
-    monkeypatch.delenv("APEX_VAULT_ROOT", raising=False)
+    monkeypatch.setenv(VP.ENV, str(v))
+    for k in VP.AGREEING_ENVS:
+        monkeypatch.delenv(k, raising=False)
     return v
 
 

@@ -107,7 +107,15 @@ def _is_absolute(p: str) -> bool:
     return p.startswith("/") or (len(p) > 2 and p[1] == ":" and p[2] == "/")
 
 
-def _vault_prefixes(setting: str) -> Tuple[str, ...]:
+def _vault_setting() -> Tuple[str, ...]:
+    """The values of every setting `vault_path.vault_root` reads (its ENV and AGREEING_ENVS), named through
+    `vault_path` itself, never spelled here: the cache key of `_vault_prefixes`, so a change to ANY of them, not
+    only the first, re-reads the roots (F91 / CL-1680 follow-up, session A12, 2026-12-24)."""
+    from adaptive_apex.governance import vault_path as VP
+    return tuple(os.environ.get(k, "") for k in (VP.ENV,) + tuple(VP.AGREEING_ENVS))
+
+
+def _vault_prefixes(setting: Tuple[str, ...]) -> Tuple[str, ...]:
     """The vault roots an absolute claim path is read against, slash-spelled, case-folded, '/'-terminated: the
     root `vault_path.vault_root` resolves now, and the default home vault. Cached on the setting's value."""
     hit = _VAULT_PREFIXES.get(setting)
@@ -128,7 +136,7 @@ def _vault_prefixes(setting: str) -> Tuple[str, ...]:
     return hit
 
 
-_VAULT_PREFIXES: Dict[str, Tuple[str, ...]] = {}
+_VAULT_PREFIXES: Dict[Tuple[str, ...], Tuple[str, ...]] = {}
 
 
 def norm_path(p: str) -> str:
@@ -149,7 +157,7 @@ def norm_path(p: str) -> str:
         return norm_path(p[len(VAULT_PREFIX):].lstrip("/"))
     if _is_absolute(p):
         folded = p.casefold()
-        for root in _vault_prefixes(os.environ.get("AMOS_VAULT", "")):
+        for root in _vault_prefixes(_vault_setting()):
             if folded.startswith(root):
                 return norm_path(p[len(root):])
     return p
