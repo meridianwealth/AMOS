@@ -1,0 +1,28 @@
+base: 5e06961ef (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 5e06961ef, re-applied onto the line's ef595feca on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ef595feca
+  MILESTONE_LEDGER.md  +68 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-3oks_fr2\ledger-rebased
+    bytes 13,265,658 -> 13,274,501, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/id_registry.py  +3 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 271,738 -> 271,906, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1302-1-staged-adoption.md  +2 -0  from worktree
+    bytes 52,750 -> 52,993, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/claims_a15_f252_wait_2026-12-23.txt  +7 -0  from worktree
+    bytes 0 -> 2,729, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/safe_commit_build.out  +41 -0  from worktree
+    bytes 0 -> 5,646, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1302-1/shadow_exit_answers_promotion_2026-12-24.txt  +3 -0  from worktree
+    bytes 0 -> 156, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +2 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 408,290 -> 408,549, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 32.3 s
+COMMITTED ed4ca0d1c1e73eb63d87289197bae0d642288152 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to ed4ca0d1c
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree research/R-CL1302-1-staged-adoption.md: MERGED
+  shared tree research/data/R-CL1302-1/claims_a15_f252_wait_2026-12-23.txt: CREATED
+  shared tree research/data/R-CL1302-1/safe_commit_build.out: CREATED
+  shared tree research/data/R-CL1302-1/shadow_exit_answers_promotion_2026-12-24.txt: CREATED
+  shared tree tests/test_one_register.py: MERGED

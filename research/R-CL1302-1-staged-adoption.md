@@ -635,3 +635,12 @@ with its wording) agree. The one disagreement is the one section 9 carries: the 
 leg alone.
 
 **Simulation leg:** scripts/mc_cl1302_2_named_release.py (run 2, GREEN; run 1 scripts/mc_cl1302_adopt_attribution.py RED), declared by path on 2026-12-24 (A15) for tools/verify_citations.py's R-24 leg reader; sections 6 and 9 carry the runs.
+
+### Break test F119-S28-RELEASE-FLOW#1
+- attack the check's own claim :: `research/data/R-CL1302-1/live_attribution_898ae634.txt` (O5'' read on the live fabric ledger, M5, not on a plant) and `tests/test_cl1302_adopt_attribution.py` twins crossing-adopt, second-episode, earlier-crossing-episode and start-of-file (each a case where "first episode" could be claimed wrongly)
+- include files I did not write :: `research/data/R-CL1302-1/focused_build.txt` (3266 tests over the seven paths' importers, among them tests/test_cl1248_loop_recorded_error.py and tests/test_f200_append_census.py, written by other sessions)
+- vary the world size :: `research/data/R-CL1302-1/worst_case_scan_creation.txt` (the backward read over 119,532,763 bytes against the fabric's 522,153 in `research/data/R-CL1302-1/live_attribution_898ae634.txt`)
+- try the obvious fix and show it is wrong :: `scripts/mc_cl1302_adopt_attribution.py` (the obvious key O5', "the clean row before the run is on another release", misses M5 on the live replay and 638 plants, section 6)
+- run it where I did not write the tests :: `research/data/R-CL1302-1/focused_build.txt` (live lane, sealed and read-only, 45 tests not mine)
+- reproduce on the unchanged code first :: `research/data/R-CL1302-1/plants_on_head_898ae634.txt`
+- walk it on the AST, not on a string :: `tests/test_cl1302_adopt_attribution.py` (the writer pin and the O3 plant find functions, print calls and the record dict with ast.walk, not by grepping text)

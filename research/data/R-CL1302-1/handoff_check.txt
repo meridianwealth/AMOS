@@ -1,0 +1,8 @@
+HANDOFF CHECK F119-S28-RELEASE-FLOW (session A15, HEAD ed4ca0d1c): FAIL
+  BAD R  open row(s) ['CL-1298']
+  BAD B  the board does not read the cluster DONE
+  BAD T  1518 test file(s) selected, NOT RUN
+  ok  A  addendum 2000, 9 cited commit(s) at HEAD; 1 self-resolved reading(s) and 0 provisional claim note(s), each on a note READY now
+  ok  L  1 line(s), each tagged
+  ok  H  report received 2026-12-23
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F119-S28-RELEASE-FLOW registered NO break test in the lens record; FIX_DRILL step 14 asks for one (tools/breaktest_register.py prescribe)
