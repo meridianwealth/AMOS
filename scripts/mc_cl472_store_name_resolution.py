@@ -50,6 +50,24 @@ subsumed P3's effect on the loop-stage reader:
   V7  live: no (component, module) link the pre-fold parser gave
       component_implementation is lost.
 
+AMENDMENT 3 (CL-1665, 2026-12-24, session A9; recorded in the note, section
+6, and research/R-CL1665-v5-pre-fold-baseline.md): V5 read RED on the live
+stores and GREEN in a worktree on the same code, and its two "lost"
+attributions were the PRE-FOLD resolver's str.endswith misattributions
+(data/aux/breadth_pit/L.json, ticker L's prices, to l_emitter's charter
+state/L.json; data/aux/breadth_pit/vintages.jsonl to aux_feeds, which names
+data/aux/vintages.jsonl). V5 treated the pre-fold attribution as truth. Now:
+  V5  live: the stores are read from the LIVE tree (`stores_root`); no loop
+      derives an ambiguous name or names no store; no pre-fold attribution
+      is LOST. A dropped attribution is a CORRECTION, printed, only when the
+      shipped parser finds evidence in the file against the store and none
+      for it (every same-basename chain contradicts it by whole components,
+      or a bare name's directory chains fit another store of the name and
+      not this one: `is_correction`); anything else is lost.
+  P6  the resolver drops every chain-resolved attribution         (V5)
+  P7  the parser drops every path chain, keeping bare names       (V5)
+Nothing else is changed: V1-V4, V6, V7 and P1-P5 are as registered.
+
 Plants (each a deliberately broken copy of the shipped resolver; each must
 read RED on at least one invariant, which proves the check can fire):
   P1  fold every top-level string name, rebound or not        (V1 on I4)
@@ -292,21 +310,132 @@ def grade(res: List[str], worlds) -> Dict[str, int]:
     return g
 
 
-def live_check(pre) -> Tuple[bool, str]:
-    new = SHIPPED.derive(REPO)
-    amb = {k: v["ambiguous"] for k, v in new.items() if v["ambiguous"]}
-    stores = SHIPPED.discover_stores(REPO)
-    lost = []
-    for loop, spec in SHIPPED.LOOPS.items():
-        files = SHIPPED.closure_files(REPO, spec["entries"])
-        old_named, _ = pre.stores_named_by(files, REPO, stores)
-        new_named, _ = SHIPPED.stores_named_by(files, REPO, stores)
-        for rel, by in old_named.items():
-            missing = set(by) - set(new_named.get(rel, set()))
-            if missing:
-                lost.append((loop, rel, sorted(missing)))
-    ok = not amb and not lost
-    return ok, f"ambiguous={amb or 'none'}; attributions lost vs pre-fold={lost or 'none'}"
+def stores_root() -> str:
+    """AMENDMENT 3 (CL-1665): the tree whose `data/` V5 reads. The closure
+    (the CODE) is this tree's; the STORES are the live tree's, asked of the
+    estate's one resolver (`live_root`: a release's stamp, a linked
+    worktree's main tree, else this tree). Before it, V5 read this tree's own
+    `data/`, so a worktree (tracked files only) read GREEN while a close or
+    release (`data/` junctioned onto the live tree) read RED on the same code."""
+    from adaptive_apex.governance.live_root import live_root
+    try:
+        return str(live_root(REPO))
+    except (OSError, ValueError):
+        return REPO
+
+
+def is_correction(mod, path: str, rel: str, rels=()) -> bool:
+    """AMENDMENT 3 (CL-1665): a pre-fold attribution of store `rel` to the
+    file at `path` that the shipped resolver drops is a CORRECTION, not a
+    loss, only when the shipped parser finds in that file positive evidence
+    AGAINST `rel` and none for it:
+      (a) the file names the basename by path chains, and EVERY such chain
+          contradicts `rel` by whole components (neither is a tail of the
+          other): l_emitter's charter state/L.json against the live
+          data/aux/breadth_pit/L.json, which is ticker L's prices; or
+      (b) the file names the basename bare, `rels` (every store of the
+          basename) holds more than one, and the file's DIRECTORY chains fit
+          the directory of another store and not `rel`'s: aux_feeds' bare
+          "vintages.jsonl" beside its "data/aux" against
+          data/aux/breadth_pit/vintages.jsonl.
+    The pre-fold resolver matched with a plain str.endswith (b2eace58 line
+    213), so it gave every store of a basename to any file naming the
+    basename anywhere. A basename named by no chain and not bare (the parser
+    lost it), a chain or directory that still fits `rel`, or a bare name
+    with no directory evidence, is a LOSS: those are the regressions V5
+    exists to catch."""
+    base = rel.rsplit("/", 1)[-1]
+    chains, bare = mod.path_literals(path)
+    chains = {c.replace("\\", "/") for c in chains}
+    same = [c for c in chains if c.rsplit("/", 1)[-1] == base]
+    if any(mod.path_ends_with(rel, c) or mod.path_ends_with(c, rel) for c in same):
+        return False
+    if base in bare:
+        others = [r for r in rels if r != rel]
+        if not others:
+            return False
+        dirs = [d for d in chains if not d.endswith(mod.STORE_SUFFIXES)]
+
+        def fits(r):
+            dr = os.path.dirname(r)
+            return any(mod.path_ends_with(dr, d) or mod.path_ends_with(d, dr) for d in dirs)
+        return not fits(rel) and any(fits(r) for r in others)
+    return bool(same)
+
+
+def split_lost(pre, mod, files, repo: str, stores, old_named=None
+               ) -> Tuple[list, list, list, bool]:
+    """(lost, corrected, ambiguous, named_any) for one closure: every
+    pre-fold attribution `mod` drops, split by `is_correction`. `old_named`
+    is the pre-fold reading when the caller already has it."""
+    if old_named is None:
+        old_named, _ = pre.stores_named_by(files, repo, stores)
+    new_named, amb = mod.stores_named_by(files, repo, stores)
+    lost, corrected = [], []
+    for rel, by in sorted(old_named.items()):
+        for f in sorted(set(by) - set(new_named.get(rel, set()))):
+            rels = stores.get(rel.rsplit("/", 1)[-1], ())
+            (corrected if is_correction(mod, os.path.join(repo, f), rel, rels)
+             else lost).append((rel, f))
+    return lost, corrected, list(amb), bool(new_named)
+
+
+#: one live reading per gate run, shared by the shipped arm and the V5 plants:
+#: the stores, each loop's closure and the pre-fold attributions do not
+#: depend on the arm (the closure is import_closure's, not the resolver's)
+_LIVE: Dict[str, object] = {}
+
+
+def live_check(pre, mod=SHIPPED) -> Tuple[bool, str]:
+    if not _LIVE:
+        _LIVE["root"] = stores_root()
+        _LIVE["stores"] = SHIPPED.discover_stores(_LIVE["root"])
+        _LIVE["loops"] = {}
+        for loop, spec in SHIPPED.LOOPS.items():
+            files = SHIPPED.closure_files(REPO, spec["entries"])
+            _LIVE["loops"][loop] = (files, pre.stores_named_by(files, REPO, _LIVE["stores"])[0])
+    root, stores = _LIVE["root"], _LIVE["stores"]
+    amb, lost, corrected, empty = {}, [], set(), []
+    for loop, (files, old_named) in _LIVE["loops"].items():
+        lo, co, am, named_any = split_lost(pre, mod, files, REPO, stores, old_named)
+        if am:
+            amb[loop] = am
+        if not named_any:
+            empty.append(loop)                 # derive's silent-pass guard
+        lost += [(loop, rel, f) for rel, f in lo]
+        corrected |= set(co)
+    ok = not amb and not lost and not empty
+    return ok, (f"stores read from {root} ({sum(len(v) for v in stores.values())}); "
+                f"ambiguous={amb or 'none'}; loops naming no store={empty or 'none'}; "
+                f"attributions lost vs pre-fold={lost or 'none'}; "
+                f"pre-fold basename-only misattributions corrected={sorted(corrected) or 'none'}")
+
+
+def v5_plant(tag: str) -> types.ModuleType:
+    """AMENDMENT 3 plants, each RED on V5 by a LOSS (never by a correction):
+    P6 the resolver drops every chain-resolved attribution; P7 the parser
+    drops every path chain (keeps bare names)."""
+    m = shipped_copy(tag)
+    if tag == "P6":
+        orig = m.stores_named_by
+
+        def bare_only(files, repo, stores):
+            named, amb = orig(files, repo, stores)
+            keep, bare_of = {}, {}
+            for rel, by in named.items():
+                base = rel.rsplit("/", 1)[-1]
+                for f in by:
+                    if f not in bare_of:
+                        bare_of[f] = m.path_literals(os.path.join(repo, f))[1]
+                fs = {f for f in by if base in bare_of[f]}
+                if fs:
+                    keep[rel] = fs
+            return keep, amb
+        m.stores_named_by = bare_only
+    elif tag == "P7":
+        orig = m.path_literals
+        m.path_literals = lambda path: (set(), orig(path)[1])
+    return m
 
 
 def main() -> int:
@@ -363,6 +492,12 @@ def main() -> int:
                      or pg["V6_misses"])
             print(f"plant {tag}: {pg} -> {'RED (fires)' if fired else 'GREEN (DID NOT FIRE)'}")
             if not fired:
+                red.append(f"plant {tag} did not fire")
+        for tag in ("P6", "P7"):
+            pok, pnote = live_check(pre, v5_plant(tag))
+            print(f"plant {tag} (V5): {'RED (fires)' if not pok else 'GREEN (DID NOT FIRE)'}: "
+                  f"{pnote[:400]}")
+            if pok:
                 red.append(f"plant {tag} did not fire")
     print("RED: " + "; ".join(red) if red else "GREEN")
     return 1 if red else 0

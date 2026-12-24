@@ -1,0 +1,154 @@
+bringing up nodes...
+bringing up nodes...
+
+.............................................................E.......... [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+.............................x.......................................... [ 33%]
+........................................................................ [ 40%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+...............................................F........................ [ 60%]
+........................................................................ [ 67%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 87%]
+........................................................................ [ 94%]
+...........................................................              [100%]
+=================================== ERRORS ====================================
+_____ ERROR at setup of test_unresolvable_is_exactly_the_refusing_states ______
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-viofzo88/ptjyrna673/pytest-of-info/pytest-0/popen-gw7/test_unresolvable_is_exactly_t0')
+
+    @pytest.fixture()
+    def world(tmp_path: Path) -> Path:
+        """A small tree with one file in every state the reader distinguishes."""
+        root = tmp_path / "repo"
+        root.mkdir()
+>       _git(root, "init", "-q")
+
+tests\test_f45_citation_artifacts_path.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_f45_citation_artifacts_path.py:40: in _git
+    subprocess.run(["git", "-C", str(root), *args], check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-viofzo88\\ptjyrna673\\pytest-of-info\\pytest-0\\popen-gw7\\test_unresolvable_is_exactly_t0\\repo', 'init', '-q'],)
+kwargs = {'env': {'ACSETUPSVCPORT': '23210', 'AI_AGENT': 'claude-code_2-1-331_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'AMOS_SUITE_LANE': 'hermetic', ...}, 'stderr': -1, 'stdout': -1}
+process = <Popen: returncode: 128 args: ['git', '-C', 'C:\\Users\\info\\AppData\\Local...>
+stdout = b''
+stderr = b"warning: unable to access 'C:/Users/info/AppData/Local/Temp/as-viofzo88/ptjyrna673/pytest-of-info/pytest-0/popen-gw7...exactly_t0/repo/.git/config': Permission denied\nfatal: unknown error occurred while reading the configuration files\n"
+retcode = 128
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\as-viofzo88\\ptjyrna673\\pytest-of-info\\pytest-0\\popen-gw7\\test_unresolvable_is_exactly_t0\\repo', 'init', '-q']' returned non-zero exit status 128.
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+================================== FAILURES ===================================
+_____ test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand _____
+[gw9] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand():
+        offenders, used = [], set()
+        for rel, p in _census_files():
+            try:
+                src = p.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if VAULT_DIR_NAME not in src and not any(s in src for s in SETTINGS):
+                continue
+            for line, v in hand_spellings(src):
+                if (rel, v) in EXEMPT:
+                    used.add((rel, v))
+                    continue
+                offenders.append(f"{rel}:{line} {v!r}")
+>       assert offenders == [], (
+            "a vault path or setting spelled by hand - route it through "
+            "adaptive_apex/governance/vault_path.py (vault_root / vault_file):\n  "
+            + "\n  ".join(offenders))
+E       AssertionError: a vault path or setting spelled by hand - route it through adaptive_apex/governance/vault_path.py (vault_root / vault_file):
+E           scripts/mc_r_cl1103_2_k3_windows.py:37 'AMOS-vault'
+E       assert ["scripts/mc_...'AMOS-vault'"] == []
+E         
+E         Left contains one more item: "scripts/mc_r_cl1103_2_k3_windows.py:37 'AMOS-vault'"
+E         Use -v to get more diff
+
+tests\test_vault_path.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+ERROR tests/test_f45_citation_artifacts_path.py::test_unresolvable_is_exactly_the_refusing_states
+1 failed, 1064 passed, 1 xfailed, 1 error in 639.22s (0:10:39)
+focused (test-select-5 direct, with scanners): 71 test file(s) for 4 changed path(s)
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 4 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 4 collected, 4 passed (sealed, read-only, snapshot a1a53499507b, 11.9 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

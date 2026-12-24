@@ -239,3 +239,32 @@ exhibits; it was fixed in the resolver.
   knowable only when the leaf directory is unique among the stores.
 
 These read as ambiguous, never as resolved.
+
+## 12. AMENDMENT 3 to the gate, dated 2026-12-24 (CL-1665, F104, session A9)
+
+*Appended under section 6's rule that every change after the
+pre-registration is recorded here with its reason. Sections 6 and 7 above
+are left as written: their "V5 live: no ambiguity, no attribution lost" was
+true of the 2026-11-03 live stores.*
+
+**What was wrong.** V5 read every attribution the pre-fold resolver made as
+truth, and it read the stores of the tree it ran in, not the live tree its
+docstring names. On the live stores of 2026-12-24 it lost two pairs, and
+both were the pre-fold resolver's own `str.endswith` misattributions:
+`data/aux/breadth_pit/L.json` (ticker L's prices) to `l_emitter.py`, which
+names the charter's `state/L.json`; and `data/aux/breadth_pit/vintages.jsonl`
+to `aux_feeds.py`, which names `data/aux/vintages.jsonl`. So the gate read
+RED in every close and release (whose `data/` is a junction onto the live
+tree) and GREEN in every session worktree on the same code.
+
+**The change.** V5 reads the stores from `live_root` (`stores_root`). A
+dropped attribution is a CORRECTION, printed with its file, only on positive
+evidence in the file against the store and none for it (`is_correction`);
+anything else is LOST and RED. Plants P6 (the resolver drops every
+chain-resolved attribution) and P7 (the parser drops every path chain) read
+RED on V5. V1-V4, V6, V7 and P1-P5 are unchanged.
+
+**Result.** GREEN on the live stores, with the two pairs above listed as
+corrected and P6 and P7 firing. The full output is in
+`research/data/R-CL1665/gate_after_amendment3.txt`, and the note is
+`research/R-CL1665-v5-pre-fold-baseline.md`.

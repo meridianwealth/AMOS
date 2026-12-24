@@ -1,0 +1,19 @@
+worlds=2000 seed=472 knowable=1114
+  I1: {'new:CORRECT': 286, 'pre:CORRECT': 286}
+  I2: {'new:CORRECT': 286, 'pre:AMBIGUOUS': 286}
+  I3: {'new:CORRECT': 286, 'pre:AMBIGUOUS': 286}
+  I4: {'new:AMBIGUOUS': 286, 'pre:AMBIGUOUS': 286}
+  I5: {'new:AMBIGUOUS': 286, 'pre:AMBIGUOUS': 286}
+  I6: {'new:AMBIGUOUS': 285, 'pre:WRONG': 285}
+  I7: {'new:AMBIGUOUS': 29, 'new:CORRECT': 256, 'pre:MISSED': 278, 'pre:WRONG': 7}
+pre-fold resolver: {'WRONG': 292, 'know_not_correct': 828, 'unknow_not_ambiguous': 314}
+shipped resolver:  {'WRONG': 0, 'know_not_correct': 0, 'unknow_not_ambiguous': 0}
+V5 live: ambiguous=none; attributions lost vs pre-fold=none
+V6 one-part joins not named (shipped / pre-fold): 0 / 285
+V7 live component links: pre-fold=167 shipped=169 gained=[(50, 'adaptive_apex/health/fix_judgement.py'), (50, 'adaptive_apex/health/fix_loop.py')] lost=none
+plant P1: {'WRONG': 286, 'know_not_correct': 0, 'unknow_not_ambiguous': 286, 'V6_misses': 0} -> RED (fires)
+plant P2: {'WRONG': 0, 'know_not_correct': 87, 'unknow_not_ambiguous': 0, 'V6_misses': 0} -> RED (fires)
+plant P3: {'WRONG': 0, 'know_not_correct': 0, 'unknow_not_ambiguous': 0, 'V6_misses': 285} -> RED (fires)
+plant P4: {'WRONG': 7, 'know_not_correct': 256, 'unknow_not_ambiguous': 315, 'V6_misses': 0} -> RED (fires)
+plant P5: {'WRONG': 0, 'know_not_correct': 0, 'unknow_not_ambiguous': 886, 'V6_misses': 0} -> RED (fires)
+GREEN

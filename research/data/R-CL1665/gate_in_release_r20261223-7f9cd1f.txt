@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\releases\r20261223-7f9cd1f\scripts\mc_cl472_store_name_resolution.py", line 372, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\releases\r20261223-7f9cd1f\scripts\mc_cl472_store_name_resolution.py", line 318, in main
+    pre = pre_fold()
+  File "C:\dev\AdaptiveApex\releases\r20261223-7f9cd1f\scripts\mc_cl472_store_name_resolution.py", line 104, in pre_fold
+    src = subprocess.run(["git", "-C", REPO, "show",
+          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          f"{PRE_FOLD_COMMIT}:adaptive_apex/health/loop_stages.py"],
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         capture_output=True, text=True, encoding="utf-8", check=True,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         env=git_env.scrubbed()).stdout
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', 'C:\\dev\\AdaptiveApex\\releases\\r20261223-7f9cd1f', 'show', 'b2eace5866a2d8d1cb13d04cb21ae716bd5c7ae8:adaptive_apex/health/loop_stages.py']' returned non-zero exit status 128.
