@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1676-1-replay-population.md",
+ "rows": [
+  {
+   "key": "50c213e20ef255a9",
+   "url": "https://doi.org/10.1145/3180155.3180164",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text read",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  },
+  {
+   "key": "7f4493f03ea8689c",
+   "url": "https://doi.org/10.1109/ICSE-SEIP.2017.16",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary; search snippet lacked the quoted phrases",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  },
+  {
+   "key": "9da28f33ae31a8b8",
+   "url": "https://arxiv.org/abs/2101.09077v1",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Abstract figures seen only via tool summary; §III-D2 unseen",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  },
+  {
+   "key": "b922374dd7e4bf13",
+   "url": "https://arxiv.org/abs/1810.05286",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF binary; abstract summary did not cover quoted passages",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  },
+  {
+   "key": "f061b0db6a9ebd5d",
+   "url": "https://doi.org/10.1145/2635868.2635920",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text read",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  },
+  {
+   "key": "f9bd3e6103965e53",
+   "url": "https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL15Ekstazi.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as undecodable binary; no verbatim text read",
+   "run": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6c9d733a-8979-4c6f-a0b8-b4d2efffbc41",
+   "cost_usd": 0.2046183,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
