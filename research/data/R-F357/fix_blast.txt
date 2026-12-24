@@ -1,0 +1,7 @@
+FIX BLAST 798787782 -> f4205dc82, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 3 set aside (before rc=0 7262.4s, after rc=0 6108.5s)
+  set aside HC.governance.assignments.LEFTOVER_LOST.addendum-2007: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.ORPHAN.F04-SHAPE-MAP-COVERAGE: ABSENT -> SKIPPED (coupled to live state, not to the code)
+  set aside HC.governance.assignments.RELEASED_OPEN.F04-SHAPE-MAP-COVERAGE: SKIPPED -> ABSENT (coupled to live state, not to the code)
+  noise (flaps run to run): ARCH.append_only.launches.jsonl, HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP, HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE, HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE, HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT, HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET, HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL
+  code differing from 798787782: adaptive_apex/health/milestone_score.py, adaptive_apex/health/s42_instruments.py, adaptive_apex/testing/venue_equity_record.py, scripts/t2_live_run.py, tests/test_f357_book_input_records.py
+written: C:\dev\AdaptiveApex\wt-A15\research\data\R-F357\fix_blast_f4205dc8.json

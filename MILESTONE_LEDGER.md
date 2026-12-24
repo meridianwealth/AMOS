@@ -133096,6 +133096,8 @@ Blast (`scripts/fix_blast.py --commit f4205dc8`): running at landing; its result
 
 Fold: CL-1502 FOLDED_DONE in `CL_DISPOSITION` and `FOLDED_CL_IDS`; CL-1503 stays open until R-CL1503-1 is ruled.
 
+*Dated note, 2026-12-24 (A15): the blast owed above.* `scripts/fix_blast.py --commit f4205dc8`: 0 moved beyond noise, 0 appeared, 0 vanished, 3 set aside as coupled to live state, not to the code (two HC.governance.assignments rows for F04-SHAPE-MAP-COVERAGE and one LEFTOVER_LOST row for addendum 2007); the code differing is the build's five files only (`research/data/R-F357/fix_blast.txt`, `research/data/R-F357/fix_blast_f4205dc8.json`).
+
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`,

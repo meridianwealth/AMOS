@@ -1,0 +1,63 @@
+{
+ "after": "f4205dc8",
+ "after_run": {
+  "rc": 0,
+  "seconds": 6108.5,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4809.2,
+  "stderr_tail": ""
+ },
+ "after_sha": "f4205dc82",
+ "appeared": [],
+ "base": "f4205dc8^",
+ "base_sha": "798787782",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision f4205dc82",
+ "before_run": {
+  "rc": 0,
+  "seconds": 7262.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/health/milestone_score.py",
+  "adaptive_apex/health/s42_instruments.py",
+  "adaptive_apex/testing/venue_equity_record.py",
+  "scripts/t2_live_run.py",
+  "tests/test_f357_book_input_records.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl",
+  "HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP",
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE",
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE",
+  "HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT",
+  "HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET",
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL"
+ ],
+ "questions_after": 677,
+ "questions_before": 676,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-2007": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.ORPHAN.F04-SHAPE-MAP-COVERAGE": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.RELEASED_OPEN.F04-SHAPE-MAP-COVERAGE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}
