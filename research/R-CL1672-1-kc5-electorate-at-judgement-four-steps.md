@@ -259,3 +259,57 @@ Int. Econ. 102 (2016); Magdon-Ismail et al., J. Appl. Prob. 41 (2004), abstract 
 
 **Ask R-CL1672-1, on this recommendation, to Hussain via amos-assistant.** Until it is ruled, nothing is
 built and the absence stands.
+
+## 4. Step 4 — pre-registration
+
+* **When:** written and committed BEFORE the gate exists.
+* **The gate:** `scripts/mc_rcl1672_1_kc5_span.py`, committed alone after this section. It prints to stdout and
+  writes no file. Where the gate must differ from this section, the results say so and why.
+* **The question it settles:** S2′ rests on the length defect. The module states it for maximum drawdown, and
+  Bermin & Holm (B) derive it for maximum drawdown. KC1, though, votes on a RATIO: the strategy's
+  return-over-max-drawdown against buy-and-hold's on the same span (`run_specifications.rpm`,
+  `KC1_MULTIPLE` 1.25). Length grows the drawdown on both sides, so whether it moves the VOTE is unmeasured.
+  The gate measures it.
+
+**THE PATH (same in both arms, R-24):**
+* `run_specifications`' own `rpm` and the KC1 rule `r_s and r_b and r_b > 0 and r_s / r_b >= KC1_MULTIPLE`,
+  imported, not copied.
+* **RED arm (S1):** each asset votes on its own full span.
+* **GREEN arm (S2′):** every asset votes on the trailing common window, the last `L_min` bars, which is the
+  shortest asset's span.
+
+**THE WORLD (grade E: drawn, not the estate's):**
+* Each asset's daily log returns are i.i.d. normal, σ = 0.04, μ = 0.0005. These are a priori, crypto-like
+  daily figures, and nothing decides on their size.
+* **Spans:** L ∈ {2,314, 3,369, 4,522, 6,008} bars, the O3 caches' own lengths for AVAX, ADA, XLM and BTC
+  (step 1). There are 500 assets per span per seed.
+* **The strategy:**
+  * in the market (s_t = 1) or out (s_t = 0), with the state drawn each day;
+  * with probability `p` it equals 1[r_t > 0], and otherwise it is a fair coin;
+  * the strategy's return is s_t · r_t;
+  * **EDGE** is p = 0.06 (a small timing edge). **NULL** is p = 0.
+* **Truth, fixed by the world:** every asset of one world has the same edge, so the vote rate should not
+  depend on span.
+
+**SEEDS:** fixed 1672 and 20261224, plus one fresh seed per run from `--seed N`. The gate refuses a fixed seed
+there, and prints the fresh one.
+
+**CRITERIA, fixed now.** The band is 0.04, chosen a priori: about 2.5 binomial standard errors of a
+difference of two rates at n = 500 each, near 0.5 (√(2 · 0.25 / 500) ≈ 0.032, rounded up).
+* **M1 (the defect is material on the vote):** under S1 in EDGE, the vote rate at L = 6,008 minus the rate at
+  L = 2,314 has absolute value ≥ 0.10, in every seed.
+* **M2 (S2′ removes it):** under S2′ in EDGE, every pair of spans' vote rates differs by ≤ 0.04, in every
+  seed.
+* **M3 (the twin, NULL):** under S2′ in NULL, every pair differs by ≤ 0.04, in every seed.
+* **M4 (the arm sees the edge):** under S2′, the EDGE vote rate exceeds the NULL rate by ≥ 0.10, in every
+  seed. Otherwise the common window is too short to see the edge, and that is the finding.
+
+**THE DECISION RULE:**
+* **M1 to M4 hold on all three seeds:** O3 + S2′ stands as the recommendation, for Hussain, unbuilt.
+* **M1 fails** (the defect is immaterial on KC1's ratio): S2′'s motivation fails. The recommendation becomes
+  O3 + S1, which keeps each member's full span and costs nothing, and the module's own warning is recorded as
+  immaterial for the vote.
+* **M2 or M3 fails:** S2′ does not do what it claims, and it is dropped.
+* **M4 fails:** the window is too short. S2″ (members enter as their data allows, Moskowitz et al.) is then
+  re-examined, with its unequal spans measured by M1.
+* Whichever way it goes, it is recorded under section 5 as found.
