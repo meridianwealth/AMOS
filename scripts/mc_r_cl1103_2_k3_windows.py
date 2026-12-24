@@ -34,7 +34,10 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 LIVE = Path(r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod")
 CLOSE_RUNS = LIVE / "data" / "governance" / "close_runs"
-VAULT = Path.home() / "Documents" / "AMOS-vault"
+# the vault through its one owner (governance/vault_path.py; tests/test_vault_path.py census). Changed 2026-12-24
+# during the first scored run: vault_root() resolved to the same folder the literal named, so no run moved.
+from adaptive_apex.governance import vault_path as _VP  # noqa: E402
+VAULT = Path(_VP.vault_root())
 PINS = {
     "adaptive_apex/governance/test_select.py": "495d3cda7421920efdf5ee840620d4f6245f96d5",
     "adaptive_apex/governance/test_scanners.py": "70c25fcb69b3f8a948e845243b4ab65398bbb6af",
