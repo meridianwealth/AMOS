@@ -1,0 +1,14 @@
+PLANT resend-unknown target U1 failing {'U1': 0, 'U2': 0, 'U3': 132, 'U4': 318, 'U5': 0} seeds [135, 536, 1135]
+   730 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids CID-D
+   355 SUBMIT_UNKNOWN (UNCLASSIFIED): the order MAY exist at the venue; its intent is on the orde
+   34 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 90207
+   32 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids ee07f
+   32 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 118a5
+   31 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 9296a
+PLANT undecidable-empty target U5 failing {'U1': 7, 'U2': 6, 'U3': 0, 'U4': 0, 'U5': 0} seeds [135, 536, 1135]
+   450 SUBMIT_UNKNOWN (UNCLASSIFIED): the order MAY exist at the venue; its intent is on the orde
+   154 CL-524: an earlier order of this strategy may exist at the venue (client id CID-DEAD, unan
+   30 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 9dbc2
+   27 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 97177
+   25 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 90207
+   23 CL-1187: strategy S-BG-0536 already holds or works a live pilot (working; client ids 13401

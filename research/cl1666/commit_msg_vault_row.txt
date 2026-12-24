@@ -1,0 +1,3 @@
+Register: CL-1692 logged through the door (session A4, F118): two of mc_cl536_t2_unknown_order's plants no longer fire on their target clause.
+
+Tests: none run (a register commit).

@@ -4518,6 +4518,9 @@ FAULT_CLASS: Dict[str, str] = {
     # no pre-registered weekly rule moves the learning/control split on
     # evidence
     "CL-1691": "K00:design",
+    # a gate's plant and a later guard (CL-1187) both own the double-send
+    # stop; the plant's target no longer isolates its mechanism
+    "CL-1692": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

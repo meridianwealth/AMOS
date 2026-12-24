@@ -1,0 +1,3 @@
+Door: CL-1692 logged (session A4, F118): two of mc_cl536_t2_unknown_order's six plants no longer fire on their target clause now that its worlds reach the venue (resend-unknown stopped first by CL-1187; undecidable-empty caught on U1/U2, not U5). FAULT_CLASS K05; cluster F118-RELEASE-GATE-CLEARING. Draft research/cl1666/fault_plant_targets_draft.json.
+
+Tests: none run (a door record).
