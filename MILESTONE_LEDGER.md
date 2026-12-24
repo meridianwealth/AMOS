@@ -133446,3 +133446,54 @@ LEFTOVERS:
 RULINGS: none yet; none were taken and none were asked. The row is `eng`, with ruling `no`, as addendum 1635 records.
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). No code, test, fold note or vault file.
+
+## Addendum 2014 — F139 / CL-1659 FIXED at 072021a4: the selector-reach gate's plant takes the real harness's signature and the gate runs again; CL-1660's test-select-5 records written, and they read RED on three measured causes, logged CL-1676, CL-1677, CL-1678 (session A14, worktree wt-A14, 2026-12-24)
+
+*Session A14, worktree wt-A14. Cluster F139-SUITE-TIME-ONE-RUNNER#4, rows CL-1659 (logged by A5) and CL-1660 (logged by A7). Note `research/R-CL1659-1660-selector-gate-records.md`.*
+
+**The claim, with its file and quote (R4).** `scripts/mc_f139_selector_reach.py` crashed with `TypeError: plants.<locals>.eager_only() got an unexpected keyword argument 'below'`, raised at `adaptive_apex/governance/test_select.py` line 363. `scripts/mc_cl554_suite_time.py` printed "no replay on record: UNMEASURED". Both were reproduced at fcbad6b27. Step 4, the consumer, answered the first: `Index` passes `below=` by keyword. Step 2, the gate's own docstring, answered the second: "a selector changed without a new replay reads RED".
+
+**The gap (R3).** Nothing held a gate's plant to the call contract of the function it stands in for. When CL-1252 (f03bd404) gave `harness` a `below` keyword, P3 died on its first call, and the gate read RED on code it never measured. The test-select-5 records of both gates were never run.
+
+**What was built (072021a4).**
+- P3's plant is `eager_only_harness` at module level, with `test_select.harness`'s full signature, and it forwards `below`.
+- `tests/test_cl1659_selector_reach_plant.py` holds the plant's parameters, kinds and defaults to the real harness's, and calls it the way `Index` does.
+- Records at test-select-5:
+  - `artifacts/mc_cl554_suite_time/replay_test-select-5.json`
+  - `artifacts/mc_cl554_suite_time/dynamic_test-select-5.json`
+  - `artifacts/mc_f139_selector_reach/nightly_test-select-5_r1.json`
+  - `artifacts/mc_f139_selector_reach/probe_test-select-5_r1.json`
+
+**What the mechanism does that the check does not require:** the gate needed only the TypeError gone. The test fails on the NEXT parameter added to `harness`, within the fast closure set, before any 70-second gate run. Forwarding `below` keeps P3 to its one planted defect.
+
+**The build did not move the verdict, and that is the finding (R3).** With the records written, both gates still read RED, each now on a measured cause:
+- **CL-1676 (K06, needs a ruling).** The CL-554 replay pools the fixed co-change history with the nightly pairs, which it reads from the live `promotion_acts.jsonl`. On the co-change history every arm is identical at test-select-4 and -5 (n 295; `tests` 282). The nightly stream grew from 9 events to 117. The pre-registered rule now picks `all` (median selected fraction 0.77) over the shipped `tests` (0.20), and reads the regex retirement False. The misses sit on the smallest pairs: `be4a4175e9..2b0dafe951` changed one research note, and 7 new failures on it were missed.
+- **CL-1677 (K05, needs a ruling).** H1, pre-registered at d26e88ed, scores the harness alone. Since CL-1251, `adaptive_apex/token_owner.py` reaches every test through `boot`, so one-hop and static each miss exactly that module.
+- **CL-1678 (K05, eng).** `run_dynamic` (line 308) copies the reach as `closures | harness` without `boot`. 59 of 59 sampled tests then read the same `token_owner.py` miss. The test-select-3 baseline that H4 reads sampled a disjoint set of tests.
+
+**Four steps.** R-CL1676-1 (`research/R-CL1676-1-replay-population.md`) has step 1 at 3fa20685, step 2 at d7ebd876 and step 3 at 86233155. Six sources were read in full: Luo 2014, Ekstazi 2015 and DeFlaker 2018 (all A), Memon 2017 and Machalica 2019 (industrial), and Gruber 2021, which argues the other way on reruns. The step-3 recommendation is O5: score on co-change events plus the nightly failures that reproduce (3 of 3 at the later commit failing, 3 of 3 at the earlier passing, interleaved fresh processes, sealed; 3 from Gruber §IV-C). Every event that does not reproduce is written into the record. Step 4 is owed, and the note is NOT READY. Until he rules, nothing changes: `test_select.ARM` stays `tests` and `handoff_check.REGEX_RETIRED` stays True.
+
+**Contract (in the note; `scripts/fix_loop.py` refuses CL rows).**
+- Goes quiet: the TypeError and "no replay on record".
+- Must not move: `test_select` (untouched), `TS.ARM`, `HC.REGEX_RETIRED` and the six plant verdicts.
+
+**Evidence.**
+- Plants: 2 failed, 1 passed (the twin) on the HEAD copy of the gate (`research/data/R-CL1659/plants_on_head_fcbad6b2.out`); 3 collected, 3 passed after.
+- Gates after (`research/data/R-CL1659/gate_after_records.out`, `research/data/R-CL1660/gate_after_records.out`): the six plants fire RED, and the gates read RED on CL-1676, CL-1677 and CL-1678.
+- Focused (`tools/suite_time.py focused`, 5 paths): 1,118 collected, 1,117 passed, 1 failed (`research/data/R-CL1659/focused_build.txt`). The failure is `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`, on `adaptive_apex/research/replay_record.py` (b0d9befa, A12, F01 / CL-1294). It is a peer's, reported through amos-assistant; no change here touches it.
+
+**Door.**
+- CL-1676, CL-1677 and CL-1678 were logged through `tools/log_fault.py`.
+- Vault rows 1071e8cf, door lines 6f4cbd80.
+- My first CL-1676 draft said the misses sat on large anchor-jump pairs. Step 1 measured the opposite, and the cell was corrected before it was committed.
+
+LEFTOVERS:
+- FIXED CL-1659 (built 072021a4)
+- FIXED CL-1660 (the record written at 072021a4; the gate stays RED on CL-1676, a measurement, not the missing record)
+- OPEN CL-1676 (R-CL1676-1 step 4 owed, then the ask)
+- OPEN CL-1677 (four steps owed)
+- OPEN CL-1678 (eng, build owed)
+
+RULINGS: none yet. R-CL1676-1 and R-CL1677-1 are to be asked through amos-assistant once their four steps read READY.
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
