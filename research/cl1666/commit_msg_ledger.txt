@@ -1,0 +1,3 @@
+Addendum 2052 (session A4, F118 / CL-1666): built at 9f2755d2. The T2 unknown-order gate's worlds hold their own cache and venue account; the gate is GREEN on fixed and fresh seeds; CL-1692 is logged (two plants off target). Verified citations. Records committed.
+
+Tests: none run for this commit (a ledger commit); the build's focused set: 26 collected, 26 passed.

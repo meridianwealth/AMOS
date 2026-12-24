@@ -1,0 +1,30 @@
+
+Addendum 2052 — VERIFIED
+  ## Addendum 2052 — F118 / CL-1666 BUILT at 9f2755d2: the T2 unknown-order gate's worlds hold their o
+  code files named (8):
+      scripts/mc_cl536_t2_unknown_order.py
+      tests/test_cl1666_t2_gate_world_cache.py
+      tests/test_cl536_t2_unknown_order.py
+      tests/test_artifact_records.py
+      scripts/t2_live_run.py
+      adaptive_apex/governance/gate_report.py
+      adaptive_apex/health/benchmark.py
+      tools/fold_clusters.py
+  quoted spans considered: 26
+  VERIFIED (18):
+      scripts/mc_cl536_t2_unknown_order.py
+        scripts/mc_cl536_t2_unknown_order.py
+      tests/test_cl1666_t2_gate_world_cache.py
+        t2_live_run._live_order_held
+      scripts/mc_cl536_t2_unknown_order.py
+        plant_world_cache
+      scripts/mc_cl536_t2_unknown_order.py
+        auction_capacity.ADV_WINDOW
+      scripts/mc_cl536_t2_unknown_order.py
+        t2.CACHE_DIR
+      scripts/mc_cl536_t2_unknown_order.py
+        get_account_snapshot
+      scripts/mc_cl536_t2_unknown_order.py
+        get_open_positions
+      scripts/mc_cl536_t2_unknown_order.py
+        --plant-resend-unknown

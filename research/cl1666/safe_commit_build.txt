@@ -1,0 +1,32 @@
+base: f1192fc97 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 42f9c897c
+  adaptive_apex/governance/gate_report.py  +11 -0  from worktree  touches module::NON_RECORD_SITES
+    bytes 168,738 -> 169,797, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1666-t2-gate-world-cache.md  +158 -0  from worktree
+    bytes 0 -> 10,186, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1666/commit_msg_build.txt  +6 -0  from worktree
+    bytes 0 -> 1,990, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1666/focused.txt  +7 -0  from worktree
+    bytes 0 -> 370, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1666/gate_fixed.txt  +11 -0  from worktree
+    bytes 0 -> 412, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1666/gate_head.txt  +48 -0  from worktree
+    bytes 0 -> 719, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1666/plants_on_head.txt  +8 -0  from worktree
+    bytes 0 -> 594, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl536_t2_unknown_order.py  +68 -0  from worktree  touches <imports>, _Adapter, module::CACHE_DAYS, module::OHLCV_VOLUME, module::WORLD_CASH, plant_world_cache, world_run  [new: module::CACHE_DAYS, module::OHLCV_VOLUME, module::WORLD_CASH, plant_world_cache]
+    bytes 24,482 -> 28,483, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1666_t2_gate_world_cache.py  +96 -0  from worktree  touches <docstring>, <imports>, module::REPO, module::SEEDS, test_plant_a_world_reads_only_its_own_cache, test_plant_no_healthy_world_is_refused_before_the_venue, test_plant_the_gates_own_plants_are_caught_on_their_own_clause, test_plant_the_real_edge_guard_still_refuses_a_wrong_price_world, test_twin_the_two_off_target_plants_still_turn_the_gate_red, test_twin_the_world_hands_both_cache_roots_back  [new: <docstring>, <imports>, module::REPO, module::SEEDS, test_plant_a_world_reads_only_its_own_cache, test_plant_no_healthy_world_is_refused_before_the_venue, test_plant_the_gates_own_plants_are_caught_on_their_own_clause, test_plant_the_real_edge_guard_still_refuses_a_wrong_price_world, test_twin_the_two_off_target_plants_still_turn_the_gate_red, test_twin_the_world_hands_both_cache_roots_back]
+    bytes 0 -> 4,414, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 131 module(s), 35.4 s
+COMMITTED 9f2755d279e18a104c66ca7ca31a4c35115dc95b on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 9f2755d27
+  shared tree adaptive_apex/governance/gate_report.py: MERGED
+  shared tree research/R-CL1666-t2-gate-world-cache.md: CREATED
+  shared tree research/cl1666/commit_msg_build.txt: CREATED
+  shared tree research/cl1666/focused.txt: CREATED
+  shared tree research/cl1666/gate_fixed.txt: CREATED
+  shared tree research/cl1666/gate_head.txt: CREATED
+  shared tree research/cl1666/plants_on_head.txt: CREATED
+  shared tree scripts/mc_cl536_t2_unknown_order.py: MERGED
+  shared tree tests/test_cl1666_t2_gate_world_cache.py: CREATED
