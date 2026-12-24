@@ -1,0 +1,4 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1591_mc_f168_r24_dict.py::test_plant_mc_f168_r24_is_a_conforming_dict
+FAILED tests/test_cl1591_mc_f168_r24_dict.py::test_plant_the_declaration_agrees_with_the_gate_code
+2 failed, 1 passed in 1.16s

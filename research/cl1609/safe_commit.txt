@@ -1,0 +1,31 @@
+base: d7a85e57f (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on 4cd0ca315, re-applied onto the line's 4b7b74ceb on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4b7b74ceb
+  MILESTONE_LEDGER.md  +45 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-cdjdafeo\ledger-rebased
+    bytes 13,505,932 -> 13,509,396, CR 107,834 -> 107,834, 0 unchanged line(s) re-terminated
+  artifacts/fix_blast/2026-12-24_d7a85e57-wt.json  +36 -0  from worktree
+    bytes 0 -> 742, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1609-report-corrects-flag.md  +100 -0  from worktree
+    bytes 0 -> 6,168, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/blast.txt  +3 -0  from worktree
+    bytes 0 -> 350, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/focused_build.txt  +12 -0  from worktree
+    bytes 0 -> 806, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/plants_on_head_d7a85e57.txt  +6 -0  from worktree
+    bytes 0 -> 530, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1609_report_corrects_flag.py  +114 -0  from worktree  touches <docstring>, <imports>, _records, _report, _tool, asg, module::FIRST, module::KEY, module::ROOT, module::SECOND, test_plant_a_recorded_report_prints_its_own_digest, test_plant_handoffs_lists_standing_records_by_digest_and_marks_the_corrected, test_plant_report_corrects_records_the_correction_and_the_close_drops_the_named_record, test_twin_a_report_without_corrects_adds_and_corrects_nothing, test_twin_corrects_naming_no_standing_record_is_refused_and_writes_nothing  [new: <docstring>, <imports>, _records, _report, _tool, asg, module::FIRST, module::KEY, module::ROOT, module::SECOND, test_plant_a_recorded_report_prints_its_own_digest, test_plant_handoffs_lists_standing_records_by_digest_and_marks_the_corrected, test_plant_report_corrects_records_the_correction_and_the_close_drops_the_named_record, test_twin_a_report_without_corrects_adds_and_corrects_nothing, test_twin_corrects_naming_no_standing_record_is_refused_and_writes_nothing]
+    bytes 0 -> 5,295, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/assignments.py  +40 -4  from worktree  touches _standing_handoffs, main  [new: _standing_handoffs]
+    bytes 30,221 -> 32,761, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 14.3 s
+COMMITTED 00174aedef6fdc8f7f3c67d5d342a46c31c3e587 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 00174aede
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree artifacts/fix_blast/2026-12-24_d7a85e57-wt.json: CREATED
+  shared tree research/R-CL1609-report-corrects-flag.md: CREATED
+  shared tree research/cl1609/blast.txt: CREATED
+  shared tree research/cl1609/focused_build.txt: CREATED
+  shared tree research/cl1609/plants_on_head_d7a85e57.txt: CREATED
+  shared tree tests/test_cl1609_report_corrects_flag.py: CREATED
+  shared tree tools/assignments.py: MERGED

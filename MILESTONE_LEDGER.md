@@ -135078,3 +135078,45 @@ RULINGS: none yet. None raised by this build; making any reading gate a verdict 
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/research/performance_resampling.py` (new); `adaptive_apex/research/hold_route.py`; `adaptive_apex/research/screen_core.py`; `scripts/loop_background.py` (`judge_survivor`); `scripts/mc_f302_performance_resampling.py` (new); `scripts/measure_f302_seed_stability.py` (new); `tests/test_f302_performance_resampling.py` (new); `research/R-F302-performance-resampling.md` (new); `research/data/R-F302/`; `artifacts/R-F302/gate.json`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1695 door lines); vault `05-build/open-items.md` (CL-1695 row dbb8ca26; four cells cf989359); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2060 — F345 / CL-1591 BUILT: `scripts/mc_f168_falling_rule.py` declares its R-24 plant and twin as the dict the census reads, bound by a test to the gate's own seeds and rules (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1591 carried CL-835's leftover (CL-835's
+settled cell: "the survey no longer crashes on mc_f168_falling_rule (whose R24 A5 still owes as a dict)").
+
+**The gap (R3).** The gate declared `R24 = "pre-registered at 57fb886e; seeds 7, 11, 683 + fresh; 4000 runs per
+cell"`, a string; since CL-835 `tools/r24_conformance.read_r24` names that malformed, so the census read "R24 is not
+a literal" and no ratchet saw that the gate's RED plant (F3 on flat noise; the verdict is VOID without it) or its
+GREEN twin (R1d on the same noise, pre-registered clause 1) existed.
+
+**The build.** `scripts/mc_f168_falling_rule.py`: `R24` is the dict of the reader's form (red, green, same_path,
+seeds fixed [7, 11, 683] and fresh, plus runs_per_cell and the pre-registration commit 57fb886e); the docstring's
+copy of the string is replaced by a pointer. No rule, seed, threshold or verdict changes, and the gate is not
+re-run. What it does that the check did not require: `tests/test_cl1591_mc_f168_r24_dict.py` binds the declaration
+to the code (declared fixed seeds ARE `SEEDS`; the plant and twin it names are keys of `RULES`), so the two cannot
+drift apart unseen.
+
+**Measured on this tree** (`py -3.14 tools/r24_conformance.py`, 2026-12-24): other tracks 546/848 conforming before,
+547/848 after; only this gate moved.
+
+**Proof.** On HEAD 00174aed: 3 collected, 2 failed (the plants), 1 passed (the twin, `mc_metric_gate.py` still
+conforms) (`research/cl1591/plants_on_head_00174aed.txt`). Built: 3 passed. Census tests
+(`tests/test_artifact_records.py`, `tests/test_r24_landing_check.py`, `tests/test_r24_proposal_legs.py`,
+`tests/test_r24_two_way.py`, `tests/test_cl255_census_reach.py` with the new file): 83 collected, 83 passed
+(`research/cl1591/census_tests.txt`). Focused: 3 collected, 3 passed (`research/cl1591/focused_build.txt`).
+`scripts/fix_blast.py --base 00174aed`: 0 moved beyond noise, 0 appeared, 0 vanished, 65 set aside as coupled to
+live state (`artifacts/fix_blast/2026-12-24_00174aed-wt.json`, `research/cl1591/blast.txt`).
+
+Note `research/R-CL1591-mc-f168-r24-dict.md` (carries addendum 411's seven-item break-test list).
+
+LEFTOVERS:
+- the census ratchet record still lists the gate non-conforming until its next `--write` — `LIMIT — the count can only fall, which the two-way test permits; the ratchet re-baseline is the census owner's dated act`
+
+RULINGS: none yet. None raised: engineering, a declaration brought to its reader's existing form.
+
+Tests: tests/test_cl1591_mc_f168_r24_dict.py 3 collected, 3 passed; census tests 83 collected, 83 passed; focused: 3 collected, 3 passed.
+
+FILES. `scripts/mc_f168_falling_rule.py` (`R24`, docstring); `tests/test_cl1591_mc_f168_r24_dict.py`;
+`research/R-CL1591-mc-f168-r24-dict.md`; `research/cl1591/`; `artifacts/fix_blast/2026-12-24_00174aed-wt.json`;
+`research/cl1609/` (CL-1609's landing records and settle helper); `MILESTONE_LEDGER.md` (this addendum); vault
+`05-build/open-items.md` (CL-1591's Status cell).

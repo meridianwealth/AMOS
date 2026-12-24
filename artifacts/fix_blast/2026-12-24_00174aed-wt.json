@@ -1,0 +1,362 @@
+{
+ "after": "working tree",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4637.8,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5020.9,
+  "stderr_tail": ""
+ },
+ "after_sha": null,
+ "appeared": [],
+ "base": "00174aed",
+ "base_sha": "00174aede",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the working tree",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4077.3,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "scripts/mc_f168_falling_rule.py",
+  "tests/test_cl1591_mc_f168_r24_dict.py (untracked)"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 710,
+ "questions_before": 775,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {
+  "HC.governance.assignments.STOPPED_HOLDER.F05-SPAWN-ROUTE-AND-EDGE-MAP": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F101-SIZER-OMITS-DEPLOYED-FLAT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F130-F59-GATE-REGISTRATION": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F14-VENDOR-FETCH-AND-TIME": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F157-SERIAL-TEST-UNGATED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F160-LIVE-DISPATCHER": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F164-CLAUDE-MD-RESTRUCTURE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F166-LOOP-STAGES-LIVE-ROOT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F168-TRADING-FIRST": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F171-SESSION-ROUTING-REMAINDER": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F196-SIGNAL-DELAY-UNMEASURED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F198-PILOT-TRADE-UNIT-WIRING": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F199-PIT-REPLAY-PROOFS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F202-NON-CL-OPEN-ROWS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F206-MAKER-LIVE-PROBE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F21-GOVERNANCE-TOOLING": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F22-HARNESS-HYGIENE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F232-COMMIT-STARVATION": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F24-EVIDENCE-NOT-IN-THE-TREE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F241-CLOSE-READS-ITS-ENVIRONMENT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F242-REGISTER-ORDER-STARTABLE-BLOCKER": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F244-PYTEST-SHARED-BASETEMP": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F246-RULED-BEHAVIOUR-UNPLANTED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F248-EVT013-PERSISTENCE-LOSES-CHANGE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F25-GOV-CITED-RULINGS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F250-IDLE-SESSION-WAKE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F251-COPY-ARTIFACTS-UNCOPIED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F253-MOVED-REFUSAL-OUTSIDE-TURN": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F256-RULED-BEHAVIOUR-RESIDUE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F260-TURNOVER-TABLE-STALE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F263-FIGURE-CHECK-WEEK-EXIT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F265-QUEUED-CLOSE-REOPEN-ROUTE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F267-PRIVILEGED-TEMP-ENTRY": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F272-FOUR-STEP-ENFORCEMENT-GAP": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F274-NIGHTLY-SCRATCH-UNREMOVABLE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F276-SWING-HELDOUT-LESSONS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F281-PROVENANCE-VENUE-LABEL": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F284-EDGE-AGAINST-ZERO": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F286-NONFINITE-GATE-INPUTS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F310-COST-SCAN-BLIND": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F313-PIT-COMPANION-INPUT-SHAPE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F320-T1-EQUITY-UNMARKED-STEP": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F323-TABLE-ROW-PROVENANCE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F332-FAMILY-QUOTA-UNSPENT": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F336-CREATION-OFF-TABLE-SOURCE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F340-DOOR-P-TAIL-RECORD": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F346-GHOST-SWEEP-FAILS-OPEN": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F353-LEGACY-SIDECARS-NEVER-REFETCHED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F43-TRUSTED-PREFIX-UNENFORCED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F46-REGISTER-SHAPE-UNWATCHED": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F57-ISUS-RESEARCH-PROXY": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F58-TRACKED-LIVE-STORES": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F67-LIBRARY-RULE-FIDELITY": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F70-DATA-GAP-OPEN-ITEMS": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F84-QUOTE-SAMPLER-SESSION": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F94-ROLL-READS-PRINT-BOUNCE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F95-PAPER-FX-NOTIONAL-FREE": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F98-IN-PLACE-STORE-WRITES": {
+   "after": "ABSENT",
+   "before": "SKIPPED",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}

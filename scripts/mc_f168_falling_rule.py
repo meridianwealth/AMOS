@@ -12,7 +12,8 @@ RED plant: the gate must read it RED on flat noise, or its verdict is void.
 A week is scored only when its newest count is non-zero: "zero" names the stage first in
 `trading_constraint.constraint` whatever the falling rule does.
 
-R24 = "pre-registered at 57fb886e; seeds 7, 11, 683 + fresh; 4000 runs per cell"
+The R-24 declaration is the module-level dict `R24` below (F345 / CL-1591: it was a string until
+2026-12-24, which the census read as malformed under CL-835).
 """
 from __future__ import annotations
 
@@ -29,7 +30,16 @@ sys.path.insert(0, str(ROOT))
 
 from adaptive_apex.governance import trading_constraint as TC  # noqa: E402
 
-R24 = "pre-registered at 57fb886e; seeds 7, 11, 683 + fresh; 4000 runs per cell"
+R24 = {
+    "red": ["F3 (week-on-week fall) on flat Poisson noise (w1_flat): its false-alarm rate per scored week must "
+            "exceed FALSE_MAX at some lambda, else the verdict is VOID"],
+    "green": ["R1d on the same flat noise: false-alarm rate per scored week at most FALSE_MAX at every lambda "
+              "(pre-registered clause 1)"],
+    "same_path": "one w1_flat Poisson series per run, scored by flags() over the non-zero weeks 9..34, for every rule",
+    "seeds": {"fixed": [7, 11, 683], "fresh": "os.urandom(3) unless --seed"},
+    "runs_per_cell": 4000,
+    "preregistered": "research/R-F168-four-step-redo.md step 4a, commit 57fb886e",
+}
 SEEDS = (7, 11, 683)
 RUNS = 4000
 WEEKS = 34
