@@ -134881,3 +134881,29 @@ LEFTOVERS:
 - a two-group variant of the missed-edge and EB reading, against a new pre-registration, once the literature asked for is supplied — `CL-1306`
 
 FILES. `adaptive_apex/research/hansen_spa.py`, `adaptive_apex/research/eb_evaluation.py` (new), `scripts/mc_cl1305_stepdown.py` (new), `scripts/mc_cl1306_eb_reading.py` (new), `tests/test_cl1305_stepdown_spa.py` (new), `tests/test_cl1306_eb_evaluation.py` (new), `research/R-CL1305-stepdown-and-eb.md`, `research/data/R-CL1305/`, `artifacts/R-CL1305/`, vault `05-build/open-items.md` (CL-1305 and CL-1306 cells), `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 2055 — F299 / CL-1289 BUILT: the alignment rule's window refuses a series whose bar closes step backward, so `latest_visible_bar` can no longer hand a decision an older bar as the latest (session A7, 2026-12-24)
+
+**The hand.** F299-HELPER-ASSUMES-INPUT-SHAPE, one row, CL-1289, self-dispatched from batch B-2026-12-24a. Built in worktree wt-A7 on e37086e0d.
+
+**The defect (R4 form, file and quote).** `adaptive_apex/series/alignment.py`, `latest_visible_bar`: `return window.bars[-1] if window.bars else None`, over a window `visible_bars` keeps in INPUT order while it reports `newest_close` by max. The audit fixture (R12, dossier FP33): bars stamped 36000, 28800, 32400, close convention, as_of 36000 returned the 32400 bar beside a `newest_close` of 36000. The route answered at step 2: the helper's own docstring promises "the single most recent CLOSED bar", and the code delivers it only on sorted input that nothing checks.
+
+**The gap (R3).** No ordering contract on the window. Every consumer reads it positionally: `latest_visible_bar` by `[-1]`, and `research/real_calibration_builder.py` hands it to a feature builder that slices it.
+
+**What was built.** `visible_bars` raises `AlignmentUnordered` (a subclass of `AlignmentUndeterminable`, so an existing catch still holds) when the input's bar CLOSES step backward, visible or not, under either timestamp convention. An EQUAL step is tolerated, as CL-1267's `bar_completeness._chronology` names it without refusing. The one exception is two DIFFERENT bars at the newest close: `latest_visible_bar` refuses rather than pick by list order. That is the `series/repeated_stamps.py` rule, where picking one "would declare a truth the vendor itself did not settle". The window is never sorted, because a sort would hide the chronology fault CL-1267 refuses. What the mechanism does beyond the check: the refusal sits at `visible_bars` for every consumer, it fires on a backward bar not yet visible, it judges order on close time, and it refuses the ambiguous tie.
+
+**Evidence.**
+- Plants: `tests/test_cl1289_alignment_order.py`, 11 collected. On e37086e0d (the refusal's name shimmed, so the plants were judged on behaviour): 6 failed, 5 passed (`research/data/R-CL1289/plants_on_head_e37086e0.txt`). After: 11 passed.
+- Neighbouring files: `tests/test_series_provenance_and_alignment.py` and `tests/test_calibration_admission_rule.py`, 49 collected and 49 passed before. Together with `tests/test_aligned_series_replay.py` and the new file, 72 collected and 72 passed after (`research/data/R-CL1289/plants_after_fix.txt`).
+- Focused: 80 collected, 80 passed (`research/data/R-CL1289/focused.txt`). `tests/test_one_register.py`: 20 collected, 20 passed after the fold.
+- Measured on the live tree's stores: the one caller's inputs, `data/markets/real/BTCUSDT_BINANCE_1d.jsonl` (1,238 rows) and `BTCUSDT_BINANCE_4h.jsonl` (7,427 rows), carry 0 backward and 0 equal steps, so the refusal does not fire on them. The module is reached from no standing loop (the audit row's import closure).
+- Research: `research/R-CL1289-alignment-chronology.md`. Two B sources were read in full: the pandas `Series.asof` documentation (*"Dates are assumed to be sorted. Raises if this is not the case."*) and the `merge_asof` documentation. The polars `join_asof` page is NOT USED, because it was not read in full. No simulation was run: no figure, threshold or policy moves.
+
+**Commits.** Build ed586159, vault 903c0804 (CL-1289 FIXED, Residual: none), fold 9da76e62 (`CL_DISPOSITION` and `FOLDED_CL_IDS`).
+
+RULINGS: none yet; none taken and none asked. Engineering classification (no money, order, universe, compliance or new number).
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/series/alignment.py`, `tests/test_cl1289_alignment_order.py` (new), `research/R-CL1289-alignment-chronology.md` (new), `research/data/R-CL1289/`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, vault `05-build/open-items.md` (CL-1289 cell), `MILESTONE_LEDGER.md` (this addendum).
