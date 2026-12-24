@@ -4,6 +4,8 @@
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 Row CL-1677: the selector-reach gate's H1 probe (`scripts/mc_f139_selector_reach.py` `probe`, pre-registered at
 d26e88ed) scores the HARNESS arm alone against what a pytest session loads. Since CL-1251 (f03bd404) the selector
 carries the root package's import-time modules through `boot` (`adaptive_apex/governance/test_select.py` `boot`,
@@ -44,3 +46,28 @@ Read in full 2026-12-24 by this session's research leg for R-CL1676-1 (the same 
 
 **Graded leg: decide on A** (Ekstazi). No source speaks to Python package-import reach specifically; that is our
 design (CL-1251).
+
+## 3. Step 3 — options refined, and the recommendation
+
+- **B' (RECOMMENDED): H1 scores each harness rule together with `boot`, the shipped Index's own, computed on the
+  probe's work tree; the record lists `boot` beside the arms.** This is the set the shipped selector adds to every
+  test's reach (`closures | harness | boot`) less the per-test closure, so H1 asks whether a session loads anything
+  the selector never gives a test. It keeps H1's per-rule comparison: import-time still misses 6.
+- **A: keep H1 as registered.** It reads RED for as long as CL-1251's design ships, and so blocks the release gate
+  on a design decision, not on a loss of reach.
+- **C: drop H1.** Ekstazi §5 is the case against it: an observed-load check is incomplete, and the dynamic sample is
+  one more observation, of single tests.
+
+**Break-test of B' (the seven items):**
+- reused holdout: the four probe configurations are the ones d26e88ed registered; nothing is tuned on them. Holds.
+- hindsight labels: B' is defined by the shipped reach expression, not by which module happened to be missed. It
+  would cover any module `boot` carries, not only `token_owner.py`. Holds; the gate plants a different boot member.
+- small N per cell: four configurations, one session each, as registered. Stated, unchanged.
+- uncounted trials: none beyond the three options of step 1.
+- cost differences: none; `boot` is already computed by `Index`.
+- a settled ruling it re-opens: it amends H1 of a registered gate (d26e88ed), which is why this is an ask.
+- an existing module it duplicates: it CALLS `test_select.Index(...).boot` and does not copy it. That is CL-1678's
+  lesson: a gate's copy of the reach drifts.
+
+**RECOMMENDATION: B'**, because it scores what the selector ships and keeps the comparison H1 exists for. Until he
+rules, nothing changes: the gate keeps reading RED on H1.
