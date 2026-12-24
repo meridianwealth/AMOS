@@ -157,3 +157,82 @@ anecdote; E worth pre-registering.
    rho at or below rho_min is ours: the factor's expectation is linear in the true share and below 1
    when rho is below rho_min, so the product is a supermartingale. No source read states this; step 4
    tests it.
+
+## 3. Step 3 — the options refined, and the recommendation (session A2, 2026-12-24)
+
+**Four-step: step 3 of 4**
+
+**Refined with step 2.**
+- **O1 (uncorrected weekly read)** is kept only as the RED that step 4 must catch (S2 A.9; addendum
+  293's V-gate).
+- **O2 (Bonferroni over H weekly reads)** is dropped. It loses most power under many looks (S5: 0.40
+  when streaming), and step 1 shows it cannot move a tier on our counts.
+- **O3 (group-sequential spending)** would be the most powerful at a fixed horizon (S5, grade B). It
+  needs that horizon fixed in finds (about 81 at rho 2, seven years), and S5 found its Type I broke when
+  run past the plan. A tier change chosen from the data is also outside its derivation. Carried only
+  as step 4's power comparator.
+- **O4 (always-valid e-process on finds)** is valid at every weekly read and across data-chosen tier
+  changes (S3 section 2.10, S4 section 4.2, with our per-find factor). It pays some power (S5) and
+  needs no horizon. **It is the recommended engine.**
+- **O5 (judge reach as the endpoint)** keeps its surrogate break. It is carried as a SECONDARY read,
+  under the same engine, reported weekly and moving nothing unless Hussain rules otherwise.
+- **O6 (calendar step-down)** is dropped. It breaks "based on analysis".
+- **E2 (absolute rate)** is dropped. E1 (a minimum rate ratio rho_min) is the expectation, with E3 as
+  its secondary-read twin.
+
+**Recommendation: R = O4 on finds, E1 as the expectation, O5 reported beside it.**
+1. **The evidence.** Each week, for each find: the factor rho s_t / (rho s_t + 1 - s_t) over s_t if it
+   is in the learned arm, and 1 / (rho s_t + 1 - s_t) if in the control. s_t is that week's learned
+   share of looks, fixed by the tier before the week starts. The weekly product is mixed over a grid of
+   rho with equal weights, chosen a priori: WORKS side {1.5, 2, 3, 5, 10}, HARMS side their
+   reciprocals. A grid, not a fitted prior, so nothing is tuned on the data (S7: a simple null is safe).
+2. **The thresholds.** WORKS when the WORKS-side mixture reaches 1 / 0.025 = 40; HARMS when the
+   HARMS-side mixture reaches 40. That is 0.05 in total split two ways, the estate's ALPHA
+   (`learning_control.ALPHA`) kept, with Ville's inequality in place of Bonferroni.
+3. **The expectation.** "Expectation met" is when the always-valid lower bound on rho (S3 eq. 12,
+   inverting the test of H0: rho at or below r for each r) reaches rho_min. **rho_min is Hussain's
+   number.** Offered as the anchor: 1.5, chosen a priori as the ratio the shipped C4 planted test
+   already demands of credit against frozen (tests/test_cl1652_planted_c4.py, 588d2d9c).
+4. **The tier rule, high to low as ruled.** Tiers c in {0.35, 0.20, 0.10, 0.05}, read each ISO week.
+   - **Expectation met: step down one tier.** The evidence carries over: the product continues at the
+     new s_t, which step 2 says stays valid.
+   - **HARMS: no step**, and the read goes to Hussain at once. Whether the learner is switched off is
+     his.
+   - **Learning shown but below expectation** (the always-valid upper bound on rho falls below
+     rho_min): no step, and it goes to him.
+   - **Otherwise: hold.**
+   - **The floor is 0.05**, a standing control, because markets drift (R-CL1652-1 step 2, S6 there).
+     Below 0.05 needs his ruling.
+5. **The secondary read (O5).** The same engine on looks reaching the judge, reported weekly. **It
+   moves no tier.** If it reads WORKS and finds do not, that is itself a finding about the
+   surrogate.
+6. **The honest limit, stated with the ask.** At today's 0.222 finds a week (step 1), the primary read
+   will not move a tier for about two years if rho is 5, and much longer below that. **The rule
+   is honest, and it is slow because creation finds so little.** The ask must say so, with step 4's
+   measured times.
+
+**What Hussain is asked.**
+1. Adopt R: an always-valid weekly read of finds, stepping down one tier (0.35, 0.20, 0.10, 0.05) when
+   the always-valid lower bound on the rate ratio reaches rho_min, and holding otherwise, with HARMS and
+   "below expectation" sent to him.
+2. Name rho_min (anchor: 1.5).
+3. Say whether the faster judge-reach read may ever move a tier. Recommended: no; it is reported only.
+
+**Break-test of the recommendation (step 14's seven).**
+- **Reused holdout:** none. The learner never reads control finds (`fold_arms` skips control rows,
+  588d2d9c).
+- **Hindsight labels:** none. The grid, the thresholds, the tiers and the floor are fixed here, before
+  any control look exists. The control is not live until the next release is adopted.
+- **Small N per cell:** this is the binding limit. The engine is exact per find, with no CLT (unlike
+  S1 on binary data), and step 4 measures power at 0.222 finds a week.
+- **Uncounted trials:** one e-process per endpoint, for the life of the control. Changing the grid or
+  rho_min after a read restarts the product; that restart is recorded as a new trial.
+- **Cost differences:** none between the arms: a control look costs a learned look. The control's price
+  is finds forgone, measured in R-CL1652-1 and re-scaled in step 4.
+- **A settled ruling it re-opens:** addendum 2039's 65/35 split stands as the start tier. "Starting
+  high and working down" is kept; only the trigger is new. ALPHA 0.05 is kept.
+  `learning_control.HORIZON_READS = 8` serves the phase-read `verdict`; R does not replace it, and it
+  goes unused if R is adopted. Both stated for his ruling.
+- **An existing module it duplicates:** none (step 1's inventory). It sits in `learning_control` beside
+  `conditional_p`. It shares Ville's inequality with `eb_width`, not its estimator (that one is a
+  bounded mean).
