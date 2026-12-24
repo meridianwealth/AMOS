@@ -1,6 +1,6 @@
 # R-CL1186-1 — may the release gate compare against a base side that ran only part of its suite? (F352-RELEASE-GATE-KEPT-KINDS, session A8, worktree wt-A8, 2026-12-24)
 
-**Four-step: step 3 of 4**
+Four steps complete: results in section 11.
 
 Row CL-1186 (vault `05-build/open-items.md`; audit R06, W02.03 / W02.04). Moved into F352 by A4 on
 2026-12-21 as a kept kind under addendum 1798 ("live orders or money, order path": the release gate decides
@@ -342,3 +342,73 @@ Neither failure touches a cell where a side was really truncated. Across those c
 and UNMEASURED = 0 on every seed, and K0 reads PASS on every partial base that had GREEN items. Round 1 is
 recorded RED as run. It is not re-scored, and its criteria are not edited. Round 2 (section 9.1) amends
 the pre-registration in its own commit, before the corrected gate exists.
+
+## 11. Step 4: results, round 2 (gate 3525e28e against the pre-registration ad77b7f0 as amended by 5f05c0f4)
+
+`py -3.14 scripts/mc_r_cl1186_1_partial_base.py`, seeds 1186, 20261224 and the new fresh seed 3037748383;
+record `artifacts/mc_r_cl1186_1/round2_3525e28e.json`. **Verdict: GREEN.** C1, C2, C3 and C4 hold on all
+three seeds, as predicted in 9.1.
+
+Totals over every cell, seed 1186 (7,346 worlds; the other two seeds are within 9 on every count; worlds
+whose plant had no item to act on are skipped, as section 9 specified):
+
+| policy | MISSED | UNMEASURED | REFUSED (healthy) |
+|---|---|---|---|
+| K0 (today) | 1,076 | 2,173 | 0 |
+| **K3'** | **0** | **0** | **0** |
+| K2(0) | 0 | 17 | 180 |
+| K2(1) | 236 | 493 | 0 |
+| K2(10) | 296 | 613 | 0 |
+| K4(0.84) | 356 | 733 | 180 |
+| K4(0.90) | 356 | 733 | 180 |
+
+- K3' is the only policy with no error of any kind. It has zero in all three counts on every seed.
+- K0 reads PASS on a partial base in 60 of 60 worlds in every truncated-base cell (C2). This includes
+  f = 0.0007, the nearest cell to 0ba5bb7. It misses the regression in every world whose regressed item
+  the base never reported, but for 2: on seed 20261224, at n = 500 and f = 0.0007, 58 of 60 worlds are
+  MISSED. Those cells' bases reported a single item, so where that item was a failing one K0 cannot read
+  PASS. This is not a cause measured in the record; the record holds only the count.
+- K2(0)'s 180 refusals are H-drift-minus (3 x 60): a reference one count high refuses every healthy base.
+  Its 17 UNMEASURED are truncated candidates, which a base-only rule cannot see.
+- Raising t to 1 or 10 removes the refusals and lets short bases through (C3).
+- K4 refuses every release that grew 25% (H-grow) and passes a base at 0.999 or all-but-one (C4).
+- **C5 (recorded, not gating), n = 15,000, a truncated candidate with no regression:** K0 reads FAIL in
+  60 of 60 worlds at every f from 0.0007 to 0.999. The mean count of its MISSING "regressions" runs from
+  14,840.3 at f = 0.0007 down to 15.3 at f = 0.999. These are refusals for a false reason: a list of
+  regressions that never happened.
+- In the all-but-one cell, K0 reads FAIL in 54 of 60. In the other 6 worlds the one unreported item was a
+  NEW test, so K0 read PASS (UNMEASURED). K3' reads all 60 INCOMPLETE.
+
+**Simulation leg:** scripts/mc_r_cl1186_1_partial_base.py (R24 literal; plants K0, K2(0), K2(10), K4; green
+K3'; same path through `suite_compare.compare`; fixed and fresh seeds). It shows the decision rule only. The
+equality of a real side's enumeration with its finished report rests on 6.4 and section 7 rows 4 to 6, and
+is owed again at build (9, last paragraph).
+
+## 12. Reconciliation (code, vault, research) and triangulation
+
+- **Code (what runs):** `compare` guards only an empty base. A partial base with GREEN items reads PASS
+  (6.2), and a plain adopt takes PASS.
+- **Vault and ledger (what was ruled):** CL-370 (R-CL244-12) and CL-366 say a side with no result file
+  measures nothing and reads INCOMPLETE. The cause is an UNBUILT INTENT: the rule's purpose (a side that
+  did not finish measures nothing) was written for the one case seen then.
+- **Research (what is known):** pytest's exit code and the JUnit count do not record completeness. xdist
+  reports a crashed item, but nothing reports the items it never ran. Bazel keeps "not run" as a status of
+  its own and detects it positively. No source supplies a tolerance or a ratio.
+
+**Agreement:** the three legs AGREE that a side which did not run what it collected has measured nothing.
+They also agree that the only sourced detector is the side's own enumeration in the same call. The census
+(base equal to its commit's own count in every healthy build), the plant (51 collected, 13 reported,
+exit 1) and the gate (K3' zero errors in 7,346 worlds a seed) point the same way. They DISAGREE on one point,
+kept open: the read sources do not explain 0ba5bb7's "10 reported, exit 1". xdist's default cap of 64
+restarts should report at least 65 items. K3' does not depend on that cause, and the build owes a
+real-suite check of the enumeration's equality before it lands.
+
+## 13. The ask, as it goes to Hussain through amos-assistant
+
+- **R-CL1186-1:** Should the release gate's suite comparison read **INCOMPLETE** (refusing a plain adopt,
+  as today's INCOMPLETE does) whenever either side reported fewer tests than it collected in the same call,
+  naming the shortfall? The gate line would also show the comparison's own status and both sides' counts,
+  with the base commit's earlier count printed beside it but never deciding. **Recommendation K3' + K1 +
+  K2' (advisory): yes.** Basis: CL-366's "no result file" rule extended to "short of its own enumeration"
+  (12), the census (6.1), the plant (6.4), the sources (7), and the gate GREEN in round 2 (11). It adds no
+  tunable number and about 76 s a gate. `--interim` is untouched.
