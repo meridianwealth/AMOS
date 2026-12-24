@@ -98,7 +98,7 @@ Buck 1981 and Sauer et al. 2000 were NOT read in full and are NOT USED.
 
 | Grade | # | Source | Quote, verbatim | Scope as the source states it; what it does not cover |
 |---|---|---|---|---|
-| A (replicated inside the paper) | S1 | Porter, Votta, Basili, "Comparing Detection Methods for Software Requirements Inspections: A Replicated Experiment", IEEE TSE 21(6):563-575, 1995 (UMD CS-TR-3327.1, https://api.drum.lib.umd.edu/server/api/core/bitstreams/332d6328-bdce-4726-9102-e00bac748f9a/content) | "Scenario reviewers were more effective at detecting the faults their scenarios are designed to uncover, and were no less effective at detecting other faults than both Ad Hoc or Checklist reviewers"; "The Checklist method – the industry standard, was no more effective than the Ad Hoc detection method." | 48 students, requirements documents, not code; specialised by fault class, not by security or domain |
+| A | S1 | Porter, Votta, Basili, "Comparing Detection Methods for Software Requirements Inspections: A Replicated Experiment", IEEE TSE 21(6):563-575, 1995 (UMD CS-TR-3327.1, https://api.drum.lib.umd.edu/server/api/core/bitstreams/332d6328-bdce-4726-9102-e00bac748f9a/content) | "Scenario reviewers were more effective at detecting the faults their scenarios are designed to uncover, and were no less effective at detecting other faults than both Ad Hoc or Checklist reviewers"; "The Checklist method – the industry standard, was no more effective than the Ad Hoc detection method." | Replicated inside the paper. 48 students, requirements documents, not code; specialised by fault class, not by security or domain |
 | A-unreplicated | S2 | Porter, Siy, Toman, Votta, "An Experiment to Assess the Cost-Benefits of Code Inspections in Large Scale Software Development", IEEE TSE 23(6):329-346, 1997 (https://userweb.cs.txstate.edu/~rp31/papersSQ/PorterEtAl_TSE.pdf) | "There was no difference between two- and four-person inspections, but both performed better than one-person inspections." (§3.7); "inspectors often found completely disjoint sets of defects." (§2.3.2) | One project at Lucent, one language; specialised roles not tested |
 | A-unreplicated | S3 | Rigby & Bird, "Convergent Contemporary Software Peer Review Practices", ESEC/FSE 2013, DOI 10.1145/2491411.2491444 | "Convergent Practice 4: Two reviewers find an optimal number of defects" (§4.2); "We do not want to make strong claims about review effectiveness because these measures are proxies of the number of defects found" (§4.3) | Defects proxied by comments; the two-reviewer claim is carried from S2 |
 | A-unreplicated | S4 | McIntosh, Kamei, Adams, Hassan, "The Impact of Code Review Coverage and Code Review Participation on Software Quality", MSR 2014 (https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf) | "Components with high rates of participation in code review tend to have fewer post-release defects." (RQ2) | Three open-source systems, correlational; reviewer COUNT not measured |
@@ -106,14 +106,6 @@ Buck 1981 and Sauer et al. 2000 were NOT read in full and are NOT USED.
 | A-unreplicated (ICML 2025) | S6 (other way) | Kim, Garg, Peng, Garg, "Correlated Errors in Large Language Models", ICML 2025, arXiv 2506.07962 | "models with the same provider (company), with the same base architecture, or with similar sizes have more correlated errors."; "using multiple different models is not a panacea." | MMLU and resume scoring; no code-review task |
 | A-unreplicated (arXiv 2412.18531v2; the ICSE SEIP venue is second-hand; Beko uses the tool and does not sell it) | S7 | Cihan et al., "Automated Code Review In Practice" (https://arxiv.org/pdf/2412.18531v2) | "73.8% of the comments are labeled as "Resolved," while 21.3% are labeled as "Won't Fix.""; "The overall average pull request closure duration increased from five hours and 52 minutes before the introduction of CodeReviewBot to eight hours and 20 minutes after its implementation." | One company, one tool; a comment-resolution policy, not a severity gate; recall not measured |
 | C to decide on; E as a method (unreviewed preprint) | S8 | Cihan, İçöz, Haratian, Tüzün, "Evaluating Large Language Models for Code Review", arXiv 2505.20206v1 | "Gemini is more likely to misclassify "Incorrect" code blocks as "Correct," whereas GPT4o tends to make the opposite error more often." | Python, HumanEval-sized problems; two vendors, no ensemble tested |
-
-The same grades, keyed by grade:
-
-| Grade | Rows | Interest named |
-|---|---|---|
-| A | S1 | none sold; university research |
-| A-unreplicated | S2, S3, S4, S6, S7 | none sold (S7's co-authors' employer uses the tool) |
-| C | S5, S8 | none sold; S5 is a talk abstract, S8 an unreviewed preprint |
 
 **What the sources settle and what they leave open:**
 - **(a) Team size:** S2 (controlled, code) finds two reviewers beat one and four did no better than two, with
@@ -248,7 +240,7 @@ key. So **B1's pass is a pass with that caveat**: two reviewers find more than o
 noisy. That agrees with S5 and S2 (about 13-15% of review findings are true defects), and with step 1's noise
 count (about 3 findings a case).
 
-## 6. Step 3 restated after the gate
+## 6. What the gate's results mean for the recommendation
 
 - **R1 (two reviewers on two models): KEPT.** B1 passed. The second reviewer added three defects, the effect S2
   and S3 report.
