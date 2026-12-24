@@ -131,6 +131,15 @@ widen); GREEN twins no move, and a mechanism restated on the remaining rows. On 
 - **An existing module it duplicates:** `fault_intake` refuses a JOIN that moves `founded_on` (line 885,
   *"the join moved a cluster's founded_on"*); it has no move-out replay. No duplicate.
 
+### Break test F27-FAULT-INTAKE#1
+- attack the check's own claim :: `tests/test_cl1668_moved_founder.py::test_a_departed_founder_left_in_founded_on_still_reads_as_a_mismatch` (the gate claims a mismatch means the map is wrong; on HEAD a stale map passed, RED in `research/data/R-CL1668/plants_head.out`)
+- include files I did not write :: `research/data/R-CL1668/build_run.out` (the live arm over all 844 commits of `tools/fold_clusters.py`, 328 clusters written by every session)
+- vary the world size :: `research/data/R-CL1668/build_run.out` (300 worlds on seeds 11, 505 and 20261224, and the gate's own 30-world determinism re-run)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1668/obvious_fix.out` (the row's "founded_on minus departed rows" in `live_compare` alone, `research/data/R-CL1668/obvious_fix.py`: still 1 mismatch, F85 `[['711'], []]`, because every founder left and nothing remains to compare)
+- run it where I did not write the tests :: `tests/test_cl505_mechanism_reading.py` (A5's, 16 passed with the fix, `research/data/R-CL1668/plants_build.out`)
+- reproduce on the unchanged code first :: `research/data/R-CL1668/head_run.out` (RED at e776a1c19, mismatch 2)
+- walk it on the AST, not on a string :: `scripts/mc_cl505_mechanism_reading.py` `history_founding` (each commit's `Cluster(...)` calls read with `ast.parse` and `ast.literal_eval`, unchanged by this build)
+
 **Agreement:** the map's record and the gate's own plants agree that a departed founder leaves the founding
 set; they disagree only where the gate predated the rule. Where they still disagree: a founder that rejoins
 is not re-founded by the replay, and no record says whether it should be.
