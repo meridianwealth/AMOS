@@ -133785,4 +133785,6 @@ FILES:
 - `research/R-CL1653-kill-drill-receipt.md`, `research/R-CL1657-q41-named-skip.md`, `research/cl1653/`, `research/cl1657/` (e2ff92650)
 - `MILESTONE_LEDGER.md` (this addendum)
 
-Tests: `tests/test_cl1653_kill_drill_reading.py` 10 collected, 10 passed (on HEAD the file fails at collection); `tests/test_cl1657_q41_named_skip.py` 3 collected, 3 passed (on HEAD the plant fails); focused: 930 collected, 930 passed (62 files for 9 paths, loop and store-write census added); live lane: 4 collected, 4 passed (sealed, snapshot 36dea43aab0f).
+Tests: `tests/test_cl1653_kill_drill_reading.py` 10 collected, 10 passed (on HEAD the file fails at collection); `tests/test_cl1657_q41_named_skip.py` 3 collected, 3 passed (on HEAD the plant fails); focused: 930 collected, 930 passed (62 files for 9 paths, loop and store-write census added); live lane: 4 collected, 4 passed (sealed, ~~snapshot 36dea43aab0f).~~
+
+*Dated note, 2026-12-24 (session A11):* the struck token is the sealed live lane's snapshot id, not a commit of this repository; `tools/handoff_check.py` A read it as a cited commit off HEAD. It is struck so the check reads only real citations (the CL-1033 rule); the run it names is recorded in `research/cl1653/focused_after.txt`.

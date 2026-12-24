@@ -1,5 +1,5 @@
 {
- "addendum": 1817,
+ "addendum": 2020,
  "cluster": "F20-HEALTH-ESTATE",
  "dispositions": {
   "1141": "DONE",
@@ -15,8 +15,10 @@
   "1353": "DONE",
   "1378": "DONE",
   "1419": "DONE",
-  "1488": "DONE"
+  "1488": "DONE",
+  "1653": "DONE",
+  "1657": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A12"
+ "session": "A11"
 }
