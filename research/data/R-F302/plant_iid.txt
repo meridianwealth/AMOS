@@ -1,0 +1,225 @@
+{
+  "R24": {
+    "green": [
+      "G1 (a) bootstrap Sharpe coverage >= 0.95 - 2 se_R in every world W1..W4 at T 250; (b) the same for the mean interval",
+      "G2 (a) invariants on every replicate; (b) IID world: a fresh ordering of the same trades has maxDD <= perm_p95 in >= 0.95 - 2 se_R at n 7 (exact) and n 40; (c) IID runs-test flag rate (p < 0.05) <= 0.05 + 2 se_R at n 40; (d) CLUSTER runs-test flag rate >= 0.50 at n 40",
+      "G3 (a) the sd of p over seeds at a fixed data set with p near 0.05 is within [0.80, 1.25] of mc_p_band's se; (b) among bases whose band straddles, seed_stability records a flip on >= 0.50; (c) at a data set with p near 0.005 the band straddles on <= 0.05 + 2 se of bases"
+    ],
+    "red": [
+      "--plant-iid: the interval read from the SAME record's iid_sharpe_lo/hi (iid delta method, no dependence); MUST breach G1(a) in W4 (AR(1) 0.2, t5)",
+      "--plant-realised: the trade leg's p95 replaced by the realised drawdown (risk read from one path, CL-1308's fault); MUST breach G2(b) at n 40",
+      "--plant-same-seed: rerun_seeds returns the base seed k times (same-seed determinism only, CL-1309's fault); MUST breach G3(b)"
+    ],
+    "reported_not_gated": [
+      "the plant's coverage in every world",
+      "CLUSTER: a fresh draw of NEW trades from the same process covered by boot_p95 (the counter-source's understatement, measured)"
+    ],
+    "same_path": "performance_resampling.sharpe_interval / trade_sequence_risk / seed_stability",
+    "seeds": {
+      "fixed": [
+        302
+      ],
+      "fresh": "the run day"
+    }
+  },
+  "bases": 100,
+  "green": false,
+  "plants": [
+    "iid"
+  ],
+  "reps": 400,
+  "runs": [
+    {
+      "G1": {
+        "a": false,
+        "b": true,
+        "line": 0.9282055052822966,
+        "worlds": {
+          "W1-normal-iid": {
+            "iid_coverage_reported": 0.95,
+            "mean_coverage": 0.9425,
+            "sharpe_coverage": 0.95
+          },
+          "W2-t5-iid": {
+            "iid_coverage_reported": 0.96,
+            "mean_coverage": 0.9525,
+            "sharpe_coverage": 0.96
+          },
+          "W3-garch": {
+            "iid_coverage_reported": 0.945,
+            "mean_coverage": 0.9475,
+            "sharpe_coverage": 0.945
+          },
+          "W4-ar1-t5": {
+            "iid_coverage_reported": 0.87,
+            "mean_coverage": 0.93,
+            "sharpe_coverage": 0.87
+          }
+        }
+      },
+      "G2": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "cells": {
+          "CLUSTER-n40": {
+            "fresh_trades_boot_coverage_reported": 0.655,
+            "order_coverage": 0.95,
+            "runs_flag_rate": 0.97
+          },
+          "CLUSTER-n7": {
+            "fresh_trades_boot_coverage_reported": 0.6825,
+            "order_coverage": 1.0,
+            "runs_flag_rate": 0.245
+          },
+          "IID-n40": {
+            "fresh_trades_boot_coverage_reported": 0.8875,
+            "order_coverage": 0.945,
+            "runs_flag_rate": 0.035
+          },
+          "IID-n7": {
+            "fresh_trades_boot_coverage_reported": 0.8025,
+            "order_coverage": 1.0,
+            "runs_flag_rate": 0.0625
+          }
+        },
+        "d": true,
+        "line": 0.9282055052822966
+      },
+      "G3": {
+        "a": false,
+        "b": false,
+        "c": true,
+        "cells": {
+          "far": {
+            "bases": 100,
+            "flipped": 0,
+            "formula_se": 0.0007427798931042762,
+            "mean_p": 0.005548,
+            "ratio": 1.1936985407228191,
+            "sd_over_seeds": 0.0008866552744768261,
+            "shift": 0.002924140930175781,
+            "straddling": 0
+          },
+          "near": {
+            "bases": 100,
+            "flipped": 22,
+            "formula_se": 0.0022555733131733938,
+            "mean_p": 0.053766999999999995,
+            "ratio": 1.3374231438834605,
+            "sd_over_seeds": 0.0030166559517639936,
+            "shift": 0.002440177917480469,
+            "straddling": 57
+          }
+        }
+      },
+      "seed": 302
+    },
+    {
+      "G1": {
+        "a": false,
+        "b": true,
+        "line": 0.9282055052822966,
+        "worlds": {
+          "W1-normal-iid": {
+            "iid_coverage_reported": 0.9325,
+            "mean_coverage": 0.9425,
+            "sharpe_coverage": 0.9325
+          },
+          "W2-t5-iid": {
+            "iid_coverage_reported": 0.94,
+            "mean_coverage": 0.945,
+            "sharpe_coverage": 0.94
+          },
+          "W3-garch": {
+            "iid_coverage_reported": 0.9425,
+            "mean_coverage": 0.9425,
+            "sharpe_coverage": 0.9425
+          },
+          "W4-ar1-t5": {
+            "iid_coverage_reported": 0.89,
+            "mean_coverage": 0.9425,
+            "sharpe_coverage": 0.89
+          }
+        }
+      },
+      "G2": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "cells": {
+          "CLUSTER-n40": {
+            "fresh_trades_boot_coverage_reported": 0.6875,
+            "order_coverage": 0.965,
+            "runs_flag_rate": 0.9525
+          },
+          "CLUSTER-n7": {
+            "fresh_trades_boot_coverage_reported": 0.6625,
+            "order_coverage": 1.0,
+            "runs_flag_rate": 0.2725
+          },
+          "IID-n40": {
+            "fresh_trades_boot_coverage_reported": 0.8825,
+            "order_coverage": 0.955,
+            "runs_flag_rate": 0.055
+          },
+          "IID-n7": {
+            "fresh_trades_boot_coverage_reported": 0.7825,
+            "order_coverage": 1.0,
+            "runs_flag_rate": 0.07
+          }
+        },
+        "d": true,
+        "line": 0.9282055052822966
+      },
+      "G3": {
+        "a": false,
+        "b": true,
+        "c": true,
+        "cells": {
+          "far": {
+            "bases": 100,
+            "flipped": 0,
+            "formula_se": 0.0006266939245756256,
+            "mean_p": 0.0039429999999999995,
+            "ratio": 1.1392590502492774,
+            "sd_over_seeds": 0.0007139667253090195,
+            "shift": 0.002291816711425781,
+            "straddling": 0
+          },
+          "near": {
+            "bases": 100,
+            "flipped": 77,
+            "formula_se": 0.002187976887537892,
+            "mean_p": 0.050414,
+            "ratio": 1.3536758554800048,
+            "sd_over_seeds": 0.0029618114850083342,
+            "shift": 0.001738853454589844,
+            "straddling": 85
+          }
+        }
+      },
+      "seed": 20261224
+    }
+  ],
+  "verdict": {
+    "G1a@20261224": false,
+    "G1a@302": false,
+    "G1b@20261224": true,
+    "G1b@302": true,
+    "G2a@20261224": true,
+    "G2a@302": true,
+    "G2b@20261224": true,
+    "G2b@302": true,
+    "G2c@20261224": true,
+    "G2c@302": true,
+    "G2d@20261224": true,
+    "G2d@302": true,
+    "G3a@20261224": false,
+    "G3a@302": false,
+    "G3b@20261224": true,
+    "G3b@302": false,
+    "G3c@20261224": true,
+    "G3c@302": true
+  }
+}

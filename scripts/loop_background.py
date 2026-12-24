@@ -3324,6 +3324,26 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                       block_length=rs.KC4_BLOCK_LENGTH,
                       resamples=rs.KC4_RESAMPLES, seed=rs.KC4_SEED)
     kc4 = rs.kc4_verdict(spa, alpha=rs.KC4_SIGNIFICANCE_LEVEL)
+    # ---- F302 / CL-1309: KC4's p beside its own Monte Carlo error, and the SPA
+    # rerun on the fixed seeds `performance_resampling.rerun_seeds` names, with
+    # nothing else changed. EVERY row is rerun (`always=True`): the binomial
+    # band is a FLOOR for the SPA, whose omega is estimated from the same
+    # draws, and measured 1.34x too narrow at p near 0.05 (gate G3(a),
+    # research/R-F302-performance-resampling.md s10), so it cannot choose which
+    # rows to rerun. A RECORD: `kc4` above stands, and nothing below reads it.
+    from adaptive_apex.research import performance_resampling as _prs
+    try:
+        _kc4_seed = _prs.seed_stability(
+            spa.p_consistent, draws=rs.KC4_RESAMPLES,
+            line=rs.KC4_SIGNIFICANCE_LEVEL, base_seed=rs.KC4_SEED,
+            inclusive=True, always=True,
+            rerun=lambda _s: rs.spa_test(
+                candidate=sid, candidate_returns=dev, pool_returns=pool_rets,
+                block_length=rs.KC4_BLOCK_LENGTH, resamples=rs.KC4_RESAMPLES,
+                seed=_s).p_consistent).as_record()
+    except Exception as exc:                        # noqa: BLE001
+        _kc4_seed = {"state": "RAISED", "gates": False,
+                     "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
     # ---- F11 / CL-782: the nested regime-weight station, on KC4's own stream
     # and pool, against buy-and-hold. Recorded on the row, gates nothing.
     _rw_station = _regime_weight_station(
@@ -3577,6 +3597,22 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     except Exception as exc:                        # noqa: BLE001
         _performance = {"state": "RAISED", "gates": False,
                         "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    # ---- F302 / CL-1307, CL-1308: each window's Sharpe and mean WITH a 95%
+    # interval, and its closed trades' order distribution, in the one shape
+    # `performance_resampling.resampling_persisted_fields` defines. Formed
+    # after `final`; a RECORD that gates nothing and never raises.
+    try:
+        _rs_dv, _rs_hv = _dv[0], _hv[0]
+    except NameError:
+        _rs_dv = _rs_hv = None
+    _resampling = {
+        "role": "record", "gates": False,
+        "development": _prs.resampling_persisted_fields(
+            held_returns=dev, trade_returns=_rs_dv, seed=rs.KC4_SEED,
+            bars_per_year=bars_per_year, trade_returns_kind="log"),
+        "holdout": _prs.resampling_persisted_fields(
+            held_returns=held, trade_returns=_rs_hv, seed=rs.KC4_SEED,
+            bars_per_year=bars_per_year, trade_returns_kind="log")}
     try:
         from adaptive_apex.research import fill_convention as _fc
         _fill_block = _fc.judged_record(
@@ -3633,6 +3669,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
+        # F302 / CL-1309: the p's Monte Carlo band and, if it straddles, reruns
+        "kc4_seed_stability": _kc4_seed,
+        # F302 / CL-1307, CL-1308: intervals and trade-order risk, both windows
+        "resampling": _resampling,
         # CL-219 (F08): the cross-rule door — what it compared, at what
         # level, which rules it could not see, and whether it decided.
         "kc4_cross_rule": _xr.as_record(),

@@ -349,4 +349,22 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
         "judgement": state, "judgement_reason": verdict.reason,
         "kc4_spa": "not run: the SPA needs the instrument's swept timing pool",
         "final_pass": state == "PASSED",
+        # F302 / CL-1307, CL-1308 (2026-12-24): the held window's Sharpe and
+        # mean WITH their interval, and the trade-order block, in the one
+        # shape `performance_resampling.resampling_persisted_fields` defines.
+        # A RECORD: the judgement above is already formed and reads none of
+        # it. A hold is one trade held throughout, so its trade-order block
+        # is unmeasured with that reason, never a distribution of one.
+        "resampling": _resampling_record(held, seed),
     }
+
+
+def _resampling_record(held, seed: int) -> dict:
+    from adaptive_apex.research.performance_resampling import (
+        resampling_persisted_fields)
+    out = resampling_persisted_fields(held_returns=list(held), trade_returns=None,
+                                      seed=seed, bars_per_year=252)
+    out["trade_sequence"] = {"unmeasured": "a hold is one trade held throughout; "
+                             "there is no sequence of trades to reorder",
+                             "gates": False}
+    return out

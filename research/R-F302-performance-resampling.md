@@ -184,3 +184,54 @@ DISAGREE on whether the iid skew-kurtosis SE survives dependence (Bailey & Lopez
 Ledoit & Wolf say no), which G1's W4 world measures. The measurement leg (67 marginal KC4 passes) and the
 literature (Gandy: no fixed B removes flips near the line) agree that the seed band is not empty. Results
 are appended in section 10 after the run; this line is restated there.
+
+## 10. Results (session A9, 2026-12-24): the gate is RED on three pre-registered criteria; the plants all breach; one mechanism changed as a result
+
+Run on the shipped code at a8406baf, seeds 302 (fixed) and 20261224 (fresh): `research/data/R-F302/gate_run.txt`
+(record `artifacts/R-F302/gate.json`). Plants: `research/data/R-F302/plant_iid.txt`, `plant_realised.txt`,
+`plant_same-seed.txt`. The criteria are not edited (R3); each RED is a finding.
+
+**Plants: every RED plant breached its target on both seeds.** `--plant-iid`: W4 Sharpe coverage 0.87 and
+0.89 (line 0.928). `--plant-realised`: IID order coverage 0.53 / 0.65 (302) and 0.51 / 0.67 (fresh) at
+n 40 / n 7. `--plant-same-seed`: 0 flips on 57 and 85 straddling bases. The gate can see each fault.
+
+**G1 (CL-1307).** Bootstrap Sharpe coverage, seed 302 / fresh: W1 0.938 / 0.940, W2 0.958 / 0.953, W3 0.933 /
+0.948, **W4 0.9275 / 0.933**. Mean coverage 0.930-0.953 in every cell; (b) GREEN on both seeds. **(a) is
+RED on the fixed seed only, by 0.0007** (W4 0.9275 against 0.9282). The iid interval in the same records
+covers 0.87 / 0.89 in W4, so the bootstrap moves W4 from 0.87-0.89 to 0.93: the build moves the reading,
+and it still undercovers slightly under AR(0.2) t5 at T 250. Cause, not tested here: the block is T^(1/3)
+a priori and Ledoit & Wolf's calibration (Algorithm 3.1) is NOT RUN. Recorded, not tuned. **The two A
+sources' disagreement is settled on our worlds for Ledoit & Wolf**: the iid skew-kurtosis SE
+(Bailey & Lopez de Prado's) is liberal under dependence (0.87-0.89 at nominal 0.95) and accurate under iid
+fat tails and GARCH (0.93-0.96).
+
+**G2 (CL-1308).** GREEN on every criterion and both seeds: invariants on every replicate; IID order
+coverage 1.00 (n 7, exact) and 0.945 / 0.955 (n 40); IID runs flag rate 0.035 / 0.055 at n 40 (line 0.072);
+CLUSTER runs flag rate 0.97 / 0.95 at n 40. REPORTED: at n 7 the runs test has little power (CLUSTER flag
+0.25 / 0.27). **REPORTED, the counter-sources measured:** NEW trades from the same process are covered by
+`boot_p95` 0.88 / 0.88 at n 40 IID but only **0.66 / 0.69 in CLUSTER** (and 0.78-0.80 at n 7 IID): a
+trade-resampled p95 understates forward drawdown when trades cluster, exactly Feigenbaum's and Njoroge's
+point, and the record's runs test is what flags it.
+
+**G3 (CL-1309).** (c) GREEN both seeds (far: 0 straddling of 100). **(a) RED both seeds: the sd of the
+SPA p over seeds is 1.337 / 1.354 times the binomial se at p near 0.05** (far: 1.19 / 1.14). Routed (R4
+step 2): `hansen_spa.spa_test` estimates omega "from the bootstrap itself" (its own comment), so the
+observed statistic moves with the seed as well as the exceedance count; the binomial error is a FLOOR for
+SPA, not its error. **(b) RED on 302** (22 of 57 straddling bases flipped, 0.39; fresh 77 of 85, 0.91): the
+tuned p landed at 0.0538 on 302 against 0.0504 fresh, so fewer reruns could cross.
+
+**What changed because of (a) (R3: the build did not move the verdict on one leg, and that is the
+finding).** The band cannot be what chooses which KC4 rows to rerun. The wiring now passes `always=True`:
+every judged row's KC4 is rerun on the four fixed seeds (cost derived from data: at most 22 judged rows a
+day on the live store in December, times 4 SPA runs of about 0.6 s at T 250), and the record carries the
+measured p's. The band stays on the record labelled a floor (module docstring), and
+`test_wiring_kc4_reruns_every_row_because_the_band_is_a_floor` pins it. The gate is NOT re-scored as GREEN
+on that change: G3(a) is a fact about SPA, and it stays RED.
+
+**Agreement:** the three legs AGREE that the readings were absent (code, stores) and that a dependence-robust
+interval is needed (Ledoit & Wolf, A; W4 0.87-0.89 for the iid interval). They DISAGREED on the iid
+skew-kurtosis SE under dependence; the simulation sides with Ledoit & Wolf. Measurement (67 marginal KC4
+passes) and simulation (77 of 85 near bases flip on fresh) agree the seed band is real, and the simulation
+DISAGREES with the binomial formula the literature gives for an exceedance p (D&M s5): for SPA it is 1.34x
+too narrow, because SPA is not a fixed-statistic Monte Carlo test. The interval leg itself still
+undercovers by 0.0007 in one world on one seed.

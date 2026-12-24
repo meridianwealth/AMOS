@@ -1,0 +1,163 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+.....................................F.................................. [ 36%]
+........................................................................ [ 38%]
+.........................................F.............................. [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+.....................................................................x.. [ 61%]
+..........x............................................................. [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+...............................F........................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+...................s.................................................... [ 99%]
+.................................                                        [100%]
+================================== FAILURES ===================================
+_ test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only _
+[gw3] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only():
+        unpinned = []
+        for p in sorted((REPO / "scripts").glob("mc_*.py")):
+            text = p.read_text(encoding="utf-8")
+            if not _FORWARD.search(text) or _PINS.search(text):
+                continue
+            if p.stem in PRICE_ONLY:
+                assert not any(f in text for f in fs.AUX_FED_FAMILIES), (
+                    f"{p.stem} is declared price-only but names an aux-fed family")
+                continue
+            unpinned.append(p.stem)
+>       assert unpinned == [], (
+            "these gates reach the forward leg without t0_parity.hermetic_aux and are "
+            f"not declared price-only: {unpinned}")
+E       AssertionError: these gates reach the forward leg without t0_parity.hermetic_aux and are not declared price-only: ['mc_cl1559_2_entries']
+E       assert ['mc_cl1559_2_entries'] == []
+E         
+E         Left contains one more item: 'mc_cl1559_2_entries'
+E         Use -v to get more diff
+
+tests\test_cl699_hermetic_aux.py:234: AssertionError
+_____ test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand _____
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand():
+        offenders, used = [], set()
+        for rel, p in _census_files():
+            try:
+                src = p.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if VAULT_DIR_NAME not in src and not any(s in src for s in SETTINGS):
+                continue
+            for line, v in hand_spellings(src):
+                if (rel, v) in EXEMPT:
+                    used.add((rel, v))
+                    continue
+                offenders.append(f"{rel}:{line} {v!r}")
+>       assert offenders == [], (
+            "a vault path or setting spelled by hand - route it through "
+            "adaptive_apex/governance/vault_path.py (vault_root / vault_file):\n  "
+            + "\n  ".join(offenders))
+E       AssertionError: a vault path or setting spelled by hand - route it through adaptive_apex/governance/vault_path.py (vault_root / vault_file):
+E           adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:27 'AMOS-vault'
+E           tests/test_cl1680_claim_path_spelling.py:30 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:31 'APEX_VAULT_ROOT'
+E       assert ["adaptive_ap..._VAULT_ROOT'"] == []
+E         
+E         Left contains 4 more items, first extra item: "adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'"
+E         Use -v to get more diff
+
+tests\test_vault_path.py:233: AssertionError
+_________ test_the_bound_holds_when_the_f04_state_could_not_be_built __________
+[gw7] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_the_bound_holds_when_the_f04_state_could_not_be_built():
+        """The gate's error path reads `out_of_class` too, or a failed build would put seasonality back on FX."""
+        assert fs.out_of_class("seasonality", "EURUSD.FOREX")
+        assert fs.out_of_class("seasonality", "BTC-USD.CC") is None
+        assert fs.out_of_class("ts_momentum", "EURUSD.FOREX") is None
+        for fn in (lb._f04_gate, lb.cross_rule_pool):
+>           assert "out_of_class" in inspect.getsource(fn), fn.__name__
+E           AssertionError: _f04_gate
+E           assert 'out_of_class' in '        return None                     # the pre-F04 behaviour\n'
+E            +  where '        return None                     # the pre-F04 behaviour\n' = <function getsource at 0x000001F2ACA45E80>(<function _f04_gate at 0x000001F2E372FC10>)
+E            +    where <function getsource at 0x000001F2ACA45E80> = inspect.getsource
+
+tests\test_cl577_rule_programme.py:313: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+FAILED tests/test_cl577_rule_programme.py::test_the_bound_holds_when_the_f04_state_could_not_be_built
+3 failed, 3771 passed, 1 skipped, 2 xfailed in 1222.59s (0:20:22)
+focused (test-select-5 direct, with scanners): 240 test file(s) for 6 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/hold_route.py, adaptive_apex/research/performance_resampling.py, scripts/loop_background.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/hold_route.py, adaptive_apex/research/performance_resampling.py, scripts/loop_background.py, scripts/measure_f302_seed_stability.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 44 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A9\tools\suite_time.py", line 375, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A9\tools\suite_time.py", line 353, in main
+    return run_focused(paths, scanners=a.scanners, run=a.run, n=a.n, base=a.base, no_live=a.no_live)
+  File "C:\dev\AdaptiveApex\wt-A9\tools\suite_time.py", line 284, in run_focused
+    return max(hermetic_rc(rc, owed), live_leg(owed, base=base, no_live=no_live))
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A9\tools\suite_time.py", line 129, in live_leg
+    r = run(nodes, base)
+  File "C:\dev\AdaptiveApex\wt-A9\tools\suite_time.py", line 112, in _live_run
+    return LLC.run(REPO, tests, base=base)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A9\adaptive_apex\governance\live_lane_check.py", line 153, in run
+    commit = snapshot(tree)
+  File "C:\dev\AdaptiveApex\wt-A9\adaptive_apex\governance\gate_copy.py", line 87, in snapshot
+    _g(tree, "add", "-A", "--", ".", env=env)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A9\adaptive_apex\governance\gate_copy.py", line 75, in _g
+    raise GateCopyRefused(f"git {' '.join(args[:3])}: {(r.stderr or r.stdout).strip()[:300]}")
+adaptive_apex.governance.gate_copy.GateCopyRefused: git add -A --: warning: in the working copy of 'adaptive_apex/contracts/declared_gaps.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'adaptive_apex/contracts/order_tagging.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'a

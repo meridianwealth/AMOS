@@ -59,7 +59,12 @@ a governance figure, and this build sets none (the register rows' own words:
    sqrt(p(1 - p) / B), and whether the line sits inside `BAND_Z` of it
    (`straddles`). Only a straddling p is worth rerunning: `seed_stability`
    reruns the caller's own test on `rerun_seeds(base, k)` and records every p
-   and whether the verdict FLIPS. **The fixed-seed verdict STANDS.** A rerun
+   and whether the verdict FLIPS. **The binomial band is a FLOOR, not the
+   error, for any test whose statistic is itself estimated from the draws**:
+   Hansen's SPA estimates omega from the same bootstrap (`hansen_spa.py`
+   spa_test), and the gate measured its p's seed spread at 1.34x and 1.35x
+   the binomial se at p near 0.05 (G3(a), both seeds, B 10,000). Such a
+   caller passes `always=True` and reads the reruns, not the band. **The fixed-seed verdict STANDS.** A rerun
    that could replace it would be seed shopping (Picard 2021 shows the spread
    of outcomes a seed search buys); this module never returns a "best" seed.
 
@@ -474,27 +479,33 @@ class SeedStability:
     gates: bool = False
     stands: str = "the fixed-seed verdict stands; reruns are recorded only"
 
+    #: the caller's own rule at the line: KC4 rejects at p <= alpha
+    #: (`hansen_spa.kc4_verdict`), so its record passes inclusive=True
+    inclusive: bool = False
+
+    def _rejects(self, p: float) -> bool:
+        line = self.band.line
+        if self.reject_below:
+            return p <= line if self.inclusive else p < line
+        return p >= line if self.inclusive else p > line
+
     @property
     def verdicts(self) -> tuple:
-        line = self.band.line
-        return tuple((p < line) if self.reject_below else (p > line)
-                     for p in self.p_values)
+        return tuple(self._rejects(p) for p in self.p_values)
 
     @property
     def flips(self) -> Optional[bool]:
         """True when a rerun's verdict differs from the fixed seed's."""
         if not self.reran:
             return None
-        line = self.band.line
-        base = (self.band.p < line) if self.reject_below else (self.band.p > line)
+        base = self._rejects(self.band.p)
         return any(v != base for v in self.verdicts)
 
     @property
     def flip_fraction(self) -> Optional[float]:
         if not self.reran or not self.p_values:
             return None
-        line = self.band.line
-        base = (self.band.p < line) if self.reject_below else (self.band.p > line)
+        base = self._rejects(self.band.p)
         return sum(1 for v in self.verdicts if v != base) / len(self.p_values)
 
     def as_record(self) -> dict:
@@ -503,13 +514,15 @@ class SeedStability:
                 "p_values": list(self.p_values),
                 "verdicts": list(self.verdicts), "flips": self.flips,
                 "flip_fraction": self.flip_fraction,
-                "reject_below": self.reject_below, "note": self.note,
+                "reject_below": self.reject_below,
+                "inclusive": self.inclusive, "note": self.note,
                 "gates": self.gates, "stands": self.stands}
 
 
 def seed_stability(p: float, *, draws: int, line: float, base_seed: int,
                    rerun: Optional[Callable[[int], float]] = None,
                    k: int = RERUN_SEEDS, reject_below: bool = True,
+                   inclusive: bool = False,
                    always: bool = False) -> SeedStability:
     """Record whether a seeded p could cross its line on another seed.
 
@@ -522,7 +535,7 @@ def seed_stability(p: float, *, draws: int, line: float, base_seed: int,
         why = ("no rerun supplied" if rerun is None else
                "the line lies outside the band; no seed is likely to cross it")
         return SeedStability(base_seed=base_seed, band=band, reran=False,
-                             reject_below=reject_below, note=why)
+                             reject_below=reject_below, inclusive=inclusive, note=why)
     seeds = tuple(rerun_seeds(base_seed, k))
     ps = []
     try:
@@ -531,11 +544,11 @@ def seed_stability(p: float, *, draws: int, line: float, base_seed: int,
     except Exception as exc:  # a rerun failure is a record, never a crash
         return SeedStability(base_seed=base_seed, band=band, reran=bool(ps),
                              seeds=seeds[:len(ps)], p_values=tuple(ps),
-                             reject_below=reject_below,
+                             reject_below=reject_below, inclusive=inclusive,
                              note=f"rerun stopped: {type(exc).__name__}: {exc}"[:300])
     return SeedStability(base_seed=base_seed, band=band, reran=True,
                          seeds=seeds, p_values=tuple(ps),
-                         reject_below=reject_below,
+                         reject_below=reject_below, inclusive=inclusive,
                          note="the band straddles the line; reran on fixed seeds")
 
 
