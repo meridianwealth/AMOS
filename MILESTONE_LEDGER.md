@@ -133548,3 +133548,32 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum)
 
 Tests: `tests/test_one_register.py` and `tests/test_id_registry.py` 38 collected, 38 passed (door lines).
+
+## Addendum 2016 — F104 / CL-1665 FIXED: the CL-472 gate's V5 read the pre-fold resolver's own misattributions as lost, and read the stores of whatever tree it ran in; the resolver is right and is unchanged (session A9, worktree wt-A9, 2026-12-24)
+
+**The hand.** F104-NO-BACKUP, re-opened when A5 logged CL-1665 into it on 2026-12-24 (vault f14510f3, release triage of r20261223-7f9cd1f). amos-assistant cancelled A9's queued close F104-20261223T183852Z-663 at 03:28:52Z under the join rule. The six earlier rows stand as addendum 1960 found them. CL-1665 is a door row, not a fix_loop queue row.
+
+**The claim, routed (R4).** `scripts/mc_cl472_store_name_resolution.py` `live_check` (V5) read `RED: V5 live` in the release stamp of r20261223-7f9cd1f and in F214's close F214-20261201T020015Z-376, which says it is "RED at base and head; NO fault row names it". A2's CL-1507 commit d5e36dc9d recorded it GREEN. Two owners contradict each other on one code, and that contradiction is the finding (clause a). Step 5 answered. A close's tree (`handoff_check.HeadWorktree`) and a release both reach `data/` through a junction onto the live tree; a session worktree carries tracked `data/` only, and V5 read `discover_stores(REPO)`, the tree it ran in. HEAD's code over the LIVE stores (1,956 stores; evidence@9a368848661d:data/aux/breadth_pit/vintages.jsonl, evidence@9a368848661d:data/aux/vintages.jsonl) reads no ambiguity and loses two pairs:
+- `data/aux/breadth_pit/L.json` from `adaptive_apex/reporting/l_emitter.py`. The store is ticker L's price file (`{"2010-01-04": 34.0899, ...`); l_emitter writes the charter's `state/L.json` (`os.path.join(CHARTER_ROOT, "state", "L.json")`).
+- `data/aux/breadth_pit/vintages.jsonl` from `adaptive_apex/data_vendors/aux_feeds.py`, which names `data/aux/vintages.jsonl` (`VINTAGES = os.path.join(DIR, "vintages.jsonl")`, `DIR = os.path.join("data", "aux")`). The breadth_pit vintages belong to `breadth_pit_feed`.
+
+Both are the pre-fold resolver's `r.endswith(c) or c.endswith(r)` (b2eace58 line 213), so the shipped resolver dropping them is CORRECT. V5 took the pre-fold attribution as truth.
+
+**The gap (R3), and what was built.** V5 could not tell a CORRECTED pre-fold attribution from a LOST one, and it read its own tree's stores rather than the live tree its docstring names. AMENDMENT 3 to the gate, recorded in `research/R-CL472-store-basename-resolution.md` section 12 under that note's own rule for changes after pre-registration:
+- `stores_root`: V5 reads the stores of `live_root(REPO)`, the estate's one resolver (F119 / CL-428). A worktree run is now as strict as a close or release run.
+- `is_correction`: a dropped pair is a CORRECTION only on positive evidence in the file against the store and none for it. Either every same-basename chain contradicts the store by whole components, or a bare name's directory chains fit another store of the name and not this one. Anything else is LOST and RED. Every correction is printed with its file.
+- Plants P6 (the resolver drops every chain-resolved pair) and P7 (the parser drops every path chain) read RED on V5. V1-V4, V6, V7 and P1-P5 are unchanged.
+- **What it does that the check does not require:** it names each excused pair on the gate's output, and it makes a worktree's run read the live shape. The live reading is shared across the three V5 passes (`_LIVE`), so the gate ran in 350 s against its 900 s budget (553 s unshared; the old gate's release run took 324 s).
+
+**Proof.** Gate on the live stores, GREEN: `V5 live: ... lost vs pre-fold=none; ... corrected=[('data/aux/breadth_pit/L.json', 'adaptive_apex/reporting/l_emitter.py'), ('data/aux/breadth_pit/vintages.jsonl', 'adaptive_apex/data_vendors/aux_feeds.py')]`, with P1-P7 RED (`research/data/R-CL1665/gate_after_amendment3.txt`). Plants `tests/test_cl1665_v5_lost_attributions.py`: 8 collected, 8 RED against HEAD's gate 24806de2 (`plants_on_head_24806de2.txt`); 8 collected, 8 passed after. Closure set (test-select-5) is 1 file, the same 8. Focused with scanners, 71 files: 1,067 collected, 1,064 passed, 1 xfailed, 1 failed, 1 error. The failure is `tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand` on `scripts/mc_r_cl1103_2_k3_windows.py:37 'AMOS-vault'` (A7's 477db65b, a peer's, no register row; routed to amos-assistant). The error is `tests/test_f45_citation_artifacts_path.py` setup, `Permission denied` on a pytest temp `.git/config`: 8 collected, 8 passed alone (ENV). Live lane: 4 collected, 4 passed. Build 397ee0e8f (safe_commit output `research/data/R-CL1665/safe_commit_build.out.txt`).
+
+**A limit, stated (R4 clause b).** Which pair turned the gate RED first is not on record. The live `data/aux/breadth_pit/` folder reads created 2026-12-08, after F214's close of 2026-12-01 was already RED, and every stored tail is cut before the V5 note. So the 2026-12-01 red may have had another pair. The amended V5 classifies any pair by the same rule and prints it.
+
+RULINGS: none yet; none taken and none asked. PROVISIONAL, surfaced to Hussain through amos-assistant: the amendment changes a gate invariant that was RED, which is what R3's "nothing about the check may be changed to accommodate the build" guards. It is offered as the gate's own repair, not a build's accommodation: the resolver is unchanged, each excused pair is named on the output with the file evidence against it, and P6 and P7 prove a real loss still reads RED. Break-test: `tests/test_cl1665_v5_lost_attributions.py` and the gate's P6 and P7.
+
+LEFTOVERS:
+- the census red on scripts/mc_r_cl1103_2_k3_windows.py:37, a peer's gate, no row — `LIMIT — routed to amos-assistant for its owner`
+- which pre-fold pair made the 2026-12-01 red is not recoverable from the stored tails — `LIMIT — the amended V5 prints every pair from now on`
+
+FILES. `scripts/mc_cl472_store_name_resolution.py`, `tests/test_cl1665_v5_lost_attributions.py`, `research/R-CL1665-v5-pre-fold-baseline.md`, `research/R-CL472-store-basename-resolution.md` (section 12 appended), `research/data/R-CL1665/` (gate and plant runs), `adaptive_apex/governance/fold_notes/F104-NO-BACKUP.json` (CL-1665 DONE), the vault's `05-build/open-items.md` (CL-1665 cell FIXED), `MILESTONE_LEDGER.md` (this addendum).
+

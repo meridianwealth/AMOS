@@ -1,0 +1,38 @@
+base: d7dc1d76c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ad3cf6362
+  research/R-CL1665-v5-pre-fold-baseline.md  +198 -0  from worktree
+    bytes 0 -> 11,517, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL472-store-basename-resolution.md  +29 -0  from worktree
+    bytes 13,093 -> 14,735, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/focused_after.txt  +154 -0  from worktree
+    bytes 0 -> 9,314, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/gate_after_amendment3.txt  +22 -0  from worktree
+    bytes 0 -> 2,580, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/gate_in_release_r20261223-7f9cd1f.txt  +19 -0  from worktree
+    bytes 0 -> 1,469, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/gate_on_head.txt  +19 -0  from worktree
+    bytes 0 -> 1,396, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/plants_on_head_24806de2.txt  +9 -0  from worktree
+    bytes 0 -> 792, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/v5_head_code_on_live_stores.py  +15 -0  from worktree  touches <imports>, module::<expr>, module::<for>, module::LIVE, module::S, module::dup, module::pre, module::stores  [new: <imports>, module::<expr>, module::<for>, module::LIVE, module::S, module::dup, module::pre, module::stores]
+    bytes 0 -> 830, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1665/v5_head_code_on_live_stores.txt  +4 -0  from worktree
+    bytes 0 -> 548, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl472_store_name_resolution.py  +150 -15  from worktree  touches <docstring>, is_correction, live_check, main, module::_LIVE, split_lost, stores_root, v5_plant  [new: is_correction, module::_LIVE, split_lost, stores_root, v5_plant]
+    bytes 16,240 -> 23,109, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1665_v5_lost_attributions.py  +112 -0  from worktree  touches <docstring>, <imports>, _world, gate, module::CONSTANT_DIR, module::GATE, module::LITERAL, module::ONE_STORE, module::ROOT, module::TWO_STORES, pre, test_a_bare_duplicate_with_no_directory_evidence_stays_a_loss, test_a_bare_name_is_never_read_as_a_correction, test_a_chain_naming_the_basename_elsewhere_is_a_correction, test_a_pre_fold_basename_misattribution_is_a_correction_not_a_loss, test_green_twin_an_attribution_both_make_is_neither_lost_nor_corrected, test_plant_p6_a_resolver_dropping_a_chain_attribution_is_a_loss, test_plant_p7_a_parser_losing_the_chain_is_a_loss_not_a_correction, test_v5_reads_the_stores_of_the_live_tree_not_this_trees  [new: <docstring>, <imports>, _world, gate, module::CONSTANT_DIR, module::GATE, module::LITERAL, module::ONE_STORE, module::ROOT, module::TWO_STORES, pre, test_a_bare_duplicate_with_no_directory_evidence_stays_a_loss, test_a_bare_name_is_never_read_as_a_correction, test_a_chain_naming_the_basename_elsewhere_is_a_correction, test_a_pre_fold_basename_misattribution_is_a_correction_not_a_loss, test_green_twin_an_attribution_both_make_is_neither_lost_nor_corrected, test_plant_p6_a_resolver_dropping_a_chain_attribution_is_a_loss, test_plant_p7_a_parser_losing_the_chain_is_a_loss_not_a_correction, test_v5_reads_the_stores_of_the_live_tree_not_this_trees]
+    bytes 0 -> 4,682, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 31.1 s
+COMMITTED 397ee0e8f45088868cbed5b75f42f913176753b5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 397ee0e8f
+  shared tree research/R-CL1665-v5-pre-fold-baseline.md: CREATED
+  shared tree research/R-CL472-store-basename-resolution.md: MERGED
+  shared tree research/data/R-CL1665/focused_after.txt: CREATED
+  shared tree research/data/R-CL1665/gate_after_amendment3.txt: CREATED
+  shared tree research/data/R-CL1665/gate_in_release_r20261223-7f9cd1f.txt: CREATED
+  shared tree research/data/R-CL1665/gate_on_head.txt: CREATED
+  shared tree research/data/R-CL1665/plants_on_head_24806de2.txt: CREATED
+  shared tree research/data/R-CL1665/v5_head_code_on_live_stores.py: CREATED
+  shared tree research/data/R-CL1665/v5_head_code_on_live_stores.txt: CREATED
+  shared tree scripts/mc_cl472_store_name_resolution.py: MERGED
+  shared tree tests/test_cl1665_v5_lost_attributions.py: CREATED
