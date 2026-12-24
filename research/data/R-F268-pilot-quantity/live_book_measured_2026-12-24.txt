@@ -1,0 +1,39 @@
+49 T2 rows; 38 instruments measured
+005930.KO      ibkr   px 229126.179 REFUSED: no GBP rate for KRW on or before 2026-12-23: no KRW/USD cross cached on or before 2026-12-23
+1308.HK        ibkr   px 48.3066022 REFUSED: no GBP rate for HKD on or before 2026-12-23: no HKD/USD cross cached on or before 2026-12-23
+AAPL.US        ibkr   px 338.506414 qty 0.0958844 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 260.73 GBP
+ADI.US         ibkr   px 413.077480 qty 0.0785748 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 318.17 GBP
+AI.PA          ibkr   px 182.140304 qty 0.166504 EUR units 1 EUR/GBP 0.82435 as of 2026-12-08 (age 15d) cash_px 150.15 GBP
+AMD.US         ibkr   px None       qty 0.324575 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 77.024 GBP
+ASML.AS        ibkr   px 1408.77580 qty 0.0215272 EUR units 1 EUR/GBP 0.82435 as of 2026-12-08 (age 15d) cash_px 1161.3 GBP
+AVGO.US        ibkr   px 322.407548 qty 0.100672 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 248.33 GBP
+AZO.US         ibkr   px 3254.80240 qty 0.00997219 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 2507 GBP
+BHP.AU         ibkr   px 56.7712637 qty 0.869119 AUD units 1 AUD/GBP 0.50668 as of 2026-12-07 (age 16d) cash_px 28.765 GBP
+BTC-USD.CC     kraken px 77832.0033 qty 0.00041702 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 77832 USD
+CAH.US         ibkr   px 254.470135 qty 0.127549 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 196 GBP
+CAT.US         ibkr   px 613.958104 qty 0.052866 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 472.89 GBP
+COR.US         ibkr   px 338.026149 qty 0.0960207 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 260.36 GBP
+COST.US        ibkr   px 1041.12334 qty 0.0311755 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 801.91 GBP
+CTAS.US        ibkr   px 224.893848 qty 0.144324 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 173.22 GBP
+DE.US          ibkr   px 667.967847 qty 0.0485914 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 514.49 GBP
+DOL.TO         ibkr   px 212.116811 qty 0.218097 CAD units 1 CAD/GBP 0.5404 as of 2026-12-08 (age 15d) cash_px 114.63 GBP
+DPLM.LSE       ibkr   px 7269.00301 REFUSED: DPLM.LSE lists in GBP, which venues quote in a minor unit, and no price unit is declared for (ibkr, DPLM.LSE / DPLM): pence and pounds cannot
+EXPD.US        ibkr   px 200.670508 qty 0.161745 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 154.56 GBP
+FAST.US        ibkr   px 52.5789550 qty 0.61731 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 40.498 GBP
+GWW.US         ibkr   px 1378.41909 qty 0.0235469 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 1061.7 GBP
+IMO.TO         ibkr   px 187.383191 qty 0.246885 CAD units 1 CAD/GBP 0.5404 as of 2026-12-08 (age 15d) cash_px 101.26 GBP
+ISUS           ibkr   px None       qty 25 GBP units 100 GBP/GBP 1 as of 2026-12-23 (age 0d) cash_px 1 GBP
+ISUS.LSE       ibkr   px None       qty 25 GBP units 100 GBP/GBP 1 as of 2026-12-23 (age 0d) cash_px 1 GBP
+LIN.US         ibkr   px 520.006365 qty 0.0624175 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 400.53 GBP
+LRCX.US        ibkr   px 227.685385 qty 0.142554 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 175.37 GBP
+MSFT.US        ibkr   px 507.399423 qty 0.0639683 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 390.82 GBP
+ORLY.US        ibkr   px 90.7499757 qty 0.357658 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 69.899 GBP
+PME.AU         ibkr   px 193.376491 qty 0.255155 AUD units 1 AUD/GBP 0.50668 as of 2026-12-07 (age 16d) cash_px 97.98 GBP
+RSG.US         ibkr   px 246.105529 qty 0.131884 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 189.56 GBP
+SCCO.US        ibkr   px 179.458827 qty 0.180863 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 138.23 GBP
+SGLN.LSE       ibkr   px None       qty 25 GBP units 100 GBP/GBP 1 as of 2026-12-23 (age 0d) cash_px 1 GBP
+STN.TO         ibkr   px 106.848841 qty 0.432968 CAD units 1 CAD/GBP 0.5404 as of 2026-12-08 (age 15d) cash_px 57.741 GBP
+TIH.TO         ibkr   px 193.166376 qty 0.239494 CAD units 1 CAD/GBP 0.5404 as of 2026-12-08 (age 15d) cash_px 104.39 GBP
+TJX.US         ibkr   px 141.077691 qty 0.230068 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 108.66 GBP
+TT.US          ibkr   px 413.557744 qty 0.0784836 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 318.54 GBP
+WM.US          ibkr   px 237.840978 qty 0.136467 USD units 1 USD/GBP 0.77024 as of 2026-12-08 (age 15d) cash_px 183.19 GBP

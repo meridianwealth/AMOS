@@ -84,6 +84,9 @@ STATE = ("data", "loop_state", "bar_loop_state.json")
 #: silent store means a dead loop, never an idle one. R1: a priori, the
 #: watcher's hourly read.
 HEARTBEAT_S = 3600.0
+#: F268 / CL-1260: the daily fx cache the live sender converts the GBP pilot by;
+#: None = the money path's live root's `data/cache` (a world sets its own).
+CACHE_DIR: Optional[Path] = None
 
 
 def lag_summaries(root: Path) -> Dict[str, Optional[pl.LagSummary]]:
@@ -565,6 +568,7 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                 adapter = build_live_adapter(venue, {})
                 adapter.connect()
                 reqs = []
+                cash_px: Dict[int, Optional[float]] = {}    # CL-1260: per request, the cash's own currency
                 for it, notional, exit_qty in items:
                     px = decisions_close(it.strategy_id)
                     if exit_qty:
@@ -576,14 +580,35 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                         rows.append({"strategy_id": it.strategy_id, "state": "REFUSED",
                                      "reasons": ["no T2 pilot notional or no broker close to size by"]})
                         continue
+                    # ~~bo.order_request(it, float(notional) / float(px), sess)~~ F268 / CL-1260
+                    # (research/R-F268-pilot-quantity.md): T2's GBP pilot in the listing's
+                    # currency and the venue's price unit, rounded to its declared increment
+                    from adaptive_apex.execution.venue_symbol import venue_symbol
+                    from adaptive_apex.runtime.pilot_quantity import pilot_quantity
+                    try:
+                        _vs = venue_symbol(it.symbol, venue)
+                    except Exception:                    # noqa: BLE001  order_request refuses it by name
+                        _vs = it.symbol
+                    _cache = CACHE_DIR if CACHE_DIR is not None else (
+                        Path(getattr(money_path.paths("live"), "root", "") or ".") / "data" / "cache")
+                    _pq = pilot_quantity(instrument=it.symbol, venue=venue, notional_gbp=notional,
+                                         price=px, decision_day=it.decided.date().isoformat(),
+                                         cache_dir=_cache, adapter=adapter, vsym=_vs)
+                    if _pq.refused:
+                        rows.append({"strategy_id": it.strategy_id, "state": "REFUSED",
+                                     "reasons": [_pq.refused]})
+                        continue
                     sess = order_session.resolve(it.symbol, venue, _dt.datetime.now(UTC))
-                    reqs.append((it, bo.order_request(it, float(notional) / float(px), sess)))
+                    _req = bo.order_request(it, float(_pq.quantity), sess)
+                    _req["sizing"] = _pq.record
+                    cash_px[id(_req)] = _pq.cash_price
+                    reqs.append((it, _req))
                 # F268 / CL-1501 (research/R-F268-account-cash.md): T-R9 on the
                 # BOOK for this venue's ENTRIES, the account's cash read once and
                 # drawn down in send order; an exit is never held by cash.
                 from adaptive_apex.runtime.account_cash import entry_refusals
                 _entries = [(str(i), r.get("symbol"), float(r.get("quantity") or 0.0),
-                             float(decisions_close(it.strategy_id) or 0.0))
+                             float(cash_px.get(id(r)) or 0.0))
                             for i, (it, r) in enumerate(reqs) if it.kind == bo.ENTRY]
                 _no = entry_refusals(adapter, venue, _entries)
                 kept = []

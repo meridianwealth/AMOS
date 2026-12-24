@@ -930,3 +930,26 @@ class LiveKrakenAdapter(LiveAdapterBase):
         except (TypeError, ValueError):
             return None
         return floor if floor > 0 and floor != float("inf") else None
+
+    def volume_increments(self, symbol: str) -> dict | None:
+        """The pair's volume rules as Kraken DECLARES them (`AssetPairs`), for
+        `runtime/pilot_quantity` (F268 / CL-1118, CL-1260): `lot_decimals`
+        (*"Number of decimal places for volume (base asset terms)"*),
+        `lot_multiplier`, `ordermin` (*"Minimum order size (in terms of base
+        currency)"*) and `costmin` (*"Minimum order cost (in terms of quote
+        currency)"*), docs.kraken.com get-tradable-asset-pairs, read whole
+        2026-12-24 (research/R-F268-pilot-quantity.md). None where the answer
+        carries no integer `lot_decimals`: missing is not zero decimals."""
+        pair = self._to_kraken_pair(symbol)
+        raw = self._public_request(f"AssetPairs?pair={pair}")
+        info = next(iter(raw.values()), {}) if raw else {}
+        if not isinstance(info, dict):
+            return None
+        try:
+            decimals = int(info["lot_decimals"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        if decimals < 0:
+            return None
+        return {"lot_decimals": decimals, "lot_multiplier": info.get("lot_multiplier", 1),
+                "ordermin": info.get("ordermin"), "costmin": info.get("costmin")}

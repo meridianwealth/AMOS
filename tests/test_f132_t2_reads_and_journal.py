@@ -157,6 +157,14 @@ def _order(tmp_path, monkeypatch, outcome, journal=None, fill_time=1793689000.0)
     # quote near 70,000; it is set at 70,000. A world, not a criterion.
     monkeypatch.setattr(t2, "_decision_bar",
                         lambda i, on, at_epoch=None: ("2026-11-02", 70000.0, 1793664000.0))
+    # Dated note, 2026-12-24 (F268 / CL-1118; session A3; research/R-F268-pilot-quantity.md):
+    # a live pilot is now sized at the cached GBP cross on or before the decision day and
+    # refused by name where none is cached. This world is given GBPUSD AT PARITY, so every
+    # quantity it asserts is unchanged. A world, not a criterion.
+    _fx = tmp_path / "fx_cache_cl1118"
+    _fx.mkdir(exist_ok=True)
+    (_fx / "GBPUSD_FOREX_daily.csv").write_text("date,close\n2020-01-01,1.0\n", encoding="utf-8")
+    monkeypatch.setattr(t2, "CACHE_DIR", _fx)
     v = gate.FakeVenue(random.Random(1), jp, outcome, SEND.timestamp())
     v.fill_time = fill_time
     j = journal if journal is not None else oel.OrderEventLog(str(jp), clock=lambda: 1793688700.0, run_id="t")

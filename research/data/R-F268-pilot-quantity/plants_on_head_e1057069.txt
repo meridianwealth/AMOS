@@ -1,0 +1,21 @@
+E         comparison failed
+E         comparison failed
+E         comparison failed
+E         comparison failed
+E         comparison failed
+PASSED tests/test_f268_pilot_quantity.py::test_twin_cl1118_t2_a_usd_pair_at_parity_sizes_as_before
+PASSED tests/test_f268_pilot_quantity.py::test_twin_cl1260_the_bar_loop_at_parity_sizes_as_before
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_a_pence_quoted_line_is_sized_in_pence
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_a_usd_line_is_sized_at_the_cached_cross
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_an_undeclared_gbp_listing_is_refused
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_no_cached_cross_is_refused
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_kraken_rounds_down_to_its_declared_lot
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_below_the_venue_minimum_is_skipped_not_inflated
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_t2_journals_the_figures_the_size_stands_on
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_the_cash_check_sees_the_cost_in_the_cash_currency
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1260_the_bar_loop_sizes_a_pence_line_in_pence
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1260_the_bar_loop_sizes_a_usd_line_at_the_cross
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1260_the_bar_loop_refuses_an_undeclared_pence_line
+FAILED tests/test_f268_pilot_quantity.py::test_plant_cl1118_kraken_declares_its_volume_increments
+FAILED tests/test_f268_pilot_quantity.py::test_twin_cl1118_an_fx_cross_in_a_minor_unit_currency_is_sized_in_its_major_unit
+13 failed, 2 passed in 1.95s

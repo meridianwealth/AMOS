@@ -63,6 +63,16 @@ class Venue:
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     monkeypatch.setattr(t2, "LIVE_ORDERS", tmp_path / "live_orders.jsonl")
+    # Dated note, 2026-12-24 (F268 / CL-1118, CL-1260; session A3; research/R-F268-pilot-quantity.md):
+    # a live pilot is now sized in the listing's currency at the cached GBP cross on or before
+    # the decision day, and refused by name where none is cached. This world had no fx cache;
+    # it is given each cross it needs AT PARITY, so every quantity it asserts is unchanged. A
+    # world, not a criterion: tests/test_f268_pilot_quantity.py tests the conversion.
+    _fx = tmp_path / "fx_cache_cl1118"
+    _fx.mkdir(exist_ok=True)
+    for _c in ("GBPUSD", "ZARUSD"):
+        (_fx / f"{_c}_FOREX_daily.csv").write_text("date,close\n2020-01-01,1.0\n", encoding="utf-8")
+    monkeypatch.setattr(t2, "CACHE_DIR", _fx)
     monkeypatch.setattr(t2, "_await_fill", lambda a, r: (None, "not waited"))
     env = tmp_path / "t2_envelope_v1.json"
     env.write_text(json.dumps({"pilot_notional_gbp": NOTIONAL, "max_concurrent_pilots": 40,

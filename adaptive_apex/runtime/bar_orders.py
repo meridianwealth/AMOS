@@ -237,7 +237,9 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
             journal.append(oel.SUBMIT_INTENT, client_order_id=cid, symbol=intent.symbol,
                            strategy_id=intent.strategy_id.split("|", 1)[0],
                            venue=intent.venue, sender="bar_loop", tif=ORDER_TIF,
-                           bar_close=intent.bar_close.isoformat(), side=req.get("side"))
+                           bar_close=intent.bar_close.isoformat(), side=req.get("side"),
+                           # F268 / CL-1260: the size, and every figure it stands on
+                           quantity=req.get("quantity"), sizing=req.get("sizing"))
         except Exception as e:                       # write-ahead or not at all
             outs.append(OrderOutcome(intent, "REFUSED", cid,
                                      reasons=(f"intent unwritable: {type(e).__name__}",)))

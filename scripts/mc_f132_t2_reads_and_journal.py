@@ -488,6 +488,17 @@ def order_world(rng, tmp, plant, head):
         t2._reference_quote = lambda event: (1.0, "planted")
     orig_wait = t2._await_fill
     t2.LIVE_ORDERS = tmp / "live_orders.jsonl"
+    # Dated note, 2026-12-24 (F268 / CL-1118, session A3, research/R-F268-pilot-quantity.md):
+    # a live pilot is now sized at the cached GBP cross on or before the decision day and
+    # refused by name where none is cached; the frozen slice carries none. The world is given
+    # GBPUSD AT PARITY, so every quantity, and J6's row against the code before F132, is
+    # unchanged. A world, not a criterion: J1-J7 and every plant are unchanged. The cross
+    # reader is answered in memory (no file is written), dated the decision day itself.
+    from adaptive_apex.testing import budget_estimator as _be
+    from adaptive_apex.runtime.sizing import FxRate as _Fx
+    saved_fx = _be.cached_gbp_rate
+    _be.cached_gbp_rate = lambda ccy, *, on, cache_dir: (
+        _Fx(pair=f"{ccy}/GBP", rate=1.0, as_of=str(on)[:10]), "the order world's parity cross")
     t2._await_fill = lambda a, r: orig_wait(a, r, wait_s=0.0, sleep=lambda s: None)
     if plant == "no-bar":
         t2._decision_bar = lambda i, on, at_epoch=None: (None, None, None)
@@ -534,6 +545,7 @@ def order_world(rng, tmp, plant, head):
     finally:
         t2.LIVE_ORDERS, t2._await_fill, t2._decision_bar, t2._journal_fill = saved
         t2.REPO = saved_repo
+        _be.cached_gbp_rate = saved_fx
         t2._fill_block, t2._reference_quote, venue_errors.refusal_of = saved2
     ok = {k: True for k in ("J1", "J2", "J3", "J4", "J5", "J6", "J7")}
     rows = oel.read(str(jp)).rows

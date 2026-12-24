@@ -801,7 +801,17 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         if _edge_why:
             return {"state": "REFUSED", "why": _edge_why}
         price, sizing_basis = _bounded_sizing(quote_px, _px_basis, bar_px)
-        qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative
+        # ~~qty = notional_gbp / price  # GBP~USD 1:1 a priori, conservative~~
+        # F268 / CL-1118 (research/R-F268-pilot-quantity.md): the GBP pilot in the
+        # listing's currency and the venue's price unit (pence), rounded to the
+        # venue's declared volume increment; refused by name where any is missing.
+        from adaptive_apex.runtime.pilot_quantity import pilot_quantity
+        _pq = pilot_quantity(instrument=instrument, venue=venue, notional_gbp=notional_gbp,
+                             price=price, decision_day=as_of, cache_dir=_cache_dir(),
+                             adapter=adapter, vsym=vsym)
+        if _pq.refused:
+            return {"state": "REFUSED", "why": _pq.refused}
+        qty = _pq.quantity
         order = LiveOrderRouter().build_entry_order(
             instrument, venue, qty,
             intent={"strategy_id": strategy_id, "stage": "T2-pilot",
@@ -812,7 +822,7 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         # in the quote currency and its holdings, read from the venue; an
         # entry it cannot pay for, or an account that cannot be read, refused.
         from adaptive_apex.runtime.account_cash import entry_refusals
-        _cash_why = entry_refusals(adapter, venue, [("t2", vsym, qty, price)]).get("t2")
+        _cash_why = entry_refusals(adapter, venue, [("t2", vsym, qty, _pq.cash_price)]).get("t2")  # CL-1118: in the cash's own currency
         if _cash_why:
             return {"state": "REFUSED", "why": _cash_why}
         tag = client_id = None
@@ -887,6 +897,7 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                                sizing_basis=sizing_basis, **quote,
                                clock_skew_s=None, strategy_id=strategy_id,
                                notional_gbp=notional_gbp, sender="t2_live_run",
+                               sizing=_pq.record,  # F268 / CL-1118
                                **_decision_price_time(instrument, bar_day))
             except Exception as exc:                        # noqa: BLE001
                 return {"state": "REFUSED",
