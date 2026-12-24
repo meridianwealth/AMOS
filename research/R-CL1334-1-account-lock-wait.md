@@ -276,3 +276,24 @@ record path, on the gate at d68725be. Run 2 uses seeds 1334 and 20261224 plus a 
 **Counted trials:** run 1 (GREEN, section 5) and run 2. The reason is procedural only (steps 2
 and 3 restated in their own commits, sections 6 and 7), and a different run-2 verdict would be
 reported as a disagreement with run 1, not chosen between.
+
+## 9. Step 4: results of the R-CL1334-1 gate, run 2, against the pre-registration at a34018f9 as re-registered at 9f479371 (gate d68725be)
+
+**Four-step: step 4 of 4, results.** Counted run 2, seeds 1334, 20261224 and the fresh 3319335441.
+Record `artifacts/mc_cl1334_1_lock_wait_run2.json` (run 1's record kept); output
+`research/data/R-CL1334-1/gate_run_2.txt`. **Verdict GREEN, agreeing with run 1.**
+
+| arm | avoidable losses (of 240,000) | bar orders sent past their life | hung not bounded | holds |
+|---|---|---|---|---|
+| O2' (recommended) | **0** | **0** | 0 | H1 H2 H3 H4 |
+| O0 (5 s) | 64,033, RED as registered | 0 | 0 | H2 H3 H4 |
+| O1 (40 s) | 0 | 35,474, RED as registered | 0 | H1 H3 H4 |
+
+Bar behind T2 under O2': 31,281 sent and 28,719 lost of 60,000 (47.9%; run 1 48.0%), the hold's
+length named in section 5 as its own row. **Decision:** O2' is presented as recommended. Section
+5's break-test, scenario check and agreement stand unchanged for run 2. **Simulation leg (planted
+run):** as section 5. **Own measurement:** as section 5.
+
+**Agreement:** runs 1 and 2 agree within sampling, and the venue page, the code and the simulation
+agree on O2'. They disagree only on the larger cost (a bar order behind a T2 fill wait), which
+belongs to the hold's length, not the wait, and is named as its own row.
