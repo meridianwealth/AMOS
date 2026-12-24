@@ -134031,3 +134031,44 @@ RULINGS: none yet. Nothing in this hand asks one; R-CL1343-1 was ruled under add
 FILES. This commit: `adaptive_apex/governance/fold_notes/F57-ISUS-RESEARCH-PROXY.json` (CL-1250, CL-1343, CL-1361 DONE; session A5; addendum 2025) and `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-12-24, same day (session A5):* the two LEFTOVERS tags above first read `OPEN CL-1450 (F343)` and a bare `FIXED`, which are outside addendum 700's tag grammar, so `tools/handoff_check.py` check L read both lines untagged. Each old tag is struck on its own line and the grammar's form follows it; the checker reads the trailing backticked tag. No claim changed.
+
+## Addendum 2026 — F140 / CL-1390 and CL-1687 BUILT at 2abb0153b: the builder's focused set now selects the decline tripwire for a module arriving on, changing on or leaving its surface, by the tripwire's own folder walk; the fourth unread arrival, `runtime/pilot_quantity.py`, re-read, HARVEST NIL (session A7, worktree wt-A7, 2026-12-24)
+
+Session A7, worktree wt-A7, F140-CLOSE-COST (dispatched 2026-12-23 from batch B-2026-12-22c). Base 74959e90d.
+
+**The gap (R3).** `tests/test_decline_staleness.py` reads a folder listing (`decline_staleness.surface()`, the modules directly under `runtime/`, `execution/` and `data_vendors/`), so no import edge selects it. `tools/suite_time.py` `focused` reached it only with `--scanners`, which is off by default (CL-706's ruled set). A build adding a module there landed green on its focused set, and the tripwire first fired on another cluster's close as BAD T with no owner. Measured on 74959e90 (git, `--diff-filter=A`): since 2026-11-13, 9 of the 14 commits adding a module on the surface landed without the decline re-read; four of those reds broke peers' closes on the record (CL-904, CL-1380, CL-1599, CL-1687).
+
+**CL-1687, doored today (K12).** The tripwire was red at HEAD 74959e90: `drift()` read `added=('runtime/pilot_quantity.py',)`, from e7e17af6 (F268 / CL-1118, CL-1260, session A3). Re-read in this build: all 40 DeclineEvidence of both harnesses searched by word (quantity, lot, increment, pence, minor, unit, fx, currency, convert, notional, gbp, round, size), struck text excluded. HARVEST NIL. J2-3 (FX) is the nearest; it stays blocked on an order path (#54), which a live sender's quantity does not give the harness. The module entered VERIFIED_SURFACE; VERIFIED_ON 2026-12-23 is struck and 2026-12-24 written, with the re-read recorded in `adaptive_apex/scenarios/decline_staleness.py`.
+
+**The build (CL-1390).** `tools/suite_time.py` gains `SURFACE_CENSUS` and `surface_census_hits`: the tests whose own walk is a capability surface, added to `focused` when a changed path is on that surface or, for a deletion, in a folder the walk reads. The tripwire is registered with `decline_staleness.surface_paths(root)`, `surface()` under a repo root. Scanners stay off. CL-1091's `STORE_CENSUS`, `store_census_hits` and its gate `scripts/mc_r_cl1091_1_census_trigger.py` are byte-identical; the census is kept apart because that gate's `shape_ok` arm asserts the built set exceeds the census-less set by the F200 census alone.
+
+**What it does that the check does not require.** The trigger is the tripwire's own WATCHED walk, so a new watched folder or a changed rule moves the selector with it (pinned: `test_the_walk_is_the_tripwire_own_surface`); a DELETION selects it too; and the registry takes the next folder-listing tripwire in one line.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1390_decline_census_selected.py`, 7 collected. On HEAD 74959e90, 1 passed (the plant) and 6 failed (`research/data/cl1390_plants_on_head.out`); after, 7 passed.
+  - RED plant: `test_plant_an_arriving_runtime_module_is_not_selected_without_the_surface_walk` (the pre-build verb, `SURFACE_CENSUS` emptied).
+  - GREEN twin: `test_twin_an_arriving_runtime_module_selects_the_decline_tripwire`.
+- **Replay** of the 9 recorded arrivals (`research/data/cl1390_replay_arrivals.out`): 0 of 9 selected before, 9 of 9 after. Cost: 8 tests, 1.16 s.
+- **Tripwire:** `tests/test_decline_staleness.py` 8 collected, 8 passed.
+- **Focused** (`tools/suite_time.py focused --run`, test-select-5, 70 files for the 5 changed paths): 1586 passed, 0 failed (`research/data/cl1390_focused_after.out`).
+- **Fold:** `tests/test_one_register.py` 20 collected, 20 passed (`research/data/R-CL1390/one_register.txt`).
+
+**Break-test.** No figure, holdout or trial: the replay is a census of every arrival since the ruled date, not a sample, and the rule is the tripwire's own walk, not fitted to it. No settled ruling is re-opened: CL-706's default-off scanners stand, and CL-1091's mechanism is applied without touching its dict or gate. No module is duplicated: `test_scanners` maps folders to every scanner (59 extra tests for one runtime module, measured), which is the cost this avoids. Over-selection is stated: a change to any of the 180 surface modules now runs the tripwire's 8 tests.
+
+**The fold.** CL-1390 and CL-1687 are FOLDED_DONE in `id_registry.CL_DISPOSITION` and FOLDED_CL_IDS (ba170db2b), and DONE in `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json` (`fold_note.check`: no refusals). Vault a4cab7d4 (CL-1687 row, door), 60db484f (both cells FIXED).
+
+**Still open in this cluster.** CL-1103: R-CL1103-2 is NOT READY (K3' gate RED at 27fb869b); nothing is built on it. CL-1390 no longer rides with it: its builder-side gap is closed here, and the close's labelling of such reds stays CL-1103's. No F140 close is submitted while CL-1103 is open.
+
+**LEARN.** CL-904's learn step (addendum 1370) put the rule "a build adding such a module runs the test whatever the selector returns" in prose; 9 misses followed, one of them mine (690b0b60, F206). A rule a tool can carry belongs in the tool; this is FIX_DRILL step 23's lesson for drill step 18 (PROVE): the focused set is the proof, so what it cannot select is not proved.
+
+LEFTOVERS:
+* the builder's focused set never selected the decline tripwire for a surface arrival: fixed in 2abb0153b. `FIXED CL-1390`
+* the fourth unread arrival, runtime/pilot_quantity.py, red at HEAD: re-read, HARVEST NIL, in 2abb0153b. `FIXED CL-1687`
+* R-CL1103-2's K3' gate is RED, so the close's culprit-selection fix stays unbuilt. `OPEN CL-1103`
+
+RULINGS: none yet. CL-1390 and CL-1687 are engineering ("no" in Needs-a-ruling); no ruling is asked.
+
+FILES.
+- 2abb0153b: `tools/suite_time.py` (`SURFACE_CENSUS`, `surface_census_hits`, `focused`, `run_focused`), `adaptive_apex/scenarios/decline_staleness.py` (`surface_paths`, `VERIFIED_SURFACE`, `VERIFIED_ON`), `tests/test_cl1390_decline_census_selected.py` (new), `research/R-CL1390-decline-tripwire-in-focused.md` (new), `adaptive_apex/health/benchmark.py` (FAULT_CLASS, the door), `tools/fold_clusters.py` (CLUSTERS, the door), `research/fault_drafts/A7_decline_red_pilot_quantity.json`, `research/data/cl1390_plants_on_head.out`, `research/data/cl1390_replay_arrivals.out`, `research/data/cl1390_focused_after.out`, `research/data/cl1660_sc_door.out` (CL-1660's landing output, owed since 298fc733).
+- ba170db2b: `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION), `tests/test_one_register.py` (FOLDED_CL_IDS), `research/data/R-CL1390/safe_commit_build.out`, `research/data/R-CL1390/safe_commit_vault.out`, `research/data/R-CL1390/one_register.txt`.
+- This commit: `adaptive_apex/governance/fold_notes/F140-CLOSE-COST.json`, `MILESTONE_LEDGER.md` (this addendum).
