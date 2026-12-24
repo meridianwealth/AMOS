@@ -1,0 +1,43 @@
+CL-990 FIXED: LIVE against r20261207-0ba5bb7 (0ba5bb7ee)
+  ac1a667ac in release
+  77e78d6ff in release
+  db2041f83 in release
+  2b448ebc7 in release
+CL-1090 FIXED: LIVE against r20261207-0ba5bb7 (0ba5bb7ee)
+  f6a316a88 in release
+  77daa03be in release
+CL-995 FIXED: NOT_ADOPTED against r20261207-0ba5bb7 (0ba5bb7ee)
+  a30182916 outside
+  c3ad2bd09 outside
+  carried by: no built release yet
+CL-1007 FIXED: NOT_ADOPTED against r20261207-0ba5bb7 (0ba5bb7ee)
+  a30182916 outside
+  c3ad2bd09 outside
+  carried by: no built release yet
+CL-1080 FIXED: NOT_ADOPTED against r20261207-0ba5bb7 (0ba5bb7ee)
+  37f2ab4f9 in release
+  de3b9dd7c outside
+  carried by: r20261223-7f9cd1f
+CL-1087 FIXED: NOT_ADOPTED against r20261207-0ba5bb7 (0ba5bb7ee)
+  ab20a3b31 outside
+  fc355cc11 outside
+  1e1cc15ba outside
+  carried by: no built release yet
+CL-1088 FIXED: PARTLY against r20261207-0ba5bb7 (0ba5bb7ee)
+  34d67a691 outside
+  a3a080b5a in release
+  8157d7a55 in release
+  carried by: r20261223-7f9cd1f
+CL-1099 FIXED: PARTLY against r20261207-0ba5bb7 (0ba5bb7ee)
+  f4a72d636 outside
+  07d0c65d7 in release
+  ddd676efb in release
+  carried by: r20261223-7f9cd1f
+CL-1101 FIXED: PARTLY against r20261207-0ba5bb7 (0ba5bb7ee)
+  34d67a691 outside
+  b0ee30595 in release
+  carried by: r20261223-7f9cd1f
+CL-1105 FIXED: PARTLY against r20261207-0ba5bb7 (0ba5bb7ee)
+  80cab93cf outside
+  0ba5bb7ee in release
+  carried by: r20261223-7f9cd1f

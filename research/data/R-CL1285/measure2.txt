@@ -1,0 +1,8 @@
+head 818a4124c commits not in adopted: 3030 not in built 7f9cd1f: 866
+LIVE 598
+NOT_ADOPTED/carried_by_built 228
+NOT_ADOPTED/not_in_built 97
+PARTLY/carried_by_built 26
+PARTLY/not_in_built 39
+UNCITED 103
+rows citing some off-line commit: 5 ['CL-80', 'CL-404', 'CL-1061', 'CL-1460', 'CL-1479']

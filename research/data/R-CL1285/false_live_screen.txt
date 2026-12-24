@@ -1,0 +1,2 @@
+LIVE FIXED rows dated after the 2026-12-08 adoption: 0
+power: FIXED rows by (dated after 12-08, state): {(False, 'LIVE'): 573, (False, 'UNCITED'): 100, (False, 'PARTLY'): 38, (False, 'NOT_ADOPTED'): 5, (True, 'NOT_ADOPTED'): 282, (True, 'PARTLY'): 19, (True, 'UNCITED'): 5} undated: 69

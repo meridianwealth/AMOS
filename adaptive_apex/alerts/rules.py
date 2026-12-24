@@ -1822,6 +1822,13 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
         lines.extend(_SX.digest_lines(root, day))
     except Exception as e:                                  # noqa: BLE001
         lines.append(f"shadow exit: UNREAD ({e!r})"[:200])
+    # F295 / CL-1285: how many FIXED rows cite builds the adopted release does not carry, and which
+    # built release would carry them; a count every day, never a page (adoption is Hussain's act)
+    try:
+        from adaptive_apex.governance import fix_adoption as _FA
+        lines.extend(_FA.digest_lines(root))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"fixes in the code the loops run: UNREAD ({e!r})"[:200])
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")

@@ -1,0 +1,6956 @@
+[
+{
+"row": "CL-03",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-04",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-22",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-25",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-36",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-37",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-38",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-45",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-48",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-52",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-57",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-58",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 7
+},
+{
+"row": "CL-59",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-60",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-61",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-62",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-66",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-75",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-76",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-79",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-80",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-81",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-83",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-92",
+"word": "PARTLY",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-95",
+"word": "RECORD",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-96",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-97",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-99",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 7
+},
+{
+"row": "CL-100",
+"word": "?",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-105",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-106",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-107",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-114",
+"word": "CLOSED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-135",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-142",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-148",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-154",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-155",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-160",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-164",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-172",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-173",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-176",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-178",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-181",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-183",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-184",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-185",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-186",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-187",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-188",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-191",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-192",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-195",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-202",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-203",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-218",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-227",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-238",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-241",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-244",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-245",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-246",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-247",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-250",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-251",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-260",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-263",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-275",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-277",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-280",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-281",
+"word": "FOLDED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-282",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-283",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-287",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-289",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-290",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-292",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-295",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-301",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-302",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-303",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-304",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-309",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-314",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-315",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-322",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-323",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-324",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-325",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-331",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-333",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-335",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-337",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-338",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-339",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-340",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-341",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-342",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-343",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-344",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-347",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-350",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-352",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-353",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-355",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-356",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-360",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-359",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-361",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-362",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-363",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-364",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-377",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-379",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-380",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-381",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-382",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-384",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-385",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-386",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-387",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-388",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-389",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-393",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-394",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-395",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-396",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-397",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-399",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-400",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-401",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-402",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-403",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-404",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-406",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-407",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-408",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-409",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-411",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-412",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-414",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-418",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-419",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-420",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-421",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-422",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-423",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-424",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-425",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-430",
+"word": "CLOSED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-431",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-432",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-433",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-434",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-435",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-436",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-437",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-439",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-440",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-441",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-442",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-443",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-444",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-445",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-449",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-450",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-452",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-453",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-455",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-456",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-457",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-459",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-461",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-462",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-463",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-465",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-466",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-467",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-468",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-469",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-470",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-471",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-472",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-474",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-477",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-478",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-479",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-482",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-483",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-486",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-489",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-490",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-491",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-492",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-493",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-494",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-495",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-497",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-503",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-504",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-506",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-508",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-509",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-510",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-511",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-512",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-515",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-516",
+"word": "CLOSED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-520",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-521",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-522",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-524",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-526",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-527",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-528",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-529",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-530",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-531",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-533",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-534",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-535",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-536",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-537",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-538",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-541",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-542",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-543",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-544",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-546",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-547",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-548",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-549",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-550",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-551",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-552",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-553",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-554",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-556",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-557",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-558",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-559",
+"word": "RULED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-560",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-561",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-562",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-563",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-564",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-565",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-566",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-567",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-568",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-570",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-571",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-572",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-573",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-574",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-575",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-576",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-577",
+"word": "FOLDED_DONE",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-578",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-579",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-580",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-581",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-582",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-583",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-584",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-585",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-586",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-587",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-588",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-589",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-590",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-591",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-592",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-593",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-594",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-595",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-596",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-597",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-598",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-599",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-600",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-601",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-603",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-604",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-605",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-606",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-608",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-609",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-610",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-611",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-612",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-613",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-614",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-615",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-617",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-618",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-619",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-620",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-621",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-622",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-623",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-624",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-625",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-626",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-627",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-628",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-629",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-630",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-631",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-632",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-633",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-634",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-635",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-636",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-637",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-638",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-639",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-640",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-641",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-642",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-643",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-644",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-645",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-646",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-647",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-648",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-649",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-650",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-651",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-652",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-653",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-654",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-655",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-656",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-657",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-658",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-659",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-660",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-661",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-662",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-663",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-664",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-665",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-667",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-668",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-669",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-670",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-671",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-672",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-673",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-674",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-675",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-676",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-677",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-678",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-679",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-680",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-681",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-682",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-683",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-684",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-685",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-686",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-687",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-688",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-690",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-691",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-692",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-694",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-695",
+"word": "CLOSED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-697",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-698",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-699",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-700",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-701",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-703",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-704",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-705",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-706",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-707",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-708",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-709",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-710",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-711",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-712",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-713",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-714",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-715",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-716",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-717",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-718",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 6
+},
+{
+"row": "CL-719",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 6
+},
+{
+"row": "CL-720",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-721",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-722",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-723",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-724",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-725",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-726",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-727",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-728",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-729",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-730",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-732",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-733",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-734",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-735",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-736",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-737",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-738",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-739",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-740",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-741",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-742",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-743",
+"word": "CLOSED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-744",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-745",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-746",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-747",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-748",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-749",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-750",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-751",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-752",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-753",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-754",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-755",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-756",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-757",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-758",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 7
+},
+{
+"row": "CL-759",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-760",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-761",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-762",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-763",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-764",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-765",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-766",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-767",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-768",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-769",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-770",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-771",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-772",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-773",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-774",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-775",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-776",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-777",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-779",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-780",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-781",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-782",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-783",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-784",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-785",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-786",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-787",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-788",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-790",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-793",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-794",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-795",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-796",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-798",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-799",
+"word": "RESTATED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-800",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-801",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-802",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-803",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 7
+},
+{
+"row": "CL-804",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-805",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-806",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-807",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-808",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-809",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 6
+},
+{
+"row": "CL-810",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-811",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-812",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-813",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-814",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 6
+},
+{
+"row": "CL-815",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-816",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-817",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-819",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-820",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-818",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-821",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-822",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-823",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-824",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-825",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-826",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-827",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-828",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-829",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-830",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-831",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-832",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-833",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-834",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-835",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-836",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-837",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-838",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-839",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-840",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-841",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-842",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-843",
+"word": "RULED",
+"state": "ALL_IN",
+"n": 7
+},
+{
+"row": "CL-844",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-845",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-846",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-847",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-848",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-849",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-850",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-851",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-852",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-853",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-854",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-855",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 8
+},
+{
+"row": "CL-856",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-857",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-858",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-859",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-860",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-861",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-862",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-863",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-864",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-865",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-866",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-868",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-869",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-870",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-871",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-872",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-873",
+"word": "FOLDED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-874",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-875",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-876",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-877",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-878",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-879",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-880",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-881",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-882",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-883",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-884",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-885",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-886",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-887",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-888",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-889",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-890",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-891",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-892",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-893",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-894",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-895",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-896",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-897",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-898",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-899",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-900",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-901",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-902",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-903",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-904",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-905",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-906",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-907",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-908",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-909",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-910",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-911",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-912",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-913",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-914",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-915",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-916",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 6
+},
+{
+"row": "CL-917",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-918",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-919",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-920",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-921",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-922",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-923",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-924",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-925",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-926",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-927",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-928",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-929",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-930",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-931",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-932",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 6
+},
+{
+"row": "CL-933",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-934",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-935",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-936",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-937",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-938",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-939",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-940",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-941",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-942",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-943",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-944",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-945",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-946",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-947",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-948",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-949",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-950",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-951",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-952",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-953",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-954",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-955",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-956",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-957",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-958",
+"word": "?",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-959",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-960",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-961",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-962",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-963",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-964",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-965",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-966",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-967",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-968",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-969",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-970",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-971",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-972",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-973",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-974",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-975",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-976",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-977",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-978",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-979",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-980",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-981",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-982",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-983",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-984",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-985",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-986",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-987",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-988",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-989",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 5
+},
+{
+"row": "CL-990",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-991",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-992",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-993",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 8
+},
+{
+"row": "CL-994",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-995",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-996",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-997",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-998",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-999",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1000",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1001",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1002",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1003",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1004",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1005",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1006",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1007",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1008",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1009",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1010",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1025",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1026",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1011",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-1012",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1013",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1014",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1015",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1016",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1018",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1019",
+"word": "BUILT",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1020",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1021",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 4
+},
+{
+"row": "CL-1022",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1023",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1024",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1027",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1028",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1029",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1030",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1031",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1032",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1033",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1034",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1035",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1036",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1037",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1038",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1039",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1040",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1041",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1042",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-1043",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1044",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1045",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1046",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1047",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1049",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1050",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1051",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1052",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1053",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1054",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1055",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1056",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-1057",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1058",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1059",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1060",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 3
+},
+{
+"row": "CL-1061",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-1062",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1063",
+"word": "DONE",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1064",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1065",
+"word": "DONE",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1066",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1067",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1068",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1069",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1070",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1071",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1072",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1073",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1074",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1075",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1076",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1077",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1078",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1079",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1080",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1081",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1082",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1083",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1084",
+"word": "CLOSED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1085",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1086",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1087",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1088",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1090",
+"word": "FIXED",
+"state": "ALL_IN",
+"n": 2
+},
+{
+"row": "CL-1091",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1093",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1095",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1099",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1100",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1101",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1102",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1104",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1105",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1108",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1109",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1110",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1111",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1112",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1113",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1114",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 7
+},
+{
+"row": "CL-1115",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1116",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1117",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1118",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1119",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1122",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1123",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1124",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1125",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1126",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1127",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1128",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1129",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1130",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1131",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 6
+},
+{
+"row": "CL-1132",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 5
+},
+{
+"row": "CL-1133",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 6
+},
+{
+"row": "CL-1134",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1135",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1136",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1137",
+"word": "CLOSED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1138",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1139",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1140",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1141",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1142",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1143",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1144",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1145",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1146",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1147",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1148",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1149",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1150",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1151",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1152",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1153",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1154",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1155",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1157",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1158",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1159",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1160",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1161",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1162",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1166",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1168",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1171",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1172",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1173",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1174",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1175",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1179",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-1180",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1182",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1183",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1184",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1185",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1187",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1188",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1189",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1190",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1191",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1192",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1193",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1194",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1195",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1197",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1198",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1200",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1201",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1202",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1203",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1208",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1209",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1210",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1211",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1212",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1213",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1214",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1215",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1216",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1217",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1218",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1219",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1220",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1221",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1222",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1223",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1227",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1228",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1229",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1230",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1231",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1232",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1233",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1234",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1235",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1236",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1237",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 7
+},
+{
+"row": "CL-1247",
+"word": "?",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1248",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1249",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1250",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1251",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1252",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1254",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1256",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1257",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1258",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1260",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1262",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1263",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1265",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1266",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1267",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1268",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1269",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1270",
+"word": "WITHDRAWN",
+"state": "ALL_IN",
+"n": 1
+},
+{
+"row": "CL-1272",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1273",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1274",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1275",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1276",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1277",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1278",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1282",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1283",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1288",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1289",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1290",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1291",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1292",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1293",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1294",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1295",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 6
+},
+{
+"row": "CL-1296",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1297",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1301",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1302",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1303",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1305",
+"word": "CLOSED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1306",
+"word": "CLOSED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1307",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1308",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1309",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1310",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1311",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1315",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1322",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1323",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1324",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1325",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1326",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1327",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1328",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1329",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1330",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1331",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1332",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1333",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1335",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1336",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1337",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1339",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1340",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1341",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1342",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1343",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1344",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1345",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1346",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1347",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1348",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1349",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1351",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1352",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1353",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1357",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1358",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1359",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1361",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1364",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1366",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1367",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1370",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1371",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1372",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1373",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1374",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1375",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1376",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1377",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1378",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1380",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1381",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1382",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1384",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1385",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1387",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1389",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1390",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1391",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1393",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1394",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1396",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1397",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1400",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1401",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1402",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1403",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1404",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1405",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1406",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1407",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1408",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1409",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 6
+},
+{
+"row": "CL-1410",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1411",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1412",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1413",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1414",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1415",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1416",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1417",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1418",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1419",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1420",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1421",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1422",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1423",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1424",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1425",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1426",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1427",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1428",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1429",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1430",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1431",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1432",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1433",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1434",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1435",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1436",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1437",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1438",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1439",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1440",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 5
+},
+{
+"row": "CL-1441",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1442",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1443",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1445",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1446",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1447",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1448",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1449",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1451",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1452",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1453",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1454",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1455",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1456",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 2
+},
+{
+"row": "CL-1457",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 4
+},
+{
+"row": "CL-1458",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1459",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1460",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1461",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1462",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1463",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1465",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1466",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1467",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1469",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1470",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1472",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1473",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1474",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1475",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1476",
+"word": "BUILT",
+"state": "SOME_IN",
+"n": 6
+},
+{
+"row": "CL-1477",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1479",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1480",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1481",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1482",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1483",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1485",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1486",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1487",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1488",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1489",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1490",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1491",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1494",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1495",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1496",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1497",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1498",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1499",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1500",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1501",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1502",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1503",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1504",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1506",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1507",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1508",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1509",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1510",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1512",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1517",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1518",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1520",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1521",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1522",
+"word": "CLOSED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1523",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1524",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1549",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1550",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 7
+},
+{
+"row": "CL-1551",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1552",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1553",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1554",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1555",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1556",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1557",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1558",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1560",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1561",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1562",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1563",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1564",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1566",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1567",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1570",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1571",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1572",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1573",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1576",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1591",
+"word": "DONE",
+"state": "SOME_IN",
+"n": 3
+},
+{
+"row": "CL-1599",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1600",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1601",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1603",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1604",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1609",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1623",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1624",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1625",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1626",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1627",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1628",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1629",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1630",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1631",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1632",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1633",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1634",
+"word": "DONE",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1635",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1636",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1637",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1638",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1651",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1652",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1653",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1654",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1656",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1657",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1658",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1661",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1665",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1666",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1667",
+"word": "FIXED",
+"state": "SOME_IN",
+"n": 5
+},
+{
+"row": "CL-1668",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1669",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1670",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1671",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1673",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1674",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1679",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1680",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1681",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1682",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1691",
+"word": "BUILT",
+"state": "NONE_IN",
+"n": 4
+},
+{
+"row": "CL-1684",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1683",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 3
+},
+{
+"row": "CL-1687",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1689",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+},
+{
+"row": "CL-1695",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 1
+},
+{
+"row": "CL-1696",
+"word": "FIXED",
+"state": "NONE_IN",
+"n": 2
+}
+]
