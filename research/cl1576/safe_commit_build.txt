@@ -1,0 +1,34 @@
+base: 176680d61 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (MERGED) — your change, built on 0ccf1a90e, re-applied onto the line's 3f265a5ae on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3f265a5ae
+  MILESTONE_LEDGER.md  +44 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-duou4zv_\ledger-rebased
+    bytes 13,469,235 -> 13,472,685, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/handoff_check.py  +38 -2  from worktree  touches check_ruled_acts, verify  [new: check_ruled_acts]
+    bytes 144,891 -> 147,376, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/fix_blast/2026-12-24_176680d6-wt.json  +36 -0  from worktree
+    bytes 0 -> 765, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1576-close-reads-ruled-acts.md  +102 -0  from worktree
+    bytes 0 -> 6,012, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1575/safe_commit_176680d6.txt  +22 -0  from worktree
+    bytes 0 -> 1,945, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1576/blast.txt  +3 -0  from worktree
+    bytes 0 -> 373, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1576/focused_build.txt  +19 -0  from worktree
+    bytes 0 -> 1,387, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1576/plants_on_head_176680d6.txt  +8 -0  from worktree
+    bytes 0 -> 615, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1576_close_reads_ruled_acts.py  +88 -0  from worktree  touches <docstring>, <imports>, _owed, _verify, module::KEY, module::SWITCH, test_plant_a_missing_switch_refuses_the_close, test_plant_an_unapplied_act_on_the_hands_row_refuses_the_close_and_names_the_act, test_plant_an_unreadable_census_is_said_never_read_as_none, test_plant_the_switches_read_are_the_rows_r_reads, test_twin_applied_held_and_on_condition_switches_pass  [new: <docstring>, <imports>, _owed, _verify, module::KEY, module::SWITCH, test_plant_a_missing_switch_refuses_the_close, test_plant_an_unapplied_act_on_the_hands_row_refuses_the_close_and_names_the_act, test_plant_an_unreadable_census_is_said_never_read_as_none, test_plant_the_switches_read_are_the_rows_r_reads, test_twin_applied_held_and_on_condition_switches_pass]
+    bytes 0 -> 5,034, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 9 module(s), 13.5 s
+COMMITTED b1b6c34bbbd7416d387c3b86a4f2e2344367acbd on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to b1b6c34bb
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/handoff_check.py: MERGED
+  shared tree artifacts/fix_blast/2026-12-24_176680d6-wt.json: CREATED
+  shared tree research/R-CL1576-close-reads-ruled-acts.md: CREATED
+  shared tree research/cl1575/safe_commit_176680d6.txt: CREATED
+  shared tree research/cl1576/blast.txt: CREATED
+  shared tree research/cl1576/focused_build.txt: CREATED
+  shared tree research/cl1576/plants_on_head_176680d6.txt: CREATED
+  shared tree tests/test_cl1576_close_reads_ruled_acts.py: CREATED
