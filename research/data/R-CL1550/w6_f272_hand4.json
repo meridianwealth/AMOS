@@ -1,0 +1,11 @@
+{
+ "landed": "F272 / CL-1550: built 28752f94 PROVISIONAL (provisional_build.reach_keeps + touched=, fold_claim._reach; plants tests/test_cl1550_kept_kinds_open_rows.py 6 RED on db7af5ba, 10/10); fold note {1051, 1550 DONE}; vault Status 394f21a4; addendum 1993 at 69cdfa87 VERIFIED. CL-1550's open-row defect was already cured by CL-1626 (433c603e0, A8). CL-1051: nothing to build, FIXED at 6d660fb0/4c0dcb56 (addendum 1576), 8/8.",
+ "rulings": "none",
+ "provisionals": "R-CL1550-1 (CL-1550), self-resolved, PROVISIONAL, built 28752f94. Reading: 0766b79b keeps a BUILD by what it touches, so the kept kinds are read over the rows still open plus the build's declared reach (claimed files, --fn units, cluster files) on KEPT_LOCI. Four-step note research/R-CL1550-1-kept-kinds-over-open-rows.md READY at 6e18d64e. Break-test: first gate RED 7e8584d9 (a plant's power under the 5% bar, SHIPPED exact), replication GREEN 2a05e29b, decided after the RED and said so; break test F272#1 in note section 13. A12's word clear of CL-1550 (cells 7d648d5a2580) is listed under R-CL1083-1 for his review. Recommendation: confirm as built.",
+ "still_open": "none",
+ "suite": "focused 289 collected, 289 passed (test-select-5, research/data/R-CL1550/focused_build.txt); new test file 10 collected, 10 passed; fix_blast 0 moved, 0 appeared, 0 vanished, 7 set aside (live state).",
+ "tests": [
+  "tests/test_cl1550_kept_kinds_open_rows.py",
+  "tests/test_cl1051_ratified_not_self_resolved.py"
+ ]
+}
