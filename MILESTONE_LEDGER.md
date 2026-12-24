@@ -134426,3 +134426,64 @@ LEFTOVERS:
 - build the O5 reproduction leg in `scripts/mc_cl554_suite_time.py` (sealed reruns) and re-run the replay at test-select-5 — `CL-1676`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+
+## Addendum 2040 — F78 / CL-1689 BUILT: the phone bot's dropped messages now leave a record, and whether the configured chat can deliver free text at all is probed and alerted (session A6, worktree wt-A6; 2026-12-24)
+
+**The gap (R3).** The ask tier runs on FREE TEXT from the configured chat. That text was lost in two ways,
+and neither left a trace. (1) `telegram.handle` returns None for an update from any other chat, and the
+poll loop `continue`d with no count. `telegram.py`'s own docstring says such an update is *"ignored and
+counted"*, and `Telegram.ignored_chats` was never incremented. A direct message to the bot from Hussain's
+private chat was consumed and forgotten. (2) In a privacy-mode group, Telegram never delivers plain text
+(core.telegram.org/bots/features, "Privacy mode"), so nothing arrived that could be counted. A10's
+read-only diagnosis (7ddedae2) found the configured chat to be a `group` with
+`can_read_all_group_messages` False. The heartbeat meanwhile read `ask_rung ASK, asks_today 0`, which
+looks healthy. Route answered at R4 step 2; clause (a): the docstring and the code disagree.
+
+**Built, `fc55bf4a7`.** `adaptive_apex/alerts/inbound.py` (new) owns the record
+`data/alerts/inbound.jsonl` and the rule:
+- a `foreign` row per update from another chat, carrying its type and a 12-hex sha of its id. It carries
+  neither the id itself nor any text. The bot still answers only one chat, and nothing is sent into the
+  foreign chat;
+- a `reach` row at most every 6 h, from `getMe` and `getChat` (new read-only `Telegram.me` and
+  `Telegram.chat`), with `free_text_reachable` set to True, False or None. None means a read failed;
+  it is named as a diagnostic and never read as reachable;
+- `rules.evaluate` → `_inbound_rule` raises one P1 per episode: PHONE ASKS CANNOT ARRIVE (while the ask
+  tier stands above COMMANDS), and PHONE MESSAGES DROPPED (any foreign update in 24 h). Each names the
+  cure, which is his act: BotFather `/setprivacy` Disable and then re-add the bot to the group, or
+  `TELEGRAM_CHAT_ID` set to his private chat with the bot;
+- the heartbeat carries `foreign_updates_today` and `free_text_reachable`. The store does not exist yet on the live tree (evidence@9038dd016270, recorded ABSENT): the alerts loop creates it once it runs this code.
+
+What the mechanism does that the check does not require: it reads the case that cannot be counted (text
+Telegram never sends) by asking the API, it names the cure, and it makes the docstring's "counted" true.
+
+**Measured on the live tree (read-only, ~13:00Z).** `asks.jsonl` carries 19 real asks. The newest are at
+12:57 and 12:58 local TODAY, after A10's diagnosis, so free text reached the ask tier today by some
+route: a changed configuration, or replies to the bot, which privacy mode lets through. The record
+cannot say which, and that is the gap. The first probe after the alerts loop runs this code settles it.
+
+**Basis (R1).** `PROBE_EVERY_S` = 6 h and `FOREIGN_WINDOW_S` = 24 h are chosen a priori; the reasoning is
+in `inbound.py`'s docstring. They set alert cadence, not a decision path. A health-checker upgrade,
+built without a ruling.
+
+**Named limit.** An admin bot receives every group message even in privacy mode. The probe does not read
+member status, so that case would raise a false PHONE ASKS CANNOT ARRIVE. Recorded in the note's
+pre-mortem (b); `Residual: none` in the register cell.
+
+**Evidence.** Note `research/R-CL1689-inbound-drops.md` (route, differential, gap, classification,
+contract, pre-mortem, graded research, reconciliation, measurement, planted-run leg, break-test,
+Agreement). `fix_loop.py diagnose` and `contract` refuse (not a live queue row), so the contract is in the
+note. Plants `tests/test_cl1689_inbound_drops.py`: 7 collected, 7 passed. On c6e8e3f74 with the module
+present but unwired, 5 RED (`research/data/R-CL1689/plants_on_head_c6e8e3f74.txt`). Focused set: 984
+collected, 983 passed, 1 skipped; live lane 3 collected, 3 passed
+(`research/data/R-CL1689/focused_after.txt`). Vault cell `b2a02eb`. fix_blast: see the dated line below.
+
+RULINGS: none yet. Nothing here needs one; the cures are his acts, named in the alert, not decided here.
+
+LEFTOVERS:
+- the first live probe reading (free_text_reachable on the heartbeat) once the release carrying fc55bf4a7 is adopted — `CL-1689`
+
+FILES. `adaptive_apex/alerts/inbound.py` (new), `adaptive_apex/alerts/telegram.py`,
+`adaptive_apex/alerts/rules.py`, `scripts/loop_alerts.py`, `tests/test_cl1689_inbound_drops.py` (new),
+`research/R-CL1689-inbound-drops.md`, `research/data/R-CL1689/`, vault `05-build/open-items.md` (CL-1689
+cell), `MILESTONE_LEDGER.md` (this addendum).

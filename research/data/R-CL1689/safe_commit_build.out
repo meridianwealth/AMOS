@@ -1,0 +1,29 @@
+base: c6e8e3f74 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 704bb9678
+  adaptive_apex/alerts/inbound.py  +193 -0  from worktree  touches <docstring>, <imports>, _chat, append, chat_ref, foreign_row, free_text_reachable, is_foreign, module::FOREIGN_WINDOW_S, module::GROUP_TYPES, module::INBOUND_REL, module::PROBE_EVERY_S, probe, probe_due, read, rule, summary  [new: <docstring>, <imports>, _chat, append, chat_ref, foreign_row, free_text_reachable, is_foreign, module::FOREIGN_WINDOW_S, module::GROUP_TYPES, module::INBOUND_REL, module::PROBE_EVERY_S, probe, probe_due, read, rule, summary]
+    bytes 0 -> 10,018, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/rules.py  +12 -1  from worktree  touches _inbound_rule, evaluate  [new: _inbound_rule]
+    bytes 97,690 -> 98,227, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/telegram.py  +14 -0  from worktree  touches <docstring>, Telegram
+    bytes 31,496 -> 32,289, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1689-inbound-drops.md  +162 -0  from worktree
+    bytes 0 -> 12,150, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1689/focused_after.txt  +25 -0  from worktree
+    bytes 0 -> 2,182, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1689/plants_on_head_c6e8e3f74.txt  +8 -0  from worktree
+    bytes 0 -> 699, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_alerts.py  +25 -1  from worktree  touches <imports>, cycle, main
+    bytes 24,369 -> 25,987, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1689_inbound_drops.py  +133 -0  from worktree  touches <docstring>, <imports>, ProbeSender, _cycle, _hb, _loop, test_a_failed_probe_is_named_unknown_never_reachable, test_plant_a_dm_to_the_bot_is_recorded_and_alerted_never_silent, test_plant_a_privacy_mode_group_is_probed_and_alerted_as_unreachable, test_the_existing_foreign_chat_plant_still_holds_handle_answers_nothing, test_the_unreachable_alert_stands_down_while_the_ask_tier_is_at_commands, test_twin_a_group_with_privacy_off_or_a_private_chat_is_reachable_and_quiet, test_twin_the_configured_chat_is_answered_and_records_no_drop  [new: <docstring>, <imports>, ProbeSender, _cycle, _hb, _loop, test_a_failed_probe_is_named_unknown_never_reachable, test_plant_a_dm_to_the_bot_is_recorded_and_alerted_never_silent, test_plant_a_privacy_mode_group_is_probed_and_alerted_as_unreachable, test_the_existing_foreign_chat_plant_still_holds_handle_answers_nothing, test_the_unreachable_alert_stands_down_while_the_ask_tier_is_at_commands, test_twin_a_group_with_privacy_off_or_a_private_chat_is_reachable_and_quiet, test_twin_the_configured_chat_is_answered_and_records_no_drop]
+    bytes 0 -> 6,803, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 18 module(s), 21.6 s
+COMMITTED fc55bf4a75881e21a2b519125fcf5adf19c9b61c on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to fc55bf4a7
+  shared tree adaptive_apex/alerts/inbound.py: CREATED
+  shared tree adaptive_apex/alerts/rules.py: MERGED
+  shared tree adaptive_apex/alerts/telegram.py: MERGED
+  shared tree research/R-CL1689-inbound-drops.md: CREATED
+  shared tree research/data/R-CL1689/focused_after.txt: CREATED
+  shared tree research/data/R-CL1689/plants_on_head_c6e8e3f74.txt: CREATED
+  shared tree scripts/loop_alerts.py: MERGED
+  shared tree tests/test_cl1689_inbound_drops.py: CREATED
