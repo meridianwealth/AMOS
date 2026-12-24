@@ -181,8 +181,8 @@ named, not re-asked.
 **The ask for Hussain (one question):** *"For an entry sent to the opening auction, cap the price
 it may fill at by the stock's own recent volatility: no more than 4 times its normal daily move
 above the decision price (about 6% on a typical name, 12% on a volatile one), never more than the
-20% outer limit, and never on exits. On our names' history that refuses about 1 entry in 500 to 1
-in 750, and the trades it refuses would, on average, have made about what they saved, so it costs
+20% outer limit, and never on exits. On our names' history that refuses about ~~1 entry in 500 to 1
+in 750~~ 1 entry in 370 to 1 in 750 *(corrected 2026-12-24, session A3: 0.13% to 0.27% is 1 in 750 to 1 in 370)*, and the trades it refuses would, on average, have made about what they saved, so it costs
 nothing measurable while stopping a big gap from eating a thin trade. When a strategy declares a
 stop, the cap tightens to a share of that stop, a share you would rule then. Adopt it?"*
 **Default if unanswered:** O0, today's market-on-open, unchanged.
