@@ -1,0 +1,122 @@
+{
+ "judged_rows": 7220,
+ "families": 24,
+ "by_family": [
+  [
+   "ma_crossover",
+   924
+  ],
+  [
+   "rsi_reversion",
+   567
+  ],
+  [
+   "stretch_reversion",
+   566
+  ],
+  [
+   "ts_momentum",
+   527
+  ],
+  [
+   "seasonality",
+   524
+  ],
+  [
+   "divergence",
+   504
+  ],
+  [
+   "stoch_rsi",
+   477
+  ],
+  [
+   "breakout",
+   436
+  ],
+  [
+   "ma_cross",
+   430
+  ],
+  [
+   "log_corridor",
+   365
+  ],
+  [
+   "bollinger_squeeze",
+   309
+  ],
+  [
+   "macd",
+   290
+  ],
+  [
+   "hull_ma",
+   256
+  ],
+  [
+   "vcp",
+   251
+  ],
+  [
+   "buy_and_hold",
+   204
+  ],
+  [
+   "rsi2_trend",
+   202
+  ],
+  [
+   "opex_week",
+   128
+  ],
+  [
+   "martingale_dca",
+   64
+  ],
+  [
+   "volume_spike",
+   62
+  ],
+  [
+   "dead_cat",
+   52
+  ],
+  [
+   "aux_extreme",
+   52
+  ],
+  [
+   "lead_lag",
+   15
+  ],
+  [
+   "abnormal_fall_fx",
+   12
+  ],
+  [
+   "abnormal_drop",
+   3
+  ]
+ ],
+ "inventory_families": {
+  "ts_momentum": "trend",
+  "stretch_reversion": "value",
+  "low_vol_rank": "low_volatility",
+  "seasonality": "seasonality",
+  "rsi_reversion": "short_term_reversal",
+  "vrp_timing": "volatility_risk_premium",
+  "breakout": "breakout"
+ },
+ "inventory_families_judged": {
+  "ts_momentum": 527,
+  "stretch_reversion": 566,
+  "low_vol_rank": 0,
+  "seasonality": 524,
+  "rsi_reversion": 567,
+  "vrp_timing": 0,
+  "breakout": 436
+ },
+ "rows_covered_by_inventory": 2620,
+ "share": 0.3629
+}
