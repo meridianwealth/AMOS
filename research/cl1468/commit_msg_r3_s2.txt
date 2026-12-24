@@ -1,0 +1,5 @@
+R-CL1468-3 steps 1b and 2 (session A4, F118 / CL-1468): the J5 gate's own arms measured on the busy machine, gate unedited (research/cl1468/measure_r3.py, 30 reps x 15 s, busy share median 0.772). SHARED: 0 deferred, slowest publish 1.578 s against the 900 s need; plain way deferred on 30 of 30 reps (251); in_place fell back on 30 of 30. Today's 10x ratio red on 30 of 30 healthy reps (geomean 5.74, min 2.71; round 2 min 6.31). Step 2: six graded sources re-read from raw bytes (SRE book ch. 3, ch. 4, Workbook ch. 2, wrk2 README; Daly ICPE '20 and bheisler carried), Daly argues the other way. J5 and its gate unchanged. Research only.
+
+Tests: none run (research only).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

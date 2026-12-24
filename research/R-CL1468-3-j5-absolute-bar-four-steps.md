@@ -70,3 +70,77 @@ busy night by that record.
 **Owed next (step 1b):** a measuring script under `research/cl1468/` that runs the gate's own SHARED, plain and
 in_place arms on the live busy machine for N seeds and records per-publish latency, publishes, deferred and fell_back;
 then steps 2 (sources), 3 (options broken, recommendation with the numbers), 4 (pre-registration, gate, run).
+
+## 1b. Step 1 (returned to) — the gate's own arms, measured on the busy machine (derived from data)
+
+`research/cl1468/measure_r3.py` (committed with this section) runs the gate's three arms by import, unedited:
+SHARED (`mc_cl351_cache_pair_journal.arm_shared`), the plain way (`kill_trial.arm_contend_journal`, `defer`) and the
+broken fix (the same arm, `in_place`), 15 s each, wrapping only `durable_replace.write_texts` and
+`locked_append.pair_lock` to time each publish (latency = the writer's lock wait + its write; a deferred publish is
+counted as loss, never as a latency). **30 repetitions, 2026-12-23 23:40:21Z to 2026-12-24 00:02:46Z, on the live busy
+machine** (busy share over the SHARED arm: median 0.772). Raw: `research/cl1468/measure_r3_2026-12-24.txt` (one line
+per repetition), `research/cl1468/measure_r3_2026-12-24.json`.
+
+| Arm | Publishes per 15 s (min / median / max) | Deferred (reps with any; total) | Fell back in place (reps with any) | Slowest publish (worst rep / median rep) | p99 (median rep) | p50 (median rep) |
+|---|---|---|---|---|---|---|
+| SHARED (the build) | 38 / 70.5 / 103 | 0 of 30; 0 | 0 of 30 | 1.578 s / 0.969 s | 0.764 s | 0.118 s |
+| plain way | 8 / 12 / 14 | **30 of 30; 251** | 0 of 30 | 2.816 s / 1.787 s | 1.787 s | 1.413 s |
+| in_place (broken fix) | 15 / 21 / 27 | 0 of 30; 0 | **30 of 30** | 2.877 s / 1.185 s | 1.185 s | 0.601 s |
+
+**The ratio J5 gates on today (SHARED / plain publishes):** min 2.71, median 5.66, max 9.36, geomean 5.74; **30 of 30
+under 10x** (9 under 5x, 1 under 3x). Beside it, round 2 of R-CL1468-2 (30 control pairs, 2026-12-23 05:35Z-15:25Z,
+`research/cl1468/census_window_r2_2026-12-23.jsonl`): min 6.31, median 10.44, max 13.73, geomean 10.23, 0 deferred.
+So tonight's machine is busier than round 2's and the 10x bar is red on every repetition of a healthy build.
+
+What this shows against the need of step 1.3:
+
+- **Latency is three orders below the need.** The slowest of ~2,100 SHARED publishes took 1.578 s; the tightest reader
+  polls every 900 s. Even the broken arms' slowest (2.877 s) is far inside 900 s. A latency bound near the need cannot
+  tell the build from the plain way or the broken fix; only a bound near the readings could, and that is a throughput
+  bar again by another name.
+- **Loss separates them cleanly.** The plain way deferred on every repetition (251 deferrals); SHARED never did. The
+  broken fix never defers (it writes in place instead) and fell back on every repetition. So the readings that tell
+  the build from both broken arms are deferred and fell_back, not speed.
+- **The relative leg, read on two busy nights:** SHARED never fell below 2.71x the plain way in 60 readings (30 tonight,
+  30 in round 2). The fix undone puts SHARED's readers back to plain readers, which is the plain arm, ratio about 1x.
+- The writer is closed-loop (step 2, source 4): these latencies are a floor on what a scheduled publish would see, not a
+  ceiling. At 1.6 s against 900 s the under-report would have to exceed 500x to matter.
+
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, fetched and quoted in full text
+
+Found by a research-leg agent (2026-12-23), then **each re-read from its raw bytes** in the session scratchpad on
+2026-12-24 (addendum 1833), never committed; every quote below was found exactly in the raw text with tags stripped
+and whitespace collapsed. Grades: A peer-reviewed and replicated; B practitioner-measured, self-published (seller
+named); C marketing or anecdote; E worth pre-registering.
+
+| # | Grade | Source | Raw read (bytes, sha256) | Quote, exact | Bears on |
+|---|---|---|---|---|---|
+| 1 | B (Google, which sells cloud services; prescriptive, not a measurement) | Jones, Wilkes, Murphy & Smith, "Service Level Objectives", *Site Reliability Engineering* ch. 4, O'Reilly 2016, https://sre.google/sre-book/service-level-objectives/ | 67,930, 60851ff3487e | "Start by thinking about (or finding out!) what your users care about, not what you can measure."; "We generally prefer to work with percentiles rather than the mean"; "A simple average can obscure these tail latencies" | the bar from the readers' need (step 1.3), and a tail statistic, never the mean |
+| 2 | B (Google, as 1) | Alvidrez, "Embracing Risk", *Site Reliability Engineering* ch. 3, O'Reilly 2016, https://sre.google/sre-book/embracing-risk/ | 71,516, 5849644147f5 | "reliable enough, but no more reliable than it needs to be"; "explicitly align the risk taken by a given service with the risk the business is willing to bear" | against J5's 10x throughput, which measures far past any need; the margin is the owner's choice of risk |
+| 3 | B (Google, as 1) | Thurgood & Ferguson, "Implementing SLOs", *The Site Reliability Workbook* ch. 2, O'Reilly 2018, https://sre.google/workbook/implementing-slos/ | 104,090, 1b02c7f3f640 | "we advise against picking an SLO based upon current performance"; "the error budget is 100% minus the SLO"; "doesn't have to be correct" | **against a bar set from a measured baseline**, which is what the 10x ratio is; a first bar may be revised |
+| 4 | B (Tene was CTO of Azul Systems, which sells JVMs and latency tooling; demonstrated, not peer-reviewed) | Tene, wrk2 README, https://github.com/giltene/wrk2 (read as raw README.md) | 36,097, f87241d5c348 | "Coordinated Omission"; "Since each connection will only begin to send a request after receiving a response"; "coordinating with the server" | a closed-loop writer under-reports its tail: J5's writer is closed-loop, so the latency step 1b reads is a FLOOR on what a scheduled publish would see, stated with the figure |
+| 5 | A (peer-reviewed, NOT replicated; MongoDB staff, MongoDB sells a database) | Daly et al., change-point detection in CI, ICPE '20, https://ar5iv.labs.arxiv.org/html/2003.00584 (read in full in R-CL1468-2 s.2, row 2: 135,492, ed6d9b43593a) | carried | "Using a static threshold (e.g., 10%) led to a lot of alerts for changes on noisy tests" | **argues the other way**: any fixed bar on a noisy reading, absolute or relative, alarms falsely or misses; its remedy needs a run history, not a one-run gate |
+| 6 | C (one practitioner's runs; author of the free Criterion.rs, sells nothing) | bheisler, "Are Benchmarks From Cloud CI Services Reliable?", https://bheisler.github.io/post/benchmarking-in-the-cloud (read in full in R-CL1468-2 s.2, row 6: 31,171, 0606fdea0ff1) | carried | "differences of as much as 50% are fairly common with no change in the code at all" | the relative leg must stay light; not leaned on |
+
+**NOT USED** (full text not reached as text): Dean & Barroso, "The Tail at Scale", CACM 2013 (cacm.acm.org 403;
+barroso.org PDF not readable as text); Kalibera & Jones, ISMM 2013 (PDF streams not readable; DOI
+10.1145/2464157.2464160); Tene, "How NOT to Measure Latency", QCon SF 2015 (transcripts and slides 403; search snippets
+only, so its reported case for gating on the maximum is not cited). Asked for through amos-assistant only if step 3
+turns on them (addendum 1833).
+
+### 2.1 What the sources add to steps 1 and 1b
+
+- Sources 1-3 support the ruling's shape: a bar from what the readers need (step 1.3's 900 s), not from a baseline.
+  Source 3 argues directly against a bar taken from current performance, which is what a 10x ratio of two measured
+  arms is.
+- Source 1 prefers a percentile to the mean. The estate's need is a bound that EVERY publish meets (a reader polling at
+  900 s misses its window on the one publish that is late), so the step-3 options read the MAXIMUM beside a high
+  percentile; Tene's case for the maximum is not citable here (NOT USED), so that choice is ours, chosen a priori from
+  step 1.3, not sourced.
+- Source 4: the arms' writer is closed-loop, so a measured latency is a floor, not a ceiling. With the need at 900 s
+  and the readings in step 1b, how large the under-report could be bears on the margin, and is stated there.
+- Source 5 argues against any fixed bar on a noisy reading; no source gives a margin number. Every margin in step 3 is
+  derived from data (step 1b, the busy machine) or chosen a priori, and says which.
