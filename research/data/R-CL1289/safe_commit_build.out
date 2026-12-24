@@ -1,0 +1,26 @@
+base: e37086e0d (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 869a2ce7a
+  adaptive_apex/series/alignment.py  +53 -2  from worktree  touches AlignmentUnordered, latest_visible_bar, visible_bars  [new: AlignmentUnordered]
+    bytes 6,858 -> 9,570, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1289-alignment-chronology.md  +126 -0  from worktree
+    bytes 0 -> 8,755, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1289/focused.txt  +9 -0  from worktree
+    bytes 0 -> 566, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1289/plants_after_fix.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1289/plants_on_head_e37086e0.txt  +7 -0  from worktree
+    bytes 0 -> 644, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F253-reclose/safe_commit_addendum.out  +15 -0  from worktree
+    bytes 0 -> 1,122, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1289_alignment_order.py  +135 -0  from worktree  touches <docstring>, <imports>, _prov, test_a_backward_step_among_bars_not_yet_visible_still_refuses, test_an_identical_repeat_is_tolerated_and_is_one_bar, test_backward_is_judged_on_CLOSE_time_under_the_open_convention, test_nothing_visible_is_still_none_not_a_refusal, test_plant_FP33_unordered_input_never_yields_the_older_bar, test_plant_conflicting_bars_at_the_newest_close_refuse, test_the_refusal_is_an_AlignmentUndeterminable, test_the_refusal_names_the_series_the_index_and_both_closes, test_twin_FP33_the_same_bars_in_order_yield_the_newest, test_twin_a_conflict_older_than_the_newest_close_is_not_this_helpers_call, test_visible_bars_refuses_a_backward_step_too  [new: <docstring>, <imports>, _prov, test_a_backward_step_among_bars_not_yet_visible_still_refuses, test_an_identical_repeat_is_tolerated_and_is_one_bar, test_backward_is_judged_on_CLOSE_time_under_the_open_convention, test_nothing_visible_is_still_none_not_a_refusal, test_plant_FP33_unordered_input_never_yields_the_older_bar, test_plant_conflicting_bars_at_the_newest_close_refuse, test_the_refusal_is_an_AlignmentUndeterminable, test_the_refusal_names_the_series_the_index_and_both_closes, test_twin_FP33_the_same_bars_in_order_yield_the_newest, test_twin_a_conflict_older_than_the_newest_close_is_not_this_helpers_call, test_visible_bars_refuses_a_backward_step_too]
+    bytes 0 -> 6,383, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 3 module(s), 16.2 s
+COMMITTED ed58615938c74483d5dc34cd4a0db2ccbe8a78d3 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to ed5861593
+  shared tree adaptive_apex/series/alignment.py: MERGED
+  shared tree research/R-CL1289-alignment-chronology.md: CREATED
+  shared tree research/data/R-CL1289/focused.txt: CREATED
+  shared tree research/data/R-CL1289/plants_after_fix.txt: CREATED
+  shared tree research/data/R-CL1289/plants_on_head_e37086e0.txt: CREATED
+  shared tree research/data/R-F253-reclose/safe_commit_addendum.out: CREATED
+  shared tree tests/test_cl1289_alignment_order.py: CREATED

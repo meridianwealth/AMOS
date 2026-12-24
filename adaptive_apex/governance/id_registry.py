@@ -3751,6 +3751,9 @@ CL_DISPOSITION: dict = {
     # F290 (session A15): CL-1235 built 3cc8c1f0 (addendum 2049), forward_intake.max_drawdown reads a path to zero
     # or below as the loss it is
     "1235": FOLDED_DONE,
+    # F299 (session A7): CL-1289 built ed586159, the alignment rule's window refuses a series whose bar closes step
+    # backward, and latest_visible_bar refuses two different bars at the newest close
+    "1289": FOLDED_DONE,
 }
 
 
