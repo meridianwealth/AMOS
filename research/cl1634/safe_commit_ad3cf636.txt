@@ -1,0 +1,48 @@
+base: dd7a38ef8 (the HEAD your claim recorded)
+  landing turn WAIT A13 safe_commit: 30 s; held by pid 49972 A14 safe_commit since 2026-12-24T04:41:40Z
+  landing turn TAKEN after 60 s
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 55d5636bf, re-applied onto the line's 97382c916 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 97382c916
+  MILESTONE_LEDGER.md  +21 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-s7vzky0q\ledger-rebased
+    bytes 13,353,786 -> 13,358,065, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/commit_guard.py  +69 -7  from worktree  touches _blame_ranges, module::BLAME_RANGES_PER_CALL, module::MAX_HUNKS, revert_evidence  [new: _blame_ranges, module::BLAME_RANGES_PER_CALL]
+    bytes 56,376 -> 59,582, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/fix_blast/2026-12-24_cc19a857-wt.json  +315 -0  from worktree
+    bytes 0 -> 17,653, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1634-one-blame-per-file.md  +189 -0  from worktree
+    bytes 0 -> 11,840, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/_cg_head_dd7a38ef8.py.txt  +1160 -0  from worktree
+    bytes 0 -> 56,376, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/blast.txt  +6 -0  from worktree
+    bytes 0 -> 16,148, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/focused_build.txt  +231 -0  from worktree
+    bytes 0 -> 15,072, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/focused_rerun_4.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/plants_on_head_dd7a38ef8.txt  +16 -0  from worktree
+    bytes 0 -> 1,136, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/replay_41616521_new.txt  +1 -0  from worktree
+    bytes 0 -> 89, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/replay_41616521_old.txt  +1 -0  from worktree
+    bytes 0 -> 91, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1634/replay_landing.py  +41 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::CG, module::PATH, module::VAULT, module::calls, module::dt, module::parent, module::real, module::t, old_module  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::CG, module::PATH, module::VAULT, module::calls, module::dt, module::parent, module::real, module::t, old_module]
+    bytes 0 -> 1,932, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1634_one_blame_per_file.py  +129 -0  from worktree  touches <docstring>, <imports>, _count_blames, _history, git, module::OLD, module::PEER, repo, test_p1_three_hunks_make_one_blame_call, test_p2_a_revert_past_the_sixtieth_hunk_is_seen, test_t1_each_hunk_names_the_commits_its_own_blame_names, test_t2_seventy_honest_hunks_land_clean_and_whole, write  [new: <docstring>, <imports>, _count_blames, _history, git, module::OLD, module::PEER, repo, test_p1_three_hunks_make_one_blame_call, test_p2_a_revert_past_the_sixtieth_hunk_is_seen, test_t1_each_hunk_names_the_commits_its_own_blame_names, test_t2_seventy_honest_hunks_land_clean_and_whole, write]
+    bytes 0 -> 5,607, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 6 module(s), 38.8 s
+COMMITTED ad3cf63628d8b99f59d60ff5db64c79914c72f9d on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to ad3cf6362
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/commit_guard.py: MERGED
+  shared tree artifacts/fix_blast/2026-12-24_cc19a857-wt.json: CREATED
+  shared tree research/R-CL1634-one-blame-per-file.md: CREATED
+  shared tree research/cl1634/_cg_head_dd7a38ef8.py.txt: CREATED
+  shared tree research/cl1634/blast.txt: CREATED
+  shared tree research/cl1634/focused_build.txt: CREATED
+  shared tree research/cl1634/focused_rerun_4.txt: CREATED
+  shared tree research/cl1634/plants_on_head_dd7a38ef8.txt: CREATED
+  shared tree research/cl1634/replay_41616521_new.txt: CREATED
+  shared tree research/cl1634/replay_41616521_old.txt: CREATED
+  shared tree research/cl1634/replay_landing.py: CREATED
+  shared tree tests/test_cl1634_one_blame_per_file.py: CREATED
