@@ -393,3 +393,82 @@ step 3 uses S1 only for its EXCLUSION of adaptive allocation, which the re-fetch
 **Recommendation, restated after the results: adopt R with rho_min = 1.5 and fresh evidence for each
 step, judge reach reported only.** The run does not change step 3's choice of engine. It adds point 3
 and the plain figure that today's find rate, not the rule, keeps the split at 65/35.
+
+## 6. Pre-registration of the ruled variant: fresh evidence for each tier step (session A2, 2026-12-24)
+
+*Committed alone, before its gate and any run. Hussain ruled R-CL1652-2 in ledger addendum 2048: R
+adopted ("proposal accepted"), rho_min "start with 1.25", fresh evidence for each tier step ("B"), and
+the judge-reach read reported only ("yes"). The addendum's LEFTOVERS line owes this registration and
+one run before R is built.*
+
+**The variant, R-B.** Two products, never one doing both jobs.
+- **The step product.** It starts empty when the control enters a tier: at the start, and again after
+  every step. It takes the finds made at that tier only. When `meets(1.25)` holds on it, the control
+  steps down one tier (0.35, 0.20, 0.10, 0.05) and the step product restarts empty. Each step spends
+  its own 0.025 (threshold 1 / 0.025 = 40 on a fresh product). The floor is 0.05. Below the floor
+  needs Hussain's ruling (step 3, point 4).
+- **The standing product.** It is never restarted and takes every find. WORKS, HARMS and
+  below-expectation (`below(1.25)`) are read on it, as in section 4. HARMS and below-expectation go to
+  Hussain and move no tier.
+- **The engine** is section 4's, unchanged: `find_factor`, `EProcess` and the grid
+  (`RHO_GRID = (1.5, 2, 3, 5, 10)`; `meets(1.25)` mixes the tracked points above 1.25 against 1.25).
+  rho_min = 1.25 is Hussain's (addendum 2048). Everything else was chosen a priori in sections 3 and 4.
+- **The learned share s for a find, live.** s is the learned share of the tagged looks in the find's
+  own sweep. A sweep's allocation is fixed by its plan before any of its outcomes. Each find's arm,
+  given the looks, is then exact under equal per-look rates. In the gate, s is the week's share, as in
+  section 4. *Stated limit:* finds in one sweep are drawn without replacement from its looks
+  (hypergeometric, not binomial). At about one find a week among thousands of looks the gap is below
+  anything the gate can see. It is stated, not simulated.
+
+**Gate.** `scripts/mc_r_cl1652_2_restart.py`, committed alone after this section and before any
+counted run. It imports section 4's gate `scripts/mc_r_cl1652_2_tier.py` (blob 9c8cedda, pinned: the
+run refuses if the blob differs) for `find_factor`, `EProcess`, `poisson`, `rho_at`, `TIERS` and
+`ALPHA_SIDE`. Its own code is only the restart loop.
+
+**World.** Section 4's world: 156 weeks, 2,000 replicates a cell, lambda 0.222 and 1.15 (D), rho in
+{1, 1.25, 1.5, 2, 3, 5, 10} and Wr (E). rho 1.25 is added because it is the null boundary of the
+step test.
+
+**Arms.**
+- **R-B**, as above, with R's tiers. Under W0 it also runs with section 4's adversarial shares (0.95
+  if the newest find was learned, else 0.65).
+- **R-A (the RED)**: section 4's carried-over rule, `next_tier` on one product, at rho_min 1.25.
+- **Fixed-tier starts (validity of each step).** Under rho 1 and rho 1.25, the step product is started
+  fresh at each tier's share (s = 0.65, 0.80, 0.90, 0.95), held there for 156 weeks, and read every
+  week.
+
+**Criteria, fixed now.** The bound is 0.025 + 3 standard errors at 2,000 replicates = 0.0355, as in
+section 4.
+- **(a) REQUIRED, every seed and both lambdas.**
+  - (a1) At each fixed-tier start, under rho 1 and under rho 1.25, the share of replicates where the
+    step product ever meets(1.25) is at most 0.0355. This says each step spends at most its 0.025,
+    at every tier's share.
+  - (a2) Under W0, with R-B's tiers and with the adversarial shares, the standing product's WORKS
+    and HARMS shares are each at most 0.0355. R-B's share of replicates taking any step is also at
+    most 0.0355.
+- **(b) THE RED, every seed.** At lambda 1.15 and rho 5, among R-A's replicates that step at all,
+  more than 0.5 reach the floor within 4 weeks of their first step. This is the carry-over that B was
+  ruled to remove. If the gate cannot see it, the gate cannot tell the two rules apart, and the run
+  is void.
+- **(c) REPORTED, not pass or fail.** For R-B at each (lambda, rho):
+  - P(first step by weeks 52, 104 and 156), and the median weeks of the first and second steps;
+  - the distribution of the final tier, and the mean control share over three years;
+  - the same figures for R-A at 1.25, beside them.
+  - Under Wr: P(HARMS by week 104), and the share of replicates that stepped down in the first year.
+- **Outcome.** PASS if (a) holds on every seed and (b) is caught on every seed. VOID if (b) is not
+  caught. FAIL otherwise. On FAIL, R-B is not built and the note returns to step 3, with Hussain told.
+
+**Seeds.** Fixed 1652 and 2039, and fresh = the run day as YYYYMMDD. One counted run. A crash-only
+smoke on seed 0 with 20 replicates may come first, and is stated if run.
+
+**What is built if it passes (addendum 2048's build, stated now so the run cannot shape it).** In
+`adaptive_apex/health/learning_control.py`:
+- section 4's `find_factor`, `EProcess` and `next_tier`, moved unchanged, with a test pinning them
+  against the gate's copies;
+- R-B's tier state, recomputed from the creation progress record alone (no new store: each tagged row
+  carries its arm, c and sweep);
+- the weekly report's verdict fields from the standing product;
+- the judge-reach read on the same engine, reported only.
+
+The sweep then reads its control share from that tier state, in place of the constant
+`hunt_allocation.CONTROL_SHARE`. Live behaviour changes only at the next adopted release (CL-244).
