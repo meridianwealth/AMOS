@@ -4530,6 +4530,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the screen's calibrated p carries no Monte Carlo band or seed rerun
     # (F302 residual of CL-1309)
     "CL-1695": "K00:design",
+    # release replay lists split leg keys on | not ::, naming ids no strategy
+    # has
+    "CL-1696": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1,0 +1,111 @@
+{
+ "backtest": {
+  "abnormal_drop": {
+   "digest": "3c813fce71db0d35",
+   "n": 448,
+   "trades": 92
+  },
+  "abnormal_fall_fx": {
+   "digest": "6313e1d0266cc608",
+   "n": 448,
+   "trades": 24
+  },
+  "abnormal_rise_fx": {
+   "digest": "87006169fb4d8c5d",
+   "n": 448,
+   "trades": 25
+  },
+  "bollinger_squeeze": {
+   "digest": "ee2716974a382b6b",
+   "n": 448,
+   "trades": 24
+  },
+  "breakout": {
+   "digest": "155bd26fb6bf15dc",
+   "n": 448,
+   "trades": 151
+  },
+  "dead_cat": {
+   "digest": "889645861144a321",
+   "n": 448,
+   "trades": 21
+  },
+  "divergence": {
+   "digest": "320ad51630a699d9",
+   "n": 448,
+   "trades": 163
+  },
+  "hull_ma": {
+   "digest": "51abe2e4c5743f91",
+   "n": 448,
+   "trades": 224
+  },
+  "ma_cross": {
+   "digest": "85f0353bce874b85",
+   "n": 448,
+   "trades": 112
+  },
+  "ma_crossover": {
+   "digest": "ce41e06a557f7797",
+   "n": 448,
+   "trades": 132
+  },
+  "macd": {
+   "digest": "4935d5377ad99ef2",
+   "n": 448,
+   "trades": 246
+  },
+  "martingale_dca": {
+   "digest": "a506486fd4548d79",
+   "n": 448,
+   "trades": 448
+  },
+  "rsi2_trend": {
+   "digest": "c23299b2eeba2561",
+   "n": 448,
+   "trades": 45
+  },
+  "rsi_reversion": {
+   "digest": "5d332cf65807ccdd",
+   "n": 448,
+   "trades": 337
+  },
+  "stoch_rsi": {
+   "digest": "5b082ea96f4c5065",
+   "n": 448,
+   "trades": 220
+  },
+  "stretch_reversion": {
+   "digest": "0426cfece63fe589",
+   "n": 448,
+   "trades": 195
+  },
+  "ts_momentum": {
+   "digest": "0900a8ff758d4a4f",
+   "n": 448,
+   "trades": 14
+  },
+  "vcp": {
+   "digest": "68cd284777515a60",
+   "n": 448,
+   "trades": 19
+  }
+ },
+ "paper": {
+  "breakout": {
+   "equity": "0x1.0bd4cc58d53a5p+0",
+   "path_digest": "53efe61a056540a0",
+   "trades": 4
+  },
+  "macd": {
+   "equity": "0x1.07522f5a78468p+0",
+   "path_digest": "cb77157fe42d1080",
+   "trades": 6
+  },
+  "rsi_reversion": {
+   "equity": "0x1.96bec1b41fe67p-1",
+   "path_digest": "1f89b4c3ebaa6e8a",
+   "trades": 4
+  }
+ }
+}

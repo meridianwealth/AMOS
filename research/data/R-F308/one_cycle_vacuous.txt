@@ -1,0 +1,9 @@
+F308 / CL-1323, the obvious e2e test (ONE tester cycle) run first, 2026-12-24, session A9:
+the real T1 station wrote its telemetry and the real forward intake read it, but EMITTED nothing:
+  forward_learning.intake = {'emitted': 0, 'already_present': 0,
+    'deferred': {'S-F308': 'running_score_fell underivable: 1 scored periods < 10'}, ...}
+Second attempt, twelve cycles from bar 600: still deferred,
+    'deferred': {'S-F308': 'running_score_fell underivable: declared absence (13A)'}
+(T1 scores a period only past 20 bars: paper_running_score's floor).
+A one-cycle test would have asserted on a stage that never emits; the test runs twelve cycles
+from 30 bars after admission (ADMIT_AT 500), and its first-cycle assertion names the deferral.

@@ -374,6 +374,20 @@ def _trim(not_passed: Mapping[str, Mapping]) -> Dict[str, dict]:
             for k, v in sorted(not_passed.items()) if v.get("outcome") in ("failed", "error")}
 
 
+def _replay_counts(replay: Mapping) -> Optional[Dict[str, int]]:
+    """F308 / CL-1322: the replay's legs by status (`window_restart.diff_replays`'
+    CHANGED / UNCHANGED / UNMEASURED) and their total; None where the replay ran
+    no legs at all (UNRUN, NONE, FAILED). A RECORD: no verdict reads it."""
+    legs = replay.get("legs")
+    if not isinstance(legs, Mapping):
+        return None
+    out = {"measured": len(legs), "CHANGED": 0, "UNCHANGED": 0, "UNMEASURED": 0}
+    for v in legs.values():
+        st = (v or {}).get("status")
+        out[st if st in out else "UNMEASURED"] += 1
+    return out
+
+
 def gate_record(*, commit: str, tree: str, base: Optional[str], sealed: Mapping,
                 mc: Mapping, replay: Mapping, carried: Sequence[dict],
                 attributions: Optional[Mapping[str, List[str]]] = None) -> dict:
@@ -406,7 +420,11 @@ def gate_record(*, commit: str, tree: str, base: Optional[str], sealed: Mapping,
                "history": (lambda h: None if h is None else {
                    k: h.get(k) for k in ("commit", "clean", "error") if k in h})(mc.get("history"))},
         "replay": {"status": replay.get("status"), "against": replay.get("against"),
-                   "changed": sorted(replay.get("changed") or {})},
+                   "changed": sorted(replay.get("changed") or {}),
+                   # F308 / CL-1322: what the replay MEASURED, so `changed: []` over no legs
+                   # reads differently from `changed: []` over every leg (all 42 failed
+                   # promotions to 2026-12-24 carried `changed: []` with no count)
+                   "legs": _replay_counts(replay)},
         "carried": [{"node": e.get("node"), "fault": e.get("fault")} for e in carried],
         "attributions": {k: sorted(v) for k, v in sorted((attributions or {}).items())},
     }

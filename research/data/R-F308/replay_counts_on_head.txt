@@ -1,0 +1,2 @@
+HEAD f43cee9f9 promotion.gate_record replay block: {'status': 'RUN', 'against': 'r1', 'changed': []}
+legs count recorded on HEAD: False

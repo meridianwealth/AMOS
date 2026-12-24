@@ -1,0 +1,11 @@
+breakout             trades=12 eq=1.0042150661816034 P1=ok P2=ok path=299
+ma_cross             trades=2 eq=0.9396136588950307 P1=ok P2=ok path=299
+ma_crossover         trades=2 eq=0.7623157104127078 P1=ok P2=ok path=299
+macd                 trades=22 eq=1.1763217097609144 P1=ok P2=ok path=299
+rsi_reversion        trades=6 eq=0.8398781513107216 P1=ok P2=ok path=299
+ts_momentum          trades=4 eq=0.9520506200475148 P1=ok P2=ok path=299
+stretch_reversion    trades=12 eq=0.8201152694015019 P1=ok P2=ok path=299
+hull_ma              trades=36 eq=0.8506648420942187 P1=ok P2=ok path=299
+bollinger_squeeze    trades=4 eq=0.9388418939630936 P1=ok P2=ok path=299
+dead_cat             trades=0 eq=1.0 P1=ok P2=ok path=299
+martingale_dca       trades=98 eq=0.6914611893800885 P1=ok P2=ok path=299
