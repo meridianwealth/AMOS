@@ -3770,6 +3770,9 @@ CL_DISPOSITION: dict = {
     # implemented value), and switch_census lists every code-level switch
     "1233": FOLDED_DONE,
     "1325": FOLDED_DONE,
+    # F296 (session A7): CL-1286 built b7070901, tools/close_queue.py status and report are reads (neither starts the
+    # close runner); the runner's state is read from its stamp and the new `start` verb is the named act
+    "1286": FOLDED_DONE,
 }
 
 

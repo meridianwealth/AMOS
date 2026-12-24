@@ -3163,6 +3163,7 @@ FOLDED_CL_IDS = frozenset({
     "1696",  # FOLDED_DONE - the release replay's unchanged and unmeasured lists name strategies, not leg keys (F16, 28a82827, addendum 2066)
     "1233",  # FOLDED_DONE - a config key no code reads is legal only at the value the code implements (F288, f322a558)
     "1325",  # FOLDED_DONE - the decision configuration is validated against a declared schema; code switches are censused (F288, f322a558, d02565f2)
+    "1286",  # FOLDED_DONE - close_queue.py status and report are reads; starting the runner is the named `start` act (F296, b7070901)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -1,0 +1,38 @@
+base: 671a06dc9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over e632fa4d5
+  adaptive_apex/governance/close_queue.py  +2 -1  from worktree  touches tick
+    bytes 42,531 -> 42,613, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1286-status-read-only.md  +156 -0  from worktree
+    bytes 0 -> 13,496, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/measure_queue.py  +17 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::active, module::by, module::jobs, module::live, module::stamp  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::active, module::by, module::jobs, module::live, module::stamp]
+    bytes 0 -> 930, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/measure_queue.txt  +5 -0  from worktree
+    bytes 0 -> 315, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/plants_on_head.txt  +22 -0  from worktree
+    bytes 0 -> 2,225, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/restart_paths.py  +12 -0  from worktree  touches <docstring>, <imports>, calls, module::<for>, module::fns, module::src, module::starters, module::tree  [new: <docstring>, <imports>, calls, module::<for>, module::fns, module::src, module::starters, module::tree]
+    bytes 0 -> 727, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/restart_paths.txt  +17 -0  from worktree
+    bytes 0 -> 552, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/safe_commit_add2067.out  +10 -0  from worktree
+    bytes 0 -> 691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/safe_commit_census.out  +50 -0  from worktree
+    bytes 0 -> 3,778, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1286_close_queue_read_only.py  +175 -0  from worktree  touches <docstring>, <imports>, _done_red, _files, _queued, _rec, _status, launched, module::NODE, test_an_unreadable_stamp_reads_as_unknown_never_as_up, test_report_ack_writes_the_relay_and_the_peer_draft_and_still_starts_nothing, test_report_never_starts_the_runner_while_work_waits_and_the_lock_is_free, test_report_without_ack_names_the_peer_draft_it_has_not_written, test_start_starts_nothing_when_no_work_waits, test_start_starts_nothing_while_a_runner_holds_the_lock, test_start_starts_the_runner_when_work_waits_and_the_lock_is_free, test_status_and_report_write_no_file_at_all, test_status_help_and_the_module_doc_say_it_is_a_read, test_status_names_a_down_runner_with_work_waiting_and_the_act_that_starts_it, test_status_never_starts_the_runner_while_work_waits_and_the_lock_is_free, test_status_reads_a_live_stamped_runner_as_up, test_status_reads_a_stale_stamp_as_down_and_an_empty_queue_as_idle, test_the_runner_handover_failure_names_the_acts_that_start_one_not_any_command, test_wait_still_starts_a_runner_for_waiting_work  [new: <docstring>, <imports>, _done_red, _files, _queued, _rec, _status, launched, module::NODE, test_an_unreadable_stamp_reads_as_unknown_never_as_up, test_report_ack_writes_the_relay_and_the_peer_draft_and_still_starts_nothing, test_report_never_starts_the_runner_while_work_waits_and_the_lock_is_free, test_report_without_ack_names_the_peer_draft_it_has_not_written, test_start_starts_nothing_when_no_work_waits, test_start_starts_nothing_while_a_runner_holds_the_lock, test_start_starts_the_runner_when_work_waits_and_the_lock_is_free, test_status_and_report_write_no_file_at_all, test_status_help_and_the_module_doc_say_it_is_a_read, test_status_names_a_down_runner_with_work_waiting_and_the_act_that_starts_it, test_status_never_starts_the_runner_while_work_waits_and_the_lock_is_free, test_status_reads_a_live_stamped_runner_as_up, test_status_reads_a_stale_stamp_as_down_and_an_empty_queue_as_idle, test_the_runner_handover_failure_names_the_acts_that_start_one_not_any_command, test_wait_still_starts_a_runner_for_waiting_work]
+    bytes 0 -> 7,057, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/close_queue.py  +93 -20  from worktree  touches <docstring>, _pid_alive, cmd_report, cmd_start, cmd_status, main, peer_drafts, process_alive, run_runner, runner_line, runner_state  [new: _pid_alive, cmd_start, runner_line, runner_state]
+    bytes 47,680 -> 52,223, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 11 module(s), 14.2 s
+COMMITTED b707090176a2d4ccf3b4099e7b5f63839f2bd0ed on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to b70709017
+  shared tree adaptive_apex/governance/close_queue.py: MERGED
+  shared tree research/R-CL1286-status-read-only.md: CREATED
+  shared tree research/data/R-CL1286/measure_queue.py: CREATED
+  shared tree research/data/R-CL1286/measure_queue.txt: CREATED
+  shared tree research/data/R-CL1286/plants_on_head.txt: CREATED
+  shared tree research/data/R-CL1286/restart_paths.py: CREATED
+  shared tree research/data/R-CL1286/restart_paths.txt: CREATED
+  shared tree research/data/R-F288/safe_commit_add2067.out: CREATED
+  shared tree research/data/R-F288/safe_commit_census.out: CREATED
+  shared tree tests/test_cl1286_close_queue_read_only.py: CREATED
+  shared tree tools/close_queue.py: MERGED
