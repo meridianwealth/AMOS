@@ -135702,3 +135702,38 @@ LEFTOVERS:
 - `LIMIT — the checking interpreter is trusted (Thompson 1984); the base interpreter's stdlib caches are outside both trees, and F108's interpreter digest is their witness`
 
 FILES. `adaptive_apex/governance/release.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/reporting/l_emitter.py`, `adaptive_apex/health/environment_pins.py`, `tools/release.py`; `tests/test_f108_charter_pin_and_bytecode.py`; `research/R-F108-charter-pin-and-bytecode.md`, `research/data/R-F108/`. Vault `05-build/open-items.md` CL-1243 and CL-1355 cells, 953663a2. This addendum.
+
+## Addendum 2069 — F296 / CL-1286 BUILT at b7070901 (fold 2164571d, vault 3b9280bc): `tools/close_queue.py status` and `report` are READS, the runner's state is read from its stamp, and starting the runner is the named act `start` (session A7, worktree wt-A7; 2026-12-24)
+
+**Context.** Session A7, F296-READ-COMMAND-STARTS-RUNNER, dispatched from batch B-2026-12-24a. `scripts/fix_loop.py take CL-1286` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row, so the note carries the drill. Note `research/R-CL1286-status-read-only.md`.
+
+**THE GAP (R3).** No command could read the close queue without acting on it, and no named act could start the runner. `cmd_status` and `cmd_report` both opened with `ensure_runner(live)`. That call launches `close_queue.py run` hidden on the main tree whenever a close is QUEUED or RUNNING and the runner lock is free. `report` also wrote peer-draft files without `--ack`. The side effect was designed: the tool's docstring said *"Every command but `cancel` starts the runner if work is waiting and none is alive, which is how the queue recovers after a machine stop"*. The estate's own lines meanwhile send sessions to `status` to READ failing checks. R4 clause (a): the two owners contradict each other, and that contradiction is the finding.
+
+**BUILT.**
+- `tools/close_queue.py` `cmd_status`, `cmd_report`: no `ensure_runner`. `report` writes nothing without `--ack`. A peer draft that is not yet on disk is named as written by the relay, and `--ack` writes it. Both print `runner_line`.
+- `runner_state` / `runner_line` (new) read the record and the CL-676 runner stamp only. They take no lock, so a read never races a starting runner. The states are UP (the stamped pid is alive under its create time, via `_pid_alive`, the reading `process_alive` now delegates to), IDLE, DOWN (work waits, no runner alive, with the start command printed) and UNKNOWN (an unreadable stamp, never read as UP).
+- `cmd_start` (new verb `start`): the one typed act that starts the runner. It says which outcome it hit: started, nothing waits, or lock held.
+- The runner handover's failure line, both docstrings (the tool's, and `governance/close_queue.py`'s stale-close note) and the help texts no longer say "the next command starts one". Recovery stays automatic through `submit`, `wait` (the assistant's armed waiter, on every poll) and the handover.
+
+**What the mechanism does that the check does not require:** the check asks only that a read start nothing. The mechanism also tells a reader that a queue is stranded and names the act that clears it. It reads liveness from the heartbeat-style stamp, not a lock probe. It gives the start its own verb with a stated outcome, and it removes every line in the estate that still promised a restart from any command.
+
+**MEASURED (derived from data, read-only, `research/data/R-CL1286/measure_queue.py`, output `measure_queue.txt`).** The live close record holds CANCELED 320, DONE 235, QUEUED 178 and RUNNING 2. So any status call with the lock free would have started a runner. The record does not say which command started a runner, so the number of starts that came from reads cannot be measured. This is a declared absence and places no bound on that number. Restart paths by ast (`restart_paths.txt`): on HEAD, submit, status, report and wait could start the runner. After the build, submit, wait and start can.
+
+**Research.** Note section 7, both sources read in full. RFC 9110 §9.2.1 (A): a safe method's client *"does not request, and does not expect, any state change"*, and an unsafe action reachable from a safe request *"MUST"* be disabled. Logging is the scoped exception. Candea & Fox, *Crash-Only Software*, HotOS 2003 (A; follow-up replication by the same group, a scope noted), argues the other way: restart should be automatic and cheap. Its trigger is still a named recovery agent the caller *reports to*, not the caller (§3.2), and liveness comes from heartbeats (§4). Reconciled: recovery stays automatic in the acts and the standing waiter, never in a read.
+
+**Classification.** Engineering. No money, venue order, universe or compliance change, and no new number (the 2 s create-time tolerance is `process_alive`'s existing one). No settled ruling is reopened: F140 / CL-572's submit-and-detach stands, and recovery after a stop stays automatic.
+
+**SUITE.** `tests/test_cl1286_close_queue_read_only.py` 15 collected, 15 passed. On 671a06dc, 14 FAILED and 1 passed, the `wait` twin that must stay green (`research/data/R-CL1286/plants_on_head.txt`). Close-queue focused set, the ten test files that exercise `tools/close_queue.py`: 239 collected, 239 passed. `tests/test_one_register.py` 20 collected, 20 passed (`one_register.txt`).
+
+**LEARN.** None of mine: the row was routed, differentiated and built in order. One trap is recorded for the next builder. A vault `--blob` landing that CHANGES a row is refused (*"the blob drops 1 line(s) that HEAD AND the working tree both carry"*) until the working copy carries the same edit, which the guard reads as intent. The edit was made there first, through `durable_replace`, and the row was then counted once.
+
+**LIMITS.**
+- A runner whose stamp write failed reads DOWN or UNKNOWN while it runs. `start` then answers "a runner already holds the lock". The state line errs toward "check" and never toward "up".
+- A stranded queue with no waiter armed and no submit now waits for a typed `start`, where before any read started it. That is the design: `status` names the strand.
+- `report` without `--ack` no longer writes peer drafts. `wait`, the assistant's usual route, still writes them.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `tools/close_queue.py` (`cmd_status`, `cmd_report`, `peer_drafts`, `process_alive`, `run_runner`, `main`, the docstring; new `_pid_alive`, `runner_state`, `runner_line`, `cmd_start`); `adaptive_apex/governance/close_queue.py` (one docstring line); `tests/test_cl1286_close_queue_read_only.py` (new); `research/R-CL1286-status-read-only.md` (new); `research/data/R-CL1286/` (measure_queue.py, measure_queue.txt, plants_on_head.txt, restart_paths.py, restart_paths.txt, one_register.txt, safe_commit outputs); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold); vault `05-build/open-items.md` (CL-1286 FIXED, 3b9280bc); `MILESTONE_LEDGER.md` (this addendum).

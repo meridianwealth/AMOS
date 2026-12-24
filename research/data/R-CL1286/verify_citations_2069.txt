@@ -1,0 +1,28 @@
+
+Addendum 2069 — VERIFIED
+  ## Addendum 2069 — F296 / CL-1286 BUILT at b7070901 (fold 2164571d, vault 3b9280bc): `tools/close_qu
+  code files named (5):
+      tools/close_queue.py
+      adaptive_apex/governance/close_queue.py
+      tests/test_cl1286_close_queue_read_only.py
+      tests/test_one_register.py
+      adaptive_apex/governance/id_registry.py
+      EVIDENCE  research/data/R-CL1286/measure_queue.py  (tracked, outside the code roots)
+  quoted spans considered: 45
+  VERIFIED (11):
+      tests/test_cl1286_close_queue_read_only.py
+        the next command starts one
+      tools/close_queue.py
+        a runner already holds the lock
+      tools/close_queue.py
+        tools/close_queue.py status
+      tests/test_cl1286_close_queue_read_only.py
+        research/R-CL1286-status-read-only.md
+      tools/close_queue.py
+        tools/close_queue.py
+      tools/close_queue.py
+        ensure_runner
+      tools/close_queue.py
+        runner_state
+      tools/close_queue.py
+        governance/close_queue.py
