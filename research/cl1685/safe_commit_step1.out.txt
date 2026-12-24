@@ -1,0 +1,18 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ad3ba5f6d
+  research/R-CL1685-1-decay-root-four-steps.md  +99 -0  from worktree
+    bytes 0 -> 6,663, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1680/safe_commit_fold.out.txt  +10 -0  from worktree
+    bytes 0 -> 765, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/measure_reach.py  +29 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::covered, module::fam, module::kk, module::root, module::total  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::covered, module::fam, module::kk, module::root, module::total]
+    bytes 0 -> 1,273, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/reach_2026-12-24.json  +122 -0  from worktree
+    bytes 0 -> 1,369, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  ask readiness, research/R-CL1685-1-decay-root-four-steps.md's step headings as they land (tools/ask_readiness.py):
+    step 1: read ('1. Step 1 — each option broken alone on the stores')
+    NOT READ as step 2: 'Left open for the sources (step 2)': begin the heading with 'Step 2' (after any section number or row id) in THIS commit; the step is dated by the commit its heading lands in
+COMMITTED ca58ad11dc634393de66f535a1f81df94d9bd533 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to ca58ad11d
+  shared tree research/R-CL1685-1-decay-root-four-steps.md: CREATED
+  shared tree research/cl1680/safe_commit_fold.out.txt: CREATED
+  shared tree research/cl1685/measure_reach.py: CREATED
+  shared tree research/cl1685/reach_2026-12-24.json: CREATED

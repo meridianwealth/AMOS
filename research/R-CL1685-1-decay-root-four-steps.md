@@ -2,6 +2,8 @@
 
 **Four-step: step 1 of 4**
 
+**Four-step: step 2 of 4**
+
 F01-JUDGE-VALIDATION-SET / CL-1685 (K16), session A12, worktree wt-A12, 2026-12-24. Residual of CL-1673
 (addendum 2022). Routed by amos-assistant on 2026-12-24 (~07:00Z) as a RULING for Hussain: *"propose a decay
 root per family from the literature read ... each with R1 provenance, break it, bring the ask READY"*.
@@ -97,3 +99,47 @@ output `research/cl1685/reach_2026-12-24.json`. Derived from data; the stores ar
   value and short-term reversal, so their per-category decay may settle two roots at once.
 * **Literature needed in full text (ask via amos-assistant, addendum 1833; NOT USED until supplied):** to be
   listed at step 2 with Crossref-checked DOIs.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+Two research legs, 2026-12-24. The tables, quotes and URLs read are in
+`research/cl1685/leg_trend_breakout_2026-12-24.md` and `research/cl1685/leg_value_reversal_seasonality_2026-12-24.md`.
+Each quote is primary text taken through an extractor, to be re-checked against the PDF before any figure is
+relied on.
+
+### At the break of O1: does an A source settle one root per effect?
+
+| Effect (family) | A sources read in full | What they support | The other way |
+|---|---|---|---|
+| trend (ts_momentum) | Moskowitz, Ooi & Pedersen 2012 (behavioural, "consistent with"; *"do not appear to be compensation for crash risk"*); Huang, Li, Wang & Zhou 2020 (*"little evidence of TSM, both in- and out-of-sample"*) | **no single root.** The A sources disagree on whether the effect exists | Hutchinson & O'Brien 2014 (regime, ungraded WP); Kurth et al. 2026 (a horizon break since 2009, *"the opposite of what the capacity story predicts"*, preprint); Hurst et al. 2017 (B, AQR sells trend funds: durable) |
+| breakout (breakout) | Sullivan, Timmermann & White 1999: in-sample robust, *"not repeated"* out of sample 1987-96, *"markets have become more efficient"* as one of three explanations | crowdable, on one equity index only | the inventory's own citation is B (Turtle rules); Brock, Lakonishok & LeBaron 1992 NOT USED |
+| value (stretch_reversion) | McLean & Pontiff 2016: *"Valuation predictor returns have the smallest declines post-publication"* | **not crowdable**: semi-durable or regime | Arnott et al. 2021 (A venue, B conflict: valuation spreads, not crowding); Asness et al. 2015 (B: both causes); Fama & French 2021 NOT USED |
+| short-term reversal (rsi_reversion) | Khandani & Lo 2011 (daily contrarian, decayed under *"increased competition"*) | crowdable, at a DAILY frequency | Drechsler et al. 2018 (unrefereed: five-day premium *"has not declined"*); Nagel 2012 NOT USED |
+| seasonality (seasonality) | Keloharju, Linnainmaa & Nyberg 2016 (risk-leaning) and 2021 (*"likely due to temporary mispricing"*) | **no single root.** The same authors read it both ways | turn-of-month decline papers NOT USED (Han, Han & Tian 2025; McConnell & Xu 2008) |
+
+### At the break of O5: is "absent" honest where the sources disagree?
+
+* **Yes, and the module already has the honest value for it.** `DURABILITY_EXPECTS_DECAY["macro-regime-dependent"]`
+  is None, and `contradicts_durability_claim` returns None for it: *"an unanswerable comparison must not report
+  as agreement"*.
+* A contested root (trend, seasonality) is a different thing from a regime-dependent one. Writing
+  `macro-regime-dependent` for "the sources disagree" would misname the disagreement. Step 3 must separate
+  "contested" from "regime".
+
+### The finding this step makes
+
+* **Of five judged effects, the A sources read in full settle a root for at most two:** value
+  (not crowdable, by McLean & Pontiff's category result) and breakout (crowdable, from one index). For trend and
+  seasonality, the A sources disagree with each other. For reversal, the evidence depends on frequency.
+* So O1 as stated (one root per effect) would write three roots no A source decides. That is the break.
+
+### Literature to ask for (addendum 1833; NOT USED until supplied in full)
+
+* Nagel 2012, RFS 25(7), doi 10.1093/rfs/hhs066: the reversal anchor
+* Fama & French 2021, RAPS 11(1), doi 10.1093/rapstu/raaa021: value's decline in the authors' own text
+* Heston & Sadka 2008, JFE 87(2), doi 10.1016/j.jfineco.2007.02.003: seasonality
+* Brock, Lakonishok & LeBaron 1992, JF 47(5), doi 10.1111/j.1540-6261.1992.tb04681.x: breakout
+* McConnell & Xu 2008, FAJ 64(2), doi 10.2469/faj.v64.n2.11, and Han, Han & Tian 2025, FRL 71,
+  doi 10.1016/j.frl.2024.106461: turn-of-month persistence
+
+Each DOI resolved on Crossref when the legs checked it.
