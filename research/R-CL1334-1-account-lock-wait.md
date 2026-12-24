@@ -268,7 +268,7 @@ and CL-1510's band re-reads the quote at the send. The readers keep 5 s and skip
 start-up refusal keeps 5 s. No new number: each wait is a sum of ruled or existing constants. The
 ask and the default (O0) are section 3's.
 
-## 8. Step 4: re-registration of the R-CL1334-1 gate for run 2 (unchanged from section 4)
+## 8. Step 4: pre-registration of the R-CL1334-1 gate for run 2 (section 4 re-registered unchanged)
 
 **Four-step: step 4 of 4, pre-registration (re-registered).** Section 4 is re-registered
 WITHOUT change: the same world, arms, hypotheses H1 to H4, competing reds, decision rule and
@@ -277,7 +277,7 @@ record path, on the gate at d68725be. Run 2 uses seeds 1334 and 20261224 plus a 
 and 3 restated in their own commits, sections 6 and 7), and a different run-2 verdict would be
 reported as a disagreement with run 1, not chosen between.
 
-## 9. Step 4: results of the R-CL1334-1 gate, run 2, against the pre-registration at a34018f9 as re-registered at 9f479371 (gate d68725be)
+## 9. Step 4: results of the R-CL1334-1 gate, run 2, against the pre-registration at 9f479371 (gate d68725be)
 
 **Four-step: step 4 of 4, results.** Counted run 2, seeds 1334, 20261224 and the fresh 3319335441.
 Record `artifacts/mc_cl1334_1_lock_wait_run2.json` (run 1's record kept); output
