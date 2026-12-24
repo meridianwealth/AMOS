@@ -134239,3 +134239,63 @@ LEFTOVERS:
 - each cluster is built under its own hand by the dispatcher's order, its rulings and kept kinds still governing — `LIMIT — batch B-2026-12-24a`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2033 — F118 / CL-1148 BUILT at 521a32dc: mc_cl245_weekly_cadence budgeted 11,469 s under addendum 984's rule on its solo run, an accepted RED as cl410 was; no ruling raised, because the record already disposes it (2026-12-24)
+
+**Context.** Session A4, worktree wt-A4, F118-RELEASE-GATE-CLEARING. CL-1148's gate reached every cap it was given
+until 2026-12-24. Run ALONE and serially through `gate_copy.run` at fcbad6b2 with a 14,400 s cap (07e1dca2), it read
+RED in 3,823.0 s (`research/cl1094/solo_2026-12-24.out.jsonl`). Run directly with its whole output kept (c6cd28ce3,
+`research/cl1094/cl245_full_2026-12-24.txt`), it read `twin (the build): {'worlds': 362, 'I3': 4}`, every plant
+RED, and `accepted_reds.red_clauses` = `['I3']`: exactly R-CL245-1's accepted set (addendum 981). Claim on F118
+taken narrowly (`release_gates.py::GATE_BUDGETS_S`, the new test file, one test function), released after landing.
+
+**THE GAP (R3).** The gate's only fault in a release batch is the 900 s default's TIMEOUT. A TIMEOUT is a FAIL that
+names no clause, so every night it hides whether the RED is still the accepted one. Today, in the absence of a
+budget, the release reads TIMEOUT and `accepted_reds.judge` never sees the output.
+
+**Why no ruling (R2).** The note's s.9.1 (c6cd28ce3) called a budget for an accepted-RED gate a departure from
+CL-1093's GREEN-only precedent, and routed it as R-CL1148-1. Checked before raising it: the record already disposes
+it. `release_gates.py`'s comment says *"mc_cl410_series_clock added 2026-10-28 by session prod-07 so the gate
+reaches the RED that R-CL410-1 (addendum 952) accepts ... RED on I4b alone ... 4374 s"*. Its entry today is
+13,122 = ceil(3 x 4,374): ruling 984 moved the multiple for that table, cl410 included, and addendum 989 built it.
+CL-1093's twin names what it kept out: capped runs (cl226, cl404) and a broken one (cl730), not accepted REDs. My
+s.9.1 read that twin wider than its own docstring, which is R4 step 3 (the provenance AND ITS SCOPE) skipped. It is
+struck in place, and s.9.2 records the check. R-CL1148-1 was never sent, and it is withdrawn.
+
+**BUILT (521a32dc).** `GATE_BUDGETS_S["scripts/mc_cl245_weekly_cadence.py"] = 11469` (measured 3,823.0 s, recorded
+2026-12-24), with its record and its precedent on the entry. **What the mechanism does that the check does not
+require.** The check is the TIMEOUT gone. The budget lets the gate reach its verdict, so `accepted_reds.judge` reads
+its clauses every night: a RED that gains a clause outside {I3} now reads FAIL naming that clause, which a TIMEOUT
+hid. The new test ties the budget to the accepted RED read whole, not to the solo tail.
+
+**PROOF.**
+- `tests/test_cl1148_accepted_red_budget.py`, 6 collected (2 plants, 4 twins). On 8bbf0398c the 2 plants FAILED and
+  the 4 twins passed (`research/cl1148/plants_on_8bbf0398c.txt`); 6/6 after. Twins: the solo tail alone cannot
+  show the clauses; cl410 is an accepted RED with a 984 budget; meta_plants_fire reached the cap and is not
+  budgeted; cl409 is GREEN inside its 9,403 s budget and keeps it.
+- `tests/test_release_gate_budgets.py`, edited by function identity (its count line struck 57 -> 58 by its own
+  practice): 8 test functions before and after.
+- The budget and accepted-RED neighbours (12 files): 246 collected, 246 passed (`research/cl1148/neighbours_after.txt`).
+- `scripts/fix_loop.py prove` refuses CL-1148 as not a live queue row (the same as CL-1093). The plants and twins above
+  are the proof.
+- fix_blast `--commit 521a32dc`: RUNNING when this addendum landed. Its result follows as a dated line under this
+  addendum, with its record and console committed beside that line.
+- Note: `research/R-CL1094-never-green-gates.md` s.9 to s.9.2 (route, classification, pre-mortem, break-test,
+  simulation leg (planted run), agreement).
+
+**Classification.** Engineering. No money, venue order, universe or compliance; no §51/§46.3 amendment (no criterion
+changed); no new number in a decision path (984's rule on a recorded measurement, as for CL-1093).
+
+**LIMITS.** One solo run on the busy machine, so the figure is wide, which is the safe direction. The budgeted lane
+gains about 3.2 h solo, and lane capacity stays CL-990's route. `mc_meta_plants_fire` reached the 14,400 s cap. It
+runs every gate script, so 984 cannot budget it (s.9). It joins the D3 set that waits on per-gate four-step notes.
+
+**Also this window.** R-CL1468-3 (the J5 absolute bar) went to amos-assistant as READY, recommending O1 (msg
+975a655d). J5 and its gate stay unchanged until Hussain rules.
+
+RULINGS: none yet. None raised for this build (R-CL1148-1 withdrawn before sending: the record disposes it, above);
+R-CL1468-3 asked and pending with Hussain.
+
+FILES. `adaptive_apex/governance/release_gates.py`; `tests/test_cl1148_accepted_red_budget.py`;
+`tests/test_release_gate_budgets.py`; `research/R-CL1094-never-green-gates.md`; `research/cl1148/` (plants, neighbours,
+fix_blast, commit output); `artifacts/fix_blast/cl1148_2026-12-24.json`; `MILESTONE_LEDGER.md` (this addendum).

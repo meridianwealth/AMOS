@@ -1,0 +1,26 @@
+base: 8bbf0398c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 8bbf0398c
+  adaptive_apex/governance/release_gates.py  +4 -0  from worktree  touches module::GATE_BUDGETS_S
+    bytes 62,009 -> 62,455, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1094-never-green-gates.md  +46 -2  from worktree
+    bytes 14,305 -> 17,619, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1148/commit_msg_build.txt  +3 -0  from worktree
+    bytes 0 -> 823, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1148/neighbours_after.txt  +5 -0  from worktree
+    bytes 0 -> 352, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1148/plants_on_8bbf0398c.txt  +30 -0  from worktree
+    bytes 0 -> 2,549, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1148_accepted_red_budget.py  +73 -0  from worktree  touches <docstring>, <imports>, _full, _solo, module::CL245, module::FULL, module::ROOT, module::SOLO, test_plant_cl245_takes_its_984_budget_from_its_solo_run, test_plant_cl245s_budget_rests_on_an_accepted_red_read_whole, test_twin_cl409_green_inside_its_budget_keeps_it, test_twin_meta_plants_fire_reached_the_cap_and_gets_no_budget_from_this_record, test_twin_the_precedent_cl410_is_an_accepted_red_with_a_984_budget, test_twin_the_solo_tail_alone_cannot_show_the_clauses  [new: <docstring>, <imports>, _full, _solo, module::CL245, module::FULL, module::ROOT, module::SOLO, test_plant_cl245_takes_its_984_budget_from_its_solo_run, test_plant_cl245s_budget_rests_on_an_accepted_red_read_whole, test_twin_cl409_green_inside_its_budget_keeps_it, test_twin_meta_plants_fire_reached_the_cap_and_gets_no_budget_from_this_record, test_twin_the_precedent_cl410_is_an_accepted_red_with_a_984_budget, test_twin_the_solo_tail_alone_cannot_show_the_clauses]
+    bytes 0 -> 3,545, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_release_gate_budgets.py  +4 -1  from worktree  touches test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the_default
+    bytes 11,736 -> 11,981, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 10 module(s), 12.1 s
+COMMITTED 521a32dc68a9429bd26bedaaea7adc7a1562ea47 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 521a32dc6
+  shared tree adaptive_apex/governance/release_gates.py: MERGED
+  shared tree research/R-CL1094-never-green-gates.md: MERGED
+  shared tree research/cl1148/commit_msg_build.txt: CREATED
+  shared tree research/cl1148/neighbours_after.txt: CREATED
+  shared tree research/cl1148/plants_on_8bbf0398c.txt: CREATED
+  shared tree tests/test_cl1148_accepted_red_budget.py: CREATED
+  shared tree tests/test_release_gate_budgets.py: MERGED

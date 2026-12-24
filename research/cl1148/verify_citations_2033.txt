@@ -1,0 +1,25 @@
+
+Addendum 2033 — VERIFIED
+  ## Addendum 2033 — F118 / CL-1148 BUILT at 521a32dc: mc_cl245_weekly_cadence budgeted 11,469 s under
+  code files named (3):
+      adaptive_apex/governance/release_gates.py
+      tests/test_cl1148_accepted_red_budget.py
+      tests/test_release_gate_budgets.py
+  quoted spans considered: 23
+  VERIFIED (8):
+      adaptive_apex/governance/release_gates.py
+        scripts/mc_cl245_weekly_cadence.py
+      adaptive_apex/governance/release_gates.py
+        gate_copy.run
+      adaptive_apex/governance/release_gates.py
+        research/cl1094/solo_2026-12-24.out.jsonl
+      adaptive_apex/governance/release_gates.py
+        research/cl1094/cl245_full_2026-12-24.txt
+      adaptive_apex/governance/release_gates.py
+        accepted_reds.judge
+      adaptive_apex/governance/release_gates.py
+        tests/test_release_gate_budgets.py
+      adaptive_apex/governance/release_gates.py
+        research/R-CL1094-never-green-gates.md
+      tests/test_cl1148_accepted_red_budget.py
+        mc_meta_plants_fire
