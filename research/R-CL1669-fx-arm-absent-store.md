@@ -188,3 +188,23 @@ cannot be built exits 70.
   claim, and it is a documentation fault. Carried as a LEFTOVER for the door.
 - In a store-less tree the live leg is not judged; the gate's GREEN there rests on the fixture leg
   alone, and says so on its printed line.
+
+### Break test F22-HARNESS-HYGIENE#2
+
+- attack the check's own claim :: `tests/test_cl1669_fx_arm_absent_store.py` test_absent_store_cl156_regression_still_red (absent store plus the planted CL-156 regression must still read RED)
+- include files I did not write :: `scripts/loop_background.py` cost_blocks_for run unmodified on both legs; `tests/test_cl464_fence_roots.py`, `tests/test_gate_report.py` in the closure set
+- vary the world size :: `research/cl1669/measure_live_2026-12-24.json` (live leg 122 non-fx blocks, fixture leg 4)
+- try the obvious fix and show it is wrong :: `tests/test_cl1669_fx_arm_absent_store.py` test_present_store_broken_loader_is_red_not_absent (keying absent on __error__ would read a broken loader as absent)
+- run it where I did not write the tests :: `research/cl1669/gate_full_wt.out` (the whole gate's other four arms, GREEN 13/13)
+- reproduce on the unchanged code first :: `research/cl1669/plants_on_head.txt` (6 failed on 09615b451)
+- walk it on the AST, not on a string :: NOT PERFORMED (the claim is behavioural, not a source scan)
+
+### Break test F22-HARNESS-HYGIENE#1
+*(#1 is a duplicate prescription: `prescribe` was run twice by A5 at 2026-12-24 ~05:55Z for the same claim. Its artefacts are #2's.)*
+- attack the check's own claim :: `tests/test_cl1669_fx_arm_absent_store.py` test_absent_store_cl156_regression_still_red (absent store plus the planted CL-156 regression must still read RED)
+- include files I did not write :: `scripts/loop_background.py` cost_blocks_for run unmodified on both legs; `tests/test_cl464_fence_roots.py`, `tests/test_gate_report.py` in the closure set
+- vary the world size :: `research/cl1669/measure_live_2026-12-24.json` (live leg 122 non-fx blocks, fixture leg 4)
+- try the obvious fix and show it is wrong :: `tests/test_cl1669_fx_arm_absent_store.py` test_present_store_broken_loader_is_red_not_absent (keying absent on __error__ would read a broken loader as absent)
+- run it where I did not write the tests :: `research/cl1669/gate_full_wt.out` (the whole gate's other four arms, GREEN 13/13)
+- reproduce on the unchanged code first :: `research/cl1669/plants_on_head.txt` (6 failed on 09615b451)
+- walk it on the AST, not on a string :: NOT PERFORMED (the claim is behavioural, not a source scan)
