@@ -93,3 +93,25 @@ and scores B' in each of the record's four configurations. It runs no pytest ses
 registered failure unit of H1 (d26e88ed).
 
 **What would make me drop B':** G1 or G2 failing, or G3 not firing.
+
+## 5. Results, against the pre-registration at 92f7de9d (gate f27117ea, one run)
+
+Output `research/data/R-CL1677/gate_2026-12-24.txt`, rc 0, **PASS**.
+
+- **G1 PASS:** B' finds one-hop and static admissible in all 4 configurations (0 modules missed).
+- **G2 PASS:** import-time is inadmissible in all 4 (6 missed), so H1 still separates the rules.
+- **G3 PASS:** with `boot` emptied, one-hop misses 1 module in each of the 4 configurations. G1 rests on `boot`.
+- **G4 VACUOUS, stated plainly:** `adaptive_apex/__init__.py` is loaded in no configuration of the record, so the
+  plant had nothing to remove. The hindsight-label check, that B' does not admit only `token_owner.py`, is
+  therefore NOT established by the gate. It rests on the definition alone: B' scores the shipped `Index.boot`
+  expression, which names four files, three of them package markers. A G4 premise must be chosen from the record
+  before it is registered; this one was chosen from `boot` without reading the loaded sets.
+
+**Simulation leg:** scripts/mc_cl1677_h1_scope.py
+
+**Agreement:** the measurement (step 1), Ekstazi's safety definition and the gate agree. A session's loaded modules
+fall inside what the shipped selector gives every test, and H1 should score that set (B'); the plant shows the
+admission rests on `boot`. They disagree on one point: Ekstazi §5 says no observed-load check is complete, and
+G4's vacuity is a small instance of it, since the record cannot show what it never loaded.
+
+**RECOMMENDATION, restated: B'.** Until he rules, nothing changes.

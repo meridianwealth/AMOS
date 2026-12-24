@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "note": "research/R-CL1677-1-h1-scored-set.md",
+ "claims": [
+  {
+   "key": "17e842a38c92825d",
+   "claim": "G3 PASS: with boot emptied, one-hop misses 1 module in each of the 4 configurations.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/gate_2026-12-24.txt",
+   "why": "Boot emptied: one-hop misses 1 in each configuration",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "38fa807a1cd1d55d",
+   "claim": "Simulation leg: scripts/mc_cl1677_h1_scope.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1677_h1_scope.py",
+   "why": "Gate script exists and implements G1-G4",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "4c200985e5e9889d",
+   "claim": "Until he rules, nothing changes: the gate keeps reading RED on H1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 2014 records gates reading RED on CL-1677",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "4da12123ee6945c4",
+   "claim": "G2 PASS: import-time is inadmissible in all 4 (6 missed), so H1 still separates the rules.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/gate_2026-12-24.txt",
+   "why": "Import-time misses 6 in each of four configs",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "743b34ceaee4ae95",
+   "claim": "That is CL-1678's lesson: a gate's copy of the reach drifts.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "CL-1678 copies reach without boot; gate calls Index.boot",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "8bfc82edadd033b9",
+   "claim": "Output research/data/R-CL1677/gate_2026-12-24.txt, rc 0, PASS.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/gate_2026-12-24.txt",
+   "why": "File exists, ends PASS; script returns 0 on pass",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "8db92fdc51fa3026",
+   "claim": "G1 PASS: B' finds one-hop and static admissible in all 4 configurations (0 modules missed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/gate_2026-12-24.txt",
+   "why": "One-hop and static miss 0 in all four configs",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "acea72a0c93801f8",
+   "claim": "reused holdout: the four probe configurations are the ones d26e88ed registered; nothing is tuned on them.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f139_selector_reach.py",
+   "why": "Four CONFIGS under PREREG_COMMIT d26e88ed; gate untuned",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "be7312b6b7abb080",
+   "claim": "It keeps H1's per-rule comparison: import-time still misses 6.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/gate_2026-12-24.txt",
+   "why": "Gate output shows import-time misses 6 in all four configs",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "cb62396936242eaf",
+   "claim": "a settled ruling it re-opens: it amends H1 of a registered gate (d26e88ed), which is why this is an ask.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_f139_selector_reach.py",
+   "why": "H1 probe registered at d26e88ed; B' changes its scoring",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "da2064240ab4ca90",
+   "claim": "RECOMMENDATION, restated: B'. Until he rules, nothing changes.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Gates still RED; no ruling recorded changing H1",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  },
+  {
+   "key": "edce95c331215916",
+   "claim": "A: keep H1 as registered. It reads RED for as long as CL-1251's design ships, and so blocks the release gate on a design decision, not on a loss of reach.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1677/break_options.out",
+   "why": "Harness alone misses token_owner in every config; ledger RED",
+   "run": "bed4d5ad-29f9-4560-ad49-3820b5237724"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "bed4d5ad-29f9-4560-ad49-3820b5237724",
+   "cost_usd": 0.28419849999999997,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

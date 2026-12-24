@@ -1,0 +1,8 @@
+record artifacts/mc_f139_selector_reach/probe_test-select-5_r1.json (test-select-5); boot ['adaptive_apex/__init__.py', 'adaptive_apex/token_owner.py', 'scripts/__init__.py', 'tests/__init__.py']
+  B' hermetic: import-time misses 6; one-hop misses 0; static misses 0
+  B' live: import-time misses 6; one-hop misses 0; static misses 0
+  B' unset: import-time misses 6; one-hop misses 0; static misses 0
+  B' xdist2: import-time misses 6; one-hop misses 0; static misses 0
+  G3 plant (boot emptied): one-hop misses hermetic 1, live 1, unset 1, xdist2 1
+  G4 plant (adaptive_apex/__init__.py dropped): loaded in no configuration; in the one-hop harness itself: False; one-hop then misses it in none
+PASS
