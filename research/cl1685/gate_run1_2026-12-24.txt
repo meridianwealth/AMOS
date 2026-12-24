@@ -1,0 +1,33 @@
+seed 1685
+  L=  250 CROWDABLE P(material)=0.421 P(contradicts|structural-durable)=0.421
+  L=  250 DURABLE   P(material)=0.374 P(contradicts|structural-durable)=0.374
+  L=  750 CROWDABLE P(material)=0.480 P(contradicts|structural-durable)=0.480
+  L=  750 DURABLE   P(material)=0.405 P(contradicts|structural-durable)=0.405
+  L= 1500 CROWDABLE P(material)=0.495 P(contradicts|structural-durable)=0.495
+  L= 1500 DURABLE   P(material)=0.396 P(contradicts|structural-durable)=0.396
+  L=  250 M1 +0.047 FAILS  M2 +0.374 FAILS  M3 +0.047 FAILS
+  L=  750 M1 +0.075 FAILS  M2 +0.405 FAILS  M3 +0.075 FAILS
+  L= 1500 M1 +0.100 FAILS  M2 +0.396 FAILS  M3 +0.100 FAILS
+seed 20261224
+  L=  250 CROWDABLE P(material)=0.420 P(contradicts|structural-durable)=0.420
+  L=  250 DURABLE   P(material)=0.403 P(contradicts|structural-durable)=0.403
+  L=  750 CROWDABLE P(material)=0.462 P(contradicts|structural-durable)=0.462
+  L=  750 DURABLE   P(material)=0.411 P(contradicts|structural-durable)=0.411
+  L= 1500 CROWDABLE P(material)=0.515 P(contradicts|structural-durable)=0.515
+  L= 1500 DURABLE   P(material)=0.394 P(contradicts|structural-durable)=0.394
+  L=  250 M1 +0.017 FAILS  M2 +0.403 FAILS  M3 +0.017 FAILS
+  L=  750 M1 +0.051 FAILS  M2 +0.411 FAILS  M3 +0.051 FAILS
+  L= 1500 M1 +0.121 FAILS  M2 +0.394 FAILS  M3 +0.121 FAILS
+seed 7319 (fresh)
+  L=  250 CROWDABLE P(material)=0.437 P(contradicts|structural-durable)=0.437
+  L=  250 DURABLE   P(material)=0.370 P(contradicts|structural-durable)=0.370
+  L=  750 CROWDABLE P(material)=0.459 P(contradicts|structural-durable)=0.459
+  L=  750 DURABLE   P(material)=0.421 P(contradicts|structural-durable)=0.421
+  L= 1500 CROWDABLE P(material)=0.491 P(contradicts|structural-durable)=0.491
+  L= 1500 DURABLE   P(material)=0.402 P(contradicts|structural-durable)=0.402
+  L=  250 M1 +0.067 FAILS  M2 +0.370 FAILS  M3 +0.067 FAILS
+  L=  750 M1 +0.037 FAILS  M2 +0.421 FAILS  M3 +0.037 FAILS
+  L= 1500 M1 +0.089 FAILS  M2 +0.402 FAILS  M3 +0.089 FAILS
+L=250: UNDERPOWERED (a criterion fails)
+L=750: UNDERPOWERED (a criterion fails)
+L=1500: UNDERPOWERED (a criterion fails)

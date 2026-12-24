@@ -288,3 +288,43 @@ there, and prints the fresh one.
   comparison absent everywhere until a longer development window exists. That is still more than O5 gives,
   because each absence is named.
 * Whichever way it goes, it is recorded under section 5 as found.
+
+## 5. Step 4 results — run 1, recorded as found
+
+`py -3.14 scripts/mc_rcl1685_1_durability_power.py --seed 7319` at gate 2be601cf2. The output is
+`research/cl1685/gate_run1_2026-12-24.txt`, three seeds (1685, 20261224, fresh 7319), 2,000 cells per (world, L).
+
+| L | P(material), DURABLE | P(material), CROWDABLE | M1 separation (≥ 0.20) | M2 false finding (≤ 0.20) | M3 (≥ 0.20) |
+|---|---|---|---|---|---|
+| 250 | 0.370-0.403 | 0.420-0.437 | +0.017 to +0.067 FAILS | 0.370-0.403 FAILS | FAILS |
+| 750 | 0.405-0.421 | 0.459-0.480 | +0.037 to +0.075 FAILS | 0.405-0.421 FAILS | FAILS |
+| 1,500 | 0.394-0.402 | 0.491-0.515 | +0.089 to +0.121 FAILS | 0.394-0.402 FAILS | FAILS |
+
+**What it says:**
+* At every development length tried, up to six years of daily bars, `edge_decay.trend`'s `material` flag fires on
+  about 40% of cells whose edge never decayed.
+* Against a real 58% decline, it fires at most 12 points more often.
+* So the durability comparison would call a durable edge a wrong judgement about two times in five. That is
+  noise reported as a finding about the judges.
+
+**The decision rule, applied as registered: it fails at every L.**
+* The recommendation becomes **O1′ for the record:** roots, states, sources and scopes on each published effect.
+* **The durability COMPARISON is a stated absence everywhere**, with the reason *"underpowered at every
+  development length tried: separation ≤ 0.12, false-finding rate ≈ 0.40 (gate R-CL1685-1, 2be601cf2)"*, until
+  a longer window or a stronger test exists.
+
+**A defect claim this result raises (R4: the file and the quote, routed, not acted on here):**
+* `adaptive_apex/research/edge_decay.py` `DecayTrend.material`:
+  `return frac is not None and frac >= MATERIAL_DECAY`.
+* The judged rows' validation block already records `trend(...)`'s reading (`validation_shadow`, line 92:
+  `t = ed.trend(list(dev_returns))`).
+* If that block records `material`, it is recording a flag that is about 40% noise at these lengths.
+* **Step 1 of the routing (our own data) answers it:** the gate above is our own measurement.
+* **Step 4 (who consumes it):** the block is recorded only, with `gates` False. So the claim survives as a
+  defect in a record, not in a decision.
+* It is to be logged through the door as a residual, not fixed inside this ruling.
+
+**What does not change:** the root vocabulary; `MATERIAL_DECAY` (no number moves, the gate only measured it);
+the block's recorded-only status.
+
+**Four-step: step 4 of 4**

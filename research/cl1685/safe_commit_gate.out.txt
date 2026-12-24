@@ -1,0 +1,7 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over e9e489c05
+  scripts/mc_rcl1685_1_durability_power.py  +91 -0  from worktree  touches <docstring>, <imports>, judge, main, module::<assign>, module::CELLS, module::FIXED, module::HERE, module::LENGTHS, module::R24, module::__main__, run, series  [new: <docstring>, <imports>, judge, main, module::<assign>, module::CELLS, module::FIXED, module::HERE, module::LENGTHS, module::R24, module::__main__, run, series]
+    bytes 0 -> 3,507, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 16.1 s
+COMMITTED 2be601cf2e71da569ace371423e60d77fab3e3ee on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to 2be601cf2
+  shared tree scripts/mc_rcl1685_1_durability_power.py: CREATED
