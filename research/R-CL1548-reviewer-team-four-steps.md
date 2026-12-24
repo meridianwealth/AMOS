@@ -297,3 +297,31 @@ in D, but G fails it on both. Section 5's reading stands: real-defect hits are a
   rows, fell below that cut: the measurement's own truncation, not the register. No row carries PERFORMANCE.
   R2's cross-cutting security line stands on the smaller count (3 of 1,523): security is rarely filed as its own
   domain, which is still why it rides on every brief.
+
+## 9. Pre-registration of the R-CL1548-1 gate, run 2: the replication (2026-12-24, A10; before any run-2 spend)
+
+**Why a second counted trial.** Section 5.1 narrowed the recommendation after the run 1 results: two reviewers,
+the general brief. `tools/ask_readiness.py` reads that as a step 3 landing after the pre-registration (O4), so the
+narrowed recommendation gets its own counted trial. **This is trial 2 of R-CL1548-1; run 1 (section 5) stays
+counted and stands as scored.**
+
+**What runs.** Arm G only (today's `REVIEWER_BRIEF`), on claude-opus-5-5 and claude-sonnet-5-5, over the same 27
+RP-REVIEW-3 commits, key and scorer, unedited. Run with `--on 2026-12-24` or the actual run day, so its records
+are new write-once files beside run 1's. Caps: opus USD 32, sonnet USD 14, so that sonnet reviews all 27 this
+time (run 1 stopped it at 24). Total at most USD 46.
+
+**Gate change, named here before it is made:** `scripts/mc_cl1548_reviewer_team.py` gains `--score-arm G`, which
+scores one arm's two records (team, singles, decoy at the fixed and the fresh seed, findings per case, cost)
+without needing arm D's. It is committed alone after this section. Arm G's bars and grading are unchanged.
+
+**Bars, unchanged from section 4, never loosened:**
+- **B1:** G team recall >= the better single G model + 2 cases.
+- **B3:** the decoy hit in no more than 2 of 27 cases (fixed seed 6163). The fresh-seed decoy is reported, and
+  no bar reads it.
+- **Replication reading:** run 2's G team is reported beside run 1's (8 of 27). Both runs are recorded whichever
+  way they go.
+
+**What the run cannot change:** B2 (domain briefs) failed in run 1 and is not re-run. A second vendor (R6)
+remains a separate trial.
+
+**Gate:** scripts/mc_cl1548_reviewer_team.py
