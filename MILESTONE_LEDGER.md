@@ -133700,3 +133700,56 @@ FILES.
 - CL-1673 sources (09615b451): `research/cl1673/sample_periods_2026-12-24.md`.
 - Vault: 9c9b800d (CL-1681, CL-1682 rows) and ac84fcd7 (the status cells of CL-1671, CL-1681 and CL-1682, FIXED).
 - This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 2019 — F22 / CL-1669 BUILT at 1d8d7367b: the F22 gate's FX arm judges CL-156 on a fixture estate it writes itself as well as on the live store, so a tree without `data/prospecting/targeting_table.json` reads the code, not the absent store (session A5, worktree wt-A5, 2026-12-24)
+
+*Session A5, worktree wt-A5. F22-HARNESS-HYGIENE hand #14, row CL-1669, dispatched 2026-12-24 from batch B-2026-12-22c (Hussain, 2026-12-22: "do"). A11 logged the row (door record, addendum 2009; vault row d22717ee). amos-assistant cancelled F22's queued close F22-20261222T203333Z-612 under the join rule at 2026-12-24T04:59:41Z (CL-1669 OPEN). Built on 09615b451.*
+
+**Route (R4), the claim survives.** At 09615b451, `scripts/mc_f22_harness_hygiene.py` `arm_fx` takes `healthy = copy.deepcopy(lb.cost_blocks_for(on))` and judges `rel = (bool(non_fx(healthy)) and non_fx(b) == non_fx(healthy))` without checking what `healthy` is. Step 1, our own data: wt-A5 has no targeting table, and `--arms FX` there read `FX RED plants 3/3 RED`. Steps 2 to 6 explained nothing away. Step 2 also found a contradiction between two owners (clause (a)): `cost_blocks_for`'s docstring says it *"Returns an EMPTY dict where the stores are missing"*, while its code returns `{"__error__": ...}` on purpose (*"THE FAILURE IS RECORDED"*). It is carried below as a LEFTOVER.
+
+**Gap (R3).** Two things were missing. The FX arm had no way to tell an absent input from a failed relation. And it had no world to judge CL-156 on in a tree without the live store (live stores have been out of git since 2026-10-12, CL-167). Today, every worktree and store-less estate copy reads FX RED for a store that is absent, and a real CL-156 regression there reads the identical RED.
+
+**BUILT (1d8d7367b).**
+- **`_fx_leg(on, repo)`** runs CL-156's four worlds, unchanged, with `loop_background.REPO` pointed at `repo`. It reads NOT_EVALUATED only when the targeting table FILE is absent, checked BEFORE the call. An `__error__` with the file present stays RED, with its reason. That is the shape the first spelling's `ROOT` NameError had.
+- **`arm_fx`** runs two legs. LIVE is the estate's own store. FIXTURE is a temporary estate the arm writes itself: `FX_FIXTURE_ROWS` (three synthetic rows) and the tree's own `config/instrument_universe.yaml`. The fixture leg is judged in every tree. The arm reads RED if either judged leg is RED. It reads GREEN when the fixture leg and any judged live leg are GREEN, and it prints the unjudged live leg as NOT EVALUATED with the absent path.
+- **`HarnessError`**: if the fixture cannot be built, `main` exits `release_gates.HARNESS_ERROR_RC`, which reads ERROR (CL-449). It never reads GREEN or a code RED.
+- **`gate_report.NON_RECORD_SITES`**: the fixture's one write, inside its own `TemporaryDirectory`, is declared as a site.
+- **Unchanged:** the relation, the four worlds and the struck count (still recorded only). No exit code is added.
+
+**What the mechanism does that the check does not require.** The row asked for CANNOT-EVALUATE where the store is absent. The build also CATCHES a CL-156 regression there, because the fixture leg always runs. And it keys "absent" on the file, not on the output, so a loader that breaks on a file it has still reads RED.
+
+**MEASURED** (derived from data, read-only).
+- **wt-A5, no store, whole gate:** `GREEN: 5 arm(s), 13 of 13 plants RED`, exit 0 (`research/cl1669/gate_full_wt.out`). At 09615b451 the same tree read FX RED.
+- **Live store:** the fixed arm with `REPO` pointed at the live tree reads GREEN, 6 of 6 plants RED. The live leg's healthy world has 122 non-fx blocks (A11's figure) and the fixture leg's has 4 (`research/cl1669/measure_live_2026-12-24.json`).
+- **Fixture rows:** chosen a priori. They are the smallest set carrying both asset classes the live table carries (one crypto, two equity). With the traded majors `cost_blocks_for` adds, they give 4 non-fx blocks.
+
+**RESEARCH** (`research/R-CL1669-fx-arm-absent-store.md`, graded). TAP version 14 specification (A, a published standard read in full):
+- *"A Harness _must_ treat a TAP stream lacking a plan as a failed test"*.
+- "Bail out!" for *"missing dependencies"*, with the reason *"presented by the Harness"*.
+- **The other way:** *"Harnesses _must not_ treat failing `SKIP` test points as a test failure"*. That is how an unjudged leg could read as a pass, so the GREEN rests on the judged fixture leg and the skipped leg is named.
+- NOT USED: the JUnit 5 Assumptions page (404 on 2026-12-24) and Barr et al. 2015 (no full text read).
+
+**PROOF.**
+- **Plants:** `tests/test_cl1669_fx_arm_absent_store.py`, 6 collected, 6 FAILED on 09615b451 (`research/cl1669/plants_on_head.txt`). Two fail on behaviour: the absent store reads RED, and a harness failure exits 1, not 70. Four fail on shape (`KeyError: 'legs'`). After the fix, 6 passed.
+- **Closure set for the gate and its test** (test-select-5, 3 files): before, 10 collected and 10 passed (the two pre-existing files on the base gate code, `research/cl1669/closure_before_base.txt`). After, 16 collected and 16 passed.
+- **Focused** (`tools/suite_time.py focused`, three paths): 286 collected, 286 passed (19 files, test-select-5 direct) (`research/cl1669/focused.out`).
+- **Simulation leg (planted run):** the plant file and the whole gate. No figure, threshold or policy in a decision path moves, so no new `mc_` gate is owed.
+
+**Break-test, the seven items.**
+- **Reused holdout, hindsight labels:** none.
+- **Small N:** the fixture's 4 blocks are a plant's size, not a sample, because the relation is exact equality. The live leg keeps 122 blocks wherever the store exists, a release included (gates run in its junctioned `data/`).
+- **Uncounted trials:** plants are counted over judged legs only.
+- **Cost:** none.
+- **A settled ruling it re-opens:** none. CL-156's relation and CL-449's exit are kept as ruled.
+- **An existing module it duplicates:** none. It reuses `HARNESS_ERROR_RC`.
+
+**Learn (step 23).** A11 found this through a release triage that read a store-less estate's FX RED as a regression. The arm was built when the store lived in git, and CL-167 narrowed its input's scope with nothing re-checking it: a step-3 reading (provenance AND ITS SCOPE). A gate reading a live store owes a check that the store is there before it judges.
+
+LEFTOVERS:
+* the F22 FX arm read an absent targeting store as the CL-156 regression and could judge nothing without it: built in 1d8d7367b. `FIXED CL-1669`
+* `scripts/loop_background.py` `cost_blocks_for`'s docstring says it returns an EMPTY dict where the stores are missing, while its code returns an `__error__` sentinel by design. It is a documentation fault in a function this build did not claim, for the door. `LIMIT — for the door, not this row's mechanism`
+* CL-1297 and CL-1336 (F22 hand #12, FIXED under addendum 1808) never folded: their close was cancelled twice (the stale sweep, then the join rule), and `fold_note.check` refuses them on this hand ("not a row of F22-HARNESS-HYGIENE's current hand"). They are put to amos-assistant, not self-resolved, and look like CL-1683's shape (A8). `LIMIT — routed to amos-assistant`
+
+RULINGS: none yet. CL-1669 is engineering ("no" in Needs-a-ruling); no ruling is asked.
+
+FILES. 1d8d7367b: `scripts/mc_f22_harness_hygiene.py`, `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`), `tests/test_cl1669_fx_arm_absent_store.py`, `research/R-CL1669-fx-arm-absent-store.md`, `research/cl1669/`. This commit: `research/cl1669/gate_full_wt.out`, `research/cl1669/focused.out`, `adaptive_apex/governance/fold_notes/F22-HARNESS-HYGIENE.json`, `MILESTONE_LEDGER.md` (this addendum).

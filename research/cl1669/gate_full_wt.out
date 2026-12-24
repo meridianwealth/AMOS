@@ -1,0 +1,13 @@
+2026-12-24T05:22:51.987Z bg-20261224T052210Z-82396 held book: 0 member(s); excluded []
+2026-12-24T05:22:51.990Z bg-20261224T052210Z-82396 held book clocks (CL-409): {}
+2026-12-24T05:22:52.042Z bg-20261224T052210Z-82396 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-12-24T05:22:52.067Z bg-20261224T052210Z-82396 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+FENCE    GREEN    plants 3/3 RED
+SEQ      GREEN    plants 1/1 RED
+FX       GREEN    plants 3/3 RED
+         live leg NOT EVALUATED (input absent: C:\dev\AdaptiveApex\wt-A5\data\prospecting\targeting_table.json); fixture leg judged
+YAML     GREEN    plants 5/5 RED
+CLOSURE  GREEN    plants 1/1 RED
+GREEN: 5 arm(s), 13 of 13 plants RED
+wrote C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_f22_harness_hygiene.json
+exit 0
