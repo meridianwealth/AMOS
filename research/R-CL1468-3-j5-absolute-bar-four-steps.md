@@ -494,3 +494,30 @@ publish lands within 90 s (the 900 s cross-asset cadence / 10, margin a priori).
 **Recommendation: O1.** J5 becomes "SHARED defers 0 and falls back 0, lands at least 1 publish, and its slowest
 publish lands within 90 s". The ratio to the plain way is recorded on every run, deciding nothing, as `j5_reading`
 records it today. It is Hussain's to rule (J5's bar, §46.3); J5 stays unchanged until he does.
+
+## 4c. Step 4a (round 3) — pre-registration of O1, after step 3c (committed before the round-3 gate commit)
+
+**Question.** On fresh repetitions on the busy machine, does O1 (section 3c) stay quiet on the healthy build and go
+red on both plants of the fix undone?
+
+- **The gate under test, pinned:** `scripts/mc_cl351_cache_pair_journal.py` at blob 294203ca107624ff094cb5cc15680994a8e04870.
+  It is imported, never edited.
+- **The test's own gate:** `scripts/mc_rcl1468_3_j5_absolute.py`, re-committed ALONE after this commit and run as
+  committed. The change: the bar is O1, with the relative clause removed. The ratio is still computed and reported,
+  deciding nothing. PREREG cites this commit. The arms, repetition, order shuffling, 30 repetitions, 15 s per arm, the
+  wrapper and the 90.0 s bound are all unchanged.
+- **O1 on one arm in one repetition (fixed now):** deferred == 0 AND fell back == 0 AND publishes >= 1 AND slowest
+  publish <= 90.0 s. An arm that meets it is QUIET; one that misses it is RED, with the clauses it missed named.
+- **Seeds:** fixed 1468; fresh **20261226**, a seed not used before.
+- **Records:** `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed1468.json` and
+  `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r3_seed20261226.json`. Consoles:
+  `research/cl1468/gate_run_r3c_seed1468.txt` and `research/cl1468/gate_run_r3c_seed20261226.txt`.
+- **Decision rule (fixed now):** VOID if a run crashes or any repetition has no P1 publish. **O1 HOLDS** only if, in
+  BOTH runs, SHARED is quiet in 30 of 30 repetitions, P1 is red in 30 of 30, and P2 is red in 30 of 30. **O1 FAILS**
+  otherwise.
+- **Reported, deciding nothing:** the ratio per arm (lowest and median), the slowest publish, the deferred and
+  fell-back totals, the busy share, and the clauses missed.
+- **Materiality.** No live figure moves; J5 changes only on Hussain's ruling.
+- **Prediction, written now:** O1 HOLDS in both runs; P1 is red on deferred and P2 on fell back in every repetition;
+  SHARED's slowest publish is under 15 s. **The risk, carried:** a stall longer than 90 s on SHARED, which none of the
+  ~5,000 SHARED publishes seen so far reached.
