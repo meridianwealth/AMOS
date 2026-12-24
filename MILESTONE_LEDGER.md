@@ -134226,3 +134226,16 @@ FILES.
 - CL-1680 (df6387083): `adaptive_apex/governance/fold_claims.py`, `tests/test_cl1680_claim_path_spelling.py`, `research/R-CL1680-claim-path-spelling.md`, `research/cl1680/`.
 - Vault: 3ca4f3f (CL-1680 FIXED, Residual: none).
 - This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 2032 — RULED by Hussain: a new dispatch batch of 33 clusters (B-2026-12-24a): the 20 parked "until Hussain hands it to a builder" and the 13 parked on the audit challenge and judge waves, whose wait was met on 2026-12-10 (session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Context: batch B-2026-12-22c had nothing left to hand (dispatch.py next, 2026-12-24 ~11:20Z), and builders were going idle. Hussain asked for a breakdown of the clusters. He was told, from `tools/dispatch.py batch propose` at ~11:30Z, that 42 clusters were parked on an act of his, among them (A) 20 parked "until Hussain hands it to a builder" from the 2026-12-10 testing inventory and depth pass, and (B) 13 parked on the audit challenge wave (R09/R12/R10) or the R10 judge. Asked what the audit waves are now, he was told they finished: the R10 judgement of 2026-12-10 ruled all 129 findings CL-1157..CL-1289 (`audit/handbacks/judge/_REPORT_COMPILED.md`), so group B's wait was met. Asked what releasing group B means, he was told it tells the dispatcher the wait is met so the clusters return to the pool, builds nothing by itself, and that the dispatcher hands only clusters in an approved batch. His answer, verbatim: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"*
+
+RULINGS: batch B-2026-12-24a — RULED by Hussain, 2026-12-24: *"so lets tell the dispatcher group B is done and have a batch of 33 approved?"* (group A's act, "Hussain hands it to a builder", is given; group B's wait is recorded as met; the 33 clusters F288, F300, F301, F302, F303, F304, F305, F306, F307, F308, F317, F50, F107, F108, F285, F309, F311, F312, F315, F316, F109, F287, F289, F290, F291, F292, F293, F294, F295, F296, F297, F298, F299 are approved as one batch. Each park is lifted on the board by a pool and unpool pair citing this addendum, the tool's own route for his word.)
+
+**Basis.** No figure. The cluster lists are read from the dispatcher's own exclusion reasons at ~11:30Z; the audit-wave completion from the compiled R10 report of 2026-12-10.
+
+LEFTOVERS:
+- each cluster is built under its own hand by the dispatcher's order, its rulings and kept kinds still governing — `LIMIT — batch B-2026-12-24a`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
