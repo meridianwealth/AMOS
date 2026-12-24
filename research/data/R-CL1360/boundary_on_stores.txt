@@ -1,0 +1,7 @@
+artifacts/gate/m14_gate_run_2026-08-08.json PASSES
+data/gate/m14_gate_run_2026-11-17.json PASSES
+data/gate/m14_gate_run_2026-11-24.json PASSES
+data/gate/m14_gate_run_2026-12-01.json PASSES
+data/gate/m14_gate_run_2026-12-08.json PASSES
+data/gate/m14_gate_run_2026-12-18.json PASSES
+stage1 reading: NOT_MET FAILED 2026-12-18 gate run 2026-12-18 did not pass: PER-SCENARIO FLOOR: 2 scenario(s) below 60% — §46.5 — E2-3, E2-4; effective N 66.8 < 8

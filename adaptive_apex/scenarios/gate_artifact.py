@@ -36,6 +36,7 @@ import json
 from pathlib import Path
 
 from adaptive_apex.scenarios.gate_scorer import PER_SCENARIO_FLOOR
+from adaptive_apex.governance.effective_sample import require_effective_sample
 
 #: Where a gate run lands, relative to the repo root.
 GATE_ARTIFACT_DIR = Path("artifacts") / "gate"
@@ -50,6 +51,12 @@ GATE_REFRESH_DIR = Path("data") / "gate"
 #: meets an unknown field can ignore it; one that meets a familiar field
 #: meaning something new cannot.
 ARTIFACT_SCHEMA = 1
+
+#: F311 / CL-1360: the deflation a gate run's `effective_n` rests on, required beside it at both
+#: boundaries (this writer and `health/milestone_score.read_stage1_gate`). The planning-basis
+#: design effect and the ICC the criterion used (Fix 4 section 4.1: recorded "so that it can be
+#: challenged"). The measured ICC is diagnostic and not required.
+GATE_BASIS_KEYS = ("design_effect", "icc_criterion")
 
 
 def artifact_path(run_date: str, root=None, directory=None) -> Path:
@@ -160,6 +167,26 @@ def gate_run_artifact(gate, outcomes=(), demonstration=None, *,
 
     review = gate.clustering_review
 
+    gate_block = {
+        "passed": gate.passed,
+        "reasons": list(gate.reasons),
+        "nominal_n": gate.nominal_n,
+        "effective_n": gate.effective_n,
+        "design_effect": gate.design_effect,
+        "icc_criterion": gate.icc,
+        "icc_measured": gate.measured_icc,
+        "central_rate": gate.central_rate,
+        "lower_bound": gate.lower_bound,
+        "class1_occurrences": gate.class1_occurrences,
+        "concentration": gate.concentration,
+        "measured_basis_effective_n": gate.measured_basis_effective_n,
+    }
+    # F311 / CL-1360 (2026-12-24, A1): ARCH-06 section 39 T10 and Fix 4 section 4.2 - a raw count
+    # is never written without its effective count and the deflation it rests on. Raised BEFORE
+    # anything is serialised, so a refused run writes no file (`write_gate_run_artifact`).
+    require_effective_sample(gate_block, where=f"gate run {run_date}",
+                             basis_keys=GATE_BASIS_KEYS)
+
     return {
         "schema": ARTIFACT_SCHEMA,
         # ADDITIVE, and the schema is deliberately NOT bumped — see
@@ -168,20 +195,7 @@ def gate_run_artifact(gate, outcomes=(), demonstration=None, *,
         # and no criterion reads this block.
         "declines": declines_block(outcomes),
         "run_date": run_date,
-        "gate": {
-            "passed": gate.passed,
-            "reasons": list(gate.reasons),
-            "nominal_n": gate.nominal_n,
-            "effective_n": gate.effective_n,
-            "design_effect": gate.design_effect,
-            "icc_criterion": gate.icc,
-            "icc_measured": gate.measured_icc,
-            "central_rate": gate.central_rate,
-            "lower_bound": gate.lower_bound,
-            "class1_occurrences": gate.class1_occurrences,
-            "concentration": gate.concentration,
-            "measured_basis_effective_n": gate.measured_basis_effective_n,
-        },
+        "gate": gate_block,
         # Hoisted out of `scenarios` deliberately. This is the list the port
         # reduced to a count, and burying it inside a 77-element array would
         # reproduce the defect one level down.

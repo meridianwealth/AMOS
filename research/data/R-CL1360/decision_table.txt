@@ -1,0 +1,82 @@
+nominal=absent effective=absent  basis=both        -> accept
+nominal=absent effective=absent  basis=deff absent -> accept
+nominal=absent effective=absent  basis=icc None    -> accept
+nominal=absent effective=None    basis=both        -> accept
+nominal=absent effective=None    basis=deff absent -> accept
+nominal=absent effective=None    basis=icc None    -> accept
+nominal=absent effective=nan     basis=both        -> accept
+nominal=absent effective=nan     basis=deff absent -> accept
+nominal=absent effective=nan     basis=icc None    -> accept
+nominal=absent effective=inf     basis=both        -> accept
+nominal=absent effective=inf     basis=deff absent -> accept
+nominal=absent effective=inf     basis=icc None    -> accept
+nominal=absent effective=-1.0    basis=both        -> accept
+nominal=absent effective=-1.0    basis=deff absent -> accept
+nominal=absent effective=-1.0    basis=icc None    -> accept
+nominal=absent effective=True    basis=both        -> accept
+nominal=absent effective=True    basis=deff absent -> accept
+nominal=absent effective=True    basis=icc None    -> accept
+nominal=absent effective='66.8'  basis=both        -> accept
+nominal=absent effective='66.8'  basis=deff absent -> accept
+nominal=absent effective='66.8'  basis=icc None    -> accept
+nominal=absent effective=0.0     basis=both        -> accept
+nominal=absent effective=0.0     basis=deff absent -> accept
+nominal=absent effective=0.0     basis=icc None    -> accept
+nominal=absent effective=66.82   basis=both        -> accept
+nominal=absent effective=66.82   basis=deff absent -> accept
+nominal=absent effective=66.82   basis=icc None    -> accept
+nominal=None   effective=absent  basis=both        -> accept
+nominal=None   effective=absent  basis=deff absent -> accept
+nominal=None   effective=absent  basis=icc None    -> accept
+nominal=None   effective=None    basis=both        -> accept
+nominal=None   effective=None    basis=deff absent -> accept
+nominal=None   effective=None    basis=icc None    -> accept
+nominal=None   effective=nan     basis=both        -> accept
+nominal=None   effective=nan     basis=deff absent -> accept
+nominal=None   effective=nan     basis=icc None    -> accept
+nominal=None   effective=inf     basis=both        -> accept
+nominal=None   effective=inf     basis=deff absent -> accept
+nominal=None   effective=inf     basis=icc None    -> accept
+nominal=None   effective=-1.0    basis=both        -> accept
+nominal=None   effective=-1.0    basis=deff absent -> accept
+nominal=None   effective=-1.0    basis=icc None    -> accept
+nominal=None   effective=True    basis=both        -> accept
+nominal=None   effective=True    basis=deff absent -> accept
+nominal=None   effective=True    basis=icc None    -> accept
+nominal=None   effective='66.8'  basis=both        -> accept
+nominal=None   effective='66.8'  basis=deff absent -> accept
+nominal=None   effective='66.8'  basis=icc None    -> accept
+nominal=None   effective=0.0     basis=both        -> accept
+nominal=None   effective=0.0     basis=deff absent -> accept
+nominal=None   effective=0.0     basis=icc None    -> accept
+nominal=None   effective=66.82   basis=both        -> accept
+nominal=None   effective=66.82   basis=deff absent -> accept
+nominal=None   effective=66.82   basis=icc None    -> accept
+nominal=147    effective=absent  basis=both        -> REJECT effective_n is absent
+nominal=147    effective=absent  basis=deff absent -> REJECT effective_n is absent; design_effect is absent
+nominal=147    effective=absent  basis=icc None    -> REJECT effective_n is absent; icc_criterion is None
+nominal=147    effective=None    basis=both        -> REJECT effective_n is None
+nominal=147    effective=None    basis=deff absent -> REJECT effective_n is None; design_effect is absent
+nominal=147    effective=None    basis=icc None    -> REJECT effective_n is None; icc_criterion is None
+nominal=147    effective=nan     basis=both        -> REJECT effective_n is not finite (nan)
+nominal=147    effective=nan     basis=deff absent -> REJECT effective_n is not finite (nan); design_effect is absent
+nominal=147    effective=nan     basis=icc None    -> REJECT effective_n is not finite (nan); icc_criterion is None
+nominal=147    effective=inf     basis=both        -> REJECT effective_n is not finite (inf)
+nominal=147    effective=inf     basis=deff absent -> REJECT effective_n is not finite (inf); design_effect is absent
+nominal=147    effective=inf     basis=icc None    -> REJECT effective_n is not finite (inf); icc_criterion is None
+nominal=147    effective=-1.0    basis=both        -> REJECT effective_n is negative (-1.0)
+nominal=147    effective=-1.0    basis=deff absent -> REJECT effective_n is negative (-1.0); design_effect is absent
+nominal=147    effective=-1.0    basis=icc None    -> REJECT effective_n is negative (-1.0); icc_criterion is None
+nominal=147    effective=True    basis=both        -> REJECT effective_n is not a number (bool True)
+nominal=147    effective=True    basis=deff absent -> REJECT effective_n is not a number (bool True); design_effect is absent
+nominal=147    effective=True    basis=icc None    -> REJECT effective_n is not a number (bool True); icc_criterion is None
+nominal=147    effective='66.8'  basis=both        -> REJECT effective_n is not a number (str '66.8')
+nominal=147    effective='66.8'  basis=deff absent -> REJECT effective_n is not a number (str '66.8'); design_effect is absent
+nominal=147    effective='66.8'  basis=icc None    -> REJECT effective_n is not a number (str '66.8'); icc_criterion is None
+nominal=147    effective=0.0     basis=both        -> accept
+nominal=147    effective=0.0     basis=deff absent -> REJECT design_effect is absent
+nominal=147    effective=0.0     basis=icc None    -> REJECT icc_criterion is None
+nominal=147    effective=66.82   basis=both        -> accept
+nominal=147    effective=66.82   basis=deff absent -> REJECT design_effect is absent
+nominal=147    effective=66.82   basis=icc None    -> REJECT icc_criterion is None
+cells 81: accept 56, reject 25

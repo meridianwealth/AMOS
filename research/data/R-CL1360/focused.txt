@@ -1,0 +1,11 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+..........................................                               [100%]
+258 passed in 52.93s
+focused (test-select-5 direct): 18 test file(s) for 4 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/governance/effective_sample.py, adaptive_apex/health/milestone_score.py, adaptive_apex/scenarios/gate_artifact.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)

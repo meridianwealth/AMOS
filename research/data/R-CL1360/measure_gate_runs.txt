@@ -1,0 +1,7 @@
+artifacts/gate/m14_gate_run_2026-08-08.json {'nominal_n': 77, 'effective_n': 35.0, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+artifacts/gate/m14_gate_run_2026-08-08.json {'nominal_n': 77, 'effective_n': 35.0, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+data/gate/m14_gate_run_2026-11-17.json {'nominal_n': 147, 'effective_n': 66.81818181818181, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+data/gate/m14_gate_run_2026-11-24.json {'nominal_n': 147, 'effective_n': 66.81818181818181, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+data/gate/m14_gate_run_2026-12-01.json {'nominal_n': 147, 'effective_n': 66.81818181818181, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+data/gate/m14_gate_run_2026-12-08.json {'nominal_n': 147, 'effective_n': 66.81818181818181, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}
+data/gate/m14_gate_run_2026-12-18.json {'nominal_n': 147, 'effective_n': 66.81818181818181, 'design_effect': 2.2, 'icc_criterion': 0.4, 'passed': False}

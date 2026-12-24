@@ -927,6 +927,12 @@ def read_stage1_gate(root: str, run_on: str, measure: str) -> Reading:
     rel = os.path.relpath(path, root).replace("\\", "/")
     with open(path, encoding="utf-8") as fh:
         gate = (json.load(fh).get("gate") or {})
+    # F311 / CL-1360 (2026-12-24, A1): ARCH-06 section 39 T10, Fix 4 section 4.2 - a stored run that
+    # states a raw count without its effective count and basis is INVALID, not a verdict: it raises,
+    # and `score` turns that into READER_ERROR with an integrity line naming this file. Never MET.
+    from adaptive_apex.governance.effective_sample import require_effective_sample
+    from adaptive_apex.scenarios.gate_artifact import GATE_BASIS_KEYS
+    require_effective_sample(gate, where=rel, basis_keys=GATE_BASIS_KEYS)
     if gate.get("passed") is not True:
         reasons = "; ".join(str(x) for x in (gate.get("reasons") or [])) or "no reason recorded"
         return Reading(measure, NOT_MET, "FAILED", "SIMULATION", as_of, (rel,),

@@ -1,0 +1,25 @@
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_cl1360_effective_sample_boundary.py:122: Failed
+_____________ test_the_boundary_reads_mappings_and_objects_alike ______________
+
+    def test_the_boundary_reads_mappings_and_objects_alike():
+>       from adaptive_apex.governance import effective_sample as ES
+E       ImportError: cannot import name 'effective_sample' from 'adaptive_apex.governance' (C:\dev\AdaptiveApex\wt-A1\adaptive_apex\governance\__init__.py)
+
+tests\test_cl1360_effective_sample_boundary.py:143: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_the_artifact_refuses_a_nominal_count_without_its_effective_count
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_a_refused_artifact_writes_no_file
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_that_is_not_a_finite_non_negative_number_is_refused[nan]
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_that_is_not_a_finite_non_negative_number_is_refused[inf]
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_that_is_not_a_finite_non_negative_number_is_refused[-1.0]
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_that_is_not_a_finite_non_negative_number_is_refused[66.8]
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_that_is_not_a_finite_non_negative_number_is_refused[True]
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_an_effective_count_without_its_deflation_basis_is_refused
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_the_stage1_reader_refuses_a_stored_pass_without_its_effective_count
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_a_stored_count_with_the_effective_key_absent_is_refused
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_plant_the_reader_refusal_names_the_record_and_is_the_boundary_error
+FAILED tests/test_cl1360_effective_sample_boundary.py::test_the_boundary_reads_mappings_and_objects_alike
+12 failed, 4 passed in 1.96s
