@@ -1,0 +1,980 @@
+{
+ "pre_registration": "7c4a2f61",
+ "head": "477db65baf79f8c71e0a85ee47329e2c45cd608f",
+ "population": 56,
+ "readable": 56,
+ "unreadable": [],
+ "share_unreadable": 0.0,
+ "K3a": {
+  "wide": 0.7321428571428571,
+  "narrow": 0.75,
+  "bar": 0.9,
+  "pass": false
+ },
+ "K3b": {
+  "wide": 1.0,
+  "narrow": 1.0,
+  "bar": 0.9,
+  "pass": true
+ },
+ "K3c": {
+  "share_unreadable": 0.0,
+  "bar": 0.25,
+  "scored": true
+ },
+ "rows": [
+  {
+   "run": "F02-20261119T132710Z-280-run1.txt",
+   "red": "tests/test_cl853_tool_console_utf8.py",
+   "handed_on": "2026-11-18",
+   "code_commits": 1994,
+   "vault_commits": 77,
+   "narrow": {
+    "code_selected": 482,
+    "n": 560,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 513,
+    "n": 591,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F06-20261119T151923Z-285-run1.txt",
+   "red": "tests/test_f200_append_census.py",
+   "handed_on": "2026-11-19",
+   "code_commits": 2262,
+   "vault_commits": 43,
+   "narrow": {
+    "code_selected": 73,
+    "n": 117,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 813,
+    "n": 857,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F09-20261119T171140Z-302-run1.txt",
+   "red": "tests/test_single_history_channel.py",
+   "handed_on": "2026-11-19",
+   "code_commits": 2446,
+   "vault_commits": 71,
+   "narrow": {
+    "code_selected": 71,
+    "n": 143,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 862,
+    "n": 933,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F110-20261129T183323Z-360-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 4615,
+   "vault_commits": 537,
+   "narrow": {
+    "code_selected": 1272,
+    "n": 1810,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1272,
+    "n": 1810,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F117-20261117T005136Z-221-run1.txt",
+   "red": "tests/test_f200_append_census.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 1906,
+   "vault_commits": 178,
+   "narrow": {
+    "code_selected": 80,
+    "n": 259,
+    "probes": 13
+   },
+   "wide": {
+    "code_selected": 848,
+    "n": 1027,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F117-20261120T185628Z-353-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 4615,
+   "vault_commits": 528,
+   "narrow": {
+    "code_selected": 1272,
+    "n": 1801,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1272,
+    "n": 1801,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F120-20261117T005007Z-214-run2.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 980,
+   "vault_commits": 70,
+   "narrow": {
+    "code_selected": 48,
+    "n": 119,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 451,
+    "n": 521,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F120-20261203T102632Z-442-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 4217,
+   "vault_commits": 623,
+   "narrow": {
+    "code_selected": 1108,
+    "n": 1732,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1108,
+    "n": 1732,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F122-20261201T220448Z-392-run1.txt",
+   "red": "tests/test_cl1382_capability_inlet.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 5489,
+   "vault_commits": 582,
+   "narrow": {
+    "code_selected": 198,
+    "n": 781,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 202,
+    "n": 785,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F122-20261201T220448Z-392-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 5489,
+   "vault_commits": 582,
+   "narrow": {
+    "code_selected": 50,
+    "n": 633,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 131,
+    "n": 714,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F127-20261120T145331Z-335-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 431,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1651,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1651,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F128-20261221T234147Z-582-run1.txt",
+   "red": "tests/test_cl1382_capability_inlet.py",
+   "handed_on": "2026-12-21",
+   "code_commits": 567,
+   "vault_commits": 54,
+   "narrow": {
+    "code_selected": 17,
+    "n": 72,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 17,
+    "n": 72,
+    "probes": 11
+   }
+  },
+  {
+   "run": "F128-20261221T234147Z-582-run1.txt",
+   "red": "tests/test_cl1441_bare_key.py",
+   "handed_on": "2026-12-21",
+   "code_commits": 567,
+   "vault_commits": 54,
+   "narrow": {
+    "code_selected": 15,
+    "n": 70,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 15,
+    "n": 70,
+    "probes": 11
+   }
+  },
+  {
+   "run": "F132-20261130T134403Z-365-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-11",
+   "code_commits": 4803,
+   "vault_commits": 621,
+   "narrow": {
+    "code_selected": 1363,
+    "n": 1985,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1363,
+    "n": 1985,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F150-20261117T004826Z-207-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 1221,
+   "vault_commits": 147,
+   "narrow": {
+    "code_selected": 69,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 577,
+    "n": 724,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F158-20261120T153249Z-337-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 98,
+   "narrow": {
+    "code_selected": 751,
+    "n": 850,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 751,
+    "n": 850,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F16-20261118T201342Z-270-run1.txt",
+   "red": "tests/test_cl853_tool_console_utf8.py",
+   "handed_on": "2026-11-18",
+   "code_commits": 1832,
+   "vault_commits": 50,
+   "narrow": {
+    "code_selected": 447,
+    "n": 498,
+    "probes": 13
+   },
+   "wide": {
+    "code_selected": 472,
+    "n": 523,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F162-20261117T004934Z-213-run2.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 1221,
+   "vault_commits": 147,
+   "narrow": {
+    "code_selected": 69,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 577,
+    "n": 724,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F162-20261120T134109Z-328-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4476,
+   "vault_commits": 404,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1624,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1624,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F166-20261117T004839Z-209-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 1221,
+   "vault_commits": 147,
+   "narrow": {
+    "code_selected": 69,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 577,
+    "n": 724,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F169-20261119T112349Z-275-run1.txt",
+   "red": "tests/test_cl853_tool_console_utf8.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 2563,
+   "vault_commits": 271,
+   "narrow": {
+    "code_selected": 696,
+    "n": 968,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 731,
+    "n": 1003,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F17-20261117T004911Z-210-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 1359,
+   "vault_commits": 178,
+   "narrow": {
+    "code_selected": 74,
+    "n": 253,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 643,
+    "n": 821,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F170-20261120T162624Z-342-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 458,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1678,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1678,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F175-20261126T012129Z-355-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 504,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1724,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1724,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F179-20261129T182156Z-357-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 506,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1726,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1726,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F180-20261129T182633Z-358-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 506,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1726,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1726,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F181-20261129T180309Z-356-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 4477,
+   "vault_commits": 505,
+   "narrow": {
+    "code_selected": 1219,
+    "n": 1725,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1219,
+    "n": 1725,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F184-20261201T163845Z-388-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-12-01",
+   "code_commits": 3365,
+   "vault_commits": 35,
+   "narrow": {
+    "code_selected": 21,
+    "n": 57,
+    "probes": 10
+   },
+   "wide": {
+    "code_selected": 69,
+    "n": 105,
+    "probes": 11
+   }
+  },
+  {
+   "run": "F190-20261117T004919Z-211-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 980,
+   "vault_commits": 70,
+   "narrow": {
+    "code_selected": 48,
+    "n": 119,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 451,
+    "n": 521,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F199-20261211T155425Z-499-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-12-11",
+   "code_commits": 810,
+   "vault_commits": 59,
+   "narrow": {
+    "code_selected": 157,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 157,
+    "n": 217,
+    "probes": 12
+   }
+  },
+  {
+   "run": "F204-20261130T164444Z-368-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-30",
+   "code_commits": 2502,
+   "vault_commits": 10,
+   "narrow": {
+    "code_selected": 538,
+    "n": 549,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 538,
+    "n": 549,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F205-20261120T132120Z-326-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-19",
+   "code_commits": 3529,
+   "vault_commits": 130,
+   "narrow": {
+    "code_selected": 856,
+    "n": 987,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 856,
+    "n": 987,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F207-20261119T163413Z-297-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-19",
+   "code_commits": 2425,
+   "vault_commits": 59,
+   "narrow": {
+    "code_selected": 16,
+    "n": 76,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 52,
+    "n": 112,
+    "probes": 11
+   }
+  },
+  {
+   "run": "F207-20261119T163413Z-297-run1.txt",
+   "red": "tests/test_single_history_channel.py",
+   "handed_on": "2026-11-19",
+   "code_commits": 2425,
+   "vault_commits": 59,
+   "narrow": {
+    "code_selected": 71,
+    "n": 131,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 852,
+    "n": 912,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F21-20261202T100051Z-393-run1.txt",
+   "red": "tests/test_cl1382_capability_inlet.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 5627,
+   "vault_commits": 614,
+   "narrow": {
+    "code_selected": 203,
+    "n": 818,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 207,
+    "n": 822,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F21-20261202T100051Z-393-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 5627,
+   "vault_commits": 614,
+   "narrow": {
+    "code_selected": 53,
+    "n": 668,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 136,
+    "n": 751,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F215-20261119T101146Z-273-run1.txt",
+   "red": "tests/test_cl853_tool_console_utf8.py",
+   "handed_on": "2026-11-18",
+   "code_commits": 1833,
+   "vault_commits": 56,
+   "narrow": {
+    "code_selected": 447,
+    "n": 504,
+    "probes": 13
+   },
+   "wide": {
+    "code_selected": 472,
+    "n": 529,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F234-20261130T180521Z-372-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-30",
+   "code_commits": 2503,
+   "vault_commits": 12,
+   "narrow": {
+    "code_selected": 538,
+    "n": 551,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 538,
+    "n": 551,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F235-20261130T164317Z-367-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-30",
+   "code_commits": 2502,
+   "vault_commits": 10,
+   "narrow": {
+    "code_selected": 538,
+    "n": 549,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 538,
+    "n": 549,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F236-20261223T011042Z-633-run1.txt",
+   "red": "tests/test_cl1382_capability_inlet.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 4223,
+   "vault_commits": 886,
+   "narrow": {
+    "code_selected": 140,
+    "n": 1027,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 143,
+    "n": 1030,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F236-20261223T011042Z-633-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 4223,
+   "vault_commits": 886,
+   "narrow": {
+    "code_selected": 28,
+    "n": 915,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 95,
+    "n": 982,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F237-20261120T131512Z-325-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3244,
+   "vault_commits": 52,
+   "narrow": {
+    "code_selected": 751,
+    "n": 804,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 751,
+    "n": 804,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F239-20261201T165101Z-389-run1.txt",
+   "red": "tests/test_cl1382_capability_inlet.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 4267,
+   "vault_commits": 234,
+   "narrow": {
+    "code_selected": 141,
+    "n": 376,
+    "probes": 13
+   },
+   "wide": {
+    "code_selected": 144,
+    "n": 379,
+    "probes": 13
+   }
+  },
+  {
+   "run": "F240-20261120T150731Z-336-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 91,
+   "narrow": {
+    "code_selected": 751,
+    "n": 843,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 751,
+    "n": 843,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F242-20261120T143705Z-331-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 77,
+   "narrow": {
+    "code_selected": 751,
+    "n": 829,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 751,
+    "n": 829,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F248-20261120T160959Z-341-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 110,
+   "narrow": {
+    "code_selected": 23,
+    "n": 134,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 71,
+    "n": 182,
+    "probes": 12
+   }
+  },
+  {
+   "run": "F254-20261120T165447Z-346-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 122,
+   "narrow": {
+    "code_selected": 751,
+    "n": 874,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 751,
+    "n": 874,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F255-20261120T180839Z-350-run1.txt",
+   "red": "tests/test_decline_staleness.py",
+   "handed_on": "2026-11-20",
+   "code_commits": 3256,
+   "vault_commits": 143,
+   "narrow": {
+    "code_selected": 23,
+    "n": 167,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 71,
+    "n": 215,
+    "probes": 12
+   }
+  },
+  {
+   "run": "F45-20261117T004739Z-204-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 978,
+   "vault_commits": 70,
+   "narrow": {
+    "code_selected": 48,
+    "n": 119,
+    "probes": 11
+   },
+   "wide": {
+    "code_selected": 450,
+    "n": 520,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F45-20261201T112514Z-377-run1.txt",
+   "red": "tests/test_cl1441_bare_key.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 4953,
+   "vault_commits": 481,
+   "narrow": {
+    "code_selected": 160,
+    "n": 642,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 160,
+    "n": 642,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F48-20261117T004812Z-205-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 1221,
+   "vault_commits": 147,
+   "narrow": {
+    "code_selected": 69,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 577,
+    "n": 724,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F58-20261211T182417Z-504-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-12",
+   "code_commits": 4615,
+   "vault_commits": 1027,
+   "narrow": {
+    "code_selected": 1272,
+    "n": 2300,
+    "probes": 16
+   },
+   "wide": {
+    "code_selected": 1272,
+    "n": 2300,
+    "probes": 16
+   }
+  },
+  {
+   "run": "F76-20261129T183102Z-359-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-16",
+   "code_commits": 4236,
+   "vault_commits": 429,
+   "narrow": {
+    "code_selected": 1110,
+    "n": 1540,
+    "probes": 15
+   },
+   "wide": {
+    "code_selected": 1110,
+    "n": 1540,
+    "probes": 15
+   }
+  },
+  {
+   "run": "F79-20261117T004924Z-212-run1.txt",
+   "red": "tests/test_f199_stepping_view.py",
+   "handed_on": "2026-11-13",
+   "code_commits": 1221,
+   "vault_commits": 147,
+   "narrow": {
+    "code_selected": 69,
+    "n": 217,
+    "probes": 12
+   },
+   "wide": {
+    "code_selected": 577,
+    "n": 724,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F91-20261130T192933Z-373-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-30",
+   "code_commits": 2503,
+   "vault_commits": 18,
+   "narrow": {
+    "code_selected": 538,
+    "n": 557,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 538,
+    "n": 557,
+    "probes": 14
+   }
+  },
+  {
+   "run": "F94-20261130T175106Z-371-run1.txt",
+   "red": "tests/test_cl1104_scheduled_store_writes.py",
+   "handed_on": "2026-11-30",
+   "code_commits": 2503,
+   "vault_commits": 12,
+   "narrow": {
+    "code_selected": 538,
+    "n": 551,
+    "probes": 14
+   },
+   "wide": {
+    "code_selected": 538,
+    "n": 551,
+    "probes": 14
+   }
+  }
+ ],
+ "verdict": "RED"
+}

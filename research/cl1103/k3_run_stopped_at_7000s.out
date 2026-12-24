@@ -1,0 +1,4 @@
+{"run": "F02-20261119T132710Z-280-run1.txt", "red": "tests/test_cl853_tool_console_utf8.py", "handed_on": "2026-11-18", "code_commits": 1994, "vault_commits": 77, "narrow": {"code_selected": 482, "n": 560, "probes": 14}, "wide": {"code_selected": 513, "n": 591, "probes": 14}}
+{"run": "F06-20261119T151923Z-285-run1.txt", "red": "tests/test_f200_append_census.py", "handed_on": "2026-11-19", "code_commits": 2262, "vault_commits": 43, "narrow": {"code_selected": 73, "n": 117, "probes": 11}, "wide": {"code_selected": 813, "n": 857, "probes": 14}}
+{"run": "F09-20261119T171140Z-302-run1.txt", "red": "tests/test_single_history_channel.py", "handed_on": "2026-11-19", "code_commits": 2446, "vault_commits": 71, "narrow": {"code_selected": 71, "n": 143, "probes": 12}, "wide": {"code_selected": 862, "n": 933, "probes": 14}}
+exit 124

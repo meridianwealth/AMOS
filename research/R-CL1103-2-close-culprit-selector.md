@@ -316,3 +316,31 @@ file) + (vault events), and the head is counted once if not selected (`ending_at
 **Randomness.** None. The R24 literal lists a fixed seed only so the ratchet has a fixed run; no draw uses it.
 A failed K3'a or K3'b is recorded as found and C1 does not land; K3'c failing records the reconstruction as the
 finding.
+
+## 8. Step 4, second gate: K3' results (against the pre-registration 7c4a2f61)
+
+Simulation leg, second gate: scripts/mc_r_cl1103_2_k3_windows.py (gate 477db65b, committed alone after 7c4a2f61;
+its vault path routed through `vault_path.vault_root()` at 7c980652 during the run, the same folder, checked).
+**Disclosed:** the first scored run was stopped by the session's own 7,000 s wall limit with no verdict
+(`research/cl1103/k3_run_stopped_at_7000s.out`); the same pre-registered gate was then run once to completion
+(`research/cl1103/k3_run.out`, record `artifacts/mc_r_cl1103_2/k3_windows_20261224.json`). Exit 1. **Verdict: RED.**
+
+| Criterion | Result |
+|---|---|
+| K3'c population | scored: 56 of 56 windows readable |
+| K3'a budget | **FAILED.** WIDE 0.732 within `MAX_PROBES` (41 of 56), NARROW 0.750; bar 0.90 |
+| K3'b materiality | held: WIDE and NARROW both offer at least one code commit in 56 of 56 |
+
+**What it says (R3).** The rebuilt windows hold 1,000 to 5,000 code commits (median per red 1,221 to 4,953). The
+reason: a close's run file is REUSED by later runs of the same close, so its `HANDOFF CHECK ... HEAD` line is the
+newest run's head while the hand-out day is the first hand's: the approximation section 7 stated, and larger than
+assumed. At that length both selectors already pick hundreds of commits and both sit at the 14-probe limit, so
+**C1 does not move the over-budget class.** That class is the window's length and the probe budget, which
+CL-878 and CL-1540 (`research/R-CL1540-close-localisation-budget-four-steps.md`) own. C1 does move the other
+class: the reds the finder REACHED but could not refine (section 2 (iii), K1, K2). Nothing is built on this note.
+
+**Agreement:** the stores and the sources agree that the finder's filter misses file-reading culprits (5 of 6),
+and K1 and K2 agree that C1 fixes the selection without loss. K3' DISAGREES with C1 as a fix for the UNKNOWNs
+CL-1103 and CL-1390 carry on the record: most of those are over budget for window length, which C1 leaves as it
+is. **R-CL1103-2 is not READY.** The honest recommendation narrows to C1 as a selection fix only, with the budget
+class routed to the close-localisation budget rows. It goes to the sitting with this record, unbuilt.
