@@ -1,0 +1,42 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3676c460b
+  research/R-CL1218-1-d3-gate-retirements-four-steps.md  +67 -0  from worktree
+    bytes 0 -> 9,167, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/commit_msg_s1.txt  +3 -0  from worktree
+    bytes 0 -> 561, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_cl780_regime_stall.txt  +4 -0  from worktree
+    bytes 0 -> 259, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_cl780_regime_stall_dated.txt  +31 -0  from worktree
+    bytes 0 -> 1,831, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_cl993_reach_two_tiers.txt  +11 -0  from worktree
+    bytes 0 -> 338, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_cl994_nested_count.txt  +231 -0  from worktree
+    bytes 0 -> 3,490, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_cl994_nested_count_after_build.txt  +231 -0  from worktree
+    bytes 0 -> 3,472, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_d3.done  +1 -0  from worktree
+    bytes 0 -> 5, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_d3.sh  +12 -0  from worktree
+    bytes 0 -> 619, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_r_cl1021_1_s1_break.txt  +5 -0  from worktree
+    bytes 0 -> 328, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_r_cl1021_1_s1_break_dated.txt  +3 -0  from worktree
+    bytes 0 -> 233, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_rcl978_1_walk_forward_basis.txt  +13 -0  from worktree
+    bytes 0 -> 1,881, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/rcl1218_1/run_rf193_readings.txt  +82 -0  from worktree
+    bytes 0 -> 1,947, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 29f82932616e07800a8953e89a49350bf0ab1dc6 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A4)
+  this tree: fast-forwarded to 29f829326
+  shared tree research/R-CL1218-1-d3-gate-retirements-four-steps.md: CREATED
+  shared tree research/rcl1218_1/commit_msg_s1.txt: CREATED
+  shared tree research/rcl1218_1/run_cl780_regime_stall.txt: CREATED
+  shared tree research/rcl1218_1/run_cl780_regime_stall_dated.txt: CREATED
+  shared tree research/rcl1218_1/run_cl993_reach_two_tiers.txt: CREATED
+  shared tree research/rcl1218_1/run_cl994_nested_count.txt: CREATED
+  shared tree research/rcl1218_1/run_cl994_nested_count_after_build.txt: CREATED
+  shared tree research/rcl1218_1/run_d3.done: CREATED
+  shared tree research/rcl1218_1/run_d3.sh: CREATED
+  shared tree research/rcl1218_1/run_r_cl1021_1_s1_break.txt: CREATED
+  shared tree research/rcl1218_1/run_r_cl1021_1_s1_break_dated.txt: CREATED
+  shared tree research/rcl1218_1/run_rcl978_1_walk_forward_basis.txt: CREATED
+  shared tree research/rcl1218_1/run_rf193_readings.txt: CREATED

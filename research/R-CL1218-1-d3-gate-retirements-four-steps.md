@@ -65,3 +65,30 @@ question is answered on a committed record, and nothing else carries the gate it
 | **C. Accept the RED** (an `accepted_reds.ACCEPTED` entry) | the release reads the RED as ACCEPTED under a ruling | It keeps every gate running every night to re-read an answered question, and `refusals` forbids one gate in both lists. Not a cure for a crash (cl780 prints no clauses) or a refusal (r_cl1021_1). Breaks for those two outright |
 | **D. Leave as is** | nothing | Each one is a FAIL with no owner on every close and promotion that selects it (CL-1094's reading). That is the harm the route was built to stop |
 | **E. meta_plants_fire only: scope it** (`--only` per changed gate) | keep the audit in the release on a subset | It changes what the gate asserts (a release would audit some gates' plants, not all) and needs its own design, so it is a build with its own row, not a retirement. As a retirement, `NO_VERDICT` fits: it has never given a verdict in a release (TIMEOUT 18 of 18). The script stays runnable by hand |
+
+**Four-step: step 2 of 4**
+
+## 2. Step 2 — the sources, read in full text and graded (addendum 411's scale)
+
+These are the sources of the retirement route itself (`research/R-CL1218-gate-retirement-route.md`, "Research
+(graded)"), read in full by a research leg on 2026-12-23 (texts through a PDF-to-text proxy). None is new. They are
+restated here because each bears on a per-gate choice, and the R1/V1 checks of addendum 1809 run on THIS note, so
+they re-fetch each quote. Not one source studies Monte Carlo gates; the transfer from code tests is unmeasured (E).
+
+| Grade | Source | Quote (verbatim, full text) | Bears on which gate |
+|---|---|---|---|
+| A (direction, replicated by Shi 2014) | Graves, Harrold, Kim, Porter, Rothermel, "An Empirical Study of Regression Test Selection Techniques", TOSEM 10(2) 2001, doi:10.1145/367008.367020 | *"On the median, minimization test suites found 16% of the faults that would have been found by retest-all"* (s.4.3.1) | ARGUES AGAINST removal by redundancy. None of the seven is retired for redundancy: each one's question is answered elsewhere or it gives no verdict. The file stays, so the gate can be run again |
+| A (direction, replicated by Graves 2001) | Shi, Gyori, Gligoric, Zaytsev, Marinov, "Balancing Trade-offs in Test-suite Reduction", FSE 2014, doi:10.1145/2635868.2635921 | *"the removed tests could detect faults that the remaining tests ... would not detect as software evolves"* (s.1) | ARGUES AGAINST: the strongest case against retiring a pinned gate (r_cl1021_1) or a decision gate (cl993, cl994). It holds only for a test that can still detect something: r_cl1021_1 refuses before it runs (K4), and cl993's C6 and cl994's R2 arm read the pre-build code, so on today's code neither detects anything |
+| B (peer-reviewed, one study; sells nothing) | Luo, Hariri, Eloussi, Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014, doi:10.1145/2635868.2635920 | *"Flaky tests should not simply be removed or disabled"* (Table 1 discussion) | ARGUES AGAINST retiring a gate for failing. None of the seven is retired for failing. Each RED is the reason its own note recorded (step 1), so FAILING alone is never the REASON |
+| B (peer-reviewed, one study; sells nothing) | Kim, Yang, Yang, Chen, "How Disabled Tests Manifest in Test Maintainability Challenges?", ESEC/FSE 2021, doi:10.1145/3468264.3468609 | *"many disabled tests are not referenced in issue reports and are not tracked by any software artifact"* (s.6.1) | every entry carries authority, addendum, date, reason and successor, and the census prints it every run: the rot Kim measured is a record defect, which the entry closes |
+| B (peer-reviewed, one study, venue unconfirmed; sells nothing) | Bhatta, Kendemah, Jha, "Understanding Test Deletion in Java Applications", MSR 2025 | 91.4% of deletions were of obsolete tests (paraphrased figure; the quote is owed to R1 re-fetch) | SUPERSEDED and ANSWERED, the classes five of the seven fall in, are the common safe class in practice |
+| NOT USED | Rothermel et al. ICSM 1998, STVR 2002; Pinto, Sinha, Orso FSE 2012; Yoo and Harman survey | abstract only or unreachable | — |
+
+### 2.1 What the sources add to step 1
+
+- **Against (Graves, Shi):** a removed test may catch a fault later. The answer, per gate: the release stops
+  selecting it, the file and its records stay, and taking the entry out restores it. And a gate that cannot detect
+  anything on today's code (a refusal, a crash, an arm on replaced code) loses no detection when it is retired.
+- **Kim:** the risk of a retirement is losing track of it. The entry and the census are the tracking.
+- **No source supports option C (accept the RED).** Every source on keeping a failing test keeps it so that it
+  gets FIXED. An accepted RED on an answered question keeps a test failing that nobody means to fix.
