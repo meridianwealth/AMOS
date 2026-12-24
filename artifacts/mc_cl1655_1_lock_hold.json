@@ -1,0 +1,111 @@
+{
+  "competing_arms_red": {
+    "O0+K0 reds H1": true,
+    "O2'+K0 reds H1": true,
+    "O2'+K3 reds H1": true
+  },
+  "gate": "mc_cl1655_1_lock_hold",
+  "per_seed": {
+    "1655": {
+      "C": {
+        "resting": {
+          "k0_over_k1": 1.0,
+          "unnetted": {
+            "K0": 18518,
+            "K1": 18518,
+            "K3": 18518
+          }
+        },
+        "taker": {
+          "k0_over_k1": null,
+          "unnetted": {
+            "K0": 0,
+            "K1": 0,
+            "K3": 0
+          }
+        }
+      },
+      "L": {
+        "k1_sends_inside_check": 0,
+        "lost_share": {
+          "J": 0.02415,
+          "O0+K0": 0.68835,
+          "O0+K1": 0.06655,
+          "O2'+K0": 0.5853,
+          "O2'+K3": 0.32345
+        }
+      }
+    },
+    "20261225": {
+      "C": {
+        "resting": {
+          "k0_over_k1": 1.0,
+          "unnetted": {
+            "K0": 18478,
+            "K1": 18478,
+            "K3": 18478
+          }
+        },
+        "taker": {
+          "k0_over_k1": null,
+          "unnetted": {
+            "K0": 0,
+            "K1": 0,
+            "K3": 0
+          }
+        }
+      },
+      "L": {
+        "k1_sends_inside_check": 0,
+        "lost_share": {
+          "J": 0.0245,
+          "O0+K0": 0.6928,
+          "O0+K1": 0.06525,
+          "O2'+K0": 0.5848,
+          "O2'+K3": 0.32455
+        }
+      }
+    },
+    "3073152000": {
+      "C": {
+        "resting": {
+          "k0_over_k1": 1.0,
+          "unnetted": {
+            "K0": 18560,
+            "K1": 18560,
+            "K3": 18560
+          }
+        },
+        "taker": {
+          "k0_over_k1": null,
+          "unnetted": {
+            "K0": 0,
+            "K1": 0,
+            "K3": 0
+          }
+        }
+      },
+      "L": {
+        "k1_sends_inside_check": 0,
+        "lost_share": {
+          "J": 0.0249,
+          "O0+K0": 0.69685,
+          "O0+K1": 0.06845,
+          "O2'+K0": 0.58995,
+          "O2'+K3": 0.32645
+        }
+      }
+    }
+  },
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  },
+  "seeds": [
+    1655,
+    20261225,
+    3073152000
+  ],
+  "verdict": "GREEN"
+}

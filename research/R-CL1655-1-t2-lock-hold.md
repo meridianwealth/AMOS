@@ -295,3 +295,73 @@ required to pass or fail. It is the narrower hold ruled alone.
 **Decision rule, as re-registered:** GREEN iff J holds H1 on every seed, K1 holds H2 and H3 on
 every seed, AND O2' + K0, O0 + K0 and O2' + K3 each red H1. Any failure is RED. Seeds, world sizes
 and the record are as in section 4. This is counted run 1.
+
+## 7. Step 4: results of the R-CL1655-1 gate against the pre-registration at 0572925d as re-registered at 500d0e02 (gate e36ba51c)
+
+**Four-step: step 4 of 4, results.** One counted run of `scripts/mc_cl1655_1_lock_hold.py`, on
+seeds 1655, 20261225 and the fresh 3073152000. The record is
+`artifacts/mc_cl1655_1_lock_hold.json` and the output is `research/data/R-CL1655-1/gate_run_1.txt`.
+20,000 worlds per seed per world. **Verdict GREEN.**
+
+**World L, bar orders lost behind T2 (seeds 1655 / 20261225 / fresh):**
+
+| arm (wait + hold) | lost | H1 (<= 5%) |
+|---|---|---|
+| **J = O2' + K1 (recommended)** | **2.42% / 2.45% / 2.49%** | holds |
+| O0 + K1 (narrower hold alone) | 6.65% / 6.53% / 6.84% | fails (reported, not required) |
+| O2' + K3 (fill wait cut to 8 s) | 32.4% / 32.5% / 32.7% | reds, as registered |
+| O2' + K0 (R-CL1334-1 alone) | 58.5% / 58.5% / 59.0% | reds, as registered |
+| O0 + K0 (today) | 68.8% / 69.3% / 69.7% | reds, as registered |
+
+O2' + K0 reads 58.5% here, against R-CL1334-1 run 3's 47.8%. The cause is a different hold model,
+not a different result: that gate drew T2's hold uniform in [2, 32] s, and this one draws the send
+p in [1, 10] plus the fill wait f in [0, 32] (up to 42 s). Both are design assumptions on the
+constants' worst cases. Neither is a measurement.
+
+**H2:** under K1, 0 peer sends fell inside T2's check-and-send window, on every seed.
+
+**H3, world C, what K0's hold buys on the cash read:** in the resting regime, the unnetted peer
+sends under K0 equal those under K1 exactly (18,518 / 18,478 / 18,560 each; ratio 1.00). **The
+hold removes none of the exposure. It only delays the peer to the hold's end, while the order
+still rests.** In the taker regime there were 0 unnetted sends under every arm: a market order
+fills before a peer can arrive.
+
+**Decision, by the rule of section 6:** J is presented as recommended. Each half alone stands
+apart from the joint ask: K1 under today's 5 s wait still loses 6.7%; O2' under today's hold loses
+58.5%.
+
+**Break-test, the method's seven items (addendum 411):**
+* **Reused holdout / hindsight labels:** none. The gate is a model of the lock's timing from ruled
+  constants, and no store's outcome is fitted.
+* **Small N per cell:** 20,000 worlds per seed. The three seeds agree to within 0.1 point on J.
+* **Uncounted trials:** none. This is one counted run.
+* **Cost differences:** none. A lost bar order pays no fee, and its cost is the bar's lost
+  opportunity, or a missed exit.
+* **A settled ruling it re-opens:** none. CL-276's `FILL_WAIT_S` and `FILL_POLL_S` keep their
+  values. CL-122's start-up refusal is unchanged. R-CL1334-1's records are untouched.
+* **An existing module it duplicates:** none. The change would move one `lock.release()` in
+  `_live_order` to after the send's answer is journaled. The fill-row writes already carry their
+  own locks.
+
+**Does it miss a scenario the sources covered?**
+* CWE-367's check-then-use: kept under the lock (H2).
+* CERT LCK09-J's blocking I/O under a lock: removed for the fill wait.
+* Kraken's `hold_trade` wording: not settled by the text (step 2). World C shows the hold does not
+  cover it either way. It is a LEFTOVER: confirm at the first live Kraken order that a resting
+  order's cash is in `hold_trade`.
+
+**Simulation leg (planted run):** scripts/mc_cl1655_1_lock_hold.py, run 1. Bar orders that arrive
+inside T2's full hold RED O2' + K0, O0 + K0 and O2' + K3 (32% to 70% lost). The same draws are
+GREEN under J (at most 2.5%). The unnetted-cash plant shows K0 buys nothing over K1 (ratio 1.00).
+
+**Own measurement:** derived from data. The code was read at 80d56fa4: seven lock entry points, six
+consumers audited (section 1). The stores were read for the population: 0 live T2 or bar orders
+(`data/tester/live_orders.jsonl` absent) and no send timings (`data/tester/probe_runs.jsonl`).
+
+**Agreement:** the code (every check T2 acts on, and the pilot book that counts its order from
+before the send, sit inside the narrower hold), the sources (CERT against blocking under a lock;
+CWE for keeping the check with the use) and the gate (J loses 2.5% against today's 69%, and the
+full hold buys nothing on cash) agree on J. **They disagree on one point:** whether Kraken's
+`hold_trade` nets a resting order, which the venue's text leaves unsaid. The gate shows the full
+hold does not cure that, so it does not decide between K0 and K1. It is carried as a LEFTOVER to
+check at the first live Kraken order.
