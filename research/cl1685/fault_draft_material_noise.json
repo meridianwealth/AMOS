@@ -1,0 +1,13 @@
+{
+ "fault": "**[TESTING]** Every judged row's validation block records `decay.material` from `edge_decay.trend` over the development returns, and at judged development lengths that flag is about 40% noise: an edge that never decayed reads `material: true` two times in five, and a real 58% decline reads it at most 12 points more often, yet the block stores and summarises it beside the other readings with no mark that it cannot tell the two apart",
+ "where": "`adaptive_apex/research/validation_shadow.py` (`decay_reading`: `\"material\": t.material`, `summary`) `adaptive_apex/research/edge_decay.py` (`DecayTrend.material`, `trend`, `MATERIAL_DECAY`)",
+ "today": "the validation block of every judged row carries `decay.material` and a summary ending ` · MATERIAL` where it fires; nothing on the row says the flag is uninformative at its own sample length, so a reader takes a coin flip for a finding about the strategy (recorded only, `gates` False, so no decision reads it)",
+ "evidence": "measured 2026-12-24 by session A12 with the R-CL1685-1 step 4 gate `scripts/mc_rcl1685_1_durability_power.py` (2be601cf2; pre-registered e9e489c05; results 4e4941234, research/cl1685/gate_run1_2026-12-24.txt): through edge_decay.trend itself, 2,000 drawn cells per world and length, three seeds, P(material | constant edge) 0.370-0.421 and P(material | linear 58% decline) 0.420-0.515 at L = 250, 750, 1,500 daily bars; separation +0.017 to +0.121",
+ "why": "a recorded reading that is noise at its own N misleads whoever reads the block (a builder, the sitting, a later calibration) exactly as a wrong number would; the block exists to be read, and this field cannot be read as what it says",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K16",
+ "class_comment": "edge_decay material flag recorded on judged rows is ~40% noise at development lengths, unmarked",
+ "owner_module": "adaptive_apex/research/validation_shadow.py",
+ "cluster": "F01-JUDGE-VALIDATION-SET"
+}

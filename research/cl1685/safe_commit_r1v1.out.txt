@@ -1,0 +1,21 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 4e4941234
+  research/R-CL1685-1-decay-root-four-steps.md  +15 -1  from worktree
+    bytes 21,884 -> 23,746, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1685-1-decay-root-four-steps.refetch.json  +101 -0  from worktree
+    bytes 0 -> 3,455, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1685-1-decay-root-four-steps.verify.json  +296 -0  from worktree
+    bytes 0 -> 12,913, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/refetch_run.txt  +13 -0  from worktree
+    bytes 0 -> 1,756, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/safe_commit_results.out.txt  +22 -0  from worktree
+    bytes 0 -> 1,732, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1685/verify_run.txt  +31 -0  from worktree
+    bytes 0 -> 3,743, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 4528d95c36d8d6d79f7d3ea6df8de8b5f19d0742 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A12)
+  this tree: fast-forwarded to 4528d95c3
+  shared tree research/R-CL1685-1-decay-root-four-steps.md: MERGED
+  shared tree research/R-CL1685-1-decay-root-four-steps.refetch.json: CREATED
+  shared tree research/R-CL1685-1-decay-root-four-steps.verify.json: CREATED
+  shared tree research/cl1685/refetch_run.txt: CREATED
+  shared tree research/cl1685/safe_commit_results.out.txt: CREATED
+  shared tree research/cl1685/verify_run.txt: CREATED
