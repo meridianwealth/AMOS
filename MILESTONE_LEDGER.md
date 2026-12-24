@@ -135503,3 +135503,76 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/testing/champion_challenger.py` (new); `scripts/t2_live_run.py`; `scripts/mc_cl1314_champion_challenger.py` (new); `tests/test_cl1314_champion_challenger.py` (new); `research/R-CL1314-champion-challenger.md` (new); `research/data/R-CL1314/`; vault `05-build/open-items.md` (CL-1314 cell); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2054 — F287 / CL-1232: the weekly cost-sensitivity judged leg was censored by construction, and by more than its budget. It read crypto zeros against every class's pass rate (57 / 7,220; crypto's own is 1 / 2,228), re-judged the same cells each week under one fixed seed, judged the registry's own 160 bps last, and read each run alone. Built at f9c043a74: the class's own rate, a seed per run and point, the registry point first, and the pooled count. The leg still cannot resolve at today's budget (160 bps: 114 of 6,684 judged), which is the finding, sent to Hussain under addendum 320's route (session A1, worktree wt-A1, 2026-12-24)
+
+Session A1, worktree wt-A1. Cluster F287-SENSITIVITY-LEG-UNRESOLVABLE, row CL-1232, self-dispatched 2026-12-24 from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"). The build method was invoked at build start (addendum 411). Research note `research/R-CL1232-judged-leg-by-construction.md`.
+
+**The defect claim, routed (R4), with its file and quote.** `adaptive_apex/research/cost_sensitivity.py` `judged_point`: *"needed = RULE_OF_THREE / float(reference_pass_rate)"*. `scripts/cost_sensitivity_weekly.py` feeds it *"the loop's own judged pass rate: {n_pass} passes / {n_pass + n_fail} judged (bg_passes + bg_failures)"*, which is every class, and passes one *"sample_seed"* to every call over the ascending grid. Step 1 (own cached data, the live tree's stores, read-only) answered, and found the defect larger than the row:
+- **The reference is the wrong population.** By class: equity 49 / 3,890, fx 7 / 1,102, crypto 1 / 2,228. The leg re-judges crypto only. At the all-class need of 375, a crypto zero would read RESOLVED with P(0 | n = 375, p = 4.49e-4) = 0.845.
+- **The seed is fixed.** The 36 runs judged 3,704 rows over about 1,450 distinct cells, and one cell was judged up to 31 times. At 160 bps it was 330 rows over 112 distinct cells.
+- **The order is ascending.** 160 bps, the registry's own crypto round trip, was not judged in 15 of 36 runs.
+- **Each run is read alone,** at about 10 judged a point.
+
+**The gap (R3).** The leg could not accumulate, could not prioritise the cost the loop pays, and measured a zero against another class's rate. Today, in its absence, about 16 worker-hours a week re-judge mostly the same ~10 cells per point.
+
+**Built (f9c043a74).**
+- `adaptive_apex/research/cost_sensitivity.py`:
+  - `class_judged_counts` (the loop's judged record per class).
+  - `judging_order`: the registry point first, then outward, with a tie going to the dearer point. It is chosen a priori, and the ruled grid is unchanged.
+  - `point_seed`: a seed per run day and point, derived from the base seed, deterministic.
+  - `pooled_judged`: every dated run folder up to the run day. A cell judged twice counts once. Folders that are not a run day are named in `ignored`. The releases the pool spans are named.
+  - `summarise` takes `pooled_by_cost`. Each point is read on its pooled count, with this run's count beside it, `judged_short_of_need` and `runs_to_resolve_at_this_pace`.
+  - `one_line` adds the registry point's pooled state to the nightly line.
+- `adaptive_apex/research/readback_census.py` `DECLARED` and `adaptive_apex/governance/store_read_census.py` `DECLARED_SITES`: the two new readers are declared (RECORD, and whole-file summary reads).
+- `scripts/cost_sensitivity_weekly.py` `run_once`: crypto's own rate as the reference, with the all-class rate shown and not used; the registry-first order; the per-point seed; the pooled reading.
+- The budget, workers, grid and rule-of-three threshold are unchanged.
+
+**What it does that the check does not require (R3).** It pools every past run's distinct cells and names the releases the pool spans. It states per point how many more judged cells the rule needs and how many runs that is at this pace. It puts the registry point's pooled state on the nightly line, so "censored" now says by how much.
+
+**Where the build does not move the verdict, that is the finding (R3).** Measured on this tree's code over the live stores (research/data/R-CL1232/live_pooled_read.txt), crypto's own rate needs **6,684 judged per point**. Pooled to 2026-12-17:
+- 160 bps: 114 judged, 0 passes;
+- 33 bps and 50 bps: 1 pass each, on 160 and 157 judged;
+- the other points: 80 to 189 judged, no pass.
+At the measured pace of 60 to 130 judged per run, the 160 point resolves in about 70 weeks with the whole budget on it. The leg is now honest and non-redundant, but at today's budget it does not resolve. Raising the budget is already routed to a ruling by addendum 320, loose end 3 (*"raise the budget or the worker count by ruling if a resolved judged leg is wanted sooner"*). Retiring the leg would re-open addendum 293's item 10. Both go to Hussain as information; nothing new is asked (R2).
+
+**Research (graded; note section 7).** A research leg read full text only.
+- Pooling across periods is safe only under "a *common* data generating process"; under drift the error "can inflate towards 100%" (Menssen et al., arXiv:2603.11730, B). The pooled approach "might be strongly inflated if there are positive time trends" (Bofill Roig et al., arXiv:2211.09547, B). These argue the other way, and are why each point names `pooled_releases`.
+- Drawing without replacement makes a zero bound conservative (arXiv:2611.30779 §4.5, B).
+- Hanley & Lippman-Hand 1983 and Jovanovic & Levy 1997 were not readable in full: **NOT USED**. The 3/p threshold rests on exact arithmetic (D), and the full texts are asked for in the W6.
+
+**Simulation leg.** `scripts/mc_cl1232_judged_leg.py` (R24 literal). Run 1 was **RED on its own plant P1** (`research/data/R-CL1232/mc_gate_run1_RED.txt`): the a-priori 2% weekly churn re-shuffled the candidate list, so a fixed seed rotated anyway, which the store denies (live coverage 0.246). The replication, decided after the RED and stated as such, sets the churn from data to 1 cell, the bracket that favours HEAD. The bars are unchanged. **GREEN** on fixed seeds 1232 and 20261224 and fresh seed 4242 (`mc_gate_run2.txt`):
+- P1 (fixed seed) C2 0.63 to 0.68, below the 0.90 bar;
+- P2 (ascending order) C3 0.5;
+- P3 (all-class reference) C1 0.79 to 0.81, above the 0.10 bar;
+- SHIPPED: C1 0.0, C2 0.98 to 1.03, C3 1.0.
+
+**Agreement:** the store, the gate and the sources agree on the four mechanisms. They DISAGREE on pooling across releases: the sources warn of drift, and the build pools. The disagreement is named on every point, not resolved.
+
+**Break test F287#1** (note section 9, the seven items). None broke. The gate's churn set after the RED is named, and so is the 1-pass reference.
+
+**Evidence.**
+- `tests/test_cl1232_judged_leg.py`: 8 collected, 8 passed. On f1192fc9: 7 failed (the 4 plants on their own reasons, `research/data/R-CL1232/plants_on_head_f1192fc9.txt`; 3 twins on the then-absent API), 1 passed.
+- `tests/test_cost_sensitivity.py`: 9 collected before and after. One function, `test_planted_pass_the_weekly_script_runs_the_whole_path_with_a_stub_rejudge`, was edited by identity: its fixed-seed and ascending-order pins were the defect itself.
+- Focused (`tools/suite_time.py focused --paths` over the seven paths, `--scanners --run`, test-select-5): 1,500 collected, 1,496 passed, 2 xfailed, 2 failed. Both failures are PEER, present at HEAD 42f9c897c in files this build does not touch: `tests/test_vault_path.py` names `adaptive_apex/governance/fold_claims.py:152` (A12, df6387083, CL-1680), and `tests/test_cl699_hermetic_aux.py` names the gate `mc_cl1559_2_entries` (A3, bb2c074ca, CL-1559). Live lane: 5 collected, 5 passed. Record: `research/data/R-CL1232/focused_build.txt`. The first focused run (`focused_after.txt`) also failed the read-back census and the NUL-tail census on the two new readers; both are now declared (`readback_census.DECLARED` RECORD, `store_read_census.DECLARED_SITES` whole-file reads), and those tests pass, 47/47.
+- fix_blast: **NOT RUN to completion.** `scripts/fix_blast.py --commit f9c043a74 --run-on 2026-12-24` was stopped by the host while the session was idle, because the machine was critically low on memory. That says nothing about the run. It is not restarted unasked; the rerun is asked of amos-assistant in the W6.
+- Vault Status cell for CL-1232: f63a1ab3.
+- Follow-up edb8f4b32, asked by amos-assistant: A10's focused run found `tests/test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory` red at HEAD on the gate's `160.0` literal. The gate now reads the round trip through `testing/cost_dial` (BTC-USD.CC on 2026-12-17), the weekly runner's own resolver. Its output is identical, GREEN (`mc_gate_run3_registry.txt`). T1c and `tests/test_r24_two_way.py`: 6 collected, 6 passed.
+
+**LIMITS.**
+- Pooling spans releases. They are named, not separated.
+- No crypto point resolves at today's budget; that is Hussain's spend, under addendum 320.
+- `measured_throughput` still reads rt33_full (0.0036 judged/s/worker), against 0.0005 to 0.003 measured, so `cells_per_point` 20 buys about 10 judged.
+
+**LEARN (drill step 23).** The gate's first churn figure was chosen a priori without being replayed against the store's own repeat structure. Step 13's "check it misses no scenario" should replay the plant's world against the store before the run. And a new `mc_` script carrying a cost figure must run the T1c inventory: the focused selector did not reach `tests/test_cost_registry_conformance.py` from a new gate's path, so the literal reached HEAD and turned every builder's focused run red until edb8f4b32 (S1: a peer found it, not this build).
+
+LEFTOVERS:
+- `LIMIT — fix_blast for f9c043a74 not completed, host memory stop, rerun asked of amos-assistant`
+- the build closes the row — `FIXED CL-1232`
+- `LIMIT — pooling spans releases, named not separated`
+- `LIMIT — no crypto point resolves at the current budget, a spend under addendum 320`
+- `LIMIT — measured_throughput reads rt33_full, cells_per_point buys about 10 judged`
+
+RULINGS: none yet. Nothing is self-resolved. The budget-or-retire question is information for Hussain under addendum 320, loose end 3's existing route (R2), not a new ask.
+
+FILES. `adaptive_apex/research/cost_sensitivity.py` (`class_judged_counts`, `judging_order`, `point_seed`, `pooled_judged`, `summarise`, `one_line`), `scripts/cost_sensitivity_weekly.py` (`run_once`), `tests/test_cl1232_judged_leg.py` (new), `tests/test_cost_sensitivity.py` (one function), `adaptive_apex/research/readback_census.py` (`DECLARED`), `adaptive_apex/governance/store_read_census.py` (`DECLARED_SITES`), `scripts/mc_cl1232_judged_leg.py` (new; follow-up edb8f4b32), `adaptive_apex/governance/fold_notes/F287-SENSITIVITY-LEG-UNRESOLVABLE.json` (new), `research/R-CL1232-judged-leg-by-construction.md` (new), `research/data/R-CL1232/` (plants, gate runs, live read, focused run), vault `05-build/open-items.md` (CL-1232 Status), `MILESTONE_LEDGER.md` (this addendum).
