@@ -136,3 +136,46 @@ paper store without the void view and credited a rescaled path. (c) Re-stating c
 summed by a reader as if they were increments, double counting. (d) The prior was so stiff that nothing
 ever credited visibly, and the learning test (CL-1652) read no effect because there was none to read.
 Step 4 measures (a) and (d); (b) and (c) are build requirements.
+
+## 2. Step 2 — graded sources on crediting an early, noisy read, and on clustered observations (session A2, 2026-12-24)
+
+**Four-step: step 2 of 4**
+
+Every source below was downloaded to an isolated folder and read in FULL TEXT, extracted locally with
+pypdf (`py -3.14 -I`). Each quote was checked verbatim, whitespace-normalised, by
+`research/data/R-CL1651/quote_check.py` (output `research/data/R-CL1651/quote_check.out`: 10 of 10
+FOUND). Each source is cited by its PDF's sha256 prefix; the texts are kept out of git.
+
+| Grade | # | Source | Quote (location), depth | Bears on | Scope | Used |
+|---|---|---|---|---|---|---|
+| A | S5 | Efron and Morris 1975, Data Analysis Using Stein's Estimator and its Generalizations, JASA 70(350):311-319, doi:10.1080/01621459.1975.10479864 | "The problem is to predict each player's batting average over the remainder of the season using only the data of Column (1) of Table 1." (s2); "The efficiency of Stein's rule is 3.50 (=17.56/5.01) in this example." (s2); "Stein's estimators achieve uniformly lower aggregate risk than the MLE but permit considerably increased risk to individual components of the vector" (s2); the positive-part rule "avoids the possible gross errors of the Bayes estimator if" the prior variance is misspecified (s1). FULL TEXT, journal PDF sha256 542361e5c05a4e90, 10 pages | M4: an early, short read (45 at bats of a season) shrunk toward the group mean predicts the REST of the season 3.5 times better in total squared error than the raw early read: the exact shape of crediting at two months | equal variances required ("requires equal variances", s2), k = 18 players, a binomial with a variance-stabilising transform; the gain is AGGREGATE: an individual extreme (Clemente) can be over-shrunk, which their limited-translation rule bounds | USED |
+| A | S6 | Lo 2002, The Statistics of Sharpe Ratios, Financial Analysts Journal 58(4):36-52, doi:10.2469/faj.v58.n4.2453 | "can be overstated by as much as 65 percent because of the presence of serial correlation in monthly returns" (abstract); "the rankings of hedge funds based on Sharpe ratios can change dramatically" (abstract); stationarity covers "conditions that allow for serial correlation, conditional heteroskedasticity, and other forms of dependence and heterogeneity in returns" (Non-IID Returns). FULL TEXT, PDF sha256 2042a6992ca93c63, 17 pages | M5: dependent observations carry less information than their count, and ignoring it re-orders strategies; the correction is a robust (HAC-type) variance, of which an effective sample size is the scalar form | monthly hedge-fund returns; annualisation, not crediting; asymptotic | USED |
+| A | S1 | Bailey and Lopez de Prado 2012, The Sharpe Ratio Efficient Frontier, J. Risk 15(2) (R-CL1137-1's S1, re-read) | "it allows us to establish the track record length needed for rejecting the hypothesis that a measured Sharpe ratio is below a certain threshold with a given confidence level" (s1); "The moments inputted in Eq. (13) must be computed on longer series for CLT to hold." (s4). FULL TEXT, author preprint sha256 7a756315dc645e34 | ARGUES THE OTHER WAY: a two-month record is far below the length at which a Sharpe can be told from a threshold, and even its moments are unreliable on a short series | a significance test, not an estimator: it says when a credit is CERTAIN, not how much partial credit is unbiased | USED |
+| A | S3 | Garivier and Moulines 2008/2011 (R-CL1137-1's S3) | "Standard soft-max and UCB policies are not appropriate for abruptly changing environments" (s1), read in full at R-CL1137-1 | for the cap: under change, a long memory credits a stale mean | regret, bounded rewards | USED (via R-CL1137-1, not re-quoted) |
+
+**Grading the decision.**
+- **Decide on A.**
+  - **S5 is the design's centre.** Crediting at two months is predicting the rest of a strategy's life
+    from its first part, which is S5's problem exactly. S5 measures that the shrunk early read beats the
+    raw one by 3.5x in aggregate. So M4 is not a heuristic: it is the estimator S5 tested. Its two scope
+    conditions are build requirements: (i) equal variances, so the shrink must be computed per strategy
+    from its own standard error (the unequal-variance form S5's s3 generalises to, not one factor for
+    all); (ii) the positive-part rule, so a non-positive estimate of the spread (step 1's tau^2 < 0)
+    gives a shrink of 0, never a negative weight.
+  - **S5's own warning shapes it:** aggregate gain, individual risk. Credits feed the PATCH level
+    (the router sums members), which is the aggregate S5 measured. That fits. A single strategy's
+    credit read alone is the component S5 warns about.
+  - **S6 confirms M5's direction** (dependence overstates, and re-orders) and its form (a robust
+    variance). `effective_samples` is that form's scalar, already in the estate.
+  - **S1 argues the other way, and is right on its own question.** Two months cannot make a credit
+    certain. Hussain accepted that (addendum 1994 (4)). What S1 does not say is that an uncertain credit
+    must be zero: S5 shows a shrunk partial credit is better than either extreme in aggregate. **S1's
+    scope is the certainty of a verdict, S5's the accuracy of an estimate; the ruling asks for the
+    second.**
+- **Let B shape.** No B source.
+- **Never lean on C.** None.
+- **E, to pre-register.** No source measures M4 in our setting: daily strategy returns with decay,
+  credit summed per patch, against W0. Step 4 simulates it. The prior spread tau, which S5 estimates from
+  the cross-section and our stores cannot yet (step 1), must be set a priori and tested for robustness.
+- **Unsourced.** No source found on the best floor for tau when the cross-section gives tau^2 <= 0.
+  Searched: S5 (positive-part rule sets the shrink to 0), nothing else. Stated as a gap, not an absence.
