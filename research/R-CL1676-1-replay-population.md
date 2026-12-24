@@ -15,6 +15,8 @@ score the shipped selector. It is a repair of a ruled check (§46.3's route), ne
 
 **Four-step: step 4 of 4 under way (pre-registration landed; the gate and results follow, each in its own commit)**
 
+**Four-step: step 4 of 4, round 2 (section 7 pins the gates by blob; round 1 stands on the record)**
+
 Companion: `research/R-CL1659-1660-selector-gate-records.md` (the build that wrote the record this reads).
 
 ## 1. Step 1 — each option broken ALONE on our stores
@@ -223,3 +225,24 @@ infrastructure bulk and NOD flakes, and O5 still keeps about 1.25 non-caused eve
 too few to move the estimate. The gate cannot separate O2 from O5. That choice rests on steps 1 and 2.
 
 **RECOMMENDATION (restated after the results): O5.** Until he rules, nothing changes.
+
+## 7. Round 2 pre-registration (committed alone; the gate is unchanged)
+
+**Why a round 2.** `tools/ask_readiness.py` read round 1 NOT READY on G1. Section 4 names
+`scripts/mc_cl554_suite_time.py`, only as the home of the ruled `TIE_POINTS` (0.02), so the check reads that file as
+a gate of this test, and that file was committed long before section 4. Round 1's results (section 5, b80d0dce)
+stand on the record unchanged. This round pins each file by its blob, as the check provides for an existing file
+the test stands on (F249 / CL-1060), and re-runs the unchanged gate.
+
+Pins, one per line, read at this commit:
+- `scripts/mc_cl1676_reproduce.py` at blob `c9e6fd6a1b613c0177fea20891c97c5804888c95` (the gate under test, as committed at b8becd49)
+- `scripts/mc_cl554_suite_time.py` at blob `9cbae5a98b3647838688f31bcb317b900416f6e5` (not run; cited only for `TIE_POINTS` = 0.02)
+
+**Criteria:** G1 to G4 exactly as section 4, every figure unchanged.
+
+**Seeds:** the registered 1676 and 1677 (an identity check: the gate is deterministic, so they must reproduce
+section 5 to the digit), plus **fresh 1678 and 1679**, 2,000 worlds each. All four must pass G1 and G2, and G3 and
+G4 must hold on all four. **Trials counted:** round 1 (one run, two seeds) and round 2 (one run, four seeds); the
+four filters of step 1 were run and not adopted.
+
+**What would make me drop O5:** G1 or G2 failing on any of the four seeds.
