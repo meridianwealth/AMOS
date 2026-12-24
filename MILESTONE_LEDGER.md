@@ -133322,3 +133322,46 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum)
 
 Tests: `tests/test_cl1668_moved_founder.py` 6 collected, 6 passed (4 failed on HEAD e776a1c19, 2 passed); focused 22 collected, 22 passed; `tests/test_artifact_records.py` and `tests/test_environment_pins.py` 64 collected, 64 passed; `tests/test_one_register.py` and `tests/test_id_registry.py` 38 collected, 38 passed (door lines).
+
+## Addendum 2011 — F204 / CL-1667 BUILT at 1c1fdb557: the kill-scope gate was not catching kill over-blocking but was BLIND; its world now carries the order path's three later ruled gates, and a hold by any of them makes the world INVALID by name (session A6, worktree wt-A6, 2026-12-24)
+
+**The hand.** CL-1667, logged by A5 on 2026-12-24 (`eng | no`), routed to A6 by amos-assistant under F204. `scripts/mc_cl796_kill_scope.py` read RED at HEAD fcff959c: *"H2: SHIP held 1586 order(s) no stop names"*. The row's open question (R4 clause (b)) was which commit moved it.
+
+**The route (R4, answered at step 4, who consumes the value).** `scripts/loop_bars.py` `order_step` holds a row when it has ANY reason (`ok = not reasons`), and every row carries its reasons. I re-ran the gate at 72469bc4b, seed 796, and attributed every hold (`research/data/R-CL1667/attribution_on_head.json`). All 1,586 false holds name another ruled gate, and none names the kill switch:
+- 777 ENTRY: *"live stop: the live stop switch for bar_loop is OFF (R-CL1085-1 (ledger addendum 1911) ..."*. This is `bar_orders.preflight`, from d86c0bfbb (F28 / CL-1085).
+- 809 EXIT: *"CL-1180: no filled quantity is on record to sell"*. This is `order_step`, from 392e9afed (F268 batch 2), which is inside 0ba5bb7e..7f9cd1f48. That is why r20261223-7f9cd1f read RED; d86c0bfbb landed later.
+- Once those two are supplied, CL-1168's pilot envelope holds the entries (*"the pilot book cannot be read"*).
+
+Neither build touched the gate. Both updated the CL-796 consumer tests' worlds (`tests/test_cl796_kill_scope_consumers.py`, dated notes at lines 28 and 45).
+
+**The defect claim does not survive as stated.** The kill reading does not over-block, and no live order is held without a recorded reason. What survives is worse than the row says: every arm read false_hold 0.4406 and false_pass 0, so H3's plants were blind as well, and `fails[:20]` cut off the H3 lines that would have shown it.
+
+**The gap (R3).** The gate had no way to tell a kill hold from a hold by any other gate on the order path. Each new ruled gate either read as kill over-blocking or blinded it silently.
+
+**The build (1c1fdb557).** The world carries each gate's precondition, exactly as the consumer tests carry it:
+- `live_stops.read_switch` is read ON for the gate's worlds and restored in `finally`;
+- each READY record declares `stop_bps` and a dry notional;
+- each open position carries a filled quantity;
+- the ruled envelope file sits under each root.
+
+The values are chosen a priori and are never compared with anything. H1-H3, their thresholds and the seeds are unchanged.
+
+What the mechanism does that the check does not require: W0. Any hold reason that is not the kill switch's fails the gate with that reason named first. The invariant lines also now print before the world lines.
+
+**Proof.**
+- `research/data/R-CL1667/gate_run.txt`: seeds 796, 20261119 and fresh 20261224 all PASS. SHIP reads 0 false-pass and 0 false-hold of 3,600 per seed, with 0 foreign holds. Every plant is RED again: P1 0.389 / 0.384 / 0.399, P3 0.151 / 0.151 / 0.168, P2 error 0.611 / 0.616 / 0.601.
+- Plants `tests/test_cl1667_kill_gate_world.py`, 4 tests: 3 RED on 72469bc4b (`research/data/R-CL1667/plants_on_head_72469bc4b.txt`), 4 collected, 4 passed after.
+- With `tests/test_cl796_kill_scope_consumers.py`: 30 collected, 30 passed.
+- Focused (`tools/suite_time.py focused --run`, test-select-5): 4 collected, 4 passed (`research/data/R-CL1667/focused_after.txt`).
+- Note `research/R-CL1667-kill-gate-world.md`. Graded leg: Fowler, "Mocks Aren't Stubs", B, read in full, argues the other way; W0 and each neutralised gate's own test answer it. Meszaros is NOT USED (xunitpatterns.com refused the connection).
+- The sibling gate `scripts/mc_rcl796_scoped_readings.py` does not call `order_step`, so these three gates do not reach it. It TIMED OUT at 900 s here (rc 124, `research/data/R-CL1667/sibling_mc_rcl796_scoped_readings.txt`): unmeasured, NOT a pass.
+- fix_blast for 1c1fdb557 is running at this addendum. It will be cited in a dated note under this addendum when it ends, naming any question it moved.
+
+RULINGS: none yet. CL-1667 is `eng | no`, and no ruling was taken. This changes a pre-registered gate's world after a RED run, which resembles CL-742's send-back. I name that for amos-assistant to check: no invariant, threshold, plant or seed is amended or retired, and the world gains only the preconditions that three RULED builds already gave every consumer test of the same path.
+
+LEFTOVERS:
+- CL-1667's register cell (OPEN -> FIXED) — `LIMIT — the row is A5's door row, uncommitted in the vault working copy, and open-items.md is claimed by A3`
+- joining 1667 to F204's rows in CLUSTERS — `LIMIT — CLUSTERS is reserved by the waiting claims of A8, A11 and A12 behind A7`
+- the sibling gate's 900 s timeout — `LIMIT — unmeasured here, not this row's mechanism`
+
+FILES. `scripts/mc_cl796_kill_scope.py`, `tests/test_cl1667_kill_gate_world.py`, `research/R-CL1667-kill-gate-world.md`, `research/data/R-CL1667/` (gate_run.txt, attribution_on_head.json and .py, plants_on_head_72469bc4b.txt, focused_after.txt, sibling_mc_rcl796_scoped_readings.txt, safe_commit_build.out), `MILESTONE_LEDGER.md` (this addendum).
