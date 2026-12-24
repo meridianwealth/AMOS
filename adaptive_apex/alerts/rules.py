@@ -640,6 +640,49 @@ def t2_verdicts(root: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
+def _newest_plan(p: str, tail_bytes: int = 4 * 1024 * 1024) -> Optional[dict]:
+    """The newest `kind: plan` row of the hunt plan store, read from its tail only. The tail's first
+    piece may be cut mid-row; `jsonl_rows.parse_lines` reports it, and NUL crash residue, as
+    unreadable instead of raising (CL-544)."""
+    with open(p, "rb") as fh:
+        fh.seek(0, os.SEEK_END)
+        size = fh.tell()
+        fh.seek(max(0, size - tail_bytes))
+        data = fh.read()
+    for row in reversed(_jsonl_rows.parse_lines(data, p).rows):
+        if isinstance(row, dict) and row.get("kind") == "plan":
+            return row
+    return None
+
+
+def learning_control_reads(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F283 / CL-1691: R's HARMS and below-expectation reads, to Hussain at once (R-CL1652-2 RULED,
+    ledger addendum 2048). The sweep writes R's tier state on its plan; this reads the NEWEST plan.
+    Keyed on the read and its finds, so new evidence pages again and an unchanged read does not."""
+    p = os.path.join(root, "data", "loop_state", "bg_hunt_allocation.jsonl")
+    if not os.path.exists(p):
+        return [], [f"hunt plan store absent: {p}"]
+    try:
+        plan = _newest_plan(p)
+    except OSError as e:
+        return [], [f"hunt plan store unreadable: {e!r}"]
+    tier = (plan or {}).get("control_tier")
+    if not isinstance(tier, dict):
+        return [], ["newest hunt plan carries no control tier (before CL-1691, or the tier was "
+                    "unreadable on that sweep)"]
+    out = []
+    for r in tier.get("to_hussain") or []:
+        read = str(r.get("read") or "?")
+        out.append(Candidate(P1, f"learning_control:{read}:{r.get('finds')}", read,
+                             f"CREATION LEARNING {read}",
+                             (f"{read} on {r.get('finds')} finds, weeks {tier.get('weeks_read')}",
+                              str(r.get("why") or "")[:300],
+                              f"control share stays {tier.get('c')}: no tier moves on this read; "
+                              "whether the learner is switched off is Hussain's"),
+                             "data/loop_state/bg_hunt_allocation.jsonl", 50))
+    return out, []
+
+
 def cost_drift(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
     try:
         from adaptive_apex.execution import venue_fee_measure as vfm
@@ -1556,6 +1599,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  loop_recorded_error(root),  # F211 / CL-1248, R-CL1248-1 provisional
                  input_tasks(root), t2_verdicts(root),
+                 learning_control_reads(root),  # F283 / CL-1691, addendum 2048
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  fee_schedule_change(root, day=day),  # F74 / CL-1162, R-CL1162-1 provisional
                  cost_fidelity(root),

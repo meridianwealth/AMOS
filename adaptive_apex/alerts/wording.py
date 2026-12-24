@@ -264,7 +264,20 @@ def _frozen(c):
             ASK_SESSION)
 
 
+def _learning(c):
+    """F283 / CL-1691 (addendum 2048): R's HARMS or below-expectation read on creation's learning."""
+    harms = c.source_id == "HARMS"
+    return (("Creation's learning is finding strategies LESS often than the no-learning control."
+             if harms else
+             "Creation's learning is shown to find strategies less than 1.25 times as often as "
+             "the no-learning control, the expectation you set."),
+            "The evidence is always-valid at every weekly read. The control share does not move on "
+            "this; the learner keeps running.",
+            "Yours: whether the learner is switched off or the expectation changed is your ruling.")
+
+
 WORDED: Dict[str, Callable] = {
+    "learning_control:": _learning,
     "zero_tolerance:": _zero_tolerance, "freeze:": _frozen,
     "clear_submit:": _clear_submit, "clear_refused:": _clear_refused, "clear_switch:": _clear_switch,
     "clear_recorded:": _clear_recorded,

@@ -270,12 +270,24 @@ def hunt_plan(queues, run_on):
         except Exception as exc:                            # noqa: BLE001
             log(f"day budget UNAVAILABLE ({type(exc).__name__}: {exc}); this "
                 "sweep runs the retired per-sweep estimator, said on the plan")
+    # F283 / CL-1691 (R-CL1652-2 RULED, addendum 2048): the control share is
+    # R's tier on the progress record, read as of the run day. Guarded: an
+    # unreadable tier runs the START tier (0.35, addendum 2039), said on the plan.
+    try:
+        _ctl_share, _ctl_tier = ha.control_share_now(rows, on=run_on)
+    except Exception as exc:                                # noqa: BLE001
+        _ctl_share = ha.CONTROL_SHARE
+        _ctl_tier = {"error": f"{type(exc).__name__}: {exc}"[:200],
+                     "note": "tier unreadable; the start tier 0.35 runs"}
+        log(f"control tier UNAVAILABLE ({type(exc).__name__}: {exc}); the "
+            "start tier runs, said on the plan")
     plan = ha.build_plan(progress_rows=rows, cells_by_arm=cells_by_arm,
                          n_effects=len(EFFECTS), tick_ordinal=tick,
                          on=run_on, phase=phase, density_gate=gate,
                          quota=quota, split=_split, cap_split=_cap_split,
                          split_basis="R-CL48-1 decision record (bg_tier_rerule.json)",
-                         day=_day, control_share=ha.CONTROL_SHARE)
+                         day=_day, control_share=_ctl_share)
+    plan["control_tier"] = _ctl_tier
     # F283 / CL-1652 (addendum 2039): the control's draw for this sweep, read
     # at the defer gate; its counts are written on the sweep-end record.
     global _CONTROL, _CONTROL_ARM
@@ -5123,7 +5135,8 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         else:
             _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
             if not _is_quota and _CONTROL.get("p"):
-                _CONTROL_ARM[cell] = {"arm": "learned", "c": _CONTROL["share"]}
+                # CL-1691: the sweep, so R reads each find at its sweep's share
+                _CONTROL_ARM[cell] = {"arm": "learned", "c": _CONTROL["share"], "tick": _CONTROL["tick_ordinal"]}
         if _is_quota:
             _quota_pending.discard(_qkey)
             _quota_spent.append(list(_qkey))

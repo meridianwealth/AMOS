@@ -258,6 +258,15 @@ def control_block(budget: int, queued_cells: int, *, share: float, tick_ordinal:
             "no control this sweep (share 0)"}
 
 
+def control_share_now(progress_rows: Sequence[Mapping], *, on: str) -> Tuple[float, dict]:
+    """The control share this sweep runs at (CL-1691): R's tier on the progress record, read as of
+    the run day `on` (R-CL1652-2 RULED, ledger addendum 2048). It starts at CONTROL_SHARE (0.35,
+    addendum 2039) and steps only on fresh evidence; the block is written on the plan."""
+    from adaptive_apex.health.learning_control import tier_state
+    st = tier_state(progress_rows, on=on)
+    return float(st["c"]), st
+
+
 def find_instruments(progress_rows: Sequence[Mapping]) -> Dict[str, int]:
     """Per arm, how many DISTINCT instruments its finds rest on: RECORDED beside
     `finds` on the plan, read by nothing that decides (F217 / CL-1065, R-2 of

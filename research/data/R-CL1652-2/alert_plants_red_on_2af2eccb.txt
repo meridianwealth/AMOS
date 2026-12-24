@@ -1,0 +1,6 @@
+=========================== short test summary info ===========================
+FAILED tests/test_cl1691_harms_alert.py::test_red_plant_harms_on_the_newest_plan_pages_him
+FAILED tests/test_cl1691_harms_alert.py::test_green_twin_nothing_to_send - At...
+FAILED tests/test_cl1691_harms_alert.py::test_a_plan_without_the_tier_or_no_store_says_so
+FAILED tests/test_cl1691_harms_alert.py::test_evaluate_polls_it - assert 'lea...
+4 failed in 1.65s

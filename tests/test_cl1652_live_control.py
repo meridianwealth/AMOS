@@ -79,7 +79,8 @@ def test_weekly_report_counts_each_arm_and_states_no_verdict():
 
 def test_the_sweep_draws_per_cell_tags_rows_and_records_the_spend():
     src = (ROOT / "scripts" / "loop_background.py").read_text(encoding="utf-8")
-    assert "control_share=ha.CONTROL_SHARE" in src
+    # CL-1691 (addendum 2048): the share is R's tier, no longer the constant start tier
+    assert "control_share=_ctl_share" in src and "ha.control_share_now(rows, on=run_on)" in src
     assert '_cu(int(_CONTROL["seed"]), int(_CONTROL["tick_ordinal"]), base) < _CONTROL["p"]' in src
     assert 'row["control"] = dict(_CONTROL_ARM[cell])' in src
     assert '("share", "cells", "p", "run", "truncated", "seed")' in src

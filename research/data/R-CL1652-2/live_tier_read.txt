@@ -1,0 +1,1 @@
+556898 rows 0.27 s 0.35 {"c": 0.35, "tier": 0, "rho_min": 1.25, "steps": [], "step_product_finds": 0, "standing": {"finds": 0, "works": false, "harms": false, "below": false}, "judge_reach": {"finds": 0, "works": false, "harms": false, "below": false, "moves_tier": false}, "to_hussain": [], "uninformative_finds": 0, "untagged_looks": 0, "weeks_read": [], "read_on": "2026-12-24"}
