@@ -386,3 +386,22 @@ and NOT the test.
 **Recommendation: O3**, as section 3.4 states it: SHARED defers 0, falls back 0, lands at least 1 publish, its slowest
 publish lands within 90 s, and it lands at least 1.5x the plain way's publishes. It is Hussain's to rule (J5's bar,
 §46.3). J5 stays unchanged until he does.
+
+## 4b. Step 4a (round 2) — pre-registration, re-registered after steps 1c and 3b (committed before the round-2 gate commit)
+
+Section 4 stands, word for word: the question, the repetition, O3's rule, the decision rule, materiality, and the
+prediction. What is re-registered:
+
+- **The gate under test, pinned:** `scripts/mc_cl351_cache_pair_journal.py` at blob 294203ca107624ff094cb5cc15680994a8e04870.
+  Its arms are imported, never edited; it is the J5 file and it decides nothing in this test.
+- **The test's own gate:** `scripts/mc_rcl1468_3_j5_absolute.py`, re-committed ALONE after this commit (its PREREG line
+  is changed to cite this re-registration) and run as committed. O3's figures are unchanged: 90.0 s, 1.5x,
+  30 repetitions, 15 s per arm.
+- **Seeds:** fixed 1468; fresh **20261225**, a seed not used in section 5.
+- **Records:** `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed1468.json` and
+  `artifacts/mc_rcl1468_3_j5_absolute/run_2026-12-24_r2_seed20261225.json`, through `gate_report.write_record`.
+  Consoles: `research/cl1468/gate_run_r3b_seed1468.txt` and `research/cl1468/gate_run_r3b_seed20261225.txt`.
+- **Decision rule, unchanged:** O3 HOLDS only if, in BOTH runs, SHARED is quiet in 30 of 30 repetitions, P1 is red in
+  30 of 30, and P2 is red in 30 of 30. VOID if a run crashes or any repetition has no P1 publish.
+- **Prediction, unchanged from section 4,** with one addition from section 5: SHARED's lowest ratio is between 2.5 and
+  6.
