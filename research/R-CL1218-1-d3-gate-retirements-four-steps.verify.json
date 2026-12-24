@@ -1,0 +1,404 @@
+{
+ "version": 1,
+ "note": "research/R-CL1218-1-d3-gate-retirements-four-steps.md",
+ "claims": [
+  {
+   "key": "068c98634f96bbd2",
+   "claim": "Its REDs and TIMEOUTs belong to its own rows (CL-990, CL-1094), not to S1.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "attribution of f12 REDs to CL-990/CL-1094 unfound",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "0f27e859bfc20f96",
+   "claim": "Console and record: research/rcl1218_1/gate_run_2026-12-24.txt. exit 0, VERDICT: GREEN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "file shows rc 0 and GREEN; itself research",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "15a0561f4350512f",
+   "claim": "The vault and the ledger: ~~five of the six questions are ruled (1542, 1609)~~ four of the six questions are ruled (R-CL780-1, R-F193-1/-2 and R-CL1021-1 in 1609, R-CL994-1 in 1542), cl993's is engineering on its row, and rcl978_1's is unru",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "four of six ruled in addenda 1609 and 1542",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "2beb30faa8e5aa29",
+   "claim": "Id: P2; Prediction: RED, \"does not exist\"; Result: \"successor scripts/mc_rf193_readings_v9.py does not exist\"; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "P2 refusal text only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "step numbering only in research notes",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "4160afb7f1905590",
+   "claim": "Id: K1; Prediction: 7 dropped, every successor kept; Result: dropped exactly the seven; successors_kept: true; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "K1 result recorded only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "431ac85b4dda229a",
+   "claim": "meta_plants_fire's entry is held, not landed now: built and its plants run (2 FAILED on 37fc212d, then 67 of 67 across it and the retirement tests), then reverted.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/record_shield.py",
+   "why": "no meta_plants_fire retirement entry landed",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "44c953fb64b14135",
+   "claim": "Ruling: R-CL1218-4; Gate: mc_r_cl1021_1_s1_break; Recommendation: retire; Reason: ANSWERED; Successor (or what carries the question): scripts/mc_f12_station.py, which carries S1 and its --plant-linear-mix on (GREEN 47 on record); What would",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "mapping matches; f12 counts and Shi case unconfirmed",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "518ecb85b485e2eb",
+   "claim": "Against the pre-registration 69a82584, read from the gate 2661c29f's own source, not from a new run.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:2661c29f",
+   "why": "gate committed after prereg 69a82584",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "5929268798f67516",
+   "claim": "So asks R-CL1218-1 to R-CL1218-6 are READY to go, each on its own, recommending retirement. meta_plants_fire's entry may be built on CL-1094.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "READY conclusion rests on research record",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "6c434d6291f758bc",
+   "claim": "Id: P3; Prediction: RED, \"is itself retired\"; Result: \"successor scripts/mc_rf193_readings.py is itself retired\"; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "P3 refusal text only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "70637236cf2498ff",
+   "claim": "Id: K2-twin; Prediction: 0; Result: 0 refusals; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "K2-twin zero refusals recorded in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "70dc5eed75c82312",
+   "claim": "Ruling: R-CL1218-6; Gate: mc_cl994_nested_count; Recommendation: retire; Reason: ANSWERED; Successor (or what carries the question): none as a gate. The after-build proof is research/cl994/after_build_equivalence.py (0 of 2,400) and tests/t",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "tests/test_cl994_nested_trial_count.py",
+   "why": "named proof files exist; R2-arm claim unchecked",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "7529645b6b34f6b0",
+   "claim": "K4 is reported per gate: round2 is NEVER_VERDICT, which R-CL1218-2's ask states. f12_station is MIXED, not ALWAYS_GREEN.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "per-gate K4 reporting only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "76be654aa580193e",
+   "claim": "C (accept the RED) is dropped.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "Option C dropped only stated in research notes",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "7f8e3df70afc2a1a",
+   "claim": "Id: P4; Prediction: RED, \"one list may not accept\"; Result: \"also in accepted_reds.ACCEPTED: one list may not accept what another retires\"; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "P4 refusal text only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "88c09ad1113d6fc1",
+   "claim": "From then on the gate refuses every night, exactly as mc_r_cl1021_1_s1_break does on K4.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_r_cl1021_1_s1_break.py",
+   "why": "refuses on K4 when blob differs",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "9a62719789539060",
+   "claim": "Ruling: R-CL1218-3; Gate: mc_rf193_readings; Recommendation: retire; Reason: SUPERSEDED; Successor (or what carries the question): scripts/mc_rf193_readings_v2.py (GREEN 24 of 24); What would make the answer wrong: none on record: its T3 is",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/gate_verdicts.jsonl",
+   "why": "v2 has 24 rows; script maps SUPERSEDED to v2",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "9abe7ca3d419c619",
+   "claim": "Id: K3; Prediction: none orphaned; Result: orphaned: []: every module the seven reach is reached by a remaining gate; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "K3 orphaned empty only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "9f5851e2142f1638",
+   "claim": "Id: K4; Prediction: PASS for _r2, v2, f12_station; FAIL declared for round2; Result: _r2 ALWAYS_GREEN (40), v2 ALWAYS_GREEN (24), f12_station MIXED (GREEN 47, RED 13, TIMEOUT 33); round2 NEVER_VERDICT (NEEDS_ARGS 34); Held: yes, as declared",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "data/governance/gate_verdicts.jsonl",
+   "why": "_r2, v2, round2 counts match; f12 counts unmatched",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "a298126b1bce67c8",
+   "claim": "Ruling: R-CL1218-1; Gate: mc_cl780_regime_stall; Recommendation: retire; Reason: SUPERSEDED; Successor (or what carries the question): scripts/mc_cl780_regime_stall_r2.py (GREEN 40 of 40); What would make the answer wrong: none on record: i",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/gate_verdicts.jsonl",
+   "why": "_r2 has 40 rows; script maps SUPERSEDED to _r2",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "a2fca6ad712135d0",
+   "claim": "Simulation leg (planted run): scripts/mc_rcl1218_1_d3_retire.py",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "script exists with plants P1-P4",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "a34850c63a1079c9",
+   "claim": "Ruling: (engineering, row CL-1094); Gate: mc_meta_plants_fire; Recommendation: retire, PROVISIONAL, reported, not asked; Reason: NO_VERDICT; Successor (or what carries the question): none. The script stays runnable by hand (--only, --list);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/gate_verdicts.jsonl",
+   "why": "meta_plants_fire has 19 rows, all TIMEOUT",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "a9e46d952a9cba58",
+   "claim": "Ruling: R-CL1218-5; Gate: mc_cl993_reach_two_tiers; Recommendation: retire; Reason: ANSWERED; Successor (or what carries the question): none as a gate. The shipped-path proof is its note's s.6, after build eb6ea4bf; What would make the answ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "ANSWERED/no successor matches; build proof unchecked",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "ac7c92614652c92c",
+   "claim": "(corrected 2026-12-24, session A4, after V1 read the sentence as a present-state claim.) Its own pre-registered rule reads no verdict, so the retirement takes nothing from R-CL978-1.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "rcl978_1 entry reason is NO_VERDICT",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "af471ae93e0c56cb",
+   "claim": "The run. py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24 at head ~~2661c29f9~~ 2661c29fb (typo corrected 2026-12-24 after V1) (the gate committed alone after 69a82584, not edited since; both pins matched).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/safe_commit_gate.txt",
+   "why": "commit 2661c29fb real; run and pins only recorded",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "bd70730ec0a9f8eb",
+   "claim": "The gate refuses (rc 2) unless adaptive_apex/governance/gate_retirement.py is blob 7571b862.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "returns 2 if blob differs from pinned",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "c5f71b8f453494e6",
+   "claim": "Its test is parked at research/rcl1218_1/held/test_cl1094_meta_plants_fire_retired.py.held.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "research/rcl1218_1",
+   "why": "held test file and held directory not found",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "cb3eaec0df4ea6f7",
+   "claim": "Id: P1; Prediction: RED, \"per gate\"; Result: \"cites 'Pre-regist', so its retirement is Hussain's per gate (CL-1218)\"; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "P1 refusal text only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "d2c2c239bf87e52d",
+   "claim": "Id: K2; Prediction: 6 refusals, all \"not RULED\"; 0 for meta_plants_fire; Result: 6 refusals, each \"R-CL1218-k is not RULED by Hussain in the RULINGS seam of addendum 0\"; none for meta_plants_fire; Held: yes",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/rcl1218_1/gate_run_2026-12-24.txt",
+   "why": "K2 six refusals recorded only in research file",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "ddf8361c4a87fb30",
+   "claim": "It lands in the same commit as the six's entries, once they are ruled.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "future intent; six not yet ruled or landed",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "dee779b0ad16bcf6",
+   "claim": "(corrected 2026-12-24, session A4, after V1: the count was wrong.)",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "correction note, no checkable assertion",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "ea797ba06df5f2e1",
+   "claim": "The code: today's runs reproduce each note's recorded reason, and the route's own refusals and census accept the entries once ruled.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "could not run; reproduction claim unconfirmed",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "eac2d8a0d7140087",
+   "claim": "~~rcl978_1 is retired while its question stays unruled.~~ rcl978_1 WOULD BE retired, on R-CL1218-2, while its question stays unruled; nothing is retired by this note.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_rcl1218_1_d3_retire.py",
+   "why": "proposed under R-CL1218-2; ledger has no ruling",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  },
+  {
+   "key": "f55ba4d806f35776",
+   "claim": "Ruling: R-CL1218-2; Gate: mc_rcl978_1_walk_forward_basis; Recommendation: retire; Reason: NO_VERDICT; Successor (or what carries the question): scripts/mc_rcl978_1_round2.py; What would make the answer wrong: its own pre-registered rule rea",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/governance/gate_verdicts.jsonl",
+   "why": "round2 has 34 NEEDS_ARGS rows; mapping matches script",
+   "run": "57526bc6-44f9-4903-bdb7-5643c998227d"
+  },
+  {
+   "key": "f63038d43582b64c",
+   "claim": "R-CL1218-7 (its own \"yes\"): retire scripts/mc_rcl1218_1_d3_retire.py in that same commit, as ANSWERED, with no successor.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-CL1218-7 absent from the ledger",
+   "run": "c8276f7a-b106-412b-b01c-ce3f071fc5d8"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "079581ab-c9ed-4aa1-8fa9-f26acbfc91b8",
+   "cost_usd": 0.4589707,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "2bc6026a-67bc-424c-be3b-5d4719a227df",
+   "cost_usd": 0.3116275,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 3,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "d080e56b-588a-43b1-92ba-967533017f8b",
+   "cost_usd": 0.1367296,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "1b730c8b-49e7-4b10-9d7c-fbe5d52f124b",
+   "cost_usd": 0.3087049,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "ba8c766b-4037-42b9-af36-ce0cb5b47988",
+   "cost_usd": 0.3984152,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "a9cf4ddb-abe3-4fa0-9b4a-74d818877252",
+   "cost_usd": 0.16521580000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "57526bc6-44f9-4903-bdb7-5643c998227d",
+   "cost_usd": 0.3461897,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "c8276f7a-b106-412b-b01c-ce3f071fc5d8",
+   "cost_usd": 0.1826142,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 11,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

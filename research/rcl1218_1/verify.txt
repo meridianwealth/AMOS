@@ -1,0 +1,30 @@
+LEAD         research/R-CL1218-1-d3-gate-retirements- Its REDs and TIMEOUTs belong to its own rows (CL-990, CL-1094), not to
+VERIFIED     git:37fc212d3                            Console and record: research/rcl1218_1/gate_run_2026-12-24.txt. exit 0
+VERIFIED     git:37fc212d3                            Id: P2; Prediction: RED, "does not exist"; Result: "successor scripts/
+LEAD         research/R-CL1218-1-d3-gate-retirements- Four-step: step 4 of 4
+VERIFIED     git:37fc212d3                            Id: K1; Prediction: 7 dropped, every successor kept; Result: dropped e
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-4; Gate: mc_r_cl1021_1_s1_break; Recommendation: reti
+LEAD         research/R-CL1218-1-d3-gate-retirements- So asks R-CL1218-1 to R-CL1218-6 are READY to go, each on its own, rec
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: (engineering, row CL-1094); Gate: mc_meta_plants_fire; Recomme
+VERIFIED     git:37fc212d3                            Id: P3; Prediction: RED, "is itself retired"; Result: "successor scrip
+VERIFIED     git:37fc212d3                            Id: K2-twin; Prediction: 0; Result: 0 refusals; Held: yes
+VERIFIED     tests/test_cl994_nested_trial_count.py   Ruling: R-CL1218-6; Gate: mc_cl994_nested_count; Recommendation: retir
+VERIFIED     data/governance/gate_verdicts.jsonl      K4 is reported per gate: round2 is NEVER_VERDICT, which R-CL1218-2's a
+LEAD         research/R-CL1218-1-d3-gate-retirements- C (accept the RED) is dropped.
+VERIFIED     git:37fc212d3                            Id: P4; Prediction: RED, "one list may not accept"; Result: "also in a
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-3; Gate: mc_rf193_readings; Recommendation: retire; R
+VERIFIED     git:37fc212d3                            Id: K3; Prediction: none orphaned; Result: orphaned: []: every module 
+VERIFIED     data/governance/gate_verdicts.jsonl      Id: K4; Prediction: PASS for _r2, v2, f12_station; FAIL declared for r
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-1; Gate: mc_cl780_regime_stall; Recommendation: retir
+VERIFIED     scripts/mc_rcl1218_1_d3_retire.py        Simulation leg (planted run): scripts/mc_rcl1218_1_d3_retire.py
+LEAD         research/R-CL1218-1-d3-gate-retirements- Ruling: R-CL1218-5; Gate: mc_cl993_reach_two_tiers; Recommendation: re
+VERIFIED     git:37fc212d3                            The run. py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24
+VERIFIED     git:37fc212d3                            Id: P1; Prediction: RED, "per gate"; Result: "cites 'Pre-regist', so i
+VERIFIED     git:37fc212d3                            Id: K2; Prediction: 6 refusals, all "not RULED"; 0 for meta_plants_fir
+LEAD         research/rcl1218_1/run_cl780_regime_stal The code: today's runs reproduce each note's recorded reason, and the 
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-2; Gate: mc_rcl978_1_walk_forward_basis; Recommendati
+UNVERIFIABLE scripts/mc_rcl978_1_walk_forward_basis.p Its own pre-registered rule reads no verdict, so the retirement takes 
+UNVERIFIABLE MILESTONE_LEDGER.md                      The vault and the ledger: five of the six questions are ruled (1542, 1
+WRONG        adaptive_apex/governance/gate_retirement rcl978_1 is retired while its question stays unruled.
+wrote R-CL1218-1-d3-gate-retirements-four-steps.verify.json: commit it with the note
+rc=1

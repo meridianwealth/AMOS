@@ -1,0 +1,22 @@
+FF...                                                                    [100%]
+================================== FAILURES ===================================
+________ test_plant_meta_plants_fire_is_retired_no_verdict_on_its_row _________
+
+    def test_plant_meta_plants_fire_is_retired_no_verdict_on_its_row():
+        e = GR.RETIRED.get(META)
+>       assert e is not None
+E       assert None is not None
+
+tests\test_cl1094_meta_plants_fire_retired.py:21: AssertionError
+_______ test_plant_meta_plants_fire_leaves_the_index_and_its_file_stays _______
+
+    def test_plant_meta_plants_fire_leaves_the_index_and_its_file_stays():
+>       assert META in GR.RETIRED and os.path.isfile(os.path.join(ROOT, META))
+E       AssertionError: assert ('scripts/mc_meta_plants_fire.py' in {'scripts/mc_rcl616_7_tracker.py': Retirement(authority='R-CL1153-1', addendum=1863, declared='2026-12-23', reason='SU...R-CL1153-1', addendum=1863, declared='2026-12-23', reason='SUPERSEDED', successor='scripts/mc_rcl616_7_tracker_v3.py')})
+E        +  where {'scripts/mc_rcl616_7_tracker.py': Retirement(authority='R-CL1153-1', addendum=1863, declared='2026-12-23', reason='SU...R-CL1153-1', addendum=1863, declared='2026-12-23', reason='SUPERSEDED', successor='scripts/mc_rcl616_7_tracker_v3.py')} = GR.RETIRED
+
+tests\test_cl1094_meta_plants_fire_retired.py:26: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1094_meta_plants_fire_retired.py::test_plant_meta_plants_fire_is_retired_no_verdict_on_its_row
+FAILED tests/test_cl1094_meta_plants_fire_retired.py::test_plant_meta_plants_fire_leaves_the_index_and_its_file_stays
+2 failed, 3 passed in 1.32s

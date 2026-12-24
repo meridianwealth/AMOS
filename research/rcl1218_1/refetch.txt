@@ -1,0 +1,6 @@
+S01 UNFETCHABLE   https://doi.org/10.1145/367008.367020  ACM 403; PDF compressed binary; search never showed the quote
+S02 UNFETCHABLE   https://doi.org/10.1145/2635868.2635921  ACM 403; Illinois PDF unreadable compressed stream; no verbatim text
+S03 UNFETCHABLE   https://doi.org/10.1145/2635868.2635920  ACM 403; Vanderbilt PDF unreadable compressed stream; no verbatim text
+S04 UNFETCHABLE   https://doi.org/10.1145/3468264.3468609  ACM 403; author PDF unreadable compressed stream; no verbatim text
+wrote R-CL1218-1-d3-gate-retirements-four-steps.refetch.json: commit it with the note
+rc=0

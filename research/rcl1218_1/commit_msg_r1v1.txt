@@ -1,0 +1,3 @@
+R-CL1218-1 R1/V1 records and corrections (session A4, add. 1809): refetch run (4 sources UNFETCHABLE: ACM 403 and compressed PDFs, as recorded); V1 after three dated corrections (rulings count four not five, rcl978_1 would-be not is retired, head 2661c29fb typo, meta_plants_fire TIMEOUT 19 rows 17 release + 1 close + 1 base) reads 0 WRONG; results 5.2 adds the gate's own blob pin and ask R-CL1218-7; meta_plants_fire test held (research/rcl1218_1/held/). Tests: none run (research).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

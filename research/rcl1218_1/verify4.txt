@@ -1,0 +1,37 @@
+UNVERIFIABLE scripts/mc_rcl1218_1_d3_retire.py        Its REDs and TIMEOUTs belong to its own rows (CL-990, CL-1094), not to
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Console and record: research/rcl1218_1/gate_run_2026-12-24.txt. exit 0
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: P2; Prediction: RED, "does not exist"; Result: "successor scripts/
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Four-step: step 4 of 4
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: K1; Prediction: 7 dropped, every successor kept; Result: dropped e
+LEAD         scripts/mc_rcl1218_1_d3_retire.py        Ruling: R-CL1218-4; Gate: mc_r_cl1021_1_s1_break; Recommendation: reti
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t So asks R-CL1218-1 to R-CL1218-6 are READY to go, each on its own, rec
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: P3; Prediction: RED, "is itself retired"; Result: "successor scrip
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: K2-twin; Prediction: 0; Result: 0 refusals; Held: yes
+LEAD         tests/test_cl994_nested_trial_count.py   Ruling: R-CL1218-6; Gate: mc_cl994_nested_count; Recommendation: retir
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t K4 is reported per gate: round2 is NEVER_VERDICT, which R-CL1218-2's a
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t C (accept the RED) is dropped.
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: P4; Prediction: RED, "one list may not accept"; Result: "also in a
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-3; Gate: mc_rf193_readings; Recommendation: retire; R
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: K3; Prediction: none orphaned; Result: orphaned: []: every module 
+LEAD         data/governance/gate_verdicts.jsonl      Id: K4; Prediction: PASS for _r2, v2, f12_station; FAIL declared for r
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-1; Gate: mc_cl780_regime_stall; Recommendation: retir
+VERIFIED     scripts/mc_rcl1218_1_d3_retire.py        Simulation leg (planted run): scripts/mc_rcl1218_1_d3_retire.py
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: (engineering, row CL-1094); Gate: mc_meta_plants_fire; Recomme
+LEAD         scripts/mc_rcl1218_1_d3_retire.py        Ruling: R-CL1218-5; Gate: mc_cl993_reach_two_tiers; Recommendation: re
+LEAD         research/rcl1218_1/safe_commit_gate.txt  The run. py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: P1; Prediction: RED, "per gate"; Result: "cites 'Pre-regist', so i
+LEAD         research/rcl1218_1/gate_run_2026-12-24.t Id: K2; Prediction: 6 refusals, all "not RULED"; 0 for meta_plants_fir
+LEAD         scripts/mc_rcl1218_1_d3_retire.py        The code: today's runs reproduce each note's recorded reason, and the 
+VERIFIED     data/governance/gate_verdicts.jsonl      Ruling: R-CL1218-2; Gate: mc_rcl978_1_walk_forward_basis; Recommendati
+VERIFIED     MILESTONE_LEDGER.md                      The vault and the ledger: ~~five of the six questions are ruled (1542,
+VERIFIED     adaptive_apex/governance/record_shield.p meta_plants_fire's entry is held, not landed now: built and its plants
+VERIFIED     git:2661c29f                             Against the pre-registration 69a82584, read from the gate 2661c29f's o
+VERIFIED     scripts/mc_r_cl1021_1_s1_break.py        From then on the gate refuses every night, exactly as mc_r_cl1021_1_s1
+VERIFIED     scripts/mc_rcl1218_1_d3_retire.py        (corrected 2026-12-24, session A4, after V1 read the sentence as a pre
+VERIFIED     scripts/mc_rcl1218_1_d3_retire.py        The gate refuses (rc 2) unless adaptive_apex/governance/gate_retiremen
+UNVERIFIABLE research/rcl1218_1                       Its test is parked at research/rcl1218_1/held/test_cl1094_meta_plants_
+UNVERIFIABLE MILESTONE_LEDGER.md                      It lands in the same commit as the six's entries, once they are ruled.
+UNVERIFIABLE MILESTONE_LEDGER.md                      (corrected 2026-12-24, session A4, after V1: the count was wrong.)
+VERIFIED     scripts/mc_rcl1218_1_d3_retire.py        ~~rcl978_1 is retired while its question stays unruled.~~ rcl978_1 WOU
+UNVERIFIABLE MILESTONE_LEDGER.md                      R-CL1218-7 (its own "yes"): retire scripts/mc_rcl1218_1_d3_retire.py i
+wrote R-CL1218-1-d3-gate-retirements-four-steps.verify.json: commit it with the note

@@ -1,0 +1,47 @@
+"""F118 / CL-1094 (session A4, 2026-12-24; research/R-CL1218-1-d3-gate-retirements-four-steps.md, addendum 2034).
+
+`mc_meta_plants_fire` runs every `scripts/mc_*.py` clean and once per declared plant, so its length grows with the
+estate. It has never given a verdict in a release (TIMEOUT 18 of 18 head-side), and alone with a 14,400 s cap it
+timed out too (research/cl1094/solo_2026-12-24.out.jsonl). Its source cites no ruling and no pre-registration, so
+CL-1218's route lets its register row carry the retirement: NO_VERDICT, no successor, the script kept and runnable
+by hand. Proven against the route in the R-CL1218-1 gate (scripts/mc_rcl1218_1_d3_retire.py, K1-K3 GREEN).
+
+PLANTS fail on 37fc212d (no entry); TWINS hold on both."""
+import json
+import os
+
+from adaptive_apex.governance import gate_retirement as GR
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+META = "scripts/mc_meta_plants_fire.py"
+
+
+def test_plant_meta_plants_fire_is_retired_no_verdict_on_its_row():
+    e = GR.RETIRED.get(META)
+    assert e is not None
+    assert (e.authority, e.addendum, e.reason, e.successor) == ("CL-1094", 2034, "NO_VERDICT", None)
+
+
+def test_plant_meta_plants_fire_leaves_the_index_and_its_file_stays():
+    assert META in GR.RETIRED and os.path.isfile(os.path.join(ROOT, META))
+    assert META not in GR.retire({META: set(), "scripts/mc_other.py": set()})
+
+
+def test_twin_its_entry_draws_no_refusal_and_its_source_cites_no_ruling():
+    src = open(os.path.join(ROOT, META), encoding="utf-8").read()
+    assert GR._CITES_RULING.search(src) is None
+    assert GR.refusals(ROOT, "", retired={META: GR.RETIRED.get(META) or GR.Retirement(
+        "CL-1094", 2034, "2026-12-24", "NO_VERDICT", None)}, accepted=set()) == []
+
+
+def test_twin_it_never_finished_alone_at_the_cap():
+    with open(os.path.join(ROOT, "research", "cl1094", "solo_2026-12-24.out.jsonl"), encoding="utf-8") as fh:
+        rows = [json.loads(x) for x in fh if x.lstrip().startswith("{")]
+    r = next(x for x in rows if x["gate"] == META)
+    assert r["verdict"] == "TIMEOUT" and r["seconds"] >= 14400
+
+
+def test_twin_the_six_research_gates_are_not_retired_before_their_rulings():
+    for g in ("mc_cl780_regime_stall", "mc_rcl978_1_walk_forward_basis", "mc_rf193_readings",
+              "mc_r_cl1021_1_s1_break", "mc_cl993_reach_two_tiers", "mc_cl994_nested_count"):
+        assert "scripts/%s.py" % g not in GR.RETIRED

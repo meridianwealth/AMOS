@@ -64,7 +64,7 @@ question is answered on a committed record, and nothing else carries the gate it
 | **B. Repair the gate** so it reads GREEN | re-pin r_cl1021_1 to today's blob, fix cl780's `component_no`, fix rf193's T3, rebase cl993 and cl994 on the shipped code | Each repair edits a gate after its results, which G1 of the four-step method forbids (*"not edited again before the results"*). The notes kept the files unedited for exactly that reason (cl780 s.12, rf193 s.5). And four of the repairs already EXIST as their successors or proofs. Breaks: it rewrites history and duplicates what exists |
 | **C. Accept the RED** (an `accepted_reds.ACCEPTED` entry) | the release reads the RED as ACCEPTED under a ruling | It keeps every gate running every night to re-read an answered question, and `refusals` forbids one gate in both lists. Not a cure for a crash (cl780 prints no clauses) or a refusal (r_cl1021_1). Breaks for those two outright |
 | **D. Leave as is** | nothing | Each one is a FAIL with no owner on every close and promotion that selects it (CL-1094's reading). That is the harm the route was built to stop |
-| **E. meta_plants_fire only: scope it** (`--only` per changed gate) | keep the audit in the release on a subset | It changes what the gate asserts (a release would audit some gates' plants, not all) and needs its own design, so it is a build with its own row, not a retirement. As a retirement, `NO_VERDICT` fits: it has never given a verdict in a release (TIMEOUT 18 of 18). The script stays runnable by hand |
+| **E. meta_plants_fire only: scope it** (`--only` per changed gate) | keep the audit in the release on a subset | It changes what the gate asserts (a release would audit some gates' plants, not all) and needs its own design, so it is a build with its own row, not a retirement. As a retirement, `NO_VERDICT` fits: it has never given a verdict (~~TIMEOUT 18 of 18~~ TIMEOUT on all 19 of its rows: 17 release builds and 1 close head-side, 1 close base-side *(count corrected 2026-12-24 after V1)*). The script stays runnable by hand |
 
 **Four-step: step 2 of 4**
 
@@ -81,7 +81,7 @@ they re-fetch each quote. Not one source studies Monte Carlo gates; the transfer
 | A (direction, replicated by Graves 2001) | Shi, Gyori, Gligoric, Zaytsev, Marinov, "Balancing Trade-offs in Test-suite Reduction", FSE 2014, doi:10.1145/2635868.2635921 | *"the removed tests could detect faults that the remaining tests ... would not detect as software evolves"* (s.1) | ARGUES AGAINST: the strongest case against retiring a pinned gate (r_cl1021_1) or a decision gate (cl993, cl994). It holds only for a test that can still detect something: r_cl1021_1 refuses before it runs (K4), and cl993's C6 and cl994's R2 arm read the pre-build code, so on today's code neither detects anything |
 | B (peer-reviewed, one study; sells nothing) | Luo, Hariri, Eloussi, Marinov, "An Empirical Analysis of Flaky Tests", FSE 2014, doi:10.1145/2635868.2635920 | *"Flaky tests should not simply be removed or disabled"* (Table 1 discussion) | ARGUES AGAINST retiring a gate for failing. None of the seven is retired for failing. Each RED is the reason its own note recorded (step 1), so FAILING alone is never the REASON |
 | B (peer-reviewed, one study; sells nothing) | Kim, Yang, Yang, Chen, "How Disabled Tests Manifest in Test Maintainability Challenges?", ESEC/FSE 2021, doi:10.1145/3468264.3468609 | *"many disabled tests are not referenced in issue reports and are not tracked by any software artifact"* (s.6.1) | every entry carries authority, addendum, date, reason and successor, and the census prints it every run: the rot Kim measured is a record defect, which the entry closes |
-| B (peer-reviewed, one study, venue unconfirmed; sells nothing) | Bhatta, Kendemah, Jha, "Understanding Test Deletion in Java Applications", MSR 2025 | 91.4% of deletions were of obsolete tests (paraphrased figure; the quote is owed to R1 re-fetch) | SUPERSEDED and ANSWERED, the classes five of the seven fall in, are the common safe class in practice |
+| NOT USED *(dated 2026-12-24, session A4: no locator a checker can fetch, and the figure was paraphrased, so it carries no weight here)* | ~~Bhatta, Kendemah, Jha, "Understanding Test Deletion in Java Applications", MSR 2025~~ | ~~91.4% of deletions were of obsolete tests (paraphrased)~~ | — |
 | NOT USED | Rothermel et al. ICSM 1998, STVR 2002; Pinto, Sinha, Orso FSE 2012; Yoo and Harman survey | abstract only or unreachable | — |
 
 ### 2.1 What the sources add to step 1
@@ -115,7 +115,7 @@ Refined from step 1's breaks and step 2's sources:
 | R-CL1218-4 | `mc_r_cl1021_1_s1_break` | **retire** | ANSWERED | `scripts/mc_f12_station.py`, which carries S1 and its `--plant-linear-mix` on (GREEN 47 on record) | Shi 2014's case, a test that would catch a later fault: it cannot, because K4 refuses before it runs on any blob but 16ec6346 |
 | R-CL1218-5 | `mc_cl993_reach_two_tiers` | **retire** | ANSWERED | none as a gate. The shipped-path proof is its note's s.6, after build eb6ea4bf | its C6 measured the pre-build rule. On today's code it can only fail |
 | R-CL1218-6 | `mc_cl994_nested_count` | **retire** | ANSWERED | none as a gate. The after-build proof is `research/cl994/after_build_equivalence.py` (0 of 2,400) and `tests/test_cl994_nested_trial_count.py`, which run in the suite | its R2 arm stacks R2 on a reader that already is R2, RED *"by construction"* (its note's s.10) |
-| (engineering, row CL-1094) | `mc_meta_plants_fire` | **retire**, PROVISIONAL, reported, not asked | NO_VERDICT | none. The script stays runnable by hand (`--only`, `--list`) | it has never given a verdict in a release (TIMEOUT 18 of 18; 14,400 s alone was not enough). Retiring it loses no verdict the release ever had. Scoping it (option E) is a build of its own row |
+| (engineering, row CL-1094) | `mc_meta_plants_fire` | **retire**, PROVISIONAL, reported, not asked | NO_VERDICT | none. The script stays runnable by hand (`--only`, `--list`) | it has never given a verdict (~~TIMEOUT 18 of 18~~ TIMEOUT on all 19 of its rows: 17 release builds and 1 close head-side, 1 close base-side *(count corrected 2026-12-24 after V1)*; 14,400 s alone was not enough). Retiring it loses no verdict the release ever had. Scoping it (option E) is a build of its own row |
 
 **Why retire rather than keep each one:** every night each is a FAIL that nobody owns on every close and promotion
 that selects it, and it re-reads a question already answered, or one it cannot answer. Retirement keeps the file and
@@ -163,7 +163,7 @@ is built only if K1, K2 and K3 hold for it.
 
 ## 5. Step 4 results (2026-12-24), against the pre-registration 69a82584, gate 2661c29f
 
-**The run.** `py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24` at head 2661c29f9 (the gate committed
+**The run.** `py -3.14 scripts/mc_rcl1218_1_d3_retire.py --as-of 2026-12-24` at head ~~2661c29f9~~ 2661c29fb *(typo corrected 2026-12-24 after V1)* (the gate committed
 alone after 69a82584, not edited since; both pins matched). One run, no smoke run before it (only `py_compile` and a
 check that the shipped `_ruled_in` reads the synthetic RULINGS line, neither of which reads an outcome). Console and
 record: `research/rcl1218_1/gate_run_2026-12-24.txt`. exit 0, `VERDICT: GREEN`. Deterministic: no seed.
@@ -190,14 +190,18 @@ ALWAYS_GREEN. Its REDs and TIMEOUTs belong to its own rows (CL-990, CL-1094), no
 **Agreement:** three legs agree on all seven.
 - **The code:** today's runs reproduce each note's recorded reason, and the route's own `refusals` and census accept
   the entries once ruled.
-- **The vault and the ledger:** five of the six questions are ruled (1542, 1609), and each note itself calls its
-  gate superseded or answered.
+- **The vault and the ledger:** ~~five of the six questions are ruled (1542, 1609)~~ four of the six questions are
+  ruled (R-CL780-1, R-F193-1/-2 and R-CL1021-1 in 1609, R-CL994-1 in 1542), cl993's is engineering on its row, and
+  rcl978_1's is unruled; each note itself calls its gate superseded, answered or unsound. *(corrected 2026-12-24,
+  session A4, after V1: the count was wrong.)*
 - **The research:** retire only what is superseded or answered, keep the file, and keep a record (Kim, Bhatta).
 
 They **disagree** on two points, and both are stated in the asks rather than smoothed over:
 - Graves and Shi argue against removing tests at all. They are answered gate by gate (s.2.1): none of the seven can
   detect anything on today's code.
-- rcl978_1 is retired while its question stays unruled. Its own pre-registered rule reads no verdict, so the
+- ~~rcl978_1 is retired while its question stays unruled.~~ rcl978_1 WOULD BE retired, on R-CL1218-2, while its
+  question stays unruled; nothing is retired by this note. *(corrected 2026-12-24, session A4, after V1 read the
+  sentence as a present-state claim.)* Its own pre-registered rule reads no verdict, so the
   retirement takes nothing from R-CL978-1.
 
 ### 5.1 The graded legs, in the grade-first form R-24 (c) reads (section 2's sources, restated, none new)
@@ -208,3 +212,17 @@ They **disagree** on two points, and both are stated in the asks rather than smo
 | A | Shi, Gyori, Gligoric, Zaytsev, Marinov, FSE 2014, doi:10.1145/2635868.2635921 | against removal as code evolves: answered per gate (none can detect on today's code) |
 | B | Luo, Hariri, Eloussi, Marinov, FSE 2014, doi:10.1145/2635868.2635920 (one study; sells nothing) | failing is not the reason: each RED is its note's recorded reason |
 | B | Kim, Yang, Yang, Chen, ESEC/FSE 2021, doi:10.1145/3468264.3468609 (one study; sells nothing) | each entry carries its record, printed by every census |
+
+### 5.2 Results, read once more: the gate's own pin, and ask R-CL1218-7 (dated addition, 2026-12-24, session A4)
+
+Against the pre-registration 69a82584, read from the gate 2661c29f's own source, not from a new run. The gate refuses
+(rc 2) unless `adaptive_apex/governance/gate_retirement.py` is blob 7571b862. Any entry added to `RETIRED`, the six
+on their rulings or meta_plants_fire on its row, changes that blob. From then on the gate refuses every night, exactly
+as `mc_r_cl1021_1_s1_break` does on K4. So:
+- meta_plants_fire's entry is **held**, not landed now: built and its plants run (2 FAILED on 37fc212d, then 67 of 67
+  across it and the retirement tests), then reverted. Its test is parked at
+  `research/rcl1218_1/held/test_cl1094_meta_plants_fire_retired.py.held`. It lands in the same commit as the six's
+  entries, once they are ruled.
+- **R-CL1218-7** (its own "yes"): retire `scripts/mc_rcl1218_1_d3_retire.py` in that same commit, as ANSWERED, with no
+  successor. Its question (do the seven entries stand on the route?) is answered by section 5, and from that commit on
+  it can only refuse.
