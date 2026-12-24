@@ -367,3 +367,22 @@ after its own step 3.
 P1's ratio is 1.00 by construction in all 90 of its readings, and P2 fell back in all 90 of its readings (1b plus
 section 5). The J5 file stands at blob 294203ca107624ff094cb5cc15680994a8e04870, last changed in 9c06f151 (CL-981, a
 UTF-8 console change, A5). The trial imports it at that blob.
+
+## 3b. Step 3 (restated after step 1c, dated addition 2026-12-24, session A4) — the recommendation, unchanged in substance
+
+Re-read against the pooled readings of step 1c, sections 3.1-3.3 stand, and every number holds:
+- **90 s** = the 900 s cross-asset cadence / 10, a margin chosen a priori. The slowest publish of any arm in any
+  reading was 4.943 s (P1, section 5 fresh run); SHARED's slowest was 1.578 s.
+- **1.5x**, derived from data and rounded down a priori. The lowest healthy ratio in 120 busy readings is 2.71, and
+  P1 reads 1.00 in all 90 of its readings. The geometric midpoint of 1 and 2.71 is 1.65; 1.5 is that rounded down,
+  toward quiet.
+- **fell back 0**, kept. P2 never deferred in 90 readings and fell back in all 90, so without this clause the in-place
+  harm passes. On its own, the relative leg passed P2 in 79 of 90 readings: 23 in step 1b, 29 and 27 in section 5.
+
+Break-test, as it changes. The **reused holdout** now covers all 120 readings: the re-registered run (section 4b) is
+scored on fresh repetitions only. **Uncounted trials**: section 5's run is counted as a trial of O3, kept as evidence,
+and NOT the test.
+
+**Recommendation: O3**, as section 3.4 states it: SHARED defers 0, falls back 0, lands at least 1 publish, its slowest
+publish lands within 90 s, and it lands at least 1.5x the plain way's publishes. It is Hussain's to rule (J5's bar,
+§46.3). J5 stays unchanged until he does.
