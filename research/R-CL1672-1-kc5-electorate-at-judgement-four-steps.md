@@ -380,3 +380,44 @@ difference of two rates at n = 500 each, near 0.5 (√(2 · 0.25 / 500) ≈ 0.03
 * **The decision rule is section 4's,** read against these criteria.
 * **Trials counted:** this is the second registration of the question. Both runs are reported, and whichever
   way run 2 goes, run 1's M2 failure stays on the record beside it.
+
+## 7. Step 4 results — run 2 (registration 2), and the recommendation it leaves
+
+* **The run:** `py -3.14 scripts/mc_rcl1672_1_kc5_span.py --registration 2 --seed 448219` on 2026-12-24.
+  * The gate is 4c52df21f, committed after registration 2 (a9f6406a2) and before this run.
+  * Output: `research/cl1672/gate_run2_2026-12-24.txt`.
+
+| Criterion | 16722 | 20261225 | 448219 (fresh) |
+|---|---|---|---|
+| M1, S1 EDGE: rate(6008) − rate(2314), needs ≥ 0.10 | +0.182 HOLDS | +0.189 HOLDS | +0.227 HOLDS |
+| M2, S2′ EDGE: widest pair, needs ≤ 0.05 | 0.033 HOLDS | 0.046 HOLDS | 0.034 HOLDS |
+| M3, S2′ NULL: widest pair, needs ≤ 0.05 | 0.006 HOLDS | 0.016 HOLDS | 0.013 HOLDS |
+| M4, S2′: EDGE − NULL, needs ≥ 0.10 | +0.462 HOLDS | +0.443 HOLDS | +0.462 HOLDS |
+
+**Both trials, read together:**
+* **Across six seeds and two registrations, M1 holds every time (+0.18 to +0.27).** A member's own span
+  moves its KC1 vote materially, and in the direction of PASSING on longer history.
+* Under the second registration's band, S2′ shows no span pattern (M2, M3), and it still sees the edge
+  (M4, about +0.45).
+* **Run 1's M2 failures stay on the record.** They are consistent with registration 1's band being one pair's
+  standard error against a widest-of-six criterion. That reading is not proof, and the record carries it as a
+  reading.
+* The second registration was written before its run, and it is counted as trial 2.
+
+**The recommendation of section 3 stands: O3 + S2′.**
+* The electorate is the Approval Pack's ten spot-route coins.
+* Each member's KC1 vote is taken over the intersection of the candidate's development window and every
+  member's history, at least 60 bars.
+* It is recorded only, `gates` False, and R-KILL-6's method is unchanged.
+
+**The findings that go with it:**
+* (a) `validation_shadow.kc5_reading` calls the qualifier ruled, and R-KILL-6 says it is not.
+* (b) `cross_asset_validation`'s docstring gives the length defect the wrong sign for KC1's vote: it holds of
+  drawdown alone.
+* (c) The cached `ARB-USD` begins in 2015, years before Arbitrum's token existed.
+
+**Scope of the gate:** i.i.d. normal returns with one timing-edge model (grade E). Crypto's fat tails,
+volatility clustering and co-movement are outside it. It settles the SPAN question only, not the choice of
+members.
+
+**Four-step: step 4 of 4**
