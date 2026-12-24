@@ -3,46 +3,46 @@
  "note": "research/R-CL1652-2-weekly-tier-rule.md",
  "rows": [
   {
+   "key": "1ceb6fa0302c4f5d",
+   "url": "https://arxiv.org/abs/1512.04922",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quote and no-Koomen seen via summary; Theorem 1 present; 6.1 scope doubtful",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
+  },
+  {
    "key": "22998876ca6989b5",
    "url": "https://arxiv.org/abs/1708.08278",
    "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer matched quote in section 4 and 5.2 claims",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+   "why": "Quote and 5.2 content via summary; 25k characters unread",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
   },
   {
    "key": "2e88ac96a37fd90e",
    "url": "https://arxiv.org/abs/1810.08240",
    "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer matched both quotes; no verbatim text seen",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+   "why": "Quotes in section 4.2 via summary; section 3.2 unconfirmed",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
   },
   {
-   "key": "5ad25da04c645e6f",
-   "url": "https://arxiv.org/abs/1512.04922",
+   "key": "828ae553f824d3de",
+   "url": "https://engineering.atspotify.com/2023/3/choosing-sequential-testing-framework-comparisons-and-discussions",
    "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer only; reports Theorem 1 exists, conflicting with correction",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+   "why": "Table and quote match the row, but via summarizer",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
   },
   {
    "key": "9722fd298202b576",
    "url": "https://arxiv.org/abs/2011.03567",
    "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer reported all items matching; no verbatim text seen",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
-  },
-  {
-   "key": "b530fa5937482ca4",
-   "url": "https://engineering.atspotify.com/2023/3/choosing-sequential-testing-framework-comparisons-and-discussions",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer table; mSPRT range 0.67-0.77 across phi",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+   "why": "Theorems and 654/37 via summary; rate-ratio ρ factor and section unclear",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
   },
   {
    "key": "fb15bfe6e5e7d3ed",
    "url": "https://arxiv.org/abs/2210.01948",
    "verdict": "SUMMARY-ONLY",
-   "why": "Summarizer gave both quotes and equations; PDF undecodable",
-   "run": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6"
+   "why": "All three quotes reported by summarizer only; Ville 2.5 unchecked",
+   "run": "5c960644-5ca1-4544-a155-e1aa2c0f228d"
   }
  ],
  "runs": [
@@ -67,6 +67,15 @@
   {
    "session_id": "739c5e30-b15f-49a7-b7f9-f7b2f854faf6",
    "cost_usd": 0.1652528,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  },
+  {
+   "session_id": "5c960644-5ca1-4544-a155-e1aa2c0f228d",
+   "cost_usd": 0.22205910000000004,
    "model_ids": [
     "claude-haiku-5-5",
     "claude-sonnet-5-5"
