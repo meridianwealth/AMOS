@@ -243,3 +243,60 @@ months) and M1 (full weight at two months), each with step 4's measured cost aga
   design itself is his to rule, which is why it is not wired.
 - **An existing module it duplicates:** none. It reuses `bar_returns`, `effective_samples`, the void view
   and `RETRY_TARGET_SHARPE_ANNUAL`, and adds only the cap, the weight and the re-statement.
+
+## 4. Step 4 — pre-registration, committed alone before the module, the gate and any run (session A2, 2026-12-24)
+
+**Four-step: step 4 of 4 (pre-registration)**
+
+**What is built first, unwired.** `adaptive_apex/prospecting/capped_credit.py`: pure functions for D1
+(the cap date, n_eff, the weight b, the re-stated credit), M1 and M3. Nothing on the tick's path calls it;
+`boundary_learning` is not touched. The gate imports it, so the gate runs the shipped path.
+
+**Gate:** `scripts/mc_r_cl1651_1_credit.py`, committed after this section and before any scored run.
+
+**World (all a priori, grade E, chosen to bracket, not to fit).**
+- 20 patches; patch quality p ~ U(0.1, 0.9); hand-offs one per 60 days per patch for the first 2 years
+  of a 4-year horizon (1,008 weekdays); daily SD 0.01; weekday bars, q = 252.
+- A strategy is real with probability p; a real one's true annual Sharpe is U(0.5, 1.5), a false one's
+  -0.2 (gate 2's and R-CL1137-1's values, unchanged).
+- Three worlds: **I** (independent bars, no decay), **D** (half-life H = 1 year from hand-off,
+  R-CL1137-1's bracket), **C** (AR(1) bars with rho = 0.3, no decay: the clustered case, where n_eff
+  matters).
+- A strategy is retired (intention to treat, returns 0 after) when its paper drawdown passes 15% (a
+  priori; the shipped stop-out is not under test here).
+
+**Rules compared, each at quarterly boundaries (every 63 weekdays).**
+- **W0** in its SHORTEST form, MinTRL leg only (`mintrl_at_target(252, 0, 3, 1.0)`), all or nothing,
+  frozen at maturity. Omitting the triple-penance leg favours W0; stated.
+- **M1:** opened at the first boundary on or after 42 weekdays (two months), credit = raw mean of all
+  results to date, re-stated.
+- **M3:** opened the same, credit = min(1, n_eff / MinTRL) x mean, re-stated.
+- **D1:** opened the same, credit = n_eff / (n_eff + q / 1.0^2) x mean, re-stated (the recommendation).
+- The patch credit at a boundary = (sum of members' current credits) x n/(n + 4), the router's own
+  shrink; a patch with no opened member reads 0.
+
+**Truth.** T2 = a strategy's true daily mean ON the boundary (0 if retired); a patch's truth = the mean
+T2 of its handed-off members on that boundary.
+
+**Metrics, per rule, world and seed.**
+- **R:** Spearman rank correlation of patch credits with patch truth, averaged over the 16 boundaries.
+- **E:** RMSE of each opened strategy's credit against its T2, in bp/day, pooled over boundaries.
+- **B:** mean (credit - T2) over opened strategies, in bp/day.
+- **K:** strategies credited at years 1, 2, 3, 4.
+- **Cost against W0 (reported, no bar):** on the boundaries where W0 has credited a strategy, D1's E
+  minus W0's E over those same strategies, and R difference.
+
+**Criteria, fixed now.**
+- **(a) No chasing:** D1's B <= +0.5 bp/day in every world on every seed.
+- **(b) Shrinking is worth it (S5 replicated):** D1's E < M1's E in every world on every seed.
+- **(c) It learns earlier than W0:** D1's R exceeds W0's by at least 0.10 in every world on every seed.
+- **The recommendation stands if (a), (b) and (c) all hold.** It FALLS to M3 if M3's R >= D1's R + 0.02
+  in every world on every seed and M3 meets (a); otherwise, if (a), (b) or (c) fails, D1 is not
+  recommended and the failure is the finding.
+- Thresholds are a priori (grade E): 0.5 bp/day is R-CL1137-1's bound; 0.10 of rank correlation is the
+  smallest difference worth a ruling, 0.02 the noise allowance for a tie.
+
+**RED.** `--plant-sign-weight`: D1's weight replaced by the PSR of the strategy's own record (M2's sign-
+following weight). Criterion (a) must FAIL on at least one seed.
+
+**Seeds.** Fixed: 1651 and 2026. Fresh: the run day as YYYYMMDD. Each seed runs 6 worlds per setting.
