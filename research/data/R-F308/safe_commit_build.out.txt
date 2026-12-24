@@ -1,0 +1,68 @@
+base: f43cee9f9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 7a37fef22
+  adaptive_apex/governance/promotion.py  +19 -1  from worktree  touches _replay_counts, gate_record  [new: _replay_counts]
+    bytes 43,883 -> 44,806, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 299,055 -> 299,165, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F308-engine-oracles.md  +231 -0  from worktree
+    bytes 0 -> 16,041, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/closure_set.txt  +186 -0  from worktree
+    bytes 0 -> 19,542, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/golden_before_pin.txt  +8 -0  from worktree
+    bytes 0 -> 705, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/measure_metamorphic.py  +57 -0  from worktree  touches <docstring>, <imports>, gbm, main, module::<expr>, module::REPO, run, shift  [new: <docstring>, <imports>, gbm, main, module::<expr>, module::REPO, run, shift]
+    bytes 0 -> 2,887, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/measure_metamorphic_lib.py  +10 -0  from worktree  touches <docstring>, <imports>, gbm  [new: <docstring>, <imports>, gbm]
+    bytes 0 -> 373, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/measure_paper.py  +48 -0  from worktree  touches <docstring>, <imports>, go, last_state, module::<for>, module::FAMS, module::REPO, module::s  [new: <docstring>, <imports>, go, last_state, module::<for>, module::FAMS, module::REPO, module::s]
+    bytes 0 -> 2,802, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/metamorphic_measure.txt  +30 -0  from worktree
+    bytes 0 -> 3,371, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/one_cycle_vacuous.txt  +9 -0  from worktree
+    bytes 0 -> 747, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/paper_measure.txt  +11 -0  from worktree
+    bytes 0 -> 793, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/replay_counts_on_head.txt  +2 -0  from worktree
+    bytes 0 -> 136, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F308/safe_commit_vault1696.txt  +5 -0  from worktree
+    bytes 0 -> 339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/engine_oracles.py  +233 -0  from worktree  touches <docstring>, <imports>, _gbm, digest, golden_diff, golden_reading, module::ADMIT_AT, module::AUX, module::CALENDAR, module::CLOSE_ONLY, module::COST, module::COST_SIDE, module::FIXTURE, module::GOLDEN, module::PAPER_FAMILIES, module::QUIET, module::REGEN, module::REPO, module::TOL, paper_relations, paper_run, relations, returns, rs, scaled, series, shifted, write_fixture  [new: <docstring>, <imports>, _gbm, digest, golden_diff, golden_reading, module::ADMIT_AT, module::AUX, module::CALENDAR, module::CLOSE_ONLY, module::COST, module::COST_SIDE, module::FIXTURE, module::GOLDEN, module::PAPER_FAMILIES, module::QUIET, module::REGEN, module::REPO, module::TOL, paper_relations, paper_run, relations, returns, rs, scaled, series, shifted, write_fixture]
+    bytes 0 -> 11,204, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/f308_engine_golden.json  +111 -0  from worktree
+    bytes 0 -> 1,926, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/fixtures/f308_engine_series.csv  +701 -0  from worktree
+    bytes 0 -> 33,248, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f308_engine_golden.py  +129 -0  from worktree  touches <docstring>, <imports>, _pinned, _regen, module::__main__, test_every_pinned_backtest_output_trades, test_plant_red_a_changed_paper_fill_is_caught, test_plant_red_a_one_ulp_change_to_one_rule_is_caught_and_named, test_the_diff_names_a_family_dropped_or_added, test_the_engines_outputs_match_their_pinned_values, test_the_fixture_is_the_committed_input_and_reads_back_whole, test_the_pin_covers_every_close_only_family_and_every_paper_family, test_twin_green_the_unchanged_engines_read_the_pins_exactly  [new: <docstring>, <imports>, _pinned, _regen, module::__main__, test_every_pinned_backtest_output_trades, test_plant_red_a_changed_paper_fill_is_caught, test_plant_red_a_one_ulp_change_to_one_rule_is_caught_and_named, test_the_diff_names_a_family_dropped_or_added, test_the_engines_outputs_match_their_pinned_values, test_the_fixture_is_the_committed_input_and_reads_back_whole, test_the_pin_covers_every_close_only_family_and_every_paper_family, test_twin_green_the_unchanged_engines_read_the_pins_exactly]
+    bytes 0 -> 5,654, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f308_engine_metamorphic.py  +133 -0  from worktree  touches <docstring>, <imports>, _plant_rule, test_calendar_family_keeps_price_scaling, test_close_only_family_keeps_all_four_relations, test_every_family_is_classified_exactly_once, test_paper_engine_keeps_scaling_and_incremental_equals_batch, test_plant_red_a_flat_family_is_refused_as_powerless, test_plant_red_a_paper_engine_that_reprices_on_restep_breaks_p2, test_plant_red_a_rule_leaking_state_across_instruments_breaks_m4, test_plant_red_a_rule_reading_the_date_breaks_m3, test_plant_red_an_absolute_price_threshold_breaks_m1, test_twin_green_a_real_family_holds_every_relation  [new: <docstring>, <imports>, _plant_rule, test_calendar_family_keeps_price_scaling, test_close_only_family_keeps_all_four_relations, test_every_family_is_classified_exactly_once, test_paper_engine_keeps_scaling_and_incremental_equals_batch, test_plant_red_a_flat_family_is_refused_as_powerless, test_plant_red_a_paper_engine_that_reprices_on_restep_breaks_p2, test_plant_red_a_rule_leaking_state_across_instruments_breaks_m4, test_plant_red_a_rule_reading_the_date_breaks_m3, test_plant_red_an_absolute_price_threshold_breaks_m1, test_twin_green_a_real_family_holds_every_relation]
+    bytes 0 -> 6,415, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f308_replay_counts.py  +30 -0  from worktree  touches <docstring>, <imports>, module::_KW, test_a_replay_that_ran_nothing_records_no_count, test_plant_red_a_run_replay_over_no_legs_reads_zero_measured, test_twin_green_the_record_counts_each_status  [new: <docstring>, <imports>, module::_KW, test_a_replay_that_ran_nothing_records_no_count, test_plant_red_a_run_replay_over_no_legs_reads_zero_measured, test_twin_green_the_record_counts_each_status]
+    bytes 0 -> 1,594, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f308_tester_cycle_e2e.py  +175 -0  from worktree  touches <docstring>, <imports>, _cycle, _plant_t1, _reroot, _stat, _station, _t1_telemetry, module::ADMIT_AT, module::CYCLE_BARS, test_plant_red_a_station_writing_where_the_next_stage_never_reads_is_caught, test_the_other_stations_are_named_as_not_run, test_twin_green_one_cycle_carries_t1s_telemetry_into_the_forward_intake  [new: <docstring>, <imports>, _cycle, _plant_t1, _reroot, _stat, _station, _t1_telemetry, module::ADMIT_AT, module::CYCLE_BARS, test_plant_red_a_station_writing_where_the_next_stage_never_reads_is_caught, test_the_other_stations_are_named_as_not_run, test_twin_green_one_cycle_carries_t1s_telemetry_into_the_forward_intake]
+    bytes 0 -> 8,555, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 453,169 -> 453,177, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 15 module(s), 30.6 s
+COMMITTED 1ce73e368726ec6f915c0bb30c53826235c5364f on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A9)
+  this tree: fast-forwarded to 1ce73e368
+  shared tree adaptive_apex/governance/promotion.py: MERGED
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/R-F308-engine-oracles.md: CREATED
+  shared tree research/data/R-F308/closure_set.txt: CREATED
+  shared tree research/data/R-F308/golden_before_pin.txt: CREATED
+  shared tree research/data/R-F308/measure_metamorphic.py: CREATED
+  shared tree research/data/R-F308/measure_metamorphic_lib.py: CREATED
+  shared tree research/data/R-F308/measure_paper.py: CREATED
+  shared tree research/data/R-F308/metamorphic_measure.txt: CREATED
+  shared tree research/data/R-F308/one_cycle_vacuous.txt: CREATED
+  shared tree research/data/R-F308/paper_measure.txt: CREATED
+  shared tree research/data/R-F308/replay_counts_on_head.txt: CREATED
+  shared tree research/data/R-F308/safe_commit_vault1696.txt: CREATED
+  shared tree tests/engine_oracles.py: CREATED
+  shared tree tests/fixtures/f308_engine_golden.json: CREATED
+  shared tree tests/fixtures/f308_engine_series.csv: CREATED
+  shared tree tests/test_f308_engine_golden.py: CREATED
+  shared tree tests/test_f308_engine_metamorphic.py: CREATED
+  shared tree tests/test_f308_replay_counts.py: CREATED
+  shared tree tests/test_f308_tester_cycle_e2e.py: CREATED
+  shared tree tools/fold_clusters.py: MERGED

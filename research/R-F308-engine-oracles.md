@@ -199,7 +199,7 @@ wording on CL-1323, which section 1 corrects.
 ## 11. Leftovers
 
 * **The creation loop end to end.** `scripts/loop_background.py` `main` is not run through its real
-  stages. That is CL-1323's other half, carried open and not claimed as built.
+  stages. That is CL-1323's other half, not claimed as built: logged through the door as **CL-1697** (K00:design, this cluster, owned by A9).
 * **The replay's `unchanged` and `unmeasured` lists in `tools/release.py` `replay_against_current`
   split leg keys on `"|"`.** The leg separator is `"::"` (`testing/leg_keys.py` `LEG_SEP`; F16 /
   CL-1058 fixed only `strategies_to_restart`). A multi-leg strategy is therefore listed by its leg

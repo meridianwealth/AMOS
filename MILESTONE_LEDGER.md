@@ -135208,3 +135208,43 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/research/timing_luck.py` (new); `adaptive_apex/research/stress_replay.py` (new); `scripts/loop_background.py` (`judge_survivor`); `adaptive_apex/research/premium_stage.py` (`sweep_end`); `adaptive_apex/research/readback_census.py` (`DECLARED`); `scripts/mc_f303_stress_scenarios.py` (new); `scripts/measure_f303_stress_scenarios.py` (new); `tests/test_f303_stress_scenarios.py` (new); `research/R-F303-stress-scenarios.md` (new); `research/data/R-F303/`; `artifacts/R-F303/gate.json`; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold, 4cd44af1); vault `05-build/open-items.md` (CL-1310, CL-1311 cells, 4ec00a16); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2065 — F308 / CL-1322, CL-1323, CL-1324 BUILT at 1ce73e36: the engines' outputs are pinned, held to four metamorphic and two paper relations, and one tester cycle runs its real T1 and forward-intake stages together; the gate record counts the replay's legs (2026-12-24)
+
+**Context.** Session A9, F308-ENGINE-ORACLES, dispatched from batch B-2026-12-24a. The rows are register rows: `fix_loop.py take` refuses them ("not a live row in the queue"), so `research/R-F308-engine-oracles.md` carries the route, differential, gap, classification, pre-mortem, graded research, reconciliation, measurement and agreement.
+
+**THE GAPS (R3).**
+- CL-1322: no pinned engine output failed on change; the replay recorded `changed: []` on all 42 failed promotions in `data/governance/promotion_acts.jsonl` (measured 2026-12-24; evidence@b0eeceefc2f8:data/governance/promotion_acts.jsonl) with no count of what it measured.
+- CL-1323: no test ran the tester cycle's stages together. The row's words, "main is called by no test", are corrected in the note's Route: `tests/test_activity_stamps.py:468` calls `lt.main()`, over a stubbed cycle.
+- CL-1324: no test scaled prices or shifted dates through `single_returns` or `step_paper`.
+
+**BUILT (1ce73e36).**
+- `tests/engine_oracles.py` (new): the committed fixture `tests/fixtures/f308_engine_series.csv`, the family classes (CLOSE_ONLY 18, CALENDAR 3, AUX 6, QUIET 3), the relations and the golden reading.
+- `tests/test_f308_engine_golden.py` + `tests/fixtures/f308_engine_golden.json`: exact float-hex digests of every close-only family's returns and three paper families' equity, trades and path. Regenerating is `py -3.14 tests/test_f308_engine_golden.py --regen` only.
+- `tests/test_f308_engine_metamorphic.py`: M1 x2 bit-exact (Goldberg 1991, proof of Thm 7), M2 x3 to 1e-12, M3 dates +7d, M4 additivity, each requiring trades > 0; P1 x2 and P2 bar-by-bar equals one step; every `SINGLE` family must be classified.
+- `tests/test_f308_tester_cycle_e2e.py`: twelve real cycles (`one_cycle`, `run_stations`, `t1_paper_run.main` in process, `forward_learning`) on a planted estate re-rooted at each module's own path constants.
+- `adaptive_apex/governance/promotion.py`: `gate_record`'s replay block carries `legs` (measured, CHANGED, UNCHANGED, UNMEASURED) via `_replay_counts`. A record; `verdict` reads `changed` as before.
+
+**What the mechanism does that the check does not require:** the classification fails a new family placed in no class; each relation must have power; M4 catches state leaking across instruments; P2 compares the live loop's stepping mode with every test's; the e2e test cannot plant the seam it checks; the gate record tells an empty `changed` from a replay that measured nothing.
+
+**MEASURED (this tree, derived from data).** `research/data/R-F308/metamorphic_measure.txt`: all 30 families on the GBM fixture and the committed `data/BTCUSDT_1d_full.csv` (2,958 bars); M1, M2, M4 hold everywhere; M3 breaks on exactly the six aux and calendar families. `research/data/R-F308/paper_measure.txt`: P1 and P2 hold on 11 families. **No present engine defect was found; the build is the missing guard.**
+
+**PLANTS.** Golden: a one-ulp change to macd and a 1% side-cost change, both caught (7 of 8 tests failed before the pin, `research/data/R-F308/golden_before_pin.txt`). Metamorphic: an absolute price level breaks M1 and M2, a dated rule M3, a cross-instrument counter M4, a re-step charge P2. E2E: T1's telemetry moved to a path the intake never reads; T1 exits 0 and trades, the intake receives nothing. Replay count: HEAD f43cee9f9 records `changed: []` with no count (`research/data/R-F308/replay_counts_on_head.txt`).
+
+**PROOF.**
+- New tests: 44 collected, 44 passed.
+- Closure set (`tools/suite_time.py select --paths`, the six changed paths): 7,800 collected, 7,796 passed, 3 skipped, 1 failed, 1 error. The failure is PEER: `tests/test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory` names `scripts/mc_cl1232_judged_leg.py`, added by f9c043a74 (A1, F287), not in `_KNOWN_COST_RATES_IN_SCRIPTS`. The error is ENV: `tests/test_cl878_close_localisation_cost.py::test_plant_each_red_carries_its_time_and_probe_count` could not write a git object in a temp copy, and passes alone (1 of 1).
+- Live lane: 74 collected, 74 passed.
+- Break test F308-ENGINE-ORACLES#1 performed: 6 evidenced, 1 skipped with its reason (no check reads source).
+
+**Research** (research leg, full texts; note section 7). A: Kanewala & Bieman 2014 (IST 56(10)), Goldberg 1991 (ACM CSUR 23(1)). Against golden tests: Fujita et al. 2026 (arXiv:2610.29549, B for want of review), Software Engineering at Google ch. 14 (B). C, shaping only: Jest's snapshot guidance. NOT USED (not read in full): Barr et al. 2015, Segura et al. 2016, Chen et al. 2018, Baker et al. 2015; asked for through amos-assistant.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite, or number in a decision path; the tolerances live in tests.
+
+RULINGS: none yet. None raised; making the replay or the golden file block a release would be a governance threshold and Hussain's.
+
+LEFTOVERS:
+- the creation loop (`scripts/loop_background.py` `main`) run end to end on a planted estate: CL-1697
+- the release replay's `unchanged`/`unmeasured` lists split leg keys on `|`, not `::`: CL-1696
+
+FILES. `adaptive_apex/governance/promotion.py`; `tests/engine_oracles.py`, `tests/test_f308_engine_golden.py`, `tests/test_f308_engine_metamorphic.py`, `tests/test_f308_tester_cycle_e2e.py`, `tests/test_f308_replay_counts.py`, `tests/fixtures/f308_engine_series.csv`, `tests/fixtures/f308_engine_golden.json` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-1696 and CL-1697 lines); `research/R-F308-engine-oracles.md` and `research/data/R-F308/` (new); vault `05-build/open-items.md` (3720ca81, 72b7300d, c557d495); `MILESTONE_LEDGER.md` (this addendum).

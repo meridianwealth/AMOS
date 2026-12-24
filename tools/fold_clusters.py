@@ -2949,7 +2949,7 @@ CLUSTERS = (
     Cluster(
         key="F308-ENGINE-ORACLES",
         mechanism="the backtest and paper engines are checked by unit tests and planted gates but have no oracle on their OUTPUTS: no pinned verdicts that fail on change, no end-to-end run of a standing loop, and no metamorphic relation over prices or dates",
-        rows=("1322", "1323", "1324"),
+        rows=("1322", "1323", "1324", "1697"),
         founded_on=("1322",),
         files=("scripts/run_specifications.py", "adaptive_apex/testing/t1_paper.py", "scripts/replay_decisions.py", "conftest.py"),
         tier=3,

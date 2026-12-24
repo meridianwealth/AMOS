@@ -4533,6 +4533,9 @@ FAULT_CLASS: Dict[str, str] = {
     # release replay lists split leg keys on | not ::, naming ids no strategy
     # has
     "CL-1696": "K14",
+    # a test method absent for the creation loop's whole cycle: no store to
+    # plant in
+    "CL-1697": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
