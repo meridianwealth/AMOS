@@ -120,3 +120,69 @@ anecdote; E worth pre-registering.
    comparison.
 6. **No source supplies the "about 13 outcomes" of RD4.** It stays what A13 recorded: our own
    exploration (grade D), never a pre-registered bar.
+
+## 3. Step 3 — the options refined, and the recommendation (session A2, 2026-12-24)
+
+**Four-step: step 3 of 4**
+
+**Refined with step 2.**
+- **RD1 (linear tilt)** is kept only as the RED. It is not self-gating, so it moves attention on noise
+  (step 2 point 2).
+- **RD3 (Thompson sampling)** is dropped. It re-opens the index's settled S8 choice, and its own
+  tutorial argues against it here (S2 section 8.2.1).
+- **RD4 (tripwire gate)** is dropped as the reader. It stays as the health signal it is.
+- **RD5 (calibrating the index's priors)** is the designed route. It is deferred, not dropped: it fits
+  several priors from the same handful of credits, which is worse than one bounded multiplier. It is
+  named here so a later session builds it when the counts allow.
+- **RD2 (EB posterior multiplier)** is the recommendation, with three changes the sources ask for.
+
+**Recommendation: RX = RD2, bounded, boundary-only, and kept off the control.**
+1. **What it reads.** At each quarterly boundary, each patch's re-stated D1 credits (the router's
+   group record, CL-1458). Per patch: the mean of its strategies' credits and its sampling variance.
+   Across patches: the moment estimate of the prior spread tau^2 (`capped_credit.moment_tau2`),
+   **truncated at ZERO, not at S3's positive floor.** That is chosen a priori: S3's floor exists for
+   interval coverage, and here it would leave a tilt on noise, the failure RX exists to avoid.
+2. **What it computes.** The EB posterior of each patch's mean, and p = P(mean > 0) under it. A patch
+   with no credit has p = 0.5, its prior.
+3. **What it moves.** A multiplier on the patch's attention index, m = 1 + kappa (2p - 1), with kappa =
+   0.5 (chosen a priori: no patch is more than halved or more than raised by half on paper evidence,
+   and at kappa = 1 a single bad credit could erase a patch). **At tau^2 = 0, m = 1 everywhere and RX
+   does nothing (S3 section 3.1).**
+4. **Where it acts.** On the fabric's attention index (`attention_index`), which sets the patches
+   creation is handed. It never touches the R-CL1652-1 control: the control's 35% of looks are drawn
+   uniformly over creatable cells whatever the index says (588d2d9c). By S4, the control's credits are
+   then the unbiased comparison for the reader's own effect, and the R-CL1652-2 read can carry it.
+5. **When.** Only at the router's quarterly boundary, held between boundaries (the router's
+   anti-chasing rule, R-CL-17).
+
+**What it does on today's stores.** At 2027-01-01: 5 credits in 3 patches, and the paper means'
+spread was measured at or below noise (tau^2 = -8.5e-06, R-CL1651-1 step 1), so **RX moves nothing.**
+That is correct, not a failure. It is the reader saying the evidence cannot yet steer.
+
+**The finding the ask must carry.** On every form, the binding quantity is the hand-off-to-paper rate:
+10 of 8,627 hand-offs (0.12%) have a paper record, and none has been handed to paper since 2026-10-30.
+A reader cannot fix that, and building one does not. It goes to Hussain as its own question, through
+amos-assistant.
+
+**What Hussain is asked.**
+1. Adopt RX as the reader: a bounded multiplier (0.5 to 1.5) on each patch's attention, from the EB
+   posterior of its paper credits, at quarterly boundaries only, the control untouched. Today it moves
+   nothing, and it starts to move once the credits spread beyond noise.
+2. kappa = 0.5 (anchor), or another bound.
+3. Note: the hand-off-to-paper rate, not the reader, decides whether paper results ever steer creation.
+
+**Break-test of the recommendation (step 14's seven).**
+- **Reused holdout:** none. RX reads paper credits, and nothing it steers is judged on those credits.
+- **Hindsight labels:** kappa, the truncation and the boundary are fixed here, before any credit
+  routes. The first credits route on 2027-01-01.
+- **Small N per cell:** this is the binding limit. RX is built to do nothing under it, and step 4
+  measures how much it moves at our counts and at ten times them.
+- **Uncounted trials:** six forms in A13's rounds plus RD0 to RD5 here, all listed; RX is the one
+  selected and is pre-registered before its gate.
+- **Cost differences:** none; the credits are net of registry costs.
+- **A settled ruling it re-opens:** none. The index's SW-UCB and determinism are kept (RX is a
+  deterministic function of the ledger). The router's shrink (ROUTER_K) and the stock/group split (S3-3)
+  are kept. The control's 35% is untouched. CL-1137's "no reader yet" is re-opened by addendum 2038
+  itself.
+- **An existing module it duplicates:** none. It reuses `moment_tau2` and the router's group record, and
+  adds one multiplier at the index.
