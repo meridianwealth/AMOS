@@ -3128,6 +3128,8 @@ FOLDED_CL_IDS = frozenset({
     "1554",  # FOLDED_DONE - the runner's comment on a benchmark hole matches the owner, the record stays cash-sized (F284, be834314)
     "1661",  # FOLDED_DONE - a gate needing positional inputs reads NEEDS_ARGS on a bare run, never an IndexError RED (F140, 0e41cded)
     "1104",  # FOLDED_DONE - the store-write census reads the scheduled scripts, provisional settled (F140, 4d7bf9fb, addendum 1692)
+    "1390",  # FOLDED_DONE - the builder's focused set selects the decline tripwire by its own surface walk (F140, 2abb0153)
+    "1687",  # FOLDED_DONE - runtime/pilot_quantity.py re-read against the declines, HARVEST NIL (F140, 2abb0153)
     "1333",  # FOLDED_DONE - IBKR field 31 parsed by parse_price, a prefixed or N/A last no longer loses the event (F268, bb1e5866, addendum 1936)
     "1332",  # FOLDED_DONE - a missing bid or ask stays None, no zero-width quote, spread None not 0.0 (F268, bb1e5866, addendum 1936)
     "1372",  # FOLDED_DONE - a pilot sized by the higher of quote and decision price, basis named (F268, bb1e5866, addendum 1936)

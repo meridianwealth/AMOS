@@ -1,0 +1,38 @@
+base: 74959e90d (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a2213a132
+  adaptive_apex/health/benchmark.py  +3 -0  from worktree  touches module::FAULT_CLASS
+    bytes 297,952 -> 298,068, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/scenarios/decline_staleness.py  +34 -1  from worktree  touches module::VERIFIED_ON, module::VERIFIED_SURFACE, surface, surface_paths  [new: surface_paths]
+    bytes 118,724 -> 121,525, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1390-decline-tripwire-in-focused.md  +135 -0  from worktree
+    bytes 0 -> 9,473, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/cl1390_focused_after.out  +31 -0  from worktree
+    bytes 0 -> 2,453, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/cl1390_plants_on_head.out  +10 -0  from worktree
+    bytes 0 -> 864, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/cl1390_replay_arrivals.out  +12 -0  from worktree
+    bytes 0 -> 851, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/cl1660_sc_door.out  +17 -0  from worktree
+    bytes 0 -> 1,208, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/fault_drafts/A7_decline_red_pilot_quantity.json  +13 -0  from worktree
+    bytes 0 -> 2,341, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1390_decline_census_selected.py  +106 -0  from worktree  touches <docstring>, <imports>, _selected, _st, _tree, module::DECLINE, module::REPO, test_a_deleted_module_in_a_watched_folder_selects_it_too, test_every_watched_folder_is_covered_by_the_tripwire_own_list, test_on_this_tree_focused_selects_it_for_a_watched_module_and_store_census_is_unchanged, test_paths_outside_the_watched_surface_do_not_select_it, test_plant_an_arriving_runtime_module_is_not_selected_without_the_surface_walk, test_the_walk_is_the_tripwire_own_surface, test_twin_an_arriving_runtime_module_selects_the_decline_tripwire  [new: <docstring>, <imports>, _selected, _st, _tree, module::DECLINE, module::REPO, test_a_deleted_module_in_a_watched_folder_selects_it_too, test_every_watched_folder_is_covered_by_the_tripwire_own_list, test_on_this_tree_focused_selects_it_for_a_watched_module_and_store_census_is_unchanged, test_paths_outside_the_watched_surface_do_not_select_it, test_plant_an_arriving_runtime_module_is_not_selected_without_the_surface_walk, test_the_walk_is_the_tripwire_own_surface, test_twin_an_arriving_runtime_module_selects_the_decline_tripwire]
+    bytes 0 -> 4,999, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/fold_clusters.py  +1 -1  from worktree  touches module::CLUSTERS
+    bytes 452,032 -> 452,040, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/suite_time.py  +34 -1  from worktree  touches focused, module::SURFACE_CENSUS, run_focused, surface_census_hits  [new: module::SURFACE_CENSUS, surface_census_hits]
+    bytes 18,190 -> 20,284, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 13 module(s), 25.4 s
+COMMITTED 2abb0153b46575aa2c4832607a1256c074aa3295 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 2abb0153b
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree adaptive_apex/scenarios/decline_staleness.py: MERGED
+  shared tree research/R-CL1390-decline-tripwire-in-focused.md: CREATED
+  shared tree research/data/cl1390_focused_after.out: CREATED
+  shared tree research/data/cl1390_plants_on_head.out: CREATED
+  shared tree research/data/cl1390_replay_arrivals.out: CREATED
+  shared tree research/data/cl1660_sc_door.out: CREATED
+  shared tree research/fault_drafts/A7_decline_red_pilot_quantity.json: CREATED
+  shared tree tests/test_cl1390_decline_census_selected.py: CREATED
+  shared tree tools/fold_clusters.py: MERGED
+  shared tree tools/suite_time.py: MERGED

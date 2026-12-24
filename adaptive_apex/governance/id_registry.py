@@ -3692,6 +3692,11 @@ CL_DISPOSITION: dict = {
     # provisional R-CL1104-1 SETTLED (alerts/rulings.provisionals 2026-12-23, after CL-1523)
     "1661": FOLDED_DONE,
     "1104": FOLDED_DONE,
+    # F140 (session A7, 2026-12-24): CL-1390 the builder's focused set selects the decline tripwire by its own
+    # surface walk (suite_time SURFACE_CENSUS); CL-1687 runtime/pilot_quantity.py re-read, HARVEST NIL. Build
+    # 2abb0153, vault 60db484f
+    "1390": FOLDED_DONE,
+    "1687": FOLDED_DONE,
     # F268 (session A3, 2026-12-23, ledger addendum 1936): CL-1333/1332 the IBKR snapshot parsed by parse_price, a
     # missing side stays None; CL-1372 a pilot sized by the higher of quote and decision price; CL-1202 the quote's
     # grade and age on the record, a delayed reference no cost. Build bb1e5866, vault 48a8fd73
