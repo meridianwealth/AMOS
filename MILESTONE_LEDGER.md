@@ -135375,3 +135375,44 @@ RULINGS: none new. R, rho_min 1.25, fresh evidence per step and judge reach repo
 LEFTOVERS: none for CL-1691.
 
 FILES. `adaptive_apex/health/learning_control.py`, `adaptive_apex/research/hunt_allocation.py`, `scripts/loop_background.py`, `adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/wording.py`, `tests/test_cl1691_tier_rule.py` (new), `tests/test_cl1691_harms_alert.py` (new), `tests/test_cl1652_live_control.py`, `tests/test_cl1652_learning_control.py`, `research/R-CL1652-2-weekly-tier-rule.md` (sections 6 and 7), `scripts/mc_r_cl1652_2_restart.py` (new), `artifacts/R-CL1652-2/restart_gate.json`, `research/data/R-CL1652-2/` (restart run, table, plants, live read, closure, fix_blast), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2067 — F288 / CL-1233, CL-1325 BUILT at f322a558 and d02565f2 (pre-registered 93bc0c93): the decision configuration is validated against a declared shape at RuntimePipeline construction, a key no code reads is legal only at the value the code implements, and every code-level switch is censused (session A7, worktree wt-A7; 2026-12-24)
+
+**Context.** Session A7, F288-CONFIG-KEYS-UNCONSUMED, handed by the dispatcher at the F303 close submit (batch B-2026-12-24a). `fix_loop.py take` refuses both rows (door rows, not live queue rows), so the note carries the drill's sections: `research/R-F288-config-schema.md`. Numbered 2067 by `tools/addendum_number.py take`.
+
+**THE GAPS (R3).**
+- CL-1233: `gates.economics.enabled` and `require_long_direction` are read by `get_economics_config` (with `bool()`, so "false" reads True) and acted on by nothing; `enabled: false` changed the configuration version and left the gate running.
+- CL-1325: nothing declared which keys the decision configuration may carry, of what kind, or which code reads each; a typo was ignored and its default ran; and no record said which switches were set, in the file or in code.
+
+**BUILT.**
+- `adaptive_apex/runtime/config_schema.py` (new): `SYSTEM_SCHEMA` declares 61 leaves (52 the file carries, plus the keys code reads that the file omits: `kraken.api_key`/`api_secret`/`timeout_s`/`verify_tls`, `<venue>.account_label`, the top-level `costs` fallback). Each is READ (with the reader file), INERT (legal only at `pinned`) or DOCUMENTARY. `validate` returns UNKNOWN_KEY, WRONG_TYPE (strict kinds; a number is a finite int or float, never a bool), INERT_VALUE, NOT_A_BLOCK; an absent key is never a violation (defaults stay `config_resolution`'s); string values are never printed (S11).
+- `RuntimePipeline.__init__` calls `require_valid` straight after `load_yaml`, so every bot that builds a pipeline refuses a malformed decision configuration with `ConfigInvalid` naming each violation.
+- INERT: `gates.economics.enabled` and `require_long_direction` pinned True (what `EconomicsEngine` implements); the five `gates.execution_quality` keys pinned at the file's values (unread since the EQS check left `Kernel`). DOCUMENTARY: `ibkr.gateway_install_path` (X04).
+- `adaptive_apex/governance/switch_census.py` (new): an `ast` scan of every module-level UPPER_CASE `True`/`False` or infinite-threshold assignment under adaptive_apex/, scripts/, tools/. `scripts/config_census.py` prints both censuses and exits 1 on a violation.
+- `scenarios/decline_staleness.py`: `runtime/config_schema.py` enters the surface, re-read, HARVEST NIL (40 declines walked).
+
+**What the mechanism does that the check does not require:** the check asks about two keys; the mechanism declares every key, refuses typos, wrong kinds and moved inert values for all of them, ties each READ key to a reader a test reads for the key's name, fails a test the day an INERT key gains a reader, and records every switch, in the file and in code.
+
+**MEASURED (read-only, `scripts/measure_f288_config_keys.py`, `research/data/R-F288/measured.txt`).** 52 leaves in `config/system.yaml`; 7 carried by no code file (the five execution_quality keys, `require_long_direction`, `gateway_install_path`), plus `enabled`, whose name matches 27 files and none reads `econ_cfg["enabled"]`. Code-level switches at 93bc0c93: 49 boolean, 1 infinite threshold (`forward_judge.CUSUM_H`).
+
+**GATE (`scripts/mc_f288_config_schema.py`, seeds 288 and 20261224; `artifacts/R-F288/gate.json`).** GREEN on every pre-registered criterion, both seeds: TYPO, WRONG_TYPE, INERT and ADDED refused by name at rate 1.0; H_VALUE, H_DELETE and H_SAME passed at 1.0 (400 mutations per class); 0 pipeline disagreements in 280 and 274 constructions. **Deviation, disclosed:** the pre-registration said about 40 constructions per seed; the sampling cap ran more, criterion unchanged. Plants: `--plant-coercing` breaches only WRONG_TYPE (0.0); `--plant-tolerant` only TYPO and ADDED (0.0).
+
+**Research.** Note section 7. Nothing read in full clears A or B: Xu et al. OSDI 2016, SOSP 2013 and FSE 2015 are peer-reviewed from one group, unreplicated (E); Tang et al. SOSP 2015 a single-company report (E); the Knight Capital SEC order, RFC 9413 and Fowler are C. They shape the build (check at startup, refuse silent coercion; a schema reaches only the "obvious" 42% of Tang's incidents). The other side: FSE 2015 argues for removing knobs rather than detecting them (half taken: the INERT pin, with removal left as the named route); Tang records old code failing on a new schema (it cannot happen inside one release, which freezes code and config from one commit). Yin et al. SOSP 2011 and Xu & Zhou CSUR 2015 were not read in full: NOT USED, full texts asked for through amos-assistant.
+
+**Classification.** Engineering. No money, venue order, universe or compliance change; no new number (kinds only, no ranges; the pins are the values already implemented). Neither INERT key is wired to its false meaning: switching the economics gate off is a governance act (S10), a short direction a compliance one (S13). The pipeline refusal decides no verdict and blocks no release (the shipped file validates clean, pinned by a test), so CL-1325's ruling condition is not met.
+
+**SUITE.** `tests/test_f288_config_schema.py` 22 collected, 22 passed; the five pipeline plants RED before the wiring (`research/data/R-F288/plants_before_wiring.txt`). Focused on the build: 822 collected, 821 passed; the 1 red was mine, `test_decline_staleness` (the new runtime module's arrival), re-read and fixed before landing, rerun 28 of 28. Focused on the census: 41 collected, 41 passed. `test_one_register` 20 collected, 20 passed.
+
+**LEARN.** Drill step 5: I named CL-1325's gap from its first clause only (schema validation) and left its second (switches in code) as a residual, until the register's schema refused a residual naming no row. Read the whole row before naming the gap. Also drill step 20: the first pre-registration commit was refused because the gate imports the module it gates (CL-533); the build lands before its pre-registration.
+
+**LIMITS.**
+- The schema checks shape, not meaning: a valid but wrong value of a read key passes (Tang's subtle class).
+- Only `config/system.yaml`. The other files under `config/` keep their own loaders.
+- The switch census sees module-level constants only, not dataclass or function defaults, attributes or dicts.
+- A reader is tied to its key by name, which is necessary, not sufficient; each was chosen by reading the file.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/runtime/config_schema.py` (new); `adaptive_apex/governance/switch_census.py` (new); `adaptive_apex/runtime/pipeline.py` (`RuntimePipeline.__init__`); `adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_SURFACE`, the arrival note); `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`); `scripts/config_census.py` (new); `scripts/measure_f288_config_keys.py` (new); `scripts/mc_f288_config_schema.py` (new); `tests/test_f288_config_schema.py` (new); `research/R-F288-config-schema.md` (new); `research/data/R-F288/`; `artifacts/R-F288/gate.json`; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold, c69a14fb); vault `05-build/open-items.md` (CL-1233, CL-1325 FIXED, 5e21f158); `MILESTONE_LEDGER.md` (this addendum).
