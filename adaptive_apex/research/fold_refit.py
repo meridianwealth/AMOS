@@ -296,6 +296,9 @@ class RefitReading:
     embargo: int
     plan_summary: str
     notes: Tuple[str, ...] = field(default_factory=tuple)
+    #: F01 / CL-1294: True for the door's reading (the ruled anchored walk-forward); False for the
+    #: ROLLING shadow `validation_shadow` records beside it, never read by a door.
+    anchored: bool = True
 
     @property
     def oos(self) -> Tuple[float, ...]:
@@ -329,7 +332,7 @@ class RefitReading:
     def record(self) -> dict:
         return {
             "reading": READING,
-            "steps": STEPS, "anchored": True,
+            "steps": STEPS, "anchored": self.anchored,
             "purge": self.purge, "embargo": self.embargo,
             "purge_basis": "max holding period, raw bars, any grid member, "
                            "development span (ruled f5c169cc)",
@@ -374,7 +377,8 @@ SelectFn = Callable[[Sequence[str]], Tuple[bool, str]]
 
 def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
                   steps: int = STEPS,
-                  line: float = se.MERGE_LINE) -> RefitReading:
+                  line: float = se.MERGE_LINE,
+                  anchored: bool = True) -> RefitReading:
     """Read the station walk-forward with every dev-fitted step re-fit on each
     fold's training span, then append the holdout as the judge reads it.
 
@@ -384,19 +388,28 @@ def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
     returns (selected, reason). The station's merge is re-read on the same
     training span. The holdout returns are the judge's own, built with the
     development-span merge, unchanged.
+
+    `anchored` (F01 / CL-1294): the door's reading is anchored, as ruled, and is
+    the default. `anchored=False` reads the ROLLING walk-forward on the same
+    folds' test spans, each fold re-fit on its own fixed-length training window
+    (`walk_forward.plan`), for the recorded-only shadow `validation_shadow`:
+    the rolling-versus-anchored comparison means something only where each fold
+    is RE-FIT, which this function does and `run_specifications.walk_forward_score`
+    (fixed parameters, "0 of 24 tests showed any difference") does not.
     """
     dates = [d for d, _ in sb.dated]
     dev_n = sb.dev_n
     held = tuple(r for _, r in sb.dated[dev_n:])
     notes = []
     try:
-        plan = wf.plan(range(dev_n), steps=steps, anchored=True,
+        plan = wf.plan(range(dev_n), steps=steps, anchored=anchored,
                        purge=purge, embargo=embargo)
     except wf.WalkForwardMisuse as exc:
         return RefitReading(folds=(), held=held, purge=purge,
                             embargo=embargo, plan_summary="no plan",
                             notes=(f"no walk-forward formed: {exc}; the "
-                                   "reading is the holdout alone",))
+                                   "reading is the holdout alone",),
+                            anchored=anchored)
     notes.extend(plan.notes)
     folds = []
     for fold in plan.folds:
@@ -406,12 +419,16 @@ def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
             folds.append(FoldRead(fold.index, len(fold.train),
                                   len(fold.test), False, why))
             continue
-        gross_train = {k: [r for _, r in v[:len(fold.train)]]
-                       for k, v in sb.member_gross.items()}
-        # anchored: the training span is rows 0..len(train)-1
-        if fold.train[0] != 0 or fold.train[-1] != len(fold.train) - 1:
+        # the training span is one contiguous block of rows: 0..len(train)-1
+        # when anchored, a fixed-length window ending before the purge when
+        # rolling (CL-1294). Anything else is a plan this reading cannot use.
+        lo, hi = fold.train[0], fold.train[-1]
+        if hi - lo != len(fold.train) - 1 or (anchored and lo != 0):
             raise wf.WalkForwardMisuse(
-                "refit_reading reads anchored folds only")
+                "refit_reading reads contiguous training spans only"
+                + (" starting at row 0 when anchored" if anchored else ""))
+        gross_train = {k: [r for _, r in v[lo:hi + 1]]
+                       for k, v in sb.member_gross.items()}
         bets = se.merge_members(gross_train, line=line, linkage="complete")
         net = station_net_on(sb, bets)
         folds.append(FoldRead(fold.index, len(fold.train), len(fold.test),
@@ -422,4 +439,4 @@ def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
                      "is the holdout alone")
     return RefitReading(folds=tuple(folds), held=held, purge=purge,
                         embargo=embargo, plan_summary=plan.summary(),
-                        notes=tuple(notes))
+                        notes=tuple(notes), anchored=anchored)

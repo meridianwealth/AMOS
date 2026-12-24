@@ -1,0 +1,6 @@
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py:577: CalledProcessError
+=========================== short test summary info ===========================
+ERROR tests/test_wave_claims.py::test_the_commit_route_enforces_the_claim - s...
+726 passed, 1 error in 139.56s (0:02:19)
+
+CL-664: the suite's scratch root kept 1 path(s), e.g. C:\Users\info\AppData\Local\Temp\as-0d4c7o1f\pt6galab4i\pytest-of-info\pytest-0\popen-gw0\test_plant_a_long_path_prefixe0\scratch\sub\spaced.txt ; the next session's sweep retries

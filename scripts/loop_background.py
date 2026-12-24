@@ -2827,6 +2827,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # F09 / CL-827: the inputs manifest's module, and the labeller this
     # process's `filtered_labels` is (the version a label set was made by).
     from adaptive_apex.research import judged_replay as _jr
+    from adaptive_apex.research import validation_shadow as _vs   # F01 / CL-1294
     try:
         from adaptive_apex.runtime.regime_estimator import (
             LABELLER_VERSION as _jr_lab)
@@ -3205,10 +3206,16 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                        "reason": ("no fold selector was supplied (a direct "
                                   "caller or a test)" if fold_select is None
                                   else "the judged object is not the station")}
+    # F01 / CL-1294: the anchored reading the door read, and a thunk for the
+    # ROLLING one, for the recorded-only `validation` block on the row below.
+    _val_anch, _val_roll = None, None
     if fold_select is not None and _sb is not None:
         from adaptive_apex.research import fold_refit as _fr
         _hold = _fr.max_hold_bars(_sb.positions, _dev_raw)
         _rr = _fr.refit_reading(_sb, fold_select, purge=_hold, embargo=_hold)
+        _val_anch = _rr
+        _val_roll = (lambda _s=_sb, _f=fold_select, _h=_hold: _fr.refit_reading(
+            _s, _f, purge=_h, embargo=_h, anchored=False))
         _wr = list(_rr.returns)
         _sr_w = sharpe(_wr) if len(_wr) > 1 else 0.0
         if _sr_w <= 0:
@@ -3714,6 +3721,15 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             judged_object=judged_object, fill_plan=fill_plan,
             fold_select=fold_select, order_charge=order_charge,
             reservation=reservation, labeller=_jr_lab),
+        # F01 / CL-1294: the testing components this verdict never saw (rolling
+        # walk-forward, sub-period decay; KC5, the plateaus and the durability
+        # check as stated absences), built AFTER every door above from values
+        # they already hold. Recorded; `gates` is False and nothing above reads
+        # it (`research/validation_shadow.py`; its reader `judged_validation`).
+        "validation": _vs.block(
+            family=family, inst_key=inst_key,
+            dev_returns=[r for _, r in dated[:dev_n]],
+            anchored=_val_anch, rolling=_val_roll),
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "

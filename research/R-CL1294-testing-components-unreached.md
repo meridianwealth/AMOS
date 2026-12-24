@@ -209,16 +209,59 @@ Owed at the build, by the drill: contract (step 11), RED plant + GREEN twin per 
 simulation leg (13 — only if the replay bound or any figure moves; a recorded-only shadow moves none),
 break-test (14), triangulation (15), and the per-row cost measured against CL-1087's baseline.
 
-**Four-step: step 1 of 4**
+**Simulation leg (planted run):** tests/test_cl1294_validation_shadow.py
 
-(The landing exception of CL-863, declared because this note lands before its build, as the held-research
-notes before it do (e.g. `research/R-CL1114-reach-measured.md`); it is LISTED by name until it conforms. The
-one open choice it carries is s5's replay bound, chosen a priori; nothing else here is a choice. It conforms
-at the build, when the planted run lands as `tests/test_cl1294_validation_shadow.py` — not declared as the
-leg yet, because the file does not exist. Plants first: no figure, threshold or policy moves in a recorded-only
-shadow, so the leg is a planted run, counted apart (CL-888). It owes, per wired component, a RED plant — the
-loop's judged row without the reading, or a shadow reading that changes a door — and its GREEN twin. If the
-build moves the replay bound of s5 from its a-priori value, a `scripts/mc_` gate is owed instead.)
+(Counted apart, CL-888: no figure, threshold or policy moves in a recorded-only shadow. Plants RED on
+bf04e77ce: 8 of 10 fail there (`research/cl1294/plants_on_head.txt`), the 2 GREEN being invariant twins
+(`test_twin_the_door_reading_is_still_anchored_by_default`, `test_twin_no_door_reads_the_shadow`). The
+replay bound of s5 is NOT built here (s11), so no `scripts/mc_` gate is owed by this build.)
+
+## 11. Build 1 (drill step 17), 2026-12-24, session A12 — components 2 and 3, and the stated absences
+
+**Route correction, found at step 2 during the build (R4).** s3 read component 2 as a plain wiring gap.
+`scripts/run_specifications.walk_forward_score`'s own comment says otherwise for its arm: *"it only
+discriminates when the strategy is REFIT on each fold's training window ... nothing is fitted, so the training
+window is unused and both configurations score identically by construction. Measured: 0 of 24 tests showed
+any difference."* So wiring the offline arm into the loop would have recorded a number that cannot move. The
+loop's arm that DOES refit is `research/fold_refit.refit_reading`, and it refused any non-anchored fold
+(*"refit_reading reads anchored folds only"*). The build therefore generalises the refit, not the offline
+script. Skipped step that would have caught it at research time: step 2 (the failing thing's own docstring)
+was read for KC5 and edge decay but not for `walk_forward_score`.
+
+**What was built.**
+* `adaptive_apex/research/fold_refit.py`: `refit_reading(..., anchored=True)` — the default is the door's ruled
+  anchored reading, unchanged (twin pinned); `anchored=False` re-fits each fold on its own contiguous rolling
+  window. `RefitReading.anchored` records which, and `record()` reports it instead of the literal True.
+* `adaptive_apex/research/validation_shadow.py` (new): `block()` — `rolling` (rolling vs anchored folds'
+  own out-of-sample Sharpe, `walk_forward.WindowComparison`'s words), `decay` (`edge_decay.trend`, development
+  only), `kc5` / `plateaus` / `durability` as stated absences with their seams; `gates` False; every reading
+  guarded, so one that raises is recorded as its error; `judged_validation()` the declared reader.
+* `scripts/loop_background.py` `judge_survivor`: the row gains `"validation": _vs.block(...)` after the
+  inputs manifest and after every door; the rolling reading is a thunk run inside the guard, after the verdict.
+
+**Break-test (drill step 14).** Reused holdout: no — rolling and decay read the development window only, the
+holdout stays the judge's. Hindsight labels: none introduced. Small N per cell: `trend` refuses fewer than two
+points per sub-period and that refusal is recorded, not shrunk to fit. Uncounted trials: none — the fold
+selector opens no trial (its own comment, *"no trial is opened"*); the rolling run advances its per-fold seed
+counter to #fold6..#fold10 AFTER the anchored reading, deterministic and read by nothing. Cost differences:
+none — the block charges nothing. A settled ruling it re-opens: none — the door still reads the anchored
+reading (f5c169cc); the rolling one is recorded only (addendum 620's posture). An existing module it
+duplicates: none — it calls `fold_refit`, `walk_forward`, `edge_decay`, `uu_finder` and reimplements none.
+
+**Cost, measured.** Judged rows per day on the live stores since 2026-12-10: at most 22
+(`research/cl1294/judged_rows_per_day.txt`). The build adds one more five-fold refit per JUDGED row (never
+per sweep variant), the same work the door's anchored reading already does once.
+
+**Suite.** Focused set (the 36 test files that name `refit_reading` or `judge_survivor`, plus the new file),
+`-n 8`: before, 727 collected, 726 passed, 1 error (`tests/test_wave_claims.py::
+test_the_commit_route_enforces_the_claim`, a subprocess error, before any edit); after, 737 collected, 737
+passed (`research/cl1294/focused_before.txt`, `focused_after.txt`).
+
+**Still open on this row (not built here, the next builds of F01):** component 6, the nightly replay of
+manifest rows (s5's a-priori bound of 3 per night); component 5, `t2_live_gate.shortfall_vs_twin` called per
+live fill in `t2_live_run` (no live fill exists yet); component 1 in the loop for a crypto cell, which needs
+the electorate's series handed to the judge; the decay root's store (an input, a separate row if confirmed).
+Component 4 is CL-1165.
 
 **Agreement:** code, vault and research agree that each question is worth asking before capital scales and
 that none of the readings should gate; they DISAGREE only on where the readings live (an unbuilt intent), and
