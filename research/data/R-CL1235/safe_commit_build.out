@@ -1,0 +1,28 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2af2eccb2
+  adaptive_apex/testing/forward_intake.py  +21 -4  from worktree  touches <imports>, max_drawdown
+    bytes 18,113 -> 19,024, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1235-drawdown-nonpositive-equity.md  +141 -0  from worktree
+    bytes 0 -> 10,657, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1235/focused_build.txt  +14 -0  from worktree
+    bytes 0 -> 1,129, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1235/measure_nonpositive.py  +39 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<for>, module::by, module::moved, module::nonpos, module::out, module::repo, module::rows, shipped  [new: <docstring>, <imports>, module::<expr>, module::<for>, module::by, module::moved, module::nonpos, module::out, module::repo, module::rows, shipped]
+    bytes 0 -> 1,522, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1235/measure_on_build.json  +8 -0  from worktree
+    bytes 0 -> 125, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1235/measure_on_head.json  +8 -0  from worktree
+    bytes 0 -> 124, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1235/plants_on_head_31d034ff.txt  +8 -0  from worktree
+    bytes 0 -> 691, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1235_drawdown_nonpositive_equity.py  +95 -0  from worktree  touches <docstring>, <imports>, test_a_path_with_no_positive_equity_reads_none, test_infinite_points_are_missing, test_plant_a_path_to_zero_reads_a_full_drawdown, test_plant_a_total_loss_reads_a_full_drawdown, test_plant_a_wiped_out_path_breaches_the_envelope, test_plant_negative_equity_reads_beyond_a_total_loss, test_points_before_the_first_positive_peak_have_no_base, test_twin_a_healthy_path_does_not_breach, test_twin_a_positive_path_reads_unchanged, test_twin_non_numeric_points_are_still_missing_not_zero, test_twin_too_few_numeric_points_reads_none  [new: <docstring>, <imports>, test_a_path_with_no_positive_equity_reads_none, test_infinite_points_are_missing, test_plant_a_path_to_zero_reads_a_full_drawdown, test_plant_a_total_loss_reads_a_full_drawdown, test_plant_a_wiped_out_path_breaches_the_envelope, test_plant_negative_equity_reads_beyond_a_total_loss, test_points_before_the_first_positive_peak_have_no_base, test_twin_a_healthy_path_does_not_breach, test_twin_a_positive_path_reads_unchanged, test_twin_non_numeric_points_are_still_missing_not_zero, test_twin_too_few_numeric_points_reads_none]
+    bytes 0 -> 3,814, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 12.6 s
+COMMITTED 3cc8c1f0e06eea3ab0866b05fc7178793180f8df on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 3cc8c1f0e
+  shared tree adaptive_apex/testing/forward_intake.py: MERGED
+  shared tree research/R-CL1235-drawdown-nonpositive-equity.md: CREATED
+  shared tree research/data/R-CL1235/focused_build.txt: CREATED
+  shared tree research/data/R-CL1235/measure_nonpositive.py: CREATED
+  shared tree research/data/R-CL1235/measure_on_build.json: CREATED
+  shared tree research/data/R-CL1235/measure_on_head.json: CREATED
+  shared tree research/data/R-CL1235/plants_on_head_31d034ff.txt: CREATED
+  shared tree tests/test_cl1235_drawdown_nonpositive_equity.py: CREATED

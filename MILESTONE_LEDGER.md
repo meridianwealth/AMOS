@@ -134648,3 +134648,28 @@ FILES. `MILESTONE_LEDGER.md` (this addendum).
 *Dated note, 2026-12-24 (session amos-assistant): CL-1691 (R-CL1652-2) RULED by Hussain, restated with one quote*
 
 The RULINGS line above carries his four answers on one line, so `tools/record_ruling.py` could not bind one quote to the row and refused it (CL-1066). Restated here for the record: R-CL1652-2 (CL-1691) is ruled whole by Hussain on 2026-12-24. His answer, verbatim: "proposal accepted". That answer adopted R. At the same sitting he chose rho_min 1.25, fresh evidence for each tier step, and the judge-reach read reported only; each of those answers is quoted verbatim in the presentation above. Nothing above is changed.
+
+## Addendum 2049 — F290 / CL-1235 BUILT: `forward_intake.max_drawdown` reads a path to zero or below as the loss it is; a total loss reads 1.0, never 0.0 (session A15, worktree wt-A15, 2026-12-24)
+
+**The hand.** F290-DRAWDOWN-NONPOSITIVE-EQUITY, dispatched 2026-12-24 from batch B-2026-12-24a; one row, CL-1235. No ruling raised and none self-resolved: no figure, threshold or policy moves.
+
+**The defect, with its file and quote.** Vault `05-build/open-items.md` CL-1235: *"`forward_intake.max_drawdown` drops every equity point at or below zero before it measures, so a path that reaches zero reads no drawdown at all and a total loss reads as a partial one"*. Code at base 31d034ffb: `adaptive_apex/testing/forward_intake.py` `max_drawdown`, `pts = [float(e) for e in equity if _num(e) is not None and e > 0]`. Routed (R4, note section Route): reproduced at step 2 against the module's own docstring (*"never read as ... a drawdown of zero"*); step 4, the one consumer is `forward_feedback.attribute`'s envelope test (`observed_drawdown >= bad_luck_dial_drawdown`), correct for any honest reading. **A second defect of the same reader, found by the plants:** an infinite point made the peak infinite and every later fraction NaN, which `max(0.0, nan)` read as 0.0.
+
+**The gap (R3).** No drawdown reading treated a zero or negative equity point as the loss it is; the worst outcome a path can have was removed as if missing, so a wiped-out paper strategy could not breach its envelope through this reader.
+
+**The build (3cc8c1f0).** `max_drawdown` keeps every finite numeric point and guards only the PEAK, as the estate's four other drawdown readers do (`compliance/shortlist.py`, `strategy_testing/kill_criteria.py`, `research/monte_carlo.py`, `runtime/capital_state.py`): the reading opens at the first positive point, a path to zero reads 1.0, a loss beyond the capital reads above 1.0, uncapped; a missing value (non-number, bool, NaN, infinity) is dropped as before; a path with no positive point reads None, never 0.0.
+
+**What the mechanism does that the check does not require (R3).** It separates a MISSING value from a LOSS for every caller, not only on the envelope path; it reads a loss beyond the capital without capping it, so a levered wipe-out cannot pass as a smaller loss; it reads a path with no capital base as unmeasured rather than as a path at its peak.
+
+**Measured.** Live `data/tester/t1_state.jsonl` (2026-12-24, evidence@7a3d4e226d52): 31,714 rows, 49 keys, 0 equity at or below zero, 0 readings moved (`research/data/R-CL1235/measure_on_head.json`, `measure_on_build.json`). The fix is preventive. Sources, full text (note section Research): Magdon-Ismail & Atiya 2004 (A) define drawdown as the loss from a peak to a following bottom; Chekhlov, Uryasev & Zabarankin 2003 (A lineage) argue the other way on units (absolute, uncompounded); the relative form is kept because the envelope it is compared to is relative.
+
+**Tests.** `tests/test_cl1235_drawdown_nonpositive_equity.py` (new, 11 collected): 5 failed (plants) / 6 passed on 31d034ffb (`research/data/R-CL1235/plants_on_head_31d034ff.txt`), 11/11 after. focused (suite_time focused, 10 files, loop census added): 172 collected, 172 passed; live lane: 1 collected, 1 passed (`research/data/R-CL1235/focused_build.txt`). `tests/test_one_register.py` 20 collected before and after (a set member added, no test function), 20 passed. fix_blast --commit 3cc8c1f0 is owed as a dated line under this addendum.
+
+**Learn (step 23).** Found by a reader (audit R05, read-only), not a plant. K-class shape for the planter: a guard written on the points where it belonged on the denominator, so a missing value and a total loss read alike.
+
+RULINGS: none yet. No ruling raised or self-resolved.
+
+LEFTOVERS:
+* `forward_intake.max_drawdown` dropped zero and negative equity points, so a total loss read as no drawdown or a partial one: built 3cc8c1f0. FIXED CL-1235
+
+FILES. 3cc8c1f0: `adaptive_apex/testing/forward_intake.py`, `tests/test_cl1235_drawdown_nonpositive_equity.py` (new), `research/R-CL1235-drawdown-nonpositive-equity.md` (new), `research/data/R-CL1235/`. Vault 8a26c9ca: `05-build/open-items.md` (CL-1235 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1235), `research/data/R-CL1235/safe_commit_build.out`, `research/data/R-CL1235/safe_commit_vault.out`.

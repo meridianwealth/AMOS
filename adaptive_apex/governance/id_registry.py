@@ -3748,6 +3748,9 @@ CL_DISPOSITION: dict = {
     # F306 (session A15): CL-1315 built fe580568 (addendum 2035), the judged row records its object's complexity and a
     # family-level reader measures holdout cost; no penalty moves a verdict
     "1315": FOLDED_DONE,
+    # F290 (session A15): CL-1235 built 3cc8c1f0 (addendum 2049), forward_intake.max_drawdown reads a path to zero
+    # or below as the loss it is
+    "1235": FOLDED_DONE,
 }
 
 

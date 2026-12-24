@@ -3155,6 +3155,7 @@ FOLDED_CL_IDS = frozenset({
     "1502",  # FOLDED_DONE - a dated venue equity record S1-6 reads inside its window (F357, f4205dc8, addendum 2005)
     "1679",  # FOLDED_DONE - the missing-agent notice is sent after the revive and says what it did (F252, a2213a13, addendum 2027)
     "1315",  # FOLDED_DONE - the judged row records its complexity; a family-level reader measures its holdout cost (F306, fe580568, addendum 2035)
+    "1235",  # FOLDED_DONE - forward_intake.max_drawdown reads a path to zero or below as the loss it is (F290, 3cc8c1f0, addendum 2049)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
