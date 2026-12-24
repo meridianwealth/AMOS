@@ -1,0 +1,231 @@
+# head 3676c460b py -3.14 scripts/mc_cl994_nested_count.py --after-build
+{
+ "gate": "mc_cl994_nested_count",
+ "prereg": "dd40d5e9",
+ "mode": "after-build",
+ "r24": {
+  "red": [
+   "PLANT_SILENT: R2 with one term removed or broken, must fail I4",
+   "PLANT_RAW: R2 with one term removed or broken, must fail I1",
+   "PLANT_NO_NEW_CELL: R2 with one term removed or broken, must fail I2",
+   "PLANT_FLAT_ONLY: R2 with one term removed or broken, must fail I3",
+   "PLANT_LATE: R2 with one term removed or broken, must fail I5",
+   "I6 writer leg on HEAD: run_nested_test leaves w_form None (a BUILD plant)"
+  ],
+  "green": [
+   "R2: the cell term, the w_form term and the disclosure record over the shipped read_pool"
+  ],
+  "same_path": "every arm reads the same planted Trial rows through the shipped pool_deflation.read_pool; the writer leg runs the real run_nested_test and run_station",
+  "seeds": {
+   "fixed": [
+    994,
+    20261202
+   ],
+   "fresh": "--seed, recorded"
+  }
+ },
+ "seeds": [
+  {
+   "seed": 994,
+   "worlds": 200,
+   "r2_failures": {
+    "I2": 123,
+    "I3": 165
+   },
+   "r2_failure_examples": [
+    [
+     1,
+     0.01,
+     0.0,
+     0.0,
+     "I2"
+    ],
+    [
+     2,
+     0.05,
+     0.0,
+     0.0,
+     "I2"
+    ],
+    [
+     3,
+     0.0,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     4,
+     0.01,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     4,
+     0.01,
+     0.5,
+     0.0,
+     "I2"
+    ],
+    [
+     5,
+     0.05,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     5,
+     0.05,
+     0.5,
+     0.0,
+     "I2"
+    ],
+    [
+     6,
+     0.0,
+     1.0,
+     0.0,
+     "I3"
+    ],
+    [
+     7,
+     0.01,
+     1.0,
+     0.0,
+     "I3"
+    ],
+    [
+     8,
+     0.05,
+     1.0,
+     0.0,
+     "I3"
+    ]
+   ],
+   "plant_worlds_red": {
+    "PLANT_SILENT": 200,
+    "PLANT_RAW": 134,
+    "PLANT_NO_NEW_CELL": 0,
+    "PLANT_FLAT_ONLY": 0,
+    "PLANT_LATE": 183
+   }
+  },
+  {
+   "seed": 20261202,
+   "worlds": 200,
+   "r2_failures": {
+    "I2": 113,
+    "I3": 165
+   },
+   "r2_failure_examples": [
+    [
+     1,
+     0.01,
+     0.0,
+     0.0,
+     "I2"
+    ],
+    [
+     2,
+     0.05,
+     0.0,
+     0.0,
+     "I2"
+    ],
+    [
+     3,
+     0.0,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     4,
+     0.01,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     4,
+     0.01,
+     0.5,
+     0.0,
+     "I2"
+    ],
+    [
+     5,
+     0.05,
+     0.5,
+     0.0,
+     "I3"
+    ],
+    [
+     5,
+     0.05,
+     0.5,
+     0.0,
+     "I2"
+    ],
+    [
+     6,
+     0.0,
+     1.0,
+     0.0,
+     "I3"
+    ],
+    [
+     7,
+     0.01,
+     1.0,
+     0.0,
+     "I3"
+    ],
+    [
+     7,
+     0.01,
+     1.0,
+     0.0,
+     "I2"
+    ]
+   ],
+   "plant_worlds_red": {
+    "PLANT_SILENT": 200,
+    "PLANT_RAW": 134,
+    "PLANT_NO_NEW_CELL": 0,
+    "PLANT_FLAT_ONLY": 0,
+    "PLANT_LATE": 178
+   }
+  }
+ ],
+ "writer_leg": {
+  "flat": {
+   "status": "REFUSED",
+   "gates": false,
+   "nested_w_form": "NO LOOK",
+   "r2_adds_for_this_look": null
+  },
+  "volatility-scaled": {
+   "status": "REFUSED",
+   "gates": false,
+   "nested_w_form": "NO LOOK",
+   "r2_adds_for_this_look": null
+  }
+ },
+ "i6_writer_green": false,
+ "i6_gates_false": true,
+ "i7": true,
+ "scale": {
+  "n0": 17732,
+  "looks": 14856,
+  "r2_flat_count": 17732,
+  "r2_bar_ratio": 1.0,
+  "c1_count": 32588,
+  "c1_bar_ratio": 1.030633986795081,
+  "note": "every look flat and in a counted cell adds 0 under R2 (I1); the measured +4 a month from uncounted cells is 1.000138 a year"
+ },
+ "verdict": "RED"
+}
+# rc 1

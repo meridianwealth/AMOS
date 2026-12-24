@@ -1,0 +1,3 @@
+R-CL1218-1 step 1 (session A4, F118 / CL-1218 + CL-1094 D3): the seven retirement candidates read on the stores; each run once at 3676c460b as the release runs it (research/rcl1218_1/), each RED reproducing exactly the reason its own note recorded (cl780 crash and r_cl1021_1 K4 refusal: superseded or pinned; rf193 T3: the gate defect v2 fixed; rcl978_1 unsound by design; cl993 C6 and cl994 R2 measure pre-build code); options A-E broken alone. rcl978_1 question NOT ruled. Tests: none run (research).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

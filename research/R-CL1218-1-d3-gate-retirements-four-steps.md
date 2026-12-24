@@ -1,0 +1,67 @@
+# R-CL1218-1 — the D3 gates: retire each from the release index, one gate at a time (four steps)
+
+Session A4, worktree wt-A4, F118-RELEASE-GATE-CLEARING / CL-1218 (and CL-1094's D3 set), 2026-12-24. Built on
+3676c460b. The retirement route exists (CL-1218, b676cc8e, addendum 1961): `gate_retirement.RETIRED` is one list
+that every selector drops, the gate's file stays, and an entry stands only on a REASON (SUPERSEDED, ANSWERED,
+NO_VERDICT) and an AUTHORITY. A gate whose own source cites a ruling id or a pre-registration is Hussain's per gate,
+so its authority must be a ruling RULED in an addendum's RULINGS seam; any other gate may go on its register row.
+Addendum 1961 named six candidates and said each "needs its own four-step note, READY, before it goes to him".
+This note carries them, each as its own decision; `mc_meta_plants_fire` is added (addendum 2033's LIMITS).
+
+**Four-step: step 1 of 4**
+
+## 1. Step 1 — each gate read on the stores, and why it is RED or TIMEOUT every night
+
+Sources read, all on this tree or the live stores read-only:
+- the verdict store `data/governance/gate_verdicts.jsonl` (live, read 2026-12-24 ~12:00Z), head-side rows;
+- each gate run ONCE today at 3676c460b, as the release runs it (bare argv, plus the date flag the release
+  supplies from `release_gates.DATE_FLAGS` where the gate requires one), 900 s cap, whole output kept under
+  `research/rcl1218_1/` (`run_d3.sh` and `run_<gate>.txt`, `run_<gate>_dated.txt`);
+- each gate's own pre-registration note, and the ledger's RULINGS seams for its question.
+
+| Gate | Head verdicts on record | Today, run as the release runs it | Why, from its own record | Its question's ruling |
+|---|---|---|---|---|
+| `mc_cl780_regime_stall` | RED 47 of 47 (2026-11-21 to 12-24) | crash: `LedgerMisuse: component_no 0 is outside 1-50` | `research/R-CL780-regime-stall-ungraded.md` s.12: it *"raised on its FIRST check_alive call ... before any outcome was computed"*; *"the crashed file is LEFT as committed, superseded and never cited for a result. The scored gate is a new file, scripts/mc_cl780_regime_stall_r2.py"* | R-CL780-1 (d) RULED, addendum 1609 |
+| successor `mc_cl780_regime_stall_r2` | GREEN 40 of 40 | not re-run (GREEN on record) | the scored gate of s.12-13 | — |
+| `mc_rcl978_1_walk_forward_basis` | RED 32 of 32 | `GATE UNSOUND: a plant failed; no verdict is read` (P-DEV3 False), rc 1 | `research/R-CL978-walk-forward-basis.md` s.5: *"By the pre-registered rule, no verdict is read. P-DEV3 failed ... The plant was mis-specified, and that is recorded rather than re-run"*; round 2 (s.7-8) is `mc_rcl978_1_round2` | **R-CL978-1 NOT RULED**: addendum 1923 kept it out of the blanket confirm, *"the live act is held behind a switch"* |
+| successor `mc_rcl978_1_round2` | NEEDS_ARGS 34 of 34 | not re-run | it requires `--seed` and `--out`; the release has given it no verdict | — |
+| `mc_rf193_readings` | RED 26 of 26 | RED, T3 alone (`arm_t.T3: false`; T1, T2, W1-W3 true), rc 1, 39 s | `research/R-F193-readings-four-steps.md` s.5: *"Traced to the gate, not the build ... The gate's T3 expected the counts of TWO seeds"*; the amended gate is `mc_rf193_readings_v2` | R-F193-1 and R-F193-2 RULED, addendum 1609 |
+| successor `mc_rf193_readings_v2` | GREEN 24 of 24 | not re-run | the scored gate of s.6 | — |
+| `mc_r_cl1021_1_s1_break` | RED 27 of 27 | `REFUSED (K4): scripts/mc_f12_station.py is blob 56e97973..., not the pinned 16ec6346...`, rc 2 | `research/R-CL1021-1-f12-s1-four-steps.md` s.5: a one-time break-test of `mc_f12_station.py` *"at the pinned blob only"*; *"The break-test PASSES, and recommendation (a) stands"* (2026-12-03). The station has moved on since, so K4 refuses every run | R-CL1021-1 (a) RULED, addendum 1609 item 10; the provisional lifted (8fb2f701) |
+| `mc_cl993_reach_two_tiers` | RED 36 of 36 | `C6: 0 -> FAIL`, `DECISION: REDESIGN THE PLANT (C6)`, rc 1 | `research/R-CL993-2-saturated-record-alarms-four-steps.md` s.5: C6 is *"today's rule (shipped reach_receipt) MISSES the module plant"*, 39 of 52 on 2026-12-01, and the decision was *"BUILD R3"*. R3 is built (eb6ea4bf), so the shipped rule now catches the plant and C6 cannot pass: the instrument measured the pre-build rule | engineering (register row CL-993: decision *"no"*; FIXED 2026-12-01) — but the gate cites its pre-registration, so the route makes it Hussain's |
+| `mc_cl994_nested_count` | RED 33 of 33 | RED, bare and with `--after-build` alike: R2 arm I2 in 123 and 113 worlds, I3 in 165 (seeds 994, 20261202), `i6_writer_green: false`, rc 1, 77 s (section 1.1) | `research/R-CL994-1-nested-trial-count-ask.md` s.9: *"Verdict on HEAD: PASS on all three seeds"* on 2026-12-02 | R-CL994-1 RATIFIED, addendum 1542 |
+| `mc_meta_plants_fire` | TIMEOUT 18 of 18 | TIMEOUT at 14,400 s alone (addendum 2033; `research/R-CL1094-never-green-gates.md` s.9) | its docstring: *"For every scripts/mc_*.py: run it CLEAN (expect GREEN) and run it once per declared plant (expect RED)"*. Its run grows with the estate (836 gates at 00460923), so no fixed budget holds | none: its source cites no ruling and no pre-registration, so its retirement is engineering on its register row |
+
+What this says, before any option is chosen:
+- **Five are research gates whose question is closed and whose RED is about the gate, not the code.** cl780 and
+  rf193 are superseded files their own notes left in place to keep the history honest (each has a GREEN
+  successor). rcl978_1 is a round-1 gate whose own note reads "no verdict" by design. r_cl1021_1 pins a blob that
+  has moved on. cl993's decisive arm measured a rule that has since been replaced.
+- **None of these REDs is a finding about today's code.** Each run reproduces exactly the reason its own note
+  recorded. Every night each one is a FAIL that nobody owns. It hides nothing, and it re-reads a question already
+  answered.
+- **Two differ.** rcl978_1's question is NOT ruled, and its successor gives no verdict in the release either.
+  meta_plants_fire is not research at all: it is an audit of every gate's plants, and it has never finished in a
+  release.
+
+### 1.1 cl994, read today
+
+Bare (`run_cl994_nested_count.txt`) and with the gate's own `--after-build` flag
+(`run_cl994_nested_count_after_build.txt`), the same reading: the R2 arm fails I2 and I3, and the I6 writer half
+reads false. The gate builds its R2 arm as *"O0 plus three terms"*, and O0 is `pd.read_pool(...)` (line 84). Since the
+build 9c64a5a5, the shipped `read_pool` IS R2, so the arm adds the three terms on top of a reader that already
+carries them. The note recorded this when it built: s.10, *"The gate's own `--after-build` reads RED by construction,
+and that is recorded, not hidden (addendum 1529)"*. Its after-build proof is
+`research/cl994/after_build_equivalence.py` (*"0 mismatches in 2,400 readings"*) and the four plants of
+`tests/test_cl994_nested_trial_count.py`, which run in the suite. So the gate measured the pre-build reader. Its
+question is answered on a committed record, and nothing else carries the gate itself on.
+
+### 1.2 The options, each broken alone on these readings
+
+| Option | What it does | Broken on the readings above |
+|---|---|---|
+| **A. Retire** (an entry in `RETIRED`, with its reason and successor) | the release stops selecting the gate; the file and its records stay | Holds for cl780, rf193 (SUPERSEDED, a GREEN successor on record), r_cl1021_1, cl993, cl994 (ANSWERED, each on a committed result). For rcl978_1 the reason holds (NO_VERDICT by its own note), **but its question is not ruled**, and its successor `mc_rcl978_1_round2` gives no verdict in the release either (NEEDS_ARGS 34 of 34): retiring it leaves R-CL978-1 with no gate the release reads |
+| **B. Repair the gate** so it reads GREEN | re-pin r_cl1021_1 to today's blob, fix cl780's `component_no`, fix rf193's T3, rebase cl993 and cl994 on the shipped code | Each repair edits a gate after its results, which G1 of the four-step method forbids (*"not edited again before the results"*). The notes kept the files unedited for exactly that reason (cl780 s.12, rf193 s.5). And four of the repairs already EXIST as their successors or proofs. Breaks: it rewrites history and duplicates what exists |
+| **C. Accept the RED** (an `accepted_reds.ACCEPTED` entry) | the release reads the RED as ACCEPTED under a ruling | It keeps every gate running every night to re-read an answered question, and `refusals` forbids one gate in both lists. Not a cure for a crash (cl780 prints no clauses) or a refusal (r_cl1021_1). Breaks for those two outright |
+| **D. Leave as is** | nothing | Each one is a FAIL with no owner on every close and promotion that selects it (CL-1094's reading). That is the harm the route was built to stop |
+| **E. meta_plants_fire only: scope it** (`--only` per changed gate) | keep the audit in the release on a subset | It changes what the gate asserts (a release would audit some gates' plants, not all) and needs its own design, so it is a build with its own row, not a retirement. As a retirement, `NO_VERDICT` fits: it has never given a verdict in a release (TIMEOUT 18 of 18). The script stays runnable by hand |

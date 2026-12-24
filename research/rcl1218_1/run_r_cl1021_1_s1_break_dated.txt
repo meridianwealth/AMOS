@@ -1,0 +1,3 @@
+# head 3676c460b py -3.14 scripts/mc_r_cl1021_1_s1_break.py --run-on 2026-12-24
+REFUSED (K4): scripts/mc_f12_station.py is blob 56e979733cf03fedfe006c82ba743bdce3bfb27e, not the pinned 16ec6346f2b85645970f3ad6acd7f2cbd3005774
+# rc 2

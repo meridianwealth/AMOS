@@ -1,0 +1,31 @@
+# head 3676c460b py -3.14 scripts/mc_cl780_regime_stall.py --recorded-on 2026-12-24
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl780_regime_stall.py", line 266, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl780_regime_stall.py", line 234, in main
+    worlds = {str(s): run_world(s, os.path.join(td, str(s))) for s in seeds}
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl780_regime_stall.py", line 222, in run_world
+    return {"P1": p1(seed, root)}
+                  ~~^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\scripts\mc_cl780_regime_stall.py", line 103, in p1
+    rec, streak = A.check_alive(obs, b, 0, "cl780", amber_streak=streak)
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A4\adaptive_apex\health\checkers\alive.py", line 377, in check_alive
+    return CheckReceipt(
+           ~~~~~~~~~~~~^
+        run_on=obs.run_on, checker="ALIVE", component_no=component_no,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                     f"queue={obs.queue_len} avail={obs.availability}"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        detail=detail), streak
+        ^^^^^^^^^^^^^^
+  File "<string>", line 13, in __init__
+  File "C:\dev\AdaptiveApex\wt-A4\adaptive_apex\health\ledger.py", line 97, in __post_init__
+    raise LedgerMisuse(
+    ...<2 lines>...
+        "invisible to the coverage question (system-level Q8).")
+adaptive_apex.health.ledger.LedgerMisuse: component_no 0 is outside 1-50 — the spec's component numbering. An unnumbered component is invisible to the coverage question (system-level Q8).
+# rc 1

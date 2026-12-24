@@ -1,0 +1,4 @@
+# head 3676c460b gate scripts/mc_cl780_regime_stall.py started 2026-12-24T12:08:06Z
+usage: mc_cl780_regime_stall.py [-h] --recorded-on RECORDED_ON [--write]
+mc_cl780_regime_stall.py: error: the following arguments are required: --recorded-on
+# rc 2 seconds 1

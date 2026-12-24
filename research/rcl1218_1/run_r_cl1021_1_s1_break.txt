@@ -1,0 +1,5 @@
+# head 3676c460b gate scripts/mc_r_cl1021_1_s1_break.py started 2026-12-24T12:08:48Z
+usage: mc_r_cl1021_1_s1_break.py [-h] --run-on RUN_ON [--cache-dir CACHE_DIR]
+                                 [--seed SEED] [--workers WORKERS]
+mc_r_cl1021_1_s1_break.py: error: the following arguments are required: --run-on
+# rc 2 seconds 0
