@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "note": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+ "claims": [
+  {
+   "key": "09380a3e37270dc7",
+   "claim": "It is recorded only, gates False, and R-KILL-6's method is unchanged.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Recorded-only statement is only in the note",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "0d62dbde3f12b734",
+   "claim": "Run 1's M2 failures stay on the record. They are consistent with registration 1's band being one pair's standard error against a widest-of-six criterion.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Run 1 M2 failures real; interpretation only in the note",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "190f98e62a9a3396",
+   "claim": "Criterion: M4, S2′: EDGE − NULL, needs ≥ 0.10; 16722: +0.462 HOLDS; 20261225: +0.443 HOLDS; 448219 (fresh): +0.462 HOLDS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "M4 +0.462/+0.443/+0.462 HOLDS",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "1cce385705ccf6d6",
+   "claim": "each member's KC1 vote is taken over the intersection of the candidate's development window and every member's history, at least 60 bars or unevaluable;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "Proposed design; not built or ruled",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "29a91479de751577",
+   "claim": "Output research/cl1672/dev_window_starts_2026-12-24.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "The file exists at that path",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "2c7f021f0737d42f",
+   "claim": "The gate is 4c52df21f, committed after registration 2 (a9f6406a2, amending the pre-registration 55d5636b) and before this run.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Commit ordering not checkable without git; only the note states it",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "2e9eff41c8febbc0",
+   "claim": "The first bar of the series handed to the judge falls in these years: 2010 1;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2010 count is 1",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "3058932ea94fc459",
+   "claim": "Output: research/cl1672/gate_run2_2026-12-24.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "File exists with registration 2 output",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "359231228e762018",
+   "claim": "R-KILL-6 leaves the qualifier open, so this is the open act, not a re-opening.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "R-KILL-6 qualifier status not read from the ledger",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "3c3fec4b549388d1",
+   "claim": "For O3 that starts 2020-08-21, DOT's first bar.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/measure_2026-12-24.json",
+   "why": "DOT first bar is 2020-08-21",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "3cb4bc3490a4073d",
+   "claim": "Four-step: step 4 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Step label appears only in the note",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "3cf1d80d35fbc734",
+   "claim": "2017 13;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2017 count is 13",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "425b5950279348cb",
+   "claim": "It calls cross_asset_validation.evaluate and run_specifications' KC1 ratio rule (r_s / r_b >= KC1_MULTIPLE).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_specifications.py",
+   "why": "evaluate exists; line 2323 has r_s / r_b >= KC1_MULTIPLE",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "48051409fd3e575f",
+   "claim": "The recommendation of section 3 stands: O3 + S2′.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Recommendation exists only in the research note",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "4c41d8b730f8b3a9",
+   "claim": "It departs from §8's literal \"top-10 by history length\".",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "Line 42 says top-10 coins by HISTORY LENGTH; Approval Pack list differs",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "70464735b18aafb6",
+   "claim": "a 2017 window has four members, and only a window from 2021 has all ten.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2017 has 4 members; only 2021 onward has 10",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "70de9a4a421db220",
+   "claim": "2018 13;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2018 count is 13",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "72d82e3c51af6416",
+   "claim": "Criterion: M3, S2′ NULL: widest pair, needs ≤ 0.05; 16722: 0.006 HOLDS; 20261225: 0.016 HOLDS; 448219 (fresh): 0.013 HOLDS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "M3 0.006/0.016/0.013 HOLDS",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "7443275d93331c09",
+   "claim": "The second registration was written before its run, and it is counted as trial 2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Ordering and trial counting rest on the note alone",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "7d148511faa87089",
+   "claim": "Ask R-CL1672-1, on this recommendation, to Hussain via amos-assistant. Until it is ruled, nothing is built and the absence stands.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Pending ask; ledger not read for the R-CL1672-1 ruling",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "8026d0f3564d88f7",
+   "claim": "KC5 asks whether the rule holds ELSEWHERE, not whether it held early, so the cost falls on a question KC5 does not ask.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "Argument about KC5's purpose, not checked against KC5 definition",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "918202e5c924e011",
+   "claim": "the 10 cells whose window starts in 2014 or earlier have fewer than three O3 members, and MIN_ASSETS = 3 refuses them;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "1+1+1+7=10 cells; 2014 has 2 members; MIN_ASSETS=3",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "93479d61c0cea31f",
+   "claim": "Each member's KC1 vote is taken over the intersection of the candidate's development window and every member's history, at least 60 bars.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+   "why": "Design description appears only in the note",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "95db87c2e0f38505",
+   "claim": "The 60 is run_specifications' own per-asset floor (if len(d) < 60: continue), reused, not chosen here.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_specifications.py",
+   "why": "Line 2283 has if len(d) < 60",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "9f49ccedd7a70478",
+   "claim": "Criterion: M2, S2′ EDGE: widest pair, needs ≤ 0.05; 16722: 0.033 HOLDS; 20261225: 0.046 HOLDS; 448219 (fresh): 0.034 HOLDS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "M2 0.033/0.046/0.034 HOLDS",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "aa42de80263c6dfb",
+   "claim": "An intersection shorter than 60 bars is reported as unevaluable with its length.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_rcl1672_1_kc5_span.py",
+   "why": "Proposed behaviour; no ruled build to read",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "ac5610b5ae618ec6",
+   "claim": "The run: py -3.14 scripts/mc_rcl1672_1_kc5_span.py --registration 2 --seed 448219 on 2026-12-24.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "Registration 2, seed 448219 recorded; script exists",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "b1febdaa9cfa3ace",
+   "claim": "the judged crypto cell's KC5 electorate is the Approval Pack's ten (crypto_screening.GROUP_A_SPOT_ROUTE, cited to §8 row 1);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/compliance/crypto_screening.py",
+   "why": "GROUP_A_SPOT_ROUTE has ten assets, cited to §8 row 1",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "b3d7fcd4771a0027",
+   "claim": "(c) The cached ARB-USD begins in 2015, years before Arbitrum's token existed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "data/cache/ARB-USD_CC_daily.csv",
+   "why": "First row dated 2015-05-21",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "c0838dfc53f329ce",
+   "claim": "(a) validation_shadow.kc5_reading calls the qualifier ruled, and R-KILL-6 says it is not.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/research/validation_shadow.py",
+   "why": "Code says ruled electorate; R-KILL-6 leaves qualifier open",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "c08830ae6fb7f3a9",
+   "claim": "For other classes, the stated absence stays (no ruled electorate).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "Proposal; no ruled electorate readable",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "cbc8507085abf0b8",
+   "claim": "Across six seeds and two registrations, M1 holds every time (+0.18 to +0.27). A member's own span moves its KC1 vote materially, and in the direction of PASSING on longer history.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run_2026-12-24.txt",
+   "why": "M1 across six seeds ranges +0.182 to +0.274, rising",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "d333188eb3d8b4ad",
+   "claim": "Option O4 (keep the absence) is what holds until it is ruled.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Pending ruling; no ruling record found",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "d6522b0e34af81d7",
+   "claim": "2020 15;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2020 count is 15",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "d7b030ce44888623",
+   "claim": "This is stated in the record (effective_electorate) and not hidden, and it is a property of the ruled method, not of this choice.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "effective_electorate record not checked",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "d7f1289994dc9764",
+   "claim": "the vote is weighted by R-KILL-6's ruled method, unchanged;",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/research/cross_asset_validation.py",
+   "why": "Proposal citing R-KILL-6; not checked against ledger",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "eef2282dc47ee5ef",
+   "claim": "Criterion: M1, S1 EDGE: rate(6008) − rate(2314), needs ≥ 0.10; 16722: +0.182 HOLDS; 20261225: +0.189 HOLDS; 448219 (fresh): +0.227 HOLDS",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/gate_run2_2026-12-24.txt",
+   "why": "M1 +0.182/+0.189/+0.227 all HOLDS",
+   "run": "316856d5-c9ad-47c6-ab87-05a296ad4011"
+  },
+  {
+   "key": "f0b6b900de5cd27b",
+   "claim": "The measurement. Derived from data: data/loop_state/bg_failures.jsonl, the 80 crypto rows judged 2026-10 to 2026-12 that carry a consumed span.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "Output line 1 prints 80 crypto rows with a consumed span",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "fdf3ffc37e6accd4",
+   "claim": "Hindsight labels: the list was fixed by the Approval Pack before any KC5 result, and its basis is the screen, not performance.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/compliance/crypto_screening.py",
+   "why": "Code cites Approval Pack; the before-KC5 timing is unchecked",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  },
+  {
+   "key": "fe0558aa1833d7aa",
+   "claim": "2019 15;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/cl1672/dev_window_starts_2026-12-24.txt",
+   "why": "2019 count is 15",
+   "run": "97605627-7e33-48a1-a8e6-47ac57e2be75"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "97605627-7e33-48a1-a8e6-47ac57e2be75",
+   "cost_usd": 0.2671876,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "316856d5-c9ad-47c6-ab87-05a296ad4011",
+   "cost_usd": 0.3249656,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

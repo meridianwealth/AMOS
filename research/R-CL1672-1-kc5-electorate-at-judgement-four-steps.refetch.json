@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "research/R-CL1672-1-kc5-electorate-at-judgement-four-steps.md",
+ "rows": [
+  {
+   "key": "6c7b7f1c4bd11af2",
+   "url": "https://lup.lub.lu.se/search/files/232813145/WP25_9.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "ea3b14af-b1ff-4481-91e1-4008bdfb82fc"
+  },
+  {
+   "key": "96b72e35a07fc495",
+   "url": "https://fairmodel.econ.yale.edu/ec439/jpde.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary, truncated; no readable text",
+   "run": "ea3b14af-b1ff-4481-91e1-4008bdfb82fc"
+  },
+  {
+   "key": "f615afa646ff57ac",
+   "url": "https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned compressed binary; no verbatim text readable",
+   "run": "ea3b14af-b1ff-4481-91e1-4008bdfb82fc"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "ea3b14af-b1ff-4481-91e1-4008bdfb82fc",
+   "cost_usd": 0.11854020000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 3
+  }
+ ]
+}
