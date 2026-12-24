@@ -313,3 +313,47 @@ difference of two rates at n = 500 each, near 0.5 (√(2 · 0.25 / 500) ≈ 0.03
 * **M4 fails:** the window is too short. S2″ (members enter as their data allows, Moskowitz et al.) is then
   re-examined, with its unequal spans measured by M1.
 * Whichever way it goes, it is recorded under section 5 as found.
+
+## 5. Step 4 results — run 1, recorded as found
+
+* **The run:** `py -3.14 scripts/mc_rcl1672_1_kc5_span.py --seed 917403` on 2026-12-24, 40 s.
+  * The gate is d853c2dc7, committed alone after the pre-registration 55d5636bf.
+  * Output: `research/cl1672/gate_run_2026-12-24.txt`.
+  * The fresh seed was 917403.
+
+| Criterion | 1672 | 20261224 | 917403 (fresh) |
+|---|---|---|---|
+| M1, S1 EDGE: rate(6008) − rate(2314), needs ≥ 0.10 | +0.182 HOLDS | +0.274 HOLDS | +0.190 HOLDS |
+| M2, S2′ EDGE: widest pair, needs ≤ 0.04 | 0.028 HOLDS | **0.068 FAILS** | **0.058 FAILS** |
+| M3, S2′ NULL: widest pair, needs ≤ 0.04 | 0.014 HOLDS | 0.022 HOLDS | 0.026 HOLDS |
+| M4, S2′: EDGE − NULL, needs ≥ 0.10 | +0.466 HOLDS | +0.454 HOLDS | +0.450 HOLDS |
+
+**What was found:**
+1. **The length defect is material on KC1's VOTE (M1), and its sign is the OPPOSITE of the module's statement.**
+   * With an edge, the pass rate rises with span: 0.58–0.63 at 2,314 bars and 0.80–0.85 at 6,008.
+   * In NULL it falls slightly (0.12–0.16 to 0.12–0.13).
+   * So under S1 a long-history member is MORE likely to pass on the same edge. The cause is that the edge
+     compounds against a drawdown that grows only logarithmically.
+   * `cross_asset_validation`'s docstring says the qualifier *"systematically penalises the longest-history
+     assets"*. That holds of maximum drawdown alone, not of KC1's ratio. **A contradiction between the module
+     and the measurement (R4 (a)), recorded as a finding.**
+   * Its practical reading: under S1, an electorate ranked by history length (O1, O2) favours passing. That is
+     one more break of those options.
+2. **M2 FAILS on two of three seeds. By the pre-registered rule, S2′ is DROPPED as recommended.**
+   * The criterion is not changed (R3).
+   * What the failure shows: under S2′ the four span buckets are drawn from ONE distribution by construction
+     (every asset votes on its last 2,314 bars of i.i.d. returns). So the spread is sampling.
+   * The band of 0.04 was sized from ONE pair's standard error, √(2 · 0.25 / 500) ≈ 0.032. The criterion,
+     though, takes the WIDEST of six pairs among four rates.
+   * That reading is made after the result and is NOT used to decide: the band is the pre-registration's.
+3. **M3 and M4 hold.** S2′ shows no span pattern in NULL, and it sees the edge.
+
+**What follows:**
+* By section 4's rule, S2′ is not recommended on this run, and the ask is **not** presented on O3 + S2′.
+* The next act is a SECOND registration, written and committed before its gate runs. Its band comes from the
+  distribution of the widest pair under the null of equal rates, chosen a priori. It uses new fixed seeds, and
+  it is counted as the second trial of this question.
+* S1 stays dropped (M1).
+* O3 stands: nothing in run 1 touches the choice of members.
+
+**Four-step: step 4 results run 1 recorded; re-registration owed before READY.**
