@@ -94,29 +94,104 @@ def node_absent_at(repo, code: str, node: str) -> Optional[bool]:
     return None
 
 
-def default_probe(repo, vault, link: bool = True) -> Callable[[str, str, str], Optional[bool]]:
+class _Laps:
+    """CL-1540 O4: a probe's phase seconds from a threaded clock (S8). `mark(key)` books the time since the last
+    mark to `key`; `skip()` moves the mark without booking. Untimed (no clock), it books nothing."""
+
+    def __init__(self, clock: Optional[Callable[[], float]]):
+        self.clock, self.seconds = clock, {}
+        self.t0 = self.t = clock() if clock is not None else 0.0
+
+    def mark(self, key: str) -> None:
+        if self.clock is not None:
+            now = self.clock()
+            self.seconds[key] = round(self.seconds.get(key, 0.0) + (now - self.t), 3)
+            self.t = now
+
+    def skip(self) -> None:
+        if self.clock is not None:
+            self.t = self.clock()
+
+    def total(self) -> dict:
+        if self.clock is not None:
+            self.seconds["total"] = round(self.clock() - self.t0, 3)
+        return self.seconds
+
+
+def _node_seconds(failed, node: str) -> Optional[float]:
+    """CL-1540 O4: the node's own seconds from a `run_pytest(durations=True)` result: the node itself, each of a
+    function id's parameters, or each node of a file id. None when pytest reported none for it."""
+    mine = [v for k, v in (getattr(failed, "node_seconds", None) or {}).items()
+            if k == node or k.split("[", 1)[0] == node or k.split("::")[0] == node]
+    return round(sum(mine), 3) if mine else None
+
+
+def default_probe(repo, vault, link: bool = True, clock: Optional[Callable[[], float]] = None,
+                  log: Optional[Callable[[str], None]] = None) -> Callable[[str, str, str], Optional[bool]]:
     """Run one node in a clean worktree at a code commit over a saved vault at a vault commit; with `link=False`
-    in an unlinked one, data/ and artifacts/ checked out rather than joined onto the live stores (CL-610)."""
+    in an unlinked one, data/ and artifacts/ checked out rather than joined onto the live stores (CL-610).
+
+    F345 / CL-1540 O4 (R-CL1540 RULED, ledger addendum 2047): with `clock` (threaded from the edge, S8) and `log`,
+    each probe prints ONE line of its phases (`close_phases.probe_line`: the absence check, the worktree, the vault
+    copy, the pytest run and the node's own seconds inside it, the two teardowns, the total), so a week of closes
+    says where an hour-long probe goes. The clock only times; no verdict reads it. A phase the probe never reached
+    is left off the line (not read, never 0). Untimed, the probe is today's, and pytest is asked for no durations."""
     from pathlib import Path
+    from adaptive_apex.governance import close_phases as CP
     from adaptive_apex.governance import handoff_check as HC
     from adaptive_apex.governance import vault_path as VP
+    timed = clock is not None and log is not None
 
     def probe(node: str, code: str, vsha: str) -> Optional[bool]:
-        # CL-1348: a node the commit does not carry cannot be red there; say so before paying for a worktree
-        if node_absent_at(repo, code, node):
-            return ABSENT
+        laps = _Laps(clock if timed else None)
+        verdict, result = None, "no run"
         try:
-            with HC.HeadWorktree(Path(repo), code, link=link) as wt:
-                if wt is None:
-                    return None
-                with VP.gate_environment(source=vault, rev=vsha) as env:
+            # CL-1348: a node the commit does not carry cannot be red there; say so before paying for a worktree
+            absent = node_absent_at(repo, code, node)
+            laps.mark("absent")
+            if absent:
+                verdict, result = ABSENT, "absent"
+            else:
+                verdict, result = _in_worktree(node, code, vsha, laps)
+        except Exception as exc:                            # noqa: BLE001 - a probe that cannot run says so
+            verdict, result = None, f"no run ({type(exc).__name__})"
+        if timed:
+            try:
+                log(CP.probe_line(code, laps.total(), result, node))
+            except Exception:                               # noqa: BLE001 - a report never breaks a probe
+                pass
+        return verdict
+
+    def _in_worktree(node: str, code: str, vsha: str, laps: _Laps):
+        wt_cm = HC.HeadWorktree(Path(repo), code, link=link)
+        wt = wt_cm.__enter__()
+        laps.mark("worktree")
+        try:
+            if wt is None:
+                return None, "no run"
+            env_cm = VP.gate_environment(source=vault, rev=vsha)
+            env = env_cm.__enter__()
+            laps.mark("vault")
+            try:
+                if timed:
+                    ok, _tail, failed = HC.run_pytest([node], wt, env=env, durations=True)
+                else:
                     ok, _tail, failed = HC.run_pytest([node], wt, env=env)
-        except Exception:                                   # noqa: BLE001 - a probe that cannot run says so
-            return None
+                laps.mark("pytest")
+                if timed and _node_seconds(failed, node) is not None:
+                    laps.seconds["node"] = _node_seconds(failed, node)
+            finally:
+                laps.skip()
+                env_cm.__exit__(None, None, None)
+                laps.mark("vault_release")
+        finally:
+            laps.skip()
+            wt_cm.__exit__(None, None, None)
+            laps.mark("removal")
         if ok:
-            return False
+            return False, "green"
         f = node.split("::")[0]
-        return True if any(x == node or x == f for x in failed) else None
+        return (True, "red") if any(x == node or x == f for x in failed) else (None, "no run")
     return probe
 
 
@@ -211,8 +286,10 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
             from adaptive_apex.governance import test_select as TS
             select_tests = lambda paths: TS.select(list(paths), repo)["tests"]  # noqa: E731
         paths_of = {e.sha: _git(repo, "show", "--name-only", "--format=", e.sha).split() for e in code_ev}
-        run = probe or default_probe(repo, vroot)
-        unlinked = layout_probe or (default_probe(repo, vroot, link=False) if probe is None else None)
+        # CL-1540 O4: the close's own probes are timed by phase when the close is timed (`clock`)
+        run = probe or default_probe(repo, vroot, clock=clock, log=log)
+        unlinked = layout_probe or (default_probe(repo, vroot, link=False, clock=clock, log=log)
+                                    if probe is None else None)
         selected: dict = {}                 # CL-878: one selection per commit per close, shared by every red
 
         def selects(sha: str) -> set:

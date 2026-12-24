@@ -97,6 +97,9 @@ BOUNDED_SPLATS: Dict[Tuple[str, str, str], str] = {
         "a constant: the deadline plugin's own arguments",
     ("adaptive_apex/governance/handoff_check.py", "run_pytest", "par or []"):
         "the pool's arguments and one --deselect per SERIAL_ONLY node, a constant list",
+    ("adaptive_apex/governance/handoff_check.py", "run_pytest",
+     "['--durations=0', '--durations-min=0'] if durations else []"):
+        "two fixed flags or none (F345 / CL-1540 O4: a probe's node seconds), a constant list",
     ("adaptive_apex/health/full_assurance.py", "runner", "ns"):
         "the nodes of ACCEPTANCE_MATRIX, a constant of the module",
     ("tools/release.py", "run_suite", "TDL.PLUGIN_ARGS"):

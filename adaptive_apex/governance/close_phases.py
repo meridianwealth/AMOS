@@ -194,3 +194,92 @@ def runs(rows) -> List[dict]:
             run = going.pop(jid)
             run["ended"], run["outcome"] = r.get("t"), r.get("outcome")
     return out
+
+
+# ------------------------------------------------------------------ one PROBE's phases (F345 / CL-1540 O4)
+# R-CL1540 (RULED, ledger addendum 2047): before any per-probe bound is proposed, a week of closes says where an
+# hour-long red-cause probe's time goes. Each probe `red_cause_probe.default_probe` runs, when the close threads a
+# clock, prints ONE line of its phases, in seconds, made by `probe_line` and read by `read_probes`:
+#
+#     probe phases: at 1a2b3c4d5e absent=0.1 worktree=10.0 vault=3.0 pytest=45.0 node=2.0 vault_release=0.5
+#     removal=4.0 total=64.6 result=red node=tests/test_x.py::test_y
+#
+# (one line in the file). The phases, in the order a probe runs them:
+#   absent         the commit's own blob read for the node (CL-1348), before any worktree
+#   worktree       `HeadWorktree` made: git worktree add, checkout-index, the junctions
+#   vault          the saved vault copy made (`vault_path.gate_environment`)
+#   pytest         the pytest subprocess, launch to exit, as the probe waited on it
+#   node           the node's OWN setup, call and teardown, as pytest reported them (`--durations=0`)
+#   vault_release  the vault copy removed
+#   removal        the worktree removed (junctions first)
+#   total          the probe, first phase to last, as one reading of the clock
+# The reader derives `start` = pytest - node: the interpreter, the imports, the conftest and collection, which is
+# what "pytest start" names in the ruling. A phase the probe never reached (the worktree could not be made; the run
+# raised) is ABSENT from the line and reads as not read, never 0. The line is a report: no verdict reads it.
+PROBE_KEYS = ("absent", "worktree", "vault", "pytest", "node", "vault_release", "removal", "total")
+#: The phases `probe_total` reports, in run order, `start` derived; `total` is reported apart.
+PROBE_PHASES = ("absent", "worktree", "vault", "start", "node", "vault_release", "removal")
+#: Their plain names, for the tool.
+PROBE_NAMES = {"absent": "absence check", "worktree": "worktree made", "vault": "vault copy",
+               "start": "pytest start", "node": "the node", "vault_release": "vault release",
+               "removal": "worktree removal", "pytest": "pytest", "total": "total"}
+PROBE = re.compile(r"^\s*probe phases: at (?P<code>\S+)(?P<kv>(?: [a-z_]+=\d+(?:\.\d+)?)*) "
+                   r"result=(?P<result>.+?) node=(?P<node>.+?)\s*$", re.M)
+
+
+def probe_line(code: str, seconds: Dict[str, float], result: str, node: str) -> str:
+    """The one line a timed probe prints. Its writer (`red_cause_probe.default_probe`) and `read_probes` share
+    it, so the two cannot drift apart. Refuses a phase its reader does not know, and a newline anywhere."""
+    bad = [k for k in seconds if k not in PROBE_KEYS]
+    if bad:
+        raise ValueError(f"a probe phase is one of {PROBE_KEYS}, not {bad}")
+    if "\n" in node or "\n" in result or " node=" in result:
+        raise ValueError(f"a probe line's result and node may not hold a newline or ' node=': {result!r} {node!r}")
+    kv = "".join(f" {k}={seconds[k]:.1f}" for k in PROBE_KEYS if seconds.get(k) is not None)
+    return f"  probe phases: at {str(code)[:10]}{kv} result={result} node={node}"
+
+
+def read_probes(text: str) -> List[dict]:
+    """Every probe line in a close's output, in order: {code, result, node, seconds: {phase: s}}, with `start`
+    (pytest less the node) added when both are read."""
+    out: List[dict] = []
+    for m in PROBE.finditer(text or ""):
+        sec: Dict[str, float] = {}
+        for tok in m.group("kv").split():
+            k, _, v = tok.partition("=")
+            sec[k] = float(v)
+        if "pytest" in sec and "node" in sec:
+            sec["start"] = round(max(0.0, sec["pytest"] - sec["node"]), 1)
+        out.append({"code": m.group("code"), "result": m.group("result"), "node": m.group("node"), "seconds": sec})
+    return out
+
+
+def _median(xs: List[float]) -> float:
+    s = sorted(xs)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def probe_total(probes) -> dict:
+    """Many probes added up, each phase over the probes that READ it, never filled with 0.
+
+    {"probes": n, "by_result": {result: n}, "total_seconds": sum of the probes' totals,
+     "phases": {phase: {"read": n, "seconds": sum or None, "median": m or None, "max": x or None,
+                        "share": seconds / the totals OF THE PROBES THAT READ IT, or None}}}
+
+    The share is over the same probes as its numerator, so a phase read on a few probes is never divided by the
+    time of probes that could not say."""
+    probes = list(probes)
+    by_result: Dict[str, int] = {}
+    for p in probes:
+        by_result[p["result"]] = by_result.get(p["result"], 0) + 1
+    phases = {}
+    for k in PROBE_PHASES:
+        have = [p["seconds"] for p in probes if k in p["seconds"]]
+        vals = [s[k] for s in have]
+        denom = sum(s.get("total", 0.0) for s in have)
+        phases[k] = {"read": len(vals), "seconds": sum(vals) if vals else None,
+                     "median": _median(vals) if vals else None, "max": max(vals) if vals else None,
+                     "share": (sum(vals) / denom) if vals and denom > 0 else None}
+    return {"probes": len(probes), "by_result": by_result, "phases": phases,
+            "total_seconds": sum(p["seconds"].get("total", 0.0) for p in probes)}

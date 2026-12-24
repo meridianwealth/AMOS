@@ -1,0 +1,41 @@
+base: 00174aede (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over eaa34cecd
+  MILESTONE_LEDGER.md  +42 -0  from worktree
+    bytes 13,561,059 -> 13,564,311, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  artifacts/fix_blast/2026-12-24_00174aed-wt.json  +362 -0  from worktree
+    bytes 0 -> 12,250, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1591-mc-f168-r24-dict.md  +96 -0  from worktree
+    bytes 0 -> 5,456, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1591/blast.txt  +68 -0  from worktree
+    bytes 0 -> 9,453, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1591/census_tests.txt  +3 -0  from worktree
+    bytes 0 -> 191, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1591/focused_build.txt  +7 -0  from worktree
+    bytes 0 -> 357, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1591/plants_on_head_00174aed.txt  +4 -0  from worktree
+    bytes 0 -> 297, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/safe_commit.txt  +31 -0  from worktree
+    bytes 0 -> 3,249, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/safe_commit_vault.txt  +5 -0  from worktree
+    bytes 0 -> 344, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1609/settle_cl1609.py  +30 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V]
+    bytes 0 -> 2,258, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_f168_falling_rule.py  +12 -2  from worktree  touches <docstring>, module::R24
+    bytes 7,420 -> 8,078, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1591_mc_f168_r24_dict.py  +60 -0  from worktree  touches <docstring>, <imports>, _module_literal, _rules, module::GATE, module::REPO, test_plant_mc_f168_r24_is_a_conforming_dict, test_plant_the_declaration_agrees_with_the_gate_code, test_twin_a_conforming_gate_still_reads_conforming  [new: <docstring>, <imports>, _module_literal, _rules, module::GATE, module::REPO, test_plant_mc_f168_r24_is_a_conforming_dict, test_plant_the_declaration_agrees_with_the_gate_code, test_twin_a_conforming_gate_still_reads_conforming]
+    bytes 0 -> 2,723, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 14.9 s
+COMMITTED fd2d07eb38c89207bacf930c7b01ab98774fe8c5 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  this tree: fast-forwarded to fd2d07eb3
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree artifacts/fix_blast/2026-12-24_00174aed-wt.json: CREATED
+  shared tree research/R-CL1591-mc-f168-r24-dict.md: CREATED
+  shared tree research/cl1591/blast.txt: CREATED
+  shared tree research/cl1591/census_tests.txt: CREATED
+  shared tree research/cl1591/focused_build.txt: CREATED
+  shared tree research/cl1591/plants_on_head_00174aed.txt: CREATED
+  shared tree research/cl1609/safe_commit.txt: CREATED
+  shared tree research/cl1609/safe_commit_vault.txt: CREATED
+  shared tree research/cl1609/settle_cl1609.py: CREATED
+  shared tree scripts/mc_f168_falling_rule.py: MERGED
+  shared tree tests/test_cl1591_mc_f168_r24_dict.py: CREATED

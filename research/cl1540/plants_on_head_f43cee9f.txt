@@ -1,0 +1,16 @@
+tests\test_cl1540_probe_phase_timing.py:282: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_probe_line_reads_back_as_its_phases
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_the_line_maker_refuses_a_phase_its_reader_does_not_know
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_phase_not_reached_is_not_read_never_zero
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_the_total_says_where_the_time_went_over_the_probes_that_read_each_phase
+FAILED tests/test_cl1540_probe_phase_timing.py::test_the_close_phase_reader_is_unchanged_by_a_probe_line
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_timed_probe_prints_each_phase
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_probe_whose_worktree_fails_prints_the_phases_it_reached
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_probe_that_raises_still_prints_its_line_and_reads_no_run
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_node_pytest_does_not_report_reads_start_and_node_unread
+FAILED tests/test_cl1540_probe_phase_timing.py::test_an_absent_node_needs_no_worktree_timed_or_not
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_run_pytest_reports_each_nodes_own_seconds_when_asked
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_a_timed_close_times_its_own_default_probes
+FAILED tests/test_cl1540_probe_phase_timing.py::test_plant_the_tool_reads_the_probe_phases_of_every_run
+13 failed, 3 passed in 3.12s

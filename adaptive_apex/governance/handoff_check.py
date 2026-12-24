@@ -436,7 +436,8 @@ def _parallel_args(tests: Sequence[str], workers: int) -> Optional[List[str]]:
 def run_pytest(tests: Sequence[str], repo: Path = REPO,
                rename: Optional[Dict[str, str]] = None,
                env: Optional[Dict[str, str]] = None,
-               workers: int = 0, empty_ok: bool = False) -> Tuple[bool, str, List[str]]:
+               workers: int = 0, empty_ok: bool = False,
+               durations: bool = False) -> Tuple[bool, str, List[str]]:
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
     HEAD-copy path back to the file it stands for, so a node id names the real
     test. `env`, when given, is the run's whole environment (gate mode passes
@@ -445,7 +446,12 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
     F155 / CL-648: a run that collected nothing because its LANE deselected
     every test by name says so; it passes only with `empty_ok` (the serial
     tail, after a run that verified the rest), and otherwise fails as R-F91-3
-    rules. The ids the lane did not run are on the result's `not_run`."""
+    rules. The ids the lane did not run are on the result's `not_run`.
+    F345 / CL-1540 O4 (R-CL1540, addendum 2047): `durations` asks pytest for
+    every node's own setup, call and teardown seconds (`--durations=0
+    --durations-min=0`), summed per node on the result's `node_seconds`, so a
+    probe can tell pytest's start from the node itself. Off by default: the
+    close's own runs are unchanged."""
     # CL-340: -v prints each test's id BEFORE it runs, so a run that dies names
     # the test it died in; -rfE's summary lines are unchanged
     par = _parallel_args(tests, workers)
@@ -463,7 +469,9 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
         # died with WinError 206 before pytest started: F161's close, three runs, no verdict.
         from adaptive_apex.governance import pytest_launch as PL
         r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
-                            *TDL.PLUGIN_ARGS, *(par or []), *PL.selection_args(tests, lane_dir)],
+                            *TDL.PLUGIN_ARGS, *(par or []),
+                            *(["--durations=0", "--durations-min=0"] if durations else []),
+                            *PL.selection_args(tests, lane_dir)],
                            cwd=str(repo), capture_output=True, text=True,
                            # CL-358: never a repository-locating git variable,
                            # inherited or given (the run is in a live worktree)
@@ -489,6 +497,11 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
             failed.append(node)
             if m.group(3) and node not in failed.reasons:     # F140 / CL-617: pytest's own why
                 failed.reasons[node] = m.group(3).strip()
+        if durations:                                         # CL-1540 O4: pytest's own seconds per node
+            d = _DURATION.match(line)
+            if d:
+                nid = real(d.group(3))
+                failed.node_seconds[nid] = round(failed.node_seconds.get(nid, 0.0) + float(d.group(1)), 3)
     # F155 / CL-648: what the lane deselected was NOT RUN, which is neither a
     # pass nor a red; a re-run that reads it must never count it as cleared
     if lane_report and lane_report.get("lane") != "all":
@@ -506,13 +519,18 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
     if tail_nodes:
         # F155 / CL-648: the tail follows a run that verified the rest of the
         # selection, so its lane deselecting it is not a failure (empty_ok)
-        ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env, empty_ok=True)
+        ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env, empty_ok=True, durations=durations)
         merged = Reds(failed + failed2)
+        merged.node_seconds = {**getattr(failed, "node_seconds", {}), **getattr(failed2, "node_seconds", {})}
         merged.reasons.update(red_reasons(failed2))
         merged.reasons.update(red_reasons(failed))
         merged.not_run = list(not_run_of(failed)) + list(not_run_of(failed2))
         ok, tail, failed = ok and ok2, f"{tail}; then serially: {tail2}", merged
     return ok, tail, failed
+
+
+#: F345 / CL-1540 O4: one line of pytest's `--durations` report, "0.31s call     tests/x.py::test_y".
+_DURATION = re.compile(r"^\s*(\d+(?:\.\d+)?)s (setup|call|teardown)\s+(\S.*?)\s*$")
 
 
 class Reds(list):
@@ -528,6 +546,9 @@ class Reds(list):
         #: F155 / CL-648: the collected node ids the run's LANE deselected by
         #: name - not run, so neither passed nor red
         self.not_run: List[str] = []
+        #: F345 / CL-1540 O4: {node id: its setup + call + teardown seconds}, filled
+        #: only when `run_pytest` was asked for `durations`; {} otherwise
+        self.node_seconds: Dict[str, float] = {}
 
 
 def not_run_of(failed) -> List[str]:

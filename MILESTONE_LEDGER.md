@@ -135576,3 +135576,66 @@ LEFTOVERS:
 RULINGS: none yet. Nothing is self-resolved. The budget-or-retire question is information for Hussain under addendum 320, loose end 3's existing route (R2), not a new ask.
 
 FILES. `adaptive_apex/research/cost_sensitivity.py` (`class_judged_counts`, `judging_order`, `point_seed`, `pooled_judged`, `summarise`, `one_line`), `scripts/cost_sensitivity_weekly.py` (`run_once`), `tests/test_cl1232_judged_leg.py` (new), `tests/test_cost_sensitivity.py` (one function), `adaptive_apex/research/readback_census.py` (`DECLARED`), `adaptive_apex/governance/store_read_census.py` (`DECLARED_SITES`), `scripts/mc_cl1232_judged_leg.py` (new; follow-up edb8f4b32), `adaptive_apex/governance/fold_notes/F287-SENSITIVITY-LEG-UNRESOLVABLE.json` (new), `research/R-CL1232-judged-leg-by-construction.md` (new), `research/data/R-CL1232/` (plants, gate runs, live read, focused run), vault `05-build/open-items.md` (CL-1232 Status), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2061 — F345 / CL-1540 O4 BUILT: every red-cause probe a close runs prints its phases (absence check, worktree, vault copy, pytest, the node's own seconds, the two teardowns), and `tools/close_phases.py --probes` reads a week of them; no bound set, no verdict moved (2026-12-24)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1540 moved to F345 at amos-assistant's word
+(repo f43cee9f). This is the act R-CL1540 rules (addendum 2047, Hussain, *"ys"*): "O4 first: one week of per-probe
+phase timing on the existing Cause.seconds path; any later per-probe bound returns to him as a numbered proposal
+with its basis, and a timed-out probe never reads RED."
+
+**The gap (R3).** CL-878 timed a red, not a probe: `red cause: <node> finished in N s, P probe(s)`. The four-step
+note's step 1 found the long tail is single probes of about an hour (median 3,964 s a probe on the reds over an
+hour) and *"Where an hour inside one probe goes is NOT located"*; `red_cause_probe.default_probe` read no clock
+between the worktree, the vault copy and pytest, so no store could say.
+
+**The build.** `adaptive_apex/governance/red_cause_probe.py`: `default_probe(..., clock=, log=)` books each phase
+on the close's edge clock (S8; `tools/handoff_check.py` already threads `time.monotonic`) and prints one line made by
+`close_phases.probe_line`; `close_causes` passes its clock and log to the probes it builds (a caller's probe is used
+as given). `adaptive_apex/governance/handoff_check.py` `run_pytest(durations=True)` asks pytest for
+`--durations=0 --durations-min=0` and sums each node's setup, call and teardown on `Reds.node_seconds` (off by
+default: the close's own runs are unchanged); the two flags are declared in `pytest_launch.BOUNDED_SPLATS`.
+`adaptive_apex/governance/close_phases.py`: `probe_line`, `read_probes` (pytest start = pytest less the node),
+`probe_total`. `tools/close_phases.py --probes [--since D] [--json]`: each phase's hours, share and median over all
+probes and over the probes of an hour or more (`LONG_PROBE_S = 3600`, a reporting cut chosen a priori from the
+ruling's question; read by no decision). What it does that the check did not require: the node's seconds are
+pytest's own, so start and test are separated, not guessed; a phase not reached is not read, never 0, and a share is
+over the probes that read it; the line is printed when a probe raises or its worktree fails, so slow failures are
+not the ones lost; writer and reader share one function (CL-891's rule).
+
+**Measured on our stores** (2026-12-24, read-only): `py -3.14 tools/close_phases.py --probes --since 2026-12-17`:
+48 runs, 0 probe lines (no close has run this code). One timed probe run end to end, unlinked, at HEAD f43cee9f
+(`research/cl1540/one_live_probe_f43cee9f.txt`): worktree 49.0 s, vault copy 2.8 s, pytest 16.1 s, node 0.0 s,
+vault release 0.6 s, worktree removal 14.5 s, total 83.2 s. One probe; it decides nothing. Each close runs
+`tools/handoff_check.py` from a clean worktree at its pin, the working tip (`tools/close_queue.py` `start`), so the
+week starts at the first close after this lands.
+
+**Proof.** `tests/test_cl1540_probe_phase_timing.py`. On HEAD f43cee9f: 16 collected, 13 failed (11 plants, 2 tests
+of the new line), 3 passed (twins: an untimed probe reads the same and asks no durations; an unasked `run_pytest`
+reports no seconds; a caller's probe is never replaced) (`research/cl1540/plants_on_head_f43cee9f.txt`). Built: 16
+passed; with `tests/test_cl891_close_phase_split.py`, `tests/test_cl878_close_localisation_cost.py`,
+`tests/test_cl1348_absent_node_window.py`: 70 passed. The first focused run found
+`tests/test_cl899_selection_by_file.py::test_census_no_pytest_launch_passes_a_selection_on_the_command_line` red on
+the undeclared splat; declared, then focused (`tools/suite_time.py focused --paths`, 6 paths, 61 files): focused:
+968 collected, 968 passed (`research/cl1540/focused_build.txt`). `scripts/fix_blast.py --base f43cee9f` was STOPPED by the host for low machine memory
+(2026-12-24, before it wrote a line; not a result of the command) and is NOT reported: OWED, a line under this
+addendum when it is run again.
+
+Note `research/R-CL1540-O4-probe-phase-timing.md` (carries addendum 411's seven-item break-test list, section 11).
+
+LEFTOVERS:
+- read `py -3.14 tools/close_phases.py --probes --since <the first close day after this lands>` once a week of closes has run (on or after 2026-12-31) and report where the hour goes to amos-assistant; any per-probe bound it suggests returns to Hussain as a numbered proposal with its basis, a timed-out probe never RED — `CL-1540`
+- `scripts/fix_blast.py --base f43cee9f` OWED: stopped by the host for low memory, its line goes under this addendum — `CL-1540`
+- CL-611's re-run probe (`tools/close_queue.py`) and W3's `reason_probe` are untimed — `LIMIT — the ruling asks where the localisation's hour goes; both are probes outside it`
+- a phase split shows where the wall time went, not why it was slow: contention is not named by it — `LIMIT — stated in the note, section 7 S3`
+
+RULINGS: none yet. None raised: the act R-CL1540 rules; no number in a decision path.
+
+Tests: tests/test_cl1540_probe_phase_timing.py 16 collected, 16 passed; neighbours 70 collected, 70 passed; focused: 968 collected, 968 passed.
+
+FILES. `adaptive_apex/governance/red_cause_probe.py` (`default_probe`, `_Laps`, `_node_seconds`, `close_causes`);
+`adaptive_apex/governance/handoff_check.py` (`run_pytest`, `Reds`, `_DURATION`); `adaptive_apex/governance/close_phases.py`
+(`probe_line`, `read_probes`, `probe_total`, `PROBE_*`); `adaptive_apex/governance/pytest_launch.py` (`BOUNDED_SPLATS`);
+`tools/close_phases.py` (`main`, `probe_report`, `probe_block`, `LONG_PROBE_S`); `tests/test_cl1540_probe_phase_timing.py`;
+`research/R-CL1540-O4-probe-phase-timing.md`; `research/cl1540/`; `research/cl1591/safe_commit.txt` (CL-1591's landing
+record); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1540's Status cell).
