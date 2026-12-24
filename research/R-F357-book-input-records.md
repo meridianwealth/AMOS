@@ -15,7 +15,7 @@ Session A15, worktree wt-A15, F357-S1-BOOK-INPUT-RECORDS, 2026-12-24. Dispatched
 **The question put to the sitting (R-CL1503-1).** When is a comparator close too old to stand for the leg's
 own bar date, and what does S1-1 do with a leg-date whose comparator close is too old?
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -71,3 +71,61 @@ must reach `book_gaps` exactly as a missing one does, and the window it touches 
 named. Broken: a vendor whose feed stops on one leg holds every later window UNMEASURED until the feed is
 repaired. That is the cost; the reading names the leg-date, so the repair is at the feed (the same mitigation
 CL-1337 carries). O4 is not a separate option from O2 or O3; it is how either one acts.
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+Fetched 2026-12-24 by a research leg for session A15. A source is used only where its text was read; each quote
+is a fetch-tool excerpt of the page read, not checked against a second copy. Every source on the stale-price
+bias was refused by its host (NBER 403, MIT DSpace 429, S&P DJI 403, Nasdaq 403) or arrived as a PDF this
+environment cannot read. Each is marked NOT USED, and the full texts are asked of Hussain through amos-assistant
+(addendum 1833).
+
+| # | Source | Grade | Read | Used for |
+|---|---|---|---|---|
+| S1 | 17 CFR 275.204-2(a)(16) and (e)(3)(i), SEC Advisers Act books-and-records rule, Cornell LII copy, https://www.law.cornell.edu/cfr/text/17/275.204-2 | A (primary regulation) | full text of the paragraphs | CL-1502 |
+| S2 | CFA Institute, GIPS 2020 Standards for Firms, as reproduced in the GIPS Standards Handbook for Firms, https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/ (CFA Institute owns GIPS and sells its education and the CIPM credential) | A (primary standard) | provisions 1.A.25, 2.A.9, 2.A.10, 2.A.19, 2.A.21, 2.A.23, 2.A.24 in full, with their discussion; Section 3 onward and the glossary not read | CL-1502; CL-1503 (argues the other way) |
+| S3 | Getmansky, Lo & Makarov (2004), J. Financial Economics 74, 529-609 (NBER w9571) | A if read | NOT USED: refused (NBER 403, DSpace 429); the ECB copy did not extract | — |
+| S4 | Lo & MacKinlay (1990), J. Econometrics 45 (NBER w2960) | A if read | NOT USED this run: refused (403, 429); `research/R-CL410-series-clock.md` quotes it from an earlier run | — |
+| S5 | Scholes & Williams (1977), J. Financial Economics | A if read | NOT USED: paywalled, not reached | — |
+| S6 | S&P DJI Index Mathematics; MSCI Index Calculation Methodology; FTSE Russell halts and market closures policy; Nasdaq calculation manual (each sells its indices) | B if read | NOT USED: 403 or unreadable PDF, already listed NOT USED in `research/R-CL1484-1-withholding-basis-across-stages.md` | — |
+
+**S1, the record a past figure needs.** (a)(16): "All accounts, books, internal working papers, and any other
+records or documents that are necessary to form the basis for or demonstrate the calculation of any performance
+or rate of return of any or all managed accounts, portfolios ..."; the safe harbour is "the retention of all
+account statements, if they reflect all debits, credits, and other transactions in a client's or investor's
+account for the period of the statement, and all worksheets necessary to demonstrate the calculation of the
+performance or rate of return". (e)(3)(i): "Books and records required to be made under the provisions of
+paragraphs (a)(11) and (a)(16) of this rule shall be maintained" (five years, per the rest of the paragraph).
+Scope: it binds an SEC-registered adviser's disseminated performance, not an internal gate, and it never names
+capital or a valuation date; that a DATED capital figure is required is our inference from "demonstrate the
+calculation". It shapes CL-1502; it does not bind it.
+
+**S2, recalculation and dated values.** 1.A.25: "All data and information necessary to support all items
+included in GIPS COMPOSITE REPORTS, GIPS POOLED FUND REPORTS, ... MUST be captured, maintained, and available
+within a reasonable time frame, for all periods presented in these reports and advertisements." Its discussion:
+"Firms must maintain records to be able to recalculate their performance history", naming "portfolio
+statements, including positions and valuations". 2.A.10: "Any accrued income MUST be included in the beginning
+and ending PORTFOLIO values when performance is calculated." 2.A.23: valuation "At least monthly.", "As of the
+calendar month end or the last business day of the month.", "On the date of all LARGE CASH FLOWS." Scope: GIPS
+reports, not an internal exit gate; "Each firm must determine for itself which records must be maintained."
+What it settles for CL-1502: a figure priced on a value must be recomputable from a value kept AS OF the
+period's own date; an overwritten snapshot is not one.
+
+**S2, the side that argues for the carry (CL-1503).** 2.A.21: "If the FIRM uses the last available historical
+price or preliminary, estimated value as FAIR VALUE, the FIRM MUST: Consider it to be the best approximation of
+the current FAIR VALUE. Assess the difference between the approximation and final value and the effect on
+COMPOSITE or POOLED FUND assets, TOTAL FIRM ASSETS, and performance, and also make any adjustments when the final
+value is received." Discussion: "Firms must define the use of the last available historical price ... in their
+composite-specific and/or pooled fund-specific fair valuation policies", and "If differences between the
+estimated and final values are consistently material, the firm should reassess whether it is proper to continue
+to use the estimates of fair value." So a standard that is A on its own ground ACCEPTS a carried price, under
+three conditions: it is a written policy, it is the best approximation available, and it is reconciled when the
+true value arrives. Scope: a portfolio's own holdings (mostly private-market ones), not a benchmark series; it
+sets no numeric age.
+
+**What the sources say about an age limit.** None read states a numeric age for a carried price. The one
+standard read ties valuation to the CALENDAR (2.A.23: month end, last business day, the date of a large cash
+flow) and leaves the carry to a written policy reconciled against the final value (2.A.21). The literature
+that would size the stale-price bias (S3-S5) was not read, so no figure for it is cited here.
+
+**Graded leg:** S1 and S2 read in full for the provisions quoted (A); S3, S4, S5 and S6 NOT USED.
