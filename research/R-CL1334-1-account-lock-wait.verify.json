@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "note": "research/R-CL1334-1-account-lock-wait.md",
+ "claims": [
+  {
+   "key": "03e6f9dd17e09075",
+   "claim": "T2 waits up to FILL_WAIT_S + FILL_POLL_S + DEADLINE_SECONDS + GRACE_SECONDS (44 s), and CL-1510's band re-reads the quote at the send.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "T2_WAIT = 30+2+10+2 = 44 derived; quote re-read unchecked",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "1a8d7cf7b44edcc4",
+   "claim": "arm: O0 (5 s); avoidable losses (of 240,000): 63,786, RED as registered; bar orders sent past their life: 0; hung not bounded: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "O0 avoidable 63786, H1 false, sent_dead 0",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "329074b5c5b7d8cb",
+   "claim": "The readers keep 5 s and skip, and CL-122's start-up refusal keeps 5 s.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1334-1-account-lock-wait.md",
+   "why": "5 s constant verified; readers skip only in note",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "3b72679f113fc9dc",
+   "claim": "Counted trials: runs 1, 2 and 3, all GREEN.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "three run records exist, all GREEN",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "3c3785b4cd2bbab1",
+   "claim": "No new number: each wait is a sum of ruled or existing constants.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "waits are sums of existing constants",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "3c8b06d90ecfbf91",
+   "claim": "arm: O1 (40 s); avoidable losses (of 240,000): 0; bar orders sent past their life: 35,576, RED as registered; hung not bounded: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "O1 avoidable 0, sent_dead 35576, H2 false",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "54149896084f60e5",
+   "claim": "Seeds 1334, 20261224 and the fresh 55210467.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "seeds field lists 1334, 20261224, 55210467",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "64e32109231aad3b",
+   "claim": "Verdict GREEN, agreeing with runs 1 and 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "verdict GREEN; runs 1 and 2 also GREEN",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "6a76d096ecf9cb9a",
+   "claim": "Runs 2 and 3 were procedural re-runs with no change to the question.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1334-1-account-lock-wait.md",
+   "why": "procedural reason stated only in the note",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "9118f57569b0d456",
+   "claim": "Four-step: step 3 of 4, restated. The recommendation is section 3's, unchanged: O2'. The bar loop waits for the account lock until decision + DEADLINE_SECONDS - GRACE_SECONDS (8 s).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "BAR_LIFE = 10-2 = 8 s in gate; O2' bar wait = s",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "9e6c8f8dbedac8c4",
+   "claim": "Bar behind T2 under O2': 31,296 sent, 28,704 lost of 60,000 (47.8%).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "T2->BAR O2' SENT 31296 LOST 28704 = 47.8%",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "a2a8c828e05093da",
+   "claim": "Record artifacts/mc_cl1334_1_lock_wait_run3.json (runs 1 and 2 kept); output research/data/R-CL1334-1/gate_run_3.txt.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "run3 record and gate_run_3.txt exist; runs 1, 2 kept",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "a69f6589b09245e1",
+   "claim": "arm: O2' (recommended); avoidable losses (of 240,000): 0; bar orders sent past their life: 0; hung not bounded: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1334_1_lock_wait_run3.json",
+   "why": "O2' avoidable 0, sent_dead 0, hung 0",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "fa06e201b63b38e8",
+   "claim": "Section 5's break-test, scenario check, own measurement and simulation leg stand for run 3.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1334-1-account-lock-wait.md",
+   "why": "procedural statement; only the research note says it",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  },
+  {
+   "key": "fd86e0f255080535",
+   "claim": "Four-step: step 4 of 4, results. Counted run 3, on the gate re-committed after its re-registration (216bdecc: one docstring line, logic unchanged from d68725be, for ask_readiness G1).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1334_1_lock_wait.py",
+   "why": "docstring says re-committed after re-registration, logic unchanged",
+   "run": "e551bd8f-1040-4219-8d4b-db752b3b8951"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e551bd8f-1040-4219-8d4b-db752b3b8951",
+   "cost_usd": 0.3032937,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 15,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+R-CL1334-1 step 2: the Kraken AddOrder quotes found verbatim in the raw bytes read (session A3, 2026-12-24)
+source https://docs.kraken.com/api-reference/trading/add-order.md bytes 21406 sha256 42a0c28be861c7d4337d30c77796d7648840e44f83123247e66d5a2a4dc8e6a5
+FOUND | RFC3339 timestamp (e.g. 2021-04-01T00:18:45Z) after which the matching engine should reject the new order request, in presence of latency or order queueing: min now() + 2 seconds, max now() + 60 seconds.
+FOUND | IOC (immediate-or-cancel) will immediately execute the amount possible and cancel any remaining balance rather than resting in the book.

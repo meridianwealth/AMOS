@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "research/R-CL1334-1-account-lock-wait.md",
+ "rows": [
+  {
+   "key": "ae21fce31efda47a",
+   "url": "https://docs.kraken.com/api-reference/trading/add-order.md",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Only tool summary excerpts seen; no verbatim page text; full quote unconfirmed.",
+   "run": "7daf2635-3052-4818-afe5-f2e032d3135e"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "7daf2635-3052-4818-afe5-f2e032d3135e",
+   "cost_usd": 0.08635770000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 1
+  }
+ ]
+}
