@@ -283,3 +283,23 @@ to a re-registration (a new section, committed before any run 2), which draws th
 where such a gap exists. The recommendation is not presented until a registered run is GREEN.
 H1, V4's cost, held on every leg and horizon: the largest net cost is +0.33 bp at h = 20 on H,
 under the 0.5 bp bar.
+
+## 6. Step 4: re-registration of the R-CL1559-2 gate for run 2 (before the gate is changed or run again)
+
+**Four-step: step 4 of 4, re-registration.** Committed before the gate is amended and before run 2.
+Everything in section 4 stands except the one plant named below; run 1's RED (section 5) stands
+as recorded.
+
+**The one change: the "beyond the trade's own risk" plants.** In place of section 4's 6- and
+10-sigma opens capped at 0.19: on each drawn row, with V4's cap c = min(4 x sigma_20, 0.20), two
+opens d x (1 + c + (0.20 - c)/3) and d x (1 + c + 2(0.20 - c)/3). Both lie strictly beyond V4's
+cap and strictly inside the outer limit. A row with c >= 0.19 has no such gap wide enough to
+resolve against a tick, so it is skipped for these two plants only, and the skipped rows are
+counted and reported. **This ties the plant to the recommended arm's cap**, which is what H2
+claims about V4. It does not weaken the competing-arm tests: O0 and O1' fill these opens (each is
+below 0.20), so each must still red H2, and V3 misses them, as it should.
+
+**Unchanged:** the arms, the store and legs, the +25% plant, the 2-sigma twins, the sell plant,
+the fail-closed plants, H1 to H4 as stated, the decision rule and the competing arms' named reds.
+**Seeds for run 2:** 1559, 20261224 and one new fresh seed recorded at the run. **Counted trials:**
+run 1 (RED, section 5), its uncounted diagnostic re-read, and run 2.
