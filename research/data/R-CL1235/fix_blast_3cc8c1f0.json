@@ -1,0 +1,36 @@
+{
+ "after": "3cc8c1f0",
+ "after_run": {
+  "rc": 0,
+  "seconds": 5346.6,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5499.8,
+  "stderr_tail": ""
+ },
+ "after_sha": "3cc8c1f0e",
+ "appeared": [],
+ "base": "3cc8c1f0^",
+ "base_sha": "2af2eccb2",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 3cc8c1f0e",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4625.3,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/testing/forward_intake.py",
+  "tests/test_cl1235_drawdown_nonpositive_equity.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 710,
+ "questions_before": 710,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}

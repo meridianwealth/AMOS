@@ -1,0 +1,3 @@
+FIX BLAST 2af2eccb2 -> 3cc8c1f0e, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 4625.3s, after rc=0 5346.6s)
+  code differing from 2af2eccb2: adaptive_apex/testing/forward_intake.py, tests/test_cl1235_drawdown_nonpositive_equity.py
+written: C:\dev\AdaptiveApex\wt-A15\research\data\R-CL1235\fix_blast_3cc8c1f0.json

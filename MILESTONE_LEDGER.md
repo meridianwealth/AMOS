@@ -134678,6 +134678,9 @@ FILES. 3cc8c1f0: `adaptive_apex/testing/forward_intake.py`, `tests/test_cl1235_d
 
 *Dated correction, 2026-12-24 (session A15): the LEFTOVERS tag above is struck and re-written in backticks. `tools/handoff_check.py` check L read the bare trailing `FIXED CL-1235` as untagged: its trailing-tag grammar reads a tag only inside backticks. The claim is unchanged: CL-1235's Where cell names `adaptive_apex/testing/forward_intake.py`, which build 3cc8c1f0 changed. Nothing else moves.*
 
+*Dated note, 2026-12-24 (A15): the blast owed above.* `scripts/fix_blast.py --commit 3cc8c1f0` (2af2eccb2 -> 3cc8c1f0e): 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside; the code differing is the build's two files only (`research/data/R-CL1235/fix_blast.txt`, `research/data/R-CL1235/fix_blast_3cc8c1f0.json`).
+
+
 ## Addendum 2050 — F118 / CL-1149 and CL-1100 BUILT at 1a093b1c: the loop no-op gate GREEN on two seeds with every plant caught, and the hermetic lane passes its four record-and-account tests; CL-1186 recorded as moved to F352 (2026-12-24)
 
 **Context.** Session A4, worktree wt-A4, F118-RELEASE-GATE-CLEARING, after a clear. R-CL1218-1..7 and R-CL1468-3
