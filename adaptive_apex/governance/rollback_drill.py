@@ -52,6 +52,15 @@ SAME_OK, SAME_FAIL = "SAME_OK", "SAME_FAIL"
 OTHER_FAILS, BASE_FAILS = "OTHER_FAILS", "BASE_FAILS"
 MISSING_IN_OTHER, MISSING_IN_BASE = "MISSING_IN_OTHER", "MISSING_IN_BASE"
 
+#: F119 / CL-1302 (R-CL1302-1 RULED by Hussain, addendum 1863, "ys": O3 kept
+#: only as WORDING, research/R-CL1302-1-staged-adoption.md section 3, B3a).
+#: What a shadow pair (`tools/rollback_drill.py run --candidate`) compares and
+#: what it does not read, printed beside its verdict and written in its record,
+#: so an all-clear is never read as evidence it cannot carry: the one adoption
+#: fault on record (M5) exited 0 and would have read SAME_OK on every loop.
+SHADOW_SCOPE = ("exit codes of one pass on a copy; recorded errors and "
+                "cross-loop vocabulary are not read")
+
 
 def ends_well(ended: Optional[str]) -> bool:
     """`path_inventory.InventoryResult.ended`: "exit <code>" or "terminated at budget"."""

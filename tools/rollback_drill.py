@@ -94,8 +94,9 @@ def cmd_run(a) -> int:
         for n, (v, eb, eo) in rows.items():
             print(f"  {n:16s} {v:16s} current {eb!s:22s} candidate {eo}")
         print(f"SHADOW: the candidate fails {len(worse)} loop(s) the current release runs"
-              + (f": {sorted(worse)}" if worse else ""))
+              + (f": {sorted(worse)}" if worse else "") + f" ({D.SHADOW_SCOPE})")   # CL-1302, O3
         _record(live, on, {"kind": "shadow_pair", "current": cur, "candidate": cand,
+                           "scope": D.SHADOW_SCOPE,
                            "rows": {n: list(v) for n, v in rows.items()}})
         return 1 if worse else 0
     if a.with_loops:

@@ -517,3 +517,119 @@ recommendation O5'' or the gate.**
 replicated", and S4-S9 keep their B and C grades. **Nothing in section 2 is NOT USED for want of text.** Nothing
 was asked of amos-assistant, because every source was open-access and has now been read in full. This note does
 not re-run the R1 checker: its record stands as a record of its own fetch.
+
+## 11. The build (2026-12-23, A15; R-CL1302-1 RULED by Hussain 2026-12-22, ledger addendum 1863, "ys")
+
+**What was ruled and is built:** O5'' with its wording, O3's wording on the shadow, adopt unchanged, depending on
+R-CL1248-1. This section is the drill's build leg for CL-1302. Sections 1 to 10 stand as written.
+
+**Route (R4), the claim with its file and quote.** `tools/release.py` line 52: adopt is *"current and previous
+swap. Same mechanism, one word"*. Every loop takes a release at once, and nothing names a post-adopt loop fault
+against the adoption. Step 6 (the ledger) answered: addendum 1863 ruled the shape. The defect claim stands as the
+register row states it. The ruled remedy is attribution after the switch, not a gate before it.
+
+**Check what exists (step 3).** The inventory was run with `--check` for attribution, rollout and canary, and
+returns data canaries only (row CL-1302's own measurement, re-read). The join reuses existing modules and adds no
+new reader:
+- `loop_error.open_error_run` (CL-1248) is the run;
+- `live_root.stamp_row` (CL-244) is the field;
+- `live_root.release_state` is the adopt day, read as `rollback_drill.adopted_on` reads it;
+- `HC.release.rollback` (CL-1303) is the readiness it points at.
+
+**Differential (step 4).**
+- (a) The gap is a missing GATE before the switch (O2, O4). Rejected by sections 1 to 3, with B2a: the fault on
+  record exited 0.
+- (b) The gap is a missing JOIN between a loop's own failure record and the act that changed its code.
+- (c) The gap is creation's rows lacking `release`, so no join is possible for one of three loops (M6).
+
+(b) and (c) are both true and both built. M9's replay separates (a) from (b): the shadow pass is cut at 180 s,
+and M5's trigger came 8 minutes into a live run.
+
+**Gap (step 5, R3).** Missing: a reading that says an open error run is the loop's first error episode on a
+release, and points at the rollback. Today, without it, CL-1248 pages "LOOP RECORDING ITS OWN FAILURE" for the
+fabric's run of 301 cycles since 2026-12-08. The page does not say that the run opened on r20261207-0ba5bb7's
+adoption day, as its second cycle on that release (M9). Creation's ledger has no `release` on any of its 555,881
+rows, measured 2026-12-23.
+
+**Classification (step 6).** No money, venue order, universe or compliance change. No §51 or §46.3 amendment, no
+append-only rewrite and no external send. No NEW NUMBER in a decision path: O5'' is an event key (section 4), and
+it moves no outcome (the census cap is AMBER, attributed or not). Ruled, so not parked.
+
+**Pre-mortem (step 7): assume it failed in a month.**
+- (i) A loop's newest rows lose `release`, and the reading goes silent. The pin
+  `test_pin_every_standing_loop_progress_writer_stamps_the_release` catches a writer that drops it. A NEW loop in
+  `loop_stages.LOOPS` with no writer listed fails the pin.
+- (ii) A release's first episode is unrelated to the release (B5g), and the page misleads. The wording names the
+  first episode, never a cause. This is stated and measured in planted worlds only (D4).
+- (iii) Creation's release span grows, and the backward read slows the alerts poll. Measured below: about 0.2 s
+  at today's rate, and 3.5 s in the worst case of the whole 119 MB.
+- (iv) A release re-adopted after a rollback is named with its newest adopt day. That is correct, because that is
+  when it became current again.
+
+**What was built.**
+- `adaptive_apex/health/loop_error.py`:
+  - `_rows_backward` is the backward reader, now shared, with `open_error_run`'s reads and reading unchanged
+    (pinned by `test_attribute_leaves_the_tail_reading_unchanged` and the CL-1248 tests).
+  - `LoopErrorRun` gains `onset_release`, `newest_release` and `adoption`.
+  - `first_on_release` is O5'' read backward through the onset release's span, stopping at the first row on
+    another release.
+  - `adopted_on` reads the release record. `attribute` sets the adoption. `adoption_line` is the one wording:
+    "first error episode on release X (adopted D); rollback readiness: HC.release.rollback".
+  - `loop_error_runs` attributes each run it returns.
+- `adaptive_apex/alerts/rules.py` `loop_recorded_error`: the page carries the line second. The key is unchanged,
+  so one episode is still one alert.
+- `adaptive_apex/health/loop_stages.py`: `cap_for_recorded_failure` adds the line to its detail, with the
+  outcome unchanged. `grade` attributes the census's run.
+- `scripts/loop_background.py` `mark`: creation's rows are stamped through `live_root.stamp_row`, as the
+  tester's `_progress` is (B5f).
+- `adaptive_apex/governance/rollback_drill.py` `SHADOW_SCOPE`, printed on `tools/rollback_drill.py run
+  --candidate`'s SHADOW line and written into its record: O3 kept as wording (B3a).
+
+**What the mechanism does that the check does not require (R3).**
+- The attribution is computed for every loop, not only the fabric the live replay reads.
+- It names the adopt day from the release record, and says when that record is silent rather than guessing.
+- It points every attributed page and census cap at the rollback readiness check.
+- The shadow's all-clear now carries its own limit wherever it is printed or recorded.
+
+**Contract (step 11, written here: `fix_loop.py` refuses CL rows, "not a live row in the queue", as under
+addenda 1864 and 1984).**
+- WILL GO QUIET: nothing. This is an attribution, not a fix of M5. M5's fault is CL-1155's, fixed at 1973bd47 and
+  not yet on a release.
+- WILL CHANGE by the next alerts poll on this code's release: the fabric's `loop_error` page carries "first error
+  episode on release r20261207-0ba5bb7 (adopted 2026-12-08); rollback readiness: HC.release.rollback".
+- MUST NOT MOVE: the page's key (`loop_error:<loop>:<onset_day>:<onset_offset>`), the census outcomes (AMBER
+  exactly as before), and `open_error_run`'s fields and bytes read.
+- BY: the first release built on or after this commit. A release is Hussain's act, so no date is set here.
+
+**Measured on our stores (step 10), read-only, live root, at 898ae634 plus this build.**
+- `loop_error_runs` finds one open run of RUN_FLOOR or more: the fabric, 301 cycles, onset 2026-12-08 at byte
+  423711, onset and newest release r20261207-0ba5bb7. It is attributed, adopted 2026-12-08, in 0.026 s
+  (`research/data/R-CL1302-1/live_attribution_898ae634.txt`). This is M5, read on the live ledger.
+- Creation's worst case: a backward parse of all 555,881 rows (119,532,763 bytes) takes 3.5 s. The real span is
+  1,125 to 2,595 rows a day since 2026-12-08 (`research/data/R-CL1302-1/worst_case_scan_creation.txt`). It is read
+  only while a run of RUN_FLOOR or more is open.
+
+**Plants and twins (step 12).** `tests/test_cl1302_adopt_attribution.py` was run on 898ae634 before the build:
+15 failed and 3 passed (`research/data/R-CL1302-1/plants_on_head_898ae634.txt`).
+- The 3 that passed are the tester and fabric pins, which already stamp `release`.
+- Every plant failed, and so did the twins, which read fields that did not yet exist.
+- The O3 plant was added after that run. It is RED on 898ae634 by construction, because HEAD's
+  `rollback_drill.py` holds no `SHADOW_SCOPE` (0 occurrences).
+
+After the build: 19 collected and 19 passed. With `tests/test_cl1303_rollback_drill.py` and
+`tests/test_cl1248_loop_recorded_error.py`: 50 collected and 50 passed.
+
+**Simulation (step 13).** The licence is section 9's run 2 GREEN (pre-registration 5b4861f1, gate 128a7d82). The
+build's `first_on_release` is read on the same five shapes the gate planted (M5, a crossing fault, a second
+episode, a first episode after many clean cycles, an earlier crossing run), as unit plants. No figure, threshold
+or policy moves, so no new trial is counted.
+
+**Break-test on the build (step 14).**
+- Reused holdout, hindsight labels, small N per cell and uncounted trials: as section 9 states. No new trial.
+- Cost: measured above.
+- Settled ruling: it re-opens none. It is addendum 1863's ruled shape.
+- Duplicated module: none. It reuses `open_error_run`'s reader, which is now shared, and `stamp_row`.
+
+**Agreement (step 15):** the code (one `current`), the stores (M5 replayed live, attributed) and the ruling (O5''
+with its wording) agree. The one disagreement is the one section 9 carries: the attribution rests on the temporal
+leg alone.

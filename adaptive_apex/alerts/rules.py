@@ -510,20 +510,28 @@ def loop_recorded_error(root: str, *, n: int = STATION_FAILING_N
     from its tail (creation's is 117 MB), and the key names the onset row's
     day and byte offset, which an append never moves, so one episode is one
     alert for the queue's repeat and ack, and a new episode is a new alert.
-    Return codes are not read here (tester_station_failing pages them)."""
+    Return codes are not read here (tester_station_failing pages them).
+
+    F119 / CL-1302 (R-CL1302-1 RULED, addendum 1863): when the run is the
+    loop's first error episode on its onset release (`loop_error.attribute`,
+    O5''), the page carries `loop_error.adoption_line` second: "first error
+    episode on release X (adopted D); rollback readiness: HC.release.rollback",
+    never a cause. The key is unchanged, so one episode is still one alert."""
     from adaptive_apex.health import loop_stages as _LS
     from adaptive_apex.health import loop_error as _RF
     out: List[Candidate] = []
     for r in _RF.loop_error_runs(root, n=n):
         more = f" (+{len(r.fields) - 6} more)" if len(r.fields) > 6 else ""
+        adopt = _RF.adoption_line(r)
         out.append(Candidate(
             P1, f"loop_error:{r.loop}:{r.onset_day}:{r.onset_offset}", r.loop,
             "LOOP RECORDING ITS OWN FAILURE",
             (f"the {r.loop} loop wrote an error onto each of its newest {r.length} "
-             f"cycles (since the cycle of {r.onset_day})",
-             f"fields: {', '.join(r.fields[:6])}{more}",
-             f"newest error: {r.newest_error}",
-             f"the loop's own record: {r.ledger}"),
+             f"cycles (since the cycle of {r.onset_day})",)
+            + ((adopt,) if adopt else ())
+            + (f"fields: {', '.join(r.fields[:6])}{more}",
+               f"newest error: {r.newest_error}",
+               f"the loop's own record: {r.ledger}"),
             r.ledger, _LS.LOOPS[r.loop]["component"][0]))
     return out, []
 

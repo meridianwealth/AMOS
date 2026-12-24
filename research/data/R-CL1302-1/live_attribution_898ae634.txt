@@ -1,0 +1,4 @@
+read-only, live root C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod; 1 open run(s) >= RUN_FLOOR; 0.026s
+fabric 301 2026-12-08 423711 r20261207-0ba5bb7 r20261207-0ba5bb7 131072
+  adoption: Adoption(release='r20261207-0ba5bb7', adopted_on='2026-12-08')
+  line: first error episode on release r20261207-0ba5bb7 (adopted 2026-12-08); rollback readiness: HC.release.rollback

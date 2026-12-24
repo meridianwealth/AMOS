@@ -1,0 +1,80 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+...................................................s.................... [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+............................s........................................... [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+.......................................F................................ [ 99%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+______ test_a_misdated_claim_is_refused_with_the_surviving_commit_named _______
+[gw10] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+ledger = "# MILESTONE_LEDGER.md\n\nAppend-only record of every Stage-1 milestone's verification report, in the\norder completed...y` (`FOLDED_CL_IDS`), vault `05-build/open-items.md` (row CL-1554, 3c7c9605), `MILESTONE_LEDGER.md` (this addendum).\n"
+
+    def test_a_misdated_claim_is_refused_with_the_surviving_commit_named(ledger):
+        """At HEAD the file exists — re-committed by `948fce9` on 2026-10-05 —
+        so a claim dated 2026-10-03 is a claim dated before its code landed. It
+        is refused (crediting a later day's commit would let any later edit stand
+        in for a reverted build) and the refusal names the repair."""
+        v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "992"), ledger)
+>       assert v.state == CLAIMED_NOT_VERIFIED, v.why
+E       AssertionError: scripts/mc_cost_block_symbol_ns.py is held by NO commit — it is in the working tree only, so the work this claim names in it is in no commit and credit from a commit touching its other 0 file(s) would be credit for work that commit does not contain (CL-160). The row and its code go in ONE commit; this is the window before that commit, not a false done
+E       assert 'CLAIMED-UNCOMMITTED' == 'CLAIMED-NOT-VERIFIED'
+E         
+E         \x1b[0m\x1b[91m- CLAIMED-NOT-VERIFIED\x1b[39;49;00m\x1b[90m\x1b[39;49;00m
+E         \x1b[92m+ CLAIMED-UNCOMMITTED\x1b[39;49;00m\x1b[90m\x1b[39;49;00m
+
+tests\test_done_index.py:520: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named
+1 failed, 3263 passed, 2 skipped in 1275.34s (0:21:15)
+focused (test-select-5 direct): 189 test file(s) for 7 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/alerts/rules.py, adaptive_apex/health/loop_error.py, adaptive_apex/health/loop_stages.py, scripts/loop_background.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/alerts/rules.py, adaptive_apex/governance/rollback_drill.py, adaptive_apex/health/loop_error.py, adaptive_apex/health/loop_stages.py, scripts/loop_background.py, tools/rollback_drill.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 45 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 45 collected, 44 passed, 1 failed (sealed, read-only, snapshot 2d2421e8a1a1, 150.1 s)
+  RED BEFORE THIS CHANGE TOO (at 898ae63482b4: failed): tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other: KeyError: 'creation'
+report these as "live lane: N collected, M passed", beside the other count, never inside it

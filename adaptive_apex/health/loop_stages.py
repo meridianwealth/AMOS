@@ -599,15 +599,22 @@ def cap_for_recorded_failure(outcome: str, detail: str, run) -> Tuple[str, str]:
     fabric read GREEN/GREEN with its presence refresh, its one read of
     creation's record, failing on 176 cycles. Which stage a field belongs to is
     not derivable, so the detail says so. Any outcome other than GREEN, and
-    GREEN with no run, is returned unchanged; RED is never produced (R-12)."""
+    GREEN with no run, is returned unchanged; RED is never produced (R-12).
+
+    F119 / CL-1302 (R-CL1302-1 RULED, addendum 1863): an attributed run
+    (`loop_error.attribute`, O5'') adds `loop_error.adoption_line` to the
+    detail; the outcome is the same AMBER, attributed or not."""
     if outcome != "GREEN" or run is None:
         return outcome, detail
+    from . import loop_error as _LE
+    adopt = _LE.adoption_line(run)
     return "AMBER", (
         f"the {run.loop} loop recorded its own failure on each of its newest "
         f"{run.length} cycles (since the cycle of {run.onset_day}; "
         f"{', '.join(run.fields[:6])}) in {run.ledger}: capped by a recorded "
-        f"failure; the stage it belongs to is not located. Read before the "
-        f"cap: {detail}")
+        f"failure; the stage it belongs to is not located"
+        + (f"; {adopt}" if adopt else "")
+        + f". Read before the cap: {detail}")
 
 
 def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
@@ -673,13 +680,14 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
 
         # CL-1248: the loop's own record of failure, read from its tail
         from . import loop_error as _RF   # here: row_integrity imports this module
+        _err_path = os.path.join(repo, LOOPS[loop]["progress"])
         try:
             _err_run = _RF.open_error_run(
-                os.path.join(repo, LOOPS[loop]["progress"]), loop=loop,
-                ledger=LOOPS[loop]["progress"])
+                _err_path, loop=loop, ledger=LOOPS[loop]["progress"])
+            if _err_run is not None and _err_run.length < _RF.RUN_FLOOR:
+                _err_run = None
+            _err_run = _RF.attribute(_err_path, _err_run, root=repo)   # CL-1302
         except OSError:
-            _err_run = None
-        if _err_run is not None and _err_run.length < _RF.RUN_FLOOR:
             _err_run = None
         entry["recorded_failure"] = None if _err_run is None else {
             "length": _err_run.length, "onset_day": _err_run.onset_day,

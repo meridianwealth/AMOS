@@ -2153,7 +2153,13 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
     registration resolves; a mark with no open registration (an
     instrument-level gate mark, a seeded credit) resolves nothing."""
     STATE.mkdir(parents=True, exist_ok=True)
-    row = {"cell": cell, "outcome": outcome}
+    # F119 / CL-1302 (R-CL1302-1 RULED, addendum 1863): creation's rows carry
+    # the release id as the tester's and the fabric's do (CL-244, addendum
+    # 717 ruling 1), so loop_error.attribute joins on a field for all three
+    # loops; None in the working tree. Written FIRST so a later key never
+    # hides it (stamp_row only fills an absent key).
+    from adaptive_apex.governance.live_root import stamp_row
+    row = stamp_row({"cell": cell, "outcome": outcome})
     # F10 / CL-802, pin 8 of G23 CP-RELOOK: EVERY row a relook cell writes
     # carries a distinct KIND, decided here from the key so no mark site
     # can forget it, and a reader counting rows can tell a relook apart.

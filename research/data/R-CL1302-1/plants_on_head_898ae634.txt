@@ -1,0 +1,215 @@
+FFFFFFFFFF.FFFFF..                                                       [100%]
+================================== FAILURES ===================================
+________ test_plant_m5_first_episode_on_the_new_release_is_attributed _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_plant_m5_first_episode_on0')
+
+    def test_plant_m5_first_episode_on_the_new_release_is_attributed(tmp_path):
+        run = _runs(_root(tmp_path, M5))["fabric"]
+>       assert run.onset_release == NEW
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'onset_release'
+
+tests\test_cl1302_adopt_attribution.py:70: AttributeError
+__ test_plant_first_episode_many_clean_cycles_after_the_adopt_is_attributed ___
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_plant_first_episode_many_0')
+
+    def test_plant_first_episode_many_clean_cycles_after_the_adopt_is_attributed(tmp_path):
+        rows = [_clean("2026-12-07", OLD)] + [_clean("2026-12-10", NEW)] * 40 + [_err("2026-12-11", NEW)] * 3
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.adoption is not None and run.adoption.release == NEW
+               ^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'adoption'
+
+tests\test_cl1302_adopt_attribution.py:78: AttributeError
+____________ test_twin_a_fault_crossing_an_adopt_is_not_attributed ____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_a_fault_crossing_an_0')
+
+    def test_twin_a_fault_crossing_an_adopt_is_not_attributed(tmp_path):
+        rows = [_clean("2026-12-06", OLD), _err("2026-12-07", OLD), _err("2026-12-07", OLD),
+                _err("2026-12-08", NEW), _err("2026-12-08", NEW)]
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.onset_release == OLD and run.adoption is None
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'onset_release'
+
+tests\test_cl1302_adopt_attribution.py:85: AttributeError
+_________ test_twin_a_second_episode_on_one_release_is_not_attributed _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_a_second_episode_on_0')
+
+    def test_twin_a_second_episode_on_one_release_is_not_attributed(tmp_path):
+        rows = ([_clean("2026-12-08", NEW)] + [_err("2026-12-09", NEW)] * 3 + [_clean("2026-12-10", NEW)] * 5
+                + [_err("2026-12-11", NEW)] * 3)
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.length == 3 and run.adoption is None
+                                   ^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'adoption'
+
+tests\test_cl1302_adopt_attribution.py:92: AttributeError
+________ test_twin_an_earlier_episode_at_the_start_of_the_file_counts _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_an_earlier_episode_a0')
+
+    def test_twin_an_earlier_episode_at_the_start_of_the_file_counts(tmp_path):
+        rows = [_err("2026-12-08", NEW)] * 3 + [_clean("2026-12-10", NEW)] + [_err("2026-12-11", NEW)] * 3
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.adoption is None
+               ^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'adoption'
+
+tests\test_cl1302_adopt_attribution.py:98: AttributeError
+_____ test_twin_an_earlier_crossing_episode_does_not_take_the_first_place _____
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_an_earlier_crossing_0')
+
+    def test_twin_an_earlier_crossing_episode_does_not_take_the_first_place(tmp_path):
+        # the earlier run began on OLD and crossed into NEW: its onset is not on NEW
+        rows = ([_clean("2026-12-06", OLD), _err("2026-12-07", OLD), _err("2026-12-08", NEW), _clean("2026-12-08", NEW)]
+                + [_err("2026-12-09", NEW)] * 3)
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.adoption is not None and run.adoption.release == NEW
+               ^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'adoption'
+
+tests\test_cl1302_adopt_attribution.py:106: AttributeError
+____________ test_twin_rows_without_a_release_are_never_attributed ____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_rows_without_a_relea0')
+
+    def test_twin_rows_without_a_release_are_never_attributed(tmp_path):
+        rows = [{"cycle_on": "2026-12-08"}] + [{"cycle_on": "2026-12-09", "presence_refresh_error": "x"}] * 3
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.onset_release is None and run.adoption is None
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'onset_release'
+
+tests\test_cl1302_adopt_attribution.py:112: AttributeError
+__ test_twin_a_run_on_an_older_release_than_the_newest_row_is_not_attributed __
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_a_run_on_an_older_re0')
+
+    def test_twin_a_run_on_an_older_release_than_the_newest_row_is_not_attributed(tmp_path):
+        # a run whose onset is on OLD and whose newest row is on NEW is the crossing case; here the onset release
+        # differs from the newest row's by a row the run itself carries, so no release is named
+        rows = [_clean("2026-12-08", OLD)] + [_err("2026-12-09", OLD)] * 2 + [_err("2026-12-09", NEW)]
+        run = _runs(_root(tmp_path, rows))["fabric"]
+>       assert run.newest_release == NEW and run.adoption is None
+               ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'newest_release'
+
+tests\test_cl1302_adopt_attribution.py:120: AttributeError
+_________________ test_adopt_day_unread_is_said_never_guessed _________________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_adopt_day_unread_is_said_0')
+
+    def test_adopt_day_unread_is_said_never_guessed(tmp_path):
+        run = _runs(_root(tmp_path, M5, state=None))["fabric"]
+>       assert run.adoption is not None and run.adoption.adopted_on is None
+               ^^^^^^^^^^^^
+E       AttributeError: 'LoopErrorRun' object has no attribute 'adoption'
+
+tests\test_cl1302_adopt_attribution.py:125: AttributeError
+___ test_plant_the_page_names_the_first_episode_and_the_rollback_readiness ____
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_plant_the_page_names_the_0')
+
+    def test_plant_the_page_names_the_first_episode_and_the_rollback_readiness(tmp_path):
+        cands, _ = rules.loop_recorded_error(str(_root(tmp_path, M5)))
+        (c,) = [c for c in cands if c.source_id == "fabric"] or [None]
+        assert c is not None
+        text = " ".join(c.lines)
+>       assert f"first error episode on release {NEW} (adopted 2026-12-08)" in text
+E       assert 'first error episode on release r20261207-0ba5bb7 (adopted 2026-12-08)' in "the fabric loop wrote an error onto each of its newest 4 cycles (since the cycle of 2026-12-08) fields: presence_refresh_error newest error: SeedingMisuse: unrecognised outcome the loop's own record: data/prospecting/loop_progress.jsonl"
+
+tests\test_cl1302_adopt_attribution.py:135: AssertionError
+______________ test_plant_the_census_cap_names_the_first_episode ______________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_plant_the_census_cap_name0')
+
+    def test_plant_the_census_cap_names_the_first_episode(tmp_path):
+        root = _root(tmp_path, M5)
+>       run = LE.attribute(str(root / FABRIC), LE.open_error_run(str(root / FABRIC), loop="fabric", ledger=FABRIC),
+              ^^^^^^^^^^^^
+                           root=str(root))
+E       AttributeError: module 'adaptive_apex.health.loop_error' has no attribute 'attribute'
+
+tests\test_cl1302_adopt_attribution.py:150: AttributeError
+________ test_twin_the_census_cap_of_an_unattributed_run_is_as_before _________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_twin_the_census_cap_of_an0')
+
+    def test_twin_the_census_cap_of_an_unattributed_run_is_as_before(tmp_path):
+        rows = [{"cycle_on": "2026-12-08"}] + [{"cycle_on": "2026-12-09", "presence_refresh_error": "x"}] * 3
+        root = _root(tmp_path, rows)
+>       run = LE.attribute(str(root / FABRIC), LE.open_error_run(str(root / FABRIC), loop="fabric", ledger=FABRIC),
+              ^^^^^^^^^^^^
+                           root=str(root))
+E       AttributeError: module 'adaptive_apex.health.loop_error' has no attribute 'attribute'
+
+tests\test_cl1302_adopt_attribution.py:161: AttributeError
+______________ test_attribute_leaves_the_tail_reading_unchanged _______________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_attribute_leaves_the_tail0')
+
+    def test_attribute_leaves_the_tail_reading_unchanged(tmp_path):
+        root = _root(tmp_path, M5)
+        plain = LE.open_error_run(str(root / FABRIC), loop="fabric", ledger=FABRIC)
+>       full = LE.attribute(str(root / FABRIC), plain, root=str(root))
+               ^^^^^^^^^^^^
+E       AttributeError: module 'adaptive_apex.health.loop_error' has no attribute 'attribute'
+
+tests\test_cl1302_adopt_attribution.py:170: AttributeError
+_____________ test_plant_creation_progress_rows_carry_the_release _____________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-jsxs_3da/ptw6l0843m/pytest-of-info/pytest-0/test_plant_creation_progress_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002379F8769E0>
+
+    def test_plant_creation_progress_rows_carry_the_release(tmp_path, monkeypatch):
+        bg = _script("loop_background.py")
+        monkeypatch.setattr(bg, "STATE", tmp_path)
+        monkeypatch.setattr(bg, "PROGRESS", tmp_path / "bg_progress.jsonl")
+        monkeypatch.setattr(bg, "_PRED_SEAM", None)
+        bg.mark("X.CC", "gate: stale")
+        (row,) = [json.loads(l) for l in (tmp_path / "bg_progress.jsonl").read_text(encoding="utf-8").splitlines()]
+>       assert "release" in row            # None in the working tree, the release id under a release
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'release' in {'cell': 'X.CC', 'outcome': 'gate: stale', 'run_id': 'bg-20261223T231252Z-10676', 'seq': 1, ...}
+
+tests\test_cl1302_adopt_attribution.py:190: AssertionError
+__ test_pin_every_standing_loop_progress_writer_stamps_the_release[creation] __
+
+loop = 'creation'
+
+    @pytest.mark.parametrize("loop", sorted(LS.LOOPS))
+    def test_pin_every_standing_loop_progress_writer_stamps_the_release(loop):
+        assert loop in PROGRESS_WRITERS, f"{loop} is a standing loop with no progress writer listed here"
+        script, name = PROGRESS_WRITERS[loop]
+        tree = ast.parse((REPO / script).read_text(encoding="utf-8"))
+        fns = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == name]
+        assert fns, f"{script}::{name} not found"
+>       assert all(_writes_release(f) for f in fns), f"{script}::{name} writes a progress row without `release`"
+E       AssertionError: scripts/loop_background.py::mark writes a progress row without `release`
+E       assert False
+E        +  where False = all(<generator object test_pin_every_standing_loop_progress_writer_stamps_the_release.<locals>.<genexpr> at 0x000002379FC43140>)
+
+tests\test_cl1302_adopt_attribution.py:214: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1302_adopt_attribution.py::test_plant_m5_first_episode_on_the_new_release_is_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_plant_first_episode_many_clean_cycles_after_the_adopt_is_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_a_fault_crossing_an_adopt_is_not_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_a_second_episode_on_one_release_is_not_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_an_earlier_episode_at_the_start_of_the_file_counts
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_an_earlier_crossing_episode_does_not_take_the_first_place
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_rows_without_a_release_are_never_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_a_run_on_an_older_release_than_the_newest_row_is_not_attributed
+FAILED tests/test_cl1302_adopt_attribution.py::test_adopt_day_unread_is_said_never_guessed
+FAILED tests/test_cl1302_adopt_attribution.py::test_plant_the_page_names_the_first_episode_and_the_rollback_readiness
+FAILED tests/test_cl1302_adopt_attribution.py::test_plant_the_census_cap_names_the_first_episode
+FAILED tests/test_cl1302_adopt_attribution.py::test_twin_the_census_cap_of_an_unattributed_run_is_as_before
+FAILED tests/test_cl1302_adopt_attribution.py::test_attribute_leaves_the_tail_reading_unchanged
+FAILED tests/test_cl1302_adopt_attribution.py::test_plant_creation_progress_rows_carry_the_release
+FAILED tests/test_cl1302_adopt_attribution.py::test_pin_every_standing_loop_progress_writer_stamps_the_release[creation]
+15 failed, 3 passed in 2.31s
