@@ -11,6 +11,8 @@ score the shipped selector. It is a repair of a ruled check (§46.3's route), ne
 
 **Four-step: step 2 of 4**
 
+**Four-step: step 3 of 4**
+
 Companion: `research/R-CL1659-1660-selector-gate-records.md` (the build that wrote the record this reads).
 
 ## 1. Step 1 — each option broken ALONE on our stores
@@ -85,3 +87,47 @@ Machalica) or by whether the failing test executed the changed code (DeFlaker).
 
 **Not covered by any source:** recall scored on co-change events; Python file-dependency selection. Every RTS
 source is Java or a build graph. **Graded leg: decide on A** (Luo, Ekstazi, DeFlaker), let the industrial pair shape.
+
+## 3. Step 3 — options refined, and the recommendation
+
+Steps 1 and 2 agree on the variable (is the failure tied to the change) and disagree with every option of step 1,
+none of which reads it. Refined:
+
+- **O5 — score on co-change events plus the nightly events that REPRODUCE, and freeze the event set in the record.**
+  For each nightly (c0, c1, test) event, extract both trees clean (as `replay_one` does), seal the live stores
+  (`AMOS_NO_LIVE_CLAUDE`, the sealed lane's environment), and run the test in a FRESH process at c0 and at c1,
+  interleaved c0, c1, c0, c1, c0, c1 so an infrastructure bulk cannot sit on one commit (Gruber §III-D2). The
+  event counts if it fails all 3 runs at c1 and passes all 3 at c0. **3 is chosen from Gruber §IV-C** ("For OD
+  flakiness, 3 reruns are needed"; 1 for NOD); it is not tuned on our data. Every event that does NOT reproduce is
+  written into the record with its runs, never silently dropped, so a real bug hidden behind flakiness (Luo F.12)
+  stays visible to a reader. The record pins the nightly pairs it read (commits and the chain's digest), so the
+  same version replays the same verdict (what O3 alone could not give).
+- **O2' — co-change only, with the nightly stream read beside as a REPORT** (its misses listed, never pooled). It
+  passes today (0.956, lower 0.931) and needs nothing built, but it throws away the one input that sees a failure
+  not edited in the same commit (step 1), and the literature does not support discarding confirmed failures.
+- **O1 — keep the rule as ruled and ship `all`.** Step 1 shows the verdict moves with a growing store on events no
+  diff selector can reach (a one-note pair, 7 missed); Machalica §VI-C measured exactly this inflation. Shipping
+  `all` would raise every close's median selected fraction from 0.20 to 0.77 on that evidence.
+
+**Break-test of O5 (the seven items):**
+- reused holdout: the co-change set is the same 200 commits from `e9d17888` every version has used; no new tuning
+  is done on it. Holds.
+- hindsight labels: "reproduces" is decided by reruns fixed before they run, not by which events the selector
+  missed. Holds only if every nightly event is rerun, hit or miss; the gate will plant that.
+- small N per cell: after filtering, the nightly cell may be small (117 events, maybe far fewer reproduce); the
+  bar is applied to the POOLED set as ruled, and the record states the nightly cell's own n. Stated, not fixed.
+- uncounted trials: this note counts one design (O5) and the four filters of step 1 as trials already run; none
+  is adopted.
+- cost differences: roughly 117 events x 6 runs of one test file each, minutes; `--replay` is already a long mode.
+- a settled ruling it re-opens: **yes** — it amends the population of CL-554's ruled replay (R-SUITE-TIME §4,
+  ae245438). That is why this is an ask, by §46.3's route, and not a build.
+- an existing module it duplicates: `adaptive_apex/governance/sealed_suite.py` is the sealed run; O5 must CALL it
+  rather than re-implement sealing.
+- also from step 2: tests that read git history (`test_cl616_szz_challenges`) cannot reproduce on an extracted tree
+  with no `.git`; they will pass at neither commit or fail at both, and will not count. No diff selector reaches
+  them either; the record lists them by name.
+
+**RECOMMENDATION: O5**, because it is the only option that scores the selector on failures the change caused,
+which is what the ruled bar measures, while keeping and showing every failure it does not count. **Until he rules:
+nothing changes** — `test_select.ARM` stays `tests`, `handoff_check.REGEX_RETIRED` stays True, and the CL-554 gate
+reads RED on the record committed with this row, which is the honest reading of the rule as ruled.
