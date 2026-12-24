@@ -471,11 +471,15 @@ def correct(rec: Records, *, judge: Optional[Callable] = None
             ) -> Tuple[str, str, str]:
     k = construction_cases(judge)
     if rec.verdicts is None:
+        # F20 / CL-1657 (2026-12-24, session A11): a SKIPPED names its input,
+        # in the words the file's other three skips use, so the suite's
+        # no-unnamed-skip contract and any reader of the receipt see a
+        # wait, not a silent skip. The construction-case result is kept.
         f = list(k)
         detail = (f"{N_CONSTRUCTION_CASES} construction cases: "
                   f"{'all agree with the ruled table' if not k else f'{len(k)} disagree'}"
-                  "; the verdict ledger is absent, so the trace and the "
-                  "records cannot be read")
+                  f"; UNMEASURED — waiting on: verdict ledger ({TELEMETRY} "
+                  "absent), so the trace and the records cannot be read")
         out = RED if k else SKIPPED
         return out, (detail if not k else _say(f, detail)), "store=absent"
     t = trace_findings(rec.verdicts)

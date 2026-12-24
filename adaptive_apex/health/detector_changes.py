@@ -1491,6 +1491,29 @@ CHANGES: Tuple[Registered, ...] = (
                                     "release carrying the replay job writes it"),
         can_shadow=True),
     Registered(
+        _c("CL-1653", "quarterly kill drill ungraded",
+           "CL-1653: MX-08's kill drill rows (data/health/adversarial_runs.jsonl) "
+           "were written by the nightly's hook (CL-1301) and only printed; the "
+           "drill went unrun 2026-09-16 to 2026-12-24 (due 2026-12-15) unseen",
+           "HC.drill.kill_quarterly: the newest kill_drill row graded by "
+           "scheduled_drills' one due rule after tonight's hook; RED on a "
+           "non-PASS or a failed or unrecorded leg, AMBER when owed (overdue, "
+           "none on record, store absent, date unreadable)"),
+        ("HC.drill.kill_quarterly",), (), 0,
+        (True, "the live store replayed as of 2026-12-15 and 2026-12-23 "
+               "(rows through each day) reads AMBER, due 2026-12-15 "
+               "(research/cl1653/replay_cl1301_lapse.json)"),
+        (True, "the live store of 2026-12-24 (KD-2026-12-24-SHADOW, PASS) "
+               "reads GREEN, next due 2027-03-24; 2026-12-14 as of then GREEN"),
+        (True, "one receipt a night, in shadow until adopted; quiet between "
+               "drills, ends the night a passing drill lands"),
+        adjacent_by_hand=(True, "failed leg, missing leg, unreadable date, "
+                                "no drill, store absent and the due-day "
+                                "boundary, tests/test_cl1653_kill_drill_reading.py"),
+        prospective_by_hand=(False, "the next drill is due 2027-03-24 - shadow "
+                                    "until a live due day is graded"),
+        can_shadow=True),
+    Registered(
         _c("CL-1551", "declared landing exception never ends",
            "CL-1551 / CL-1518: R-24 (c) admits a research note missing a leg "
            "when it declares an exception (CL-863 four-step line, CL-1518 "

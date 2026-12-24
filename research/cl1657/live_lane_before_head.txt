@@ -1,0 +1,7 @@
+E               AssertionError: Q41.C1 skipped without naming its input: 10 construction cases: all agree with the ruled table; the verdict ledger is absent, so the trace and the records cannot be read
+E               assert ('waiting on' in '10 construction cases: all agree with the ruled table; the verdict ledger is absent, so the trace and the records cannot be read' or 'UNMEASURED' in '10 construction cases: all agree with the ruled table; the verdict ledger is absent, so the trace and the records cannot be read')
+E       AssertionError: ['Q41.C1']
+E       assert 1 == 0
+E       assert 1 == 0
+E       assert 1 == 0
+4 failed in 3.27s

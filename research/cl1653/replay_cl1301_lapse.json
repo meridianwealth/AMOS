@@ -1,0 +1,20 @@
+{
+ "kill_drill_rows": [
+  "KD-2026-09-16-SHADOW",
+  "KD-2026-12-24-SHADOW"
+ ],
+ "replay_store_as_of_day": {
+  "2026-12-14": [
+   "GREEN",
+   "the newest kill drill KD-2026-09-16-SHADOW (SHADOW, 2026-09-16) passed all 4 legs; next due 2026-12-15 (every 90 days, MX-08 quarterly)"
+  ],
+  "2026-12-15": [
+   "AMBER",
+   "the kill drill is overdue: last KD-2026-09-16-SHADOW (SHADOW, 2026-09-16) PASS, due 2026-12-15, 0 day(s) past it after tonight's hook"
+  ],
+  "2026-12-23": [
+   "AMBER",
+   "the kill drill is overdue: last KD-2026-09-16-SHADOW (SHADOW, 2026-09-16) PASS, due 2026-12-15, 8 day(s) past it after tonight's hook"
+  ]
+ }
+}

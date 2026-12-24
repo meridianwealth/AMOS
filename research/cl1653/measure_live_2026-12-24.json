@@ -1,0 +1,21 @@
+{
+ "store": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod/data/health/adversarial_runs.jsonl",
+ "read_on": {
+  "2026-12-14": [
+   "GREEN",
+   "the newest kill drill KD-2026-12-24-SHADOW (SHADOW, 2026-12-24) passed all 4 legs; next due 2027-03-24 (every 90 days, MX-08 quarterly)"
+  ],
+  "2026-12-23": [
+   "GREEN",
+   "the newest kill drill KD-2026-12-24-SHADOW (SHADOW, 2026-12-24) passed all 4 legs; next due 2027-03-24 (every 90 days, MX-08 quarterly)"
+  ],
+  "2026-12-24": [
+   "GREEN",
+   "the newest kill drill KD-2026-12-24-SHADOW (SHADOW, 2026-12-24) passed all 4 legs; next due 2027-03-24 (every 90 days, MX-08 quarterly)"
+  ],
+  "2027-03-24": [
+   "AMBER",
+   "the kill drill is overdue: last KD-2026-12-24-SHADOW (SHADOW, 2026-12-24) PASS, due 2027-03-24, 0 day(s) past it after tonight's hook"
+  ]
+ }
+}

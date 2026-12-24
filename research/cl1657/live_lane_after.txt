@@ -1,0 +1,7 @@
+E       AssertionError: {'amber': 4, 'evaluated': 43, 'green': 37, 'measuring_or_waiting': 158, ...}
+E       assert 43 >= 50
+E       AssertionError: {'amber': 4, 'evaluated': 43, 'green': 37, 'measuring_or_waiting': 158, ...}
+E       assert 43 >= 65
+E       AssertionError: ['Q1.A1', 'Q1.C1', 'Q1.C2', 'Q1.G1', 'Q1.P1', 'Q11.A1', ...]
+E       assert ['Q1.A1', 'Q1...'Q11.A1', ...] == []
+3 failed, 1 passed in 3.07s

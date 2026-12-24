@@ -111,6 +111,8 @@ REGISTERED_ON: Dict[str, str] = {
     "HC.research.declared_exceptions": "2026-12-22",  # CL-1551
     # F01 (session A12, 2026-12-24): registered in detector_changes by the CL-1671 build commit that day
     "HC.replay.judged_rows": "2026-12-24",           # CL-1671
+    # F20 (session A11, 2026-12-24): registered in detector_changes by the CL-1653 build commit that day
+    "HC.drill.kill_quarterly": "2026-12-24",         # CL-1653
 }
 
 #: A shadowed would-be alarm, as the nightly caps it (`run_health_checker`, `ruled_behaviour.receipt_from`).

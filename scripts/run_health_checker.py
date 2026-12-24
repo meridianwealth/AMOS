@@ -1173,6 +1173,21 @@ def main() -> int:
     from adaptive_apex.health.scheduled_drills import run_nightly_hooks
     for _line in run_nightly_hooks(run_on, "."):
         print(_line)
+    # F20 / CL-1653 (2026-12-24, session A11): the lines above were printed
+    # and nothing graded them; HC.drill.kill_quarterly reads the drill STORE
+    # after the hook had its chance (overdue AMBER, a failed leg RED). Born in
+    # shadow (H68). Guarded: a reader fault is its own ERROR receipt.
+    try:
+        from adaptive_apex.health.kill_drill_reading import kill_drill_receipt
+        receipts.append(kill_drill_receipt(
+            run_on, ".", shadow="HC.drill.kill_quarterly" in in_shadow))
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="ALIVE", component_no=46,
+            component_label="Kill switches & stop-outs",
+            question_id="HC.drill.kill_quarterly", outcome="ERROR", seed=None,
+            inputs_note="kill_drill_reading raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
     from adaptive_apex.health.full_assurance import run_full_assurance
     cap_report = run_full_assurance(run_on, night_receipts=receipts, effective=_eff,
                                     freeze_board=_board)

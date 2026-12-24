@@ -1,0 +1,6 @@
+E       assert ('waiting on' in '10 construction cases: all agree with the ruled table; the verdict ledger is absent, so the trace and the records cannot be read')
+
+tests\test_cl1657_q41_named_skip.py:24: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1657_q41_named_skip.py::test_cl1657_plant_absent_ledger_skip_names_its_input
+1 failed, 2 passed in 1.90s

@@ -32,6 +32,12 @@ production environment"). It reads no clock: `run_on` is threaded (S8). It
 grades nothing and adds no health question: a drill that stops firing again
 is visible on this line and the L calendar, not on a receipt (stated as a
 LEFTOVER of CL-1301).
+
+*Dated note, 2026-12-24 (F20 / CL-1653, session A11):* that LEFTOVER is
+built. `adaptive_apex/health/kill_drill_reading.py` grades the drill store as
+HC.drill.kill_quarterly (component 46), appended by the nightly after these
+hooks; this module still grades nothing, and its due rule is shared through
+`drill_due_from`.
 """
 from __future__ import annotations
 
@@ -74,7 +80,13 @@ def drill_due(root: str, run_on: str) -> dict:
     """{'due', 'last', 'next_due'}: due on the QUARTER_DAYS-th day after the
     newest drill; due at once with none on record or an unreadable date."""
     row = last_drill(root)
-    last = row.get("run_on") if row else None
+    return drill_due_from(row.get("run_on") if row else None, run_on)
+
+
+def drill_due_from(last: Optional[str], run_on: str) -> dict:
+    """The due rule on a drill date already read (F20 / CL-1653: the health
+    receipt `kill_drill_reading` grades the same row the hook read, by this
+    one rule, never a copy of it)."""
     if last is None:
         return {"due": True, "last": None, "next_due": None}
     try:
