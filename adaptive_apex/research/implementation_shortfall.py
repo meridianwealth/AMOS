@@ -37,6 +37,21 @@ this module reports the unadjusted figure and says which it gave.
 R1 — BASIS: **primary source cited**, Perold's four-component decomposition
 and the market-adjusted refinement.
 
+THE ORDER'S SIDE (F289 / CL-1234, 2026-12-24)
+=============================================
+Every part is a COST, adverse positive, on BOTH sides: each price move is
+multiplied by the side's sign, +1 for a buy and -1 for a sell. Perold's
+shortfall is the paper portfolio's P&L minus the real one's, and a sell's
+P&L runs the other way to a buy's, so a sell that fills BELOW its decision
+price, or misses a market that then FALLS, has paid, not gained. Before this
+the class had no side and read every order as a buy: the register's OMS16
+sell fixture (sell 100, decision 100, 60 filled at 99, horizon 97) read
+-180 bps where its cost is +180. The side is REQUIRED and never defaulted --
+a default of "buy" is exactly the defect -- and is the estate's convention
+already (`t2_live_gate.shortfall_vs_twin`, `exchange_rate_wire.
+realised_fill_cost`: `sgn = 1 if side == "buy" else -1`). Research
+`research/R-CL1234-shortfall-side.md`.
+
 DETERMINISM
 ===========
 Pure arithmetic over supplied prices and quantities. No clock, no randomness.
@@ -49,6 +64,9 @@ from typing import Optional
 
 #: Basis points per unit of relative price move.
 BPS = 10_000.0
+
+#: The two sides an order has; anything else is refused (CL-1234).
+SIDES = ("buy", "sell")
 
 
 class ShortfallMisuse(Exception):
@@ -67,14 +85,27 @@ class ImplementationShortfall:
     final_price: float
     explicit_cost_bps: float
     modelled_cost_bps: float
+    side: str
     benchmark_return: Optional[float] = None
 
-    # ── the four components, all in bps of decision notional ──
+    def __post_init__(self):
+        if self.side not in SIDES:
+            raise ShortfallMisuse(
+                f"side must be one of {SIDES}, not {self.side!r}: a price move "
+                "is a cost to a buy and a gain to a sell, so a shortfall with "
+                "no side has no sign (CL-1234)")
+
+    @property
+    def _sign(self) -> float:
+        """+1 for a buy, -1 for a sell: every part reads adverse positive."""
+        return 1.0 if self.side == "buy" else -1.0
+
+    # ── the four components, all in bps of decision notional, adverse positive ──
 
     @property
     def delay_bps(self) -> float:
         """Price moved between DECIDING and the order arriving."""
-        return ((self.arrival_price - self.decision_price)
+        return (self._sign * (self.arrival_price - self.decision_price)
                 / self.decision_price * BPS * self._fill_share)
 
     @property
@@ -82,7 +113,7 @@ class ImplementationShortfall:
         """Spread and impact on what DID execute — arrival to fill."""
         if self.filled_quantity <= 0:
             return 0.0
-        return ((self.average_fill_price - self.arrival_price)
+        return (self._sign * (self.average_fill_price - self.arrival_price)
                 / self.decision_price * BPS * self._fill_share)
 
     @property
@@ -101,7 +132,7 @@ class ImplementationShortfall:
         """
         if self._miss_share <= 0:
             return 0.0
-        return ((self.final_price - self.decision_price)
+        return (self._sign * (self.final_price - self.decision_price)
                 / self.decision_price * BPS * self._miss_share)
 
     @property
@@ -128,10 +159,13 @@ class ImplementationShortfall:
 
         None where no benchmark was supplied — reported as unavailable rather
         than silently returning the unadjusted number under an adjusted name.
+        The market's move is stripped in the ORDER's direction (CL-1234): a
+        market that rose costs a buy and pays a sell, so the adjustment is the
+        side's sign times the benchmark return.
         """
         if self.benchmark_return is None:
             return None
-        return self.total_bps - self.benchmark_return * BPS
+        return self.total_bps - self._sign * self.benchmark_return * BPS
 
     @property
     def fill_rate(self) -> float:
@@ -150,7 +184,7 @@ class ImplementationShortfall:
     def summary(self) -> str:
         adj = self.market_adjusted_total_bps
         return (
-            f"IS={self.total_bps:+.1f}bp "
+            f"{self.side} IS={self.total_bps:+.1f}bp "
             f"(delay {self.delay_bps:+.1f} · implicit {self.implicit_bps:+.1f} "
             f"· explicit {self.explicit_bps:+.1f} · opportunity "
             f"{self.opportunity_bps:+.1f}) · fill {self.fill_rate:.0%} · "
@@ -192,6 +226,9 @@ def from_simulated_fill(fill, *, intended_quantity: float,
     reference = float(getattr(fill, "reference_price"))
     filled = float(getattr(fill, "quantity"))
     shortfall = measure(
+        # CL-1234: the fill's own side (`SimulatedFill.side`); a fill that
+        # carries none is refused by `measure`, never read as a buy.
+        side=getattr(fill, "side", None),
         decision_price=reference,
         # The simulator has no separate arrival: decision and arrival are the
         # same instant BY CONSTRUCTION, which is why delay reads zero.
@@ -215,14 +252,23 @@ def measure(*, decision_price: float, arrival_price: float,
             average_fill_price: Optional[float], intended_quantity: float,
             filled_quantity: float, final_price: float,
             explicit_cost_bps: float, modelled_cost_bps: float,
-            benchmark_return: Optional[float] = None
-            ) -> ImplementationShortfall:
+            benchmark_return: Optional[float] = None,
+            side: Optional[str] = None) -> ImplementationShortfall:
     """Decompose one order's shortfall.
 
     `average_fill_price` may be None where nothing filled — the opportunity
     component is then the WHOLE shortfall, which is the case a subtraction
     reports as costless.
+
+    `side` ("buy" or "sell") is REQUIRED (CL-1234). It is keyword-optional in
+    the signature only so that its absence is refused with a named
+    `ShortfallMisuse` rather than a bare TypeError; it is never defaulted.
     """
+    if side not in SIDES:
+        raise ShortfallMisuse(
+            f"side must be one of {SIDES}, not {side!r}: a shortfall with no "
+            "side has no sign, and reading it as a buy ranks every sell "
+            "backwards (CL-1234)")
     for name, value in (("decision_price", decision_price),
                         ("arrival_price", arrival_price),
                         ("final_price", final_price)):
@@ -256,4 +302,5 @@ def measure(*, decision_price: float, arrival_price: float,
         final_price=float(final_price),
         explicit_cost_bps=float(explicit_cost_bps),
         modelled_cost_bps=float(modelled_cost_bps),
+        side=side,
         benchmark_return=benchmark_return)

@@ -201,6 +201,7 @@ class _Fill:
         self.reference_price = reference_price
         self.price = price
         self.quantity = quantity
+        self.side = "buy"   # F289 / CL-1234: `SimulatedFill.side`, read by the measure
 
 
 def test_a_simulated_fill_is_measurable_and_carries_its_caveats():

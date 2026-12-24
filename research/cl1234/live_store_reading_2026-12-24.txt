@@ -1,0 +1,2 @@
+trade rows 89 {"derived from the paper twin's construction": 78, 'recorded on cost': 11} {'buy': 66, 'sell': 23}
+sum delay raw +4380.4 bps, signed cost -1552.8 bps; sells raw +2966.6 signed -2966.6

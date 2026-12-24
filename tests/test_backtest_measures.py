@@ -277,7 +277,8 @@ def _order(**kw):
     base = dict(decision_price=100.0, arrival_price=100.0,
                 average_fill_price=100.0, intended_quantity=1000.0,
                 filled_quantity=1000.0, final_price=100.0,
-                explicit_cost_bps=5.0, modelled_cost_bps=5.0)
+                explicit_cost_bps=5.0, modelled_cost_bps=5.0,
+                side="buy")   # F289 / CL-1234: a shortfall carries its order's side
     base.update(kw)
     return isf.measure(**base)
 
@@ -306,7 +307,7 @@ def test_the_opportunity_cost_of_an_unfilled_order_is_visible():
     none = isf.measure(
         decision_price=100.0, arrival_price=100.0, average_fill_price=None,
         intended_quantity=1000.0, filled_quantity=0.0, final_price=110.0,
-        explicit_cost_bps=5.0, modelled_cost_bps=5.0)
+        explicit_cost_bps=5.0, modelled_cost_bps=5.0, side="buy")
     assert none.implicit_bps == 0.0 and none.explicit_bps == 0.0
     assert none.opportunity_bps == pytest.approx(1000.0)
 
@@ -349,7 +350,7 @@ def test_the_unanswerable_is_refused():
         isf.measure(
             decision_price=100.0, arrival_price=100.0, average_fill_price=None,
             intended_quantity=100.0, filled_quantity=50.0, final_price=100.0,
-            explicit_cost_bps=1.0, modelled_cost_bps=1.0)
+            explicit_cost_bps=1.0, modelled_cost_bps=1.0, side="buy")
 
 
 # ═══════════════════════════════════════════ regime-conditional

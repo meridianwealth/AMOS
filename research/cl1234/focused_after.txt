@@ -1,0 +1,116 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  3%]
+........F............................................................... [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+...................................x............x....................... [ 30%]
+......................................................F................. [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+...............................................F........................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+................................................                         [100%]
+================================== FAILURES ===================================
+_____ test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory _____
+[gw4] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory():
+        """Section 39's "source" is more than adaptive_apex/ (CL-1359): the loops
+        run scripts/ too (scripts/t1_paper_run.py is the tester's). Frozen as T1b
+        is: may shrink, never grow."""
+        found = _scan_cost_rates(_t1_scope_files()["scripts"])
+        new_files, grown = _inventory_breaches(found, _KNOWN_COST_RATES_IN_SCRIPTS)
+>       assert not new_files, (
+            f"cost rate written in a script the inventory does not list: {new_files}. "
+            "Read it from the registry, or list the file in "
+            "_KNOWN_COST_RATES_IN_SCRIPTS with the reason it is not a second source")
+E       AssertionError: cost rate written in a script the inventory does not list: ['scripts/mc_cl1234_shortfall_side.py']. Read it from the registry, or list the file in _KNOWN_COST_RATES_IN_SCRIPTS with the reason it is not a second source
+E       assert not ['scripts/mc_cl1234_shortfall_side.py']
+
+tests\test_cost_registry_conformance.py:440: AssertionError
+_ test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only _
+[gw3] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only():
+        unpinned = []
+        for p in sorted((REPO / "scripts").glob("mc_*.py")):
+            text = p.read_text(encoding="utf-8")
+            if not _FORWARD.search(text) or _PINS.search(text):
+                continue
+            if p.stem in PRICE_ONLY:
+                assert not any(f in text for f in fs.AUX_FED_FAMILIES), (
+                    f"{p.stem} is declared price-only but names an aux-fed family")
+                continue
+            unpinned.append(p.stem)
+>       assert unpinned == [], (
+            "these gates reach the forward leg without t0_parity.hermetic_aux and are "
+            f"not declared price-only: {unpinned}")
+E       AssertionError: these gates reach the forward leg without t0_parity.hermetic_aux and are not declared price-only: ['mc_cl1559_2_entries']
+E       assert ['mc_cl1559_2_entries'] == []
+E         
+E         Left contains one more item: 'mc_cl1559_2_entries'
+E         Use -v to get more diff
+
+tests\test_cl699_hermetic_aux.py:234: AssertionError
+_____ test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand _____
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+
+    def test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand():
+        offenders, used = [], set()
+        for rel, p in _census_files():
+            try:
+                src = p.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if VAULT_DIR_NAME not in src and not any(s in src for s in SETTINGS):
+                continue
+            for line, v in hand_spellings(src):
+                if (rel, v) in EXEMPT:
+                    used.add((rel, v))
+                    continue
+                offenders.append(f"{rel}:{line} {v!r}")
+>       assert offenders == [], (
+            "a vault path or setting spelled by hand - route it through "
+            "adaptive_apex/governance/vault_path.py (vault_root / vault_file):\n  "
+            + "\n  ".join(offenders))
+E       AssertionError: a vault path or setting spelled by hand - route it through adaptive_apex/governance/vault_path.py (vault_root / vault_file):
+E           adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:27 'AMOS-vault'
+E           tests/test_cl1680_claim_path_spelling.py:30 'AMOS_VAULT'
+E           tests/test_cl1680_claim_path_spelling.py:31 'APEX_VAULT_ROOT'
+E       assert ["adaptive_ap..._VAULT_ROOT'"] == []
+E         
+E         Left contains 4 more items, first extra item: "adaptive_apex/governance/fold_claims.py:152 'AMOS_VAULT'"
+E         Use -v to get more diff
+
+tests\test_vault_path.py:233: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cost_registry_conformance.py::test_t1c_cost_rates_in_scripts_and_tools_match_the_frozen_inventory
+FAILED tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only
+FAILED tests/test_vault_path.py::test_census_no_reader_spells_the_vault_or_reads_its_setting_by_hand
+3 failed, 1915 passed, 2 xfailed in 1034.63s (0:17:14)
+focused (test-select-5 direct, with scanners): 123 test file(s) for 7 changed path(s)
+  loop census added (CL-706, 24e394f9): adaptive_apex/research/implementation_shortfall.py, adaptive_apex/testing/t1_paper.py, adaptive_apex/testing/telemetry_store.py in a standing loop's reach
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/research/implementation_shortfall.py, adaptive_apex/testing/t1_paper.py, adaptive_apex/testing/telemetry_store.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+live lane: 7 live-state test(s) of this set were deselected by this tree's lane; running them read-only in the sealed live lane on a snapshot of this tree (about a minute to export)
+live lane: 7 collected, 7 passed (sealed, read-only, snapshot bfd52cb1b5f0, 17.0 s)
+report these as "live lane: N collected, M passed", beside the other count, never inside it

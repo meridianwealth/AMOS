@@ -534,6 +534,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                 stage="T1", decision_price=closes.get(decision_d, px),
                 order_route="paper-pessimistic-v1",
+                side="buy",  # F289 / CL-1234: the order's side, so the raw delay can be signed
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
                 shortfall={
                     "delay": (px / closes.get(decision_d, px) - 1) * 1e4,
@@ -562,6 +563,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
                 telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                 stage="T1", decision_price=prev_px,
                 order_route="paper-pessimistic-v1",
+                side="sell",  # F289 / CL-1234: the order's side, so the raw delay can be signed
                 fills=[{"px": fill, "qty": 1.0, "date": d}],
                 shortfall={
                     "delay": (px / prev_px - 1) * 1e4,
@@ -749,6 +751,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-v1",
+                    side="buy",  # F289 / CL-1234: the order's side, so the raw delay can be signed
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,
@@ -777,6 +780,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                     telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-v1",
+                    side="sell",  # F289 / CL-1234: the order's side, so the raw delay can be signed
                     fills=[{"px": fill, "qty": 1.0, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,
@@ -949,6 +953,7 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
                     telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=prev_px,
                     order_route="paper-pessimistic-averaged-v1",
+                    side=side,  # F289 / CL-1234: the order's side, so the raw delay can be signed
                     fills=[{"px": fill, "qty": qty, "date": d}],
                     shortfall={
                         "delay": (px / prev_px - 1) * 1e4,
@@ -1074,6 +1079,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                     telemetry_path, strategy_id=strategy_id, scored_series=series_tag, decided_on=d,
                     stage="T1", decision_price=dpx,
                     order_route="paper-pessimistic-averaged-v1",
+                    side=side,  # F289 / CL-1234: the order's side, so the raw delay can be signed
                     fills=[{"px": fill, "qty": qty, "date": d}],
                     shortfall={
                         "delay": (px / dpx - 1) * 1e4,

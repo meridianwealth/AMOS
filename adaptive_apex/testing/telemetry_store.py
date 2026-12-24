@@ -48,6 +48,15 @@ from typing import Mapping, Optional, Sequence
 from adaptive_apex.governance.locked_append import open_append
 
 SHORTFALL_PARTS = ("delay", "explicit", "implicit", "opportunity")
+#: An order's two sides (F289 / CL-1234).
+TRADE_SIDES = ("buy", "sell")
+#: The parts written as a raw PRICE move, whose cost is the side's sign times
+#: the move; `explicit` is a fee, a cost on either side, and is never signed.
+PRICE_MOVE_PARTS = ("delay", "implicit", "opportunity")
+#: The writers whose fill construction is known exactly: the paper twin fills
+#: a buy at close * (1 + c) and a sell at close * (1 - c), with c > 0 refused
+#: below zero and c * 1e4 written as the explicit part (`t1_paper._charge`).
+PAPER_TWIN_ROUTES = ("paper-pessimistic-v1", "paper-pessimistic-averaged-v1")
 VERDICTS = ("promote", "hold", "demote", "retire")
 STAGES = ("T0", "T1", "T2", "T3")
 
@@ -85,8 +94,20 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
                 decision_bar: Optional[str] = None,
                 fill_timing: Optional[Mapping] = None,
                 cost: Optional[Mapping] = None,
-                scored_series: Optional[str] = None) -> dict:
+                scored_series: Optional[str] = None,
+                side: Optional[str] = None) -> dict:
     """One trade's record, shortfall in all four Perold parts.
+
+    `side` (F289 / CL-1234): "buy" or "sell", the ORDER's side, written
+    top-level when given and refused if it is anything else. The paper twin
+    always passes it. **The `delay` part on a paper-twin row is the RAW move
+    from the decision close to the fill bar's close, in bps, side-unsigned,
+    as it has been written since the first row**; it is not re-signed here,
+    so one column never carries two conventions in an append-only store. Its
+    COST, adverse positive on either side, is read through
+    `shortfall_cost_bps`, the one signed reader, which takes the side from
+    this field, else from `cost.side`, else derives it from the paper twin's
+    own construction, else says it cannot.
 
     `scored_series` (F57 / CL-813, R-F57-1 option (H), PROVISIONAL): the
     declared scoring series the paper twin stepped this trade on, written
@@ -148,6 +169,9 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
     extra = set(shortfall) - set(SHORTFALL_PARTS)
     if extra:
         raise StoreRefused(f"per-trade: unknown shortfall parts {extra}")
+    if side is not None and side not in TRADE_SIDES:
+        raise StoreRefused(
+            f"per-trade: side {side!r} is not one of {TRADE_SIDES} (CL-1234)")
     row = {"shape": "trade", "strategy_id": strategy_id,
            "decided_on": decided_on, "stage": stage,
            "decision_price": decision_price, "order_route": order_route,
@@ -164,10 +188,82 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
         row["cost"] = dict(cost)
     if scored_series is not None:
         row["scored_series"] = str(scored_series)
+    if side is not None:
+        row["side"] = side
     _require(row, ("strategy_id", "decided_on", "order_route",
                    "regime_at_decision", "regime_realised"), "per-trade")
     _append(path, row)
     return row
+
+
+def _trade_side(row: Mapping):
+    """(side, basis) for a trade row; (None, reason) where it cannot be said.
+
+    Order: the row's own `side` (CL-1234), then `cost.side` (CL-801's rate
+    record), then — for a paper-twin route only — the twin's construction:
+    the fill bar's close is decision_price * (1 + delay / 1e4), a buy fills
+    at close * (1 + c) and a sell at close * (1 - c), and c * 1e4 is the
+    explicit part, so the side is exact where the fill's offset from the
+    close matches the explicit part in size. Anything else is not a guess:
+    measured 2026-12-24 on the live store, 89 trade rows, 78 with no side,
+    every one determinate this way and 11 of 11 agreeing with a recorded side.
+    """
+    s = row.get("side")
+    if s in TRADE_SIDES:
+        return s, "recorded"
+    s = (row.get("cost") or {}).get("side") if isinstance(row.get("cost"), Mapping) else None
+    if s in TRADE_SIDES:
+        return s, "recorded on cost"
+    if row.get("order_route") not in PAPER_TWIN_ROUTES:
+        return None, (f"no side recorded and route {row.get('order_route')!r} is not a "
+                      "paper-twin route whose fill construction is known")
+    try:
+        dp = float(row["decision_price"])
+        delay = float((row.get("shortfall") or {})["delay"])
+        fill = float((row.get("fills") or [{}])[0]["px"])
+        ex = float((row.get("shortfall") or {})["explicit"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None, "no side recorded and the row lacks a numeric decision, delay, fill or fee"
+    close = dp * (1.0 + delay / 1e4)
+    if close <= 0 or ex <= 0:
+        return None, "no side recorded and no positive charge to read it from"
+    off = (fill / close - 1.0) * 1e4
+    if abs(abs(off) - ex) > max(1e-6, 1e-6 * ex):
+        return None, (f"no side recorded and the fill's offset {off:+.6f} bps does not "
+                      f"match the explicit charge {ex:.6f} bps: not the twin's construction")
+    return ("buy" if off > 0 else "sell"), "derived from the paper twin's construction"
+
+
+def shortfall_cost_bps(row: Mapping) -> dict:
+    """F289 / CL-1234: a trade row's four Perold parts as COSTS, adverse positive
+    on either side — the one reader that may sum them across buys and sells.
+
+    The price-move parts (`PRICE_MOVE_PARTS`) are the side's sign times the
+    recorded move; `explicit` is a fee and is returned as written. A part that
+    is `not_applicable` or `unpriced`, or a price-move part whose side cannot
+    be said, is None with its reason, never a zero.
+    """
+    side, basis = _trade_side(row)
+    sf = row.get("shortfall") or {}
+    parts, reasons = {}, {}
+    for part in SHORTFALL_PARTS:
+        v = sf.get(part)
+        if isinstance(v, Mapping):
+            parts[part] = None
+            reasons[part] = str(v.get("not_applicable") or v.get("unpriced") or v)
+            continue
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            parts[part], reasons[part] = None, f"not a number: {v!r}"
+            continue
+        if part not in PRICE_MOVE_PARTS:
+            parts[part] = x
+        elif side is None:
+            parts[part], reasons[part] = None, f"side unknown: {basis}"
+        else:
+            parts[part] = x if side == "buy" else -x
+    return {"side": side, "side_basis": basis, "parts": parts, "reasons": reasons}
 
 
 def write_period(path, *, strategy_id: str, period_end: str, stage: str,

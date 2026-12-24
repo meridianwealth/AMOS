@@ -1,0 +1,15 @@
+================================== FAILURES ===================================
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_the_registers_oms16_sell_fixture_reads_plus_180
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_both_sides_match_the_paper_minus_real_oracle
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_an_order_with_no_side_is_refused_not_read_as_a_buy
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_a_simulated_sell_fill_is_measured_as_a_sell
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_a_sell_market_adjustment_strips_the_markets_move_in_the_orders_direction
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_a_paper_trade_row_records_its_side
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_an_averaged_paper_trade_row_records_its_side
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_the_signed_reader_turns_a_sells_raw_move_into_its_cost
+FAILED tests/test_cl1234_shortfall_side.py::test_plant_the_signed_reader_recovers_a_legacy_rows_side_from_the_twins_construction
+FAILED tests/test_cl1234_shortfall_side.py::test_twin_the_buy_arithmetic_is_unchanged
+FAILED tests/test_cl1234_shortfall_side.py::test_twin_a_row_that_cannot_say_its_side_says_so
+FAILED tests/test_cl1234_shortfall_side.py::test_twin_write_trade_refuses_a_side_that_is_not_buy_or_sell
+12 failed in 1.60s
+ed5861593
