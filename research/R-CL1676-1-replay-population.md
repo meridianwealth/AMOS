@@ -17,6 +17,8 @@ score the shipped selector. It is a repair of a ruled check (§46.3's route), ne
 
 **Four-step: step 4 of 4, round 2 (section 7 pins the gates by blob; round 1 stands on the record)**
 
+**Four-step: step 4 of 4, round 3 (section 9 names its own gate; rounds 1 and 2 stand on the record)**
+
 Companion: `research/R-CL1659-1660-selector-gate-records.md` (the build that wrote the record this reads).
 
 ## 1. Step 1 — each option broken ALONE on our stores
@@ -265,3 +267,24 @@ Output `research/data/R-CL1676/gate_round2_2026-12-24.txt`, every seed rc 0, **P
 
 **RECOMMENDATION, restated: O5.** Until he rules: `test_select.ARM` stays `tests`, `handoff_check.REGEX_RETIRED`
 stays True, and the CL-554 gate reads RED on the record committed at 072021a4.
+
+## 9. Round 3 pre-registration (committed alone, before its gate exists)
+
+**Why a round 3.** Round 2 pinned every file it named, so the test had no gate of its own committed after its
+pre-registration (ask_readiness G1). Rounds 1 and 2 stand on the record unchanged.
+
+**The test's own gate:** `scripts/mc_cl1676_round3.py`, to be committed alone after this section. It reads the
+gate under test's git blob and refuses to run if it differs from the pin. It then runs the gate under test's `main`
+on each seed below, and passes only if every seed passes and the registered seeds reproduce section 5's per-arm
+lines exactly.
+
+The gate under test, pinned on its own line:
+- `scripts/mc_cl1676_reproduce.py` at blob `c9e6fd6a1b613c0177fea20891c97c5804888c95`
+
+**Criteria:** G1 to G4 exactly as section 4. The materiality 0.02 is the ruled tie band `TIE_POINTS` of the CL-554
+gate, unchanged.
+
+**Seeds:** 1676 and 1677 (registered; identity against section 5), 1678 and 1679 (round 2's fresh seeds), and
+**fresh 1680**, 2,000 worlds each. **Trials counted:** rounds 1, 2 and 3, each a run of the same unchanged gate.
+
+**What would make me drop O5:** G1 or G2 failing on any seed.
