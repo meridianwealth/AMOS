@@ -4499,6 +4499,9 @@ FAULT_CLASS: Dict[str, str] = {
     # done_keys reads a fold-noted row as finished with no close active or
     # owed; a cancelled close strands it
     "CL-1683": "K00:design",
+    # cost_blocks_for docstring says empty dict, code returns the __error__
+    # sentinel
+    "CL-1684": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
