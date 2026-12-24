@@ -132644,3 +132644,16 @@ LEFTOVERS:
 - build O3 in `adaptive_apex/health/runtime_reach.py` and the two processes' start, live from the next adopted release — `CL-1527`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1998 — R-CL1530-1 (CL-1530) RULED by Hussain: O1. A cell the cost registry cannot price keeps the proportional charge as built, ruled as a STATED LIMIT (it under-charges small partial steps on flat-fee venues); O2's per-order interim minimum is not adopted, and O5's imputation is dropped until measured schedules carry flat minimums (F360, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. Presented from A13's four-step note `research/R-CL1530-unregistered-cell-charge-four-steps.md`, READY on `tools/ask_readiness.py` (gate `scripts/mc_cl1530_imputed_charge.py`, run 2 GREEN, record `artifacts/mc_cl1530_imputed_charge/run2_2026-12-23.json`; 46 of the 49 scored schedules interim and unmeasured, so O5 was dropped after the gate). Put to him in plain words: registered instruments are charged the venue's fees per order; the rest, 93% of judged rows, are charged a proportional rate with no flat minimum, which slightly under-charges small trades on venues with a minimum fee; O2 would multiply an unmeasured interim minimum by every order; O5 would borrow a neighbour's schedule but nearly all neighbours are unmeasured. His worked example was illustrative only (a £200 trade charged about £1 against a possible £3 minimum; the £3 is the IBKR flat commission of the Cost section, the £1 an illustrative rate, not a registry figure). Asked "Keep the percentage charge (O1), with that weakness on the record?" His answer, verbatim: "yes".*
+
+RULINGS: R-CL1530-1 (CL-1530) — RULED by Hussain, 2026-12-24: *"yes"* (O1: `spec_ensemble.ProportionalCharge` stays for cells the registry cannot price, no longer provisional, its under-charge of small partial steps on flat-fee venues a stated limit; the re-judge's per-order interim minimum (O2) is superseded; O5 is revisited only when measured schedules carry flat minimums.)
+
+**Basis.** No new figure. The 93% share and the 46-of-49 unmeasured count are derived from data (note step 1 and step 4 results).
+
+LEFTOVERS:
+- revisit O5 (imputation from the nearest MEASURED schedule) once measured schedules carry flat minimums — `LIMIT — R-CL1530-1 §3`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
