@@ -1,5 +1,5 @@
 {
- "addendum": 1892,
+ "addendum": 2012,
  "cluster": "F14-VENDOR-FETCH-AND-TIME",
  "dispositions": {
   "1111": "DONE",
@@ -8,6 +8,7 @@
   "1217": "DONE",
   "1374": "DONE",
   "1517": "DONE",
+  "1674": "DONE",
   "856": "DONE",
   "984": "DONE"
  },

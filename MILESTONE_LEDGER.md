@@ -133365,3 +133365,60 @@ LEFTOVERS:
 - the sibling gate's 900 s timeout — `LIMIT — unmeasured here, not this row's mechanism`
 
 FILES. `scripts/mc_cl796_kill_scope.py`, `tests/test_cl1667_kill_gate_world.py`, `research/R-CL1667-kill-gate-world.md`, `research/data/R-CL1667/` (gate_run.txt, attribution_on_head.json and .py, plants_on_head_72469bc4b.txt, focused_after.txt, sibling_mc_rcl796_scoped_readings.txt, safe_commit_build.out), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2012 — F14 / CL-1674 BUILT at 50d21935: the USD legs every GBP conversion reads are kept current by an aux feed, and where both orientations are cached the fresher one is read (session A5, worktree wt-A5, 2026-12-24)
+
+*Session A5, worktree wt-A5. F14-VENDOR-FETCH-AND-TIME hand #19. A3 logged CL-1674 under F268 / CL-1118 as a residual of addendum 2007 and joined it to F14 by mechanism. amos-assistant cancelled F14's queued close F14-20261222T223612Z-624 under the join rule and put the row ahead of F276. Built on 24806de25.*
+
+**Route (R4), answered at step 1.** The claim: at 24806de25, `adaptive_apex/series/seam_repair.py` `cache_usd_leg` loops over `(f"{ccy}USD_FOREX_daily.csv", False), (f"USD{ccy}_FOREX_daily.csv", True)` and `break`s on the first file that `os.path.exists`; `adaptive_apex/testing/budget_estimator.py` `cached_gbp_rate` reads only that cache (*"The rate is dated by the OLDER of its two legs"*). Our own store answered: `research/measure_cl1674_fx_legs.py`, run read-only on the live `data/cache` with its output committed as `research/data/R-CL1674/legs_2026-12-24.txt`, shows:
+- GBPUSD and USDGBP both newest 2026-12-08;
+- CAD and SGD each lose 15 days to the direct-first rule; AUD, EUR, JPY and NZD one day each;
+- of 157 fx daily files, 79 last read between 2026-11-18 and 2026-12-08, and 78 between 2026-12-22 and 24.
+
+**Gap (R3).** Two things were missing:
+1. A producer that keeps the conversion legs current. No caller of `cache_usd_leg` or `cached_gbp_rate` fetches with `refresh=True`, and `aux_feeds.FEEDS` had no fx feed. A leg was fresh only if some other caller happened to ask for that pair.
+2. A reader that, given two cached legs, reads the fresher one.
+
+Today, every GBP-denominated size and cost reads the cross as of 2026-12-08: the live pilot (CL-1118, CL-1260), the cost dial (CL-1185) and the ADV ceiling (CL-1192). Fixing the reader alone leaves GBP stale, because both GBP legs are equally old.
+
+**BUILT (50d21935).**
+- **`seam_repair.cache_usd_leg`** reads the leg whose newest bar is later, and the direct leg on a tie, as before. It reads one file whole, never a day from each, so no seam is made at a switch. `leg_symbol` names the file that was read.
+- **`aux_feeds.produce_fx_legs`** and a new feed, `Feed("fx_legs", None, ...)`. They refresh every stale cached leg (both orientations) of GBP and of each currency `research/cell_cost._FX_PER_USD_SERIES` declares, through `market_data.get_daily(refresh=True)`. Where no leg is cached, the declared series is fetched. A failed fetch is a recorded row with the module's six-hour retry. The feed runs from the sweep's existing `_AF.refresh_due` (`scripts/loop_background.py`).
+- **No new number.** `STALE_AFTER_DAYS` and `RETRY_AFTER_S` belong to aux_feeds, and the crosses are cell_cost's declaration.
+
+**What the mechanism does that the check does not require.** It keeps BOTH orientations fresh, so the reader's choice is a fallback for one failed fetch rather than the usual path. It records each pass's verification summary, as the other feeds do (CL-1482). And it refreshes every declared currency, not only CAD and GBP.
+
+**MEASURED.** On their common days, the direct leg and the inverted inverse agree to a median relative gap of 5.4e-5 (CHF) to 3.2e-3 (JPY). The largest gap in the last 365 days ranges from 1.5e-3 (GBP) to 4.3e-2 (NOK). Reading the fresher leg therefore moves the date, not the level. Calls per pass are at most about 14 (7 currencies × 2 orientations, stale ones only).
+
+**RESEARCH** (`research/R-CL1674-fx-legs-fresh.md`, graded):
+- IAS 21 paragraphs 21, 22 and 26 (A): a transaction is translated at the spot rate on its own date. Paragraph 22 argues the other way, allowing an approximate rate unless rates fluctuate significantly.
+- The ECB reference-rate page (A, also the other way): a once-a-day rate is published *"for information purposes only"*.
+- EODHD (B, sells market data): the newest forex bar is the current UTC day, still being written.
+- Depth read: IAS 21 to 100,000 of its 101,878 characters; the EODHD and ECB pages through the fetch tool's extract.
+- No source gives a staleness bound, and none is taken.
+
+**PROOF.**
+- **Plants:** `tests/test_cl1674_fx_legs.py`, 9 collected. On 24806de25, plants P1–P5 fail and the twins T1 and T2 pass (7 failed, 2 passed; `research/data/R-CL1674/plants_on_head_24806de25.txt`). After the fix, 9 passed.
+- **Focused** (`tools/suite_time.py focused`, test-select-5, 19 files for 3 paths, on 24806de25): 283 collected, 282 passed, 1 failed (`research/data/R-CL1674/focused_24806de25.txt`). The failure, `test_cl544_nul_tail_readers::test_no_standing_loop_reads_a_row_store_unguarded`, is red at HEAD with the build reversed (1 failed in 305 s, wt-A5). Its four findings are in `adaptive_apex/research/replay_record.py` and `scripts/replay_judged_row.py` from b0d9befa (F01 / CL-1294 build 2). amos-assistant routed it to A12 to fix inside F01; no door row.
+- **Live lane:** 2 collected, 2 passed.
+- **Simulation leg (planted run):** the plant file. No threshold or policy moves, so no `mc_` gate is owed.
+
+**Break-test, the seven items.**
+- **Reused holdout, hindsight labels, small N:** not a statistical claim.
+- **Uncounted trials:** none.
+- **Cost:** at most about 14 vendor calls per pass, against 100,000 a day.
+- **A settled ruling it re-opens:** none. CL-1118 and CL-1260's ruled reader is kept, and only fed fresher data.
+- **An existing module it duplicates:** none. It follows `produce_own_volume`'s shape and reuses `market_data.get_daily` and `_FX_PER_USD_SERIES`.
+- **Dropped:** a per-day merge of both legs, because it would make a seam at every switch between two vendor series.
+
+**Learn (step 23).** A3 found this by measuring the live book's fx age while building CL-1118: a reading at step 10 that the CL-1118 reconciliation had assumed (the cache "on or before the decision day" being current). A reader of a disposable cache owes a check of who refreshes it.
+
+LEFTOVERS:
+* the fx legs were kept current by nothing and the reader preferred a stale direct leg: built in 50d21935. `FIXED CL-1674`
+* nothing refreshes the legs until a release carrying 50d21935 is adopted (his act, CL-244). `LIMIT — his act, CL-244`
+* no reader refuses a stale fx rate. A bound would be a new number in a decision path; amos-assistant will put the max-fx-age question to Hussain with the live ages. `LIMIT — a new number is his, S10`
+* the newest fx bar is the vendor's partial current-UTC-day bar, and a same-day read reads it, whichever leg is read. This was already true and is not changed here. `LIMIT — pre-existing, not this row's mechanism`
+
+RULINGS: none yet. CL-1674 is engineering ("no" in Needs-a-ruling); no ruling is asked. The max-fx-age bound is amos-assistant's question to put, not a ruling this build rests on.
+
+FILES. 50d21935: `adaptive_apex/series/seam_repair.py`, `adaptive_apex/data_vendors/aux_feeds.py`, `tests/test_cl1674_fx_legs.py`, `research/R-CL1674-fx-legs-fresh.md`, `research/measure_cl1674_fx_legs.py`, `research/data/R-CL1674/`. `MILESTONE_LEDGER.md` (this addendum).
