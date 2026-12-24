@@ -27,6 +27,9 @@ plants ran.
            fx failure that drops one non-fx block, one that alters one —
            judged by the differential relation (must be right on all four)
            and by the struck pinned count (recorded, to show what it missed).
+           CL-1669: on two legs, the estate's live store (named NOT
+           EVALUATED where the file is absent, never RED for it) and a
+           fixture estate the arm writes itself, judged in every tree.
   YAML     (CL-102) the real `config/system.yaml`: the probe's edit must keep
            every comment while `safe_dump` keeps none; five traps must be
            refused; a seeded fuzz of 3,000 commented worlds must lose nothing.
@@ -48,6 +51,7 @@ import json
 import os
 import pathlib
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -325,25 +329,59 @@ def arm_seq():
 
 
 # --------------------------------------------------------------------- FX
-def arm_fx():
-    import scripts.loop_background as lb
-    on = dt.date(2026, 10, 9)
+class HarnessError(Exception):
+    """F22 / CL-1669: the gate's OWN harness failed before an arm's check could run (a fixture it
+    builds itself could not be written). `main` exits `release_gates.HARNESS_ERROR_RC` with the cause
+    printed, which the release reader reads ERROR (still failing, never a pass, never a code RED)."""
 
-    def non_fx(b):
-        return {k: v for k, v in b.items() if not k.startswith("__") and not k.endswith(".FOREX")}
+
+#: F22 / CL-1669: the FX arm's fixture targeting rows, chosen a priori: one crypto and two equity
+#: rows (the two asset classes the fabric's table carries, measured 2026-12-24 on the live store's
+#: 120 rows), synthetic instruments' venues as the live table spells them. With the traded majors
+#: `cost_blocks_for` adds, the healthy fixture world carries 4 non-fx blocks (measured on 09615b45).
+FX_FIXTURE_ROWS = (
+    {"instrument": "SONY.US", "venue": "ibkr", "asset_class": "equity"},
+    {"instrument": "ETH-USD", "venue": "kraken", "asset_class": "crypto"},
+    {"instrument": "AAPL.US", "venue": "ibkr", "asset_class": "equity"},
+)
+
+
+def _fx_non_fx(b):
+    return {k: v for k, v in b.items() if not k.startswith("__") and not k.endswith(".FOREX")}
+
+
+def _fx_leg(on, repo):
+    """One FX world set, judged on the estate `repo`: the real `cost_blocks_for` with
+    `loop_background.REPO` pointed at it.
+
+    F22 / CL-1669: NOT_EVALUATED only when the input FILE is absent, checked BEFORE the call
+    (live stores are out of git since 2026-10-12, so a worktree or estate copy may lack it). An
+    `__error__` with the input PRESENT is not an absence: it is the loader failing on a file it
+    has (the first spelling's `ROOT` NameError had exactly this shape), so it stays RED with its
+    reason. A healthy world with no non-fx block cannot satisfy the relation, so it is RED too."""
+    import scripts.loop_background as lb
+    table = repo / "data" / "prospecting" / "targeting_table.json"
+    if not table.is_file():
+        return {"state": "NOT_EVALUATED", "reason": f"input absent: {table}",
+                "plants_run": 0, "plants_red": 0}
 
     def boom():
         raise ValueError("planted: malformed universe")
-    real = lb._fx_targeting_rows
-    lb._COST_BLOCKS.clear()
-    healthy = copy.deepcopy(lb.cost_blocks_for(on))
-    lb._COST_BLOCKS.clear()
-    lb._fx_targeting_rows = boom
+    real_repo, real_rows = lb.REPO, lb._fx_targeting_rows
+    lb.REPO = repo
     try:
-        failed = copy.deepcopy(lb.cost_blocks_for(on))
-    finally:
-        lb._fx_targeting_rows = real
         lb._COST_BLOCKS.clear()
+        healthy = copy.deepcopy(lb.cost_blocks_for(on))
+        lb._COST_BLOCKS.clear()
+        lb._fx_targeting_rows = boom
+        try:
+            failed = copy.deepcopy(lb.cost_blocks_for(on))
+        finally:
+            lb._fx_targeting_rows = real_rows
+    finally:
+        lb.REPO = real_repo
+        lb._COST_BLOCKS.clear()
+    non_fx = _fx_non_fx
     first = sorted(non_fx(failed))[0] if non_fx(failed) else None
     worlds = {"healthy": failed,
               "whole_map_except": {"__error__": {"reason": "ValueError: planted"}},
@@ -356,10 +394,50 @@ def arm_fx():
                    "struck_count_passes": len(non_fx(b)) >= 100}
     right = sum(rows[w]["relation_passes"] == (w == "healthy") for w in rows)
     count_right = sum(rows[w]["struck_count_passes"] == (w == "healthy") for w in rows)
-    return {"state": "GREEN" if right == 4 else "RED", "worlds": rows,
-            "relation_right": right, "struck_count_right": count_right,
-            "plants_run": 3, "plants_red": sum(not rows[w]["relation_passes"]
-                                               for w in rows if w != "healthy")}
+    out = {"state": "GREEN" if right == 4 else "RED", "worlds": rows,
+           "relation_right": right, "struck_count_right": count_right,
+           "plants_run": 3, "plants_red": sum(not rows[w]["relation_passes"]
+                                              for w in rows if w != "healthy")}
+    if not non_fx(healthy):
+        out["reason"] = ("healthy world carries no non-fx block with the input present: "
+                         + str((healthy.get("__error__") or {}).get("reason", "no error recorded")))
+    return out
+
+
+def arm_fx():
+    """CL-156's relation on two legs (F22 / CL-1669). LIVE: the estate's own store, judged when
+    present and named NOT EVALUATED when absent, never RED for it. FIXTURE: a temporary estate the
+    arm writes itself (`FX_FIXTURE_ROWS`, the tree's own `config/instrument_universe.yaml`), judged
+    in every tree, so a CL-156 regression reads RED where the store is absent too. RED if either
+    judged leg is RED; GREEN when the fixture leg and every judged live leg are GREEN, the
+    unjudged live leg named in `note`. The struck pinned count (>= 100) stays recorded only; the
+    fixture world is small by design and fails it, as the record shows."""
+    import scripts.loop_background as lb
+    on = dt.date(2026, 10, 9)
+    live = _fx_leg(on, lb.REPO)
+    with tempfile.TemporaryDirectory(prefix="mc_f22_fx_") as tmp:
+        root = pathlib.Path(tmp)
+        try:
+            (root / "data" / "prospecting").mkdir(parents=True)
+            (root / "config").mkdir()
+            shutil.copyfile(lb.REPO / "config" / "instrument_universe.yaml",
+                            root / "config" / "instrument_universe.yaml")
+            (root / "data" / "prospecting" / "targeting_table.json").write_text(
+                json.dumps({"rows": [dict(r) for r in FX_FIXTURE_ROWS]}), encoding="utf-8")
+        except OSError as exc:
+            raise HarnessError(f"FX fixture estate could not be built: {type(exc).__name__}: {exc}")
+        fixture = _fx_leg(on, root)
+    if fixture["state"] == "NOT_EVALUATED":
+        raise HarnessError(f"FX fixture leg not evaluated: {fixture['reason']}")
+    legs = {"live": live, "fixture": fixture}
+    judged = [g for g in legs.values() if g["state"] != "NOT_EVALUATED"]
+    out = {"state": "RED" if any(g["state"] != "GREEN" for g in judged) else "GREEN",
+           "legs": legs,
+           "plants_run": sum(g["plants_run"] for g in judged),
+           "plants_red": sum(g["plants_red"] for g in judged)}
+    if live["state"] == "NOT_EVALUATED":
+        out["note"] = f"live leg NOT EVALUATED ({live['reason']}); fixture leg judged"
+    return out
 
 
 # ------------------------------------------------------------------- YAML
@@ -504,9 +582,17 @@ def main(argv=None) -> int:
         pass
     out = {}
     for name in [x.strip() for x in a.arms.split(",") if x.strip()]:
-        out[name] = ARMS[name]()
+        try:
+            out[name] = ARMS[name]()
+        except HarnessError as exc:
+            # F22 / CL-1669: the ruled exit for the gate's own harness (CL-449), read ERROR
+            from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+            print(f"HARNESS ERROR (CL-1669): {name}: {exc}", flush=True)
+            return HARNESS_ERROR_RC
         print(f"{name:8s} {out[name]['state']:8s} plants {out[name].get('plants_red', 0)}"
               f"/{out[name].get('plants_run', 0)} RED", flush=True)
+        if out[name].get("note"):
+            print(f"         {out[name]['note']}", flush=True)
     ran = sum(v.get("plants_run", 0) for v in out.values())
     red = sum(v.get("plants_red", 0) for v in out.values())
     states = {v["state"] for v in out.values()}

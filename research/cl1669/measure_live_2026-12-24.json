@@ -1,0 +1,70 @@
+{
+ "arm_fx": {
+  "legs": {
+   "fixture": {
+    "plants_red": 3,
+    "plants_run": 3,
+    "relation_right": 4,
+    "state": "GREEN",
+    "struck_count_right": 3,
+    "worlds": {
+     "alter_one": {
+      "non_fx": 4,
+      "relation_passes": false,
+      "struck_count_passes": false
+     },
+     "drop_one": {
+      "non_fx": 3,
+      "relation_passes": false,
+      "struck_count_passes": false
+     },
+     "healthy": {
+      "non_fx": 4,
+      "relation_passes": true,
+      "struck_count_passes": false
+     },
+     "whole_map_except": {
+      "non_fx": 0,
+      "relation_passes": false,
+      "struck_count_passes": false
+     }
+    }
+   },
+   "live": {
+    "plants_red": 3,
+    "plants_run": 3,
+    "relation_right": 4,
+    "state": "GREEN",
+    "struck_count_right": 2,
+    "worlds": {
+     "alter_one": {
+      "non_fx": 122,
+      "relation_passes": false,
+      "struck_count_passes": true
+     },
+     "drop_one": {
+      "non_fx": 121,
+      "relation_passes": false,
+      "struck_count_passes": true
+     },
+     "healthy": {
+      "non_fx": 122,
+      "relation_passes": true,
+      "struck_count_passes": true
+     },
+     "whole_map_except": {
+      "non_fx": 0,
+      "relation_passes": false,
+      "struck_count_passes": false
+     }
+    }
+   }
+  },
+  "plants_red": 6,
+  "plants_run": 6,
+  "state": "GREEN"
+ },
+ "code": "wt-A5 on 09615b45 + CL-1669 edit",
+ "live_repo": "C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod",
+ "measured_on": "2026-12-24"
+}

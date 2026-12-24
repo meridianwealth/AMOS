@@ -2038,6 +2038,8 @@ NON_RECORD_SITES = {
             'a temp file under the system temp directory',
         'with open(path, "w", encoding="utf-8") as fh:':
             'emit_seq.txt under the mkdtemp charter root passed in argv (_seq_trial)',
+        '(root / "data" / "prospecting" / "targeting_table.json").write_text(':
+            "the FX arm's fixture targeting table inside its own tempfile.TemporaryDirectory (CL-1669)",
     },
     'mc_f36_stage_report_notes.py': {
         'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':

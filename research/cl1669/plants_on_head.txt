@@ -1,0 +1,19 @@
+E   AssertionError: {'plants_red': 3, 'plants_run': 3, 'relation_right': 3, 'state': 'RED', ...}
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:82: AssertionError: {'plants_red': 3, 'plants_run': 3, 'relation_right': 3, 'state': 'RED', ...}
+E   KeyError: 'legs'
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:95: KeyError: 'legs'
+E   KeyError: 'legs'
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:103: KeyError: 'legs'
+E   KeyError: 'legs'
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:113: KeyError: 'legs'
+E   KeyError: 'legs'
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:122: KeyError: 'legs'
+E   assert 1 == 70
+C:\dev\AdaptiveApex\wt-A5\tests\test_cl1669_fx_arm_absent_store.py:131: assert 1 == 70
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_absent_store_healthy_code_is_not_red
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_absent_store_cl156_regression_still_red
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_present_store_healthy_code_green_both_legs
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_present_store_cl156_regression_red
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_present_store_broken_loader_is_red_not_absent
+FAILED tests/test_cl1669_fx_arm_absent_store.py::test_fixture_unbuildable_exits_harness_error
+6 failed in 2.98s
