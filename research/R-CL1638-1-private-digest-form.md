@@ -149,3 +149,34 @@ backup on any key loss until re-ruled.
 **What this does not do:** it recalls nothing. The digest prefixes already in history (two `artifacts/` records,
 three research files, one fault draft, ledger addendum 1972) stay where S6 keeps them; the remote already holds
 the value itself (R-CL1629-1 step 1).
+
+## 4. Pre-registration (committed before any gate code)
+
+**Gate:** `scripts/mc_r_cl1638_1_form.py`, committed ALONE after this section and not edited before the
+results. It imports the BUILT guard (`adaptive_apex/governance/backup.py` at the run's HEAD) and runs:
+
+- **(a) healthy (the recommendation, C as built):** (a1) every private-kind entry of `backup.ACKNOWLEDGED`
+  carries `""` and `validate_acknowledged` passes the whole list; (a2) a synthetic patch carrying a SYNTHETIC id
+  of the live shape (a letter and eight digits, drawn from the seed, never the live value) yields a `private_id`
+  hit whose `value_sha256` is `""`; (a3) exactness on the real history: for each private-kind entry, its commit
+  is scanned alone with `backup.scan_range(repo, [commit + "^!"], private)` (private armed from the live tree,
+  in memory only) and the entry acknowledges exactly the hits on its own (path, line), while three perturbations
+  of it (line + 1, another path, another commit) acknowledge none of that commit's hits; (a4) the residue count:
+  the number of armed values on each acknowledged line, PASS iff every count is 1.
+- **(b) red plants:** (b1) the D form: the synthetic id's plain sha256 is searched over a 10^6-candidate block of
+  its shape that contains it at a seeded position; PASS iff the search RECOVERS it (the gate can see
+  reversibility), with the time recorded; (b2) a private-kind `Acknowledged` entry carrying a 64-hex digest;
+  PASS iff `validate_acknowledged` refuses it; (b3) a shape-rule entry (`assignment`) with `""`; PASS iff
+  refused (C did not loosen the other kinds).
+- **(c) A's rotation cost, recorded, not scored:** the three private-kind entries re-keyed under an HMAC key k1,
+  then matched under k2; the count matched is recorded (expected 0).
+- **(d) leak:** PASS iff no armed live value, and no 8-or-more hex prefix of any armed value's sha256, occurs
+  in the gate's output or record.
+
+**Decision rule.** If (a), (b) and (d) all PASS, the recommendation stands as stated in step 3 and the ask is
+sent. If (a1)-(a3) fail, the built code does not do what step 3 says: the ask is NOT sent, the defect is reported
+and fixed first. If (a4) fails (a line carries two armed values), the residue is not empty and step 3 is restated
+before any ask. If (b) fails, the gate cannot tell and the ask is held. (c) never decides.
+
+**Record:** `artifacts/R-CL1638-1/gate_<run day>.json`. Seeds: R24 literal, fixed 1638 and the run day as
+YYYYMMDD as the fresh seed (the synthetic id and its position in the search block only); both runs recorded.
