@@ -105,3 +105,55 @@ high to low, from 0.35.
   with learning; the control exists to cancel exactly that.
 - **E3 — a ratio on the faster endpoint** (judge reach). Reachable in weeks; inherits O5's surrogate
   break.
+
+## 2. Step 2 — graded sources on reading two arms' rare-event rates weekly without limit (session A2, 2026-12-24)
+
+**Four-step: step 2 of 4**
+
+The sources were read by a research leg (Claude subagent, 2026-12-24). It read each FULL TEXT through
+ar5iv's HTML rendering of the arXiv paper, the first 100,000 characters of each, so appendices past
+that point were not read and are not cited. Grades: A peer-reviewed and replicated; B
+practitioner-measured, self-published by someone selling something (what is named); C marketing or
+anecdote; E worth pre-registering.
+
+| # | Source | Grade | Finding used, with its place | Scope against our case |
+|---|---|---|---|---|
+| S1 | Johari, Koomen, Pekelis, Walsh, "Always Valid Inference: Bringing Sequential Analysis to A/B Testing", arXiv 1512.04922, Operations Research 2022 | A as published; the deployment data B (Pekelis worked for Optimizely, which sells the A/B platform it ran on) | The mSPRT (section 5.2, eqs. 8-9); always-valid p-values (Theorem 1). For binary data validity is only approximate, by the CLT (section 6, 6.1). The allocation must be fixed in advance: *"Extensions to other allocation policies, such as data-dependent bandit schemes, will be the subject of future work."* | Unlimited peeking: yes. Rare counts: no. A time-varying or data-chosen share: NO. |
+| S2 | Lindon & Malek, "Anytime-valid inference for multinomial count data", arXiv 2011.03567, NeurIPS 2022 (Lindon at Netflix) | A | Posterior odds are a nonnegative martingale under the null (Theorem 2.1), with a time-uniform Type I bound (Theorem 2.2); the A/B null is the KNOWN assignment probabilities (section 3); simultaneous confidence sequences for contrasts (Corollary 3.2); Poisson point processes reduce to the multinomial case (Theorem 4.1), and the rate ratio is exp(delta1 - delta0) (section 4.2). Appendix A.9: chi-square with peeking falsely rejected 654 of 10,000 runs, the sequential test 37. | The closest match: counts, a known share, a rate ratio. Adaptive assignment is called "an obvious extension", so NOT covered; a constant log rate ratio is assumed. No power comparison. |
+| S3 | Ramdas, Grünwald, Vovk, Shafer, "Game-theoretic statistics and safe anytime-valid inference", arXiv 2210.01948, Statistical Science | A | Ville's inequality (section 2.5, eqs. 8-9). A product of conditional e-values is an e-value: *"If, for all k, B_k is an e-value for P conditional on the values of B_1,...,B_{k-1}"* (section 2.10, eq. 13). *"We obtain a test martingale M no matter how we estimate the Q_t"* (section 3.2.1). Confidence sequences by inversion, C_t = {theta : M^theta_t < 1/alpha} (section 2.8, eq. 12). | General theory; it covers a predictable (past-data) choice of each factor, which is what a tier change is. |
+| S4 | Howard, Ramdas, McAuliffe, Sekhon, "Time-uniform, nonparametric, nonasymptotic confidence sequences", arXiv 1810.08240, Annals of Statistics 2021 | A | Sub-Bernoulli and sub-Poisson mixture boundaries (section 3.2); assignment *"with a bias possibly depending on previous observations"* is allowed (section 4.2); the price: *"about twice as wide as the fixed-sample CLT bound"*, growing as O(sqrt(log t)) (section 4.2). | Data-dependent assignment: yes. Small counts: no dedicated treatment. |
+| S5 | Schultzberg & Ankargren, "Choosing a Sequential Testing Framework", Spotify Engineering blog, 2023 | B (Spotify sells the Confidence experimentation platform) | **Argues against always-valid tests on power.** Table 2, power at a 0.2 SD effect, n = 500 a group, one-sided 0.05, normal data: group-sequential 0.89 to 0.93 at 14 or 56 looks; mSPRT 0.72 to 0.77; Bonferroni 0.75 at 14 looks, 0.62 at 56, 0.40 streaming. *"the group sequential test is systematically better or comparable to always valid approaches"*. Running past the planned sample size broke the group-sequential Type I control in their runs. | Normal data, large n. Rare events and small samples were NOT studied. |
+| S6 | Schultzberg, "Nobody Puts Bonferroni in a Corner", arXiv 2604.09256 | B (Confidence, Spotify) | Its "0.72-0.76 vs approximately 0.90" restates S5 without its conditions. | Second-hand; not used for any figure. |
+| S7 | de Heide & Grünwald, "Why optional stopping can be a problem for Bayesians", arXiv 1708.08278, Psychonomic Bulletin & Review | A | **Argues against an uncorrected Bayesian read (T3).** Under a simple null, posterior odds below alpha keep Type I at or below alpha under optional stopping (section 5.2). Under a composite null, control survives only with group-invariant priors, and the default 2x2-table (Gunel-Dickey) Bayes factor fails (section 5.2). *"as soon as one allows default and pragmatic priors, problems with optional stopping do occur"* (section 4). | Our null (equal rates, the share known) is simple once conditioned on the finds, so a Bayes factor against a SIMPLE null is safe; a default composite one is not. |
+
+**NOT USED.**
+- Rouder 2014, "Optional stopping: no problem for Bayesians": NOT USED, full text not available
+  (Springer returned HTTP 503).
+- Lan & DeMets 1983 (Biometrika), the alpha-spending function: NOT USED, no open full text was
+  located. O3's spending shape therefore rests on S5's description, a B source.
+- Fleming & DeMets 1996 (surrogate endpoints): NOT USED, not fetched. O5's surrogate break rests on
+  step 1's own reading of `fold_arms`, not on that literature. **Hussain is asked for it (addendum
+  1833's route) if O5 goes further than a secondary read.**
+
+**What the sources settle, and what they leave to us.**
+1. **Validity across tier changes is settled at grade A, in general form (S3 section 2.10, S4 section
+   4.2).** A product of per-find factors, each with conditional expectation at most 1 under the null
+   given the past, is a test martingale, and Ville's inequality bounds its false alarm at every read.
+   The per-find factor is OUR derivation, not a source's: under rate ratio rho a find falls in the
+   learned arm with probability rho s_t / (rho s_t + 1 - s_t). The factor is that over s_t if learned,
+   and 1 / (rho s_t + 1 - s_t) if control; its expectation is exactly 1 under the null for any s_t
+   fixed before the week's looks. Its premise is also ours: within a week, finds arrive at a constant
+   per-look rate in each arm. Step 4's gate tests it by simulation, including a tier change chosen
+   from the data.
+2. **S1 and S2 do NOT cover a data-chosen share.** Both exclude adaptive allocation. So a tier change
+   driven by the read rests on S3 and S4 plus our derivation, not on the count-specific papers.
+3. **Power: B evidence only, and against us.** S5 finds group-sequential designs beat always-valid
+   ones by about 0.15 to 0.20 in power at a fixed horizon, in normal data. Nothing read covers counts
+   of 0.2 to 1.5 events a week. Step 4 measures it on our counts.
+4. **The uncorrected weekly read (O1) inflates the false alarm by an order of magnitude**: 654
+   against 37 of 10,000 in S2's appendix A.9, the same direction as the estate's own V-gate
+   (addendum 293).
+5. **"Expectation" as a minimum rate ratio (E1) is testable by inversion (S3 eq. 12).** Testing H0:
+   rho at or below rho_min is ours: the factor's expectation is linear in the true share and below 1
+   when rho is below rho_min, so the product is a supermartingale. No source read states this; step 4
+   tests it.
