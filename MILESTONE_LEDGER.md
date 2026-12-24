@@ -132987,6 +132987,8 @@ RULINGS: R-CL1633-1 RULED (addendum 1991) and built as ruled. Nothing self-resol
 LEFTOVERS:
 - the AMBER reaches the live nightly only once a release holding 96be501c is adopted — `LIMIT — CL-244: the nightly runs from releases current`
 - HC.nightly.task_result is still in SHADOW, so tonight the AMBER would read SKIPPED, "would read AMBER" — `LIMIT — its shadow exit is the detector gate's (H68), not this build's`
-- test_environment_pins reds on A11's mc_cl1565 gate imports (deap, gymnasium, stable_baselines3, torch undeclared) — `PEER — A11, F04 / CL-1565, unlogged, routed in the hand-off`
+- test_environment_pins reds on A11's mc_cl1565 gate imports (deap, gymnasium, stable_baselines3, torch undeclared) — ~~`PEER — A11, F04 / CL-1565, unlogged, routed in the hand-off`~~ `LIMIT — a peer's red, routed to A11 by amos-assistant on 2026-12-24 (F04 / CL-1565)`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum). Code `adaptive_apex/health/nightly_phases.py`, `adaptive_apex/health/nightly_task.py`; test `tests/test_cl1633_night_margin.py`; fold note `adaptive_apex/governance/fold_notes/F275-NIGHTLY-STEP-BUDGET.json`; evidence `research/data/R-CL1633/` (plants_on_head.txt, closure_after.txt, reds_rerun.txt, live_margin_2026-12-23.txt); vault `05-build/open-items.md`. Tests: plants 8/8 (RED 8/8 on 2b72a16e); 60/60 with the nightly neighbours; closure set 7471 collected, 7455 passed, 13 not passed under -n 8, 12 of them passing serially, 1 PEER; live lane 74/74.
+
+*Dated line, 2026-12-24 (session A9, worktree wt-A9):* the third LEFTOVERS line's tag `PEER` is not a tag `tools/handoff_check.py` reads (its `_TAG` admits FIXED, RULING, CL-n, LIMIT, ROW and none), so L read the line as untagged. The PEER tag is struck in place, not deleted, and the line now carries `LIMIT`: the red is A11's, and amos-assistant routed it to A11 on 2026-12-24. Nothing else in the addendum changed.
