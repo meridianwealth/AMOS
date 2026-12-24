@@ -1,0 +1,647 @@
+{
+ "version": 1,
+ "note": "research/R-CL1652-1-learning-efficacy.md",
+ "claims": [
+  {
+   "key": "0793482f91366ac3",
+   "claim": "Before the scored runs, one crash-only smoke on unregistered seed 0 printed two replicate tuples, which were seen (stated in the gate's commit).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:deb94dc86",
+   "why": "commit message states seed 0 smoke, two tuples seen",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "07d367ae46f49641",
+   "claim": "seed: 2026; world: W0; alone: 2.84; c 0.05: P_W8 / P_H / cost: 0.195 / 0.000 / 0.15; c 0.10: 0.185 / 0.000 / 0.35; c 0.20: 0.125 / 0.000 / 0.57",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 2026 W0",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "0ad2e03e8789213f",
+   "claim": "The ratified formula is out of scope here (R4 step 3). Its N_FLOOR = 384 is \"worst-case-variance attempts for a +-5-point read\" of a yield measured at 0.567.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/prospecting/exploration_slice.py",
+   "why": "N_FLOOR 384, worst-case-variance, yield 0.567 in docstring",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "0d8564219db162ba",
+   "claim": "(c) Reported. Wd (the edge halves at phase 5): c = 0.20 P_W8 0.155 to 0.165.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "Wd c0.2 P_W8 0.155-0.165",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "0ee00905b5e40f3e",
+   "claim": "RED: caught on every seed. C0's own reading falsely reads WORKS under W0 in 0.125 to 0.245 of replicates.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "C0 W0 P_W8 0.125 to 0.245",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "1ea87335750f48b8",
+   "claim": "It reuses tier_budget's seeded-hash idea, exploration_slice's measured throughput and the R-F07-2 alpha spend, and adds only the uniform draw, the logged arm and the conditional test.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "no-duplicate claim not independently checked",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "1fcec91f98079562",
+   "claim": "seed: 2026; world: W0; alone: 2.84; c 0.05: P_W8 / P_H / cost: 0.000 / 0.020 / 0.15; c 0.10: 0.000 / 0.020 / 0.35; c 0.20: 0.005 / 0.010 / 0.57",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 2026 W0 row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "26f2269b64de6f6e",
+   "claim": "That is a health-report change, not a creation change, and it is engineering's to make under addendum 1994.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1994 does not assign health-report changes",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "28f0a4e1dc4ecc54",
+   "claim": "It is offered here, not done.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/learning_health.py",
+   "why": "no git access; can't confirm the change was not made",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "2c045e31706d90ca",
+   "claim": "A live control at c = 0.20 for 16 phases (a new registration and gate run first).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "a proposal, no primary source settles it",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "2dd94b0c26223abd",
+   "claim": "P_H is at most 0.025 in every world, which is inside the two-sided spend.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "max P_H is 0.025",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "328cdaf95faae73f",
+   "claim": "Step 4 plants it as the RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "plan statement, note only",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "37c123db430906f8",
+   "claim": "The formula is reused for what it is ratified for (yield never enters the size), not for its figure.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "design rationale, note only",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "3eeefa7a4b6066bb",
+   "claim": "Each cell gives P_W8 (share of 200 replicates read WORKS by phase 8) / P_H (any HARMS) / cost (finds a phase given up against the learner alone).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "cost equals alone minus learned finds per phase",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "444ed313374d1527",
+   "claim": "seed: 1652; world: W0; alone: 2.83; c 0.05: P_W8 / P_H / cost: 0.160 / 0.000 / 0.14; c 0.10: 0.185 / 0.000 / 0.34; c 0.20: 0.140 / 0.000 / 0.51",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "matches RED C0 run, not healthy D",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "46eabc91d0549a6e",
+   "claim": "So D is not recommended at a phase-8 horizon.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "no c reaches 0.80; recommended_c null",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "4784cefbfdb81dfe",
+   "claim": "It is read at each phase boundary and nowhere else, with 0.05 spent over a fixed 8-phase horizon by Bonferroni (R-F07-2's precedent;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "ALPHA 0.05, 8 reads, Bonferroni, R-F07-2",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "4deec7b2a32dd393",
+   "claim": "Creation's find rate is 7.3e-04 a look (step 1), so a 5-point read of it is meaningless.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "git:ae0ac3033",
+   "why": "find rate only quoted from step 1 note",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "4e48dadc60fa891a",
+   "claim": "Four-step: step 3 of 4",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "only the note's own heading",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "4e6056ff561f7d88",
+   "claim": "seed: 2026; world: W+; alone: 4.47; c 0.05: P_W8 / P_H / cost: 1.000 / 0.000 / 0.22; c 0.10: 0.985 / 0.000 / 0.33; c 0.20: 0.975 / 0.000 / 0.97",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "matches RED C0 run, not healthy D",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "5a0a971b03edb6f9",
+   "claim": "seed: 20261224; world: W+; alone: 4.48; c 0.05: P_W8 / P_H / cost: 0.000 / 0.000 / 0.20; c 0.10: 0.010 / 0.000 / 0.37; c 0.20: 0.390 / 0.005 / 0.95",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 20261224 W+ row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "5a76196e8f9ef01f",
+   "claim": "Measured for this step (derived from data). research/data/R-CL1652/m2.py, read-only on the live tree's data/loop_state/bg_progress.jsonl through exploration_slice.measured_throughput, 2026-12-24; output research/data/R-CL1652/m2.out: 3,456.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652/m2.out",
+   "why": "3456.7, 71 days, 0.0264 match",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "5e2e9c579a12200e",
+   "claim": "artifacts/R-CL1652-1/gate_red_c0.json: RED-AS-EXPECTED.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "outcome RED-AS-EXPECTED",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "6179a39bfd18f7ce",
+   "claim": "seed: 1652; world: W0; alone: 2.83; c 0.05: P_W8 / P_H / cost: 0.000 / 0.005 / 0.14; c 0.10: 0.000 / 0.025 / 0.34; c 0.20: 0.000 / 0.010 / 0.51",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "all W0 seed 1652 figures match",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "69c91f63d8252a95",
+   "claim": "Hindsight labels: none. c, the horizon and the alpha are fixed before any control look.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b18288d09",
+   "why": "prereg committed before module, gate, any run",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "6b62c6e1a620cfd7",
+   "claim": "The share c. The smallest of {0.05, 0.10, 0.20} at which step 4's gate finds power >= 0.8 by phase 8 in the learning-helps world, at today's measured rates.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:deb94dc86",
+   "why": "gate defines smallest c with P_W8>=0.80",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "72e13308e5459936",
+   "claim": "seed: 2026; world: Wd; alone: 3.09; c 0.05: P_W8 / P_H / cost: 0.930 / 0.000 / 0.10; c 0.10: 0.870 / 0.000 / 0.34; c 0.20: 0.820 / 0.000 / 0.65",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 2026 Wd",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "7edabdae73ab66eb",
+   "claim": "It says whether the mechanism CAN learn, including from paper credit once CL-1651's design is wired, never whether it does on our markets.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "design proposal about an unbuilt planted leg",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "82dc0902ae36f4be",
+   "claim": "seed: 20261224; world: Wd; alone: 3.20; c 0.05: P_W8 / P_H / cost: 0.945 / 0.000 / 0.31; c 0.10: 0.905 / 0.000 / 0.40; c 0.20: 0.860 / 0.000 / 0.65",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 20261224 Wd",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "82f54d5307e9e747",
+   "claim": "At 20% of looks the control needs about eleven months to say \"learning works\" with 80% power, in a world where it truly does (W+ is our own measured contrast: 25 finds to 0).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/data/R-CL1652/extrap.py",
+   "why": "eleven-month figure from research extrapolation; gate shows 0.345 at P_W8",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "84a562ea7204c316",
+   "claim": "seed: 20261224; world: W+lo; alone: 4.26; c 0.05: P_W8 / P_H / cost: 0.910 / 0.000 / 0.33; c 0.10: 0.880 / 0.000 / 0.58; c 0.20: 0.855 / 0.000 / 1.07",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 20261224 W+lo",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "858304f0897afb93",
+   "claim": "seed: 1652; world: W+; alone: 4.59; c 0.05: P_W8 / P_H / cost: 0.990 / 0.000 / 0.20; c 0.10: 0.995 / 0.000 / 0.42; c 0.20: 0.955 / 0.000 / 1.13",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "matches RED C0 run, not healthy D",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "87707f33cb4977a7",
+   "claim": "seed: 20261224; world: W+; alone: 4.48; c 0.05: P_W8 / P_H / cost: 0.980 / 0.000 / 0.20; c 0.10: 1.000 / 0.000 / 0.37; c 0.20: 0.990 / 0.000 / 0.95",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 20261224 W+",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "8ae264f283e6de5b",
+   "claim": "The module is adaptive_apex/health/learning_control.py (afe7f03c, unwired); the gate is scripts/mc_r_cl1652_1_control.py (deb94dc8, committed alone), run on seeds 1652, 2026 and 20261224.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:deb94dc86",
+   "why": "module afe7f03c unwired, gate committed alone, seeds",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "8d202da381bee4db",
+   "claim": "What Hussain is asked. \"Set aside a share c of creation's looks (step 4's figure) drawn at random over all cells, so that every phase we can say whether learning finds more than not learning, with a dated verdict and no early reads?\" Beside",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "ask wording, note only",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "9232f88a3d0544fe",
+   "claim": "seed: 2026; world: Wd; alone: 3.09; c 0.05: P_W8 / P_H / cost: 0.000 / 0.005 / 0.10; c 0.10: 0.000 / 0.000 / 0.34; c 0.20: 0.160 / 0.005 / 0.65",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 2026 Wd row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "9657e4ec9d1f306d",
+   "claim": "The paper leg is slower still. About ten paper outcomes a quarter for both arms together (section 3 (5)).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "ten outcomes a quarter only cited to research note",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "973231877d9fc8e0",
+   "claim": "Today's reading cannot be trusted in either direction. C0 reads WORKS in 0.955 to 1.000 of W+ replicates by phase 8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "W+ P_W8 spans 0.955 to 1.000 across seeds and c",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "97fbefc731eb484c",
+   "claim": "The ratified formula today gives a slice of 0.200, a fifth of creation, at 21 phase days.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652/m2.out",
+   "why": "slice fraction 0.20026 at 21 days",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "9a961c25a12e3842",
+   "claim": "artifacts/R-CL1652-1/gate_healthy.json: PASS on (a); recommended_c none.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "outcome PASS, recommended_c null",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "9b736ff422224194",
+   "claim": "It UNDERSTATES the gate (0.306 at phase 8 against the gate's 0.345 to 0.395):",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652/extrap.out",
+   "why": "0.306 at phase 8 below 0.345-0.395",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "9bfb868baa5ba977",
+   "claim": "seed: 20261224; world: W0; alone: 2.81; c 0.05: P_W8 / P_H / cost: 0.000 / 0.020 / 0.04; c 0.10: 0.000 / 0.005 / 0.31; c 0.20: 0.005 / 0.010 / 0.48",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 20261224 W0 row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "9c0b21840c37aed4",
+   "claim": "In any case, H32's current GREEN should be read as unmeasured (the RED shows it can be false).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "H32 check is a stall test, not the c0 reading",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "a64f1cbc25ca4aaa",
+   "claim": "C4, the planted leg. The shipped allocator on planted worlds, credit ON against a frozen twin, with shuffled credit as its RED.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "C4 leg described only in note",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "a6d3c1ed0c1628f9",
+   "claim": "A settled ruling it re-opens: the ratified exploration slice (2026-09-04).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "ruling re-open claim only in note",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "a6eb9713c61c3297",
+   "claim": "W+lo: 0.205 to 0.250.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "W+lo c0.2 P_W8 0.205-0.25",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "b28d295de32b03c0",
+   "claim": "(a) PASS, every c, every seed. Under W0, D's P_W8 is 0.000 to 0.005.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "a true all seeds; W0 P_W8 0 to 0.005",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "b9b409394bae0d36",
+   "claim": "(b) NOT MET. No c reaches P_W8 >= 0.80 in W+ by phase 8.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "recommended_c null; max W+ P_W8 0.395",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "bfc12096ed2ada7a",
+   "claim": "seed: 20261224; world: W+lo; alone: 4.26; c 0.05: P_W8 / P_H / cost: 0.000 / 0.005 / 0.33; c 0.10: 0.005 / 0.005 / 0.58; c 0.20: 0.250 / 0.010 / 1.07",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 20261224 W+lo row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "c07d66613ca2d82d",
+   "claim": "c = 0.20 reaches about 0.80 at phase 16, about 336 days (eleven months), at a cost of 0.95 to 1.13 finds a phase out of 4.47 to 4.60 (about a fifth). A 16-phase horizon would spend 0.05 over 16 reads, so the real figure is somewhat later.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652/extrap.out",
+   "why": "0.805 at phase 16; costs match; 336 days unconfirmed",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "c114e9439486b4d6",
+   "claim": "Recommendation: 3, with C4 built first. His words (addendum 1994) make conviction ESSENTIAL.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1994 makes conviction ESSENTIAL; recommendation numbering unchecked",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "c15d0bcae25c2b6c",
+   "claim": "seed: 2026; world: W+lo; alone: 4.11; c 0.05: P_W8 / P_H / cost: 0.870 / 0.000 / 0.29; c 0.10: 0.870 / 0.000 / 0.45; c 0.20: 0.830 / 0.000 / 1.04",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "all figures match the planted-c0 run, seed 2026 W+lo",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "c4d949ed2e93bf6d",
+   "claim": "An honest control is slow at our pace. About 2.8 finds a phase is the binding quantity, as matured outcomes per group were for CL-1137.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "binding-quantity framing only in research note",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "c83f5468350fb705",
+   "claim": "seed: 20261224; world: Wd; alone: 3.20; c 0.05: P_W8 / P_H / cost: 0.000 / 0.000 / 0.31; c 0.10: 0.000 / 0.000 / 0.40; c 0.20: 0.165 / 0.000 / 0.65",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 20261224 Wd row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "cc83781a326d66f6",
+   "claim": "seed: 1652; world: W+lo; alone: 4.09; c 0.05: P_W8 / P_H / cost: 0.885 / 0.000 / 0.20; c 0.10: 0.875 / 0.000 / 0.54; c 0.20: 0.815 / 0.000 / 0.92",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "matches RED C0 run, not healthy D",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "cca6554542275568",
+   "claim": "The results are read against pre-registration b18288d0 (section 4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:b18288d09",
+   "why": "pre-registration commit, section 4",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "d29ca205645e2938",
+   "claim": "seed: 1652; world: Wd; alone: 3.17; c 0.05: P_W8 / P_H / cost: 0.940 / 0.000 / 0.12; c 0.10: 0.925 / 0.000 / 0.26; c 0.20: 0.825 / 0.000 / 0.68",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "matches RED C0 run, not healthy D",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "d6665c3cdae09e88",
+   "claim": "Its GREEN today is not evidence.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "RED shows 0.245 false WORKS; H32 uses a different test",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "d6b63463a5854a18",
+   "claim": "seed: 1652; world: W+; alone: 4.59; c 0.05: P_W8 / P_H / cost: 0.000 / 0.000 / 0.20; c 0.10: 0.030 / 0.000 / 0.42; c 0.20: 0.345 / 0.000 / 1.13",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "all W+ seed 1652 figures match",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "dfa5e175242142a0",
+   "claim": "seed: 1652; world: W+lo; alone: 4.09; c 0.05: P_W8 / P_H / cost: 0.000 / 0.005 / 0.20; c 0.10: 0.005 / 0.005 / 0.54; c 0.20: 0.205 / 0.005 / 0.92",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "all W+lo seed 1652 figures match",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "e07fe95fd17b4b76",
+   "claim": "At c = 0.05 it is 0.000; at 0.10, 0.010 to 0.030; at 0.20, 0.345 to 0.395.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "W+ P_W8 ranges match across seeds",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "e089e994441541ac",
+   "claim": "The extrapolation (pre-registered as stated, analytic, NOT simulated): research/data/R-CL1652/extrap.py (output extrap.out), at c = 0.20 in W+, with the gate's learned rate of 3.463 finds a phase, a single read at phase n at the same 0.05 /",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "research/data/R-CL1652/extrap.py",
+   "why": "analytic, c 0.20, rate 3.463 matches gate",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "e4a080551f5cdec3",
+   "claim": "seed: 2026; world: W+; alone: 4.47; c 0.05: P_W8 / P_H / cost: 0.000 / 0.000 / 0.22; c 0.10: 0.010 / 0.005 / 0.33; c 0.20: 0.395 / 0.005 / 0.97",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 2026 W+ row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "e7b20760f9769021",
+   "claim": "Recommendation: D = C1 with a power-sized share, a fixed reading schedule, and C4 beside it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1652-1-learning-efficacy.md",
+   "why": "recommendation text, note only",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "ed6c9f964a034457",
+   "claim": "seed: 20261224; world: W0; alone: 2.81; c 0.05: P_W8 / P_H / cost: 0.245 / 0.000 / 0.04; c 0.10: 0.225 / 0.000 / 0.31; c 0.20: 0.125 / 0.000 / 0.48",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_red_c0.json",
+   "why": "figures match planted-c0 run, seed 20261224 W0",
+   "run": "dc67a970-c884-4e0e-9e83-584e9d6fda27"
+  },
+  {
+   "key": "f8f7f2a1952e1146",
+   "claim": "seed: 2026; world: W+lo; alone: 4.11; c 0.05: P_W8 / P_H / cost: 0.000 / 0.010 / 0.29; c 0.10: 0.020 / 0.005 / 0.45; c 0.20: 0.230 / 0.000 / 1.04",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 2026 W+lo row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  },
+  {
+   "key": "f92d262fa5d2a5db",
+   "claim": "Uncounted trials: the reading is one pre-registered test over 8 looks, Bonferroni-spent.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/health/learning_control.py",
+   "why": "one Bonferroni test over 8 reads",
+   "run": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79"
+  },
+  {
+   "key": "fad4a47346ebf355",
+   "claim": "seed: 1652; world: Wd; alone: 3.17; c 0.05: P_W8 / P_H / cost: 0.000 / 0.000 / 0.12; c 0.10: 0.000 / 0.000 / 0.26; c 0.20: 0.155 / 0.000 / 0.68",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/R-CL1652-1/gate_healthy.json",
+   "why": "seed 1652 Wd row matches",
+   "run": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "e59c10e9-1e52-4960-8c9b-e1a0a82fcd79",
+   "cost_usd": 0.3003655,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "3e802704-9ffe-42b8-ab5f-5d8dd00ef137",
+   "cost_usd": 0.36039740000000003,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-24"
+  },
+  {
+   "session_id": "dc67a970-c884-4e0e-9e83-584e9d6fda27",
+   "cost_usd": 0.3583157,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 18,
+   "as_of": "2026-12-24"
+  }
+ ]
+}

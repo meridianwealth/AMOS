@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "note": "research/R-CL1652-1-learning-efficacy.md",
+ "rows": [
+  {
+   "key": "0a5101587b1e5521",
+   "url": "https://arxiv.org/abs/1512.04922",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary only; Optimizely named in a note, not body",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  },
+  {
+   "key": "37c10651c40fd384",
+   "url": "https://arxiv.org/abs/1507.08025",
+   "verdict": "SUMMARY-ONLY",
+   "why": "All five quotes only via tool summary",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  },
+  {
+   "key": "54b429b49a3f03d8",
+   "url": "https://arxiv.org/abs/1707.02038",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes only via tool summary; later pages unread",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  },
+  {
+   "key": "7d406386b6f56492",
+   "url": "https://arxiv.org/abs/1003.5956",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes surfaced only via tool summary of ar5iv, no verbatim",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  },
+  {
+   "key": "ed6071bce67faddf",
+   "url": "https://arxiv.org/abs/2009.00148",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Quotes seen only in tool summary; no verbatim text",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  },
+  {
+   "key": "f542b8ec87c1e708",
+   "url": "https://arxiv.org/abs/1003.0120",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Summary only; support condition reported as ≥ tau, row says >",
+   "run": "796a869a-49ce-4c2f-8781-99238010672a"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "796a869a-49ce-4c2f-8781-99238010672a",
+   "cost_usd": 0.2146334,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
+  }
+ ]
+}
