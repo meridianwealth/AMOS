@@ -186,3 +186,51 @@ amos-assistant.
   itself.
 - **An existing module it duplicates:** none. It reuses `moment_tau2` and the router's group record, and
   adds one multiplier at the index.
+
+## 4. Step 4 — pre-registration, committed alone before the gate and any run (session A2, 2026-12-24)
+
+**Four-step: step 4 of 4 (pre-registration)**
+
+**Gate:** `scripts/mc_r_cl1137_2_reader.py`, committed alone after this section and before any scored
+run. It imports `capped_credit.moment_tau2` from the wired code. RX, RD1 and RD0 are written inside the
+gate, since the cluster is ruling-blocked and holds no build claim (as for R-CL1652-2). On adoption they
+move unchanged into the fabric, pinned by a test against the gate's copies.
+
+**World (grade D where measured, E where chosen).**
+- 18 patches (D: m1.out), 12 quarterly boundaries (three years; E), 2,000 replicates a cell (E).
+- Each boundary, N paper credits arrive. Each falls in a patch with probability equal to that patch's
+  attention share at the previous boundary, so the reader's own steering decides where later evidence
+  comes from: S4's adaptive collection. The draw is uniform at the first boundary.
+- **N = 5 a quarter (D: the 5 credits at 2027-01-01) and 50 (E: ten times, to show the reader where
+  counts allow).**
+- Each credit ~ Normal(mu_p, sigma^2), with sigma = 2.5e-04 (D: the sd of the 5 credits in m1.out,
+  read as pure noise since tau^2 <= 0). Credits accumulate; a patch's estimate uses all of its
+  credits to date (the re-statement).
+- **W0:** every mu_p = 0. **W+:** 3 patches at mu = +sigma, 15 at 0. **W-:** 3 at -sigma, 15 at 0. (E)
+
+**The readers.** Attention share is proportional to m_p.
+- **RX (step 3):** the EB posterior. tau^2 from `moment_tau2` over patches holding at least 2 credits,
+  truncated at 0; each patch's sampling variance is the pooled within-patch variance over n_p. Then
+  p = P(mean > 0), and m = 1 + 0.5 (2p - 1). A patch with no credit has m = 1.
+- **RD1 (the RED):** the router's shrunk credit n/(n+4) x mean, over sigma_pool, clipped to [-1, 1];
+  m = 1 + 0.5 x that.
+- **RD0:** m = 1.
+
+**Criteria, fixed now.**
+- **(a) REQUIRED, every seed, at both N.** Under W0, the total-variation distance of RX's attention from
+  uniform at boundary 12, averaged over replicates, is at most HALF of RD1's. So RX tilts on noise at
+  most half as much as the reader that is not self-gating.
+- **(b) THE RED, every seed.** Under W0 at N = 5, RD1's mean total-variation distance from uniform at
+  boundary 12 is above 0.05. If RD1 does not tilt on noise, the gate cannot separate a self-gating
+  reader from one that is not, and the run is void.
+- **(c) REPORTED.**
+  - Under W+, the attention share on the 3 good patches at boundaries 4, 8 and 12 for RX, RD1 and RD0
+    (uniform is 0.167).
+  - The same under W-, for the 3 bad patches.
+  - The mean estimate of the good patches' mu at boundary 12 against the truth (S4's bias).
+  - RX's mean total-variation distance under W0.
+- **Outcome.** PASS if (a) and (b) hold on every seed. FAIL otherwise: RX is not offered, and the note
+  returns to step 3.
+
+**Seeds.** Fixed 1137 and 2038; fresh = the run day as YYYYMMDD. One counted run. A crash-only smoke on
+seed 0 with 20 replicates may precede it, and is stated if run.
