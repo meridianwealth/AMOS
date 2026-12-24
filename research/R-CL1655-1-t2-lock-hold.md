@@ -181,3 +181,64 @@ sending (cash, the pilot caps, the earlier-orders lookup) stays under the lock w
 Nothing a waiting order needs the lock for was found: the pilot book already counts T2's order
 from before it is sent, and the journal has its own lock. Adopt it?"* **Default if unanswered:**
 K0, the full hold, unchanged.
+
+## 4. Step 4: pre-registration of the R-CL1655-1 gate (before the gate is committed or run)
+
+**Four-step: step 4 of 4, pre-registration.** This section is written and committed before
+**scripts/mc_cl1655_1_lock_hold.py** exists. The gate is then committed alone and run once.
+
+**World L (latency), one Kraken account and two senders.** T2 takes the lock at time 0. Its check
+and send take p, uniform in [1, 10] s. The upper end is the adapter's REST timeout `timeout_s`
+10.0, so a stalled send holds at most that long. The fill wait then takes f, uniform in [0, 32] s
+(`FILL_WAIT_S` + `FILL_POLL_S`). A bar order arrives at a, uniform over T2's FULL hold (0, p + f),
+so every arm is scored on the same arrivals. It was decided at a - u, u uniform in [0, 2]. It may
+wait for the lock until decision + 8 s (R-CL1334-1's O2'). It is LOST if the lock is not free
+by then. The holds are design assumptions drawn uniformly over the constants' worst cases, NOT
+measurements: there have been 0 live orders.
+
+**World C (cash), what K0's hold buys on CL-1501.** T2's order rests at the venue for R seconds
+after its send. A peer entry arrives at b, uniform in [0, 3600] s after T2's send. On a venue whose
+cash read does NOT net a resting order (the plant), a peer send at b < R is an UNNETTED send. Two
+resting regimes:
+* taker, R uniform in [0, 2] s (a Kraken market order);
+* resting, R uniform in [60, 23400] s (an opening-auction order, up to one session).
+
+**Arms**, each the hold T2 keeps:
+* **K1 (recommended):** p.
+* **K0 (today):** p + f.
+* **K3:** p + min(f, 10), a fill wait cut to 8 s plus one poll.
+
+A peer cannot send while T2 holds. In world C a peer who arrives during the hold sends when the
+hold ends (if b < hold, it sends at the hold's end).
+
+**Hypotheses:**
+* **H1 (latency):** under K1, the share of bar orders LOST in world L is at most **5%** on every
+  seed. Materiality is chosen a priori: one twentieth of the bar orders that arrive while T2
+  would have held under K0, a loss below which the remaining cost is T2's send itself, which no
+  arm removes.
+* **H2 (the check stays with the send):** under K1, zero peer sends fall inside T2's check-and-send
+  window (0, p). This is the CWE-367 property. It holds by construction in the model, and it is
+  checked so that an arm releasing earlier would fail it.
+* **H3 (K0 buys little on cash):** in world C, resting regime, the unnetted peer sends under K0 are
+  at least **90%** of those under K1. K0's hold removes at most a tenth of the exposure.
+  Materiality is chosen a priori: a protection under a tenth of the exposure does not justify a
+  near-half loss of bar orders. The taker regime is reported only.
+
+**Competing arms must red their hypothesis:** K0 reds H1 (step 1 cites 47.8%). K3 reds H1.
+
+**Seeds:** 1655 and 20261225, plus one fresh seed recorded at the run. 20,000 worlds per seed per
+world.
+
+**Decision rule, fixed now:** GREEN iff K1 holds H1, H2 and H3 on every seed, AND K0 and K3 each
+red H1. Any failure is RED, and the recommendation returns to step 3.
+
+**Counted trials:** none before this run (steps 1 to 3 read code and text, not data). This is
+counted run 1.
+
+**What the gate cannot test, stated now:**
+* the real send and fill times (0 live orders);
+* whether Kraken's `hold_trade` nets a resting order (step 2: the venue's text does not say). The
+  gate therefore measures what K0 buys if it does NOT;
+* IBKR's own lock contention: the bar loop trades Kraken today.
+
+**Record:** `artifacts/mc_cl1655_1_lock_hold.json`, through `gate_report.write_record`.
