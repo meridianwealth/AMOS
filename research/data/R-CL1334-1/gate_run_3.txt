@@ -1,0 +1,138 @@
+{
+  "arms": {
+    "O0": {
+      "avoidable_losses": 63786,
+      "holds": {
+        "H1": false,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 14387,
+          "SENT": 45613,
+          "SENT-DEAD": 0,
+          "avoidable": 7515
+        },
+        "BAR->T2": {
+          "LOST": 14284,
+          "SENT": 45716,
+          "SENT-DEAD": 0,
+          "avoidable": 14284
+        },
+        "T2->BAR": {
+          "LOST": 35423,
+          "SENT": 24577,
+          "SENT-DEAD": 0,
+          "avoidable": 6719
+        },
+        "T2->T2": {
+          "LOST": 35268,
+          "SENT": 24732,
+          "SENT-DEAD": 0,
+          "avoidable": 35268
+        }
+      },
+      "sent_dead": 0
+    },
+    "O1": {
+      "avoidable_losses": 0,
+      "holds": {
+        "H1": true,
+        "H2": false,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 0,
+          "SENT": 53128,
+          "SENT-DEAD": 6872,
+          "avoidable": 0
+        },
+        "BAR->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->BAR": {
+          "LOST": 0,
+          "SENT": 31296,
+          "SENT-DEAD": 28704,
+          "avoidable": 0
+        },
+        "T2->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        }
+      },
+      "sent_dead": 35576
+    },
+    "O2'": {
+      "avoidable_losses": 0,
+      "holds": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "hung_not_refused": 0,
+      "pairs": {
+        "BAR->BAR": {
+          "LOST": 6872,
+          "SENT": 53128,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "BAR->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->BAR": {
+          "LOST": 28704,
+          "SENT": 31296,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        },
+        "T2->T2": {
+          "LOST": 0,
+          "SENT": 60000,
+          "SENT-DEAD": 0,
+          "avoidable": 0
+        }
+      },
+      "sent_dead": 0
+    }
+  },
+  "competing_arms_red": {
+    "O0 reds H1": true,
+    "O1 reds H2": true
+  },
+  "derived": {
+    "BAR_LIFE": 8.0,
+    "T2_WAIT": 44.0
+  },
+  "gate": "mc_cl1334_1_lock_wait",
+  "h4_startup_sites_passing_timeout": [],
+  "recommended_holds": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true
+  },
+  "seeds": [
+    1334,
+    20261224,
+    55210467
+  ],
+  "verdict": "GREEN"
+}
+record: C:\dev\AdaptiveApex\wt-A3\artifacts\mc_cl1334_1_lock_wait_run3.json

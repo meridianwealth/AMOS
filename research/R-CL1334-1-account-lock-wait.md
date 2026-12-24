@@ -297,3 +297,26 @@ run):** as section 5. **Own measurement:** as section 5.
 **Agreement:** runs 1 and 2 agree within sampling, and the venue page, the code and the simulation
 agree on O2'. They disagree only on the larger cost (a bar order behind a T2 fill wait), which
 belongs to the hold's length, not the wait, and is named as its own row.
+
+## 10. Step 4: results of the R-CL1334-1 gate, run 3, against the pre-registration at 9f479371 (gate 216bdecc)
+
+**Four-step: step 4 of 4, results.** Counted run 3, on the gate re-committed after its
+re-registration (216bdecc: one docstring line, logic unchanged from d68725be, for ask_readiness
+G1). Seeds 1334, 20261224 and the fresh 55210467. Record
+`artifacts/mc_cl1334_1_lock_wait_run3.json` (runs 1 and 2 kept); output
+`research/data/R-CL1334-1/gate_run_3.txt`. **Verdict GREEN, agreeing with runs 1 and 2.**
+
+| arm | avoidable losses (of 240,000) | bar orders sent past their life | hung not bounded |
+|---|---|---|---|
+| O2' (recommended) | **0** | **0** | 0 |
+| O0 (5 s) | 63,786, RED as registered | 0 | 0 |
+| O1 (40 s) | 0 | 35,576, RED as registered | 0 |
+
+Bar behind T2 under O2': 31,296 sent, 28,704 lost of 60,000 (47.8%). **Decision:** O2' is presented
+as recommended. Section 5's break-test, scenario check, own measurement and simulation leg stand
+for run 3. **Counted trials:** runs 1, 2 and 3, all GREEN. Runs 2 and 3 were procedural re-runs
+with no change to the question.
+
+**Agreement:** three runs agree within sampling, and the venue page, the code and the simulation
+agree on O2'. They disagree only on the larger cost (a bar order behind a T2 fill wait), which
+belongs to the hold's length and is named as its own row.
