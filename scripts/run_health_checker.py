@@ -853,6 +853,22 @@ def main() -> int:
             outcome="ERROR", seed=None, inputs_note="declared_exceptions raised",
             detail=f"could not run: {type(exc).__name__}: {exc}"))
 
+    # F01 / CL-1671 (2026-12-24, session A12): the nightly replay of judged rows
+    # (scripts/replay_nightly.py, CL-1294) had no checker reading its record. AMBER
+    # on a CODE flip, a NONDETERMINISTIC row (every input recorded) or a replay
+    # failing on today's code; pre-CL-1269 manifests (no reservation recorded)
+    # counted apart, quiet. Born in shadow (H68). Guarded.
+    try:
+        from adaptive_apex.health.replay_reading import replay_reading_receipt
+        receipts.append(replay_reading_receipt(
+            run_on, ".", shadow="HC.replay.judged_rows" in in_shadow))
+    except Exception as exc:                                 # noqa: BLE001
+        receipts.append(CheckReceipt(
+            run_on=run_on, checker="CORRECT", component_no=41,
+            component_label="Promotion judge", question_id="HC.replay.judged_rows",
+            outcome="ERROR", seed=None, inputs_note="replay_reading raised",
+            detail=f"could not run: {type(exc).__name__}: {exc}"))
+
     _steps.mark("6y")
     # 6y. F66 / CL-205 (2026-10-12): the artifacts folder is append-only by
     # standing rule and nothing watched it - 27 committed records lost a word

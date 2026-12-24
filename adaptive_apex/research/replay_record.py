@@ -129,6 +129,9 @@ def row_for(result: Mapping, *, on: str, today_release: Optional[str],
         "hermetic": {k: v.get("hermetic") for k, v in arms.items()},
         "errors": {k: str(v["error"])[-400:] for k, v in arms.items() if v.get("error")},
         "reconstructed": list(result.get("reconstructed") or []),
+        # F01 / CL-1671: the manifest fields the row never recorded, as the ladder
+        # read them; the health reading counts a non-reproduction on them apart
+        "unrecorded_inputs": list(att.get("unrecorded_inputs") or []),
         "seconds": seconds, "gates": GATES,
     }
 

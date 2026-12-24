@@ -1467,6 +1467,30 @@ CHANGES: Tuple[Registered, ...] = (
                                     "timeout breaches it"),
         can_shadow=True),
     Registered(
+        _c("CL-1671", "judged-row replay record unread",
+           "CL-1671: scripts/replay_nightly.py (CL-1294) writes one row per "
+           "replay of a judged row and no health step read it; the replay was "
+           "broken on every release from d7cd61107 for a day unseen (CL-1670)",
+           "HC.replay.judged_rows: the newest release's replays classed by the "
+           "ladder's cause; AMBER on CODE, NONDETERMINISTIC (all inputs "
+           "recorded) or an arm of today's code erroring; pre-CL-1269 "
+           "manifests (no reservation recorded) counted apart, quiet"),
+        ("HC.replay.judged_rows",), (), 0,
+        (True, "tests/test_cl1671_replay_reading.py: the d7cd61107 shape "
+               "(today's arms raising) and a post-CL-1269 non-reproduction "
+               "read AMBER"),
+        (True, "the three measured replays of 2026-12-24 (one DATA, two "
+               "UNATTRIBUTABLE on reservation) read GREEN on the shipped "
+               "writer and reader; 93 of 93 live manifests predate CL-1269"),
+        (True, "one receipt a night, in shadow until adopted; the record "
+               "absent reads UNMEASURED with its input named"),
+        adjacent_by_hand=(True, "CODE, DATA, INPUT, recorded-code-absent, "
+                                "other unrecorded inputs and a row without "
+                                "the field, through the shipped reader"),
+        prospective_by_hand=(False, "no live record yet - shadow until a "
+                                    "release carrying the replay job writes it"),
+        can_shadow=True),
+    Registered(
         _c("CL-1551", "declared landing exception never ends",
            "CL-1551 / CL-1518: R-24 (c) admits a research note missing a leg "
            "when it declares an exception (CL-863 four-step line, CL-1518 "

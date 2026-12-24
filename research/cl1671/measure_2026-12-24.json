@@ -1,0 +1,30 @@
+{
+ "manifest_rows": 93,
+ "by_reservation": {
+  "reservation_absent": 93
+ },
+ "first_run_on_with_reservation": null,
+ "replays": [
+  {
+   "strategy_id": "S-BG-35311",
+   "cause": "DATA",
+   "verdict_agrees": true,
+   "reproduces_values": false,
+   "replayed": true
+  },
+  {
+   "strategy_id": "S-BG-35313",
+   "cause": "UNATTRIBUTABLE",
+   "verdict_agrees": true,
+   "reproduces_values": false,
+   "replayed": true
+  },
+  {
+   "strategy_id": "S-BG-35329",
+   "cause": "UNATTRIBUTABLE",
+   "verdict_agrees": true,
+   "reproduces_values": false,
+   "replayed": true
+  }
+ ]
+}
