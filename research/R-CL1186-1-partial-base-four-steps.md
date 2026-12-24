@@ -300,6 +300,28 @@ finishes: that rests on section 6.4's plant and section 7 rows 4 to 6. It is owe
 suite, once, if Hussain rules K3': enumeration against a real run's JUnit at the build commit, both counts
 recorded. A mismatch there stops the build.
 
+### 9.1 Pre-registration amendment, round 2 (committed alone, before the round-2 gate)
+
+Round 1 (section 10) failed on two GATE defects. Both are fixed here, in the worlds only. **C1 to C5, the
+policies, the cells, the seeds and the 60 worlds per cell are unchanged, word for word.**
+
+- **A truncated side reports between 1 and its size minus 1 items:** `keep = min(size - 1, max(1,
+  floor(f x size)))`. Round 1 used `round(f x size)`, which gave 500 of 500 at f = 0.999 and 0 of 500 at
+  f = 0.0007. Section 9 says a truncated side "reports only a fraction f of its items". A side that
+  reports all its items is not truncated, and a side that reports none is the existing NONE path, which
+  `compare` already refuses (`"nothing selected at base: nothing measured, never PASS"`). At n = 500 the
+  f = 0.0007 cell now reports 1 item. That is the nearest a 500-item suite comes to 0ba5bb7's 10 of
+  14,871.
+- **The truth is read from the world, never from the cell:** a world counts as truncated when at least one
+  of a side's items is unreported, and as carrying a regression when its plant was applied.
+
+Seeds: the fixed 1186 and 20261224, plus one NEW fresh seed drawn at run time. Round 1's fresh seed is
+not reused. The round-2 gate is the round-1 gate with exactly these two edits, committed alone after
+this section. Its record goes to `artifacts/mc_r_cl1186_1/round2_<gate commit>.json`.
+
+**Prediction (round 2):** C1 to C4 hold on all three seeds. K3' has zero in all four scored counts. K0's
+UNMEASURED is 60 of 60 in every truncated-base cell.
+
 ## 10. Step 4: results, round 1 (gate b692eb52 against the pre-registration ad77b7f0)
 
 `py -3.14 scripts/mc_r_cl1186_1_partial_base.py`, seeds 1186, 20261224 and fresh 1744084481; record
