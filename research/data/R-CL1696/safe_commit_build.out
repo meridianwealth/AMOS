@@ -1,0 +1,29 @@
+base: 7a37fef22 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 237d0c95a
+  adaptive_apex/testing/window_restart.py  +18 -0  from worktree  touches replay_lists  [new: replay_lists]
+    bytes 8,582 -> 9,792, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1696-replay-lists-by-strategy.md  +155 -0  from worktree
+    bytes 0 -> 10,787, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1696/focused_build.txt  +14 -0  from worktree
+    bytes 0 -> 1,030, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1696/plants_after.txt  +2 -0  from worktree
+    bytes 0 -> 98, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1696/plants_on_head_7a37fef2.txt  +15 -0  from worktree
+    bytes 0 -> 1,205, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1696/plants_on_head_7a37fef2_reasons.txt  +10 -0  from worktree
+    bytes 0 -> 997, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1696_replay_lists_by_strategy.py  +148 -0  from worktree  touches <docstring>, <imports>, _leg, _replay, _rt, module::DATES, module::REPO, test_plant_an_unmeasured_leg_names_the_strategy_and_never_reads_unchanged, test_plant_every_listed_name_is_a_strategy_id, test_plant_one_leg_changed_keeps_the_strategy_out_of_unchanged, test_plant_two_unchanged_legs_list_the_strategy_once, test_replay_lists_changed_wins_over_unmeasured, test_replay_lists_is_the_one_reader_and_partitions_the_strategies, test_the_release_tool_no_longer_splits_leg_keys_itself, test_twin_bare_single_leg_ids_read_as_before, test_twin_legacy_pipe_keys_still_name_the_strategy  [new: <docstring>, <imports>, _leg, _replay, _rt, module::DATES, module::REPO, test_plant_an_unmeasured_leg_names_the_strategy_and_never_reads_unchanged, test_plant_every_listed_name_is_a_strategy_id, test_plant_one_leg_changed_keeps_the_strategy_out_of_unchanged, test_plant_two_unchanged_legs_list_the_strategy_once, test_replay_lists_changed_wins_over_unmeasured, test_replay_lists_is_the_one_reader_and_partitions_the_strategies, test_the_release_tool_no_longer_splits_leg_keys_itself, test_twin_bare_single_leg_ids_read_as_before, test_twin_legacy_pipe_keys_still_name_the_strategy]
+    bytes 0 -> 6,789, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tools/release.py  +3 -3  from worktree  touches replay_against_current
+    bytes 56,662 -> 56,586, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 28.9 s
+COMMITTED 28a8282781375c72f07f9d462e28bf1de4653129 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 28a828278
+  shared tree adaptive_apex/testing/window_restart.py: MERGED
+  shared tree research/R-CL1696-replay-lists-by-strategy.md: CREATED
+  shared tree research/data/R-CL1696/focused_build.txt: CREATED
+  shared tree research/data/R-CL1696/plants_after.txt: CREATED
+  shared tree research/data/R-CL1696/plants_on_head_7a37fef2.txt: CREATED
+  shared tree research/data/R-CL1696/plants_on_head_7a37fef2_reasons.txt: CREATED
+  shared tree tests/test_cl1696_replay_lists_by_strategy.py: CREATED
+  shared tree tools/release.py: MERGED

@@ -3160,6 +3160,7 @@ FOLDED_CL_IDS = frozenset({
     "1236",  # FOLDED_DONE - BucketModel fits at its own round-trip cost and refuses statistics computed at another (F291, 869a2ce7, addendum 2058)
     "1310",  # FOLDED_DONE - a judged calendar rule records its timing luck over its own lagged calendars (F303, ffa20c4a)
     "1311",  # FOLDED_DONE - a judged row records its path through ten named, sourced crisis windows (F303, ffa20c4a)
+    "1696",  # FOLDED_DONE - the release replay's unchanged and unmeasured lists name strategies, not leg keys (F16, 28a82827, addendum 2066)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

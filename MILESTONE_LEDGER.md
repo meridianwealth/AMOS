@@ -135250,3 +135250,28 @@ LEFTOVERS:
 FILES. `adaptive_apex/governance/promotion.py`; `tests/engine_oracles.py`, `tests/test_f308_engine_golden.py`, `tests/test_f308_engine_metamorphic.py`, `tests/test_f308_tester_cycle_e2e.py`, `tests/test_f308_replay_counts.py`, `tests/fixtures/f308_engine_series.csv`, `tests/fixtures/f308_engine_golden.json` (new); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-1696 and CL-1697 lines); `research/R-F308-engine-oracles.md` and `research/data/R-F308/` (new); vault `05-build/open-items.md` (3720ca81, 72b7300d, c557d495); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated correction, 2026-12-24 (session A9): the two LEFTOVERS lines above carried their ids bare, which `tools/handoff_check.py` check L read as untagged; each is struck in place and re-written as the backticked tag it reads, as A5 did under addendum 2058. CL-1697 was logged into F308-ENGINE-ORACLES, which kept this cluster open on a row it did not build; it is moved to a new cluster, F362-CREATION-CYCLE-E2E (`tools/fold_clusters.py`), as F361 was made for F291's residual.*
+
+## Addendum 2066 — F16 / CL-1696 BUILT: the release replay's `unchanged` and `unmeasured` lists name strategies, read through the leg key's one grammar, and partition the strategies with `changed` (session A15, worktree wt-A15, 2026-12-24)
+
+**The hand.** F16-PAPER-AND-FORWARD-EVIDENCE, held by A15; CL-1696 joined it after its close F16-20261222T214414Z-618 was submitted (logged by A9 under F308, addendum 2065). By the join rule the queued close is stalled and goes to amos-assistant to cancel. No ruling raised and none self-resolved: no figure, threshold or policy moves.
+
+**The defect, with its file and quote.** Vault `05-build/open-items.md` CL-1696: *"The release replay's `unchanged` and `unmeasured` lists split each leg key on `|`, but a multi-leg key is `S::instrument`, so a multi-leg strategy is listed by its leg keys rather than its id"*. Code at base 7a37fef22: `tools/release.py` `replay_against_current`, `"unchanged": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNCHANGED"} - set(changed))`. Routed (R4, note section 1): step 2, `adaptive_apex/testing/leg_keys.py` `leg_key` writes `S::inst` and `scripts/replay_decisions.py` keys each leg with it; step 4, nothing decides on the two lists (the build prints their lengths and stamps them; the promotion gate reads `changed` and `legs`). The claim SURVIVES, latent. A second defect of the same lists (note differential (b)): a strategy with one leg UNCHANGED and one UNMEASURED was listed in both, which `diff_replays`' own rule forbids. Rejected as not this row: the `|` splits in `scripts/loop_bars.py` and `adaptive_apex/runtime/bar_orders.py`, which read keys their own loop writes as `sid|inst`.
+
+**The gap (R3).** No reader turned the replay's per-leg reading into the other two lists by strategy; the release tool kept its own copy of the key grammar, the copy CL-1058 removed from `strategies_to_restart`.
+
+**The build (28a82827).** `adaptive_apex/testing/window_restart.py` `replay_lists(diff, changed)`: the `unchanged` and `unmeasured` lists by strategy id through `leg_keys.strategy_of`; a strategy any of whose legs changed is in `changed` only, else one with any unmeasured leg is `unmeasured`, else `unchanged`. `tools/release.py` `replay_against_current` reads it in place of its two comprehensions.
+
+**What the mechanism does that the check does not require (R3).** The three lists are a partition, so a strategy with an unreplayable leg is never also listed unchanged; and the release tool holds no copy of the grammar, so a separator change reaches the stamp through its one owner.
+
+**Measured.** All 17 recorded `C:\dev\AdaptiveApex\releases\r*\RELEASE.json` stamps, read-only, 2026-12-24: 11 carry a RUN replay (15 to 49 legs), 0 leg keys with `::`, 0 strategies in two lists, so no recorded list moves. The fix is preventive. Research: the CL-1058 graded sources (`research/R-CL1058-leg-key-owner.md`) reused, not re-fetched (note section 7).
+
+**Tests.** `tests/test_cl1696_replay_lists_by_strategy.py` (new, 9 collected): 7 failed / 2 passed on 7a37fef2 (`research/data/R-CL1696/plants_on_head_7a37fef2.txt`, reasons in `plants_on_head_7a37fef2_reasons.txt`), 9/9 after. focused (suite_time focused, test-select-5, 26 files, loop and store-write census added): 407 collected, 407 passed (`research/data/R-CL1696/focused_build.txt`). `tests/test_one_register.py` collected before and after recorded in this commit's message. fix_blast --commit 28a82827 is owed as a dated line under this addendum.
+
+**Learn (step 23).** CL-1058's reader census grepped `tools/` and found these sites, then filtered them out as not "strategy-membership use"; a key-grammar census counts every reader that derives a strategy id from a key, whatever it does with the id. Found by a reader (A9, F308), not a plant.
+
+RULINGS: none yet. No ruling raised or self-resolved.
+
+LEFTOVERS:
+* The release replay's `unchanged` and `unmeasured` lists split leg keys on the legacy separator, so a multi-leg strategy was listed by its leg keys: built 28a82827. `FIXED CL-1696`
+
+FILES. 28a82827: `adaptive_apex/testing/window_restart.py`, `tools/release.py`, `tests/test_cl1696_replay_lists_by_strategy.py` (new), `research/R-CL1696-replay-lists-by-strategy.md` (new), `research/data/R-CL1696/`. Vault 7a91b856: `05-build/open-items.md` (CL-1696 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1696), `research/data/R-CL1696/safe_commit_build.out`, `research/data/R-CL1696/safe_commit_vault.out`.

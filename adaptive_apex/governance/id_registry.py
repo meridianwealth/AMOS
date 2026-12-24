@@ -3762,6 +3762,9 @@ CL_DISPOSITION: dict = {
     # through ten named, sourced crisis windows; records, gates False
     "1310": FOLDED_DONE,
     "1311": FOLDED_DONE,
+    # F16 (session A15): CL-1696 built 28a82827 (addendum 2066), the release replay's unchanged and unmeasured lists
+    # name strategies through leg_keys.strategy_of
+    "1696": FOLDED_DONE,
 }
 
 

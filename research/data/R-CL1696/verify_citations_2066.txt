@@ -1,0 +1,31 @@
+
+Addendum 2066 — VERIFIED
+  ## Addendum 2066 — F16 / CL-1696 BUILT: the release replay's `unchanged` and `unmeasured` lists name
+  code files named (9):
+      tools/release.py
+      adaptive_apex/testing/leg_keys.py
+      scripts/replay_decisions.py
+      scripts/loop_bars.py
+      adaptive_apex/runtime/bar_orders.py
+      adaptive_apex/testing/window_restart.py
+      tests/test_cl1696_replay_lists_by_strategy.py
+      tests/test_one_register.py
+      adaptive_apex/governance/id_registry.py
+  quoted spans considered: 38
+  VERIFIED (9):
+      tools/release.py
+        replay_against_current
+      tests/test_cl1696_replay_lists_by_strategy.py
+        adaptive_apex/testing/leg_keys.py
+      tools/release.py
+        scripts/replay_decisions.py
+      scripts/loop_bars.py
+        scripts/loop_bars.py
+      scripts/loop_bars.py
+        adaptive_apex/runtime/bar_orders.py
+      tools/release.py
+        strategies_to_restart
+      tools/release.py
+        replay_lists(diff, changed)
+      tools/release.py
+        tools/release.py
