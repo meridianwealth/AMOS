@@ -15,7 +15,7 @@ Session A15, worktree wt-A15, F357-S1-BOOK-INPUT-RECORDS, 2026-12-24. Dispatched
 **The question put to the sitting (R-CL1503-1).** When is a comparator close too old to stand for the leg's
 own bar date, and what does S1-1 do with a leg-date whose comparator close is too old?
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (pre-registration landed; results to follow)
 
 ## 1. Step 1: each option broken alone on our stores
 
@@ -169,3 +169,42 @@ says so, as today. S1 and S2 both say a past figure must be recomputable from a 
 The alternative, recomputing `venue_book.read_book` at `w.end`, was broken: it needs that day's marks and fx and
 reads the repository's live stores, not the scorer's root (CL-1502's own measurement), so it cannot reproduce a
 past reading from the scorer's stores.
+
+## 4. Pre-registration of the R-CL1503-1 gate (2026-12-24, A15; before the gate exists)
+
+**Gate:** `scripts/mc_cl1503_comparator_fresh.py`, committed alone after this section, record
+`artifacts/mc_cl1503_comparator_fresh.json`. Seeds: fixed 1503 and 20261224, a fresh third passed as `--seed`
+and recorded. Per seed: 2,000 healthy worlds and 2,000 planted worlds.
+
+**Worlds.** 10 single-instrument legs, 63 book dates past the window start, each leg on one of two calendars
+chosen at random: a 7-day calendar (crypto) or a 5-day calendar (equity) with 0 to 3 closures of 1 to 5 trading
+days, on which the venue has neither a close nor a leg bar. A third of the equity legs also skip bars (a leg bar
+gap of up to 9 days) while their instrument keeps a daily close, as S-BG-0238 does on our stores. Each leg is a
+HOLD: its return over its own bar interval is its instrument's return, so the true excess is exactly 0 on every
+leg-date. Prices are a lognormal walk, daily sigma 0.01, drift drawn per leg in [-0.004, +0.004].
+PLANTED worlds are healthy worlds in which one leg's comparator series STOPS at a bar drawn uniformly inside the
+window while its bar path keeps marking from the true prices.
+
+**Arms**, each a pure function from (bar dates, closes) to the comparator, scored through the SHIPPED
+`s42_instruments.book_series` and `book_gaps`: O1 (today's `leg_comparator_returns`); O2 with k = 3 calendar
+days; O3' (step 3: close(<= d) must be dated after the leg's previous bar, else the leg-date leaves the
+comparator).
+
+**Hypotheses** (each over all seeds; a hypothesis fails on any seed that fails it):
+- H1 (red, O1): in planted worlds `book_gaps` is empty in at least 99% of worlds, i.e. the stale comparator is not
+  recorded.
+- H2 (green, O3'): in planted worlds every leg-date after the stop is in `book_gaps`, in 100% of worlds, and the
+  book's mean excess over the dates the book keeps is 0 to 1e-12 (the hold is read as a hold).
+- H3 (green, O3'): in healthy worlds `book_gaps` is empty in 100% of worlds (no false refusal on holidays, on
+  either calendar, or on leg bar gaps longer than the close gaps).
+- H4 (red, O2 k = 3): in healthy worlds `book_gaps` is non-empty in at least 1% of worlds (a fixed k refuses
+  true holiday closes).
+Thresholds 99%, 100%, 1% and 1e-12 are chosen a priori: 100% where the claim is "every", 99% and 1% as the
+floor for "almost always" and "happens at all" over 2,000 worlds; 1e-12 is float tolerance.
+
+**What would count against the recommendation.** H2 or H3 failing on any seed. A pass on H1 and H4 only says the
+two dropped options break as step 1 found.
+
+**Scenario coverage, checked after the run:** the research covered a feed that stops (H2), holidays and
+calendar mismatch (H3, H4), and a carried price under a reconciled policy (S2 2.A.21): the reconciliation is
+not simulated, it is a property of recomputing from the cache, and is pinned by a test of the build.
