@@ -1,0 +1,22 @@
+        TCQ.cmd_status(_status())
+        out = capsys.readouterr().out
+>       assert "RUNNER: UNKNOWN" in out and "UP" not in out.split("RUNNER:")[1].split("\n")[0]
+E       AssertionError: assert ('RUNNER: UNKNOWN' in 'F1-x-1                             QUEUED   F1-X (S) run 0\nWAIT: 1 close(s) start before a close submitted now; 0 ru... submitted 45.0 days ago.\n  no close ended in the window, so no rate: the wait cannot be estimated from the record.\n')
+
+tests\test_cl1286_close_queue_read_only.py:175: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_never_starts_the_runner_while_work_waits_and_the_lock_is_free
+FAILED tests/test_cl1286_close_queue_read_only.py::test_report_never_starts_the_runner_while_work_waits_and_the_lock_is_free
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_and_report_write_no_file_at_all
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_names_a_down_runner_with_work_waiting_and_the_act_that_starts_it
+FAILED tests/test_cl1286_close_queue_read_only.py::test_report_without_ack_names_the_peer_draft_it_has_not_written
+FAILED tests/test_cl1286_close_queue_read_only.py::test_the_runner_handover_failure_names_the_acts_that_start_one_not_any_command
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_help_and_the_module_doc_say_it_is_a_read
+FAILED tests/test_cl1286_close_queue_read_only.py::test_start_starts_the_runner_when_work_waits_and_the_lock_is_free
+FAILED tests/test_cl1286_close_queue_read_only.py::test_start_starts_nothing_when_no_work_waits
+FAILED tests/test_cl1286_close_queue_read_only.py::test_start_starts_nothing_while_a_runner_holds_the_lock
+FAILED tests/test_cl1286_close_queue_read_only.py::test_report_ack_writes_the_relay_and_the_peer_draft_and_still_starts_nothing
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_reads_a_live_stamped_runner_as_up
+FAILED tests/test_cl1286_close_queue_read_only.py::test_status_reads_a_stale_stamp_as_down_and_an_empty_queue_as_idle
+FAILED tests/test_cl1286_close_queue_read_only.py::test_an_unreadable_stamp_reads_as_unknown_never_as_up
+14 failed, 1 passed in 2.56s

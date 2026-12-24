@@ -1,0 +1,17 @@
+## HEAD 671a06dc
+cmd_cancel       starts none
+cmd_report       STARTS via ensure_runner
+cmd_status       STARTS via ensure_runner
+cmd_submit       STARTS via ensure_runner
+cmd_trial_stop   starts none
+cmd_wait         STARTS via ensure_runner
+run_runner       starts none
+## build
+cmd_cancel       starts none
+cmd_report       starts none
+cmd_start        STARTS via ensure_runner
+cmd_status       starts none
+cmd_submit       STARTS via ensure_runner
+cmd_trial_stop   starts none
+cmd_wait         STARTS via ensure_runner
+run_runner       starts none

@@ -1,0 +1,50 @@
+base: 93bc0c93c (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over dd3df42e5
+  adaptive_apex/governance/switch_census.py  +84 -0  from worktree  touches <docstring>, <imports>, Switch, _value, census, module::ROOTS, module::_INF_SOURCES, switches_in  [new: <docstring>, <imports>, Switch, _value, census, module::ROOTS, module::_INF_SOURCES, switches_in]
+    bytes 0 -> 3,604, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/config_schema.py  +1 -1  from worktree  touches <docstring>
+    bytes 13,529 -> 13,595, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-F288/gate.json  +136 -0  from worktree
+    bytes 0 -> 3,199, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F288-config-schema.md  +48 -0  from worktree
+    bytes 13,435 -> 16,683, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/census_shipped.txt  +51 -0  from worktree
+    bytes 1,987 -> 5,321, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/focused_census.txt  +9 -0  from worktree
+    bytes 0 -> 690, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/gate_runs.txt  +11 -0  from worktree
+    bytes 0 -> 1,039, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/plant_coercing.json  +134 -0  from worktree
+    bytes 0 -> 3,166, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/plant_tolerant.json  +134 -0  from worktree
+    bytes 0 -> 3,160, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/safe_commit_build.out  +44 -0  from worktree
+    bytes 0 -> 5,881, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/safe_commit_prereg.out  +14 -0  from worktree
+    bytes 0 -> 1,473, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/safe_commit_vault.out  +5 -0  from worktree
+    bytes 0 -> 699, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F288/tests_with_census.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/config_census.py  +7 -1  from worktree  touches <docstring>, main
+    bytes 1,419 -> 1,753, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f288_config_schema.py  +23 -0  from worktree  touches test_plant_the_switch_census_finds_a_switch_planted_in_code, test_twin_the_census_of_the_tree_lists_the_switches_named_in_cl1325  [new: test_plant_the_switch_census_finds_a_switch_planted_in_code, test_twin_the_census_of_the_tree_lists_the_switches_named_in_cl1325]
+    bytes 7,483 -> 8,802, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 4 module(s), 13.1 s
+COMMITTED d02565f240f3798814cc3deb737e01d64bac5d09 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to d02565f24
+  shared tree adaptive_apex/governance/switch_census.py: CREATED
+  shared tree adaptive_apex/runtime/config_schema.py: MERGED
+  shared tree artifacts/R-F288/gate.json: CREATED
+  shared tree research/R-F288-config-schema.md: MERGED
+  shared tree research/data/R-F288/census_shipped.txt: MERGED
+  shared tree research/data/R-F288/focused_census.txt: CREATED
+  shared tree research/data/R-F288/gate_runs.txt: CREATED
+  shared tree research/data/R-F288/plant_coercing.json: CREATED
+  shared tree research/data/R-F288/plant_tolerant.json: CREATED
+  shared tree research/data/R-F288/safe_commit_build.out: CREATED
+  shared tree research/data/R-F288/safe_commit_prereg.out: CREATED
+  shared tree research/data/R-F288/safe_commit_vault.out: CREATED
+  shared tree research/data/R-F288/tests_with_census.txt: CREATED
+  shared tree scripts/config_census.py: MERGED
+  shared tree tests/test_f288_config_schema.py: MERGED

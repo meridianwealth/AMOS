@@ -1,0 +1,5 @@
+live root: C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod
+jobs by state: {'CANCELED': 320, 'DONE': 235, 'QUEUED': 178, 'RUNNING': 2}
+active (QUEUED+RUNNING): 180  pending reruns: 0
+runner stamp: {"create_time": 1798072921.8409145, "pid": 43416}
+a status call today WOULD start a runner if the lock were free: True

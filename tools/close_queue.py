@@ -3,6 +3,7 @@ r"""Submit a hand-off close and be free: it runs detached, and its result waits 
     py -3.14 tools/close_queue.py submit F91-SESSION-ACCOUNTABILITY --session ID   # the owner's act
     py -3.14 tools/close_queue.py status [--session ID]                            # what is waiting, running, done
     py -3.14 tools/close_queue.py report [--ack --by NAME]                         # finished, not yet relayed
+    py -3.14 tools/close_queue.py start                                            # start the runner if work waits
     py -3.14 tools/close_queue.py cancel JOB --by NAME --why TEXT                  # a queued close only
     py -3.14 tools/close_queue.py trial-stop --by NAME --why TEXT                  # end trial E (F257 / CL-946)
     py -3.14 tools/close_queue.py wait --by NAME                                   # block until one finishes
@@ -22,8 +23,12 @@ commit (`handoff_check.HeadWorktree`), never in the shared tree, which a worktre
 `submit` runs the cheap checks now and refuses if they already fail, so a session fixes that while it
 still has its context; otherwise it records the close against the current commit and returns at once,
 and the session may clear. `tools/handoff_check.py --close` still does the closing, unchanged in what it
-proves. Every command but `cancel` starts the runner if work is waiting and none is alive, which is
-how the queue recovers after a machine stop. The module's docstring is the design:
+proves. `submit`, `wait` and `start` start the runner if work is waiting and none holds its lock, which is how
+the queue recovers after a machine stop: the assistant's armed `wait` does it on every poll, and `start` is the
+one act a person or session types for it. `status` and `report` are READS (F296 / CL-1286): a read
+never starts the runner and writes no file (`report --ack` writes only the relay it records, and the peer drafts it names); each
+prints the runner's state from its stamp, and when work waits with no runner alive, the `start` command. The
+module's docstring is the design:
 `adaptive_apex/governance/close_queue.py`.
 
 Exit 0 done, 1 refused, 2 misuse.
@@ -77,12 +82,17 @@ def _create_time(pid) -> float | None:
 
 def process_alive(job: CQ.Job) -> bool:
     """The process the record names, and no other that later took its pid."""
-    if not job.pid:
+    return _pid_alive(job.pid, job.create_time)
+
+
+def _pid_alive(pid, create_time) -> bool:
+    """`process_alive`'s reading for a bare (pid, create time): the runner's stamp carries no job (F296 / CL-1286)."""
+    if not pid:
         return False
-    got = _create_time(job.pid)
+    got = _create_time(pid)
     if got is None:
         return False
-    return job.create_time is None or abs(got - float(job.create_time)) < 2.0
+    return create_time is None or abs(got - float(create_time)) < 2.0
 
 
 def _try_runner_lock(live: Path):
@@ -116,6 +126,42 @@ def ensure_runner(live: Path | None = None) -> bool:
         home, script = REPO, str(Path(__file__).resolve())
     launch(home, script)
     return True
+
+
+def runner_state(live: Path, jobs: dict | None = None) -> tuple:
+    """F296 / CL-1286: (state, waiting, pid) read from the record and the runner's stamp only - no lock is taken
+    and no file is opened for writing, so a read never races a starting runner. state is UP (the stamped process
+    is alive under its create time), IDLE (none alive, nothing waiting), DOWN (none alive, work waiting) or UNKNOWN
+    (the stamp cannot be read: never read as UP)."""
+    import json
+    from adaptive_apex.governance import session_binding as SB
+    if jobs is None:
+        jobs = CQ.fold(CQ.read(Path(live) / CQ.RECORD_REL))
+    waiting = sum(1 for j in jobs.values() if j.state in CQ.ACTIVE) + len(CQ.pending_reruns(jobs, time.time()))
+    p = Path(live) / SB.RUNNER_STAMP_REL
+    stamp = None
+    if p.exists():
+        try:
+            stamp = json.loads(p.read_text(encoding="utf-8"))
+            pid = int(stamp["pid"])
+        except Exception:                                       # noqa: BLE001 - unreadable: UNKNOWN, never UP
+            return "UNKNOWN", waiting, None
+        if _pid_alive(pid, stamp.get("create_time")):
+            return "UP", waiting, pid
+    return ("DOWN" if waiting else "IDLE"), waiting, None
+
+
+def runner_line(live: Path, jobs: dict | None = None) -> str:
+    """The line `status` and `report` print about the runner (F296 / CL-1286)."""
+    state, waiting, pid = runner_state(live, jobs)
+    if state == "UP":
+        return f"RUNNER: UP (pid {pid}), {waiting} close(s) waiting or running"
+    if state == "IDLE":
+        return "RUNNER: IDLE, nothing waiting"
+    act = "start it: py -3.14 tools/close_queue.py start"
+    if state == "UNKNOWN":
+        return f"RUNNER: UNKNOWN (its stamp cannot be read), {waiting} close(s) waiting; if none is running, {act}"
+    return f"RUNNER: DOWN, {waiting} close(s) waiting and no runner alive; this read started none - {act}"
 
 
 def launch(home: Path, script: str) -> None:
@@ -509,8 +555,9 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
         print(f"runner: handing over to the code now on disk ({d.action}: {d.note})")
         try:
             (successor or ensure_runner)(live)
-        except Exception as exc:                                # noqa: BLE001 - the next command starts one
-            print(f"runner: the successor did not start ({type(exc).__name__}: {exc}); the next command starts one")
+        except Exception as exc:                                # noqa: BLE001 - submit, wait or start starts one
+            print(f"runner: the successor did not start ({type(exc).__name__}: {exc}); the next submit or wait, "
+                  "or py -3.14 tools/close_queue.py start, starts one")
     return 0
 
 
@@ -681,8 +728,8 @@ def submit_hand(session: str, *, owner, job_id: str, live: Path, close_only: boo
 
 
 def cmd_status(a) -> int:
+    """A READ (F296 / CL-1286): never starts the runner, writes nothing; says whether one is alive."""
     live = _live()
-    ensure_runner(live)
     jobs = CQ.fold(CQ.read(live / CQ.RECORD_REL))
     shown = [j for j in jobs.values() if not a.session or j.session == a.session]
     for j in shown:
@@ -694,18 +741,24 @@ def cmd_status(a) -> int:
             print("\n".join(f"    {ln}" for ln in j.lines))
     for ln in told_wait(live / CQ.RECORD_REL, None, _now()):          # F257 / CL-946: the queue's lag, measured
         print(ln.replace("before this one", "before a close submitted now"))
+    print(runner_line(live, jobs))
     return 0
 
 
-def peer_drafts(live: Path, job: CQ.Job) -> list:
+def peer_drafts(live: Path, job: CQ.Job, write: bool = True) -> list:
     """Write the exact-node fault draft each PEER red owes beside the close's output, and return the lines that
-    name them. A draft is for a session to complete through the door; nothing is logged here."""
+    name them. A draft is for a session to complete through the door; nothing is logged here. `write=False` is the
+    read's form (F296 / CL-1286): a draft not yet on disk is named as written by the relay, and none is written."""
     import json
     from adaptive_apex.governance import red_cause as RC
     out = []
     for n, c in enumerate(x for x in job.causes if x.get("label") == RC.PEER):
         p = live / CQ.RUNS_REL / f"{job.id}-peer{n + 1}.json"
         if not p.exists():
+            if not write:
+                out.append(f"  PEER draft for {c.get('red')}: not written yet - `report --ack --by NAME` writes it "
+                           f"at {p}")
+                continue
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(RC.peer_draft(c, closer_cluster=job.cluster), indent=1), encoding="utf-8")
         out.append(f"  PEER draft for {c.get('red')}: py -3.14 tools/log_fault.py --draft {p}  (fill each <decide>)")
@@ -713,21 +766,39 @@ def peer_drafts(live: Path, job: CQ.Job) -> list:
 
 
 def cmd_report(a) -> int:
+    """A READ unless `--ack` (F296 / CL-1286): never starts the runner; without `--ack` it writes nothing, and
+    with it writes only the relay rows and the peer drafts the relay owes."""
     live = _live()
-    ensure_runner(live)
     path = live / CQ.RECORD_REL
-    done = [j for j in CQ.fold(CQ.read(path)).values() if j.state == CQ.DONE and not j.reported]
+    if a.ack and not a.by:
+        print("REFUSED: --ack needs --by")
+        return 2
+    jobs = CQ.fold(CQ.read(path))
+    done = [j for j in jobs.values() if j.state == CQ.DONE and not j.reported]
     from adaptive_apex.governance import blind_close as BC
     blind = BC.read_record(live / BC.RECORD_REL)
     for j in done:
-        print("\n".join(CQ.report_lines(j) + peer_drafts(live, j) + BC.report_lines(blind, j.id)))
+        print("\n".join(CQ.report_lines(j) + peer_drafts(live, j, write=bool(a.ack)) + BC.report_lines(blind, j.id)))
         if a.ack:
-            if not a.by:
-                print("REFUSED: --ack needs --by")
-                return 2
             CQ.write(path, {"event": "reported", "id": j.id, "by": a.by, "t": _now()})
     if not done:
         print("no finished close waits to be relayed")
+    print(runner_line(live, jobs))
+    return 0
+
+
+def cmd_start(a) -> int:
+    """F296 / CL-1286: the one typed act that starts the close runner - what `status` and `report` used to do as a
+    side effect of reading. Starts one only if work waits and no runner holds the lock, and says which."""
+    live = _live()
+    jobs = CQ.fold(CQ.read(live / CQ.RECORD_REL))
+    if not any(j.state in CQ.ACTIVE for j in jobs.values()) and not CQ.pending_reruns(jobs, time.time()):
+        print("nothing waits: no close is queued or running and no rerun is due; no runner started")
+        return 0
+    if ensure_runner(live):
+        print(f"STARTED: a close runner was launched from {live}")
+    else:
+        print("a runner already holds the lock; none started. " + runner_line(live, jobs))
     return 0
 
 
@@ -861,10 +932,11 @@ def main(argv=None) -> int:
     s.add_argument("--session", required=True)
     s.add_argument("--at", help="the commit to read the gates at, spelled as the earlier close's record spells it, "
                                 "so a close restarted from a hand-run one keeps that run's GREEN gates")
-    st = sub.add_parser("status")
+    st = sub.add_parser("status", help="a read: what is waiting, running, done, and whether a runner is alive; "
+                                       "never starts the runner (F296 / CL-1286)")
     st.add_argument("--session")
     st.add_argument("--all", action="store_true", help="also closes already relayed")
-    r = sub.add_parser("report")
+    r = sub.add_parser("report", help="finished closes not yet relayed; a read unless --ack; never starts the runner")
     r.add_argument("--ack", action="store_true")
     r.add_argument("--by")
     c = sub.add_parser("cancel")
@@ -876,11 +948,12 @@ def main(argv=None) -> int:
     ts.add_argument("--why", required=True)
     w = sub.add_parser("wait", help="block until a close finishes; run it in the background")
     w.add_argument("--by", required=True)
-    sub.add_parser("run", help="the detached runner; a command starts it, not a person")
+    sub.add_parser("start", help="start the close runner if work waits and none holds its lock (F296 / CL-1286)")
+    sub.add_parser("run", help="the detached runner; submit, wait or start launches it, not a person")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     return {"submit": cmd_submit, "status": cmd_status, "report": cmd_report, "cancel": cmd_cancel, "trial-stop": cmd_trial_stop,
-            "wait": cmd_wait, "run": lambda _a: run_runner()}[a.cmd](a)
+            "wait": cmd_wait, "start": cmd_start, "run": lambda _a: run_runner()}[a.cmd](a)
 
 
 if __name__ == "__main__":

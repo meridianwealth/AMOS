@@ -501,7 +501,8 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
     certain R failure. The first time (or when its rows change) a `staled` row names them, so the record shows why
     it waits; when its rows are folded an `unstaled` row is written and it starts in its turn, at the tip (CL-673).
     A skipped close keeps no slot, so the closes behind it start. Returned active excludes a close skipped this
-    pass, so a runner holding only stale closes stops, and the next command starts it again (the module docstring).
+    pass, so a runner holding only stale closes stops, and the next submit, wait or start starts it again (the tool's
+    docstring; `status` and `report` are reads and start none, F296 / CL-1286).
     Cancelling a stale close is NOT done here: under R-CL1001-1 option A (PROVISIONAL) it is a named operator's act
     by `cancel`, refused on a disputed register, and the successor keeps its place (`place_t`). None: no check."""
     jobs = fold(read(path))
