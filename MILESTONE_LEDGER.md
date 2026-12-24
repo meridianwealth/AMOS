@@ -135797,3 +135797,67 @@ LEFTOVERS:
 - IBKR's Client Portal contract-rules page, ibkb 4418 and the odd-lot, fractional and KRX FAQs returned HTTP 403. The full texts are asked for through amos-assistant, so that `execution/venue_units.py` can declare more listings. 30 HOLD legs read UNDECLARED by name until then — `LIMIT — a declared unit needs a source read in full`
 - `runtime/pilot_quantity.py` still declares IBKR increments absent at the order path and could read `venue_units` — `LIMIT — the order path is F268's, named in the W6 report`
 - the HKEX board-lot framework changes in phases from 2 July 2026, so 1308's lot of 1,000 must be re-read after a change — `LIMIT — stated in venue_units.MIN_OPEN_UNIT's basis`
+
+## Addendum 2073 — F311 / CL-1360: ARCH-06 section 39's T10 is enforced. A gate record that states a raw count (`nominal_n`) without its effective count and the deflation basis behind it is now refused, both when it is written and when it is read. Built at 059c958e3. No verdict moves: all six stored gate runs pass, and the live Stage-1 reading is unchanged (session A1, worktree wt-A1, 2026-12-24)
+
+Session A1, worktree wt-A1. Cluster F311-S39-T10-BOUNDARY, row CL-1360, dispatched 2026-12-24 from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"). `scripts/fix_loop.py` `take` and `diagnose` refused the row, because it is logged but not yet folded ("not a live row in the queue (state absent)"). The cluster board governs, as it did for CL-1286. Note: `research/R-CL1360-effective-sample-boundary.md`.
+
+**The defect claim, routed (R4), with its file and quote.**
+- The code: `adaptive_apex/scenarios/gate_artifact.py`, `gate_run_artifact`, wrote `"nominal_n": gate.nominal_n, "effective_n": gate.effective_n` with no check that the second is present. The row's plant (`nominal_n` 147, `effective_n` None, `passed` True) serialised without error.
+- What it should do: ARCH-06 section 39 T10, *"passes when an object carrying nominal_n without effective_sample is rejected"*, and Fix 4 section 4.2, *"invalid at the registry boundary, not merely incomplete"*.
+- The routing: step 4 (who consumes the value) answered it. `adaptive_apex/health/milestone_score.py` `read_stage1_gate` reads a stored run's `passed` and checks no count. The claim SURVIVES. It is a requirement that has not yet been triggered, not a live mis-score: `evaluate_apex_gate` always computes effective N.
+
+**The gap (R3).** Nothing refused a record carrying a raw count without its deflation. Today, without such a check, the writer serialises the record and the Stage-1 reader would read it as a verdict. COMP-002, the object registry that Fix 4 section 4.1 names as owner, was never built (an unbuilt intent), so the rule lived only as a habit of the one writer.
+
+**Built (059c958e3).**
+- `adaptive_apex/governance/effective_sample.py` (new): `missing_effective_sample`, `require_effective_sample`, and `EffectiveSampleAbsent` (a `ValueError`). A record that states `nominal_n` must carry an `effective_n` that is a real number, finite and non-negative (zero is a measurement, not an absence; a bool or a string is refused). It must also carry each named basis key, finite. The error names the record and every reason it fails. The check deliberately sets no upper bound and does not re-derive effective N.
+- `adaptive_apex/scenarios/gate_artifact.py`: `GATE_BASIS_KEYS = ("design_effect", "icc_criterion")`. `gate_run_artifact` builds the gate block and runs the check before anything is serialised, so a refused run writes no file.
+- `adaptive_apex/health/milestone_score.py` `read_stage1_gate`: the same check runs on the stored block and raises. `score` already turns a raising reader into READER_ERROR, with an integrity line that now names the file. Such a record is never MET.
+
+**What it does that the check does not require (R3).** T10 asks only that a missing effective count be rejected. The build also:
+- refuses at the READER, so a record from any writer is caught;
+- refuses a present but non-finite count (a NaN serialises and would read as "present");
+- requires the deflation basis, so the count can be challenged (Fix 4 section 4.1; the CONSORT cluster item, cited second-hand);
+- names the file in the refusal;
+- can be reused for the next object that carries a count.
+
+**Measured on this tree** (derived from data, read only: `artifacts/gate/` and `data/gate/` in the live tree, `research/data/R-CL1360/measure_gate_runs.txt` and `boundary_on_stores.txt`):
+- six distinct stored runs (2026-08-08: nominal 77, effective 35.0; 2026-11-17 to 2026-12-18: nominal 147, effective 66.82; design effect 2.2, ICC 0.4 throughout);
+- all six pass;
+- the Stage-1 reading stays NOT_MET, FAILED, as of 2026-12-18.
+
+**Research (graded; note section 7).**
+- Lewis & Julious, Stat Methods Med Res 2021, full text, A, argues the other way: a point ICC is "often very imprecise". So a stored effective N is only as good as its basis, and the boundary certifies presence, not value.
+- Hemming et al., BMJ 2018 (most of the full text), A: quotes the 2012 CONSORT cluster extension's item 7a, which wants the ICC "and an indication of its uncertainty".
+- PracTools vignette, B (sells nothing): a design effect is "specific to a particular estimator". This shaped the choice not to recompute.
+- **NOT USED**, no full text reachable: the 2012 CONSORT cluster extension (BMJ 2012;345:e5661) and Kish. The literature is asked for in the W6 under the 2026-12-22 rule (addendum 1833).
+- No source speaks to *refusing* records. That choice rests on the ruling, T10 and section 4.2.
+
+**Simulation leg.** No figure, threshold or numeric policy moves, so no `mc_` gate is owed. The acceptance policy was enumerated exhaustively (`research/data/R-CL1360/decision_table.txt`): 81 cells, 56 accepted and 25 rejected, exactly as stated a priori.
+
+**Agreement:** the vault rules it, the research wants the basis beside the count, and the code already computes both, so all three legs agree that a count travels with its effective count and its basis. They DISAGREE on where that rule lives: in a registry that does not exist (vault), or in the writer's habit (code). The build puts it at both real boundaries. A contradiction is carried, not resolved (R4 (a)): `research/R-X07-effective-n.md` records families of 1 to 4 (mean 3.34), yet the criterion's design effect is evaluated at m = 4. That is about which count effective N is computed from, CL-1253's live dispute, and this build does not touch it.
+
+**Break test (note section 11).** None of the seven items broke. No holdout, no labels, nothing estimated, one design. No ruling is reopened. No module is duplicated: `hypothesis_registry` enforces Fix 4 section 5, not 4.2, and the boundary is not a fourth `effective_n`.
+
+**Evidence.**
+- `tests/test_cl1360_effective_sample_boundary.py` (new): 16 collected, 16 passed. On 1b82b24c: 12 failed (the plants) and 4 passed (the twins) (`research/data/R-CL1360/plants_on_head.txt`). No existing test file was edited.
+- Focused (`tools/suite_time.py focused --paths` over the four paths, test-select-5, 18 files including the store-write census): 258 collected, 258 passed (`research/data/R-CL1360/focused.txt`).
+- fix_blast: **NOT RUN.** amos-assistant is holding fix_blast reruns for host memory (my F287 rerun is held). `scripts/fix_blast.py --commit 059c958e3` is asked of it in the W6.
+- Vault Status cell for CL-1360: f0ff203d. The build's safe_commit output is kept at `research/data/R-CL1360/safe_commit_059c958e.txt`.
+
+**LIMITS.**
+- The boundary certifies presence, not value: a wrong ICC passes it (R4 (c)).
+- Fix 4 section 4.1's full field list (`deflation_basis`, `estimation_method`, `quantity_type`, `computed_at`) is carried by no object. Requiring it would refuse every stored run, so it is a declared gap of the canonical object.
+- A block that states no count at all is not this boundary's object.
+
+**LEARN (drill step 23).** None of my own judgements were corrected. One trap is recorded for the next builder: an inline `open(p, "wb").write(f(open(p).read()))` is refused by R-LAW-2 (write_before_read). Read into a variable, then write through `durable_replace.write_text`.
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1360`
+- `LIMIT — fix_blast for 059c958e3 not run, held for host memory, asked of amos-assistant`
+- `LIMIT — the boundary certifies presence not value, a wrong ICC passes`
+- `LIMIT — Fix 4 section 4.1 full field list carried by no object`
+
+RULINGS: none yet. Nothing is self-resolved: T10 and Fix 4 section 4.2 are the ruling, and CL-1253's m question is left with its own row.
+
+FILES. `adaptive_apex/governance/effective_sample.py` (new), `adaptive_apex/scenarios/gate_artifact.py` (`GATE_BASIS_KEYS`, `gate_run_artifact`), `adaptive_apex/health/milestone_score.py` (`read_stage1_gate`), `tests/test_cl1360_effective_sample_boundary.py` (new), `research/R-CL1360-effective-sample-boundary.md` (new), `research/data/R-CL1360/` (measurements, decision table, plants, focused, safe_commit output), vault `05-build/open-items.md` (the CL-1360 cell, f0ff203d), `MILESTONE_LEDGER.md` (this addendum).
