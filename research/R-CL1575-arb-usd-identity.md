@@ -37,8 +37,7 @@ the data gate.
 
 ## Open (next steps)
 
-1. ~~Does the data gate already refuse ARB-USD.CC daily?~~ (answered above: yes, on splice_seam) `data_gate.decide` records `identity` (cached
-   last vs venue, `IDENTITY_MAX_RATIO` 3x) and `sibling_identity`; which are GATING at `1d`?
+1. ~~Does the data gate already refuse ARB-USD.CC daily?~~ (answered above: yes, on splice_seam)
 2. Which readers read the daily file whole without the gate (history-length electorate, full-span
    backtests, `research/held_book`, regime loops)? A12's point.
 3. The 9 zero-volume 2015-16 bars (CL-1026 LIMIT) are bars of the other token: answered by (1)/(2), not
@@ -88,3 +87,15 @@ file is FROZEN at 0.00062902878022 from 2026-07-31 through 2026-12-07 (130 bars)
   present; pairs with O1/O2, never instead of them.
 Classification to check before choosing: O1/O2 change which data series represents an instrument in the
 universe; read FIX_DRILL step 6 ("the universe") against that before building.
+
+## Scope found, 2026-12-24 (A13)
+
+No vendor-code alias exists anywhere (`grep` for an alias map over adaptive_apex, scripts and config:
+none; `capability_inventory --check alias`: 20 modules, none maps a symbol to a vendor code;
+`contracts/resolution.py`'s one alias is the `_d` field suffix). CL-415 found 22 crypto symbols whose
+daily file is another token and left them without a cure. So G-a is not ARB's alone: the build is a
+general re-sourcing of a refused collision series (O1 alias to the vendor's own code, or O2 a daily
+derived from the venue intraday at the ruled close), with ARB as its first instance. Next: four parts —
+(1) list the 22 from `series/sibling_identity` on the live cache; (2) for O1, one EODHD crypto catalogue
+read to find each coin's own code; (3) break-test O1 vs O2 (O2 inherits Binance's listing date as
+history depth; O1 inherits the vendor's composite); (4) plant RED/GREEN on the catalogue stage.
