@@ -135416,3 +135416,90 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/runtime/config_schema.py` (new); `adaptive_apex/governance/switch_census.py` (new); `adaptive_apex/runtime/pipeline.py` (`RuntimePipeline.__init__`); `adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_SURFACE`, the arrival note); `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`); `scripts/config_census.py` (new); `scripts/measure_f288_config_keys.py` (new); `scripts/mc_f288_config_schema.py` (new); `tests/test_f288_config_schema.py` (new); `research/R-F288-config-schema.md` (new); `research/data/R-F288/`; `artifacts/R-F288/gate.json`; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold, c69a14fb); vault `05-build/open-items.md` (CL-1233, CL-1325 FIXED, 5e21f158); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2068 — F305 / CL-1314 BUILT: an incumbent and a challenger are compared over the same days, paired, on a fixed 120-day horizon, refusing live against paper; recorded on the T2 status, gating and allocating nothing (session A10, worktree wt-A10; 2026-12-24)
+
+**Context.** Session A10, F305-LIVE-CHAMPION-CHALLENGER, dispatched from batch B-2026-12-24a. `scripts/fix_loop.py take CL-1314` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row. The drill's sections are in `research/R-CL1314-champion-challenger.md`.
+
+**THE GAP (R3).** Nothing compares a running strategy with a candidate over the same days.
+- T2 pilots each strategy alone.
+- The replacement contest is inactive by ruling (P5 fix 2: *"incumbents are ABSOLUTELY protected — no replacement contest occurs at all"*), and `scheduler.allocate` has no production caller.
+- The slot score compares each candidate's own running score, never two strategies' returns on one day.
+
+So a replacement, whenever one comes, would rest on two evidence piles gathered over different windows.
+
+The row's other half, live capital split between strategies, is NOT built. Each T2 pilot already holds its own GBP 25, and allocating between strategies is the owner's (T-R18). The replacement itself is stage 4 (ARCH-06 §40).
+
+**MEASURED (read-only, live tree, 2026-12-24; `research/data/R-CL1314/measure_pairs.json`).**
+- Registry: 49 strategies (evidence@7830d33a4d8d:data/tester/registry.jsonl).
+- `t1_state.jsonl`: 31,745 rows of paper `bar_equity` (evidence@24f915882c0b:data/tester/t1_state.jsonl).
+- No live order has ever been written: `live_orders.jsonl` is ABSENT (evidence@2c9c553f3e6b:data/tester/live_orders.jsonl). So there are no live incumbents.
+- Three instruments carry two strategies each: AMD.US, DPLM.LSE and MXNZAR.FOREX. Their paired days are 55, 39 and 5. All three read INTERIM.
+- The AMD pair would need about 291 paired days at its observed difference (MinTRL).
+
+**BUILT.**
+- `adaptive_apex/testing/champion_challenger.py` (new):
+  - `compare(incumbent, challenger)` joins the two legs on the days both ran and tests SR(challenger) − SR(incumbent) with a HAC delta method on the paired moments, with Newey-West Bartlett weights.
+  - It forms the verdict once, on the FIRST `HORIZON_DAYS` = 120 paired days: CHALLENGER_AHEAD, INCUMBENT_AHEAD or UNDECIDED. Every earlier read is INTERIM, with its interval.
+  - It returns MIXED_STAGE, with no verdict, for live against paper. It also returns DEGENERATE (a flat leg) and NO_OVERLAP.
+  - `days_needed` is Bailey & López de Prado's MinTRL on the paired difference series.
+  - Helpers: `pairs_by_instrument` (incumbent against every other strategy on its instrument), `paper_returns` (from `t1_state` `bar_equity`) and `station_record`.
+  - Every record states `LIVE_LEG_ABSENT`. No per-strategy live return series exists while T2 sends entry buys only (CL-174, CL-809 open), so both legs are paper and are labelled paper.
+- `scripts/t2_live_run.py`:
+  - `INCUMBENT_STATES` (LIVE_ORDER_SUBMITTED, READY_AWAITING_LIVE_FLAG) plus any strategy with a live fill on record.
+  - `_champion_challenger` is fail-open: a failure is written on the record and the run goes on.
+  - The status key is `champion_challenger`. Nothing reads it.
+
+**What the mechanism does that the check does not require:**
+- It pairs on the same days and uses the legs' covariance; without it, the gate's plant loses three quarters of its power.
+- It fixes the verdict at a horizon, so a daily re-read cannot manufacture one.
+- It refuses live against paper.
+- It says how many days a decision would need.
+- It states on every record that the live leg does not exist, and why.
+
+**SIMULATION.** `scripts/mc_cl1314_champion_challenger.py`.
+- Setup: R24 literal; seeds 1314, 20261224 and fresh 777001. 600 worlds per seed: t(4) innovations, AR(1) phi up to 0.2, leg correlation 0.3–0.95. Records in `research/data/R-CL1314/gate_*.txt`.
+- Shipped arm: GREEN on every seed.
+  - I1 size (false verdict on equal strategies): 0.060 / 0.075 / 0.080, against an a-priori 0.08.
+  - I2 power at rho ≥ 0.7 for a +0.20 per-day Sharpe lead: 0.885 / 0.899 / 0.959.
+  - I3 live-against-paper AHEAD: 0.
+  - I4 AHEAD at any daily read: equal to I1.
+- Plants: each turns exactly its own invariant RED.
+  - `--plant-peek` I4: 0.385 / 0.410.
+  - `--plant-unpaired` I2: 0.241 / 0.190.
+  - `--plant-mixed` I3: 58 and 63 of 200 mixed worlds.
+
+**PROOF.**
+- `tests/test_cl1314_champion_challenger.py`: 22 collected.
+  - RED plants: `test_plant_a_challenger_with_a_real_lead_is_found_on_the_same_days` and `test_plant_the_t2_status_carries_a_champion_challenger_record`.
+  - GREEN twins: `test_twin_equal_strategies_are_undecided_not_ahead` and `test_twin_t2_helper_records_no_incumbent_and_says_why`.
+  - 18 more.
+  - On base d02565f24 the file fails at collection: the module is absent and `t2_live_run` is at HEAD (`research/data/R-CL1314/plants_on_base.txt`). Built: 22 passed.
+- Focused (`tools/suite_time.py focused --run`, test-select-5 direct, 61 test files for 4 changed paths, loop and store-write census added): focused: 930 collected, 930 passed; live lane: 1 collected, 1 passed (`research/data/R-CL1314/focused_run1.txt`). No own red, no peer red.
+
+**Research** (full text only, read by a research leg this session; note section 7).
+- Bailey & López de Prado 2012 (A): MinTRL eq. 13. It counts observations and does not address serial dependence.
+- Bailey, Borwein, López de Prado & Zhu (A): *"a 5% false positive probability only holds when we apply the test exactly once"*, with synchronous observations.
+- Johari, Pekelis & Walsh (A): continuous monitoring makes fixed-sample inference *"wholly unreliable"*.
+- Wiecki et al. 2016 (B, Quantopian): IS against OOS Sharpe R² 0.02.
+- ARGUING THE OTHER WAY: Deng, Lu & Chen (B, Microsoft ExP). A Bayesian posterior stays valid under continuous monitoring, but only with a known prior, and it controls FDR. We have no prior, so it was not taken.
+- NOT USED, no full text: Ledoit & Wolf 2008 (every UZH host refused the connection; asked for through amos-assistant), Jobson-Korkie / Memmel, and Kohavi et al. 2009.
+- The paired formula is therefore our own derivation (E). It is checked against Lo's iid variance (within 10% at n = 4000) and by the gate's size.
+
+**Classification.** Engineering.
+- No money, venue order, universe, compliance, amendment, append-only rewrite or external send.
+- `HORIZON_DAYS` and the 95% are new numbers in NO decision path: nothing reads the record.
+- No settled ruling is re-opened: P5 fix 2 forbids a contest, not a measurement.
+
+**LIMITS.**
+- LIMIT — the measured size is 6–8% against a nominal 5%, the small-sample liberalness of HAC; the record gates nothing.
+- LIMIT — both legs are paper until a per-strategy live return series exists (CL-174, CL-809).
+- LIMIT — the paired formula is unsourced until Ledoit & Wolf 2008 is read in full.
+- LIMIT — k challengers per incumbent are k uncorrected comparisons. A contest that ACTS on them owes a multiplicity correction and a ruling on `HORIZON_DAYS`, the owner's on the day he turns the contest on.
+- LIMIT — multi-leg strategies pair on their first leg only.
+
+RULINGS: none yet. None raised by this build.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/testing/champion_challenger.py` (new); `scripts/t2_live_run.py`; `scripts/mc_cl1314_champion_challenger.py` (new); `tests/test_cl1314_champion_challenger.py` (new); `research/R-CL1314-champion-challenger.md` (new); `research/data/R-CL1314/`; vault `05-build/open-items.md` (CL-1314 cell); `MILESTONE_LEDGER.md` (this addendum).

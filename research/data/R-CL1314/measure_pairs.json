@@ -1,0 +1,54 @@
+{
+ "registry_rows": 49,
+ "t1_rows": 31745,
+ "instruments_with_2plus": {
+  "AMD.US": 2,
+  "DPLM.LSE": 2,
+  "MXNZAR.FOREX": 2
+ },
+ "unordered_pairs": 3,
+ "tally": {
+  "INTERIM": 3
+ },
+ "pairs": [
+  {
+   "a": "HOLD-DPLM.LSE-1d",
+   "b": "S-BG-12567",
+   "verdict": "INTERIM",
+   "paired_days": 39,
+   "diff": 0.0161,
+   "ci": [
+    -0.0158,
+    0.048
+   ],
+   "rho_hint_lag": 3,
+   "days_needed": 40
+  },
+  {
+   "a": "S-BG-0238",
+   "b": "S-BG-0239",
+   "verdict": "INTERIM",
+   "paired_days": 55,
+   "diff": -0.0224,
+   "ci": [
+    -0.2214,
+    0.1766
+   ],
+   "rho_hint_lag": 3,
+   "days_needed": 291
+  },
+  {
+   "a": "S-BG-7900",
+   "b": "S-BG-7903",
+   "verdict": "INTERIM",
+   "paired_days": 5,
+   "diff": 0.0,
+   "ci": [
+    -0.7072,
+    0.7073
+   ],
+   "rho_hint_lag": 2,
+   "days_needed": 31
+  }
+ ]
+}

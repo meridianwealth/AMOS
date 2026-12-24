@@ -1,0 +1,28 @@
+
+Addendum 2068 — VERIFIED
+  ## Addendum 2068 — F305 / CL-1314 BUILT: an incumbent and a challenger are compared over the same da
+  code files named (4):
+      adaptive_apex/testing/champion_challenger.py
+      scripts/t2_live_run.py
+      scripts/mc_cl1314_champion_challenger.py
+      tests/test_cl1314_champion_challenger.py
+  quoted spans considered: 37
+  VERIFIED (22):
+      adaptive_apex/testing/champion_challenger.py
+        incumbents are ABSOLUTELY protected — no replacement contest occurs at all
+      adaptive_apex/testing/champion_challenger.py
+        research/R-CL1314-champion-challenger.md
+      adaptive_apex/testing/champion_challenger.py
+        scheduler.allocate
+      adaptive_apex/testing/champion_challenger.py
+        t1_state.jsonl
+      scripts/t2_live_run.py
+        live_orders.jsonl
+      adaptive_apex/testing/champion_challenger.py
+        HORIZON_DAYS
+      adaptive_apex/testing/champion_challenger.py
+        pairs_by_instrument
+      adaptive_apex/testing/champion_challenger.py
+        paper_returns
+  R-24 (c) LEGS (reported, not gating — CL-322):
+    research/R-CL1314-champion-challenger.md: no graded (A/B) source row

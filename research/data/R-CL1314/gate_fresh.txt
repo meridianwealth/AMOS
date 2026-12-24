@@ -1,0 +1,2 @@
+{"I1_size": 0.08, "I2_power_rho07": 0.9589, "I3_mixed_ahead": 0.0, "I4_any_read": 0.08, "alt_hi": 73, "alt_hi_found": 70, "mixed": 200, "mixed_ahead": 0, "null": 200, "null_ahead": 16, "null_any_read": 16, "plant": "none", "seed": 777001, "verdict": {"I1": "GREEN", "I2": "GREEN", "I3": "GREEN", "I4": "GREEN"}, "worlds": 600}
+GATE GREEN

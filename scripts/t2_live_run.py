@@ -1759,6 +1759,26 @@ def refuse_before_pooling(strategies: list, stages: dict, void_ids) -> dict:
     return status
 
 
+#: F305 / CL-1314: a T2 state that makes a strategy an INCUMBENT for the champion-challenger record — it holds,
+#: or is ready for, a live pilot this cycle. Read by `_champion_challenger` only; it gates nothing.
+INCUMBENT_STATES = ("LIVE_ORDER_SUBMITTED", "READY_AWAITING_LIVE_FLAG")
+
+
+def _champion_challenger(strategies, status, live_rows, t1_rows) -> dict:
+    """F305 / CL-1314: each incumbent paired with every other strategy on its instrument, compared over the same
+    days by `testing/champion_challenger` (record only: it allocates, gates and moves nothing). An incumbent is
+    a strategy in INCUMBENT_STATES this cycle or with a live fill on record. Fail-open: a failure costs the
+    record, never the run, and is said on the record."""
+    try:
+        from adaptive_apex.testing import champion_challenger as _cc
+        inc = {sid for sid, st in status.items() if (st or {}).get("state") in INCUMBENT_STATES}
+        inc |= {r.get("strategy_id") for r in (live_rows or []) if r.get("fill") and r.get("strategy_id")}
+        return _cc.station_record(registry=strategies, incumbents=sorted(inc), t1_rows=t1_rows)
+    except Exception as exc:                                    # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}",
+                "basis": "F305 / CL-1314; the record failed this cycle, the run did not"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)
@@ -2263,6 +2283,10 @@ def main() -> int:
                                "live_rows_without_shortfall": _live_without,
                                "twin_shortfall": _twin_shortfall,   # F01 / CL-1294 (T-R2)
                                "live_settlement": _settlement,
+                               # F305 / CL-1314: incumbent vs challenger, same days, fixed horizon
+                               "champion_challenger": _champion_challenger(
+                                   strategies, status, _live_rows,
+                                   list(_jsonl_rows(T1_STATE)) if T1_STATE.exists() else []),
                                # F135 / CL-536: what the client-id lookups found
                                "unknown_order_resolution": _resolution},
                               sort_keys=True)), indent=2)
