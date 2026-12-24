@@ -469,7 +469,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273", "1328", "1339", "1352", "1353", "1378", "1419", "1488", "1653"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650", "812", "824", "879", "896", "993", "1011", "1018", "1028", "1068", "1088", "1101", "1141", "1175", "1213", "1214", "1247", "1265", "1273", "1328", "1339", "1352", "1353", "1378", "1419", "1488", "1653", "1657"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
@@ -639,7 +639,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657", "705", "834", "939", "942", "986", "1228", "1262", "1420"),
+        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657", "705", "834", "939", "942", "986", "1228", "1262", "1420", "1668"),
         founded_on=("117",),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
@@ -784,7 +784,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082", "1147", "1150", "1151", "1152", "1216", "1340", "1342", "1391", "1422", "1451", "1495", "1523", "1570", "1571"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460", "498", "499", "500", "638", "703", "707", "105", "876", "945", "968", "971", "995", "999", "1007", "1066", "1082", "1147", "1150", "1151", "1152", "1216", "1340", "1342", "1391", "1422", "1451", "1495", "1523", "1570", "1571", "1662"),
         founded_on=("132",),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
@@ -1405,7 +1405,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368", "472", "727", "749", "974", "1038", "1073", "1105", "1198", "1429"),
+        rows=("368", "472", "727", "749", "974", "1038", "1073", "1105", "1198", "1429", "1665"),
         founded_on=("368",),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
@@ -1536,7 +1536,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1218", "1261", "1446", "1452", "1468", "1470", "1471", "1511", "1627", "1666"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612", "613", "626", "627", "631", "735", "753", "841", "842", "860", "877", "909", "932", "956", "990", "1021", "1022", "1023", "1024", "1059", "1078", "1084", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "1100", "1148", "1149", "1218", "1261", "1446", "1452", "1468", "1470", "1471", "1511", "1627", "1666", "1663"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -1716,7 +1716,7 @@ CLUSTERS = (
     Cluster(
         key="F139-SUITE-TIME-ONE-RUNNER",
         mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
-        rows=("554", "560", "574", "623", "625", "1251", "1252", "1329", "1504"),
+        rows=("554", "560", "574", "623", "625", "1251", "1252", "1329", "1504", "1659"),
         founded_on=("554",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
         tier=2,
@@ -1725,7 +1725,7 @@ CLUSTERS = (
     Cluster(
         key="F140-CLOSE-COST",
         mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
-        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689", "706", "720", "731", "754", "756", "857", "861", "862", "1091", "1103", "1104", "1390", "1430"),
+        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689", "706", "720", "731", "754", "756", "857", "861", "862", "1091", "1103", "1104", "1390", "1430", "1661"),
         founded_on=("572",),
         files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=2,
@@ -1797,7 +1797,7 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274", "1327", "1341", "1373", "1548"),
+        rows=("616", "618", "619", "630", "690", "763", "1062", "1077", "1153", "1212", "1215", "1274", "1327", "1341", "1373", "1548", "1664"),
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py"),
         tier=2,
@@ -2211,7 +2211,7 @@ CLUSTERS = (
     Cluster(
         key="F204-KILL-SCOPE-UNCONSULTED",
         mechanism="`runtime/kill_switch.py`'s VENUE, INSTRUMENT and STRATEGY scopes are written and no production component consults them",
-        rows=("796", "885", "886", "887", "889", "1473"),
+        rows=("796", "885", "886", "887", "889", "1473", "1667"),
         founded_on=("796",),
         files=("adaptive_apex/runtime/kill_switch.py", "scripts/run_live_loop.py"),
         tier=2,
@@ -3345,7 +3345,7 @@ CLUSTERS = (
     Cluster(
         key="F352-RELEASE-GATE-KEPT-KINDS",
         mechanism="the release gate's suite comparison accepts a base side that died after collecting a handful of tests as a comparable base, so new failures read empty and the adopting human is told \"NEW failures: none\" (CL-1186, moved out of F118-RELEASE-GATE-CLEARING as a kept kind: live orders or money, order path, ledger 0766b79b)",
-        rows=("1186",),
+        rows=("1186", "1658"),
         founded_on=("1186",),
         files=("tools/release.py", "adaptive_apex/governance/suite_compare.py"),
         tier=2,

@@ -4429,6 +4429,32 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-536's gate worlds lack the decision-bar and OHLCV reads CL-1510 and
     # CL-479 added; first sends refused before the venue, U4 fires vacuously
     "CL-1666": "K04",
+    # promotion_judge_check.correct's SKIPPED detail disagrees with the
+    # monitor contract's waiting-on vocabulary
+    "CL-1657": "K05",
+    # release.py's printed NEW failures and the comparison's candidate
+    # outcomes disagree on what a missing test is
+    "CL-1658": "K05",
+    # the gate's planted harness and test_select's harness call disagree on
+    # the harness signature
+    "CL-1659": "K05",
+    # the gate's argument contract and the release gate's NEEDS_ARGS reading
+    # disagree
+    "CL-1661": "K05",
+    # the replay compares against a recorded output whose live input has moved
+    # on
+    "CL-1662": "K04",
+    # the gate's runtime and the runner's budget disagree
+    "CL-1663": "K05",
+    # the sandbox's declared seal and its measured probe disagree
+    "CL-1664": "K05",
+    # the shipped resolver and the pre-fold resolver disagree on the live tree
+    "CL-1665": "K05",
+    # the shipped hold decision and the planted truth disagree
+    "CL-1667": "K05",
+    # the gate's founding-prefix rule and the cluster map's move-out rule
+    # disagree
+    "CL-1668": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
