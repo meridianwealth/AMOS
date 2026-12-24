@@ -79,6 +79,11 @@ DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
         'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
     ('adaptive_apex/research/cost_sensitivity.py', 'read_judged_artifacts', 'json.loads(s.read_text(encoding="utf-8"))'):
         'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    # F287 / CL-1232: the pooled judged count reads each run's whole per-point and per-day summaries
+    ('adaptive_apex/research/cost_sensitivity.py', 'pooled_judged', 'json.loads((d / sub / "summary.json").read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('adaptive_apex/research/cost_sensitivity.py', 'pooled_judged', 'json.loads(day.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
     ('adaptive_apex/research/pool_witness.py', 'read_proofs', 'json.loads(p.read_text(encoding="utf-8"))'):
         'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
     ('scripts/build_conviction_register.py', 'save', 'json.loads(REGISTER.read_text(encoding="utf-8"))'):

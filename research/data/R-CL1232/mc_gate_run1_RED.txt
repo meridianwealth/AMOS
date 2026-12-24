@@ -1,0 +1,5 @@
+{"seed": 1232, "out": {"P1_HEAD_SEED": {"C2": 1.0413}, "P2_HEAD_ORDER": {"C3": 0.5}, "P3_ALL_CLASS_REF": {"C1": 0.801}, "SHIPPED": {"C1": 0.0, "C2": 1.118, "C3": 1.0}}, "checks": {"P1 fails C2": false, "P2 fails C3": true, "P3 fails C1": true, "SHIPPED passes C1": true, "SHIPPED passes C2": true, "SHIPPED passes C3": true}}
+{"seed": 20261224, "out": {"P1_HEAD_SEED": {"C2": 1.0413}, "P2_HEAD_ORDER": {"C3": 0.5}, "P3_ALL_CLASS_REF": {"C1": 0.8132}, "SHIPPED": {"C1": 0.0, "C2": 1.107, "C3": 1.0}}, "checks": {"P1 fails C2": false, "P2 fails C3": true, "P3 fails C1": true, "SHIPPED passes C1": true, "SHIPPED passes C2": true, "SHIPPED passes C3": true}}
+GATE RED
+{"seed": 777, "out": {"P1_HEAD_SEED": {"C2": 0.9974}, "P2_HEAD_ORDER": {"C3": 0.5}, "P3_ALL_CLASS_REF": {"C1": 0.8027}, "SHIPPED": {"C1": 0.0, "C2": 1.0741, "C3": 1.0}}, "checks": {"P1 fails C2": false, "P2 fails C3": true, "P3 fails C1": true, "SHIPPED passes C1": true, "SHIPPED passes C2": true, "SHIPPED passes C3": true}}
+GATE RED

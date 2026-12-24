@@ -1,0 +1,12 @@
+{'equity': {'passes': 49, 'judged': 3890}, 'fx': {'passes': 7, 'judged': 1102}, 'crypto': {'passes': 1, 'judged': 2228}}
+crypto rate 0.0004488330341113106 need 6684
+160 pooled judged 114 pass 0 runs 21 releases 2 ignored []
+140 pooled judged 120 pass 0 runs 22 releases 2 ignored []
+200 pooled judged 80 pass 0 runs 16 releases 1 ignored []
+120 pooled judged 131 pass 0 runs 26 releases 3 ignored []
+100 pooled judged 158 pass 0 runs 32 releases 5 ignored []
+80 pooled judged 170 pass 0 runs 33 releases 5 ignored ['2026-10-08-partial-rerun']
+66 pooled judged 164 pass 0 runs 34 releases 5 ignored ['2026-10-08-partial-rerun']
+50 pooled judged 157 pass 1 runs 36 releases 5 ignored ['2026-10-08-partial-rerun']
+33 pooled judged 160 pass 1 runs 36 releases 5 ignored ['2026-10-08-partial-rerun']
+20 pooled judged 189 pass 0 runs 35 releases 5 ignored ['2026-10-08-partial-rerun']

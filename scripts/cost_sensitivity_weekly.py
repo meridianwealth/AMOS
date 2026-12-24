@@ -109,24 +109,37 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
     cleared_at = {c: (cs.dominant_loop_cost(p) or 0.0)
                   for c, p in fold["loop_priced_at_bps"].items()}
     lines = []
-    n_pass = n_fail = 0
+    by_file = {}
     for name in ("bg_failures.jsonl", "bg_passes.jsonl"):
         p = PROGRESS.parent / name
-        if p.exists():
-            rows = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
-            lines.extend(rows)
-            if name.startswith("bg_passes"):
-                n_pass = len(rows)
-            else:
-                n_fail = len(rows)
+        rows = ([l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+                if p.exists() else [])
+        lines.extend(rows)
+        by_file[name] = rows
     judged_fold = cs.fold_judged_rows(lines, cleared_at_by_class=cleared_at)
-    ref_rate = (n_pass / (n_pass + n_fail)) if (n_pass + n_fail) else None
-    ref_basis = (f"the loop's own judged pass rate: {n_pass} passes / "
-                 f"{n_pass + n_fail} judged (bg_passes + bg_failures), derived")
+    # F287 / CL-1232: the reference is the JUDGED CLASS's own rate. The leg
+    # re-judges crypto; the all-class rate (mostly equity) is 18x crypto's on
+    # the live record and read uninformative crypto zeros as RESOLVED.
+    counts = cs.class_judged_counts(by_file["bg_passes.jsonl"], by_file["bg_failures.jsonl"])
+    n_pass = sum(c["passes"] for c in counts.values())
+    n_all = sum(c["judged"] for c in counts.values())
+    cc = counts.get("crypto") or {"passes": 0, "judged": 0}
+    ref_rate = (cc["passes"] / cc["judged"]) if cc["passes"] else None
+    ref_basis = (f"the loop's own judged pass rate for crypto, the class the leg re-judges: "
+                 f"{cc['passes']} passes / {cc['judged']} judged (bg_passes + bg_failures, "
+                 f"crypto rows), derived; all classes {n_pass} / {n_all}"
+                 + (f" = {n_pass / n_all:.2e}" if n_all else "")
+                 + ", shown for comparison and not used (F287 / CL-1232)")
     reg = registry_round_trips(run_on)
-    grid = cs.class_grid("crypto", reg["by_class"].get("crypto"))["grid_bps"]
+    # F287 / CL-1232: the registry's own round trip first, then outward, so a
+    # budget that runs out does so far from the cost the loop pays.
+    grid = cs.judging_order(cs.class_grid("crypto", reg["by_class"].get("crypto"))["grid_bps"],
+                            reg["by_class"].get("crypto"))
     sample = {"seed": sample_seed, "budget_s": budget_s, "workers": workers,
-              "dry_run": dry_run, "points": []}
+              "dry_run": dry_run, "points": [], "order": list(grid),
+              "seed_rule": "cost_sensitivity.point_seed(seed, run_on, cost): one per run "
+                           "day and grid point (F287 / CL-1232; a fixed seed re-judged "
+                           "the same cells every week)"}
     if not dry_run:
         tp = measured_throughput(workers)
         per_point = int(budget_s * tp["judged_per_s"] / max(1, len(grid)))
@@ -148,7 +161,7 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                 sample["points"].append({"cost_rt_bps": cost, "skipped": "budget exhausted"})
                 continue
             s = rj(float(cost), f"{run_on}/rt{int(cost)}", per_point, run_on, workers,
-                   sample_seed)
+                   cs.point_seed(sample_seed, run_on, cost))
             isolations.append(s.get("isolation"))
             # CL-232 (F66 second fold): the re-judge publishes its record
             # whole or leaves an EARLIER run's whole. The judged leg below
@@ -160,6 +173,9 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                                      "elapsed_s": s.get("elapsed_s"),
                                      "record": (s.get("record") or {}).get("status")})
     judged = cs.read_judged_artifacts(REPO, run_on=run_on)
+    # F287 / CL-1232: each point read on its count pooled over every run day
+    pooled = {str(float(c)): cs.pooled_judged(REPO, cost_rt_bps=c, through=run_on)
+              for c in cs.class_grid("crypto", reg["by_class"].get("crypto"))["grid_bps"]}
     sha_after = cs.sha256_of(POOL)
     if isolations:
         # every re-judge call must carry a proof, and every proof must hold;
@@ -178,7 +194,7 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
                            pool_sha_before=sha_before, pool_sha_after=sha_after,
                            sample=sample, judged_fold=judged_fold,
                            reference_pass_rate=ref_rate, reference_basis=ref_basis,
-                           pool_witness=witness)
+                           pool_witness=witness, pooled_by_cost=pooled)
     summary["registry_basis"] = reg["basis"]
     from adaptive_apex.governance.live_root import release_id_here
     summary["release"] = release_id_here()  # CL-244, addendum 717 ruling 1: every record row carries the release id

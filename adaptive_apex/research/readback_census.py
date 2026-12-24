@@ -65,7 +65,10 @@ DECLARED: Dict[str, Dict[str, str]] = {
     _R + "cell_prediction.py": {"fit_from_repo": "RECORD", "judged_actuals": "RECORD"},
     _R + "convention_recheck.py": {"owed_at": "ADVERSARIAL"},
     _R + "cost_sensitivity.py": {"fold_judged_rows": "RECORD", "judged_point": "RECORD",
-                                 "summarise": "RECORD"},
+                                 "summarise": "RECORD",
+                                 # F287 / CL-1232: the judged leg's class rate and its
+                                 # pooled count; a measurement, it chooses no rule
+                                 "class_judged_counts": "RECORD", "pooled_judged": "RECORD"},
     _R + "creation_feedback.py": {"tier_counts": "RECORD"},
     _R + "creation_gate.py": {"context": "STEERS_AWAY"},
     _R + "creation_route.py": {"fold_judged": "RECORD"},

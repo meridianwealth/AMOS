@@ -291,6 +291,133 @@ def judged_point(*, cost_rt_bps: float, judged: int, final_pass: int,
             "kc4_pass_rate": (kc4_pass / len(rows)) if rows else None}
 
 
+#: F287 / CL-1232 (2026-12-24): the judged leg was censored BY CONSTRUCTION.
+#: Measured on the live tree's stores (research/R-CL1232-judged-leg-by-
+#: construction.md): the reference rate was every class's (57 / 7,220, mostly
+#: equity) while the leg judges crypto, whose own record is 1 in 2,228, so a
+#: zero at the all-class need (~375) read RESOLVED with P(0 | crypto) ~ 0.85;
+#: one fixed seed re-judged the same cells each week (3,704 judged rows over
+#: 36 runs, ~1,450 distinct); ascending order skipped the registry's own 160
+#: bps in 8 of the last 9 runs; and each run read only its own ~10 cells a
+#: point. The four helpers below are the mechanism: the class's own rate, a
+#: seed per run and point, the registry point first, and the pooled count.
+
+def class_judged_counts(pass_lines: Iterable[str], fail_lines: Iterable[str]
+                        ) -> Dict[str, Dict[str, int]]:
+    """Per class, the loop's own judged record: {cls: {passes, judged}}.
+    A pass is a bg_passes row, a judged cell any bg_passes or bg_failures
+    row; the class is the row's instrument's (`class_of`)."""
+    out: Dict[str, Dict[str, int]] = {}
+    for lines, is_pass in ((pass_lines, True), (fail_lines, False)):
+        for line in _jsonl_rows.lines(lines):
+            try:
+                r = json.loads(line)
+            except (json.JSONDecodeError, TypeError):
+                continue
+            if not isinstance(r, dict):
+                continue
+            c = out.setdefault(class_of(str(r.get("instrument") or "")),
+                               {"passes": 0, "judged": 0})
+            c["judged"] += 1
+            c["passes"] += 1 if is_pass else 0
+    return out
+
+
+def judging_order(grid: Sequence[float], registry_rt_bps: Optional[float]) -> List[float]:
+    """The order the budget judges the grid in: the point nearest the
+    registry's own round trip FIRST, then outward by distance, a tie to the
+    dearer point (it is nearer the venue tiers above the registry the
+    question is about). Without a registry figure the ruled ascending order
+    stands. CHOSEN A PRIORI: a budget that runs out must run out FAR from
+    the cost the loop actually pays, not at it."""
+    g = list(grid)
+    if registry_rt_bps is None:
+        return g
+    r = float(registry_rt_bps)
+    return sorted(g, key=lambda x: (abs(float(x) - r), -float(x)))
+
+
+def point_seed(base_seed: int, run_on: str, cost_rt_bps: float) -> int:
+    """A seed per (run day, grid point), derived from the base seed: two
+    runs draw (almost) disjoint samples, a same-day restart the same one.
+    Deterministic (S8): the run day is threaded, never read."""
+    key = f"{int(base_seed)}|{run_on}|{float(cost_rt_bps)}".encode("utf-8")
+    return int.from_bytes(hashlib.sha256(key).digest()[:4], "big") & 0x7FFFFFFF
+
+
+_RUN_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _cell_key(row: Mapping) -> Optional[str]:
+    c = row.get("cell")
+    return json.dumps(c, sort_keys=True) if c not in (None, "", []) else None
+
+
+def pooled_judged(root, *, cost_rt_bps: float, through: str) -> dict:
+    """One grid point's judged count POOLED over every dated run folder up to
+    and including `through` (artifacts/counterfactual/<YYYY-MM-DD>/rt<cost>/).
+    A cell judged in two runs counts once, its newest judgement standing; a
+    run's judged cells without a cell key (an older runner) count as they
+    are, never merged. Folders that are not a run day (rt33_full, a
+    "-partial-rerun") are not runs and are left out, named in `ignored`.
+
+    Pooling spans releases: the judge a cell met is the one its run carried,
+    and `releases` names them. That is the declared cost of pooling; the
+    alternative (one run's ~10 cells a point) can never resolve."""
+    base = Path(root) / "artifacts" / "counterfactual"
+    sub = f"rt{int(float(cost_rt_bps))}"
+    by_cell: Dict[str, Tuple[bool, Mapping]] = {}
+    unkeyed_judged = unkeyed_pass = 0
+    runs: List[str] = []
+    releases = set()
+    ignored: List[str] = []
+    for d in (sorted(base.iterdir()) if base.is_dir() else ()):
+        if not (d / sub / "summary.json").is_file():
+            continue
+        if not _RUN_DAY.match(d.name):
+            ignored.append(d.name)
+            continue
+        if d.name > str(through):
+            continue
+        try:
+            summ = json.loads((d / sub / "summary.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            ignored.append(f"{d.name} (summary unreadable)")
+            continue
+        t = summ.get("tally") or {}
+        rows = []
+        rp = d / sub / "rows.jsonl"
+        if rp.is_file():
+            for line in _jsonl_rows.lines(rp.read_text(encoding="utf-8").splitlines()):
+                try:
+                    r = json.loads(line)
+                except (json.JSONDecodeError, TypeError):
+                    continue
+                if isinstance(r, dict):
+                    rows.append(r)
+        keyed = [(k, r) for r in rows for k in (_cell_key(r),) if k]
+        for k, r in keyed:
+            by_cell[k] = (bool(r.get("final_pass")), r)
+        unkeyed_judged += max(0, int(t.get("judged") or 0) - len(keyed))
+        unkeyed_pass += max(0, int(t.get("final_pass") or 0)
+                            - sum(1 for _k, r in keyed if r.get("final_pass")))
+        runs.append(d.name)
+        day = d / "summary.json"
+        if day.is_file():
+            try:
+                rel = json.loads(day.read_text(encoding="utf-8")).get("release")
+            except (OSError, ValueError):
+                rel = None
+            if rel:
+                releases.add(str(rel))
+    return {"cost_rt_bps": float(cost_rt_bps),
+            "judged": len(by_cell) + unkeyed_judged,
+            "final_pass": sum(1 for v in by_cell.values() if v[0]) + unkeyed_pass,
+            "distinct_cells": len(by_cell), "unkeyed_judged": unkeyed_judged,
+            "runs": runs, "releases": sorted(releases), "ignored": ignored,
+            "rows": [v[1] for v in by_cell.values()]}
+
+
 def read_judged_artifacts(root, *, run_on: str) -> Dict[str, dict]:
     """The runner's per-cost outputs for one run day, keyed by cost:
     artifacts/counterfactual/<run_on>/rt<cost>/{summary.json,rows.jsonl}."""
@@ -371,14 +498,21 @@ def summarise(*, run_on: str, fold: Mapping, registry_rt_by_class: Mapping[str, 
               sample: Mapping, judged_fold: Optional[Mapping] = None,
               reference_pass_rate: Optional[float] = None,
               reference_basis: str = "",
-              pool_witness: Optional[Mapping] = None) -> dict:
+              pool_witness: Optional[Mapping] = None,
+              pooled_by_cost: Optional[Mapping[str, dict]] = None) -> dict:
     """ONE summary: per class the grid, the exact toll curve (with its
     declared unknown band), the sampled judged curve (crypto only today —
     the runner re-judges crypto cells; other classes say so), the
     half-cost per leg, the loop-vs-registry cost disagreement, the pool
-    digests, and the sampling record."""
+    digests, and the sampling record.
+
+    F287 / CL-1232: with `pooled_by_cost` (`pooled_judged` per point, keyed
+    like `judged_by_cost`) each point is read on its POOLED count, this run's
+    own count beside it, and carries how many more judged cells the rule of
+    three needs and how many runs that is at this run's pace."""
     classes = {}
     judged_fold = judged_fold or {}
+    pooled_by_cost = pooled_by_cost or {}
     all_classes = sorted(set(fold["best_capture"]) | set(judged_fold))
     for cls in all_classes:
         best = fold["best_capture"].get(cls, {})
@@ -390,16 +524,31 @@ def summarise(*, run_on: str, fold: Mapping, registry_rt_by_class: Mapping[str, 
             for pt in toll:
                 key = str(float(pt["cost_rt_bps"]))
                 art = judged_by_cost.get(key)
-                if not art:
+                pool = pooled_by_cost.get(key)
+                if not art and not (pool and pool.get("judged")):
                     continue
-                t = art["summary"].get("tally") or {}
-                judged.append(judged_point(
+                t = (art or {}).get("summary", {}).get("tally") or {}
+                mine = {"judged": int(t.get("judged") or 0),
+                        "final_pass": int(t.get("final_pass") or 0)}
+                src = pool if pool else mine
+                jp = judged_point(
                     cost_rt_bps=pt["cost_rt_bps"],
-                    judged=int(t.get("judged") or 0),
-                    final_pass=int(t.get("final_pass") or 0),
+                    judged=int(src["judged"]), final_pass=int(src["final_pass"]),
                     candidate_cells=pt["cells_clearing_toll"],
                     reference_pass_rate=reference_pass_rate,
-                    rows=art["rows"]))
+                    rows=pool["rows"] if pool else (art or {}).get("rows", ()))
+                if pool:
+                    short = max(0, jp["judged_needed_rule_of_three"] - jp["judged"])
+                    jp.update({
+                        "this_run": mine, "pooled_runs": list(pool.get("runs") or []),
+                        "pooled_releases": list(pool.get("releases") or []),
+                        "judged_short_of_need": (0 if jp["status"] == RESOLVED else short),
+                        "runs_to_resolve_at_this_pace": (
+                            0 if jp["status"] == RESOLVED else
+                            math.ceil(short / mine["judged"]) if mine["judged"] else None),
+                        "pace_basis": "this run's judged count at the point, derived; "
+                                      "None when this run judged none there"})
+                judged.append(jp)
         classes[cls] = {
             "grid": g,
             "toll_leg": {"curve": toll, "exact": True,
@@ -422,6 +571,13 @@ def summarise(*, run_on: str, fold: Mapping, registry_rt_by_class: Mapping[str, 
                               else {"half_cost_bps": None,
                                     "why": ("no judged point resolves a pass at this "
                                             "sample size" if judged else
+                                            # F287 / CL-1232: a class whose own record
+                                            # holds no pass has no reference a zero
+                                            # could be resolved against
+                                            "no pass on the class's own judged record, so "
+                                            "no reference rate to resolve a zero against"
+                                            if (cls == "crypto" and not reference_pass_rate
+                                                and (judged_by_cost or pooled_by_cost)) else
                                             "no judged artifacts for this class on this "
                                             "run day" + ("" if cls == "crypto" else
                                             " — the runner re-judges crypto cells only "
@@ -458,10 +614,17 @@ def one_line(summary: Mapping) -> str:
         th = c["toll_leg"]["half_cost"].get("half_cost_bps")
         jh = c["judged_leg"]["half_cost"].get("half_cost_bps")
         cens = c["judged_leg"].get("censored_points") or []
+        reg = c.get("registry_round_trip_bps")
+        at_reg = [j for j in c["judged_leg"].get("curve") or []
+                  if reg is not None and float(j["cost_rt_bps"]) == float(reg)]
         bits.append(f"{cls}: toll half-cost {th if th is not None else 'n/a'} bps"
                     + (f", judged half-cost {jh} bps" if jh is not None else
                        (f", judged leg censored at {len(cens)} point(s)" if cens else
-                        ", judged leg not measured")))
+                        ", judged leg not measured"))
+                    # F287 / CL-1232: the registry's own point, on its pooled count
+                    + (f", registry {reg:g} bps {at_reg[0]['status']} on "
+                       f"{at_reg[0]['judged']} of {at_reg[0]['judged_needed_rule_of_three']} "
+                       "judged" if at_reg else ""))
     pool = summary.get("kc4_pool", {})
     why = ((pool.get("witness") or {}).get("reason") or "") if not pool.get("untouched") else ""
     return ("; ".join(bits) + f"; kc4_pool untouched={pool.get('untouched')}"

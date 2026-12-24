@@ -1,0 +1,20 @@
+E       assert 0.009099181073703366 == 0.001 ± 1.0e-09
+E         
+E         comparison failed
+E         Obtained: 0.009099181073703366
+E         Expected: 0.001 ± 1.0e-09
+E       assert 1 == 10
+E        +  where 1 = len({7})
+E        +    where {7} = set(dict_values([7, 7, 7, 7, 7, 7, 7, 7, 7, 7]))
+E        +      where dict_values([7, 7, 7, 7, 7, 7, 7, 7, 7, 7]) = <built-in method values of dict object at 0x0000022F1E635300>()
+E        +        where <built-in method values of dict object at 0x0000022F1E635300> = {20.0: 7, 33.0: 7, 50.0: 7, 66.0: 7, ...}.values
+E        +  and   10 = len((20, 33, 50, 66, 80, 100, ...))
+E        +    where (20, 33, 50, 66, 80, 100, ...) = cs.CRYPTO_GRID_BPS
+E       assert [20.0] == [160.0]
+E         
+E         At index 0 diff: 20.0 != 160.0
+E         Use -v to get more diff
+E       assert (2 == 4)
+FAILED tests/test_cl1232_judged_leg.py::test_red_a_crypto_zero_is_censored_by_the_crypto_rate_not_the_all_class_rate
+FAILED tests/test_cl1232_judged_leg.py::test_red_each_run_and_point_draws_its_own_seed
+FAILED tests/test_cl1232_judged_leg.py::test_red_the_registry_round_trip_is_judged_first_and_survives_a_short_budget

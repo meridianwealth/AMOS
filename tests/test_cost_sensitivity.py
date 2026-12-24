@@ -179,8 +179,12 @@ def test_planted_pass_the_weekly_script_runs_the_whole_path_with_a_stub_rejudge(
     s = w.run_once(run_on="2026-09-19", budget_s=2_000.0, workers=8, dry_run=False,
                    sample_seed=7, rejudge=stub_rejudge)
     assert s["sample"]["cells_per_point"] == 5
-    assert len(calls) == len(cs.CRYPTO_GRID_BPS) and all(c[3] == 7 for c in calls)
-    assert calls[0][1] == "2026-09-19/rt20" and calls[0][2] == s["sample"]["cells_per_point"]
+    # F287 / CL-1232 (2026-12-24): a seed per run day and point, derived from
+    # the base seed, and the registry's own round trip (160 on the day) first;
+    # this pin read a fixed seed 7 and ascending order, the defect itself.
+    assert len(calls) == len(cs.CRYPTO_GRID_BPS)
+    assert all(c[3] == cs.point_seed(7, "2026-09-19", c[0]) for c in calls)
+    assert calls[0][1] == "2026-09-19/rt160" and calls[0][2] == s["sample"]["cells_per_point"]
     assert s["kc4_pool"]["untouched"] is True and s["kc4_pool"]["sha256_before"]
     cr = s["classes"]["crypto"]
     assert cr["toll_leg"]["exact"] is True
