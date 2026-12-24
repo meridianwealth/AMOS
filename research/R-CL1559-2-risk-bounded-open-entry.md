@@ -304,7 +304,7 @@ the fail-closed plants, H1 to H4 as stated, the decision rule and the competing 
 **Seeds for run 2:** 1559, 20261224 and one new fresh seed recorded at the run. **Counted trials:**
 run 1 (RED, section 5), its uncounted diagnostic re-read, and run 2.
 
-## 7. Step 4: results of the R-CL1559-2 gate, run 2, against the re-registration at 11912215 (gate a18d1191)
+## 7. Step 4: results of the R-CL1559-2 gate, run 2, against the pre-registration at 94734dee as re-registered at 11912215 (gate a18d1191)
 
 **Four-step: step 4 of 4, results.** One run of `scripts/mc_cl1559_2_vol_cap.py` as amended (the
 gate's counted run 2), seeds 1559, 20261224 and the fresh 2327972422, on the live tree's store.
