@@ -244,3 +244,26 @@ Disclosed before the run: a mechanics smoke on seed 1 (with fixed 1379), 8 world
 plants breached their target. Under each plant **G3 also breaches**, because G3's re-deploy runs the
 unplanted shipped path; G3 is a consistency check of the shipped path, so a planted book differing
 from it is expected and is not counted for or against the plants.
+
+## Simulation results (run after the pre-registration landed in 8e22bdc56)
+
+`research/data/R-CL1379/gate_run.txt`; records `artifacts/R-CL1379/gate.json`, `plant_no_route.json`,
+`plant_no_unit.json`.
+- Seeds 1379 and fresh 20261224, 120 worlds each: G1-G5 all 0. **GREEN.** States: 708 / 741 SIZED,
+  101 / 88 NOT_ROUTABLE, 195 / 223 NOT_FUNDABLE; mean drops a world 1.63 / 1.86; the HKMA band
+  priced 33 / 25 sized legs.
+- `--plant-no-route`: G2 breached, 68 / 61 (its target). G3 55 / 45 and G4 6 / 6 also breach,
+  because both re-deploy on the unplanted shipped path. G3 was disclosed before the run. **G4 under
+  this plant was NOT disclosed**: its re-deploy re-admits a routeless leg that the planted book had
+  sized, so a dropped leg reads fundable on return. Recorded here, not counted for the plant.
+- `--plant-no-unit`: G1 breached, 216 / 240 (its target). G3 77 / 86 also breaches, as disclosed.
+
+Scenario check against the research: SEHK board lot (worlds with unit 1000, and 1308.HK through the
+band), whole shares (unit 1), US round lots (never declared, so 1308-style drops never touch them:
+G5's bare worlds size every leg), route absence (12% per leg). The ASX parcel and fractional order
+types are not simulated, because neither is declared; that is the research's open question, not a
+scenario the gate misses.
+
+**Agreement (after the gate):** the code, the measurement and the simulation agree. The two legs the
+live book cannot hold drop, the rest are re-solved, and no leg that a drop would fund is lost. They
+disagree with the register row only on the unit reading (`sizeIncrement`), where the A sources win.

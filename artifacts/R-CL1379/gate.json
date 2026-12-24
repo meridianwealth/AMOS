@@ -1,0 +1,77 @@
+{
+ "R24": {
+  "red": [
+   "--plant-no-route: deploy reads no route absence (the pre-CL-1379 framework); MUST breach G2",
+   "--plant-no-unit: deploy reads no opening unit (the pre-CL-1379 framework); MUST breach G1"
+  ],
+  "green": [
+   "G1 no SIZED leg carries a MEASURED unit reading below one opening unit: count == 0",
+   "G2 no SIZED leg has a recorded route absence: count == 0",
+   "G3 the SIZED legs are the book: re-deploying exactly the SIZED members with the same world gives each the same deployed_gbp within GBP 0.05, and their total <= the venue capital",
+   "G4 no over-drop: every NOT_FUNDABLE leg, added alone back to the final SIZED set and solved, still buys below one opening unit: count of fundable-on-return == 0",
+   "G5 a world with no declared unit and no route absence sizes every priced, measured leg (no NOT_ROUTABLE and no NOT_FUNDABLE record)"
+  ],
+  "reported_not_gated": [
+   "legs per state",
+   "drops per world",
+   "worlds where the HKD band priced a leg"
+  ],
+  "same_path": "testing.framework_deployment.deploy, venue ibkr, limits_for on the run day",
+  "seeds": {
+   "fixed": [
+    1379
+   ],
+   "fresh": "the run day"
+  },
+  "replicates": {
+   "worlds_per_seed": 120,
+   "legs_per_world": [
+    3,
+    14
+   ]
+  }
+ },
+ "runs": [
+  {
+   "seed": 1379,
+   "plant": null,
+   "worlds": 120,
+   "tallies": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0
+   },
+   "states": {
+    "NOT_ROUTABLE": 101,
+    "NOT_FUNDABLE_AT_FRAMEWORK_SIZE": 195,
+    "SIZED": 708
+   },
+   "drops_mean": 1.625,
+   "band_priced_legs": 33,
+   "green": true
+  },
+  {
+   "seed": 20261224,
+   "plant": null,
+   "worlds": 120,
+   "tallies": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0
+   },
+   "states": {
+    "SIZED": 741,
+    "NOT_ROUTABLE": 88,
+    "NOT_FUNDABLE_AT_FRAMEWORK_SIZE": 223
+   },
+   "drops_mean": 1.858,
+   "band_priced_legs": 25,
+   "green": true
+  }
+ ],
+ "green": true
+}

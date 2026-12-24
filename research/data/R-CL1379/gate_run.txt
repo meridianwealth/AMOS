@@ -1,0 +1,9 @@
+1379 None {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} {'NOT_ROUTABLE': 101, 'NOT_FUNDABLE_AT_FRAMEWORK_SIZE': 195, 'SIZED': 708} drops/world 1.625 band-priced 33
+20261224 None {'G1': 0, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} {'SIZED': 741, 'NOT_ROUTABLE': 88, 'NOT_FUNDABLE_AT_FRAMEWORK_SIZE': 223} drops/world 1.858 band-priced 25
+GREEN
+1379 no-route {'G1': 0, 'G2': 68, 'G3': 55, 'G4': 6, 'G5': 0} {'NOT_FUNDABLE_AT_FRAMEWORK_SIZE': 234, 'SIZED': 770} drops/world 1.95 band-priced 31
+20261224 no-route {'G1': 0, 'G2': 61, 'G3': 45, 'G4': 6, 'G5': 0} {'SIZED': 796, 'NOT_FUNDABLE_AT_FRAMEWORK_SIZE': 256} drops/world 2.133 band-priced 30
+NOT GREEN
+1379 no-unit {'G1': 216, 'G2': 0, 'G3': 77, 'G4': 0, 'G5': 0} {'NOT_ROUTABLE': 101, 'SIZED': 903} drops/world 0.0 band-priced 42
+20261224 no-unit {'G1': 240, 'G2': 0, 'G3': 86, 'G4': 0, 'G5': 0} {'SIZED': 964, 'NOT_ROUTABLE': 88} drops/world 0.0 band-priced 36
+NOT GREEN
