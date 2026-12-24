@@ -183,3 +183,21 @@ def strategies_to_restart(diff: Mapping[str, Mapping]) -> Dict[str, dict]:
         if prev is None or r["bars_differing"] > prev["bars_differing"]:
             out[sid] = dict(r, leg=key)
     return out
+
+
+def replay_lists(diff: Mapping[str, Mapping], changed: Mapping[str, object]) -> Dict[str, list]:
+    """{"unchanged": [...], "unmeasured": [...]}: the replay's other two lists, by STRATEGY id, read
+    through the leg key's one grammar (`leg_keys.strategy_of`) as `strategies_to_restart` reads
+    `changed` (F16 / CL-1696: the release tool split each key on `|`, so a `S::inst` leg was listed
+    by its leg key, and a strategy with one leg changed stayed in `unchanged` under the other).
+
+    The three lists partition the strategies: one any of whose legs CHANGED is in `changed` only
+    (it restarts); otherwise one any of whose legs is UNMEASURED is in `unmeasured` (never counted
+    unchanged, `diff_replays`' own rule); otherwise it is `unchanged`."""
+    from adaptive_apex.testing.leg_keys import strategy_of
+    statuses: Dict[str, set] = {}
+    for key, r in diff.items():
+        statuses.setdefault(strategy_of(key), set()).add(r.get("status"))
+    rest = {sid: st for sid, st in statuses.items() if sid not in changed}
+    return {"unchanged": sorted(s for s, st in rest.items() if "UNMEASURED" not in st),
+            "unmeasured": sorted(s for s, st in rest.items() if "UNMEASURED" in st)}

@@ -449,11 +449,11 @@ def replay_against_current(live: Path, candidate: Path, *, python: str, on: dt.d
                 "changed": {}, "unchanged": [], "unmeasured": []}
     diff = WR.diff_replays(a.get("legs", {}), b.get("legs", {}))
     changed = WR.strategies_to_restart(diff)
+    lists = WR.replay_lists(diff, changed)          # F16 / CL-1696: by strategy id, never a leg key
     return {"status": "RUN", "against": cur_id, "as_of": on.isoformat(), "bars": a.get("bars"),
             "changed": changed,
-            "unchanged": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNCHANGED"}
-                                - set(changed)),
-            "unmeasured": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNMEASURED"}),
+            "unchanged": lists["unchanged"],
+            "unmeasured": lists["unmeasured"],
             "legs": diff}
 
 

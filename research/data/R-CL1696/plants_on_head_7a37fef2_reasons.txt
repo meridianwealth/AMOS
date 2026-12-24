@@ -1,0 +1,10 @@
+E   AssertionError: assert ['S::A', 'S::B'] == ['S']
+C:\dev\AdaptiveApex\wt-A15\tests\test_cl1696_replay_lists_by_strategy.py:72: AssertionError: assert ['S::A', 'S::B'] == ['S']
+E   AssertionError: assert ['S::B'] == []
+C:\dev\AdaptiveApex\wt-A15\tests\test_cl1696_replay_lists_by_strategy.py:81: AssertionError: assert ['S::B'] == []
+E   AssertionError: assert ['S::B'] == ['S']
+C:\dev\AdaptiveApex\wt-A15\tests\test_cl1696_replay_lists_by_strategy.py:90: AssertionError: assert ['S::B'] == ['S']
+E   AssertionError: assert {'S::A', 'S::..., 'U', 'U::Y'} == {'S', 'T', 'U'}
+C:\dev\AdaptiveApex\wt-A15\tests\test_cl1696_replay_lists_by_strategy.py:101: AssertionError: assert {'S::A', 'S::..., 'U', 'U::Y'} == {'S', 'T', 'U'}
+E   AttributeError: module 'adaptive_apex.testing.window_restart' has no attribute 'replay_lists'
+C:\dev\AdaptiveApex\wt-A15\tests\test_cl1696_replay_lists_by_strategy.py:130: AttributeError: module 'adaptive_apex.testing.window_restart' has no attribute 'replay_lists'

@@ -1,0 +1,15 @@
+E                       "unmeasured": sorted({k.split("|", 1)[0] for k, v in diff.items() if v["status"] == "UNMEASURED"}),
+E                       "legs": diff}...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests\test_cl1696_replay_lists_by_strategy.py:148: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_plant_two_unchanged_legs_list_the_strategy_once
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_plant_one_leg_changed_keeps_the_strategy_out_of_unchanged
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_plant_an_unmeasured_leg_names_the_strategy_and_never_reads_unchanged
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_plant_every_listed_name_is_a_strategy_id
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_replay_lists_is_the_one_reader_and_partitions_the_strategies
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_replay_lists_changed_wins_over_unmeasured
+FAILED tests/test_cl1696_replay_lists_by_strategy.py::test_the_release_tool_no_longer_splits_leg_keys_itself
+7 failed, 2 passed in 1.97s
