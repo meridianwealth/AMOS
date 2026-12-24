@@ -1,0 +1,46 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 29864d3fb
+  adaptive_apex/research/cpcv.py  +249 -0  from worktree  touches <docstring>, <imports>, CpcvMisuse, CpcvPlan, Path, Split, assemble, distribution, module::GROUPS, module::NOT_INDEPENDENT, module::READING, module::TEST_GROUPS, plan, sharpe_per_bar  [new: <docstring>, <imports>, CpcvMisuse, CpcvPlan, Path, Split, assemble, distribution, module::GROUPS, module::NOT_INDEPENDENT, module::READING, module::TEST_GROUPS, plan, sharpe_per_bar]
+    bytes 0 -> 12,659, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/fold_refit.py  +79 -0  from worktree  touches CpcvReading, SplitRead, cpcv_reading  [new: CpcvReading, SplitRead, cpcv_reading]
+    bytes 21,305 -> 25,133, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/validation_shadow.py  +27 -2  from worktree  touches <docstring>, block, cpcv_reading  [new: cpcv_reading]
+    bytes 12,284 -> 13,806, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1304-cpcv-path-distribution.md  +193 -0  from worktree
+    bytes 0 -> 14,060, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/fault_draft_l_emitter_release.json  +20 -0  from worktree
+    bytes 0 -> 2,016, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/focused_build.txt  +67 -0  from worktree
+    bytes 0 -> 6,162, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/loop_reach_on_head_10d039ce.txt  +3 -0  from worktree
+    bytes 0 -> 204, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/measure_judged_rows.py  +95 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::K, module::N, module::rows, module::state, module::tot, qs, train_left  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::K, module::N, module::rows, module::state, module::tot, qs, train_left]
+    bytes 0 -> 3,898, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/measure_judged_rows.txt  +40 -0  from worktree
+    bytes 0 -> 3,161, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/plants_on_head_10d039ce.txt  +17 -0  from worktree
+    bytes 0 -> 1,593, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/time_cpcv.py  +16 -0  from worktree  touches <docstring>, <imports>, module::<for>  [new: <docstring>, <imports>, module::<for>]
+    bytes 0 -> 1,029, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1304/time_cpcv.txt  +3 -0  from worktree
+    bytes 0 -> 320, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_background.py  +7 -1  from worktree  touches judge_survivor
+    bytes 375,572 -> 375,995, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1304_cpcv_record.py  +212 -0  from worktree  touches <docstring>, <imports>, _judge_body, module::REPO, test_plant_a_split_never_trains_on_its_tested_groups_or_their_purge_and_embargo, test_plant_a_split_that_does_not_select_leaves_its_groups_unread_on_its_paths, test_plant_every_path_tests_every_group_exactly_once, test_plant_identical_paths_are_counted_as_one_reading, test_plant_one_lucky_path_shows_as_one_of_five_not_as_the_verdict, test_plant_the_block_records_cpcv_and_never_gates, test_plant_the_cpcv_refit_trains_only_on_its_split_and_never_the_holdout, test_plant_the_judge_hands_the_block_a_cpcv_reading_with_the_ruled_purge, test_twin_a_purge_wider_than_the_span_leaves_thin_splits_reported, test_twin_a_refusing_selector_forms_no_path_and_says_why, test_twin_misuse_is_refused_not_resized, test_twin_no_selector_states_why_cpcv_is_not_formed_and_a_raise_is_recorded, test_twin_the_block_with_cpcv_is_deterministic, test_twin_the_door_reading_is_unchanged_by_a_cpcv_run  [new: <docstring>, <imports>, _judge_body, module::REPO, test_plant_a_split_never_trains_on_its_tested_groups_or_their_purge_and_embargo, test_plant_a_split_that_does_not_select_leaves_its_groups_unread_on_its_paths, test_plant_every_path_tests_every_group_exactly_once, test_plant_identical_paths_are_counted_as_one_reading, test_plant_one_lucky_path_shows_as_one_of_five_not_as_the_verdict, test_plant_the_block_records_cpcv_and_never_gates, test_plant_the_cpcv_refit_trains_only_on_its_split_and_never_the_holdout, test_plant_the_judge_hands_the_block_a_cpcv_reading_with_the_ruled_purge, test_twin_a_purge_wider_than_the_span_leaves_thin_splits_reported, test_twin_a_refusing_selector_forms_no_path_and_says_why, test_twin_misuse_is_refused_not_resized, test_twin_no_selector_states_why_cpcv_is_not_formed_and_a_raise_is_recorded, test_twin_the_block_with_cpcv_is_deterministic, test_twin_the_door_reading_is_unchanged_by_a_cpcv_run]
+    bytes 0 -> 9,390, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 18.6 s
+COMMITTED 18bbdc581c7fa548a3375194165678f0f0b8818d on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 18bbdc581
+  shared tree adaptive_apex/research/cpcv.py: CREATED
+  shared tree adaptive_apex/research/fold_refit.py: MERGED
+  shared tree adaptive_apex/research/validation_shadow.py: MERGED
+  shared tree research/R-CL1304-cpcv-path-distribution.md: CREATED
+  shared tree research/data/R-CL1304/fault_draft_l_emitter_release.json: CREATED
+  shared tree research/data/R-CL1304/focused_build.txt: CREATED
+  shared tree research/data/R-CL1304/loop_reach_on_head_10d039ce.txt: CREATED
+  shared tree research/data/R-CL1304/measure_judged_rows.py: CREATED
+  shared tree research/data/R-CL1304/measure_judged_rows.txt: CREATED
+  shared tree research/data/R-CL1304/plants_on_head_10d039ce.txt: CREATED
+  shared tree research/data/R-CL1304/time_cpcv.py: CREATED
+  shared tree research/data/R-CL1304/time_cpcv.txt: CREATED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree tests/test_cl1304_cpcv_record.py: CREATED

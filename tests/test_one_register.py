@@ -3166,6 +3166,7 @@ FOLDED_CL_IDS = frozenset({
     "1286",  # FOLDED_DONE - close_queue.py status and report are reads; starting the runner is the named `start` act (F296, b7070901)
     "1285",  # FOLDED_DONE - a FIXED row's reach against the adopted release is derived from git ancestry and said daily (F295, 5fc4127e1)
     "1379",  # FOLDED_DONE - the framework sizes no routeless leg and none below one venue unit (F317, 8e22bdc56)
+    "1304",  # FOLDED_DONE - CPCV paths of the development span recorded beside the walk-forward (F300, 18bbdc58, addendum 2076)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

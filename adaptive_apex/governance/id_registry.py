@@ -3779,6 +3779,9 @@ CL_DISPOSITION: dict = {
     # F317 (session A6): CL-1379 built 8e22bdc56, the capital framework sizes no leg with a recorded
     # route absence or a share below one opening unit (dropped one at a time, the book re-solved)
     "1379": FOLDED_DONE,
+    # F300 (session A15): CL-1304 built 18bbdc58 (addendum 2076), a combinatorially purged
+    # cross-validation of the development span recorded beside the walk-forward, never gating
+    "1304": FOLDED_DONE,
 }
 
 

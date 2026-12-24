@@ -1,0 +1,30 @@
+
+Addendum 2076 — VERIFIED
+  ## Addendum 2076 — F300 / CL-1304 BUILT: a combinatorially purged cross-validation of the developmen
+  code files named (8):
+      adaptive_apex/research/walk_forward.py
+      adaptive_apex/research/pbo.py
+      adaptive_apex/research/cpcv.py
+      adaptive_apex/research/fold_refit.py
+      adaptive_apex/research/validation_shadow.py
+      scripts/loop_background.py
+      tests/test_cl1304_cpcv_record.py
+      adaptive_apex/reporting/l_emitter.py
+  quoted spans considered: 35
+  VERIFIED (15):
+      adaptive_apex/research/walk_forward.py
+        CPCV IS THE MORE RIGOROUS ALTERNATIVE AND IS NOT BUILT HERE.
+      adaptive_apex/research/cpcv.py
+        research/R-CL1304-cpcv-path-distribution.md
+      adaptive_apex/research/cpcv.py
+        's CSCV, recorded by
+      tests/test_cl1304_cpcv_record.py
+        adaptive_apex/research/cpcv.py
+      adaptive_apex/research/pbo.py
+        distribution
+      adaptive_apex/research/cpcv.py
+        distinct_paths
+      adaptive_apex/research/fold_refit.py
+        cpcv_reading
+      scripts/loop_background.py
+        scripts/loop_background.py

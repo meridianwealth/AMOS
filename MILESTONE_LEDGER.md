@@ -135996,3 +135996,60 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/health/closure_chain.py`; `tests/test_f294_closure_reprobe.py` (new); `scripts/mc_cl1284_closure_reprobe.py` (new); `research/R-CL1284-closure-reprobe.md` (new); `research/data/R-CL1284/`; vault `05-build/open-items.md` (CL-1284 cell); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2076 — F300 / CL-1304 BUILT: a combinatorially purged cross-validation of the development span is recorded beside the door's single walk-forward path; on the station its paths differ only through selection and merge, so identical paths are counted as one (session A15, worktree wt-A15, 2026-12-24)
+
+**The hand.** F300-CROSS-VALIDATION-PATHS, dispatched from batch B-2026-12-24a. The claim was refused in the previous context (CL-692, CR-20261224T215045Z-80) and granted after the clear. The research leg came first, committed at f2516d49 (`research/data/R-CL1304/cpcv_research_leg.md`). `scripts/fix_loop.py take CL-1304` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row, as with CL-1288 (addendum 2064). The note carries the drill's sections: `research/R-CL1304-cpcv-path-distribution.md`.
+
+**The defect, with its file and quote.** Vault `05-build/open-items.md` CL-1304: *"No purged k-fold or combinatorially purged cross-validation (CPCV) exists: selection reads a single out-of-sample path, so a candidate's out-of-sample result is one draw, never a distribution"*. `adaptive_apex/research/walk_forward.py`: *"CPCV IS THE MORE RIGOROUS ALTERNATIVE AND IS NOT BUILT HERE."* Routed by R4 in note section 1, and the claim SURVIVES. Differential (note section 3): `pbo.py`'s CSCV, recorded by `selection_overfit`, ranks the swept variants and never re-fits the judged station, so it is rejected as the gap.
+
+**The gap (R3).** No split structure formed more than one out-of-sample path of the judged process. A row carried the anchored walk-forward plus the holdout, with a rolling shadow of the same folds; the first sixth of development was never tested.
+
+**The build (18bbdc58).**
+- `adaptive_apex/research/cpcv.py` (new): `plan` cuts development into GROUPS=6 groups and tests TEST_GROUPS=2 of them, giving 15 splits and 5 paths.
+  - It purges `purge` rows before every tested group and embargoes `embargo` rows after it.
+  - `assignment`: path j takes, for each group, the j-th split that tests it.
+  - `assemble` and `distribution` give every path's Sharpe per bar, its bars, and the groups it read and could not read, then counts, `distinct_paths`, and `independent` False with its caution.
+- `adaptive_apex/research/fold_refit.py` `cpcv_reading`: the door's re-fit (selection and merge) on each split's training rows, the rebuilt station read on its tested groups. The holdout cannot be reached.
+- `adaptive_apex/research/validation_shadow.py`: the block's `cpcv` key, with the anchored walk-forward's one figure beside it.
+- `scripts/loop_background.py` `judge_survivor`: a `_val_cpcv` thunk at the door's ruled purge and embargo (the max holding period, f5c169cc).
+- R1 for GROUPS and TEST_GROUPS: chosen a priori and sized on our data (below). k=2 is skfolio's stated minimum, and k=1 would be one path again.
+
+**What the mechanism does that the check does not require (R3).**
+- Identical paths are counted as ONE reading.
+- Each path names the groups that no split's training selected.
+- Every record says the paths are not a sample: no p-value or interval is read off their spread.
+- It purges on both sides of a tested group.
+- It keeps the holdout out of reach by construction.
+
+**Measured** (read-only, 2026-12-24; `research/data/R-CL1304/measure_judged_rows.txt`, `time_cpcv.txt`).
+- Of 7,220 live judged rows, 355 read the refit walk-forward, and 0 carry a `validation` block yet (the newest row is 2026-12-22).
+- Ruled purge: median 64 bars, maximum 1,559.
+- Share of development a CPCV leaves to train, median split: N=6 k=2 0.61; N=10 k=2 0.74; N=10 k=8 (skfolio's defaults) 0.14.
+- Cost on the planted station world: 3.3 to 3.6 times the anchored refit.
+- With every split selecting, the 5 paths were ONE series. On the station the rules carry no fitted parameter, so the paths differ only through selection and merge. This finding changed the record's shape (`distinct_paths`), and it is the note's Learn item.
+
+**Research.** The graded table is carried from f2516d49. The one A-graded measurement, Cerqueira, Torgo & Mozetič 2020 (full text), argues AGAINST CV on non-stationary series, so the distribution is RECORDED and decides nothing. AFML ch. 7/12 and Arian et al. 2024 are NOT read; they were asked for as literature under the addendum 1833 rule.
+
+**Classification.** A record field inside the shadow block (`gates` False). No money, venue order, universe, compliance, amendment, append-only rewrite or external send. GROUPS and TEST_GROUPS sit in a record path. Making the distribution decide a verdict would put a new number in a decision path, which parks at the sitting.
+
+**Tests.**
+- `tests/test_cl1304_cpcv_record.py` (new): 14 collected. All 14 fail on 10d039ce4, run on a scratch extract of that commit (`research/data/R-CL1304/plants_on_head_10d039ce.txt`); the twins fail there only because the API is absent. 14 passed after.
+- Focused (`tools/suite_time.py focused`): 2603 collected, 2600 passed, 1 skipped, 1 xfailed, 1 failed (`research/data/R-CL1304/focused_build.txt`). The failure is a PEER red: `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery`, *"AssertionError: ('alerts', ['adaptive_apex/governance/release.py'])"*. It fails for the same reason on a clean extract of 10d039ce4 (`loop_reach_on_head_10d039ce.txt`). Cause: `adaptive_apex/reporting/l_emitter.py` gained `from adaptive_apex.governance.release import blob_id` in e0cd9de5d (F108).
+- The fault draft for that red is `research/data/R-CL1304/fault_draft_l_emitter_release.json`, cluster F140-CLOSE-COST. The door refused it (OWNER_UNNAMED, then OWNER_BUSY for A9), so it goes to amos-assistant to place an owner.
+- Live lane: 41 collected, 41 passed.
+- fix_blast --commit 18bbdc58 is owed as a dated line under this addendum.
+
+**LIMITS.**
+- LIMIT — recorded only.
+- LIMIT — on the station the paths differ only through selection and merge.
+- LIMIT — the selector reads non-contiguous training rows, so its trade unit counts a position change across a removed block as a flip.
+- LIMIT — the live screen's cost per call is unmeasured (15 calls against 5).
+- LIMIT — GROUPS and TEST_GROUPS are not sourced from AFML.
+
+RULINGS: none yet. No ruling raised or self-resolved.
+
+LEFTOVERS:
+* No purged k-fold or combinatorially purged cross-validation existed, so a candidate's out-of-sample result was one draw: built 18bbdc58, recorded beside the walk-forward. `FIXED CL-1304`
+
+FILES. 18bbdc58: `adaptive_apex/research/cpcv.py` (new), `adaptive_apex/research/fold_refit.py`, `adaptive_apex/research/validation_shadow.py`, `scripts/loop_background.py`, `tests/test_cl1304_cpcv_record.py` (new), `research/R-CL1304-cpcv-path-distribution.md` (new), `research/data/R-CL1304/`. Vault 1a1a5b4d: `05-build/open-items.md` (CL-1304 FIXED). This commit: `MILESTONE_LEDGER.md`, `research/data/R-CL1304/safe_commit_build.out`, `research/data/R-CL1304/safe_commit_vault.out`.
