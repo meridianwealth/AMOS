@@ -4423,6 +4423,9 @@ FAULT_CLASS: Dict[str, str] = {
     # T2 holds the account lock through its fill wait, so a bar order behind
     # it is lost
     "CL-1655": "K00:venue",
+    # H32 improving GREEN rests on focus graded against its own residual or
+    # its own past rate; no control
+    "CL-1656": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

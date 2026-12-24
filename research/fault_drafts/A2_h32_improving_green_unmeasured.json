@@ -1,0 +1,18 @@
+{
+ "fault": "**[HEALTH]** H32's two 'improving' receipts read GREEN on comparisons that cannot show learning: H32.creation.improving is GREEN when the focus arms' finds sit within their OWN earlier rate (a stall check), and H32.fabric.improving is GREEN when the learned index beats a shadow that is the residual of its own MVT choice; R-CL1652-1's gate measured that grading focus against its own residual reads WORKS in 0.125 to 0.245 of worlds where learning cannot help",
+ "where": "`adaptive_apex/health/learning_health.py` (analyze_creation_learning's improving receipt, _improving_trend's GREEN branch, analyze_fabric_learning's improving receipt) `adaptive_apex/research/hunt_allocation.py` (focus_and_shadow)",
+ "today": "_improving_trend returns GREEN 'the focus arms' new finds sit within the lower control limit of their own earlier rate', which a stall can fail and learning cannot pass; analyze_fabric_learning returns GREEN when 'learned index beat its shadow' more than half the time, its docstring calling the shadow 'a random/shadow allocation' although focus_and_shadow makes it the arms at or below the pool average; so the health report shows learning as GREEN with no no-learning control behind it.",
+ "evidence": "research/R-CL1652-1-learning-efficacy.md (READY edb6b2e7): step 1 measured 25 finds in 34,157 focus looks against 0 in 133,353 on the other arms; gate scripts/mc_r_cl1652_1_control.py --plant-c0 (artifacts/R-CL1652-1/gate_red_c0.json) false WORKS 0.125 to 0.245 under W0 on every seed. Read in code 2026-12-24 by A2.",
+ "why": "Hussain (addendum 1994) asked to know with conviction whether the learning loop works; a GREEN that a biased comparison produces tells him it does when nothing has measured it. Until a no-learning control runs, the honest state of 'improving' is UNMEASURED with its reason; AMBER (a stall, or losing to the residual) stays a real finding.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K01",
+ "class_comment": "H32 improving GREEN rests on focus graded against its own residual or its own past rate; no control",
+ "owner_module": "adaptive_apex/health/learning_health.py",
+ "cluster": "F283-ROUTER-MATURATION-UNREACHABLE",
+ "not_joined": {
+  "F02-GATES-THAT-CANNOT-FAIL": "F02's CL-1140 made the creation check ABLE to fail (a stall reads AMBER); this row is the other side, a GREEN with no control behind it, whose only route back to GREEN is F283's CL-1652 no-learning control, so its mechanism is F283's learning-efficacy measurement",
+  "F20-HEALTH-ESTATE": "the estate-health cluster covers receipts in general; this GREEN is wrong because the learning loop has no control arm, which is F283's CL-1652",
+  "F07-HUNT-ALLOCATOR-LEARNER": "nothing in the allocator changes; focus_and_shadow is cited as why the shadow is a residual"
+ }
+}
