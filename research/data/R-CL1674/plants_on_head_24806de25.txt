@@ -1,0 +1,12 @@
+E       AttributeError: module 'adaptive_apex.data_vendors.aux_feeds' has no attribute '_fx_legs'
+
+tests\test_cl1674_fx_legs.py:140: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1674_fx_legs.py::test_p1_a_fresher_inverse_leg_is_read_over_a_stale_direct_one
+FAILED tests/test_cl1674_fx_legs.py::test_p2_leg_symbol_names_the_file_read
+FAILED tests/test_cl1674_fx_legs.py::test_p3_a_cad_conversion_is_dated_by_the_fresher_leg
+FAILED tests/test_cl1674_fx_legs.py::test_p4_the_sweep_carries_a_feed_for_the_fx_legs
+FAILED tests/test_cl1674_fx_legs.py::test_p5_stale_gbp_legs_are_fetched_again_through_the_daily_door
+FAILED tests/test_cl1674_fx_legs.py::test_t3_a_fresh_leg_is_not_asked_and_a_failed_fetch_is_a_row_not_a_raise
+FAILED tests/test_cl1674_fx_legs.py::test_t4_the_currencies_are_the_declared_crosses_plus_gbp
+7 failed, 2 passed in 2.45s

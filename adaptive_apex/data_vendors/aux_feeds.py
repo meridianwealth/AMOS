@@ -484,6 +484,62 @@ def produce_own_volume(root: str, now: datetime) -> dict:
             "verification": "per series, on each cache sidecar (market_data, CL-1201)"}
 
 
+def _fx_legs() -> tuple:
+    """The currencies the estate converts through: the account's GBP and every
+    currency `research/cell_cost._FX_PER_USD_SERIES` declares a USD cross for
+    (the one declaration of which crosses are read; not re-chosen here)."""
+    from adaptive_apex.research.cell_cost import _FX_PER_USD_SERIES
+    return tuple(sorted(set(_FX_PER_USD_SERIES) | {"GBP"}))
+
+
+def produce_fx_legs(root: str, now: datetime) -> dict:
+    """F14 / CL-1674 (2026-12-24, session A5): refresh the USD legs every GBP
+    conversion stands on.
+
+    THE GAP (R3). Nothing kept them current. `budget_estimator.cached_gbp_rate`
+    (the live pilot's size since CL-1118, the deployed-size cost dial since
+    CL-1185, the ADV ceiling since CL-1192) reads `data/cache` and never asks
+    the vendor; a leg was refreshed only when the creation loop happened to
+    test that pair as an instrument. On 2026-12-24 `GBPUSD` and `USDGBP` both
+    last read 2026-12-08, so every conversion stood on a 16-day-old cross
+    (`research/data/R-CL1674/legs_2026-12-24.txt`).
+
+    Each currency's cached legs (`{CCY}USD` and `USD{CCY}` daily, whichever are
+    cached; the declared series of `_FX_PER_USD_SERIES`, or `GBPUSD`, where
+    neither is) whose sidecar's newest bar is older than `STALE_AFTER_DAYS` is
+    fetched again through `market_data.get_daily` with `refresh=True`, the
+    door every daily series is written through. Both orientations are kept
+    fresh so the reader's choice (`seam_repair.cache_usd_leg`, the fresher
+    leg) is a fallback for a failed fetch, not the usual path. No new number:
+    the age rule and the retry are this module's own."""
+    from adaptive_apex.data_vendors import market_data as md
+    from adaptive_apex.research.cell_cost import _FX_PER_USD_SERIES
+    run_on = now.astimezone(timezone.utc).date()
+    cache = os.path.join(root, "data", "cache")
+    done, fresh, failed, asked = 0, 0, {}, []
+    for ccy in _fx_legs():
+        names = [f"{ccy}USD", f"USD{ccy}"]
+        held = [n for n in names if os.path.exists(os.path.join(cache, f"{n}_FOREX_daily.csv"))]
+        if not held:
+            held = [(_FX_PER_USD_SERIES.get(ccy) or (f"{ccy}USD.FOREX", True))[0].split(".")[0]]
+        for pair in held:
+            side = md.read_sidecar(os.path.join(cache, f"{pair}_FOREX_daily.csv"))
+            last = (side or {}).get("last") or ""
+            if last and (run_on - date.fromisoformat(last[:10])).days <= STALE_AFTER_DAYS:
+                fresh += 1
+                continue
+            asked.append(f"{pair}.FOREX")
+            try:
+                md.get_daily({"symbol": f"{pair}.FOREX"}, fetched_on=run_on.isoformat(),
+                             refresh=True)
+                done += 1
+            except Exception as exc:                    # noqa: BLE001
+                failed[pair] = f"{type(exc).__name__}: {str(exc)[:80]}"
+    return {"refreshed": done, "already_fresh": fresh, "failed": len(failed),
+            "failed_sample": dict(list(failed.items())[:5]),
+            "verification": _read_verification([(s, "1d") for s in asked])}
+
+
 def produce_breadth_pit(root: str, now: datetime) -> dict:
     """The point-in-time breadth cache (F14 / CL-858, CL-811): the roster,
     its change log and every member's adjusted closes. The producer is its
@@ -516,6 +572,9 @@ FEEDS = (
     # today" and a weekend does not make it due again every six hours.
     Feed("breadth_pit", os.path.join(DIR, "breadth_pit", "refreshes.csv"),
          produce_breadth_pit, 0),
+    # F14 / CL-1674: the USD legs every GBP conversion reads; judged per file
+    # by its producer, as own_volume is.
+    Feed("fx_legs", None, produce_fx_legs),
 )
 
 

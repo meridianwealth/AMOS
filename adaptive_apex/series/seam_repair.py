@@ -349,8 +349,20 @@ def _on_trading_days(symbol, pair, dates, la, lb, usd_leg, clock_of, seam_stamps
 def cache_usd_leg(cache_dir: str) -> Callable[[str], Optional[Tuple[Dict[str, float], set]]]:
     """A `usd_leg` reading the daily fx cache (`{CCY}USD_FOREX_daily.csv`,
     else `USD{CCY}_FOREX_daily.csv` inverted). An explicit memo, never a
-    process-global default argument (the break-test's `_usd_rate` hazard)."""
+    process-global default argument (the break-test's `_usd_rate` hazard).
+
+    F14 / CL-1674 (2026-12-24, session A5): where BOTH files are cached, the
+    one whose newest bar is LATER is read (the direct one on a tie, as
+    before). Until then the direct file was read whenever it existed, so a
+    fresh `USDCAD` (2026-12-23) sat behind a stale `CADUSD` (2026-12-08) and
+    every CAD conversion stood on a rate 15 days old. The two are separate
+    vendor series of one rate: on the live cache their days in common agree
+    to a median relative gap of 6e-5 to 3e-3 by currency
+    (`research/data/R-CL1674/legs_2026-12-24.txt`), so reading the fresher
+    one moves the date, not the level. One file is read whole, never a day
+    of each (no seam is made at a switch). `leg_symbol` names the file read."""
     memo: Dict[str, Optional[Tuple[Dict[str, float], set]]] = {}
+    chosen: Dict[str, Optional[str]] = {}
 
     def _read(path: str) -> List[Tuple[str, float]]:
         out = []
@@ -371,26 +383,28 @@ def cache_usd_leg(cache_dir: str) -> Callable[[str], Optional[Tuple[Dict[str, fl
     def leg(ccy: str):
         if ccy in memo:
             return memo[ccy]
-        got = None
-        for name, inv in ((f"{ccy}USD_FOREX_daily.csv", False),
-                          (f"USD{ccy}_FOREX_daily.csv", True)):
+        got, best, best_sym = None, None, None
+        for name, inv, sym in ((f"{ccy}USD_FOREX_daily.csv", False, f"{ccy}USD.FOREX"),
+                               (f"USD{ccy}_FOREX_daily.csv", True, f"USD{ccy}.FOREX")):
             p = os.path.join(cache_dir, name)
-            if os.path.exists(p):
-                rows = _read(p)
-                vals = [(d, (1.0 / v if inv else v)) for d, v in rows]
-                seam_dates = {vals[i][0] for i in dd.seam_indices([v for _, v in vals])}
-                got = (dict(vals), seam_dates)
-                break
+            if not os.path.exists(p):
+                continue
+            rows = _read(p)
+            newest = max((d for d, _ in rows), default="")
+            if best is not None and newest <= best:
+                continue                          # CL-1674: the fresher leg; direct on a tie
+            vals = [(d, (1.0 / v if inv else v)) for d, v in rows]
+            seam_dates = {vals[i][0] for i in dd.seam_indices([v for _, v in vals])}
+            got, best, best_sym = (dict(vals), seam_dates), newest, sym
         memo[ccy] = got
+        chosen[ccy] = best_sym
         return got
 
     def leg_symbol(ccy: str) -> Optional[str]:
         """The vendor symbol of the file `leg(ccy)` reads, for its clock."""
-        for name, sym in ((f"{ccy}USD_FOREX_daily.csv", f"{ccy}USD.FOREX"),
-                          (f"USD{ccy}_FOREX_daily.csv", f"USD{ccy}.FOREX")):
-            if os.path.exists(os.path.join(cache_dir, name)):
-                return sym
-        return None
+        if ccy not in chosen:
+            leg(ccy)
+        return chosen.get(ccy)
 
     def clock_of(symbol: str, exclude=()):
         """CL-410's clock reading of `symbol` in this same cache (CL-416),

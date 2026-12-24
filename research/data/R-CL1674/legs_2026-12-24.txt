@@ -1,0 +1,19 @@
+cache C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\data\cache
+ccy  direct_newest  inverse_newest  HEAD_reads  fresher  days_lost_by_HEAD  overlap_days  median_rel_gap  max_rel_gap(last_365)
+AUD  2026-12-07  2026-12-08  direct  inverse  1  9695  2.04e-04  4.94e-03
+CAD  2026-12-08  2026-12-23  direct  inverse  15  9707  5.94e-05  2.73e-03
+CHF  2026-12-23  2026-12-08  direct  direct  0  9698  5.42e-05  6.24e-03
+EUR  2026-12-22  2026-12-23  direct  inverse  1  9571  1.40e-03  5.35e-03
+GBP  2026-12-08  2026-12-08  direct  direct  0  9560  8.85e-05  1.54e-03
+JPY  2026-12-07  2026-12-08  direct  inverse  1  7814  3.15e-03  1.09e-02
+MXN  2026-12-23  2026-12-23  direct  direct  0  9553  2.77e-04  2.63e-03
+NOK  2026-12-23  2026-12-08  direct  direct  0  9707  2.19e-04  4.34e-02
+NZD  2026-12-07  2026-12-08  direct  inverse  1  9678  2.93e-04  5.59e-03
+SEK  2026-12-08  2026-12-08  direct  direct  0  9708  2.49e-04  1.48e-02
+SGD  2026-12-08  2026-12-23  direct  inverse  15  9697  6.18e-05  1.95e-03
+USD  2026-11-18  2026-11-18  direct  direct  0  9619  0.00e+00  0.00e+00
+XAG  2026-12-23  -  direct  direct  0  0  -  -
+XAU  2026-12-08  -  direct  direct  0  0  -  -
+XPD  2026-12-23  -  direct  direct  0  0  -  -
+XPT  2026-12-23  -  direct  direct  0  0  -  -
+ZAR  2026-12-23  2026-12-23  direct  direct  0  9668  2.15e-04  2.37e-03
