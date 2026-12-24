@@ -1,13 +1,9 @@
 {
- "addendum": 1366,
+ "addendum": 2011,
  "cluster": "F204-KILL-SCOPE-UNCONSULTED",
  "dispositions": {
-  "796": "DONE",
-  "885": "DONE",
-  "886": "DONE",
-  "887": "DONE",
-  "889": "DONE"
+  "1667": "DONE"
  },
  "schema": "fold-note-1",
- "session": "A9"
+ "session": "A6"
 }

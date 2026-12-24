@@ -1,0 +1,32 @@
+base: 72469bc4b (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 819bb4a48
+  research/R-CL1667-kill-gate-world.md  +169 -0  from worktree
+    bytes 0 -> 11,657, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/attribution_on_head.json  +1 -0  from worktree
+    bytes 0 -> 141, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/attribution_on_head.py  +19 -0  from worktree  touches <imports>, module::<assign>, module::<expr>, module::<with>, module::rng, module::spec  [new: <imports>, module::<assign>, module::<expr>, module::<with>, module::rng, module::spec]
+    bytes 0 -> 1,270, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/focused_after.txt  +8 -0  from worktree
+    bytes 0 -> 363, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/gate_run.txt  +5 -0  from worktree
+    bytes 0 -> 1,627, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/plants_on_head_72469bc4b.txt  +5 -0  from worktree
+    bytes 0 -> 411, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1667/sibling_mc_rcl796_scoped_readings.txt  +1 -0  from worktree
+    bytes 0 -> 7, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl796_kill_scope.py  +65 -12  from worktree  touches <docstring>, _held, _switch_on, module::ENVELOPE, module::FILLED_QTY, module::KILL_REASON, module::NOTIONAL_GBP, module::STOP_BPS, run, world  [new: _switch_on, module::ENVELOPE, module::FILLED_QTY, module::KILL_REASON, module::NOTIONAL_GBP, module::STOP_BPS]
+    bytes 10,291 -> 13,688, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1667_kill_gate_world.py  +62 -0  from worktree  touches <docstring>, <imports>, module::WORLDS, small, test_a_foreign_gate_makes_the_world_invalid_and_is_named, test_green_twin_no_foreign_gate_no_w0, test_the_gate_measures_the_kill_reading_under_the_ruled_gates, test_the_live_stop_switch_reader_is_restored  [new: <docstring>, <imports>, module::WORLDS, small, test_a_foreign_gate_makes_the_world_invalid_and_is_named, test_green_twin_no_foreign_gate_no_w0, test_the_gate_measures_the_kill_reading_under_the_ruled_gates, test_the_live_stop_switch_reader_is_restored]
+    bytes 0 -> 2,386, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 16.5 s
+COMMITTED 1c1fdb557bfd6307ff9e084fc321123c07c9748d on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to 1c1fdb557
+  shared tree research/R-CL1667-kill-gate-world.md: CREATED
+  shared tree research/data/R-CL1667/attribution_on_head.json: CREATED
+  shared tree research/data/R-CL1667/attribution_on_head.py: CREATED
+  shared tree research/data/R-CL1667/focused_after.txt: CREATED
+  shared tree research/data/R-CL1667/gate_run.txt: CREATED
+  shared tree research/data/R-CL1667/plants_on_head_72469bc4b.txt: CREATED
+  shared tree research/data/R-CL1667/sibling_mc_rcl796_scoped_readings.txt: CREATED
+  shared tree scripts/mc_cl796_kill_scope.py: MERGED
+  shared tree tests/test_cl1667_kill_gate_world.py: CREATED

@@ -1,0 +1,9 @@
+base: 1c1fdb557 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 1c1fdb557, re-applied onto the line's 3ff5406a7 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 3ff5406a7
+  MILESTONE_LEDGER.md  +43 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-_d_nun6g\ledger-rebased
+    bytes 13,332,255 -> 13,337,528, CR 107,773 -> 107,773, 0 unchanged line(s) re-terminated
+COMMITTED 5eec886c7adaad732d1b8042ea1f1c8bdabc4797 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 5eec886c7
+  shared tree MILESTONE_LEDGER.md: MERGED
