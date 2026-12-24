@@ -134966,3 +134966,40 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/research/implementation_shortfall.py`; `adaptive_apex/testing/telemetry_store.py`; `adaptive_apex/testing/t1_paper.py`; `tests/test_cl1234_shortfall_side.py` (new); `tests/test_backtest_measures.py`; `tests/test_deflated_sharpe_and_gaps.py`; `scripts/mc_cl1234_shortfall_side.py` (new); `research/R-CL1234-shortfall-side.md` (new); `research/cl1234/`; vault `05-build/open-items.md` (CL-1234 cell); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2058 — F291 / CL-1236 BUILT at 869a2ce7 and 4f561edf: `BucketModel` fits its buckets at its own round-trip cost, refuses statistics computed at another, and carries no default cost or edge bar; residual CL-1694 logged (session A5, worktree wt-A5; 2026-12-24)
+
+**The hand.** F291-BUCKET-COST-IGNORED, dispatched 2026-12-24 from batch B-2026-12-24a; one row, CL-1236. No ruling raised and none self-resolved: no figure, threshold or policy moves.
+
+**The defect, with its file and quote.** Vault `05-build/open-items.md` CL-1236: *"`BucketModel` ignores its own `round_trip_cost_bps`: `fit` calls `compute_all_bucket_stats(dataset)` with no cost, so every bucket's net return and edge-to-cost are computed at the 80 bps default whatever the model was built with"*. Code at base e37086e0d: `adaptive_apex/research/bucket_model.py` `fit`, `self.bucket_stats = compute_all_bucket_stats(dataset)`. Routed (R4, note section Route): the defect survives to step 4; the one consumer, `alpha/empirical_bucket_forecast.py`, is registered nowhere, so no decision path reaches it today.
+
+**The gap (R3).** Nothing bound the cost a set of bucket statistics was computed at to the cost of the model reading them: `fit` computed at 80 whatever the model held, and statistics assigned from `run_calibration` at another cost were read without any check.
+
+**The build.** 869a2ce7: `fit` passes the model's cost; every statistics dict records `round_trip_cost_bps`; `predict_row` raises `BucketStatsCostMismatch` on statistics computed at another cost or recording none; a NaN, infinite or negative cost is refused at construction; `t_stat_net` (the net mean over the same SEM) is recorded beside the unchanged gross `t_stat`. 4f561edf: the vault register refused to settle the row without a declared residual, and re-reading the defaults showed they are a second, undated owner of figures the registry (160 round trip) and config (`gates.economics.min_edge_to_cost` 2.0) own. So `round_trip_cost_bps` (in `BucketModel`, `compute_bucket_statistics` and `compute_all_bucket_stats`) and `min_edge_to_cost` (in `BucketModel`) now have NO default. That removes a number and adds none. The only in-tree caller, `run_calibration.py:400`, already passed the cost, and nothing in the tree constructs `BucketModel`.
+
+**What the mechanism does that the check does not require (R3).** It refuses statistics that arrive by assignment as well as by `fit`. It refuses a cost that is not a cost. It removes the stale defaults, so a future registration of the forecaster cannot silently inherit 80 bps and 1.5.
+
+**Measured.** Derived from data: the cached Binance BTCUSDT bars (`data/markets/real/BTCUSDT_BINANCE_1d.jsonl`, 1,238 bars, 2023-01-01 to 2026-05-22; `_4h.jsonl`, 7,427 bars), run through `RealCalibrationBuilder` as `run_calibration` builds it (`research/data/R-CL1236/measure_cached_bars.txt`):
+- `mean_reversion_v2`: 436 rows, 14 buckets, 0 tradable at 80 and 0 at 160.
+- `trend_breakout_v1`: 32 rows, 8 buckets, 0 and 0.
+
+The defect is latent on our data. The E01 fixture (five rows of 130 bps, model at 160) is the flip: on HEAD it read net 50.0, edge_to_cost 1.625, tradable True; it now reads -30, 0.8125, False. Sources (note section Research): Novy-Marx & Velikov 2016 (A, full text stored in `research/F10-literature-leg.md`) on judging edge at the strategy's own cost; Hjalmarsson, Fed IFDP 853 (B, partial read) on overlapping windows; Frazzini, Israel & Moskowitz (the other way, abstract only, NOT USED).
+
+**Residual.** CL-1694, logged through the door: the bucket t-statistics use an IID SEM over overlapping 15-day windows, so both are overconfident by an unmeasured amount; `screen_core.hac_t_mean` is the seam. New cluster F361-CALIBRATION-T-OVERLAP, handed to A11 (free; the auditor who found CL-1236). It did not join F291 or F08 because the mechanisms differ (reasons are in the draft, `research/data/R-CL1236/residual_iid_sem_draft.json`).
+
+**Tests.**
+- `tests/test_cl1236_bucket_model_cost.py` (new): 9 collected after 869a2ce7, 9 passed. Plant RED and twin GREEN on e37086e0d (`research/data/R-CL1236/plants_on_head.txt`). 10 collected and 10 passed after 4f561edf; the test edits were made by function identity.
+- Closure set for 869a2ce7 (`suite_time select --base e37086e0d --run`, test-select-5, 119 files): 2,306 collected, 2,304 passed, 2 skipped. It was not run before the edit.
+- focused for 4f561edf (`suite_time focused --base 869a2ce7a`, 63 files): 1,198 collected, 1,197 passed, 1 error. The error was in the setup of `tests/test_cl931_copy_scope.py`: a temp repository's `git add` failed to write an object, an ENV cause. Re-run alone, the file gave 10 passed (`research/data/R-CL1236/focused_2.txt`, `cl931_rerun.txt`).
+- An earlier closure-set attempt for 4f561edf was killed at 12% by this session's own 590 s timeout; that is recorded, not counted.
+- fix_blast --commit 869a2ce7 is owed as a dated line under this addendum.
+
+**Learn (step 23).** Found by a reader (audit R05, A11, read-only), not a plant. The K-class shape: a constructor argument stored and never read, with the callee's default standing in for it. A correction of my own: the first close of this row left the stale defaults as "a new number not moved". The register's residual check forced a second reading, and on it they were an owner to remove. The step skipped was step 9: reconciling the default with its owner (the registry) before classifying it.
+
+RULINGS: none yet. No ruling raised or self-resolved.
+
+LEFTOVERS:
+* `BucketModel` fitted its buckets at 80 bps whatever cost it was built with: built 869a2ce7 and 4f561edf. `FIXED CL-1236`
+* The bucket t-statistics' IID SEM over overlapping windows: logged, handed to A11. `LOGGED CL-1694`
+
+FILES. 869a2ce7: `adaptive_apex/research/bucket_model.py`, `adaptive_apex/research/calibration_dataset.py`, `tests/test_cl1236_bucket_model_cost.py` (new), `research/R-CL1236-bucket-model-cost.md` (new), `research/data/R-CL1236/`. Vault 7f0e2068: `05-build/open-items.md` (CL-1236 FIXED, CL-1694 row). 4f561edf: the same three code and test files, the note, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1694 door lines), `research/data/R-CL1236/`. This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold 1236).

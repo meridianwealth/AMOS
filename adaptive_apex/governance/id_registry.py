@@ -3754,6 +3754,9 @@ CL_DISPOSITION: dict = {
     # F299 (session A7): CL-1289 built ed586159, the alignment rule's window refuses a series whose bar closes step
     # backward, and latest_visible_bar refuses two different bars at the newest close
     "1289": FOLDED_DONE,
+    # F291 (session A5): CL-1236 built 869a2ce7 (addendum 2058), BucketModel fits at its own round-trip cost and
+    # refuses bucket statistics computed at another; the stale cost and edge-bar defaults are removed
+    "1236": FOLDED_DONE,
 }
 
 

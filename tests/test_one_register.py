@@ -3157,6 +3157,7 @@ FOLDED_CL_IDS = frozenset({
     "1315",  # FOLDED_DONE - the judged row records its complexity; a family-level reader measures its holdout cost (F306, fe580568, addendum 2035)
     "1235",  # FOLDED_DONE - forward_intake.max_drawdown reads a path to zero or below as the loss it is (F290, 3cc8c1f0, addendum 2049)
     "1289",  # FOLDED_DONE - the alignment window refuses backward bar closes; no older bar is handed out as the latest (F299, ed586159)
+    "1236",  # FOLDED_DONE - BucketModel fits at its own round-trip cost and refuses statistics computed at another (F291, 869a2ce7, addendum 2058)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
