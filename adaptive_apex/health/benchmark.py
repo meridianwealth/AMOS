@@ -4509,6 +4509,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a module arrived on the decline surface without the decline re-read
     # (fourth time)
     "CL-1687": "K12",
+    # edge_decay material flag recorded on judged rows is ~40% noise at
+    # development lengths, unmarked
+    "CL-1688": "K16",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
