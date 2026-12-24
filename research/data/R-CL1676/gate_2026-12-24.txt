@@ -1,0 +1,12 @@
+seeds [1676, 1677], worlds 2000 per seed; R24 {'red': ['plant P-O5k1: one run per commit, not interleaved (G4)', 'O1: every nightly event pooled, the rule as ruled (G3: must fail G1)'], 'green': ['O5: co-change plus nightly events failing 3/3 at the later commit and passing 3/3 at the earlier, interleaved'], 'same_path': "the replay's recall estimate over co-change plus nightly events", 'seeds': {'fixed': [1676, 1677], 'fresh': '--seed'}}
+seed 1676 O1: within 0.02 of truth in 0.2685 of worlds; verdict agrees in 0.6733 of 1200 callable worlds
+seed 1676 O2: within 0.02 of truth in 0.9940 of worlds; verdict agrees in 1.0000 of 1200 callable worlds
+seed 1676 O5: within 0.02 of truth in 1.0000 of worlds; verdict agrees in 1.0000 of 1200 callable worlds
+seed 1676 P-O5k1: within 0.02 of truth in 0.9325 of worlds; verdict agrees in 0.9975 of 1200 callable worlds
+seed 1676 O5 reported: caused events dropped 0.0657 (intermittent real bugs, Luo F.12); non-caused events kept per world 1.26
+seed 1677 O1: within 0.02 of truth in 0.2600 of worlds; verdict agrees in 0.6913 of 1270 callable worlds
+seed 1677 O2: within 0.02 of truth in 0.9950 of worlds; verdict agrees in 1.0000 of 1270 callable worlds
+seed 1677 O5: within 0.02 of truth in 1.0000 of worlds; verdict agrees in 1.0000 of 1270 callable worlds
+seed 1677 P-O5k1: within 0.02 of truth in 0.9450 of worlds; verdict agrees in 0.9929 of 1270 callable worlds
+seed 1677 O5 reported: caused events dropped 0.0667 (intermittent real bugs, Luo F.12); non-caused events kept per world 1.23
+PASS

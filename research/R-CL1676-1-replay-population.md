@@ -179,3 +179,47 @@ change-caused failures. No live store is read; the shipped selector is not run.
 are counted as trials already run and not adopted.
 
 **What would make me drop O5 (decided now):** G1 or G2 failing on either seed.
+
+## 5. Results, against the pre-registration at 97382c91 (gate b8becd49, one run, both registered seeds)
+
+Output `research/data/R-CL1676/gate_2026-12-24.txt`, rc 0, **PASS**. 2,000 worlds per seed.
+
+| Arm | seed 1676: within 0.02 / verdict agrees | seed 1677: within 0.02 / verdict agrees |
+|---|---|---|
+| O1 (as ruled) | 0.2685 / 0.6733 | 0.2600 / 0.6913 |
+| O2 (co-change only) | 0.9940 / 1.0000 | 0.9950 / 1.0000 |
+| **O5 (reproduce, 3 interleaved)** | **1.0000 / 1.0000** | **1.0000 / 1.0000** |
+| P-O5k1 (plant: 1 run, not interleaved) | 0.9325 / 0.9975 | 0.9450 / 0.9929 |
+
+- **G1, G2 PASS** for O5 on both seeds.
+- **G3 holds:** O1 fails G1, so the model carries step 1's defect. Pooling raw nightly failures misreads the
+  selector in about three worlds in four, and calls the wrong side of the 0.95 bar in about one in three.
+- **G4 holds, narrowly:** the plant fails G1 on both seeds (0.9325 and 0.9450 against 0.95). The three interleaved
+  runs are load-bearing, but with a small margin on seed 1677.
+- **Reported:** O5 drops 0.066 of caused events, the intermittent real bugs (Luo F.12); the model's expected value
+  is 0.1 x (1 - 0.7^3) = 0.066. It keeps about 1.25 non-caused events per world.
+
+**What this does NOT show, stated plainly:** O2 passes as well. By the registered design, the model gives
+co-change and nightly caused failures the same true recall, so it cannot separate O2 from O5. The case for O5 over
+O2 is step 1's and step 2's, not this gate's: the nightly stream is the only input that sees a caused failure not
+edited in the same commit. If the selector reaches those worse than co-change failures, O2 overstates recall and O5
+does not. That is the honest limit of the simulation leg.
+
+## 6. The legs, graded
+
+| Grade | Source | Bearing |
+|---|---|---|
+| A | Luo, Hariri, Eloussi, Marinov 2014, FSE (full text) | reruns separate flaky failures; 24% of flaky fixes are real bugs, hence O5's report of dropped events |
+| A | Bell et al. 2018, DeFlaker, ICSE (full text) | a newly failing test that executed none of the change is flaky; same-environment reruns miss most flakes, hence fresh processes |
+| A | Gligoric, Eloussi, Marinov 2015, Ekstazi, ISSTA (full text) | safety is defined over tests whose behaviour the change may affect, which is the population O5 scores |
+
+**Simulation leg:** scripts/mc_cl1676_reproduce.py
+
+**Agreement:** step 1's own measurement, the three A sources and the gate agree on two things. Scoring a selector on
+raw nightly failures misreads it (O1: step 1's 0.903 on our store; Machalica's 0.9 against 0.7; the gate's 0.27).
+Reproduction at both commits, in fresh interleaved runs, recovers the true recall (the gate's 1.000 on both seeds).
+They disagree on one point. Gruber argues that a repeated failure is not proof of cause. The gate carries that risk as
+infrastructure bulk and NOD flakes, and O5 still keeps about 1.25 non-caused events per world; in this model that is
+too few to move the estimate. The gate cannot separate O2 from O5. That choice rests on steps 1 and 2.
+
+**RECOMMENDATION (restated after the results): O5.** Until he rules, nothing changes.
