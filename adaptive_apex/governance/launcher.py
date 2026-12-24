@@ -360,12 +360,19 @@ def held_hand(busy: Sequence[Tuple[str, str]]) -> Hand:
 
 
 def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], states: Sequence[Mapping],
-                      busy: Sequence[Tuple[str, str]], notices: Sequence[Mapping], tree: str
-                      ) -> Optional[Tuple[str, str]]:
+                      busy: Sequence[Tuple[str, str]], notices: Sequence[Mapping], tree: str,
+                      revived: Optional[Mapping] = None) -> Optional[Tuple[str, str]]:
     """(the notice's text, its ref) for amos-assistant when `session`, a builder with a bound tree, holds a hand
     still its work, NO live agent bears its name, and its newest states row is at least `IDLE_S` old; once per
-    newest row (the ref), never every tick. Pure. It FLAGS and starts nothing: starting a session that has no live
-    agent is not what R-CL935-1 rules (it rules the stop and the start of a declared, idle, live one)."""
+    newest row (the ref), never every tick. Pure; it starts nothing itself.
+
+    F252 / CL-1679 (2026-12-24, A15; reported by amos-assistant): as built at bd52486d this said "It FLAGS and
+    starts nothing" and the notice said "Nothing restarts it", which addendum 1975's revive (cbc4e4f8) made false:
+    the same pass then revived the session, and the assistant, acting on the notice, started a duplicate A9. The
+    pass now decides the revive FIRST and passes what happened as `revived` ({"verb": STARTED | FAILED | None,
+    "reason", "new_id", "at"}), so the one notice says the session was REVIVED (with its job id: do not start it
+    again) or NOT revived and why (a cap, HELD, already launched, a failed start, a read-only pass), with the start
+    command only then. `revived` None reads as "no revive was decided" and keeps the start command."""
     if session == SS.ASSISTANT or not tree or not busy:
         return None
     if any(a.get("name") == session for a in agents):
@@ -379,10 +386,18 @@ def missing_agent_due(session: str, *, now: float, agents: Sequence[Mapping], st
     if any(r.get("verb") == "notice" and r.get("kind") == MISSING_KIND and r.get("ref") == ref for r in notices):
         return None
     hands = ", ".join(str(k).split("#", 1)[0] for k, _ in busy)
-    text = (f"{session} holds {hands} and no live agent bears its name; its newest state row is "
-            f"{(newest or {}).get('state') or (newest or {}).get('act')} at {at}. Nothing restarts it: start it "
-            f"in {tree} (claude --bg -n {session} /build-method) or release the hand. F252, the launcher's pass.")
-    return text, ref
+    head = (f"{session} holds {hands} and no live agent bore its name; its newest state row is "
+            f"{(newest or {}).get('state') or (newest or {}).get('act')} at {at}. ")
+    rv = dict(revived or {})
+    start = f"start it in {tree} (claude --bg -n {session} /build-method) or release the hand"
+    if rv.get("verb") == STARTED:
+        body = (f"The launcher REVIVED it at {rv.get('at') or iso(now)} (job {rv.get('new_id') or 'id not printed'}) "
+                f"in {tree} (addendum 1975): do NOT start it again; a further vanish is told again.")
+    elif rv.get("verb") == FAILED:
+        body = f"The launcher's revive FAILED: {rv.get('reason') or 'no reason printed'}. Nothing else restarts it: {start}."
+    else:
+        body = f"NOT revived: {rv.get('reason') or 'no revive was decided'}. Nothing else restarts it: {start}."
+    return head + body + " F252, the launcher's pass.", ref
 
 
 #: Addendum 1975, RULED by Hussain 2026-12-23, "yes": *"a bound builder session that holds an open hand and has no

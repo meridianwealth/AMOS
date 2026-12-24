@@ -82,7 +82,7 @@ def _busy(session, live):
     return AS.busy_hands(session, jobs=jobs, open_of=open_of)
 
 
-def act_start(d, *, live, now, run=None, record=None) -> str:
+def act_start(d, *, live, now, run=None, record=None, out=None) -> str:
     """Addendum 1975 (RULED, "yes"): START a vanished builder holding a hand (`launcher.revive`): `claude --bg -n
     <name> /build-method` in its bound tree, no stop (there is no agent), one row of the launch record counted
     against the same caps. Its hand was already its own, so nothing is handed and nothing is given back."""
@@ -90,18 +90,24 @@ def act_start(d, *, live, now, run=None, record=None) -> str:
     record = record or L.record
     rc, words = run(d.start_argv(), cwd=d.tree)
     verb = L.STARTED if rc == 0 else L.FAILED
-    record(live, L.row_for(d, verb=verb, now=now, new_id=L.new_job_id(words) if rc == 0 else "", words=words))
+    new_id = L.new_job_id(words) if rc == 0 else ""
+    record(live, L.row_for(d, verb=verb, now=now, new_id=new_id, words=words))
+    if out is not None:                     # F252 / CL-1679: what the one agent_missing notice says
+        out.update(verb=verb, new_id=new_id, at=L.iso(now), reason="" if rc == 0 else words[-200:])
     print(f"  {verb.upper()} (revive): {d.session} in {d.tree}" + ("" if rc == 0 else f"; {words[-200:]}"))
     return verb
 
 
-def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None):
+def flag_missing(session, *, live, now, agents, states, notices, tree, post: bool, busy=None, poster=None,
+                 revived=None):
     """F252 (A11, 2026-12-23): a builder holding a hand with NO live agent is flagged once to amos-assistant
-    (`launcher.missing_agent_due`); nothing is started. Read-only (`post` False) prints what it would send."""
+    (`launcher.missing_agent_due`). F252 / CL-1679: sent AFTER the pass's revive, whose outcome (`revived`) the
+    notice states. Read-only (`post` False) prints what it would send."""
     if any(a.get("name") == session for a in agents):
         return None
     due = L.missing_agent_due(session, now=now, agents=agents, states=states,
-                              busy=busy if busy is not None else _busy(session, live), notices=notices, tree=tree)
+                              busy=busy if busy is not None else _busy(session, live), notices=notices, tree=tree,
+                              revived=revived)
     if due is None:
         return None
     text, ref = due
@@ -264,14 +270,19 @@ def main(argv=None) -> int:
                   tree=trees.get(d.session, ""), post=a.run)
             if d.reason == L.NO_AGENT:
                 busy = _busy(d.session, live)
-                flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
-                             tree=trees.get(d.session, ""), post=a.run, busy=busy)
                 r = L.revive(d.session, now=now, agents=agents, states=states, launches=launches, busy=busy,
                              tree=trees.get(d.session, ""))
                 print(f"  revive: {'START' if r.launch else 'no'} - {r.reason}")
+                # F252 / CL-1679: the revive is decided (and acted) FIRST, so the one notice says what happened
+                got = {"verb": None, "reason": r.reason}
+                if r.launch and not a.run:
+                    got["reason"] = "a read-only pass would revive it"
                 if r.launch and a.run:
-                    act_start(r, live=live, now=now)
+                    act_start(r, live=live, now=now, out=got)
                     acted += 1
+                flag_missing(d.session, live=live, now=now, agents=agents, states=states, notices=notices,
+                             tree=trees.get(d.session, ""), post=a.run, busy=busy, revived=got)
+                if r.launch and a.run:
                     continue
         if not a.run:
             continue
