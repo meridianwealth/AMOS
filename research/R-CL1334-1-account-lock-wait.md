@@ -69,3 +69,67 @@ rare but certain over time on a shared venue (Kraken carries both).
 ruled constants), with O0 as the default. Still owed: whether a waiting T2 send is still valid
 after up to ~44 s (CL-1510's band re-reads the quote at the send, so a stale decision is refused
 there), and how the bar loop's remaining life is read (decision time is on the intent).
+
+## 2. Step 2: the sources, graded and quoted from full text
+
+**Four-step: step 2 of 4**
+
+| Grade | Source | Quote | Bears on |
+|---|---|---|---|
+| B | Kraken, "Add Order" (`/private/AddOrder`), https://docs.kraken.com/api-reference/trading/add-order.md (Kraken sells the exchange service), **read in full** 2026-12-24 by this session (21,406 bytes, 585 lines, sha256 42a0c28be861) | `deadline`: *"RFC3339 timestamp (e.g. 2021-04-01T00:18:45Z) after which the matching engine should reject the new order request, in presence of latency or order queueing: min now() + 2 seconds, max now() + 60 seconds."* `timeinforce`: *"IOC (immediate-or-cancel) will immediately execute the amount possible and cancel any remaining balance rather than resting in the book."* | FOR O2's bar-loop bound: the bar loop stamps `deadline_epoch` = decision + `DEADLINE_SECONDS` (10 s) in `bar_orders.order_request` (line 167), and the venue requires it to be at least now + 2 s. So a bar order that waits past decision + 8 s for the lock is rejected by the venue whatever the lock does, and waiting longer than that buys nothing. **ARGUES THE OTHER WAY** on what the deadline is for: Kraken frames it as a guard against *"latency or order queueing"* at the send, allowing up to now + 60 s. It is not a statement that a decision is stale after 10 s. A sender could re-stamp the deadline after the wait, and freshness would then be the price band's job (CL-1510), not the lock's |
+
+**Graded leg: one B source read in full.** No A source was sought on mutex wait policy:
+the question is bounded by the two senders' own ruled constants and the venue's deadline rule,
+not by a general result. The internal sources are the lock's own docstring (5 s chosen for
+crash-restart lag, R-F28 measurement) and R-CL479's ruled IOC with a 10 s deadline (addendum
+1065, cited in `scripts/loop_bars.py`'s docstring).
+
+## 3. Step 3: the options refined, and the recommendation
+
+**Four-step: step 3 of 4**
+
+**Recommendation: O2', each sender waits for the lock up to the last moment its own order can
+still be sent, from constants already ruled; the start-up refusal of a second live runner
+(CL-122) is unchanged.**
+* **Bar loop (`loop_bars.send`):** wait until min over the batch of (decision + `DEADLINE_SECONDS`
+  - `submit_resolution.GRACE_SECONDS`), i.e. decision + 8 s. Kraken's floor (now + 2 s) equals
+  `GRACE_SECONDS` (2 s, *"Kraken's own minimum deadline"* in its docstring), so the bound is the
+  venue's own. If the lock is not taken by then, REFUSE as today (nothing booked, CL-1188). The
+  deadline is NOT re-stamped: R-CL479 ruled the 10 s IOC, and re-stamping would re-open it.
+* **T2 (`_live_order`):** wait up to the peer's worst hold, `FILL_WAIT_S` + `FILL_POLL_S` +
+  `DEADLINE_SECONDS` + `GRACE_SECONDS` = 30 + 2 + 10 + 2 = 44 s. A T2 order is a market order
+  decided on a daily bar. After the wait, CL-1510's band re-reads the quote at the send, and an
+  order whose quote has moved more than 20% from its decision is refused there.
+* **The reconcile and settle readers** (`loop_bars.reconcile`, `t2_live_run.settle` and
+  `.resolve`) keep 5 s and skip on contention: they send nothing and are read again next pass.
+* **`account_lock`:** gains a per-call `timeout`, already a constructor argument (no API change);
+  `ACQUIRE_TIMEOUT_S` stays 5 s, the default, and its docstring gains the per-order use.
+
+**Provenance of each figure.** No new number. 10 s (`DEADLINE_SECONDS`) is ruled under R-CL479
+(addendum 1065). 2 s (`GRACE_SECONDS`) was chosen a priori as Kraken's own minimum deadline, and
+is confirmed by the venue page above. 30 s and 2 s (`FILL_WAIT_S`, `FILL_POLL_S`) are T2's existing
+constants. 5 s stays as chosen (crash-restart lag). The two waits are sums of these and are
+derived, not chosen.
+
+**What O2' does that the row's check does not require:** each sender's wait ends exactly when its
+order stops being sendable. So no collision costs an order that could still have gone, and no
+order is sent past its life. The CL-122 guard against a second live runner keeps its fast refusal.
+
+**Why not the others:**
+* *O0 (today, the default if unanswered):* safe, and today costs nothing (0 live orders). But
+  every future collision drops an order, an exit included.
+* *O1 (one long timeout):* sends a bar IOC past its venue deadline.
+* *O3 (retry queue):* a bar intent's deadline has passed by the next pass, and it adds a queue.
+* *O4 (split locks):* the same question at the new mutex, plus a second lock file.
+
+**The settled rulings, named:** none re-opened. R-CL479's 10 s IOC is kept, not re-stamped.
+CL-122's single-runner refusal keeps its 5 s.
+
+**The ask for Hussain (one question):** *"When two of our order senders want the same venue
+account at once, the second now gives up after 5 seconds and its order is lost, though the first
+holds the account for up to 12 seconds (a bar order) or 32 seconds (a T2 order and its fill
+wait). Let each sender wait instead for as long as its own order can still be sent: a bar order
+until 8 seconds after its decision (Kraken rejects it after that anyway), a T2 order up to 44
+seconds (the longest the other can hold), with the 20% price check still applied at the send.
+Nothing new is chosen: every number is one we already use. Adopt it?"*
+**Default if unanswered:** O0, today's 5 s refusal.
