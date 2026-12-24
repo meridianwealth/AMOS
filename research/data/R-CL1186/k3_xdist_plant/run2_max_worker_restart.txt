@@ -1,0 +1,26 @@
+bringing up nodes...
+bringing up nodes...
+
+......[gw0] node down: Not properly terminated
+F.....[gw1] node down: Not properly terminated
+F                                                                        [ 25%]
+================================== FAILURES ===================================
+_________________________________ t/test_b.py _________________________________
+[gw0] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+worker 'gw0' crashed while running 't/test_b.py::test_b[2]'
+_________________________________ t/test_e.py _________________________________
+[gw1] win32 -- Python 3.14.3 C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\python.exe
+worker 'gw1' crashed while running 't/test_e.py::test_e[5]'
+=========================== short test summary info ===========================
+FAILED t/test_b.py::test_b[2] - worker 'gw0' crashed while running 't/test_b....
+FAILED t/test_e.py::test_e[5] - worker 'gw1' crashed while running 't/test_e....
+2 failed, 11 passed in 2.67s
+Exception ignored in atexit callback <function cleanup_numbered_dir at 0x000001199B7D8930>:
+Traceback (most recent call last):
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\_pytest\pathlib.py", line 374, in cleanup_numbered_dir
+    cleanup_dead_symlinks(root)
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\_pytest\pathlib.py", line 360, in cleanup_dead_symlinks
+    left_dir.unlink()
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1042, in unlink
+    os.unlink(self)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\info\\AppData\\Local\\Temp\\pytest-of-info\\pytest-current'

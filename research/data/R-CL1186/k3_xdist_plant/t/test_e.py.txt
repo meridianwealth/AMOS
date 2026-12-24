@@ -1,0 +1,5 @@
+import os, pytest
+@pytest.mark.parametrize("i", range(40))
+def test_e(i):
+    if i % 5 == 0:
+        os._exit(1)

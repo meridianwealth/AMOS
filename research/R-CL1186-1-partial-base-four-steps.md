@@ -113,4 +113,17 @@ d7ebd8760 with a candidate of 18,505 items carrying one real regression (t3):
 - **K4 a ratio against the candidate:** base / candidate below r reads INCOMPLETE. Healthy ratios fell to
   0.840; any r is a tuned number that a large test-adding release crosses. Breaks on 6.1(c).
 
+### 6.4 K3's own risk, planted (measured 2026-12-24, before step 2)
+
+`research/data/R-CL1186/k3_xdist_plant/` (README carries both runs; planted files kept as `.py.txt`):
+
+- A crashed xdist worker's item IS reported (as `error`), skipped items are reported, and a collection error
+  adds one entry: JUnit held 12 entries for "11 tests collected, 1 error". So in a run that finishes, the
+  report holds every collected item, and a K3 witness reads equal (the pre-mortem's third bullet does not
+  fire on a crash or a skip; a collection error must be counted on both sides alike).
+- Once xdist stops replacing crashed workers (`--max-worker-restart` exhausted), the rest is never reported:
+  51 collected, 13 reported, exit 1, 2.67 s. That is 0ba5bb7's base signature (10 of 14,871, exit 1,
+  64.3 s). It is NOT proof of that side's cause, whose output is gone (D2 stays unknown); it is proof that
+  K3 separates a truncated side and that the exit code (1 in both) does not.
+
 Step 2 reads the sources; step 3 refines K1-K4 and recommends; step 4 pre-registers and runs the gate.

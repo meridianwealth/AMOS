@@ -1,0 +1,5 @@
+import os, pytest
+@pytest.mark.parametrize("i", range(5))
+def test_b(i):
+    if i == 2:
+        os._exit(1)
