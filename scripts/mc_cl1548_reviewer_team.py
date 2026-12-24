@@ -249,6 +249,28 @@ def fresh_decoy(on: str, runs: dict) -> dict:
     return out
 
 
+def score_arm(on: str, arm: str) -> dict:
+    """Run 2 (section 9, f33c8d9c): one arm's two records, scored with run 1's grading; B1 and B3 only."""
+    runs = {(arm, m): json.loads((OUT / f"{on}_{arm}_{m}.json").read_text(encoding="utf-8")) for m in MODELS}
+    rs = list(runs.values())
+    ids = [c["case"] for c in rs[0]["cases"]]
+    hit = {m: {c["case"] for c in runs[(arm, m)]["cases"] if c["passed"]} for m in MODELS}
+    team = set().union(*hit.values())
+    decoy = {c["case"] for r in rs for c in r["cases"] if c["detail"].get("decoy_pass")}
+    nf = sum(_findings(x) for r in rs for x in r["cases"]) / max(1, sum(len(r["cases"]) for r in rs))
+    fresh = fresh_decoy(on, {**runs, **{("D", m): runs[(arm, m)] for m in MODELS}})
+    out = {"on": on, "arm": arm, "cases": len(ids), "reviewed": {m: len(runs[(arm, m)]["cases"]) for m in MODELS},
+           "team": len(team), "single": {m: len(hit[m]) for m in MODELS},
+           "team_excluding_pilot": len({c for c in team if c not in PILOT}),
+           "findings_per_case": round(nf, 2), "decoy_cases": len(decoy),
+           "fresh_decoy": {"seed": fresh["seed"], arm: fresh[arm]},
+           "cost_usd": round(sum(r["cost_usd"] for r in rs), 2),
+           "stopped": [r["stopped"] for r in rs if r["stopped"]]}
+    out["B1"] = out["team"] >= max(out["single"].values()) + B1_MARGIN
+    out["B3"] = out["decoy_cases"] <= B3_DECOY
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
@@ -258,6 +280,7 @@ def main(argv=None) -> int:
     ap.add_argument("--max-usd", type=float)
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--briefs", action="store_true")
+    ap.add_argument("--score-arm", choices=("G", "D"))
     a = ap.parse_args(argv)
     if a.live:
         if not (a.arm and a.model and a.on and a.max_usd):
@@ -266,6 +289,9 @@ def main(argv=None) -> int:
         return 0
     if a.score:
         print(json.dumps(score(a.on), indent=1))
+        return 0
+    if a.score_arm:
+        print(json.dumps(score_arm(a.on, a.score_arm), indent=1))
         return 0
     if a.briefs:
         tags = _register_tags()
