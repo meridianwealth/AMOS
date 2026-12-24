@@ -256,9 +256,78 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
     status = "FAIL" if (new or suite["exit"] not in (0, 1, None) or mc["status"] == "FAIL") else (
         cmp_status if cmp_status in ("INCOMPARABLE", "INCOMPLETE", "NONE", "FLAKY", "UNGATED") else
         mc["status"] if mc["status"] in ("UNRUN", "UNGATED", "INCOMPLETE", "STATE") else "PASS")
+    # F352 / CL-1658: each NEW failure is stamped WITH the candidate outcome the
+    # comparison recorded for it, so a test gone from the candidate is never read
+    # as a regression. `new_failures` keeps its bare-name shape (CL-370: a
+    # missing test still COUNTS; the stamp digest and the adopt case read it).
+    tagged = outcome_tagged((compared or {}).get("regressions") or [], release_root)
+    tally: dict = {}
+    for x in tagged:
+        tally[_outcome_word(x)] = tally.get(_outcome_word(x), 0) + 1
     return {"status": status, "baseline": prev_id or "self (first release)",
-            "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault,
+            "new_failures": new, "new_failures_outcomes": tagged, "new_failures_by_outcome": tally,
+            "suite": suite, "mc_gates": mc, "vault": vault,
             "comparison": compared}
+
+
+def _test_in_source(root: Path, item: str):
+    """True when the node's file is in `root` and defines the node's function;
+    False when either is gone; None when the node id cannot be read. A test
+    still in source but unreported is the worrying case (a crash or a
+    collection error); one gone from source was removed or renamed, which
+    this reading cannot tell apart from a file lost on export."""
+    path, sep, rest = item.partition("::")
+    if not sep or not rest:
+        return None
+    fn = rest.split("::")[-1].split("[", 1)[0]
+    f = Path(root) / path
+    if not f.is_file():
+        return False
+    try:
+        txt = f.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return re.search(rf"^\s*(?:async\s+)?def\s+{re.escape(fn)}\s*\(", txt, re.M) is not None
+
+
+def outcome_tagged(regressions, release_root: Path) -> list:
+    """F352 / CL-1658: one {item, outcome, in_source} per regression the
+    comparison recorded, in its order. `outcome` is the comparison's own
+    candidate word (`suite_compare`: failed, error, skipped, missing); a
+    `missing` one also says whether the candidate's own source still holds it."""
+    out = []
+    for r in regressions:
+        outcome = r.get("candidate") or "unknown"
+        out.append({"item": r["item"], "outcome": outcome,
+                    "in_source": _test_in_source(release_root, r["item"]) if outcome == "missing" else None})
+    return out
+
+
+def _outcome_word(x: dict) -> str:
+    if x.get("outcome") != "missing":
+        return x.get("outcome") or "unknown"
+    return {True: "missing (still in source)", False: "missing (gone from source)"}.get(
+        x.get("in_source"), "missing (source unread)")
+
+
+def new_failures_text(g: dict) -> str:
+    """The printed NEW-failures reading: a count by outcome, then one tagged
+    name per line. A gate stamped before CL-1658 carries no outcomes and is
+    printed with its bare names, said to be untagged rather than given a tag."""
+    names = g.get("new_failures") or []
+    tagged = g.get("new_failures_outcomes")
+    if not names:
+        return "none"
+    if tagged is None:
+        return f"{len(names)} (outcome not recorded): {names}"
+    tally: dict = {}
+    for x in tagged:
+        tally[_outcome_word(x)] = tally.get(_outcome_word(x), 0) + 1
+    head = f"{len(names)} (" + ", ".join(f"{n} {w}" for w, n in tally.items()) + ")"
+    if any(x.get("in_source") is False for x in tagged):
+        head += ("; a test gone from the candidate's source still counts as new (CL-370): read its "
+                 "commit to see whether it was removed or renamed")
+    return "\n".join([head] + [f"      [{_outcome_word(x)}] {x['item']}" for x in tagged])
 
 
 def _twin_identity(live: Path, release_root: Path, on) -> tuple:
@@ -522,7 +591,7 @@ def cmd_build(a) -> int:
         s = g["suite"]
         print(f"  gate: {g['status']} — suite in the release: {s['collected']} collected, "
               f"{s['passed']} passed, {s['failed']} failed, {s['skipped']} skipped "
-              f"({s['seconds']} s); baseline {g['baseline']}; NEW failures: {g['new_failures'] or 'none'}")
+              f"({s['seconds']} s); baseline {g['baseline']}; NEW failures: {new_failures_text(g)}")
         m = g.get("mc_gates") or {}
         print(f"  mc gates: {m.get('status')} — {m.get('selected', 0)} selected for {m.get('changed_modules', 0)} "
               f"changed module(s); FAILING {m.get('failing') or 'none'}; no signal {len(m.get('no_signal', []))}; "

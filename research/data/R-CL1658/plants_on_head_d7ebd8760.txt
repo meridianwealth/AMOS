@@ -1,0 +1,12 @@
+        rt = _rt()
+>       assert rt.new_failures_text({"new_failures": [FAILED]}) == f"1 (outcome not recorded): {[FAILED]}"
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'release_tool_cl1658' has no attribute 'new_failures_text'
+
+tests\test_cl1658_release_new_failure_outcomes.py:148: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1658_release_new_failure_outcomes.py::test_plant_the_gate_stamps_each_new_failure_with_its_outcome
+FAILED tests/test_cl1658_release_new_failure_outcomes.py::test_plant_the_printed_line_tags_every_name
+FAILED tests/test_cl1658_release_new_failure_outcomes.py::test_plant_cmd_build_prints_the_tagged_line
+FAILED tests/test_cl1658_release_new_failure_outcomes.py::test_a_stamp_from_before_the_tags_prints_its_bare_names
+4 failed, 2 passed in 127.55s (0:02:07)

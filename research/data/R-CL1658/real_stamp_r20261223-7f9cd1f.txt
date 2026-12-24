@@ -1,0 +1,11 @@
+10 (4 missing (gone from source), 6 failed); a test gone from the candidate's source still counts as new (CL-370): read its commit to see whether it was removed or renamed
+      [missing (gone from source)] tests/test_cl946_batched_close.py::test_nightly_defers_while_a_promotion_runs_and_never_batches_a_night_twice
+      [failed] tests/test_cost_dial.py::test_planted_pass_the_runner_resolves_refuses_and_reads_the_rate_dial
+      [failed] tests/test_f70_data_acts.py::test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_writes
+      [failed] tests/test_health_monitors.py::test_every_waiting_monitor_names_its_input
+      [failed] tests/test_health_monitors.py::test_run_all_no_unnamed_skips_and_real_evaluation_happens
+      [failed] tests/test_health_second_sweep.py::test_second_sweep_raises_real_evaluation_count
+      [failed] tests/test_health_third_sweep.py::test_all_200_evaluate_on_the_real_repo
+      [missing (gone from source)] tests/test_return_router.py::test_membership_splits_credit_across_patches
+      [missing (gone from source)] tests/test_return_router.py::test_membership_weights_must_sum_to_one_p_r16
+      [missing (gone from source)] tests/test_universe_departures.py::test_the_live_ledger_has_never_recorded_a_departure
