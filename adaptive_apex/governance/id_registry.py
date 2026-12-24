@@ -3711,6 +3711,10 @@ CL_DISPOSITION: dict = {
     # F268 (session A3, 2026-12-24, ledger addendum 2002): CL-1301 the quarterly kill drill (SHADOW) and the
     # drift survey run from the nightly through health/scheduled_drills. Build 61911de7, vault be210759
     "1301": FOLDED_DONE,
+    # F268 (session A3, 2026-12-24, ledger addendum 2007): CL-1118 and CL-1260 both live senders size the GBP
+    # pilot in the listing's currency and price unit through runtime/pilot_quantity. Build e7e17af6, vault a2d5074
+    "1118": FOLDED_DONE,
+    "1260": FOLDED_DONE,
     # F252 (session A15): CL-1572/1573/1623 built 5405b6e3 (addendum 1959); CL-1630/1631/1632/1635/1636 built
     # bd362479, 52e53f94, 86cc60f2, bd52486d, cbc4e4f8 (addendum 1983)
     "1572": FOLDED_DONE,

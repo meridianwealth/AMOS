@@ -3136,6 +3136,8 @@ FOLDED_CL_IDS = frozenset({
     "1344",  # FOLDED_DONE - the broker bar reader refuses a non-finite, inconsistent, duplicated or wrong-pair read (F268, a4ab09a6, addendum 1978)
     "1331",  # FOLDED_DONE - T2 reads a fill as whole only when the venue says the order will not trade again (F268, 6efc3063, addendum 1989)
     "1301",  # FOLDED_DONE - the quarterly kill drill and the drift survey run from the nightly (F268, 61911de7, addendum 2002)
+    "1118",  # FOLDED_DONE - T2 sizes the GBP pilot in the listing's currency and price unit (F268, e7e17af6, addendum 2007)
+    "1260",  # FOLDED_DONE - the bar loop sizes through the same pilot_quantity (F268, e7e17af6, addendum 2007)
     "1572",  # FOLDED_DONE - a WAITING-CLEAR from an earlier context launches nothing, RECAST (F252, 5405b6e3, addendum 1959)
     "1573",  # FOLDED_DONE - claude stop is given the short job id (F252, 5405b6e3, addendum 1959)
     "1623",  # FOLDED_DONE - the hook path vouches a peer-named builder in its bound tree (F252, 5405b6e3, addendum 1959)
