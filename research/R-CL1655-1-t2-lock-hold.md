@@ -383,3 +383,46 @@ holds H2 and H3 on every seed, AND O2' + K0, O0 + K0 and O2' + K3 each red H1.
 
 **Counted trials:** run 1 (GREEN, section 7, counted) and run 2. Run 1's figures are known, which
 is stated. Nothing in the design changed after them.
+
+## 9. Step 4: results of the R-CL1655-1 gate, run 2, against the pre-registration at d68cf899 (gate e38a7c00)
+
+**Four-step: step 4 of 4, results.** One counted run (run 2) of `scripts/mc_cl1655_1_lock_hold.py`
+as re-committed, on seeds 1655, 20261225 and the fresh 1912681424. The record is
+`artifacts/mc_cl1655_1_lock_hold_run2.json`; run 1's record is kept unchanged. The output is
+`research/data/R-CL1655-1/gate_run_2.txt`. **Verdict GREEN.**
+
+| arm (wait + hold) | bar orders lost (1655 / 20261225 / fresh) | H1 |
+|---|---|---|
+| **J = O2' + K1 (recommended)** | **2.42% / 2.45% / 2.56%** | holds |
+| O0 + K1 | 6.65% / 6.53% / 7.06% | fails (reported) |
+| O2' + K3 | 32.4% / 32.5% / 32.6% | reds, as registered |
+| O2' + K0 | 58.5% / 58.5% / 58.6% | reds, as registered |
+| O0 + K0 (today) | 68.8% / 69.3% / 69.2% | reds, as registered |
+
+**H2:** 0 peer sends inside K1's check-and-send window, on every seed.
+
+**H3:** in the resting regime K0's unnetted sends equal K1's on every seed (18,518 / 18,478 /
+18,552; ratio 1.00).
+
+**Taker regime, reported:** on the fresh seed, K1 has 1 unnetted send in 20,000 and K0 has 0. A
+peer that arrives within T2's first 2 s meets a market order not yet filled. K0's hold delays that
+peer past the fill, and K1's does not. This is the one case the full hold protects, and it lasts
+at most 2 s on a 1-in-20,000 draw. It is real and small.
+
+**Decision, by the rule of section 8:** J is presented as recommended. Run 2 reproduces run 1. The
+break-test, the scenario check and the agreement of section 7 stand, with the taker case above
+added to what K0 buys.
+
+**Simulation leg (planted run):** scripts/mc_cl1655_1_lock_hold.py, run 2. Bar orders that arrive
+inside T2's full hold RED O2' + K0, O0 + K0 and O2' + K3 (32% to 69% lost). The same draws are
+GREEN under J (at most 2.6%). The unnetted-cash plant shows K0 buys nothing on a resting order
+(ratio 1.00) and 1 send in 20,000 on a taker order.
+
+**Own measurement:** derived from data. The code was read at 80d56fa4 (seven lock entry points,
+six consumers audited). The stores read: `data/tester/live_orders.jsonl` (absent: 0 live orders)
+and `data/tester/probe_runs.jsonl` (no send timings).
+
+**Agreement:** the code, the sources (CERT LCK09-J; CWE-367, which argues the other way) and the
+gate agree on J. They disagree only on whether Kraken's `hold_trade` nets a resting order. The
+venue's text does not say, and the full hold does not cure it (resting ratio 1.00). It is carried
+as a LEFTOVER to confirm at the first live Kraken order.
