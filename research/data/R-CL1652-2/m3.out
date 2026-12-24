@@ -1,0 +1,20 @@
+s 0.65 rho 1.25: KL 0.0054 nats/find, finds needed ~   685, ~  3084 weeks (59.3 years) at 0.222 finds/week
+s 0.65 rho 1.50: KL 0.0169 nats/find, finds needed ~   218, ~   980 weeks (18.9 years) at 0.222 finds/week
+s 0.65 rho 2.00: KL 0.0453 nats/find, finds needed ~    81, ~   366 weeks ( 7.0 years) at 0.222 finds/week
+s 0.65 rho 3.00: KL 0.0985 nats/find, finds needed ~    37, ~   169 weeks ( 3.2 years) at 0.222 finds/week
+s 0.65 rho 5.00: KL 0.1720 nats/find, finds needed ~    21, ~    97 weeks ( 1.9 years) at 0.222 finds/week
+s 0.80 rho 1.25: KL 0.0036 nats/find, finds needed ~  1016, ~  4576 weeks (88.0 years) at 0.222 finds/week
+s 0.80 rho 1.50: KL 0.0111 nats/find, finds needed ~   333, ~  1501 weeks (28.9 years) at 0.222 finds/week
+s 0.80 rho 2.00: KL 0.0283 nats/find, finds needed ~   130, ~   586 weeks (11.3 years) at 0.222 finds/week
+s 0.80 rho 3.00: KL 0.0586 nats/find, finds needed ~    63, ~   284 weeks ( 5.5 years) at 0.222 finds/week
+s 0.80 rho 5.00: KL 0.0977 nats/find, finds needed ~    38, ~   170 weeks ( 3.3 years) at 0.222 finds/week
+s 0.90 rho 1.25: KL 0.0020 nats/find, finds needed ~  1857, ~  8363 weeks (160.8 years) at 0.222 finds/week
+s 0.90 rho 1.50: KL 0.0059 nats/find, finds needed ~   621, ~  2798 weeks (53.8 years) at 0.222 finds/week
+s 0.90 rho 2.00: KL 0.0148 nats/find, finds needed ~   249, ~  1122 weeks (21.6 years) at 0.222 finds/week
+s 0.90 rho 3.00: KL 0.0298 nats/find, finds needed ~   124, ~   558 weeks (10.7 years) at 0.222 finds/week
+s 0.90 rho 5.00: KL 0.0484 nats/find, finds needed ~    76, ~   343 weeks ( 6.6 years) at 0.222 finds/week
+s 0.95 rho 1.25: KL 0.0010 nats/find, finds needed ~  3566, ~ 16063 weeks (308.9 years) at 0.222 finds/week
+s 0.95 rho 1.50: KL 0.0031 nats/find, finds needed ~  1205, ~  5426 weeks (104.3 years) at 0.222 finds/week
+s 0.95 rho 2.00: KL 0.0075 nats/find, finds needed ~   489, ~  2202 weeks (42.4 years) at 0.222 finds/week
+s 0.95 rho 3.00: KL 0.0150 nats/find, finds needed ~   247, ~  1111 weeks (21.4 years) at 0.222 finds/week
+s 0.95 rho 5.00: KL 0.0241 nats/find, finds needed ~   153, ~   691 weeks (13.3 years) at 0.222 finds/week

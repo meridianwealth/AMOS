@@ -1,0 +1,42 @@
+outcome classes, all charged looks:
+   82021  toll gat#: #bps/trip < #x cost #bps
+   21937  toll gat#: #bps/trip < #x cost #bps (class_int#rim)
+   19930  inf#asibl# window #x ant#
+   13351  toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)
+    8215  scr#n: abs#nt
+    7390  judg#d: FAILED
+    5993  pilot: kill#d
+    2597  pilot: r#fus#d
+    2587  toll gat#: #bps/trip < #x cost #bps (r#gistry)
+    2569  holdout disciplin#: FAIL_OF_RECORD_STANDS
+     885  holdout disciplin#: UNDECIDABLE
+     293  scr#n r#fus#d b#for# th# look: DataR#quir#m#ntUnm#t: shap# '
+     226  no compl#t#d round trip in th# d#v#lopm#nt span: no pilot wi
+      76  scr#n r#fus#d b#for# th# look: Sp#cSil#nt: shap# 'thr#shold'
+      25  judg#d: PASSED FINAL PASS
+      19  judg#d: PASSED
+      12  holdout disciplin#: PASS_STANDS
+       2  cost abstain (R# NOT SURE): #bps/trip is INSIDE th# cost ban
+       1  judg#d: CANNOT_EVALUATE
+
+per week (W43-W51), top classes:
+2026-W43 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 501, 'inf#asibl# window #x ant#': 175, 'pilot: kill#d': 118, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 114, 'holdout disciplin#: UNDECIDABLE': 113, 'scr#n: abs#nt': 103}
+2026-W44 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 873, 'inf#asibl# window #x ant#': 229, 'scr#n: abs#nt': 216, 'pilot: kill#d': 175, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 135, 'judg#d: FAILED': 106}
+2026-W45 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 691, 'scr#n: abs#nt': 248, 'inf#asibl# window #x ant#': 220, 'pilot: kill#d': 172, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 147, 'holdout disciplin#: UNDECIDABLE': 93}
+2026-W46 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 3243, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 1198, 'scr#n: abs#nt': 827, 'pilot: kill#d': 743, 'inf#asibl# window #x ant#': 681, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 668}
+2026-W47 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 3459, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 2231, 'inf#asibl# window #x ant#': 911, 'scr#n: abs#nt': 540, 'pilot: kill#d': 523, 'judg#d: FAILED': 416}
+2026-W48 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 3060, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 2663, 'inf#asibl# window #x ant#': 398, 'toll gat#: #bps/trip < #x cost #bps (r#gistry)': 382, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 302, 'pilot: kill#d': 255}
+2026-W49 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 3083, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 2647, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 555, 'toll gat#: #bps/trip < #x cost #bps (r#gistry)': 441, 'scr#n: abs#nt': 384, 'pilot: kill#d': 359}
+2026-W50 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 2361, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 1993, 'scr#n: abs#nt': 607, 'inf#asibl# window #x ant#': 475, 'toll gat#: #bps/trip < #x cost #bps (r#gistry)': 428, 'holdout disciplin#: FAIL_OF_RECORD_STANDS': 133}
+2026-W51 {'toll gat#: #bps/trip < #x cost #bps (class_int#rim)': 1905, 'toll gat#: #bps/trip < #x cost #bps (v#nu#_m#asur#m#nt)': 937, 'inf#asibl# window #x ant#': 755, 'scr#n: abs#nt': 750, 'toll gat#: #bps/trip < #x cost #bps (r#gistry)': 373, "scr#n r#fus#d b#for# th# look: DataR#quir#m#ntUnm#t: shap# '": 107}
+
+per week: looks reaching the judge (any 'judged:' outcome) and holdout-discipline reads
+2026-W43 judged 45 holdout 175 looks 1272
+2026-W44 judged 106 holdout 234 looks 2032
+2026-W45 judged 94 holdout 240 looks 1801
+2026-W46 judged 620 holdout 728 looks 8587
+2026-W47 judged 416 holdout 502 looks 9140
+2026-W48 judged 88 holdout 400 looks 7584
+2026-W49 judged 53 holdout 642 looks 8022
+2026-W50 judged 55 holdout 214 looks 6443
+2026-W51 judged 43 holdout 130 looks 5158
