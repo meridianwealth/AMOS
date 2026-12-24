@@ -268,3 +268,30 @@ held waits as long as its own order can still be sent (an intraday bar order unt
 decision, T2 up to 44 s), instead of giving up after 5 s. Today a bar order that arrives behind
 T2 is lost about half the time. Adopt both together?"* **Default if unanswered:** today's 5 s
 wait and the full hold (O0 + K0). Each half can be ruled alone: K1 alone or O2' alone.
+
+## 6. Step 4: re-registration of the R-CL1655-1 gate with the joint arm (before the gate is committed or run)
+
+**Four-step: step 4 of 4, re-registration.** This section is committed after section 5 and before
+**scripts/mc_cl1655_1_lock_hold.py** exists. Section 4 stands except for what is named here.
+
+**Arms in world L, each a (wait, hold) pair:**
+* **J = O2' + K1 (recommended).**
+* **O2' + K0** (R-CL1334-1 alone).
+* **O0 + K1** (the narrower hold alone, under today's 5 s wait).
+* **O0 + K0** (today).
+* **O2' + K3.**
+
+Under O2', a bar order waits until decision + 8 s. Under O0, it waits until min(a + 5, decision +
+8). It is LOST if T2's hold has not ended by then. Every arm is scored on the same draws (p, f,
+a, u).
+
+**H1 moves to the joint arm:** under J, the share of bar orders lost in world L is at most 5% on
+every seed (bar and basis as in section 4). H2 and H3 are unchanged; they concern the hold, so
+they are read on K1.
+
+**Competing arms must red H1:** O2' + K0, O0 + K0 and O2' + K3. O0 + K1 is reported, and it is not
+required to pass or fail. It is the narrower hold ruled alone.
+
+**Decision rule, as re-registered:** GREEN iff J holds H1 on every seed, K1 holds H2 and H3 on
+every seed, AND O2' + K0, O0 + K0 and O2' + K3 each red H1. Any failure is RED. Seeds, world sizes
+and the record are as in section 4. This is counted run 1.
