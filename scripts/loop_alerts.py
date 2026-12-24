@@ -49,6 +49,7 @@ def _live_root_default() -> str:
         return ROOT
 
 from adaptive_apex.alerts import ask, ask_plants, content, outbox as ob, queue, rules, telegram as tg  # noqa: E402
+from adaptive_apex.alerts import inbound  # noqa: E402  F78 / CL-1689
 
 HEARTBEAT_REL = os.path.join("data", "alerts", "heartbeat.json")
 OFFSET_REL = os.path.join("data", "alerts", "updates_offset.json")
@@ -340,6 +341,14 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
             uid = u.get("update_id")
             if uid is not None:
                 newest = max(newest or 0, int(uid) + 1)
+            if inbound.is_foreign(u, sender.chat_id):
+                # F78 / CL-1689: a message from any other chat is dropped by design, but never
+                # silently: a `foreign` row (chat type, hashed ref; no text) the alert rule reads
+                inbound.append(root, inbound.foreign_row(u, now=now, day=day))
+                summary["foreign"] = summary.get("foreign", 0) + 1
+                if hasattr(sender, "ignored_chats"):
+                    sender.ignored_chats += 1
+                continue
             reply = tg.handle(u, root=root, now=now, day=day, chat_id=sender.chat_id, daemon_alive=alive,
                               states=states, heartbeat_age_s=hb_age)
             if reply is None:
@@ -369,6 +378,16 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
             summary["commands"] += 1
         if newest != off:
             _atomic_json(off_path, {"offset": newest})
+        # F78 / CL-1689: can the configured chat deliver free text at all? Telegram never
+        # delivers what privacy mode withholds, so nothing above can count it: ask the API
+        # (getMe, getChat) at most every inbound.PROBE_EVERY_S; a failure is named, never fatal
+        if hasattr(sender, "me") and hasattr(sender, "chat"):
+            try:
+                if inbound.probe_due(inbound.read(root), now=now):
+                    row = inbound.append(root, inbound.probe(sender, now=now, day=day))
+                    summary["inbound_reach"] = row.get("free_text_reachable")
+            except Exception as e:                           # noqa: BLE001
+                summary["inbound_reach"] = f"probe failed: {type(e).__name__}"
 
     # dead pipe: thirty minutes of refusals files a RED receipt, once a day
     rows = ob.read(root)
@@ -388,7 +407,12 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
             summary["plant_sweep"] = {"error": type(e).__name__}
 
     ask_rows = ask.asks(root)
+    try:
+        inb = inbound.summary(inbound.read(root), now=now, day=day)
+    except Exception:                                        # noqa: BLE001
+        inb = {"foreign_updates_today": None, "free_text_reachable": None}
     _atomic_json(os.path.join(root, HEARTBEAT_REL), {
+        **inb,
         "last_cycle_epoch": now, "day": day, "configured": configured,
         "candidates": summary["candidates"], "sent": summary["sent"], "failed": summary["failed"],
         "diagnostics": summary["diagnostics"], "last_ok_send_at": ob.last_ok_send_at(rows),
@@ -434,7 +458,7 @@ def main(argv=None) -> int:
                       poll_timeout_s=args.poll_timeout, worker=worker,
                       allow_live_plants=True)   # CL-593: the daemon is the one caller that opts in
             if s["sent"] or s["failed"] or s["digest"] in ("sent", "failed") or s["commands"] or s["pipe_red"] \
-                    or s.get("asks") or s.get("plant_sweep"):
+                    or s.get("asks") or s.get("plant_sweep") or s.get("foreign") or "inbound_reach" in s:
                 print(local.isoformat(timespec="seconds"), json.dumps(s, sort_keys=True), flush=True)
         except Exception:
             tb = traceback.format_exc(limit=3)

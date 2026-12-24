@@ -13,6 +13,10 @@ start a conversation: Hussain creates the bot in BotFather and presses Start; th
 chat id is the operator's and lives in `.env` as TELEGRAM_CHAT_ID beside
 TELEGRAM_BOT_TOKEN, read through `secret_env`, never logged. An update from ANY
 OTHER chat is ignored and counted — the bot answers one chat.
+(F78 / CL-1689, 2026-12-24: "counted" was not true until then — `handle` returns None
+and nothing counted it. The poll loop now writes a `foreign` row per such update to
+`data/alerts/inbound.jsonl` and probes whether the configured chat can deliver free
+text at all; `alerts/inbound.py` owns both and the alert rule that reads them.)
 
 Commands — every one READ-ONLY by construction (`handle` has no code path that
 writes anything but an outbox row):
@@ -123,6 +127,16 @@ class Telegram:
         if offset is not None:
             payload["offset"] = int(offset)
         return self._call("getUpdates", payload)
+
+    def me(self) -> dict:
+        """getMe: the bot's own settings, among them `can_read_all_group_messages`
+        (privacy mode off). F78 / CL-1689, read by `inbound.probe`."""
+        return self._call("getMe", {})
+
+    def chat(self) -> dict:
+        """getChat on the configured chat: its `type` (private, group, supergroup,
+        channel). F78 / CL-1689, read by `inbound.probe`."""
+        return self._call("getChat", {"chat_id": self.chat_id})
 
     def answer_callback(self, callback_id: str, text: str) -> dict:
         return self._call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text[:200]})

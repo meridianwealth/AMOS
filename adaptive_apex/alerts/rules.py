@@ -1527,6 +1527,16 @@ def fee_schedule_change(root: str, *, day: str, registry=None
     return out, diags
 
 
+def _inbound_rule(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F78 / CL-1689: phone messages dropped from another chat, and a configured
+    chat that cannot deliver free text; `alerts/inbound.py` owns the record and the rule."""
+    try:
+        from . import inbound
+        return inbound.rule(root, now=now)
+    except Exception as e:                                   # noqa: BLE001
+        return [], [f"inbound rule failed: {e!r}"[:200]]
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -1556,7 +1566,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),
                  machine_resources(root, now=now),  # F182 / CL-1467, R-CL1467-1 provisional
-                 backup_copy(root, now=now)):
+                 backup_copy(root, now=now),
+                 _inbound_rule(root, now=now)):  # F78 / CL-1689
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
