@@ -133788,3 +133788,81 @@ FILES:
 Tests: `tests/test_cl1653_kill_drill_reading.py` 10 collected, 10 passed (on HEAD the file fails at collection); `tests/test_cl1657_q41_named_skip.py` 3 collected, 3 passed (on HEAD the plant fails); focused: 930 collected, 930 passed (62 files for 9 paths, loop and store-write census added); live lane: 4 collected, 4 passed (sealed, ~~snapshot 36dea43aab0f).~~
 
 *Dated note, 2026-12-24 (session A11):* the struck token is the sealed live lane's snapshot id, not a commit of this repository; `tools/handoff_check.py` A read it as a cited commit off HEAD. It is struck so the check reads only real citations (the CL-1033 rule); the run it names is recorded in `research/cl1653/focused_after.txt`.
+
+## Addendum 2021 — F238 / CL-1683 FIXED at dd0f27e9: a cluster built and fold-noted whose close was cancelled or never submitted reads CLOSE OWED, never `done`, and is named with its age at the coordinator's session start; and every new hand carries the rows its close must settle, so the note it closes on is never refused (session A8, worktree wt-A8, 2026-12-24)
+
+*Session A8, worktree wt-A8. Asked for by amos-assistant, which measured the pattern with A8 and agreed the form on 2026-12-24 ("Build the naming-only form: it matches addendum 7, and a dispatcher that writes hands by itself would be a routing change to ask Hussain about separately"). Its one requirement is built here: "when any CLOSE OWED cluster exists, the nightly or the coordinator's start text must surface it with its age".*
+
+**The row.** CL-1683 was logged through the door: vault f9e6382d, door lines 7d367c08, evidence `research/data/R-SWEEPSETTLE/`.
+
+- `adaptive_apex/governance/dispatcher.py` `pick_next` at 7d367c08 read `elif key in finished: skipped.append((key, "done"))`, over `finished = fc.done_keys()`.
+- Since CL-1626, `done_keys` reads a row folded when the committed fold note disposes it.
+- So a cluster whose close the 2026-12-22 stale sweep cancelled, or whose hand was released without one, read `done` and was never offered again. Its `CL_DISPOSITION` lines were never written, and the close's T and A checks never ran on the build.
+- Measured 2026-12-24 05:20Z on 09615b45: 38 such clusters among the 112 with a hand released since 2026-12-22. 9 are parked; 29 are plain releases.
+
+**Route (R4), answered at step 1** (`research/R-CL1683-close-owed.md`). Our own store held the count. Clause (a): the register says the cluster is finished, while the board and the queue say nothing will finish it. Clause (b): `noted_folded`'s docstring says the rows wait for a close, and is silent on a close that will never come. The cause is an **unbuilt intent**: CL-1001 built the CLOSE_OWED reading for an OPEN hand only.
+
+**A second gap, the same defect at hand time (amos-assistant's live case, F22 hand #15, CL-1669).**
+- `tools/assignments.py` `_open_rows` wrote a new hand's rows as `[f"CL-{r}" for r in c.rows if r in live]`, and the dispatcher's `out.rows` used `open_in`. Both left out rows that only the note disposes.
+- `fold_note.refusals` then refuses the note WHOLE: *"CL-{n} is not a row of {filed_as}'s current hand"*. Check R read `BAD R open row(s) ['CL-1669']`, so no note could pass both.
+- A close-only hand of any of the 29 would have carried NO rows: F101 read `open_in` () against its note's CL-1039, CL-1183 and CL-1384. Every one of those closes would have failed R. The assistant's hand-resubmit of the 29 was refused by one-hand-per-session and wrote nothing.
+
+**Built (dd0f27e9).**
+- `fold_clusters.close_owed()`: for each `done_keys` cluster, the rows that rest on the committed fold note ALONE, in the same `one_read` view. `done_keys` is unchanged (CL-1626 kept).
+- `fold_clusters.hand_rows(c)`: the open rows plus the note-only rows, in `c.rows` order. `tools/assignments.py` `_open_rows` and `dispatcher.dispatch`, the two hand writers, use it. `open_in` is unchanged, so noted rows are still not open WORK.
+- `dispatcher.owed_closes` returns `OwedClose` records. They drop a cluster with a hand OPEN (`held_reading` owns it) or with a close QUEUED or RUNNING. Each names the builder (`assignments.builder_from`, addendum 8; none means a close-only hand is refused) and the AGE from a threaded date (S8).
+  - `pick_next` skips such a cluster with its words and lists it in its why for amos-assistant.
+  - `propose_batch` excludes it with its words instead of counting it finished.
+  - `read_world` reads all this in the same register view as `finished`. An unreadable record is named in `unread`, and the cluster then reads `done`, as before.
+- `dispatcher.close_owed_line` and `read_close_owed`: `tools/hooks/session_start.py` `close_owed_lines` prints ONE line for amos-assistant only, oldest first, one short entry per cluster. It sits beside the experiment-exit lines, and an unreadable record is named in the hook's unread list.
+- `fold_clusters --status` says how many DONE clusters rest on note-only rows, with their close still to land (96 of 248 on the live board).
+- **No hand is written by the dispatcher.** The close-only hand stays the coordinator's act (addendum 7).
+
+**What the mechanism does that the check does not require.**
+- It is derived at every read, never stored. This meets the other-way source, Kubernetes' "level-based rather than edge-based".
+- It leaves out clusters a hand or a close is positioned for.
+- It names each builder, so a refused close-only hand is visible in advance.
+- It reaches all three readers (the pick, the batch draft, the coordinator's start text), with the age.
+- It makes the note and every new hand agree, so the close that settles a CLOSE OWED cluster can pass R.
+
+**Classification.** Engineering, `needs_ruling: no`. No new number in a decision path (the age is printed, never compared). No money, venue, universe or compliance act. A dispatcher that writes close-only hands itself would be a routing change. amos-assistant said to ask Hussain about that separately, so it is not built.
+
+**Proof.**
+- Plants `tests/test_cl1683_close_owed.py`: 18 collected (new file, 0 before). On HEAD 7d367c08 all 18 FAIL (`research/data/R-CL1683/plants_on_head_7d367c08.txt`). The twins fail there only because the seams do not exist. With the fix, 18/18 (`plants_on_fix.txt`). Committed WITH the fix.
+- Focused:
+  - Run 1 (`research/data/R-CL1683/focused_run1_7d367c08.txt`, paths fold_clusters, dispatcher, session_start, the test): 1,259 collected, 1,259 passed.
+  - Run 2, adding `tools/assignments.py` (`focused_run2_7d367c08.txt`): 1,316 collected, 1,316 passed.
+- Live board, read-only, on this tree:
+  - `read_close_owed('2026-12-24')`: **29**, exactly the measured 29 plain releases. All 29 have a builder on record (`live_close_owed_2026-12-24.json`, line `live_close_owed_line_2026-12-24.txt`, 2,057 characters).
+  - `tools/dispatch.py next --session A8`: the 29 are skipped as CLOSE OWED and named in the why (`dispatch_next_A8_fix.txt`).
+  - `tools/dispatch.py batch propose`: 219 finished (was 248), and the 29 are excluded with their words (`batch_propose_fix.txt`).
+  - `hand_rows`: F101's hand carries its 3 noted rows (was none). F22 now reads CL-1669 open, because its note is refused against hand #15, so any re-hand carries it.
+- Research, graded (the note; the full texts the research leg read are in `research/data/R-CL1683/research_leg_2026-12-24.md`):
+  - A: Mohan, Lindsay and Obermarck 1986, *R\**, ACM TODS 11(4). "Prepared, not committed" is a distinct, durable state; the participant *"periodically tries to contact the coordinator site"*.
+  - A: Russell, van der Aalst and ter Hofstede 2006, *Workflow Exception Patterns*, CAiSE. HEAD's behaviour is continue-case with no recovery.
+  - C: PostgreSQL PREPARE TRANSACTION, *"might then be forgotten"*.
+  - C, the other way: Kubernetes, derive state and do not store it (met).
+- Simulation leg: no figure, threshold or policy moves. The planted run and the live census stand in.
+
+**Break-test, the seven items.**
+- No holdout, no hindsight labels, no cell N, no fitted trial.
+- Cost: one more register view per hook start for amos-assistant only, measured 4.7 s on the live board.
+- A settled ruling it re-opens: none. CL-1626's `done_keys`, addendum 7's coordinator hand, R-CL1001-1 option A and CL-1491 are all kept.
+- A duplicate module: none. It reuses `held_reading`'s word, `builder_from`, `close_queue.ACTIVE` and `noted_folded`. CL-731's loop reach is unchanged: `fold_clusters` is loaded lazily through `_tools_module`, and `session_start` imports the dispatcher inside the function.
+- Broke in the build and fixed:
+  - The first start line repeated the long words per cluster (about 9,000 characters); it now prints `OwedClose.brief`.
+  - The `--status` DONE list first said CLOSE OWED for the wider register-side set; it now says "its close to land".
+
+**Drill record.** CL-1683 is a door row, so `fix_loop.py take` is not the route, as with CL-1626. The diagnosis, differential, pre-mortem and contract are in the note.
+
+**LEARN (drill step 23).** CL-1626 changed what "folded" means without asking who else reads a hand's rows: `fold_note.refusals` judges a note against them. The step skipped was drill step 4 (the differential of every consumer of the value), and R4 step 4 (who CONSUMES the value).
+
+LEFTOVERS:
+* a cluster built and fold-noted whose close was cancelled or never submitted read done and was never closed, and a new hand left its noted rows out so its note was refused: built in dd0f27e9. `FIXED CL-1683`
+* a cluster parked at its release with open rows is not named CLOSE OWED; its noted rows wait for the close of its re-hand. `LIMIT — a parked cluster's noted rows wait for its re-hand (CL-1683)`
+* a hand written before this build without its noted rows (F22 hand #15) is not rewritten; release it and hand it again. `LIMIT — an old hand is not rewritten (CL-1683)`
+* the age counts days since the cluster's newest board event, not since the close was cancelled (a queue cancel writes no board event). `LIMIT — age from the board, not the queue (CL-1683)`
+
+RULINGS: none yet. CL-1683 is engineering with no ruling, and there is no provisional. A dispatcher that writes close-only hands itself is NOT built; amos-assistant routes it to Hussain separately if wanted.
+
+FILES. `tools/fold_clusters.py`, `tools/assignments.py`, `adaptive_apex/governance/dispatcher.py`, `tools/hooks/session_start.py`, `tests/test_cl1683_close_owed.py` (new), `research/R-CL1683-close-owed.md` (new), `research/data/R-CL1683/` (plants on head and fix, focused runs 1 and 2, the live close-owed reading and line, dispatch next, batch propose, research leg), `adaptive_apex/governance/fold_notes/F238-WC-HEAD-DISAGREE.json` (1683 DONE), vault `05-build/open-items.md` (the CL-1683 cell), `MILESTONE_LEDGER.md` (this addendum).
