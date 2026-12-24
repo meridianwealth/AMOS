@@ -1,0 +1,20 @@
+{
+ "fault": "**[GOVERNANCE]** the alerts standing loop now reaches the close machinery: `reporting/l_emitter.py` imports `adaptive_apex.governance.release` (`blob_id`), which `tests/test_cl731_loop_reach.py` forbids any standing loop to reach, so its plant is RED on the committed head",
+ "where": "`adaptive_apex/reporting/l_emitter.py` (line 3567, `from adaptive_apex.governance.release import blob_id`) `tests/test_cl731_loop_reach.py` (`test_plant_no_standing_loop_reaches_the_close_machinery`, line 55)",
+ "today": "`store_write_census.loop_reach` of the alerts loop includes `adaptive_apex/governance/release.py`; the plant fails with `AssertionError: ('alerts', ['adaptive_apex/governance/release.py'])`. The import was added by e0cd9de5d (F108 / CL-1355, CL-1243).",
+ "evidence": "measured 2026-12-24 on a clean extract of 10d039ce4 (no session edits): tests/test_cl731_loop_reach.py 5 collected, 3 passed, 2 failed, the plant with the reason above (research/data/R-CL1304/loop_reach_on_head_10d039ce.txt); the same failure in session A15's focused run (research/data/R-CL1304/focused_build.txt). Among the files the alerts loop reaches, only l_emitter.py imports governance.release (scan of loop_reach output).",
+ "why": "CL-731's rule keeps release and close code out of standing loops, so that a loop cannot write a release estate or run a close; a loop that reaches the module brings its writes into the loop's process.",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K00:design",
+ "class_comment": "a standing loop's import graph reaches the close machinery (CL-731's census), via l_emitter's release.blob_id",
+ "owner_module": "adaptive_apex/reporting/l_emitter.py",
+ "cluster": "F140-CLOSE-COST",
+ "assign_to": {
+  "session": "A9",
+  "handed_by": "A15"
+ },
+ "break_tests": {
+  "F22-HARNESS-HYGIENE": "unrelated: F22's break tests were of CL-1669's FX arm and targeting store; this is an import edge from l_emitter into governance.release added by F108's build, outside any F22 surface"
+ }
+}

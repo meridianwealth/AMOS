@@ -1,0 +1,40 @@
+== N k = 6 2
+{'rows': 7220, 'door_read_walk_forward': 355, 'walk_forward_no_plan': 1}
+anchored folds selected (of 5): {0: 55, 1: 49, 2: 61, 3: 81, 4: 70, 5: 39}
+intervals: {'1d': 213, '4h': 64, '8h': 50, '1h': 24, '15m': 4}
+dev bars: n=355 min=768 p25=2082 median=4626 p75=6768 max=29772
+purge (=embargo) bars: n=355 min=0 p25=8 median=64 p75=156 max=1559
+purge / group size (N=6): n=355 min=0.0 p25=0.017 median=0.115 p75=0.313 max=3.939
+CPCV N=6 k=2: training bars left / dev, worst split: n=355 min=0.0 p25=0.458 median=0.59 p75=0.655 max=0.667
+CPCV N=6 k=2: training bars left / dev, median split: n=355 min=0.0 p25=0.51 median=0.609 p75=0.658 max=0.667
+CPCV median-split training / anchored walk-forward's LONGEST training span: n=355 min=0.0 p25=0.653 median=0.748 p75=0.793 max=0.8
+== N k = 5 2
+{'rows': 7220, 'door_read_walk_forward': 355, 'walk_forward_no_plan': 1}
+anchored folds selected (of 5): {0: 55, 1: 49, 2: 61, 3: 81, 4: 70, 5: 39}
+intervals: {'1d': 213, '4h': 64, '8h': 50, '1h': 24, '15m': 4}
+dev bars: n=355 min=768 p25=2082 median=4626 p75=6768 max=29772
+purge (=embargo) bars: n=355 min=0 p25=8 median=64 p75=156 max=1559
+purge / group size (N=5): n=355 min=0.0 p25=0.014 median=0.096 p75=0.261 max=3.285
+CPCV N=5 k=2: training bars left / dev, worst split: n=355 min=0.0 p25=0.392 median=0.523 p75=0.589 max=0.6
+CPCV N=5 k=2: training bars left / dev, median split: n=355 min=0.0 p25=0.496 median=0.562 p75=0.594 max=0.6
+CPCV median-split training / anchored walk-forward's LONGEST training span: n=355 min=0.0 p25=0.635 median=0.69 p75=0.716 max=0.721
+== N k = 10 2
+{'rows': 7220, 'door_read_walk_forward': 355, 'walk_forward_no_plan': 1}
+anchored folds selected (of 5): {0: 55, 1: 49, 2: 61, 3: 81, 4: 70, 5: 39}
+intervals: {'1d': 213, '4h': 64, '8h': 50, '1h': 24, '15m': 4}
+dev bars: n=355 min=768 p25=2082 median=4626 p75=6768 max=29772
+purge (=embargo) bars: n=355 min=0 p25=8 median=64 p75=156 max=1559
+purge / group size (N=10): n=355 min=0.0 p25=0.028 median=0.192 p75=0.521 max=6.571
+CPCV N=10 k=2: training bars left / dev, worst split: n=355 min=0.0 p25=0.592 median=0.723 p75=0.789 max=0.8
+CPCV N=10 k=2: training bars left / dev, median split: n=355 min=0.0 p25=0.644 median=0.742 p75=0.791 max=0.8
+CPCV median-split training / anchored walk-forward's LONGEST training span: n=355 min=0.0 p25=0.824 median=0.912 p75=0.953 max=0.961
+== N k = 10 8
+{'rows': 7220, 'door_read_walk_forward': 355, 'walk_forward_no_plan': 1}
+anchored folds selected (of 5): {0: 55, 1: 49, 2: 61, 3: 81, 4: 70, 5: 39}
+intervals: {'1d': 213, '4h': 64, '8h': 50, '1h': 24, '15m': 4}
+dev bars: n=355 min=768 p25=2082 median=4626 p75=6768 max=29772
+purge (=embargo) bars: n=355 min=0 p25=8 median=64 p75=156 max=1559
+purge / group size (N=10): n=355 min=0.0 p25=0.028 median=0.192 p75=0.521 max=6.571
+CPCV N=10 k=8: training bars left / dev, worst split: n=355 min=0.0 p25=0.0 median=0.123 p75=0.189 max=0.2
+CPCV N=10 k=8: training bars left / dev, median split: n=355 min=0.0 p25=0.048 median=0.142 p75=0.191 max=0.2
+CPCV median-split training / anchored walk-forward's LONGEST training span: n=355 min=0.0 p25=0.061 median=0.175 p75=0.231 max=0.241

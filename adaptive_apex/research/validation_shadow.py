@@ -28,6 +28,12 @@ only when a human ran `run_specifications.py` or a `backtest_*.py`.
     on a cell of the market it sampled; everywhere else they stay a stated absence naming the
     missing input. The durability check stays absent: no store of the panel's decay root exists.)*
 
+  * `cpcv` (F300 / CL-1304, 2026-12-24) — the station re-fit on every split of a combinatorially
+    purged cross-validation of the DEVELOPMENT span (`fold_refit.cpcv_reading`, `research/cpcv.py`),
+    assembled into paths, each path's own Sharpe recorded beside the anchored walk-forward's one
+    figure: the distribution a single out-of-sample path cannot give. Only where a fold selector and
+    a station exist, as for `rolling`. The paths are not independent and the block says so.
+
 **WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE.** The row asks only that the components be reached.
 This also (a) says on the row WHY a component did not run; (b) cannot move a door: `gates` is the
 literal False, the block is built after the verdict is formed from values the verdict already has,
@@ -84,6 +90,22 @@ def rolling_reading(anchored, rolling) -> dict:
                                rolling_score=r["sharpe_per_bar"])
     out.update(rolling_advantage=cmp_.rolling_advantage, verdict=cmp_.verdict)
     return out
+
+
+def cpcv_reading(anchored, cpcv) -> dict:
+    """F300 / CL-1304: the CPCV path distribution beside the door's anchored walk-forward.
+
+    `cpcv` may be a no-argument callable returning a `fold_refit.CpcvReading`, so the re-fits run
+    here, inside the guard, after the verdict (`judge_survivor` hands a thunk). Decides nothing:
+    no pass or fail word, and the paths' spread carries no interval (`cpcv.NOT_INDEPENDENT`)."""
+    if callable(cpcv):
+        cpcv = cpcv() if anchored is not None else None
+    if anchored is None or cpcv is None:
+        return {"formed": False,
+                "reason": ("no fold selector or no station build: nothing is re-fit here, so no "
+                           "split can be read")}
+    rec = cpcv.record()
+    return {"formed": True, **rec, "anchored_walk_forward": anchored.walk_forward_only()}
 
 
 def decay_reading(dev_returns: Sequence[float]) -> dict:
@@ -186,9 +208,11 @@ def durability_reading() -> dict:
 
 
 def block(*, family, inst_key, dev_returns: Sequence[float],
-          anchored=None, rolling=None, dev_dated: Optional[Sequence] = None) -> dict:
+          anchored=None, rolling=None, dev_dated: Optional[Sequence] = None,
+          cpcv=None) -> dict:
     """The judged row's `validation` block. Recorded; `gates` is False and no door reads it.
-    `dev_dated` (F01 / CL-1673): the development returns WITH their dates, for the plateaus."""
+    `dev_dated` (F01 / CL-1673): the development returns WITH their dates, for the plateaus.
+    `cpcv` (F300 / CL-1304): a `fold_refit.CpcvReading` or a thunk returning one."""
     return {
         "version": VERSION,
         "gates": False,
@@ -197,6 +221,7 @@ def block(*, family, inst_key, dev_returns: Sequence[float],
         "kc5": _guard(lambda: kc5_reading(inst_key)),
         "plateaus": _guard(lambda: plateau_reading(family, inst_key, dev_dated)),
         "durability": _guard(durability_reading),
+        "cpcv": _guard(lambda: cpcv_reading(anchored, cpcv)),        # F300 / CL-1304
         "basis": "research/R-CL1294-testing-components-unreached.md",
     }
 

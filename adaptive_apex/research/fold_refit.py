@@ -440,3 +440,82 @@ def refit_reading(sb, select: SelectFn, *, purge: int, embargo: int,
     return RefitReading(folds=tuple(folds), held=held, purge=purge,
                         embargo=embargo, plan_summary=plan.summary(),
                         notes=tuple(notes), anchored=anchored)
+
+
+@dataclass(frozen=True)
+class SplitRead:
+    index: int
+    test_groups: Tuple[int, ...]
+    train_bars: int
+    selected: bool
+    reason: str
+    bets: int = 0
+
+
+@dataclass(frozen=True)
+class CpcvReading:
+    """F300 / CL-1304: the station re-fit on every CPCV split of the development span
+    (`research/cpcv.py`), its out-of-sample returns assembled into paths. RECORDED beside the door's
+    anchored walk-forward by `validation_shadow`; no door reads it."""
+    plan: object
+    splits: Tuple[SplitRead, ...]
+    paths: Tuple[object, ...]
+
+    def record(self) -> dict:
+        from adaptive_apex.research import cpcv
+        p = self.plan
+        return {
+            "reading": cpcv.READING,
+            "groups": p.groups, "test_groups": p.test_groups,
+            "purge": p.purge, "embargo": p.embargo,
+            "purge_basis": "max holding period, raw bars, any grid member, development span "
+                           "(the door's own, ruled f5c169cc), before AND after every tested group",
+            "plan": p.summary(),
+            "splits": [{"index": s.index, "test_groups": list(s.test_groups),
+                        "train_bars": s.train_bars, "selected": s.selected,
+                        "reason": s.reason, "bets": s.bets} for s in self.splits],
+            "splits_selected": sum(1 for s in self.splits if s.selected),
+            "distribution": cpcv.distribution(self.paths),
+            "window": "development only (the holdout is the judge's)",
+            "notes": list(p.notes),
+        }
+
+
+def cpcv_reading(sb, select: SelectFn, *, purge: int, embargo: int,
+                 groups: Optional[int] = None,
+                 test_groups: Optional[int] = None,
+                 line: float = se.MERGE_LINE) -> CpcvReading:
+    """F300 / CL-1304: the same re-fit `refit_reading` does on each walk-forward fold, done on every
+    CPCV split of the development span instead: `select(train_dates)` re-asks the pipeline's
+    selection on the split's training rows only (non-contiguous: the groups either side of a tested
+    group, purge and embargo removed), the station's merge is re-read on the same rows, and the
+    station rebuilt with those bets is read on the split's tested groups. The holdout is never
+    reached: the plan is formed over `sb.dev_n` rows.
+
+    A split whose training rows do not select contributes no bars to its paths, as a walk-forward
+    fold that does not select contributes none (this module's docstring)."""
+    from adaptive_apex.research import cpcv
+    p = cpcv.plan(sb.dev_n,
+                  groups=cpcv.GROUPS if groups is None else groups,
+                  test_groups=cpcv.TEST_GROUPS if test_groups is None else test_groups,
+                  purge=purge, embargo=embargo)
+    dates = [d for d, _ in sb.dated]
+    reads, tested = [], {}
+    for s in p.splits:
+        if not s.train:
+            reads.append(SplitRead(s.index, s.test_groups, 0, False,
+                                   "no training rows left after purge and embargo"))
+            tested[s.index] = None
+            continue
+        ok, why = select([dates[i] for i in s.train])
+        if not ok:
+            reads.append(SplitRead(s.index, s.test_groups, len(s.train), False, why))
+            tested[s.index] = None
+            continue
+        gross_train = {k: [v[i][1] for i in s.train] for k, v in sb.member_gross.items()}
+        bets = se.merge_members(gross_train, line=line, linkage="complete")
+        net = station_net_on(sb, bets)
+        tested[s.index] = {g: [net[i] for i in range(*p.bounds[g])] for g in s.test_groups}
+        reads.append(SplitRead(s.index, s.test_groups, len(s.train), True,
+                               why or "selected on its training rows", len(bets)))
+    return CpcvReading(plan=p, splits=tuple(reads), paths=cpcv.assemble(p, tested))

@@ -3241,6 +3241,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # F01 / CL-1294: the anchored reading the door read, and a thunk for the
     # ROLLING one, for the recorded-only `validation` block on the row below.
     _val_anch, _val_roll = None, None
+    # F300 / CL-1304: a thunk for the CPCV path distribution (the same re-fit on every split of the
+    # development span, the door's purge and embargo), recorded beside the anchored reading.
+    _val_cpcv = None
     if fold_select is not None and _sb is not None:
         from adaptive_apex.research import fold_refit as _fr
         _hold = _fr.max_hold_bars(_sb.positions, _dev_raw)
@@ -3248,6 +3251,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         _val_anch = _rr
         _val_roll = (lambda _s=_sb, _f=fold_select, _h=_hold: _fr.refit_reading(
             _s, _f, purge=_h, embargo=_h, anchored=False))
+        _val_cpcv = (lambda _s=_sb, _f=fold_select, _h=_hold: _fr.cpcv_reading(
+            _s, _f, purge=_h, embargo=_h))
         _wr = list(_rr.returns)
         _sr_w = sharpe(_wr) if len(_wr) > 1 else 0.0
         if _sr_w <= 0:
@@ -3851,7 +3856,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             family=family, inst_key=inst_key,
             dev_returns=[r for _, r in dated[:dev_n]],
             anchored=_val_anch, rolling=_val_roll,
-            dev_dated=list(dated[:dev_n])),          # F01 / CL-1673: the plateaus
+            dev_dated=list(dated[:dev_n]),           # F01 / CL-1673: the plateaus
+            cpcv=_val_cpcv),                         # F300 / CL-1304: the CPCV paths
     }
     resolve(POOL, batch_id, date=run_on,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "

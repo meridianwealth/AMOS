@@ -1,0 +1,17 @@
+tests\test_cl1304_cpcv_record.py:206: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_a_split_never_trains_on_its_tested_groups_or_their_purge_and_embargo
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_every_path_tests_every_group_exactly_once
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_misuse_is_refused_not_resized
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_a_purge_wider_than_the_span_leaves_thin_splits_reported
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_one_lucky_path_shows_as_one_of_five_not_as_the_verdict
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_a_split_that_does_not_select_leaves_its_groups_unread_on_its_paths
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_the_cpcv_refit_trains_only_on_its_split_and_never_the_holdout
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_the_door_reading_is_unchanged_by_a_cpcv_run
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_a_refusing_selector_forms_no_path_and_says_why
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_the_block_records_cpcv_and_never_gates
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_no_selector_states_why_cpcv_is_not_formed_and_a_raise_is_recorded
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_the_judge_hands_the_block_a_cpcv_reading_with_the_ruled_purge
+FAILED tests/test_cl1304_cpcv_record.py::test_twin_the_block_with_cpcv_is_deterministic
+FAILED tests/test_cl1304_cpcv_record.py::test_plant_identical_paths_are_counted_as_one_reading
+14 failed in 1.10s
