@@ -134384,3 +134384,17 @@ LEFTOVERS:
 - the no-floor variant re-run on the same gate — `CL-1651`
 
 FILES. `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2038 — DIRECTED by Hussain: design the return router's credit READER so matured paper credits steer part of creation's search budget, and research machine-learning methods (supervised learning, reinforcement learning) for how creation takes in and learns from data (F283, session amos-assistant, worktree wt-amos-assistant; 2026-12-24)
+
+*Session amos-assistant, worktree wt-amos-assistant. After ruling R-CL1651-1 (addendum 2037) he asked "how is it that the cration will actually learn and act on the learning?" He was told, from the code: creation learns today only from its own backtest pass yield (`adaptive_apex/research/hunt_allocation.py`: 90% of the cell budget index-proportional across focus arms by passes per cell, 10% shadow across the rest); matured paper results go to the return router, which writes credits to `data/prospecting/router_credits.jsonl` at each boundary, but nothing reads that file, by design (CL-1137, `adaptive_apex/prospecting/credit_reader_tripwire.py`: no reader until a group holds about 13 matured strategies), and the store holds one row (2026-10-01); so no decision moves on a paper result. He was asked whether A2 should design a reader that steers part of the search budget by the weighted paper credits, tested in simulation and returned to him before it goes live. His answer, verbatim: "yes to A2 design the reader but also look into machine learning algorithms for the intake and learning of data. algorithms like supervised learning,rinforcemnt learning".*
+
+RULINGS: credit reader and ML learning research (F283) — DIRECTED by Hussain, 2026-12-24: *"yes to A2 design the reader but also look into machine learning algorithms for the intake and learning of data. algorithms like supervised learning,rinforcemnt learning"* (1. A2 designs a reader of the matured, confidence-weighted paper credits (R-CL1651-1's D1) that moves part of creation's search budget, four-stepped and simulated, returned to him before it is live; it re-opens CL-1137's 'no reader yet' tripwire as a design question, not a build. 2. Research, four-stepped, of machine-learning methods for how creation takes in and learns from data, including supervised learning (for example predicting a cell's pass chance from its features) and reinforcement learning (for example a contextual bandit over arms and families), each tested against today's allocator and the no-learning control of R-CL1652-1. Distinct from CL-1565, which tested ML and RL as trading strategies; that work's findings are an input. Nothing reaches the live allocator before he rules the design.)
+
+**Basis.** No figure. The facts are read from the code and stores named above.
+
+LEFTOVERS:
+- the credit reader design (four steps, simulation, ask) — `CL-1137`
+- ML for creation's learning (supervised, reinforcement), four steps against the current allocator and the no-learning control — `CL-1652`
+
+FILES. `MILESTONE_LEDGER.md` (this addendum).
