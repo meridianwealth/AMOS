@@ -167,3 +167,16 @@ pooled deep agent is indistinguishable from it on average. Its kinds split
 (crypto −0.52, US equities +0.13), but its ρ̄ makes the panel too correlated to
 resolve that split. Neither clears the uncorrected bar. **Nothing is recommended
 for admission.**
+
+**Simulation leg:** scripts/mc_cl1565_rl_agents.py
+
+**Agreement:** the three legs agree. The literature (no RL trading study meets pre-registered OOS, costs, seeds and a snooping control; where one comes close, the edge shrinks to the baseline, survey §4.3), the planted gate (both agents can learn a strong planted edge, K1 and K1b, with a wide seed spread) and the real panel (QT WORSE by 0.40, PPO INCONCLUSIVE at −0.001, neither past the uncorrected bar) all say RL adds no edge over the pre-registered families on this panel. They DISAGREE on nothing measured. The one open point, PPO's per-kind split (crypto −0.52, US +0.13), cannot be resolved at DE 72 and is not read.
+
+### Graded sources this note stands on (grade first; each read in full, survey leg of 2026-12-23)
+
+| grade | source | read |
+|---|---|---|
+| A | Henderson et al., "Deep Reinforcement Learning that Matters", arXiv 1709.06560v3 (seed variance; replicated by Agarwal et al.) | full text, survey §4.3 |
+| E | Zhang, Zohren & Roberts, arXiv 1911.10107 | full text, survey §4.3 |
+| E | Théate & Ernst, TDQN, arXiv 2004.06627v3 | full text (to 100k of 110k chars), survey §4.3 |
+| E | Gort et al., arXiv 2209.05559 | full text, survey §4.3 |

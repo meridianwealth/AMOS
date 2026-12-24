@@ -132900,3 +132900,64 @@ FILES. Build 61911de7: `adaptive_apex/health/scheduled_drills.py` (new),
 `tests/test_cl1301_scheduled_drills.py` (new), `research/R-CL1301-kill-drill-schedule.md` (new),
 `research/data/R-CL1301/plants_on_head.txt` (new). This commit: `MILESTONE_LEDGER.md` (this
 addendum).
+
+## Addendum 2003 — CL-1565 under addendum 1958: mined rules and reinforcement-learning agents tested on the 1,038-series panel with every configuration counted (none adds edge, none clears even an uncorrected bar), and the exploratory paper lane formulated through the four steps and put to Hussain as R-CL1565-7 (session A11, worktree wt-A11, 2026-12-23/24)
+
+*Session A11, worktree wt-A11, hand F04-SHAPE-MAP-COVERAGE #7, handed back for addendum 1958. Hussain's direction there, in two parts. Part 1: test RL agents and mined rules, each configuration counted, with the existing judge as the comparator, on paper only, with heavy runs off-peak. Part 2: formulate an "exploratory paper lane" and put it to him; until he rules, candidates reach paper by the existing gates.*
+
+**Part 1. Simulation 6, mined (computer-generated) rules** (`research/R-CL1565-6-mined-rules-prereg.md`). Pre-registered at 7b2a9b9c5, with a dated K3b note at 61ecaeaa8 written before any code. Gate `scripts/mc_cl1565_mined_rules.py`, committed alone at e29ff0c07.
+- **Grammar:** 51 causal primitives, giving K = 2,170 rules, each counted.
+- **Arms:** MS, the best rule per series; MQ, pooled across the panel and calendar-causal; MG, genetic programming with 2,178,043 evaluations counted.
+- **Planted gate: NOT GREEN, K1 RED**, recorded at 3924bbe76 before the real run. The per-series miner found a planted strong rule in only 30% of worlds against a bar of 80%, because the best of 2,170 noise rules overstates its fit Sharpe by 1.29 (K2, t 17.4). All four plants were RED. Counting the search is worth measuring on its own: KC4's method passed 72% of noise winners when the pool was the winner's neighbour alone, and 2% when the pool was the full counted search.
+- **Real panel** (`artifacts/cl1565_sim6/real_2026-12-23.json`, landed at 8d746b71e), against the best pre-registered family B:
+  - MS −0.018 (t_adj −0.35), MQ +0.080 (t_adj 0.60), MG +0.035 (t_adj 0.81).
+  - All three are **INCONCLUSIVE** at the programme's bar of 2.94 (Bonferroni over 15 arms), and **all three fall below the uncorrected 1.645**.
+  - The mined winner's fit Sharpe overstated its test Sharpe by 0.68.
+  - KC4's method passed 2 of 1,038 series. One of the two is research-only MXNZAR.
+
+**Part 1. Simulation 7, RL agents** (`research/R-CL1565-8-rl-agents-prereg.md`). Pre-registered at f9c5d9df7. Gate `scripts/mc_cl1565_rl_agents.py`, committed alone at 02ffffd2b.
+- **Arms:** QT, tabular Q-learning with textbook defaults, 5 seeds per series. PPO, using stable_baselines3 defaults, pooled across the panel and calendar-causal: 18 test-year models × 3 seeds = 54 models at 200,000 timesteps each.
+- **First gate run:** GREEN, but the look-ahead plant was **NOT RED**. K3 checked a single cut bar, so it had no bite. Fixed to 20 cuts by a dated note at 3eb80f116. On re-run the gate was GREEN with all three plants RED (3f57e3f82). Both happened before any real series was read.
+- **Real panel** (`artifacts/cl1565_sim7/real_2026-12-23.json`, landed at e1492fe34):
+  - **QT is WORSE:** −0.403 (t_adj −3.23), negative in every kind.
+  - **PPO is INCONCLUSIVE:** −0.001 (t_adj −0.01, DE 72).
+  - Neither clears the uncorrected bar.
+  - The seed-to-seed spread of the test Sharpe has a median of 0.30 (QT) and 0.16 (PPO), which is Henderson et al.'s point measured on our panel.
+
+**Recommendation: admit none of the five arms.** The survey's A-graded expectation held for both families of technique. CL-1565's programme now covers nine techniques and admits none.
+
+**Part 2. The exploratory paper lane** (`research/R-CL1565-7-exploratory-paper-lane-four-steps.md`). Steps 1 to 4 were committed in order: 59c26d142, 91ecb17db, c34177ebe, then the pre-registration at 64f4da0ca. The gate `scripts/mc_cl1565_lane.py` was committed alone at 559741e9b. Results are at bd9927edb. The R1/V1 records are at 680c7097a; V1 found one WRONG rounding, corrected by strike. `tools/ask_readiness.py` reads **READY**.
+- **Step 1 finding on the live stores:** the multiple-testing correction is rarely what binds.
+  - Of 6,993 judged creation rows, 22 pass every G1 door, and 18 of those fail KC4.
+  - The binding door is MinTRL's sample sufficiency, a single-test bar. It is the only failed door on 170 rows with KC4 p ≤ 0.10.
+  - T2's gates check execution, not edge. Crossing through T2 alone is therefore ruled out by the addendum's own terms.
+- **Recommendation, two-stage (Skol et al. 2006; Harvey & Liu 2015 p.18):**
+  - Stage 1 loosens both statistical doors to α1 = 0.20, with BHY off. It keeps every economic door, gives no capital, and labels rows on CL-520's pattern.
+  - Stage 2 is the only way out: the UNCHANGED creation gates applied to the development record plus the forward paper record.
+- **Lane sim, seeds 1565, 15657 and fresh 2026122320; GREEN on all three:**
+  - The no-edge-check plant X3 sends about half of null lane entrants to live.
+  - Monthly crossing looks break the pre-registered rule, so the recommendation was refined to annual looks.
+  - XJa, annual looks: about +0.18 of true-edge reach, at roughly double the model's false-live rate.
+  - XJs, annual looks each at 0.05/5: adds about an eighth to today's false-live rate, for about +0.07 of reach.
+  - **The provisional recommendation is XJs.**
+- **Asked** through amos-assistant (msg 68dcc85d). It confirmed the ask is queued for Hussain tonight.
+
+**Fresh-seed legs.** Sims 6 and 7 fix seed 20261223, which collides with the run day's fresh seed (fresh_collapsed, the CL-1524 pattern; stated in addendum 1944). Their real readings therefore have no fresh leg. The lane gate has one (2026122320).
+
+RULINGS: none yet. R-CL1565-7 (the lane's four questions: the two-stage form; α1 0.20 or 0.10; BHY off in the lane; crossing schedule XJa or XJs) is ASKED through amos-assistant, PROVISIONAL engineering recommendation XJs, READY at 680c7097a; nothing is built before his words. The no-admit recommendations for sims 6 and 7 are information, not asks.
+
+LEFTOVERS:
+- R-CL1565-7, the exploratory paper lane — `LIMIT — ask to be raised` (asked; awaiting his words via amos-assistant)
+- the size of BHY's cut on lane crossings is unmeasured: the lane sim omits BHY and the economic doors, so its false-live figures are upper bounds — `LIMIT — named in R-CL1565-7 section 5 Agreement`
+- sims 6 and 7's real readings have no fresh-seed leg (fixed seed 20261223 = run-day fresh seed) — `LIMIT — fresh_collapsed, as addendum 1944`
+- sim 6's SPA comparator ran 1,000 resamples, not the ruled 10,000 — `LIMIT — disclosed deviation in R-CL1565-6 section 2, reported not a KC4 verdict`
+- MQ and PPO pool one rule or model across correlated series (DE 61 and 72), so the panel cannot resolve their per-kind splits — `LIMIT — design effect measured, stated in each note`
+- the three new gates' R24 literals (mined rules, RL agents, lane) carry no `seeds` key, so verify_citations reports their R-24 (c) simulation leg as non-conforming (reported, not gating; seeds are in each docstring and record); not edited after their scored runs — `LIMIT — a gate edit after its run would need a re-run`
+
+FILES:
+- `research/R-CL1565-6-mined-rules-prereg.md`, `scripts/mc_cl1565_mined_rules.py`, `research/data/R-CL1565-6/`, `artifacts/cl1565_sim6/`
+- `research/R-CL1565-8-rl-agents-prereg.md`, `scripts/mc_cl1565_rl_agents.py`, `research/data/R-CL1565-8/`, `artifacts/cl1565_sim7/`
+- `research/R-CL1565-7-exploratory-paper-lane-four-steps.md` (with its `.refetch.json` and `.verify.json`), `scripts/mc_cl1565_lane.py`, `research/data/R-CL1565-lane/`
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: none run. Research notes, gate scripts and records only; no module under `adaptive_apex/` changed.

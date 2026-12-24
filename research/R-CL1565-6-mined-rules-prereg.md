@@ -278,3 +278,16 @@ Karjalainen, Bajgrowicz & Scaillet, Wei et al.). On this panel, mined rules add
 nothing measurable over the best pre-registered family, and the per-series search
 cannot recover even a planted strong rule (K1). **Nothing is recommended for
 admission.**
+
+**Simulation leg:** scripts/mc_cl1565_mined_rules.py
+
+**Agreement:** the three legs agree. The literature (four A sources against mined rules after costs, survey §4.5), the planted gate (K1: the per-series search cannot find even a strong planted rule; K2: a 1.29 fit-over-test overstatement on noise) and the real panel (all three arms INCONCLUSIVE, none past the uncorrected bar, a 0.68 overstatement) all say mined rules add nothing measurable over the pre-registered families. They DISAGREE only on MQ: pooling across the panel removes the per-series noise ceiling in principle, but the pooled winner is one rule across correlated series (DE 61), so the panel cannot resolve it either way.
+
+### Graded sources this note stands on (grade first; each read in full, survey leg of 2026-12-23)
+
+| grade | source | read |
+|---|---|---|
+| A | Sullivan, Timmermann & White 1999, Journal of Finance 54(5), doi 10.1111/0022-1082.00163 | full text, survey §4.5 |
+| A | Allen & Karjalainen 1999, Journal of Financial Economics 51, doi 10.1016/S0304-405X(98)00052-X | full text, survey §4.5 |
+| A | Bajgrowicz & Scaillet 2012, Journal of Financial Economics 106, doi 10.1016/j.jfineco.2012.06.001 | full text, survey §4.1 and §4.5 |
+| B | Kakushadze 2016, "101 Formulaic Alphas", arXiv 1601.00991 (WorldQuant, whose production alphas these are) | full text, survey §4.5 |
