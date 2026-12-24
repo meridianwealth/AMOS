@@ -3724,6 +3724,9 @@ CL_DISPOSITION: dict = {
     # F119 (session A15): CL-1302 built 5e06961e (addendum 2000); CL-1303 built f962cf6f (session A10, addendum 1785)
     "1302": FOLDED_DONE,
     "1303": FOLDED_DONE,
+    # F357 (session A15): CL-1502 built f4205dc8 (addendum 2005), a dated venue equity record S1-6 reads inside its
+    # window; CL-1503 stays open on R-CL1503-1 (built PROVISIONAL at f4205dc8)
+    "1502": FOLDED_DONE,
 }
 
 

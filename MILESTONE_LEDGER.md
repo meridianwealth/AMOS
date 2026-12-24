@@ -133028,3 +133028,78 @@ FILES:
 - `MILESTONE_LEDGER.md` (this addendum)
 
 Tests: `tests/test_environment_pins.py`, before the edit 38 collected and 37 passed (the census was red); after, 41 collected and 41 passed. With `tests/test_release_env.py`, 57 collected and 57 passed.
+
+## Addendum 2005 — F357-S1-BOOK-INPUT-RECORDS (session A15, worktree wt-A15): CL-1503 BUILT PROVISIONAL at f4205dc8 on R-CL1503-1 (a comparator close counts only when dated after the leg's previous bar; a stale leg-date is refused by name), CL-1502 FIXED at f4205dc8 (a dated, append-only venue equity record S1-6 reads inside its window) (2026-12-24)
+
+*Session A15, worktree wt-A15. Cluster F357-S1-BOOK-INPUT-RECORDS#2, rows CL-1502, CL-1503, residuals of
+addendum 1838. Note `research/R-F357-book-input-records.md`: the four steps for R-CL1503-1 (sections 1-5), the
+build leg (section 6).*
+
+**The claims, with file and quote (R4).** CL-1503: `adaptive_apex/health/s42_instruments.py`
+`_close_on_or_before` is `i = bisect.bisect_right(ks, d)` / `return float(c[ks[i - 1]]) if i else None`, no age
+check, so a comparator whose feed stopped read a measured 0 while the leg marked; reproduced on HEAD 382329c5
+(`research/data/R-CL1503/fixture_frozen_HEAD_382329c5.txt`: mean excess +0.002909 on a hold book, `book_gaps`
+empty). CL-1502: `scripts/t2_live_run.py` writes `OUT = REPO / "data" / "tester" / "t2_status.json"` over itself
+each run, and `data/tester/` held no equity history.
+
+**The gap (R3).** No freshness rule tied a comparator close to the leg's own bar interval, and no dated record of
+the books' equity existed. What the mechanism does that the check does not require: the stale leg-dates are
+named with the close each carried, so the repair goes to the feed; the refusal lifts by itself when a late
+close lands in the cache; the equity record keeps every venue, an unmeasured one with its reason and never a
+zero, and a same-day re-run supersedes without deleting.
+
+**The four steps for R-CL1503-1 (READY on ask_readiness).** Step 1 e39d1697 (live stores, read-only: 47 legs,
+2,197 intervals, 0 carried today), step 2 efa3a5f3 (17 CFR 275.204-2(a)(16), GIPS 2020 1.A.25 and 2.A.21, A;
+the stale-price literature NOT USED, hosts refused, asked of Hussain), step 3 09d306a0 (recommendation O3' with
+O4'), pre-registration c4d9c29f, gate 38234ec7 (`scripts/mc_cl1503_comparator_fresh.py`), results 47efce3e:
+seeds 1503, 20261224 and fresh 31415, 2,000 healthy and 2,000 planted worlds each. H1 HOLDS (today's carry
+records no stale comparator in 2,000 of 2,000 planted worlds), H2 HOLDS (O3' names every stale leg-date and
+reads a hold at 0.0), H3 HOLDS (O3' refuses no healthy world), H4 FAILS (a k = 3 day limit refuses no healthy
+world). H4 is a finding against step 1's argument against O2, retracted there by dated correction; O2 is still
+dropped, because it reads the first k days after a feed stops as measured returns. R1 and V1 records 64336c0c and
+36733476 (the session's own raw read finds all four 17 CFR quotes verbatim; the GIPS page refused a raw fetch).
+
+**What is built, at f4205dc8.**
+- `adaptive_apex/health/s42_instruments.py`: `leg_comparator_returns` counts the close on or before d only when it
+  is dated after the previous bar p; new `stale_comparator_dates` and `_close_date`. The leg's first bar is taken
+  as dated (a stated limit).
+- `adaptive_apex/health/milestone_score.py`: `s1_1_book` lists the stale leg-dates (R-CL1503-1) in S1-1's
+  left-out list; `_partial` says "no close, or only a stale one"; `read_continuation` reads the dated record's
+  newest run day INSIDE the window first, and falls back to the snapshot saying it is not the window's own capital.
+- `adaptive_apex/testing/venue_equity_record.py` (new): one row per venue per T2 run in
+  the file `venue_equity_record.RECORD_REL` names (beside the T2 status); `window_equity` sums every venue on the newest day inside the window, naming
+  an unmeasured one; read through `governance.jsonl_rows`.
+- `scripts/t2_live_run.py`: `record_book_guarded` appends beside `OUT` after the status write, fail-open
+  (amos-assistant's condition, 2026-12-24): a failed append prints its reason and costs the record one day.
+
+**Evidence.** `tests/test_f357_book_input_records.py`: 12 collected; on 36733476 before the build 9 plants RED and
+3 twins GREEN (`research/data/R-F357/plants_on_head_36733476.txt`), 12 passed after. Focused
+(`tools/suite_time.py focused`, the five paths): first run 1,083 collected, 1,082 passed, 1 failed and 6 teardown
+errors, all this build's own (a bare `json.loads` reader, CL-544's census; the record written at the repository
+under tests that redirect `OUT`), fixed before landing; the second run 1,083 collected, 1,083 passed
+(`research/data/R-F357/focused_build2.txt`); live lane 1 collected, 1 passed. On today's stores no S1 reading
+moves (0 stale intervals; no record row yet inside S1-1's window).
+
+**Contract (in the note; `scripts/fix_loop.py` refuses CL rows).** Nothing goes quiet today. Must not move: every
+S1 reading on today's stores, the snapshot's bytes, `book_gaps`' type. By the first release carrying this code.
+
+**Kept kind, cleared.** CL-1502 read as a kept kind on the one word "capital" (`provisional_build.MONEY_WORDS`);
+amos-assistant cleared it on its reading of the row (`fold_claim.py clear-kind`).
+
+**Vault.** 4c6573b2: CL-1502 FIXED at f4205dc8, CL-1503 BUILT PROVISIONAL at f4205dc8, each `Residual: none`.
+
+RULINGS: none given. PROVISIONAL for Hussain through amos-assistant, READY on research/R-F357-book-input-records.md:
+R-CL1503-1 (CL-1503), built here on O3' with O4'. Literature asked: GIPS 2020 Standards for Firms (PDF), NBER
+w9571 (Getmansky, Lo and Makarov 2004), NBER w2960 (Lo and MacKinlay 1990); NOT USED until read.
+
+Blast (`scripts/fix_blast.py --commit f4205dc8`): running at landing; its result is owed as a dated line under this addendum.
+
+Fold: CL-1502 FOLDED_DONE in `CL_DISPOSITION` and `FOLDED_CL_IDS`; CL-1503 stays open until R-CL1503-1 is ruled.
+
+LEFTOVERS: none.
+
+FILES. `adaptive_apex/health/s42_instruments.py`, `adaptive_apex/health/milestone_score.py`,
+`adaptive_apex/testing/venue_equity_record.py`, `scripts/t2_live_run.py`, `tests/test_f357_book_input_records.py`,
+`scripts/mc_cl1503_comparator_fresh.py`, `artifacts/mc_cl1503_comparator_fresh.json`,
+`research/R-F357-book-input-records.md` (+ `.refetch.json`, `.verify.json`), `research/data/R-CL1503/`,
+`research/data/R-F357/`, `MILESTONE_LEDGER.md` (this addendum), vault `05-build/open-items.md`.
