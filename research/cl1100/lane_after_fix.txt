@@ -1,0 +1,6 @@
+USERNAME in env: False | export r19700101-00174ae | fixed files copied: gate_report.py, test_cl1041
+rc 0
+.........                                                                [100%]
+9 passed in 5.00s
+
+

@@ -29,6 +29,21 @@ def _sweep():
     return mod
 
 
+def _this_account() -> str:
+    """This process's account, read from its TOKEN (F118 / CL-1100). `getpass.getuser()` reads only
+    the environment on Windows and raised `OSError: No username set in the environment` in the
+    sealed suite's hermetic lane, whose allow-list environment sets no USERNAME. The ACL and the
+    owner query act on the token's account whatever the environment says, so the test reads that."""
+    if os.name != "nt":
+        return getpass.getuser()
+    import ctypes
+    n = ctypes.c_ulong(257)
+    buf = ctypes.create_unicode_buffer(n.value)
+    if not ctypes.WinDLL("advapi32", use_last_error=True).GetUserNameW(buf, ctypes.byref(n)):
+        raise OSError(ctypes.get_last_error(), "GetUserNameW failed")
+    return buf.value
+
+
 def _tree(base: Path) -> dict:
     base.mkdir()
     pr = _sweep().pytest_root(base)
@@ -83,7 +98,7 @@ def test_real_acl_plant_is_named_locked_with_this_owner(tmp_path):
     owner this account still answers the owner query, so it is LOCKED, not PRIVILEGED."""
     s = _sweep()
     made = _tree(tmp_path / "base")
-    who = getpass.getuser()
+    who = _this_account()                     # CL-1100: the token's account, not the environment's
     target = str(made["pyrun"])
     subprocess.run(["icacls", target, "/deny", f"{who}:(RD)"], check=True, capture_output=True)
     try:
@@ -126,4 +141,4 @@ def test_owner_of_answers_for_an_entry_this_account_made(tmp_path):
     p = tmp_path / "mine"
     p.mkdir()
     who, err = s.owner_of(str(p))
-    assert err is None and who and who.lower().endswith(getpass.getuser().lower())
+    assert err is None and who and who.lower().endswith(_this_account().lower())    # CL-1100

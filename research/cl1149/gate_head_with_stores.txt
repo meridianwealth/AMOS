@@ -1,0 +1,118 @@
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 run record (F09): run bg-20260930T120000Z-81176; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp class weights (P-R40, CL-1443): absent (stamp_weights.json): every class at 1.0
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v0\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 15}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC] HOLD PASS IS NOT PRICEABLE AT T2 — registration need recorded (bg_cost_registration_needs.jsonl)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v0\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 1 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation sweep end: run {'crypto@1d': 15}; deferred {'crypto@1d': 61}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'AS_EXPECTED': 9, 'BETTER_THAN_EXPECTED': 13, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 run record (F09): run bg-20260930T120000Z-81176; prior run None; 0 abandoned judge(s) recovered into bg_events.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp class weights (P-R40, CL-1443): absent (stamp_weights.json): every class at 1.0
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v1\one\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 15}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 gate records (R-CL475-1): 0 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 family fade (C3): 0 famil(ies) reported; whole-family fade: none
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 held book: 0 member(s); excluded []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 held book clocks (CL-409): {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC] HOLD PASS IS NOT PRICEABLE AT T2 — registration need recorded (bg_cost_registration_needs.jsonl)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 F04 UNAVAILABLE (LibraryLooksLost: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v1\one\data\specifications\library_looks_frozen_2026-11-06.json: FileNotFoundError. CL-11 counts every earlier look, so a lost record stops the F04 families; it never reads as no looks.); theme cap OFF, F04 families withheld -- the pre-F04 behaviour
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 forward regime weights (C4): 0 strateg(ies), 0 with an estimable cell
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 1 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation sweep end: run {'crypto@1d': 15}; deferred {'crypto@1d': 61}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'AS_EXPECTED': 9, 'BETTER_THAN_EXPECTED': 13, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 sweep complete: 23 cells run this pass, no further pass found
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp class weights (P-R40, CL-1443): absent (stamp_weights.json): every class at 1.0
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v0\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 15}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC] HOLD PASS IS NOT PRICEABLE AT T2 — registration need recorded (bg_cost_registration_needs.jsonl)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 1 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation sweep end: run {'crypto@1d': 15}; deferred {'crypto@1d': 61}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'AS_EXPECTED': 9, 'BETTER_THAN_EXPECTED': 13, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 source binding: no targeting table: creation hunts its whole universe
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp class weights (P-R40, CL-1443): absent (stamp_weights.json): every class at 1.0
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 stamp priors (R-CL-30): 0 cell(s) moved; labels {'no stamps for this instrument: UNMEASURE': 16}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 quota members UNAVAILABLE (PresenceMisuse: C:\Users\info\AppData\Local\Temp\mc_noop_zzne7mfw\v1\con\data\prospecting\presence_records.json: no presence store at this path); the quota look falls to sweep order, as before F15
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation (R-A) tick 0 phase 2026-Q3: budget 23 (R-CL475-1: what the day has left, 23 - 0 charged earlier on ); day 23 spent before 0; focus ['crypto@1d']; shadow 0 cells on []; cells/arm {'crypto@1d': 15}; quota 0 row(s) (density gate REFUSED); tier split {'KK': 0.5, 'KU': 0.35, 'UU': 0.15} (REFUSED, switchback None); family prior SHADOW
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 gate records (R-CL475-1): 12 held at sweep start, 0 carried in from the file
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 convention check: bollinger_squeeze (yearly) SHORT t=None
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions (item 5): fitted from {'progress_rows': 0, 'judged_rows': 0, 'progress_cells_read': 0}; record bg_predictions.jsonl
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: us [] UNFORMED (BASKET:us:UNFORMED:82d4de808c); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 basket lane: fx ['EURUSD.FOREX', 'CHFZAR.FOREX'] REFUSED_KC_UNDESIGNED (BASKET:fx:2:4879cd4cdb); never judged
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC] HOLD PASS IS NOT PRICEABLE AT T2 — registration need recorded (bg_cost_registration_needs.jsonl)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176   [TRENDY0-USD.CC|breakout] pilot survivor S-BG-0001 — judging
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 premium stage (premium-stage-1): observed 8 daily, 0 refused by class, 8 hold screen(s) new, 0 already screened, 1 nominated, 1 passed; bucket verdicts []
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 FETCH MEMORY (CL-66): 0 key(s) remembered {}; this run 16 ask(s), 0 re-ask(s), deferred {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 hunt allocation sweep end: run {'crypto@1d': 15}; deferred {'crypto@1d': 61}; quota spent []; not prepared {}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 cell predictions sweep end: resolved 23, open 0, skill {'stage': 0.0, 'g1': 0.0, 'kc4': 0.0}, stage classes {'AS_EXPECTED': 9, 'BETTER_THAN_EXPECTED': 13, 'INVALID_EVIDENCE': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 shadow proposals (item 3): raised now [], resolved now [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'decided_by_hand': {'applied_by_hand': 0, 'refused_by_hand': 0}, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 regime proposals: raised now [], resolved now [], awaiting bars [], series missing [], totals {'raised': 0, 'open': 0, 'resolved': 0, 'refused_by_gate': 0, 'applied_by_gate': 0, 'considered': 1}
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 TRUSTED PREFIX (R-TB-4, 2026-09-30): 16 cell(s); FILE_ABSENT 16; the rule reached 0, excluded a tail on 0 (0 bar(s), largest 0)
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 tier budget (R-CL-14): opening 50/35/15; re-ruling REFUSED: known_known: 1 forward strategies against a minimum of 30 (30 TRIES (pilot or judged attem
+
+2026-09-30T12:00:00.000Z bg-20260930T120000Z-81176 sweep pass complete: 23 cells run; sleeping, then sweeping again on whatever new data days have arrived
+I5 HERMETIC: BROKEN — no write outside the world, no unmediated child, no untracked estate read, no reach for the network; tracked inputs read from the tree (named, versioned): artifacts/cl41_required_depth_2026-10-09/result.json, config/family_conventions.yaml, config/family_fixes.json, config/instrument_universe.yaml
+BASELINE  HEAD vs working tree: DIFFERS  (196 calls, 66 ledgers compared)
+    I2 CALLS: call 29 differs at character 1500038
+      before: ...nction run_cell_pipeline.<locals>._fold_select at 0x0000023409452CF0>, _cal=Calibration(shape='breakout', instrument='TRENDY0-USD.CC', trial_id='SCREEN-TRENDY0-USD.CC 1D-BREAKOUT-BREAKOUT-2026-09-30-01', total_bars=2728,
+       after: ...nction run_cell_pipeline.<locals>._fold_select at 0x0000023441AEC1A0>, _cal=Calibration(shape='breakout', instrument='TRENDY0-USD.CC', trial_id='SCREEN-TRENDY0-USD.CC 1D-BREAKOUT-BREAKOUT-2026-09-30-01', total_bars=2728,
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\aux\breadth_series.csv
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\aux\etf_volume.csv
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\aux\leader_prices.csv
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\aux\onchain_series.csv
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\prospecting\universe_u-2026-12-22.json
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\prospecting\universe_u-2026-12-23.json
+    I5 HERMETIC: [one] before read the live estate: c:\dev\adaptiveapex\wt-a4\data\prospecting\universe_u-2026-12-24.json
+PATHS REACHED (9 of 19): cell: JUDGED x2, cell: PILOT RAN x2, cell: SPAWNED x2, cell: infeasible window x18, cell: judged x2, cell: screen COMPUTED x2, cell: toll gate x16, prologue: bar floor x8, prologue: stale series x8
+PATHS NOT REACHED — the proof says nothing about these: cell: cost abstain (R6), cell: frozen, cell: pilot, cell: screen absent, cell: seeded (continuous), cell: trips cap, prologue: identity mismatch, prologue: no data, prologue: no labels, prologue: vendor blocked
+
+RED: the extraction is a no-op on 196 recorded calls and 66 ledgers; 0 of 0 plants RAN and were caught
+wrote C:\Users\info\AppData\Local\Temp\amos_gate_runs\mc_loop_stage_noop.json
+rc=1

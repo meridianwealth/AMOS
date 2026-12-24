@@ -1,0 +1,168 @@
+USERNAME in env: False
+size_verdict rc 1
+STDOUT tail: sagree_rate": 0.4475043029259897,
+   "ucl95": 0.47200658182301974
+  },
+  {
+   "se_from_breakeven": "[0.5,1)",
+   "n": 1179,
+   "disagree": 539,
+   "disagree_rate": 0.457167090754877,
+   "ucl95": 0.4815149168938497
+  },
+  {
+   "se_from_breakeven": "[1,2)",
+   "n": 2386,
+   "disagree": 871,
+   "disagree_rate": 0.365046102263202,
+   "ucl95": 0.38158425539509483
+  },
+  {
+   "se_from_breakeven": "[2,4)",
+   "n": 7287,
+   "disagree": 555,
+   "disagree_rate": 0.07616303005351997,
+   "ucl95": 0.08146949082661506
+  },
+  {
+   "se_from_breakeven": "[4,1000000000.0)",
+   "n": 19986,
+   "disagree": 28,
+   "disagree_rate": 0.0014009806864805363,
+   "ucl95": 0.0019202903326266273
+  }
+ ]
+}
+
+MC RED — seed 20260916, 4,000 worlds, 1 arm(s):
+  - arm3 n=200 window_within_one_step 0.881 < 0.95 (pre-registered)
+
+STDERR tail: 
+cl1041 rc 1
+.lower().endswith(getpass.getuser().lower())
+                                                            ^^^^^^^^^^^^^^^^^
+
+tests\test_cl1041_privileged_temp_entry.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def getuser():
+        """Get the username from the environment or password database.
+    
+        First try various environment variables, then the password
+        database.  This works on Windows as long as USERNAME is set.
+        Any failure to find a username raises OSError.
+    
+        .. versionchanged:: 3.13
+            Previously, various exceptions beyond just :exc:`OSError`
+            were raised.
+        """
+    
+        for name in ('LOGNAME', 'USER', 'LNAME', 'USERNAME'):
+            user = os.environ.get(name)
+            if user:
+                return user
+    
+        try:
+            import pwd
+            return pwd.getpwuid(os.getuid())[0]
+        except (ImportError, KeyError) as e:
+>           raise OSError('No username set in the environment') from e
+E           OSError: No username set in the environment
+
+C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\getpass.py:239: OSError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1041_privileged_temp_entry.py::test_real_acl_plant_is_named_locked_with_this_owner
+FAILED tests/test_cl1041_privileged_temp_entry.py::test_owner_of_answers_for_an_entry_this_account_made
+2 failed, 5 passed in 1.43s
+
+
+=== WITH THE LANE'S GUARD, in the export C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae
+size_verdict rc 1
+STDOUT tail: 082661506
+  },
+  {
+   "se_from_breakeven": "[4,1000000000.0)",
+   "n": 19986,
+   "disagree": 28,
+   "disagree_rate": 0.0014009806864805363,
+   "ucl95": 0.0019202903326266273
+  }
+ ]
+}
+
+MC RED — seed 20260916, 4,000 worlds, 1 arm(s):
+  - arm3 n=200 window_within_one_step 0.881 < 0.95 (pre-registered)
+
+STDERR tail: 
+
+=== PYTEST IN THE EXPORT, lane env + guard
+rc 1
+F
+================================== FAILURES ===================================
+___________ test_the_gate_reads_red_on_arm3_alone_and_never_on_arm2 ___________
+
+    def test_the_gate_reads_red_on_arm3_alone_and_never_on_arm2():
+        """The whole gate, as shipped: arm 2 holds under the repaired bound on both n, arm 3's
+        within-one-step clause stays RED as 1011 ruled (0.881), every other arm holds."""
+        p = subprocess.run([sys.executable, str(REPO / "scripts" / "mc_size_verdict.py")], cwd=REPO,
+                           capture_output=True, text=True, encoding="utf-8", timeout=600)
+        assert p.returncode == 1, p.stdout[-2000:] + p.stderr[-2000:]
+        lines = [l.strip()[2:] for l in p.stdout.splitlines() if l.startswith("  - ")]
+>       assert len(lines) == 1 and lines[0].startswith("arm3 n=200 window_within_one_step 0.881"), lines
+E       AssertionError: []
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests\test_cl467_size_verdict_arm2.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl467_size_verdict_arm2.py::test_the_gate_reads_red_on_arm3_alone_and_never_on_arm2
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 3.20s
+
+
+
+=== PROBE
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________________________________ test_probe __________________________________
+
+    def test_probe():
+        p = subprocess.run([sys.executable, str(REPO / "scripts" / "mc_size_verdict.py")], cwd=REPO,
+                           capture_output=True, text=True, encoding="utf-8", timeout=600)
+        env = {k: v for k, v in os.environ.items() if k.startswith("AMOS") or k.startswith("PYTHON")}
+>       raise AssertionError(f"rc={p.returncode}\nENV={env}\nSTDERR={p.stderr[-3000:]}\nSTDOUT={p.stdout[-500:]}")
+E       AssertionError: rc=1
+E       ENV={'AMOS_SUITE_LANE': 'hermetic', 'AMOS_SUITE_LANE_REPORT': 'C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\lane_hermetic.json', 'AMOS_SUITE_STORE_LANE_ROOTS': 'C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\hermetic\\r19700101-00174ae\\data;C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\hermetic\\r19700101-00174ae\\artifacts', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONIOENCODING': 'utf-8', 'PYTHONPATH': 'C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\guard;C:\\dev\\AdaptiveApex\\wt-A4\\adaptive_apex\\governance\\pytest_plugins', 'PYTHONUSERBASE': 'C:\\Users\\info\\AppData\\Roaming\\Python', 'AMOS_SUITE_SCRATCH': 'C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\tmp\\hermetic\\as-xczqbl6f', 'AMOS_SUITE_PYTEST_TEMPROOT': '1'}
+E       STDERR=Traceback (most recent call last):
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\scripts\mc_size_verdict.py", line 275, in <module>
+E           sys.exit(main())
+E                    ~~~~^^
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\scripts\mc_size_verdict.py", line 258, in main
+E           gate_report.write_record(json.dumps(rep, indent=1, default=float),
+E           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                                    os.path.join(ROOT, "artifacts", RECORD))
+E                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\adaptive_apex\governance\gate_report.py", line 246, in write_record
+E           _publish(text, out)                      # whole or absent (CL-232)
+E           ~~~~~~~~^^^^^^^^^^^
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\adaptive_apex\governance\gate_report.py", line 185, in _publish
+E           tmp = _own_temp(out.parent, out.name, directory=False)
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\adaptive_apex\governance\gate_report.py", line 130, in _own_temp
+E           os.close(os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+E                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\adaptive_apex\governance\suite_store_guard.py", line 315, in _hook
+E           _refuse(st, event, path, g, args)
+E           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "C:\Users\info\.claude\jobs\dc7f7aa8\tmp\seal1100\hermetic\r19700101-00174ae\adaptive_apex\governance\suite_store_guard.py", line 293, in _refuse
+E           raise LiveStoreWrite(
+E           ...<2 lines>...
+E               "live-state and keep it read-only (CL-378, suite_store_guard).")
+E       adaptive_apex.governance.suite_store_guard.LiveStoreWrite: open on a live store refused during a test: 'C:\\Users\\info\\.claude\\jobs\\dc7f7aa8\\tmp\\seal1100\\hermetic\\r19700101-00174ae\\artifacts\\.mc_size_verdict_rcl467.json.32736-0.partial'. Give the code a temporary root (tmp_path), or declare the test live-state and keep it read-only (CL-378, suite_store_guard).
+E       
+E       STDOUT=
+
+tests\test_zz_cl1100_probe.py:7: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_zz_cl1100_probe.py::test_probe - AssertionError: rc=1
+1 failed in 2.92s
+

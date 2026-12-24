@@ -1,0 +1,8 @@
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', '-c', "import sys; s...   ^^^^^^^^^^^^^^^\nAttributeError: module \'test_cl1041_privileged_temp_entry\' has no attribute \'_this_account\'\n').returncode
+
+tests\test_cl1100_hermetic_lane.py:105: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1100_hermetic_lane.py::test_plant_an_existing_record_with_the_same_text_writes_nothing_beside_it
+FAILED tests/test_cl1100_hermetic_lane.py::test_plant_an_existing_record_with_other_text_goes_to_scratch_writing_nothing_beside_it
+FAILED tests/test_cl1100_hermetic_lane.py::test_plant_the_account_is_read_from_the_token_with_no_name_in_the_environment
+3 failed, 2 passed in 1.84s

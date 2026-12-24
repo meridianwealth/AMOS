@@ -182,6 +182,13 @@ def _publish(text: str, out: pathlib.Path) -> None:
     replaced is the fallback, which is never worse than before."""
     import time
     from adaptive_apex.runtime.durable_replace import RETRY_DELAYS_S, is_sharing_refusal
+    # F118 / CL-1100 (session A4, 2026-12-24): LOOK BEFORE WRITING. A record that already exists is
+    # refused here, before any temporary is made beside it, so `write_record`'s "nothing is written"
+    # holds for a re-run: before, a `.partial` was written into artifacts/ and removed, and the
+    # sealed suite's store guard refused that write, killing every gate a test ran whose record
+    # existed. The link below still refuses a record made between this look and the link.
+    if os.path.lexists(out):
+        raise FileExistsError(str(out))
     tmp = _own_temp(out.parent, out.name, directory=False)
     try:
         _write_whole(tmp, text)

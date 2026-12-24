@@ -1,0 +1,12 @@
+E         Skipping 134 identical leading characters in diff, use -v to show
+E         - 0002BCB9CB0E10>"}
+E         ?           ^ -
+E         + 0002BCB9CB46E0>"}
+E         ?           ^^
+
+tests\test_cl1149_noop_gate_homes.py:117: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1149_noop_gate_homes.py::test_plant_the_library_readers_resolve_their_stores_in_the_world
+FAILED tests/test_cl1149_noop_gate_homes.py::test_plant_a_partial_renders_the_same_in_two_processes
+FAILED tests/test_cl1149_noop_gate_homes.py::test_plant_an_object_known_only_by_its_address_renders_stably
+3 failed, 2 passed in 5.90s

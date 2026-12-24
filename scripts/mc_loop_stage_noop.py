@@ -140,6 +140,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import functools
 import hashlib
 import importlib.util
 import ipaddress
@@ -148,6 +149,7 @@ import math
 import os
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -203,6 +205,10 @@ ACCUMULATORS = ("done", "pool_ids", "n_next", "cells_run", "_run_by_arm",
                 "_deferred_by_arm", "_quota_pending", "_quota_spent")
 
 
+#: F118 / CL-1149: a memory address inside a rendering (`at 0x...`, `0x...>`), masked by `_stable`
+_ADDRESS = re.compile(r"0x[0-9A-Fa-f]{6,}")
+
+
 def _stable(o: Any) -> str:
     """`json.dumps`'s fallback in `_repr` (F118 / CL-551, session A7, 2026-11-16).
     ~~`str`~~ rendered a function as `<function f at 0x...>`, and the address
@@ -211,7 +217,16 @@ def _stable(o: Any) -> str:
     harness module names, so the module is scaffolding), and nothing else changes."""
     if callable(o) and hasattr(o, "__qualname__"):
         return f"<callable {o.__qualname__}>"   # the module name is the harness's (lb_before/after)
-    return str(o)
+    # F118 / CL-1149 (session A4, 2026-12-24): a `functools.partial` has no `__qualname__`, so the
+    # sweep's `_fold_select`, wrapped in one, rendered as `str(o)` with its closure's address, and the
+    # baseline (the same code twice) DIFFERED on it every night. A partial is named by what it binds:
+    # its function and its arguments, each rendered by this same rule, so a changed binding still differs.
+    if isinstance(o, functools.partial):
+        return (f"<partial {_stable(o.func)} args={json.dumps(o.args, default=_stable)} "
+                f"kw={json.dumps(o.keywords, default=_stable, sort_keys=True)}>")
+    # ...and any other object whose rendering carries an address (a default repr, a repr that embeds a
+    # callable's) has it masked: an address is the process's, never the behaviour's.
+    return _ADDRESS.sub("0x?", str(o))
 
 
 def _repr(value: Any) -> str:
@@ -913,6 +928,24 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     _envfile_saved = _se998.env_file_path
     os.environ.update(WORLD_CREDENTIALS)
     _se998.env_file_path = lambda root_=None, _w=root: _w / _se998.ENV_FILE
+    # F118 / CL-1149 (session A4, 2026-12-24): THE LIBRARY READERS' OWN HOMES. The loop module's
+    # paths are re-pointed above, but two library readers resolve their stores from the tree THEY
+    # sit in, and since the stores left git each read there is an untracked estate read (I5 RED on
+    # 105 of them in the live tree): `hold_selection._HOME` (the dated universe snapshots) and
+    # `aux_feeds.resolve` (each aux feed's live `data/aux` copy). Both are re-pointed: the snapshots
+    # to the world, and the live aux copy to the world's, a feed the world holds no live copy of
+    # falling to its TRACKED original (a versioned input I5 names). A third such reader is not
+    # silenced by this: I5's trace still names its first read.
+    from adaptive_apex.research import hold_selection as _hs1149
+    from adaptive_apex.data_vendors import aux_feeds as _af1149
+    _homes_saved = (_hs1149._HOME, _af1149.resolve)
+    _hs1149._HOME = str(root)
+
+    def _world_aux(root_, name, _w=root, _files=_af1149.FILES):
+        live, frozen = _files[name]
+        p = os.path.join(str(_w), live)
+        return p if os.path.exists(p) else os.path.join(root_, frozen)
+    _af1149.resolve = _world_aux
     _net_arm()
     network: List[str] = []
     # F118 / CL-551: a temporary folder the loop makes (pit_replay's) lands
@@ -945,6 +978,7 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         network = _net_disarm()
         _md894.CACHE = _cache_saved
         _se998.env_file_path = _envfile_saved
+        _hs1149._HOME, _af1149.resolve = _homes_saved          # CL-1149
         for _k, _v in _env_saved.items():
             if _v is None:
                 os.environ.pop(_k, None)
