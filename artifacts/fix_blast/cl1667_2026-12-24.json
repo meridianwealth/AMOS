@@ -1,0 +1,101 @@
+{
+ "after": "1c1fdb557",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4789.7,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 5065.2,
+  "stderr_tail": ""
+ },
+ "after_sha": "1c1fdb557",
+ "appeared": [],
+ "base": "1c1fdb557^",
+ "base_sha": "819bb4a48",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 1c1fdb557",
+ "before_run": {
+  "rc": 0,
+  "seconds": 5763.4,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "scripts/mc_cl796_kill_scope.py",
+  "tests/test_cl1667_kill_gate_world.py"
+ ],
+ "moved": {},
+ "noise": [
+  "ARCH.append_only.launches.jsonl",
+  "HC.governance.assignments.STOPPED_HOLDER.F01-JUDGE-VALIDATION-SET",
+  "HC.governance.assignments.STOPPED_HOLDER.F115-BASKET-PAPER-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F14-VENDOR-FETCH-AND-TIME",
+  "HC.governance.assignments.STOPPED_HOLDER.F157-SERIAL-TEST-UNGATED",
+  "HC.governance.assignments.STOPPED_HOLDER.F174-SWING-OVERLAY-SIZING",
+  "HC.governance.assignments.STOPPED_HOLDER.F196-SIGNAL-DELAY-UNMEASURED",
+  "HC.governance.assignments.STOPPED_HOLDER.F200-MULTI-WRITER-APPEND-CENSUS",
+  "HC.governance.assignments.STOPPED_HOLDER.F207-TRADED-UNIVERSE-ONE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F21-GOVERNANCE-TOOLING",
+  "HC.governance.assignments.STOPPED_HOLDER.F213-PRICEABLE-SPAN",
+  "HC.governance.assignments.STOPPED_HOLDER.F214-CYCLE-STATION-STUBS",
+  "HC.governance.assignments.STOPPED_HOLDER.F231-BREAKTEST-LENS-UNWRITTEN",
+  "HC.governance.assignments.STOPPED_HOLDER.F233-CLOSE-LOCALISATION-COST",
+  "HC.governance.assignments.STOPPED_HOLDER.F24-EVIDENCE-NOT-IN-THE-TREE",
+  "HC.governance.assignments.STOPPED_HOLDER.F257-CLOSE-QUEUE-BACKLOG",
+  "HC.governance.assignments.STOPPED_HOLDER.F260-TURNOVER-TABLE-STALE",
+  "HC.governance.assignments.STOPPED_HOLDER.F276-SWING-HELDOUT-LESSONS",
+  "HC.governance.assignments.STOPPED_HOLDER.F336-CREATION-OFF-TABLE-SOURCE",
+  "HC.governance.assignments.STOPPED_HOLDER.F339-VARIANT-CAP-COUNTS-UNTRIED",
+  "HC.governance.assignments.STOPPED_HOLDER.F347-CLOSE-T-BASE-READING",
+  "HC.governance.assignments.STOPPED_HOLDER.F35-SITTING-RULING-ROUTE",
+  "HC.governance.assignments.STOPPED_HOLDER.F91-SESSION-ACCOUNTABILITY"
+ ],
+ "questions_after": 697,
+ "questions_before": 689,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {
+  "HC.governance.assignments.LEFTOVER_LOST.addendum-2014": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.RELEASED_OPEN.F352-RELEASE-GATE-KEPT-KINDS": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F104-NO-BACKUP": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F106-SEALED-SUITE": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F114-STATED-GAPS-SHAPE": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F120-NIGHTLY-OVER-ITS-LIMIT": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F275-NIGHTLY-STEP-BUDGET": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  },
+  "HC.governance.assignments.STOPPED_HOLDER.F80-CAPTURE-HOLE-BACKFILL": {
+   "after": "SKIPPED",
+   "before": "ABSENT",
+   "why": "coupled to live state, not to the code"
+  }
+ },
+ "vanished": []
+}
