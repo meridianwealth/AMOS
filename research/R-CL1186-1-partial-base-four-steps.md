@@ -233,4 +233,69 @@ NEW item never moves the status) or CL-370's regression definition.
 Nothing broke that could not be made honest; K2 and K4 were dropped as deciders (no sourced number), K2'
 kept advisory.
 
-Step 4 pre-registers the gate (committed alone), then runs it.
+## 9. Step 4: pre-registration (committed alone, before the gate)
+
+**Gate:** `scripts/mc_r_cl1186_1_partial_base.py`, committed ALONE after this section. It prints one JSON
+object to stdout and writes nothing; the results commit saves that output under
+`artifacts/mc_r_cl1186_1/`. Seeds: fixed 1186 and 20261224, plus one fresh 32-bit seed drawn from the OS
+at run time and printed. Every number below is fixed before the gate exists.
+
+**Same path.** Every policy reads the SAME synthetic world through the repo's own
+`adaptive_apex.governance.suite_compare.compare` (no retries, no quarantine). The policies differ only in
+the guard placed in front of that call:
+- **K0** (today): `compare(base_reported, cand_reported)`.
+- **K3'** (recommended): INCOMPLETE when either side's reported distinct ids are fewer than that side's
+  enumerated ids; otherwise K0.
+- **K2(t)**, t in {0, 1, 10}: INCOMPLETE when the base side's reported count is below the base commit's
+  earlier recorded count minus t; otherwise K0.
+- **K4(r)**, r in {0.84, 0.90}: INCOMPLETE when base reported / candidate reported is below r; otherwise K0.
+A verdict of PASS is what a plain adopt takes (`tools/release.py` `cmd_adopt`); anything else refuses it.
+
+**Worlds.** A suite of n items, n in {500, 5,000, 15,000} (chosen a priori to span a small module set to
+our suite's order of magnitude: 21,214 at HEAD). At base every item is GREEN except a blind spot of 1%
+(failed). The candidate is the base plus 10% NEW items (the census's healthy growth ran 3% to 20%,
+section 6.1), all GREEN. A **regression** is one base-GREEN item that fails at the candidate. A
+**truncated** side reports only a fraction f of its items, f in {0.0007, 0.01, 0.5, 0.9, 0.999}, plus a
+cell where it reports all but ONE item; which items go unreported is drawn uniformly (xdist worksteal
+order is not a prefix). The earlier recorded count (K2's reference) equals the base's true count.
+
+Cells, 60 worlds each (chosen a priori, the count R-CL1468-3's gate used):
+- T(side, f, reg): truncated side in {base, candidate}, each f above, regression in {none, in the
+  reported part, in the unreported part}.
+- H-clean: nothing truncated, no regression.
+- H-reg: nothing truncated, one regression.
+- H-drift-minus: healthy, but K2's reference reads ONE more than the base's true count (the +1 the census
+  measured, 12,485 vs 12,484, in the direction that hurts).
+- H-grow: healthy, candidate is the base plus 25% NEW items (base / candidate = 0.80, below the census's
+  healthy low of 0.840, a release that adds many tests).
+- H-ids: healthy, but 2% of a side's enumerated ids differ in spelling from its reported ids with equal
+  counts (section 7 row 6: process variation in parametrised ids).
+
+**Scored per policy and cell:**
+- MISSED: worlds with a regression whose verdict is PASS.
+- UNMEASURED: worlds with a truncated side whose verdict is PASS.
+- REFUSED: healthy worlds (H-*) without a regression whose verdict is not PASS.
+- In H-reg the right verdict is FAIL; in T cells with the regression in the REPORTED part on the candidate
+  side, any non-PASS is right.
+
+**Criteria (all on every seed):**
+- **C1 (K3' green):** MISSED = 0 and UNMEASURED = 0 in every T cell; REFUSED = 0 in H-clean, H-drift-minus,
+  H-grow and H-ids; H-reg reads FAIL in 60 of 60.
+- **C2 (K0 plant red):** K0 UNMEASURED >= 55 of 60 in every T(base, f, none) cell with f >= 0.01, and
+  K0 MISSED >= 55 of 60 in every T(base, f, regression-unreported) cell with f <= 0.5. (Expected: K0 reads
+  PASS on any partial base with GREEN items; 0ba5bb7's own shape is the f = 0.0007 cell.)
+- **C3 (K2 plants):** K2(0) REFUSED >= 55 of 60 in H-drift-minus; K2(10) UNMEASURED >= 55 of 60 in
+  T(base, all-but-one, none) at every n.
+- **C4 (K4 plants):** K4(0.84) and K4(0.90) REFUSED >= 55 of 60 in H-grow; K4(0.84) UNMEASURED >= 55 of 60
+  in T(base, 0.999, none) and T(base, all-but-one, none).
+- **C5 (recorded, not gating):** in T(candidate, f, none) cells, the share K0 reads FAIL and the mean count
+  of its MISSING "regressions", against K3' reading INCOMPLETE.
+
+**Prediction:** C1-C4 hold on all three seeds; K0's UNMEASURED is 60 of 60 in every truncated-base cell; K3'
+is the only policy with zero in all four scored counts.
+
+**What the gate cannot show, stated in advance.** It scores the decision rule on synthetic worlds. It
+does not show that a real side's `--collect-only` enumeration equals what its run would report when the run
+finishes: that rests on section 6.4's plant and section 7 rows 4 to 6. It is owed again at BUILD on the real
+suite, once, if Hussain rules K3': enumeration against a real run's JUnit at the build commit, both counts
+recorded. A mismatch there stops the build.
