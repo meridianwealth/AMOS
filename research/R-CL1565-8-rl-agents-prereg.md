@@ -141,3 +141,29 @@ Records `research/data/R-CL1565-8/planted_rerun_3eb80f116.json`,
 `plants_rerun_3eb80f116.json`. **Planted GREEN** (K1-K5 as the first run; K3 now
 20 cuts, OK). **All three plants RED**: lookahead K3 (positions move at a cut),
 calendar-leak K3, cost-free K4. The real run follows on this gate.
+
+## The real panel measurement, 2026-12-23/24 (A11) — read once, the verdict by the fixed rule (§3)
+
+Gate 3eb80f116 (planted GREEN, plants RED, recorded 3f57e3f82 before this run).
+`--real --run-on 2026-12-23`, live cache, 10 workers. Record
+`artifacts/cl1565_sim7/real_2026-12-23.json`. N = 1,038, none skipped, no PPO
+fallback. Trials counted: QT 1 configuration × 5 seeds on each of 1,038 series; PPO
+1 configuration × 3 seeds × 18 test-year models = 54 models trained, 200,000
+timesteps each.
+
+| arm | mean d (Sharpe vs B) | ρ̄ | DE | se_adj | t_adj | kind means CC / FX / NONUS / US | reading (bar 2.94) | uncorrected 1.645 |
+|---|---|---|---|---|---|---|---|---|
+| QT (tabular, per series) | −0.403 | 0.041 | 43.4 | 0.125 | −3.23 | −0.45 / −0.33 / −0.43 / −0.41 | **WORSE** | below |
+| PPO (pooled, calendar-causal) | −0.001 | 0.068 | 72.0 | 0.166 | −0.01 | −0.52 / −0.14 / +0.12 / +0.13 | **INCONCLUSIVE** | below |
+
+**Seed variance (Henderson et al.):** the median, across series, of the sd of the
+single-seed test Sharpe is **0.30** for QT and **0.16** for PPO. One seed's result
+would have moved by about that much, which is as large as most effects this
+programme has measured.
+
+**Reading.** The survey's expectation held (§4.3). The tabular agent loses to the
+best pre-registered family in every kind of instrument, by about 0.4 Sharpe. The
+pooled deep agent is indistinguishable from it on average. Its kinds split
+(crypto −0.52, US equities +0.13), but its ρ̄ makes the panel too correlated to
+resolve that split. Neither clears the uncorrected bar. **Nothing is recommended
+for admission.**
