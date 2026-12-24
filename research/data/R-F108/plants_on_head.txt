@@ -1,0 +1,27 @@
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_a_forged_pyc_beside_an_untouched_source_fails_verify
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_twin_an_honest_pyc_reads_ok_and_is_counted
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_a_stale_pyc_runs_nowhere_and_is_allowed
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_an_unchecked_hash_pyc_runs_whatever_the_source_says
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_a_checked_hash_pyc_of_the_source_is_honest_and_a_forged_one_differs
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_an_optimised_forgery_differs
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_foreign_tag_rejected_magic_and_orphan_are_counted_not_refused
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_a_junction_is_never_walked_for_bytecode
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_twin_the_pinned_checker_runs_and_its_violations_block
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_an_edited_checker_blocks_instead_of_running
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_an_absent_pinned_checker_blocks
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_twin_with_nothing_pinned_an_absent_checker_still_skips
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_the_checkers_own_pyc_is_never_what_runs
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_release_pin_is_read_from_the_running_releases_stamp
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_charter_reading_and_the_adopt_refusal[none-SAME-False]
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_charter_reading_and_the_adopt_refusal[bridge-MOVED-True]
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_charter_reading_and_the_adopt_refusal[checker-MOVED-True]
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_charter_reading_and_the_adopt_refusal[delete-ABSENT-True]
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_charter_reading_and_the_adopt_refusal[unpinned-UNPINNED-False]
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_the_pin_records_the_charter_commit_and_names_a_file_that_differs_from_it
+FAILED tests/test_f108_charter_pin_and_bytecode.py::test_plant_the_release_gates_suite_runs_with_a_charter_copy
+21 failed, 1 passed in 2.37s
+CL-1355 plant: verify ok = True []
+twin: gate on the real checker = ['I9']
+CL-1243 plant (forged checker pyc): gate = []
+CL-1243 plant (edited checker, no pin exists): gate = []
+CL-1243 plant (absent checker): gate = []

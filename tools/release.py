@@ -38,7 +38,10 @@ THE ACTS, and what each proves.
              records UNRUN; such a release can be adopted only with
              `--interim`, said out loud.)
   verify     the folder still is its stamp: manifest re-hashed, junctions
-             present and pointing at the live tree, the commit's tree agreed.
+             present and pointing at the live tree, the commit's tree agreed,
+             and every cached .pyc the interpreter would run in place of its
+             source equal to a fresh compile of that source (F108 / CL-1355).
+             The charter pin is read and printed (F108 / CL-1243).
   inventory  addendum 717's condition, RUN: each loop started from the
              release under the audit hook for a bounded time; writes into the
              frozen copy, git subprocesses, direct live-tree reads and
@@ -69,6 +72,7 @@ The date is read once, here at the edge, unless `--on` gives it.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import json
 import os
@@ -155,11 +159,44 @@ def run_suite(root: Path, *, python: str) -> dict:
             "tail": text[-1500:]}
 
 
+@contextlib.contextmanager
+def _charter_for_gate(release_root: Path):
+    """F108 / CL-1243: a COPY of the charter the stamp pins, named to every
+    suite the gate runs by `APEX_CHARTER_ROOT` and removed when the gate
+    ends. Before this the export had no charter beside it, the four bridge
+    tests read SKIPPED in every gate, and the repo-to-charter interface was
+    never exercised before an adoption. Yields the record the stamp carries."""
+    import shutil
+    import tempfile
+    st = LR.stamp(release_root) or {}
+    pin = st.get(R.CHARTER_KEY) or {}
+    src = Path(pin.get("root") or R.default_charter_root(st.get("live_root") or REPO))
+    if not (src / R.CHARTER_CHECKER).is_file() and not (src / "bridge" / "serve.py").is_file():
+        yield {"status": "ABSENT", "from": str(src),
+               "note": "no charter to copy: the bridge tests skip and the interface is unexercised"}
+        return
+    dest = Path(tempfile.mkdtemp(prefix="amos-gate-charter-")) / "charter"
+    old = os.environ.get("APEX_CHARTER_ROOT")
+    try:
+        cp = R.charter_copy(src, dest)
+        moved = [rel for rel in R.CHARTER_INTERFACE if pin and (pin.get("files") or {}).get(rel) != cp["files"][rel]]
+        os.environ["APEX_CHARTER_ROOT"] = str(dest)
+        yield {"status": "MOVED" if moved else ("COPIED" if pin else "COPIED-UNPINNED"),
+               "from": str(src), "ran_with": str(dest), "files": cp["files"], "moved_since_pin": moved}
+    finally:
+        if old is None:
+            os.environ.pop("APEX_CHARTER_ROOT", None)
+        else:
+            os.environ["APEX_CHARTER_ROOT"] = old
+        shutil.rmtree(dest.parent, ignore_errors=True)
+
+
 def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
          on: dt.date = None, run_mc: bool = True) -> dict:
     """Ruling 1's gate: no new test failure since the last release AND each
     changed module's simulation gate passing (`adaptive_apex/governance/
-    release_gates.py`, the clause owed by R-CL244-7 and built 2026-10-20)."""
+    release_gates.py`, the clause owed by R-CL244-7 and built 2026-10-20).
+    F108 / CL-1243: run with a copy of the pinned charter (`_charter_for_gate`)."""
     prev_id = LR.release_state(live).get("current")
     prev = LR.stamp(LR.releases_dir(live) / prev_id) if prev_id else None
     if not run_tests:
@@ -174,13 +211,16 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
     try:
         # F137 / CL-537: every estate copy the body makes (the twin, the gates'
         # export, the compared suite's base) is removed when the gate ends
-        with EC.collected(), VP.gate_environment() as genv:
+        with EC.collected(), _charter_for_gate(release_root) as crec, VP.gate_environment() as genv:
             if genv is None:
-                return _gate_body(live, release_root, prev, prev_id, python=python, on=on,
-                                  run_mc=run_mc, vault=None)
-            with VP.pointed_at(Path(genv[VP.ENV])):
-                return _gate_body(live, release_root, prev, prev_id, python=python, on=on,
-                                  run_mc=run_mc, vault=VP.vault_mode(Path(genv[VP.ENV])))
+                g = _gate_body(live, release_root, prev, prev_id, python=python, on=on,
+                               run_mc=run_mc, vault=None)
+            else:
+                with VP.pointed_at(Path(genv[VP.ENV])):
+                    g = _gate_body(live, release_root, prev, prev_id, python=python, on=on,
+                                   run_mc=run_mc, vault=VP.vault_mode(Path(genv[VP.ENV])))
+            g["charter"] = crec
+            return g
     except VP.VaultCopyFailed as exc:
         return {"status": "FAIL", "baseline": prev_id or "self (first release)",
                 "new_failures": [], "note": f"a committed copy of the vault could not be made: {exc}"}
@@ -487,6 +527,17 @@ def _env_refuses(reading) -> str:
     return "; ".join(why)
 
 
+def _charter_refuses(rel: Path) -> str:
+    """F108 / CL-1243: why the charter stops a plain adopt, or ''. A checker
+    or bridge file moved since the build (or a checker gone) is the gate's
+    evidence being about another charter; the emitter's gate blocks every
+    emit on a moved or absent checker the moment the loops restart. A
+    release built before the pin (UNPINNED) is printed and not refused."""
+    cs, csum = R.charter_reading(rel)
+    print(f"  charter: {cs} — {csum}")
+    return f"charter {cs}: {csum}" if cs in ("MOVED", "ABSENT") else ""
+
+
 def _env_during_gate(dest: Path, python: str, g: dict) -> dict:
     """The environment re-read after the gate. A refusing drift turns a PASS
     into INCOMPLETE: the suite and the gates ran on two environments."""
@@ -537,6 +588,19 @@ def _release_env_reading(rel: Path):
     return entry, RE.verify(rel.resolve().parent / entry["root"])
 
 
+def _env_bytecode(rel: Path, entry) -> tuple:
+    """F108 / CL-1355, the release environment's half: F112's clone copies
+    the `.pyc` files RECORD lists unhashed ("copied and counted, not
+    verified"), and the loops' interpreter runs them in place of their
+    sources exactly as in the release folder. (reading or None, refusal or '')."""
+    if not entry:
+        return None, ""
+    bc = R.bytecode_reading(rel.resolve().parent / entry["root"])
+    bad = "; ".join(f"{p}: {w}" for p, w in bc["differs"][:5])
+    return bc, (f"release environment bytecode: {len(bc['differs'])} cached file(s) are not their "
+                f"source ({bad})" if bc["differs"] else "")
+
+
 def cmd_build(a) -> int:
     live = _live()
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
@@ -563,6 +627,11 @@ def cmd_build(a) -> int:
     print(f"  promotion: {promotion['status']} — {why}")
     st = R.export(live, full, dest, on=on)
     print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
+    # F108 / CL-1243: the charter checker and bridge files the loops will run
+    # beside this commit, pinned on the stamp before the gate copies them
+    cpin = R.record_charter(dest, R.default_charter_root(live))
+    print(f"  charter: {str(cpin.get('commit'))[:7]} checker {str(cpin.get('checker'))[:12]}"
+          + (f"; differs from its commit: {cpin['differs_from_commit']}" if cpin.get("differs_from_commit") else ""))
     # F108 (CL-379): the environment the gate is about to measure, recorded
     # BEFORE it runs, and read again after: a gate measured while the
     # interpreter or a locked package moved is not a gate of either one
@@ -606,12 +675,23 @@ def cmd_verify(a) -> int:
     rel = _resolve(a.release)
     v = R.verify(rel)
     entry, rer = _release_env_reading(rel)
-    ok = v.ok and (rer is None or rer.status == "OK")
+    ebc, ebad = _env_bytecode(rel, entry)
+    ok = v.ok and (rer is None or rer.status == "OK") and not ebad
     print(("VERIFIED " if ok else "REFUSED ") + (v.stamp or {}).get("release_id", a.release))
     for r in v.reasons:
         print("  -", r)
     if rer is not None:
         print(f"  release environment {entry['root']}: {rer.status} — {rer.summary()}")
+    # F108 / CL-1355 and CL-1243: what the folder's caches would run, and
+    # whether the charter checker is still the one the build pinned
+    for label, bc in (("bytecode", v.bytecode or {}), ("release environment bytecode", ebc)):
+        if bc is not None:
+            print(f"  {label}: {bc.get('files', 0)} cached files — "
+                  + ", ".join(f"{k} {n}" for k, n in sorted((bc.get('counts') or {}).items()) if n))
+    if ebad:
+        print("  -", ebad)
+    cs, csum = R.charter_reading(rel)
+    print(f"  charter: {cs} — {csum}")
     return 0 if ok else 1
 
 
@@ -870,6 +950,12 @@ def cmd_adopt(a) -> int:
         print(f"  release environment: {rer.status} — {rer.summary()}")
         if rer.status != "OK":
             env_bad = "; ".join(x for x in (env_bad, f"release environment {rer.status}: {rer.summary()}") if x)
+        _, ebad = _env_bytecode(rel, entry)
+        env_bad = "; ".join(x for x in (env_bad, ebad) if x)
+    # F108 / CL-1243: a checker moved since the build blocks every emit the
+    # moment the loops restart; a plain adopt refuses it like a moved package
+    cbad = _charter_refuses(rel)
+    env_bad = "; ".join(x for x in (env_bad, cbad) if x)
     if env_bad and not a.interim:
         raise SystemExit(f"{st.get('release_id')}: environment reads {er.status} "
                          f"({env_bad}); adopt it only with --interim, which names the act "

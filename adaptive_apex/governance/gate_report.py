@@ -1850,6 +1850,9 @@ NON_RECORD_SITES = {
             "update_stamp's temp copy of the stamp beside it under <releases>/<id>, os.replace'd onto the stamp; not under artifacts/",
         'os.replace(tmp, root / STAMP)':
             "the same temp copy landed onto the release's stamp under <releases>/<id>; not under artifacts/",
+        # F108 / CL-1243 (2026-12-24, session A9): charter_copy, read before declaring
+        'shutil.copytree(src, dest / rel, ignore=shutil.ignore_patterns("__pycache__"))':
+            "the charter's bridge/scripts/contract folders copied into the release gate's tempfile.mkdtemp folder (tools/release.py _charter_for_gate, removed when the gate ends; a test's tmp path); never a live store, never under artifacts/",
     },
     # prod-c5's F22 / CL-244 fold apply script (2026-10-17, addendum 790): its
     # one site writes a temp copy of the VAULT register (or of a HEAD copy

@@ -3519,20 +3519,61 @@ def build_l(root: str = REPO, now: Optional[float] = None,
     return {k: v for k, v in obj.items() if v is not None}
 
 
-def _identity_gate(obj: dict, root: str) -> list:
+_PIN_UNREAD = object()
+
+
+def _release_charter_pin():
+    """F108 / CL-1243: the charter pin on the stamp of the release this
+    module runs from, or None (the working tree, or a release built before
+    the pin existed)."""
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        from pathlib import Path as _P
+        st = _LR.stamp(_P(REPO)) or {}
+        return st.get("charter") or None
+    except Exception:                       # noqa: BLE001 - an unread stamp pins nothing
+        return None
+
+
+def _identity_gate(obj: dict, root: str, *, pin=_PIN_UNREAD, charter_root: Optional[str] = None) -> list:
     """Phase 1 (GAP CLOSURE): run the charter's GENERATED invariant checker
     against the candidate emit BEFORE it is written. Violations BLOCK the
     emit and are filed as inbox owner items — never silently repaired.
     Guarded: an absent checker skips (the charter may not carry Phase 1
-    yet); an unevaluable checker is itself reported."""
-    path = os.path.join(CHARTER_ROOT, "scripts", "check_invariants.py")
-    if not os.path.exists(path):
-        return []
+    yet); an unevaluable checker is itself reported.
+
+    F108 / CL-1243 (session A9, 2026-12-24): in a release whose stamp pins
+    the checker (`release.record_charter` at build), the checker runs only
+    when its bytes are the pinned ones; an edited or ABSENT checker blocks
+    the emit with its reason, the gate's own rule for an unevaluable
+    checker. The skip on an absent checker stands only where nothing is
+    pinned. The checker is compiled from the bytes just compared and run in
+    a fresh module, never through the import system, which would run the
+    charter's cached `.pyc` in place of its source (CL-1355's mechanism)."""
+    croot = charter_root or CHARTER_ROOT
+    path = os.path.join(croot, "scripts", "check_invariants.py")
+    if pin is _PIN_UNREAD:
+        pin = _release_charter_pin()
+    pinned = (pin or {}).get("checker")
     try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("_chk_inv", path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+        with open(path, "rb") as fh:
+            source = fh.read()
+    except OSError:
+        if pinned:
+            return [f"identity gate checker ABSENT at {path}: the release pinned blob "
+                    f"{pinned[:12]} — blocking on the side of caution"]
+        return []
+    if pinned:
+        from adaptive_apex.governance.release import blob_id
+        now = blob_id(source)
+        if now != pinned:
+            return [f"identity gate checker at {path} is blob {now[:12]}, not the {pinned[:12]} "
+                    "the release pinned — blocking on the side of caution"]
+    try:
+        import types
+        mod = types.ModuleType("_chk_inv")
+        mod.__file__ = path
+        exec(compile(source, path, "exec", dont_inherit=True), mod.__dict__)
         # record_seq=False: the gate inspects a candidate that may be
         # retried; only the charter-side checker advances the seq memo.
         return mod.check(obj, record_seq=False)

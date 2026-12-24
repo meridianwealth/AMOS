@@ -317,6 +317,8 @@ class Verdict:
     ok: bool
     reasons: List[str] = field(default_factory=list)
     stamp: Optional[dict] = None
+    #: F108 / CL-1355: `bytecode_reading` of the folder
+    bytecode: Optional[dict] = None
 
 
 def verify(root, *, against_commit: bool = True) -> Verdict:
@@ -353,7 +355,12 @@ def verify(root, *, against_commit: bool = True) -> Verdict:
                 reasons.append(f"against commit {st['commit'][:7]}: {tc.summary()}")
         except Exception as exc:
             reasons.append(f"commit check NOT RUN: {type(exc).__name__}: {str(exc)[:120]}")
-    return Verdict(not reasons, reasons, st)
+    # F108 / CL-1355: the manifest skips `__pycache__`; the interpreter does
+    # not. A pyc it would run instead of its source must BE that source.
+    bc = bytecode_reading(root)
+    for rel, why in bc["differs"]:
+        reasons.append(f"bytecode {rel}: {why}")
+    return Verdict(not reasons, reasons, st, bc)
 
 
 def update_stamp(root, **fields) -> dict:
@@ -519,6 +526,227 @@ def environment_reading(root, python: Optional[str] = None, *, now: Optional[dic
             r.reason = f"the running environment could not be read: {str(exc)[:200]}"
             return r
     return E.compare(rec, now, lock=lock)
+
+
+# ------------------------------------------------------------ bytecode
+# F108 / CL-1355 (session A9, 2026-12-24). THE GAP, NAMED BEFORE THE BUILD
+# (R3): the manifest skips every `__pycache__` (`_walk_files`, so a cache a
+# hand run leaves does not change the identity), and CPython runs a cached
+# .pyc INSTEAD of compiling its source whenever the pyc's header says it is
+# current (`importlib._bootstrap_external.SourceLoader.get_code`, read
+# 2026-12-24 on 3.14). So `verify` read OK over a planted pyc beside an
+# untouched source (the audit's plant, W11.02). The identity still excludes
+# the cache; what is new is that every pyc the interpreter WOULD load is
+# decoded and compared with a fresh compile of the source beside it, and one
+# that is not that compile fails `verify`. A pyc the loader would reject
+# (stale header, another interpreter's tag or magic, no source) runs nowhere
+# and is counted, not refused: a cache is allowed to exist, not to lie.
+#: what each class means; only DIFFERS refuses
+BYTECODE_CLASSES = {
+    "HONEST": "loaded in place of its source, and equal to a fresh compile of it",
+    "DIFFERS": "loaded in place of its source, and NOT what the source compiles to",
+    "STALE": "its header does not match its source, so the loader recompiles the source",
+    "FOREIGN": "another interpreter's cache tag: this interpreter never reads it",
+    "REJECTED": "the wrong magic or flags: the loader discards it and compiles the source",
+    "ORPHAN": "no source beside its __pycache__: a cached file is never imported sourceless",
+}
+
+
+def _pyc_parts(name: str) -> Optional[Tuple[str, str, int]]:
+    """`stem.tag[.opt-N].pyc` -> (stem, tag, N); None for any other name."""
+    if not name.endswith(".pyc"):
+        return None
+    bits = name[:-4].split(".")
+    opt = 0
+    if len(bits) >= 3 and bits[-1].startswith("opt-") and bits[-1][4:].isdigit():
+        opt = int(bits[-1][4:])
+        bits = bits[:-1]
+    if len(bits) < 2:
+        return None
+    return ".".join(bits[:-1]), bits[-1], opt
+
+
+def classify_pyc(pyc: Path, *, tag: Optional[str] = None, magic: Optional[bytes] = None,
+                 check_hash_based: Optional[str] = None) -> Tuple[str, str]:
+    """(class, why) for one file under a `__pycache__`, read the way this
+    interpreter's SourceLoader reads it. `tag`, `magic` and the
+    `--check-hash-based-pycs` mode are injectable; they default to this
+    interpreter's own."""
+    import importlib.util
+    import marshal
+    import sys
+    tag = tag or sys.implementation.cache_tag
+    magic = magic or importlib.util.MAGIC_NUMBER
+    if check_hash_based is None:
+        import _imp
+        check_hash_based = getattr(_imp, "check_hash_based_pycs", "default")
+    parts = _pyc_parts(pyc.name)
+    if parts is None:
+        return "ORPHAN", "not a cache file name"
+    stem, ptag, opt = parts
+    if ptag != tag:
+        return "FOREIGN", f"tag {ptag}"
+    src = pyc.parent.parent / (stem + ".py")
+    if not src.is_file():
+        return "ORPHAN", f"no {src.name}"
+    data = pyc.read_bytes()
+    if len(data) < 16 or data[:4] != magic:
+        return "REJECTED", "magic"
+    flags = int.from_bytes(data[4:8], "little")
+    if flags & ~0b11:
+        return "REJECTED", f"flags {flags}"
+    source = src.read_bytes()
+    if flags & 0b1:                                     # PEP 552 hash-based
+        checked = bool(flags & 0b10)
+        if check_hash_based != "never" and (checked or check_hash_based == "always"):
+            if data[8:16] != importlib.util.source_hash(source):
+                return "STALE", "source hash differs"
+        how = "checked hash" if checked else "UNCHECKED hash (loaded whatever the source says)"
+    else:
+        st = src.stat()
+        if (int.from_bytes(data[8:12], "little") != (int(st.st_mtime) & 0xFFFFFFFF)
+                or int.from_bytes(data[12:16], "little") != (st.st_size & 0xFFFFFFFF)):
+            return "STALE", "timestamp header differs from the source's mtime and size"
+        how = "timestamp header matches"
+    try:
+        cached = marshal.loads(data[16:])
+    except Exception as exc:                            # noqa: BLE001 - it is the finding
+        return "DIFFERS", f"{how}; does not unmarshal: {type(exc).__name__}"
+    try:
+        fresh = compile(source, str(src), "exec", dont_inherit=True, optimize=opt)
+    except SyntaxError as exc:
+        return "DIFFERS", f"{how}; the source does not compile ({exc.msg}) yet a pyc would run"
+    if cached != fresh:
+        return "DIFFERS", f"{how}; code differs from a fresh compile of {src.name} (opt {opt})"
+    return "HONEST", how
+
+
+def bytecode_reading(root, *, tag: Optional[str] = None, magic: Optional[bytes] = None) -> dict:
+    """Every file under every `__pycache__` of `root`, never through a
+    junction, classed by `classify_pyc`. {"counts": {class: n}, "differs":
+    [(relpath, why)], "files": n}."""
+    root = Path(os.path.abspath(str(root)))
+    counts = {k: 0 for k in BYTECODE_CLASSES}
+    differs: List[Tuple[str, str]] = []
+    n = 0
+    for dirpath, dirnames, filenames in os.walk(root):
+        d = Path(dirpath)
+        dirnames[:] = [x for x in dirnames if not _is_junction(d / x)]
+        if d.name != "__pycache__":
+            continue
+        for name in sorted(filenames):
+            p = d / name
+            n += 1
+            try:
+                cls, why = classify_pyc(p, tag=tag, magic=magic)
+            except OSError as exc:
+                cls, why = "DIFFERS", f"unreadable: {exc}"
+            counts[cls] += 1
+            if cls == "DIFFERS":
+                differs.append((p.relative_to(root).as_posix(), why))
+    return {"files": n, "counts": counts, "differs": differs}
+
+
+# ------------------------------------------------------------ charter pin
+# F108 / CL-1243 (session A9, 2026-12-24). THE GAP (R3): the loops'
+# `l_emitter._identity_gate` loads and runs the charter's
+# `scripts/check_invariants.py` from the sibling charter working tree on every
+# emit; no release recorded which checker that was, and an absent one turned
+# the gate off without a word. The stamp now carries the checker the build
+# saw (its git blob id, the charter's commit, whether the file differs from
+# that commit) and the bridge interface files' blob ids; the emitter runs the
+# checker only when its bytes are the pinned ones. Kept on the stamp,
+# outside the manifest, like the environment: the charter is not this
+# repository's commit.
+CHARTER_KEY = "charter"
+CHARTER_CHECKER = "scripts/check_invariants.py"
+#: the files the repo-to-charter interface runs: the gate, the bridge that
+#: serves the page and takes inputs, the validator it imports, the schema
+CHARTER_INTERFACE = (CHARTER_CHECKER, "bridge/serve.py", "scripts/check_contract.py",
+                     "contract/inputs.schema.json")
+
+
+def charter_pin(charter_root) -> dict:
+    """What the charter at `charter_root` is now: its commit (or None where
+    git cannot answer), and each interface file's git blob id or None when
+    absent, and which of them differ from that commit."""
+    charter_root = Path(os.path.abspath(str(charter_root)))
+    files: Dict[str, Optional[str]] = {}
+    for rel in CHARTER_INTERFACE:
+        p = charter_root / rel
+        files[rel] = blob_id(p.read_bytes()) if p.is_file() else None
+    commit, dirty, err = None, [], None
+    try:
+        commit = _git(charter_root, "rev-parse", "HEAD").strip()
+        # git's own reading (its eol filters applied): a raw blob of a CRLF
+        # checkout never equals the LF blob the commit holds; no index refresh
+        # is written into the charter's .git (`--no-optional-locks`)
+        out = _git(charter_root, "--no-optional-locks", "status", "--porcelain", "--", *CHARTER_INTERFACE)
+        dirty = sorted({ln[3:].strip().strip('"') for ln in out.splitlines() if ln.strip()})
+    except Exception as exc:                            # noqa: BLE001 - recorded
+        err = f"{type(exc).__name__}: {str(exc)[:160]}"
+    return {"root": str(charter_root), "commit": commit, "files": files,
+            "checker": files[CHARTER_CHECKER], "differs_from_commit": dirty,
+            "git_error": err}
+
+
+#: what a gate's copy of the charter carries: the interface's folders, never
+#: `state/` (the live page and its ledgers) and never a `__pycache__`
+CHARTER_COPY_DIRS = ("bridge", "scripts", "contract")
+
+
+def default_charter_root(live) -> Path:
+    """Where the loops look for the charter: `APEX_CHARTER_ROOT`, else the
+    sibling of the live tree (`l_emitter._charter_root_default`'s rule)."""
+    env = os.environ.get("APEX_CHARTER_ROOT")
+    if env:
+        return Path(env)
+    return Path(os.path.abspath(str(live))).parent / "apex_wiring_charter_v41" / "charter"
+
+
+def charter_copy(charter_root, dest) -> dict:
+    """Copy the charter's interface folders into `dest` (which must not
+    exist) with an empty `state/`, so a gate's suite exercises the bridge and
+    the checker without a writer on the live page. Returns the copy's pin."""
+    charter_root = Path(os.path.abspath(str(charter_root)))
+    dest = Path(os.path.abspath(str(dest)))
+    dest.mkdir(parents=True)
+    for rel in CHARTER_COPY_DIRS:
+        src = charter_root / rel
+        if src.is_dir():
+            shutil.copytree(src, dest / rel, ignore=shutil.ignore_patterns("__pycache__"))
+    (dest / "state").mkdir()
+    files = {}
+    for rel in CHARTER_INTERFACE:
+        p = dest / rel
+        files[rel] = blob_id(p.read_bytes()) if p.is_file() else None
+    return {"root": str(dest), "from": str(charter_root), "files": files,
+            "checker": files[CHARTER_CHECKER]}
+
+
+def record_charter(root, charter_root) -> dict:
+    pin = charter_pin(charter_root)
+    update_stamp(root, **{CHARTER_KEY: pin})
+    return pin
+
+
+def charter_reading(root, charter_root=None) -> Tuple[str, str]:
+    """(status, summary): the pin on the stamp against the charter now.
+    UNPINNED (no pin: a release built before CL-1243), SAME, MOVED (an
+    interface file's bytes changed; the emitter's gate blocks when it is the
+    checker), ABSENT (the pinned checker is gone)."""
+    st = LR.stamp(Path(root)) or {}
+    pin = st.get(CHARTER_KEY)
+    if not pin:
+        return "UNPINNED", "the stamp pins no charter (built before CL-1243)"
+    now = charter_pin(charter_root or pin.get("root"))
+    if pin.get("checker") and now["checker"] is None:
+        return "ABSENT", f"{CHARTER_CHECKER} is gone from {now['root']}: every emit is blocked"
+    moved = [rel for rel in CHARTER_INTERFACE if (pin.get("files") or {}).get(rel) != now["files"][rel]]
+    if moved:
+        gate = " (the checker: every emit is blocked)" if CHARTER_CHECKER in moved else ""
+        return "MOVED", f"changed since the build: {', '.join(moved)}{gate}"
+    return "SAME", f"charter {str(pin.get('commit'))[:7]}: {len(CHARTER_INTERFACE)} interface files as pinned"
 
 
 def list_releases(live) -> List[Tuple[str, dict]]:

@@ -18,7 +18,8 @@ implementation), and the same interpreter against the committed
 `requirements.lock` the RELEASE carries (`environment.lock_reading`). AMBER when the release
 recorded nothing (the live loops run on an environment nobody wrote down), or
 when the interpreter or a LOCKED distribution moved, or when the lock is
-broken; GREEN otherwise, naming any drift outside the lock; SKIPPED when no
+broken, or (F108 / CL-1355) when a cached .pyc the interpreter would run in
+the release folder or the release's environment is not its source; GREEN otherwise, naming any drift outside the lock; SKIPPED when no
 release is current; ERROR when the interpreter cannot be asked.
 
 WHAT IT DOES NOT DO. It refuses and restarts nothing and installs nothing. It
@@ -30,6 +31,7 @@ adopts it.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Optional, Tuple
 
 from .ledger import CheckReceipt
@@ -45,9 +47,10 @@ def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
 
 
 def reading_for(live: str, *, python: Optional[str] = None, now: Optional[dict] = None,
-                lock_path: Optional[str] = None) -> Tuple[str, str, str]:
+                lock_path: Optional[str] = None, bytecode=None) -> Tuple[str, str, str]:
     """(outcome, inputs note, detail) for the live tree `live`. `python`,
-    `now` (a snapshot) and `lock_path` are injectable for tests and gates."""
+    `now` (a snapshot), `lock_path` and `bytecode` (a folder -> reading
+    function, F108 / CL-1355) are injectable for tests and gates."""
     from adaptive_apex.governance import environment as E
     from adaptive_apex.governance import live_root as LR
     from adaptive_apex.governance import release as R
@@ -84,6 +87,26 @@ def reading_for(live: str, *, python: Optional[str] = None, now: Optional[dict] 
         bad.append("the interpreter or a locked distribution moved since the release was gated")
     if lr.status != E.HELD:
         bad.append(f"the lock reads {lr.status}")
+    # F108 / CL-1355: between adoptions nothing re-read the cached bytecode the
+    # loops' interpreter runs in place of its sources; `tools/release.py
+    # verify` reads it only when someone runs it. Here, each night: the
+    # release folder and the release's own environment (`release_env`), by
+    # the release tool's one reader. A cached file that is not its source is
+    # AMBER, never a refusal (this question refuses nothing).
+    from adaptive_apex.governance import release_env as RE
+    roots = [("release", root)]
+    entry = st.get(RE.STAMP_KEY)
+    if entry and entry.get("root"):
+        roots.append(("release environment", root.resolve().parent / entry["root"]))
+    for label, where in roots:
+        if not Path(where).is_dir():
+            continue
+        bc = bytecode(where) if bytecode is not None else R.bytecode_reading(where)
+        counts = ", ".join(f"{k} {n}" for k, n in sorted(bc["counts"].items()) if n) or "none"
+        parts.append(f"{label} bytecode: {bc['files']} cached files ({counts})")
+        if bc["differs"]:
+            bad.append(f"{len(bc['differs'])} cached file(s) in the {label} are not their source: "
+                       + "; ".join(f"{p}: {w}" for p, w in bc["differs"][:3]))
     outcome = "AMBER" if bad else "GREEN"
     detail = ("; ".join(bad) + " || " if bad else "") + " || ".join(parts)
     return outcome, note, detail

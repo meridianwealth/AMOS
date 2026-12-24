@@ -1,0 +1,5 @@
+VERIFIED r20261207-0ba5bb7
+  release environment _env/d444991f2ac3817a: OK — 6343 hashed files as built
+  bytecode: 383 cached files — HONEST 382, ORPHAN 1
+  release environment bytecode: 3660 cached files — HONEST 868, STALE 2792
+  charter: UNPINNED — the stamp pins no charter (built before CL-1243)

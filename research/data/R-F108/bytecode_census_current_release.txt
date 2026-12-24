@@ -1,0 +1,21 @@
+{"files": 383, "counts": {"HONEST": 382, "DIFFERS": 0, "STALE": 0, "FOREIGN": 0, "REJECTED": 0, "ORPHAN": 1}, "differs": [], "seconds": 2.7}
+ORPHAN not a cache file name adaptive_apex\data_vendors\__pycache__\split_records.cpython-314.pyc.1906049811280
+[('2026-12-08', 17), ('2026-12-09', 146), ('2026-12-10', 37), ('2026-12-11', 1), ('2026-12-14', 38), ('2026-12-15', 21), ('2026-12-16', 58), ('2026-12-17', 2), ('2026-12-24', 63)]
+check_contract.cpython-313.pyc ('FOREIGN', 'tag cpython-313')
+check_contract.cpython-314.pyc ('HONEST', 'timestamp header matches')
+check_invariants.cpython-314.pyc ('HONEST', 'timestamp header matches')
+{
+ "root": "C:\\dev\\AdaptiveApex\\apex_wiring_charter_v41\\charter",
+ "commit": "1a6a2d1e18283928532f5ab6ab54ebceb1e7a9fd",
+ "files": {
+  "scripts/check_invariants.py": "12cd517fd1ccfe82a60b0330917691fdae2f94d2",
+  "bridge/serve.py": "09608b50c124b8e132d7ece4439d28dbd1a1196d",
+  "scripts/check_contract.py": "f356e11b34216dc50ab14707feaf7748698f80d5",
+  "contract/inputs.schema.json": "d6d3cf206b152b5563b12f11281071ae8dc5a2bd"
+ },
+ "checker": "12cd517fd1ccfe82a60b0330917691fdae2f94d2",
+ "differs_from_commit": [
+  "scripts/check_contract.py"
+ ],
+ "git_error": null
+}
