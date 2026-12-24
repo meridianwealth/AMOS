@@ -299,3 +299,24 @@ does not show that a real side's `--collect-only` enumeration equals what its ru
 finishes: that rests on section 6.4's plant and section 7 rows 4 to 6. It is owed again at BUILD on the real
 suite, once, if Hussain rules K3': enumeration against a real run's JUnit at the build commit, both counts
 recorded. A mismatch there stops the build.
+
+## 10. Step 4: results, round 1 (gate b692eb52 against the pre-registration ad77b7f0)
+
+`py -3.14 scripts/mc_r_cl1186_1_partial_base.py`, seeds 1186, 20261224 and fresh 1744084481; record
+`artifacts/mc_r_cl1186_1/round1_b692eb52.json`. **Verdict: RED** on all three seeds: C3 and C4 hold, and
+C1 and C2 each fail in exactly ONE cell, the same cell on every seed. Every other cell meets its criteria.
+
+- **C1 fails in T(base, 0.999, none) at n = 500:** K3' reads PASS in 60 of 60 worlds, which are scored as
+  UNMEASURED. The cause is a defect in the gate, not in K3'. `round(0.999 x 500)` is 500, so no item was
+  left unreported, and the world was scored as truncated only because its CELL said so. The truth label
+  came from the cell's name, not from the world: the HINDSIGHT-LABEL item of section 8.3, broken in the
+  gate itself. K3' read those sides as complete because they were.
+- **C2 fails in T(base, 0.0007, unreported) at n = 500:** K0 MISSED is 0 of 60. `round(0.0007 x 500)` is 0,
+  so the base reported nothing, and `compare`'s own empty-base guard reads NONE, never PASS. The
+  plant's expected value was wrong for a base with no items. K0 does not see the regression there either;
+  it refuses for a different reason.
+
+Neither failure touches a cell where a side was really truncated. Across those cells, K3' has MISSED = 0
+and UNMEASURED = 0 on every seed, and K0 reads PASS on every partial base that had GREEN items. Round 1 is
+recorded RED as run. It is not re-scored, and its criteria are not edited. Round 2 (section 9.1) amends
+the pre-registration in its own commit, before the corrected gate exists.
