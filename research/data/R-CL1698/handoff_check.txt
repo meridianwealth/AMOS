@@ -1,0 +1,8 @@
+HANDOFF CHECK F292-EVIDENCE-EXPIRY-TEXT-TIME (session A1, HEAD 2b6007251): FAIL
+  ok  R  every row folded
+  ok  B  board DONE
+  BAD T  172 test file(s) selected, NOT RUN
+  ok  A  addendum 2083, 4 cited commit(s) at HEAD
+  ok  L  3 line(s), each tagged
+  ok  H  report received 2026-12-25
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F292-EVIDENCE-EXPIRY-TEXT-TIME registered 2 test(s), each performed

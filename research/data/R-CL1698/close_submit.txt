@@ -1,0 +1,4 @@
+WAIT: 190 close(s) start before this one; 2 running of 2 slots.
+  over the last 7 days the queue ended 6.6 closes a day and took 31.6 a day; a close that ended waited 517 h from submit, at the median.
+  the oldest close still waiting was submitted 22.3 days ago.
+  at that rate its verdict is about 29.4 days away. That is the recent rate applied to the depth, NOT a promise: deaths, cancels, stale skips and the rate's own drift move it.
