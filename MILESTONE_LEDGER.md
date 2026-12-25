@@ -136601,3 +136601,56 @@ FILES.
 - Records: `artifacts/R-CL1224/` (gate records) and `research/data/R-F285/` (measurements, plants, focused runs, safe_commit outputs).
 - The fold: `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`.
 - Vault `05-build/open-items.md` (the five rows FIXED, be855ab3) and `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2071 — CL-1285 BUILT: a register row's FIXED now has a REACH against the code the standing loops run, derived from git ancestry of its cited commits against the adopted release; 322 of 1,091 FIXED rows cite only builds r20261207-0ba5bb7 lacks (F295, session A2, worktree wt-A2; 2026-12-24)
+
+*Session A2, worktree wt-A2. Dispatched from batch B-2026-12-24a. Base 818a4124c.*
+
+**THE GAP (R3).** A row's Status moves to FIXED when its build lands on the working line. The standing loops run the ADOPTED release (`releases/current`, CL-244), which is exported from an earlier commit and adopted later, by Hussain's act. Nothing recorded, per row, whether the build a row cites is an ancestor of that release. So FIXED meant "on the line", and every reader of the register read it as "in effect". No Status field, reader or digest line said otherwise.
+
+**WHAT IS BUILT** (5fc4127e1).
+- `adaptive_apex/governance/fix_adoption.py` gives every finished row (Status not reading OPEN) a reach. The reach comes from git ancestry and is never hand-entered. It is one of:
+  - LIVE: every cited code commit is in the release.
+  - NOT_ADOPTED.
+  - PARTLY.
+  - OFF_LINE: on no line the live tree holds, which is what a squash or cherry-pick produces.
+  - UNCITED: no repo commit is cited. Unproven, so never LIVE.
+- A cited commit that changes only research/, artifacts/, tests/ or Markdown is set aside as a record. Without this, CL-990's research commit made a live fix read PARTLY.
+- For a row not yet live, it names the newest BUILT, unadopted release holding every outside commit.
+- Cost: three rev-lists, one cat-file batch and one `git log --stdin`. 5.9 s on the live tree.
+- `scripts/fix_adoption.py` prints the census, `--row CL-n` for one row, and `--json` through `gate_report.write_record`.
+- `alerts/rules.py` `digest` carries the counts as one daily line. It is never a page. An unreadable census prints one UNREAD line, never a count.
+- One dated pointer is appended to POINTERS.md.
+
+**WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE.** It tells the adopter what an adoption buys: which built release would make how many fixes live. And it sets aside record-only commits, so a cited note can neither hide a live fix nor stand in for one.
+
+**WHAT IT DELIBERATELY DOES NOT DO.**
+- It writes no Status cell and adds no Status word. Reach changes by an adoption act, not a row edit, so a stored word would go stale at the next adoption.
+- It changes no dispatch reader. A not-adopted FIXED row is finished work waiting on adoption, and reading it OPEN would hand it to a builder again. `tests/test_cl1285_fix_adoption.py` pins `red_routing.row_reads_open`.
+
+**MEASURED ON THE LIVE STORES** (`research/data/R-CL1285/`). Adopted r20261207-0ba5bb7 (adopted 2026-12-08, addendum 1651), line 818a4124c, 3,030 commits between them.
+- Of 1,091 FIXED rows: 596 LIVE, 322 NOT_ADOPTED, 67 PARTLY, 0 OFF_LINE, 106 UNCITED.
+- Other finished words: 66 not adopted, 18 partly.
+- The built, unadopted r20261223-7f9cd1f would make 281 live. 192 wait on a release not yet built.
+- The audit's ten rows (R12, 2026-12-09) agree 10 of 10 on live versus not live.
+- False-LIVE screen: of the 306 FIXED rows dated after the 2026-12-08 adoption, 0 read LIVE.
+
+**RESEARCH.** `research/R-CL1285-fixed-not-adopted.md`.
+- The literature leg (GitLab, GitHub, Jira, DORA, git docs, and the Scrum Guide arguing the other way) was read only in WebFetch fragments. Under addendum 1833 it is therefore **NOT USED**, and declared `Graded leg: none read in full`.
+- The build rests on the code, the vault and the measurement.
+- Simulation leg: the planted run. No figure, threshold or policy moves.
+
+**PROOF.**
+- `tests/test_cl1285_fix_adoption.py`: 15 collected. Collection is RED on HEAD 818a4124c, where the module is absent (`plants_on_head.txt`). 15 passed on the build.
+- Focused set (`tools/suite_time.py focused --run`, the 4 code paths): 915 collected, 914 passed, 1 skipped (`focused.txt`). Live lane: 3 collected, 3 passed.
+- `tests/test_claude_md_makes_no_stale_claims.py` passed.
+- Fold c07fc308f: `tests/test_one_register.py` 20 collected before and after, 20 passed.
+- `scripts/fix_blast.py --commit 5fc4127e1`: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (`artifacts/fix_blast/2026-12-24_10d039ce-5fc4127e.json`, `research/data/R-CL1285/fix_blast.txt`).
+
+**VAULT.** a1d6678: the CL-1285 Status cell reads FIXED, with Residual: none. It was landed by the HEAD-plus-mine blob route, after A6's whole-file claim was released.
+
+RULINGS: none yet. None raised: every choice here is inside the delegation interval (no money, venue, universe or compliance; no amendment; no register rewrite; no new number in a decision path, since `NAMED_MAX` sets only how many ids a digest line prints). Adoption of r20261223-7f9cd1f, which this census says would make 281 fixes live, stays Hussain's act (CL-244). It is reported, not asked.
+
+LEFTOVERS: none
+
+FILES. `adaptive_apex/governance/fix_adoption.py`, `scripts/fix_adoption.py`, `adaptive_apex/alerts/rules.py` (`digest`), `tests/test_cl1285_fix_adoption.py`, `research/R-CL1285-fixed-not-adopted.md`, `research/data/R-CL1285/`, `POINTERS.md` (one dated pointer), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold), `MILESTONE_LEDGER.md` (this addendum).

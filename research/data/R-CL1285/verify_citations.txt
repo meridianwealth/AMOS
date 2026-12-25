@@ -1,0 +1,31 @@
+
+Addendum 2071 — VERIFIED
+  ## Addendum 2071 — CL-1285 BUILT: a register row's FIXED now has a REACH against the code the standi
+  code files named (7):
+      adaptive_apex/governance/fix_adoption.py
+      scripts/fix_adoption.py
+      adaptive_apex/alerts/rules.py
+      tests/test_cl1285_fix_adoption.py
+      tests/test_claude_md_makes_no_stale_claims.py
+      tests/test_one_register.py
+      adaptive_apex/governance/id_registry.py
+  quoted spans considered: 23
+  VERIFIED (11):
+      adaptive_apex/governance/fix_adoption.py
+        releases/current
+      scripts/fix_adoption.py
+        adaptive_apex/governance/fix_adoption.py
+      adaptive_apex/governance/fix_adoption.py
+        git log --stdin
+      scripts/fix_adoption.py
+        scripts/fix_adoption.py
+      adaptive_apex/governance/id_registry.py
+        gate_report.write_record
+      adaptive_apex/governance/fix_adoption.py
+        alerts/rules.py
+      adaptive_apex/governance/fix_adoption.py
+        tests/test_cl1285_fix_adoption.py
+      adaptive_apex/governance/fix_adoption.py
+        red_routing.row_reads_open
+  R-24 (c) LEGS (reported, not gating — CL-322):
+    research/R-CL1285-fixed-not-adopted.md: no graded (A/B) source row
