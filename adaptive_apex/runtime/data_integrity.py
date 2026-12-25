@@ -182,31 +182,48 @@ class DataIntegrityGate:
         hypothetical. Caught by `test_a_wider_spread_on_the_event_does_not_
         change_the_resolved_cost` failing for the wrong reason, which is the
         only reason it was found.
+
+        **The reading is a UTC instant, never host-local (F292 / CL-1698).**
+        This read a naive or date-only `ts` with `fromisoformat(...)
+        .timestamp()`, which places a value with no offset in the HOST's zone:
+        on a GMT host a July bar sat 3600 s early and a December bar did not,
+        and the reading moved if the machine's zone setting did. Its date-only
+        fallback was dead, because `fromisoformat` accepts a bare date; the
+        only values that reached it were numeric TEXT, read as `toordinal() *
+        86400` (about 6.39e10 for '1767000000.5', so under a clock any such
+        bar was future-stamped). The pipeline hands the same `ts`
+        to the evidence ledger, which since CL-1245 refused what this gate
+        read. One reader now serves both: `evidence_instant`. So:
+
+          * a finite number is epoch SECONDS, as before (Kraken, replay);
+          * ISO text WITH an offset, 'Z' included, and an aware `datetime`,
+            are their instant;
+          * a DATE-ONLY value is 00:00 UTC of its day, the rule
+            `series/provenance._timestamp_seconds` and `evidence_instant`
+            already carry, and the one the breadth replay applies;
+          * a naive time, numeric text, a bool, NaN and inf name no instant,
+            so None, which the gate reports as FIELD_MALFORMED. Numeric text
+            is refused, not read as seconds: its unit is undeclared (venue
+            fields come in both seconds and milliseconds; connectors convert
+            them to a number first, as `contracts/origin_time.stamp` does).
+
+        Tests: tests/test_cl1698_gate_instant_reading.py.
         """
-        if ts is None:
+        from adaptive_apex.runtime.evidence_ledger import (
+            EvidenceInstantInvalid, evidence_instant)
+        if ts is None or isinstance(ts, bool):
             return None
         if isinstance(ts, (int, float)):
             # F286 / CL-1282: NaN and inf are not instants. NaN failed every
             # comparison and passed; inf became the stream's position and
-            # every later true bar read FROZEN against it.
+            # every later true bar read FROZEN against it. A finite number is
+            # returned as it is, never through `datetime`: that would round to
+            # microseconds and, on Windows, fail on any value `fromtimestamp`
+            # cannot represent, which HEAD read as the number it is.
             return float(ts) if math.isfinite(ts) else None
-        if not isinstance(ts, str):
-            return None
-        text = ts.strip()
         try:
-            # `fromisoformat` handles "Z" from Python 3.11 onward; the replace
-            # keeps older interpreters working rather than silently returning
-            # None and reporting a malformed field that is perfectly good.
-            return _dt.datetime.fromisoformat(
-                text.replace("Z", "+00:00")).timestamp()
-        except ValueError:
-            pass
-        try:
-            # Date-only strings are legitimate on a daily feed. Falling back
-            # to the date parser keeps them comparable, at day resolution,
-            # which is the resolution they actually carry.
-            return float(as_of_date(text).toordinal() * 86400)
-        except Exception:
+            return evidence_instant(ts, field_name="ts").timestamp()
+        except EvidenceInstantInvalid:
             return None
 
     def _required_for(self, market_event: dict) -> tuple:

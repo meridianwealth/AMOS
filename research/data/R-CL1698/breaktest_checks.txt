@@ -1,0 +1,14 @@
+1/3 agreement over a varied world: 58824 cases, gate wrong vs oracle 0, gate != evidence_instant 0
+4 obvious fix: naive-as-UTC reads '2026-07-01T08:00:00' as 1782892800.0, evidence_instant -> None: the two pipeline readers disagree again (True)
+7 fromisoformat(...).timestamp() in adaptive_apex: 3
+    adaptive_apex\governance\hook_liveness.py:299
+    adaptive_apex\governance\red_cause_probe.py:417
+    adaptive_apex\governance\stall_reader.py:229
+7 ._epoch( callers outside data_integrity.py: 7
+    adaptive_apex\alerts\rules.py:1081
+    adaptive_apex\runtime\live_bot.py:1293
+    adaptive_apex\runtime\live_bot.py:1230
+    adaptive_apex\runtime\live_bot.py:2280
+    adaptive_apex\runtime\live_bot.py:619
+    adaptive_apex\runtime\pipeline.py:1598
+    adaptive_apex\runtime\window_continuity.py:89

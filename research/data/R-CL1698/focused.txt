@@ -1,0 +1,13 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 76%]
+...................................................................      [100%]
+283 passed in 58.01s
+focused (test-select-5 direct): 14 test file(s) for 3 changed path(s)
+  store-write census added (CL-1091): tests/test_f200_append_census.py, whose own walk reads adaptive_apex/runtime/data_integrity.py, adaptive_apex/runtime/evidence_ledger.py
+  surface tripwire added (CL-1390): tests/test_decline_staleness.py, whose own walk covers adaptive_apex/runtime/data_integrity.py, adaptive_apex/runtime/evidence_ledger.py
+the counts above are focused: report them as "focused: N collected, M passed", never as a closure set (FIX_DRILL.md, the dated rule of 2026-11-13)
+EXIT 0

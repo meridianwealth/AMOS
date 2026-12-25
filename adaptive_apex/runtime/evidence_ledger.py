@@ -150,7 +150,15 @@ def evidence_instant(value, *, field_name: str = "as_of") -> _dt.datetime:
     if isinstance(value, (int, float)):
         if not math.isfinite(value):
             raise EvidenceInstantInvalid(f"{field_name}={value!r} is not finite")
-        return _dt.datetime.fromtimestamp(float(value), tz=_UTC)
+        try:
+            return _dt.datetime.fromtimestamp(float(value), tz=_UTC)
+        except (OverflowError, OSError, ValueError):
+            # F292, found building CL-1698: an epoch the platform cannot
+            # represent (a millisecond epoch read as seconds is one) escaped as
+            # a raw OSError, past the pipeline's typed catch.
+            raise EvidenceInstantInvalid(
+                f"{field_name}={value!r} is outside the platform's representable "
+                "epoch range, so it names no instant") from None
     if not isinstance(value, str) or not value.strip():
         raise EvidenceInstantInvalid(f"{field_name}={value!r} names no instant")
     text = value.strip()
