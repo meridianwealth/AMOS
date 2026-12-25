@@ -366,3 +366,16 @@ UNDECIDED; Benhamou et al.; I3 at 0.08-0.13) and that a forced verdict is the wr
 plant retires a genuine edge 0.30-0.34 of the time); they disagree only on the sequential reading's
 pre-registered power bar, so it ships as a record. **Recommendation unchanged: O3′, the two-month horizon
 PROVISIONAL.**
+
+## 10. Step 4 — pre-registration 4 (replication: the gate named in the pre-registration's own section)
+
+Pre-registration 3 deferred to its predecessors for the gate's name, so `tools/ask_readiness.py` read it as
+naming no gate (G1). **Gate:** `scripts/mc_cl1239_forward_exit.py`, edited after this commit in its own commit
+only to carry this pre-registration's commit as its `prereg` field; it is otherwise b8023a24's. Worlds, arms,
+invariants I1-I4 (I1 O3′ retires nothing and records FUTILE at T = 42; I2 the sequential reading's false ABSENT
+on Sharpe 1 and 2 and false PRESENT on Sharpe 0 at most 0.05 + 2se at every horizon; I3 ABSENT on Sharpe -2 at
+T = 252 above twice that bar; I4 the SE-aware fall test flags no-decay paths at most 0.10 at every horizon and
+Sharpe 2 -> -3 above its no-decay rate + 2se at T = 126 and 252), the three plants (--plant-hold-forever,
+--plant-forced-verdict, --plant-fixed-fall), 200 paths a cell, seeds 7 and 11 plus the run day, and the
+materiality (an I2 or I4 breach decides the build; I3 decides only what the reading may be used for) are those
+of pre-registrations 1-3. No input decides, so no deciding-input line is declared.
