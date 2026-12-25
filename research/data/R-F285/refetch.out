@@ -1,0 +1,15 @@
+S01 UNFETCHABLE   https://www.ece.ualberta.ca/~tchen/papers/WangJD_YangF_TASE_2016April.pdf  PDF returned as compressed binary; no readable text
+S02 UNFETCHABLE   https://support.industry.siemens.com/cs/attachments/109772836/WP_Alarm_Management_ISA_18.pdf  Redirected PDF returned binary streams; text unreadable
+S03 UNFETCHABLE   https://www.icheme.org/media/17392/lc-0151_21-lead-process-safety-metrics-alarm-rationalisation-final.pdf  PDF returned binary streams; text unreadable
+S04 VERIFIED      https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12181921/fullTextXML  Both quotes found in Rationale and Results text
+S05 UNFETCHABLE   https://pmc.ncbi.nlm.nih.gov/articles/PMC4456276/  PMC reCAPTCHA wall; Europe PMC returned HTTP 500
+S06 UNFETCHABLE   https://pmc.ncbi.nlm.nih.gov/articles/PMC5459660/  PMC reCAPTCHA wall; Europe PMC returned HTTP 500
+S07 UNFETCHABLE   https://www.cl.cam.ac.uk/events/shb/2017/vance1.pdf  PDF returned as compressed binary; unreadable
+S08 UNFETCHABLE   https://pmc.ncbi.nlm.nih.gov/articles/PMC3718389/  PMC reCAPTCHA wall; Europe PMC returned HTTP 500
+S09 VERIFIED      https://sre.google/sre-book/being-on-call/  Both quotes present on page
+S10 VERIFIED      https://sre.google/sre-book/monitoring-distributed-systems/  Both quotes present on page
+S11 VERIFIED      https://docs.pagerduty.com/incident-management/schedules/escalation-policies  All three quotes present in expected sections
+S12 VERIFIED      https://support.atlassian.com/jira-service-management-cloud/docs/create-edit-delete-an-escalation-policy/  Quote found on page beyond first 100k characters
+S13 VERIFIED      https://docs.incident.io/on-call/repeating-acknowledged-escalations  All three quotes present on page
+S14 VERIFIED      https://prometheus.io/docs/alerting/latest/configuration/  repeat_interval text and 4h default present
+wrote R-F285-alert-incident-lifecycle.refetch.json: commit it with the note

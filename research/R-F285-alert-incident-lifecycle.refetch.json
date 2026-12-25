@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "note": "research/R-F285-alert-incident-lifecycle.md",
+ "rows": [
+  {
+   "key": "0276a628bc765d08",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "VERIFIED",
+   "why": "Both quotes present on page",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "0722ebad19d10b55",
+   "url": "https://sre.google/sre-book/being-on-call/",
+   "verdict": "VERIFIED",
+   "why": "Both quotes present on page",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "115a71b079110e78",
+   "url": "https://prometheus.io/docs/alerting/latest/configuration/",
+   "verdict": "VERIFIED",
+   "why": "repeat_interval text and 4h default present",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "1a1399fd17ddf539",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3718389/",
+   "verdict": "UNFETCHABLE",
+   "why": "PMC reCAPTCHA wall; Europe PMC returned HTTP 500",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "1bf99ff87c3ca9b7",
+   "url": "https://support.atlassian.com/jira-service-management-cloud/docs/create-edit-delete-an-escalation-policy/",
+   "verdict": "VERIFIED",
+   "why": "Quote found on page beyond first 100k characters",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "325a352c5bd11b9b",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12181921/fullTextXML",
+   "verdict": "VERIFIED",
+   "why": "Both quotes found in Rationale and Results text",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "43224c6d61aab1f2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456276/",
+   "verdict": "UNFETCHABLE",
+   "why": "PMC reCAPTCHA wall; Europe PMC returned HTTP 500",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "508f62feaac545a7",
+   "url": "https://www.icheme.org/media/17392/lc-0151_21-lead-process-safety-metrics-alarm-rationalisation-final.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned binary streams; text unreadable",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "7d3c037db98a182a",
+   "url": "https://www.ece.ualberta.ca/~tchen/papers/WangJD_YangF_TASE_2016April.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; no readable text",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "8b59194367b9d73a",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5459660/",
+   "verdict": "UNFETCHABLE",
+   "why": "PMC reCAPTCHA wall; Europe PMC returned HTTP 500",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "8f0ee4f39b5cb72a",
+   "url": "https://docs.incident.io/on-call/repeating-acknowledged-escalations",
+   "verdict": "VERIFIED",
+   "why": "All three quotes present on page",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "c4319875ccd00a54",
+   "url": "https://www.cl.cam.ac.uk/events/shb/2017/vance1.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "PDF returned as compressed binary; unreadable",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "d153c4307209fc8a",
+   "url": "https://docs.pagerduty.com/incident-management/schedules/escalation-policies",
+   "verdict": "VERIFIED",
+   "why": "All three quotes present in expected sections",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  },
+  {
+   "key": "e79283463c9eb1ff",
+   "url": "https://support.industry.siemens.com/cs/attachments/109772836/WP_Alarm_Management_ISA_18.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Redirected PDF returned binary streams; text unreadable",
+   "run": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "b209e26d-90b8-4b33-b31f-0ebb8c6ed675",
+   "cost_usd": 0.21547170000000002,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 14
+  }
+ ]
+}
