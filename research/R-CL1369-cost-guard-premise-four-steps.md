@@ -330,3 +330,88 @@ scalar's 160 is the BTC/GBP taker round trip the account trades; the registry's 
 bought from GBP; the venue's Tier 1 is 80 taker / 40 maker / 20 FX per side), into addendum 1654's
 open BTC pilot pair ruling, and is not asked twice (R2).** When that ruling lands, the declarations
 change in the same act, and the detector says whether they did.
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1369_cost_premise.py` exists)
+
+### 4.1 The world
+
+Enumerated, in memory, nothing written, no clock. A world is one pair priced by a model resolution
+`round_trip = 2 x fee + conversion`, an undated scalar `S`, and a history of commits:
+
+- **Commit 0** is consistent: fee F0 in {40, 80} per side (schedule dated D0), conversion 0, and
+  S = 2 x F0. The suite's fixed-date pin is written at commit 0, at D0 (the status quo's shape).
+- **Commits 1 to 3** each change ONE input, drawn from: a new SCHEDULE (fee in {40, 80, 90}, dated
+  by a new effective_from), an ACCOUNT RECORD (conversion in {0, 20}, dated by its recorded_at, not a
+  schedule), or the SCALAR (S in {80, 160, 180}, undated). A change that leaves its input as it was is
+  not enumerated.
+- Every history of three such changes from every commit-0 state is enumerated, each once.
+- A second pair, ROUTABLE-UNPRICED (sendable by the venue edge, no schedule), is present in a twin
+  of every world.
+
+Declarations: none at commit 0. In the DECLARED twin of every world, the divergence found at commit
+1 (if any) is declared exactly at commit 1, so commits 2 and 3 test the exact-match and stale rules.
+
+### 4.2 The mechanism under test (carried in the gate, moved unchanged into the library by the build)
+
+`classify(S, registry_round_trip_or_absent)` returns AGREE, DISAGREE or UNPRICED; `verdicts(rows,
+declared)` returns, per row, OK (AGREE, or matched exactly by a declaration on (pair, verdict, S,
+registry figure)) or RED (undeclared), plus every declaration matching no row as STALE (RED). Rows
+are resolved at OPEN_END, past every dated input.
+
+### 4.3 The arms
+
+- **A0 status quo:** compares S with the resolution at D0 only; fires when that relation differs from
+  commit 0's.
+- **A1 activate as is:** the guard with the pipeline's empty context; returns nothing.
+- **A2 newest schedule date (RC):** compares S with the resolution at the newest SCHEDULE date
+  (account records not consulted for the date, though in force after their own date).
+- **A3 RA:** `verdicts` at OPEN_END.
+- **A4 wire and refuse (O2), reported only:** counts the decision dates refused, one per day over a
+  30-day span after each commit, wherever S and the resolution that day disagree.
+
+### 4.4 Metrics (per arm, over every world and its twins)
+
+- **M1 missed:** commits after which the current state (OPEN_END) newly disagrees with S, or a
+  declaration newly stops matching, and the arm is silent at that commit.
+- **M2 noise:** commits after which S agrees with the current state, every declaration matches, and
+  the arm fires.
+- **M3 stale missed:** in DECLARED twins, a commit that makes a declaration match no row while the arm
+  is silent.
+- **M4 unpriced silent:** in ROUTABLE-UNPRICED twins, an undeclared unpriced pair the arm does not name.
+- **M5 refusals (A4 only):** decision dates refused; reported, deciding nothing.
+
+### 4.5 Plants (fixed histories, scored per arm)
+
+- **P-CL1369 (RED plant):** the real history: commit 0 F0 = 40 (D0 2026-05-31), commit 1 schedule 80
+  (2026-07-31) with commit 2 the scalar to 160, commit 3 the account record +20 (2026-10-26). A0, A1
+  and A2 must MISS commit 3; A3 must fire at commit 3.
+- **T-AGREE (GREEN twin):** the same, with a fourth commit moving S to 180: A3 must be quiet after it.
+- **P-STALE:** P-CL1369 with the divergence declared at 160/180 after commit 3, then a schedule to 90:
+  A3 must fire (STALE and DISAGREE).
+- **P-UNPRICED:** the routable pair with no schedule and no declaration: A3 must name it UNPRICED;
+  declared, A3 must be quiet.
+
+### 4.6 Seeds
+
+Enumerated, so no sampling; the gate shuffles world ORDER with fixed seeds 1369 and 20261225 and one
+fresh seed passed as `--seed`, chosen when run and printed, to show nothing depends on evaluation
+order.
+
+### 4.7 The decision rule (fixed now)
+
+- **ADOPT RA** iff, on all three seeds, A3 reads M1 = 0, M2 = 0, M3 = 0 and M4 = 0, and every plant
+  reads as 4.5 requires.
+- **The gate is VACUOUS (DO NOT ADOPT)** unless A0 reads M1 > 0 and A2 reads M1 > 0 (the status quo
+  and the newest-schedule-date pin are both shown to miss a change RA catches).
+- Reported, deciding nothing: A4's M5, and the count of worlds where A2 misses only because the change
+  was an account record.
+
+No time series is read, so no feasibility block is owed.
+
+### 4.8 What is NOT claimed
+
+The world is a model of the registry's resolution (fee per side and a conversion leg); the real
+resolution has more inputs (spreads, impact, minimums elsewhere). The gate proves the classification
+and declaration logic and the choice of date, not that the real registry has no input dated
+elsewhere; the build's test therefore runs the real guard on the real registry at OPEN_END, and its
+plants are run on HEAD. How often the two sources disagree is not estimated (N = 1, 3.3).
