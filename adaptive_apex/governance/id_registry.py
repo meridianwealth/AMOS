@@ -3785,6 +3785,9 @@ CL_DISPOSITION: dict = {
     # F312 (session A9): CL-1365 built f2a88e05, tester intake and re-entry read a strategy's family,
     # instrument and legs against its spawn record (CL-30 map-1 through the shape); absences halt
     "1365": FOLDED_DONE,
+    # F315 (session A7): CL-1368 built c6b7306d4, a fill receipt is crossed against the held fill it attests by
+    # (venue, fill_id); the book refuses a contradicted store by name and the panel shows a receipt only where it attests
+    "1368": FOLDED_DONE,
 }
 
 

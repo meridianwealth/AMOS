@@ -1,0 +1,13 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over c6b7306d4
+  research/R-CL1368-fill-receipt-reconcile.md  +181 -0  from worktree
+    bytes 0 -> 14,840, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/safe_commit_build.out  +40 -0  from worktree
+    bytes 0 -> 5,459, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/mc_cl1368_fill_receipt_reconcile.py  +204 -0  from worktree  touches <docstring>, <imports>, _backfill, _book, _edit, _fills, _write, main, module::ACTS, module::CONTRADICTING, module::EDIT_FIELDS, module::MARKS, module::ON, module::R24, module::REPO, module::T0, module::__main__, run  [new: <docstring>, <imports>, _backfill, _book, _edit, _fills, _write, main, module::ACTS, module::CONTRADICTING, module::EDIT_FIELDS, module::MARKS, module::ON, module::R24, module::REPO, module::T0, module::__main__, run]
+    bytes 0 -> 9,498, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 14.1 s
+COMMITTED 2e5789272ef3de60d7bdb6f392e6e8d33ae44141 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 2e5789272
+  shared tree research/R-CL1368-fill-receipt-reconcile.md: CREATED
+  shared tree research/data/R-CL1368/safe_commit_build.out: CREATED
+  shared tree scripts/mc_cl1368_fill_receipt_reconcile.py: CREATED
