@@ -1,0 +1,12 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 928d72f03
+  research/R-F285-alert-incident-lifecycle.md  +13 -1  from worktree
+    bytes 11,914 -> 13,359, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/break_o6.out  +5 -0  from worktree
+    bytes 0 -> 417, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/break_o6.py  +41 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::BUDGET, module::fam, module::fams, module::head, module::open_, module::st, module::tail, module::text, module::text_b, module::used  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::BUDGET, module::fam, module::fams, module::head, module::open_, module::st, module::tail, module::text, module::text_b, module::used]
+    bytes 0 -> 2,637, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED ab2a09ec36a67b7a5d8f57d0dfaecb89be68912e on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to ab2a09ec3
+  shared tree research/R-F285-alert-incident-lifecycle.md: MERGED
+  shared tree research/data/R-F285/break_o6.out: CREATED
+  shared tree research/data/R-F285/break_o6.py: CREATED

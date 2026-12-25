@@ -1,0 +1,9 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f96ae0722
+  research/R-F285-alert-incident-lifecycle.md  +44 -1  from worktree
+    bytes 4,079 -> 11,914, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/safe_commit_step1.out  +21 -0  from worktree
+    bytes 0 -> 2,363, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 47b28f523fbe57594b79b4481f25939cbfc87c45 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 47b28f523
+  shared tree research/R-F285-alert-incident-lifecycle.md: MERGED
+  shared tree research/data/R-F285/safe_commit_step1.out: CREATED

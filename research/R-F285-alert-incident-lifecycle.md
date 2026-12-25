@@ -101,3 +101,48 @@ fix makes an acked key resolvable: 104 unresolved P1 (27 acknowledged).
 |---|---|---|
 | O6 — O2 as its OWN silent daily message (the activity message's pattern), one line per key oldest-first inside a 3,500-character budget, the rest grouped "and N more: family xN" | 41 named, 63 grouped, 3,606 characters | oldest-first lets the old noise (`WO-`, `t2:*:VOID`, `clear_refused:*`) fill the budget, and the NEWEST families fall into the tail: all five `ibkr:` gateway keys (the incident CL-1224 was raised for) are only "ibkr x4" at the end |
 | O6b — O6, but EVERY key family first (count, unacknowledged count, oldest and newest age), then per-key lines, unacknowledged first and oldest first, inside what is left | 9 families, all named; 36 of 104 keys named; 3,504 characters | no family is ever dropped; a single key can still be unnamed when its family holds many (`clear_refused` x56), and it is then seen only as its family's count and ages. A budget of characters is a NEW NUMBER (3,500, chosen a priori under `content.MAX_LEN` 4,096 with room for the header) |
+
+## 5. Step 3 — refine, and the RECOMMENDATION (R-CL1224-1, PROVISIONAL)
+
+**Recommendation: O6b.** Once a day at the digest hour, a SILENT message of its own, "standing
+incidents", lists every unresolved P1 (acknowledged or not): one line per key FAMILY first (count,
+how many unacknowledged, oldest and newest age), then one line per key, unacknowledged first and
+oldest first, each with its original age (days open, since its first send's day), days since last
+sent and sends, and "source not read" where CL-1226 holds the key `unobserved`, inside a
+3,500-character budget; the rest is never dropped silently, it is in its family's line. Recorded
+as its own outbox kind `standing` (key `digest:{day}:standing`), so a failed message retries
+without re-sending the digest. **The P1 send policy itself is unchanged**: once, one repeat at
+24 h, as addendum 550 ratified; no per-key re-send is added.
+
+**Why, from steps 1 and 2.**
+- O1 leaves a standing incident unseen for 55.7 d (step 1), the failure S2 names ("reappear ... so
+  that they are not forgotten") and that W08.05 forbids (original age not shown).
+- O3 and O4 add 42.8 and 8.9 sounding messages a day (step 1) to 9.2 first sends; S7 found a
+  24 h gap did not restore attention to a repeated warning, S8 found daily reminders no better than
+  none, S9/S10 ask a page to be novel and 1:1 with its incident, and no source supports O4's
+  backoff (it would be a priori). Most standing keys are not owner-actionable, so a per-key
+  repeat repeats noise: the remedy S1 and S3 name for stale alarms is a reviewed LIST and fixing
+  the bad actors, which is what a list makes visible.
+- O5 keeps a 7 d blind spot; S8's weekly result is for a routine, not an incident.
+- O2/O6 break on the 4,096 limit or drop the newest families (section 4); O6b names every family
+  in 3,504 characters on today's 104 keys.
+- O6b varies its content daily (ages move), the property S7 found resists habituation; it is
+  silent, so it adds no sound.
+
+**What stays Hussain's** (the ruling cell's own words): whether a standing P1 should ALSO
+re-escalate with sound "by age, by impact or by missing owner response, at what cadence". This
+build answers the digest half provisionally and adds no sounding cadence; a cadence would be a
+new number in a decision path that step 2 found no source for.
+
+**Criteria pooling, fixed here before any prediction:** every gate criterion is a COUNT of
+breaches pooled over all worlds of one seed, required to be 0 at each seed separately.
+
+**Break-test of the recommendation (the seven items).** Reused holdout: none (no fitted figure).
+Hindsight labels: none (the list is a reading of the record). Small N: the step-1 legs are one
+live outbox, 760 keys, one notifier, so the keys are not independent of the mechanism; the gate
+resamples worlds to test the rendering, not to estimate a rate. Uncounted trials: options O1-O6b
+all recorded here. Cost differences: one silent message a day. A settled ruling it re-opens:
+addendum 550's tier design is NOT changed (sends identical); the digest's count-only line is
+added to, not replaced. An existing module it duplicates: `rules.digest` and the activity section
+(F129) — the list is a third daily message of the same pattern because the digest is already at
+the limit (`content.MAX_LEN`, F129's reason for its own message).
