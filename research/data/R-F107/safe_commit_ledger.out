@@ -1,0 +1,7 @@
+base: d08212d4f (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 2e5b6d50a
+  MILESTONE_LEDGER.md  +45 -0  from worktree
+    bytes 13,722,826 -> 13,732,898, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+COMMITTED 09bb44144aa14998f3bdd579aa5155eed00d27ef on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A5)
+  this tree: fast-forwarded to 09bb44144
+  shared tree MILESTONE_LEDGER.md: MERGED
