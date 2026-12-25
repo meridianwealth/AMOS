@@ -5,7 +5,7 @@ Session A15, worktree wt-A15, 2026-12-25. Dispatched from batch B-2026-12-24a
 Row CL-1369 (vault `05-build/open-items.md` line 1964), cluster F316-COST-GUARD-PREMISE-STALE.
 No ruling on the board's record for CL-1369 (dispatcher, read 2026-12-25).
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4 (results landed; verdict DO NOT ADOPT by the pre-registered rule, see section 5)**
 
 **Simulation leg:** scripts/mc_cl1369_cost_premise.py (written at step 4, after its pre-registration)
 
@@ -415,3 +415,92 @@ resolution has more inputs (spreads, impact, minimums elsewhere). The gate prove
 and declaration logic and the choice of date, not that the real registry has no input dated
 elsewhere; the build's test therefore runs the real guard on the real registry at OPEN_END, and its
 plants are run on HEAD. How often the two sources disagree is not estimated (N = 1, 3.3).
+
+## 5. Step 4 results, against the pre-registration at 5bf5e7b5 (gate committed alone at 4d5234c6, fixed alone at e0d279d5)
+
+**The run, as it happened.** The first run (fresh seed 7741, chosen at run time) crashed inside
+`score()` at arm A4, before any arm was scored: `arm_red` had no rule for the reported-only refusal
+arm (`ValueError: A4`). No result was printed or seen. The fix (e0d279d5, the gate alone, one line:
+A4 is red when a day of its pre-registered 30-day window is refused, as 4.3 states) was committed,
+and the gate was then run ONCE, unchanged, on seeds 1369, 20261225 and 7741. Record:
+`artifacts/mc_cl1369_cost_premise/run_20261225.json`. 250 enumerated histories, each in three twins.
+
+| arm | M1 missed | M2 noise | M3 stale missed | M4 unpriced silent | M5 refused days | misses on an account-record change |
+|---|---|---|---|---|---|---|
+| A0 status quo (pin at D0) | 818 | 203 | 168 | 354 | - | 237 |
+| A1 activate as is | 1803 | 0 | 444 | 750 | - | 369 |
+| A2 newest schedule date (RC) | 433 | 265 | 148 | 205 | - | 171 |
+| **A3 RA (open end, declarations)** | **0** | **0** | **0** | **0** | - | **0** |
+| A4 wire and refuse (O2), reported | 282 | 306 | 141 | 141 | 18,270 | 36 |
+
+The three seeds give identical figures (enumerated worlds; order does not matter, as pre-registered).
+
+**Plants.**
+- **P-CL1369: FAILED its clause.** At commit 3 (the +20 account record): A1 silent and A2 silent as
+  required, A3 RED as required, but **A0 RED, where 4.5 required A0 to MISS.** Why: in the plant,
+  commit 2 moved the scalar to 160 while the D0 schedule is 40 per side, so A0's pin at D0 reads 80
+  vs 160 and has been red since commit 2. That is the June conflict the real suite already knows
+  about, and the real suite pins it as EXPECTED (`test_rule_conflict_registry.py`, the 2026-06-15
+  case asserts a conflict). The model's A0 treated it as a firing. So A0's red at commit 3 is a red
+  carried from commit 2, not a detection of the account-record change. The pre-registration's A0
+  definition (*"fires when that relation differs from commit 0's"*) did not model a pin that was
+  re-baselined at commit 2. That is an error in the pre-registration's model of the STATUS QUO arm,
+  and it is recorded here, not repaired in this act (R3: nothing about the check is changed to
+  accommodate the build).
+- **T-AGREE: PASS** (A3 quiet once the scalar moves to 180).
+- **P-STALE: PASS** (the 160/180 declaration goes STALE when the schedule moves to 90, and the new
+  160/200 row is RED).
+- **P-UNPRICED: PASS** (the routable pair with no schedule is named UNPRICED, and is quiet when
+  declared exactly).
+- **Non-vacuity: HOLDS** (A0 M1 = 818 > 0, A2 M1 = 433 > 0 on every seed).
+
+**Verdict by the pre-registered rule (4.7): DO NOT ADOPT.** RA's own clauses all hold (M1 = M2 =
+M3 = M4 = 0 on every seed; it fires at the plant's commit 3; T-AGREE, P-STALE and P-UNPRICED pass).
+The rule fails on ONE clause, and that clause concerns the status-quo arm A0, not RA. A corrected
+model of A0 would be a new pre-registration and a new run, with its own commits. It is not taken in
+this act.
+
+**Reported, deciding nothing.** A4 (wire and refuse) would refuse 18,270 decision-days across the
+plain histories, and is itself noisy (M2 = 306) and blind to stale declarations (M3 = 141). A2
+misses 171 changes ONLY because they were account records: CL-1369's mechanism, in the model.
+
+### 5.1 What this does to R-CL1369-1
+
+**The recommendation is RA, restated with the failure beside it.** RA detected every change in
+every world and twin, with no noise, and caught the plant's account-record change, which the
+newest-schedule-date pin and activation both missed. The failed clause says the pre-registration
+mis-modelled how the existing suite's fixed-date pin behaves; it says nothing against RA. Hussain
+decides whether that suffices or a corrected step 4 is owed first (it can run without his word if
+he asks for it).
+
+**Agreement:** the three legs agree that a stale premise must be detected at the current state and
+not at a fixed date: our stores (M1, M2: the premise false since 2026-10-26 and the suite green), the
+sources (Sculley, *"It should be easy to automatically assert and verify basic facts about the
+configuration"*; Breck 2019, the two-path disagreement alerts rather than blocks), and the
+simulation (A3 zeros; A2 misses the account-record changes). They DISAGREE in one place: Sculley
+(B) argues for removing dead paths, while RA keeps the inactive guard and runs it elsewhere. That is
+resolved for keeping because the guard is the one detector of R-002's shape, and RA makes it run
+rather than leaving it callable and dead (Knight, A: the fault was the dead callable thing nobody
+retested and the signal nobody routed). The simulation leg FAILED one pre-registered clause, on the
+status-quo arm, as stated above.
+
+### 5.2 Classification of the ask, and what waits
+
+The cluster reads as a kept kind by words (*"live orders or money (notional)"*), and its ruling
+cell is the route plus activation question. So it waits for Hussain (0766b79b), as F293 did. The
+ask, one question: **R-CL1369-1, adopt RA (the suite premise detector, the dated corrections, the
+guard left inactive), with the step 4 failure on the status-quo clause stated?** The route evidence
+(M4, 2.3) goes into addendum 1654's open BTC pilot pair ruling, and is not a second ask.
+
+RULINGS: R-CL1369-1 to Hussain via amos-assistant, recommendation RA, PROVISIONAL, not built (kept
+kind by words). The route: already open as addendum 1654's BTC pilot pair ruling; evidence carried.
+
+### 5.3 LEFTOVERS
+
+- RULING R-CL1369-1: RA (recommended, with the A0 clause failure), or a corrected step 4 first.
+- EVIDENCE for addendum 1654 (BTC pilot pair): 7 of 14 fills on BTC-GBP since 2026-09-03 (4 taker at
+  80, 3 maker at 40); Kraken Tier 1 80 taker / 40 maker / 20 FX per side (B); the registry cannot
+  price BTC-GBP (`CostScheduleAbsent`).
+- Read while writing this: the pipeline's `detect(identity, {})` gives every registered check an
+  empty context, but `strategy_active_not_available` (`config_resolution.py` line 704) reads only the
+  identity, so the cost guard is the only check the empty context starves. No further fault.

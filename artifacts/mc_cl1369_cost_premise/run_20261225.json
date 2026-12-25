@@ -1,0 +1,213 @@
+{
+ "gate": "mc_cl1369_cost_premise",
+ "R24": {
+  "plants": [
+   "P-CL1369",
+   "P-STALE",
+   "P-UNPRICED"
+  ],
+  "twin": "T-AGREE",
+  "red": [
+   "P-CL1369: the real history (schedule 40 -> 80, scalar 160, account record +20 on 2026-10-26); A0, A1 and A2 must MISS commit 3 and A3 must fire at it",
+   "P-STALE: a 160/180 declaration then a schedule to 90; A3 must fire (STALE and DISAGREE)",
+   "P-UNPRICED: a routable pair with no schedule and no declaration; A3 must name it UNPRICED"
+  ],
+  "green": [
+   "T-AGREE: P-CL1369 with a fourth commit moving the scalar to 180; A3 must be quiet after it",
+   "P-UNPRICED declared exactly: A3 must be quiet",
+   "A3 over every enumerated world and twin: M1 = M2 = M3 = M4 = 0"
+  ],
+  "same_path": "every arm reads the same model resolution over the same enumerated histories; arms differ only in the date they resolve at and whether they read declarations",
+  "seeds": {
+   "fixed": [
+    1369,
+    20261225
+   ],
+   "fresh": "passed as --seed, distinct from 1369 and 20261225 (pre-registered at 5bf5e7b5)"
+  }
+ },
+ "histories": 250,
+ "seeds": {
+  "1369": {
+   "A0": {
+    "M1": 818,
+    "M2": 203,
+    "M3": 168,
+    "M4": 354,
+    "M5": 0,
+    "account_only_misses": 237
+   },
+   "A1": {
+    "M1": 1803,
+    "M2": 0,
+    "M3": 444,
+    "M4": 750,
+    "M5": 0,
+    "account_only_misses": 369
+   },
+   "A2": {
+    "M1": 433,
+    "M2": 265,
+    "M3": 148,
+    "M4": 205,
+    "M5": 0,
+    "account_only_misses": 171
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "account_only_misses": 0
+   },
+   "A4": {
+    "M1": 282,
+    "M2": 306,
+    "M3": 141,
+    "M4": 141,
+    "M5": 18270,
+    "account_only_misses": 36
+   }
+  },
+  "20261225": {
+   "A0": {
+    "M1": 818,
+    "M2": 203,
+    "M3": 168,
+    "M4": 354,
+    "M5": 0,
+    "account_only_misses": 237
+   },
+   "A1": {
+    "M1": 1803,
+    "M2": 0,
+    "M3": 444,
+    "M4": 750,
+    "M5": 0,
+    "account_only_misses": 369
+   },
+   "A2": {
+    "M1": 433,
+    "M2": 265,
+    "M3": 148,
+    "M4": 205,
+    "M5": 0,
+    "account_only_misses": 171
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "account_only_misses": 0
+   },
+   "A4": {
+    "M1": 282,
+    "M2": 306,
+    "M3": 141,
+    "M4": 141,
+    "M5": 18270,
+    "account_only_misses": 36
+   }
+  },
+  "7741": {
+   "A0": {
+    "M1": 818,
+    "M2": 203,
+    "M3": 168,
+    "M4": 354,
+    "M5": 0,
+    "account_only_misses": 237
+   },
+   "A1": {
+    "M1": 1803,
+    "M2": 0,
+    "M3": 444,
+    "M4": 750,
+    "M5": 0,
+    "account_only_misses": 369
+   },
+   "A2": {
+    "M1": 433,
+    "M2": 265,
+    "M3": 148,
+    "M4": 205,
+    "M5": 0,
+    "account_only_misses": 171
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "account_only_misses": 0
+   },
+   "A4": {
+    "M1": 282,
+    "M2": 306,
+    "M3": 141,
+    "M4": 141,
+    "M5": 18270,
+    "account_only_misses": 36
+   }
+  }
+ },
+ "plants": {
+  "P-CL1369": {
+   "red_at_commit3": {
+    "A0": true,
+    "A1": false,
+    "A2": false,
+    "A3": true
+   },
+   "ok": false
+  },
+  "T-AGREE": {
+   "A3_red": false,
+   "ok": true
+  },
+  "P-STALE": {
+   "declared": [
+    [
+     "PAIR",
+     "DISAGREE",
+     160.0,
+     180.0
+    ]
+   ],
+   "stale": [
+    [
+     "PAIR",
+     "DISAGREE",
+     160.0,
+     180.0
+    ]
+   ],
+   "red": [
+    [
+     "PAIR",
+     "DISAGREE",
+     160.0,
+     200.0
+    ]
+   ],
+   "ok": true
+  },
+  "P-UNPRICED": {
+   "named": [
+    [
+     "ROUTABLE",
+     "UNPRICED",
+     160.0,
+     null
+    ]
+   ],
+   "declared_quiet": true,
+   "ok": true
+  }
+ },
+ "verdict": "DO NOT ADOPT"
+}
