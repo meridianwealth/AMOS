@@ -179,3 +179,21 @@ handling path in the capture at all; that is a different gap, not this row's.
 **Agreement:** code, vault and research AGREE that a receipt must be bound to the held fill it attests and keyed
 by venue. They DISAGREE on the response to a mismatch: Kleppmann's rebuild against the estate's refusal by name.
 Resolved for refusal because the venue, not the store or the receipt, is the system of record (section 8).
+
+## 12. Gate results (run after the pre-registration commit 2e5789272)
+
+`py -3.14 scripts/mc_cl1368_fill_receipt_reconcile.py --fresh 20261224 --out artifacts/R-CL1368/gate.json`:
+GREEN. Seed 1368: G1-G5 all 0 over 200 worlds (none 30, new unreceipted 25, other venue 31 and forged chain 23
+MEASURED; edit 25, delete 33 and duplicate-conflict 33 UNMEASURED by CL-1368). Seed 20261224: G1-G5 all 0 (none
+24, new 26, other venue 23, forged 22 MEASURED; edit 30, delete 40, duplicate 35 refused).
+
+`--plant-blind` (`artifacts/R-CL1368/gate_plant_blind.json`): NOT GREEN, as pre-registered. G1 = 58 (seed 1368)
+and 70 (seed 20261224): every delete world and 19 and 24 edit worlds read MEASURED. The 6 edit worlds per seed
+that the blind book still reads UNMEASURED are edits of `symbol` to XBTUSD, refused for want of a USD rate, not
+by CL-1368 (G1 counts them as misses, correctly). Duplicate-conflict worlds refuse under the plant too, as
+section 9 disclosed: that check reads the store alone. Records: `research/data/R-CL1368/gate_run.txt`,
+`gate_plant_blind.txt`.
+
+The scenarios the research covered and the gate: an execution id reused by another venue (FIX scope) is G4; a
+correction under the same id, which FIX says never happens (a correction is a new ExecID), is the edit act and
+refuses; an incomplete venue fetch cannot remove a held row (Kraken `count`), so no world models it.

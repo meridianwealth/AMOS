@@ -1,0 +1,3 @@
+1368 blind {'G1': 58, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} {'none': {'MEASURED': 30}, 'new_unreceipted': {'MEASURED': 25}, 'edit': {'UNMEASURED': 6, 'MEASURED': 19}, 'delete': {'MEASURED': 33}, 'dup_conflict': {'UNMEASURED': 33}, 'other_venue': {'MEASURED': 31}, 'forge_chain': {'MEASURED': 23}}
+20261224 blind {'G1': 70, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} {'none': {'MEASURED': 24}, 'new_unreceipted': {'MEASURED': 26}, 'edit': {'MEASURED': 24, 'UNMEASURED': 6}, 'delete': {'MEASURED': 40}, 'dup_conflict': {'UNMEASURED': 35}, 'other_venue': {'MEASURED': 23}, 'forge_chain': {'MEASURED': 22}}
+NOT GREEN

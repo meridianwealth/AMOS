@@ -1,0 +1,109 @@
+{
+ "R24": {
+  "red": [
+   "--plant-blind: the book reads no chain (the pre-CL-1368 book); MUST breach G1 and G2"
+  ],
+  "green": [
+   "G1 every world whose held store was EDITED in a field the book reads, had a receipted fill DELETED, or holds one id twice with two payloads reads the book UNMEASURED with the CL-1368 reason: misses == 0",
+   "G2 no world whose act leaves the store what was receipted (none, a new unreceipted fill, another venue reusing an id, a forged chain row) is refused by CL-1368: false refusals == 0",
+   "G3 the backfill never receipts a contradicted fill again: fill receipts on the chain after the second pass == fill receipts after the first + new keys only; count of breaches == 0",
+   "G4 another venue reusing a receipted id gets its own receipt on the second pass: misses == 0",
+   "G5 a forged chain row leaves the book reading UNATTESTED in its why, never 'attested': count of breaches == 0"
+  ],
+  "reported_not_gated": [
+   "worlds per act",
+   "book states per act"
+  ],
+  "same_path": "scripts/receipt_events.run and testing.venue_book.read_book (fills=None, live wiring)",
+  "seeds": {
+   "fixed": [
+    1368
+   ],
+   "fresh": "the run day"
+  },
+  "replicates": {
+   "worlds_per_seed": 200,
+   "fills_per_world": [
+    2,
+    12
+   ]
+  }
+ },
+ "runs": [
+  {
+   "seed": 1368,
+   "plant": "blind",
+   "worlds": 200,
+   "tallies": {
+    "G1": 58,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0
+   },
+   "per_act": {
+    "none": {
+     "MEASURED": 30
+    },
+    "new_unreceipted": {
+     "MEASURED": 25
+    },
+    "edit": {
+     "UNMEASURED": 6,
+     "MEASURED": 19
+    },
+    "delete": {
+     "MEASURED": 33
+    },
+    "dup_conflict": {
+     "UNMEASURED": 33
+    },
+    "other_venue": {
+     "MEASURED": 31
+    },
+    "forge_chain": {
+     "MEASURED": 23
+    }
+   },
+   "green": false
+  },
+  {
+   "seed": 20261224,
+   "plant": "blind",
+   "worlds": 200,
+   "tallies": {
+    "G1": 70,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0
+   },
+   "per_act": {
+    "none": {
+     "MEASURED": 24
+    },
+    "new_unreceipted": {
+     "MEASURED": 26
+    },
+    "edit": {
+     "MEASURED": 24,
+     "UNMEASURED": 6
+    },
+    "delete": {
+     "MEASURED": 40
+    },
+    "dup_conflict": {
+     "UNMEASURED": 35
+    },
+    "other_venue": {
+     "MEASURED": 23
+    },
+    "forge_chain": {
+     "MEASURED": 22
+    }
+   },
+   "green": false
+  }
+ ],
+ "green": false
+}
