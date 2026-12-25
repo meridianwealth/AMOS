@@ -1,0 +1,29 @@
+base: c6b7306d4 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b0f19b7e9
+  adaptive_apex/testing/capacity_sweep.py  +287 -0  from worktree  touches <docstring>, <imports>, CapacityMisuse, _breakeven, _g, _g_inverse, capacity_reading, daily_vol_from_closes, domain_of, impact_fraction, module::FORMS, module::MEASURED, module::NOT_DEMONSTRATED, module::NO_EDGE, module::PHI_ESTABLISHED_TO, module::PHI_STAR, module::UNMEASURED, module::VOL_WINDOW_BARS  [new: <docstring>, <imports>, CapacityMisuse, _breakeven, _g, _g_inverse, capacity_reading, daily_vol_from_closes, domain_of, impact_fraction, module::FORMS, module::MEASURED, module::NOT_DEMONSTRATED, module::NO_EDGE, module::PHI_ESTABLISHED_TO, module::PHI_STAR, module::UNMEASURED, module::VOL_WINDOW_BARS]
+    bytes 0 -> 17,406, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1312-capacity-sweep.md  +180 -0  from worktree
+    bytes 0 -> 14,877, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/focused_build.txt  +44 -0  from worktree
+    bytes 0 -> 4,138, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/measure_live_capacity.py  +54 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LEGS, module::_view, module::as_of, module::c, module::live, module::status  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::LEGS, module::_view, module::as_of, module::c, module::live, module::status]
+    bytes 0 -> 2,835, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/measure_live_capacity.txt  +47 -0  from worktree
+    bytes 0 -> 7,200, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/plants_on_head_8a427af06.txt  +6 -0  from worktree
+    bytes 0 -> 451, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/t2_live_run.py  +57 -0  from worktree  touches _budget_for, _capacity_for  [new: _capacity_for]
+    bytes 128,171 -> 132,389, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1312_capacity_sweep.py  +222 -0  from worktree  touches <docstring>, <imports>, _leg, _read, module::ADV, module::ROOT, module::VOL, test_plant_a_breakeven_past_the_domain_is_not_a_capacity, test_plant_a_non_positive_lower_bound_is_not_demonstrated, test_plant_an_impact_the_registry_already_charges_is_refused, test_plant_an_owed_exit_is_charged, test_plant_breakeven_recovers_the_planted_law, test_plant_capacity_is_quadratic_in_the_edge_under_the_sqrt_law, test_plant_every_form_breaks_even_at_its_own_size, test_plant_no_edge_is_not_a_size, test_plant_the_budget_row_carries_a_capacity_reading, test_plant_the_ceiling_is_read_beside_the_breakeven, test_plant_the_domain_is_on_the_record, test_plant_the_most_illiquid_leg_binds, test_twin_absent_inputs_are_said_never_zero, test_twin_daily_vol_reads_only_to_the_as_of_day_and_refuses_a_short_window, test_twin_every_reading_gates_nothing, test_twin_forms_inverse_round_trips_and_the_crossover_is_continuous, test_twin_misuse_is_refused, test_twin_no_registered_schedule_prices_impact_today, test_twin_the_wiring_records_a_failure_and_never_raises  [new: <docstring>, <imports>, _leg, _read, module::ADV, module::ROOT, module::VOL, test_plant_a_breakeven_past_the_domain_is_not_a_capacity, test_plant_a_non_positive_lower_bound_is_not_demonstrated, test_plant_an_impact_the_registry_already_charges_is_refused, test_plant_an_owed_exit_is_charged, test_plant_breakeven_recovers_the_planted_law, test_plant_capacity_is_quadratic_in_the_edge_under_the_sqrt_law, test_plant_every_form_breaks_even_at_its_own_size, test_plant_no_edge_is_not_a_size, test_plant_the_budget_row_carries_a_capacity_reading, test_plant_the_ceiling_is_read_beside_the_breakeven, test_plant_the_domain_is_on_the_record, test_plant_the_most_illiquid_leg_binds, test_twin_absent_inputs_are_said_never_zero, test_twin_daily_vol_reads_only_to_the_as_of_day_and_refuses_a_short_window, test_twin_every_reading_gates_nothing, test_twin_forms_inverse_round_trips_and_the_crossover_is_continuous, test_twin_misuse_is_refused, test_twin_no_registered_schedule_prices_impact_today, test_twin_the_wiring_records_a_failure_and_never_raises]
+    bytes 0 -> 10,397, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 5 module(s), 15.7 s
+COMMITTED 0b6a3f2f8309839f16cced5f1c96238d38b4c8ea on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to 0b6a3f2f8
+  shared tree adaptive_apex/testing/capacity_sweep.py: CREATED
+  shared tree research/R-CL1312-capacity-sweep.md: CREATED
+  shared tree research/data/R-CL1312/focused_build.txt: CREATED
+  shared tree research/data/R-CL1312/measure_live_capacity.py: CREATED
+  shared tree research/data/R-CL1312/measure_live_capacity.txt: CREATED
+  shared tree research/data/R-CL1312/plants_on_head_8a427af06.txt: CREATED
+  shared tree scripts/t2_live_run.py: MERGED
+  shared tree tests/test_cl1312_capacity_sweep.py: CREATED

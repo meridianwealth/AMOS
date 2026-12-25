@@ -136197,3 +136197,63 @@ LEFTOVERS:
 RULINGS: none yet. Nothing is self-resolved: the date-only rule carries the ruled eligibility discipline, and UTC is stated a priori, in no decision path as a new number.
 
 FILES. `adaptive_apex/runtime/evidence_ledger.py` (`evidence_instant`, `EvidenceInstantInvalid`, `EvidenceLedger.record`, `.expire`, `.live_for`), `adaptive_apex/runtime/pipeline.py` (`_expiry_tick`, the evidence block of `RuntimePipeline.process_market_event`), `tests/test_cl1245_evidence_expiry_instants.py` (new), `research/R-CL1245-evidence-expiry-instants.md` (new), `research/data/R-CL1245/` (plants, focused, interpreter checks, the promoted probe, safe_commit outputs), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 28b7f38ba), vault `05-build/open-items.md` (rows CL-1698 and CL-1699, e4f02f98; the CL-1245 and CL-1699 cells), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2079 — F304 / CL-1312 BUILT: a capacity reading is recorded beside every T2 budget, the notional at which a strategy's own measured edge is eaten by modelled market impact at its own fill rate; on today's evidence no row demonstrates a capacity at the lower bound (session A15, worktree wt-A15, 2026-12-25)
+
+**The hand.** F304-CAPACITY-IMPACT, dispatched from batch B-2026-12-24a. The claim was granted at build start, and the tree was synced to 8a427af06. `scripts/fix_loop.py take CL-1312` refused (*"not a live row in the queue (state absent); only the checker opens rows"*): a door row, as CL-1304 was (addendum 2076). The note carries the drill's sections: `research/R-CL1312-capacity-sweep.md`.
+
+**The defect, with its file and quote.** Vault `05-build/open-items.md` CL-1312: *"No capacity test exists: nothing sweeps a strategy's notional against measured market impact to find the size at which its edge is consumed"*. `adaptive_apex/testing/budget_estimator.py`: *"**Ceiling — capacity.** 1% participation of median daily dollar volume (the SAME a-priori convention the fabric's P-R27 term uses — one number, two consumers)"*. Routed by R4 in note section 1, and the claim SURVIVES. Differential (note section 3): a mis-set 1% constant is rejected, because at the same ceiling the measured breakevens run from GBP 826 to past 10% of ADV. Missing impact data is rejected too: the published forms bound the answer without a registry profile.
+
+**The gap (R3).** Nothing solved, per strategy, the size at which impact consumes the measured edge. `scripts/impact_measure.py` `capacity_usd` solves a book walk against an a-priori 5 bps budget, with no edge in it. Every strategy got the same 1%-of-ADV ceiling, whatever its edge or turnover.
+
+**The build (0b6a3f2f8).**
+- `adaptive_apex/testing/capacity_sweep.py` (new), `capacity_reading`:
+  - m(N) = m - f * Y * sigma * g(N / ADV). `m` is the evidence record's mean step return over the informative steps; `f` is fills per informative step; ADV is the ruled 20-bar window (R-CL1192-1); sigma is the sd of 20 daily log returns, chosen a priori as the same window; Y is `impact_estimate.SQRT_LAW_Y`.
+  - The breakeven is solved under four forms and reported as a band. The forms: sqrt; power 0.4 and 0.7 (Toth et al. 2011, *"delta in the range 0.4 to 0.7"*); linear-then-sqrt (Bucci et al. 2019, linear below phi ~ 1e-3). Cited constants: `PHI_STAR = 1e-3` and `PHI_ESTABLISHED_TO = 1e-1`.
+  - The most illiquid leg binds.
+  - The established capacity stops at 1e-1 of ADV and says UNKNOWN beyond it.
+- `scripts/t2_live_run.py`:
+  - `_budget_for` writes `rec["capacity"]`.
+  - `_capacity_for` counts the T1 fill steps inside the path. On a 0/1 leg an odd count leaves an exit owed, and that exit is charged.
+  - It reads each leg's `_adv_gbp` and its held daily series, and refuses a leg whose schedule already prices impact.
+  - A raise is recorded as UNMEASURED and never refuses the budget row.
+
+**What the mechanism does that the check does not require (R3).**
+- It solves again at the evidence's one-sided 95% lower bound, and says NOT DEMONSTRATED where that bound is not positive. Under the sqrt law capacity is quadratic in the mean, so the point figure alone overstates what is known.
+- It labels every figure by domain. Below 1e-3 of ADV a sqrt figure is a LOWER bound on capacity.
+- It bounds the answer at 1e-1 of ADV.
+- It charges an owed exit.
+- It refuses a double charge of impact.
+- It reads the reading beside the budget's ceiling.
+
+**Measured** (read-only, the live T2 status as of 2026-12-24; `research/data/R-CL1312/measure_live_capacity.txt`).
+- 46 budgeted rows: 24 NO_EDGE, 5 UNMEASURED (four with no OHLCV cache; CHFZAR.FOREX's cached volume reads 0), 17 MEASURED.
+- **0 of 17 are demonstrated at the lower bound.**
+- Buy-and-hold rows solve past 10% of ADV (AAPL's sqrt breakeven is 0.82 of a day's volume), so their established capacity is the domain edge. That finding produced the bound before landing, and it is the note's Learn item.
+- HOLD-TIH.TO is consumed at GBP 826..67,194, below its GBP 10,000 ceiling.
+- 0 of 61 registry schedules price impact, so the path pays none and the whole modelled impact is subtracted. A twin pins this.
+
+**Research.** Full texts read: Toth et al. 2011 (arXiv 1105.1694) and Bucci et al. 2019 (arXiv 1811.05230), both A. Chen & Velikov (reading list, A) argues AGAINST: spread-only costs leave price impact out. Arnott, Harvey & Markowitz 2019 is B; Research Affiliates sells smart-beta strategies. Three sources are NOT USED and are asked for as literature under the addendum 1833 rule, with DOIs checked on Crossref: Novy-Marx & Velikov (10.3386/w20721), Frazzini, Israel & Moskowitz (10.2139/ssrn.3229719) and Korajczyk & Sadka (10.2139/ssrn.305282).
+
+**Classification.** A new record key on the T2 budget, `gates` False. The 1% ceiling and every size and verdict are unchanged. No money, venue order, universe, compliance, amendment, append-only rewrite or external send. No new number sits in a decision path. Making the reading decide a ceiling is a ruling, as the row itself says.
+
+**Tests.**
+- `tests/test_cl1312_capacity_sweep.py` (new): 19 collected. Every node fails on 8a427af06, run on a scratch extract of that commit, because the module is absent (`research/data/R-CL1312/plants_on_head_8a427af06.txt`). 19 passed after.
+- Focused (`tools/suite_time.py focused`): 949 collected, 948 passed, 1 failed (`research/data/R-CL1312/focused_build.txt`). The failure is the PEER red `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery`, *"AssertionError: ('alerts', ['adaptive_apex/governance/release.py'])"*. It is the same red addendum 2076 recorded, RED on HEAD 46109f7d7 per c6b7306d4; the cause is `l_emitter`'s import of `governance.release` (e0cd9de5d). Not this build's.
+- Live lane: 1 collected, 1 passed.
+- This fold: `tests/test_one_register.py` 20 collected, 20 passed (20 collected before; a frozenset member added, no test function edited).
+- fix_blast --commit 0b6a3f2f8 is owed as a dated line under this addendum, held with the others for amos-assistant's release.
+
+**LIMITS.**
+- LIMIT — recorded only.
+- LIMIT — Zarinelli et al.'s logarithmic form is not computed.
+- LIMIT — a partial fill counts as one whole fill step.
+- LIMIT — the volatility is close-to-close, not Bucci's range estimator.
+- LIMIT — no book-walk profile informs any equity row.
+
+RULINGS: none yet. No ruling raised or self-resolved.
+
+LEFTOVERS:
+* Nothing swept a strategy's notional against market impact to find where its edge is consumed: built 0b6a3f2f8, recorded beside every T2 budget. `FIXED CL-1312`
+
+FILES. 0b6a3f2f8: `adaptive_apex/testing/capacity_sweep.py` (new), `scripts/t2_live_run.py`, `tests/test_cl1312_capacity_sweep.py` (new), `research/R-CL1312-capacity-sweep.md` (new), `research/data/R-CL1312/`. Vault 06c299aa: `05-build/open-items.md` (CL-1312 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION 1312), `tests/test_one_register.py` (FOLDED_CL_IDS 1312), `research/data/R-CL1312/safe_commit_build.out`, `research/data/R-CL1312/safe_commit_vault.out`, `research/data/R-CL1312/verify_citations_2079.txt`.

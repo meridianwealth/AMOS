@@ -1,0 +1,29 @@
+
+Addendum 2079 — VERIFIED
+  ## Addendum 2079 — F304 / CL-1312 BUILT: a capacity reading is recorded beside every T2 budget, the 
+  code files named (7):
+      adaptive_apex/testing/budget_estimator.py
+      scripts/impact_measure.py
+      adaptive_apex/testing/capacity_sweep.py
+      scripts/t2_live_run.py
+      tests/test_cl1312_capacity_sweep.py
+      tests/test_one_register.py
+      adaptive_apex/governance/id_registry.py
+  quoted spans considered: 35
+  VERIFIED (12):
+      adaptive_apex/testing/budget_estimator.py
+        **Ceiling — capacity.** 1% participation of median daily dollar volume (the SAME a-prior
+      adaptive_apex/testing/capacity_sweep.py
+        delta in the range 0.4 to 0.7
+      adaptive_apex/testing/capacity_sweep.py
+        research/R-CL1312-capacity-sweep.md
+      scripts/impact_measure.py
+        scripts/impact_measure.py
+      scripts/impact_measure.py
+        capacity_usd
+      adaptive_apex/testing/capacity_sweep.py
+        capacity_reading
+      adaptive_apex/testing/capacity_sweep.py
+        PHI_STAR = 1e-3
+      adaptive_apex/testing/capacity_sweep.py
+        PHI_ESTABLISHED_TO = 1e-1
