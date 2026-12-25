@@ -139,3 +139,96 @@ Anderson 1960, Siegmund 1985, Tartakovsky et al. 2014 (no full text); the Morgan
 
 Ledoit & Wolf 2008 (JEF 15(5)); Memmel 2003 (Finance Letters 1); Bailey & López de Prado 2012, *The Sharpe ratio
 efficient frontier*, J. Risk 15(2); Penasse 2022 (Management Science 68(5)).
+
+## 3. Step 3 — refine, and the recommendation
+
+**Four-step: step 3 of 4**
+
+### The measurement this step adds
+
+* `research/cl1239/sim_fall_se.py 200 20261225 --early-basis-dropped` (exploratory, A7's plant worlds, the
+  live store's missing early se reproduced): the shipped fixed-0.10 fall test flags 0.430-0.540 of NO-decay
+  paths at T = 40, 63, 126, 252 days; an SE-aware test (fell iff late < early − max(0.10, 1.645 × sd), sd² the
+  nested-mean variance from the latest row's own basis) flags 0.035-0.070. On decaying paths (Sharpe 2 -> 0,
+  -1, -3 at half) it flags 0.080-0.255 against the shipped 0.565-0.810. The shipped rate is mostly its own false
+  alarm: its excess over no-decay is 0.03-0.37; the candidate's is 0.03-0.20. Low power at months is what
+  Benhamou et al. (step 2) predict for any test on one strategy's P&L.
+* `tools/capability_inventory.py --check`: "sprt", "always valid", "time to decision", "stage 1 evidence",
+  "revalidation" find no module; "futility" finds only `forward_edge_check.py`. `testing/containment.py`
+  carries Robbins' normal-mixture boundary (`uniform_half_width`), which IS the mixture SPRT of Johari et al.
+  in confidence-sequence form (the mSPRT rejects exactly when the mean leaves the mixture sequence).
+
+### Dropped, with the step that dropped them
+
+* **O1** (hold without limit): step 1, 217 of 217 UNDECIDED and a floor of years.
+* **O2** (forced decision): step 1 (re-opens R-F50-3) and step 2 (Wald: truncation pays in error; the
+  always-valid and trial literature stop with "no claim").
+* **O4** (lower floor): step 1, 4.3% false-retire at floor 3, and no help for the 35 strategies with no block.
+* **P2 as a retirement route**: step 1, no channel reads a hold. It survives as a RECORDED profile-free reading
+  (below), never as a retirement.
+* **P3 alone**: step 1, it never brings a strategy back.
+
+### The refined options
+
+* **O3′ = P1′ + P3′, one rule for both questions.** A forward strategy on which NO retirement channel has been
+  able to decide for two months from its verdict of record becomes **FUTILE**: no claim is made either way.
+  "Able to decide" means one of: T-R7 askable with a dial crossed; T-R14 reading PRESENT or ABSENT; the stop-out
+  measured against a recorded or re-fitted limit. A FUTILE strategy:
+  * keeps stepping in paper (T-R15) and is never retired, demoted or promoted on the futility itself;
+  * is recorded as **not Stage 1 evidence** (`stage1_evidence: False`) on its verdict row, with the reason;
+  * is **owed a re-validation**: a fresh creation pass whose held-out window starts strictly after its verdict of
+    record (addendum 643 (1); no reused holdout), which records a profile and a creation limit (CL-1362's writer).
+  The rule answers R-CL1279-1 too: a profile-less strategy is FUTILE once its two months pass, because nothing
+  can decide on it, and its route back is the fresh pass (P1 restricted), not a rebuilt record.
+* **The profile-free sequential reading (CL-1313).** On every verdict row, the strategy's own forward NET paper
+  return per bar, in non-overlapping blocks of 5 bars, read against Robbins' boundary
+  (`containment.uniform_half_width`): PRESENT if the lower bound clears 0, ABSENT if the upper bound is below 0,
+  else UNDECIDED. Recorded, gates nothing (CL-1313's own row: a ruling only if it is made to promote or demote).
+  It is the one reading that applies to a buy-and-hold leg.
+
+### The recommendation
+
+**O3′ with the recorded sequential reading.** Reason: it is the only option that (a) ends the indefinite hold
+without retiring on a failure to reject (Lakens' form, R-F50-3, kept), (b) matches what the A sources say a
+capped sequential test may conclude ("do not reject", "no claim"), (c) gives the 40 profile-less strategies a
+route back that is a fresh record rather than a rebuilt one, and (d) uses Hussain's own two-month figure
+(addendum 1994) rather than a number chosen here. What it costs, stated plainly: on today's stores every one of
+the 47 forward strategies is past two months and none has a deciding channel, so **all 47 read FUTILE and the
+Stage 1 paper book holds no strategy that counts as evidence** until re-validation passes run. That is the
+measured state of the book, made visible; it is not a new loss.
+
+The two-month horizon is the provisional part: addendum 1994 ruled it for the maturation wait, and its use as
+T-R14's time-to-decision is an analogy he must confirm (asked as R-CL1239-1). The re-validation PASS itself is
+not built here (the loops have no re-entry pass for a forward strategy); the record of what is owed is.
+
+### Break-test before adopting (addendum 411's seven), on O3′
+
+* **Reused holdout:** the re-validation's held-out window is post-verdict only, enforced in the owed record's
+  text; the pass is not built here, so the enforcement is the pass's (LIMIT, carried to the leftovers).
+* **Hindsight labels:** none. The clock starts at the verdict of record, fixed at creation; "able to decide" is
+  read from each day's own verdict evidence.
+* **Small N per cell:** 47 strategies, census; all 47 FUTILE today, so the rule's discrimination is unmeasured
+  on the stores. The gate measures it on simulated worlds.
+* **Uncounted trials:** a re-validation pass is a new trial on the same strategy and must be counted in the
+  effective-trial tally of that pass (owed, stated in the record).
+* **Cost differences:** the sequential reading reads NET paper equity, so the paper cost is in it; no
+  registry figure moves.
+* **A settled ruling it re-opens:** none retired-on-UNDECIDED (R-F50-3 kept); T-R14's "UNDECIDED -> hold" is
+  kept (paper still steps); T-R15 kept. Addendum 1994's figure is borrowed, and said so.
+* **An existing module it duplicates:** the sequential reading reuses `containment.uniform_half_width` and adds
+  no second boundary; the exit record is new (inventory above).
+
+### The engineering rows built beside it (no ruling)
+
+* **CL-1240:** the decay monitor files through `lesson_filing.file_lesson` with one id per open (strategy,
+  cause) condition; `lesson_resolution.fold_closures` keeps the REAL row when a SEEN row follows (today a SEEN
+  row replaces it: 11 ids on the store end on a SEEN row, so the fold would drop a deduplicated decay lesson from
+  T-R14's trigger).
+* **CL-1241:** `held: no profile` rows are not final; `_processed_ids` skips only routed rows.
+* **CL-1242:** the intake writes `regime_edge_faded` as None (unmeasured), the router lists it in `skipped`, and a
+  decay attribution names "regime edge fade" as an UNTESTED alternative on the lesson (Falck et al.: report it,
+  do not block on it).
+* **CL-1363:** the SE-aware fall test above.
+* **CL-1362:** `hold_route.judge_hold` records `g1_door_values`, `g1_retired_door_values` and an F28 block
+  (bad-luck dial = the drawdown door's p95; cost, delay, parameter and regime-lag dials None with the hold's
+  reason), so FUTURE hold passes carry a creation limit. The 34 existing rows are not rebuilt.
