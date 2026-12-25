@@ -1,0 +1,54 @@
+rev HEAD: 2159 tracked data files; 35 carry >=50 rows with price columns or >=3 ticker-coded columns
+  adaptive_apex/data                                      files    8  bytes  66,148,082
+  legend/data                                             files    8  bytes  66,148,082
+  legacy/data_root                                        files    3  bytes  49,222,874
+  artifacts/asset_class_proxies.csv                       files    1  bytes     831,257
+  artifacts/etf_volume_raw.csv                            files    1  bytes     697,744
+  artifacts/named_instruments_prices_raw.csv              files    1  bytes     600,906
+  artifacts/section8_crypto_prices_raw.csv                files    1  bytes     499,025
+  artifacts/leader_prices_raw.csv                         files    1  bytes     374,094
+  artifacts/crypto_group_a_prices_raw.csv                 files    1  bytes     363,004
+  data/backtests                                          files    2  bytes     313,680
+  data/BTCUSDT_1d_full.csv                                files    1  bytes     273,413
+  artifacts/gtaa5_basket_prices_raw.csv                   files    1  bytes     254,826
+  artifacts/islamic_etf_prices_raw.csv                    files    1  bytes     245,683
+  artifacts/extra_instruments_prices_raw.csv              files    1  bytes     151,736
+  data/infra_validation                                   files    3  bytes      45,288
+  data/btc_1m_march.csv                                   files    1  bytes      16,213
+
+FLAGGED (path | bytes | rows | price | ticker cols | header)
+adaptive_apex/data/markets/COMMODITY_WTI.jsonl | 8314212 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/COMMODITY_XAUUSD.jsonl | 8309304 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/CRYPTO_BTC-USD.jsonl | 8312812 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/CRYPTO_ETH-USD.jsonl | 8267856 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/EQUITY_AAPL.jsonl | 8362047 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/EQUITY_MSFT.jsonl | 8252324 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/FX_EURUSD.jsonl | 8134692 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+adaptive_apex/data/markets/FX_GBPUSD.jsonl | 8194835 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+artifacts/asset_class_proxies.csv | 831257 | 7022 | False | 18 | ,BTC-USD,CEW,DBC,EWJ,FXE
+artifacts/crypto_group_a_prices_raw.csv | 363004 | 4769 | False | 7 | ,ADA-USD,ATOM-USD,AVAX-USD,DOT-USD,LINK-USD
+artifacts/etf_volume_raw.csv | 697744 | 5192 | False | 12 | ,vol.DBC,vol.EFA,vol.GLD,vol.GSG,vol.IEF
+artifacts/extra_instruments_prices_raw.csv | 151736 | 4037 | False | 3 | ,ETH-USD,KRBN,SOL-USD
+artifacts/gtaa5_basket_prices_raw.csv | 254826 | 5190 | False | 5 | ,SPY,EFA,IEF,GSG,VNQ
+artifacts/islamic_etf_prices_raw.csv | 245683 | 2962 | False | 17 | ,ISUS.LSE,HIUS.LSE,SPUS.US,HLAL.US,MNZL.US
+artifacts/leader_prices_raw.csv | 374094 | 7026 | False | 6 | ,px.BTC-USD,px.ETH-USD,px.SPY,px.USO,px.CPER
+artifacts/named_instruments_prices_raw.csv | 600906 | 5192 | False | 16 | ,CPER,EEM,FLOT,FXF,FXY
+artifacts/section8_crypto_prices_raw.csv | 499025 | 4233 | False | 10 | ,BTC,ETH,XRP,SOL,ADA
+data/BTCUSDT_1d_full.csv | 273413 | 3210 | True | 0 | ts,open,high,low,close,volume
+data/backtests/s023/isus_daily.csv | 139579 | 2928 | True | 0 | date,open,high,low,close,adjusted_close
+data/backtests/s023/isus_daily_from2010.csv | 174101 | 3636 | True | 0 | date,open,high,low,close,adjusted_close
+data/btc_1m_march.csv | 16213 | 186 | True | 0 | ts,open,high,low,close,volume
+data/infra_validation/eodhd/AAPL_bars.csv | 6387 | 108 | True | 0 | date,open,high,low,close,adjusted_close
+data/infra_validation/eodhd/JCP_bars.csv | 16957 | 347 | True | 0 | date,open,high,low,close,adjusted_close
+data/infra_validation/eodhd/LEH_bars.csv | 21944 | 431 | True | 0 | date,open,high,low,close,adjusted_close
+legacy/data_root/market_events_2026-04-12.jsonl | 26528892 | 27608 | True | 0 | event_id,symbol,ts,source,bid,ask
+legacy/data_root/market_events_2026-04-13.jsonl | 11422069 | 11790 | True | 0 | event_id,symbol,ts,source,bid,ask
+legacy/data_root/market_events_2026-04-17.jsonl | 11271913 | 11646 | True | 0 | event_id,symbol,ts,source,bid,ask
+legend/data/markets/COMMODITY_WTI.jsonl | 8314212 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/COMMODITY_XAUUSD.jsonl | 8309304 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/CRYPTO_BTC-USD.jsonl | 8312812 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/CRYPTO_ETH-USD.jsonl | 8267856 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/EQUITY_AAPL.jsonl | 8362047 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/EQUITY_MSFT.jsonl | 8252324 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/FX_EURUSD.jsonl | 8134692 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume
+legend/data/markets/FX_GBPUSD.jsonl | 8194835 | 25920 | True | 0 | ts,symbol,asset_class,ohlcv,price,volume

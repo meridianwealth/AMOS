@@ -1,0 +1,8 @@
+git log --since=2026-10-25 --diff-filter=A --name-only on *.csv *.parquet *.jsonl *.feather, at ab2a09ec3, run 2026-12-25T01:48:04Z
+total 92
+     39 tests
+     37 research
+      9 governance
+      5 artifacts
+      1 scripts
+      1 config
