@@ -8,7 +8,7 @@ four steps so the engineering half is built PROVISIONAL and only his act waits.
 Credentials in this note: NAMES and LENGTHS only, read through `secret_env.present` (S11). No value was read into the
 transcript.
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -159,3 +159,62 @@ What step 2 does to step 1:
 - **S7 adds what the check does not require:** once a query key exists, the read loops stop sharing the order key's
   nonce sequence, which removes CL-1109's cross-process race between the hourly capture and an order send.
 - **S13 bounds the build:** two scopes (query, order), not one key per loop.
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 What steps 1 and 2 changed
+
+- O5 as stated (prove rights by an order call) is dropped; S6 gives a query-only readback, `GetApiKeyInfo`. It becomes a
+  component of the refined option, built but RUN only on Hussain's word, because it is a venue call with his key.
+- O3 stays broken on the stores (step 1.2: the read loops would go dark until his act).
+- S9 removes a cost worry: the fee tier is the ACCOUNT's (*"volume tier ... remain shared across keys"*), so the fee
+  measure reads the same `fee_bps` whichever key signs it. Switching keys moves no cost figure.
+
+### 3.2 The refined options
+
+- **RA (scope + borrow-and-record + rights readback seam).**
+  1. `adaptive_apex/credential_scope.py`: two scopes, `kraken.query` (pair `KRAKEN_QUERY_API_KEY` /
+     `KRAKEN_QUERY_API_SECRET`, endpoints TradesHistory and TradeVolume) and `kraken.order` (pair `KRAKEN_API_KEY` /
+     `KRAKEN_API_SECRET`). `resolve(scope, on=)` returns the scope's own pair (`OWN`); for `kraken.query` with no own pair
+     it BORROWS the order pair (`BORROWED`) until `QUERY_SCOPE_ENFORCE_FROM` (None: his date), and from that date
+     `REFUSED`; neither pair present is `ABSENT`. A half pair is not a pair. **Once an own pair exists, the order pair is
+     never returned for the query scope** — there is no fallback path from OWN.
+  2. The three read loops resolve through it; the fill-capture run record and each venue-fee row carry
+     `credential: {scope, state, key_name}`, names only (S11). `REFUSED` is recorded as the existing `NO_CREDENTIALS`.
+  3. `rights_verdict(permissions, scope)`: the query scope passes only with `query-closed-trades` and `query-funds`
+     and with none of `modify-trades`, `close-trades`, `withdraw-funds`, `add-withdraw-address`,
+     `update-withdraw-address`, `add-funds`, `earn-funds`; a reader `kraken_key_info` for `GetApiKeyInfo` and a script
+     that runs it only when Hussain asks (never from a loop, never from the build).
+  4. The order path is untouched: the live adapter and the three probes keep `KRAKEN_API_KEY`; a test pins the allow-list
+     of every reader of that name so a fifth reader cannot appear unnoticed.
+- **RB (RA without the borrow: refuse from the build).** = O3, broken in step 1.2.
+- **RC (RA without the readback seam).** Leaves the key's rights where addendum 1654 left them: *"Not verified from the
+  venue side."* Strictly less than RA, at the cost of one reader and one verdict.
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** none; no figure is fitted or selected.
+- **Hindsight labels:** none; the scope of each loop is read from the endpoints it calls in code (step 1.1), not from
+  outcomes.
+- **Small N per cell:** the gate's worlds are enumerated, not sampled; every (key composition x date x loop) cell is run.
+- **Uncounted trials:** one design, three arms, all reported.
+- **Cost differences:** none (S9: the fee tier is the account's); the gate checks the fee arm still writes a row in every
+  world where any pair exists before the enforce date.
+- **A settled ruling it re-opens:** none. OS isolation (addendum 1179 note) is not built; CL-1109's `key_turn` is reused
+  as is (state keyed by key digest, so the query key gets its own sequence); the enforce date is left None for him; the
+  readback is not run.
+- **An existing module it duplicates:** `secret_env` stays the one reader (RA calls `secret_env.get`, never parses
+  `.env`); `governance/credential_law` already treats the new names as credentials (its `_SECRET_NAME` pattern matches
+  any `*_KEY` / `*_SECRET`), so no list there needs a new entry.
+
+### 3.4 The recommendation
+
+**RA, built PROVISIONAL.** Reason: it is the only option that contains a defective read loop the moment Hussain's
+query key exists (S1, S2, S4, S5) without silencing fill capture or the fee arm before then (step 1.2), and it makes
+every borrow visible in the run record until he names the enforce date. What it does NOT do, carried: it does not
+contain a compromised process while both pairs share one `.env` (S14, G-c; O4 parked), and the borrow means
+containment is zero until his key exists.
+
+**His acts, kept:** (1) create a query-only key (Query Funds, Query Closed Orders & Trades; nothing else) and add
+`KRAKEN_QUERY_API_KEY` / `KRAKEN_QUERY_API_SECRET` to the live `.env`; (2) allow one `GetApiKeyInfo` readback of each
+key; (3) the date from which a read loop with no query key is refused (`QUERY_SCOPE_ENFORCE_FROM`).
