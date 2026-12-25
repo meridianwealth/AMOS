@@ -1,0 +1,12 @@
+python 3.14.3
+naive == aware: False
+naive < aware: TypeError: can't compare offset-naive and offset-aware datetimes
+fromisoformat Z: 2026-12-02 00:00:00+00:00
+fromisoformat date-only gives naive datetime: None
+gate epoch naive    : 1796169600.0
+gate epoch +00:00   : 1796169600.0
+gate naive minus utc (s): 0.0
+gate epoch date-only: 1796169600.0 vs utc midnight 1796169600.0
+gate epoch nonsense : None
+JULY gate naive minus utc (s): -3600.0
+JULY gate date-only minus utc midnight (s): -3600.0

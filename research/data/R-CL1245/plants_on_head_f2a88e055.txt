@@ -1,0 +1,276 @@
+FFFFFFFFFFFFFFFFFF...F..                                                 [100%]
+================================== FAILURES ===================================
+____________ test_plant_offset_as_of_before_expiry_does_not_expire ____________
+
+    def test_plant_offset_as_of_before_expiry_does_not_expire():
+        """Audit case (a): 01:00+02:00 is 2026-12-01T23:00Z, an hour BEFORE."""
+>       assert not _expired("2026-12-02T01:00:00+02:00")
+E       AssertionError: assert not True
+E        +  where True = _expired('2026-12-02T01:00:00+02:00')
+
+tests\test_cl1245_evidence_expiry_instants.py:60: AssertionError
+________________ test_plant_offset_as_of_after_expiry_expires _________________
+
+    def test_plant_offset_as_of_after_expiry_expires():
+        """20:00-05:00 on 12-01 is 2026-12-02T01:00Z, an hour AFTER."""
+>       assert _expired("2026-12-01T20:00:00-05:00")
+E       AssertionError: assert False
+E        +  where False = _expired('2026-12-01T20:00:00-05:00')
+
+tests\test_cl1245_evidence_expiry_instants.py:65: AssertionError
+_________________ test_plant_z_and_plus_zero_are_one_instant __________________
+
+    def test_plant_z_and_plus_zero_are_one_instant():
+        """'Z' and '+00:00' name the same instant; expiry is reached AT it."""
+>       assert _expired("2026-12-02T00:00:00+00:00", expires_at="2026-12-02T00:00:00Z")
+E       AssertionError: assert False
+E        +  where False = _expired('2026-12-02T00:00:00+00:00', expires_at='2026-12-02T00:00:00Z')
+
+tests\test_cl1245_evidence_expiry_instants.py:70: AssertionError
+____________________ test_plant_epoch_as_of_is_an_instant _____________________
+
+    def test_plant_epoch_as_of_is_an_instant():
+        """The live connector's `ts` is an epoch float (cost_registry.as_of_date's
+        docstring); as text it sorted before every ISO expiry and never expired."""
+        after = _dt.datetime(2026, 12, 2, 1, tzinfo=_dt.timezone.utc).timestamp()
+        before = _dt.datetime(2026, 12, 1, 23, tzinfo=_dt.timezone.utc).timestamp()
+>       assert _expired(after)
+E       assert False
+E        +  where False = _expired(1796173200.0)
+
+tests\test_cl1245_evidence_expiry_instants.py:79: AssertionError
+_________ test_plant_unparseable_as_of_is_refused_and_records_nothing _________
+
+    def test_plant_unparseable_as_of_is_refused_and_records_nothing():
+        """Audit case (b): 'nonsense' expired the item. It must be refused, and
+        the refusal must leave the belief's history untouched."""
+        refused = _instant_refused()
+>       assert refused is not None and issubclass(refused, EvidenceLedgerMisuse)
+E       assert (None is not None)
+
+tests\test_cl1245_evidence_expiry_instants.py:87: AssertionError
+_ test_plant_naive_empty_or_non_instant_as_of_is_refused[2026-12-02T01:00:00] _
+
+as_of = '2026-12-02T01:00:00'
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+__________ test_plant_naive_empty_or_non_instant_as_of_is_refused[] ___________
+
+as_of = ''
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+_________ test_plant_naive_empty_or_non_instant_as_of_is_refused[   ] _________
+
+as_of = '   '
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+________ test_plant_naive_empty_or_non_instant_as_of_is_refused[True] _________
+
+as_of = True
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+_________ test_plant_naive_empty_or_non_instant_as_of_is_refused[nan] _________
+
+as_of = nan
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+_________ test_plant_naive_empty_or_non_instant_as_of_is_refused[inf] _________
+
+as_of = inf
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+________ test_plant_naive_empty_or_non_instant_as_of_is_refused[None] _________
+
+as_of = None
+
+    @pytest.mark.parametrize("as_of", ["2026-12-02T01:00:00", "", "   ", True,
+                                       float("nan"), float("inf"), None])
+    def test_plant_naive_empty_or_non_instant_as_of_is_refused(as_of):
+        """A naive datetime names no instant (whose midnight?); an empty string,
+        a bool, NaN and inf are not instants at all."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:102: AssertionError
+________ test_plant_unreadable_expiry_is_refused_at_record[2026-13-40] ________
+
+expires_at = '2026-13-40'
+
+    @pytest.mark.parametrize("expires_at", ["2026-13-40", "soon",
+                                            "2026-12-02T00:00:00"])
+    def test_plant_unreadable_expiry_is_refused_at_record(expires_at):
+        """An expiry that cannot be judged is refused when it is WRITTEN, not
+        discovered at the first expiry pass, which may be weeks later."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:114: AssertionError
+___________ test_plant_unreadable_expiry_is_refused_at_record[soon] ___________
+
+expires_at = 'soon'
+
+    @pytest.mark.parametrize("expires_at", ["2026-13-40", "soon",
+                                            "2026-12-02T00:00:00"])
+    def test_plant_unreadable_expiry_is_refused_at_record(expires_at):
+        """An expiry that cannot be judged is refused when it is WRITTEN, not
+        discovered at the first expiry pass, which may be weeks later."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:114: AssertionError
+___ test_plant_unreadable_expiry_is_refused_at_record[2026-12-02T00:00:00] ____
+
+expires_at = '2026-12-02T00:00:00'
+
+    @pytest.mark.parametrize("expires_at", ["2026-13-40", "soon",
+                                            "2026-12-02T00:00:00"])
+    def test_plant_unreadable_expiry_is_refused_at_record(expires_at):
+        """An expiry that cannot be judged is refused when it is WRITTEN, not
+        discovered at the first expiry pass, which may be weeks later."""
+        refused = _instant_refused()
+>       assert refused is not None
+E       assert None is not None
+
+tests\test_cl1245_evidence_expiry_instants.py:114: AssertionError
+__________ test_plant_pipeline_keeps_evidence_an_hour_before_expiry ___________
+
+    def test_plant_pipeline_keeps_evidence_an_hour_before_expiry():
+        """The only caller threads `market_event['ts']`: an offset event an hour
+        before expiry must report the belief ACTIVE."""
+        ledger = _ledger()
+        result = RuntimePipeline(evidence_ledger=ledger).process_market_event(
+            instrument=_instrument(), market_event=_event("2026-12-02T01:00:00+02:00"))
+>       assert result.evidence_state == "ACTIVE"
+E       AssertionError: assert 'EXPIRED' == 'ACTIVE'
+E         
+E         - ACTIVE
+E         + EXPIRED
+
+tests\test_cl1245_evidence_expiry_instants.py:143: AssertionError
+____ test_plant_pipeline_malformed_ts_expires_nothing_and_the_gate_refuses ____
+
+    def test_plant_pipeline_malformed_ts_expires_nothing_and_the_gate_refuses():
+        """A malformed `ts` is the integrity gate's to refuse (FIELD_MALFORMED);
+        the expiry pass must not turn it into an EXPIRED belief first."""
+        ledger = _ledger()
+        result = RuntimePipeline(evidence_ledger=ledger).process_market_event(
+            instrument=_instrument(), market_event=_event("nonsense"))
+>       assert len(ledger.history("E")) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len((EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.ACTIVE: 'ACTIVE'>, effectiv...corded_at='nonsense', expires_at='2026-12-02T00:00:00+00:00', supporting_observations=(), superseded_reason='EXPIRED')))
+E        +    where (EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.ACTIVE: 'ACTIVE'>, effectiv...corded_at='nonsense', expires_at='2026-12-02T00:00:00+00:00', supporting_observations=(), superseded_reason='EXPIRED')) = history('E')
+E        +      where history = <adaptive_apex.runtime.evidence_ledger.EvidenceLedger object at 0x0000011933A14950>.history
+
+tests\test_cl1245_evidence_expiry_instants.py:153: AssertionError
+____________________ test_plant_expiry_tick_is_the_utc_day ____________________
+
+    def test_plant_expiry_tick_is_the_utc_day():
+        """`evidence_expires_tick` is the expiry's UTC day: 01:00+02:00 on 12-02
+        is 23:00Z on 12-01, not the 12-02 its first ten characters say."""
+>       assert pipeline_mod._expiry_tick("2026-12-02T01:00:00+02:00") == \
+            _dt.date(2026, 12, 1).toordinal()
+E       AssertionError: assert 739952 == 739951
+E        +  where 739952 = <function _expiry_tick at 0x000001193329BE20>('2026-12-02T01:00:00+02:00')
+E        +    where <function _expiry_tick at 0x000001193329BE20> = pipeline_mod._expiry_tick
+E        +  and   739951 = <built-in method toordinal of datetime.date object at 0x00000119338D5230>()
+E        +    where <built-in method toordinal of datetime.date object at 0x00000119338D5230> = datetime.date(2026, 12, 1).toordinal
+E        +      where datetime.date(2026, 12, 1) = <class 'datetime.date'>(2026, 12, 1)
+E        +        where <class 'datetime.date'> = _dt.date
+
+tests\test_cl1245_evidence_expiry_instants.py:162: AssertionError
+___________ test_plant_aware_datetime_and_date_objects_are_instants ___________
+
+    def test_plant_aware_datetime_and_date_objects_are_instants():
+>       assert _expired(_dt.datetime(2026, 12, 2, tzinfo=_dt.timezone.utc))
+E       AssertionError: assert False
+E        +  where False = _expired(datetime.datetime(2026, 12, 2, 0, 0, tzinfo=datetime.timezone.utc))
+E        +    where datetime.datetime(2026, 12, 2, 0, 0, tzinfo=datetime.timezone.utc) = <class 'datetime.datetime'>(2026, 12, 2, tzinfo=datetime.timezone.utc)
+E        +      where <class 'datetime.datetime'> = _dt.datetime
+E        +      and   datetime.timezone.utc = <class 'datetime.timezone'>.utc
+E        +        where <class 'datetime.timezone'> = _dt.timezone
+
+tests\test_cl1245_evidence_expiry_instants.py:192: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_date_only_expiry_keeps_the_eligibility_discipline
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_same_format_utc_instants_unchanged
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_no_expiry_is_never_judged_whatever_the_as_of
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_pipeline_expires_after_the_instant
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_expiry_tick_date_only_and_utc_unchanged
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_offset_as_of_before_expiry_does_not_expire
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_offset_as_of_after_expiry_expires
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_z_and_plus_zero_are_one_instant
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_epoch_as_of_is_an_instant
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_unparseable_as_of_is_refused_and_records_nothing
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[2026-12-02T01:00:00]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[   ]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[True]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[nan]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[inf]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_naive_empty_or_non_instant_as_of_is_refused[None]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_unreadable_expiry_is_refused_at_record[2026-13-40]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_unreadable_expiry_is_refused_at_record[soon]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_unreadable_expiry_is_refused_at_record[2026-12-02T00:00:00]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_pipeline_keeps_evidence_an_hour_before_expiry
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_pipeline_malformed_ts_expires_nothing_and_the_gate_refuses
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_expiry_tick_is_the_utc_day
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_aware_datetime_and_date_objects_are_instants
+19 failed, 5 passed in 2.17s

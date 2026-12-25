@@ -1,0 +1,47 @@
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+_ test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief[PROMOTED] __
+
+how = 'PROMOTED'
+
+    @pytest.mark.parametrize("how", ["PROMOTED", "WEAKENED"])
+    def test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief(how):
+        """A belief moved out of ACTIVE still expires at its own `expires_at`,
+        and the decisions resting on it are then listed for revisiting."""
+        ledger = _promoted_or_weakened(how)
+        result = RuntimePipeline(evidence_ledger=ledger).process_market_event(
+            instrument=_instrument(), market_event=_event("2026-12-09T08:00:00+00:00"))
+>       assert ledger.current("E").state is EvidenceState.EXPIRED
+E       AssertionError: assert <EvidenceState.PROMOTED: 'PROMOTED'> is <EvidenceState.EXPIRED: 'EXPIRED'>
+E        +  where <EvidenceState.PROMOTED: 'PROMOTED'> = EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.PROMOTED: 'PROMOTED'>, effec...ires_at='2026-12-02T00:00:00+00:00', supporting_observations=('corroborating-print',), superseded_reason='NEW_SUPPORT').state
+E        +    where EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.PROMOTED: 'PROMOTED'>, effec...ires_at='2026-12-02T00:00:00+00:00', supporting_observations=('corroborating-print',), superseded_reason='NEW_SUPPORT') = current('E')
+E        +      where current = <adaptive_apex.runtime.evidence_ledger.EvidenceLedger object at 0x00000256DDF067B0>.current
+E        +  and   <EvidenceState.EXPIRED: 'EXPIRED'> = EvidenceState.EXPIRED
+
+tests\test_cl1245_evidence_expiry_instants.py:234: AssertionError
+_ test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief[WEAKENED] __
+
+how = 'WEAKENED'
+
+    @pytest.mark.parametrize("how", ["PROMOTED", "WEAKENED"])
+    def test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief(how):
+        """A belief moved out of ACTIVE still expires at its own `expires_at`,
+        and the decisions resting on it are then listed for revisiting."""
+        ledger = _promoted_or_weakened(how)
+        result = RuntimePipeline(evidence_ledger=ledger).process_market_event(
+            instrument=_instrument(), market_event=_event("2026-12-09T08:00:00+00:00"))
+>       assert ledger.current("E").state is EvidenceState.EXPIRED
+E       AssertionError: assert <EvidenceState.WEAKENED: 'WEAKENED'> is <EvidenceState.EXPIRED: 'EXPIRED'>
+E        +  where <EvidenceState.WEAKENED: 'WEAKENED'> = EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.WEAKENED: 'WEAKENED'>, effec...res_at='2026-12-02T00:00:00+00:00', supporting_observations=('contradicting-print',), superseded_reason='CONTRADICTED').state
+E        +    where EvidenceItem(evidence_id='E', instrument='BTC-USD', kind='UNIVERSE', state=<EvidenceState.WEAKENED: 'WEAKENED'>, effec...res_at='2026-12-02T00:00:00+00:00', supporting_observations=('contradicting-print',), superseded_reason='CONTRADICTED') = current('E')
+E        +      where current = <adaptive_apex.runtime.evidence_ledger.EvidenceLedger object at 0x00000256DDF5BED0>.current
+E        +  and   <EvidenceState.EXPIRED: 'EXPIRED'> = EvidenceState.EXPIRED
+
+tests\test_cl1245_evidence_expiry_instants.py:234: AssertionError
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_cl1699_promoted_or_weakened_belief_kept_before_expiry[PROMOTED]
+PASSED tests/test_cl1245_evidence_expiry_instants.py::test_twin_cl1699_promoted_or_weakened_belief_kept_before_expiry[WEAKENED]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief[PROMOTED]
+FAILED tests/test_cl1245_evidence_expiry_instants.py::test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief[WEAKENED]
+2 failed, 2 passed, 24 deselected in 5.22s

@@ -83,10 +83,14 @@ def _expiry_tick(expires_at):
     """
     if not expires_at:
         return None
+    # F292 / CL-1245: the expiry's UTC day, read by the ledger's own instant
+    # reader. The first ten characters were the LOCAL date of an offset
+    # instant: '2026-12-02T01:00:00+02:00' is 23:00Z on 12-01.
+    from adaptive_apex.runtime.evidence_ledger import (
+        EvidenceInstantInvalid, evidence_instant)
     try:
-        import datetime as _dt
-        return _dt.date.fromisoformat(str(expires_at)[:10]).toordinal()
-    except ValueError:
+        return evidence_instant(expires_at, field_name="expires_at").date().toordinal()
+    except EvidenceInstantInvalid:
         return None
 
 
@@ -1571,10 +1575,29 @@ class RuntimePipeline:
         if self.evidence_ledger is not None:
             # Expiry is evaluated against the DECISION's moment, threaded from
             # the event — never a wall clock.
-            as_of = str(market_event.get("ts") or "")
-            for item in self.evidence_ledger.active_for(symbol):
-                self.evidence_ledger.expire(
-                    item.evidence_id, recorded_at=as_of, as_of=as_of)
+            #
+            # F292 / CL-1245: the ledger judges INSTANTS and refuses a `ts`
+            # that names none. Where the integrity gate below will itself
+            # refuse this bar's `ts` (missing or malformed, FIELD_MALFORMED),
+            # the expiry pass yields to that refusal and records nothing: it
+            # used to turn 'nonsense' into an EXPIRED belief first. Where the
+            # gate would pass the `ts` but the ledger cannot read an instant
+            # from it (a naive time), the refusal propagates: a decision is not
+            # taken on evidence whose expiry could not be judged.
+            from adaptive_apex.runtime.evidence_ledger import (
+                EvidenceInstantInvalid)
+            raw_ts = market_event.get("ts")
+            as_of = str(raw_ts or "")
+            # F292 / CL-1699: every NON-TERMINAL belief, not only ACTIVE ones;
+            # a promoted or weakened belief was never expired.
+            for item in self.evidence_ledger.live_for(symbol):
+                try:
+                    self.evidence_ledger.expire(
+                        item.evidence_id, recorded_at=as_of, as_of=raw_ts)
+                except EvidenceInstantInvalid:
+                    if self.data_integrity_gate._epoch(raw_ts) is not None:
+                        raise
+                    break
             active = self.evidence_ledger.active_for(symbol)
             current = active[0] if active else None
             if current is None:

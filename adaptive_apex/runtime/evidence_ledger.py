@@ -43,6 +43,8 @@ refutation"* answerable at all, because both sides remain legible.
 
 from __future__ import annotations
 
+import datetime as _dt
+import math
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Optional
@@ -103,6 +105,66 @@ EVIDENCE_VALIDITY_DAYS = {
 
 class EvidenceLedgerMisuse(Exception):
     """An operation the lifecycle does not permit."""
+
+
+class EvidenceInstantInvalid(EvidenceLedgerMisuse):
+    """An `expires_at` or `as_of` that names no instant (F292 / CL-1245)."""
+
+
+_UTC = _dt.timezone.utc
+
+
+def evidence_instant(value, *, field_name: str = "as_of") -> _dt.datetime:
+    """The UTC instant an expiry or an `as_of` names. **Refuses what names none.**
+
+    F292 / CL-1245: `expire` ordered these as TEXT, so an offset-bearing
+    instant retired evidence early or late, 'Z' and '+00:00' for one instant
+    disagreed, an epoch `ts` never expired anything, and 'nonsense' expired
+    every item. Expiry is now judged on instants, read here and nowhere else.
+
+    Accepted, each with the reason it is one instant:
+      * an ISO-8601 instant WITH an offset, 'Z' included;
+      * an aware `datetime`;
+      * a finite epoch number (the live connector's `ts`, read as UTC exactly
+        as `cost_registry.as_of_date` and the integrity gate read it);
+      * a DATE-ONLY value ('2026-12-02' or a `date`), read as 00:00 UTC of that
+        day. That keeps `EligibilityRecord.expired_on`'s ruled discipline,
+        `as_of >= expires_on`, which `sharia_expiry_from_record` hands this
+        ledger as a date: a date-only expiry is reached at the start of its
+        day and not before. UTC because the estate's epoch reads are UTC; the
+        choice is a priori and stated, not measured.
+
+    Refused, by `EvidenceInstantInvalid`: a NAIVE datetime or ISO text with no
+    offset (whose midnight? the integrity gate reads one as host-local time,
+    which is not an answer), empty text, a bool, NaN, inf, and anything else.
+    """
+    if isinstance(value, bool):
+        raise EvidenceInstantInvalid(f"{field_name}={value!r} is a bool, not an instant")
+    if isinstance(value, _dt.datetime):
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise EvidenceInstantInvalid(
+                f"{field_name}={value.isoformat()!r} is naive: no offset, so no instant")
+        return value.astimezone(_UTC)
+    if isinstance(value, _dt.date):
+        return _dt.datetime(value.year, value.month, value.day, tzinfo=_UTC)
+    if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise EvidenceInstantInvalid(f"{field_name}={value!r} is not finite")
+        return _dt.datetime.fromtimestamp(float(value), tz=_UTC)
+    if not isinstance(value, str) or not value.strip():
+        raise EvidenceInstantInvalid(f"{field_name}={value!r} names no instant")
+    text = value.strip()
+    if len(text) == 10:
+        try:
+            return evidence_instant(_dt.date.fromisoformat(text), field_name=field_name)
+        except ValueError:
+            pass
+    try:
+        parsed = _dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        raise EvidenceInstantInvalid(
+            f"{field_name}={value!r} is not an ISO-8601 instant or date") from None
+    return evidence_instant(parsed, field_name=field_name)
 
 
 @dataclass(frozen=True)
@@ -183,6 +245,10 @@ class EvidenceLedger:
             raise EvidenceLedgerMisuse(
                 f"{evidence_id} already exists; a change of state is a "
                 "transition, not a second record under the same id")
+        if expires_at is not None:
+            # F292 / CL-1245: an expiry nobody can judge is refused when it is
+            # WRITTEN, not found at the first expiry pass weeks later.
+            evidence_instant(expires_at, field_name="expires_at")
         item = EvidenceItem(
             evidence_id=evidence_id, instrument=instrument, kind=kind,
             state=EvidenceState.ACTIVE, effective_at=effective_at,
@@ -206,6 +272,17 @@ class EvidenceLedger:
             versions[-1] for versions in self._versions.values()
             if versions[-1].instrument == instrument
             and versions[-1].state is EvidenceState.ACTIVE)
+
+    def live_for(self, instrument: str) -> tuple:
+        """Every NON-TERMINAL current belief for an instrument: ACTIVE,
+        PROMOTED or WEAKENED. **The set an expiry pass must walk** (F292 /
+        CL-1699): a belief promoted on new support or weakened by a
+        contradiction still expires at its own `expires_at`; walking
+        `active_for` left both unexpired for ever."""
+        return tuple(
+            versions[-1] for versions in self._versions.values()
+            if versions[-1].instrument == instrument
+            and not versions[-1].terminal)
 
     # ---------------------------------------------------------- transitions
 
@@ -275,11 +352,18 @@ class EvidenceLedger:
 
     def expire(self, evidence_id: str, *, recorded_at: str,
                as_of: str) -> Optional[EvidenceTransition]:
-        """Expire if the item's own `expires_at` has passed. `None` if not."""
+        """Expire if the item's own `expires_at` has passed. `None` if not.
+
+        Judged on INSTANTS (`evidence_instant`), expired at and after the
+        expiry instant. An `as_of` that names no instant raises
+        `EvidenceInstantInvalid` and records nothing: it used to compare as
+        text and expire every item (F292 / CL-1245).
+        """
         current = self._require(evidence_id)
         if current.terminal or not current.expires_at:
             return None
-        if str(as_of) < str(current.expires_at):
+        moment = evidence_instant(as_of, field_name="as_of")
+        if moment < evidence_instant(current.expires_at, field_name="expires_at"):
             return None
         item = self._supersede(current, state=EvidenceState.EXPIRED,
                                recorded_at=recorded_at, reason="EXPIRED")

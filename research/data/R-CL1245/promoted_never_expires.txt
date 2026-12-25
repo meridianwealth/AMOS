@@ -1,0 +1,3 @@
+ACTIVE    a week past expiry -> ledger state EXPIRED, result.evidence_state EXPIRED
+PROMOTED  a week past expiry -> ledger state PROMOTED, result.evidence_state PROMOTED
+WEAKENED  a week past expiry -> ledger state WEAKENED, result.evidence_state WEAKENED
