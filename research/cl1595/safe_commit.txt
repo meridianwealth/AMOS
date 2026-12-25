@@ -1,0 +1,46 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d08212d4f
+  MILESTONE_LEDGER.md  +50 -0  from worktree
+    bytes 13,717,132 -> 13,722,826, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/health/benchmark.py  +75 -0  from worktree  touches module::K05_RECORD_SHAPED_ON, plant_k05  [new: module::K05_RECORD_SHAPED_ON]
+    bytes 299,572 -> 304,137, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1595-artifact-records-planter.md  +149 -0  from worktree
+    bytes 0 -> 10,605, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/safe_commit.txt  +49 -0  from worktree
+    bytes 0 -> 5,182, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/safe_commit_vault.txt  +5 -0  from worktree
+    bytes 0 -> 344, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/settle_cl1580_residual.py  +19 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::P, module::TAIL  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::P, module::TAIL]
+    bytes 0 -> 948, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/after_f98_fix.txt  +2 -0  from worktree
+    bytes 0 -> 111, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/after_sync.txt  +1 -0  from worktree
+    bytes 0 -> 31, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/built.txt  +4 -0  from worktree
+    bytes 0 -> 272, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/candidates_on_tree.txt  +2 -0  from worktree
+    bytes 0 -> 142, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/focused_build.txt  +185 -0  from worktree
+    bytes 0 -> 13,656, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/plants_on_head_c0d3a0b36.txt  +18 -0  from worktree
+    bytes 0 -> 1,836, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1595/settle_cl1595.py  +30 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V]
+    bytes 0 -> 1,557, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1595_k05_artifact_record_planter.py  +156 -0  from worktree  touches <docstring>, <imports>, _copy, _git, _receipt_text, _rows, module::CF, module::DIRTY, module::ONE_STATE, module::SHAPED, module::TARGET, module::UNTRACKED, test_plant_an_equal_size_rewrite_is_seen_past_a_refreshed_stat_cache, test_plant_is_unavailable_when_only_excluded_records_exist, test_plant_never_takes_a_shaped_on_dirty_untracked_or_single_valued_record, test_plant_the_lost_word_is_named_by_the_question_in_shadow, test_plant_the_same_seed_plants_the_same_row, test_the_shaped_on_sets_are_named_in_the_module, test_twin_and_plant_change_the_same_row_to_the_same_value, test_twin_the_correction_appended_keeps_the_record_and_is_quiet  [new: <docstring>, <imports>, _copy, _git, _receipt_text, _rows, module::CF, module::DIRTY, module::ONE_STATE, module::SHAPED, module::TARGET, module::UNTRACKED, test_plant_an_equal_size_rewrite_is_seen_past_a_refreshed_stat_cache, test_plant_is_unavailable_when_only_excluded_records_exist, test_plant_never_takes_a_shaped_on_dirty_untracked_or_single_valued_record, test_plant_the_lost_word_is_named_by_the_question_in_shadow, test_plant_the_same_seed_plants_the_same_row, test_the_shaped_on_sets_are_named_in_the_module, test_twin_and_plant_change_the_same_row_to_the_same_value, test_twin_the_correction_appended_keeps_the_record_and_is_quiet]
+    bytes 0 -> 7,542, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 7 module(s), 15.0 s
+COMMITTED 6f2063b6328fae6e77aee54870e1bd2c2f96a311 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  this tree: fast-forwarded to 6f2063b63
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/health/benchmark.py: MERGED
+  shared tree research/R-CL1595-artifact-records-planter.md: CREATED
+  shared tree research/cl1580/safe_commit.txt: CREATED
+  shared tree research/cl1580/safe_commit_vault.txt: CREATED
+  shared tree research/cl1580/settle_cl1580_residual.py: CREATED
+  shared tree research/cl1595/after_f98_fix.txt: CREATED
+  shared tree research/cl1595/after_sync.txt: CREATED
+  shared tree research/cl1595/built.txt: CREATED
+  shared tree research/cl1595/candidates_on_tree.txt: CREATED
+  shared tree research/cl1595/focused_build.txt: CREATED
+  shared tree research/cl1595/plants_on_head_c0d3a0b36.txt: CREATED
+  shared tree research/cl1595/settle_cl1595.py: CREATED
+  shared tree tests/test_cl1595_k05_artifact_record_planter.py: CREATED

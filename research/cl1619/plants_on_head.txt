@@ -1,0 +1,15 @@
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'leak_timing'
+
+tests\test_cl1619_weekly_paired_timing_print.py:162: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_the_tally_carries_the_paired_timing_reading_and_reproduces_step_one
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_the_script_and_the_weekly_read_share_one_function
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_the_leak_receipt_prints_the_paired_timing_beside_the_g2_level
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_green_twin_the_state_is_decided_by_the_g2_level_alone
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_a_seed_whose_rows_carry_no_timing_reads_unmeasured_never_a_zero
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_pairs_whose_timing_was_not_measured_are_named
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_red_a_turned_sign_is_named_against_the_seed_it_was_measured_on
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_green_twin_the_measured_sign_is_named_as_holding
+FAILED tests/test_cl1619_weekly_paired_timing_print.py::test_green_twin_raised_rows_are_left_out_of_the_timing_pairs
+9 failed, 1 passed in 1.80s

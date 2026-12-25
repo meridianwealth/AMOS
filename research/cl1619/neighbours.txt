@@ -1,0 +1,5 @@
+........................................................................ [ 75%]
+.......................                                                  [100%]
+95 passed in 13.86s
+
+CL-664: the suite's scratch root kept 1 path(s), e.g. C:\Users\info\AppData\Local\Temp\as-jhhhq9w5\ptvg4sy17h\pytest-of-info\pytest-0\test_plant_a_long_path_prefixe0\scratch\sub\spaced.txt ; the next session's sweep retries

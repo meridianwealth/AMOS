@@ -179,6 +179,62 @@ def verdict_rows(seed: int, plants_dir: str) -> List[dict]:
     return _rows(os.path.join(plants_dir, f"verdicts_{seed}.jsonl"))
 
 
+#: F345 / CL-1619: the seed R-CL774-1 (a) measured the paired timing reading on, and the sign it
+#: rests on (the leaked candidate's timing p LOWER on 66 of 82 differing pairs). Named in the print,
+#: never a threshold: a week the sign turns is said in words and moves no state.
+TIMING_MEASURED_ON = "20261108"
+
+
+def paired_timing(rows: List[dict]) -> Dict[str, object]:
+    """R-CL774-1 (a), Ra-1 (RATIFIED, ledger addendum 1542): the paired timing reading over one seed's
+    verdict rows. Moved here from `scripts/plant_strategies.py` by F345 / CL-1619 so the weekly read
+    and the script share ONE copy (the script's name now IS this function).
+
+    RECORDED, NEVER A CRITERION. On the real judge a leaked candidate shows MORE timing skill (seed
+    20261108: leaked p lower on 66 of 82 differing pairs, -0.634 sd; 31 leaked against 10 honest
+    below 0.05), so a per-cell door would admit the leak; paired, it carries the fact g2 already
+    carries (research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md section 1)."""
+    import statistics as st
+    pairs: Dict[Tuple[object, object], Dict[str, dict]] = {}
+    for r in rows:
+        pairs.setdefault((r["symbol"], r["family"]), {})[r["trap"]] = r
+
+    def p(r):
+        b = r.get("timing_dev") or {}
+        return b.get("p_value") if b.get("state") == "MEASURED" else None
+    diff = [v for v in pairs.values() if "none" in v and "leak" in v
+            and v["none"].get("candidate") != v["leak"].get("candidate")]
+    ok = [(p(v["none"]), p(v["leak"])) for v in diff]
+    ok = [(a, b) for a, b in ok if a is not None and b is not None]
+    h = [a for a, _ in ok]
+    lk = [b for _, b in ok]
+    sd = st.pstdev(h + lk) if len(ok) > 1 else 0.0
+    return {"role": "RECORDED: describes the paired leak; gates nothing (R-CL774-1 (a), provisional)",
+            "pairs_candidate_differs": len(diff), "measured_pairs": len(ok),
+            "dev": {"leak_p_lower": sum(b < a for a, b in ok),
+                    "shift_in_sd": round((st.mean(lk) - st.mean(h)) / sd, 3) if sd else None,
+                    "below_005_honest": sum(a < 0.05 for a in h),
+                    "below_005_leak": sum(b < 0.05 for b in lk)}}
+
+
+def timing_line(lt: Optional[Dict[str, object]]) -> str:
+    """F345 / CL-1619: the paired timing reading as the weekly receipt prints it, beside the g2 level.
+    It decides nothing (R-CL774-1 (a)). No measured pair is UNMEASURED, never 0 of 0; pairs whose
+    timing was not measured are counted; the sign Ra-1 rests on is named as holding or TURNED."""
+    if not lt or not lt.get("measured_pairs"):
+        n = (lt or {}).get("pairs_candidate_differs", 0)
+        return (f"paired timing UNMEASURED - no differing pair carries a MEASURED timing block "
+                f"({n} differing pair(s); a seed judged before R-CL774-1 stores none); decides nothing")
+    m, n, d = lt["measured_pairs"], lt["pairs_candidate_differs"], lt["dev"]
+    sd = d["shift_in_sd"]
+    sign = ("the sign R-CL774-1 rests on holds (the leak shows MORE timing skill)" if d["leak_p_lower"] > m / 2
+            else f"SIGN TURNED against seed {TIMING_MEASURED_ON}'s 66/82 (the leak no longer shows more timing skill)")
+    return (f"paired timing (recorded, decides nothing - R-CL774-1 (a)): leaked p lower on "
+            f"{d['leak_p_lower']}/{m}, shift {('%+.3f' % sd) if sd is not None else 'n/a'} sd, "
+            f"below 0.05: honest {d['below_005_honest']}, leak {d['below_005_leak']}; "
+            f"{m} of {n} differing pairs measured; {sign}")
+
+
 def tally(seed: int, plants_dir: str) -> Dict[str, object]:
     """The reading from the files the harness wrote. Raises on a broken
     seal (the truth's hash must match the manifest)."""
@@ -242,7 +298,9 @@ def tally(seed: int, plants_dir: str) -> Dict[str, object]:
             "power_not_owed_families": {k: sorted(v) for k, v in sorted(not_owed_by.items())},
             "power_unmapped": {k: sorted(v) for k, v in sorted(unmapped.items())},
             "leak_pairs": len(pairs), "leak_lifted": lifted,
-            "leak_mean_g2_shift": mean_shift, "leak_pass_shift": pass_shift}
+            "leak_mean_g2_shift": mean_shift, "leak_pass_shift": pass_shift,
+            # F345 / CL-1619: Ra-1's paired timing reading, beside the g2 level; decides nothing
+            "leak_timing": paired_timing(rows)}
 
 
 def dark_seeds(plants_dir: str, today_seed: int) -> Tuple[List[int], Optional[int]]:
@@ -436,7 +494,8 @@ def receipts_from_tally(run_on: str, t: Dict[str, object]) -> List[CheckReceipt]
                              if visible else
                              f"the leaked candidate lifts the level on {lifted}/{n} pairs (mean g2 shift "
                              f"{shift:+.3f}); ")
-                            + f"pass-rate shift {pshift:+d} — what a pass-rate criterion would have seen"))
+                            + f"pass-rate shift {pshift:+d} — what a pass-rate criterion would have seen"
+                            + "; " + timing_line(t.get("leak_timing"))))
     return out
 
 

@@ -1,0 +1,3 @@
+AMBER
+plants seed 20261220: 120 honest cells, 120 leak cells; read from seed 20261220, the newest sound run; fresh seed 20261225 launched: not launched (caller's choice)
+the leaked candidate LIFTS the level on 80/120 pairs (mean g2 shift +0.034) — the judge admits the leak at the level (CL-58); pass-rate shift +0 — what a pass-rate criterion would have seen; paired timing (recorded, decides nothing - R-CL774-1 (a)): leaked p lower on 83/101, shift -0.644 sd, below 0.05: honest 4, leak 24; 101 of 101 differing pairs measured; the sign R-CL774-1 rests on holds (the leak shows MORE timing skill)

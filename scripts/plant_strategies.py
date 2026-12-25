@@ -272,34 +272,10 @@ def judge(seed, families, trap_leak):
     return leaks
 
 
-def paired_timing(rows):
-    """R-CL774-1 (a), Ra-1 PROVISIONAL: the paired timing reading over one seed's verdict rows.
-
-    RECORDED, NEVER A CRITERION. On the real judge a leaked candidate shows MORE timing skill (seed
-    20261108: leaked p lower on 66 of 82 differing pairs, -0.634 sd; 31 leaked against 10 honest
-    below 0.05), so a per-cell door would admit the leak; paired, it carries the fact g2 already
-    carries (research/R-CL774-timing-leak-and-rolling-holdout-four-steps.md section 1)."""
-    import statistics as st
-    pairs = {}
-    for r in rows:
-        pairs.setdefault((r["symbol"], r["family"]), {})[r["trap"]] = r
-
-    def p(r):
-        b = r.get("timing_dev") or {}
-        return b.get("p_value") if b.get("state") == "MEASURED" else None
-    diff = [v for v in pairs.values() if "none" in v and "leak" in v
-            and v["none"].get("candidate") != v["leak"].get("candidate")]
-    ok = [(p(v["none"]), p(v["leak"])) for v in diff]
-    ok = [(a, b) for a, b in ok if a is not None and b is not None]
-    h = [a for a, _ in ok]
-    lk = [b for _, b in ok]
-    sd = st.pstdev(h + lk) if len(ok) > 1 else 0.0
-    return {"role": "RECORDED: describes the paired leak; gates nothing (R-CL774-1 (a), provisional)",
-            "pairs_candidate_differs": len(diff), "measured_pairs": len(ok),
-            "dev": {"leak_p_lower": sum(b < a for a, b in ok),
-                    "shift_in_sd": round((st.mean(lk) - st.mean(h)) / sd, 3) if sd else None,
-                    "below_005_honest": sum(a < 0.05 for a in h),
-                    "below_005_leak": sum(b < 0.05 for b in lk)}}
+# F345 / CL-1619: the paired timing reading (R-CL774-1 (a), Ra-1, ratified addendum 1542) moved to
+# `adaptive_apex/health/plant_weekly.py`, so the weekly read prints it beside the g2 level and this script
+# and that read share ONE copy. The name stays here for the script's callers.
+from adaptive_apex.health.plant_weekly import paired_timing  # noqa: E402
 
 
 def score(seed, artifact):
