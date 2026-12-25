@@ -1,0 +1,60 @@
+{
+ "decay_monitor_by_cause": {
+  "cost crossed": 1,
+  "none crossed, score fell": 155
+ },
+ "decay_monitor_conditions": 5,
+ "decay_monitor_distinct_ids": 156,
+ "decay_monitor_real_rows": 156,
+ "edge_check_states": {
+  "UNDECIDED": 217
+ },
+ "forward_telemetry_rows": 1053,
+ "held_strategies": 42,
+ "hold_drawdown_reason_sample": [
+  ""
+ ],
+ "hold_pass_rows": 34,
+ "hold_rows_with_limit_fields": 0,
+ "ids_whose_last_row_is_SEEN": 11,
+ "ids_with_a_REAL_row": 223,
+ "lesson_kinds": {
+  "None": 1,
+  "PLACEHOLDER": 1,
+  "REAL": 1332,
+  "SEEN": 271
+ },
+ "lesson_rows": 1605,
+ "period_rows": 34972,
+ "period_rows_with_se": 10796,
+ "processed_outcomes": {
+  "bad luck only": 102,
+  "cost crossed": 1,
+  "drawdown outside envelope, no dial crossed": 1,
+  "held: no profile": 794,
+  "none crossed, score fell": 155
+ },
+ "regime_edge_faded_values": {
+  "False": 1053
+ },
+ "root": "C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod",
+ "running_score_fell_values": {
+  "False": 565,
+  "True": 488
+ },
+ "stores": {
+  "data/forward/lessons.jsonl": "80490b7ec5f12e6c",
+  "data/forward/processed.jsonl": "1ac4a9cb8d36d466",
+  "data/forward/telemetry.jsonl": "f22fbccc766f58bc",
+  "data/loop_state/bg_passes.jsonl": "a4759651543b1045",
+  "data/tester/telemetry.jsonl": "590018e49bd19e5f"
+ },
+ "strategies_early_window_missing_se": 49,
+ "strategies_ge_10_periods": 49,
+ "verdict_rows": 2903,
+ "verdicts": {
+  "demote": 1,
+  "hold": 2902
+ },
+ "verdicts_t_r14_not_askable": 2370
+}
