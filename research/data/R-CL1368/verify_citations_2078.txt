@@ -1,0 +1,34 @@
+
+Addendum 2078 — VERIFIED
+  ## Addendum 2078 — F315 / CL-1368 BUILT at c6b7306d4 (gate pre-registered 2e5789272, results 47d0582
+  code files named (12):
+      scripts/receipt_events.py
+      tests/test_receipts_chain.py
+      adaptive_apex/reporting/receipts.py
+      adaptive_apex/connectors/venue_telemetry.py
+      adaptive_apex/testing/venue_book.py
+      adaptive_apex/reporting/l_emitter.py
+      scripts/mc_cl1368_fill_receipt_reconcile.py
+      tests/test_cl1368_fill_receipt_reconcile.py
+      scripts/loop_executor.py
+      adaptive_apex/governance/release.py
+      tests/test_one_register.py
+      adaptive_apex/governance/id_registry.py
+  quoted spans considered: 55
+  VERIFIED (23):
+      tests/test_receipts_chain.py
+        every receipt's cited event exists in its source store (the lie catch)
+      adaptive_apex/connectors/venue_telemetry.py
+        Idempotent by (venue, fill_id)
+      scripts/receipt_events.py
+        receipts.append_once
+      scripts/receipt_events.py
+        data/forward/fills_unattributed.jsonl
+      tests/test_cl1368_fill_receipt_reconcile.py
+        l_emitter._fills
+      adaptive_apex/reporting/receipts.py
+        tests/test_receipts_chain.py
+      adaptive_apex/reporting/receipts.py
+        price_units_per_money_unit
+      scripts/receipt_events.py
+        reconcile_fills

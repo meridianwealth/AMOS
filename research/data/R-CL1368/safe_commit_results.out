@@ -1,0 +1,21 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 8a427af06
+  artifacts/R-CL1368/gate.json  +107 -0  from worktree
+    bytes 0 -> 2,345, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-CL1368/gate_plant_blind.json  +109 -0  from worktree
+    bytes 0 -> 2,392, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1368-fill-receipt-reconcile.md  +18 -0  from worktree
+    bytes 14,840 -> 16,227, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/gate_plant_blind.txt  +3 -0  from worktree
+    bytes 0 -> 604, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/gate_run.txt  +3 -0  from worktree
+    bytes 0 -> 570, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/safe_commit_fold.out  +19 -0  from worktree
+    bytes 0 -> 1,365, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 47d0582d1c8866d9879a32f7adc2f13c0a2d46a4 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 47d0582d1
+  shared tree artifacts/R-CL1368/gate.json: CREATED
+  shared tree artifacts/R-CL1368/gate_plant_blind.json: CREATED
+  shared tree research/R-CL1368-fill-receipt-reconcile.md: MERGED
+  shared tree research/data/R-CL1368/gate_plant_blind.txt: CREATED
+  shared tree research/data/R-CL1368/gate_run.txt: CREATED
+  shared tree research/data/R-CL1368/safe_commit_fold.out: CREATED
