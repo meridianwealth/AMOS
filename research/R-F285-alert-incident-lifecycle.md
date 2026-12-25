@@ -1,6 +1,6 @@
 # R-F285 — the alert queue's incident lifecycle (F285-ALERT-INCIDENT-LIFECYCLE)
 
-**Four-step: step 3 of 4**
+**Four-step: step 3 of 4** (step 4 pre-registered in section 6)
 
 Session A7, worktree wt-A7, 2026-12-25. Rows CL-1224, CL-1225, CL-1226, CL-1280, CL-1356
 (vault `05-build/open-items.md`). Only CL-1224 carries a ruling cell (**YES**: "whether a standing
@@ -146,3 +146,35 @@ addendum 550's tier design is NOT changed (sends identical); the digest's count-
 added to, not replaced. An existing module it duplicates: `rules.digest` and the activity section
 (F129) — the list is a third daily message of the same pattern because the digest is already at
 the limit (`content.MAX_LEN`, F129's reason for its own message).
+
+## 6. Pre-registration (step 4) — the gate for R-CL1224-1
+
+Committed before any of the code it evaluates is written or run. The gate is
+`scripts/mc_cl1224_standing_list.py`, committed ALONE after this section and before any scored
+run, with an `R24` literal carrying these criteria. It drives the SHIPPED path: the outbox fold
+(`outbox.fold`), `queue.plan` for the per-key decisions, and the shipped standing-list renderer
+(`rules.standing_lines` rendered by `content.render_standing`, the functions loop_alerts calls).
+
+**Worlds.** Seeds: fixed 1224 and fresh = the run day (YYYYMMDD). 300 worlds per seed. A world
+holds 5 to 200 unresolved P1 keys (uniform), each drawn with a family from the live outbox's
+unresolved-P1 family mix (section 4: `clear_refused`, `WO-`, `t2`, `input`, `ibkr`, ...; key
+bodies random, 10 to 70 characters), a first send 0 to 90 days before the run start, one 24 h
+repeat when older than a day, acknowledged with probability 27/104 (the live share), and
+`unobserved` today with probability 0.1 (chosen a priori). The world runs 14 days with one poll
+a day at the digest hour; each day 0 to 3 keys resolve and 0 to 3 new keys first-send (uniform).
+**Criteria (counts of breaches pooled over one seed's worlds; each must be 0 at EACH seed):**
+- G1 every family that holds an unresolved P1 key on a day is NAMED on that day's message
+- G2 every message is at most 4,096 characters (`content.MAX_LEN`) and carries no truncation mark
+- G3 every family line carries its count, its unacknowledged count and its oldest age in days;
+  every key line carries its days open and days since last sent
+- G4 the per-key decisions of `queue.plan` with the list on are IDENTICAL to those with it off
+  (the list adds no sounding send and changes no P1 send: addendum 550 untouched)
+- G5 no unresolved P1 key goes a day without appearing, named or in its family's line
+- G6 every key held `unobserved` that is named carries "source not read"
+**Plants, which MUST go RED:** `--plant-none` (no list: the status quo O1) breaches G1 and G5;
+`--plant-oldest` (O6: oldest-first key lines, tail as "family xN" without ages) breaches G3.
+**Reported, not gated:** keys named per world, families per world, message length distribution.
+**Materiality.** Each criterion is a defect the owner would read wrong on that day (a family
+missing, a cut message, an age not shown, a send changed), so a single breach is material: the
+bar is zero, not a rate. Results are written to `artifacts/R-CL1224/gate.json` and committed
+separately, citing this section's commit.
