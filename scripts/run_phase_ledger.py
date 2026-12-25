@@ -126,6 +126,10 @@ def main(argv=None, *, sleep=time.sleep, today=_today, cycles=None) -> int:
 
 
 if __name__ == "__main__":
+    # F107 / CL-1238: one process per loop per store, held by the OS for this process's life;
+    # a second process of this loop exits 75 and writes nothing (adaptive_apex/runtime/loop_lock.py)
+    from adaptive_apex.runtime.loop_lock import hold_for
+    hold_for("phase_ledger", __file__)
     # F20 / CL-1339: record what this process runs, for the nightly's runtime reach check. Armed
     # here and never in main(), so a test driving main() never claims this root; fail-open.
     try:

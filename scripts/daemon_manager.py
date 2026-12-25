@@ -792,21 +792,86 @@ def start(name: str, quiet: bool = False) -> str:
     return f"{name}: STARTED pid {proc.pid} on {record['git_commit'][:8]}"
 
 
-def stop(name: str) -> str:
+#: F107 / CL-1238, CL-1354: a stop whose kill did not take. The pid record is
+#: KEPT (the process it names still runs), nothing is started beside it, and
+#: the decision is a row in the deploy decisions record.
+STOP_UNCONFIRMED = "STOP_UNCONFIRMED"
+
+
+def _store() -> str:
+    """The real directory this root's `data/` is (a release's junction resolved)."""
+    from adaptive_apex.runtime import loop_lock as _LL
+    return _LL.store_dir(ROOT)
+
+
+def _stopped_after_kill(name: str, rec: dict):
+    """(stopped, why) after `_kill(rec['pid'])`: the recorded process is gone
+    AND no process holds the loop's lock under the recorded pid's tree, read
+    back inside the reap wait the manager already gave (REAP_WAIT_S). A read
+    that failed is NOT stopped (`_alive` reads UNREAD as alive)."""
+    from adaptive_apex.runtime import loop_lock as _LL
+    deadline = time.monotonic() + REAP_WAIT_S
+    while True:
+        alive = _alive(rec)
+        state, holder = (None, None)
+        if not alive:
+            try:
+                state, holder = _LL.probe(name, _store())
+            except Exception:
+                state, holder = _LL.UNREAD, None
+            hpid = (holder or {}).get("pid")
+            if state != _LL.HELD or (hpid and _proc_create_time(hpid) is None):
+                return True, "read-back: the recorded process is gone and the loop's lock is not held"
+        if time.monotonic() >= deadline:
+            if alive:
+                return False, "read-back: the recorded process is still running after the reap wait"
+            return False, (f"read-back: the recorded process is gone but pid {(holder or {}).get('pid')} "
+                           f"(release {(holder or {}).get('release')}) still holds the loop's lock")
+        time.sleep(0.1)
+
+
+def _record_stop_unconfirmed(name: str, rec: dict, said: dict, back: str) -> None:
+    try:
+        from adaptive_apex.governance import deploy_gate as _DG
+        d = _DG.Decision(STOP_UNCONFIRMED, name,
+                         note=f"kill rc {said.get('rc')} ({said.get('said')}); {back}; "
+                              f"pid {rec.get('pid')} of {rec.get('release') or 'the working tree'} kept")
+        _record_decision(d, rec.get("source_fp"), None,
+                         {"release": _release_id(), "root": ROOT, "pid": rec.get("pid"),
+                          "was_release": rec.get("release"), "was_root": rec.get("root")})
+    except Exception as exc:                       # pragma: no cover
+        print(f"  (stop decision not recorded: {type(exc).__name__}: {exc})")
+
+
+def _stop(name: str):
+    """(stopped, line). F107 / CL-1238: before this, `stop` removed the pid file
+    and said 'stopped' whatever the kill did, so a process the OS did not end
+    ran on unrecorded beside its replacement (2026-11-19, three loops)."""
     rec = _read_pid(name)
     if not rec:
-        return f"{name}: no pid file — nothing to stop"
+        return True, f"{name}: no pid file — nothing to stop"
     if _alive(rec):
-        _kill(rec["pid"])
+        said = _kill(rec["pid"]) or {"rc": None, "said": "the kill returned nothing"}
+        ok, back = _stopped_after_kill(name, rec)
+        if not ok:
+            _record_stop_unconfirmed(name, rec, said, back)
+            return False, (f"{name}: NOT STOPPED (pid {rec.get('pid')}) — kill rc {said.get('rc')}; {back}; "
+                           f"the pid record is kept and nothing is started beside it")
     try:
         os.remove(_pid_path(name))
     except OSError:
         pass
-    return f"{name}: stopped (pid {rec.get('pid')})"
+    return True, f"{name}: stopped (pid {rec.get('pid')})"
+
+
+def stop(name: str) -> str:
+    return _stop(name)[1]
 
 
 def restart(name: str) -> str:
-    stop(name)
+    ok, line = _stop(name)
+    if not ok:
+        return "restart REFUSED -> " + line
     time.sleep(1.5)                          # let the OS reap the tree
     return "restarted -> " + start(name)
 
@@ -878,13 +943,55 @@ def _candidates() -> list:
     loops = {n: argv for n, (argv, _log) in LOOPS.items()}
     me = os.getpid()
     out = []
+    siblings = None
     for pr in procs:
         if pr.pid == me:
             continue
         ident = rule(pr.argv, pr.cwd, ROOT, loops)
+        if ident.verdict == PI.NOT_LOOP and pr.argv:
+            # F107 / CL-1354: a loop of a SUPERSEDED release writes this root's
+            # store through its junction, yet its script sits under the other
+            # release folder, so the anchored rule calls it NOT_LOOP. Read it
+            # against each sibling release whose store is this one's.
+            if siblings is None:
+                siblings = _sibling_release_roots()
+            for other in siblings:
+                o = rule(pr.argv, pr.cwd, other, loops)
+                if o.verdict == PI.LOOP:
+                    ident = PI.Identity(PI.LOOP, o.loop,
+                                        f"runs the loop's script under the superseded release root "
+                                        f"{other}, whose store is this root's (F107 / CL-1354)")
+                    break
         if ident.verdict == PI.LOOP or (ident.verdict == PI.UNRESOLVED and ident.loop):
             out.append((pr, ident))
     return out
+
+
+def _sibling_release_roots() -> list:
+    """F107 / CL-1354: every release folder other than ROOT whose `data/` is
+    this root's store. A release that is not current never legitimately runs a
+    loop (the manager stands down there), so a loop process under one is a
+    survivor. The live working tree is NOT a sibling: a person may run a loop
+    script there by hand, and only its lock (`runtime/loop_lock.py`) speaks
+    for it. Empty when the releases cannot be read."""
+    try:
+        from adaptive_apex.governance import live_root as _LR
+        from adaptive_apex.runtime import loop_lock as _LL
+        rd = str(_LR.releases_dir(_LR.live_root(ROOT)))
+        mine = os.path.normcase(_store())
+        here = os.path.normcase(ROOT)
+        out, seen = [], set()
+        for d in sorted(os.listdir(rd)):
+            p = os.path.realpath(os.path.join(rd, d))
+            k = os.path.normcase(p)
+            if k == here or k in seen or not os.path.isfile(os.path.join(p, "RELEASE.json")):
+                continue
+            seen.add(k)
+            if os.path.normcase(_LL.store_dir(p)) == mine:
+                out.append(p)
+        return out
+    except Exception:
+        return []
 
 
 def _managed_pids() -> set:
@@ -973,6 +1080,10 @@ OWNED, UNOWNED, OWNERSHIP_UNREAD = "owned", "unowned", "ownership unread"
 #: The process listed is no longer there to own: nothing to protect, and the
 #: re-read before the kill (`same_process`, F69 / CL-211) skips it as gone.
 GONE = "gone"
+#: F107 / CL-1354: a loop's lock is held by an unrecorded process whose own
+#: holder record names a root that is not a superseded release (a person's run
+#: under the live tree): shown by `status`, never cleared.
+HOLDER_NOT_A_RELEASE = "holder outside a superseded release"
 
 
 def _pid_records() -> dict:
@@ -1053,6 +1164,111 @@ def _sweep() -> list:
         own, why = _ownership(pr, records)
         out.append((pr, i, own, why))
     return out
+
+
+def _lock_survivors() -> list:
+    """F107 / CL-1354: (loop, holder record, ownership, why) for each loop
+    whose lock (`adaptive_apex/runtime/loop_lock.py`) is HELD by a process the
+    manager did not record and no recorded pid owns. The holder names ITSELF
+    (pid and create time, written once it holds the lock), so this sees a
+    survivor whose command line this process cannot read, which the sweep by
+    command line never can. A holder whose create time no longer matches its
+    record is a stale record, not a survivor; one whose ancestry or create time
+    could not be read is OWNERSHIP_UNREAD (shown, never killed: CL-1462)."""
+    from adaptive_apex.runtime import loop_lock as _LL
+    from adaptive_apex.runtime import process_identity as PI
+    try:
+        store = _store()
+    except Exception:
+        return []
+    records = _pid_records()
+    out, siblings = [], None
+    for nm in LOOPS:
+        try:
+            state, h = _LL.probe(nm, store)
+        except Exception:
+            continue
+        if state != _LL.HELD or not h or not h.get("pid"):
+            continue
+        pid = int(h["pid"])
+        if pid == os.getpid():
+            continue
+        ct = _proc_create_time(pid)
+        if ct is None:
+            continue                         # the record outlived its writer; the lock is another's
+        if ct is UNREAD:
+            out.append((nm, h, OWNERSHIP_UNREAD, "the holder's create time could not be read"))
+            continue
+        hct = h.get("create_time")
+        if hct is None:
+            out.append((nm, h, OWNERSHIP_UNREAD, "the holder record carries no create time: "
+                                                 "the pid cannot be told from a reused one"))
+            continue
+        if abs(ct - hct) > 1e-3:
+            continue                         # the pid now names another process: a stale record
+        own, why = _ownership(PI.Proc(pid=pid, name="", argv=None, cwd=None, create_time=ct), records)
+        if own in (OWNED, GONE):
+            continue
+        if own == UNOWNED:
+            # only a holder that names a SUPERSEDED release root is cleared, the
+            # rule `_sibling_release_roots` states; a person's run under the live
+            # tree, or anywhere else, holds the lock legitimately and is shown only
+            if siblings is None:
+                siblings = {os.path.normcase(p) for p in _sibling_release_roots()}
+            hroot = os.path.normcase(os.path.realpath(str(h.get("root") or "")))
+            if hroot not in siblings:
+                own, why = HOLDER_NOT_A_RELEASE, (f"{why}; the holder runs under {h.get('root')}, "
+                                                  "not a superseded release: never cleared")
+        out.append((nm, h, own, why))
+    return out
+
+
+def _clear_lock_survivors(done: set) -> list:
+    """Kill each UNOWNED lock-holder survivor not already handled by the
+    command-line sweep, after re-reading the lock, its holder and the create
+    time; read back and record every decision, as `clear_unmanaged` does."""
+    from adaptive_apex.runtime import loop_lock as _LL
+    from adaptive_apex.runtime import process_identity as PI
+    cleared = []
+    try:
+        survivors = _lock_survivors()
+    except Exception:
+        return []
+    for nm, h, own, why in survivors:
+        pid = int(h["pid"])
+        if pid in done:
+            continue
+        rec = _read_pid(nm) or {}
+        row = {"pid": pid, "loop": nm, "argv": list(h.get("argv") or ()), "cwd": None,
+               "identity": "the loop lock's own holder record names this process and the lock is held "
+                           "(F107 / CL-1354)",
+               "holder": {k: h.get(k) for k in ("pid", "create_time", "release", "root", "script", "started")},
+               "pid_record": {"pid": rec.get("pid"), "create_time": rec.get("create_time")},
+               "proc_create_time": h.get("create_time"), "ownership": why}
+        if own != UNOWNED:
+            _record_kill(dict(row, action="skipped", recheck=why))
+            continue
+        try:
+            state2, h2 = _LL.probe(nm, _store())
+        except Exception:
+            state2, h2 = _LL.UNREAD, None
+        ct2 = _proc_create_time(pid)
+        if (state2 != _LL.HELD or (h2 or {}).get("pid") != pid or ct2 is None or ct2 is UNREAD
+                or abs(ct2 - h["create_time"]) > 1e-3):
+            _record_kill(dict(row, action="skipped",
+                              recheck="recheck: the lock, its holder or the create time changed"))
+            continue
+        row["recheck"] = "same holder, same create time, lock still held"
+        said = _kill(pid) or {"rc": None, "said": "the kill returned nothing"}
+        gone, back = _gone_after_kill(PI.Proc(pid=pid, name="", argv=None, cwd=None,
+                                              create_time=h["create_time"]))
+        row.update(kill_rc=said.get("rc"), kill_said=said.get("said"), readback=back)
+        if gone:
+            cleared.append(pid)
+            _record_kill(dict(row, action="killed"))
+        else:
+            _record_kill(dict(row, action="kill_unconfirmed"))
+    return cleared
 
 
 def _ghosts() -> list:
@@ -1167,6 +1383,9 @@ def clear_unmanaged() -> list:
             # F346 / CL-1462: the OS was asked and the process is still there; the
             # record must not say the estate was cleaned when it was not
             _record_kill(dict(row, action="kill_unconfirmed"))
+    # F107 / CL-1354: a survivor whose command line is unreadable is named by
+    # the lock it holds; the processes the sweep above already decided are skipped
+    cleared += _clear_lock_survivors({pr.pid for pr, _i, _o, _w in swept})
     if cleared:
         time.sleep(REAP_WAIT_S)              # let the OS reap + release
     return sorted(cleared)
@@ -1239,7 +1458,19 @@ def status() -> int:
     for pid, loop, why in _unresolved():
         print(f"  UNRESOLVED pid {pid} names {loop}'s script ({why}) "
               "-- never cleared; read it by hand")
-    return 1 if (any_stale or strays) else 0
+    # F107 / CL-1354: before this, status read the pid records only, so the
+    # 2026-11-19 survivors were invisible and '15 loops on the new code' was said
+    survivors = []
+    try:
+        survivors = _lock_survivors()
+    except Exception as exc:
+        print(f"  (loop locks not read: {type(exc).__name__}: {exc})")
+    for loop, h, own, why in survivors:
+        print(f"  SURVIVOR {loop}: pid {h.get('pid')} holds the loop's lock "
+              f"(release {h.get('release') or 'working tree'}, root {h.get('root')}, "
+              f"started {h.get('started')}) and is NOT the recorded process -- {own}: {why}"
+              + (" -- `ensure` clears it" if own == UNOWNED else " -- never cleared; read it by hand"))
+    return 1 if (any_stale or strays or survivors) else 0
 
 
 def ensure() -> int:

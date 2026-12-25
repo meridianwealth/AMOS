@@ -161,6 +161,10 @@ def main(argv=None, *, sleep=time.sleep, today=_today, cycles=None, replay=None)
 
 
 if __name__ == "__main__":
+    # F107 / CL-1238: one process per loop per store, held by the OS for this process's life;
+    # a second process of this loop exits 75 and writes nothing (adaptive_apex/runtime/loop_lock.py)
+    from adaptive_apex.runtime.loop_lock import hold_for
+    hold_for("replay_nightly", __file__)
     # F20 / CL-1339: record what this process runs (fail-open), as run_phase_ledger does.
     try:
         from adaptive_apex.health.runtime_reach import arm_process

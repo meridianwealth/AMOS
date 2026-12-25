@@ -1149,6 +1149,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F107 / CL-1238 (2026-12-25, A5): a standing loop's OS lock file. Opened append-binary only to hold a
+    # byte lock for the process's life (account_lock's primitive); no byte is written to it, and the holder
+    # record and refusal rows beside it go through durable_replace and locked_append, never under artifacts/
+    'adaptive_apex/runtime/loop_lock.py': {
+        'fh = open(self.lock_path, "a+b")':
+            "a loop's lock file under <store>/daemon/loop_locks, opened only to hold a byte lock; nothing is written to it; never a record, never under artifacts/",
+    },
     # F288 / CL-1233, CL-1325 (2026-12-24, A7): the config-schema gate writes each sampled mutation of the
     # shipped config into its own tempfile.TemporaryDirectory so RuntimePipeline can be built on it; the folder
     # is removed when the sample ends, and the record goes only through write_record

@@ -320,7 +320,13 @@ def condition_holds(results: Iterable[InventoryResult]) -> Dict[str, object]:
     gits = {r.loop: r.findings()[GIT] for r in res if r.findings()[GIT]}
     lives = {r.loop: r.findings()[LIVE_DIRECT] for r in res if r.findings()[LIVE_DIRECT]}
     never_ran = [r.loop for r in res if not r.events]
-    return {"holds": not inside_writes and not never_ran,
+    # F107 / CL-1238: a pass run on stores a standing loop already writes stops at
+    # that loop's lock (runtime/loop_lock.py) and exits REFUSED_EXIT having written
+    # nothing; its pass did not run, so the condition is not read from it. Run
+    # `--hermetic` for an estate copy, where no standing loop holds the lock.
+    from adaptive_apex.runtime.loop_lock import REFUSED_EXIT
+    lock_refused = [r.loop for r in res if r.ended == f"exit {REFUSED_EXIT}"]
+    return {"holds": not inside_writes and not never_ran and not lock_refused,
             "inside_writes": inside_writes, "git_subprocesses": gits,
-            "live_direct": lives, "never_ran": never_ran,
+            "live_direct": lives, "never_ran": never_ran, "lock_refused": lock_refused,
             "loops": [r.loop for r in res]}

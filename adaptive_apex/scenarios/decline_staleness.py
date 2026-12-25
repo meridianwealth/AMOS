@@ -1464,7 +1464,12 @@ def surface_paths(root) -> tuple:
 #: dict key of seen orders, #54); C1's "schema" (the run-record schema, a struck stale claim); H1-4's "flagged" (an
 #: architecture question flagged); C3-3's "parameter set" (a registered estimator parameter set); H3-1's "setting"
 #: (rebalance netting). None turns on whether a configuration's shape is validated. No decline changes.
-VERIFIED_ON = "2026-12-24"
+#: 2026-12-25 (F107 / CL-1238, CL-1281, CL-1354, session A5): `runtime/loop_lock.py` (one process per standing
+#: loop per store) arrived. The declines of `scenarios/apex_harness_m11.py` were searched for process-exclusion
+#: language (single writer, second process or instance, survivor, partial adoption, mixed version, lock): the only
+#: "lock" hits are trading limit locks (C5-3) and G1-3 is the execution-token registry across a restart; none
+#: turns on whether two processes of one loop can write one store. No decline changes.
+VERIFIED_ON = "2026-12-25"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1694,6 +1699,7 @@ VERIFIED_SURFACE = (
     "runtime/live_risk.py",
     "runtime/live_state_store.py",
     "runtime/live_stops.py",           # arrived 2026-12-23 (F28 / CL-1085), harvest NIL
+    "runtime/loop_lock.py",            # arrived 2026-12-25 (F107 / CL-1238), harvest NIL
     "runtime/money_path.py",  # arrived 2026-10-23 (F105), harvest NIL: where the money path's files live and who may send; no decline turns on it
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",

@@ -1,0 +1,10 @@
+Focused set (suite_time focused --paths <changed files> --run), 2026-12-25, research/data/R-F107/focused_set.txt:
+4 failed, 4151 passed, 1 skipped, 1 xfailed, 1 error; live lane 48 collected, 48 passed.
+Each red, attributed:
+- tests/test_decline_staleness.py: OWN (runtime/loop_lock.py arrived). Declines re-read; VERIFIED_SURFACE/VERIFIED_ON updated with the reading recorded beside them. Passes after.
+- tests/test_f98_store_writes.py: OWN (loop_lock.probe opened the lock "r+b", read as IN_PLACE). Now "rb" (a read-only handle takes and reads a byte lock: measured, held reads errno 13, free is taken). Passes after.
+- tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery: PEER. RED on the base 18bbdc581 (scratch export): alerts reaches adaptive_apex/governance/release.py through adaptive_apex/reporting/l_emitter.py, untouched here.
+- tests/test_done_index.py::test_a_misdated_claim_is_refused_with_the_surviving_commit_named: ENV/load; passes alone.
+- tests/test_deploy_gate.py::test_an_untracked_watched_file_also_defers (ERROR): ENV, a temp repo's git add "Permission denied" writing an object; passes alone.
+Rerun of the five files after the two fixes (decline_staleness, f98_store_writes, f107_loop_lock, done_index, deploy_gate): 115 collected, 115 passed.
+After the commit-route fixes (NON_RECORD_SITES declaration for loop_lock.py's lock open): the six test files naming NON_RECORD_SITES / record_writers / stale_site_declarations, 127 collected, 127 passed.

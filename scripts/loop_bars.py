@@ -728,4 +728,8 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # F107 / CL-1238: one process per loop per store, held by the OS for this process's life;
+    # a second process of this loop exits 75 and writes nothing (adaptive_apex/runtime/loop_lock.py)
+    from adaptive_apex.runtime.loop_lock import hold_for
+    hold_for("bar_loop", __file__)
     sys.exit(main())

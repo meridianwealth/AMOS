@@ -6618,6 +6618,10 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
 
 
 if __name__ == "__main__":
+    # F107 / CL-1238: one process per loop per store, held by the OS for this process's life;
+    # a second process of this loop exits 75 and writes nothing (adaptive_apex/runtime/loop_lock.py)
+    from adaptive_apex.runtime.loop_lock import hold_for
+    hold_for("creation", __file__)
     import time
     # RUNTIME REACH (R-9, overturned by Hussain 2026-10-06). Records which
     # functions this standing entry point actually EXECUTES, which is the
