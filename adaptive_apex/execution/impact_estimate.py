@@ -89,6 +89,11 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 #: The square-root law's prefactor. A PRIORI, UNRULED: the literature
 #: says "of order unity"; 1.0 is the conservative reading (larger Y =
 #: larger estimated impact = a stricter gate).
+#: *(Dated note, 2026-12-25, F304 / CL-1312, session A15:)* a SECOND consumer reads this constant:
+#: `testing/capacity_sweep.capacity_reading`, the T2 budget's capacity reading (the notional at which a
+#: strategy's measured edge is eaten by impact, `budget.capacity`, record only). There a LARGER Y means a
+#: SMALLER capacity, the conservative direction too. This module prices impact at a notional; the question
+#: "at what size is the edge consumed" is answered there, not here (research/R-CL1312-capacity-sweep.md).
 SQRT_LAW_Y = 1.0
 
 #: The participation below which the square-root law is an
