@@ -136144,3 +136144,56 @@ RULINGS: none yet. None raised by this build.
 LEFTOVERS: none.
 
 FILES. `adaptive_apex/reporting/receipts.py` (`find`, `append_once`; new `fill_event`, `fill_key`, `reconcile_fills`, `FILL_FIELDS`, `FILL_BOOK_FIELDS`, `ABSENT` and the state words); `scripts/receipt_events.py` (`_run`); `adaptive_apex/testing/venue_book.py` (`read_book`, new `CHAIN`, `_attestation`); `adaptive_apex/reporting/l_emitter.py` (`_fills`, new `_whole_jsonl`); `tests/test_cl1368_fill_receipt_reconcile.py` (new); `tests/test_receipts_chain.py` (one test added); `scripts/mc_cl1368_fill_receipt_reconcile.py` (new); `research/R-CL1368-fill-receipt-reconcile.md` (new); `artifacts/R-CL1368/` (gate records); `research/data/R-CL1368/` (plants_on_head, live_reconcile, focused, cl731_on_head, gate_run, gate_plant_blind, one_register, safe_commit outputs); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold); vault `05-build/open-items.md` (CL-1368 FIXED, 1b541606); `MILESTONE_LEDGER.md` (this addendum). Also landed with the build: `research/data/R-CL1286/blast.txt` and `safe_commit_add2069.out`, owed from addendum 2069.
+
+## Addendum 2080 — F292 / CL-1245 and CL-1699: evidence expiry is judged on UTC instants, never on timestamp text, and the pipeline's expiry pass reaches every non-terminal belief. Built at ea26e0898. CL-1698 (the integrity gate reads an offsetless `ts` as host-local time) logged in this cluster, OPEN (session A1, worktree wt-A1, 2026-12-25)
+
+Session A1, worktree wt-A1. Cluster F292-EVIDENCE-EXPIRY-TEXT-TIME, row CL-1245, dispatched 2026-12-24 from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"). `scripts/fix_loop.py take` refused the row ("not a live row in the queue (state absent)"): it was logged by audit R12, not opened by the checker. The cluster board governs, as for CL-1360. Note: `research/R-CL1245-evidence-expiry-instants.md`.
+
+**The defect claim, routed (R4), with its file and quote.** `adaptive_apex/runtime/evidence_ledger.py`, `expire`: `if str(as_of) < str(current.expires_at): return None`. Step 5 (the record of what happened) answered it: the audit's constructed cases reproduce on HEAD. An `as_of` of 01:00+02:00, which is an hour BEFORE a 00:00Z expiry, expired the item. `nonsense` expired it. 20:00-05:00, an hour AFTER the expiry, kept it. `Z` against `+00:00` for one instant kept it. A date-only expiry was right only by accident of string order. Also RED on HEAD: an epoch `ts` never expired anything; an aware `datetime` was misjudged (`str()` writes a space where `T` sits); and `_expiry_tick` gave the LOCAL date of an offset expiry.
+
+**The gap (R3).** Nothing said which instant an `expires_at` or `as_of` names, or refused one that names none, so the code ordered text. Found while routing (CL-1699, logged through the door): the only caller walked `active_for`, which returns ACTIVE beliefs only. A PROMOTED or WEAKENED belief therefore never expired, and the retirement cascade never listed the decisions resting on it (`research/data/R-CL1245/promoted_never_expires.txt`).
+
+**Built (ea26e0898).**
+- `evidence_ledger.py`: `evidence_instant` reads an offset ISO instant (`Z` included), an aware `datetime`, a finite epoch (UTC, as the gate and `cost_registry.as_of_date` read one), or a date-only value as 00:00 UTC of its day. The date-only rule carries `EligibilityRecord.expired_on`'s `as_of >= expires_on`, the discipline `sharia_expiry_from_record` derives from; UTC is chosen a priori and stated. It refuses a naive time, empty text, a bool, NaN or inf with `EvidenceInstantInvalid` (an `EvidenceLedgerMisuse`).
+- `record` refuses an unreadable `expires_at` when it is written.
+- `expire` compares instants, and on a refusal records nothing.
+- New `live_for` returns every non-terminal current belief.
+- `pipeline.py`: the expiry pass walks `live_for`. Where the integrity gate will itself refuse a malformed `ts` (FIELD_MALFORMED), the pass yields to that refusal and expires nothing. Where the gate would pass a naive `ts`, the refusal propagates. `_expiry_tick` is the expiry's UTC day.
+
+**What it does that the check does not require (R3).** The row asks that expiry not be decided by text order. The build also:
+- refuses a bad expiry at the door, not weeks later;
+- reads the `date`, `datetime` and epoch forms;
+- projects the tick to the UTC day;
+- leaves the history untouched on a refusal;
+- reaches promoted and weakened beliefs, so the retirement cascade fires for them.
+
+**Research (graded; note section 7).**
+- Python `datetime` docs, section "Aware and naive objects", read verbatim, A: a naive object *"does not contain enough information to unambiguously locate itself"*. This decided the refusal of naive values.
+- RFC 3339, SUMMARY-ONLY (quote-capped fetch), argues the other way: section 5.1 lets timestamps *"be sorted as strings"* only with one zone, one form and the same fractional digits. Our producers meet none of those conditions. It shaped the differential and decided nothing.
+- D, measured on this interpreter (`research/data/R-CL1245/interpreter_checks.txt`).
+
+**Agreement:** all three legs AGREE that expiry is a statement about instants. The docstring says "passed", the ruled eligibility rule compares dates with `>=`, and RFC 3339 licenses text order only under conditions our producers do not meet. They DISAGREE in two places. The code carried the derived Sharia expiry as opaque text without its rule (an unbuilt intent, now carried). The integrity gate reads an offsetless `ts` as host-local while the ledger now refuses it. That contradiction is the finding (R4 (a)), logged as CL-1698.
+
+**CL-1698, logged, OPEN, not built.** `DataIntegrityGate._epoch` reads a naive or date-only `ts` as host-local time. Measured on this host (GMT Standard Time): -3600 s on 2026-07-01, 0 s on 2026-12-02. It is not built here because it moves a production gate, and the producers of offsetless `ts` have not been censused.
+
+**Break test (note section 11).** None of the seven items broke: no holdout, no labels, nothing estimated, one design (G2, canonical writers, rejected). No ruling is reopened: the eligibility discipline is carried, not changed. No module is duplicated: the estate's four instant readers are lenient and private, and none refuses a naive value. LIMIT: `-00:00` (RFC 3339 section 4.3, offset unknown) reads as UTC.
+
+**Evidence.**
+- `tests/test_cl1245_evidence_expiry_instants.py` (new), 28 collected. On f2a88e055: 19 failed (the plants) and 5 passed (the twins) (`research/data/R-CL1245/plants_on_head_f2a88e055.txt`). CL-1699's 2 plants failed and its 2 twins passed before the visit changed (`plants_cl1699_before_change.txt`). Built: 28 passed. No existing test file was edited.
+- With the four evidence-consuming test files: 335 collected, 335 passed.
+- Focused (test-select-5, 89 files for 5 changed paths): 1733 collected, 1732 passed. The 1 red is `tests/test_cl731_loop_reach.py`, PEER-of-F108: the alerts loop reaches `adaptive_apex/governance/release.py` through `l_emitter`'s import since e0cd9de5d, as A9 recorded at f2a88e055. This build adds no import of it. Before the CL-1699 change the focused set was 605 collected, 605 passed (`focused_before_cl1699.txt`).
+- fix_blast: **NOT RUN.** amos-assistant is holding fix_blast reruns for host memory. `scripts/fix_blast.py --commit ea26e0898` is asked of it in the W6.
+- Door lines 28b7f38ba; vault rows e4f02f98. The safe_commit outputs are kept in `research/data/R-CL1245/`.
+
+**LEARN (drill step 23).** No judgement of mine was corrected. A trap for the next builder: `datetime.fromisoformat` accepts a bare date as a NAIVE datetime, so a reader that tries it first never reaches a date-only branch. That is why the gate's own date fallback is dead code (CL-1698).
+
+LEFTOVERS:
+- the build closes the row — `FIXED CL-1245`
+- the build closes the row — `FIXED CL-1699`
+- `OPEN CL-1698 — the integrity gate reads an offsetless ts as host-local, logged in this cluster, not built`
+- `LIMIT — fix_blast for ea26e0898 not run, held for host memory, asked of amos-assistant`
+- `LIMIT — minus 00:00 offset-unknown reads as UTC`
+
+RULINGS: none yet. Nothing is self-resolved: the date-only rule carries the ruled eligibility discipline, and UTC is stated a priori, in no decision path as a new number.
+
+FILES. `adaptive_apex/runtime/evidence_ledger.py` (`evidence_instant`, `EvidenceInstantInvalid`, `EvidenceLedger.record`, `.expire`, `.live_for`), `adaptive_apex/runtime/pipeline.py` (`_expiry_tick`, the evidence block of `RuntimePipeline.process_market_event`), `tests/test_cl1245_evidence_expiry_instants.py` (new), `research/R-CL1245-evidence-expiry-instants.md` (new), `research/data/R-CL1245/` (plants, focused, interpreter checks, the promoted probe, safe_commit outputs), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door lines, 28b7f38ba), vault `05-build/open-items.md` (rows CL-1698 and CL-1699, e4f02f98; the CL-1245 and CL-1699 cells), `MILESTONE_LEDGER.md` (this addendum).

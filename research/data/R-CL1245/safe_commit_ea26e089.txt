@@ -1,0 +1,46 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 0b6a3f2f8
+  adaptive_apex/runtime/evidence_ledger.py  +86 -2  from worktree  touches <imports>, EvidenceInstantInvalid, EvidenceLedger, evidence_instant, module::_UTC  [new: EvidenceInstantInvalid, evidence_instant, module::_UTC]
+    bytes 16,240 -> 20,413, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/pipeline.py  +30 -7  from worktree  touches RuntimePipeline, _expiry_tick
+    bytes 105,649 -> 107,065, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1245-evidence-expiry-instants.md  +179 -0  from worktree
+    bytes 0 -> 13,902, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/focused.txt  +53 -0  from worktree
+    bytes 0 -> 4,871, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/focused_before_cl1699.txt  +17 -0  from worktree
+    bytes 0 -> 1,348, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/interpreter_checks.py  +19 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::<try>, module::a, module::g  [new: <docstring>, <imports>, module::<expr>, module::<try>, module::a, module::g]
+    bytes 0 -> 1,302, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/interpreter_checks.txt  +12 -0  from worktree
+    bytes 0 -> 492, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/plants_cl1699_before_change.txt  +47 -0  from worktree
+    bytes 0 -> 4,127, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/plants_on_head_f2a88e055.txt  +276 -0  from worktree
+    bytes 0 -> 15,741, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/promoted_never_expires.py  +16 -0  from worktree  touches <docstring>, <imports>, module::<for>, module::spec, module::t  [new: <docstring>, <imports>, module::<for>, module::spec, module::t]
+    bytes 0 -> 1,347, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/promoted_never_expires.txt  +3 -0  from worktree
+    bytes 0 -> 256, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/safe_commit_door.txt  +10 -0  from worktree
+    bytes 0 -> 736, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1245/safe_commit_vault_rows.txt  +5 -0  from worktree
+    bytes 0 -> 339, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1245_evidence_expiry_instants.py  +246 -0  from worktree  touches <docstring>, <imports>, _event, _expired, _instant_refused, _instrument, _ledger, _promoted_or_weakened, module::EXPIRY, module::SYMBOL, test_plant_aware_datetime_and_date_objects_are_instants, test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief, test_plant_epoch_as_of_is_an_instant, test_plant_expiry_tick_is_the_utc_day, test_plant_naive_empty_or_non_instant_as_of_is_refused, test_plant_offset_as_of_after_expiry_expires, test_plant_offset_as_of_before_expiry_does_not_expire, test_plant_pipeline_keeps_evidence_an_hour_before_expiry, test_plant_pipeline_malformed_ts_expires_nothing_and_the_gate_refuses, test_plant_unparseable_as_of_is_refused_and_records_nothing, test_plant_unreadable_expiry_is_refused_at_record, test_plant_z_and_plus_zero_are_one_instant, test_twin_cl1699_promoted_or_weakened_belief_kept_before_expiry, test_twin_date_only_expiry_keeps_the_eligibility_discipline, test_twin_expiry_tick_date_only_and_utc_unchanged, test_twin_no_expiry_is_never_judged_whatever_the_as_of, test_twin_pipeline_expires_after_the_instant, test_twin_same_format_utc_instants_unchanged  [new: <docstring>, <imports>, _event, _expired, _instant_refused, _instrument, _ledger, _promoted_or_weakened, module::EXPIRY, module::SYMBOL, test_plant_aware_datetime_and_date_objects_are_instants, test_plant_cl1699_pipeline_expires_a_promoted_or_weakened_belief, test_plant_epoch_as_of_is_an_instant, test_plant_expiry_tick_is_the_utc_day, test_plant_naive_empty_or_non_instant_as_of_is_refused, test_plant_offset_as_of_after_expiry_expires, test_plant_offset_as_of_before_expiry_does_not_expire, test_plant_pipeline_keeps_evidence_an_hour_before_expiry, test_plant_pipeline_malformed_ts_expires_nothing_and_the_gate_refuses, test_plant_unparseable_as_of_is_refused_and_records_nothing, test_plant_unreadable_expiry_is_refused_at_record, test_plant_z_and_plus_zero_are_one_instant, test_twin_cl1699_promoted_or_weakened_belief_kept_before_expiry, test_twin_date_only_expiry_keeps_the_eligibility_discipline, test_twin_expiry_tick_date_only_and_utc_unchanged, test_twin_no_expiry_is_never_judged_whatever_the_as_of, test_twin_pipeline_expires_after_the_instant, test_twin_same_format_utc_instants_unchanged]
+    bytes 0 -> 10,495, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 19 module(s), 23.4 s
+COMMITTED ea26e0898ec1ab59d908b2e9f55f4637407c9e05 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A1)
+  this tree: fast-forwarded to ea26e0898
+  shared tree adaptive_apex/runtime/evidence_ledger.py: MERGED
+  shared tree adaptive_apex/runtime/pipeline.py: MERGED
+  shared tree research/R-CL1245-evidence-expiry-instants.md: CREATED
+  shared tree research/data/R-CL1245/focused.txt: CREATED
+  shared tree research/data/R-CL1245/focused_before_cl1699.txt: CREATED
+  shared tree research/data/R-CL1245/interpreter_checks.py: CREATED
+  shared tree research/data/R-CL1245/interpreter_checks.txt: CREATED
+  shared tree research/data/R-CL1245/plants_cl1699_before_change.txt: CREATED
+  shared tree research/data/R-CL1245/plants_on_head_f2a88e055.txt: CREATED
+  shared tree research/data/R-CL1245/promoted_never_expires.py: CREATED
+  shared tree research/data/R-CL1245/promoted_never_expires.txt: CREATED
+  shared tree research/data/R-CL1245/safe_commit_door.txt: CREATED
+  shared tree research/data/R-CL1245/safe_commit_vault_rows.txt: CREATED
+  shared tree tests/test_cl1245_evidence_expiry_instants.py: CREATED

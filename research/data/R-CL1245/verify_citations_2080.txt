@@ -1,0 +1,29 @@
+
+Addendum 2080 — VERIFIED
+  ## Addendum 2080 — F292 / CL-1245 and CL-1699: evidence expiry is judged on UTC instants, never on t
+  code files named (7):
+      adaptive_apex/runtime/evidence_ledger.py
+      adaptive_apex/runtime/pipeline.py
+      tests/test_cl1245_evidence_expiry_instants.py
+      tests/test_cl731_loop_reach.py
+      adaptive_apex/governance/release.py
+      adaptive_apex/health/benchmark.py
+      tools/fold_clusters.py
+  quoted spans considered: 57
+  VERIFIED (16):
+      tests/test_cl1245_evidence_expiry_instants.py
+        research/R-CL1245-evidence-expiry-instants.md
+      tools/fold_clusters.py
+        adaptive_apex/runtime/evidence_ledger.py
+      tools/fold_clusters.py
+        evidence_ledger.py
+      adaptive_apex/runtime/evidence_ledger.py
+        evidence_instant
+      adaptive_apex/runtime/evidence_ledger.py
+        as_of >= expires_on
+      adaptive_apex/runtime/evidence_ledger.py
+        sharia_expiry_from_record
+      adaptive_apex/runtime/evidence_ledger.py
+        EvidenceInstantInvalid
+      adaptive_apex/runtime/evidence_ledger.py
+        EvidenceLedgerMisuse
