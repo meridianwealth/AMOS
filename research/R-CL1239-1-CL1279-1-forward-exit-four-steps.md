@@ -232,3 +232,43 @@ not built here (the loops have no re-entry pass for a forward strategy); the rec
 * **CL-1362:** `hold_route.judge_hold` records `g1_door_values`, `g1_retired_door_values` and an F28 block
   (bad-luck dial = the drawdown door's p95; cost, delay, parameter and regime-lag dials None with the hold's
   reason), so FUTURE hold passes carry a creation limit. The 34 existing rows are not rebuilt.
+
+## 4. Step 4 — pre-registration
+
+Committed before the gate and before any module code. **Gate:** `scripts/mc_cl1239_forward_exit.py`, R24
+literal, fixed seeds 7 and 11 plus the run day's fresh seed, 200 paths per cell (chosen a priori: a 95%
+half-width of about 0.03 at a rate of 0.05).
+
+**Worlds** (synthetic only, no store read): daily NET paper returns, daily vol 1.5%, weekday calendar; cells
+genuine Sharpe 2 and 1, dead 0, decayed -1 and -2 (whole path), and for the fall test Sharpe 2 -> 0 and 2 -> -3
+at half; horizons T = 42 (two months of trading days), 126 and 252.
+
+**Arms under test, each implemented in the gate as the policy:**
+* the exit rule O3′: at the two-month horizon a world whose deciding readings are all UNDECIDED is FUTILE;
+  nothing is ever retired by the rule;
+* the sequential reading: non-overlapping 5-bar block means of the net return, Robbins' boundary through the
+  SHIPPED `containment.uniform_half_width` (alpha 0.05, rho 1/30), PRESENT / ABSENT / UNDECIDED against 0;
+* the SE-aware fall test (step 3's candidate), scored by the SHIPPED `forward_exposure.score_from_path` with
+  the earliest half of the rows stripped of their basis, as on the live store.
+
+**Invariants (GREEN needs all):**
+* **I1** O3′ retires 0 paths in every cell, and at least one FUTILE is recorded at T = 42 (the rule is not
+  vacuous).
+* **I2** the sequential reading reads ABSENT on genuine Sharpe 1 and 2 at most 0.05 + 2se, and PRESENT on dead
+  Sharpe 0 at most 0.05 + 2se, at every horizon.
+* **I3** anti-vacuity: the sequential reading reads ABSENT on decayed Sharpe -2 at T = 252 at more than twice
+  the I2 size bar.
+* **I4** the SE-aware fall test flags no-decay paths (Sharpe 0, 1, 2) at most 0.10 at every horizon (0.05 design
+  plus slack for the derived early se, chosen a priori), and flags Sharpe 2 -> -3 at half above its own no-decay
+  rate + 2se at T = 126 and 252.
+
+**Plants (RED needs each):**
+* **--plant-hold-forever** (O1): UNDECIDED holds without limit; RED if no FUTILE is ever recorded at T = 252
+  while worlds remain undecided.
+* **--plant-forced-decision** (O2, Wald truncation): at the horizon retire if the point estimate is below 0;
+  RED if it retires genuine Sharpe 1 above 0.05 + 2se at T = 42.
+* **--plant-fixed-fall** (the shipped fixed 0.10): RED if it flags no-decay paths above 0.30 at any horizon.
+
+**Materiality:** an I2 or I4 breach decides the build (the reading or the fall test is not adopted as built); a
+plant that stays GREEN means the gate cannot see the defect and the gate, not the build, is repaired by its
+own act. Results are recorded below as found, against this commit.
