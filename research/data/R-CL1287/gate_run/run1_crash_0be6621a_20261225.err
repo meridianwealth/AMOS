@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\wt-A5\scripts\mc_cl1287_vendor_rights.py", line 369, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\dev\AdaptiveApex\wt-A5\scripts\mc_cl1287_vendor_rights.py", line 339, in main
+    healthy = [{"seed": s, "repos": arm_repos(s, a.repos, True), "notices": arm_notices(s, a.files, True)}
+                                                                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A5\scripts\mc_cl1287_vendor_rights.py", line 263, in arm_notices
+    _commit(work, "last")
+    ~~~~~~~^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A5\scripts\mc_cl1287_vendor_rights.py", line 140, in _commit
+    _git(work, "commit", "-q", "-m", msg, check=True)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A5\scripts\mc_cl1287_vendor_rights.py", line 108, in _git
+    return git_env.run_scratch(["git", "-C", str(d), *a], env=git_env.scrubbed(), text=True, check=check)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\AdaptiveApex\wt-A5\adaptive_apex\governance\git_env.py", line 305, in run_scratch
+    raise ScratchGitError(r.returncode, argv, r.stdout, r.stderr, attempts=attempts, transient=transient)
+adaptive_apex.governance.git_env.ScratchGitError: HARNESS: scratch git ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\cl1287d_kzbfcguk\\work', 'commit', '-q', '-m', 'last'] exited 1 after 1 attempt(s), not transient: 

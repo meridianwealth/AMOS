@@ -464,4 +464,34 @@ lawful or not (S4 against S5), that a manual push is guarded (it is not), that "
 true of the mirror today (a declaration, CL-1129's record), or anything about Binance's and
 Coinbase's terms (unread).
 
+
+## 4b. Step 4 — pre-registration, amended (2026-12-25, after run 1 of the gate at 0be6621a crashed unscored)
+
+**What happened.** Run 1 of `scripts/mc_cl1287_vendor_rights.py` (committed alone at 0be6621a), with
+the pre-registered counts (40 repositories, 300 files per seed), stopped with a `ScratchGitError` in
+`arm_notices`: the loop commits every 30th file, so with 300 files the 300th is committed inside the
+loop and the closing `git commit -m last` has nothing staged, which git refuses. No criterion was
+scored and no record was written; the traceback is kept as
+`research/data/R-CL1287/gate_run/run1_crash_0be6621a_20261225.err`. It is a harness defect of the
+gate, not a reading of the build.
+
+**The amendment, and only this.** The gate is re-committed ALONE, under a new name so that it is first
+committed after this amendment, as `scripts/mc_cl1287_vendor_rights_v2.py`: identical to 0be6621a except
+that `arm_notices` commits the closing batch only when something is staged (the batch ends at the last
+file), and its docstring and record name this amendment. **Criteria (a)-(g), the counts, the seeds,
+the RED arm and the outcome rule of section 4 are unchanged, and are adopted here word for word by
+reference.** The old gate is not run again for a score.
+
+**Simulation leg:** scripts/mc_cl1287_vendor_rights_v2.py
+
+**Counts in section 4, corrected (an arithmetic slip, stated before the scored run).** Section 4's
+criterion (b) parenthesis reads *"(EODHD 20, Binance 2, Coinbase 3, synthetic 16)"*, and section 3.1
+says *"the 25 tracked vendor-rows files ... (20 EODHD: the 17 at the census floor and the 3
+`*_actions.csv` below it ...)"*. Both count the three `*_actions.csv` twice. Section 1.1's table, which
+criterion (b) names as its reference and which the gate's `EXPECTED` literal carries, attributes **17
+EODHD files (14 at the census floor and the 3 `*_actions.csv` below it), 2 Binance, 3 Coinbase: 22
+vendor-rows files, and 16 synthetic**. Section 1.1's *"17 at the floor (6 + 2 + 9)"* is also wrong in
+its words: 17 is the EODHD total, of which 14 are at the floor. The criterion is the table, not the
+parenthesis, so nothing scored changes.
+
 **Four-step: step 3 of 4**
