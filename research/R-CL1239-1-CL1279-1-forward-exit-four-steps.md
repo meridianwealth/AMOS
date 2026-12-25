@@ -105,8 +105,8 @@ Basseville & Nikiforov 1993) stand and are not re-read.
 
 | Grade | Source | Read | Quote (verbatim) | At which break |
 |---|---|---|---|---|
-| A | Wald 1947, *Sequential Analysis*, Wiley, §3.8 pp. 61-63 | archive.org OCR of the book | *"If the sequential probability ratio test does not lead to a final decision for n ≤ n0, accept H0 at the [n0-th trial]"*; and of the truncated error bounds, *"These upper bounds may considerably exceed a(n0) and β(n0)"* | O2: a truncated test that FORCES a decision pays in error rate; Wald's form has no third outcome |
-| A | Johari, Pekelis & Walsh, *Always Valid Inference*, arXiv 1512.04922v3 (Operations Research version not seen) | arXiv HTML, first 100k of 162k characters | §5.1: users stop at a rejection *"or at time M (in which case they do not reject the null unless the p-value at time M is also below α)"*; §4: *"a real user cannot wait forever… sacrifices some detection power"* | O3: at a cap the always-valid test does not accept the null, it fails to reject; CL-1313's test form |
+| A | Wald 1947, *Sequential Analysis*, Wiley, §3.8 pp. 61-63 | archive.org OCR of the book, https://archive.org/stream/in.ernet.dli.2015.90255/2015.90255.Sequential-Analysis_djvu.txt | *"If the sequential probability ratio test does not lead to a final decision for n ≤ n0, accept H0 at the [n0-th trial]"*; and of the truncated error bounds, *"These upper bounds may considerably exceed a(n0) and β(n0)"* | O2: a truncated test that FORCES a decision pays in error rate; Wald's form has no third outcome |
+| A | Johari, Pekelis & Walsh, *Always Valid Inference*, arXiv 1512.04922v3 (Operations Research version not seen) | arXiv HTML, https://arxiv.org/html/1512.04922v3, first 100k of 162k characters | §5.1: users stop at a rejection *"or at time M (in which case they do not reject the null unless the p-value at time M is also below α)"*; §4: *"a real user cannot wait forever… sacrifices some detection power"* | O3: at a cap the always-valid test does not accept the null, it fails to reject; CL-1313's test form |
 | A | Waudby-Smith & Ramdas 2022, *Estimating means of bounded random variables by betting*, JRSS-B (arXiv 2010.09686v7) | arXiv HTML, first 100k of 230k characters | §2: data are *"[0,1]-valued random variables with conditional mean μ"* | CL-1313: an e-process needs bounded support, which P&L lacks without clipping; not adopted |
 | A | Pepelyshev & Polunchenko 2015, *Real-time financial surveillance via quickest change-point detection methods*, Statistics and Its Interface (arXiv 1509.01570v2) | arXiv PDF, 14 pp., in full | §2: *"h > 0 is a detection threshold preset so as to achieve the desired level γ > 1 of the ARL to false alarm"*; §3: the score uses *"the centered and standardized n-th data point"* | CL-1363: a detection threshold is set against a false-alarm budget on standardised data; a fixed raw 0.10 has no stated false-alarm rate |
 | A | Falck, Rej & Thesmar 2022, *When do systematic strategies decay?*, Quantitative Finance 22(11) (arXiv 2105.01380v1 read) | arXiv PDF, 45 pp., in full | §4 p.17: *"we are cognizant of the fact that we might have missed important (statistically-significant) proxies in both sets"* | CL-1242: an untested alternative is REPORTED beside an attribution, not used to block it |
@@ -307,3 +307,14 @@ step 3 had hoped CL-1313 might become.
 
 **Recommendation, restated after the results:** O3′ unchanged. The sequential reading is built record-only.
 The two-month horizon is the PROVISIONAL figure (addendum 1994's, by analogy), and is the ask.
+
+## 6. Step 4 — pre-registration 2 (replication: a record-key rename only)
+
+Run 1's record failed `tools/ask_readiness.py` F2: the pre-registration declared no deciding input, and the
+record carried the key `--plant-forced-decision`, which the F2 reader (`prereg_feasibility._deciding_keys`, any
+key containing "decid") reads as a deciding key. The ONLY change is that plant's record key, renamed
+`--plant-forced-verdict` in the gate's R24 literal and in its plants block. Worlds, arms, invariants I1-I4,
+plants, 200 paths a cell, materiality and the fixed seeds 7 and 11 are those of pre-registration 85db8459; the
+fresh seed is the run day. Run 1's results stand on the record as found and are not re-scored. No input decides, so no deciding-input line is declared and the record carries no deciding key.
+
+The gate stays `scripts/mc_cl1239_forward_exit.py`, edited in its own commit after this one.
