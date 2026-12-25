@@ -1,0 +1,155 @@
+{
+ "gate": "mc_cl1246_credential_scope",
+ "R24": {
+  "plants": [
+   "P-STATUS-QUO",
+   "P-REFUSE",
+   "P-RIGHTS-ORDER",
+   "P-RIGHTS-WITHDRAW",
+   "P-RIGHTS-CANCEL",
+   "P-RIGHTS-THIN"
+  ],
+  "twin": "T-RA",
+  "red": [
+   "P-STATUS-QUO: the status-quo arm must ACCEPT a stray AddOrder in a world where a query pair exists (M1 > 0)",
+   "P-REFUSE: the refuse arm must lose a read before any enforce date (M2 > 0)",
+   "P-RIGHTS-ORDER: a permission list with modify-trades must FAIL the query scope",
+   "P-RIGHTS-WITHDRAW: a permission list with withdraw-funds must FAIL the query scope",
+   "P-RIGHTS-CANCEL: a permission list with close-trades must FAIL the query scope",
+   "P-RIGHTS-THIN: query-funds alone must FAIL the query scope (TradesHistory would be refused)"
+  ],
+  "green": [
+   "T-RA: the scope arm reads M1 = M2 = M3 = M4 = M5 = M6 = 0 over all 192 worlds and their defect twins",
+   "T-RIGHTS-QUERY: exactly query-funds and query-closed-trades must PASS the query scope"
+  ],
+  "same_path": "every arm signs through the same model venue over the same enumerated worlds; arms differ only in how the read loop picks its pair",
+  "seeds": {
+   "fixed": [
+    1246,
+    20261225
+   ],
+   "fresh": "passed as --seed, distinct from 1246 and 20261225 (pre-registered at ce61e0358)"
+  }
+ },
+ "worlds": 192,
+ "seeds": {
+  "1246": {
+   "A1": {
+    "M1": 12,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 12,
+    "M6": 0,
+    "borrowed": 0
+   },
+   "A2": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 27
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 27,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 0
+   }
+  },
+  "20261225": {
+   "A1": {
+    "M1": 12,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 12,
+    "M6": 0,
+    "borrowed": 0
+   },
+   "A2": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 27
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 27,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 0
+   }
+  },
+  "77161": {
+   "A1": {
+    "M1": 12,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 12,
+    "M6": 0,
+    "borrowed": 0
+   },
+   "A2": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 27
+   },
+   "A3": {
+    "M1": 0,
+    "M2": 27,
+    "M3": 0,
+    "M4": 0,
+    "M5": 0,
+    "M6": 0,
+    "borrowed": 0
+   }
+  }
+ },
+ "rights": {
+  "P-RIGHTS-ORDER": {
+   "passes": false,
+   "why": [
+    "carries modify-trades"
+   ]
+  },
+  "P-RIGHTS-WITHDRAW": {
+   "passes": false,
+   "why": [
+    "carries withdraw-funds"
+   ]
+  },
+  "P-RIGHTS-CANCEL": {
+   "passes": false,
+   "why": [
+    "carries close-trades"
+   ]
+  },
+  "P-RIGHTS-THIN": {
+   "passes": false,
+   "why": [
+    "lacks query-closed-trades"
+   ]
+  },
+  "T-RIGHTS-QUERY": {
+   "passes": true,
+   "why": []
+  }
+ },
+ "verdict": "ADOPT RA"
+}

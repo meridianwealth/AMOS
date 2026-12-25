@@ -8,7 +8,7 @@ four steps so the engineering half is built PROVISIONAL and only his act waits.
 Credentials in this note: NAMES and LENGTHS only, read through `secret_env.present` (S11). No value was read into the
 transcript.
 
-**Four-step: step 3 of 4**
+**Four-step: step 4 of 4** (results in section 5; build owed)
 
 **Simulation leg:** scripts/mc_cl1246_credential_scope.py
 
@@ -285,3 +285,44 @@ The model venue is S1-S5 as documented (grade B); whether Kraken enforces exactl
 his `GetApiKeyInfo` readback and the first query-key run. A compromised process reading `.env` is outside the world
 (G-c). The gate proves the resolver's logic, not that every reader in the tree uses it; that is the build's allow-list
 test.
+
+## 5. Step 4 results, against the pre-registration at ce61e0358 (gate committed alone at 04a0f2323)
+
+Run 2026-12-25 by `py -3.14 scripts/mc_cl1246_credential_scope.py --seed 77161` (fresh seed 77161, distinct from 1246
+and 20261225); output `research/data/R-CL1246/mc_cl1246_seed77161.json`. One trial run with seed 4242 was made on the
+uncommitted gate before 04a0f2323 to check it ran; it read the same numbers and is counted here, not hidden.
+
+| Arm | M1 contained | M2 lost reads | M3 unrecorded borrow | M4 leak | M5 late borrow | M6 half pair | borrowed |
+|---|---|---|---|---|---|---|---|
+| A1 status quo | **12** | 0 | 0 | 0 | 12 | 0 | — |
+| A2 RA | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
+| A3 refuse | 0 | **27** | 0 | 0 | 0 | 0 | — |
+
+Identical on all three seeds (1246, 20261225, 77161). Rights verdict: P-RIGHTS-ORDER, -WITHDRAW, -CANCEL, -THIN FAIL the
+query scope (`carries modify-trades`, `carries withdraw-funds`, `carries close-trades`, `lacks query-closed-trades`);
+T-RIGHTS-QUERY PASSES. Not vacuous: A1 accepts the stray order in all 12 worlds where a whole query pair exists, and A3
+loses 27 reads before any enforce date. **Verdict by the pre-registered rule: ADOPT RA.**
+
+Reported, deciding nothing: 27 of A2's worlds BORROW (every world with a whole order pair and no whole query pair, before
+an enforce date). In those, containment is zero until Hussain's key exists; the record says so in every one (M3 = 0).
+
+**Agreement:** the code leg (step 1: the read loops call only TradesHistory and TradeVolume), the research leg (S1, S2,
+S4, S5: both need query rights only, and a key without order rights is refused) and the simulation leg (A2 contains
+every stray order once a query pair exists, loses no read, records every borrow) agree that a query scope contains a
+DEFECTIVE read loop. They DISAGREE on nothing measured, and all three are silent on a COMPROMISED process (S14, G-c):
+that boundary is OS isolation, parked. The model venue is grade B documentation; whether Kraken enforces it for our key
+is E until Hussain's readback.
+
+The graded leg the results stand on, grade first (the same sources as step 2's S-rows, read in full there):
+
+| Grade | Source | Bears on |
+|---|---|---|
+| B | Kraken API reference, get-trade-volume / get-trade-history / add-order / cancel-order (the venue sells API access) | the model venue's rights per endpoint (S1-S4) |
+| B | Kraken errors guide, `EGeneral:Permission denied` (same interest) | refusal, not obedience (S5) |
+| B | Kraken GetApiKeyInfo reference (same interest) | the readback seam (S6) |
+| A | Saltzer and Schroeder 1975, the least-privilege principle and its "warnings" limit | the scope itself, and its bound (S10, S12) |
+| A | NIST SP 800-53 AC-6, via a mirror | least privilege for processes (S11) |
+
+### 5.1 What this does to R-CL1246-1
+
+RA is built PROVISIONAL. Hussain's three acts (3.4) wait at the ask; nothing else does.
