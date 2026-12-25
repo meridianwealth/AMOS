@@ -1,0 +1,173 @@
+{
+ "amended": "e17b89af",
+ "census": {
+  "a": true,
+  "b": true,
+  "census_flagged": 35,
+  "only_census": [],
+  "only_s1": [],
+  "s1_flagged": 35,
+  "unattributed": [],
+  "wrong": {}
+ },
+ "files_per_seed": 300,
+ "gate": "mc_cl1287_vendor_rights_v2",
+ "healthy": [
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 121,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 121
+   },
+   "repos": {
+    "g6_refusals": 15,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 1287
+  },
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 135,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 135
+   },
+   "repos": {
+    "g6_refusals": 14,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 7
+  },
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 128,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 128
+   },
+   "repos": {
+    "g6_refusals": 17,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 20261225
+  }
+ ],
+ "outcome": "PASS",
+ "planted": [
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 121,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 0
+   },
+   "repos": {
+    "g6_refusals": 0,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 1287
+  },
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 135,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 0
+   },
+   "repos": {
+    "g6_refusals": 0,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 7
+  },
+  {
+   "notices": {
+    "exact": true,
+    "expected_noticed": 128,
+    "false": [],
+    "files": 300,
+    "findings_on_private": 0,
+    "leaks": 0,
+    "missed": [],
+    "noticed": 0
+   },
+   "repos": {
+    "g6_refusals": 0,
+    "g_vendorfree_moved": 0,
+    "leaks": 0,
+    "match": 40,
+    "mismatch": [],
+    "worlds": 40
+   },
+   "seed": 20261225
+  }
+ ],
+ "prereg": "33a6eb45",
+ "replay": {
+  "agree": true,
+  "commits_adding_data": 104,
+  "disagree": [],
+  "noticed": [
+   {
+    "commit": "8e81ea73d0",
+    "path": "data/market_events_2026-04-12.jsonl"
+   },
+   {
+    "commit": "8e81ea73d0",
+    "path": "data/market_events_2026-04-13.jsonl"
+   },
+   {
+    "commit": "8e81ea73d0",
+    "path": "data/market_events_2026-04-17.jsonl"
+   }
+  ],
+  "notices": 3
+ },
+ "repos_per_seed": 40,
+ "seeds": [
+  1287,
+  7,
+  20261225
+ ]
+}

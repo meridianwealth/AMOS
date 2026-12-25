@@ -1,0 +1,1 @@
+SCRATCH GIT RETRY 1 of 4: ['-C', 'C:\\Users\\info\\AppData\\Local\\Temp\\cl1287c_q959dtq3\\work', 'commit', '-q', '-m', 'world 30'] exited 128 on a held file; waiting 0.5 s: error: unable to write file .git/objects/48/24285202f503ed2af10ee2304c2c60db374810: Permission denied | fatal: failed to write commit object

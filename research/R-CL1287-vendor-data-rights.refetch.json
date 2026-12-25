@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "note": "research/R-CL1287-vendor-data-rights.md",
+ "rows": [
+  {
+   "key": "057af078f3711c23",
+   "url": "https://eodhd.com/pricing",
+   "verdict": "SUMMARY-ONLY",
+   "why": "£499 and outside-display ban via summary; plan link unshown",
+   "run": "6ff77682-a087-4383-93e6-d456a321af56"
+  },
+  {
+   "key": "18a5cf0210f8e7c6",
+   "url": "https://eodhd.com/financial-apis/commercial-vs-personal-license-use",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Professional-user definition seen only via extractor summary",
+   "run": "6ff77682-a087-4383-93e6-d456a321af56"
+  },
+  {
+   "key": "311345762f6ac44e",
+   "url": "https://eodhd.com/financial-apis/terms-conditions/",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Matches claims, but seen only via extractor summary",
+   "run": "6ff77682-a087-4383-93e6-d456a321af56"
+  },
+  {
+   "key": "5a5898ec8ad98a83",
+   "url": "https://www.legislation.gov.uk/uksi/1997/3032/regulation/13",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Regs 13, 16, 20 seen only via extractor summary",
+   "run": "6ff77682-a087-4383-93e6-d456a321af56"
+  },
+  {
+   "key": "61d07b858db76804",
+   "url": "https://www.law.cornell.edu/supremecourt/text/499/340",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Facts-originality quote seen only via extractor summary",
+   "run": "6ff77682-a087-4383-93e6-d456a321af56"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "6ff77682-a087-4383-93e6-d456a321af56",
+   "cost_usd": 0.11967030000000001,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 5
+  }
+ ]
+}

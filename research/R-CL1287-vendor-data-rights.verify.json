@@ -1,0 +1,476 @@
+{
+ "version": 1,
+ "note": "research/R-CL1287-vendor-data-rights.md",
+ "claims": [
+  {
+   "key": "0177a64a4156ab79",
+   "claim": "3 Coinbase), each with its vendor and the basis of its attribution; and NOT_VENDOR, the synthetic series, with theirs.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "three coinbase entries; NOT_VENDOR synthetic globs with basis",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "043492beb56dc51f",
+   "claim": "Criterion: (d) G6(b) notices; Healthy arm (the build): noticed exactly the expected 121, 135 and 128 files per seed; 0 missed, 0 false; 0 findings on the private target; Planted arm (G6 disarmed): 0 noticed on every seed",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "noticed 121,135,128 exact; planted 0",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "0b2163fd4f86fb6a",
+   "claim": "And VENDOR_FILES: the 25 tracked vendor-rows files of 1.1 (20 EODHD: the 17 at the census floor and the 3 _actions.csv below it;",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "VENDOR_FILES has 22 (17 EODHD incl. 3 actions), not 25",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "1190fae222821a5a",
+   "claim": "An existing module it duplicates. ~~capability_inventory --check for licence, license, vendor_rights, redistribut (2026-12-25): data_vendors/registry.py and default_registry.py register vendors for FETCHING (adapters and keys) and record no",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/data_vendors/registry.py",
+   "why": "VendorLicense with redistribution_allowed exists there",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "1d33e06b18581620",
+   "claim": "Run 1 (gate 0be6621a) crashed unscored, section 4b.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "run 1 crash not in readable sources",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "22e10703e63540be",
+   "claim": "Nothing duplicated; vendor_rights.py names the fetch registry's vendor keys so the two agree.~~ (Dated correction, 2026-12-25, A5, after tools/verify_claims.py read this item WRONG: \"VendorLicense with redistribution_allowed is recorded per",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/data_vendors/registry.py",
+   "why": "existing VendorLicense module is duplicated; struck claim false",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "27abc3048a8a0221",
+   "claim": "CL-1129's O1 (ruled \"make it private\", addendum 1863) is what G6(a) relies on, not re-opens.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "O1 is his GitHub act; 1863 ruled O2; no G6(a) reliance",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "2c0bfba4259ea5f1",
+   "claim": "If no, the personal plan covers none of the estate's use, private or not, and O5 (a commercial licence, from £499 a month, S3) is the route: money, his.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "Q1 text and GBP 499 price only in research note",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "35bef1731974fa72",
+   "claim": "Q3. Keep the 17 EODHD files tracked in the private repository (recommended: S1 permits private storage on Q1 = yes;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "Q3 option text in note; 17 and 6 counts fit code",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "3d50fec1eb6cad47",
+   "claim": "40 repositories and 300 files per seed, as pre-registered.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "repos_per_seed 40, files_per_seed 300",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "41b4504004627979",
+   "claim": "Criterion: (a) census agreement; Healthy arm (the build): census flags 35, the step-1 script flags 35, the same 35 paths; unattributed = []; Planted arm (G6 disarmed): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "35 = 35, unattributed empty",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "4ae45bc19732bfbb",
+   "claim": "The census rule's floor (50 rows) was set before any replay was read; the replay of 5 measures it once and nothing is tuned on it.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "floor chosen a priori in docstring; ordering claim is note-only",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "4b3df4d7fae585cc",
+   "claim": "Uncounted trials. Two designs were considered and are counted here: a refusing shape rule on additions (rejected on 1.1's 92 additions and CL-727's 19 refused nights) and the record-plus-destination rule (built).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "92 additions and 19 refused nights only in note",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "4fd98af0c9b51268",
+   "claim": "That is a self-declared placeholder, a seam (S5), not an absence: the build fills it (source_ref and notes cite the page read in full, its sha256, and the tier) and vendor_rights.TERMS['eodhd'].display_permitted now READS EODHD_LICENSE.redi",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "adaptive_apex/data_vendors/default_registry.py",
+   "why": "placeholder still unfilled; no vendor_rights.py on disk",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "5399f33dcd5806a9",
+   "claim": "O4 (i) attributes every tracked vendor-rows file of every vendor, not EODHD's six, and finds the 11 EODHD files the row missed;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "17 EODHD files versus six in the row; 11 more",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "563ecc21437dce30",
+   "claim": "The record, adaptive_apex/governance/vendor_rights.py (new): one VendorTerms per vendor whose rows are tracked: EODHD with S1's permit and prohibition quoted verbatim, the page's URL, read date and sha256, the tier as recorded (personal: Hu",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "TERMS eodhd has quotes, URL, sha256, read date, tier, display flag",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "64fa3259e3fbcee1",
+   "claim": "Criterion: (g) vendor-free push unmoved; Healthy arm (the build): 0 worlds whose findings moved with G6 armed; Planted arm (G6 disarmed): —",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "g_vendorfree_moved 0 on all seeds",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "686fa2ea7c954408",
+   "claim": "(iv) never refuses a private night on a guess (the CL-727 lesson, 1.3);",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "G6 refuses only when vendor paths and non-private target",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "6a9bfd67f532b183",
+   "claim": "A settled ruling it re-opens. CL-727 (Hussain \"1\", ledger note e0247061) ruled against widening G4 to shape or entropy tests.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "option 1 ruled; shape/entropy widening not found",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "6d0eda8b98807803",
+   "claim": "The suite carries a census test: every tracked file the census rule flags is attributed, so a session that commits an unattributed vendor panel sees a red in its own closure set, at the commit, not a night later.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1287_vendor_rights.py",
+   "why": "test_every_tracked_market_rows_file_is_attributed exists",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "7310ebd0d374c626",
+   "claim": "The push path, backup.py: Target gains a declared visibility (default \"undeclared\") and its basis; scripts/run_backup.py declares both GitLab targets \"private\" with CL-1129's dated basis.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/run_backup.py",
+   "why": "both GitLab targets visibility private with PRIVATE_BASIS",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "76b253db93b5d54d",
+   "claim": "Its stated limits. It cannot recall what was public from 2026-08-05 to 2026-12-23.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "docstring states it cannot recall what was public",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "8b8dba1378815c89",
+   "claim": "Criterion: (b) attribution; Healthy arm (the build): every path of 1.1's table attributed as 1.1 names it (wrong = {}): 17 EODHD, 2 Binance, 3 Coinbase, 16 synthetic; Planted arm (G6 disarmed): —",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "wrong={} seen; per-vendor counts absent",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "8bc5b1aa4671f6ae",
+   "claim": "The census rule misses vendor rows below 50 rows or in binary files (none tracked today: the census found no .parquet or .feather with rows), and aggregates computed from vendor rows (breadth counts) are not attributed.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "limits stated; binaries never flagged, so 'none tracked' unsettled",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "8dfda4ae7369f740",
+   "claim": "Small N per cell. 35 flagged files, 3 vendors, 2 targets.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "35 flagged files stated in note; record not read",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "8ee591fdceb85ae7",
+   "claim": "Record: artifacts/cl1287_vendor_rights/run_20261225.json (written through gate_report.write_record).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "record file exists",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "957ef0de616b0a72",
+   "claim": "Seeds 1287, 7 and 20261225;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "seeds 1287, 7, 20261225 listed",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "9880d73b19ef47f0",
+   "claim": "Q2 (an external send). Whether to tell EODHD that its rows were on a public mirror from 2026-08-05 to 2026-12-23.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "Q2 ask only in research note",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "9c521da7ab0ae838",
+   "claim": "Built PROVISIONAL now (engineering, decides no right): O4, refined at the breaks.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "docstring: O4, PROVISIONAL, R-CL1287-1; built in wt-A5",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "9e0f8fb66e9c7f02",
+   "claim": "The evidence branch's never-push rule (F104) is unchanged.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "evidence branch never pushed, no later change found",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "a12e5ac48ebff482",
+   "claim": "It does not show that Hussain's use is personal (Q1), that the public window was lawful (S4 against S5), that \"private\" is true of the GitHub mirror today (a declaration on CL-1129's record), that a manual push is guarded (it is not), or an",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "interpretive; manual-push and terms limits not checkable",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "b7ea5165703a0df2",
+   "claim": "Record artifacts/cl1287_vendor_rights/run3_20261225.json: PASS, every figure identical to run 2 (census 35 = 35, attribution as 1.1, 40 of 40 worlds per seed with 15, 14 and 17 G6 refusals, notices 121, 135 and 128 exact, replay 3 notices i",
+   "verdict": "WRONG",
+   "said": "WRONG",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "run3_20261225.json absent from artifacts directory",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "b8d19d7f31b436a7",
+   "claim": "Criterion: (f) no rows; Healthy arm (the build): 0 leaks of any synthetic data line, and the record carries none of the 25 real files' first data lines; Planted arm (G6 disarmed): 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "leaks 0 in healthy and planted arms",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "b9696c29c9b019fd",
+   "claim": "Criterion: (e) replay, reported; Healthy arm (the build): 104 trunk commits added data files; 3 notices, all at 8e81ea73 (the baseline): data/market_events_2026-04-{12,13,17}.jsonl, the Coinbase rows at their paths before they moved to lega",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "104 commits, 3 notices at 8e81ea73d0, agree",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "bbeea4e4ec006b79",
+   "claim": "Hindsight labels. The attribution of 1.1 is from READMEs, producers and field values, made before the rule's code; the test checks the rule against that attribution, not the reverse.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "process claim about attribution order, note-only",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "c3c27727aa43db8d",
+   "claim": "\"Private\" is a declaration resting on CL-1129's record, not a measurement; a GitHub mirror made public again on GitLab's side is invisible to it.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "visibility is declared, never measured, per Target docstring",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "c7e3cc8dc6ac5cb1",
+   "claim": "Engineering makes no recommendation: it is a judgement about a contract relationship, and S1 names its remedy (termination \"without notice\"), which bears on CL-1217's one equity vendor.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "Q2 stance and termination clause only in note",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "d791ddb79a611f90",
+   "claim": "(ii) records UNREAD terms as unread, so Binance's and Coinbase's rows are held to the same refusal as EODHD's rather than passed by default;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "unread terms: display_permitted None, withheld like False",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "d92c35fa46a08869",
+   "claim": "The census test costs a red in the committing session's closure set.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_cl1287_vendor_rights.py",
+   "why": "census test fails red when an unattributed file is committed",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "dabb4cf487277d64",
+   "claim": "Asked, not built: R-CL1287-1 to Hussain, three parts.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "ask only in research note; absent from ledger",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "db500efe975ea596",
+   "claim": "Criterion: (c) G6(a) end to end; Healthy arm (the build): 40 of 40 worlds match on every seed (G6 refused 15, 14 and 17 of them: exactly the non-private, vendor-carrying ones); Planted arm (G6 disarmed): 0 refusals on every seed",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "40/40 match; refusals 15,14,17; planted 0",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "e266eed36a0e4df2",
+   "claim": "Dated note, 2026-12-25 (A5): run 3 of the same gate, unedited (d14d875f), on the build revised after section 3.2 item 7's correction (vendor_rights reads EODHD's display permission from the fetch registry's EODHD_LICENSE, whose placeholder ",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "no run-3 record on disk",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  },
+  {
+   "key": "e6aa11d78950d087",
+   "claim": "11 of them are read by standing code; the 9 artifacts/ panels are append-only under S6; removing them from the tree recalls nothing from history), or untrack the 6 unread infra files (harmless to every reader, but it removes nothing already",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1287-vendor-data-rights.md",
+   "why": "9 artifacts panels fit code; 11 read-by-code unchecked",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "f51b9b0ee69ea1eb",
+   "claim": "Exact paths, no shape: CL-727's ruling against shape tests is not touched.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/backup.py",
+   "why": "G6 refuses by exact VENDOR_FILES paths, no shape test",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "fa041be3474adfb7",
+   "claim": "2 Binance;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/governance/vendor_rights.py",
+   "why": "two binance entries in VENDOR_FILES",
+   "run": "a3067ead-8d00-4370-b916-ab57f10215c2"
+  },
+  {
+   "key": "ff4f3478f17caefe",
+   "claim": "Run 2026-12-25 on this tree (head d14d875f plus the uncommitted build of 3.1, which lands after these results under the provisional claim).",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "artifacts/cl1287_vendor_rights/run_20261225.json",
+   "why": "git unavailable; head commit not checkable",
+   "run": "dc3c0c58-1074-4a32-b119-32f15c058b08"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "35aac7a3-045b-465e-8926-819253a03c8a",
+   "cost_usd": 0.2725528,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "a7b6ba19-a0f6-4d72-b81c-00d2a1ebf5a3",
+   "cost_usd": 0.4067699000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 17,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "55a2611e-222a-4bdf-a4ef-25cec07f51d4",
+   "cost_usd": 0.1711042,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "466addee-2201-4168-921c-40cb2ec48173",
+   "cost_usd": 0.3662673,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "a3067ead-8d00-4370-b916-ab57f10215c2",
+   "cost_usd": 0.22051510000000002,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "dc3c0c58-1074-4a32-b119-32f15c058b08",
+   "cost_usd": 0.139231,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 21,
+   "as_of": "2026-12-25"
+  }
+ ]
+}
