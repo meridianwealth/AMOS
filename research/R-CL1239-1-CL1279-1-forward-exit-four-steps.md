@@ -154,7 +154,10 @@ efficient frontier*, J. Risk 15(2); Penasse 2022 (Management Science 68(5)).
   alarm: its excess over no-decay is 0.03-0.37; the candidate's is 0.03-0.20. Low power at months is what
   Benhamou et al. (step 2) predict for any test on one strategy's P&L.
 * `tools/capability_inventory.py --check`: "sprt", "always valid", "time to decision", "stage 1 evidence",
-  "revalidation" find no module; "futility" finds only `forward_edge_check.py`. `testing/containment.py`
+  "revalidation" find no module; "futility" finds only `forward_edge_check.py`. *(Corrected 2026-12-25 on the
+  verify record: `research/family_convention.py` writes `bg_convention_revalidation.jsonl`, the yearly
+  re-validation of a FAMILY's grid convention (F17 / CL-50, addendum 1075). It re-validates a convention, not a
+  forward strategy, and no pass of it re-judges a strategy on fresh held-out data, so it is not duplicated.)* `testing/containment.py`
   carries Robbins' normal-mixture boundary (`uniform_half_width`), which IS the mixture SPRT of Johari et al.
   in confidence-sequence form (the mSPRT rejects exactly when the mean leaves the mixture sequence).
 
@@ -224,9 +227,11 @@ not built here (the loops have no re-entry pass for a forward strategy); the rec
   cause) condition; `lesson_resolution.fold_closures` keeps the REAL row when a SEEN row follows (today a SEEN
   row replaces it: 11 ids on the store end on a SEEN row, so the fold would drop a deduplicated decay lesson from
   T-R14's trigger).
-* **CL-1241:** `held: no profile` rows are not final; `_processed_ids` skips only routed rows.
-* **CL-1242:** the intake writes `regime_edge_faded` as None (unmeasured), the router lists it in `skipped`, and a
-  decay attribution names "regime edge fade" as an UNTESTED alternative on the lesson (Falck et al.: report it,
+* **CL-1241 (to be built):** `held: no profile` rows are to be deferred, not final; `_processed_ids` is to skip
+  only routed rows.
+* **CL-1242 (to be built):** the intake is to write `regime_edge_faded` as None (unmeasured), the router to list
+  it in `skipped`, and a
+  decay attribution to name "regime edge fade" as an UNTESTED alternative on the lesson (Falck et al.: report it,
   do not block on it).
 * **CL-1363:** the SE-aware fall test above.
 * **CL-1362 (to be built):** `hold_route.judge_hold` is to record `g1_door_values`, `g1_retired_door_values` and an F28 block
@@ -351,8 +356,9 @@ to run 2's, and the sequential block differs only in the renamed key: **RED on I
 plants RED; I1, I2, I4 GREEN.** I3 0.095 / 0.080 / 0.130 against the bar 0.162; I4 no-decay maximum 0.080 /
 0.095 / 0.075. No key or value of the record carries the word F2 reads.
 
-On the live store (`data/tester/telemetry.jsonl` 590018e49bd19e5f, 34,972 period rows) the built fall test
-(`family_fade.member_trends`, equal to the gate's arm) flags 1 of 48 scored strategies, its margins about 1.84
+On the live store (`data/tester/telemetry.jsonl` 590018e49bd19e5f, 34,972 period rows) the fall test as built in
+this session's uncommitted working copy of `family_fade.member_trends` (equal to the gate's arm; not yet on HEAD)
+flags 1 of 48 scored strategies, its margins about 1.84
 score units for most; the shipped fixed margin had 488 of 1,053 forward telemetry rows (46%) flagged.
 
 **Agreement:** the three legs agree that no single-strategy test decides inside the Stage 1 horizon (217 of 217

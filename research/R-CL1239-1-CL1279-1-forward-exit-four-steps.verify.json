@@ -8,35 +8,26 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Proposed rule; only the note states it",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
-  },
-  {
-   "key": "0c2f7b1cf67a38f6",
-   "claim": "CL-1241: held: no profile rows are not final; _processed_ids skips only routed rows.",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "adaptive_apex/research/decay_monitor.py",
-   "why": "_processed_ids exists; skip-only-routed unconfirmed",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Proposed owed record; not built in code",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "179b36c94ece9dbf",
    "claim": "The clock starts at the verdict of record, fixed at creation;",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Design property; only the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Fragment; no primary source settles it",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "19369d4a54b868b6",
    "claim": "O2 (forced decision): step 1 (re-opens R-F50-3) and step 2 (Wald: truncation pays in error; the always-valid and trial literature stop with \"no claim\").",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Step-citation claim; only the note records it",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Refers to research steps only; no primary source",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "1bf6965463390dbd",
@@ -44,8 +35,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Census claim; only the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Census count only in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
+  },
+  {
+   "key": "1d7811b114143661",
+   "claim": "I3 at 0.08-0.13) and that a forced verdict is the wrong exit (Wald's stated cost; the plant retires a genuine edge 0.30-0.34 of the time); they disagree only on the sequential reading's pre-registered power bar, so it ships as a record.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "I3 0.08-0.13 and plant 0.335 forced retire confirmed",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "1f93f90d4fc4cf92",
@@ -53,44 +53,62 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Break-test statement; only the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "R-F50-3 kept: only note; not ledger-confirmed",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "26ed38965f6fb259",
    "claim": "tools/capability_inventory.py --check: \"sprt\", \"always valid\", \"time to decision\", \"stage 1 evidence\", \"revalidation\" find no module;",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Inventory run not reproducible; Bash denied",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "adaptive_apex/research/family_convention.py",
+   "why": "Grep finds no sprt module; inventory not run",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "3c5a5f6fb68b7d5e",
-   "claim": "Agreement: as section 5: the legs agree no single-strategy test decides inside the Stage 1 horizon and a forced verdict is the wrong exit; they disagree only on the sequential reading's pre-registered power bar (I3), so it ships as a record",
+   "key": "2e26f5f7cd67791a",
+   "claim": "Agreement: the three legs agree that no single-strategy test decides inside the Stage 1 horizon (217 of 217 UNDECIDED;",
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Agreement claim appears only in the research note",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "why": "217 of 217 store figure only in research note",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
+  },
+  {
+   "key": "4da9aebfc2f6a6d1",
+   "claim": "I1, I2, I4 GREEN. I3 0.095 / 0.080 / 0.130 against the bar 0.162;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "I3 0.095/0.08/0.13; bar 2x0.0808; I1,I2,I4 true",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "4e48dadc60fa891a",
    "claim": "Four-step: step 3 of 4",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Heading exists in note; git shows step 4 already landed",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "Document-progress statement; no primary source names it",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "6a7e177bc3280e39",
-   "claim": "I4 no-decay maximum 0.080 / 0.095 / 0.075; the fixed fall margin's no-decay maximum 0.51 / 0.48 / 0.53; the forced verdict retires genuine Sharpe 1 at two months 0.335 / 0.295 / 0.335.",
+   "key": "6f847004f2a2b9e0",
+   "claim": "The fall and exit blocks are byte-identical to run 2's, and the sequential block differs only in the renamed key: RED on I3 alone on every seed; all three plants RED;",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1239_forward_exit_run2.json",
-   "why": "I4 max, fixed-fall max and forced S1@42 figures all match",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "RED on I3 only, plants RED; matches run2 spot-check",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
+  },
+  {
+   "key": "72f00d36145c8676",
+   "claim": "Run against pre-registration 3 at 2c01c7b1 with the gate at b8023a24, record artifacts/mc_cl1239_forward_exit_run3.json (seeds 7, 11, 20261225).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "Record has prereg 2c01c7b1 and three named seeds",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "74728018158479ac",
@@ -98,17 +116,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Only the note states the 34 rows; stores not checked",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "why": "Row count not re-derived from store",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "764f27586457406f",
    "claim": "The profile-free sequential reading (CL-1313). On every verdict row, the strategy's own forward NET paper return per bar, in non-overlapping blocks of 5 bars, read against Robbins' boundary (containment.uniform_half_width): PRESENT if the l",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "adaptive_apex/testing/containment.py",
-   "why": "Boundary function exists; the reading itself unbuilt",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "CL-1313 only a design label; reading not built",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "78d9c2ce7c5432b3",
@@ -116,8 +134,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Recommendation O3-prime stated only in the research note",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "why": "Recommendation stated only in research note",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "8238ac2bbeec128f",
@@ -125,44 +143,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Claim about unbuilt pass; only the note states it",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "No re-entry pass found; note-only claim",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "86f868a1a898edfc",
    "claim": "O1 (hold without limit): step 1, 217 of 217 UNDECIDED and a floor of years.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "research/cl1239/measure_2026-12-25.json",
-   "why": "Measurement shows UNDECIDED 217; floor-of-years unchecked",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "217 of 217 UNDECIDED figure in no readable store",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "88c235073a68b758",
    "claim": "Recorded, gates nothing (CL-1313's own row: a ruling only if it is made to promote or demote).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Cites CL-1313's row; only the note found",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "adaptive_apex/health/benchmark.py",
+   "why": "CL-1313 labelled K00:design; row text unseen",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "998364e6a67286ff",
    "claim": "Addendum 1994's figure is borrowed, and said so.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Borrowed-figure statement; only the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1994 two-month figure exists; borrowing is note's claim",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "9c892e504bb019e6",
    "claim": "O4 (lower floor): step 1, 4.3% false-retire at floor 3, and no help for the 35 strategies with no block.",
-   "verdict": "VERIFIED",
-   "said": "VERIFIED",
-   "file": "adaptive_apex/research/forward_edge_check.py",
-   "why": "Code comment records 4.3% false-retire at floor 3",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "",
+   "why": "4.3% figure appears in no primary source I read",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "9ee07ae1c2062aa7",
@@ -170,44 +188,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Recommendation text exists only in the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Recommendation exists only in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "9ff8867c79aecf84",
    "claim": "research/cl1239/sim_fall_se.py 200 20261225 --early-basis-dropped (exploratory, A7's plant worlds, the live store's missing early se reproduced): the shipped fixed-0.10 fall test flags 0.430-0.540 of NO-decay paths at T = 40, 63, 126, 252 d",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Only the note states these rates; no committed output",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "research/cl1239/sim_fall_se.py",
+   "why": "Script exists; output rates only in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "a1b54f865ae97009",
    "claim": "On decaying paths (Sharpe 2 -> 0, -1, -3 at half) it flags 0.080-0.255 against the shipped 0.565-0.810.",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Only the note states these rates; no committed output",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "research/cl1239/sim_fall_se.py",
+   "why": "Rates only in research note; not run",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "a7418e8949568095",
-   "claim": "CL-1242: the intake writes regime_edge_faded as None (unmeasured), the router lists it in skipped, and a decay attribution names \"regime edge fade\" as an UNTESTED alternative on the lesson (Falck et al.: report it, do not block on it).",
-   "verdict": "LEAD",
-   "said": "LEAD",
-   "file": "adaptive_apex/testing/forward_intake.py",
-   "why": "Intake still writes False, not None; build not committed",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
-  },
-  {
-   "key": "a7709faec677b79b",
-   "claim": "Identical to run 1 cell for cell, as the rename-only change predicts: RED on I3 alone on every seed; all three plants RED;",
+   "key": "a1c30088fd8e7d39",
+   "claim": "(Corrected 2026-12-25 on the verify record: research/family_convention.py writes bg_convention_revalidation.jsonl, the yearly re-validation of a FAMILY's grid convention (F17 / CL-50, addendum 1075).",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1239_forward_exit_run2.json",
-   "why": "Cells match run 1; I3 false, three plants RED each seed",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "file": "adaptive_apex/research/family_convention.py",
+   "why": "RECORD_NAME is bg_convention_revalidation.jsonl; addendum 1075 not checked",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
+  },
+  {
+   "key": "a5c759652eb11b16",
+   "claim": "On the live store (data/tester/telemetry.jsonl 590018e49bd19e5f, 34,972 period rows) the fall test as built in this session's uncommitted working copy of family_fade.member_trends (equal to the gate's arm; not yet on HEAD) flags 1 of 48 sco",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "data/tester/telemetry.jsonl",
+   "why": "Uncommitted copy and store figures not readable here",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "acc7a1d8bd1b7f30",
@@ -215,8 +233,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Break-test statement; only the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Enforcement text exists only in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "aceed6b7af218daf",
@@ -224,35 +242,35 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "adaptive_apex/testing/lesson_resolution.py",
-   "why": "fold_closures exists; SEEN-row behaviour unconfirmed",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Later row replaces earlier in fold; 11-id count unchecked",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "bb9939d537989535",
    "claim": "The two-month horizon is the provisional part: addendum 1994 ruled it for the maturation wait, and its use as T-R14's time-to-decision is an analogy he must confirm (asked as R-CL1239-1).",
    "verdict": "LEAD",
    "said": "LEAD",
-   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Addendum 1994 wording unconfirmed; ledger not read",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1994 rules two-month maturation; analogy only in note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "bcc226a42d0c93c4",
-   "claim": "Run against pre-registration 2 at 031c7466 with the gate at 95a92a05, record artifacts/mc_cl1239_forward_exit_run2.json (seeds 7, 11, 20261225).",
+   "key": "c2398c3c1a63d7a4",
+   "claim": "It re-validates a convention, not a forward strategy, and no pass of it re-judges a strategy on fresh held-out data, so it is not duplicated.) testing/containment.py carries Robbins' normal-mixture boundary (uniform_half_width), which IS th",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1239_forward_exit_run2.json",
-   "why": "Record names prereg 031c7466 and seeds 7, 11, 20261225",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "file": "adaptive_apex/testing/containment.py",
+   "why": "uniform_half_width is Robbins boundary; mSPRT equivalence not checked",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "c4b87235733d7ff9",
-   "claim": "CL-1362: hold_route.judge_hold records g1_door_values, g1_retired_door_values and an F28 block (bad-luck dial = the drawdown door's p95; cost, delay, parameter and regime-lag dials None with the hold's reason), so FUTURE hold passes carry a",
-   "verdict": "WRONG",
-   "said": "WRONG",
-   "file": "adaptive_apex/research/hold_route.py",
-   "why": "judge_hold has no g1_door_values or F28 block",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "key": "c88c20bf647467e3",
+   "claim": "CL-1362 (to be built): hold_route.judge_hold is to record g1_door_values, g1_retired_door_values and an F28 block (bad-luck dial = the drawdown door's p95; cost, delay, parameter and regime-lag dials None with the hold's reason), so FUTURE ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
+   "why": "Build plan only in note; no ledger entry found",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "d52925eface4c6ad",
@@ -260,26 +278,44 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "stage1_evidence appears nowhere in code; design only",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "stage1_evidence absent from code; only proposal text",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
-   "key": "d932db9927c2cc2e",
-   "claim": "I1, I2, I4 GREEN. I3 (ABSENT on Sharpe -2 at 252, bar 0.162) 0.095 / 0.080 / 0.130;",
+   "key": "d6b8edd713ce78b3",
+   "claim": "I4 no-decay maximum 0.080 / 0.095 / 0.075.",
    "verdict": "VERIFIED",
    "said": "VERIFIED",
-   "file": "artifacts/mc_cl1239_forward_exit_run2.json",
-   "why": "I3 ABSENT 0.095/0.08/0.13; bar 2x0.0808=0.162",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "Seed 7 nodecay max 0.08 confirmed; others not recomputed",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
+  },
+  {
+   "key": "e44904d10373415b",
+   "claim": "CL-1242 (to be built): the intake is to write regime_edge_faded as None (unmeasured), the router to list it in skipped, and a decay attribution to name \"regime edge fade\" as an UNTESTED alternative on the lesson (Falck et al.: report it, do",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
+   "why": "Plan only in note; intake still writes False",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "e4ecb2ef83ec1c3a",
    "claim": "The shipped rate is mostly its own false alarm: its excess over no-decay is 0.03-0.37; the candidate's is 0.03-0.20.",
    "verdict": "LEAD",
    "said": "LEAD",
+   "file": "research/cl1239/sim_fall_se.py",
+   "why": "Derived from unconfirmed rates in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
+  },
+  {
+   "key": "e581cf5c5bb51199",
+   "claim": "CL-1241 (to be built): held: no profile rows are to be deferred, not final; _processed_ids is to skip only routed rows.",
+   "verdict": "LEAD",
+   "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Derived from note's own simulation figures",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Plan stated only in research note; code unbuilt, consistent",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "e7ec9eaa679dd841",
@@ -287,8 +323,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "47-FUTILE count only in the note",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "47-strategy census not checkable from primary store",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
   },
   {
    "key": "f0c8a56037985655",
@@ -296,8 +332,8 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Only the research note points at the SE-aware fall test",
-   "run": "31bbc147-75f5-4671-a249-31aafa949038"
+   "why": "Plan line only in research note",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   },
   {
    "key": "f9afd1767d9d853b",
@@ -305,8 +341,17 @@
    "verdict": "LEAD",
    "said": "LEAD",
    "file": "research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md",
-   "why": "Proposed rule; only the note states it",
-   "run": "29ef6afa-0cc9-4e4d-a7c6-d1468e5b2992"
+   "why": "Proposed rule only in research note",
+   "run": "dbae769a-f50e-4cee-9d7c-64559cf7c8de"
+  },
+  {
+   "key": "ff3808a4181564f5",
+   "claim": "No key or value of the record carries the word F2 reads.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1239_forward_exit_run3.json",
+   "why": "Zero matches for UNDECIDED or F2 in record",
+   "run": "5cbb31da-9e55-4da5-87b4-d861eda08082"
   }
  ],
  "runs": [
@@ -326,6 +371,42 @@
     "claude-sonnet-5-5"
    ],
    "claims": 9,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "8c110173-1491-430e-b0ff-eb62bc7a5260",
+   "cost_usd": 0.3244576,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "27cea573-d9a1-4790-98fe-91ae14d8184e",
+   "cost_usd": 0.5656332000000001,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 12,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "dbae769a-f50e-4cee-9d7c-64559cf7c8de",
+   "cost_usd": 0.32339599999999996,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "5cbb31da-9e55-4da5-87b4-d861eda08082",
+   "cost_usd": 0.36367180000000005,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 14,
    "as_of": "2026-12-25"
   }
  ]

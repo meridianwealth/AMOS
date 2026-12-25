@@ -5,51 +5,44 @@
   {
    "key": "160846400c3eec59",
    "url": "https://arxiv.org/abs/2010.09686v7",
-   "verdict": "SUMMARY-ONLY",
-   "why": "Tool paraphrased; only [0,1]-valued fragment quoted",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "verdict": "VERIFIED",
+   "why": "§2 [0,1]-valued with conditional mean μ quote found",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   },
   {
    "key": "2d3bcb6e4b9723c1",
    "url": "https://archive.org/stream/in.ernet.dli.2015.90255/2015.90255.Sequential-Analysis_djvu.txt",
    "verdict": "VERIFIED",
-   "why": "Both phrases found in §3.8, OCR symbols garbled; tool-extracted",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "why": "Both §3.8 quotes found in OCR; OCR glyph noise only",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   },
   {
    "key": "6e6f8874a6bb8b3c",
    "url": "https://arxiv.org/abs/1509.01570v2",
    "verdict": "VERIFIED",
-   "why": "Both phrases found in ar5iv §2 and §3; tool-extracted",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "why": "Both quotes found in arXiv HTML; γ>1 tail not displayed",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   },
   {
    "key": "92f3085a90f802a3",
    "url": "https://arxiv.org/html/1512.04922v3",
    "verdict": "VERIFIED",
-   "why": "Both quotes returned from §5.1 and §4; tool-extracted",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "why": "§5.1 quote found; §4 phrases found, ellipsis-joined",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   },
   {
    "key": "a0af4a6b5b3122ec",
    "url": "https://arxiv.org/abs/2410.01478",
    "verdict": "VERIFIED",
-   "why": "Both quotes found in §3.5; tool-extracted",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "why": "Both quotes found in §3.5 of ar5iv render",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   },
   {
    "key": "c114d3fe9994e7b7",
    "url": "https://arxiv.org/abs/1905.08042v2",
    "verdict": "VERIFIED",
-   "why": "Both quotes present; 2.9 at -30%, 150 daily periods",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
-  },
-  {
-   "key": "ce8f9b3cc59195c5",
-   "url": "https://arxiv.org/abs/1712.05074v1",
-   "verdict": "PARTIAL",
-   "why": "Quote drops subscript; mere notation remark, doesn't support claim",
-   "run": "cd7287e8-7baf-42e4-9d8f-23f016b54f5e"
+   "why": "Both quotes found; 2.9 at 150 periods, -30% confirmed",
+   "run": "591b46b1-b069-4b39-8b88-04f5fe7e02c6"
   }
  ],
  "runs": [
@@ -61,6 +54,15 @@
     "claude-sonnet-5-5"
    ],
    "rows": 7
+  },
+  {
+   "session_id": "591b46b1-b069-4b39-8b88-04f5fe7e02c6",
+   "cost_usd": 0.1850712,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 6
   }
  ]
 }
