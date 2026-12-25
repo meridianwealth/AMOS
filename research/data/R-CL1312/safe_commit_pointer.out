@@ -1,0 +1,8 @@
+base: 2ab0153c6 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f0e5b5a69
+  adaptive_apex/execution/impact_estimate.py  +5 -0  from worktree  touches module::SQRT_LAW_Y
+    bytes 26,479 -> 27,001, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 8 module(s), 13.4 s
+COMMITTED c27c39701806ad73dedc0006afb73ae1065e3b32 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  this tree: fast-forwarded to c27c39701
+  shared tree adaptive_apex/execution/impact_estimate.py: MERGED

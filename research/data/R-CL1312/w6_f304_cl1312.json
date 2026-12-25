@@ -1,0 +1,11 @@
+{
+ "landed": "F304-CAPACITY-IMPACT / CL-1312 FIXED: nothing swept a strategy's notional against market impact. New adaptive_apex/testing/capacity_sweep.py solves, per strategy, the notional at which the evidence's own mean step return is eaten by modelled impact at its own fill rate (m(N) = m - f Y sigma g(N/ADV)), under four forms (sqrt; power 0.4 and 0.7 from Toth 2011; linear-then-sqrt from Bucci 2019), as a band; the most illiquid leg binds; every figure domain-labelled and the established capacity bounded at 1e-1 of ADV; solved again at the edge's 95% lower bound (NOT DEMONSTRATED where not positive); owed exit charged; a schedule already pricing impact refused. t2_live_run._budget_for records it as budget.capacity, RECORD ONLY (gates False, 1% ceiling unchanged). Measured on live T2 status 2026-12-24: 46 rows, 24 NO_EDGE, 5 UNMEASURED, 17 MEASURED, 0 demonstrated at the lower bound; HOLD-TIH.TO consumed at GBP 826..67,194, below its GBP 10,000 ceiling. Build 0b6a3f2f8, vault 06c299aa, addendum 2079 + fold 1312 at 2ab0153c (verify_citations VERIFIED). Note research/R-CL1312-capacity-sweep.md.",
+ "rulings": "none. Making the capacity reading decide a ceiling would put a new number in a decision path; not proposed.",
+ "provisionals": "none. VOL_WINDOW_BARS=20 is a priori (the ADV's ruled window), record path only.",
+ "still_open": "none in F304. LITERATURE asked (addendum 1833 rule; DOIs checked on Crossref), marked NOT USED in the note: Novy-Marx & Velikov, A Taxonomy of Anomalies and their Trading Costs (10.3386/w20721); Frazzini, Israel & Moskowitz, Trading Costs (10.2139/ssrn.3229719); Korajczyk & Sadka, Are Momentum Profits Robust to Trading Costs? (10.2139/ssrn.305282). Peer red test_cl731_loop_reach unchanged (l_emitter imports governance.release, e0cd9de5d; already routed to A9). Owed by me, held for your release on memory: fix_blast 0b6a3f2f8 under 2079, 18bbdc58 under 2076, 28a82827 under 2066.",
+ "suite": "tests/test_cl1312_capacity_sweep.py 19 collected, 19 RED on 8a427af06 (module absent), 19/19 after; focused 949 collected, 948 passed, 1 failed (the peer red above); live lane 1 collected, 1 passed; tests/test_one_register.py 20 collected, 20 passed (20 before).",
+ "tests": [
+  "tests/test_cl1312_capacity_sweep.py",
+  "tests/test_one_register.py"
+ ]
+}

@@ -1,0 +1,8 @@
+HANDOFF CHECK F304-CAPACITY-IMPACT (session A15, HEAD 2ab0153c6): FAIL
+  ok  R  every row folded
+  ok  B  board DONE
+  BAD T  1480 test file(s) selected, NOT RUN
+  ok  A  addendum 2079, 5 cited commit(s) at HEAD
+  BAD L  FIXED CL-1312: none of the row's files is in the build's own diff (FIX_DRILL 2026-10-13 rule 1(a))
+  ok  H  report received 2026-12-25
+BREAK TEST (R-CL881-1, PROVISIONAL, advisory): F304-CAPACITY-IMPACT registered NO break test in the lens record; FIX_DRILL step 14 asks for one (tools/breaktest_register.py prescribe)

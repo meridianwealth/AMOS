@@ -1,0 +1,25 @@
+base: 0b6a3f2f8 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 0b6a3f2f8, re-applied onto the line's dc8482441 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over dc8482441
+  MILESTONE_LEDGER.md  +60 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-_1a7s84n\ledger-rebased
+    bytes 13,709,086 -> 13,716,342, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/id_registry.py  +3 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 276,735 -> 276,968, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/safe_commit_build.out  +29 -0  from worktree
+    bytes 0 -> 5,069, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/safe_commit_vault.out  +5 -0  from worktree
+    bytes 0 -> 344, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1312/verify_citations_2079.txt  +29 -0  from worktree
+    bytes 0 -> 1,141, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +1 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 411,667 -> 411,794, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 14.4 s
+COMMITTED 2ab0153c6394ae24aacfe3555924364e66238d64 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A15)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 2ab0153c6
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree research/data/R-CL1312/safe_commit_build.out: CREATED
+  shared tree research/data/R-CL1312/safe_commit_vault.out: CREATED
+  shared tree research/data/R-CL1312/verify_citations_2079.txt: CREATED
+  shared tree tests/test_one_register.py: MERGED
