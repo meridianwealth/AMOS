@@ -1,0 +1,13 @@
+{
+ "landed": "F292 / CL-1698: built 1082f4008 (addendum 2083, VERIFIED, b56efb852; fold note 1698 DONE beside 1245 and 1699; break test F292#2 performed, 7 evidenced). DataIntegrityGate._epoch reads every non-number through evidence_ledger.evidence_instant, the reader the pipeline's expiry pass already applies to the same ts: date-only = 00:00 UTC, aware datetime or offset ISO = its instant, naive time, numeric text or bool = no instant (FIELD_MALFORMED); finite numbers unchanged. On HEAD a July naive or date-only ts read 3600 s early on this GMT host and numeric text read as ordinal days * 86400 (always future-stamped under a clock). Also fixed: evidence_instant let a raw OSError escape for an unrepresentable epoch (defect in my ea26e0898); it now raises EvidenceInstantInvalid. Census: no production feed sends an offsetless ts (kraken epochs; replay epochs; IBKR's top-level ts is restamped a float by origin_time.stamp). A draft IBKR fault was withdrawn before the door on that reading (LEARN in 2083).",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "none in rows. One landing act held: the vault cell for CL-1698 (DONE, citing 1082f4008 and 2083) is refused because 05-build/open-items.md is claimed WHOLE by A10/F50-PASS-CANNOT-BE-REVOKED (declared WAITING-EVENT). My wait row is queued; the working copy already carries the edit and the blob is built on vault e98e21ec. I land it when the claim frees, then run handoff_check and submit the F292 close ONCE. Asks: (1) can A10 narrow or release its whole-file claim on open-items.md? (2) scripts/fix_blast.py --commit 1082f4008 is OWED (with ea26e0898), held for host memory; say go. (3) Literature: ISO 8601-1:2019 full text (the local-time reading with no UTC designator), recorded NOT USED in the note.",
+ "suite": "new tests/test_cl1698_gate_instant_reading.py 17 collected, 17 passed (10 plants RED, 6 twins GREEN on 2e5b6d50a; the epoch plant RED before its fix); with test_cl1245, test_data_integrity_gate, test_cl1580: 77/77; focused 283 collected, 283 passed (test-select-5, 14 files; no live-state test in the set); fix_blast not run (held).",
+ "tests": [
+  "tests/test_cl1698_gate_instant_reading.py",
+  "tests/test_cl1245_evidence_expiry_instants.py",
+  "tests/test_data_integrity_gate.py",
+  "tests/test_cl1580_pipeline_threads_gate_clock.py"
+ ]
+}

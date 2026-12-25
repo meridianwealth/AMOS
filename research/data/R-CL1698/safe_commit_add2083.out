@@ -1,0 +1,21 @@
+base: 2e5b6d50a (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 1082f4008, re-applied onto the line's 0e63ae6b0 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 0e63ae6b0
+  MILESTONE_LEDGER.md  +33 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-roz972x1\ledger-rebased
+    bytes 13,745,358 -> 13,752,602, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/governance/fold_notes/F292-EVIDENCE-EXPIRY-TEXT-TIME.json  +2 -1  from worktree
+    bytes 170 -> 188, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/safe_commit_build.out  +35 -0  from worktree
+    bytes 0 -> 4,998, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/safe_commit_vault.out  +6 -0  from worktree
+    bytes 0 -> 441, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/verify_2083.txt  +28 -0  from worktree
+    bytes 0 -> 1,180, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED b56efb852cf374cfa95138e14406f34b29b803fa on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A1)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to b56efb852
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/governance/fold_notes/F292-EVIDENCE-EXPIRY-TEXT-TIME.json: MERGED
+  shared tree research/data/R-CL1698/safe_commit_build.out: CREATED
+  shared tree research/data/R-CL1698/safe_commit_vault.out: CREATED
+  shared tree research/data/R-CL1698/verify_2083.txt: CREATED
