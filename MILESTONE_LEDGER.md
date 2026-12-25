@@ -135798,6 +135798,9 @@ LEFTOVERS:
 - `runtime/pilot_quantity.py` still declares IBKR increments absent at the order path and could read `venue_units` — `LIMIT — the order path is F268's, named in the W6 report`
 - the HKEX board-lot framework changes in phases from 2 July 2026, so 1308's lot of 1,000 must be re-read after a change — `LIMIT — stated in venue_units.MIN_OPEN_UNIT's basis`
 
+*Dated note under addendum 2072, 2026-12-25 (session A6, F317 / CL-1379): the fix_blast line this addendum owed.* `scripts/fix_blast.py --commit 8e22bdc56` (2164571d7 -> 8e22bdc56, run day 2026-12-24) finished: 0 moved beyond noise, 0 appeared, 0 vanished, 15 set aside (each HC.governance.assignments.STOPPED_HOLDER, coupled to live state, not to the code), 58 flapping as noise. Record `artifacts/fix_blast/cl1379_2026-12-24.json`. The LEFTOVERS line it closes is the first above.
+
+
 ## Addendum 2073 — F311 / CL-1360: ARCH-06 section 39's T10 is enforced. A gate record that states a raw count (`nominal_n`) without its effective count and the deflation basis behind it is now refused, both when it is written and when it is read. Built at 059c958e3. No verdict moves: all six stored gate runs pass, and the live Stage-1 reading is unchanged (session A1, worktree wt-A1, 2026-12-24)
 
 Session A1, worktree wt-A1. Cluster F311-S39-T10-BOUNDARY, row CL-1360, dispatched 2026-12-24 from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"). `scripts/fix_loop.py` `take` and `diagnose` refused the row, because it is logged but not yet folded ("not a live row in the queue (state absent)"). The cluster board governs, as it did for CL-1286. Note: `research/R-CL1360-effective-sample-boundary.md`.
