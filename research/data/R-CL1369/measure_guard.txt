@@ -1,0 +1,43 @@
+scalar 160.0
+BTC-USD 2026-06-01 legs [40.0, 40.0] conflict True
+BTC-USD 2026-07-30 legs [40.0, 40.0] conflict True
+BTC-USD 2026-08-05 legs [80.0, 80.0] conflict False
+BTC-USD 2026-09-03 legs [80.0, 80.0] conflict False
+BTC-USD 2026-10-25 legs [80.0, 80.0] conflict False
+BTC-USD 2026-10-26 legs [100.0, 80.0] conflict True
+BTC-USD 2026-12-10 legs [100.0, 80.0] conflict True
+BTC-USD 2026-12-25 legs [100.0, 80.0] conflict True
+XRP-USD 2026-06-01 legs ['ABSENT', 'ABSENT'] conflict False
+XRP-USD 2026-07-30 legs ['ABSENT', 'ABSENT'] conflict False
+XRP-USD 2026-08-05 legs ['ABSENT', 'ABSENT'] conflict False
+XRP-USD 2026-09-03 legs ['ABSENT', 'ABSENT'] conflict False
+XRP-USD 2026-10-25 legs [80.0, 80.0] conflict False
+XRP-USD 2026-10-26 legs [100.0, 80.0] conflict True
+XRP-USD 2026-12-10 legs [100.0, 80.0] conflict True
+XRP-USD 2026-12-25 legs [100.0, 80.0] conflict True
+BTC-GBP 2026-06-01 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-07-30 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-08-05 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-09-03 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-10-25 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-10-26 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-12-10 legs ['ABSENT', 'ABSENT'] conflict False
+BTC-GBP 2026-12-25 legs ['ABSENT', 'ABSENT'] conflict False
+active ('strategy_active_not_available',) inactive ('cost_scalar_vs_registry',)
+pipeline passes empty context: True
+active guard, pipeline context {} -> []
+fills 14
+2026-05-31 USDTZUSD sell 20.0 notional 19.69419946
+2026-06-01 XXBTZUSD buy 40.0 notional 7.16149
+2026-06-01 XXBTZUSD sell 40.0 notional 7.16191
+2026-06-06 XXLMZGBP buy 40.0 notional 10.49375207
+2026-06-06 XXLMZGBP sell 25.0 notional 10.62981818
+2026-07-31 XXBTZUSD buy 80.0 notional 13.47981
+2026-07-31 XXBTZUSD sell 80.0 notional 13.47915
+2026-09-03 XXBTZGBP buy 80.0 notional 9.99979
+2026-09-03 XXBTZGBP sell 80.0 notional 10.00869
+2026-09-03 XXBTZGBP buy 80.0 notional 10.00005
+2026-09-03 XXBTZGBP sell 80.0 notional 10.0016
+2026-11-20 XXBTZGBP buy 40.0 notional 6.99937
+2026-11-20 XXBTZGBP sell 40.0 notional 6.05678
+2026-11-20 XXBTZGBP sell 40.0 notional 0.94138
