@@ -1,0 +1,670 @@
+
+ Free and paid plans for Historical Prices and Fundamental Financial Data API
+ Not just an API: explore EODHD data in a visual web terminal.
+ Learn more
+ Pricing plans
+ Flexibility: No long-term commitments, just a minimum of one month.
+ Instant access: Get your API key and instructions within seconds of subscribing.
+ Monthly
+ Annually
+ save 2 mo.
+ Sandbox
+ Free
+ Package
+ £0/mo.
+ £0/year
+ Start free
+ Historian
+ EOD Historical
+ All-World
+ £19.99/mo.
+ £199.90/year
+ £19.99
+ £16.66/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Active trader
+ EOD + Intraday
+ All-World Extended
+ £29.99/mo.
+ £299.90/year
+ £29.99
+ £24.99/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Equity analyst
+ Fundamentals
+ Data Feed
+ £59.99/mo.
+ £599.90/year
+ £59.99
+ £49.99/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Best Offer
+ Everything
+ ALL-IN-ONE
+ Package
+ £99.99/mo.
+ £999.90/year
+ £99.99
+ £83.33/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Back to plan details:
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ Collapse all
+ Expand all
+ feature sections in the comparison table
+ Collapse all
+ Expand all
+ feature sections in the comparison table
+ Monthly
+ Annually
+ save 2 mo.
+ Compare plans
+ Sandbox
+ Historian
+ Active trader
+ Equity analyst
+ Best Offer
+ Everything
+ Free
+ Package
+ EOD Historical
+ All-World
+ EOD + Intraday
+ All-World Extended
+ Fundamentals
+ Data Feed
+ ALL-IN-ONE
+ Package
+ £0/mo.
+ £0/year
+ £19.99/mo.
+ £199.90/year
+ £19.99
+ £16.66/mo.
+ £29.99/mo.
+ £299.90/year
+ £29.99
+ £24.99/mo.
+ £59.99/mo.
+ £599.90/year
+ £59.99
+ £49.99/mo.
+ £99.99/mo.
+ £999.90/year
+ £99.99
+ £83.33/mo.
+ Start free
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Developer Access & Usage
+ 7 rows
+ Developer Access & Usage
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ API calls / day 
+ Each request spends API calls — 1 for EOD/live, 5 for intraday & news, 10 for fundamentals, 100+ for bulk. The daily allowance resets at midnight GMT. Need more? Raise your daily limit or buy an extra-calls buffer in the dashboard.
+ Calculate your needs
+ 20
+ 100000
+ 100000
+ 100000
+ 100000
+ Requests / minute 
+ 20
+ 1000
+ 1000
+ 1000
+ 1000
+ Welcome bonus API calls 
+ 500
+ 500
+ 500
+ 500
+ 500
+ Additional API calls 
+ Upgrade
+ By request
+ By request
+ By request
+ By request
+ History depth 
+ Applies to time-series datasets — End-of-Day, intraday, fundamentals, dividends & splits, macro, market cap and more. Actual depth varies by API (e.g. EOD 30+ yrs, intraday since 2004, macro since 1960), so check each API's own docs for its exact coverage.
+ 1 yr
+ 30+ yrs
+ 30+ yrs
+ 30+ yrs
+ 30+ yrs
+ MCP server 
+ Included
+ Included
+ Included
+ Included
+ Included
+ SDKs (Python, Node, .NET, R, Excel) 
+ Included
+ Included
+ Included
+ Included
+ Included
+ Market Prices & Reference
+ 7 rows
+ Market Prices & Reference
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ End-of-Day prices 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Indices
+ Global
+ 1 yr
+ 30+ yrs
+ 30+ yrs
+ –
+ Not included
+ 30+ yrs
+ Intraday prices 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ –
+ Not included
+ –
+ Not included
+ Included
+ –
+ Not included
+ Included
+ Live / delayed data 
+ Stocks
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ 15-min
+ Included
+ Included
+ –
+ Not included
+ Included
+ Live US extended quotes 
+ Stocks
+ US
+ Included
+ Included
+ Included
+ –
+ Not included
+ Included
+ Real-time WebSocket 
+ Simultaneous connections for real-time data streaming — one connection per ticker. The included limit (e.g. 50) can be increased on request.
+ Stocks
+ US · Europe
+ Forex
+ Global
+ Crypto
+ Global
+ –
+ Not included
+ –
+ Not included
+ 50 tickers
+ –
+ Not included
+ 50 tickers
+ Commodities 
+ Energy · Metals · Agri
+ Global
+ Included
+ Included
+ Included
+ Included
+ Included
+ CBOE Europe indices 
+ Indices + constituents
+ Europe
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Company & Fund Data
+ 7 rows
+ Company & Fund Data
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ Fundamentals 
+ Stocks
+ Global
+ ETF
+ Global
+ Funds
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Dividends & splits 
+ Stocks
+ Global
+ ETF
+ Global
+ Included
+ Included
+ Included
+ –
+ Not included
+ Included
+ Insider transactions 
+ Stocks
+ US
+ SEC Form 4
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Congressional trades 
+ US Congress filings
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ SEC filings 
+ 8-K · 10-K · 10-Q
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Historical market cap 
+ Stocks
+ US
+ Crypto
+ Global
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ 40 000 company logos 
+ Stocks
+ Global
+ ETF
+ Global
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Events, News & Calendar
+ 3 rows
+ Events, News & Calendar
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ Corporate calendar 
+ Earnings / IPOs / splits
+ Global
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ News 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Included
+ Included
+ Included
+ Included
+ Included
+ Sentiment & word weights 
+ News sentiment
+ Global
+ Included
+ Included
+ Included
+ Included
+ Included
+ Macro, Rates & Risk
+ NEW
+ 6 rows
+ Macro, Rates & Risk
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ Economic data 
+ 39 indicators
+ Global
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Interest rates 
+ SOFR / policy rates
+ US·EU·UK
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ US Treasury 
+ Yields / bills
+ US
+ Included
+ Included
+ Included
+ Included
+ Included
+ Credit & sovereign risk 
+ Sovereign
+ Global
+ Corporate
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Sanctions 
+ OFAC entities / vessels
+ US
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Real estate 
+ Property price indices
+ Global
+ –
+ Not included
+ –
+ Not included
+ –
+ Not included
+ Included
+ Included
+ Analytics & Screening
+ 2 rows
+ Analytics & Screening
+ Feature
+ Free
+ EOD Historical
+ EOD + Intraday
+ Fundamentals
+ ALL-IN-ONE
+ Technical indicators 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ –
+ Not included
+ –
+ Not included
+ Included
+ –
+ Not included
+ Included
+ Screener 
+ Equities
+ Global
+ –
+ Not included
+ –
+ Not included
+ Included
+ –
+ Not included
+ Included
+ Monthly
+ Annually
+ save 2 mo.
+ Free
+ Free
+ £0/mo.
+ £0/year
+ Start free
+ EOD Historical
+ £16.66/mo.
+ £19.99/mo.
+ £199.90/year
+ £19.99
+ £16.66/mo.
+ Sign up & Pay
+ Sign up & Pay
+ EOD + Intraday
+ £24.99/mo.
+ £29.99/mo.
+ £299.90/year
+ £29.99
+ £24.99/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Fundamentals
+ £49.99/mo.
+ £59.99/mo.
+ £599.90/year
+ £59.99
+ £49.99/mo.
+ Sign up & Pay
+ Sign up & Pay
+ ALL-IN-ONE
+ £83.33/mo.
+ £99.99/mo.
+ £999.90/year
+ £99.99
+ £83.33/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Marketplace add-ons
+ Specialist datasets, purchased separately, not part of the core plans.
+ Add-on
+ Corporate Events Calendar & News API
+ The Calendar and News API delivers up-to-date financial events, earnings, IPOs, splits, and corporate calendars, alongside global news for informed decision-making. Covering both historical an...
+ Get started for
+ £19.99/mo.
+ Explore The Product: Corporate Events Calendar & News API
+ Add-on
+ Tick Data API: US Stock Market
+ The Tick Data API: US Stock Market provides historical tick‑by‑tick data for US stock market tickers, offering granular trade‑level information with timestamps, prices, and volumes.
+Perfect fo...
+ Get started for
+ £19.99
+ £9.99/mo.
+ Explore The Product: Tick Data API: US Stock Market
+ Add-on
+ US Stock Options Data API
+ The US Stock Market Options Data API offers daily updated options data for 6 000 top-traded US stocks, including bid/ask prices, Greeks, implied volatility, and contract details.
+Available in...
+ Get started for
+ £39.99
+ £29.99/mo.
+ Explore The Product: US Stock Options Data API
+ Add-on
+ Indices Historical Constituents Data API
+ See exactly what was inside the S&P 500, 400, 600, 900, 1000 and 1500 on any date since 2022 — constituents, weights and all — plus the dated history of additions and removals across 100+ S&P...
+ Get started for
+ £50.00
+ £29.99/mo.
+ Explore The Product: Indices Historical Constituents Data API
+ Add-on
+ ESG Data
+ AI-powered ESG scores by InvestVerte. Deep learning improves coverage by filling disclosure gaps,
+with independent E/S/G pillar models and context-aware aggregation for robust, globally compar...
+ Get started for
+ £50.00
+ £29.99/mo.
+ Explore The Product: ESG Data
+ Add-on
+ Equity Risk & Return Scoring API
+ PRAAMS Equity Risk & Return Scoring API is an insightful tool to get an instant analytics and risk management on 120,000+ global equities and bonds. With PRAAMS Equity Risk & Return Scoring AP...
+ Get started for
+ £270.00/mo.
+ Explore The Product: Equity Risk & Return Scoring API
+ Add-on
+ Bank financials API
+ PRAAMS Bank Financials API is a unique tool to get the financial statements, including income statement and balance sheet, on all global banks in a proper format suitable for correct bank anal...
+ Get started for
+ £455.00/mo.
+ Explore The Product: Bank financials API
+ Add-on
+ Smart Investment Screener API
+ Smart Investment Screener API
+is a smart-screener returning a list of companies out of 120,000+ instruments to match user-entered criteria. User can select any combination of 12 risk-return pa...
+ Get started for
+ £110.00/mo.
+ Explore The Product: Smart Investment Screener API
+ Add-on
+ Multi-Factor Investment Reports API
+ Multi-Factor Investment Reports API generates a multi-page PDF report on each of 120,000+ global equities and bonds covered by PRAAMS, updated daily. Each report contains visual and descriptiv...
+ Get started for
+ £540.00/mo.
+ Explore The Product: Multi-Factor Investment Reports API
+ Add-on
+ Stock Market Logos API
+ The largest collection of 40 000 stock market company logos is available via one API endpoint. The collection covers 60+ exchanges worldwide, consists of 200x200px PNG files with transparency.
+ Get started for
+ £299.00/year
+ Explore The Product: Stock Market Logos API
+ Add-on
+ Stock Market Logos API (SVG extension)
+ The largest collection of 40 000 stock market company logos is available via one API endpoint. The collection covers 60+ exchanges worldwide, consists of 200x200px PNG files with transparency....
+ Get started for
+ £399.00/year
+ Explore The Product: Stock Market Logos API (SVG extension)
+ Add-on
+ Market Status API: G20+ Markets
+ The Market Status API provides real-time updates on market status, including open/close times, trading phases, and holiday schedules. Ideal for building dashboards, adding market indicators to...
+ Get started for
+ £50.00/mo.
+ Explore The Product: Market Status API: G20+ Markets
+ Add-on
+ Market Status API: Global Equities
+ The Market Status API provides real-time updates on market status, including open/close times, trading phases, and holiday schedules. Ideal for building dashboards, adding market indicators to...
+ Get started for
+ £100.00/mo.
+ Explore The Product: Market Status API: Global Equities
+ Add-on
+ Market Status API: Global Equities & Derivatives
+ The Market Status API provides real-time updates on market status, including open/close times, trading phases, and holiday schedules. Ideal for building dashboards, adding market indicators to...
+ Get started for
+ £150.00/mo.
+ Explore The Product: Market Status API: Global Equities & Derivatives
+ Frequently asked questions
+ Fundamentals go back to 1985 (30+ years) for major US companies and 2000 (21+ years) for non-US firms. Intraday US stocks: 1-minute from 2004, other intervals from October 2020. End-of-day covers 150,000+ tickers worldwide, US from the earliest available (Ford Motors from June 1972). Tick data from 1 January 2008.
+ No. You do not need a credit card to start a free trial.
+ Yes. You can cancel your subscription at any time.
+ Payments are processed by Stripe and PayPal on our behalf, and we accept all major credit cards.
+ See our documentation and the pages covering our company background and data sources for tutorials and guidance on using the APIs.
+ Once you register you get 20 free API calls per day. Some data types are not accessible on the free package.
+ Yes. Students get a 50% discount for 12 months on all subscriptions for educational purposes, after which the full price applies automatically.
+ Send the request
+ Leave your email and our team will contact you ASAP.
+ Your email
+ Send
+ Request was successfully sent!
+ Close
+ Something went wrong. Try again or contact us at
+ support@eodhistoricaldata.com
+ Close

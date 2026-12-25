@@ -1,0 +1,464 @@
+
+ Historical Prices and Fundamental Financial Data API
+ Not just an API: explore EODHD data in a visual web terminal.
+ Learn more
+ Pricing plans
+ Flexibility: No long-term commitments, just a minimum of one month.
+ Instant access: Get your API key and instructions within seconds of subscribing.
+ Monthly
+ Annually
+ save 2 mo.
+ Commercial
+ Internal use
+ Single-company use
+ £499.00/mo.
+ £4990.00/year
+ £499.00
+ £415.83/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Get trial
+ Commercial
+ Enterprise
+ Scale & delivery
+ £2499.00/mo.
+ £24990.00/year
+ £2499.00
+ £2082.50/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Get trial
+ Bespoke
+ Custom
+ Tailored to fit
+ from
+ £499.00/mo.
+ Request quote
+ Back to plan details:
+ Internal use
+ Enterprise
+ Custom
+ Collapse all
+ Expand all
+ feature sections in the comparison table
+ Collapse all
+ Expand all
+ feature sections in the comparison table
+ Monthly
+ Annually
+ save 2 mo.
+ Compare plans
+ Commercial
+ Commercial
+ Bespoke
+ Internal use
+ Single-company use
+ Enterprise
+ Scale & delivery
+ Custom
+ Tailored to fit
+ £499.00/mo.
+ £4990.00/year
+ £499.00
+ £415.83/mo.
+ £2499.00/mo.
+ £24990.00/year
+ £2499.00
+ £2082.50/mo.
+ from
+ £499.00/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Request quote
+ Get trial
+ Get trial
+ Plans & delivery
+ 7 rows
+ Plans & delivery
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ Data feeds 
+ The plan includes all current EODHD datasets — the full All-in-One package (the same data set as the personal All-in-One plan).
+ All-in-one
+ All-in-one
+ Custom
+ Data download to corporate server 
+ (+£200.00/mo.)
+ (+£2000.00/yr.)
+ Optional
+ Included
+ Custom
+ Onboarding API calls 
+ +100000
+ Unlimited
+ +500000
+ Support level 
+ Account manager by email
+ 24/7 tech support
+ Dedicated account manager
+ 24/7 tech support
+ Dedicated account manager
+ 24/7 tech support
+ User seats included 
+ Number of user seats included with the plan. Need more? Additional seats can be purchased anytime in the dashboard — no need to change plan.
+ 1
+ 5
+ Custom
+ Bulk data retrieval 
+ Retrieve data for thousands of tickers — e.g. an entire exchange — in a single request, instead of one call per symbol.
+ –
+ Not included
+ Included
+ Custom
+ Data services agreement 
+ –
+ Not included
+ Included
+ Custom
+ Developer Access & Usage
+ 5 rows
+ Developer Access & Usage
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ API calls / day 
+ Each request spends API calls — 1 for EOD/live, 5 for intraday & news, 10 for fundamentals, 100+ for bulk. The daily allowance resets at midnight GMT. Need more? Raise your daily limit or buy an extra-calls buffer in the dashboard.
+ Need more API calls?
+ 100000
+ Unlimited
+ Custom
+ Requests / minute 
+ 1000
+ 1000
+ 1000
+ History depth 
+ Applies to time-series datasets — End-of-Day, intraday, fundamentals, dividends & splits, macro, market cap and more. Actual depth varies by API (e.g. EOD 30+ yrs, intraday since 2004, macro since 1960), so check each API's own docs for its exact coverage.
+ 30+ yrs
+ 30+ yrs
+ 30+ yrs
+ MCP server 
+ Included
+ Included
+ Custom
+ SDKs (Python, Node, .NET, R, Excel) 
+ Included
+ Included
+ Custom
+ Market Prices & Reference
+ 7 rows
+ Market Prices & Reference
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ End-of-Day prices 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Indices
+ Global
+ Included
+ Included
+ Custom
+ Intraday prices 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Included
+ Included
+ Custom
+ Live / delayed data 
+ Stocks
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Included
+ Included
+ Custom
+ Live US extended quotes 
+ Stocks
+ US
+ Included
+ Included
+ Custom
+ Real-time WebSocket 
+ Simultaneous connections for real-time data streaming — one connection per ticker. The included limit (e.g. 50) can be increased on request.
+ Stocks
+ US · Europe
+ Forex
+ Global
+ Crypto
+ Global
+ –
+ Not included
+ –
+ Not included
+ Custom
+ Commodities 
+ Energy · Metals · Agri
+ Global
+ Included
+ Included
+ Custom
+ CBOE Europe indices 
+ Indices + constituents
+ Europe
+ Included
+ Included
+ Custom
+ Company & Fund Data
+ 7 rows
+ Company & Fund Data
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ Fundamentals 
+ Stocks
+ Global
+ ETF
+ Global
+ Funds
+ US
+ Included
+ Included
+ Custom
+ Dividends & splits 
+ Stocks
+ Global
+ ETF
+ Global
+ Included
+ Included
+ Custom
+ Insider transactions 
+ Stocks
+ US
+ SEC Form 4
+ US
+ Included
+ Included
+ Custom
+ Congressional trades 
+ US Congress filings
+ US
+ Included
+ Included
+ Custom
+ SEC filings 
+ 8-K · 10-K · 10-Q
+ US
+ Included
+ Included
+ Custom
+ Historical market cap 
+ Stocks
+ US
+ Crypto
+ Global
+ Included
+ Included
+ Custom
+ 40 000 company logos 
+ Stocks
+ Global
+ ETF
+ Global
+ Included
+ Included
+ Custom
+ Events, News & Calendar
+ 3 rows
+ Events, News & Calendar
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ Corporate calendar 
+ Earnings / IPOs / splits
+ Global
+ Included
+ Included
+ Custom
+ News 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Included
+ Included
+ Custom
+ Sentiment & word weights 
+ News sentiment
+ Global
+ Included
+ Included
+ Custom
+ Macro, Rates & Risk
+ NEW
+ 6 rows
+ Macro, Rates & Risk
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ Economic data 
+ 39 indicators
+ Global
+ Included
+ Included
+ Custom
+ Interest rates 
+ SOFR / policy rates
+ US·EU·UK
+ Included
+ Included
+ Custom
+ US Treasury 
+ Yields / bills
+ US
+ Included
+ Included
+ Custom
+ Credit & sovereign risk 
+ Sovereign
+ Global
+ Corporate
+ US
+ Included
+ Included
+ Custom
+ Sanctions 
+ OFAC entities / vessels
+ US
+ Included
+ Included
+ Custom
+ Real estate 
+ Property price indices
+ Global
+ Included
+ Included
+ Custom
+ Analytics & Screening
+ 2 rows
+ Analytics & Screening
+ Feature
+ Internal use
+ Enterprise
+ Custom
+ Technical indicators 
+ Stocks
+ Global
+ ETF
+ Global
+ Forex
+ Global
+ Crypto
+ Global
+ Included
+ Included
+ Custom
+ Screener 
+ Equities
+ Global
+ Included
+ Included
+ Custom
+ Monthly
+ Annually
+ save 2 mo.
+ Internal use
+ £415.83/mo.
+ £499.00/mo.
+ £4990.00/year
+ £499.00
+ £415.83/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Sign up & Pay
+ Enterprise
+ £2082.50/mo.
+ £2499.00/mo.
+ £24990.00/year
+ £2499.00
+ £2082.50/mo.
+ Sign up & Pay
+ Sign up & Pay
+ Custom
+ Custom
+ from
+ £499.00/mo.
+ Request quote
+ Need more API calls? Calculate and extend your daily limits.
+ Adonia La Camera
+ Founder of
+ Pro Stock Tracker
+ View profile of Adonia La Camera on LinkedIn (opens in a new tab)
+ “It has been like a true partnership. EODHD really can support the company along the journey.”
+ Learn more about Pro Stock Tracker (opens in a new tab)
+ Austin Starks
+ Founder & CEO of
+ NexusTrade.io
+ View profile of Austin Starks on LinkedIn (opens in a new tab)
+ “Because of EODHD, many features I thought were just ideas are now real.”
+ Learn more about NexusTrade.io (opens in a new tab)
+ Piero Politeo
+ COO & Co-founder of
+ Exirio
+ View profile of Piero Politeo on LinkedIn (opens in a new tab)
+ “EODHD came up, and we never had any reason to look for an alternative solution.”
+ Learn more about Exirio (opens in a new tab)
+ Our B2B team
+ The people behind enterprise onboarding, agreements and custom data.
+ Anna Vakhova
+ Head of B2B, EOD Historical Data
+ Unicorn Data Services SAS · University of Bergen
+ View profile of Anna Vakhova on LinkedIn (opens in a new tab)
+ Egor Dmitriev
+ Product Manager, MBA
+ Unicorn Data Services SAS · ESERP Business & Law School
+ View profile of Egor Dmitriev on LinkedIn (opens in a new tab)
+ Have a question? Chat with our B2B team
+ on WhatsApp (opens in a new tab)
+ Frequently asked questions
+ Yes. This is available with the Custom plan.
+ Onboarding API calls are an additional set of one-time API calls included with any commercial package. They exist to speed up downloading historical data during onboarding.
+ The Custom plan. It lets us provide the agreement your company requires.
+ End-of-day and delayed data comes through direct contracts with 60+ exchanges, including Nasdaq Cloud API (USA), LSE (UK) and Cboe (Europe). Fundamentals are collected from financial-news providers, corporate websites and annual reports, with direct extraction from sec.gov (USA) and sedar.com (Canada).
+ No. With the internal-usage package, data may only be used inside your company. Displaying it or sharing it with people outside your company is not permitted.
+ Send the request
+ Leave your email and our team will contact you ASAP.
+ Your email
+ Send
+ Request was successfully sent!
+ Close
+ Something went wrong. Try again or contact us at
+ support@eodhistoricaldata.com
+ Close

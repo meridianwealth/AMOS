@@ -8,7 +8,6 @@ sit in a publicly mirrored repository, and what the EODHD terms allow, are Hussa
 calls (with CL-1129's repository-visibility decision); engineering records the terms
 once supplied and adds the check"*. Dispatched RULING-HELD from batch B-2026-12-24a.
 
-**Four-step: step 1 of 4**
 
 ## 1. Step 1 — the claim routed, then every option broken alone on our stores
 
@@ -176,3 +175,107 @@ carries the page's sha256 and read date, and says it is a reading, not a contrac
 (iv) "private" was declared but the mirror was made public again: no code can see that
 without a GitHub call; the declaration names its basis and date so a reader can tell
 how old it is.
+
+## 2. Step 2 — the sources at each break, graded, and the stores re-read
+
+Grades on addendum 411's scale. **Every source below was read in full by this session**:
+fetched over https on 2026-12-25, its HTML stripped to text by a script, and the text
+saved under `research/data/R-CL1287/sources/` with sha256 digests in `SHA256SUMS.txt`
+(the T&C page has no "last updated" date; its footer reads *"© Unicorn Data Services,
+2017-2026"*). A research leg read the same pages first and returned only fragments
+of at most 125 characters; none of its fragments is leaned on here, and each quote
+below was re-read in the saved full text.
+
+| Grade | Source | Seller's interest | Leaned on for |
+|---|---|---|---|
+| B | S1 EODHD, *Terms and Conditions*, https://eodhd.com/financial-apis/terms-conditions/ (`eodhd_terms_conditions_2026-12-25.txt`, sha256 548452f2…) | EODHD (Unicorn Data Services, Lyon) sells the data and its commercial licences, from £499 a month: it gains from reading the personal tier narrowly | what the personal tier permits and forbids (O1, O4); silence on keeping data after cancellation |
+| B | S2 EODHD, *Commercial vs Personal license use*, https://eodhd.com/financial-apis/commercial-vs-personal-license-use (`eodhd_commercial_vs_personal_2026-12-25.txt`) | the same seller | who is a professional user (Q1 of 3.1) |
+| B | S3 EODHD, *Pricing* and *Commercial pricing*, https://eodhd.com/pricing and https://eodhd.com/commercial-pricing (`eodhd_pricing_…`, `eodhd_commercial_pricing_…`) | the same seller | the plan Hussain pays for is a personal plan; even the commercial internal-use plan forbids outside display (O5) |
+| A | S4 *Feist Publications v. Rural Telephone Service*, 499 U.S. 340 (1991), Cornell LII text (`feist_499us340_cornell.txt`) | none (US Supreme Court opinion; the closest fit on the scale: binding law, not peer review) | the source that argues the other way: raw price facts carry no US copyright |
+| A | S5 *The Copyright and Rights in Databases Regulations 1997* (SI 1997/3032), regs 13, 16 and 20, legislation.gov.uk (`uksi_1997_3032_reg13/16/20.txt`) | none (UK statute, revised text) | the limit on S4: a database right needs no copyright |
+| NOT USED | EU Directive 96/9/EC, EUR-Lex | — | UNFETCHABLE (three URLs returned an empty body to the research leg); S5 implements it for the UK and is used instead |
+| NOT USED | Tiingo terms (a second vendor, for contrast) | — | UNFETCHABLE (HTTP 404) |
+
+**S1, the personal tier, verbatim** (section *PERSONAL AND COMMERCIAL USE OF
+INFORMATION*): *"A Non-Professional User is an individual who views or uses EOD
+Historical Data Information solely in a personal capacity for their own personal
+investment activities. Non-Professional Users do not act as principals, officers,
+partners, employees, contractors, or agents of any business, nor do they use the
+Information on behalf of any other individual or business."* Then: *"Non-Professional
+Users are permitted to store, manipulate, and analyze the data for private,
+non-commercial purposes. However, they are prohibited from: Sharing access to their
+account with others, including within groups. Selling, reselling, retransmitting,
+redistributing, displaying, or granting access to the Information or Services, whether
+in its original or repackaged form."* And *"If you are unsure whether your use
+qualifies as personal or commercial, please contact sales@eodhistoricaldata.com."*
+
+- **At O1's break:** a private repository on his own account is *"store ... for
+  private, non-commercial purposes"* on a plain reading, which S1 permits. A PUBLIC
+  mirror is *"displaying, or granting access to the Information ... whether in its
+  original or repackaged form"*, which S1 forbids, and *"repackaged"* reaches the
+  derived panels in `artifacts/` too. **So the window 2026-08-05 to 2026-12-23 was, on
+  S1's own words, outside what the personal tier permits**, if the GitHub mirror was
+  readable throughout it (the record has it public on 2026-12-09; when it was first
+  made public is not on the record).
+- **On keeping data:** *TERMINATION* says only *"EOD Historical Data may without notice
+  terminate its contract with the User immediately if the User fails to comply with any
+  of these terms and conditions"*; no clause requires deleting data at cancellation,
+  and none grants keeping it. Silence, not permission (R4 (b)). It bears on CL-1217
+  (the book's one equity vendor): termination for non-compliance is the vendor's
+  remedy, and it is the feed's loss.
+- **Who is personal (S2):** *"According to most of the exchanges, a professional user is
+  any regulated individual, institution, or business. A Private Investor is any
+  non-regulated user e.g. a retail user."* S2 also says EODHD reports commercial users
+  to exchanges: *"we are required to report all commercial users of exchange data to the
+  relevant exchanges."* Whether AMOS is Hussain's own investing as an individual, or a
+  business's (the GitLab namespace is `meridian-wealth-group`), is a fact about him that
+  no store holds. **That is Q1 of 3.1.**
+- **The plan (S3):** the pricing page lists *"Historian | EOD Historical | All-World |
+  £19.99/mo."* and *"Everything | ALL-IN-ONE | Package | £99.99/mo."* as the personal
+  plans; the commercial page's own plan is described as *"the full All-in-One package
+  (the same data set as the personal All-in-One plan)"*. Hussain's *"100 GBP a month"*
+  (ledger line 103306) matches the personal ALL-IN-ONE at £99.99, and the 2026-08-21
+  artifact names the All-World plan then. Both are personal. And even the commercial
+  internal plan says *"No. With the internal-usage package, data may only be used
+  inside your company. Displaying it or sharing it with people outside your company is
+  not permitted."* **No EODHD tier on a published page permits a public repository**;
+  only the Custom plan's bespoke agreement (*"It lets us provide the agreement your
+  company requires"*) could.
+
+**S4, the source that argues the other way.** *"Facts, whether alone or as part of a
+compilation, are not original and therefore may not be copyrighted."* and *"In no event
+may copyright extend to the facts themselves."* and *"originality, not "sweat of the
+brow," is the touchstone of copyright protection in directories and other fact-based
+works."* So in the US a daily close is a fact nobody owns. **Its scope:** US copyright
+only. S1's prohibitions bind the subscriber as CONTRACT terms whether or not copyright
+exists; S4 says nothing about contract.
+
+**S5, the limit on S4.** Reg 13(1): *"A property right ("database right") subsists, in
+accordance with this Part, in a database if there has been a substantial investment in
+obtaining, verifying or presenting the contents of the database."*, and 13(2): *"it is
+immaterial whether or not the database or any of its contents is a copyright work"*.
+Reg 16(1): *"a person infringes database right in a database if, without the consent of
+the owner of the right, he extracts or re-utilises all or a substantial part of the
+contents of the database."* Reg 20(1)'s exception is *"for the purpose of illustration
+for teaching or research and not for any commercial purpose, and (c) the source is
+indicated"*. EODHD is a French company (S1's footer: *"835 149 998 R.C.S. LYON"*), and
+the EU right S5 implements would be its home right. **So outside the US the facts can
+be protected without copyright**, and the S4 reading does not make publication safe;
+the research exception needs a non-commercial purpose and a stated source, and does not
+reach a trading system's whole panels. Not checked: whether EODHD holds such a right in
+fact, and the Directive's own text (NOT USED above).
+
+### 2.1 The stores, re-read at the breaks (2026-12-25, read-only)
+
+- **The tier fact** (ledger line 103306, 2026-11-16) re-read: *"monthly cost we only pay
+  for eodhd which is 100 GBP a month"*. No ledger line records a commercial EODHD
+  agreement (grep of `MILESTONE_LEDGER.md` for *commercial* within 80 characters of
+  EODHD: none).
+- **The push destinations** re-read in `scripts/run_backup.py` `targets()`: two
+  `Target`s, both `git@gitlab.com:meridian-wealth-group/...`; `Target` carries no
+  visibility, and the GitHub mirror is configured on GitLab, so nothing in this tree
+  names it.
+- **The readers** of the 17 EODHD files re-read (1.0 step 4): the 6 infra files have no
+  reader; the 11 others are read by standing code, so O2 on them breaks evidence.
+
+**Four-step: step 2 of 4**
