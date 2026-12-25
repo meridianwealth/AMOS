@@ -1,6 +1,6 @@
 # R-F285 — the alert queue's incident lifecycle (F285-ALERT-INCIDENT-LIFECYCLE)
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 Session A7, worktree wt-A7, 2026-12-25. Rows CL-1224, CL-1225, CL-1226, CL-1280, CL-1356
 (vault `05-build/open-items.md`). Only CL-1224 carries a ruling cell (**YES**: "whether a standing
@@ -89,3 +89,15 @@ an ask to Hussain through amos-assistant (addendum 1833), not a reason to lean o
 **E, worth pre-registering:** no source measures response to a TRUE, owner-only, multi-day incident
 on a one-person channel; time-to-ack after each re-notification, by schedule and by varied vs
 identical content, is the measurement the estate could make once a schedule runs.
+
+## 4. Step 1 (added options O6, O6b) — broken alone, on our stores
+
+Refining O2 against the 4,096 limit adds two options, each broken here before any
+recommendation (`research/data/R-F285/break_o6.py`, output `break_o6.out`, same live outbox,
+now = 1798160444). The list covers every UNRESOLVED P1, acknowledged or not, because CL-1225's
+fix makes an acked key resolvable: 104 unresolved P1 (27 acknowledged).
+
+| Option | Measured | Break |
+|---|---|---|
+| O6 — O2 as its OWN silent daily message (the activity message's pattern), one line per key oldest-first inside a 3,500-character budget, the rest grouped "and N more: family xN" | 41 named, 63 grouped, 3,606 characters | oldest-first lets the old noise (`WO-`, `t2:*:VOID`, `clear_refused:*`) fill the budget, and the NEWEST families fall into the tail: all five `ibkr:` gateway keys (the incident CL-1224 was raised for) are only "ibkr x4" at the end |
+| O6b — O6, but EVERY key family first (count, unacknowledged count, oldest and newest age), then per-key lines, unacknowledged first and oldest first, inside what is left | 9 families, all named; 36 of 104 keys named; 3,504 characters | no family is ever dropped; a single key can still be unnamed when its family holds many (`clear_refused` x56), and it is then seen only as its family's count and ages. A budget of characters is a NEW NUMBER (3,500, chosen a priori under `content.MAX_LEN` 4,096 with room for the header) |

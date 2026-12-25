@@ -1,0 +1,5 @@
+unresolved P1 104 (acked 27); named 41, grouped 63; message 3606 chars (limit 4096)
+oldest named: WO-2026-09-16-BT-G04 - open 82.5 d, last sent 42.5 d ago, sent 2x
+tail: and 63 more: clear_refused x56, ibkr x4, shared_file x1, backup x1, clear_submit x1
+O6b: families 9 (every one named), keys named 36 of 104; message 3504 chars
+O6b ibkr family line: ['ibkr: 5 open (0 unacknowledged), oldest 22.5 d, newest 4.4 d']
