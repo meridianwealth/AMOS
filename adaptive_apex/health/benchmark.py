@@ -4539,6 +4539,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's own memory footprint starves the host; the slot cap counts
     # gates, not memory
     "CL-1700": "K12",
+    # F2's key-name match reads a state name (UNDECIDED) as a deciding input
+    "CL-1701": "K01",
     # integrity gate reads offsetless ts as host-local time
     "CL-1698": "K11",
     # evidence expiry pass skips promoted and weakened beliefs

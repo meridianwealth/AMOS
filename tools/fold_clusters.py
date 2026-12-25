@@ -2148,7 +2148,7 @@ CLUSTERS = (
     Cluster(
         key="F197-ASK-FOUR-STEP-UNCHECKED",
         mechanism="a ruling ask or self-resolved provisional reaches Hussain with no check that its research ran the ruled four steps in order (each option broken alone, sources fetched and quoted, refined, pre-registered before the run, results citing the pre-registration)",
-        rows=("769",),
+        rows=("769", "1701"),
         founded_on=("769",),
         files=("adaptive_apex/governance/ask_readiness.py", "tools/assignments.py"),
         tier=2,
