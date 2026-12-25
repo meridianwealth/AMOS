@@ -3175,6 +3175,7 @@ FOLDED_CL_IDS = frozenset({
     "1226",  # FOLDED_DONE - an unread source holds its keys unobserved, never resolved (F285, f77d85738)
     "1280",  # FOLDED_DONE - an ack or mute row carries its update id, act and a sender reference (F285, f77d85738)
     "1356",  # FOLDED_DONE - a ruling raise resolves by its answer, not by a newer addendum (F285, f77d85738)
+    "1701",  # FOLDED_DONE - a gate's state names (UNDECIDED) never read as deciding inputs; keys read by words (F197, fe19e4513, addendum 2088)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

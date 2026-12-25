@@ -3801,6 +3801,9 @@ CL_DISPOSITION: dict = {
     "1226": FOLDED_DONE,
     "1280": FOLDED_DONE,
     "1356": FOLDED_DONE,
+    # F197 (session A6): CL-1701 built fe19e4513 (addendum 2088), ask_readiness F1 and F2 read which key names a
+    # deciding input by words (prereg_feasibility.names_deciding), so a gate's state names never read as one
+    "1701": FOLDED_DONE,
 }
 
 
