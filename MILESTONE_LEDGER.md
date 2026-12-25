@@ -136659,3 +136659,39 @@ RULINGS: none yet. None raised: every choice here is inside the delegation inter
 LEFTOVERS: none
 
 FILES. `adaptive_apex/governance/fix_adoption.py`, `scripts/fix_adoption.py`, `adaptive_apex/alerts/rules.py` (`digest`), `tests/test_cl1285_fix_adoption.py`, `research/R-CL1285-fixed-not-adopted.md`, `research/data/R-CL1285/`, `POINTERS.md` (one dated pointer), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 2088 — F197 / CL-1701 BUILT at fe19e4513: ask_readiness F1 and F2 read which KEY NAMES a deciding input by words, so a gate's state names (UNDECIDED, UNDECIDABLE), a key saying it does not decide and provenance keys no longer read as deciding inputs; the row's attribution of run 1 is corrected (session A6, worktree wt-A6; 2026-12-25)
+
+**Context.** Session A6, F197-ASK-FOUR-STEP-UNCHECKED; CL-1701 (K01) was logged by A10 from F50 / R-CL1239-1 and handed into F197 by amos-assistant, who cancelled F197's queued close -477 under the standing join rule. `fix_loop.py take CL-1701` is not used: a register row, not a queue row, so the drill's sections are in `research/R-CL1701-deciding-key-names.md`. Numbered 2088 by `tools/addendum_number.py take`.
+
+**THE GAP (R3).** `prereg_feasibility` had no definition of which key names a deciding input. `_deciding_keys` (F2, the o4e opt-out) and `_legacy` (F1, by path) both matched "decid" anywhere in a key, case-folded. So `UNDECIDED`, `forward_edge_check`'s ruled state, read as a deciding key, and F2 read A10's R-CL1239-1 ask NOT READY on a name twice; the only cure was renaming the key, at a new pre-registration and a re-run each time.
+
+**BUILT.**
+- `names_deciding(key)`: a key names a deciding input when one of its words is `DECIDING_WORD` ("deciding") and the word before it is not a negation (not, non, no, un). Words split at separators and case changes only.
+- "deciding" is R-CL951-1's own definition: its P4 plant is *"a NO DECISIONS cell or a `deciding` map"* (`research/R-CL951-1-feasibility-obligation.md`, addendum 1542). The o4e rule is kept unchanged: a `deciding` map in a record whose pre-registration declares nothing is still a finding.
+- `_deciding_keys` and `_legacy` both call it. The module docstring's LIMITS line is corrected in place.
+
+**What the mechanism does that the check does not require.** It fixes the same misreading in the F1 reader, which the row did not name. It reads negations (`..._not_deciding`, `NOT_DECIDING`, `nonDeciding`) as not deciding. And it gives one public definition, with the census-checked vocabulary pinned, for any second reader.
+
+**CORRECTION TO THE ROW (R4 step 1).** The row says run 1's NOT READY came *"from the key `--plant-forced-decision`"*. "decision" holds no "decid", so that key never tripped the reader. Run 1 tripped on the same 45 `UNDECIDED` keys as run 2. The defect claim stands; its first attribution does not. Pinned by `test_green_a_forced_decision_plant_never_read_as_deciding`.
+
+**MEASURED (live tree, 2026-12-25, every JSON record under `artifacts/` and `research/`: 5,024 read, 34 unreadable).**
+- 18 distinct keys hold "decid" (`research/data/R-CL1701/decid_key_census_2026-12-25.txt`). Three name an input: `deciding`, `deciding_input`, `store_and_deciding`. Fifteen do not.
+- HEAD reader against the fixed reader (`research/data/R-CL1701/store_measure_2026-12-25.txt`): the deciding-keys reading moves True to False on 18 records and False to True on none. The F1 reading moves on 0; R-CL803-2's 18 empty `R2` cells under `deciding` are still found.
+- Which other asks were read NOT READY on one of the 18 records was not re-run (unmeasured).
+
+**Research.** No external source decides a key-name vocabulary for our own records. The graded leg is declared empty (`**Graded leg: none read in full**`): Enslen, Hill, Pollock and Vijay-Shanker 2009 (MSR, identifier splitting) is NOT USED and is asked for through amos-assistant. Decided on the ruled record and our own measurement.
+
+**Classification.** Engineering; the row names the owner "eng". No money, venue order, universe or compliance path. R-CL951-1 is applied, not re-opened. No new number in a decision path.
+
+**SUITE.**
+- `tests/test_cl1701_deciding_key_names.py`: 10 collected, 10 passed. On b48a62ac9 its 5 RED plants failed on the defect itself (`research/data/R-CL1701/plants_on_head_b48a62ac9.txt`).
+- `tests/test_cl951_prereg_feasibility.py`: 17 collected before and after, 17 passed.
+- Focused (`tools/suite_time.py focused --run`): 38 collected, 38 passed. Consumers (the 15 test files reading `ask_readiness` or `prereg_feasibility`): 185 collected, 185 passed.
+- `scripts/fix_blast.py --commit fe19e4513` is running; its result follows as a dated line under this addendum.
+
+**LEARN.** Drill step 2 (R4 step 1): the row's measurement attributed run 1 to a key it never parsed. Reading the cached record through the reader itself, key by key, is what separated the two runs' causes.
+
+RULINGS: none yet; none needed.
+
+FILES. `adaptive_apex/governance/prereg_feasibility.py`; `tests/test_cl1701_deciding_key_names.py`; `research/R-CL1701-deciding-key-names.md`; `research/data/R-CL1701/`; `MILESTONE_LEDGER.md` (this addendum).
