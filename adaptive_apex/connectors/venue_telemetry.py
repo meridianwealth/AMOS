@@ -423,7 +423,7 @@ def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str,
         "observed_parameter_drift_steps": None,
         "observed_regime_lag_bars": None,
         "observed_drawdown": None,          # the loop's accounting, not the venue's
-        "regime_edge_faded": False,
+        "regime_edge_faded": None,          # F50 / CL-1242: unmeasured, never "not faded"
         "running_score_fell": False,
         "source": (f"{fill.venue} fill {fill.fill_id}: {fill.side} "
                    f"{fill.quantity} {fill.symbol} @ {fill.price}, "

@@ -137,7 +137,8 @@ class Telemetry:
     observed_parameter_drift_steps: Optional[float] = None
     observed_regime_lag_bars: Optional[float] = None
     observed_drawdown: Optional[float] = None
-    regime_edge_faded: bool = False
+    #: None = UNMEASURED (F50 / CL-1242): no producer read it. Never "not faded".
+    regime_edge_faded: Optional[bool] = False
     running_score_fell: bool = False
     #: F68 / CL-208: both writers record a per-fill (one-way) mean.
     observed_cost_unit: str = "per_fill"
@@ -166,6 +167,12 @@ class Attribution:
     #: Dials that could not be compared, each with why — unmeasured is not safe.
     skipped_dials: tuple
     note: str = ""
+    #: F50 / CL-1242 (2026-12-25): competing explanations this attribution did
+    #: NOT exclude because nothing measured them. A decay attribution reached
+    #: with the regime-edge reading unmeasured names it here, so the record
+    #: says "decay, regime fade not excluded" rather than "decay" (Falck, Rej &
+    #: Thesmar 2022 report untested proxies beside the attribution).
+    untested_alternatives: tuple = ()
 
 
 def attribute(telemetry: Telemetry, profile: F28Profile) -> Attribution:
@@ -228,18 +235,30 @@ def attribute(telemetry: Telemetry, profile: F28Profile) -> Attribution:
         return Attribution(strategy_id=telemetry.strategy_id,
                            cause="regime edge faded", route=ROUTE_REGIME_EDGE,
                            skipped_dials=tuple(skipped))
+    untested: tuple = ()
+    if telemetry.regime_edge_faded is None:
+        # F50 / CL-1242: unmeasured is skipped BY NAME, as every dial is, and a
+        # decay reached past it is decay by default, not by exclusion.
+        skipped.append(("regime_edge", "no producer measured it: the regime "
+                                       "alternative is not excluded"))
+        untested = ("regime edge faded",)
     if envelope_breached:
         return Attribution(
             strategy_id=telemetry.strategy_id,
             cause="drawdown outside envelope, no dial crossed",
             route=ROUTE_DECAY, skipped_dials=tuple(skipped),
+            untested_alternatives=untested,
             note=(f"drawdown {telemetry.observed_drawdown} beyond the p95 "
                   f"envelope {profile.bad_luck_dial_drawdown} with no causal "
                   "dial crossed — falsified, not unlucky"))
     if telemetry.running_score_fell:
         return Attribution(strategy_id=telemetry.strategy_id,
                            cause="none crossed, score fell", route=ROUTE_DECAY,
-                           skipped_dials=tuple(skipped))
+                           skipped_dials=tuple(skipped),
+                           untested_alternatives=untested,
+                           note=("the regime alternative was not measured: "
+                                 "decay by default, not by exclusion"
+                                 if untested else ""))
     return Attribution(strategy_id=telemetry.strategy_id, cause="bad luck only",
                        route=ROUTE_NO_ACTION, skipped_dials=tuple(skipped),
                        note="no dial crossed and the score holds")

@@ -217,6 +217,13 @@ def fold_closures(lessons_rows: Iterable[Mapping],
             if base is not None:
                 base.update(resolved=True, resolution=row.get("resolution"),
                             closed_by="RESOLUTION")
+        elif row.get("kind") == "SEEN" and str(row.get("lesson_id")) in folded:
+            # F50 / CL-1240 (2026-12-25): F20's SEEN row says the lesson's
+            # condition persists; it is not the lesson. It replaced the
+            # lesson row here, so a deduplicated lesson read as kind SEEN and
+            # left every REAL reader (measured: 11 ids on the ledger end on a
+            # SEEN row). The lesson row stays; the day is kept beside it.
+            folded[str(row["lesson_id"])]["last_seen"] = row.get("date")
         elif "lesson_id" in row:
             folded[str(row["lesson_id"])] = dict(row)
     for row in resolution_rows:

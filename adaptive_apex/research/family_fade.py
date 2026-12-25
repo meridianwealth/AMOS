@@ -37,8 +37,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-#: A priori, UNRULED — stated on every report.
-DEFAULT_FALL_PP = 0.10          #: a member "fell" if latest < earlier - 0.10
+#: A priori, UNRULED — stated on every report. Since F50 / CL-1363 a FLOOR
+#: under the standard-error margin below, never the whole test.
+DEFAULT_FALL_PP = 0.10          #: a member "fell" if latest < earlier - margin, margin >= 0.10
+#: F50 / CL-1363 (2026-12-25): the fall must also exceed FALL_Z standard errors
+#: of the early-minus-late difference. One-sided 5% (z = 1.645), chosen a
+#: priori (research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md step 3; gate
+#: scripts/mc_cl1239_forward_exit.py I4: no-decay paths flagged 0.075-0.095
+#: against the fixed margin's 0.48-0.53). PROVISIONAL with R-CL1239-1.
+FALL_Z = 1.645
 DEFAULT_FAMILY_FRACTION = 0.75  #: "whole family" = at least 3/4 of scored members fell
 MIN_SCORED_MEMBERS = 2          #: a family of one cannot fade as a family
 
@@ -50,6 +57,9 @@ class MemberTrend:
     latest: Optional[float]
     fell: Optional[bool]        #: None = unscored (absence or ambiguous zero)
     excluded_reason: str = ""
+    #: F50 / CL-1363: the standard error of (early - late) and the margin used.
+    sd: Optional[float] = None
+    margin: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -112,7 +122,8 @@ def member_trends(period_rows: Sequence[Mapping], *, window: int = 5
         if val is None:
             excl.setdefault(sid, why)
             continue
-        by.setdefault(sid, []).append((str(r.get("period_end", "")), val))
+        by.setdefault(sid, []).append((str(r.get("period_end", "")), val,
+                                       r.get("running_score_basis")))
     out: Dict[str, MemberTrend] = {}
     for sid in set(by) | set(excl) | set(latest_fault):
         rows = sorted(by.get(sid, []))
@@ -127,10 +138,60 @@ def member_trends(period_rows: Sequence[Mapping], *, window: int = 5
                                    excl.get(sid) or
                                    f"{len(rows)} scored periods < {2 * window}")
             continue
-        early = sum(v for _, v in rows[:window]) / window
-        late = sum(v for _, v in rows[-window:]) / window
-        out[sid] = MemberTrend(sid, early, late, late < early - DEFAULT_FALL_PP)
+        early = sum(v for _, v, _b in rows[:window]) / window
+        late = sum(v for _, v, _b in rows[-window:]) / window
+        sd = fall_sd(rows, window)
+        if sd is None:
+            # LIMIT (F50 / CL-1363): a producer that records no basis keeps the
+            # fixed margin, LABELLED so a reader can tell it from the SE test.
+            # The live T1 writer records one on every latest period (49 of 49,
+            # 2026-12-25), so this branch is legacy and test rows only.
+            out[sid] = MemberTrend(sid, early, late,
+                                   late < early - DEFAULT_FALL_PP,
+                                   "fixed margin only: the latest period "
+                                   "carries no running_score_basis se and "
+                                   "n_returns, so no standard error (CL-1363)")
+            continue
+        margin = max(DEFAULT_FALL_PP, FALL_Z * sd)
+        out[sid] = MemberTrend(sid, early, late, late < early - margin,
+                               sd=sd, margin=margin)
     return out
+
+
+def fall_sd(rows: Sequence[Tuple[str, float, Optional[Mapping]]],
+            window: int) -> Optional[float]:
+    """The standard error of (early mean - late mean) of an EXPANDING-window
+    score, or None when the latest period records no basis.
+
+    F50 / CL-1363 (2026-12-25). The fall test compared a 5-period mean taken
+    at about 20 bars with a later one against a fixed 0.10, with no regard to
+    the score's own error (about 1.8 in score units at 20 bars): on paths with
+    no decay at all it fired 0.43-0.54 of the time. The later window CONTAINS
+    the earlier, so the two are not independent: for nested sample means the
+    variance of the difference is s^2 (1/n_e - 1/n_l), not the sum of the two
+    variances (derived; checked by the gate, grade D). s^2 is read from the
+    latest period's own IID standard error (Lo 2002, as
+    `forward_exposure.score_from_path` records it): s^2 = se^2 x n. n at a
+    period without a basis (the live store's early periods carry none, 49 of
+    49 strategies on 2026-12-25) is the latest n less the periods after it, one
+    return a period (measured 0.97-1.22 a period over the 49 strategies)."""
+    ref = rows[-1][2] if rows else None
+    if not isinstance(ref, Mapping):
+        return None
+    se, n_ref = ref.get("se"), ref.get("n_returns")
+    if (isinstance(se, bool) or not isinstance(se, (int, float))
+            or not isinstance(n_ref, int) or n_ref <= 0):
+        return None
+    c2 = float(se) ** 2 * n_ref
+
+    def n_at(i: int) -> int:
+        b = rows[i][2]
+        if isinstance(b, Mapping) and isinstance(b.get("n_returns"), int):
+            return b["n_returns"]
+        return n_ref - (len(rows) - 1 - i)
+    n_e = max(n_at(window // 2), 1)
+    n_l = max(n_at(len(rows) - 1 - window // 2), 1)
+    return (max(c2 * (1.0 / n_e - 1.0 / n_l), 0.0)) ** 0.5
 
 
 def whole_family_fade(period_rows: Sequence[Mapping],
@@ -148,8 +209,10 @@ def whole_family_fade(period_rows: Sequence[Mapping],
         if fam is None:
             continue
         if t.earlier is not None and t.latest is not None:
+            m = max(fall_pp, FALL_Z * t.sd) if t.sd is not None else fall_pp
             t = MemberTrend(sid, t.earlier, t.latest,
-                            t.latest < t.earlier - fall_pp)
+                            t.latest < t.earlier - m, t.excluded_reason,
+                            sd=t.sd, margin=m if t.sd is not None else None)
         fams.setdefault(fam, []).append(t)
     out: Dict[str, FamilyFade] = {}
     for fam, members in fams.items():
@@ -167,7 +230,9 @@ def whole_family_fade(period_rows: Sequence[Mapping],
             whole_family_fade=whole, excluded_absent=absent,
             excluded_ambiguous_zero=amb, excluded_engine_fault=eng,
             basis=(f"member fell = latest {window}-period mean < earlier "
-                   f"{window}-period mean - {fall_pp} (a priori, UNRULED); "
+                   f"{window}-period mean - max({fall_pp}, {FALL_Z} x the "
+                   "nested-window standard error) (a priori, UNRULED; "
+                   "CL-1363); "
                    f"whole-family = fraction fell >= {family_fraction} of "
                    f">= {MIN_SCORED_MEMBERS} scored members (a priori, "
                    "UNRULED); declared absences and pre-13A zeros EXCLUDED "

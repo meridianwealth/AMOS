@@ -135,16 +135,66 @@ def _telemetry(row) -> Telemetry:
         observed_parameter_drift_steps=row["observed_parameter_drift_steps"],
         observed_regime_lag_bars=row["observed_regime_lag_bars"],
         observed_drawdown=row["observed_drawdown"],
-        regime_edge_faded=bool(row["regime_edge_faded"]),
+        # F50 / CL-1242: None is UNMEASURED and reaches the router as None;
+        # bool(None) read it as an observed "not faded".
+        regime_edge_faded=(None if row["regime_edge_faded"] is None
+                           else bool(row["regime_edge_faded"])),
         running_score_fell=bool(row["running_score_fell"]))
 
 
+#: The processed ledger's outcome for a row HELD for want of a profile.
+HELD_NO_PROFILE = "held: no profile"
+
+
 def _processed_ids(ledger_path) -> set:
+    """The telemetry ids already ROUTED. F50 / CL-1241 (2026-12-25): a row
+    held for want of an F28 profile is DEFERRED, not done, so it is not in
+    this set and is offered to the router again once a profile exists. It
+    read every processed id whatever its outcome, so a held row was skipped
+    for ever (measured: 794 held rows across 42 strategies)."""
+    return _processed_split(ledger_path)[0]
+
+
+def _processed_split(ledger_path) -> tuple:
+    """(routed ids, held ids) from the processed ledger."""
     p = Path(ledger_path)
     if not p.exists():
-        return set()
+        return set(), set()
     from adaptive_apex.governance import jsonl_rows as _jr
-    return {row["telemetry_id"] for row in _jr.rows(p)}
+    routed, held = set(), set()
+    for row in _jr.rows(p):
+        if row.get("outcome") == HELD_NO_PROFILE:
+            held.add(row["telemetry_id"])
+        else:
+            routed.add(row["telemetry_id"])
+    return routed, held - routed
+
+
+def _open_condition_ids(lessons_path) -> dict:
+    """(kind, strategy_id, cause) -> the lesson id this monitor filed for that
+    condition and nobody has closed. F50 / CL-1240 (2026-12-25): a condition
+    that persists is ONE lesson, seen again each day through F20's door
+    (`testing/lesson_filing.file_lesson`), never a new id per telemetry day
+    (measured: 156 ids for 5 conditions). A closed lesson is not reused, so a
+    condition that recurs after its lesson closed is a new lesson. Closure is
+    `lesson_resolution.fold_closures`, the one copy of the rule, over the
+    ledger and the sibling resolutions store when it exists."""
+    p = Path(lessons_path)
+    if not p.exists():
+        return {}
+    from adaptive_apex.governance import jsonl_rows as _jr
+    from adaptive_apex.testing.lesson_resolution import fold_closures
+    res = p.parent / "lesson_resolutions.jsonl"
+    folded = fold_closures(list(_jr.rows(p)),
+                           list(_jr.rows(res)) if res.exists() else [])
+    out: dict = {}
+    for lid, row in folded.items():
+        if row.get("resolved") or row.get("kind") not in ("REAL", "PLACEBO", "PLACEHOLDER"):
+            continue
+        if not str(row.get("source", "")).startswith("decay_monitor:"):
+            continue
+        out.setdefault((row.get("kind"), row.get("strategy_id"), row.get("cause")), lid)
+    return out
 
 
 def run_monitor(*, intake_path, processed_path, lessons_path,
@@ -156,13 +206,16 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
     no profile is SKIPPED with the reason — the router itself refuses empty
     profiles, and the monitor surfaces that refusal rather than swallowing it.
     """
-    done = _processed_ids(processed_path)
+    done, held = _processed_split(processed_path)
+    open_ids = _open_condition_ids(lessons_path)
     results = []
     for row in read_intake(intake_path):
         if row["telemetry_id"] in done:
             continue
         strategy_id = row["strategy_id"]
         profile = profiles.get(strategy_id)
+        if profile is None and row["telemetry_id"] in held:
+            continue        # still held; recorded once, offered again with a profile
         if profile is None:
             results.append(ProcessedRow(
                 telemetry_id=row["telemetry_id"], kind=row["kind"],
@@ -171,15 +224,18 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
                      "routed — routing without dials would retire on missing "
                      "instrumentation"))
             _append(processed_path, {"telemetry_id": row["telemetry_id"],
-                                     "outcome": "held: no profile"})
+                                     "outcome": HELD_NO_PROFILE})
             continue
         attribution = attribute(_telemetry(row), profile)
         lesson_id = None
         if attribution.route not in NO_LESSON_ROUTES:
-            lesson_id = f"LESSON-{row['telemetry_id']}"
+            key = (row["kind"], strategy_id, attribution.cause)
+            lesson_id = open_ids.get(key) or f"LESSON-{row['telemetry_id']}"
+            open_ids[key] = lesson_id
             response = (ROUTE_T_R14 if attribution.route == ROUTE_DECAY
                         else attribution.route)
-            _append(lessons_path, {
+            from adaptive_apex.testing.lesson_filing import file_lesson
+            file_lesson(str(lessons_path), {
                 "lesson_id": lesson_id,
                 "kind": row["kind"],
                 "date": row["date"],
@@ -193,8 +249,10 @@ def run_monitor(*, intake_path, processed_path, lessons_path,
                     f"{attribution.note}".strip()),
                 "response_route": response,
                 "router_route": attribution.route,
+                # F50 / CL-1242: alternatives the attribution did not exclude
+                "untested_alternatives": list(attribution.untested_alternatives),
                 "resolved": False,
-            })
+            }, on=str(row["date"]))
         _append(processed_path, {"telemetry_id": row["telemetry_id"],
                                  "outcome": attribution.cause})
         results.append(ProcessedRow(
@@ -220,6 +278,10 @@ def _fold_lessons(lessons_path) -> dict:
                             resolution=row["resolution"],
                             resolution_reason=row["reason"],
                             resolved_on=row["resolved_on"])
+        elif row.get("kind") == "SEEN" and row.get("lesson_id") in folded:
+            # F50 / CL-1240: a SEEN row (F20) marks the lesson seen again;
+            # it never replaces the lesson row.
+            folded[row["lesson_id"]]["last_seen"] = row.get("date")
         else:
             folded[row["lesson_id"]] = dict(row)
     return folded

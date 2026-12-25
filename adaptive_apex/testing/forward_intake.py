@@ -26,13 +26,16 @@ number and never a stand-in boolean:
   observed_drawdown           max peak-to-trough drawdown of the paper
                               equity path (t1_state), the quantity the
                               bad-luck dial is compared to
-  regime_edge_faded           False with its basis on the row: the only
-                              producer would be the forward edge map
-                              (v21 edge C4), unestimable below its floor
-                              today; False here is "no evidence of a
-                              regime-edge fade", the router's own reading
-                              of a second-order signal — the dial
-                              comparisons are primary and unaffected
+  regime_edge_faded           None (UNMEASURED) with its basis on the row:
+                              the only producer would be the forward edge
+                              map (v21 edge C4), unestimable below its floor
+                              today. F50 / CL-1242 (2026-12-25): this field
+                              was written False with the basis "False = no
+                              evidence", and the router read that False as
+                              an observed "not faded", so every fallen score
+                              was attributed to decay by default (R4 (c): a
+                              declared gap explains the absence of a
+                              measurement, never its value)
   running_score_fell          DERIVED from declared scores by the same
                               rule `family_fade.member_trends` applies
                               (latest 5-period mean below the earliest by
@@ -267,7 +270,7 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
             "observed_parameter_drift_steps": 0.0,
             "observed_regime_lag_bars": None,
             "observed_drawdown": dd,
-            "regime_edge_faded": False,
+            "regime_edge_faded": None,
             "running_score_fell": bool(tr.fell),
             "source": SOURCE,
             "basis": {
@@ -282,9 +285,11 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
                 "drawdown": (f"max peak-to-trough over {len(eq)} paper "
                              "equity points" if dd is not None
                              else f"{len(eq)} equity point(s) < 2"),
-                "regime_edge_faded": ("False = no evidence: the forward "
-                                      "edge map is the only producer and is "
-                                      "unestimable below its floor"),
+                "regime_edge_faded": ("UNMEASURED (None): the forward edge "
+                                      "map is the only producer and is "
+                                      "unestimable below its floor; the "
+                                      "regime alternative is not excluded "
+                                      "(CL-1242)"),
                 "running_score_fell": (f"member_trends: early {tr.earlier:.4f} "
                                        f"-> late {tr.latest:.4f}"),
             },

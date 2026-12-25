@@ -247,6 +247,34 @@ def register_nomination(pool_path, *, instrument: str, bar_size: str,
 
 # ------------------------------------------------------------- the doors
 
+def _door_values(g1) -> dict:
+    """F50 / CL-1362: `g1_door_values` and `g1_retired_door_values` for a hold
+    pass, in `robustness_gate.door_records`' one shape."""
+    from adaptive_apex.research.robustness_gate import door_records
+    return {"g1_door_values": door_records(g1.doors),
+            "g1_retired_door_values": door_records(getattr(g1, "retired_doors", ()) or ())}
+
+
+def _hold_f28(g1) -> dict:
+    """F50 / CL-1362: the F28 profile of a hold. Its bad-luck dial is the
+    drawdown door's resampled p95 (`creation_feedback.f28_block`'s reading).
+    The other dials are NOT defined for a hold and are recorded None with the
+    reason, never a vacuous number: one trade (no per-trip capture or delay),
+    zero parameters, no regime label consumed (the lag door's threshold is the
+    hold's whole length, a vacuity, not a dial)."""
+    from adaptive_apex.research.creation_feedback import f28_block
+    f28 = f28_block(capture_per_trip_bps=None,
+                    g1_doors=tuple(g1.doors) + tuple(getattr(g1, "retired_doors", ()) or ()))
+    f28["regime_lag_dial_bars"] = None
+    f28["basis"] = dict(f28["basis"],
+                        cost="not defined for a hold: one trade held throughout",
+                        delay="not defined for a hold: one trade held throughout",
+                        parameter="not defined for a hold: zero parameters",
+                        regime_lag="not defined for a hold: no regime label is consumed")
+    f28["route"] = "hold-premium (F50 / CL-1362)"
+    return f28
+
+
 def judge_hold(dev: Sequence[float], held: Sequence[float], *,
                effective_trials: int, trial_sr_variance: float,
                held_map: Optional[Dict[str, float]] = None,
@@ -333,6 +361,16 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
         "g1_state": g1.state.value,
         "g1_doors": {d.name: d.state.value for d in g1.doors},
         "g1_door_reasons": {d.name: d.reason for d in g1.doors if d.reason},
+        # F50 / CL-1362 (2026-12-25): what each door FACED, in the timing
+        # route's shape (`robustness_gate.door_records`), and the RETIRED
+        # drawdown door's threshold, R-CL-16's limit computed above. The hold
+        # route computed it and returned states only, so no hold pass carried
+        # a creation limit (0 of 34 on 2026-12-25) and the forward stop-out
+        # could not retire a declining hold. `forward_judge.creation_limits`
+        # reads these fields; the 34 rows of 2026-10-29 are not rebuilt.
+        **_door_values(g1),
+        # F50 / CL-1362: the F28 profile where a hold's dials are defined.
+        "f28": _hold_f28(g1),
         "g2_creation_score": g2.deflated_sharpe, "g2_sharpe": g2.sharpe,
         # F180 / CL-710 (2026-11-13): the g3 record in the one shape
         # `judge.g3_persisted_fields` defines - the ratio as `g3`, BOTH its

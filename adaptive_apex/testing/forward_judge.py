@@ -729,6 +729,17 @@ def run_cycle(repo, *, on: str,
             except Exception as exc:                # noqa: BLE001
                 rec["expectation"] = {"state": "error", "eb_hc": None,
                                       "reason": f"{type(exc).__name__}: {exc}"[:300]}
+        # F50 / CL-1239, CL-1279, CL-1313 (R-CL1239-1, R-CL1279-1 PROVISIONAL):
+        # whether any channel can decide, and FUTILE two months after the
+        # verdict of record if none can; the profile-free sequential reading
+        # beside it. A RECORD: no verdict above reads it (`testing/forward_exit`).
+        try:
+            from adaptive_apex.testing.forward_exit import exit_record as _exit_record
+            _vor = (_creation_row.get(sid) or {}).get("run_on") or row.get("verified_on")
+            rec["exit"] = _exit_record(rec, verdict_of_record=_vor, on=on, equity=path)
+        except Exception as exc:                    # noqa: BLE001 - a record never stops the judge
+            rec["exit"] = {"state": "error", "gates": False,
+                           "reason": f"{type(exc).__name__}: {exc}"[:300]}
         out["strategies"][sid] = rec
         for e in j.events:
             if e["event_id"] not in seen:
@@ -879,7 +890,9 @@ def write_verdicts(path, records: Mapping[str, Mapping],
                                 "stopout": rec.get("stopout"),
                                 # F184 / CL-722: recorded, read by no verdict
                                 "expectation": rec.get("expectation"),
-                                "stopout_eb_hc": rec.get("stopout_eb_hc")},
+                                "stopout_eb_hc": rec.get("stopout_eb_hc"),
+                                # F50 / CL-1239: recorded, read by no verdict
+                                "exit": rec.get("exit")},
                       thresholds_in_force=THRESHOLDS_IN_FORCE,
                       batch_id=batch_id, reason=rec["reason"],
                       supersedes=supersedes)
