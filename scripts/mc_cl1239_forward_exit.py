@@ -1,5 +1,5 @@
 """mc_cl1239_forward_exit — the gate pre-registered in
-research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md section 4 (commit 85db8459; pre-registration 2 at 031c7466).
+research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md section 4 (commit 85db8459; pre-registration 2 at 031c7466; 3 at 2c01c7b1).
 
 F50 / R-CL1239-1, R-CL1279-1, CL-1313, CL-1363 (session A10). Synthetic worlds only; no store is read.
 
@@ -158,7 +158,9 @@ def run(seed, reps):
         for name, fn in seq_cells.items():
             paths = [_returns(fn, T, rng) for _ in range(reps)]
             states = [sequential(p) for p in paths]
-            seq[f"{name}@{T}"] = {s: round(sum(1 for x in states if x == s) / reps, 4)
+            # pre-registration 3 (2c01c7b1): the no-verdict share is keyed OPEN
+            seq[f"{name}@{T}"] = {("OPEN" if s == "UNDECIDED" else s):
+                                  round(sum(1 for x in states if x == s) / reps, 4)
                                   for s in ("PRESENT", "ABSENT", "UNDECIDED")}
             healthy = [exit_rule(s, T) for s in states]
             forever = [exit_rule(s, T, hold_forever=True) for s in states]
@@ -187,7 +189,7 @@ def run(seed, reps):
         for T in (126, 252))
     plants = {
         "--plant-hold-forever": all(ex[f"{c}@252"]["forever_futile"] == 0 for c in seq_cells)
-                                and any(seq[f"{c}@252"]["UNDECIDED"] > 0 for c in seq_cells),
+                                and any(seq[f"{c}@252"]["OPEN"] > 0 for c in seq_cells),
         "--plant-forced-verdict": ex[f"S1@{FUTILE_AT}"]["forced_retire"] > size_bar,
         "--plant-fixed-fall": max(fl[f"{c}@{T}"]["fixed"] for c in ("S0", "S1", "S2")
                                   for T in HORIZONS) > 0.30,
@@ -207,7 +209,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=ARTIFACT)
     args = ap.parse_args(argv)
     seeds = args.seed or R24["seeds"]["fixed"]
-    payload = {"gate": "mc_cl1239_forward_exit", "prereg": "031c7466",
+    payload = {"gate": "mc_cl1239_forward_exit", "prereg": "2c01c7b1",
                "runs": [run(s, args.reps) for s in seeds]}
     from adaptive_apex.governance import gate_report
     gate_report.write_record(json.dumps(payload, indent=2, sort_keys=True), args.out)
