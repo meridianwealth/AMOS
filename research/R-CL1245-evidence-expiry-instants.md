@@ -177,3 +177,12 @@ only under one offset and one form, which our producers do not meet. They DISAGR
 carried the derived Sharia expiry as an opaque string without its rule (an unbuilt intent, now carried). The
 integrity gate reads an offsetless `ts` as host-local while the ledger now refuses it (CL-1698, logged, OPEN in
 this cluster). The pass's ACTIVE-only visit (CL-1699) was found by routing and is built.
+
+### Break test F292-EVIDENCE-EXPIRY-TEXT-TIME#1
+- attack the check's own claim :: `tests/test_cl1245_evidence_expiry_instants.py` (the row says an unparseable as_of "expires every item"; a fix that merely KEEPS it would pass a "does not expire" check, so the plant demands a refusal AND an untouched history, `test_plant_unparseable_as_of_is_refused_and_records_nothing`)
+- include files I did not write :: `research/data/R-CL1245/focused.txt` (tests/test_k1_anti_vacuity_probe.py, test_scenario_results_m11.py, test_m11_negative_controls.py and test_decline_evidence.py, written by other sessions, pass)
+- vary the world size :: `research/data/R-CL1245/breaktest_checks.txt` (10,710 cases: 3 expiry forms x 105 offsets from -12:00 to +14:00 x 17 placements x ISO and epoch as_of; built wrong 0, HEAD text rule wrong 5,284)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1245/breaktest_checks.txt` (parsing with the integrity gate's own reader places a July date-only or naive value -3600 s from 00:00 UTC on this host, so the obvious fix carries CL-1698 in)
+- run it where I did not write the tests :: `research/data/R-CL1245/focused.txt` (89 files, 1733 collected, 1732 passed, the 1 red PEER-of-F108)
+- reproduce on the unchanged code first :: `research/data/R-CL1245/plants_on_head_f2a88e055.txt` (19 plants failed and 5 twins passed on f2a88e055)
+- walk it on the AST, not on a string :: `research/data/R-CL1245/breaktest_checks.txt` (an ast walk of adaptive_apex/, scripts/, tools/ and tests/: one evidence expiry caller, adaptive_apex/runtime/pipeline.py:1595; the other `.expire(` at pipeline.py:1564 and tests/test_k3_anti_vacuity_probe.py:333 are the approval ledger's; the only non-test `expires_at=` writer is the ledger itself)

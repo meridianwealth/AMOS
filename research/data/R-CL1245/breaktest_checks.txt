@@ -1,0 +1,24 @@
+world: 10710 cases (3 expiry forms x 105 offsets x 17 placements x 2 as_of forms); built wrong 0; HEAD text rule wrong 5284
+obvious fix (gate reader) on '2026-07-02': -3600 s from 00:00 UTC
+obvious fix (gate reader) on '2026-07-02T00:00:00': -3600 s from 00:00 UTC
+obvious fix (gate reader) on '2026-12-02': +0 s from 00:00 UTC
+obvious fix (gate reader) on '2026-12-02T00:00:00': +0 s from 00:00 UTC
+ast: 18 call sites
+   adaptive_apex/runtime/evidence_ledger.py:252 expires_at=
+   adaptive_apex/runtime/pipeline.py:1564 .expire(
+   adaptive_apex/runtime/pipeline.py:1595 .expire(
+   tests/test_cl1245_evidence_expiry_instants.py:104 .expire(
+   tests/test_cl1245_evidence_expiry_instants.py:116 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:172 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:173 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:174 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:175 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:187 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:188 .expire(
+   tests/test_cl1245_evidence_expiry_instants.py:36 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:44 .expire(
+   tests/test_cl1245_evidence_expiry_instants.py:70 expires_at=
+   tests/test_cl1245_evidence_expiry_instants.py:90 .expire(
+   tests/test_k1_anti_vacuity_probe.py:279 expires_at=
+   tests/test_k1_anti_vacuity_probe.py:282 .expire(
+   tests/test_k3_anti_vacuity_probe.py:333 .expire(
