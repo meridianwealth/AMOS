@@ -1,0 +1,1 @@
+test_cl731_loop_reach::test_plant_no_standing_loop_reaches_the_close_machinery RED on HEAD 46109f7d7 (archive copy, 2026-12-25): AssertionError ('alerts', ['adaptive_apex/governance/release.py']) - same reason as on the build; not this build's

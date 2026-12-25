@@ -77,6 +77,8 @@ HELD = REPO / "data" / "forward" / "fills_unattributed.jsonl"
 REAL = REPO / "data" / "forward" / "telemetry.jsonl"
 #: The capture's run records — the venue's watermark (F72 / CL-227).
 RUNS = REPO / "data" / "forward" / "fill_capture_runs.jsonl"
+#: The receipts chain the held fills are attested on (MX-07; F315 / CL-1368).
+CHAIN = REPO / "data" / "receipts" / "chain.jsonl"
 
 MEASURED, UNMEASURED = "MEASURED", "UNMEASURED"
 
@@ -203,12 +205,50 @@ def attributed_fill_rows(venue: str, *, real: Optional[Sequence[dict]] = None) -
                if str(r.get("source", "")).lower().startswith(f"{venue} fill "))
 
 
+def _attestation(venue: str, chain: str, held: Sequence[dict]) -> dict:
+    """What the chain attests of `venue`'s held fills (F315 / CL-1368):
+    {"refuse": reason} on a contradiction, else {"says": disclosure}."""
+    from adaptive_apex.reporting import receipts
+    rec = receipts.reconcile_fills(chain, held)
+    n = len(rec["by_fill"])
+    if not rec["attestable"]:
+        return {"says": (f"held fills UNATTESTED: the receipts chain reads "
+                         f"{rec['posture']} ({rec['reason']}), so no receipt "
+                         "attests any fill")}
+    pre = f"{venue}/"
+    orphaned = [k for k in rec["orphaned"] if k.startswith(pre)]
+    bad = []
+    if rec["drifted"]:
+        bad.append("held fill(s) their receipts contradict: " + "; ".join(
+            f"{k} " + ", ".join(f"{f} receipted {a!r}, held {b!r}"
+                                for f, (a, b) in sorted(d.items()))
+            for k, d in sorted(rec["drifted"].items())))
+    if orphaned:
+        bad.append("receipted fill(s) with no held fill (the store lost them "
+                   "after they were receipted): " + ", ".join(orphaned))
+    if rec["conflicting"]:
+        bad.append("fill id(s) held twice with different payloads (a conflict, "
+                   "never resolved by picking one): " + ", ".join(rec["conflicting"]))
+    if bad:
+        return {"refuse": ("the held fills are not what was receipted, so the "
+                           "book cannot be priced from them (F315 / CL-1368, "
+                           "receipts.reconcile_fills): " + " | ".join(bad))}
+    says = f"{len(rec['attested'])} of {n} held fills attested on the receipts chain"
+    if rec["unreceipted"]:
+        says += f", {len(rec['unreceipted'])} not yet receipted"
+    if rec["unattested_fields"]:
+        says += (" (receipts written before CL-1368 do not attest "
+                 + ", ".join(rec["unattested_fields"]) + ")")
+    return {"says": says}
+
+
 def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
               marks: Optional[Mapping[str, float]] = None,
               fx_to_gbp: Optional[Mapping[str, float]] = None,
               framework_path=None,
               runs: Optional[Sequence[dict]] = None,
-              backfills: Optional[Sequence[dict]] = None) -> BookReading:
+              backfills: Optional[Sequence[dict]] = None,
+              chain=None) -> BookReading:
     """The venue's book drawdown on `as_of`, or the reason there is none.
 
     `fills`, `runs` and `backfills` are the stores, injectable; with none
@@ -219,7 +259,18 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
 
     F79 / CL-1350: each fill's `price` is divided by the row's
     `price_units_per_money_unit` before it is booked, and `marks` are read in
-    the SAME unit as the symbol's fills (a pence mark for a pence line)."""
+    the SAME unit as the symbol's fills (a pence mark for a pence line).
+
+    F315 / CL-1368: the held fills are crossed against their receipts on the
+    chain (`receipts.reconcile_fills`) — the live chain when the live store
+    is read, `chain` when one is supplied, none for injected fills without
+    one (a scenario's fills have no chain). A fill its receipt CONTRADICTS, a
+    receipted fill the store no longer holds, or one id held twice with two
+    payloads refuses the reading by name: the store is not what was
+    receipted, so its drawdown is nobody's. A fill not yet receipted is
+    priced (the capture writes before the backfill runs) and a chain that
+    does not verify attests nothing; both are said in `why`, neither
+    refuses (the chain's own posture pages through CL-405)."""
     cov = None
 
     def none(why: str, n: int = 0, cover: Optional[str] = None) -> BookReading:
@@ -238,6 +289,17 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
                         "economics only in a source sentence: the book cannot "
                         "be priced without parsing prose")
     allf = venue_fills(venue) if fills is None else list(fills)
+    if chain is None and fills is None:
+        chain = CHAIN
+    attest = None
+    if chain is not None:
+        # every held row of this venue, before de-duplication: a second row
+        # under one id with another payload is the conflict to catch
+        scope = ([r for r in _rows(HELD) if str(r.get("venue", "")).lower() == venue]
+                 if fills is None else list(fills))
+        attest = _attestation(venue, str(chain), scope)
+        if attest.get("refuse"):
+            return none(attest["refuse"], len(allf))
     if runs is None:
         # F72 / CL-530: the voids applied, so a refuted OK run covers nothing
         runs = read_runs(RUNS) if fills is None else []
@@ -327,7 +389,8 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
         venue, as_of, MEASURED,
         (f"bankroll {lim.capital_gbp:,.0f} + P&L of {len(post)} fills since "
          f"the grant {grant}; {dd.baselines}; capture covers to "
-         f"{cov.covered_at or cover} ({cov.source})"),
+         f"{cov.covered_at or cover} ({cov.source})"
+         + (f"; {attest['says']}" if attest else "")),
         round(dd.since_grant, 6), round(dd.since_inception, 6),
         round(dd.current, 2), round(dd.grant_peak, 2), len(post), cover,
         covered_at=cov.covered_at, coverage_source=cov.source)

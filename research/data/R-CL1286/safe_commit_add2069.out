@@ -1,0 +1,15 @@
+base: b70709017 (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 2164571d7, re-applied onto the line's a16abc03d on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over a16abc03d
+  MILESTONE_LEDGER.md  +35 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-x8tw2nec\ledger-rebased
+    bytes 13,642,600 -> 13,649,046, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/safe_commit_fold.out  +20 -0  from worktree
+    bytes 0 -> 1,412, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/verify_citations_2069.txt  +28 -0  from worktree
+    bytes 0 -> 1,020, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED d53c0315eff9cf67b71534ab26b8a81fec61a92c on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to d53c0315e
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree research/data/R-CL1286/safe_commit_fold.out: CREATED
+  shared tree research/data/R-CL1286/verify_citations_2069.txt: CREATED

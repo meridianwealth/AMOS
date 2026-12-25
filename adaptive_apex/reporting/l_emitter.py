@@ -2609,29 +2609,67 @@ def _schedules(root: str) -> list:
     return []
 
 
+def _whole_jsonl(path: str) -> list:
+    """Every parseable row of a JSON-lines store, a torn tail skipped
+    (CL-672); [] when the store is absent. For a reader that must see the
+    whole store, not `_tail_jsonl`'s last 200 kB (CL-1368)."""
+    out = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in _jsonl_rows.lines(fh):
+                if line.strip():
+                    try:
+                        out.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        continue
+    except OSError:
+        return []
+    return out
+
+
 def _fills(root: str) -> Optional[list]:
     rows = _tail_jsonl(os.path.join(
         root, "data/forward/fills_unattributed.jsonl"), n=50)
     if rows is None:
         return None
     out = []
+    # F315 / CL-1368: a receipt is shown as attestation only where the chain
+    # verifies AND the receipt agrees with the row printed beside it. Read
+    # against the WHOLE held store (the tail alone would read every older
+    # receipt as orphaned); the panel shows only its tail.
+    rec = receipts.reconcile_fills(
+        receipts.chain_path(root),
+        _whole_jsonl(os.path.join(root, "data/forward/fills_unattributed.jsonl")))
     for f in rows:
         ts = f.get("executed_at")
         try:
             day = time.strftime("%Y-%m-%d", time.localtime(float(ts)))
         except (TypeError, ValueError):
             day = str(f.get("captured_on", "?"))
-        rc = receipts.find(receipts.chain_path(root), kind="fill",
-                           key="fill_id", value=f.get("fill_id"))
-        if rc is not None:
+        key = receipts.fill_key(f)
+        state = rec["by_fill"].get(key)
+        rc = rec["receipt_of"].get(key)
+        vid = f"venue id {f.get('fill_id')}"
+        if not rec["attestable"]:
+            rcp = (f"UNATTESTED — the receipts chain reads {rec['posture']} "
+                   f"({rec['reason']}); no receipt is shown on it; {vid}")
+        elif state == receipts.ATTESTED and rc is not None:
             # Phase A of MX-07: chained, signature layer not yet ruled —
             # unsigned is stated, never implied away (R-G03).
             rcp = (receipts.receipt_id(rc)
-                   + f" (chained seq {rc['seq']}, unsigned — MX-07 "
-                     f"phase A); venue id {f.get('fill_id')}")
+                   + f" (chained seq {rc['seq']}, attested against this row, "
+                     f"unsigned — MX-07 phase A); {vid}")
+        elif state == receipts.DRIFTED and rc is not None:
+            said = ", ".join(f"{k} {a!r} (row shows {b!r})"
+                             for k, (a, b) in sorted(rec["drifted"][key].items()))
+            rcp = (f"CONTRADICTED — receipt {receipts.receipt_id(rc)} says {said}: "
+                   f"this row is not what was receipted (CL-1368); {vid}")
+        elif state == receipts.CONFLICT:
+            rcp = (f"CONFLICT — the store holds this id twice with different "
+                   f"payloads; neither is attested (CL-1368); {vid}")
         else:
             rcp = ("none — not yet chained (MX-07 phase A backfill "
-                   f"pending); venue id {f.get('fill_id')}")
+                   f"pending); {vid}")
         out.append({"t": day,
                     "sym": _VENUE_SYM.get(f.get("symbol"),
                                           str(f.get("symbol"))),

@@ -179,3 +179,23 @@ def test_generative_chain_grows_valid_under_random_events(tmp_path):
     v = receipts.verify(path)
     assert v == {"posture": receipts.VALID, "rows": N, "bad_seq": None,
                  "reason": "chain verifies end to end"}
+
+
+def test_r_g03_invariant_6_every_fill_receipt_cites_a_held_fill(tmp_path):
+    """R-G03's invariant 6, as R-G03 states it: "every receipt's cited event
+    exists in its source store (the lie catch)". Added 2026-12-24 (F315 /
+    CL-1368) beside `test_invariant_6_append_refuses_broken_chain`, which
+    tests append refusal under that number and is kept as it stands. A fill
+    receipt whose held fill is gone is ORPHANED, and its twin, the same
+    chain over the whole store, has none."""
+    path = str(tmp_path / "chain.jsonl")
+    held = [{"fill_id": f"F{i}", "venue": "kraken", "symbol": "XXBTZUSD",
+             "side": "buy", "quantity": 1, "price": 2 + i, "fee": 0.1}
+            for i in range(3)]
+    for f in held:
+        receipts.append(path, t="2026-09-16", kind="fill",
+                        event=receipts.fill_event(f))
+    whole = receipts.reconcile_fills(path, held)
+    assert whole["orphaned"] == [] and len(whole["attested"]) == 3
+    lie = receipts.reconcile_fills(path, held[:2])
+    assert lie["orphaned"] == ["kraken/F2"]

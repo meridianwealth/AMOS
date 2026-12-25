@@ -1,0 +1,10 @@
+posture VALID held 14 keys 14
+attested 14 
+unreceipted 0 []
+conflicting 0 []
+orphaned 0 []
+unattested_fields 3 ['executed_at', 'price_units_per_money_unit', 'quote_ccy']
+drifted {}
+{'ATTESTED': 14}
+kraken {'says': '14 of 14 held fills attested on the receipts chain (receipts written before CL-1368 do not attest executed_at, price_units_per_money_unit, quote_ccy)'}
+ibkr {'says': '0 of 0 held fills attested on the receipts chain'}

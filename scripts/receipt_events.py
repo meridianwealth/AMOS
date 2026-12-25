@@ -188,18 +188,20 @@ def _run(root: str) -> dict:
                 "reason": state["reason"]}
 
     chained = 0
-    for f in _rows(os.path.join(root, "data/forward/fills_unattributed.jsonl")):
+    held = _rows(os.path.join(root, "data/forward/fills_unattributed.jsonl"))
+    # F315 / CL-1368: read the chain against the held store BEFORE receipting.
+    # A held fill whose receipt it contradicts (DRIFTED) or whose key two held
+    # rows dispute (CONFLICT) is never receipted again: a second receipt
+    # would launder the edit. Keyed by (venue, fill_id): a fill id is the
+    # venue's, so another venue's fill reusing one gets its own receipt.
+    before = receipts.reconcile_fills(path, held)
+    refused = set(before["drifted"]) | set(before["conflicting"])
+    for f in held:
         fid = f.get("fill_id")
-        if fid:
+        if fid and receipts.fill_key(f) not in refused:
             _row, new = receipts.append_once(
                 path, t=_fill_day(f), kind="fill", key="fill_id",
-                event={"fill_id": fid,
-                       "venue": f.get("venue"),
-                       "symbol": f.get("symbol"),
-                       "side": f.get("side"),
-                       "quantity": str(f.get("quantity")),
-                       "price": str(f.get("price")),
-                       "fee": str(f.get("fee"))})
+                match_keys=("venue",), event=receipts.fill_event(f))
             chained += new
 
     for l in _rows(os.path.join(root, "data/forward/lessons.jsonl")):
@@ -235,8 +237,15 @@ def _run(root: str) -> dict:
         chained += new
 
     final = receipts.verify(path)
+    rec = receipts.reconcile_fills(path, held)
     return {"chained": chained, "posture": final["posture"],
-            "rows": final["rows"]}
+            "rows": final["rows"],
+            # CL-1368: what the chain says of the held store after this pass
+            "fills": {"attested": len(rec["attested"]),
+                      "unreceipted": rec["unreceipted"],
+                      "drifted": sorted(rec["drifted"]),
+                      "conflicting": rec["conflicting"],
+                      "orphaned": rec["orphaned"]}}
 
 
 if __name__ == "__main__":

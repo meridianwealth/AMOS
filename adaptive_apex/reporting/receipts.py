@@ -565,9 +565,16 @@ def append(path: str, *, t: str, kind: str, event: dict) -> dict:
 
 
 def append_once(path: str, *, t: str, kind: str, event: dict,
-                key: str) -> Tuple[dict, bool]:
+                key: str, match_keys: Tuple[str, ...] = ()) -> Tuple[dict, bool]:
     """(row, appended): the receipt of the event whose `event[key]` this
     one carries, appending it only if no receipt of that `kind` holds it.
+
+    `match_keys` (F315 / CL-1368) are further event fields the found receipt
+    must share: fills pass ("venue",), so a fill of another venue reusing an
+    id gets its own receipt. The row returned for a FOUND receipt is the
+    receipt as written; whether it still agrees with the event is the
+    caller's to compare (`reconcile_fills` for fills) — a receipt is never
+    rewritten to follow its source.
 
     The find and the append run under ONE hold of the chain's lock, so two
     writers receipting the same event cannot both find it absent (CL-393:
@@ -585,7 +592,8 @@ def append_once(path: str, *, t: str, kind: str, event: dict,
             raise ValueError(
                 f"receipts chain is {state['posture']} ({state['reason']}) — "
                 "refusing to append; repair is an operator act")
-        hit = find(path, kind=kind, key=key, value=event[key])
+        hit = find(path, kind=kind, key=key, value=event[key],
+                   match={k: event.get(k) for k in match_keys})
         if hit is not None:
             return hit, False
         return _append_locked(path, t=t, kind=kind, event=event), True
@@ -631,12 +639,136 @@ def receipt_id(row: dict) -> str:
     return "rcp:" + row["hash"][:12]
 
 
-def find(path: str, *, kind: str, key: str, value) -> Optional[dict]:
+def find(path: str, *, kind: str, key: str, value,
+         match: Optional[dict] = None) -> Optional[dict]:
     """First receipt whose event[key] == value, or None. Linear scan —
-    honest at the estate's current scale; an index is a later act."""
+    honest at the estate's current scale; an index is a later act.
+
+    `match` (F315 / CL-1368) narrows the find by further event fields: a
+    venue's fill ids are the VENUE's, so a fill is found by (venue, fill_id),
+    never by the id alone. `find` does NOT verify the chain: a caller that
+    shows a receipt as attestation reads `verify` (or `reconcile_fills`)."""
     rows, _ = _read_rows(path)
     for r in rows:
-        if r.get("kind") == kind and isinstance(r.get("event"), dict) \
-                and r["event"].get(key) == value:
+        ev = r.get("event")
+        if r.get("kind") == kind and isinstance(ev, dict) \
+                and ev.get(key) == value \
+                and all(ev.get(k) == v for k, v in (match or {}).items()):
             return r
     return None
+
+
+# ------------------------------------------- the fill a receipt attests (CL-1368)
+#: The fields a fill receipt has carried since CR-017 (the 14 receipts on the
+#: live chain carry exactly these).
+FILL_FIELDS = ("fill_id", "venue", "symbol", "side", "quantity", "price", "fee")
+#: The further fields the venue book reads off a held fill — its time, its
+#: quote currency and its price unit (`testing/venue_book.py` `_day`,
+#: `_quote`, `_price_unit`). Receipted from F315 / CL-1368 on; a receipt
+#: written before carries none of them, and attests only what it carries.
+FILL_BOOK_FIELDS = ("executed_at", "quote_ccy", "price_units_per_money_unit")
+#: The word a receipt records for a field the held row does not carry, so
+#: that ADDING the field to the row later is a contradiction, not a silence
+#: (a price unit added after receipting moves the book 100x).
+ABSENT = "<absent>"
+
+ATTESTED, DRIFTED, UNRECEIPTED, CONFLICT = (
+    "ATTESTED", "DRIFTED", "UNRECEIPTED", "CONFLICT")
+UNATTESTED = "UNATTESTED"
+
+
+def fill_event(f: dict) -> dict:
+    """The receipt payload of one held fill — the one definition the backfill
+    writes and `reconcile_fills` compares against. The economic fields keep
+    their CR-017 form (`str(...)` of quantity, price, fee), so a receipt
+    written before this fold reconciles field for field."""
+    ev = {"fill_id": f.get("fill_id"), "venue": f.get("venue"),
+          "symbol": f.get("symbol"), "side": f.get("side"),
+          "quantity": str(f.get("quantity")), "price": str(f.get("price")),
+          "fee": str(f.get("fee"))}
+    for k in FILL_BOOK_FIELDS:
+        ev[k] = str(f[k]) if k in f else ABSENT
+    return ev
+
+
+def fill_key(ev: dict) -> str:
+    """`venue/fill_id`, the venue lower-cased as the book reads it."""
+    return f"{str(ev.get('venue') or '').lower()}/{ev.get('fill_id')}"
+
+
+def reconcile_fills(path: str, held) -> dict:
+    """Cross the chain's fill receipts against the held fills they attest —
+    R-G03's invariant 6, built (F315 / CL-1368).
+
+    Every held fill (with a `fill_id`) is, by (venue, fill_id):
+      ATTESTED     a receipt carries it, and every field the receipt carries
+                   equals the held row's (`fill_event` form);
+      DRIFTED      receipts carry the key and none of them agrees: the row
+                   changed after it was receipted — `drifted[key]` names each
+                   field as {field: [receipt, held]};
+      UNRECEIPTED  no receipt yet: the capture held it after the last
+                   backfill. The venue's word, unattested — not a fault;
+      CONFLICT     two held rows carry the key with different payloads (OMS11:
+                   one execution id, two payloads, quarantines).
+    and every fill receipt whose key no held row carries is ORPHANED: the lie
+    catch, "a receipt citing a fill absent from the fills store is a
+    violation" (R-G03's 'Lie' break-test) — a held fill deleted after it was
+    receipted.
+
+    A chain that does not verify attests NOTHING: `attestable` is False,
+    every held fill reads UNATTESTED, and no drift or orphan is computed from
+    rows nobody may trust. `unattested_fields` names the fields the book reads
+    that some matching receipt does not carry (a receipt written before this
+    fold), so a reading says what it does not attest. Reads only."""
+    state = verify(path)
+    held_rows = [f for f in (held or []) if isinstance(f, dict) and f.get("fill_id")]
+    out = {"posture": state["posture"], "reason": state.get("reason"),
+           "attestable": state["posture"] in (EMPTY, VALID),
+           "by_fill": {}, "attested": [], "drifted": {}, "unreceipted": [],
+           "conflicting": [], "orphaned": [], "unattested_fields": [],
+           "receipt_of": {}}
+    if not out["attestable"]:
+        for f in held_rows:
+            out["by_fill"][fill_key(f)] = UNATTESTED
+        return out
+    rows, _ = _read_rows(path)
+    by_key: dict = {}
+    for r in rows:
+        ev = r.get("event")
+        if r.get("kind") == "fill" and isinstance(ev, dict) and ev.get("fill_id"):
+            by_key.setdefault(fill_key(ev), []).append(r)
+    payloads: dict = {}
+    for f in held_rows:
+        payloads.setdefault(fill_key(f), []).append(fill_event(f))
+    unattested = set()
+    for key in sorted(payloads):
+        evs = payloads[key]
+        if any(e != evs[0] for e in evs[1:]):
+            out["by_fill"][key] = CONFLICT
+            out["conflicting"].append(key)
+            continue
+        ev = evs[0]
+        recs = by_key.get(key) or []
+        if not recs:
+            out["by_fill"][key] = UNRECEIPTED
+            out["unreceipted"].append(key)
+            continue
+        diffs = []
+        for r in recs:
+            carried = r["event"]
+            d = {k: [carried[k], ev.get(k)] for k in carried
+                 if k in ev and carried[k] != ev[k]}
+            if not d:
+                out["by_fill"][key] = ATTESTED
+                out["attested"].append(key)
+                out["receipt_of"][key] = r
+                unattested |= {k for k in FILL_BOOK_FIELDS if k not in carried}
+                break
+            diffs.append(d)
+        else:
+            out["by_fill"][key] = DRIFTED
+            out["drifted"][key] = diffs[0]
+            out["receipt_of"][key] = recs[0]
+    out["orphaned"] = sorted(k for k in by_key if k not in payloads)
+    out["unattested_fields"] = sorted(unattested)
+    return out
