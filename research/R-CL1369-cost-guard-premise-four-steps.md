@@ -5,7 +5,7 @@ Session A15, worktree wt-A15, 2026-12-25. Dispatched from batch B-2026-12-24a
 Row CL-1369 (vault `05-build/open-items.md` line 1964), cluster F316-COST-GUARD-PREMISE-STALE.
 No ruling on the board's record for CL-1369 (dispatcher, read 2026-12-25).
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 **Simulation leg:** scripts/mc_cl1369_cost_premise.py (written at step 4, after its pre-registration)
 
@@ -176,3 +176,62 @@ hazard, and is the cure removal or making it run (O1, O5, O7)? (ii) should a cro
 refuse or report, and what does a check that fires on every event do to the people reading it (O2,
 O7's declaration)? (iii) does the venue publish the same fee for BTC/GBP and BTC/USD, and a fee for
 the GBP/USD conversion (O3, O4, the route evidence for addendum 1654)?
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-12-25 by a research leg of this session (PDFs through the r.jina.ai text proxy, public
+paper URLs only, no project data sent). Each quote is what the extractor returned as exact words;
+`tools/refetch_check.py` and `tools/verify_claims.py` are run on this note before its results land
+(addendum 1809). Grade first: **A** peer-reviewed and replicated, or a primary regulatory finding of
+fact; **B** practitioner, self-published, the seller named; **C** marketing or anecdote; **E** worth
+pre-registering.
+
+### 2.1 At the breaks of O1, O5, O7: a disabled or unreachable control
+
+| Grade | Source | Quote | Scope, and what it bears on |
+|---|---|---|---|
+| A | SEC, Order In the Matter of Knight Capital Americas LLC, Release No. 34-70694, 16 Oct 2013, https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf | "Despite the lack of use, the Power Peg functionality remained present and callable"; "The new RLP code also repurposed a flag that was formerly used to activate the Power Peg code."; "Knight did not design these types of messages to be system alerts"; "Having a procedure that integrated the BNET Reject messages into Knight's monitoring of its systems" | One firm, US equities routing, dead EXECUTABLE code reactivated by a flag. It faults the missing retest and the warning nobody routed, and does not order the code deleted. Bears on O1 (a flag that reads as a control and changes nothing is the Power Peg shape inverted) and O7 (a disagreement signal must be routed where it is read). Analogy, not a measurement of a consistency check. |
+| B | Sculley et al. (Google), "Hidden Technical Debt in Machine Learning Systems", NeurIPS 2015, https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf (Google sells ML infrastructure, Google Cloud; a position paper, not a replicated measurement) | "it is often beneficial to periodically re-examine each experimental branch to see what can be ripped out."; "It should be possible to detect unused or redundant settings."; "It should be easy to automatically assert and verify basic facts about the configuration"; "Thus if a model updates on new data, the old manually set threshold may be invalid." | ML production code; principle. ARGUES THE OTHER WAY for O7 against O5: it favours removing dead paths. It also supports asserting configuration facts automatically, which is O7's mechanism, and names the hand-set value that goes stale under a changed system, which is CL-1369 exactly. |
+
+### 2.2 At the breaks of O2 and O7's declaration: refuse, or report?
+
+| Grade | Source | Quote | Scope, and what it bears on |
+|---|---|---|---|
+| A | Drew BJ et al., "Insights into the Problem of Alarm Fatigue with Physiologic Monitor Devices", PLoS ONE 9(10): e110274, 2014, https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110274 (peer-reviewed measurement; graded A as peer-reviewed, no replication fetched, so it shapes rather than decides) | "A total of 2,558,760 unique alarms occurred in the 31-day study period."; "88.8% of the 12,671 annotated arrhythmia alarms were false positives." | 461 patients, 5 ICUs, UCSF, March 2013. Against any check that fires on every event: O2 fires on every current USD-pair decision (M1). Analogy to software checks. |
+| B | Beyer et al. (eds.), Site Reliability Engineering, "Monitoring Distributed Systems", Google/O'Reilly 2016, https://sre.google/sre-book/monitoring-distributed-systems/ (Google sells cloud and SRE services) | "Every page should be actionable."; "When pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts" | Paging of on-call staff. Against O2; for O7 firing only on an UNDECLARED disagreement. |
+| B | Breck, Polyzotis, Roy, Whang, Zinkevich (Google), "Data Validation for Machine Learning", SysML 2019, https://mlsys.org/Conferences/2019/doc/2019/167.pdf (industrial report; Google sells TFX-based cloud ML) | "Any disagreement is flagged as an anomaly and triggers an alert to the on-call for further investigation."; "on-calls tend to ignore alerts that are either spammy or not actionable." | TFX, two data paths compared by key-join. The two-path disagreement ALERTS; the fetched text does not say it blocks. For O7 over O2. Its schema stays "manually curated" and checked against the data, not derived: against O3/O5's "derive one from the other". |
+| B | Breck, Cai, Nielsen, Salib, Sculley (Google), "The ML Test Score", IEEE BigData 2017, https://research.google.com/pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf (Google practitioner rubric) | "careful tuning of alerting thresholds is needed to achieve a useful balance"; "Every model specification undergoes a code review and is checked in to a repository" | ML pipelines. Configuration under review in the repository: O7 lives in the suite, where every schedule and config change already passes. |
+| B | Google SRE Workbook, "Canarying Releases", 2018, https://sre.google/workbook/canarying-releases/ (same seller) | "identify good releases without false positives" | Release rollout; no "shadow" or "report-only" wording. Shapes only: over-strict criteria produce false positives. |
+
+### 2.3 At the breaks of O3 and O4: what the venue publishes (route evidence for addendum 1654)
+
+| Grade | Source | Quote | Scope |
+|---|---|---|---|
+| B | Kraken Pro fees, https://www.kraken.com/pro/fees (Kraken sells trading) | "\| 1 \| $0+ \| $0+ \| — \| 0.40% \| 0.80% \| 0.02% \| 0.05% \|"; "Symmetric maker and taker fees for FX, stablecoin-base and pegged-token pairs"; FX Tier 1 "\| 1 \| $0+ \| 0.20% \| 0.20% \| USDT/USD - TBTC/BTC \|" | Tier 1 spot 40 maker / 80 taker per side, FX 20 per side. Keyed by volume tier, not by quote currency; no page says BTC/GBP and BTC/USD are the same in words (an inference). Agrees with M4's fills (80 taker, 40 maker on BTC/GBP; 20 on USDT/USD) and with `KRAKEN_FX_PAIR_TAKER_BPS = 20.0`. |
+| B | Kraken blog, "EUR, GBP, USD and more: FX trading is going live on Kraken", 11 Mar 2020, https://blog.kraken.com/news/eur-gbp-usd-and-more-fx-trading-is-going-live-on-kraken | "Our stablecoin fee schedule will apply for these trading pairs." | GBPUSD among the nine FX pairs; a 2020 launch note. |
+| B | Kraken support, "How are fee conversion rates calculated?", https://support.kraken.com/articles/216784328-how-are-fee-conversion-rates-calculated- | "using spot prices on Kraken"; "Spot is taken as the mid-point of bid and ask." | Volume counting only; not a fee. |
+| B | Kraken support, "How do stablecoin/FX fees work?", https://support.kraken.com/gb/articles/360039299431 | "incur an identical fee regardless of whether the order is a maker or taker." | No rate for GBP/USD on the page. |
+
+### 2.4 NOT USED (full text not reached, or not reviewed)
+
+- NOT USED: Sendelbach & Funk 2013, AACN Advanced Critical Care 24(4):378, https://aacnjournals.org/aacnacconline/article/24/4/378/16116/Alarm-Fatigue-A-Patient-Safety-Concern (403; abstract only).
+- NOT USED: Cvach 2012, Biomed Instrum Technol, https://typeset.io/pdf/monitor-alarm-fatigue-an-integrative-review-4jyt4oz7s0.pdf (CAPTCHA; abstract only).
+- NOT USED: Joint Commission Sentinel Event Alert 50 (403).
+- NOT USED: Yin et al., SOSP 2011, doi 10.1145/2043556.2043572 (found by search; full text not reached).
+- E: Liu et al., "Rethinking Software Misconfigurations in the Real World", arXiv:2412.11121v1, 2024, https://arxiv.org/html/2412.11121v1 (unreviewed preprint): constraints between options "are often ignored by user manuals, thus resulting multi-configuration errors." Its figures came back paraphrased and are not used.
+
+### 2.5 What step 2 gives step 3
+
+- **Refuse or report (O2):** every source that speaks to it (Drew A; SRE, Breck 2019 B) points to
+  report, and to firing only when actionable. O2 would fire on every current USD-pair decision. Dropped.
+- **Remove or run (O1, O5, O7):** Sculley (B) argues REMOVE for dead paths. Knight (A) faults the
+  untested flag and the unrouted signal, and keeps no view on deletion. A flag that reads as a control
+  and changes nothing (O1) is the defect both describe. O5 removes the one detector of R-002's shape;
+  O7 makes it run where the change passes (the repository, per Breck 2017) and asserts the
+  configuration fact automatically (Sculley).
+- **The route (O3, O4):** the venue's Tier 1 is 80 taker / 40 maker per side regardless of quote
+  currency by inference, and 20 per side for FX. So the scalar's 160 is the BTC/GBP taker round trip,
+  and the registry's 180 is BTC/USD bought from GBP. Both are true of their own route. This is route
+  evidence for addendum 1654's open ruling, not a choice this note makes.
+- **No source measures** how often a duplicated parameter drifts; that is ours (M1: once in 12 months
+  of registry history, silently).
