@@ -318,3 +318,16 @@ plants, 200 paths a cell, materiality and the fixed seeds 7 and 11 are those of 
 fresh seed is the run day. Run 1's results stand on the record as found and are not re-scored. No input decides, so no deciding-input line is declared and the record carries no deciding key.
 
 The gate stays `scripts/mc_cl1239_forward_exit.py`, edited in its own commit after this one.
+
+## 7. Step 4 results — run 2, against pre-registration 2, recorded as found
+
+Run against pre-registration 2 at 031c7466 with the gate at 95a92a05, record
+`artifacts/mc_cl1239_forward_exit_run2.json` (seeds 7, 11, 20261225). Identical to run 1 cell for cell, as the
+rename-only change predicts: **RED on I3 alone on every seed; all three plants RED; I1, I2, I4 GREEN.** I3
+(ABSENT on Sharpe -2 at 252, bar 0.162) 0.095 / 0.080 / 0.130; I4 no-decay maximum 0.080 / 0.095 / 0.075; the
+fixed fall margin's no-decay maximum 0.51 / 0.48 / 0.53; the forced verdict retires genuine Sharpe 1 at two
+months 0.335 / 0.295 / 0.335.
+
+**Agreement:** as section 5: the legs agree no single-strategy test decides inside the Stage 1 horizon and a
+forced verdict is the wrong exit; they disagree only on the sequential reading's pre-registered power bar (I3),
+so it ships as a record. **Recommendation unchanged: O3′, the two-month horizon PROVISIONAL.**
