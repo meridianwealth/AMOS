@@ -1,0 +1,602 @@
+{
+ "version": 1,
+ "note": "research/R-CL1369-cost-guard-premise-four-steps.md",
+ "claims": [
+  {
+   "key": "020d7f95bfdeb094",
+   "claim": "O3, O4, O5: not this row's (R-COV-9, the route ruling, the detector's removal).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "option scoping only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "07a3ca335a0ce1d5",
+   "claim": "A2 misses the account-record changes).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Simulation result only in research note",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "0be5306ddd24b66d",
+   "claim": "So A0's red at commit 3 is a red carried from commit 2, not a detection of the account-record change.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1369_cost_premise.py",
+   "why": "commit2 scalar 160 vs D0 80 already red",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "0e48e19619df09f1",
+   "claim": "Breck 2019, the two-path disagreement alerts rather than blocks), and the simulation (A3 zeros;",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Only research note supports Breck and arm results",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "132fa4d834a71b5e",
+   "claim": "Sources: SRE and Breck 2019 (B), \"on-calls tend to ignore alerts that are either spammy or not actionable.\"",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "citation quoted in research note only",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "1dfb1c439b0ddf38",
+   "claim": "So the detector must resolve where EVERY input to the resolution is already in force, whatever record carries its date: at an open end past all of them.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "design reasoning only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "1f5d4a2e092b90a4",
+   "claim": "A declaration matches only its exact (pair, verdict, scalar, registry figure): when either side moves, it no longer matches and the test is red again.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "proposed rule, not built",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "1ff098eb18ec95fe",
+   "claim": "Reported, deciding nothing. A4 (wire and refuse) would refuse 18,270 decision-days across the plain histories, and is itself noisy (M2 = 306) and blind to stale declarations (M3 = 141).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A4 M5 18270, M2 306, M3 141",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "209a046908eb438a",
+   "claim": "The open end is a date, chosen a priori: it is past every dated record in the registry and the account records, and it reads no clock (S8).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "proposed open-end date, nothing built",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "30a838f84933852a",
+   "claim": "Agreement: the three legs agree that a stale premise must be detected at the current state and not at a fixed date: our stores (M1, M2: the premise false since 2026-10-26 and the suite green), the sources (Sculley, \"It should be easy to aut",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Only research note names these sources and legs",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "3266964e7fc9bb44",
+   "claim": "arm: A3 RA (open end, declarations); M1 missed: 0; M2 noise: 0; M3 stale missed: 0; M4 unpriced silent: 0; M5 refused days: -; misses on an account-record change: 0",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A3 all zeros",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "3ae2a2a71464b97e",
+   "claim": "A corrected model of A0 would be a new pre-registration and a new run, with its own commits.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "scripts/mc_cl1369_cost_premise.py",
+   "why": "future-procedure statement; nothing to check",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "3fa531cc49900772",
+   "claim": "The 20 bps is added by adaptive_apex/execution/account_conversion.py ACCOUNTS[(\"kraken\", \"retail_spot\")], an account record dated recorded_at=IBKR_ACCOUNT_RECORDED (\"The day this record entered the estate (2026-10-26, F93's build).\").",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/account_conversion.py",
+   "why": "Kraken retail_spot record, recorded_at 2026-10-26, 20 bps constant",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "42c009e3332b05d8",
+   "claim": "The ask, one question: R-CL1369-1, adopt RA (the suite premise detector, the dated corrections, the guard left inactive), with the step 4 failure on the status-quo clause stated? The route evidence (M4, 2.3) goes into addendum 1654's open B",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Ask wording only in note; commit confirms ruling goes",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "4a98284ffbafe117",
+   "claim": "arm: A1 activate as is; M1 missed: 1803; M2 noise: 0; M3 stale missed: 444; M4 unpriced silent: 750; M5 refused days: -; misses on an account-record change: 369",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A1 figures match",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "4f846c6e81575a02",
+   "claim": "The fix (e0d279d5, the gate alone, one line: A4 is red when a day of its pre-registered 30-day window is refused, as 4.3 states) was committed, and the gate was then run ONCE, unchanged, on seeds 1369, 20261225 and 7741.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fa735c2e2",
+   "why": "message states one run on three seeds; fix present",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "53875a69273a8e90",
+   "claim": "The model's A0 treated it as a firing.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1369_cost_premise.py",
+   "why": "A0 reads D0 relation, counts disagreement as red",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "53e5e395330919e6",
+   "claim": "P-STALE: PASS (the 160/180 declaration goes STALE when the schedule moves to 90, and the new 160/200 row is RED).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "stale 160/180, red 160/200, ok true",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "60d3a06a6337c11d",
+   "claim": "250 enumerated histories, each in three twins.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "histories 250; script iterates three twins",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "6974f1354ef731a0",
+   "claim": "T-AGREE: PASS (A3 quiet once the scalar moves to 180).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "T-AGREE A3_red false, ok true",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "6afa5ca582e3a560",
+   "claim": "That is the June conflict the real suite already knows about, and the real suite pins it as EXPECTED (test_rule_conflict_registry.py, the 2026-06-15 case asserts a conflict).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "tests/test_rule_conflict_registry.py",
+   "why": "June 2026-06-15 test asserts conflict 160 vs 80",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "6eb53065b7a97e93",
+   "claim": "Read while writing this: the pipeline's detect(identity, {}) gives every registered check an empty context, but strategy_active_not_available (config_resolution.py line 704) reads only the identity, so the cost guard is the only check the e",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/runtime/config_resolution.py",
+   "why": "Identity-only check; cost check needs context, inactive",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "7083e031f086c4f1",
+   "claim": "R-CL1369-1: adopt RA, and leave the guard inactive. The cost guard's stale premise is corrected by dated notes; a suite detector runs the existing guard at the open end for every Kraken route the registry prices or the venue edge can send, ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "recommendation unbuilt, ruling pending",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "78f59067afe45a46",
+   "claim": "O2 (activate and refuse): dropped by M1, M5 and every source in 2.2.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "option disposition only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "7a0d30fb3bbad6e3",
+   "claim": "O7 as stated in 1.2 runs the guard \"at the registry's OWN newest effective date\".",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "O7 quote appears only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "7d3bd4bc2c60233c",
+   "claim": "RULING R-CL1369-1: RA (recommended, with the A0 clause failure), or a corrected step 4 first.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Ruling text only in note",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "811ec4b385764f9e",
+   "claim": "arm: A4 wire and refuse (O2), reported; M1 missed: 282; M2 noise: 306; M3 stale missed: 141; M4 unpriced silent: 141; M5 refused days: 18,270; misses on an account-record change: 36",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A4 figures match incl. 18270",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "885dc1d021eca262",
+   "claim": "arm: A2 newest schedule date (RC); M1 missed: 433; M2 noise: 265; M3 stale missed: 148; M4 unpriced silent: 205; M5 refused days: -; misses on an account-record change: 171",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A2 figures match",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "8b58252eba47a78f",
+   "claim": "The failed clause says the pre-registration mis-modelled how the existing suite's fixed-date pin behaves; it says nothing against RA.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1369_cost_premise.py",
+   "why": "only A0 plant clause fails; A3 clean",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "92948d1d59907b0e",
+   "claim": "Non-vacuity: HOLDS (A0 M1 = 818 > 0, A2 M1 = 433 > 0 on every seed).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A0 M1 818, A2 M1 433 on all seeds",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "92fd7844886fe9ef",
+   "claim": "R-COV-9 (160) stays; ruling 920's conversion stays; the route (addendum 1654) is not decided, only cited.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "ledger shows pilot pair open; ruling number unchecked",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "9345bfbb012c2ef2",
+   "claim": "An existing module it duplicates: capability_inventory.py --check premise and --check scalar (2026-12-25): health/ruled_figures.py checks that 160 is still at its site (R-COV-9), not that it agrees with the registry; health/cited_values.py ",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "inventory result claim, not rerun",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "96edd02e9eeb538e",
+   "claim": "The route: already open as addendum 1654's BTC pilot pair ruling; evidence carried.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "Addendum 1654 lists BTC pilot pair open with route evidence",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "9aa7f5758c5f9e4f",
+   "claim": "A2 misses 171 changes ONLY because they were account records: CL-1369's mechanism, in the model.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A2 account_only_misses 171",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "9faa652657434243",
+   "claim": "The rule fails on ONE clause, and that clause concerns the status-quo arm A0, not RA.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "only P-CL1369 plant not ok, due to A0",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "a4f3f6222488ca89",
+   "claim": "Record: artifacts/mc_cl1369_cost_premise/run_20261225.json.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "record file exists with that name",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "a7501ad7b4589187",
+   "claim": "arm: A0 status quo (pin at D0); M1 missed: 818; M2 noise: 203; M3 stale missed: 168; M4 unpriced silent: 354; M5 refused days: -; misses on an account-record change: 237",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A0 figures match all seeds",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "ad265cc74af1ab19",
+   "claim": "A declaration that matches no row is STALE and is red too, so declarations cannot pile up (pre-mortem 1).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "proposed rule, not built",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "aef8d55309f5164e",
+   "claim": "tests/test_cl1369_cost_premise.py: red on any undeclared or stale row, at the open end.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "test file does not exist in tree",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "afdd1fa9c9077077",
+   "claim": "Dated correction notes, appended and never rewritten: on build_default_conflict_registry's docstring (the premise false since 2026-10-26; the pipeline's detect(identity, {}) gives the guard no context, so its registration is inert active or",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "docstring has no such correction note yet",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "b1bc14c6ea90d624",
+   "claim": "That would have MISSED CL-1369. The 2026-10-26 change is not a schedule: both Kraken BTC-USD schedules still end at v2's 2026-07-31 effective date.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/cost_registry.py",
+   "why": "v2 effective 2026-07-31, open; conversion record dated 2026-10-26",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "b32784a10ac62c58",
+   "claim": "Measured: resolved at 2099-12-31, BTC-USD and XRP-USD read 100 + 80 = 180 (this tree, 2026-12-25), the same as at 2026-12-25.",
+   "verdict": "UNVERIFIABLE",
+   "said": "UNVERIFIABLE",
+   "file": "adaptive_apex/execution/account_conversion.py",
+   "why": "could not run measurement; code consistent with 180",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "b48885caeed7ca55",
+   "claim": "Cost differences: no figure moves. ~~Kraken charges no per-order minimum at Tier 1 (2.3), so the bps resolution does not depend on size;~~ (struck 2026-12-25, same session, before the pre-registration: no source in 2.3 says that; none of th",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "strike note only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "b4bc58af52d7f34e",
+   "claim": "The route question in CL-1369's ruling cell goes, with this row's evidence (M4, 2.3: the scalar's 160 is the BTC/GBP taker round trip the account trades; the registry's 180 prices BTC/USD bought from GBP; the venue's Tier 1 is 80 taker / 40",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "1654 lists pair ruling open; figures only in note",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "b99c5f1e3ed63343",
+   "claim": "Resolved at the newest schedule date, 2026-07-31, BTC-USD reads 80 + 80 = 160 and the detector stays quiet.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "adaptive_apex/execution/cost_registry.py",
+   "why": "v2 80 bps/side gives 160, matching scalar; conversion not yet recorded",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "beaf6ed2e21f8cc1",
+   "claim": "RB: RA plus the pipeline's own context wired into the guard, report-only. Dropped: the config step precedes sizing, so a size would be invented (pre-mortem 3); and the decisions it would report on are priced on the registry, so the report w",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "option description only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "c1848a8eb415a1ce",
+   "claim": "Verdict by the pre-registered rule (4.7): DO NOT ADOPT. RA's own clauses all hold (M1 = M2 = M3 = M4 = 0 on every seed; it fires at the plant's commit 3;",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "verdict DO NOT ADOPT; A3 clean; fires commit 3",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "c266f9fd500e9832",
+   "claim": "EVIDENCE for addendum 1654 (BTC pilot pair): 7 of 14 fills on BTC-GBP since 2026-09-03 (4 taker at 80, 3 maker at 40);",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "MILESTONE_LEDGER.md",
+   "why": "14 fills confirmed; 7/4/3 split unverified",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "c2dc69cc8b1cc7f8",
+   "claim": "Measured instead: the registry's Kraken legs read the same bps at USD 25 and USD 1,000.) The detector still resolves at two sizes (USD 25, the pilot, and USD 1,000, the guard's own test) and requires them to agree, so a size-dependent sched",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "detector design unbuilt; zero flat fee seen in code",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "c454f85f16f3beff",
+   "claim": "Kraken Tier 1 80 taker / 40 maker / 20 FX per side (B); the registry cannot price BTC-GBP (CostScheduleAbsent).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "adaptive_apex/execution/cost_registry.py",
+   "why": "80/40 confirmed, no BTC-GBP; 20 FX unverified",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "c4d20ff2c7641d09",
+   "claim": "RULINGS: R-CL1369-1 to Hussain via amos-assistant, recommendation RA, PROVISIONAL, not built (kept kind by words).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fa735c2e2",
+   "why": "Commit: R-CL1369-1 to Hussain, RA, kept kind",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "c558c0a523e59801",
+   "claim": "P-CL1369: FAILED its clause. At commit 3 (the +20 account record): A1 silent and A2 silent as required, A3 RED as required, but A0 RED, where 4.5 required A0 to MISS. Why: in the plant, commit 2 moved the scalar to 160 while the D0 schedule",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "red_at_commit3 A0 true, ok false; script explains",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "cae3e9efbad2e7c9",
+   "claim": "The run, as it happened. The first run (fresh seed 7741, chosen at run time) crashed inside score() at arm A4, before any arm was scored: arm_red had no rule for the reported-only refusal arm (ValueError: A4).",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:e0d279d54",
+   "why": "commit message names crash at A4, seed 7741",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "ccfe62e8ee737c3e",
+   "claim": "That is resolved for keeping because the guard is the one detector of R-002's shape, and RA makes it run rather than leaving it callable and dead (Knight, A: the fault was the dead callable thing nobody retested and the signal nobody routed",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "Sculley/Knight disagreement only in research note",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "cf1078e7de10ea3f",
+   "claim": "That is a record of a known fact with its open ruling cited, not a label scored against; the exact-match and stale rules make it expire the moment either side moves.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "design rationale only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "d945294869de10a8",
+   "claim": "Small N per cell: our history has ONE silent divergence (2026-10-26).",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "claim about history only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "dd8f4c4e3353647f",
+   "claim": "The pre-registration's A0 definition (\"fires when that relation differs from commit 0's\") did not model a pin that was re-baselined at commit 2.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "scripts/mc_cl1369_cost_premise.py",
+   "why": "A0 is any non-AGREE at D0, not a change",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  },
+  {
+   "key": "e2662c33ff15cd14",
+   "claim": "What it does that the check does not require (R3): the row's check is \"the premise is false\"; correcting the sentence turns that green.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "R3 argument only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "eb60c7409fad511a",
+   "claim": "DECLARED_COST_PREMISE: every disagreement or unpriced pair that is KNOWN, each with the scalar, the registry figure it was declared against, the route each side prices, and the record that holds the question open (today: BTC-USD and XRP-USD",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "DECLARED_COST_PREMISE absent from code",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "fa52f8b5280a6dab",
+   "claim": "The simulation leg FAILED one pre-registered clause, on the status-quo arm, as stated above.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "git:fa735c2e2",
+   "why": "Commit: DO NOT ADOPT on one clause, A0 red",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "fb3a1c29fff5abf4",
+   "claim": "RC: RA at the newest schedule date. Dropped by 3.1: it misses the account-record change.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "option description only in research note",
+   "run": "34f50f75-e5fe-4540-bb17-2d3bb69614e5"
+  },
+  {
+   "key": "fb781e793064a7c5",
+   "claim": "So it waits for Hussain (0766b79b), as F293 did.",
+   "verdict": "LEAD",
+   "said": "LEAD",
+   "file": "research/R-CL1369-cost-guard-premise-four-steps.md",
+   "why": "0766b79b is a no-cap ruling, not this ask",
+   "run": "616293cf-cee7-4d2d-b605-4b873245c15e"
+  },
+  {
+   "key": "fe1e90aa6e2fde1c",
+   "claim": "The recommendation is RA, restated with the failure beside it. RA detected every change in every world and twin, with no noise, and caught the plant's account-record change, which the newest-schedule-date pin and activation both missed.",
+   "verdict": "VERIFIED",
+   "said": "VERIFIED",
+   "file": "artifacts/mc_cl1369_cost_premise/run_20261225.json",
+   "why": "A3 zeros; plant A1,A2 silent, A3 red",
+   "run": "e3d75f0c-addc-4e25-9c55-1ab7850cd258"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "34f50f75-e5fe-4540-bb17-2d3bb69614e5",
+   "cost_usd": 0.2954848,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "e3d75f0c-addc-4e25-9c55-1ab7850cd258",
+   "cost_usd": 0.3419886,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 25,
+   "as_of": "2026-12-25"
+  },
+  {
+   "session_id": "616293cf-cee7-4d2d-b605-4b873245c15e",
+   "cost_usd": 0.33162110000000006,
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "claims": 13,
+   "as_of": "2026-12-25"
+  }
+ ]
+}

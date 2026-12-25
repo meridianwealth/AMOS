@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "note": "research/R-CL1369-cost-guard-premise-four-steps.md",
+ "rows": [
+  {
+   "key": "11e7e02079f3f709",
+   "url": "https://blog.kraken.com/news/eur-gbp-usd-and-more-fx-trading-is-going-live-on-kraken",
+   "verdict": "VERIFIED",
+   "why": "Pricing sentence echoed; GBPUSD listed; dated 11 March 2020",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "47842e5490f0037e",
+   "url": "https://research.google.com/pubs/archive/aad9f93b86b7addfea4c419b9100c6cdd26cacea.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Google PDF returned compressed binary; text unreadable",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "57e27d33b72bd55d",
+   "url": "https://mlsys.org/Conferences/2019/doc/2019/167.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "Redirected PDF returned compressed binary; text unreadable",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "74bd171aee7e3efd",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "verdict": "VERIFIED",
+   "why": "Both quotes echoed from SRE book page",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "7a62484866edeb07",
+   "url": "https://support.kraken.com/articles/216784328-how-are-fee-conversion-rates-calculated-",
+   "verdict": "VERIFIED",
+   "why": "Both quote fragments echoed; volume-conversion scope matches",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "7a8925b72f92f2a5",
+   "url": "https://papers.nips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "NeurIPS PDF compressed binary; only abstract page readable",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "8d831a8709c39081",
+   "url": "https://www.kraken.com/pro/fees",
+   "verdict": "VERIFIED",
+   "why": "Tier 1 rows and symmetric-fee sentence echoed; figures match",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "9a9dae44f785d391",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0110274",
+   "verdict": "VERIFIED",
+   "why": "Both quotes and study details echoed from PLOS page",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "c928bd08d1e8ea91",
+   "url": "https://sre.google/workbook/canarying-releases/",
+   "verdict": "VERIFIED",
+   "why": "Quote echoed in context; no shadow/report-only wording reported",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "de274e474e70be95",
+   "url": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf",
+   "verdict": "UNFETCHABLE",
+   "why": "SEC PDF returned compressed binary; body text never read",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  },
+  {
+   "key": "e01f52b7993c9c54",
+   "url": "https://support.kraken.com/gb/articles/360039299431",
+   "verdict": "SUMMARY-ONLY",
+   "why": "Extractor paraphrased the sentence; only a fragment quoted",
+   "run": "0e064dfc-0246-4f3c-ad54-bb093904046a"
+  }
+ ],
+ "runs": [
+  {
+   "session_id": "0e064dfc-0246-4f3c-ad54-bb093904046a",
+   "cost_usd": 0.25626879999999996,
+   "model_ids": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "rows": 11
+  }
+ ]
+}
