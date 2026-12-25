@@ -164,7 +164,8 @@ def score(arm: str, worlds: list) -> Dict[str, int]:
                 if k == 0:
                     continue
                 bad, stale = truth_bad(ws, declared)
-                red = arm_red(arm, ws, declared)
+                # A4 refuses on the decision's own day: it is red when any day in its window is refused
+                red = (refusals(w, k) > 0) if arm == "A4" else arm_red(arm, ws, declared)
                 if bad and not red:
                     m["M1"] += 1
                     if seq[k - 1][0] == "account":
