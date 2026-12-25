@@ -1,0 +1,49 @@
+base: 1b82b24cf (the HEAD your claim recorded)
+  MILESTONE_LEDGER.md: REBASED (APPENDED) — your change, built on 1b82b24cf, re-applied onto the line's d2451f4b6 on bytes, inside this landing; proved to be the line's ledger plus exactly your lines (CL-1069)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d2451f4b6
+  MILESTONE_LEDGER.md  +52 -0  from blob:C:\Users\info\AppData\Local\Temp\cl1069-id41gqf6\ledger-rebased
+    bytes 13,666,210 -> 13,671,166, CR 108,031 -> 108,031, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/live_bot.py  +6 -1  from worktree  touches LiveBot
+    bytes 137,386 -> 137,681, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/pipeline.py  +31 -2  from worktree  touches RuntimePipeline
+    bytes 103,951 -> 105,649, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1580-pipeline-threads-gate-clock.md  +128 -0  from worktree
+    bytes 0 -> 9,225, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/safe_commit.txt  +43 -0  from worktree
+    bytes 0 -> 5,777, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/safe_commit_vault.txt  +5 -0  from worktree
+    bytes 0 -> 344, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1540/settle_cl1540.py  +30 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V]
+    bytes 0 -> 2,303, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/built.txt  +2 -0  from worktree
+    bytes 0 -> 99, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/focused_build.txt  +21 -0  from worktree
+    bytes 0 -> 1,653, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/patch_cl1580.py  +98 -0  from worktree  touches <docstring>, <imports>, module::<expr>, module::PIPE, patch  [new: <docstring>, <imports>, module::<expr>, module::PIPE, patch]
+    bytes 0 -> 4,223, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/patch_cl1580_b.py  +57 -0  from worktree  touches <docstring>, <imports>, module::<expr>, patch  [new: <docstring>, <imports>, module::<expr>, patch]
+    bytes 0 -> 2,662, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/plants_on_head_1b82b24c.txt  +62 -0  from worktree
+    bytes 0 -> 3,340, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/cl1580/settle_cl1580.py  +30 -0  from worktree  touches <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V  [new: <docstring>, <imports>, edit, module::<expr>, module::<with>, module::DONE, module::V]
+    bytes 0 -> 1,557, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1580_pipeline_threads_gate_clock.py  +134 -0  from worktree  touches <docstring>, <imports>, _ev, _warm, module::DAY, module::T0, module::WARM, test_plant_cl1580_clocked_gate_runs_the_future_check_on_every_bar, test_plant_cl1580_injected_clock_refuses_a_future_stamp_and_stream_survives, test_plant_cl1580_live_bot_default_pipeline_carries_the_bot_clock, test_plant_cl1580_observe_threads_the_clock_too, test_plant_cl1580_skew_allowance_is_the_venue_guard_tolerance, test_twin_cl1580_no_clock_keeps_the_gate_clockless, test_twin_cl1580_positional_two_argument_call_still_works, test_twin_cl1580_present_stamp_and_frozen_feed_unchanged  [new: <docstring>, <imports>, _ev, _warm, module::DAY, module::T0, module::WARM, test_plant_cl1580_clocked_gate_runs_the_future_check_on_every_bar, test_plant_cl1580_injected_clock_refuses_a_future_stamp_and_stream_survives, test_plant_cl1580_live_bot_default_pipeline_carries_the_bot_clock, test_plant_cl1580_observe_threads_the_clock_too, test_plant_cl1580_skew_allowance_is_the_venue_guard_tolerance, test_twin_cl1580_no_clock_keeps_the_gate_clockless, test_twin_cl1580_positional_two_argument_call_still_works, test_twin_cl1580_present_stamp_and_frozen_feed_unchanged]
+    bytes 0 -> 5,525, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 23 module(s), 20.9 s
+COMMITTED 1bc5bb4d8d09e28b95737d961dc512017b507605 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A13)
+  MILESTONE_LEDGER.md in this tree: replaced by the landed bytes (it held exactly your change)
+  this tree: fast-forwarded to 1bc5bb4d8
+  shared tree MILESTONE_LEDGER.md: MERGED
+  shared tree adaptive_apex/runtime/live_bot.py: MERGED
+  shared tree adaptive_apex/runtime/pipeline.py: MERGED
+  shared tree research/R-CL1580-pipeline-threads-gate-clock.md: CREATED
+  shared tree research/cl1540/safe_commit.txt: CREATED
+  shared tree research/cl1540/safe_commit_vault.txt: CREATED
+  shared tree research/cl1540/settle_cl1540.py: CREATED
+  shared tree research/cl1580/built.txt: CREATED
+  shared tree research/cl1580/focused_build.txt: CREATED
+  shared tree research/cl1580/patch_cl1580.py: CREATED
+  shared tree research/cl1580/patch_cl1580_b.py: CREATED
+  shared tree research/cl1580/plants_on_head_1b82b24c.txt: CREATED
+  shared tree research/cl1580/settle_cl1580.py: CREATED
+  shared tree tests/test_cl1580_pipeline_threads_gate_clock.py: CREATED

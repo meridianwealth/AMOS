@@ -136259,3 +136259,53 @@ LEFTOVERS:
 FILES. 0b6a3f2f8: `adaptive_apex/testing/capacity_sweep.py` (new), `scripts/t2_live_run.py`, `tests/test_cl1312_capacity_sweep.py` (new), `research/R-CL1312-capacity-sweep.md` (new), `research/data/R-CL1312/`. Vault 06c299aa: `05-build/open-items.md` (CL-1312 FIXED). This commit: `MILESTONE_LEDGER.md`, `adaptive_apex/governance/id_registry.py` (CL_DISPOSITION 1312), `tests/test_one_register.py` (FOLDED_CL_IDS 1312), `research/data/R-CL1312/safe_commit_build.out`, `research/data/R-CL1312/safe_commit_vault.out`, `research/data/R-CL1312/verify_citations_2079.txt`.
 
 *Dated note, 2026-12-25 (session A15, same day):* `tools/handoff_check.py` check L read FIXED CL-1312 as outside the build's own diff: the row names `adaptive_apex/execution/impact_estimate.py`, and 0b6a3f2f8 did not touch it. c27c39701 adds the missing pointer there: `SQRT_LAW_Y`'s comment names its second consumer, `testing/capacity_sweep.capacity_reading` (a larger Y gives a smaller capacity, also the conservative direction), so the placeholder seam the row names now leads a successor to the capacity reading. Comment only; no behaviour moves. Tests: tests/test_impact_estimate.py 10 collected, 10 passed; tests/test_cl1312_capacity_sweep.py 19 collected, 19 passed. FILES. c27c39701: `adaptive_apex/execution/impact_estimate.py`, `research/data/R-CL1312/safe_commit_pointer.out`.
+
+## Addendum 2081 — F345 / CL-1595 BUILT: the benchmark plants a committed artifact record's lost word (a fifth K05 candidate in `plant_k05`, with an append-the-correction twin), so `HC.arch.artifact_records` can be graded on an instance it was not shaped on (session A13, worktree wt-A13, 2026-12-25)
+
+Session A13, worktree wt-A13, F345-SETTLED-RESIDUAL-BACKLOG hand #2. CL-1595 carried settled CL-931's leftover
+(addendum 1414 LEFTOVERS: "`HC.arch.artifact_records` has no planter in `adaptive_apex/health/benchmark.py`'s
+PLANTERS — `LIMIT — the question can now be benchmarked in a copy, and a planter is a separate build`").
+
+**The gap (R3).** The benchmark plants 18 classes and no planter wrote a committed record under `artifacts/`, so it
+could not say whether `HC.arch.artifact_records` catches the next lost word, and the question's shadow (its F66
+registration: "shadow until a loss after the cut is named") had only a live instance to wait for.
+
+**The build.** `plant_k05` gains a fifth candidate, `artifact_record`, on `artifacts/counterfactual` (one of the two
+folders an estate copy takes). K05 is the class the fault log already gives this fault (`FAULT_CLASS["CL-204"]`: the
+record a ledger addendum cites and the file on disk stop agreeing), so no class is added. The plant writes one row's
+`g1_state` over with another state the same file holds, in a `rows.jsonl` the copy's own repository tracks and holds
+unchanged on disk, never in a set the question was shaped on (new `K05_RECORD_SHAPED_ON` = 2026-09-19 and 2026-10-08,
+derived from `research/R-F66-artifact-records.md` §1). The twin appends that same changed row after the untouched
+record, the S6 correction, which the question reads as kept. Both writes stamp the run's `now`. What it does that the
+check does not require: it refuses untracked and already-dirty records (no commitment; in the control), avoids the
+shaped-on sets, and its twin grades an alarm on any touched record INDISCRIMINATE. The detector gate's F66
+registration is unchanged (it claims no class; claiming K05 would judge it on instances it does not cover).
+
+**Broke, and fixed (break-test item 7), twice.** Written first with the old file time kept, as other planters do: an
+equal-size rewrite (FAILED to PASSED) under a refreshed index could read unchanged to git's stat cache, blaming the
+checker for the planter. Both writes now stamp `now`, pinned by a test.
+
+**Measured on this tree** (c0d3a0b36, `research/cl1595/candidates_on_tree.txt`): 174 tracked counterfactual
+`rows.jsonl`, 23 shaped-on, 147 single-valued, 4 eligible. The live tree's copied folders differ from HEAD in 0
+records today.
+
+**Proof.** `tests/test_cl1595_k05_artifact_record_planter.py` runs the real question (`working_changes`,
+`receipt_from` in shadow) on real throwaway repositories shaped like a copy: on c0d3a0b36's bytes 14 collected, 13
+failed (the plants and twins), 1 passed (`research/cl1595/plants_on_head_c0d3a0b36.txt`); built 14 passed; with
+`tests/test_f101_sizer_fixed_fee.py`, `tests/test_health_benchmark.py` and `tests/test_artifact_records.py`, 186
+collected, 186 passed (`research/cl1595/built.txt`). Focused (`tools/suite_time.py focused --scanners`, the two changed paths): 1,805 collected, 1,800 passed, 2 xfailed, 2 failed, 1 error, and live lane: 4 collected, 4 passed (`research/cl1595/focused_build.txt`). One red was this build's: the F98 census read the first write as IN_PLACE; fixed (the planters' declared `_write_keeping_time`), F98 file with the new tests 49 collected, 49 passed (`research/cl1595/after_f98_fix.txt`). The other red is the PEER red already recorded under addendum 2077, `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery` (`('alerts', ['adaptive_apex/governance/release.py'])`), and the error, `tests/test_cl397_cl581_citation_reading.py`, read git *"unable to write file .git/objects/... Permission denied"* (ENV) and passed alone (16 nodes with the two reds re-run: 14 passed, the 2 reds as stated before the fix). `scripts/fix_blast.py` OWED: held for
+amos-assistant's turn (host memory; runs go one at a time).
+
+Note `research/R-CL1595-artifact-records-planter.md` (carries addendum 411's seven-item break-test list).
+
+LEFTOVERS:
+- fix_blast --base c0d3a0b36 for this build — `OWED — held for amos-assistant's turn (host memory), with 2061's and 2074's`
+- a benchmark run of K05 on the live stores (its grade for this candidate, SHADOW at best while the question is in shadow) — `LIMIT — the benchmark's own cadence (HC.benchmark.age, CL-1214); not run here`
+- 4 eligible records on this tree; a seed whose order reaches a candidate that applies first plants elsewhere — `LIMIT — one instance per seed, as every class`
+- K05's target by seed moved (five candidates shuffled where four were) — `LIMIT — K05 grades by seed are not comparable across this change`
+
+RULINGS: none yet. Nothing is asked: no number, threshold or ruled text moves, and no verdict changes in the live tree.
+
+Tests: tests/test_cl1595_k05_artifact_record_planter.py 14 collected, 14 passed; with neighbours 186 collected, 186 passed; focused: 1,805 collected, 1,800 passed (2 failed: F98, fixed, 49/49 after; cl731 PEER, add. 2077), live lane: 4 collected, 4 passed.
+
+FILES. `adaptive_apex/health/benchmark.py` (new `K05_RECORD_SHAPED_ON`; `plant_k05`, new candidate `artifact_record`); `tests/test_cl1595_k05_artifact_record_planter.py` (new); `research/R-CL1595-artifact-records-planter.md` (new); `research/cl1595/`; `research/cl1580/` (CL-1580's landing records and settle helper); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1595's Status cell).

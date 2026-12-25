@@ -1,0 +1,18 @@
+E       AttributeError: module 'adaptive_apex.health.benchmark' has no attribute 'K05_RECORD_SHAPED_ON'
+
+tests\test_cl1595_k05_artifact_record_planter.py:159: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_lost_word_is_named_by_the_question_in_shadow[1]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_lost_word_is_named_by_the_question_in_shadow[2]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_lost_word_is_named_by_the_question_in_shadow[3]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_lost_word_is_named_by_the_question_in_shadow[4]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_lost_word_is_named_by_the_question_in_shadow[5]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_an_equal_size_rewrite_is_seen_past_a_refreshed_stat_cache
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_never_takes_a_shaped_on_dirty_untracked_or_single_valued_record
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_plant_the_same_seed_plants_the_same_row
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_twin_the_correction_appended_keeps_the_record_and_is_quiet[1]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_twin_the_correction_appended_keeps_the_record_and_is_quiet[2]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_twin_the_correction_appended_keeps_the_record_and_is_quiet[3]
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_twin_and_plant_change_the_same_row_to_the_same_value
+FAILED tests/test_cl1595_k05_artifact_record_planter.py::test_the_shaped_on_sets_are_named_in_the_module
+13 failed, 1 passed in 18.15s

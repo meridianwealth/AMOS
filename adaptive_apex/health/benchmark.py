@@ -5310,8 +5310,82 @@ def plant_k04(root: Path, rng: random.Random, run_on: str, now: float,
     ])
 
 
+#: F345 / CL-1595 (2026-12-25): the counterfactual record sets `HC.arch.artifact_records` was SHAPED on, by
+#: run day (a path prefix under `artifacts/counterfactual/`). research/R-F66-artifact-records.md section 1 names
+#: them: "three counterfactual 2026-09-19 files" in the census commit 346b10c, and the 91 working-tree losses of
+#: `artifacts/counterfactual/2026-10-08/` the question was first replayed on. The K05 artifact-record plant takes
+#: none of them (the benchmark plants an instance the question could not have been shaped by).
+K05_RECORD_SHAPED_ON: Tuple[str, ...] = ("2026-09-19", "2026-10-08")
+
+
 def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
               benign: bool = False) -> Plant:
+    def artifact_record(rel: str) -> Optional[Plant]:
+        """F345 / CL-1595 (2026-12-25): a COMMITTED record under the artifacts folder loses a word on disk,
+        the fault CL-204 logged as K05 (the record a ledger addendum cites and the file on disk stop
+        agreeing). One row of a clean, tracked counterfactual `rows.jsonl` has its `g1_state` written over
+        with another state the same file holds. The twin appends that same changed row after the untouched
+        record, the append-only way a record is corrected (S6), which the question reads as kept.
+
+        Only records the copy's own repository tracks and holds unchanged on disk are taken: an untracked
+        record has no commitment to lose, and one already differing from HEAD is in the control. Both writes
+        stamp the file at `now`: a real rewrite moves the file's time, and a same-size rewrite under the old
+        time could be read as unchanged by git's stat cache, which would blame the checker for the planter."""
+        from adaptive_apex.governance import git_env as _GE
+        env = _GE.scratch_env(root)
+
+        def git(*args: str) -> Optional[str]:
+            # the copy's own scratch git, retried on a held file; a failure is NOT PLANTED, never a miss
+            try:
+                r = _GE.run_scratch(["git", *args], check=False, cwd=str(root), text=True,
+                                    encoding="utf-8", errors="replace", env=env)
+            except _GE.ScratchGitError:
+                return None
+            return r.stdout if r.returncode == 0 else None
+
+        tracked = git("ls-files", "-z", "--", rel)
+        dirty = git("diff", "--no-renames", "--name-only", "-z", "HEAD", "--", rel)
+        if tracked is None or dirty is None:
+            return None
+        differ = set(dirty.split("\0"))
+        files = sorted(p for p in tracked.split("\0")
+                       if p.endswith("/rows.jsonl") and p not in differ
+                       and not p[len(rel) + 1:].startswith(K05_RECORD_SHAPED_ON))
+        rng.shuffle(files)
+        for f in files:
+            path = root / f
+            if not path.is_file():
+                continue
+            rows = _rows(path)
+            held = [i for i, (_r, o) in enumerate(rows) if o and isinstance(o.get("g1_state"), str)]
+            states = sorted({rows[i][1]["g1_state"] for i in held})
+            if len(states) < 2:
+                continue
+            i = held[rng.randrange(len(held))]
+            raw, o = rows[i]
+            others = [s for s in states if s != o["g1_state"]]
+            new = dict(o, g1_state=others[rng.randrange(len(others))])
+            data = b"".join(r for r, _o in rows)
+            eol = b"\r\n" if data.endswith(b"\r\n") else b"\n"
+            line = _dump_like(raw, new)
+            if not line.endswith(b"\n"):
+                line += eol
+            if benign:
+                out = data + (b"" if data.endswith(b"\n") else eol) + line
+            else:
+                out = b"".join(line if j == i else r for j, (r, _o) in enumerate(rows))
+                if not rows[i][0].endswith(b"\n"):
+                    out = out[:-len(eol)]
+            _write_keeping_time(path, out)          # the planters' one declared write site (F98)
+            os.utime(path, (now, now))              # then the rewrite's own time: see the docstring
+            what = (f"{f}: row {i} ({o.get('strategy_id')}) `g1_state` {o['g1_state']} -> {new['g1_state']}")
+            if benign:
+                return Plant("K05", what + ", the changed row APPENDED after the untouched committed record",
+                             (f,), ((f,),), True)
+            return Plant("K05", what + " written over the committed record, so the record its commit holds "
+                         "and the file on disk no longer say the same thing", (f,), ((f,),))
+        return None
+
     def frozen_family(rel: str) -> Optional[Plant]:
         path = root / rel
         rows = [o for _r, o in _rows(path) if o]
@@ -5418,6 +5492,7 @@ def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
         ("data/prospecting/targeting_table.json",
          scalar("row_count", "targeting_table")),
         ("data/tester/t2_status.json", fixed_fee_parity),
+        ("artifacts/counterfactual", artifact_record),             # F345 / CL-1595
     ])
 
 
