@@ -1,8 +1,9 @@
 {
- "addendum": 2080,
+ "addendum": 2083,
  "cluster": "F292-EVIDENCE-EXPIRY-TEXT-TIME",
  "dispositions": {
   "1245": "DONE",
+  "1698": "DONE",
   "1699": "DONE"
  },
  "schema": "fold-note-1",

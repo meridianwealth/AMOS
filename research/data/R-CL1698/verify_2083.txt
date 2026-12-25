@@ -1,0 +1,28 @@
+
+Addendum 2083 — VERIFIED
+  ## Addendum 2083 — F292 / CL-1698: the integrity gate reads `ts` as a UTC instant, never in the host
+  code files named (6):
+      adaptive_apex/runtime/data_integrity.py
+      tests/test_cl1698_gate_instant_reading.py
+      tests/test_cl1245_evidence_expiry_instants.py
+      tests/test_data_integrity_gate.py
+      tests/test_cl1580_pipeline_threads_gate_clock.py
+      adaptive_apex/runtime/evidence_ledger.py
+  quoted spans considered: 54
+  VERIFIED (9):
+      tests/test_cl1698_gate_instant_reading.py
+        DataIntegrityGate._epoch
+      tests/test_cl1698_gate_instant_reading.py
+        research/data/R-CL1698/forms_on_head.txt
+      adaptive_apex/runtime/data_integrity.py
+        series/provenance._timestamp_seconds
+      tests/test_cl1698_gate_instant_reading.py
+        (CL-1245, ea26e0898) let
+      tests/test_cl1245_evidence_expiry_instants.py
+        cost_registry.as_of_date
+      adaptive_apex/runtime/data_integrity.py
+        evidence_instant
+      tests/test_cl1698_gate_instant_reading.py
+        fromisoformat(...).timestamp()
+      adaptive_apex/runtime/data_integrity.py
+        tests/test_cl1698_gate_instant_reading.py

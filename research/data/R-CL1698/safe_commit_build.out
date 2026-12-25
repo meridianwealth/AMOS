@@ -1,0 +1,35 @@
+base: 2e5b6d50a (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 62513c7ec
+  adaptive_apex/runtime/data_integrity.py  +35 -18  from worktree  touches DataIntegrityGate
+    bytes 44,471 -> 45,831, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/runtime/evidence_ledger.py  +9 -1  from worktree  touches evidence_instant
+    bytes 20,413 -> 20,888, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1698-gate-instant-reading.md  +217 -0  from worktree
+    bytes 0 -> 18,704, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/breaktest_checks.py  +56 -0  from worktree  touches <docstring>, <imports>, ev, module::<assign>, module::<expr>, module::<for>, module::disagree, module::n, module::t, module::wrong_gate, obvious  [new: <docstring>, <imports>, ev, module::<assign>, module::<expr>, module::<for>, module::disagree, module::n, module::t, module::wrong_gate, obvious]
+    bytes 0 -> 3,438, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/breaktest_checks.txt  +14 -0  from worktree
+    bytes 0 -> 800, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/focused.txt  +13 -0  from worktree
+    bytes 0 -> 956, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/forms_on_head.py  +19 -0  from worktree  touches <docstring>, <imports>, ev, module::<expr>, module::<for>, module::FORMS, pv  [new: <docstring>, <imports>, ev, module::<expr>, module::<for>, module::FORMS, pv]
+    bytes 0 -> 1,078, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/forms_on_head.txt  +19 -0  from worktree
+    bytes 0 -> 1,418, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1698/plants_on_head_2e5b6d50.txt  +17 -0  from worktree
+    bytes 0 -> 1,662, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1698_gate_instant_reading.py  +179 -0  from worktree  touches <docstring>, <imports>, _event, _gate, module::DEC_2_UTC, module::JULY_1_0800_UTC, module::JULY_1_UTC, module::_E, test_plant_a_bool_is_not_an_instant, test_plant_a_daily_bar_after_a_late_epoch_bar_advances_the_stream, test_plant_a_date_only_ts_is_midnight_utc_in_summer, test_plant_a_naive_midnight_is_not_taken_for_a_date, test_plant_a_naive_time_names_no_instant_in_summer, test_plant_a_naive_time_names_no_instant_in_winter, test_plant_a_naive_ts_is_refused_at_the_gate_as_malformed, test_plant_an_aware_datetime_is_read_as_its_instant, test_plant_evidence_instant_refuses_an_unrepresentable_epoch_by_its_own_type, test_plant_gate_and_evidence_ledger_agree_on_every_form, test_plant_numeric_text_is_not_read_as_ordinal_days, test_twin_a_date_only_bar_at_the_clock_is_not_future_stamped, test_twin_a_winter_date_only_ts_is_midnight_utc, test_twin_an_aware_sequence_passes_the_gate, test_twin_finite_epoch_numbers_pass_through_and_non_finite_do_not, test_twin_offset_instants_read_alike, test_twin_unreadable_text_and_none_name_no_instant  [new: <docstring>, <imports>, _event, _gate, module::DEC_2_UTC, module::JULY_1_0800_UTC, module::JULY_1_UTC, module::_E, test_plant_a_bool_is_not_an_instant, test_plant_a_daily_bar_after_a_late_epoch_bar_advances_the_stream, test_plant_a_date_only_ts_is_midnight_utc_in_summer, test_plant_a_naive_midnight_is_not_taken_for_a_date, test_plant_a_naive_time_names_no_instant_in_summer, test_plant_a_naive_time_names_no_instant_in_winter, test_plant_a_naive_ts_is_refused_at_the_gate_as_malformed, test_plant_an_aware_datetime_is_read_as_its_instant, test_plant_evidence_instant_refuses_an_unrepresentable_epoch_by_its_own_type, test_plant_gate_and_evidence_ledger_agree_on_every_form, test_plant_numeric_text_is_not_read_as_ordinal_days, test_twin_a_date_only_bar_at_the_clock_is_not_future_stamped, test_twin_a_winter_date_only_ts_is_midnight_utc, test_twin_an_aware_sequence_passes_the_gate, test_twin_finite_epoch_numbers_pass_through_and_non_finite_do_not, test_twin_offset_instants_read_alike, test_twin_unreadable_text_and_none_name_no_instant]
+    bytes 0 -> 7,179, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 6 module(s), 15.4 s
+COMMITTED 1082f40081db7474f42dbb37bb49d18522ab47c6 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A1)
+  this tree: fast-forwarded to 1082f4008
+  shared tree adaptive_apex/runtime/data_integrity.py: MERGED
+  shared tree adaptive_apex/runtime/evidence_ledger.py: MERGED
+  shared tree research/R-CL1698-gate-instant-reading.md: CREATED
+  shared tree research/data/R-CL1698/breaktest_checks.py: CREATED
+  shared tree research/data/R-CL1698/breaktest_checks.txt: CREATED
+  shared tree research/data/R-CL1698/focused.txt: CREATED
+  shared tree research/data/R-CL1698/forms_on_head.py: CREATED
+  shared tree research/data/R-CL1698/forms_on_head.txt: CREATED
+  shared tree research/data/R-CL1698/plants_on_head_2e5b6d50.txt: CREATED
+  shared tree tests/test_cl1698_gate_instant_reading.py: CREATED
