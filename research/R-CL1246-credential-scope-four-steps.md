@@ -8,7 +8,7 @@ four steps so the engineering half is built PROVISIONAL and only his act waits.
 Credentials in this note: NAMES and LENGTHS only, read through `secret_env.present` (S11). No value was read into the
 transcript.
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 ## Route (R4, with file and quote)
 
@@ -122,3 +122,40 @@ Assume this failed in a month. Why?
 Step 1 leaves O2 as the only option that contains anything once his key exists without regressing a live loop before;
 step 2 must test whether a query-only key is enough for the two endpoints, and whether splitting keys in one file is
 containment at all.
+
+## 2. Step 2: sources at the breaks, fetched and quoted
+
+Fetched 2026-12-25 by a research leg (full pages read through a fetch tool; quotes are that tool's verbatim extracts,
+capped near 125 characters). Grades by addendum 411: every Kraken row is **B**, interest named: *the venue sells API
+access and documents its own product*.
+
+| # | Claim at a break | Source | Quote | Grade | Scope / limit |
+|---|---|---|---|---|---|
+| S1 | TradeVolume (fee arm, both fee loops) needs Query Funds only | docs.kraken.com/api/docs/rest-api/get-trade-volume | "API Key Permissions Required:" "Funds permissions - Query" | B | the guide's Query Funds row omits TradeVolume (contradiction by omission) |
+| S2 | TradesHistory (fill capture) needs a query right only | docs.kraken.com/api/docs/rest-api/get-trade-history | "API Key Permissions Required: `Orders and trades - Query closed orders & trades`" | B | the guide table lists it under BOTH open and closed query rows (R4 (a): a contradiction between two owners; the key must carry closed, and carrying open as well costs no order right) |
+| S3 | Placing an order needs Create & modify | docs.kraken.com/api/docs/rest-api/add-order | "API Key Permissions Required: `Orders and trades - Create & modify orders`" | B | whether `validate=true` enforces it: NO source (E) |
+| S4 | Cancel needs Create & modify OR Cancel & close | docs.kraken.com/api/docs/rest-api/cancel-order | "`Orders and trades - Create & modify orders` or `Orders and trades - Cancel & close orders`" | B | so a query key must carry NEITHER |
+| S5 | A key without the right is refused, not obeyed | docs.kraken.com/exchange/guides/general/errors | "The API key exists and authenticated correctly, but does not have the permission required for this endpoint." | B | the containment is the venue's refusal (`EGeneral:Permission denied`) |
+| S6 | A key's own rights can be READ BACK by a call needing no permission | docs.kraken.com/api-reference/account-data/get-api-key-info.md | returns the key's "name, permissions, restrictions, and usage timestamps"; "API Key Permissions Required: None" | B | undated page; not tried against our key (E); breaks O5 as stated in step 1 — a readback need not exercise an order right |
+| S7 | One key per bot or concurrent process | support.kraken.com/articles/360001148063 | "Create multiple API keys" | B | ties to CL-1109: a second key gets its own nonce sequence (`execution/key_turn.py` keys state by key digest) |
+| S8 | Separate keys per purpose, read-only for data | docs.kraken.com/exchange/guides/rest/api-keys | "Use separate keys per purpose. Give your market data service a read-only key." | B | |
+| S9 | Separate keys contain permissions, not balances | blog.kraken.com (15 May 2026, subaccounts and API keys) | "Balances, volume tier, and per-pair rate limits remain shared across keys." | C (marketing blog) | not leaned on; consistent with S5 |
+| S10 | Least privilege, the principle | Saltzer & Schroeder 1975, "The Protection of Information in Computer Systems" (transcription, cs.virginia.edu) | "Every program and every user of the system should operate using the least set of privileges necessary to complete the job." | A | a design principle; says nothing about where keys are stored |
+| S11 | Least privilege applied to processes | NIST SP 800-53 AC-6 (third-party mirror csf.tools; the CSRC page did not fetch) | "The principle of least privilege is also applied to system processes" | A, secondary copy | may be Rev 4 wording |
+| S12 | AGAINST / LIMIT: the principles are warnings, usability limits them | Saltzer & Schroeder 1975 | "these principles do not represent absolute rules--they serve best as warnings." | A | a limit, not a refutation |
+| S13 | AGAINST / LIMIT: granular privilege costs and is hard to manage | Google, *Building Secure and Reliable Systems*, ch. 5 | "A highly granular security posture is a very powerful tool, but it's also complex and therefore challenging to manage." | B (Google sells cloud and security products) | |
+| S14 | LIMIT: secrets in one environment share one exposure | OWASP Secrets Management Cheat Sheet §5.1 | "environment variables are generally accessible to all processes and may be included in logs or system dumps." | B/C (community guide) | my reading: two keys in one `.env` do not contain a COMPROMISED process (G-c) |
+| — | NIST SP 800-57 Pt 1 Rev 5 (key proliferation) | nvlpubs.nist.gov | located, text not extractable | NOT USED | not read in full |
+
+What step 2 does to step 1:
+- **O2's premise holds at the venue (S1, S2, S4, S5):** both endpoints the read loops call need only query rights, and a
+  key without Create & modify or Cancel & close is refused those calls. A query key contains a DEFECTIVE read loop.
+- **S14 confirms G-c:** it does not contain a compromised one while both keys sit in one `.env`; that boundary stays O4,
+  parked.
+- **S6 breaks O5 as I stated it.** A key's rights can be read back without an order call, by `GetApiKeyInfo`, which needs
+  no permission. A readback is a venue CALL with our key, so it stays Hussain's act (the row's ruling cell: *"reading the
+  existing key's permissions at the venue are Hussain's acts"*), but it is a query, not an order, and it is the venue-side
+  verification addendum 1654 said was missing.
+- **S7 adds what the check does not require:** once a query key exists, the read loops stop sharing the order key's
+  nonce sequence, which removes CL-1109's cross-process race between the hourly capture and an order send.
+- **S13 bounds the build:** two scopes (query, order), not one key per loop.
