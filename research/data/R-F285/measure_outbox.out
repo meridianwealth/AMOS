@@ -1,0 +1,22 @@
+rows 3600 torn 0 first 2026-10-03T12:50Z last 2026-12-25T00:53Z
+open keys 77 by tier Counter({'P1': 77})
+P1 open: sends/repeats Counter({(2, 1): 62, (1, 0): 15})
+P1 open silent >2d 47 >7d 44
+  open 35.6 d, last sent 34.6 d ago, sends 2 repeats 1: clear_refused:CR-20261116T155655Z-1
+  open 35.6 d, last sent 34.6 d ago, sends 2 repeats 1: clear_refused:CR-20261117T181550Z-2
+  open 35.6 d, last sent 34.6 d ago, sends 2 repeats 1: clear_refused:CR-20261117T182315Z-3
+  open 35.6 d, last sent 34.6 d ago, sends 2 repeats 1: clear_refused:CR-20261118T193840Z-7
+  open 56.7 d, last sent 55.7 d ago, sends 2 repeats 1: t2:S-BG-7900:VOID
+  open 56.7 d, last sent 55.7 d ago, sends 2 repeats 1: t2:S-BG-7903:VOID
+  open 82.5 d, last sent 42.5 d ago, sends 2 repeats 1: WO-2026-09-16-BT-G04
+  open 82.5 d, last sent 42.5 d ago, sends 2 repeats 1: input:WO-2026-09-09-0003
+acked keys 29 (P0 1); with a resolved/sent row after the last ack: 0
+  acked and unresolved now: 29
+recurrences after resolved: 129 by tier {'P0': 129}; resolve->recur hours median 20.619828710224894, <1h 31
+P1 keys with a resolved row: 660
+ack row field sets: {('at', 'day', 'key', 'kind', 'tier', 'via'): 4, ('at', 'day', 'key', 'kind', 'release', 'tier', 'via'): 26}
+addendum keys 185, with resolved 160, high-water 2045
+  resolved reasons {'no longer a candidate': 160}
+P1 resolved keys by family: [('clear_submit', 386), ('addendum', 160), ('t2', 33), ('ibkr', 32), ('close_result', 13), ('register_shape', 7), ('stale', 6), ('shared_file', 5), ('cost', 4), ('clear_refused', 4), ('nightly_task', 3), ('tester_station', 3), ('backup', 2), ('executor_fault', 2)]
+P1 keys with >1 resolved row (recurred and re-resolved silently): 10 [('clear_submit', 4), ('cost', 2), ('stale', 2), ('register_shape', 1), ('ibkr', 1)]
+P0 key families: [('daemon', 11)]
