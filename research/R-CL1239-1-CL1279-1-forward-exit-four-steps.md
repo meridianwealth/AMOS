@@ -112,7 +112,7 @@ Basseville & Nikiforov 1993) stand and are not re-read.
 | A | Falck, Rej & Thesmar 2022, *When do systematic strategies decay?*, Quantitative Finance 22(11) (arXiv 2105.01380v1 read) | arXiv PDF, 45 pp., in full | §4 p.17: *"we are cognizant of the fact that we might have missed important (statistically-significant) proxies in both sets"* | CL-1242: an untested alternative is REPORTED beside an attribution, not used to block it |
 | B | Benhamou, Saltiel, Guez & Paris 2019, *Testing Sharpe ratio: luck or skill?*, arXiv 1905.08042v2 (self-published; the authors appear to be at an asset manager, which sells management — not verified) | arXiv HTML, in full | §3.1: *"in the presence of auto correlation, this rule of thumb is wrong"*; Table 3: 150 daily periods need a Sharpe *"at least equal to 2.9"* at autocorrelation -30% | the opposing source: a single strategy's P&L decides slowly at any test; shapes the expectation that every test here has low power at months |
 | B | Asikanius et al., *Clinical trials with interim analyses: Standardizing terminology*, arXiv 2410.01478 (regulatory and industry statisticians; preprint) | ar5iv render, in full | *"No claim is possible about whether a treatment effect is present or absent"* after a futility stop; *"non-binding futility analyses are generally preferable"* | O3: futility is a third outcome, distinct from shown-absent |
-| E | Li 2017, *A Two-stage Online Monitoring Procedure for High-Dimensional Data Streams*, arXiv 1712.05074v1 (venue unconfirmed) | arXiv PDF, 35 pp., in full | §3.2.1: *"the control limit c is to show that it depends on the control limit h"* | argues AGAINST an uncalibrated first-stage trigger even when a second test confirms (CL-1363) |
+| E | Li 2017, *A Two-stage Online Monitoring Procedure for High-Dimensional Data Streams*, arXiv 1712.05074v1 (venue unconfirmed) | arXiv PDF; the re-fetch read the quote only PARTIALLY (2026-12-25) | — | **NOT USED**: shapes nothing; it was cited against an uncalibrated first-stage trigger (CL-1363) |
 
 NOT USED, not read in full (each shapes nothing): Ledoit & Wolf 2008 (J. Empirical Finance 15(5); uzh.ch refused
 the connection, as for R-CL1314); Jobson & Korkie 1981 and Memmel 2003 (no full text found); Opdyke 2007 (paywall);
@@ -229,7 +229,7 @@ not built here (the loops have no re-entry pass for a forward strategy); the rec
   decay attribution names "regime edge fade" as an UNTESTED alternative on the lesson (Falck et al.: report it,
   do not block on it).
 * **CL-1363:** the SE-aware fall test above.
-* **CL-1362:** `hold_route.judge_hold` records `g1_door_values`, `g1_retired_door_values` and an F28 block
+* **CL-1362 (to be built):** `hold_route.judge_hold` is to record `g1_door_values`, `g1_retired_door_values` and an F28 block
   (bad-luck dial = the drawdown door's p95; cost, delay, parameter and regime-lag dials None with the hold's
   reason), so FUTURE hold passes carry a creation limit. The 34 existing rows are not rebuilt.
 
@@ -331,3 +331,14 @@ months 0.335 / 0.295 / 0.335.
 **Agreement:** as section 5: the legs agree no single-strategy test decides inside the Stage 1 horizon and a
 forced verdict is the wrong exit; they disagree only on the sequential reading's pre-registered power bar (I3),
 so it ships as a record. **Recommendation unchanged: O3′, the two-month horizon PROVISIONAL.**
+
+## 8. Step 4 — pre-registration 3 (replication: a second record-key rename only)
+
+Run 2's record failed F2 again: the sequential reading's share block is keyed by its states, and the state
+`UNDECIDED` contains "decid" under `prereg_feasibility._deciding_keys`' case-folded match. The ONLY change: that
+record key is written `OPEN` (the state's meaning, "no verdict yet") in the share block and read so by the
+plant check. Everything else is pre-registration 2's (031c7466), itself 85db8459's. Runs 1 and 2 stand as found.
+No input decides, so no deciding-input line is declared. In the same commit, two step-2/step-3 rows are
+corrected by the re-fetch and verify records of e7402ee3: Li 2017 is marked NOT USED (re-fetch PARTIAL), and the
+CL-1362 line is stated as the build it describes, not as present behaviour (verify read WRONG on today's code).
+The F2 key-name match catching a state name is a check defect for its own act (not taken here; reported).
