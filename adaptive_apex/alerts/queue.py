@@ -35,6 +35,10 @@ The rules, each with its ruling or provenance:
               (`rules.digest`).
   resolved    a key that was open and is no longer a candidate gets a `resolved`
               row; a P0's resolution is sent silently (one line); a P1's is not
+              *F285 (2026-12-25):* an ACKNOWLEDGED key is resolved too, recorded and
+              not sent (CL-1225), and its recurrence pages as a new occurrence, P1
+              as well as P0; a key whose SOURCE was not read this poll is not
+              resolved but recorded `unobserved` once a day (CL-1226)
   mute        MUTES = {"24h", "7d"} time-boxed; a P0 under mute still sends
   rate        one message a second (Telegram: 1 msg/s per chat); a 429 is waited
               out by its own `retry_after` and retried once; the sender never
@@ -93,17 +97,42 @@ def in_quiet_hours(hour: int, quiet=QUIET) -> bool:
 
 @dataclass(frozen=True)
 class Decision:
-    kind: str                 # send | repeat | escalate | defer | skip_acked | skip_muted | baseline | resolved | hold
+    kind: str                 # send | repeat | escalate | defer | skip_acked | skip_muted | baseline | resolved | hold | unobserved
     candidate: Optional[Candidate]
     key: str
     tier: str
     count: int = 1            # how many sends this key has had, including this one
     silent: bool = False
     reason: str = ""
+    record_only: bool = False  # F285 / CL-1225: a resolution of an ACKNOWLEDGED key is recorded, not sent
+
+
+def unresolved(st: ob.AlertState) -> bool:
+    """F285 / CL-1225: an incident the record has not yet seen END — sent at least once and not
+    resolved, ACKNOWLEDGED OR NOT. An ack stops the repeats of an incident that persists
+    (addendum 550); it never says the condition ended, so an acked key still gets its `resolved`
+    row when the condition leaves the record, and its recurrence is a new occurrence that pages
+    (`fold` re-opens a settled key on its next `sent`). Before this the resolution loop read
+    `st.open`, which is False once acked, so one ack muted that key for good."""
+    return st.sends > 0 and st.resolved_at is None
 
 
 def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
-         now: float, hour: int, day: str, first_run: bool) -> List[Decision]:
+         now: float, hour: int, day: str, first_run: bool,
+         unobserved: Optional[Callable[[str], Optional[str]]] = None) -> List[Decision]:
+    """Candidates plus folded states -> decisions.
+
+    `unobserved(key)` (F285 / CL-1226) returns the reason a key's SOURCE could not be read this
+    poll, or None when it was read. An unresolved key that is not a candidate is RESOLVED only
+    when its source was read; when it was not, the decision is `unobserved` (recorded once per
+    key per day, never sent), because losing the observation is not the condition ending
+    (W08.04: absent telemetry is never green). None (the default) is the old reading: every
+    source read.
+
+    A candidate with `sustain_only` (F285 / CL-1356) keeps an existing unresolved key from being
+    resolved and opens nothing: it is how a rule says "still owed" for an item it must not send
+    again (an earlier addendum's ruling raise, already sent or never queued before the rule read
+    it)."""
     out: List[Decision] = []
     keys = {c.key for c in candidates}
     quiet = in_quiet_hours(hour)
@@ -114,6 +143,11 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
             continue
         decided.add(c.key)
         st = states.get(c.key)
+        if getattr(c, "sustain_only", False):
+            # CL-1356: present on the record, owed, never (re)opened from here
+            if st is not None and unresolved(st):
+                out.append(Decision("hold", c, c.key, c.tier, st.sends, reason="still owed (sustained)"))
+            continue
         if c.tier == P0:
             if st is None or st.sends == 0 or st.resolved_at is not None:
                 # never seen, or seen and RESOLVED since: a new occurrence is sent
@@ -155,6 +189,16 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
                 releases.append((st.first_at, c.key, len(out), c))
                 out.append(None)  # type: ignore[arg-type]
             continue
+        if st.resolved_at is not None:
+            # F285 / CL-1225: the record saw this P1 END and it is back — a new occurrence, sent
+            # as a first send (P0 already did this; a P1 was held, or skipped as acknowledged,
+            # forever). The fold re-opens the key on the `sent` row.
+            if quiet:
+                out.append(Decision("defer", c, c.key, c.tier, st.sends, reason="quiet hours (recurrence)"))
+            else:
+                out.append(Decision("send", c, c.key, c.tier, 1, silent=False,
+                                    reason=f"recurred after its resolution on {_day_of(st.resolved_at)}"))
+            continue
         if st.acked_at is not None:
             out.append(Decision("skip_acked", c, c.key, c.tier, st.sends, reason="acknowledged"))
             continue
@@ -189,13 +233,20 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
                 out[slot] = Decision("hold", c, key, c.tier, 0,
                                      reason=f"baseline release waits on the flood budget "
                                             f"({RELEASE_MAX} in {RELEASE_WINDOW_S // 60} min)")
-    # resolutions: open keys no longer on the record
+    # resolutions: unresolved keys no longer on the record (CL-1225: acknowledged ones too),
+    # and only where the key's source was READ this poll (CL-1226)
     for key, st in states.items():
-        if key in keys or not st.open:
+        if key in keys or not unresolved(st) or st.tier not in (P0, P1):
             continue
-        if st.tier in (P0, P1):
-            out.append(Decision("resolved", None, key, st.tier, st.sends, silent=True,
-                                reason="no longer a candidate"))
+        why = unobserved(key) if unobserved is not None else None
+        if why:
+            out.append(Decision("unobserved", None, key, st.tier, st.sends, silent=True,
+                                reason=f"source not read: {why}"[:300]))
+            continue
+        acked = st.acked_at is not None
+        out.append(Decision("resolved", None, key, st.tier, st.sends, silent=True,
+                            reason="no longer a candidate" + (" (acknowledged)" if acked else ""),
+                            record_only=acked))
     return out
 
 
@@ -226,7 +277,14 @@ def dispatch(decisions: Sequence[Decision], *, root: str, sender, render: Callab
             if st is None or day not in st.deferred_days:
                 ob.append(root, {**base, "kind": "deferred", "reason": d.reason})
             continue
-        if d.kind == "resolved" and d.tier != P0:
+        if d.kind == "unobserved":
+            # F285 / CL-1226: the incident stays open; the record says, once a day, that its
+            # source was not read
+            st = ob.fold(ob.read(root)).get(d.key)
+            if st is None or day not in st.unobserved_days:
+                ob.append(root, {**base, "kind": "unobserved", "reason": d.reason})
+            continue
+        if d.kind == "resolved" and (d.tier != P0 or d.record_only):
             ob.append(root, {**base, "kind": "resolved", "reason": d.reason})
             continue
         text = render(d)

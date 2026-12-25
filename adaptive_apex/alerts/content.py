@@ -121,6 +121,14 @@ def render_digest(lines: Sequence[str], *, data_day: str) -> str:
     return _cut(f"{head}\n{body}")
 
 
+def render_standing(lines: Sequence[str], *, data_day: str) -> str:
+    """F285 / CL-1224 (R-CL1224-1, PROVISIONAL): the daily standing-incidents message, its own
+    message as the activity section is, because the digest is already at Telegram's limit."""
+    head = f"<b>AMOS standing incidents — {html.escape(data_day)}</b>"
+    body = "\n".join("• " + html.escape(str(l)) for l in lines)
+    return _cut(f"{head}\n{body}")
+
+
 def render_activity(lines: Sequence[str], *, data_day: Optional[str]) -> str:
     """The activity section (F129, R-CL514-1), under the newest day any of its
     records carries; each line carries its own record's day (`activity.section`)."""

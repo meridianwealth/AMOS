@@ -93,6 +93,8 @@ class Candidate:
     lines: Tuple[str, ...]
     source: str         # the file the condition was read from
     component_no: int   # the health estate's component for any receipt
+    #: F285 / CL-1356: keeps an existing unresolved key open and opens nothing (`queue.plan`)
+    sustain_only: bool = False
 
 
 def _read_json(p: str) -> Optional[dict]:
@@ -835,8 +837,61 @@ def reask_due(root: str) -> Tuple[List[Candidate], List[str]]:
                       "data/tester/loop_progress.jsonl", 50)], []
 
 
-def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
-    """The NEWEST addendum's RULINGS line, when it does not say none / resolved."""
+def _raise_candidates(add, *, sustain: bool) -> List[Candidate]:
+    """One candidate per owing RULINGS paragraph of one addendum block (CL-196, CL-242)."""
+    from .rulings import ledger_raises, rulings_paragraphs
+    out: List[Candidate] = []
+    for k, para in enumerate(rulings_paragraphs(add.text), start=1):
+        owed = [r.text for r in ledger_raises(para) if r.kind == "OWED"]
+        if not owed:
+            continue
+        line = " ".join(owed)
+        key = f"addendum:{add.number}:rulings" + ("" if k == 1 else f":r{k}")
+        where = f"addendum {add.number}" + ("" if k == 1 else f", note {k}")
+        out.append(Candidate(P1, key, str(add.number), "RULING RAISED",
+                             (f"{where}: {line[:300]}",
+                              "a blank ruling bracket means HALT; the ledger entry is the record"),
+                             "MILESTONE_LEDGER.md", 50, sustain_only=sustain))
+    return out
+
+
+def _still_owed_addenda(root: str, vault: Optional[str] = None) -> set:
+    """F285 / CL-1356: the addendum numbers whose ruling raise the SITTING's own reader still
+    carries as owed — `rulings._ledger_items` (a raise retired by a later dated note, taken in place
+    or carried by the fault log is gone) less the items a ticket settled or deferred
+    (`rulings.settled_items`). The one reader of "answered", so the alert and the sitting cannot
+    disagree about whether a raise still waits on him."""
+    from . import rulings as RL
+    ticketed, deferred = RL.settled_items(root)
+    out: set = set()
+    for it in RL._ledger_items(root, vault):
+        if it.id in ticketed or it.id in deferred:
+            continue
+        m = re.match(r"ADD-(\d+)", it.id)
+        if m:
+            out.add(int(m.group(1)))
+    return out
+
+
+def ruling_raised(root: str, vault: Optional[str] = None) -> Tuple[List[Candidate], List[str]]:
+    """The ledger's ruling raises that still wait on Hussain.
+
+    ~~The NEWEST addendum's RULINGS line, when it does not say none / resolved.~~
+    *F285 / CL-1356 (2026-12-25):* reading the newest block alone made every earlier raise drop out
+    of the candidates when a peer landed the next addendum, and the queue wrote it `resolved` ("no
+    longer a candidate"): 160 of the 185 `addendum:N:rulings` keys on the live outbox read resolved
+    that way, none by an answer; and a raise overtaken before a poll was never queued. Now:
+      * the newest block, and a block NEWER than the notifier's high-water mark (the largest N
+        among the outbox's `addendum:N:*` keys) whose raise the sitting's reader still carries,
+        is SENDABLE: one candidate per owing paragraph, so a raise overtaken between two polls
+        is still sent;
+      * a block at or under the mark whose raise the sitting's reader still carries as owed
+        (`_still_owed_addenda`) is SUSTAIN-ONLY: it keeps its sent key unresolved and never
+        re-sends (the 24 h repeat and CL-1224's standing list carry it);
+      * a raise the sitting's reader no longer carries (answered, retired, ticketed) is not a
+        candidate, so its key is resolved — by an answer, which is what resolution must mean.
+    An unreadable ledger or reader returns no candidate and a diagnostic, so the rule reads
+    UNOBSERVED and no key is resolved (CL-1226)."""
     try:
         from adaptive_apex.governance.citation_check import split_addenda
         from pathlib import Path
@@ -847,26 +902,24 @@ def ruling_raised(root: str) -> Tuple[List[Candidate], List[str]]:
     if not adds:
         return [], []
     newest = max(adds, key=lambda a: a.number)
-    # CL-196: the WHOLE paragraph, read clause by clause by the sitting's own reader — a leading "none"
-    # scopes over its own clause only, so "none taken ... ONE RAISED for Hussain: ..." alerts, and "two
-    # resolved, neither raised" does not. Provisionals do not alert, as before ("self-resolved" read as
-    # resolved); whether they reach him is CL-105's ruling.
-    # CL-242: EVERY RULINGS paragraph of the newest block, a dated note's included — a note under the newest
-    # addendum that raises something was read by nothing. One candidate per paragraph that owes, so a later
-    # note's raise is not swallowed as a repeat of the first; the first paragraph keeps its original key.
-    from .rulings import ledger_raises, rulings_paragraphs
+    try:
+        from . import outbox as _ob
+        marks = [int(str(r.get("key")).split(":")[1]) for r in _ob.read(root)
+                 if str(r.get("key")).startswith("addendum:") and str(r.get("key")).split(":")[1].isdigit()]
+        owed = _still_owed_addenda(root, vault)
+    except Exception as e:                                  # noqa: BLE001 - named, never silent
+        return [], [f"ruling raises: outbox or the sitting's reader unreadable: {e!r}"[:200]]
+    mark = max(marks, default=newest.number - 1)
     out: List[Candidate] = []
-    for k, para in enumerate(rulings_paragraphs(newest.text), start=1):
-        owed = [r.text for r in ledger_raises(para) if r.kind == "OWED"]
-        if not owed:
+    seen: set = set()
+    for add in sorted(adds, key=lambda a: a.number):
+        if add.number in seen:                              # a duplicated heading: the FIRST block's
             continue
-        line = " ".join(owed)
-        key = f"addendum:{newest.number}:rulings" + ("" if k == 1 else f":r{k}")
-        where = f"addendum {newest.number}" + ("" if k == 1 else f", note {k}")
-        out.append(Candidate(P1, key, str(newest.number), "RULING RAISED",
-                             (f"{where}: {line[:300]}",
-                              "a blank ruling bracket means HALT; the ledger entry is the record"),
-                             "MILESTONE_LEDGER.md", 50))
+        seen.add(add.number)
+        if add.number == newest.number or (add.number > mark and add.number in owed):
+            out.extend(_raise_candidates(add, sustain=False))
+        elif add.number in owed:
+            out.extend(_raise_candidates(add, sustain=True))
     return out, []
 
 
@@ -1605,10 +1658,74 @@ def _inbound_rule(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]
         return [], [f"inbound rule failed: {e!r}"[:200]]
 
 
+#: F285 / CL-1226 — which keys each rule OWNS, by key prefix, so an unresolved key whose rule could
+#: not read its source this poll is held `unobserved` rather than resolved. Read from each rule's own
+#: `Candidate(...)` key expression; `tests/test_f285_alert_incident_lifecycle.py` fails if a rule
+#: `evaluate` runs is missing here, or a prefix here is no rule's.
+RULE_OWNS: Dict[str, Tuple[str, ...]] = {
+    "kill_switch": ("kill_switch:", "kill_switch_unreadable:"),
+    "stuck_entry": ("stuck_entry:",), "live_halted": ("live_halt:",),
+    "daemons_down": ("daemon:",), "zero_tolerance": ("zero_tolerance:",), "frozen_loops": ("freeze:",),
+    "money_path_orders": ("WO-",), "tester_station_failing": ("tester_station:",),
+    "nightly_task_failing": ("nightly_task:",), "loop_recorded_error": ("loop_error:",),
+    "input_tasks": ("input:",), "t2_verdicts": ("t2:",), "learning_control_reads": ("learning_control:",),
+    "cost_drift": ("cost:",), "cost_registration_needs": ("cost:REGISTER:",),
+    "fee_schedule_change": ("fee_schedule:",), "cost_fidelity": ("fidelity:",),
+    "stale_traded_series": ("stale:",), "ruling_raised": ("addendum:",), "reask_due": ("reask:",),
+    "executor_faults": ("executor_fault:",), "register_shape": ("register_shape:",),
+    "shared_file_loss": ("shared_file:",), "governing_copies": ("governing_copies:",),
+    "assignment_conditions": ("assignment:",), "receipt_chain": ("receipt_chain:",),
+    "convention_proposals": ("convention_proposal:",), "close_results": ("close_result:",),
+    "clear_rule": ("clear_recorded:", "clear_refused:", "clear_submit:", "clear_switch:"),
+    "ibkr_session": ("ibkr:",), "ibkr_entitlement": ("us_entitlement:",), "disk_space": ("disk:",),
+    "machine_resources": ("machine:",), "host_clock": ("host_clock:",), "backup_copy": ("backup:",),
+    "_inbound_rule": ("inbound:",),
+}
+
+
+class Reach:
+    """F285 / CL-1226: which rules could not read their source on one poll, and why.
+
+    A rule is UNOBSERVED on a poll when it returned no candidate and at least one diagnostic: every
+    rule here says "absent", "unreadable", "stale" or "none yet" that way, and returns `[], []` when it
+    READ its source and found nothing. Called with a key, it returns the first diagnostic of the
+    unobserved rule that owns the key (longest owning prefix wins), else None. The reading is
+    conservative by construction: a rule whose zero-candidate diagnostic is benign holds its open keys
+    `unobserved` instead of resolving them, which keeps an incident open on the record; it never
+    resolves one that was not seen to end. A rule that returns candidates AND a diagnostic (a partial
+    read) counts as observed: the limit, stated in research/R-F285-alert-incident-lifecycle.md."""
+
+    def __init__(self, unobserved: Dict[str, str]):
+        self.unobserved = dict(unobserved)
+        self._owned = sorted(((pre, name) for name, pres in RULE_OWNS.items() for pre in pres),
+                             key=lambda t: -len(t[0]))
+
+    def owner(self, key: str) -> Optional[str]:
+        for pre, name in self._owned:
+            if key.startswith(pre):
+                return name
+        return None
+
+    def __call__(self, key: str) -> Optional[str]:
+        name = self.owner(key)
+        return None if name is None else self.unobserved.get(name)
+
+
+def evaluate_reach(root: str = ".", *, now: float, day: str,
+                   daemon_alive: Optional[Dict[str, bool]] = None
+                   ) -> Tuple[List[Candidate], List[str], Reach]:
+    """`evaluate`, and the poll's `Reach` (F285 / CL-1226): which rules read nothing."""
+    got: list = []
+    cands, diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)
+    return cands, diags, got[0]
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
-             daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
+             daemon_alive: Optional[Dict[str, bool]] = None,
+             reach_out: Optional[list] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
-    the sources that could NOT be read (silence is not an explanation)."""
+    the sources that could NOT be read (silence is not an explanation).
+    F285 / CL-1226: `reach_out`, when given, receives the poll's `Reach` (`evaluate_reach`)."""
     cands: List[Candidate] = []
     diags: List[str] = ["Tier-3 circuit breaker: no persisted record exists "
                         "(risk_switches.evaluate_circuit_breaker writes nothing) — unobservable here"]
@@ -1619,30 +1736,45 @@ def evaluate(root: str = ".", *, now: float, day: str,
     ks_cands, ks_diags = kill_switch(root, prior_bad_polls=_KS_BAD_POLLS.get(key, 0))
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
-    for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), live_halted(root), daemons_down(daemon_alive, root=root),
-                 zero_tolerance(root, day=day), frozen_loops(root, day=day),
-                 money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
-                 loop_recorded_error(root),  # F211 / CL-1248, R-CL1248-1 provisional
-                 input_tasks(root), t2_verdicts(root),
-                 learning_control_reads(root),  # F283 / CL-1691, addendum 2048
-                 cost_drift(root, day=day), cost_registration_needs(root, day=day),
-                 fee_schedule_change(root, day=day),  # F74 / CL-1162, R-CL1162-1 provisional
-                 cost_fidelity(root),
-                 stale_traded_series(root, day=day), ruling_raised(root), reask_due(root),
-                 executor_faults(root, now=now), register_shape(root, daemon_alive=daemon_alive), shared_file_loss(root),
-                 governing_copies(root),
-                 assignment_conditions(root), receipt_chain(root),
-                 convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
-                 ibkr_session(root, now=now), ibkr_entitlement(root), disk_space(root, now=now),
-                 machine_resources(root, now=now),  # F182 / CL-1467, R-CL1467-1 provisional
-                 host_clock(root, now=now),  # F298 / CL-1288
-                 backup_copy(root, now=now),
-                 _inbound_rule(root, now=now)):  # F78 / CL-1689
+    unobserved: Dict[str, str] = {}
+    for name, (c, d) in (("kill_switch", (ks_cands, ks_diags)), ("stuck_entry", stuck_entry(root, now=now)),
+                         ("live_halted", live_halted(root)),
+                         ("daemons_down", daemons_down(daemon_alive, root=root)),
+                         ("zero_tolerance", zero_tolerance(root, day=day)), ("frozen_loops", frozen_loops(root, day=day)),
+                         ("money_path_orders", money_path_orders(root)),
+                         ("tester_station_failing", tester_station_failing(root)),
+                         ("nightly_task_failing", nightly_task_failing(root, day=day)),
+                         ("loop_recorded_error", loop_recorded_error(root)),  # F211 / CL-1248, R-CL1248-1 provisional
+                         ("input_tasks", input_tasks(root)), ("t2_verdicts", t2_verdicts(root)),
+                         ("learning_control_reads", learning_control_reads(root)),  # F283 / CL-1691, addendum 2048
+                         ("cost_drift", cost_drift(root, day=day)),
+                         ("cost_registration_needs", cost_registration_needs(root, day=day)),
+                         ("fee_schedule_change", fee_schedule_change(root, day=day)),  # F74 / CL-1162, R-CL1162-1 provisional
+                         ("cost_fidelity", cost_fidelity(root)),
+                         ("stale_traded_series", stale_traded_series(root, day=day)),
+                         ("ruling_raised", ruling_raised(root)), ("reask_due", reask_due(root)),
+                         ("executor_faults", executor_faults(root, now=now)),
+                         ("register_shape", register_shape(root, daemon_alive=daemon_alive)),
+                         ("shared_file_loss", shared_file_loss(root)),
+                         ("governing_copies", governing_copies(root)),
+                         ("assignment_conditions", assignment_conditions(root)), ("receipt_chain", receipt_chain(root)),
+                         ("convention_proposals", convention_proposals(root)),
+                         ("close_results", close_results(root, now=now)), ("clear_rule", clear_rule(root, now=now)),
+                         ("ibkr_session", ibkr_session(root, now=now)), ("ibkr_entitlement", ibkr_entitlement(root)),
+                         ("disk_space", disk_space(root, now=now)),
+                         ("machine_resources", machine_resources(root, now=now)),  # F182 / CL-1467, R-CL1467-1 provisional
+                         ("host_clock", host_clock(root, now=now)),  # F298 / CL-1288
+                         ("backup_copy", backup_copy(root, now=now)),
+                         ("_inbound_rule", _inbound_rule(root, now=now))):  # F78 / CL-1689
         cands.extend(c); diags.extend(d)
+        if not c and d:
+            unobserved[name] = str(d[0])[:200]
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
         if c.key not in seen:
             seen.add(c.key); out.append(c)
+    if reach_out is not None:
+        reach_out.append(Reach(unobserved))
     return out, diags
 
 
@@ -1707,6 +1839,68 @@ def _shelf_and_needs_lines(root: str, *, day: str,
     except Exception as e:                                  # noqa: BLE001
         out.append(f"cost registration needs: UNREAD ({e!r})"[:200])
     return out
+
+
+#: F285 / CL-1224 (R-CL1224-1, PROVISIONAL): the characters the standing list's lines may take,
+#: escaped as sent. CHOSEN A PRIORI under `content.MAX_LEN` (4,096) with room for the header and
+#: the bullets; on the live outbox of 2026-12-25 it named all 9 families and 36 of 104 keys
+#: (research/R-F285-alert-incident-lifecycle.md section 4).
+STANDING_BUDGET = 3500
+
+
+def standing_family(key: str) -> str:
+    """A key's family: the text before its first colon (`clear_refused:CR-...` -> `clear_refused`);
+    a work order id, which has no colon, by its first two dashed parts (`WO-2026-...` -> `WO-2026`)."""
+    if ":" in key:
+        return key.split(":", 1)[0]
+    parts = key.split("-")
+    return "-".join(parts[:2]) if len(parts) > 1 else key
+
+
+def standing_lines(states, *, now: float, unobserved=None, budget: int = STANDING_BUDGET) -> List[str]:
+    """F285 / CL-1224 (R-CL1224-1, PROVISIONAL): every UNRESOLVED P1 on the record, for the daily
+    standing-incidents message. Before this a P1 was sent once and repeated once, and the digest
+    printed only how many P0/P1 there were: 44 of 77 open keys had been silent more than 7 days,
+    one 42.5 days (research/R-F285-alert-incident-lifecycle.md). The send policy is unchanged
+    (addendum 550); this adds a LIST, silent, once a day.
+
+    Lines: a header; then one line per key FAMILY, oldest family first (count, unacknowledged
+    count, oldest and newest age in days, and how many keys' sources were not read), so no family
+    is ever left out; then one line per key,
+    unacknowledged first and oldest first, with days open, days since last sent, sends, and
+    "source not read" where `unobserved(key)` gives a reason (CL-1226), inside `budget` escaped
+    characters. A key that does not fit is in its family's line. Empty when nothing stands.
+    Ages are from the folded `first_at` and `last_sent_at`; nothing here reads the clock."""
+    import html as _html
+    from .queue import unresolved
+    op = sorted((s for s in states.values() if s.tier == P1 and unresolved(s)),
+                key=lambda s: (s.first_at or now, s.key))
+    if not op:
+        return []
+    day = 86400.0
+    age = lambda t: (now - (t if t is not None else now)) / day
+    fams: Dict[str, list] = {}
+    for s in op:
+        fams.setdefault(standing_family(s.key), []).append(s)
+    unacked = sum(1 for s in op if s.acked_at is None)
+    lines = [f"standing: {len(op)} P1 unresolved ({unacked} unacknowledged) in {len(fams)} families; "
+             "sends unchanged (once, one repeat at 24 h)"]
+    for f, v in sorted(fams.items(), key=lambda kv: (kv[1][0].first_at or now, kv[0])):
+        dark = sum(1 for s in v if unobserved is not None and unobserved(s.key))
+        lines.append(f"family {f}: {len(v)} open ({sum(1 for s in v if s.acked_at is None)} unacknowledged), "
+                     f"oldest {age(v[0].first_at):.1f} d, newest {age(v[-1].first_at):.1f} d"
+                     + (f", {dark} source not read" if dark else ""))
+    used = sum(len(_html.escape(ln)) + 3 for ln in lines)
+    for s in sorted(op, key=lambda s: (s.acked_at is not None, s.first_at or now, s.key)):
+        why = unobserved(s.key) if unobserved is not None else None
+        ln = (f"{s.key} - open {age(s.first_at):.1f} d, last sent {age(s.last_sent_at):.1f} d ago, "
+              f"sent {s.sends}x" + (", acknowledged" if s.acked_at is not None else "")
+              + (", source not read" if why else ""))
+        cost = len(_html.escape(ln)) + 3
+        if used + cost > budget:
+            continue
+        lines.append(ln); used += cost
+    return lines
 
 
 def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]] = None,

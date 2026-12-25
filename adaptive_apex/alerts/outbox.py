@@ -27,6 +27,10 @@ Row kinds (`KINDS`):
                recorded and counted in the digest, never sent
   unconfigured no token / chat id — recorded once per key per day, nothing sent
   pipe_red     the pipe has been down 30 minutes; a RED receipt was filed
+  unobserved   an unresolved key whose SOURCE could not be read this poll: the incident stays
+               open, recorded once per key per day, never sent (F285 / CL-1226)
+  standing     the day's standing-incidents message went out (one per day, F285 / CL-1224,
+               PROVISIONAL R-CL1224-1)
 
 Clock: every row carries `at` (epoch) and `day`, both THREADED from the caller;
 this module never reads the wall clock.
@@ -44,7 +48,7 @@ OUTBOX_REL = os.path.join("data", "alerts", "outbox.jsonl")
 
 KINDS = ("queued", "sent", "repeat", "escalated", "failed", "deferred",
          "baseline", "resolved", "ack", "mute", "digest", "unconfigured",
-         "pipe_red", "activity", "self_healed")
+         "pipe_red", "activity", "self_healed", "unobserved", "standing")
 REQUIRED = ("kind", "at", "day", "key", "tier")
 
 
@@ -118,6 +122,7 @@ class AlertState:
     body_sha: Optional[str] = None
     deferred_days: List[str] = field(default_factory=list)
     baseline: bool = False
+    unobserved_days: List[str] = field(default_factory=list)   # F285 / CL-1226
 
     @property
     def open(self) -> bool:
@@ -175,7 +180,15 @@ def fold(rows: Iterable[dict]) -> Dict[str, AlertState]:
                 st.deferred_days.append(d)
         elif kind == "baseline":
             st.baseline = True
+        elif kind == "unobserved":
+            d = str(r.get("day"))
+            if d not in st.unobserved_days:
+                st.unobserved_days.append(d)
     return out
+
+
+def standing_sent(rows: Iterable[dict], day: str) -> bool:
+    return bool(rows_of_kind(rows, "standing", day))
 
 
 def rows_of_kind(rows: Iterable[dict], kind: str, day: Optional[str] = None) -> List[dict]:

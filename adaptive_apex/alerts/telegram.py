@@ -174,9 +174,11 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     global _ROOT_FOR_CALLBACKS
     _ROOT_FOR_CALLBACKS = root
     cq = update.get("callback_query")
+    prov = provenance(update, now=now)
     if cq:
         data = str(cq.get("data") or "")
-        return _callback(data, now=now, day=day, states=states, callback_id=str(cq.get("id") or ""))
+        return _callback(data, now=now, day=day, states=states, callback_id=str(cq.get("id") or ""),
+                         prov=prov)
     text = str((update.get("message") or {}).get("text") or "").strip()
     if not text.startswith("/"):
         # an amend awaiting its new formulation takes the text first (2026-10-05)
@@ -241,12 +243,42 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
     if cmd == "/ack":
         if not args:
             return Reply("usage: /ack <key>")
-        return _ack(" ".join(args), now=now, day=day, states=states)
+        return _ack(" ".join(args), now=now, day=day, states=states, prov=prov)
     if cmd == "/mute":
         if len(args) < 2:
             return Reply("usage: /mute <key> <24h|7d>")
-        return _mute(" ".join(args[:-1]), args[-1], now=now, day=day, states=states)
+        return _mute(" ".join(args[:-1]), args[-1], now=now, day=day, states=states, prov=prov)
     return Reply(REFUSAL)
+
+
+def provenance(update: dict, *, now: float) -> Dict[str, Any]:
+    """F285 / CL-1280: who silenced a page, by which update, and when it was received.
+
+    Before this an `ack` or `mute` row carried only `via: telegram` and the notifier cycle's own
+    clock, so an ack written in the cycle of its send could not be told from an automatic one.
+    Every field here is the update's OWN: `update_id` (Telegram's id, monotone per bot),
+    `act` (`button` for a callback press, `command` for a typed /ack or /mute), `sender_ref`
+    (a 12-hex sha-256 reference to the sender's user id, `inbound.chat_ref`, so the record never
+    carries the id), `callback_id` for a press, `message_date` (the typed command's own Telegram
+    `date`, epoch seconds) and, for a press, `alert_message_id` and `alert_message_date` (the
+    message whose button was pressed; Telegram gives a callback no time of its own). `received_at`
+    is the cycle's threaded `now`, named for what it is: when the notifier READ the update, which
+    is after the press by up to one long-poll. Nothing here reads the clock."""
+    from .inbound import chat_ref
+    cq = update.get("callback_query")
+    msg = (cq or {}).get("message") if cq else update.get("message")
+    msg = msg or {}
+    who = ((cq or {}).get("from") if cq else msg.get("from")) or {}
+    out: Dict[str, Any] = {"update_id": update.get("update_id"), "act": "button" if cq else "command",
+                           "sender_ref": chat_ref(who["id"]) if who.get("id") is not None else None,
+                           "received_at": now}
+    if cq:
+        out["callback_id"] = str(cq.get("id") or "") or None
+        out["alert_message_id"] = msg.get("message_id")
+        out["alert_message_date"] = msg.get("date")
+    else:
+        out["message_date"] = msg.get("date")
+    return out
 
 
 def _resolve_key(token: str, states: Dict[str, Any]) -> Optional[str]:
@@ -259,18 +291,21 @@ def _resolve_key(token: str, states: Dict[str, Any]) -> Optional[str]:
     return None
 
 
-def _ack(key_token: str, *, now: float, day: str, states: Dict[str, Any]) -> Reply:
+def _ack(key_token: str, *, now: float, day: str, states: Dict[str, Any],
+         prov: Optional[Dict[str, Any]] = None) -> Reply:
     key = _resolve_key(key_token, states)
     if key is None:
         return Reply(f"no alert on the record with key {key_token!r}")
     st = states[key]
     if not getattr(st, "open", False):
         return Reply(f"{key} is not open (nothing to acknowledge)")
-    row = {"kind": "ack", "at": now, "day": day, "key": key, "tier": st.tier, "via": "telegram"}
+    row = {"kind": "ack", "at": now, "day": day, "key": key, "tier": st.tier, "via": "telegram",
+           **(prov or {})}
     return Reply(f"acknowledged {key}", outbox_rows=[row])
 
 
-def _mute(key_token: str, choice: str, *, now: float, day: str, states: Dict[str, Any]) -> Reply:
+def _mute(key_token: str, choice: str, *, now: float, day: str, states: Dict[str, Any],
+          prov: Optional[Dict[str, Any]] = None) -> Reply:
     from .queue import MUTES, mute_until
     key = _resolve_key(key_token, states)
     if key is None:
@@ -280,16 +315,18 @@ def _mute(key_token: str, choice: str, *, now: float, day: str, states: Dict[str
     st = states[key]
     until = mute_until(now, choice)
     note = " (a P0 ignores a mute; recorded, not honoured)" if st.tier == "P0" else ""
-    row = {"kind": "mute", "at": now, "day": day, "key": key, "tier": st.tier, "muted_until": until, "via": "telegram"}
+    row = {"kind": "mute", "at": now, "day": day, "key": key, "tier": st.tier, "muted_until": until, "via": "telegram",
+           **(prov or {})}
     return Reply(f"muted {key} for {choice}{note}", outbox_rows=[row])
 
 
-def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callback_id: str) -> Reply:
+def _callback(data: str, *, now: float, day: str, states: Dict[str, Any], callback_id: str,
+              prov: Optional[Dict[str, Any]] = None) -> Reply:
     parts = data.split(":")
     if parts[0] == "ack" and len(parts) >= 2:
-        r = _ack(":".join(parts[1:]), now=now, day=day, states=states)
+        r = _ack(":".join(parts[1:]), now=now, day=day, states=states, prov=prov)
     elif parts[0] == "mute" and len(parts) >= 3:
-        r = _mute(":".join(parts[1:-1]), parts[-1], now=now, day=day, states=states)
+        r = _mute(":".join(parts[1:-1]), parts[-1], now=now, day=day, states=states, prov=prov)
     elif parts[0] == "rate" and len(parts) == 3 and parts[2] in ("up", "down"):
         # the accuracy record the ask tier's ratchet reads
         r = Reply(f"noted: {parts[1]} rated {'👍' if parts[2] == 'up' else '👎'}",

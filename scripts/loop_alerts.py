@@ -217,7 +217,10 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         _gc.observe(root, now=now)
     except Exception as e:                                  # noqa: BLE001
         gov_err = f"governing copies observe failed: {e!r}"[:200]
-    cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=shown)
+    # F285 / CL-1226: the poll's reach too — an incident whose source was not read stays open
+    got_reach: list = []
+    cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=shown, reach_out=got_reach)
+    reach = got_reach[0] if got_reach else None
     if disk_err:
         diags.append(disk_err)
     if gov_err:
@@ -233,7 +236,7 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         snap = {"error": repr(e)[:200]}
         diags.append(f"register snapshot failed: {e!r}")
     by_key = {c.key: c for c in cands}
-    decs = queue.plan(cands, states, now=now, hour=hour, day=day, first_run=first_run)
+    decs = queue.plan(cands, states, now=now, hour=hour, day=day, first_run=first_run, unobserved=reach)
 
     def render(d: queue.Decision) -> str:
         if d.kind == "resolved":
@@ -319,6 +322,34 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
             else:
                 ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
                 summary["activity"] = "failed"
+
+    # F285 / CL-1224 (R-CL1224-1, PROVISIONAL): the standing-incidents list, the day's third silent
+    # message, its own row so a failure retries alone. Every unresolved P1 by family and by key, with
+    # its original age; the P1 send policy is unchanged (addendum 550)
+    if hour >= queue.DIGEST_HOUR and not ob.standing_sent(ob.read(root), day):
+        st_lines = rules.standing_lines(ob.fold(ob.read(root)), now=now, unobserved=reach)
+        if st_lines:
+            text = content.render_standing(st_lines, data_day=day)
+            base = {"at": now, "day": day, "key": f"digest:{day}:standing", "tier": rules.P2}
+            bad = content.violations(text, secrets)
+            if bad:
+                ob.append(root, {**base, "kind": "failed", "result": "content refused: " + "; ".join(bad)})
+                summary["standing"] = "refused"
+            elif not configured:
+                if not any(r.get("key") == base["key"] and r.get("kind") == "unconfigured" for r in ob.read(root)):
+                    ob.append(root, {**base, "kind": "unconfigured"})
+                summary["standing"] = "unconfigured"
+            else:
+                if summary["sent"] or summary["digest"] == "sent" or summary.get("activity") == "sent":
+                    sleep(queue.RATE_GAP_S)
+                res = sender.send(text, silent=True)
+                if res.get("ok"):
+                    ob.append(root, {**base, "kind": "standing", "message_id": res.get("message_id"),
+                                     "lines": len(st_lines)})
+                    summary["standing"] = "sent"
+                else:
+                    ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
+                    summary["standing"] = "failed"
 
     # a rulings sitting left mid-answer for thirty minutes is abandoned: closed, one line to him (the batch is the
     # ratified K and no longer ratchets — ruling 2, addendum 665)

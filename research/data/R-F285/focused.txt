@@ -1,0 +1,152 @@
+........................................................................ [ 15%]
+...........................................F.....F...................... [ 31%]
+.......F................................................................ [ 47%]
+........................................................................ [ 63%]
+.....................F..............F................................... [ 79%]
+..............F......s.................................................. [ 95%]
+...F.......F........                                                     [100%]
+================================== FAILURES ===================================
+____________________ test_the_page_is_wired_into_evaluate _____________________
+
+    def test_the_page_is_wired_into_evaluate():
+        import inspect
+>       assert "loop_recorded_error(" in inspect.getsource(rules.evaluate)
+E       assert 'loop_recorded_error(' in 'def evaluate(root: str = ".", *, now: float, day: str,\n             daemon_alive: Optional[Dict[str, bool]] = None) ...   cands, diags, _reach = evaluate_reach(root, now=now, day=day, daemon_alive=daemon_alive)\n    return cands, diags\n'
+E        +  where 'def evaluate(root: str = ".", *, now: float, day: str,\n             daemon_alive: Optional[Dict[str, bool]] = None) ...   cands, diags, _reach = evaluate_reach(root, now=now, day=day, daemon_alive=daemon_alive)\n    return cands, diags\n' = <function getsource at 0x000001888CF105C0>(<function evaluate at 0x000001889133F270>)
+E        +    where <function getsource at 0x000001888CF105C0> = <module 'inspect' from 'C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\inspect.py'>.getsource
+E        +    and   <function evaluate at 0x000001889133F270> = rules.evaluate
+
+tests\test_cl1248_loop_recorded_error.py:124: AssertionError
+________________________ test_the_rule_is_in_evaluate _________________________
+
+    def test_the_rule_is_in_evaluate():
+        import inspect
+>       assert "host_clock(root, now=now)" in inspect.getsource(rules.evaluate)
+E       assert 'host_clock(root, now=now)' in 'def evaluate(root: str = ".", *, now: float, day: str,\n             daemon_alive: Optional[Dict[str, bool]] = None) ...   cands, diags, _reach = evaluate_reach(root, now=now, day=day, daemon_alive=daemon_alive)\n    return cands, diags\n'
+E        +  where 'def evaluate(root: str = ".", *, now: float, day: str,\n             daemon_alive: Optional[Dict[str, bool]] = None) ...   cands, diags, _reach = evaluate_reach(root, now=now, day=day, daemon_alive=daemon_alive)\n    return cands, diags\n' = <function getsource at 0x000001888CF105C0>(<function evaluate at 0x000001889133F270>)
+E        +    where <function getsource at 0x000001888CF105C0> = <module 'inspect' from 'C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\inspect.py'>.getsource
+E        +    and   <function evaluate at 0x000001889133F270> = rules.evaluate
+
+tests\test_cl1288_host_clock.py:72: AssertionError
+_______ test_the_alerts_cycle_samples_the_machine_before_the_rules_read _______
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-88d76r8z/ptrq771v_9/pytest-of-info/pytest-0/test_the_alerts_cycle_samples_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001889158D940>
+
+    def test_the_alerts_cycle_samples_the_machine_before_the_rules_read(tmp_path, monkeypatch):
+        import importlib.util
+        import sys
+        calls = []
+        monkeypatch.setattr(RW, "observe", lambda root, now: calls.append(("observe", now)))
+        real = rules.evaluate
+        monkeypatch.setattr(rules, "evaluate", lambda *a, **k: (calls.append(("evaluate", k["now"])), real(*a, **k))[1])
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        spec = importlib.util.spec_from_file_location("_la_cl1467", os.path.join(here, "scripts", "loop_alerts.py"))
+        la = importlib.util.module_from_spec(spec)
+        sys.modules["_la_cl1467"] = la
+        spec.loader.exec_module(la)
+        la.cycle(str(tmp_path), now=NOW, day="2026-12-22", hour=1, sender=lambda *a, **k: None,
+                 configured=False, sleep=lambda s: None, secrets=(), poll=False, liveness={},
+                 plants=False)
+>       assert [c[0] for c in calls[:2]] == ["observe", "evaluate"]
+E       AssertionError: assert ['observe'] == ['observe', 'evaluate']
+E         
+E         Right contains one more item: 'evaluate'
+E         Use -v to get more diff
+
+tests\test_cl1467_resource_watch.py:145: AssertionError
+________ test_the_alerts_cycle_writes_the_sample_before_the_rules_read ________
+
+tmp_path = WindowsPath('C:/Users/info/AppData/Local/Temp/as-88d76r8z/ptrq771v_9/pytest-of-info/pytest-0/test_the_alerts_cycle_writes_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000018892450D00>
+
+    def test_the_alerts_cycle_writes_the_sample_before_the_rules_read(tmp_path, monkeypatch):
+        import importlib.util, sys
+        calls = []
+        monkeypatch.setattr(DW, "observe", lambda root, now: calls.append(("observe", now)))
+        real = rules.evaluate
+        monkeypatch.setattr(rules, "evaluate", lambda *a, **k: (calls.append(("evaluate", k["now"])), real(*a, **k))[1])
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        spec = importlib.util.spec_from_file_location("_la_cl717", os.path.join(here, "scripts", "loop_alerts.py"))
+        la = importlib.util.module_from_spec(spec)
+        sys.modules["_la_cl717"] = la
+        spec.loader.exec_module(la)
+        la.cycle(str(tmp_path), now=NOW, day="2026-11-13", hour=1, sender=lambda *a, **k: None,
+                 configured=False, sleep=lambda s: None, secrets=(), poll=False, liveness={},
+                 plants=False)
+>       assert [c[0] for c in calls[:2]] == ["observe", "evaluate"]
+E       AssertionError: assert ['observe'] == ['observe', 'evaluate']
+E         
+E         Right contains one more item: 'evaluate'
+E         Use -v to get more diff
+
+tests\test_cl717_disk_watch.py:158: AssertionError
+_____________________ test_the_page_is_polled_by_evaluate _____________________
+
+    def test_the_page_is_polled_by_evaluate():
+        import inspect
+>       assert "nightly_task_failing(root, day=day)" in inspect.getsource(R.evaluate)
+E       assert 'nightly_task_failing(root, day=day)' in 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n'
+E        +  where 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n' = <function getsource at 0x000001888CF105C0>(<function evaluate at 0x000001889133F270>)
+E        +    where <function getsource at 0x000001888CF105C0> = <module 'inspect' from 'C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\inspect.py'>.getsource
+E        +    and   <function evaluate at 0x000001889133F270> = R.evaluate
+
+tests\test_cl726_nightly_bound_and_page.py:109: AssertionError
+____________________ test_the_alarm_is_wired_into_evaluate ____________________
+
+    def test_the_alarm_is_wired_into_evaluate():
+        from adaptive_apex.alerts import rules
+        # F46 / CL-788 (2026-11-20, A4): the call now also passes the liveness evaluate holds
+        # (`register_shape(root, daemon_alive=daemon_alive)`); the pin is the wiring, not the argument list.
+        # That the liveness reaches it is pinned in tests/test_cl788_fault_rows_and_loss_page.py.
+>       assert "register_shape(root" in inspect.getsource(rules.evaluate)
+E       assert 'register_shape(root' in 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n'
+E        +  where 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n' = <function getsource at 0x000001888CF105C0>(<function evaluate at 0x000001889133F270>)
+E        +    where <function getsource at 0x000001888CF105C0> = inspect.getsource
+E        +    and   <function evaluate at 0x000001889133F270> = <module 'adaptive_apex.alerts.rules' from 'C:\\dev\\AdaptiveApex\\wt-A7\\adaptive_apex\\alerts\\rules.py'>.evaluate
+
+tests\test_f46_register_shape.py:258: AssertionError
+___________________________ test_evaluate_polls_it ____________________________
+
+    def test_evaluate_polls_it():
+>       assert "learning_control_reads(root)" in inspect.getsource(rules.evaluate)
+E       assert 'learning_control_reads(root)' in 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n'
+E        +  where 'def evaluate_reach(root: str = ".", *, now: float, day: str,\n                   daemon_alive: Optional[Dict[str, boo... diags = evaluate(root, now=now, day=day, daemon_alive=daemon_alive, reach_out=got)\n    return cands, diags, got[0]\n' = <function getsource at 0x000001888CF105C0>(<function evaluate at 0x000001889133F270>)
+E        +    where <function getsource at 0x000001888CF105C0> = inspect.getsource
+E        +    and   <function evaluate at 0x000001889133F270> = rules.evaluate
+
+tests\test_cl1691_harms_alert.py:52: AssertionError
+_____________ test_cl1226_every_rule_evaluate_runs_owns_its_keys ______________
+
+    def test_cl1226_every_rule_evaluate_runs_owns_its_keys():
+        """RULE_OWNS names every rule `evaluate` runs (its list feeds `evaluate_reach`), and each owned prefix is one a rule's own
+        Candidate key expression begins with."""
+        src = open(os.path.join(REPO, "adaptive_apex", "alerts", "rules.py"), encoding="utf-8").read()
+        fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "evaluate")
+        names = {n.elts[0].value for n in ast.walk(fn) if isinstance(n, ast.Tuple) and len(n.elts) == 2
+                 and isinstance(n.elts[0], ast.Constant) and isinstance(n.elts[0].value, str)
+                 and isinstance(n.elts[1], (ast.Call, ast.Tuple))}
+>       assert names == set(rules.RULE_OWNS), names ^ set(rules.RULE_OWNS)
+E       AssertionError: {'_inbound_rule', 'assignment_conditions', 'backup_copy', 'clear_rule', 'close_results', 'convention_proposals', ...}
+E       assert set() == {'_inbound_ru...oposals', ...}
+E         
+E         Extra items in the right set:
+E         'cost_fidelity'
+E         'assignment_conditions'
+E         'fee_schedule_change'
+E         'shared_file_loss'
+E         'ibkr_entitlement'...
+E         
+E         ...Full output truncated (32 lines hidden), use '-vv' to show
+
+tests\test_f285_alert_incident_lifecycle.py:128: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_cl1248_loop_recorded_error.py::test_the_page_is_wired_into_evaluate
+FAILED tests/test_cl1288_host_clock.py::test_the_rule_is_in_evaluate - assert...
+FAILED tests/test_cl1467_resource_watch.py::test_the_alerts_cycle_samples_the_machine_before_the_rules_read
+FAILED tests/test_cl717_disk_watch.py::test_the_alerts_cycle_writes_the_sample_before_the_rules_read
+FAILED tests/test_cl726_nightly_bound_and_page.py::test_the_page_is_polled_by_evaluate
+FAILED tests/test_f46_register_shape.py::test_the_alarm_is_wired_into_evaluate
+FAILED tests/test_cl1691_harms_alert.py::test_evaluate_polls_it - assert 'lea...
+FAILED tests/test_f285_alert_incident_lifecycle.py::test_cl1226_every_rule_evaluate_runs_owns_its_keys
+8 failed, 443 passed, 1 skipped in 1621.27s (0:27:01)
