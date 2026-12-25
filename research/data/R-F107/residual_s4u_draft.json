@@ -1,0 +1,16 @@
+{
+ "fault": "**[RUNTIME]** The remaining work under settled CL-1238 is carried by no OPEN row: WHY the 2026-11-19 RESTART_RELEASE kill did not take is not established, and the decisive test (a throwaway S4U scheduled task that tries the kill from the Loop Manager's logon context) needs an elevated session the builders do not have",
+ "where": "`scripts/daemon_manager.py` (`_kill`, `_stop`: the kill and its read-back) `05-build/open-items.md` (the settled Status cell of CL-1238 and its 2026-12-10 dated note)",
+ "today": "Since d08212d4f a kill that does not take is recorded STOP_UNCONFIRMED with taskkill's return code and nothing is started beside it, so the harm is closed whatever the cause; the cause itself stays a hypothesis (a kill from outside the task's logon context refused), n = 1 cutover",
+ "evidence": "F107 / CL-1238, CL-1281, CL-1354 build d08212d4f, session A5, 2026-12-25 (research/R-F107-single-writer-loops.md): CL-1238's dated note 2026-12-10 (amos-assistant, ledger addendum 1654): the S4U cause test was granted by Hussain ('yes') and BLOCKED: A5's non-elevated session could not register the task ('Access is denied'); CL-1354 (4): the 'AMOS Loop Manager' task is S4U, RunLevel Limited",
+ "why": "an unestablished cause can recur under another path (a manual ensure, a different logon) where the read-back would now catch it but not prevent it; the record must carry what is still owed rather than lose it under a settled word",
+ "owner": "hussain — his act; amos-assistant routes it",
+ "needs_ruling": "no — his act, not a ruling; amos-assistant routes it",
+ "fault_class": "K07",
+ "class_comment": "carrier of settled CL-1238's owed S4U cause test (F107 residual)",
+ "owner_module": "scripts/daemon_manager.py",
+ "cluster": "F360-SETTLED-RESIDUAL-ASKS",
+ "break_tests": {
+  "F346-GHOST-SWEEP-FAILS-OPEN": "unrelated: F346 tested the ghost sweep's ownership read and its kill record; this row carries an owed cause test of a manager stop at a cutover, which is Hussain's elevated act, not a sweep defect"
+ }
+}

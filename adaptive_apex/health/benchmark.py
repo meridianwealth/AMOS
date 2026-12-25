@@ -4543,6 +4543,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-1698": "K11",
     # evidence expiry pass skips promoted and weakened beliefs
     "CL-1699": "K11",
+    # carrier of settled CL-1238's owed S4U cause test (F107 residual)
+    "CL-1702": "K07",
+    # carrier of settled CL-1281's Stage 1 cohort question (F107 residual)
+    "CL-1703": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

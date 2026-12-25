@@ -1,0 +1,13 @@
+{
+ "fault": "**[GOVERNANCE]** The remaining question under settled CL-1281 is carried by no OPEN row: two code versions stepped legs of the held Stage 1 paper book on one bar date (2026-11-18: t1_state rows 30608-30610 and 30613 on r20261118-9af1181, rows 30611-30612, legs S-BG-10385 and HOLD-005930.KO-1d, on the surviving r20261111-b88fad4), and whether the cohort's evidence stands (C08: a changed candidate needs a new cohort) is Hussain's",
+ "where": "`05-build/open-items.md` (the settled Status cell of CL-1281) `data/tester/t1_state.jsonl` (rows 30608-30613)",
+ "today": "The build that settles CL-1281 (d08212d4f) stops a second tester process stepping the book again; it does not and must not decide what the two 11-18 legs mean for the cohort. Whether those legs would have stepped differently under 9af1181 is NOT measured (CL-1238's dated note: the stepping code differs in CL-534's conversion-lost carry path); no performance was computed (cohort held)",
+ "evidence": "F107 / CL-1238, CL-1281, CL-1354 build d08212d4f, session A5, 2026-12-25 (research/R-F107-single-writer-loops.md): `tools/writer_census.py` on the live data names tester/t1_state.jsonl with returns at rows 30611-30612 and 30613-31206; CL-1281's row and CL-1238's dated note (A12, R09, 2026-12-10) give the legs and the diff",
+ "why": "the Stage 1 cohort is the qualification evidence; a governance question about it left under a settled row is presented by nothing",
+ "owner": "hussain — ruling; amos-assistant presents it",
+ "needs_ruling": "**YES** — Hussain's ruling, presented by amos-assistant",
+ "fault_class": "K07",
+ "class_comment": "carrier of settled CL-1281's Stage 1 cohort question (F107 residual)",
+ "owner_module": "05-build/open-items.md",
+ "cluster": "F360-SETTLED-RESIDUAL-ASKS"
+}

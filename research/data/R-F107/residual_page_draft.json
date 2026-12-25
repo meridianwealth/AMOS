@@ -1,0 +1,30 @@
+{
+ "fault": "**[ALERTS / RUNTIME]** Nothing tells a person when a standing loop's old process survives its replacement: the manager now records a stop whose kill did not take (`STOP_UNCONFIRMED`), `status` names a loop lock held by a process it did not record (SURVIVOR), and `tools/writer_census.py` names a store two releases interleaved, but no alert rule or health question reads any of the three, so the next 2026-11-19 is again seen only by someone who runs `status` by hand",
+ "where": "`adaptive_apex/alerts/rules.py` (no rule reads `STOP_UNCONFIRMED` in `data/daemon/deploy_decisions.jsonl`, the loop locks, or the census) `scripts/daemon_manager.py` (`_lock_survivors`, `_record_stop_unconfirmed`) `adaptive_apex/governance/writer_census.py` (`census`, a reading only)",
+ "today": "The three records exist after d08212d4f and are read by a person only: `status` exits 1 with a SURVIVOR line, the deploy decisions carry STOP_UNCONFIRMED with taskkill's return code, and the census prints on request. `daemons_down` pages a loop with no live pid, which a survivor is not: the recorded process may be the survivor itself, alive",
+ "evidence": "code-read F107 / CL-1238, CL-1281, CL-1354 build d08212d4f, session A5, 2026-12-25 (research/R-F107-single-writer-loops.md): `alerts/rules.py` reads deploy decisions only to name the cause of a down page (`down_cause`); no rule reads the lock directory `data/daemon/loop_locks/` or the census. On 2026-11-19 the survivors wrote for 32 minutes until a host restart (CL-1354), and the old notifier resolved 15 of the new one's incidents (CL-1238)",
+ "why": "a survivor writes the live stores with superseded code; a record nobody is paged about is the state CL-1354 found ('nothing in the estate could have said so'), moved from invisible to visible-on-request",
+ "owner": "eng",
+ "needs_ruling": "no",
+ "fault_class": "K13",
+ "class_comment": "K13: a loop on old code; the survivor is now recorded and named but pages nobody (F107 residual)",
+ "owner_module": "adaptive_apex/alerts/rules.py",
+ "new_cluster": {
+  "key": "F363-LOOP-SURVIVOR-PAGE",
+  "mechanism": "the manager's survivor, stop-unconfirmed and writer-census records are read by no alert rule or health question, so a cutover that leaves old code running pages nobody",
+  "files": [
+   "adaptive_apex/alerts/rules.py"
+  ],
+  "tier": 2,
+  "note": "logged 2026-12-25 by A5 as F107's residual (CL-1238, CL-1281, CL-1354); the records it would read landed at d08212d4f"
+ },
+ "not_joined": {
+  "F10-LOOP-COST-INPUT": "F10 is the cost inputs a loop reads; this is paging on a superseded process, sharing daemon_manager.py and rules.py by file only",
+  "F107-CODE-IDENTITY": "F107 makes a loop a single writer and records a survivor; this is the alert layer that reads those records, a consumer F107's rows never named, and F107 closes on its own rows",
+  "F129-TELEGRAM-ACTIVITY-FEED": "F129 is the activity account's feed of what the release does; this is an incident page for a survivor, a different rule and audience"
+ },
+ "assign_to": {
+  "session": "amos-assistant",
+  "handed_by": "A5"
+ }
+}

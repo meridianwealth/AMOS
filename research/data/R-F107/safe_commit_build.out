@@ -1,5 +1,7 @@
 base: 18bbdc581 (the HEAD your claim recorded)
-SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 051e3a067
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 5767d96f4
+  adaptive_apex/governance/gate_report.py  +7 -0  from worktree  touches module::NON_RECORD_SITES
+    bytes 170,784 -> 171,368, CR 0 -> 0, 0 unchanged line(s) re-terminated
   adaptive_apex/governance/path_inventory.py  +8 -2  from worktree  touches condition_holds
     bytes 15,045 -> 15,559, CR 0 -> 0, 0 unchanged line(s) re-terminated
   adaptive_apex/governance/writer_census.py  +125 -0  from worktree  touches <docstring>, <imports>, census, module::EXCLUDE_DIRS, module::MAX_BYTES, module::_REL, release_runs, returns, rollback_pairs  [new: <docstring>, <imports>, census, module::EXCLUDE_DIRS, module::MAX_BYTES, module::_REL, release_runs, returns, rollback_pairs]
@@ -8,12 +10,14 @@ SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 051e3a067
     bytes 0 -> 12,848, CR 0 -> 0, 0 unchanged line(s) re-terminated
   adaptive_apex/scenarios/decline_staleness.py  +7 -1  from worktree  touches module::VERIFIED_ON, module::VERIFIED_SURFACE
     bytes 122,984 -> 123,609, CR 0 -> 0, 0 unchanged line(s) re-terminated
-  research/R-F107-single-writer-loops.md  +236 -0  from worktree
-    bytes 0 -> 18,269, CR 0 -> 0, 0 unchanged line(s) re-terminated
-  research/data/R-F107/focused.txt  +270 -0  from worktree
-    bytes 0 -> 20,962, CR 0 -> 0, 0 unchanged line(s) re-terminated
-  research/data/R-F107/focused_reds.txt  +9 -0  from worktree
-    bytes 0 -> 1,300, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F107-single-writer-loops.md  +245 -0  from worktree
+    bytes 0 -> 18,606, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F107/focused_reds.txt  +10 -0  from worktree
+    bytes 0 -> 1,508, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F107/focused_set.txt  +270 -0  from worktree
+    bytes 0 -> 20,989, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F107/safe_commit_build.out  +60 -0  from worktree
+    bytes 0 -> 8,426, CR 0 -> 0, 0 unchanged line(s) re-terminated
   scripts/capture_venue_telemetry.py  +4 -0  from worktree  touches module::__main__
     bytes 10,986 -> 11,277, CR 0 -> 0, 0 unchanged line(s) re-terminated
   scripts/cost_sensitivity_weekly.py  +4 -0  from worktree  touches module::__main__
@@ -54,7 +58,35 @@ SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 051e3a067
     bytes 0 -> 13,431, CR 0 -> 0, 0 unchanged line(s) re-terminated
   tools/writer_census.py  +49 -0  from worktree  touches <docstring>, <imports>, main, module::__main__  [new: <docstring>, <imports>, main, module::__main__]
     bytes 0 -> 2,096, CR 0 -> 0, 0 unchanged line(s) re-terminated
-  REFUSED: research/data/R-F107/focused.txt: adds 9 raw control byte(s) (0x1b x9), e.g. line 231 'E         \x1b[0m\x1b[91m- CLAIMED-NOT-VERIFIED\x1b[39;49;00m\x1b[90m\x1b[39;49;00m' — a text record holding one is read as binary by grep and ripgrep, which then return silent partial results. Write the escape (backslash-x and two hex digits) instead of the byte; if the byte is deliberate, name the path with --allow-control-byte
-  REFUSED: adaptive_apex/runtime/loop_lock.py: a NEW record_writers finding — route its write through gate_report.write_record, or read each site and declare it in NON_RECORD_SITES in this same commit
-  REFUSED: research/R-F107-single-writer-loops.md: a NEW research note that R-24 (c) does not admit (no graded (A/B) source row). Add the missing leg(s), or, if this is a four-step note before its step 4, declare it with a line reading exactly **Four-step: step k of 4** (k = 1, 2 or 3): it is then admitted and LISTED by name until it conforms, which the four-step method requires by step 4 (CL-863). A graded leg whose sources could not be read in full is declared with **Graded leg: none read in full** beside their NOT USED rows (CL-1518)
-Nothing committed.
+  landed-tree imports (CL-533): CLEAN, 164 module(s), 36.2 s
+COMMITTED d08212d4fb015411d14fcaeb545bddcfcdb32f25 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A5)
+  this tree: fast-forwarded to d08212d4f
+  shared tree adaptive_apex/governance/gate_report.py: MERGED
+  shared tree adaptive_apex/governance/path_inventory.py: MERGED
+  shared tree adaptive_apex/governance/writer_census.py: CREATED
+  shared tree adaptive_apex/runtime/loop_lock.py: CREATED
+  shared tree adaptive_apex/scenarios/decline_staleness.py: MERGED
+  shared tree research/R-F107-single-writer-loops.md: CREATED
+  shared tree research/data/R-F107/focused_reds.txt: CREATED
+  shared tree research/data/R-F107/focused_set.txt: CREATED
+  shared tree research/data/R-F107/safe_commit_build.out: CREATED
+  shared tree scripts/capture_venue_telemetry.py: MERGED
+  shared tree scripts/cost_sensitivity_weekly.py: MERGED
+  shared tree scripts/cross_asset_loop.py: MERGED
+  shared tree scripts/daemon_manager.py: MERGED
+  shared tree scripts/loop_alerts.py: MERGED
+  shared tree scripts/loop_background.py: MERGED
+  shared tree scripts/loop_bars.py: MERGED
+  shared tree scripts/loop_executor.py: MERGED
+  shared tree scripts/loop_fabric.py: MERGED
+  shared tree scripts/loop_shared_watch.py: MERGED
+  shared tree scripts/loop_tester.py: MERGED
+  shared tree scripts/measure_kraken_kappa.py: MERGED
+  shared tree scripts/measure_per_instrument_cost.py: MERGED
+  shared tree scripts/regime_loop.py: MERGED
+  shared tree scripts/replay_nightly.py: MERGED
+  shared tree scripts/run_phase_ledger.py: MERGED
+  shared tree scripts/venue_fee_measure.py: MERGED
+  shared tree scripts/weekly_probe.py: MERGED
+  shared tree tests/test_f107_loop_lock.py: CREATED
+  shared tree tools/writer_census.py: CREATED
