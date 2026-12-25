@@ -1,0 +1,40 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 07ae72e3d
+  adaptive_apex/reporting/l_emitter.py  +44 -6  from worktree  touches _fills, _whole_jsonl  [new: _whole_jsonl]
+    bytes 180,801 -> 182,638, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/reporting/receipts.py  +138 -6  from worktree  touches append_once, fill_event, fill_key, find, module::<assign>, module::ABSENT, module::FILL_BOOK_FIELDS, module::FILL_FIELDS, module::UNATTESTED, reconcile_fills  [new: fill_event, fill_key, module::ABSENT, module::FILL_BOOK_FIELDS, module::FILL_FIELDS, module::UNATTESTED, reconcile_fills]
+    bytes 31,049 -> 37,398, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/venue_book.py  +66 -3  from worktree  touches _attestation, module::CHAIN, read_book  [new: _attestation, module::CHAIN]
+    bytes 16,204 -> 19,616, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/blast.txt  +0 -0  from worktree
+    bytes 0 -> 0, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1286/safe_commit_add2069.out  +15 -0  from worktree
+    bytes 0 -> 1,275, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/cl731_on_head.txt  +1 -0  from worktree
+    bytes 0 -> 244, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/focused.txt  +58 -0  from worktree
+    bytes 0 -> 5,086, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/live_reconcile.txt  +10 -0  from worktree
+    bytes 0 -> 433, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1368/plants_on_head.txt  +15 -0  from worktree
+    bytes 0 -> 1,612, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/receipt_events.py  +19 -10  from worktree  touches _run
+    bytes 10,571 -> 11,248, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1368_fill_receipt_reconcile.py  +252 -0  from worktree  touches <docstring>, <imports>, _backfill_module, _book, _chain, _fill, _fill_rows, _held, _receipted, _root, _write_held, module::<assign>, module::HEALTHY, module::ON, module::REPO, test_a_legacy_receipt_attests_only_the_fields_it_carries, test_a_second_held_row_with_the_same_id_and_another_payload_refuses, test_an_untrusted_chain_attests_nothing_and_says_so, test_new_receipts_attest_every_field_the_book_reads, test_p1_a_held_price_edited_after_receipting_refuses_the_book, test_p1_the_emitter_never_shows_a_receipt_beside_a_row_it_contradicts, test_p2_a_receipted_fill_deleted_from_the_store_refuses_the_book, test_p3_the_emitter_never_prints_chained_for_a_tampered_chain, test_p7_a_fill_of_another_venue_reusing_a_receipted_id_gets_its_own, test_the_backfill_finds_a_legacy_receipt_and_never_rereceipts_it, test_the_backfill_reports_a_contradiction_and_never_rereceipts_it, test_the_live_path_reads_the_chain_beside_the_held_store, test_twin_a_fill_not_yet_receipted_is_priced_and_disclosed, test_twin_an_unedited_receipted_store_is_measured_and_says_attested, test_twin_the_emitter_shows_the_receipt_of_an_attested_row  [new: <docstring>, <imports>, _backfill_module, _book, _chain, _fill, _fill_rows, _held, _receipted, _root, _write_held, module::<assign>, module::HEALTHY, module::ON, module::REPO, test_a_legacy_receipt_attests_only_the_fields_it_carries, test_a_second_held_row_with_the_same_id_and_another_payload_refuses, test_an_untrusted_chain_attests_nothing_and_says_so, test_new_receipts_attest_every_field_the_book_reads, test_p1_a_held_price_edited_after_receipting_refuses_the_book, test_p1_the_emitter_never_shows_a_receipt_beside_a_row_it_contradicts, test_p2_a_receipted_fill_deleted_from_the_store_refuses_the_book, test_p3_the_emitter_never_prints_chained_for_a_tampered_chain, test_p7_a_fill_of_another_venue_reusing_a_receipted_id_gets_its_own, test_the_backfill_finds_a_legacy_receipt_and_never_rereceipts_it, test_the_backfill_reports_a_contradiction_and_never_rereceipts_it, test_the_live_path_reads_the_chain_beside_the_held_store, test_twin_a_fill_not_yet_receipted_is_priced_and_disclosed, test_twin_an_unedited_receipted_store_is_measured_and_says_attested, test_twin_the_emitter_shows_the_receipt_of_an_attested_row]
+    bytes 0 -> 10,781, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_receipts_chain.py  +20 -0  from worktree  touches test_r_g03_invariant_6_every_fill_receipt_cites_a_held_fill  [new: test_r_g03_invariant_6_every_fill_receipt_cites_a_held_fill]
+    bytes 7,991 -> 9,046, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 21 module(s), 18.3 s
+COMMITTED c6b7306d44f5378f6a3320676d9ea9e203a093ca on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to c6b7306d4
+  shared tree adaptive_apex/reporting/l_emitter.py: MERGED
+  shared tree adaptive_apex/reporting/receipts.py: MERGED
+  shared tree adaptive_apex/testing/venue_book.py: MERGED
+  shared tree research/data/R-CL1286/blast.txt: CREATED
+  shared tree research/data/R-CL1286/safe_commit_add2069.out: CREATED
+  shared tree research/data/R-CL1368/cl731_on_head.txt: CREATED
+  shared tree research/data/R-CL1368/focused.txt: CREATED
+  shared tree research/data/R-CL1368/live_reconcile.txt: CREATED
+  shared tree research/data/R-CL1368/plants_on_head.txt: CREATED
+  shared tree scripts/receipt_events.py: MERGED
+  shared tree tests/test_cl1368_fill_receipt_reconcile.py: CREATED
+  shared tree tests/test_receipts_chain.py: MERGED
