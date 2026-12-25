@@ -1,0 +1,7 @@
+fill_capture kraken runs: 1684 over 72 days (2026-10-15..2026-12-25); status {'OK': 1656, 'UNREACHABLE': 4, 'NO_CREDENTIALS': 24}
+  runs/day, last 14 days: min 1 max 24
+  runs reading >=1 fill: 1656; new fills held: 7
+venue_fee TradeVolume rows: 181 measured 180; days 88, last 2026-12-24
+per_instrument_cost rows: 1558; keys ['all_in_round_trip_bps', 'basis', 'fee_tier', 'half_spread_bps', 'instrument', 'profile', 'quoted_spread_bps', 'quoted_spread_bps_median', 'quoted_spread_bps_samples', 'quoted_spread_tick_samples', 'quoted_spread_width_bps', 'release']
+credential names resolvable (name: length): {'KRAKEN_API_KEY': 56, 'KRAKEN_API_SECRET': 88}
+Kraken-named keys in the live .env (names only): ['KRAKEN_API_KEY', 'KRAKEN_API_SECRET']
