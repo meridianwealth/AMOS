@@ -342,3 +342,21 @@ No input decides, so no deciding-input line is declared. In the same commit, two
 corrected by the re-fetch and verify records of e7402ee3: Li 2017 is marked NOT USED (re-fetch PARTIAL), and the
 CL-1362 line is stated as the build it describes, not as present behaviour (verify read WRONG on today's code).
 The F2 key-name match catching a state name is a check defect for its own act (not taken here; reported).
+
+## 9. Step 4 results — run 3, against pre-registration 3, recorded as found
+
+Run against pre-registration 3 at 2c01c7b1 with the gate at b8023a24, record
+`artifacts/mc_cl1239_forward_exit_run3.json` (seeds 7, 11, 20261225). The fall and exit blocks are byte-identical
+to run 2's, and the sequential block differs only in the renamed key: **RED on I3 alone on every seed; all three
+plants RED; I1, I2, I4 GREEN.** I3 0.095 / 0.080 / 0.130 against the bar 0.162; I4 no-decay maximum 0.080 /
+0.095 / 0.075. No key or value of the record carries the word F2 reads.
+
+On the live store (`data/tester/telemetry.jsonl` 590018e49bd19e5f, 34,972 period rows) the built fall test
+(`family_fade.member_trends`, equal to the gate's arm) flags 1 of 48 scored strategies, its margins about 1.84
+score units for most; the shipped fixed margin had 488 of 1,053 forward telemetry rows (46%) flagged.
+
+**Agreement:** the three legs agree that no single-strategy test decides inside the Stage 1 horizon (217 of 217
+UNDECIDED; Benhamou et al.; I3 at 0.08-0.13) and that a forced verdict is the wrong exit (Wald's stated cost; the
+plant retires a genuine edge 0.30-0.34 of the time); they disagree only on the sequential reading's
+pre-registered power bar, so it ships as a record. **Recommendation unchanged: O3′, the two-month horizon
+PROVISIONAL.**
