@@ -1,0 +1,16 @@
+S01 SUMMARY-ONLY  https://docs.kraken.com/api/docs/rest-api/get-trade-volume  Extractor returned 'Funds permissions - Query'; no raw text seen
+S02 SUMMARY-ONLY  https://docs.kraken.com/api/docs/rest-api/get-trade-history  Extractor returned the closed-orders query permission; no raw text
+S03 SUMMARY-ONLY  https://docs.kraken.com/api/docs/rest-api/add-order  Extractor returned Create & modify permission; no raw text
+S04 SUMMARY-ONLY  https://docs.kraken.com/api/docs/rest-api/cancel-order  Extractor returned the Create&modify or Cancel&close pair; unverbatim
+S05 UNFETCHABLE   https://docs.kraken.com/exchange/guides/general/errors  Extractor returned only a summary; quote never surfaced
+S06 SUMMARY-ONLY  https://docs.kraken.com/api-reference/account-data/get-api-key-info.md  Extractor returned description and 'None'; no raw text
+S07 SUMMARY-ONLY  https://support.kraken.com/articles/360001148063  Extractor returned 'Create multiple API keys' sentence; no raw text
+S08 SUMMARY-ONLY  https://docs.kraken.com/exchange/guides/rest/api-keys  Both quoted sentences returned by extractor only
+S09 SUMMARY-ONLY  https://blog.kraken.com/product/api/unlocked-6-multi-strategy-operations-subaccounts-api-keys  Quote and 15 May 2026 date via extractor only
+S10 SUMMARY-ONLY  https://www.cs.virginia.edu/~evans/cs551/saltzer/  Quote via extractor; it read only first 100k of 206k
+S11 SUMMARY-ONLY  https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-6/  Partial quote via extractor; rest of sentence paraphrased
+S12 SUMMARY-ONLY  https://www.cs.virginia.edu/~evans/cs551/saltzer/  Quote via extractor; page only partly read
+S13 SUMMARY-ONLY  https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html  Quote returned by extractor; no raw text
+S14 SUMMARY-ONLY  https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html  Quote returned by extractor, with 'Additionally,' prefix; unverbatim
+wrote R-CL1246-credential-scope-four-steps.refetch.json: commit it with the note
+refetch exit 0

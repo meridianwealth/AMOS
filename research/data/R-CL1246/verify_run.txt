@@ -1,0 +1,23 @@
+LEAD         research/R-CL1246-credential-scope-four- His acts, kept: (1) create a query-only key (Query Funds, Query Closed
+LEAD         research/R-CL1246-credential-scope-four- Agreement: the code leg (step 1: the read loops call only TradesHistor
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Not vacuous: A1 accepts the stray order in all 12 worlds where a whole
+LEAD         research/R-CL1246-credential-scope-four- It becomes a component of the refined option, built but RUN only on Hu
+LEAD         research/R-CL1246-credential-scope-four- RC (RA without the readback seam). Leaves the key's rights where adden
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Reported, deciding nothing: 27 of A2's worlds BORROW (every world with
+LEAD         research/R-CL1246-credential-scope-four- RA, built PROVISIONAL. Reason: it is the only option that contains a d
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 In those, containment is zero until Hussain's key exists; the record s
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Arm: A2 RA; M1 contained: 0; M2 lost reads: 0; M3 unrecorded borrow: 0
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Run 2026-12-25 by py -3.14 scripts/mc_cl1246_credential_scope.py --see
+LEAD         research/R-CL1246-credential-scope-four- RA is built PROVISIONAL.
+LEAD         research/R-CL1246-credential-scope-four- (2) allow one GetApiKeyInfo readback of each key;
+LEAD         research/R-CL1246-credential-scope-four- (3) the date from which a read loop with no query key is refused (QUER
+LEAD         research/R-CL1246-credential-scope-four- CL-1109's key_turn is reused as is (state keyed by key digest, so the 
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Identical on all three seeds (1246, 20261225, 77161).
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Arm: A3 refuse; M1 contained: 0; M2 lost reads: 27; M3 unrecorded borr
+LEAD         research/R-CL1246-credential-scope-four- One trial run with seed 4242 was made on the uncommitted gate before 0
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Rights verdict: P-RIGHTS-ORDER, -WITHDRAW, -CANCEL, -THIN FAIL the que
+LEAD         research/R-CL1246-credential-scope-four- OS isolation (addendum 1179 note) is not built;
+VERIFIED     research/data/R-CL1246/mc_cl1246_seed771 Arm: A1 status quo; M1 contained: 12; M2 lost reads: 0; M3 unrecorded 
+LEAD         scripts/mc_cl1246_credential_scope.py    rights_verdict(permissions, scope): the query scope passes only with q
+wrote R-CL1246-credential-scope-four-steps.verify.json: commit it with the note
+verify exit 0
