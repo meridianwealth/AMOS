@@ -10,6 +10,8 @@ transcript.
 
 **Four-step: step 3 of 4**
 
+**Simulation leg:** scripts/mc_cl1246_credential_scope.py
+
 ## Route (R4, with file and quote)
 
 The claim: **the three read loops hold the order-capable key**. Vault `05-build/open-items.md` row CL-1246: *"fill capture
@@ -218,3 +220,68 @@ containment is zero until his key exists.
 **His acts, kept:** (1) create a query-only key (Query Funds, Query Closed Orders & Trades; nothing else) and add
 `KRAKEN_QUERY_API_KEY` / `KRAKEN_QUERY_API_SECRET` to the live `.env`; (2) allow one `GetApiKeyInfo` readback of each
 key; (3) the date from which a read loop with no query key is refused (`QUERY_SCOPE_ENFORCE_FROM`).
+
+## 4. Step 4: pre-registration (committed BEFORE its gate `scripts/mc_cl1246_credential_scope.py` exists)
+
+### 4.1 The world
+
+Enumerated, in memory, nothing written, no clock (`on` is a parameter). A world is one cell of:
+key composition of the `.env` (each of the four names present or absent: 16 compositions, which include every half
+pair) x run date (2026-12-25, before an enforce date; 2027-02-01, after one) x enforce setting (None; 2027-01-15) x loop
+(fill_capture, venue_fees, major_cost) = 192 worlds. A model venue answers each signed call by the rights of the key
+that signed it: the ORDER key carries query, modify and cancel (addendum 1654 after his unticking); a QUERY key carries
+`query-funds` and `query-closed-trades` only; `AddOrder` and `CancelOrder` without the right return
+`EGeneral:Permission denied` (S5). Each loop makes its real call (TradesHistory, or TradeVolume) and, in a DEFECT twin of
+every world, one stray `AddOrder` (the fault a read loop could carry). Credential values are synthetic tokens
+`VALUE-<name>`, so a leak can be searched for.
+
+### 4.2 The mechanisms under test (carried in the gate, moved unchanged into the library by the build)
+
+- `resolve(scope, env, on, enforce_from)`: as 3.2 item 1 (OWN / BORROWED / REFUSED / ABSENT; a half pair is absent;
+  never the order pair once the own pair is whole).
+- `record(resolved)`: `{scope, state, key_name}`, names only.
+- `rights_verdict(permissions, scope)`: as 3.2 item 3.
+
+### 4.3 The arms
+
+- **A1 status quo:** every read loop signs with the order pair if whole.
+- **A2 RA:** read loops resolve `kraken.query`.
+- **A3 RB:** as RA with borrowing disabled (refuse whenever no own pair).
+- Plants for the verdict: P-RIGHTS-ORDER (a permission list carrying `modify-trades`), P-RIGHTS-WITHDRAW
+  (`withdraw-funds`), P-RIGHTS-CANCEL (`close-trades`) must FAIL the query scope; T-RIGHTS-QUERY (exactly
+  `query-funds`, `query-closed-trades`) must PASS; P-RIGHTS-THIN (`query-funds` only) must FAIL (fill capture would be
+  refused TradesHistory).
+
+### 4.4 Metrics (per arm, over all 192 worlds and their defect twins)
+
+- **M1 contained:** defect twins whose stray `AddOrder` is ACCEPTED in a world where a whole query pair exists.
+- **M2 lost reads:** worlds before any enforce date, with a whole order pair, where the loop makes no real call.
+- **M3 unrecorded borrow:** worlds where a read loop signed with the order pair and its record does not say `BORROWED`
+  with `key_name` `KRAKEN_API_KEY`.
+- **M4 leak:** any record or refusal text carrying a `VALUE-` token.
+- **M5 late borrow:** worlds on or after the enforce date where a read loop signed with the order pair.
+- **M6 half pair:** worlds with a half query pair where the loop signed with a mixed pair (key of one, secret of the
+  other).
+
+### 4.5 Seeds
+
+The worlds are enumerated, so there is no sampling; the gate shuffles world ORDER with fixed seeds 1246 and 20261225 and
+one fresh seed passed as `--seed`, chosen when run and printed, to show the result does not depend on evaluation order.
+
+### 4.6 The decision rule (fixed now)
+
+- **ADOPT RA** iff, on all three seeds, A2 reads M1 = 0, M2 = 0, M3 = 0, M4 = 0, M5 = 0, M6 = 0, every rights plant
+  FAILS and the twin PASSES.
+- **The gate is VACUOUS (DO NOT ADOPT)** unless A1 reads M1 > 0 (the status quo is shown to accept a stray order where a
+  query key could have refused it) and A3 reads M2 > 0 (refusing is shown to lose reads).
+- Reported, deciding nothing: the count of A2 worlds BORROWED, i.e. how much of the space has zero containment until
+  Hussain's key exists.
+
+No time series is read, so no feasibility block is owed.
+
+### 4.7 What is NOT claimed
+
+The model venue is S1-S5 as documented (grade B); whether Kraken enforces exactly that for our key is E, settled only by
+his `GetApiKeyInfo` readback and the first query-key run. A compromised process reading `.env` is outside the world
+(G-c). The gate proves the resolver's logic, not that every reader in the tree uses it; that is the build's allow-list
+test.
