@@ -1,0 +1,30 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 20e1526b8
+  artifacts/R-CL1224/gate.json  +75 -0  from worktree
+    bytes 0 -> 1,887, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-CL1224/gate_plant_none.json  +75 -0  from worktree
+    bytes 0 -> 1,871, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  artifacts/R-CL1224/gate_plant_oldest.json  +75 -0  from worktree
+    bytes 0 -> 1,921, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-F285-alert-incident-lifecycle.md  +110 -1  from worktree
+    bytes 19,305 -> 27,786, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/gate_runs.out  +3 -0  from worktree
+    bytes 0 -> 538, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/plants_on_8005ed96.out  +14 -0  from worktree
+    bytes 0 -> 893, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/ruling_raised_live.out  +5 -0  from worktree
+    bytes 0 -> 157, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/safe_commit_gate.out  +7 -0  from worktree
+    bytes 0 -> 988, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/safe_commit_prereg.out  +9 -0  from worktree
+    bytes 0 -> 672, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 22e3aeb368ee2d8eed8e38ccd8f24e94c2774d07 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 22e3aeb36
+  shared tree artifacts/R-CL1224/gate.json: CREATED
+  shared tree artifacts/R-CL1224/gate_plant_none.json: CREATED
+  shared tree artifacts/R-CL1224/gate_plant_oldest.json: CREATED
+  shared tree research/R-F285-alert-incident-lifecycle.md: MERGED
+  shared tree research/data/R-F285/gate_runs.out: CREATED
+  shared tree research/data/R-F285/plants_on_8005ed96.out: CREATED
+  shared tree research/data/R-F285/ruling_raised_live.out: CREATED
+  shared tree research/data/R-F285/safe_commit_gate.out: CREATED
+  shared tree research/data/R-F285/safe_commit_prereg.out: CREATED

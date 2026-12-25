@@ -1,0 +1,24 @@
+LEAD         research/data/R-F285/break_options.out   Small N: the step-1 legs are one live outbox, 760 keys, one notifier, 
+UNVERIFIABLE research/data/R-F285/break_options.out   S7 found a 24 h gap did not restore attention to a repeated warning, S
+VERIFIED     artifacts/R-CL1224/gate.json             Criteria pooling, fixed here before any prediction: every gate criteri
+VERIFIED     artifacts/R-CL1224/gate.json             Seeds 1224 and 20261225, 300 worlds each, on the shipped path.
+LEAD         research/data/R-F285/break_o6.out        O2/O6 break on the 4,096 limit or drop the newest families (section 4)
+VERIFIED     research/data/R-F285/safe_commit_gate.ou Gate scripts/mc_cl1224_standing_list.py, committed alone at 82777807 (
+VERIFIED     research/data/R-F285/gate_runs.out       Run: --plant-none (O1), seed 1224 / 20261225; G1: 38,376 / 37,961; G2:
+LEAD         research/data/R-F285/break_o6.out        O6b names every family in 3,504 characters on today's 104 keys.
+UNVERIFIABLE adaptive_apex/alerts                     The P1 send policy itself is unchanged: once, one repeat at 24 h, as a
+UNVERIFIABLE adaptive_apex/alerts                     An existing module it duplicates: rules.digest and the activity sectio
+LEAD         research/data/R-F285/break_options.out   O5 keeps a 7 d blind spot;
+UNVERIFIABLE adaptive_apex/alerts                     A settled ruling it re-opens: addendum 550's tier design is NOT change
+UNVERIFIABLE adaptive_apex/alerts                     Recorded as its own outbox kind standing (key digest:{day}:standing), 
+VERIFIED     research/data/R-F285/gate_runs.out       Run: --plant-oldest (O6), seed 1224 / 20261225; G1: 38,376 / 37,961; G
+VERIFIED     artifacts/R-CL1224/gate.json             Records: artifacts/R-CL1224/gate.json, gate_plant_none.json, gate_plan
+LEAD         research/data/R-F285/break_options.out   O1 leaves a standing incident unseen for 55.7 d (step 1), the failure 
+LEAD         research/data/R-F285/break_options.out   O3 and O4 add 42.8 and 8.9 sounding messages a day (step 1) to 9.2 fir
+LEAD         research/data/R-F285/break_o6.out        The recommendation is unchanged: O6b, PROVISIONAL R-CL1224-1.
+VERIFIED     artifacts/R-CL1224/gate.json             Reported, not gated: longest message 3,534 characters (limit 4,096); k
+UNVERIFIABLE scripts/mc_cl1224_standing_list.py       A disclosed change made BEFORE the scored run and after a 20-world smo
+VERIFIED     research/data/R-F285/gate_runs.out       Run: R-CL1224-1, seed 20261225; G1: 0; G2: 0; G3: 0; G4: 0; G5: 0; G6:
+VERIFIED     artifacts/R-CL1224/gate.json             Run: R-CL1224-1, seed 1224; G1: 0; G2: 0; G3: 0; G4: 0; G5: 0; G6: 0; 
+LEAD         research/data/R-F285/break_o6.out        Recommendation: O6b. Once a day at the digest hour, a SILENT message o
+wrote R-F285-alert-incident-lifecycle.verify.json: commit it with the note
