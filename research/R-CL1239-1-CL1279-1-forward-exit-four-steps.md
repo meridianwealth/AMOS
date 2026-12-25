@@ -272,3 +272,38 @@ at half; horizons T = 42 (two months of trading days), 126 and 252.
 **Materiality:** an I2 or I4 breach decides the build (the reading or the fall test is not adopted as built); a
 plant that stays GREEN means the gate cannot see the defect and the gate, not the build, is repaired by its
 own act. Results are recorded below as found, against this commit.
+
+## 5. Step 4 results — run 1, recorded as found
+
+Run against pre-registration 85db8459 with gate 7c8955ca (`py -3.14 scripts/mc_cl1239_forward_exit.py --seed 7
+--seed 11 --seed 20261225`), record `artifacts/mc_cl1239_forward_exit.json`. 200 paths a cell; size bar
+0.0808. **Verdict RED on every seed, on I3 alone; all three plants RED; I1, I2, I4 GREEN on every seed.**
+
+| seed | I1 | I2 | I3 (ABSENT on S -2 at 252, bar 0.162) | I4 no-decay max (bar 0.10) | S2 -> -3 flagged at 42/126/252 | fixed fall no-decay max | forced-decision retires S1 at 42 |
+|---|---|---|---|---|---|---|---|
+| 7 | True | True | 0.095 | 0.080 | 0.285 / 0.155 / 0.185 | 0.51 | 0.335 |
+| 11 | True | True | 0.080 | 0.095 | 0.280 / 0.260 / 0.240 | 0.48 | 0.295 |
+| 20261225 | True | True | 0.130 | 0.075 | 0.190 / 0.250 / 0.160 | 0.53 | 0.335 |
+
+* **I2:** the sequential reading read ABSENT on genuine Sharpe 1 and 2 on 0 of 1,800 paths per seed, and PRESENT
+  on dead Sharpe 0 on at most 0.005: it is valid.
+* **I3 RED, the finding:** it read ABSENT on a Sharpe -2 edge in 8-13% of one-year paths. The reading is honest
+  and nearly powerless inside a year, which is what Benhamou et al. (step 2) and R-F50 §3's design measurement
+  say of any test on one strategy's P&L. By the pre-registration's materiality I3 does not decide the build; it
+  decides what the reading may be used for: a RECORD, never a retirement channel, and never a reason to drop the
+  futility horizon. Where a test cannot decide inside months, an exit that does not wait on it is required,
+  which is O3′'s case.
+* **I4 GREEN:** the SE-aware fall test flags no-decay paths at 0.075-0.095 (the shipped fixed margin at 0.48-0.53)
+  and still separates a Sharpe 2 -> -3 decay above its no-decay rate at 126 and 252 days. Adopted as built.
+* **Plants:** hold-forever never records FUTILE while 87-92% of worlds stay UNDECIDED at a year; the forced
+  decision retires a genuine Sharpe 1 edge 0.30-0.34 of the time at two months (Wald's truncation cost, measured).
+
+**Agreement:** the three legs agree that no test on one strategy's forward P&L can decide inside the Stage 1
+horizon (stores: 217 of 217 UNDECIDED; sources: Benhamou et al., Johari et al.'s "cannot wait forever"; gate:
+I3 at 0.08-0.13), and that a forced decision is the wrong exit (Wald's stated cost; plant at 0.30-0.34). They
+disagree on one thing, recorded: the pre-registered anti-vacuity bar for the sequential reading (I3) was not
+met, so the reading ships as a record with its power stated, not as the profile-free retirement route that
+step 3 had hoped CL-1313 might become.
+
+**Recommendation, restated after the results:** O3′ unchanged. The sequential reading is built record-only.
+The two-month horizon is the PROVISIONAL figure (addendum 1994's, by analogy), and is the ask.
