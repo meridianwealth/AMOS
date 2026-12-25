@@ -1,0 +1,20 @@
+{
+ "decided_by": {
+  "None": 46,
+  "T-R7: a dial lesson is open": 1
+ },
+ "events_written": [],
+ "exit_states": {
+  "EVIDENCE": 1,
+  "FUTILE": 12,
+  "PENDING": 34
+ },
+ "on": "2026-12-25",
+ "sequential_states": {
+  "UNDECIDED": 47
+ },
+ "strategies": 47,
+ "verdicts": {
+  "hold": 47
+ }
+}

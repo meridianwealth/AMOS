@@ -195,10 +195,16 @@ efficient frontier*, J. Risk 15(2); Penasse 2022 (Management Science 68(5)).
 without retiring on a failure to reject (Lakens' form, R-F50-3, kept), (b) matches what the A sources say a
 capped sequential test may conclude ("do not reject", "no claim"), (c) gives the 40 profile-less strategies a
 route back that is a fresh record rather than a rebuilt one, and (d) uses Hussain's own two-month figure
-(addendum 1994) rather than a number chosen here. What it costs, stated plainly: on today's stores every one of
-the 47 forward strategies is past two months and none has a deciding channel, so **all 47 read FUTILE and the
-Stage 1 paper book holds no strategy that counts as evidence** until re-validation passes run. That is the
+(addendum 1994) rather than a number chosen here. What it costs, stated plainly: ~~on today's stores every one of
+the 47 forward strategies is past two months and none has a deciding channel, so all 47 read FUTILE and the
+Stage 1 paper book holds no strategy that counts as evidence~~ until re-validation passes run. That is the
 measured state of the book, made visible; it is not a new loss.
+*(Dated correction, 2026-12-25, session A10: the struck clause was an estimate from the verdict-of-record dates,
+not a run. Measured by `py -3.14 research/cl1239/replay_exit.py <live root> 2026-12-25`, the built judge over the
+live stores read-only (record `research/cl1239/replay_exit_2026-12-25.json`): of 47 strategies, 12 read FUTILE,
+34 PENDING and 1 EVIDENCE (a T-R7 dial lesson open). The 34 PENDING are the hold passes of 2026-10-29, which turn
+FUTILE on 2026-12-29 unless a channel decides first; so within four days 46 of 47 will count as no Stage 1
+evidence. The sequential reading read UNDECIDED on 47 of 47.)*
 
 The two-month horizon is the provisional part: addendum 1994 ruled it for the maturation wait, and its use as
 T-R14's time-to-decision is an analogy he must confirm (asked as R-CL1239-1). The re-validation PASS itself is
