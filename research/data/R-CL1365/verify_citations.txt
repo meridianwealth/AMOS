@@ -1,0 +1,27 @@
+
+Addendum 2077 — VERIFIED
+  ## Addendum 2077 — F312 / CL-1365 BUILT at f2a88e05: tester intake reads a strategy's identity again
+  code files named (4):
+      scripts/loop_tester.py
+      adaptive_apex/testing/intake.py
+      adaptive_apex/testing/reentry.py
+      tests/test_cl1365_intake_identity_witness.py
+      EVIDENCE  research/data/R-CL1365/a02_replay.py  (tracked, outside the code roots)
+  quoted spans considered: 41
+  VERIFIED (14):
+      adaptive_apex/testing/intake.py
+        says so rather than passing silently
+      adaptive_apex/testing/intake.py
+        research/R-CL1365-intake-identity-witness.md
+      scripts/loop_tester.py
+        scripts/loop_tester.py
+      scripts/loop_tester.py
+        intake_sweep
+      scripts/loop_tester.py
+        bg_passes.jsonl
+      scripts/loop_tester.py
+        intake.verify
+      scripts/loop_tester.py
+        passes_path=PASSES
+      tests/test_cl1365_intake_identity_witness.py
+        and never compared.

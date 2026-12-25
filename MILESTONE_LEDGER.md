@@ -136053,3 +136053,57 @@ LEFTOVERS:
 * No purged k-fold or combinatorially purged cross-validation existed, so a candidate's out-of-sample result was one draw: built 18bbdc58, recorded beside the walk-forward. `FIXED CL-1304`
 
 FILES. 18bbdc58: `adaptive_apex/research/cpcv.py` (new), `adaptive_apex/research/fold_refit.py`, `adaptive_apex/research/validation_shadow.py`, `scripts/loop_background.py`, `tests/test_cl1304_cpcv_record.py` (new), `research/R-CL1304-cpcv-path-distribution.md` (new), `research/data/R-CL1304/`. Vault 1a1a5b4d: `05-build/open-items.md` (CL-1304 FIXED). This commit: `MILESTONE_LEDGER.md`, `research/data/R-CL1304/safe_commit_build.out`, `research/data/R-CL1304/safe_commit_vault.out`.
+
+## Addendum 2077 — F312 / CL-1365 BUILT at f2a88e05: tester intake reads a strategy's identity against its spawn record, the one witness the pass did not write; absences halt, the admitted identity is the ledger row's, and the re-entry door runs the same compare (session A9, worktree wt-A9; 2026-12-24)
+
+**Context.** Session A9, F312-INTAKE-IDENTITY-WITNESS, dispatched from batch B-2026-12-24a. `fix_loop.py take CL-1365` refused (*"not a live row in the queue (state absent)"*): a register row, so `research/R-CL1365-intake-identity-witness.md` carries the route, differential, gap, classification, pre-mortem, graded research, reconciliation, own measurement, Agreement line and break test. Claimed at 46109f7d7, synced to 2bb8e2eca before landing.
+
+**THE GAP (R3).** The tester admitted a strategy without reading its identity against any record the pass did not write. `scripts/loop_tester.py` `intake_sweep` feeds each `bg_passes.jsonl` row to `intake.verify` with `passes_path=PASSES`, so I47's family/instrument compare read one row against itself. A missing family or instrument was skipped and admitted as `''`, although the comment said such a row *"says so rather than passing silently"* (R4 (a): the docstring and the code contradict). Legs were compared with nothing. The spawn row was hashed into `spec_hash` and never compared. `reentry.verify` compared three rows of one loop and no spawn row. The row's interval clauses were already closed by CL-1130 (`declared_interval`): on 46109f7d7 both interval mutations halt 48/48, so that clause was a stale document and is left to its owner.
+
+**BUILT (f2a88e05).**
+- `adaptive_apex/testing/intake.py`:
+  - `spawn_identity` reads the first spawn row (the row `spec_hash_from_pool` hashes, now through `_spawn_row` and `_spec_hash_of`) as family, instrument, bar size, shape and map version.
+  - `identity_disagreements` is the one compare. It reads the family, with CL-30's map-1 filings read through the shape the spawn row records (`shape_family_map.FAMILY_SHAPE` / `SHAPE_TO_FAMILY`; never re-filed, as F19 rules). It reads the instrument, and the legs: a single-instrument spawn refuses injected legs, and a basket's legs are read against `hold_route.basket_trial_id`'s member digest. A missing field halts, and a witness that states nothing readable halts (R4 (b)).
+  - `verify` reads the ledger row against its spawn row, compares feed legs with the ledger's, and admits the LEDGER row's family, instrument and legs.
+  - One pool read per verify gives the hash, the bar size and the witness; it was two reads before.
+- `adaptive_apex/testing/reentry.py` `verify`: the re-run row against its spawn row, through the same compare.
+
+**What the mechanism does that the check does not require:**
+- both doors run one compare;
+- a separate feed that drops a field is admitted under the authority's identity, never `''`;
+- basket legs are read against their trial id's digest;
+- the pool is read once instead of twice (the replay's 720 verifications took 22 s against 67 s).
+
+**MEASURED (the live stores, read-only; derived from data).** Pool sha256/16 8b2ae15de4d28a6a, passes a4759651543b1045, registry 59c4aad40204a2c3; harness `research/data/R-CL1365/a02_replay.py`.
+- 57 pass rows, 49 registry rows, of which 48 have a pass row. 51 pass rows carry `interval: 1d`; the row's *"all 57 carry no interval key"* is stale.
+- 57/57 instruments agree with the spawn row. 51 families are equal, and 6 are CL-30 map-1 filings (`research/data/R-CL1365/measure_witness.txt`).
+- Control: 48/48 ADMITTED, with an identity equal to the registry row, on HEAD and after.
+- Production mode on HEAD (`a02_replay_head_46109f7d7.json`): drop_family, drop_instrument, instrument_swapped and instruments_injected 48/48 ADMITTED; family_swapped 47 admitted.
+- After (`a02_replay_fixed.json`): all four 48/48 HALTED; family_swapped 2 admitted, 46 halted.
+- The 2 are S-BG-10924 and S-BG-12567 swapped to `ma_cross`, their own map-1 spawn family (`family_swap_admitted.txt`). This is the stated LIMIT.
+- **The obvious fix, plain family equality, is refuted:** it would have halted 5 admitted strategies whose rows are right.
+
+**PLANTS.** On 46109f7d7 (`research/data/R-CL1365/plants_on_head_46109f7d7.txt`): 10 plants RED, 5 twins GREEN, in `tests/test_cl1365_intake_identity_witness.py`.
+
+**PROOF.**
+- New tests: 15 collected, 15 passed.
+- Focused (`tools/suite_time.py focused --paths` over the three changed paths, loop census included): 312 collected, 311 passed. The 1 red is `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery`, reading `('alerts', ['adaptive_apex/governance/release.py'])`. That is F108's regression (l_emitter imports `governance.release` since e0cd9de5d), it reproduces on clean HEAD, and it is not caused by this build. Its fix is A9's, after the clear, as amos-assistant ordered.
+- Live lane: 2 collected, 2 passed.
+- After the sync to 2bb8e2eca: the related suites, 71 collected, 71 passed.
+- Break test F312-INTAKE-IDENTITY-WITNESS#1 performed: 6 evidenced, 1 skipped with its reason.
+
+**Research** (research leg, full texts; note section 7).
+- A: Saltzer, Reed & Clark 1984 (ACM TOCS); Clark & Wilson 1987 (IEEE S&P); Nosek et al. 2018 (PNAS, manuscript); Schneier & Kelsey 1998 (USENIX Security).
+- **The other way:** Knight's NASA CR-179835 (1986), the authors' report on the Knight & Leveson experiment: *"Comparison testing will not reveal faults that cause identical wrong outputs."* It shaped the build. The witness is claimed independent in time and store, never in code, and the one shared cause on our stores (CL-30) is read through its owner.
+- NOT USED: Knight & Leveson 1986 (TSE), which could not be read.
+
+**Classification.** Engineering. No money, venue order, universe, compliance, amendment, append-only rewrite, or number in a decision path. It is an admission refusal of rows that disagree with a record already hashed at admission, with no effect on today's stores (control 48/48).
+
+RULINGS: none yet. None raised: CL-30 / F19 "never re-filed" is read as written, CL-1130's interval owner is unchanged, and the 2026-09-18 ledger-as-authority ruling is applied.
+
+LEFTOVERS:
+- `LIMIT — under shape-family-map-1 the witness is the spawn row's shape, so two rules of one shape cannot be told apart: 2 of 48 family swaps admitted (S-BG-10924, S-BG-12567 to ma_cross)`
+- `LIMIT — the spawn row and the pass row are written by one loop: the witness is independent in time and store, not in code (Knight 1986)`
+- `LIMIT — registry rows already admitted are not re-verified (intake skips known ids, as before); all 48 agree with their witness today`
+
+FILES. `adaptive_apex/testing/intake.py`, `adaptive_apex/testing/reentry.py`; `tests/test_cl1365_intake_identity_witness.py`; `research/R-CL1365-intake-identity-witness.md`, `research/data/R-CL1365/`. Vault `05-build/open-items.md` CL-1365 cell, 612043b6. This addendum.
