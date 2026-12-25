@@ -3170,6 +3170,11 @@ FOLDED_CL_IDS = frozenset({
     "1312",  # FOLDED_DONE - a capacity reading recorded beside every T2 budget, never gating (F304, 0b6a3f2f8, addendum 2079)
     "1365",  # FOLDED_DONE - tester intake reads identity against the spawn record, absences halt (F312, f2a88e05)
     "1368",  # FOLDED_DONE - fill receipts reconciled against the held fills they attest; the book refuses a contradiction (F315, c6b7306d4)
+    "1224",  # FOLDED_DONE - a daily standing-incidents list names every unresolved P1 with its age, PROVISIONAL R-CL1224-1 (F285, f77d85738)
+    "1225",  # FOLDED_DONE - an acknowledged key resolves when its condition leaves and its recurrence pages (F285, f77d85738)
+    "1226",  # FOLDED_DONE - an unread source holds its keys unobserved, never resolved (F285, f77d85738)
+    "1280",  # FOLDED_DONE - an ack or mute row carries its update id, act and a sender reference (F285, f77d85738)
+    "1356",  # FOLDED_DONE - a ruling raise resolves by its answer, not by a newer addendum (F285, f77d85738)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

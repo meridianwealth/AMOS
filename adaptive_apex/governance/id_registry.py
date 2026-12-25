@@ -3791,6 +3791,16 @@ CL_DISPOSITION: dict = {
     # F315 (session A7): CL-1368 built c6b7306d4, a fill receipt is crossed against the held fill it attests by
     # (venue, fill_id); the book refuses a contradicted store by name and the panel shows a receipt only where it attests
     "1368": FOLDED_DONE,
+    # F285 (session A7): CL-1224, CL-1225, CL-1226, CL-1280, CL-1356 built f77d85738, the alert queue's incident
+    # lifecycle follows the condition: an acked key resolves and its recurrence pages, an unread source holds
+    # its keys unobserved, an ack names its update and sender, a ruling raise resolves by its answer;
+    # CL-1224 PROVISIONAL R-CL1224-1 (four-step note research/R-F285-alert-incident-lifecycle.md), a daily
+    # standing-incidents list
+    "1224": FOLDED_DONE,
+    "1225": FOLDED_DONE,
+    "1226": FOLDED_DONE,
+    "1280": FOLDED_DONE,
+    "1356": FOLDED_DONE,
 }
 
 
