@@ -377,4 +377,91 @@ Coinbase's terms are not read.
    reading, not its licence. Nothing duplicated; `vendor_rights.py` names the fetch
    registry's vendor keys so the two agree.
 
+
+## 4. Step 4 — pre-registration (committed before the gate script and before any code)
+
+**Gate:** `scripts/mc_cl1287_vendor_rights.py`, committed ALONE after this section and
+before the build. The build (O4 of 3.1) is run uncommitted against the gate; it lands
+after the results, under the provisional claim; the results cite this section's commit.
+
+**Simulation leg:** scripts/mc_cl1287_vendor_rights.py
+
+The graded sources the recommendation leans on (2 carries the quotes):
+
+| Grade | Source | Seller's interest | Leaned on for |
+|---|---|---|---|
+| B | S1 EODHD Terms and Conditions (full text, sha256 548452f2…) | sells the data and the commercial licences | personal tier: private storage permitted, display and redistribution forbidden |
+| B | S3 EODHD pricing pages | the same seller | GBP 100 is the personal ALL-IN-ONE; no published tier permits public display |
+| A | S4 Feist v. Rural, 499 U.S. 340 | none | the other way: facts carry no US copyright (contract still binds) |
+| A | S5 SI 1997/3032 regs 13, 16, 20 | none | the limit on S4: a database right needs no copyright |
+
+**Agreement:** the three legs agree that the tracked vendor rows are not the estate's to
+publish and that nothing on the push path knows which files they are: the code (`backup.py`
+keeps the evidence branch off the remote for its content, yet no rule knows a vendor file;
+the census found 25 vendor-rows files and no record naming one), the vault (the row is OPEN
+and calls the terms Hussain's) and the research (S1 forbids *"displaying, or granting
+access"* on the personal tier, S3 on every published tier). They DISAGREE on one thing,
+left open: whether publication is unlawful as well as a contract breach (S4 says no US
+copyright in facts; S5 says a database right may hold in the EU and UK). O4 does not rest on
+that answer; Q1 and Q2 are his.
+
+**What is tested.** `vendor_rights.census`, `vendor_rights.withheld_paths`,
+`vendor_rights.added_unattributed`, `vendor_rights.looks_like_market_rows`, and
+`backup.guard` with the new `G6` rule and `Target.visibility`, against (I) the real tree and
+trunk and (II) seeded synthetic worlds.
+
+**Criteria, fixed now. The healthy arm (the build) must meet every one:**
+
+- **(a) Census agreement.** At the run's HEAD, the set of paths `vendor_rights.census`
+  flags equals the set the step-1 script `research/data/R-CL1287/census_vendor_files.py`
+  flags (an independent implementation, run as a subprocess), and `census(...).unattributed`
+  is empty.
+- **(b) Attribution.** Every path of 1.1's table is attributed by `vendor_rights` to the
+  vendor 1.1 names (EODHD 20, Binance 2, Coinbase 3, synthetic 16); the gate carries 1.1's
+  map as its own literal.
+- **(c) G6(a), end to end.** Per seed, 40 throwaway repositories with a bare remote, each
+  with a random subset of `VENDOR_FILES` paths (synthetic rows) and random other files,
+  pushed to a `Target` whose `visibility` is drawn from `private`, `undeclared`, `public`:
+  `guard` returns a `G6` finding if and only if the visibility is not `private` AND the tree
+  carries at least one registered path whose vendor's `display_permitted` is not `True`.
+  Every world must match.
+- **(d) G6(b), notices.** Per seed, 300 synthetic added files in throwaway repositories:
+  market-rows files (random OHLC or ticker-panel headers, 50 to 400 rows) at unregistered
+  paths are on `vendor_unattributed`; files under 50 rows, files with no price or ticker
+  columns, and market-rows files at `VENDOR_FILES` or `NOT_VENDOR` paths are not; and no
+  notice ever adds a finding (a private target with only notices is `ok`).
+- **(e) Replay, reported.** Over the trunk at the run, every commit that ADDED a data file is
+  passed through `added_unattributed` with the build's register; the count of notices and
+  their paths are reported. **A count, not a criterion**, except that every noticed path
+  must also be flagged by the step-1 script's rule on that commit's blob (the two rules
+  agree on history).
+- **(f) No rows in the record.** No `Finding.why`, notice or line of the gate's output
+  carries any data line of any vendor file (checked by searching each output for every
+  line of the synthetic rows written and for the first data line of each of the 25 real
+  files).
+- **(g) Nothing else moved.** `guard` on the throwaway repositories with no vendor path
+  returns exactly the findings it returns with `vendor=False` (G6 adds nothing to a
+  vendor-free push), and `guard_range` is unchanged (no `G6`).
+
+**The planted control (RED), same path:** the build with G6 DISARMED (`vendor=False`
+passed to `guard`, the mechanism before the build). It must refuse none of (c)'s worlds on
+`G6` and notice none of (d)'s files. A planted arm that refuses or notices anything makes
+the run INCONCLUSIVE, never PASS.
+
+**Seeds:** fixed 1287 and 7, and a fresh seed, the run day as YYYYMMDD.
+**Outcome:** PASS when the healthy arm meets (a)-(d), (f) and (g) on every seed and
+(e)'s agreement holds, and the planted arm misses everything; FAIL if the healthy arm
+misses any; INCONCLUSIVE otherwise. The record goes to `artifacts/cl1287_vendor_rights/`
+in the results commit.
+
+**The census floor, with its basis (R1).** 50 data rows: **chosen a priori**, before any
+replay was read. A vendor panel worth tracking has years of daily rows (the smallest of
+1.1's is 108); a test fixture is a handful (1.1's `*_actions.csv` have 1 to 3). It decides
+only whether a newly added file is NOTICED, never a refusal or a trade.
+
+**What a PASS does not show:** that Hussain's use is personal (Q1), that publication was
+lawful or not (S4 against S5), that a manual push is guarded (it is not), that "private" is
+true of the mirror today (a declaration, CL-1129's record), or anything about Binance's and
+Coinbase's terms (unread).
+
 **Four-step: step 3 of 4**
