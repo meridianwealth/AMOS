@@ -1,0 +1,75 @@
+{
+ "R24": {
+  "green": [
+   "G1 every family holding an unresolved P1 key on a day is NAMED on that day's message: breaches == 0",
+   "G2 every message <= 4,096 characters (content.MAX_LEN) with no truncation mark: breaches == 0",
+   "G3 every family line carries count, unacknowledged count and oldest age in days; every key line carries days open and days since last sent: breaches == 0",
+   "G4 queue.plan's per-key decisions are identical with the list on and off: breaches == 0",
+   "G5 no unresolved P1 key goes a day without appearing, named or in its family's line: breaches == 0",
+   "G6 every named key held unobserved carries 'source not read': breaches == 0"
+  ],
+  "pooling": "counts pooled over one seed's worlds; each must be 0 at EACH seed",
+  "red": [
+   "--plant-none: no list (the status quo O1); MUST breach G1 and G5",
+   "--plant-oldest: O6, oldest-first key lines and a tail 'family xN' without ages; MUST breach G3"
+  ],
+  "replicates": {
+   "days": 14,
+   "keys_per_world": [
+    5,
+    200
+   ],
+   "worlds_per_seed": 300
+  },
+  "reported_not_gated": [
+   "keys named per world",
+   "families per world",
+   "message length"
+  ],
+  "same_path": "outbox.fold, queue.plan, rules.standing_lines, content.render_standing",
+  "seeds": {
+   "fixed": [
+    1224
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "plant": null,
+ "runs": [
+  {
+   "breaches": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0,
+    "G6": 0
+   },
+   "green": true,
+   "reported": {
+    "keys_named_mean": 24.042380952380952,
+    "max_message_len": 3534
+   },
+   "seed": 1224,
+   "worlds": 300
+  },
+  {
+   "breaches": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0,
+    "G4": 0,
+    "G5": 0,
+    "G6": 0
+   },
+   "green": true,
+   "reported": {
+    "keys_named_mean": 24.003333333333334,
+    "max_message_len": 3534
+   },
+   "seed": 20261225,
+   "worlds": 300
+  }
+ ],
+ "verdict": "GREEN"
+}

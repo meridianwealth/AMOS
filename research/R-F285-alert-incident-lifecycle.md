@@ -1,6 +1,6 @@
 # R-F285 — the alert queue's incident lifecycle (F285-ALERT-INCIDENT-LIFECYCLE)
 
-**Four-step: step 3 of 4** (step 4 pre-registered in section 6)
+**Four-step: step 4 of 4 — results in section 7**
 
 Session A7, worktree wt-A7, 2026-12-25. Rows CL-1224, CL-1225, CL-1226, CL-1280, CL-1356
 (vault `05-build/open-items.md`). Only CL-1224 carries a ruling cell (**YES**: "whether a standing
@@ -178,3 +178,112 @@ a day at the digest hour; each day 0 to 3 keys resolve and 0 to 3 new keys first
 missing, a cut message, an age not shown, a send changed), so a single breach is material: the
 bar is zero, not a rate. Results are written to `artifacts/R-CL1224/gate.json` and committed
 separately, citing this section's commit.
+
+## 7. Results (step 4) — the gate against pre-registration 9f415341
+
+Gate `scripts/mc_cl1224_standing_list.py`, committed alone at 82777807 (blob f4380e01bc16), after
+pre-registration 9f415341 and before any scored run; not edited since. Seeds 1224 and 20261225,
+300 worlds each, on the shipped path. Records: `artifacts/R-CL1224/gate.json`,
+`gate_plant_none.json`, `gate_plant_oldest.json`; console lines `research/data/R-F285/gate_runs.out`.
+
+| Run | G1 | G2 | G3 | G4 | G5 | G6 | Verdict |
+|---|---|---|---|---|---|---|---|
+| R-CL1224-1, seed 1224 | 0 | 0 | 0 | 0 | 0 | 0 | GREEN |
+| R-CL1224-1, seed 20261225 | 0 | 0 | 0 | 0 | 0 | 0 | GREEN |
+| `--plant-none` (O1), seed 1224 / 20261225 | 38,376 / 37,961 | 0 | 0 | 0 | 434,645 / 414,051 | 0 | RED, as required (G1, G5) |
+| `--plant-oldest` (O6), seed 1224 / 20261225 | 38,376 / 37,961 | 0 | 3,603 / 3,388 | 0 | 283,794 / 265,072 | 15,064 / 14,874 | RED, as required (G3) |
+
+Reported, not gated: longest message 3,534 characters (limit 4,096); keys named per day, mean 24.0.
+A disclosed change made BEFORE the scored run and after a 20-world smoke run: the family line
+gained ", N source not read" (a unit test found that an `unobserved` key not fitting the budget
+lost its mark). The scored records above are of that final code; the gate was not edited.
+**The recommendation is unchanged: O6b, PROVISIONAL R-CL1224-1.**
+
+## 8. The drill's legs for the cluster (CL-1224, CL-1225, CL-1226, CL-1280, CL-1356)
+
+**Route (R4).** Each defect claim with its file and quote, answered at the step named:
+- CL-1225: `adaptive_apex/alerts/queue.py`, "if key in keys or not st.open:" with `outbox.py`
+  "Open = sent at least once, not acknowledged, not resolved." Step 2 (the failing thing's own
+  docstring) contradicts it: `fold`'s docstring says "the same source id firing again is the same
+  fault back", which an acked key can never reach. Step 5 (the store): 29 acked keys, none with any
+  row after its ack; 10 P1 keys resolved more than once with no send between (silent recurrence).
+- CL-1226: `queue.py` resolves "every open key not among the candidates"; `rules.ibkr_session`
+  "A record older than `STALE_S` says nothing here". Step 4 (the consumer): the queue cannot tell
+  unobserved from ended; clause (b): the diagnostic reaches only a count.
+- CL-1280: `telegram.py` `_ack`, row = kind, at, day, key, tier, via. Step 5: all 30 ack rows carry
+  only {at, day, key, kind, tier, via} (+ release).
+- CL-1356: `rules.ruling_raised`, "The NEWEST addendum's RULINGS line". Step 5: 160 of 185
+  `addendum:` keys resolved, every one "no longer a candidate".
+- CL-1224: `queue.py` P1 branch "repeated ONCE at P1_REPEAT_S (24 h)". Step 6 (the ledger): the
+  design is addendum 550's ruling, so the defect is real AND a settled ruling: Hussain's.
+
+**Differential.** (a) the resolution predicate is wrong (CL-1225) vs (b) acks should never be
+resolved by design — refuted by addendum 550's own words (repeats "stopped by the ack", not the
+incident ended) and S11 ("If an acknowledged incident re-triggers, it resumes"). (c) rules should
+emit candidates for unread sources (CL-1226) vs (d) the queue should know which rules were read —
+(c) would page every unreadable source as if the condition stood; (d) holds the incident as it
+was, which is what the record knows. (e) read all blocks as sendable (CL-1356) vs (f) sustain
+already-sent raises only — (e) floods the phone with 72 never-sent historical raises (the row's
+own count); (f) resolves by answer and sends only raises newer than the notifier's mark.
+
+**Gap (R3).** Missing: an incident lifecycle that follows the condition. Today an ack mutes a key
+for good, a lost observation reads as recovery, an ack names no actor, a newer addendum answers a
+ruling, and a standing P1 disappears from the phone after day 2. **What the mechanism does that
+the checks do not require:** `Reach` holds EVERY rule's keys, not only `ibkr_session`'s (36 rules,
+a test pins the table against `evaluate_reach`); a P1 recurrence pages (the row named P0 keys);
+the standing list carries acked and unobserved keys too; ack provenance covers mute as well.
+
+**Classification.** No money, venue order, universe or compliance act; no §51 or §46.3 amendment;
+no append-only rewrite. The phone send is the existing channel. CL-1224 adds a NEW NUMBER
+(`STANDING_BUDGET` 3,500, a priori) and touches a ratified design, so it is built PROVISIONAL
+under 0766b79b and goes to Hussain through amos-assistant; the other four rows carry `no`.
+
+**Pre-mortem.** In a month this failed because: (1) a rule's benign zero-candidate diagnostic
+(e.g. `reask_due` "no tester row carries regime_sizing_shadow") holds its keys `unobserved`
+forever — conservative, visible on the standing list as "source not read", never a false resolve;
+(2) a flapping stable P1 key pages on every recurrence — measured: 10 such keys in 82 days, and
+P0 already behaves so (129 recurrences, 31 within 1 h); (3) `_still_owed_addenda` reads the whole
+ledger each poll — 3.8 s on the live root, measured; (4) the standing message is ignored like the
+digest — then the cadence question is Hussain's, which this note leaves open.
+
+**Reconciliation.** Code (what runs) vs vault (what was ruled) vs research (what is known):
+addendum 550 ruled P1 "once, one repeat" with no source for "repeat once" (the research leg found
+none in `research/R-ALERTS-notifications.md` §5): an unbuilt intent of the standards (S2's stale
+list) and an assumption nobody sourced. Ack semantics: code muted forever, the ruling said
+"stopped by the ack" (repeats), S11 says re-trigger resumes: code was the stale party. The digest
+docstring says "Composes NO overall number" and the count-only line is that rule's honest output,
+not a defect of it; the list is a new message beside it.
+
+**Own measurement (measured on this tree).** Live outbox, read-only:
+`research/data/R-F285/measure_outbox.out`, `break_options.out`, `break_o6.out`,
+`ruling_raised_live.out` (the new `ruling_raised` on the live root: 208 sustain-only candidates,
+0 sendable, 3 keys resolved by the sitting's reader in 3.8 s).
+
+**Simulation leg:** scripts/mc_cl1224_standing_list.py (R24 literal; sections 6-7). The
+per-row mechanisms (CL-1225, CL-1226, CL-1280, CL-1356) move no figure; their planted runs are
+**Simulation leg (planted run):** tests/test_f285_alert_incident_lifecycle.py — 13 of 16 fail on
+8005ed96 (the code before F285), the three that pass there are the healthy twins
+(`test_cl1225_twin_*`) and the send-policy pin, `research/data/R-F285/plants_on_8005ed96.out`.
+
+**Missed scenarios the research covered.** S2's "reappear after a preset time" (shelved alarms
+return) is not built: a mute still lapses only by its own time box (`MUTES`), unchanged. S13's
+re-notify-after-ack is not built: an ack still stops repeats; the list shows acked keys daily.
+
+**Agreement:** the three legs agree that a standing incident must stay visible with its age
+(code: 55.7 d silence measured; vault: W08.05 and the row; research: S2, S3) and that daily
+identical sounding repeats are the wrong remedy (step 1: 42.8 a day; S7, S8, S10). They DISAGREE
+on cadence: S8 favours weekly, S13 allows up to 4 days, our record shows the actionable keys
+(`ibkr:`) are acked within hours; the build takes the silent DAILY list and leaves any sounding
+cadence to Hussain.
+
+**Graded leg, by grade first** (the section 3 sources read in full; columns as `tools/r24_conformance.py` reads them):
+
+| Grade | Source | What it decides or shapes here |
+|---|---|---|
+| A | S1 Wang, Yang, Chen & Shah, IEEE T-ASE 13(2) 2016, read in full | stale = long-standing nuisance; remedy is redesign, not repeats |
+| A | S4 Michels et al., BMC Nursing 24:664 (2025), read in full | repetition of non-actionable alarms desensitises |
+| B | S2 Siemens ISA-18.2 white paper 2010 (sells PCS 7 alarm management), read in full | a stale-alarm list filtered by time in alarm; shelved alarms "not forgotten" |
+| B | S3 IChemE LC 0151_21 2021 (sells training and guidance), read in full | stale-alarm list resolved by bad-actor work |
+| B | S9/S10 Google SRE book (sells cloud and SRE services), read in full | pages novel and 1:1 with incidents |
+| B | S11 PagerDuty docs (sells incident-response SaaS), read in full | an acked incident that re-triggers resumes paging (CL-1225) |
+| B | S13 incident.io docs (sells incident-management SaaS), read in full | re-notify interval max 4 d, stop at 7 d (design limits, not measured) |

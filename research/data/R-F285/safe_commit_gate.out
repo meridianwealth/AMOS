@@ -1,0 +1,7 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 04a0f2323
+  scripts/mc_cl1224_standing_list.py  +202 -0  from worktree  touches <docstring>, <imports>, _family, _key, _oldest, _rows_for, main, module::ACK_P, module::D, module::FAMILIES, module::FAM_LINE, module::KEY_LINE, module::R24, module::REPO, module::T0, module::UNOBS_P, module::__main__, run, world  [new: <docstring>, <imports>, _family, _key, _oldest, _rows_for, main, module::ACK_P, module::D, module::FAMILIES, module::FAM_LINE, module::KEY_LINE, module::R24, module::REPO, module::T0, module::UNOBS_P, module::__main__, run, world]
+    bytes 0 -> 10,140, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 1 module(s), 15.8 s
+COMMITTED 827778073895fc34b2a80791dd678b4f5cc0d714 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 827778073
+  shared tree scripts/mc_cl1224_standing_list.py: CREATED
