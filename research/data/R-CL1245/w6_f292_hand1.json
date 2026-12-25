@@ -1,0 +1,14 @@
+{
+ "landed": "F292 / CL-1245 and CL-1699: built ea26e0898 (addendum 2080, VERIFIED; vault cells 571600a9; fold note dc8482441; break test #1 performed, 7 evidenced, 115ebec30). Evidence expiry is judged on UTC instants by evidence_ledger.evidence_instant (offset ISO incl. Z, aware datetime, finite epoch; date-only = 00:00 UTC, carrying EligibilityRecord.expired_on's as_of >= expires_on); a naive time, empty text, bool, NaN or inf is refused (EvidenceInstantInvalid) and records nothing; record refuses an unreadable expires_at; the pipeline yields to the gate's FIELD_MALFORMED on a malformed ts; _expiry_tick is the UTC day. CL-1699 (logged by A1 during the build): the expiry pass walks live_for, so PROMOTED and WEAKENED beliefs expire too. Door lines for CL-1698/CL-1699 28b7f38ba, vault rows e4f02f98.",
+ "rulings": "none",
+ "provisionals": "none",
+ "still_open": "CL-1698 (logged by A1, OPEN, in F292): DataIntegrityGate._epoch reads a naive or date-only ts as host-local time (-3600 s on 2026-07-01 on this host). NOT built: it moves a production gate, and what instant a date-only DAILY bar names is not obviously 00:00 UTC (series/series_clock.py exists because daily files close on different clocks), so it needs its own research and a census of producers of offsetless ts. Recommendation: A1 builds it next in this cluster after a clear; the F292 close is NOT submitted until then. Two non-blocking asks: (1) scripts/fix_blast.py --commit ea26e0898 is OWED, held for host memory; run it or say go. (2) Addendum 2080's LEFTOVERS line for CL-1698 is untagged; the closing addendum will carry a tagged block.",
+ "suite": "new tests/test_cl1245_evidence_expiry_instants.py 28 collected, 28 passed (19 RED on f2a88e055, CL-1699's 2 RED before its change); with the four evidence-consuming files 335/335; focused 1733 collected, 1732 passed (test-select-5, 89 files), the 1 red tests/test_cl731_loop_reach.py PEER-of-F108 (alerts reaches governance/release.py via l_emitter since e0cd9de5d, as A9 recorded); fix_blast not run (held).",
+ "tests": [
+  "tests/test_cl1245_evidence_expiry_instants.py",
+  "tests/test_k1_anti_vacuity_probe.py",
+  "tests/test_scenario_results_m11.py",
+  "tests/test_m11_negative_controls.py",
+  "tests/test_decline_evidence.py"
+ ]
+}
