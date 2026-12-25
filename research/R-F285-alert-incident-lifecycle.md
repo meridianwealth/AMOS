@@ -1,6 +1,6 @@
 # R-F285 — the alert queue's incident lifecycle (F285-ALERT-INCIDENT-LIFECYCLE)
 
-**Four-step: step 1 of 4**
+**Four-step: step 2 of 4**
 
 Session A7, worktree wt-A7, 2026-12-25. Rows CL-1224, CL-1225, CL-1226, CL-1280, CL-1356
 (vault `05-build/open-items.md`). Only CL-1224 carries a ruling cell (**YES**: "whether a standing
@@ -46,3 +46,46 @@ any other option re-opens a settled ruling (break-test item 6): that is why this
 and why the build is PROVISIONAL. The release flood budget (`RELEASE_MAX` 9 in `RELEASE_WINDOW_S`
 600 s, `queue.py`, IEC 62682 / EEMUA 191 as tabulated by IChemE 2021) bounds any option that
 sends.
+
+## 3. Step 2 — research at each break, graded, quoted from full text
+
+Fetched and read in full on 2026-12-25 by a research leg on this one question (it informs, never
+decides). Grades: A peer-reviewed and replicated · B practitioner-measured, self-published by
+someone selling something (named) · C marketing or anecdote · E worth pre-registering.
+
+| # | Source (full text read) | Grade | Verbatim | Scope | Bears on |
+|---|---|---|---|---|---|
+| S1 | Wang, Yang, Chen & Shah, "An overview of industrial alarm systems", IEEE T-ASE 13(2), 2016, ece.ualberta.ca copy | A (review) | p.1056: "chattering and stale alarms are the alarms whose time durations are very short (e.g., less than 20 s) [106] or exceptionally long (e.g., more than 24 hours)"; p.1048: "When the alarm rate is too high, operators have no choice but to ignore many of the occurred alarms." | control room; the 24 h is SECOND-HAND (EEMUA 191, ISA-18.2, not read) and is a nuisance-DETECTION threshold, not a re-notify interval | against O3/O4: a long-standing alarm is a design defect, remedied by redesign and shelving |
+| S2 | Siemens Industry, "Setting a new standard in alarm management: how to follow the ISA 18.2 standard", PAWP-00020-0110, 2010 | B (sells PCS 7 DCS alarm management) | p.14: "identify stale alarms, which are those alarms that remain in the alarm state for an extended period of time (> 24 hours)"; p.14: "The system should allow the alarm display to be filtered, based on time in alarm, in order to create a stale alarm list."; p.11: "Alarms that are shelved will reappear after a preset time period so that they are not forgotten."; p.11: "Systems that support shelving must provide a display which lists all shelved alarms." | DCS console | FOR O2/O5 (a stale list by time in alarm); AGAINST O1 ("so that they are not forgotten"); no interval |
+| S3 | IChemE Safety Centre, "Lead Process Safety Metrics: Alarm Rationalisation", LC 0151_21, 2021 | B (professional body selling training and guidance) | Table 1: "Alarm that remains annunciated for an extended period of time (eg 24 hours)."; Table 2: "No. of stale alarms" "<5*" (IEC/ISA) "<10^" (EEMUA), action "Bad actor resolution of stale alarm list." | plant KPIs reviewed by engineering | FOR a stale list that is acted on; the remedy is resolving the cause, not reminding |
+| S4 | Michels, Gilbert, Koval & Wekenborg, "Alarm fatigue in healthcare: a scoping review", BMC Nursing 24:664, 2025 | A (consensus definition across studies) | "repeated exposure to frequent or non-actionable alarms leads to sensory overload, emotional strain"; "there is general consensus that Alarm Fatigue represents a form of alarm desensitization" | clinicians, many alarms an hour | AGAINST repeating non-actionable alerts; silent on a true owner-only alert |
+| S5 | Bonafide et al., J Hosp Med 2015;10(6):345-51, PMC4456276 | E (one observational study) | "incremental increases in response time as the number of non-actionable alarms in the preceding 120 minutes" | bedside nurses | repetition slows response — CONTRADICTED by S6 |
+| S6 | Bonafide et al., "Video analysis of factors associated with response time to physiologic monitor alarms", PMC5459660 | E | prior exposure "was not associated with response time"; "no evidence of a dose-response relationship"; "Chronic alarm fatigue resulting from long term exposure to nonactionable alarms" (hypothesis) | one unit | ARGUES THE OTHER WAY on short-term repetition |
+| S7 | Vance, Kirwan, Bjornn, Jenkins & Anderson, CHI 2017, "What Do We Really Know about How Habituation to Warnings Occurs Over Time?" | E (replications not fetched) | "a dramatic drop in attention ... after only the second warning exposure"; "participants did not see the warnings for a 24-hour period between computing sessions." "Unfortunately, this wasn't enough to offset continued warning exposure."; "the polymorphic warning design was substantially more resistant to habituation" | lab security warnings | AGAINST O3 (identical message, 24 h gap, no recovery); varied content resists habituation |
+| S8 | Pop-Eleches et al., RCT of SMS reminders, PMC3718389 (AIDS 2011) | E (RCT, replication not fetched) | weekly: "53% ... achieved adherence of at least 90%" vs 40% control (P=0.03); daily "not significantly greater ... (41 vs. 40%, P = 0.92)"; "Habituation ... may explain this finding." | one person, a phone, SMS (closest channel); a routine, not an incident | AGAINST O3 (daily ≈ control); nearest support for a WEEKLY cadence (O5) |
+| S9 | Google SRE book, "Being On-Call" | B (Google sells cloud and SRE services) | "All paging alerts should also be actionable."; "should be tweaked to approach a 1:1 alert/incident ratio." | on-call teams | AGAINST several messages per incident (O3, O4) |
+| S10 | Google SRE book, "Monitoring Distributed Systems" | B (as S9) | "Pages should be about a novel problem or an event that hasn't been seen before."; "only nag a human when a problem is both already ongoing and contributing to real symptoms" | engineering team | ARGUES AGAINST repeating; allows a nag only on conditions |
+| S11 | PagerDuty docs, Escalation Policies | B (sells incident-response SaaS) | "An escalation policy can be repeated up to nine times."; then it "will stay assigned to the last user and will not continue to notify"; "If an acknowledged incident re-triggers, it resumes following the escalation policy." | multi-person, minutes | a capped repeat then silence (O1's shape); an acked incident that re-triggers pages again (CL-1225's mechanism) |
+| S12 | Atlassian JSM (Opsgenie) docs, escalation policy | B (sells on-call software) | "You can set an escalation to repeat 20 times at the maximum for a single alert." | product | capped repeats |
+| S13 | incident.io docs, "Repeating acknowledged escalations" | B (sells incident-management SaaS) | "The minimum interval is 5 minutes and the maximum is 4 days."; "Re-escalations stop after 7 days from when the original escalation was created, even if the alert is still firing."; "Resolving the alert is how you stop repeats." | product | nearest to O3/O4; its 7-day stop would also have silenced our 44 keys |
+| S14 | Prometheus Alertmanager configuration docs | C (design default, not a measurement) | `repeat_interval` "How long to wait before repeating the last notification." default `4h` | open source | O3's shape, uncapped |
+
+**Arguing the other way (required):** S10, S1, S3, S4 and S7/S8 argue against repeating a standing
+alert; S6 argues against the claim that short-term repetition slows response.
+
+**At each break.** O1's break (the 55.7 d silence) is what S2 names: a standing alarm must
+"reappear ... so that they are not forgotten" and be listed. O3's break (42.8 a day) is what S7
+and S8 predict: a daily identical repeat habituates and did no better than none. O4's backoff has
+NO source: any doubling schedule would be chosen a priori; the nearest figures are S13's design
+limits. O2's and O5's break (the 4,096-character limit) is our channel's, and S2/S3's stale LIST
+is the form the standards give.
+
+**NOT USED (abstract only or not obtained):** Cvach 2012 (Biomed Instrum Technol 46(4), CAPTCHA);
+Sendelbach & Funk 2013 (AACN Adv Crit Care 24(4), no free full text); Bliss, Gilson & Deaton 1995
+(Ergonomics 38(11), abstract only); ANSI/ISA-18.2, IEC 62682, EEMUA 191 (paywalled; whether any
+carries a re-alarm clause is UNKNOWN); Vance et al. MISQ 2018 (403). Literature access for these is
+an ask to Hussain through amos-assistant (addendum 1833), not a reason to lean on abstracts.
+
+**E, worth pre-registering:** no source measures response to a TRUE, owner-only, multi-day incident
+on a one-person channel; time-to-ack after each re-notification, by schedule and by varied vs
+identical content, is the measurement the estate could make once a schedule runs.

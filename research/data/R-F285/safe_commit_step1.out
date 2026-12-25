@@ -1,0 +1,21 @@
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over 09bb44144
+  research/R-F285-alert-incident-lifecycle.md  +48 -0  from worktree
+    bytes 0 -> 4,079, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/break_options.out  +5 -0  from worktree
+    bytes 0 -> 545, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/break_options.py  +48 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::by, module::first_sends_per_day, module::lives, module::rows, module::span, module::standing, schedule, silence  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::by, module::first_sends_per_day, module::lives, module::rows, module::span, module::standing, schedule, silence]
+    bytes 0 -> 2,714, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/measure_outbox.out  +22 -0  from worktree
+    bytes 0 -> 1,820, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/measure_outbox.py  +52 -0  from worktree  touches <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::acked, module::af, module::after, module::age, module::ak, module::by, module::gaps, module::hw, module::iso, module::op, module::p1, module::p1res, module::reasons, module::res, module::st  [new: <docstring>, <imports>, module::<assign>, module::<expr>, module::<for>, module::acked, module::af, module::after, module::age, module::ak, module::by, module::gaps, module::hw, module::iso, module::op, module::p1, module::p1res, module::reasons, module::res, module::st]
+    bytes 0 -> 3,178, CR 0 -> 0, 0 unchanged line(s) re-terminated
+COMMITTED 634ee7100bc078c13738b1051a166d3dbd827f15 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: NOT fast-forwarded: error: Your local changes to the following files would be overwritten by merge:
+	scripts/loop_alerts.py
+Please commit your changes or stash them before you merge.
+Aborting
+  shared tree research/R-F285-alert-incident-lifecycle.md: CREATED
+  shared tree research/data/R-F285/break_options.out: CREATED
+  shared tree research/data/R-F285/break_options.py: CREATED
+  shared tree research/data/R-F285/measure_outbox.out: CREATED
+  shared tree research/data/R-F285/measure_outbox.py: CREATED
