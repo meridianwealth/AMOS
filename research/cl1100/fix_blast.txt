@@ -1,0 +1,4 @@
+FIX BLAST a8397f4a8 -> 1a093b1cd, run day 2026-12-24: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside (before rc=0 4094.9s, after rc=0 4565.2s)
+  code differing from a8397f4a8: adaptive_apex/governance/gate_report.py, scripts/mc_loop_stage_noop.py, tests/test_cl1041_privileged_temp_entry.py, tests/test_cl1100_hermetic_lane.py, tests/test_cl1149_noop_gate_homes.py
+written: C:\dev\AdaptiveApex\wt-A4\artifacts\fix_blast\cl1149_cl1100_2026-12-24.json
+rc=0

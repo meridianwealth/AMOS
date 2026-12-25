@@ -1,0 +1,39 @@
+{
+ "after": "1a093b1cd",
+ "after_run": {
+  "rc": 0,
+  "seconds": 4565.2,
+  "stderr_tail": ""
+ },
+ "after_run_2": {
+  "rc": 0,
+  "seconds": 4576.8,
+  "stderr_tail": ""
+ },
+ "after_sha": "1a093b1cd",
+ "appeared": [],
+ "base": "1a093b1cd^",
+ "base_sha": "a8397f4a8",
+ "basis": "the real nightly on two estate copies with tonight's stores: code at the base revision vs the after revision 1a093b1cd",
+ "before_run": {
+  "rc": 0,
+  "seconds": 4094.9,
+  "stderr_tail": ""
+ },
+ "code_files_differing": [
+  "adaptive_apex/governance/gate_report.py",
+  "scripts/mc_loop_stage_noop.py",
+  "tests/test_cl1041_privileged_temp_entry.py",
+  "tests/test_cl1100_hermetic_lane.py",
+  "tests/test_cl1149_noop_gate_homes.py"
+ ],
+ "moved": {},
+ "noise": [],
+ "questions_after": 680,
+ "questions_before": 680,
+ "reading": "READING",
+ "run_on": "2026-12-24",
+ "seed": "7",
+ "set_aside": {},
+ "vanished": []
+}
