@@ -5,7 +5,7 @@ Session A15, worktree wt-A15, 2026-12-25. Dispatched from batch B-2026-12-24a
 Row CL-1369 (vault `05-build/open-items.md` line 1964), cluster F316-COST-GUARD-PREMISE-STALE.
 No ruling on the board's record for CL-1369 (dispatcher, read 2026-12-25).
 
-**Four-step: step 2 of 4**
+**Four-step: step 3 of 4**
 
 **Simulation leg:** scripts/mc_cl1369_cost_premise.py (written at step 4, after its pre-registration)
 
@@ -235,3 +235,95 @@ pre-registering.
   evidence for addendum 1654's open ruling, not a choice this note makes.
 - **No source measures** how often a duplicated parameter drifts; that is ours (M1: once in 12 months
   of registry history, silently).
+
+## 3. Step 3: refined options and the recommendation
+
+### 3.1 A correction to step 1, found while refining (read in the code, not assumed)
+
+O7 as stated in 1.2 runs the guard "at the registry's OWN newest effective date". **That would have
+MISSED CL-1369.** The 2026-10-26 change is not a schedule: both Kraken BTC-USD schedules still end at
+v2's 2026-07-31 effective date. The 20 bps is added by `adaptive_apex/execution/account_conversion.py`
+`ACCOUNTS[("kraken", "retail_spot")]`, an account record dated `recorded_at=IBKR_ACCOUNT_RECORDED`
+(*"The day this record entered the estate (2026-10-26, F93's build)."*). Resolved at the newest
+schedule date, 2026-07-31, BTC-USD reads 80 + 80 = 160 and the detector stays quiet. So the
+detector must resolve where EVERY input to the resolution is already in force, whatever record
+carries its date: at an open end past all of them. Measured: resolved at 2099-12-31, BTC-USD and
+XRP-USD read 100 + 80 = 180 (this tree, 2026-12-25), the same as at 2026-12-25. The open end is a
+date, chosen a priori: it is past every dated record in the registry and the account records, and it
+reads no clock (S8). It is also how the CURRENT state is read without asking what day it is.
+
+### 3.2 The refined options
+
+1. **RA (recommended): a premise detector in the suite, and the stale text corrected.**
+   - `cost_premise(identity, registry, pairs, *, as_of=OPEN_END)` beside the guard in
+     `adaptive_apex/runtime/config_resolution.py`: for each pair, it calls `cost_scalar_vs_registry`
+     UNCHANGED (the existing detector, not a second one) and returns one row per pair: AGREE,
+     DISAGREE (scalar, registry round trip) or UNPRICED (the registry raises `CostScheduleAbsent`;
+     the guard's own `None` is not read as agreement here, because for a pair the venue edge can send,
+     no price is a finding, not a silence).
+   - The pairs are the registry's Kraken retail_spot instruments together with the venue edge's own
+     routes (`live_kraken_adapter` `_ALLOWED_SYMBOLS`, read, not edited), so the pair the account
+     actually trades (BTC-GBP) is in the set even though nothing prices it.
+   - `DECLARED_COST_PREMISE`: every disagreement or unpriced pair that is KNOWN, each with the scalar,
+     the registry figure it was declared against, the route each side prices, and the record that
+     holds the question open (today: BTC-USD and XRP-USD at 160 vs 180, and BTC-GBP UNPRICED, each
+     citing addendum 1654's open BTC pilot pair ruling). A declaration matches only its exact
+     (pair, verdict, scalar, registry figure): when either side moves, it no longer matches and the
+     test is red again. A declaration that matches no row is STALE and is red too, so declarations
+     cannot pile up (pre-mortem 1).
+   - `tests/test_cl1369_cost_premise.py`: red on any undeclared or stale row, at the open end.
+   - Dated correction notes, appended and never rewritten: on `build_default_conflict_registry`'s
+     docstring (the premise false since 2026-10-26; the pipeline's `detect(identity, {})` gives the
+     guard no context, so its registration is inert active or not), and on the integration test's
+     `CURRENT_ROUND_TRIP_BPS` comment (true of 2026-08-05 only).
+   - What it does that the check does not require (R3): the row's check is "the premise is false";
+     correcting the sentence turns that green. RA detects the NEXT premise gone stale, at the commit
+     that makes it so (schedule, account record or config), names the route each side prices, and
+     carries the routable-but-unpriceable pair the row found, which no check asked for.
+   - It refuses nothing, moves no figure, adds nothing to a decision path, and leaves the guard
+     INACTIVE.
+2. **RB: RA plus the pipeline's own context wired into the guard, report-only.** Dropped: the config
+   step precedes sizing, so a size would be invented (pre-mortem 3); and the decisions it would
+   report on are priced on the registry, so the report would be about a scalar they do not read
+   (M5). Sources: SRE and Breck 2019 (B), *"on-calls tend to ignore alerts that are either spammy or
+   not actionable."*
+3. **RC: RA at the newest schedule date.** Dropped by 3.1: it misses the account-record change.
+4. **O2 (activate and refuse):** dropped by M1, M5 and every source in 2.2.
+5. **O1 (activate as is):** dropped by M3; a flag that reads as a control and changes nothing (2.1).
+6. **O3, O4, O5:** not this row's (R-COV-9, the route ruling, the detector's removal).
+
+### 3.3 Break-test before adopting (addendum 411's seven items)
+
+- **Reused holdout:** none; nothing is fitted.
+- **Hindsight labels:** the declarations are written knowing today's divergence. That is a record of
+  a known fact with its open ruling cited, not a label scored against; the exact-match and stale rules
+  make it expire the moment either side moves.
+- **Small N per cell:** our history has ONE silent divergence (2026-10-26). The gate therefore does
+  not estimate a rate; it enumerates timelines (step 4) and asks only whether each arm detects each
+  change at the commit that makes it, which is logic, not sampling.
+- **Uncounted trials:** four arms are pre-registered (status quo, activate-as-is, newest-schedule-date,
+  RA) and every one is reported.
+- **Cost differences:** no figure moves. Kraken charges no per-order minimum at Tier 1 (2.3), so the
+  bps resolution does not depend on size; the detector still resolves at two sizes (USD 25, the pilot,
+  and USD 1,000, the guard's own test) and requires them to agree, so a size-dependent schedule
+  registered later is not hidden.
+- **A settled ruling it re-opens:** none. R-COV-9 (160) stays; ruling 920's conversion stays; the
+  route (addendum 1654) is not decided, only cited. Activation: recommended to stay OFF, which is
+  today's state.
+- **An existing module it duplicates:** `capability_inventory.py --check premise` and `--check scalar`
+  (2026-12-25): `health/ruled_figures.py` checks that 160 is still at its site (R-COV-9), not that it
+  agrees with the registry; `health/cited_values.py` checks a constant against its cited ruling text;
+  `runtime/fee_change.py` looks FORWARD at announced schedules. None compares the scalar with the
+  registry at the current state. RA calls the existing guard; it is not a second comparison.
+
+### 3.4 The recommendation
+
+**R-CL1369-1: adopt RA, and leave the guard inactive.** The cost guard's stale premise is corrected
+by dated notes; a suite detector runs the existing guard at the open end for every Kraken route the
+registry prices or the venue edge can send, and is red on any disagreement not declared against its
+exact figures and its open ruling. Nothing refuses, nothing in a decision path changes, no figure
+moves. **The route question in CL-1369's ruling cell goes, with this row's evidence (M4, 2.3: the
+scalar's 160 is the BTC/GBP taker round trip the account trades; the registry's 180 prices BTC/USD
+bought from GBP; the venue's Tier 1 is 80 taker / 40 maker / 20 FX per side), into addendum 1654's
+open BTC pilot pair ruling, and is not asked twice (R2).** When that ruling lands, the declarations
+change in the same act, and the detector says whether they did.
