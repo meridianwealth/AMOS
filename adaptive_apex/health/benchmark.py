@@ -4536,6 +4536,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a test method absent for the creation loop's whole cycle: no store to
     # plant in
     "CL-1697": "K00:design",
+    # a gate's own memory footprint starves the host; the slot cap counts
+    # gates, not memory
+    "CL-1700": "K12",
     # integrity gate reads offsetless ts as host-local time
     "CL-1698": "K11",
     # evidence expiry pass skips promoted and weakened beliefs
