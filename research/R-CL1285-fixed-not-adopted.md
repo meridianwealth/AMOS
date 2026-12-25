@@ -171,3 +171,12 @@ leg agrees with the audit on 10 of 10 rows, and they DISAGREE on CL-990's path t
 audit counted the build only; the cell's research commit made the first reading PARTLY until
 record-only commits were set aside) and on four rows the audit called NOT in the release, read here
 PARTLY (later notes cite older measured commits). Neither disagreement changes live versus not live.
+
+### Break test F295-FIXED-NOT-ADOPTED#1
+- attack the check's own claim :: `research/data/R-CL1285/false_live_screen.txt` (the claim "never LIVE without proof" attacked on the 306 rows FIXED after the adoption: 0 read LIVE)
+- include files I did not write :: `research/data/R-CL1285/census.txt` (every finished row of the live register, 1,091 FIXED cells written by other sessions)
+- vary the world size :: `tests/test_cl1285_fix_adoption.py` (a 3-commit scratch repository) against `research/data/R-CL1285/census.txt` (the live tree, 3,030 commits past the release)
+- try the obvious fix and show it is wrong :: `research/data/R-CL1285/audit_rows.txt` (counting every cited commit read CL-990 PARTLY although its build is live, which is why record-only commits are set aside) and `tests/test_cl1285_fix_adoption.py` `test_the_register_readers_still_read_a_fixed_row_as_not_open` (reading a not-adopted row OPEN would re-dispatch finished work)
+- run it where I did not write the tests :: `research/data/R-CL1285/audit_rows.txt` (the R12 audit's independent hand measurement of 10 rows, 10 of 10 agree)
+- reproduce on the unchanged code first :: `research/data/R-CL1285/plants_on_head.txt` and `research/data/R-CL1285/measure.txt` (measured before any build, at 818a4124c)
+- walk it on the AST, not on a string :: NOT PERFORMED (the reader parses register table cells and git output, no source code; the Status cell is read through `id_registry.build_index`, the register's own parser, not a regex over the file)
