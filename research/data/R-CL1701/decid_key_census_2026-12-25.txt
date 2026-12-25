@@ -1,0 +1,19 @@
+json files read 5024 unreadable 34 distinct decid keys 18
+  3150    2  'C4_gross_minus_ioc_bps_not_deciding'  e.g. artifacts\mc_cl803_2_tif_fees\run1_seeds_803_1065_80302.json
+   761  146  'deciding'  e.g. artifacts\cl1298_promotion_line\gate_run1.json
+    96    1  'decided_any'  e.g. artifacts\mc_adopt_under_cooldown.json
+    92    4  'UNDECIDED'  e.g. artifacts\mc_cl1239_forward_exit.json
+    12    1  'decided_entries'  e.g. artifacts\cl521_judge_late_fill_2026-11-06.json
+     9    9  'deciding_input'  e.g. artifacts\mc_cl1350_flex_unit_rep_2026-12-11\healthy_seed1350.json
+     9    1  'holds_R1_only_NOT_DECIDING'  e.g. artifacts\mc_cl803_2_tif_fees\run1_seeds_803_1065_80302.json
+     5    5  'decided'  e.g. artifacts\mc_cl697_basket_r_legs.json
+     3    1  'R1_only_NOT_DECIDING'  e.g. artifacts\mc_cl803_2_tif_fees\run1_seeds_803_1065_80302.json
+     2    1  'undecided_holds'  e.g. artifacts\mc_f50_forward_judge.json
+     2    1  '--plant-undecided-is-absent'  e.g. artifacts\mc_f50_forward_judge.json
+     2    1  'store_and_deciding'  e.g. artifacts\cl951_prereg_feasibility\r_cl951_1_step1_2026-12-02.json
+     2    2  'seam_decided'  e.g. artifacts\cl273_ab_2026-10-15\attacks\noread_A_20261891.json
+     2    1  'UNDECIDABLE'  e.g. research\R-CL774-gate\run_8a815bd2.json
+     1    1  'I2 a stated vendor close decides, over the grid'  e.g. artifacts\mc_barclose.json
+     1    1  'why_it_decides_the_refactor'  e.g. artifacts\measure_loop_main_stages.json
+     1    1  'effective_from_decided_by'  e.g. artifacts\cl04_ds_bs_frozen\frozen_20261210.json
+     1    1  'decided_by'  e.g. research\cl1239\replay_exit_2026-12-25.json

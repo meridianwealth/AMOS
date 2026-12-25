@@ -1,0 +1,21 @@
+records read 5024
+deciding-keys reading: both True 12 moved 18
+  K artifacts\cl521_judge_late_fill_2026-11-06.json True False
+  K artifacts\mc_adopt_under_cooldown.json True False
+  K artifacts\mc_barclose.json True False
+  K artifacts\mc_cl1239_forward_exit.json True False
+  K artifacts\mc_cl1239_forward_exit_run2.json True False
+  K artifacts\mc_cl697_basket_r_legs.json True False
+  K artifacts\mc_cl697_basket_r_legs_seed20261118.json True False
+  K artifacts\mc_cl697_basket_r_legs_seed20261119.json True False
+  K artifacts\mc_cl697_basket_r_legs_seed20261120.json True False
+  K artifacts\mc_cl697_basket_size_decide.json True False
+  K artifacts\mc_f50_forward_judge.json True False
+  K artifacts\measure_loop_main_stages.json True False
+  K artifacts\cl04_ds_bs_frozen\frozen_20261210.json True False
+  K artifacts\cl273_ab_2026-10-15\attacks\noread_A_20261891.json True False
+  K artifacts\cl273_ab_2026-10-15\attacks\noread_A_20261892.json True False
+  K research\cl1239\measure_2026-12-25.json True False
+  K research\cl1239\replay_exit_2026-12-25.json True False
+  K research\R-CL774-gate\run_8a815bd2.json True False
+F1 legacy reading: both non-empty 1 moved 0

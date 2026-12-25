@@ -40,7 +40,8 @@ LIMITS, stated.
     block, for pre-registrations landing on or after `ask_readiness.FEASIBILITY_FROM`.
   * `read_before_scoring` is the gate's own word. Order inside one process is not provable from the
     record; the gate's code is, and it is committed alone before the run (G1).
-  * The legacy reading is by key names ("decid", n, n_decisions, decisions, n_dec) and the marker words;
+  * The legacy reading is by key names (a key whose words name `deciding`, `names_deciding`, CL-1701;
+    until 2026-12-25 any key holding "decid"; then n, n_decisions, decisions, n_dec) and the marker words;
     a gate that recorded emptiness under other words is not read. Measured over every ask note on
     record in `research/R-CL951-prereg-feasibility.md`.
 
@@ -124,7 +125,7 @@ def declared(record: Any) -> Optional[Dict[str, Any]]:
 
 
 def _legacy(obj: Any, path: Tuple[str, ...], out: List[str]) -> None:
-    deciding = any("decid" in p.lower() for p in path)
+    deciding = any(names_deciding(p) for p in path)   # CL-1701: by words, not the "decid" substring
     if isinstance(obj, dict):
         for k, v in obj.items():
             ks = str(k)
@@ -228,9 +229,32 @@ def scope_entry_findings(name: str, e: Any) -> List[str]:
     return []
 
 
+# F197 / CL-1701 (session A6, 2026-12-25; note `research/R-CL1701-deciding-key-names.md`). Which KEY NAMES a
+# deciding input. Until this, both readers matched "decid" anywhere in a key, case-folded, so a gate's own
+# STATE names (UNDECIDED, forward_edge_check's ruled state; UNDECIDABLE), a key saying it does NOT decide
+# (`..._not_deciding`) and provenance (`decided_by`) read as deciding inputs, and F2 read an ask NOT READY on
+# a name (measured: A10's R-CL1239-1 runs 1 and 2). The rule now reads WORDS: a key names a deciding input
+# when one of its words is DECIDING_WORD and the word before it is not a negation. "deciding" is the word
+# the rule was written for: the block's own `deciding` map and R-CL951-1's P4 plant ("a NO DECISIONS cell
+# or a `deciding` map"). Census of every "decid" key in 5,024 JSON records under artifacts/ and research/,
+# 2026-12-25: the three that name an input (`deciding`, `deciding_input`, `store_and_deciding`) still read;
+# the fifteen others (states, negations, provenance, outcomes) do not. LIMIT: a gate naming a deciding input
+# by another word (`decides_on`, `decider`) is not read; the census found none.
+DECIDING_WORD = "deciding"
+_NEGATIONS = frozenset({"not", "non", "no", "un"})
+_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
+
+
+def names_deciding(key: Any) -> bool:
+    """True when the key's words name a deciding input: DECIDING_WORD, not negated by the word before it.
+    Words split at non-alphanumerics and case changes (`decidingInputs`, `NOT_DECIDING`, `nonDeciding`)."""
+    words = [w.lower() for w in _WORD.findall(str(key))]
+    return any(w == DECIDING_WORD and (i == 0 or words[i - 1] not in _NEGATIONS) for i, w in enumerate(words))
+
+
 def _deciding_keys(obj: Any) -> bool:
     if isinstance(obj, dict):
-        return any(k != BLOCK and ("decid" in str(k).lower() or _deciding_keys(v)) for k, v in obj.items())
+        return any(k != BLOCK and (names_deciding(k) or _deciding_keys(v)) for k, v in obj.items())
     if isinstance(obj, list):
         return any(_deciding_keys(v) for v in obj)
     return False

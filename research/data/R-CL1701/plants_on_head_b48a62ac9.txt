@@ -1,0 +1,25 @@
+E       AssertionError: assert ['the pre-reg...eciding keys'] == []
+E         
+E         Left contains one more item: 'the pre-registration declares no deciding input and artifacts/mc_demo/run1.json carries deciding keys'
+E         Use -v to get more diff
+E           AssertionError: C4_gross_minus_ioc_bps_not_deciding
+E           assert ['the pre-reg...eciding keys'] == []
+E             
+E             Left contains one more item: 'the pre-registration declares no deciding input and artifacts/mc_demo/run1.json carries deciding keys'
+E             Use -v to get more diff
+E       AssertionError: assert ['share/UNDECIDED/n'] == []
+E         
+E         Left contains one more item: 'share/UNDECIDED/n'
+E         Use -v to get more diff
+E       AssertionError: ['R1: step 2 quotes 1 passage(s) but yields no source row a checker can find; write each source as a table row or list...es no deciding input and artifacts/mc_demo/run1.json carries deciding keys (R-CL951-1 o4e, ratified in addendum 1542)']
+E       assert not True
+E        +  where True = any(<generator object test_red_through_ask_readiness_an_undecided_share_block_reads_ready.<locals>.<genexpr> at 0x000001F1D1824C80>)
+E           AssertionError: artifacts/mc_cl1239_forward_exit.json
+E           assert ['the pre-reg...eciding keys'] == []
+E             
+E             Left contains one more item: 'the pre-registration declares no deciding input and artifacts/mc_cl1239_forward_exit.json carries deciding keys'
+E             Use -v to get more diff
+E           AttributeError: module 'adaptive_apex.governance.prereg_feasibility' has no attribute 'names_deciding'. Did you mean: 'empty_deciding'?
+E       AttributeError: module 'adaptive_apex.governance.prereg_feasibility' has no attribute 'names_deciding'. Did you mean: 'empty_deciding'?
+E       AttributeError: module 'adaptive_apex.governance.prereg_feasibility' has no attribute 'names_deciding'. Did you mean: 'empty_deciding'?
+8 failed, 2 passed in 1.55s
