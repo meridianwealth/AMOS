@@ -2,6 +2,8 @@
 
 **Four-step: step 1 of 4**
 
+**Simulation leg:** scripts/mc_cl1239_forward_exit.py
+
 
 F50-PASS-CANNOT-BE-REVOKED (rows CL-1239, CL-1240, CL-1241, CL-1242, CL-1279, CL-1313, CL-1362, CL-1363),
 session A10, worktree wt-A10, 2026-12-25. Dispatched from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets

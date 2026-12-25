@@ -1,0 +1,49 @@
+base: 051e3a067 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over b3dd76d4a
+  adaptive_apex/connectors/venue_telemetry.py  +1 -1  from worktree  touches fill_to_telemetry_row
+    bytes 23,749 -> 23,804, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/decay_monitor.py  +70 -8  from worktree  touches _fold_lessons, _open_condition_ids, _processed_ids, _processed_split, _telemetry, module::HELD_NO_PROFILE, run_monitor  [new: _open_condition_ids, _processed_split, module::HELD_NO_PROFILE]
+    bytes 12,888 -> 16,142, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/family_fade.py  +73 -8  from worktree  touches MemberTrend, fall_sd, member_trends, module::DEFAULT_FALL_PP, module::FALL_Z, whole_family_fade  [new: fall_sd, module::FALL_Z]
+    bytes 8,730 -> 12,399, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/forward_feedback.py  +21 -2  from worktree  touches Attribution, Telemetry, attribute
+    bytes 14,601 -> 15,829, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/research/hold_route.py  +38 -0  from worktree  touches _door_values, _hold_f28, judge_hold  [new: _door_values, _hold_f28]
+    bytes 18,650 -> 20,846, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/forward_exit.py  +125 -0  from worktree  touches <docstring>, <imports>, deciding_channel, exit_record, futile_on, module::<assign>, module::BLOCK_BARS, module::FUTILE_AFTER_MONTHS, module::PROVISIONAL, sequential_reading  [new: <docstring>, <imports>, deciding_channel, exit_record, futile_on, module::<assign>, module::BLOCK_BARS, module::FUTILE_AFTER_MONTHS, module::PROVISIONAL, sequential_reading]
+    bytes 0 -> 7,866, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/forward_intake.py  +16 -11  from worktree  touches <docstring>, derive_intake_rows
+    bytes 19,024 -> 19,393, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/forward_judge.py  +14 -1  from worktree  touches run_cycle, write_verdicts
+    bytes 47,493 -> 48,456, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/testing/lesson_resolution.py  +7 -0  from worktree  touches fold_closures
+    bytes 11,262 -> 11,792, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1239/fault_draft_f2_decid.json  +1 -0  from worktree
+    bytes 0 -> 2,335, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1239/focused.txt  +43 -0  from worktree
+    bytes 0 -> 4,672, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1239/plants_on_head_c27c39701.txt  +20 -0  from worktree
+    bytes 0 -> 1,896, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f50_cl1239_forward_exit.py  +277 -0  from worktree  touches <docstring>, <imports>, _days, _hold, _jsonl, _periods, _row, _write, module::PROFILE, test_cl1239_futile_on_clamps_to_the_month, test_cl1239_nothing_decides_for_two_months_is_futile_and_never_retired, test_cl1239_the_verdict_row_carries_the_exit_record, test_cl1239_twin_inside_two_months_or_decidable_is_evidence, test_cl1240_a_persisting_condition_is_one_lesson_seen_daily, test_cl1240_a_seen_row_never_replaces_its_lesson_in_the_fold, test_cl1240_twin_a_resolved_lesson_is_not_reused, test_cl1240_twin_two_strategies_are_two_lessons, test_cl1241_a_held_row_is_routed_once_a_profile_arrives, test_cl1241_twin_a_still_held_row_is_recorded_once, test_cl1242_an_unmeasured_regime_reading_is_skipped_and_named_untested, test_cl1242_the_intake_writes_the_regime_reading_unmeasured, test_cl1242_the_lesson_carries_the_untested_alternative, test_cl1242_twin_a_measured_not_faded_excludes_the_alternative, test_cl1279_no_verdict_of_record_is_futile_with_its_reason, test_cl1313_the_sequential_reading_is_valid_and_record_only, test_cl1362_a_hold_pass_records_its_creation_limit, test_cl1362_twin_the_hold_f28_defines_only_its_bad_luck_dial, test_cl1363_a_stationary_edge_is_rarely_flagged_as_fallen, test_cl1363_no_standard_error_keeps_the_fixed_margin_labelled, test_cl1363_twin_a_collapse_beyond_the_error_is_flagged  [new: <docstring>, <imports>, _days, _hold, _jsonl, _periods, _row, _write, module::PROFILE, test_cl1239_futile_on_clamps_to_the_month, test_cl1239_nothing_decides_for_two_months_is_futile_and_never_retired, test_cl1239_the_verdict_row_carries_the_exit_record, test_cl1239_twin_inside_two_months_or_decidable_is_evidence, test_cl1240_a_persisting_condition_is_one_lesson_seen_daily, test_cl1240_a_seen_row_never_replaces_its_lesson_in_the_fold, test_cl1240_twin_a_resolved_lesson_is_not_reused, test_cl1240_twin_two_strategies_are_two_lessons, test_cl1241_a_held_row_is_routed_once_a_profile_arrives, test_cl1241_twin_a_still_held_row_is_recorded_once, test_cl1242_an_unmeasured_regime_reading_is_skipped_and_named_untested, test_cl1242_the_intake_writes_the_regime_reading_unmeasured, test_cl1242_the_lesson_carries_the_untested_alternative, test_cl1242_twin_a_measured_not_faded_excludes_the_alternative, test_cl1279_no_verdict_of_record_is_futile_with_its_reason, test_cl1313_the_sequential_reading_is_valid_and_record_only, test_cl1362_a_hold_pass_records_its_creation_limit, test_cl1362_twin_the_hold_f28_defines_only_its_bad_luck_dial, test_cl1363_a_stationary_edge_is_rarely_flagged_as_fallen, test_cl1363_no_standard_error_keeps_the_fixed_margin_labelled, test_cl1363_twin_a_collapse_beyond_the_error_is_flagged]
+    bytes 0 -> 13,500, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 30 module(s), 18.7 s
+    not measured (the check cannot see it, not refused): scripts/mc_cl65_sesoi_v2.py (reads data/cache/GBPUSD_FOREX_daily.csv at import, which no commit carries)
+COMMITTED 6d95f59cfc74c2f388c2e65fc9f4afb74f93c1b6 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A10)
+  this tree: NOT fast-forwarded: error: Your local changes to the following files would be overwritten by merge:
+	adaptive_apex/health/benchmark.py
+	tools/fold_clusters.py
+Please commit your changes or stash them before you merge.
+Ab
+  shared tree adaptive_apex/connectors/venue_telemetry.py: MERGED
+  shared tree adaptive_apex/research/decay_monitor.py: MERGED
+  shared tree adaptive_apex/research/family_fade.py: MERGED
+  shared tree adaptive_apex/research/forward_feedback.py: MERGED
+  shared tree adaptive_apex/research/hold_route.py: MERGED
+  shared tree adaptive_apex/testing/forward_exit.py: CREATED
+  shared tree adaptive_apex/testing/forward_intake.py: MERGED
+  shared tree adaptive_apex/testing/forward_judge.py: MERGED
+  shared tree adaptive_apex/testing/lesson_resolution.py: MERGED
+  shared tree research/data/R-CL1239/fault_draft_f2_decid.json: CREATED
+  shared tree research/data/R-CL1239/focused.txt: CREATED
+  shared tree research/data/R-CL1239/plants_on_head_c27c39701.txt: CREATED
+  shared tree tests/test_f50_cl1239_forward_exit.py: CREATED

@@ -136354,3 +136354,92 @@ LEFTOVERS:
 * Fencing at the store and a kernel-membership stop (research S4, S6) are not built. `LIMIT — stronger designs, not needed for the defect on the record`
 
 FILES. d08212d4f: `adaptive_apex/runtime/loop_lock.py` (new), `adaptive_apex/governance/writer_census.py` (new), `tools/writer_census.py` (new), `scripts/daemon_manager.py`, `adaptive_apex/governance/path_inventory.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/scenarios/decline_staleness.py`, the 17 `LOOPS` scripts (`scripts/loop_tester.py`, `scripts/loop_background.py`, `scripts/loop_fabric.py`, `scripts/cost_sensitivity_weekly.py`, `scripts/venue_fee_measure.py`, `scripts/loop_executor.py`, `scripts/loop_alerts.py`, `scripts/regime_loop.py`, `scripts/cross_asset_loop.py`, `scripts/loop_bars.py`, `scripts/capture_venue_telemetry.py`, `scripts/measure_kraken_kappa.py`, `scripts/measure_per_instrument_cost.py`, `scripts/weekly_probe.py`, `scripts/loop_shared_watch.py`, `scripts/run_phase_ledger.py`, `scripts/replay_nightly.py`), `tests/test_f107_loop_lock.py` (new), `research/R-F107-single-writer-loops.md` (new), `research/data/R-F107/`. 2e5b6d50a: `adaptive_apex/health/benchmark.py` (FAULT_CLASS), `tools/fold_clusters.py` (CLUSTERS), the drafts and door outputs. Vault a73e98e: `05-build/open-items.md` (CL-1238, CL-1281, CL-1354 FIXED; CL-1702, CL-1703). This addendum: `MILESTONE_LEDGER.md`.
+
+## Addendum 2084 — F50 / CL-1239, CL-1240, CL-1241, CL-1242, CL-1279, CL-1313, CL-1362, CL-1363 BUILT: the forward stage now records when no test can decide on a strategy (FUTILE two months after its verdict of record, PROVISIONAL), files one decay lesson per condition, defers held telemetry, stops reading an unmeasured regime as "not faded", flags a fallen score only past its own standard error, and keeps a hold pass's creation limit (session A10, worktree wt-A10; 2026-12-25)
+
+**Context.** Session A10, F50-PASS-CANNOT-BE-REVOKED, dispatched from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets tell the dispatcher group B is done and have a batch of 33 approved?"), RULING-HELD on CL-1239 and CL-1279. The provisional claim was first REFUSED on a word-only kept-kind reading of CL-1239 ("capital", in its T2 counterfactual); amos-assistant cleared it (cells 5a13a9d531b9, listed for Hussain's review under R-CL1083-1), and the claim was then taken. The drill's sections (route, differential, gap, classification, pre-mortem, research, reconciliation, own measurement, simulation, break-test, agreement) are in the four-step note `research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md`, READY on `tools/ask_readiness.py` (pre-registration 544b3de3, results f6828786; re-fetch 6/6, verify 37/37). Prior research of the cluster, `research/R-F50-forward-judge.md` (addendum 662), was read first and not redone.
+
+**ROUTE (R4).** Each row's claim, with its file and quote, survives step 2:
+- CL-1239: `adaptive_apex/research/forward_edge_check.py` *"MIN_BLOCKS = 10"*; 217 of 217 recorded checks UNDECIDED (165 on 2026-12-09).
+- CL-1240: `adaptive_apex/research/decay_monitor.py` *"lesson_id = f\"LESSON-{row['telemetry_id']}\""*, against `testing/lesson_filing.py` *"a lesson is filed ONCE, and seen again at most once a day"*: 156 ids for 5 conditions.
+- CL-1241: `decay_monitor._processed_ids` *"return {row[\"telemetry_id\"] for row in _jr.rows(p)}"*: 794 held rows across 42 strategies.
+- CL-1242: `adaptive_apex/testing/forward_intake.py` *"False = no evidence"*, read by `decay_monitor._telemetry` as `bool(...)`: 1,053 of 1,053 rows False. By clause (c) a declared gap explains the absence of a measurement, never its value.
+- CL-1279: `adaptive_apex/testing/forward_judge.py` *"NOT ASKABLE: no F28 profile"* on 2,370 of 2,903 verdict rows.
+- CL-1313: `forward_judge.py` *"CUSUM_H = float(\"inf\")"*; `--check sprt` finds no module.
+- CL-1362: `adaptive_apex/research/hold_route.py` computes `dd_limit` and returns `g1_doors` states only: 0 of 34 hold passes carry a limit.
+- CL-1363: `adaptive_apex/research/family_fade.py` *"late < early - DEFAULT_FALL_PP"*, no standard error read.
+
+**THE GAP (R3).** Nothing bounded a hold on which no channel could decide, and nothing recorded that a strategy could not be judged. Beside it, the decay channel's inputs were noise or default: a fall flag with no false-alarm rate, an unmeasured regime read as excluded, one lesson per filing day, held rows dropped for good, and the hold route's creation limit thrown away.
+
+**FOUND ON THE WAY, fixed in the same mechanism.** `lesson_resolution.fold_closures` let F20's SEEN row replace the REAL lesson it marks, so a deduplicated lesson left every REAL reader (11 ids on the ledger end on a SEEN row). Without this fix, routing the monitor through F20's door would have hidden every persisting decay lesson from T-R14's trigger.
+
+**BUILT (6d95f59c).**
+- `adaptive_apex/research/decay_monitor.py`: `_processed_split`, `_open_condition_ids`. The monitor files through `lesson_filing.file_lesson`, one id per open (kind, strategy, cause) condition; a closed lesson is not reused. Held rows are deferred, recorded once, and routed when a profile arrives. `_fold_lessons` keeps the REAL row when a SEEN row follows.
+- `adaptive_apex/testing/lesson_resolution.py` `fold_closures`: the same SEEN rule, with `last_seen` set beside the lesson.
+- `adaptive_apex/research/forward_feedback.py`: `Telemetry.regime_edge_faded` may be None (UNMEASURED). `attribute` lists it in `skipped` and names it in the new `Attribution.untested_alternatives`; the route is unchanged (Falck, Rej & Thesmar 2022: report an untested alternative, do not block on it). The lesson row carries `untested_alternatives`.
+- `adaptive_apex/testing/forward_intake.py` and `adaptive_apex/connectors/venue_telemetry.py`: write `regime_edge_faded` None, with the basis.
+- `adaptive_apex/research/family_fade.py`: `FALL_Z = 1.645` and `fall_sd`. A member fell only past max(0.10, 1.645 x the standard error of the difference of two NESTED expanding-window means, s²(1/n_e − 1/n_l)), with s² from the latest period's own IID se (Lo 2002) and n derived for early periods without a basis. `whole_family_fade` applies the same margin.
+- `adaptive_apex/research/hold_route.py`: `_door_values` and `_hold_f28`. `judge_hold` records `g1_door_values`, `g1_retired_door_values` (R-CL-16's limit) and an F28 block in which only the bad-luck dial (the drawdown door's p95) is defined; the other dials are None with the hold's reason.
+- `adaptive_apex/testing/forward_exit.py` (new), recorded on every verdict row as `evidence.exit` by `forward_judge.run_cycle` and `write_verdicts`, and gating nothing:
+  - `deciding_channel`: T-R7 with a dial lesson open, T-R14 PRESENT or ABSENT, or the stop-out measured against a limit.
+  - `exit_record`: EVIDENCE, PENDING (inside two months of the verdict of record), or FUTILE (no claim either way), with `stage1_evidence` and the re-validation `owed`: a fresh pass whose held-out window starts after the verdict of record, counted as a trial.
+  - `sequential_reading` (CL-1313): 5-bar block means of the net paper return against `containment.uniform_half_width`, Robbins' boundary, which is the mixture SPRT of Johari et al. in confidence-sequence form. No second boundary was added.
+
+**What the mechanism does that the check does not require:**
+- It names a dated exit for every strategy, even one with no profile and no trades, and it never retires on a failure to reject.
+- It names the untested alternative on the record instead of only removing a False.
+- It re-offers held evidence instead of only filtering it.
+- It fixes the fold that would have hidden deduplicated lessons.
+
+**SIMULATION.** `scripts/mc_cl1239_forward_exit.py`, R24 literal, 200 paths a cell, seeds 7, 11 and the run day 20261225.
+- Four runs, records `artifacts/mc_cl1239_forward_exit{,_run2,_run3,_run4}.json`. Runs 2-4 replicate run 1 after record-key renames only; the reason is below.
+- Verdict, every run and seed: **RED on I3 alone; all 3 plants RED; I1, I2, I4 GREEN.**
+- I1: O3′ retires nothing.
+- I2: the sequential reading gave 0 false ABSENT on Sharpe 1-2 and at most 0.005 false PRESENT on Sharpe 0.
+- I3 RED: it read ABSENT on Sharpe −2 at 252 days in 0.095 / 0.080 / 0.130 of paths, against a bar of 0.162. It is therefore a record and never a channel; by the pre-registration's materiality I3 does not decide the build.
+- I4: the fall test flagged no-decay paths 0.075-0.095, against the fixed margin's 0.48-0.53, and still separated a 2 → −3 decay at 126 and 252 days.
+- Plants: hold-forever never records FUTILE. The forced verdict, Wald's truncation, retires a genuine Sharpe-1 edge 0.295-0.335 of the time at two months.
+
+**MEASURED ON THE LIVE STORES** (read-only, `research/cl1239/replay_exit.py`, record `research/cl1239/replay_exit_2026-12-25.json`):
+- Of 47 strategies: 12 FUTILE, 34 PENDING (the hold passes of 2026-10-29, FUTILE on 2026-12-29) and 1 EVIDENCE (a T-R7 dial lesson open).
+- The sequential reading was UNDECIDED on 47 of 47.
+- The built fall test flags 1 of 48 scored strategies.
+- The note's first statement, "all 47 FUTILE today", was an estimate. It is struck in the note with a dated correction (5767d96f).
+
+**PROOF.**
+- `tests/test_f50_cl1239_forward_exit.py`: 21 collected. 19 are RED on HEAD's code (c27c39701, `research/data/R-CL1239/plants_on_head_c27c39701.txt`); the 2 that pass there are twins. All 21 pass built.
+- Focused (`tools/suite_time.py focused --run`, 10 paths): 904 collected, 903 passed, 1 failed; live lane 3 collected, 3 passed (`research/data/R-CL1239/focused.txt`).
+  - The red is a PEER's: `tests/test_cl731_loop_reach.py::test_plant_no_standing_loop_reaches_the_close_machinery`, reading *"('alerts', ['adaptive_apex/governance/release.py'])"*, as in addenda 2075-2077 (A9's F108).
+- The first focused run had 12 own reds. Existing tests build period rows without `running_score_basis`, which the SE test read as unscored. Fixed before landing: a producer without a basis keeps the fixed margin, labelled (see LIMITS).
+
+**Research** (note step 2; full text through two research legs; re-fetch 6/6).
+- Wald 1947 §3.8 (A): a truncated SPRT forces a decision and pays in error.
+- Johari, Pekelis & Walsh (A): at a cap, *"do not reject"*.
+- Pepelyshev & Polunchenko 2015 (A): thresholds are set against an ARL.
+- Falck, Rej & Thesmar 2022 (A): untested proxies are reported.
+- Asikanius et al. (B, regulatory and industry statisticians): futility is *"No claim"*.
+- Benhamou et al. 2019 (B, asset managers): the opposing source. Single-strategy tests need very high Sharpe ratios.
+- NOT USED, not read in full: Ledoit & Wolf 2008, Memmel 2003, Bailey & López de Prado 2012, Penasse 2022. Asked for through amos-assistant (addendum 1833).
+
+**Classification.** Forward-stage research and testing code. Every surviving act removes a strategy from the evidence; none places, sizes or retires live capital.
+- The two-month horizon is a number in a decision record, borrowed from addendum 1994 and PROVISIONAL.
+- `FALL_Z` 1.645 and the 5-bar block are chosen a priori and stated.
+- No Sharia, venue, universe, amendment, append-only rewrite or external send.
+
+**FAULT LOGGED.** CL-1701 (cluster F197-ASK-FOUR-STEP-UNCHECKED, owner A6, K01): ask_readiness F2 reads a record key containing "decid" case-folded as a deciding input. Here it cost two replications, once for `--plant-forced-decision` and once for the state `UNDECIDED`. Landed as vault e98e21ec and door lines 62513c7e.
+
+**LIMITS.**
+- LIMIT — the re-validation PASS is not built. `owed` records it; no loop runs one.
+- LIMIT — no reader of the Stage 1 evidence honours `stage1_evidence` yet. Each reader adopts it by its own act.
+- LIMIT — a period producer without `running_score_basis` keeps the fixed 0.10 margin, labelled `fixed margin only`. The live T1 writer records a basis on every latest period (49 of 49).
+- LIMIT — n for an early period without a basis assumes one return a period; measured 0.97-1.22 over 49 strategies.
+- LIMIT — the 34 hold passes of 2026-10-29 keep no creation limit. They are not rebuilt; their route is R-CL1279-1's re-validation.
+- LIMIT — the sequential reading has low power (gate I3) and gates nothing.
+
+RULINGS: R-CL1239-1 and R-CL1279-1 — PROVISIONAL, self-resolved and built; routed to amos-assistant for Hussain's confirm. Recommendation O3′: FUTILE two months after the verdict of record (his addendum-1994 figure, by analogy), never retired, not Stage 1 evidence, re-validation on post-verdict held-out data owed. Stated cost: 12 of 47 FUTILE today and 46 of 47 by 2026-12-29. Break-test: note step 3. The kept-kind clear of CL-1239 is listed for his review (R-CL1083-1).
+
+LEFTOVERS:
+- build the forward re-validation pass (fresh pass, held-out window after the verdict of record, F28 profile and creation limit, counted trial) — `CL-1279`
+- have the Stage 1 evidence readers honour `evidence.exit.stage1_evidence` — `CL-1239`
+
+FILES. `adaptive_apex/research/decay_monitor.py`; `adaptive_apex/testing/lesson_resolution.py`; `adaptive_apex/research/forward_feedback.py`; `adaptive_apex/testing/forward_intake.py`; `adaptive_apex/connectors/venue_telemetry.py`; `adaptive_apex/research/family_fade.py`; `adaptive_apex/research/hold_route.py`; `adaptive_apex/testing/forward_judge.py`; `adaptive_apex/testing/forward_exit.py` (new); `tests/test_f50_cl1239_forward_exit.py` (new); `scripts/mc_cl1239_forward_exit.py` (new); `research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md` (new); `research/cl1239/`; `research/data/R-CL1239/`; `artifacts/mc_cl1239_forward_exit.json`, `_run2`, `_run3`, `_run4`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-1701 door lines); vault `05-build/open-items.md` (CL-1701 row; the eight F50 cells); `MILESTONE_LEDGER.md` (this addendum).
