@@ -41,3 +41,5 @@ fills 14
 2026-11-20 XXBTZGBP buy 40.0 notional 6.99937
 2026-11-20 XXBTZGBP sell 40.0 notional 6.05678
 2026-11-20 XXBTZGBP sell 40.0 notional 0.94138
+25.0 [100.0, 80.0]
+1000.0 [100.0, 80.0]

@@ -303,8 +303,11 @@ reads no clock (S8). It is also how the CURRENT state is read without asking wha
   change at the commit that makes it, which is logic, not sampling.
 - **Uncounted trials:** four arms are pre-registered (status quo, activate-as-is, newest-schedule-date,
   RA) and every one is reported.
-- **Cost differences:** no figure moves. Kraken charges no per-order minimum at Tier 1 (2.3), so the
-  bps resolution does not depend on size; the detector still resolves at two sizes (USD 25, the pilot,
+- **Cost differences:** no figure moves. ~~Kraken charges no per-order minimum at Tier 1 (2.3), so the
+  bps resolution does not depend on size;~~ *(struck 2026-12-25, same session, before the
+  pre-registration: no source in 2.3 says that; none of the Kraken pages read names a per-order
+  minimum, which is an absence of a quote, not a quote. Measured instead: the registry's Kraken legs
+  read the same bps at USD 25 and USD 1,000.)* The detector still resolves at two sizes (USD 25, the pilot,
   and USD 1,000, the guard's own test) and requires them to agree, so a size-dependent schedule
   registered later is not hidden.
 - **A settled ruling it re-opens:** none. R-COV-9 (160) stays; ruling 920's conversion stays; the
