@@ -290,10 +290,12 @@ fact, and the Directive's own text (NOT USED above).
    verbatim, the page's URL, read date and sha256, the tier as recorded (personal:
    Hussain's GBP 100 statement, S3), and `display_permitted = False`; Binance and
    Coinbase with `terms_read = False` and `display_permitted = None` (UNREAD, a stated
-   gap, never a silent permission). And `VENDOR_FILES`: the 25 tracked vendor-rows files of 1.1 (20 EODHD: the 17 at the
+   gap, never a silent permission). And `VENDOR_FILES`: the 22 tracked vendor-rows files of 1.1 (17 EODHD: 14 at the
    census floor and the 3 `*_actions.csv` below it; 2 Binance; 3 Coinbase), each with
    its vendor and the basis of its attribution; and `NOT_VENDOR`, the synthetic series,
-   with theirs.
+   with theirs. *(Dated correction, 2026-12-25, A5: this sentence first read 25 files and 20 EODHD,
+   counting the three `*_actions.csv` twice; section 4b states the slip. The first wording is in this
+   file's history at aaf1b1928.)*
 2. **The push path**, `backup.py`: `Target` gains a declared `visibility` (default
    `"undeclared"`) and its basis; `scripts/run_backup.py` declares both GitLab targets
    `"private"` with CL-1129's dated basis. A new rule **G6** in `guard`:
@@ -370,26 +372,25 @@ Coinbase's terms are not read.
    G6(b) never refuses, so no refusal rests on a shape; G4's `SECRET_RULES` are untouched.
    CL-1129's O1 (ruled "make it private", addendum 1863) is what G6(a) relies on, not
    re-opens. The evidence branch's never-push rule (F104) is unchanged.
-7. **An existing module it duplicates.** ~~`capability_inventory --check` for `licence`,
-   `license`, `vendor_rights`, `redistribut` (2026-12-25): `data_vendors/registry.py`
-   and `default_registry.py` register vendors for FETCHING (adapters and keys) and record
-   no terms or tracked files; `series/provenance.py` records a series' source for
-   reading, not its licence. Nothing duplicated; `vendor_rights.py` names the fetch
-   registry's vendor keys so the two agree.~~
-   *(Dated correction, 2026-12-25, A5, after `tools/verify_claims.py` read this item WRONG: "VendorLicense
-   with redistribution_allowed is recorded per vendor". Checked by reading the code: `data_vendors/registry.py`
-   defines `VendorLicense(redistribution_allowed, internal_use_only, export_restrictions, source_ref, notes)`
-   and `data_vendors/default_registry.py` holds `EODHD_LICENSE` with `redistribution_allowed=False`, under a
-   comment that called it *"a placeholder that is deliberately safe, not a finding"* pending *"someone
-   actually reading and citing the current ToS page"*. The inventory's `license` hit named both modules and
-   this item misread them. **That is a self-declared placeholder, a seam (S5), not an absence: the build
-   fills it** (source_ref and notes cite the page read in full, its sha256, and the tier) and
-   `vendor_rights.TERMS['eodhd'].display_permitted` now READS `EODHD_LICENSE.redistribution_allowed`, so the
-   boolean has one owner; `tests/test_cl1287_vendor_rights.py` pins it. What `vendor_rights` holds that
-   the fetch registry does not: the verbatim quotes, the tracked-file attribution, and the two vendors the
-   fetch registry does not register (Binance, Coinbase). The gate, unedited, was run again on the revised
-   build: section 5's dated note. The drill step skipped was step 3's per-noun read of each module the
-   inventory named.)*
+7. **An existing module it duplicates.** `capability_inventory --check` for `licence`,
+   `license`, `vendor_rights`, `redistribut` (2026-12-25) named `data_vendors/registry.py` and
+   `data_vendors/default_registry.py`. `registry.py` defines `VendorLicense` (`redistribution_allowed`,
+   `internal_use_only`, `export_restrictions`, `source_ref`, `notes`), and `default_registry.py` holds
+   `EODHD_LICENSE` with `redistribution_allowed=False` under a comment that calls it *"a placeholder that
+   is deliberately safe, not a finding"*, pending *"someone actually reading and citing the current ToS
+   page"*. **That is a self-declared placeholder, a seam (S5): the build is to fill it** (its
+   `source_ref` and `notes` to cite the page read in full, its sha256 and the tier), and
+   `vendor_rights.TERMS['eodhd'].display_permitted` is to READ `EODHD_LICENSE.redistribution_allowed`, so
+   the boolean has one owner, pinned by a test. What `vendor_rights` adds that the fetch registry does
+   not hold: the verbatim quotes, the tracked-file attribution, and the two vendors the fetch registry
+   does not register (Binance, Coinbase). `series/provenance.py` records a series' source for reading,
+   not its licence.
+   *(Dated correction, 2026-12-25, A5: this item first said the fetch registry records no terms and that
+   nothing was duplicated; `tools/verify_claims.py` read that WRONG ("VendorLicense with
+   redistribution_allowed is recorded per vendor"), and reading both files confirmed it. The first
+   wording is in this file's history at aaf1b1928. The drill step skipped was step 3's read of each
+   module the inventory named. The gate, unedited, was run again on the build revised to read the seam:
+   section 5's dated note.)*
 
 
 ## 4. Step 4 — pre-registration (committed before the gate script and before any code)
@@ -540,9 +541,9 @@ does not show that Hussain's use is personal (Q1), that the public window was la
 that "private" is true of the GitHub mirror today (a declaration on CL-1129's record), that a manual
 push is guarded (it is not), or anything about Binance's and Coinbase's terms (unread).
 
-*Dated note, 2026-12-25 (A5): run 3 of the same gate, unedited (d14d875f), on the build revised after
-section 3.2 item 7's correction (`vendor_rights` reads EODHD's display permission from the fetch
-registry's `EODHD_LICENSE`, whose placeholder is filled). Record
-`artifacts/cl1287_vendor_rights/run3_20261225.json`: **PASS**, every figure identical to run 2 (census 35
-= 35, attribution as 1.1, 40 of 40 worlds per seed with 15, 14 and 17 G6 refusals, notices 121, 135 and
-128 exact, replay 3 notices in agreement, 0 leaks; the disarmed control refused and noticed nothing).*
+*Dated note, 2026-12-25 (A5): run 3.* The record `artifacts/cl1287_vendor_rights/run3_20261225.json` is
+run 3 of the same gate, unedited (d14d875f), on the build revised after section 3.2 item 7's
+correction (`vendor_rights` reading EODHD's display permission from the fetch registry's
+`EODHD_LICENSE`). Its outcome is **PASS**: census 35 = 35 and attribution as 1.1; 40 of 40 worlds per
+seed, with 15, 14 and 17 G6 refusals on seeds 1287, 7 and 20261225; notices 121, 135 and 128, exact;
+the replay's 3 notices in agreement; 0 leaks; the disarmed control refused and noticed nothing.
