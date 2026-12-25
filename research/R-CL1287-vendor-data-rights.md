@@ -494,4 +494,34 @@ vendor-rows files, and 16 synthetic**. Section 1.1's *"17 at the floor (6 + 2 + 
 its words: 17 is the EODHD total, of which 14 are at the floor. The criterion is the table, not the
 parenthesis, so nothing scored changes.
 
-**Four-step: step 3 of 4**
+
+## 5. Step 4c — results, against the pre-registration at 33a6eb45 (amended at e17b89af; gate v2 committed alone at d14d875f)
+
+Run 2026-12-25 on this tree (head d14d875f plus the uncommitted build of 3.1, which lands after these
+results under the provisional claim). Record: `artifacts/cl1287_vendor_rights/run_20261225.json`
+(written through `gate_report.write_record`). Seeds 1287, 7 and 20261225; 40 repositories and 300 files
+per seed, as pre-registered. Run 1 (gate 0be6621a) crashed unscored, section 4b.
+
+**Outcome: PASS.**
+
+| Criterion | Healthy arm (the build) | Planted arm (G6 disarmed) |
+|---|---|---|
+| (a) census agreement | `census` flags 35, the step-1 script flags 35, the same 35 paths; `unattributed` = [] | — |
+| (b) attribution | every path of 1.1's table attributed as 1.1 names it (`wrong` = {}): 17 EODHD, 2 Binance, 3 Coinbase, 16 synthetic | — |
+| (c) G6(a) end to end | 40 of 40 worlds match on every seed (G6 refused 15, 14 and 17 of them: exactly the non-private, vendor-carrying ones) | 0 refusals on every seed |
+| (d) G6(b) notices | noticed exactly the expected 121, 135 and 128 files per seed; 0 missed, 0 false; 0 findings on the private target | 0 noticed on every seed |
+| (e) replay, reported | 104 trunk commits added data files; 3 notices, all at 8e81ea73 (the baseline): `data/market_events_2026-04-{12,13,17}.jsonl`, the Coinbase rows at their paths before they moved to `legacy/data_root/`; the step-1 rule agrees on all 3 | — |
+| (f) no rows | 0 leaks of any synthetic data line, and the record carries none of the 25 real files' first data lines | 0 |
+| (g) vendor-free push unmoved | 0 worlds whose findings moved with G6 armed | — |
+
+**What the replay says.** Over the whole trunk, the notice would have fired once in its history: on
+the baseline commit that brought in the Coinbase rows, under their old path. No fixture, plant or
+research file was ever noticed. So G6(b) costs nothing in noise on this history, and G6(a), by
+destination, would refuse no night of the two declared private targets.
+
+**What the PASS shows, and what it does not.** It shows the record attributes every tracked
+market-rows file at HEAD, the push path refuses exactly the vendor-carrying pushes to a destination
+not declared private, notices new unattributed vendor files without refusing, and prints no row. It
+does not show that Hussain's use is personal (Q1), that the public window was lawful (S4 against S5),
+that "private" is true of the GitHub mirror today (a declaration on CL-1129's record), that a manual
+push is guarded (it is not), or anything about Binance's and Coinbase's terms (unread).
