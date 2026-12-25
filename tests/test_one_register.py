@@ -3167,6 +3167,7 @@ FOLDED_CL_IDS = frozenset({
     "1285",  # FOLDED_DONE - a FIXED row's reach against the adopted release is derived from git ancestry and said daily (F295, 5fc4127e1)
     "1379",  # FOLDED_DONE - the framework sizes no routeless leg and none below one venue unit (F317, 8e22bdc56)
     "1304",  # FOLDED_DONE - CPCV paths of the development span recorded beside the walk-forward (F300, 18bbdc58, addendum 2076)
+    "1365",  # FOLDED_DONE - tester intake reads identity against the spawn record, absences halt (F312, f2a88e05)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

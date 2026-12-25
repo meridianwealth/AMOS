@@ -3782,6 +3782,9 @@ CL_DISPOSITION: dict = {
     # F300 (session A15): CL-1304 built 18bbdc58 (addendum 2076), a combinatorially purged
     # cross-validation of the development span recorded beside the walk-forward, never gating
     "1304": FOLDED_DONE,
+    # F312 (session A9): CL-1365 built f2a88e05, tester intake and re-entry read a strategy's family,
+    # instrument and legs against its spawn record (CL-30 map-1 through the shape); absences halt
+    "1365": FOLDED_DONE,
 }
 
 
