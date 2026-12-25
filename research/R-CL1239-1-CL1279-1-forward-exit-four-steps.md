@@ -379,3 +379,16 @@ Sharpe 2 -> -3 above its no-decay rate + 2se at T = 126 and 252), the three plan
 --plant-forced-verdict, --plant-fixed-fall), 200 paths a cell, seeds 7 and 11 plus the run day, and the
 materiality (an I2 or I4 breach decides the build; I3 decides only what the reading may be used for) are those
 of pre-registrations 1-3. No input decides, so no deciding-input line is declared.
+
+## 11. Step 4 results — run 4, against pre-registration 4, recorded as found
+
+Run against pre-registration 4 at 544b3de3 with the gate `scripts/mc_cl1239_forward_exit.py` at f409eb64, record
+`artifacts/mc_cl1239_forward_exit_run4.json` (seeds 7, 11, 20261225). Every run block is identical to run 3's:
+**RED on I3 alone on every seed; all three plants RED; I1, I2, I4 GREEN.** I3 0.095 / 0.080 / 0.130 against the
+bar 0.162; I4 no-decay maximum 0.080 / 0.095 / 0.075; the fixed fall margin's no-decay maximum 0.51 / 0.48 / 0.53;
+the forced verdict retires genuine Sharpe 1 at two months 0.335 / 0.295 / 0.335.
+
+**Agreement:** the three legs agree that no single-strategy test decides inside the Stage 1 horizon (217 of 217
+UNDECIDED on the store; Benhamou et al.; I3 at 0.08-0.13) and that a forced verdict is the wrong exit (Wald's
+stated cost; the plant at 0.30-0.34); they disagree only on the sequential reading's pre-registered power bar,
+so it ships as a record. **Recommendation unchanged: O3′, the two-month horizon PROVISIONAL.**
