@@ -2,6 +2,7 @@
 
 **Four-step: step 1 of 4**
 
+
 F50-PASS-CANNOT-BE-REVOKED (rows CL-1239, CL-1240, CL-1241, CL-1242, CL-1279, CL-1313, CL-1362, CL-1363),
 session A10, worktree wt-A10, 2026-12-25. Dispatched from batch B-2026-12-24a (Hussain, 2026-12-24: "so lets
 tell the dispatcher group B is done and have a batch of 33 approved?"), RULING-HELD: research by the four steps,
@@ -91,3 +92,50 @@ R-CL1279-1:
 R-CL1239-1 is a ruling (T-R14 rules UNDECIDED -> hold; a horizon is a number in a decision path). R-CL1279-1 is
 a ruling (which exit governs). Neither is Sharia, a live order or money: every option above that survives acts
 only by REMOVING a strategy from the evidence or from promotion; none places, sizes or retires live capital.
+
+## 2. Step 2 — graded sources, full text, at each break
+
+**Four-step: step 2 of 4**
+
+Two research legs ran on 2026-12-25 (this session's research-leg agents, full text fetched; quotes as the fetch
+returned them, to be re-checked against the URL before any is cited outside this note). The sources already
+read for this cluster in `research/R-F50-forward-judge.md` §2 (Lakens 2017, Howard et al. 2021, Ramdas et al.
+2023, Lan & DeMets 1983, Lo 2002, McLean & Pontiff 2016, Chen & Zimmermann 2022, Bailey & López de Prado 2015,
+Basseville & Nikiforov 1993) stand and are not re-read.
+
+| Grade | Source | Read | Quote (verbatim) | At which break |
+|---|---|---|---|---|
+| A | Wald 1947, *Sequential Analysis*, Wiley, §3.8 pp. 61-63 | archive.org OCR of the book | *"If the sequential probability ratio test does not lead to a final decision for n ≤ n0, accept H0 at the [n0-th trial]"*; and of the truncated error bounds, *"These upper bounds may considerably exceed a(n0) and β(n0)"* | O2: a truncated test that FORCES a decision pays in error rate; Wald's form has no third outcome |
+| A | Johari, Pekelis & Walsh, *Always Valid Inference*, arXiv 1512.04922v3 (Operations Research version not seen) | arXiv HTML, first 100k of 162k characters | §5.1: users stop at a rejection *"or at time M (in which case they do not reject the null unless the p-value at time M is also below α)"*; §4: *"a real user cannot wait forever… sacrifices some detection power"* | O3: at a cap the always-valid test does not accept the null, it fails to reject; CL-1313's test form |
+| A | Waudby-Smith & Ramdas 2022, *Estimating means of bounded random variables by betting*, JRSS-B (arXiv 2010.09686v7) | arXiv HTML, first 100k of 230k characters | §2: data are *"[0,1]-valued random variables with conditional mean μ"* | CL-1313: an e-process needs bounded support, which P&L lacks without clipping; not adopted |
+| A | Pepelyshev & Polunchenko 2015, *Real-time financial surveillance via quickest change-point detection methods*, Statistics and Its Interface (arXiv 1509.01570v2) | arXiv PDF, 14 pp., in full | §2: *"h > 0 is a detection threshold preset so as to achieve the desired level γ > 1 of the ARL to false alarm"*; §3: the score uses *"the centered and standardized n-th data point"* | CL-1363: a detection threshold is set against a false-alarm budget on standardised data; a fixed raw 0.10 has no stated false-alarm rate |
+| A | Falck, Rej & Thesmar 2022, *When do systematic strategies decay?*, Quantitative Finance 22(11) (arXiv 2105.01380v1 read) | arXiv PDF, 45 pp., in full | §4 p.17: *"we are cognizant of the fact that we might have missed important (statistically-significant) proxies in both sets"* | CL-1242: an untested alternative is REPORTED beside an attribution, not used to block it |
+| B | Benhamou, Saltiel, Guez & Paris 2019, *Testing Sharpe ratio: luck or skill?*, arXiv 1905.08042v2 (self-published; the authors appear to be at an asset manager, which sells management — not verified) | arXiv HTML, in full | §3.1: *"in the presence of auto correlation, this rule of thumb is wrong"*; Table 3: 150 daily periods need a Sharpe *"at least equal to 2.9"* at autocorrelation -30% | the opposing source: a single strategy's P&L decides slowly at any test; shapes the expectation that every test here has low power at months |
+| B | Asikanius et al., *Clinical trials with interim analyses: Standardizing terminology*, arXiv 2410.01478 (regulatory and industry statisticians; preprint) | ar5iv render, in full | *"No claim is possible about whether a treatment effect is present or absent"* after a futility stop; *"non-binding futility analyses are generally preferable"* | O3: futility is a third outcome, distinct from shown-absent |
+| E | Li 2017, *A Two-stage Online Monitoring Procedure for High-Dimensional Data Streams*, arXiv 1712.05074v1 (venue unconfirmed) | arXiv PDF, 35 pp., in full | §3.2.1: *"the control limit c is to show that it depends on the control limit h"* | argues AGAINST an uncalibrated first-stage trigger even when a second test confirms (CL-1363) |
+
+NOT USED, not read in full (each shapes nothing): Ledoit & Wolf 2008 (J. Empirical Finance 15(5); uzh.ch refused
+the connection, as for R-CL1314); Jobson & Korkie 1981 and Memmel 2003 (no full text found); Opdyke 2007 (paywall);
+Penasse 2022 (Management Science; restricted copy); Bailey & López de Prado 2012 MinTRL and Harvey & Liu
+*Evaluating trading strategies* (PDFs fetched, could not be rendered); Wald 1945 (empty page); Armitage 1957,
+Anderson 1960, Siegmund 1985, Tartakovsky et al. 2014 (no full text); the Morgan Stanley manager-CUSUM note
+(HTTP 403; at most C).
+
+### The finding this step makes
+
+* **On O2 against O3, the A sources split by design, not by disagreement:** Wald's truncation forces a decision
+  and pays in error; the always-valid literature and trial practice stop with "no claim". Our ABSENT is the
+  Lakens form (a bound below the SESOI), so only the "no claim" stop is consistent with R-F50-3; O2 would have
+  to re-open it.
+* **On a horizon's size, no source settles it.** Trial futility bounds are *"chosen based on clinical
+  grounds"* (Asikanius et al.); the always-valid cap M is the user's. The horizon is a governance figure, which
+  is why Hussain's own two-month figure is the reference, not a number derived here.
+* **On the CL-1363 fall test, no full-text source compares an expanding window's early and late values.** The
+  variance of the difference of two NESTED sample means, s²(1/n_e − 1/n_l), is elementary (the later mean
+  contains the earlier); it is used here as derived and checked by our own simulation (grade D on the estate's
+  scale), not as a sourced finding.
+
+### Literature to ask for (addendum 1833; NOT USED until supplied in full)
+
+Ledoit & Wolf 2008 (JEF 15(5)); Memmel 2003 (Finance Letters 1); Bailey & López de Prado 2012, *The Sharpe ratio
+efficient frontier*, J. Risk 15(2); Penasse 2022 (Management Science 68(5)).
