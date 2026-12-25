@@ -1,5 +1,5 @@
 """mc_cl1239_forward_exit — the gate pre-registered in
-research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md section 4 (commit 85db8459).
+research/R-CL1239-1-CL1279-1-forward-exit-four-steps.md section 4 (commit 85db8459; pre-registration 2 at 031c7466).
 
 F50 / R-CL1239-1, R-CL1279-1, CL-1313, CL-1363 (session A10). Synthetic worlds only; no store is read.
 
@@ -33,7 +33,7 @@ ARTIFACT = os.path.join(REPO, "artifacts", "mc_cl1239_forward_exit.json")
 R24 = {
     "red": [
         "--plant-hold-forever: UNDECIDED holds without limit (O1); no FUTILE is ever recorded",
-        "--plant-forced-decision: Wald truncation, retire at the horizon if the point estimate is "
+        "--plant-forced-verdict: Wald truncation, retire at the horizon if the point estimate is "
         "below 0 (O2); retires genuine Sharpe 1 above alpha + 2se",
         "--plant-fixed-fall: the shipped fixed 0.10 fall margin; flags no-decay paths above 0.30",
     ],
@@ -188,7 +188,7 @@ def run(seed, reps):
     plants = {
         "--plant-hold-forever": all(ex[f"{c}@252"]["forever_futile"] == 0 for c in seq_cells)
                                 and any(seq[f"{c}@252"]["UNDECIDED"] > 0 for c in seq_cells),
-        "--plant-forced-decision": ex[f"S1@{FUTILE_AT}"]["forced_retire"] > size_bar,
+        "--plant-forced-verdict": ex[f"S1@{FUTILE_AT}"]["forced_retire"] > size_bar,
         "--plant-fixed-fall": max(fl[f"{c}@{T}"]["fixed"] for c in ("S0", "S1", "S2")
                                   for T in HORIZONS) > 0.30,
     }
@@ -207,7 +207,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=ARTIFACT)
     args = ap.parse_args(argv)
     seeds = args.seed or R24["seeds"]["fixed"]
-    payload = {"gate": "mc_cl1239_forward_exit", "prereg": "85db8459",
+    payload = {"gate": "mc_cl1239_forward_exit", "prereg": "031c7466",
                "runs": [run(s, args.reps) for s in seeds]}
     from adaptive_apex.governance import gate_report
     gate_report.write_record(json.dumps(payload, indent=2, sort_keys=True), args.out)
