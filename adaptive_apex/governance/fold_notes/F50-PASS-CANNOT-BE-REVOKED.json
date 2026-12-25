@@ -1,0 +1,16 @@
+{
+ "addendum": 2084,
+ "cluster": "F50-PASS-CANNOT-BE-REVOKED",
+ "dispositions": {
+  "1239": "DONE",
+  "1240": "DONE",
+  "1241": "DONE",
+  "1242": "DONE",
+  "1279": "DONE",
+  "1313": "DONE",
+  "1362": "DONE",
+  "1363": "DONE"
+ },
+ "schema": "fold-note-1",
+ "session": "A10"
+}
