@@ -151,3 +151,12 @@ second reader has a definition to call rather than a substring to copy.
 
 **Agreement:** the code, the ruling (P4) and the store census agree that the rule is about a `deciding`
 map; they DISAGREE with the row only on run 1's cause (`UNDECIDED`, not `--plant-forced-decision`).
+
+### Break test F197-ASK-FOUR-STEP-UNCHECKED#1
+- attack the check's own claim :: `tests/test_cl1701_deciding_key_names.py::test_the_vocabulary_over_every_decid_key_on_the_stores` reads all 18 census keys and admits exactly the three that name an input; the negation plants `nonDeciding`, `NOT_DECIDING` and `..._not_deciding` read not deciding
+- include files I did not write :: the 15 test files reading `ask_readiness` or `prereg_feasibility` (A11's `tests/test_cl951_prereg_feasibility.py` among them) run with mine: 185 collected, 185 passed (`research/data/R-CL1701/consumers_after.txt`)
+- vary the world size :: every JSON record on the live stores, 5,024, HEAD reader against fixed (`research/data/R-CL1701/store_measure_2026-12-25.txt`): 18 moved True to False, 0 False to True, F1 0 moved
+- try the obvious fix and show it is wrong :: `research/data/R-CL1701/obvious_fixes.txt`: a stop-list of UNDECIDED still admits 17 of 18 keys, and a word-prefix rule (any word starting "decid") admits 14, among them `decided_by`, `decided_any` and every `NOT_DECIDING`; only the whole word, un-negated, admits the three
+- run it where I did not write the tests :: NOT PERFORMED (run only in wt-A6; the close's linked tree runs it at check T)
+- reproduce on the unchanged code first :: `research/data/R-CL1701/plants_on_head_b48a62ac9.txt` (5 RED plants failed on b48a62ac9 on the defect itself)
+- walk it on the AST, not on a string :: `adaptive_apex/governance/prereg_feasibility.py:255` walks the PARSED record (json.loads dicts and lists), never the raw text; only a key's own name is read as words, which is the unit the rule is about

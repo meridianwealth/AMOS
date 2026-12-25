@@ -1,0 +1,35 @@
+base: b48a62ac9 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over ffd13e3f2
+  adaptive_apex/governance/prereg_feasibility.py  +27 -3  from worktree  touches <docstring>, _deciding_keys, _legacy, module::DECIDING_WORD, module::_NEGATIONS, module::_WORD, names_deciding  [new: module::DECIDING_WORD, module::_NEGATIONS, module::_WORD, names_deciding]
+    bytes 13,946 -> 15,801, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/R-CL1701-deciding-key-names.md  +153 -0  from worktree
+    bytes 0 -> 10,505, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/census.py  +22 -0  from worktree  touches <imports>, module::<expr>, module::<for>, module::roots, module::tok, walk  [new: <imports>, module::<expr>, module::<for>, module::roots, module::tok, walk]
+    bytes 0 -> 869, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/consumers_after.txt  +3 -0  from worktree
+    bytes 0 -> 116, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/decid_key_census_2026-12-25.txt  +19 -0  from worktree
+    bytes 0 -> 1,651, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/diffmeasure.py  +25 -0  from worktree  touches <imports>, module::<expr>, module::<for>, module::live, module::n, module::spec  [new: <imports>, module::<expr>, module::<for>, module::live, module::n, module::spec]
+    bytes 0 -> 1,229, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/focused_after.txt  +8 -0  from worktree
+    bytes 0 -> 499, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/plants_on_head_b48a62ac9.txt  +25 -0  from worktree
+    bytes 0 -> 1,982, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-CL1701/store_measure_2026-12-25.txt  +21 -0  from worktree
+    bytes 0 -> 1,177, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_cl1701_deciding_key_names.py  +124 -0  from worktree  touches <docstring>, <imports>, _judge, _load, module::<assign>, module::DAY, module::GATE, module::NO_DECL, module::P, module::REC, module::ROOT, module::S1, module::S2, module::S3, test_green_a_deciding_input_key_and_its_spellings_still_read_as_deciding, test_green_a_deciding_map_with_no_declaration_is_still_a_finding, test_green_a_forced_decision_plant_never_read_as_deciding, test_green_the_legacy_f1_reader_still_catches_r_cl803_2, test_red_a_key_that_says_it_does_not_decide_is_not_a_deciding_key, test_red_a_state_named_undecided_is_not_a_deciding_key, test_red_on_the_committed_bytes_of_r_cl1239_1_runs_1_and_2, test_red_the_legacy_f1_reader_does_not_read_an_undecided_count_as_an_empty_input, test_red_through_ask_readiness_an_undecided_share_block_reads_ready, test_the_vocabulary_over_every_decid_key_on_the_stores  [new: <docstring>, <imports>, _judge, _load, module::<assign>, module::DAY, module::GATE, module::NO_DECL, module::P, module::REC, module::ROOT, module::S1, module::S2, module::S3, test_green_a_deciding_input_key_and_its_spellings_still_read_as_deciding, test_green_a_deciding_map_with_no_declaration_is_still_a_finding, test_green_a_forced_decision_plant_never_read_as_deciding, test_green_the_legacy_f1_reader_still_catches_r_cl803_2, test_red_a_key_that_says_it_does_not_decide_is_not_a_deciding_key, test_red_a_state_named_undecided_is_not_a_deciding_key, test_red_on_the_committed_bytes_of_r_cl1239_1_runs_1_and_2, test_red_the_legacy_f1_reader_does_not_read_an_undecided_count_as_an_empty_input, test_red_through_ask_readiness_an_undecided_share_block_reads_ready, test_the_vocabulary_over_every_decid_key_on_the_stores]
+    bytes 0 -> 6,402, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 21 module(s), 14.3 s
+COMMITTED fe19e45134cd42d166a434df5e1f66247d1ecd33 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A6)
+  this tree: fast-forwarded to fe19e4513
+  shared tree adaptive_apex/governance/prereg_feasibility.py: MERGED
+  shared tree research/R-CL1701-deciding-key-names.md: CREATED
+  shared tree research/data/R-CL1701/census.py: CREATED
+  shared tree research/data/R-CL1701/consumers_after.txt: CREATED
+  shared tree research/data/R-CL1701/decid_key_census_2026-12-25.txt: CREATED
+  shared tree research/data/R-CL1701/diffmeasure.py: CREATED
+  shared tree research/data/R-CL1701/focused_after.txt: CREATED
+  shared tree research/data/R-CL1701/plants_on_head_b48a62ac9.txt: CREATED
+  shared tree research/data/R-CL1701/store_measure_2026-12-25.txt: CREATED
+  shared tree tests/test_cl1701_deciding_key_names.py: CREATED

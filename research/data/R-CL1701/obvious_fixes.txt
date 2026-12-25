@@ -1,0 +1,2 @@
+prefix rule admits 14 ['C4_gross_minus_ioc_bps_not_deciding', 'deciding', 'decided_any', 'decided_entries', 'deciding_input', 'holds_R1_only_NOT_DECIDING', 'decided', 'R1_only_NOT_DECIDING', 'store_and_deciding', 'seam_decided', 'I2 a stated vendor close decides, over the grid', 'why_it_decides_the_refactor', 'effective_from_decided_by', 'decided_by']
+stop-list UNDECIDED admits 17
