@@ -1720,7 +1720,64 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         rec["framework"] = ("BLANK or unsized: capital fell back to the "
                             "pre-framework GBP 1,000 and no framework bound "
                             "applies; read this row's deployment for why")
+    # F304 / CL-1312: the CAPACITY READING beside the budget, RECORD ONLY (no door reads it, the ceiling is
+    # unchanged): the notional at which the evidence's own mean step return is eaten by modelled impact.
+    rec["capacity"] = _capacity_for(sid, legs_of(s), path, rec, as_of,
+                                    pilot_gbp=(deployment or {}).get("deployed_gbp"))
     return rec
+
+
+def _capacity_for(sid: str, legs: list, path: list, rec: dict, as_of, *, pilot_gbp=None) -> dict:
+    """F304 / CL-1312 (research/R-CL1312-capacity-sweep.md): `testing.capacity_sweep.capacity_reading` on this
+    row's evidence. The fills are the T1 trade rows with fills for this strategy's legs dated inside the path,
+    the steps the evidence's own n; each leg's ADV is the ruled `_adv_gbp` and its volatility the same 20 bars
+    of the held daily series `_price_of` reads. A failure is recorded, never raised: the budget row stands."""
+    try:
+        from adaptive_apex.testing.capacity_sweep import capacity_reading, daily_vol_from_closes
+        from adaptive_apex.testing.t0_parity import held_series
+        from adaptive_apex.testing.series_seam import on_current as _on_current
+        from adaptive_apex.execution.cost_registry import build_default_registry
+        from adaptive_apex.runtime.durable_replace import read_shared_text
+        import csv as _csv
+        ev = rec.get("evidence") or {}
+        day = str(as_of or READING_DAY or "")[:10] or None
+        dates = [d for d, _ in path]
+        lo_d, hi_d = (str(dates[0])[:10], str(dates[-1])[:10]) if dates else ("", "")
+        keys = {leg_key(sid, inst, legs) for inst in legs}
+        fill_days = set()                       # (leg key, day): one fill step per leg per day
+        if TELEMETRY.exists():
+            for r in _on_current(_jsonl_rows(TELEMETRY)):
+                if (r.get("shape") == "trade" and r.get("stage") == "T1" and r.get("strategy_id") in keys
+                        and r.get("fills")):
+                    d = str(r.get("decided_on") or "")[:10]
+                    if lo_d <= d <= hi_d:
+                        fill_days.add((r.get("strategy_id"), d))
+        priced = {x.instrument_id for x in build_default_registry().schedules
+                  if x.impact_profile or x.impact_coefficient}
+        leg_rows = []
+        for inst in legs:
+            sym, _ = held_series(inst)
+            adv, adv_basis = _adv_gbp(inst, day)
+            f = _cache_dir() / f"{sym.replace('/', '-').replace('.', '_')}_daily.csv"
+            vol, vol_basis = (daily_vol_from_closes(
+                _csv.DictReader(read_shared_text(f, encoding="utf-8").splitlines()), on=day)
+                if f.exists() else (None, f"no daily cache {f.name}"))
+            leg_rows.append({"instrument": inst, "adv_gbp": adv, "adv_basis": adv_basis,
+                             "daily_vol": vol, "vol_basis": vol_basis,
+                             "registry_prices_impact": inst in priced or sym in priced})
+        # a 0/1 path alternates entry and exit fills on each leg, so an ODD count leaves that leg open at the
+        # path's end with its exit fill owed: charged, never left out (an averaged leg reads the same rule)
+        from collections import Counter as _Counter
+        owed = sum(1 for _k, _n in _Counter(k for k, _d in fill_days).items() if _n % 2)
+        return capacity_reading(mean_step=ev.get("mean"), lower_95_step=ev.get("edge_lower_95"),
+                                # the mean is over the INFORMATIVE steps (`evidence_sizing`: a flat step is no
+                                # evidence), so the fill rate is fills per informative step: m = f * I(N) at
+                                # breakeven is then the all-steps identity m * n_inf / n = (fills / n) * I(N)
+                                n_steps=int(ev.get("n_informative") or 0), fills=len(fill_days), legs=leg_rows,
+                                pilot_gbp=pilot_gbp, ceiling_gbp=rec.get("ceiling_gbp"), owed_exits=owed)
+    except Exception as exc:                    # noqa: BLE001 - a record, never a refusal of the budget row
+        return {"status": "UNMEASURED", "gates": False,
+                "why": f"capacity reading raised {type(exc).__name__}: {str(exc)[:200]}"}
 
 
 def refuse_before_pooling(strategies: list, stages: dict, void_ids) -> dict:

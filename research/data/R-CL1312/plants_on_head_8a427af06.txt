@@ -1,0 +1,6 @@
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: cannot import name 'capacity_sweep' from 'adaptive_apex.testing' (C:\Users\info\.claude\jobs\67291340\tmp\head_8a427af06\adaptive_apex\testing\__init__.py)
+=========================== short test summary info ===========================
+ERROR tests/test_cl1312_capacity_sweep.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.98s

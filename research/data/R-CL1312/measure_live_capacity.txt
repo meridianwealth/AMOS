@@ -1,0 +1,47 @@
+BH-ISUS-001              NO_EDGE: the measured mean step return -0.000493708 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-005930.KO-1d        NO_EDGE: the measured mean step return -0.00528843 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-1308.HK-1d          NO_EDGE: the measured mean step return -0.0025271 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-AAPL.US-1d          m=0.000617 f=0.0526 est=GBP1,038,538,113 sqrt=GBP8,551,898,768 band=8,146,528,466..9,039,936,429 ceil=10000.0 phi=0.823 demonstrated=no
+HOLD-ADI.US-1d           NO_EDGE: the measured mean step return -0.00231287 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-AI.PA-1d            UNMEASURED: AI.PA: ADV UNMEASURED (no OHLCV cache or no usable bar on or before 2026-12-24)
+HOLD-ASML.AS-1d          NO_EDGE: the measured mean step return -0.00250343 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-AVGO.US-1d          m=0.006578 f=0.0526 est=GBP885,924,962 sqrt=GBP109,399,741,640 band=53,348,848,666..205,078,973,913 ceil=10000.0 phi=12.3 demonstrated=no
+HOLD-AZO.US-1d           NO_EDGE: the measured mean step return -0.00149818 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-BHP.AU-1d           UNMEASURED: BHP.AU: ADV UNMEASURED (no OHLCV cache or no usable bar on or before 2026-12-24)
+HOLD-BTC-USD.CC-1d       NO_EDGE: the measured mean step return -0.00492337 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-CAH.US-1d           m=0.002444 f=0.0526 est=GBP39,004,191 sqrt=GBP3,748,146,235 band=1,963,557,388..6,599,223,523 ceil=10000.0 phi=9.61 demonstrated=no
+HOLD-CAT.US-1d           NO_EDGE: the measured mean step return -0.000656949 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-COR.US-1d           m=0.001978 f=0.0526 est=GBP41,491,726 sqrt=GBP4,436,318,306 band=2,254,266,272..8,022,098,672 ceil=10000.0 phi=10.7 demonstrated=no
+HOLD-COST.US-1d          m=0.001029 f=0.0526 est=GBP189,380,233 sqrt=GBP5,154,042,092 band=3,871,823,806..6,619,897,871 ceil=10000.0 phi=2.72 demonstrated=no
+HOLD-CTAS.US-1d          m=0.000463 f=0.0526 est=GBP34,767,536 sqrt=GBP139,905,769 band=111,429,722..181,463,557 ceil=10000.0 phi=0.402 demonstrated=no
+HOLD-DE.US-1d            NO_EDGE: the measured mean step return -0.000941694 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-DOL.TO-1d           UNMEASURED: DOL.TO: ADV UNMEASURED (no OHLCV cache or no usable bar on or before 2026-12-24)
+HOLD-DPLM.LSE-1d         UNMEASURED: DPLM.LSE: ADV UNMEASURED (no OHLCV cache or no usable bar on or before 2026-12-24)
+HOLD-EXPD.US-1d          m=0.000468 f=0.0526 est=GBP16,173,166 sqrt=GBP84,964,461 band=72,334,898..102,120,034 ceil=10000.0 phi=0.525 demonstrated=no
+HOLD-FAST.US-1d          NO_EDGE: the measured mean step return -3.81313e-05 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-GWW.US-1d           m=0.001110 f=0.0526 est=GBP26,666,723 sqrt=GBP1,050,725,955 band=710,135,040..1,480,367,060 ceil=10000.0 phi=3.94 demonstrated=no
+HOLD-IMO.TO-1d           NO_EDGE: the measured mean step return -0.00260673 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-LIN.US-1d           NO_EDGE: the measured mean step return -0.00058612 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-LRCX.US-1d          NO_EDGE: the measured mean step return -0.00463305 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-MSFT.US-1d          NO_EDGE: the measured mean step return -0.00192934 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-ORLY.US-1d          NO_EDGE: the measured mean step return -0.00027138 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-PME.AU-1d           m=0.008582 f=0.0513 est=GBP2,634,558 sqrt=GBP524,584,181 band=223,173,004..1,108,133,358 ceil=605.0 phi=19.9 demonstrated=no
+HOLD-RSG.US-1d           m=0.000249 f=0.0526 est=GBP23,942,895 sqrt=GBP75,641,049 band=56,709,101..105,131,881 ceil=10000.0 phi=0.316 demonstrated=no
+HOLD-SCCO.US-1d          NO_EDGE: the measured mean step return -0.00512361 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-STN.TO-1d           m=0.005366 f=0.0513 est=GBP3,205,571 sqrt=GBP1,827,271,020 band=575,596,251..5,020,851,195 ceil=10000.0 phi=57 demonstrated=no
+HOLD-TIH.TO-1d           m=0.000012 f=0.0513 est=GBP826 sqrt=GBP6,435 band=826..67,194 ceil=10000.0 phi=0.000272 demonstrated=no
+HOLD-TJX.US-1d           m=0.000041 f=0.0526 est=GBP320,607 sqrt=GBP1,506,036 band=320,607..8,824,270 ceil=10000.0 phi=0.00205 demonstrated=no
+HOLD-TT.US-1d            NO_EDGE: the measured mean step return -0.000843925 is not positive: there is no edge for impact to consume, and capacity is not a size
+HOLD-WM.US-1d            m=0.000521 f=0.0541 est=GBP34,360,071 sqrt=GBP531,595,839 band=469,278,712..592,875,429 ceil=10000.0 phi=1.55 demonstrated=no
+S-BG-0238                NO_EDGE: the measured mean step return -0.00060408 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-0239                NO_EDGE: the measured mean step return -0.00367073 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-10696               m=0.000386 f=0.2000 est=GBP54,215 sqrt=GBP137,879 band=54,215..400,668 ceil=9259.07 phi=0.0239 demonstrated=no
+S-BG-10924               NO_EDGE: the measured mean step return -0.0081948 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-11265               NO_EDGE: the measured mean step return -1.93712e-05 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-12567               NO_EDGE: the measured mean step return -0.000277803 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-14325               m=0.004690 f=0.1463 est=GBP58,964,635 sqrt=GBP3,804,818,549 band=2,233,464,203..6,064,144,408 ceil=10000.0 phi=6.45 demonstrated=no
+S-BG-15164               m=0.002011 f=0.2667 est=GBP1,179,506 sqrt=GBP2,643,385 band=1,818,761..4,052,689 ceil=10000.0 phi=0.224 demonstrated=no
+S-BG-7669                NO_EDGE: the measured mean step return -0.000404932 is not positive: there is no edge for impact to consume, and capacity is not a size
+S-BG-7685                UNMEASURED: CHFZAR.FOREX: ADV UNMEASURED (median daily notional of the last 20 bars to 2026-12-24 on CHFZAR.FOREX, 0 ZAR (the registry's declared listing currency
+S-BG-8878                NO_EDGE: the measured mean step return -0.00359377 is not positive: there is no edge for impact to consume, and capacity is not a size
+{'NO_EDGE': 24, 'MEASURED': 17, 'not demonstrated': 17, 'not below ceiling': 16, 'UNMEASURED': 5, 'consumed below ceiling': 1}
