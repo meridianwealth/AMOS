@@ -2805,7 +2805,7 @@ CLUSTERS = (
     Cluster(
         key="F292-EVIDENCE-EXPIRY-TEXT-TIME",
         mechanism="a lifecycle time comparison done on timestamp text rather than on parsed, timezone-normalised instants, with no invalid or date-only rule",
-        rows=("1245",),
+        rows=("1245", "1698", "1699"),
         founded_on=("1245",),
         files=("adaptive_apex/runtime/evidence_ledger.py",),
         tier=3,

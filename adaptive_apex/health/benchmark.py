@@ -4536,6 +4536,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a test method absent for the creation loop's whole cycle: no store to
     # plant in
     "CL-1697": "K00:design",
+    # integrity gate reads offsetless ts as host-local time
+    "CL-1698": "K11",
+    # evidence expiry pass skips promoted and weakened beliefs
+    "CL-1699": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
