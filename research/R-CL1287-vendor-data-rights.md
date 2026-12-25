@@ -278,4 +278,103 @@ fact, and the Directive's own text (NOT USED above).
 - **The readers** of the 17 EODHD files re-read (1.0 step 4): the 6 infra files have no
   reader; the 11 others are read by standing code, so O2 on them breaks evidence.
 
-**Four-step: step 2 of 4**
+
+## 3. Step 3 — the options refined, and the recommendation
+
+### 3.1 R-CL1287-1: RECOMMEND O4 now (PROVISIONAL), O1's acceptance conditional on Q1, and three questions for Hussain
+
+**Built PROVISIONAL now (engineering, decides no right): O4, refined at the breaks.**
+
+1. **The record**, `adaptive_apex/governance/vendor_rights.py` (new): one `VendorTerms`
+   per vendor whose rows are tracked: EODHD with S1's permit and prohibition quoted
+   verbatim, the page's URL, read date and sha256, the tier as recorded (personal:
+   Hussain's GBP 100 statement, S3), and `display_permitted = False`; Binance and
+   Coinbase with `terms_read = False` and `display_permitted = None` (UNREAD, a stated
+   gap, never a silent permission). And `VENDOR_FILES`: the 25 tracked vendor-rows files of 1.1 (20 EODHD: the 17 at the
+   census floor and the 3 `*_actions.csv` below it; 2 Binance; 3 Coinbase), each with
+   its vendor and the basis of its attribution; and `NOT_VENDOR`, the synthetic series,
+   with theirs.
+2. **The push path**, `backup.py`: `Target` gains a declared `visibility` (default
+   `"undeclared"`) and its basis; `scripts/run_backup.py` declares both GitLab targets
+   `"private"` with CL-1129's dated basis. A new rule **G6** in `guard`:
+   **(a) REFUSES** a push of a tree that carries any `VENDOR_FILES` path whose vendor's
+   `display_permitted` is not `True`, to a target whose visibility is not declared
+   `"private"`; the finding names the vendor, the count and up to five paths, never a
+   row. Exact paths, no shape: CL-727's ruling against shape tests is not touched.
+   **(b) RECORDS, never refuses**: each data file ADDED in the outgoing range whose blob
+   looks like market rows (the census rule of 1.1) and that `VENDOR_FILES` and
+   `NOT_VENDOR` do not name, on `GuardResult.vendor_unattributed` (paths only). The
+   nightly record carries it; the watcher reads that record already.
+3. **The suite** carries a census test: every tracked file the census rule flags is
+   attributed, so a session that commits an unattributed vendor panel sees a red in its
+   own closure set, at the commit, not a night later.
+
+**What O4 does that the row's check does not require (R3).** The row asks for the EODHD
+terms to be recorded and a check added. O4 (i) attributes every tracked vendor-rows file
+of every vendor, not EODHD's six, and finds the 11 EODHD files the row missed; (ii)
+records UNREAD terms as unread, so Binance's and Coinbase's rows are held to the same
+refusal as EODHD's rather than passed by default; (iii) refuses by destination, so the
+check fires the day someone adds a public target, not only when a vendor file is
+added; (iv) never refuses a private night on a guess (the CL-727 lesson, 1.3); (v) pins
+the terms to a hash so a changed page is detectable.
+
+**Its stated limits.** It cannot recall what was public from 2026-08-05 to 2026-12-23.
+A manual `git push` passes no guard. "Private" is a declaration resting on CL-1129's
+record, not a measurement; a GitHub mirror made public again on GitLab's side is
+invisible to it. The census rule misses vendor rows below 50 rows or in binary files
+(none tracked today: the census found no `.parquet` or `.feather` with rows), and
+aggregates computed from vendor rows (breadth counts) are not attributed. Binance's and
+Coinbase's terms are not read.
+
+**Asked, not built: R-CL1287-1 to Hussain, three parts.**
+
+- **Q1 (his fact).** Is the estate's use of EODHD *"solely in a personal capacity for
+  [his] own personal investment activities"*, not *"on behalf of any other individual or
+  business"* (S1)? If yes, a private repository is within *"store, manipulate, and
+  analyze the data for private, non-commercial purposes"*, and nothing more is owed
+  going forward. If no, the personal plan covers none of the estate's use, private or
+  not, and O5 (a commercial licence, from £499 a month, S3) is the route: money, his.
+  **No recommendation: it is a fact about him.**
+- **Q2 (an external send).** Whether to tell EODHD that its rows were on a public mirror
+  from 2026-08-05 to 2026-12-23. **Engineering makes no recommendation**: it is a
+  judgement about a contract relationship, and S1 names its remedy (termination
+  *"without notice"*), which bears on CL-1217's one equity vendor.
+- **Q3.** Keep the 17 EODHD files tracked in the private repository (**recommended**:
+  S1 permits private storage on Q1 = yes; 11 of them are read by standing code; the
+  9 `artifacts/` panels are append-only under S6; removing them from the tree recalls
+  nothing from history), or untrack the 6 unread infra files (harmless to every
+  reader, but it removes nothing already cloned).
+
+**Not recommended:** O2 on the read files (breaks evidence, S6), O3 (dropped), O1 alone
+(it leaves the rows unattributed and the next public destination unguarded).
+
+### 3.2 The seven break-test items, against the recommendation
+
+1. **Reused holdout.** No model is fitted. The census rule's floor (50 rows) was set
+   before any replay was read; the replay of 5 measures it once and nothing is tuned on
+   it.
+2. **Hindsight labels.** The attribution of 1.1 is from READMEs, producers and field
+   values, made before the rule's code; the test checks the rule against that
+   attribution, not the reverse.
+3. **Small N per cell.** 35 flagged files, 3 vendors, 2 targets. The refusal rule is
+   exact (a path list), so it is not a rate; the planted tests cover each branch, and the
+   replay reports the notice count over history as a count, not a rate.
+4. **Uncounted trials.** Two designs were considered and are counted here: a refusing
+   shape rule on additions (rejected on 1.1's 92 additions and CL-727's 19 refused
+   nights) and the record-plus-destination rule (built).
+5. **Cost differences.** No money moves. The cost of G6(a) is a refused push to a
+   non-private destination, which is its purpose; the cost of G6(b) is a line in the
+   record. The census test costs a red in the committing session's closure set.
+6. **A settled ruling it re-opens.** CL-727 (Hussain "1", ledger note e0247061) ruled
+   against widening G4 to shape or entropy tests. G6(a) is an exact-path rule and
+   G6(b) never refuses, so no refusal rests on a shape; G4's `SECRET_RULES` are untouched.
+   CL-1129's O1 (ruled "make it private", addendum 1863) is what G6(a) relies on, not
+   re-opens. The evidence branch's never-push rule (F104) is unchanged.
+7. **An existing module it duplicates.** `capability_inventory --check` for `licence`,
+   `license`, `vendor_rights`, `redistribut` (2026-12-25): `data_vendors/registry.py`
+   and `default_registry.py` register vendors for FETCHING (adapters and keys) and record
+   no terms or tracked files; `series/provenance.py` records a series' source for
+   reading, not its licence. Nothing duplicated; `vendor_rights.py` names the fetch
+   registry's vendor keys so the two agree.
+
+**Four-step: step 3 of 4**
