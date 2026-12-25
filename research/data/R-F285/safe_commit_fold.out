@@ -1,0 +1,11 @@
+base: 201826038 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over f77d85738
+  adaptive_apex/governance/id_registry.py  +10 -0  from worktree  touches module::CL_DISPOSITION
+    bytes 276,968 -> 277,555, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_one_register.py  +5 -0  from worktree  touches module::FOLDED_CL_IDS
+    bytes 411,794 -> 412,395, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 16 module(s), 17.7 s
+COMMITTED 4f01064d70d4f3444ea3ce8a3866b56db811a15c on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to 4f01064d7
+  shared tree adaptive_apex/governance/id_registry.py: MERGED
+  shared tree tests/test_one_register.py: MERGED

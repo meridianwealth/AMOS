@@ -1,0 +1,33 @@
+
+Addendum 2086 — VERIFIED
+  ## Addendum 2086 — F285-ALERT-INCIDENT-LIFECYCLE BUILT at f77d85738 (fold 4f01064d7, vault be855ab3)
+  code files named (11):
+      tools/ask_readiness.py
+      scripts/mc_cl1224_standing_list.py
+      tests/test_f285_alert_incident_lifecycle.py
+      tests/test_one_register.py
+      adaptive_apex/alerts/queue.py
+      adaptive_apex/alerts/outbox.py
+      adaptive_apex/alerts/rules.py
+      adaptive_apex/alerts/telegram.py
+      adaptive_apex/alerts/content.py
+      scripts/loop_alerts.py
+      adaptive_apex/governance/id_registry.py
+  quoted spans considered: 68
+  VERIFIED (31):
+      adaptive_apex/alerts/queue.py
+        no longer a candidate
+      scripts/mc_cl1224_standing_list.py
+        research/R-F285-alert-incident-lifecycle.md
+      tools/ask_readiness.py
+        tools/ask_readiness.py
+      adaptive_apex/alerts/telegram.py
+        row carried only
+      tests/test_f285_alert_incident_lifecycle.py
+        rules.RULE_OWNS
+      tests/test_f285_alert_incident_lifecycle.py
+        alert_message_id
+      adaptive_apex/alerts/telegram.py
+        alert_message_date
+      tests/test_f285_alert_incident_lifecycle.py
+        message_date

@@ -1,0 +1,32 @@
+base: 201826038 (the HEAD your claim recorded)
+SAFE COMMIT on refs/heads/m14/kc4-spa-and-library-backtesting over d14d875f1
+  adaptive_apex/alerts/content.py  +8 -0  from worktree  touches render_standing  [new: render_standing]
+    bytes 7,264 -> 7,697, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/outbox.py  +14 -1  from worktree  touches <docstring>, AlertState, fold, module::KINDS, standing_sent  [new: standing_sent]
+    bytes 8,608 -> 9,290, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/queue.py  +66 -8  from worktree  touches <docstring>, Decision, dispatch, plan, unresolved  [new: unresolved]
+    bytes 14,383 -> 18,227, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/rules.py  +235 -41  from worktree  touches Candidate, Reach, _raise_candidates, _still_owed_addenda, evaluate, evaluate_reach, module::RULE_OWNS, module::STANDING_BUDGET, ruling_raised, standing_family, standing_lines  [new: Reach, _raise_candidates, _still_owed_addenda, evaluate_reach, module::RULE_OWNS, module::STANDING_BUDGET, standing_family, standing_lines]
+    bytes 103,183 -> 114,864, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  adaptive_apex/alerts/telegram.py  +47 -10  from worktree  touches _ack, _callback, _mute, handle, provenance  [new: provenance]
+    bytes 32,289 -> 34,435, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/focused.txt  +152 -0  from worktree
+    bytes 0 -> 12,058, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  research/data/R-F285/focused_final.txt  +8 -0  from worktree
+    bytes 0 -> 604, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  scripts/loop_alerts.py  +33 -2  from worktree  touches cycle
+    bytes 26,663 -> 28,656, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  tests/test_f285_alert_incident_lifecycle.py  +237 -0  from worktree  touches <docstring>, <imports>, _c, _kinds, _ledger, _poll, _raise_poll, _states, module::D, module::NEXT, module::RAISE, module::REPO, module::T, test_cl1224_plant_every_standing_family_is_named_with_its_age, test_cl1224_the_send_policy_is_unchanged_a_p1_still_repeats_once, test_cl1224_twin_nothing_standing_writes_no_list, test_cl1225_plant_a_resolved_p1_key_that_recurs_is_sent_again, test_cl1225_plant_an_acked_p0_key_is_resolved_and_its_recurrence_pages, test_cl1225_twin_an_acked_key_whose_condition_persists_stays_quiet, test_cl1225_twin_an_unacked_p1_inside_its_window_is_held, test_cl1226_every_rule_evaluate_runs_owns_its_keys, test_cl1226_plant_an_unread_source_holds_the_incident_open, test_cl1226_the_stale_ibkr_record_reads_unobserved_through_evaluate, test_cl1226_twin_a_read_source_with_no_candidate_resolves, test_cl1280_plant_a_button_ack_carries_its_update_and_sender, test_cl1280_twin_a_typed_mute_carries_its_message_date, test_cl1356_a_raise_overtaken_before_a_poll_is_still_sent, test_cl1356_plant_a_newer_addendum_does_not_resolve_an_unanswered_raise, test_cl1356_twin_an_answered_raise_is_resolved  [new: <docstring>, <imports>, _c, _kinds, _ledger, _poll, _raise_poll, _states, module::D, module::NEXT, module::RAISE, module::REPO, module::T, test_cl1224_plant_every_standing_family_is_named_with_its_age, test_cl1224_the_send_policy_is_unchanged_a_p1_still_repeats_once, test_cl1224_twin_nothing_standing_writes_no_list, test_cl1225_plant_a_resolved_p1_key_that_recurs_is_sent_again, test_cl1225_plant_an_acked_p0_key_is_resolved_and_its_recurrence_pages, test_cl1225_twin_an_acked_key_whose_condition_persists_stays_quiet, test_cl1225_twin_an_unacked_p1_inside_its_window_is_held, test_cl1226_every_rule_evaluate_runs_owns_its_keys, test_cl1226_plant_an_unread_source_holds_the_incident_open, test_cl1226_the_stale_ibkr_record_reads_unobserved_through_evaluate, test_cl1226_twin_a_read_source_with_no_candidate_resolves, test_cl1280_plant_a_button_ack_carries_its_update_and_sender, test_cl1280_twin_a_typed_mute_carries_its_message_date, test_cl1356_a_raise_overtaken_before_a_poll_is_still_sent, test_cl1356_plant_a_newer_addendum_does_not_resolve_an_unanswered_raise, test_cl1356_twin_an_answered_raise_is_resolved]
+    bytes 0 -> 11,733, CR 0 -> 0, 0 unchanged line(s) re-terminated
+  landed-tree imports (CL-533): CLEAN, 20 module(s), 34.2 s
+COMMITTED f77d85738ce9d627d2f4a9e5ca58c3b220e6a886 on refs/heads/m14/kc4-spa-and-library-backtesting (from the worktree C:\dev\AdaptiveApex\wt-A7)
+  this tree: fast-forwarded to f77d85738
+  shared tree adaptive_apex/alerts/content.py: MERGED
+  shared tree adaptive_apex/alerts/outbox.py: MERGED
+  shared tree adaptive_apex/alerts/queue.py: MERGED
+  shared tree adaptive_apex/alerts/rules.py: MERGED
+  shared tree adaptive_apex/alerts/telegram.py: MERGED
+  shared tree research/data/R-F285/focused.txt: CREATED
+  shared tree research/data/R-F285/focused_final.txt: CREATED
+  shared tree scripts/loop_alerts.py: MERGED
+  shared tree tests/test_f285_alert_incident_lifecycle.py: CREATED

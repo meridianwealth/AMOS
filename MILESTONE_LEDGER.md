@@ -136519,3 +136519,85 @@ RULINGS: none yet. Nothing is asked: no number, threshold or ruled text moves, a
 Tests: tests/test_cl1619_weekly_paired_timing_print.py 10 collected, 10 passed; with neighbours 95 collected, 95 passed; focused: 106 collected, 106 passed.
 
 FILES. `adaptive_apex/health/plant_weekly.py` (`paired_timing` moved in, new `timing_line`, new `TIMING_MEASURED_ON`, `tally`'s `leak_timing`, `receipts_from_tally`'s leak detail); `scripts/plant_strategies.py` (`paired_timing` re-exported); `tests/test_cl1619_weekly_paired_timing_print.py` (new); `research/R-CL1619-weekly-paired-timing-print.md` (new); `research/cl1619/`; `research/cl1595/` (CL-1595's landing records); `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-1619's Status cell).
+
+## Addendum 2086 — F285-ALERT-INCIDENT-LIFECYCLE BUILT at f77d85738 (fold 4f01064d7, vault be855ab3): the alert queue's incident state follows the condition's. An acked key resolves and its recurrence pages (CL-1225), an unread source holds its keys open (CL-1226), an ack names its update and sender (CL-1280), a ruling raise resolves by its answer (CL-1356), and a daily standing-incidents list names every unresolved P1 with its age (CL-1224, PROVISIONAL R-CL1224-1) (session A7, worktree wt-A7, 2026-12-25)
+
+**Context.** Session A7, dispatched from batch B-2026-12-24a. The cluster was ruling-held by CL-1224, whose ruling cell is **YES**. That row was researched by the four steps in `research/R-F285-alert-incident-lifecycle.md` (READY on `tools/ask_readiness.py`), and the cluster was then claimed PROVISIONAL at 201826038 under ledger 0766b79b. The other four rows carry `no`.
+
+**THE GAP (R3).** The notifier's incident state was not the condition's state. Five things followed from that. (1) `queue.plan` resolved only keys that were `open`, and an acknowledged key is not open, so one ack muted its key for good. (2) A resolved P1 that came back was held or skipped, never sent. (3) A rule that could not read its source returned no candidate, and the queue wrote `resolved`. (4) An `ack` row carried only `via: telegram` and the cycle's clock. (5) `ruling_raised` read the NEWEST addendum alone, so every earlier raise was resolved as "no longer a candidate" when a peer landed the next one. Behind all five, a standing P1 left the phone after its one 24 h repeat.
+
+**Measured on the live outbox** (read-only, `research/data/R-F285/measure_outbox.out`; 3,600 rows from 2026-10-03 to 2026-12-25, 0 torn):
+- 77 open P1 keys, 44 of them silent for more than 7 days.
+- 29 acked keys, none ever resolved. 10 P1 keys had recurred and re-resolved with no send.
+- 30 ack rows, every one carrying {at, day, key, kind, tier, via} only (plus release on some).
+- 160 of the 185 `addendum:` keys were resolved, every one "no longer a candidate".
+
+**BUILT (f77d85738).**
+- **CL-1225.** `queue.unresolved()`: an acknowledged key is resolved when its condition leaves the record. The row is recorded and not sent (`Decision.record_only`). A resolved P1 that recurs is sent as a new occurrence, deferred in quiet hours.
+- **CL-1226.** `rules.RULE_OWNS` maps each of the 36 rules `evaluate` runs to its key prefixes. A test reads `evaluate`'s own rule list and fails if one is missing. `rules.Reach` counts a rule as UNOBSERVED when it returns no candidate and at least one diagnostic. `evaluate(..., reach_out=)` returns the Reach and `loop_alerts.cycle` passes it to `queue.plan(..., unobserved=)`. An unresolved key whose rule read nothing gets the new outbox kind `unobserved`, once per key per day, never sent, and is never `resolved`.
+- **CL-1280.** `telegram.provenance()`: ack and mute rows carry `update_id` and `act` (button or command). They carry `sender_ref`, a 12-hex sha-256 of the sender's user id; the id itself is never stored. A press carries `callback_id`, `alert_message_id` and `alert_message_date`; a typed command carries its `message_date`. `received_at` is the cycle's read time, named as that.
+- **CL-1356.** `rules.ruling_raised` reads what is still owed from the rulings sitting's own reader (`_still_owed_addenda`: `rulings._ledger_items` less items a ticket settled).
+  - A raise still owed from an earlier block is SUSTAINED through the new `Candidate.sustain_only`: its key stays unresolved and is never re-sent.
+  - An answered or retired raise is resolved.
+  - A still-owed raise in a block newer than the notifier's high-water mark is sent, even if it was overtaken before a poll.
+  - An unreadable ledger or reader reads UNOBSERVED (CL-1226).
+- **CL-1224, PROVISIONAL R-CL1224-1.** `rules.standing_lines`, `content.render_standing` and the cycle send a silent daily message, outbox kind `standing`, key `digest:{day}:standing`.
+  - It covers every unresolved P1, acknowledged or not.
+  - Families come first: count, unacknowledged count, oldest and newest age, and how many sources were not read.
+  - Keys follow, unacknowledged first and oldest first, with days open, days since last sent and sends, inside `STANDING_BUDGET` 3,500 escaped characters. That number is chosen a priori, under `content.MAX_LEN` 4,096.
+  - The P1 send policy of addendum 550 is unchanged.
+
+**What the mechanism does that the check does not require.**
+- The reach covers every rule's keys, not only the IBKR session record the row measured.
+- A P1 recurrence pages, where the row measured P0 keys.
+- The standing list carries acked and unobserved keys.
+- Provenance is written on mute rows as well as acks.
+- The raise reader is the sitting's own, so the phone and the sitting cannot disagree about what is owed.
+
+**Gate (CL-1224).** `scripts/mc_cl1224_standing_list.py` was committed alone at 82777807, after pre-registration 9f415341.
+- GREEN at seeds 1224 and 20261225, 300 worlds each: G1 to G6 all 0 breaches.
+- `--plant-none` (the status quo) went RED on G1 and G5, and `--plant-oldest` RED on G3, both as pre-registered.
+- Results 22e3aeb3; records in `artifacts/R-CL1224/`.
+- One change was made before the scored run and is disclosed in note section 7: the family line gained the count of sources not read.
+- On the live outbox the list names all 9 families and 36 of 104 keys in 3,504 characters.
+
+**Research (note section 3, graded).**
+- A: Wang et al. 2016 (stale alarms are a design defect; the remedy is redesign and shelving) and Michels et al. 2025 (repetition desensitises).
+- B, each with what it sells: the Siemens ISA-18.2 paper (a stale-alarm list by time in alarm, shelved alarms "not forgotten") and the IChemE guide.
+- B: Google SRE (sells cloud and SRE services): pages should be novel and 1:1 with an incident.
+- B: PagerDuty (sells incident-response SaaS): an acknowledged incident that re-triggers resumes paging, which is the ground for CL-1225.
+- Arguing the other way: S6 (Bonafide 2017, no dose-response), S7 (a 24 h gap did not restore attention), S8 (daily SMS no better than none).
+- No source supports a backoff cadence.
+- NOT USED: Cvach 2012, Sendelbach & Funk 2013, Bliss 1995, and the ISA-18.2, IEC 62682 and EEMUA 191 texts (paywalled). Access is an ask through amos-assistant under addendum 1833.
+- Re-fetch record: 7 of 14 sources VERIFIED. The other 7 the checker could not read (PDF or reCAPTCHA); they are listed, not held on.
+
+**Classification.** Engineering for CL-1225, CL-1226, CL-1280 and CL-1356. None of the build touches money, a venue order, the universe or compliance, or amends §51 or §46.3. The phone channel is the existing one. CL-1224 touches the ratified tier design (addendum 550) and adds one a-priori number, so it is PROVISIONAL.
+
+**SUITE.**
+- `tests/test_f285_alert_incident_lifecycle.py`: 16 collected, 16 passed. On 8005ed96, the code before F285, 13 fail and 3 pass: the healthy twins and the send-policy pin (`research/data/R-F285/plants_on_8005ed96.out`).
+- Focused set of 32 alert-surface files: 496 collected, 495 passed, 1 skipped (`research/data/R-F285/focused_final.txt`).
+- An earlier focused run (`focused.txt`, before the final edits) had 8 reds. Seven were existing tests that read `rules.evaluate`'s or `cycle`'s source or monkeypatch `rules.evaluate`, which my first cut had moved into `evaluate_reach`. The eighth was my own new RULE_OWNS test, which read `evaluate_reach`. The rule list was put back inside `evaluate`, with `reach_out=`, so none of the existing tests changed.
+- `tests/test_one_register.py`: 20 collected, 20 passed after the fold.
+- The closure set (`tools/suite_time.py select`) is near the whole suite, so it is left to the close and the nightly (CL-706).
+
+**LEARN.** One correction of my own, against drill step 20. The step-1 research commit 634ee7100 landed with an EMPTY subject: its message reads only `Commit-Session: A7`. My message file was written by a shell line whose first command succeeded on an unset variable, so the heredoc never reached the file. The commit is on the working line and is not rewritten; this addendum is its description: "F285 / CL-1224 four-step note, Step 1, every option broken alone on the live outbox". Trap: check a `-F` message file is non-empty before `safe_commit`.
+
+**LIMITS.**
+- A rule that returns candidates AND a diagnostic (a partial read) counts as observed.
+- A rule whose zero-candidate diagnostic is benign holds its keys `unobserved`. That is conservative and visible on the standing list.
+- A flapping stable P1 key now pages on each recurrence: 10 such keys measured in 82 days.
+- `ruling_raised` takes 3.8 s a poll on the live root.
+- The 160 keys resolved by supersession, and the earlier ack rows, stay as written.
+- Raises never queued before the notifier's mark are not sent now, deliberately (no flood).
+- A key that does not fit the standing budget is visible only through its family's line.
+
+RULINGS: PROVISIONAL R-CL1224-1, self-resolved under Hussain's 2026-12-18 instruction that no build blocks on a ruling, and routed to amos-assistant for his confirm. (a) A standing P1 is listed daily, silently, with its original age, by family and by key (O6b), and the P1 send policy of addendum 550 is unchanged. (b) STANDING_BUDGET is 3,500 characters, chosen a priori. Still his, and not built: whether a standing P1 ALSO re-escalates with sound, by age, impact or missing response, and at what cadence. Break-test: note sections 2, 4 and 5; gate 82777807 GREEN, results 22e3aeb3. No other ruling was raised.
+
+LEFTOVERS: none.
+
+FILES.
+- Changed: `adaptive_apex/alerts/queue.py` (`plan`, `dispatch`, `Decision`, new `unresolved`), `adaptive_apex/alerts/outbox.py` (`KINDS`, `AlertState`, `fold`, new `standing_sent`), `adaptive_apex/alerts/rules.py` (`Candidate`, `evaluate`, `ruling_raised`; new `RULE_OWNS`, `Reach`, `evaluate_reach`, `_raise_candidates`, `_still_owed_addenda`, `STANDING_BUDGET`, `standing_family`, `standing_lines`), `adaptive_apex/alerts/telegram.py` (`handle`, `_ack`, `_mute`, `_callback`; new `provenance`), `adaptive_apex/alerts/content.py` (new `render_standing`), `scripts/loop_alerts.py` (`cycle`).
+- New: `tests/test_f285_alert_incident_lifecycle.py`, `scripts/mc_cl1224_standing_list.py`, `research/R-F285-alert-incident-lifecycle.md` (with its verify and refetch records).
+- Records: `artifacts/R-CL1224/` (gate records) and `research/data/R-F285/` (measurements, plants, focused runs, safe_commit outputs).
+- The fold: `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`.
+- Vault `05-build/open-items.md` (the five rows FIXED, be855ab3) and `MILESTONE_LEDGER.md` (this addendum).
